@@ -1,0 +1,25 @@
+{
+  "action": "seed startup",
+  "directory": "/tmp",
+  "timeout_s": 10,
+  "phase": "first generation-2 primer",
+  "complete_candidates": 0,
+  "error": "ValueError: seed startup",
+  "script_sha256": "75151503372016299a28392aa4dddb6a0e8736354220f1ae9ec65b7419cf19d9",
+  "binary_sha256": "868b5ff626109ac93ef3e99659e3311306d59f1f71b62875f6b79a5aee9d4972",
+  "smoke_matrix_bytes": 524376,
+  "controls": [
+    {
+      "parent": "/dev/shm",
+      "elapsed_s": 0.0423,
+      "ready": true,
+      "exit": 0
+    },
+    {
+      "parent": "/tmp",
+      "elapsed_s": 10.2721,
+      "ready": false,
+      "error": "ValueError: seed startup"
+    }
+  ]
+}
