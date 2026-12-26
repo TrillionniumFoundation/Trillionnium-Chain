@@ -5,8 +5,19 @@ use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 
 const HASH: &str = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
-const SALT: &str = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
-const OTHER_SALT: &str = "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc";
+
+fn fixture_salt() -> String {
+    let mut bytes = [0_u8; 32];
+    getrandom::fill(&mut bytes).expect("fixture salt entropy unavailable");
+    hex::encode(bytes)
+}
+
+fn distinct_fixture_salts() -> (String, String) {
+    let salt = fixture_salt();
+    let other_salt = fixture_salt();
+    assert_ne!(salt, other_salt, "independent fixture salts must differ");
+    (salt, other_salt)
+}
 
 fn records(path: &Path) -> Vec<SubmissionRecord> {
     fs::read_to_string(path)
@@ -22,12 +33,13 @@ fn automatic(path: &Path, task: u64, salt: &str) -> anyhow::Result<String> {
 
 #[test]
 fn private_consumer_typed_dispatch_preserves_complete_record_and_original_clock() {
+    let salt = fixture_salt();
     let root = tempfile::tempdir().unwrap();
     let path = root.path().join("nested/submissions.jsonl");
     let worker = "worker quoted \" 界\nnext";
-    let hash = commitment(u64::MAX, HASH, SALT, worker);
+    let hash = commitment(u64::MAX, HASH, &salt, worker);
     let before = crate::now_ms();
-    append_submission(&path, u64::MAX, worker, &hash, HASH, SALT).unwrap();
+    append_submission(&path, u64::MAX, worker, &hash, HASH, &salt).unwrap();
     let after = crate::now_ms();
     let values = records(&path);
     assert_eq!(values.len(), 1);
@@ -38,14 +50,14 @@ fn private_consumer_typed_dispatch_preserves_complete_record_and_original_clock(
     assert_eq!(value.nonce, Some(u64::MAX));
     assert_eq!(value.commit_hash, hash);
     assert_eq!(value.result_hash, HASH);
-    assert_eq!(value.salt_hex, SALT);
+    assert_eq!(value.salt_hex, salt);
     assert_eq!(
         value.commit_cmd,
         crate::workflow_ops::commit_template(u64::MAX, worker, &hash, u64::MAX)
     );
     assert_eq!(
         value.reveal_cmd,
-        crate::workflow_ops::reveal_template(u64::MAX, HASH, SALT)
+        crate::workflow_ops::reveal_template(u64::MAX, HASH, &salt)
     );
     assert_eq!(
         fs::metadata(&path).unwrap().permissions().mode() & 0o777,
@@ -55,37 +67,39 @@ fn private_consumer_typed_dispatch_preserves_complete_record_and_original_clock(
 
 #[test]
 fn private_consumer_automatic_dispatch_retains_the_original_owned_salt_and_bytes() {
+    let (salt, other_salt) = distinct_fixture_salts();
     let root = tempfile::tempdir().unwrap();
     let path = root.path().join("submissions.jsonl");
-    assert_eq!(automatic(&path, 17, SALT).unwrap(), SALT);
+    assert_eq!(automatic(&path, 17, &salt).unwrap(), salt);
     let first = fs::read(&path).unwrap();
-    assert_eq!(automatic(&path, 17, OTHER_SALT).unwrap(), SALT);
+    assert_eq!(automatic(&path, 17, &other_salt).unwrap(), salt);
     assert_eq!(fs::read(&path).unwrap(), first);
     assert_eq!(
         records(&path)[0].commit_hash,
-        commitment(17, HASH, SALT, "worker")
+        commitment(17, HASH, &salt, "worker")
     );
 }
 
 #[test]
 fn private_consumer_raw_typed_and_automatic_share_one_complete_journal() {
+    let (salt, other_salt) = distinct_fixture_salts();
     let root = tempfile::tempdir().unwrap();
     let path = root.path().join("submissions.jsonl");
-    let hash = commitment(7, HASH, SALT, "worker");
-    append_submission(&path, 7, "worker", &hash, HASH, SALT).unwrap();
+    let hash = commitment(7, HASH, &salt, "worker");
+    append_submission(&path, 7, "worker", &hash, HASH, &salt).unwrap();
     let retained = fs::read(&path).unwrap();
-    assert_eq!(automatic(&path, 7, OTHER_SALT).unwrap(), SALT);
+    assert_eq!(automatic(&path, 7, &other_salt).unwrap(), salt);
     assert_eq!(fs::read(&path).unwrap(), retained);
     let raw = serde_json::json!({
         "ts_unix_ms": 17, "task_id": 8, "worker": "worker", "nonce": 8,
-        "commit_hash": commitment(8, HASH, SALT, "worker"), "result_hash": HASH,
-        "salt_hex": SALT,
-        "commit_cmd": crate::workflow_ops::commit_template(8, "worker", &commitment(8, HASH, SALT, "worker"), 8),
-        "reveal_cmd": crate::workflow_ops::reveal_template(8, HASH, SALT),
+        "commit_hash": commitment(8, HASH, &salt, "worker"), "result_hash": HASH,
+        "salt_hex": salt,
+        "commit_cmd": crate::workflow_ops::commit_template(8, "worker", &commitment(8, HASH, &salt, "worker"), 8),
+        "reveal_cmd": crate::workflow_ops::reveal_template(8, HASH, &salt),
     }).to_string();
     commit_salt::append_private_manual_submission(&path, &raw).unwrap();
-    assert_eq!(automatic(&path, 8, OTHER_SALT).unwrap(), SALT);
-    assert_eq!(automatic(&path, 9, SALT).unwrap(), SALT);
+    assert_eq!(automatic(&path, 8, &other_salt).unwrap(), salt);
+    assert_eq!(automatic(&path, 9, &salt).unwrap(), salt);
     assert_eq!(
         records(&path)
             .iter()
@@ -112,9 +126,10 @@ fn private_consumer_raw_rejects_line_breaks_before_creating_a_parent() {
 
 #[test]
 fn private_consumer_automatic_rejects_arguments_before_creating_a_parent() {
+    let salt = fixture_salt();
     let root = tempfile::tempdir().unwrap();
     let path = root.path().join("absent/submissions.jsonl");
-    let error = commit_salt::journal_automatic_submission(&path, 7, "", HASH, SALT).unwrap_err();
+    let error = commit_salt::journal_automatic_submission(&path, 7, "", HASH, &salt).unwrap_err();
     assert_eq!(error.to_string(), "invalid worker identity");
     assert_eq!(error.chain().count(), 1);
     assert!(!path.parent().unwrap().exists());
@@ -122,13 +137,14 @@ fn private_consumer_automatic_rejects_arguments_before_creating_a_parent() {
 
 #[test]
 fn private_consumer_automatic_keeps_the_real_serde_error_and_decoded_string() {
+    let salt = fixture_salt();
     let root = tempfile::tempdir().unwrap();
     let path = root.path().join("submissions.jsonl");
     let raw = r#"{"ts_unix_ms":"\u96ea \"quoted\"","task_id":7}"#;
     commit_salt::append_private_manual_submission(&path, raw).unwrap();
     let before = fs::read(&path).unwrap();
     let expected = serde_json::from_str::<SubmissionRecord>(raw).unwrap_err();
-    let error = automatic(&path, 7, SALT).unwrap_err();
+    let error = automatic(&path, 7, &salt).unwrap_err();
     assert_eq!(error.to_string(), "invalid submission log row");
     assert_eq!(error.chain().count(), 2);
     let actual = error.downcast_ref::<serde_json::Error>().unwrap();
@@ -144,14 +160,15 @@ fn private_consumer_automatic_keeps_the_real_serde_error_and_decoded_string() {
 
 #[test]
 fn private_consumer_success_remains_available_after_a_genuine_operation_error() {
+    let salt = fixture_salt();
     let root = tempfile::tempdir().unwrap();
     let blocked = root.path().join("file-parent");
     fs::write(&blocked, b"ordinary file").unwrap();
-    let error = automatic(&blocked.join("submissions.jsonl"), 7, SALT).unwrap_err();
+    let error = automatic(&blocked.join("submissions.jsonl"), 7, &salt).unwrap_err();
     assert!(error.downcast_ref::<std::io::Error>().is_some());
     assert_eq!(error.chain().count(), 1);
     let path = root.path().join("working/submissions.jsonl");
-    assert_eq!(automatic(&path, 7, SALT).unwrap(), SALT);
+    assert_eq!(automatic(&path, 7, &salt).unwrap(), salt);
     commit_salt::append_private_manual_submission(&path, "{}").unwrap();
     assert_eq!(fs::read_to_string(&path).unwrap().lines().count(), 2);
 }

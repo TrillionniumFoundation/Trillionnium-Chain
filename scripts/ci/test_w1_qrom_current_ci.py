@@ -305,8 +305,19 @@ class CurrentCiTests(unittest.TestCase):
 
     def test_source_checks_keep_candidate_and_historical_identities_separate(self):
         workflow = (ROOT / '.github/workflows/pon-w1-qrom-implementation.yml').read_text()
+        self.assertEqual(ci.validate_historical_job(workflow),
+                         ci.CURRENT_HISTORICAL_JOB_SHA256)
+        historical = workflow.split('  qrom-current-implementation:\n', 1)[0]
+        self.assertEqual(historical.count(ci.CURRENT_HISTORICAL_UPLOAD_LINE), 1)
         for changed in (workflow.replace(ci.HISTORICAL_SOURCE, HEAD),
-                        workflow.replace("actual complete module registry differs", "weakened registry")):
+                        workflow.replace("actual complete module registry differs", "weakened registry"),
+                        workflow.replace(ci.CURRENT_HISTORICAL_UPLOAD_LINE,
+                                         ci.FROZEN_HISTORICAL_UPLOAD_LINE, 1),
+                        workflow.replace(ci.CURRENT_HISTORICAL_UPLOAD_LINE,
+                                         '        uses: actions/upload-artifact@' + '0' * 40 + '\n', 1),
+                        workflow.replace(ci.CURRENT_HISTORICAL_UPLOAD_LINE,
+                                         ci.CURRENT_HISTORICAL_UPLOAD_LINE * 2, 1),
+                        workflow.replace(ci.CURRENT_HISTORICAL_UPLOAD_LINE, '', 1)):
             with self.assertRaises(ci.ObservationError):
                 ci.validate_historical_job(changed)
         for merge in (False, True):
@@ -326,6 +337,10 @@ class CurrentCiTests(unittest.TestCase):
         result = ci.verify(ROOT, out, 'head', HEAD, HEAD, BASE, steps)
         self.assertIs(result['all_required_current_observations_passed'], True)
         self.assertIs(result['historical_v1_on_current_passed'], False)
+        self.assertEqual(result['identities']['historical_job_sha256'],
+                         ci.CURRENT_HISTORICAL_JOB_SHA256)
+        self.assertEqual(result['identities']['frozen_historical_job_sha256'],
+                         ci.HISTORICAL_JOB_SHA256)
         self.assertEqual(result['qualification'], ci.scope())
 
     def test_final_gate_retains_every_failed_or_skipped_stage(self):
