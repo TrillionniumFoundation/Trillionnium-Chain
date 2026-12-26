@@ -1,0 +1,2110 @@
+{
+  "all_smaller": true,
+  "consensus": false,
+  "network": false,
+  "panels": {
+    "rayon": {
+      "consumer": {
+        "file_out": {
+          "correct": 1034,
+          "head": "097b31b65cb2ef987ce4eddd4dd0df5fe08e4c06eae8409be32b1251f07e888a",
+          "rows": 1083,
+          "score_digest": "e1e82ed09c4dbe2f462e79788b879fdb30907beb04a65be9f637cb6e67fe53e4"
+        },
+        "rebuild": {
+          "correct": 734,
+          "head": "789a92c8bfcc5c38928d9a6205271348ef0453725a1155095b5a8153f9f1f4bd",
+          "rows": 774,
+          "score_digest": "538cc92b57bcc2600678cd2add7790f4d8cc72b6e02d386008b2e7de9e5b1ce7"
+        },
+        "seventh_out": {
+          "correct": 734,
+          "head": "789a92c8bfcc5c38928d9a6205271348ef0453725a1155095b5a8153f9f1f4bd",
+          "rows": 774,
+          "score_digest": "538cc92b57bcc2600678cd2add7790f4d8cc72b6e02d386008b2e7de9e5b1ce7"
+        },
+        "start": {
+          "correct": 1041,
+          "head": "bfcc99d0db07a951bfb167c728303fe7fa103b0033f76d08c28c121d5b4b09a5",
+          "rows": 1090,
+          "score_digest": "4f69da6d5dc5e1c8d0e82c16b52db18680444c0d35a9e19dddde6f1b1a286a06"
+        },
+        "third_out": {
+          "correct": 918,
+          "head": "47c658da649ee37a298b536dc84dacb7c872b6ced86942ea6408f0863d05191a",
+          "rows": 965,
+          "score_digest": "628d52fdf8012017e05c166294533c4e5f3cae57691745615777a25526f0527d"
+        }
+      },
+      "exact": true,
+      "files": 85,
+      "methods": {
+        "file": {
+          "file_out": {
+            "active": 8,
+            "control": "b86c5dffe0b3d45adf5780f82b1546e5c2662df70bf421e5928d43e6fd2a0ffc",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 3847,
+              "frame_overhead": 0,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 21297
+            },
+            "head": "097b31b65cb2ef987ce4eddd4dd0df5fe08e4c06eae8409be32b1251f07e888a",
+            "live_groups": 84,
+            "received_groups": 0,
+            "response": "57a4042484a4b3eb38977d1942c48d6ca9dee7d62b9d1d5da812909a9ea76cf1"
+          },
+          "rebuild": {
+            "active": 6,
+            "control": "354ca2966de7bc9bb6b1f5fce2a2d1a1811f80b9ad0b3a41690be16cc455acc7",
+            "cost": {
+              "acknowledgements": 276,
+              "commands": 468,
+              "directory": 2923,
+              "frame_overhead": 4788,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 28206,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 240,
+              "total": 51659
+            },
+            "head": "789a92c8bfcc5c38928d9a6205271348ef0453725a1155095b5a8153f9f1f4bd",
+            "live_groups": 63,
+            "received_groups": 63,
+            "response": "7e8689401a4ce74f422dbde0d70bb048f6c49b69e3ce833deadded2d3ed01b21"
+          },
+          "seventh_out": {
+            "active": 6,
+            "control": "69877dcbbe75088b3a99634b127418f2622761d30ad549535ff978a2fc28dda6",
+            "cost": {
+              "acknowledgements": 322,
+              "commands": 546,
+              "directory": 2923,
+              "frame_overhead": 0,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 18549
+            },
+            "head": "789a92c8bfcc5c38928d9a6205271348ef0453725a1155095b5a8153f9f1f4bd",
+            "live_groups": 63,
+            "received_groups": 0,
+            "response": "5827c51dffe09d9da78dd1031aa23cd1a7d0d834ff10ee1444d0a13ed529a07a"
+          },
+          "start": {
+            "active": 8,
+            "control": "4c936a3e47c844e29312e6c00b8ed967703abba6068cf1809c13a908ad3874a0",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 3891,
+              "frame_overhead": 6460,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 38665,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 320,
+              "total": 66786
+            },
+            "head": "bfcc99d0db07a951bfb167c728303fe7fa103b0033f76d08c28c121d5b4b09a5",
+            "live_groups": 85,
+            "received_groups": 85,
+            "response": "826b474dd406557abba16131d22251137a3bd2509fc86e6c6579ec2ca8e679bb"
+          },
+          "third_out": {
+            "active": 7,
+            "control": "e09a9df1c87da30c91995913bf82afc3768f3dfe28b7dda4355b3326fb9b2fd0",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 3363,
+              "frame_overhead": 0,
+              "model_versions": 490,
+              "model_weights": 5460,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 19963
+            },
+            "head": "47c658da649ee37a298b536dc84dacb7c872b6ced86942ea6408f0863d05191a",
+            "live_groups": 73,
+            "received_groups": 0,
+            "response": "7d3c812087812117066996870d2acbc7616e6c5f05cf6ee9c753430bc6494d84"
+          }
+        },
+        "four_concat": {
+          "file_out": {
+            "active": 8,
+            "control": "2b66cb8fb7749bccd713010b80898c303e49a4bef5c0f28b6c99e93f1fea0067",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 1207,
+              "frame_overhead": 76,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 999,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 19732
+            },
+            "head": "097b31b65cb2ef987ce4eddd4dd0df5fe08e4c06eae8409be32b1251f07e888a",
+            "live_groups": 24,
+            "received_groups": 1,
+            "response": "0410b638240224bb43f174c726b6cbd629b26f578bda82176aa7a26e04fbd6ea"
+          },
+          "rebuild": {
+            "active": 6,
+            "control": "bd69735f194d8cbca3b1e88a45c76442f39e157addcac5bb80d02bb5ea7fb07c",
+            "cost": {
+              "acknowledgements": 276,
+              "commands": 468,
+              "directory": 943,
+              "frame_overhead": 1368,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 27279,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 240,
+              "total": 45332
+            },
+            "head": "789a92c8bfcc5c38928d9a6205271348ef0453725a1155095b5a8153f9f1f4bd",
+            "live_groups": 18,
+            "received_groups": 18,
+            "response": "08f896d55a8dc1a23696790026fbd57779c7957b8dbfd2788c03897c64258d20"
+          },
+          "seventh_out": {
+            "active": 6,
+            "control": "74395a5f9cd2078fa8d92fe824ff5f61cc5fa511cf841db32d78695654769e20",
+            "cost": {
+              "acknowledgements": 322,
+              "commands": 546,
+              "directory": 943,
+              "frame_overhead": 0,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 16569
+            },
+            "head": "789a92c8bfcc5c38928d9a6205271348ef0453725a1155095b5a8153f9f1f4bd",
+            "live_groups": 18,
+            "received_groups": 0,
+            "response": "b3a636ece5894c34bcaa840d4ba5309f2eaec01f4401602dd0781d26e008aecf"
+          },
+          "start": {
+            "active": 8,
+            "control": "995a24ed95a56095944339a0ac29612402657c84eaef18558a9b70c4af9315d3",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 1207,
+              "frame_overhead": 1824,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 37383,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 320,
+              "total": 58184
+            },
+            "head": "bfcc99d0db07a951bfb167c728303fe7fa103b0033f76d08c28c121d5b4b09a5",
+            "live_groups": 24,
+            "received_groups": 24,
+            "response": "28105f5d4c60cb2a6a6e624ea76b6a761b0ec6985707ce16189351d353aeae3d"
+          },
+          "third_out": {
+            "active": 7,
+            "control": "470253375176881779f356631c15b844195b67d0f4e78ff212f8a2a251cf384d",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 1075,
+              "frame_overhead": 0,
+              "model_versions": 490,
+              "model_weights": 5460,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 17675
+            },
+            "head": "47c658da649ee37a298b536dc84dacb7c872b6ced86942ea6408f0863d05191a",
+            "live_groups": 21,
+            "received_groups": 0,
+            "response": "fd0556ee226f47760ff69821b1b24a4675713fd9e7b022ae3b908d692e895d18"
+          }
+        },
+        "four_sum": {
+          "file_out": {
+            "active": 8,
+            "control": "e9c0e78a1dfe09ae56acfbb65174d1809f0279905e7bae405f00f6594e6dae58",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 1207,
+              "frame_overhead": 76,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 904,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 19637
+            },
+            "head": "097b31b65cb2ef987ce4eddd4dd0df5fe08e4c06eae8409be32b1251f07e888a",
+            "live_groups": 24,
+            "received_groups": 1,
+            "response": "20ea343c99093a578f2b74a8858b2ac86bc52b033b52f2ea306424f9a3816a69"
+          },
+          "rebuild": {
+            "active": 6,
+            "control": "b69b18ef30a27ea04bc5fade4b3b8926d5b65b84dfec69e14a32b0ddcfdeb03d",
+            "cost": {
+              "acknowledgements": 276,
+              "commands": 468,
+              "directory": 943,
+              "frame_overhead": 1368,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 22402,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 240,
+              "total": 40455
+            },
+            "head": "789a92c8bfcc5c38928d9a6205271348ef0453725a1155095b5a8153f9f1f4bd",
+            "live_groups": 18,
+            "received_groups": 18,
+            "response": "9965b6e2a5c988b8a89f0d459e3abbc47ab1bdda90a445c04b16f6c145a2ace1"
+          },
+          "seventh_out": {
+            "active": 6,
+            "control": "6b121b68952aacb7d604e56abd491530e6d6ef850af0988dbe95e5d400d329b3",
+            "cost": {
+              "acknowledgements": 322,
+              "commands": 546,
+              "directory": 943,
+              "frame_overhead": 0,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 16569
+            },
+            "head": "789a92c8bfcc5c38928d9a6205271348ef0453725a1155095b5a8153f9f1f4bd",
+            "live_groups": 18,
+            "received_groups": 0,
+            "response": "44158faae4535e95aa83bc2d3b6183456f5130ae4bc8a7e8bb50d58f08ebe880"
+          },
+          "start": {
+            "active": 8,
+            "control": "0040321e3c9d1e3d5db50eef08fe5cf609ff29193486ce6a4866d52306db7f85",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 1207,
+              "frame_overhead": 1824,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 30412,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 320,
+              "total": 51213
+            },
+            "head": "bfcc99d0db07a951bfb167c728303fe7fa103b0033f76d08c28c121d5b4b09a5",
+            "live_groups": 24,
+            "received_groups": 24,
+            "response": "fb62a757c8197d2bf852626d5045052a884e13697a8a718fcb31094438cdbc06"
+          },
+          "third_out": {
+            "active": 7,
+            "control": "0861f5155d7ed39f6dda9fb1fc7163083ac068091361cd541cf76dfc084f7582",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 1075,
+              "frame_overhead": 0,
+              "model_versions": 490,
+              "model_weights": 5460,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 17675
+            },
+            "head": "47c658da649ee37a298b536dc84dacb7c872b6ced86942ea6408f0863d05191a",
+            "live_groups": 21,
+            "received_groups": 0,
+            "response": "be7c8f9bce94e5d32f1b6d7a8926420353ed324095d594601fe800f6dd0e71b3"
+          }
+        },
+        "owner_concat": {
+          "file_out": {
+            "active": 8,
+            "control": "b478f268f5b27bf73c3201df2f7f91a370411b3f3bd515676b528c406b0536eb",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 503,
+              "frame_overhead": 76,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 4328,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 22357
+            },
+            "head": "097b31b65cb2ef987ce4eddd4dd0df5fe08e4c06eae8409be32b1251f07e888a",
+            "live_groups": 8,
+            "received_groups": 1,
+            "response": "47648dd129d92720e75247d652b85410232dddc4670cf1dc8b50afdc8acae903"
+          },
+          "rebuild": {
+            "active": 6,
+            "control": "cf1538e8d75818ebbd9ef7139d39a0c4499bf0fb1cfbc4b071801280af44dee6",
+            "cost": {
+              "acknowledgements": 276,
+              "commands": 468,
+              "directory": 415,
+              "frame_overhead": 456,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 27140,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 240,
+              "total": 43753
+            },
+            "head": "789a92c8bfcc5c38928d9a6205271348ef0453725a1155095b5a8153f9f1f4bd",
+            "live_groups": 6,
+            "received_groups": 6,
+            "response": "f2dca0ce20194685fe0e658e8e15bc6dff6d4feaecd64a8aace64c193d236e82"
+          },
+          "seventh_out": {
+            "active": 6,
+            "control": "408cb6010f296ca8ed453590a03beda09a4bfd7bffdfa62f3f1d4efb2cd7c0a4",
+            "cost": {
+              "acknowledgements": 322,
+              "commands": 546,
+              "directory": 415,
+              "frame_overhead": 0,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 16041
+            },
+            "head": "789a92c8bfcc5c38928d9a6205271348ef0453725a1155095b5a8153f9f1f4bd",
+            "live_groups": 6,
+            "received_groups": 0,
+            "response": "bc7e0229d4a4e3062df5fcb61c37f729ec0a3b58943105cbdaf6a71ad8cee520"
+          },
+          "start": {
+            "active": 8,
+            "control": "4c879711f146e612de929776991297d30dcb7cc7bc0fc8293bee13fc4e6fcbe1",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 503,
+              "frame_overhead": 608,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 37242,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 320,
+              "total": 56123
+            },
+            "head": "bfcc99d0db07a951bfb167c728303fe7fa103b0033f76d08c28c121d5b4b09a5",
+            "live_groups": 8,
+            "received_groups": 8,
+            "response": "0892ff61de96f2b2ad850093b0d101d0898863717b820ec7383dea6b3652446b"
+          },
+          "third_out": {
+            "active": 7,
+            "control": "dabe1017e2891c9a32b42a1ba79ab2f2d520891c858327e14957ca6967cb45f8",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 459,
+              "frame_overhead": 0,
+              "model_versions": 490,
+              "model_weights": 5460,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 17059
+            },
+            "head": "47c658da649ee37a298b536dc84dacb7c872b6ced86942ea6408f0863d05191a",
+            "live_groups": 7,
+            "received_groups": 0,
+            "response": "364eed1dde46a31b2132b15c7250268c25a79defceb56355aff47a1344fb26f0"
+          }
+        },
+        "owner_sum": {
+          "file_out": {
+            "active": 8,
+            "control": "3e3e513a20eac34fc5ef2ecfeca52409940408c79f29b86edab83821646f7ec3",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 503,
+              "frame_overhead": 76,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 1837,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 19866
+            },
+            "head": "097b31b65cb2ef987ce4eddd4dd0df5fe08e4c06eae8409be32b1251f07e888a",
+            "live_groups": 8,
+            "received_groups": 1,
+            "response": "931a3a5893a4b4fadec7bfcd6b225c25750b616bbbfb9bee3e990f72a075191d"
+          },
+          "rebuild": {
+            "active": 6,
+            "control": "b68dcd5bcdeaca5d414b73d058b62c187aa8711fb4b23f1962fc2e35af1351a3",
+            "cost": {
+              "acknowledgements": 276,
+              "commands": 468,
+              "directory": 415,
+              "frame_overhead": 456,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 11498,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 240,
+              "total": 28111
+            },
+            "head": "789a92c8bfcc5c38928d9a6205271348ef0453725a1155095b5a8153f9f1f4bd",
+            "live_groups": 6,
+            "received_groups": 6,
+            "response": "b2c52e12bb2eb973f944757ae7b9a5e97dc257cf2cc8db94b66b69edf2eaed48"
+          },
+          "seventh_out": {
+            "active": 6,
+            "control": "bc726a776bb06e30cc302ff3e7aa33a3a9d9807ff04452cbb352227fc2b34fd9",
+            "cost": {
+              "acknowledgements": 322,
+              "commands": 546,
+              "directory": 415,
+              "frame_overhead": 0,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 16041
+            },
+            "head": "789a92c8bfcc5c38928d9a6205271348ef0453725a1155095b5a8153f9f1f4bd",
+            "live_groups": 6,
+            "received_groups": 0,
+            "response": "f5afe85b44e094f7f0732017bef6559febbacebc4e52faca77002e75a7d9e2a3"
+          },
+          "start": {
+            "active": 8,
+            "control": "7abebef141748c115d0e5aae0d73ea0493284e6c45e5a988f31be52db8ff09ef",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 503,
+              "frame_overhead": 608,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 15463,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 320,
+              "total": 34344
+            },
+            "head": "bfcc99d0db07a951bfb167c728303fe7fa103b0033f76d08c28c121d5b4b09a5",
+            "live_groups": 8,
+            "received_groups": 8,
+            "response": "7ca71fd1949e147af5023626acabfa5fb2a627818db1538b1f732b11564e4d89"
+          },
+          "third_out": {
+            "active": 7,
+            "control": "0c1a73d67f2013d2a431da61439dfb4d2f08f74914dbfed126ca65face4bb422",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 459,
+              "frame_overhead": 0,
+              "model_versions": 490,
+              "model_weights": 5460,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 17059
+            },
+            "head": "47c658da649ee37a298b536dc84dacb7c872b6ced86942ea6408f0863d05191a",
+            "live_groups": 7,
+            "received_groups": 0,
+            "response": "0bfda11dd334b37482e8a76956db14c98dd51d4ef3e0f880f333a5cf0a7cc35c"
+          }
+        }
+      },
+      "primary_savings": {
+        "incremental": 39285,
+        "initial": 32442,
+        "rebuild": 23548
+      },
+      "smaller": true,
+      "totals": {
+        "file": {
+          "incremental": 126595,
+          "initial": 66786,
+          "rebuild": 51659
+        },
+        "four_concat": {
+          "incremental": 112160,
+          "initial": 58184,
+          "rebuild": 45332
+        },
+        "four_sum": {
+          "incremental": 105094,
+          "initial": 51213,
+          "rebuild": 40455
+        },
+        "owner_concat": {
+          "incremental": 111580,
+          "initial": 56123,
+          "rebuild": 43753
+        },
+        "owner_sum": {
+          "incremental": 87310,
+          "initial": 34344,
+          "rebuild": 28111
+        }
+      }
+    },
+    "regex": {
+      "consumer": {
+        "file_out": {
+          "correct": 800,
+          "head": "46a0a5132f1d125c29d1148a9774a280d2813d5410162afe9adb02306d2b611d",
+          "rows": 1184,
+          "score_digest": "9cf0e04e7695ff4981094228c837b04c5a8da963090c4c019ae52f165331a4e1"
+        },
+        "rebuild": {
+          "correct": 592,
+          "head": "c1e8cb138b32fa376738f30e73d9564c89d03a5ae1579423d06a1c6394e6f202",
+          "rows": 870,
+          "score_digest": "d403733a9b8d0c93db81f790dcf853a6d659d815ed7ea5b80c76e518bb511a98"
+        },
+        "seventh_out": {
+          "correct": 592,
+          "head": "c1e8cb138b32fa376738f30e73d9564c89d03a5ae1579423d06a1c6394e6f202",
+          "rows": 870,
+          "score_digest": "d403733a9b8d0c93db81f790dcf853a6d659d815ed7ea5b80c76e518bb511a98"
+        },
+        "start": {
+          "correct": 812,
+          "head": "b51e2342a2e2529e19ef52645c413c13824cdb49622d1926939f69ae45bc27c6",
+          "rows": 1210,
+          "score_digest": "4aa9c676c07261228e13fad49c237ba1853a000c4a0b994b2b0b6e9e53cf1497"
+        },
+        "third_out": {
+          "correct": 702,
+          "head": "80079769535663fbad39aa90cc64f548589be03cc049fb3247c59ce21c43ee4c",
+          "rows": 1034,
+          "score_digest": "edbd57f5bd267828077f479de625b6bd48a8d3dd2d8ac9f25ac99326b2a87c24"
+        }
+      },
+      "exact": true,
+      "files": 54,
+      "methods": {
+        "file": {
+          "file_out": {
+            "active": 8,
+            "control": "00d3bff2d95f9c3a72636cf7ac86a9f32ba307305342c9977f461b1daaa833bd",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 2483,
+              "frame_overhead": 0,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 19933
+            },
+            "head": "46a0a5132f1d125c29d1148a9774a280d2813d5410162afe9adb02306d2b611d",
+            "live_groups": 53,
+            "received_groups": 0,
+            "response": "2855edacf91550ab4e06d47435a0172a94bf81a5659aaccc79f0c297b0c6223a"
+          },
+          "rebuild": {
+            "active": 6,
+            "control": "05e2dd79756996923c42f2994afe52c5ff495139fed136a3ad14807325d15b18",
+            "cost": {
+              "acknowledgements": 276,
+              "commands": 468,
+              "directory": 1911,
+              "frame_overhead": 3040,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 27867,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 240,
+              "total": 48560
+            },
+            "head": "c1e8cb138b32fa376738f30e73d9564c89d03a5ae1579423d06a1c6394e6f202",
+            "live_groups": 40,
+            "received_groups": 40,
+            "response": "1b18e3485aa787ebcadd2325cee3d9733ff8e246cc5b53768e590d5755dd0d47"
+          },
+          "seventh_out": {
+            "active": 6,
+            "control": "560ff08a9a6f290181f8285f5112e28ed27cd1653fad7a9c7c3cbbaf91d8ed77",
+            "cost": {
+              "acknowledgements": 322,
+              "commands": 546,
+              "directory": 1911,
+              "frame_overhead": 0,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 17537
+            },
+            "head": "c1e8cb138b32fa376738f30e73d9564c89d03a5ae1579423d06a1c6394e6f202",
+            "live_groups": 40,
+            "received_groups": 0,
+            "response": "3e415aab5a2666489e6c0e279683bf640ad2f596caf309c378715de7f07e1aa0"
+          },
+          "start": {
+            "active": 8,
+            "control": "ce779d3cf4933384d6cf9001fd5575eb5bf7e9f95a8faf78297578b6f2014cb0",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 2527,
+              "frame_overhead": 4104,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 38423,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 320,
+              "total": 62824
+            },
+            "head": "b51e2342a2e2529e19ef52645c413c13824cdb49622d1926939f69ae45bc27c6",
+            "live_groups": 54,
+            "received_groups": 54,
+            "response": "0b2a746b0ddf492bbc49824569cfeeb2db6630969b338ece42f852c87c677a24"
+          },
+          "third_out": {
+            "active": 7,
+            "control": "54f482c8559f901ccd520e0135b1bcd3f2e4ff45015ba97d952fa999cb297b91",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 2175,
+              "frame_overhead": 0,
+              "model_versions": 490,
+              "model_weights": 5460,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 18775
+            },
+            "head": "80079769535663fbad39aa90cc64f548589be03cc049fb3247c59ce21c43ee4c",
+            "live_groups": 46,
+            "received_groups": 0,
+            "response": "df5e2833627f6535070fb3bb50659e7df447228c84b89318a70eb86701403915"
+          }
+        },
+        "four_concat": {
+          "file_out": {
+            "active": 8,
+            "control": "1b0871ca1f2a5af490f4b5ae7df51b02a6f75569feb783cde059038fe7fac1f2",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 855,
+              "frame_overhead": 76,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 1821,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 20202
+            },
+            "head": "46a0a5132f1d125c29d1148a9774a280d2813d5410162afe9adb02306d2b611d",
+            "live_groups": 16,
+            "received_groups": 1,
+            "response": "5d7325ddf37f53a71a32c9a779d8083b274d2be9e762c67d5c68fc59888f005e"
+          },
+          "rebuild": {
+            "active": 6,
+            "control": "6a41e2dbdaa94843c9f7f0d4db17701113751083c1c45eef0d037ac42ea08b7a",
+            "cost": {
+              "acknowledgements": 276,
+              "commands": 468,
+              "directory": 679,
+              "frame_overhead": 912,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 27967,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 240,
+              "total": 45300
+            },
+            "head": "c1e8cb138b32fa376738f30e73d9564c89d03a5ae1579423d06a1c6394e6f202",
+            "live_groups": 12,
+            "received_groups": 12,
+            "response": "38a1fae00d92ade91b7f77a9c8f4afe1981542ca7905aaa87505e1f3a3a484d8"
+          },
+          "seventh_out": {
+            "active": 6,
+            "control": "f15cb2804e8e0b58340bf61706801000382d474fdb5cd968a0c8f71a7adaca1c",
+            "cost": {
+              "acknowledgements": 322,
+              "commands": 546,
+              "directory": 679,
+              "frame_overhead": 0,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 16305
+            },
+            "head": "c1e8cb138b32fa376738f30e73d9564c89d03a5ae1579423d06a1c6394e6f202",
+            "live_groups": 12,
+            "received_groups": 0,
+            "response": "da608210725419249afdd675d7e4b4b7dbde0df47536899e8a2255f1e9b1f177"
+          },
+          "start": {
+            "active": 8,
+            "control": "5bc63d327cdef04605424a665e7926a6042d1d0534d1fe6219cda5d146602af9",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 855,
+              "frame_overhead": 1216,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 38617,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 320,
+              "total": 58458
+            },
+            "head": "b51e2342a2e2529e19ef52645c413c13824cdb49622d1926939f69ae45bc27c6",
+            "live_groups": 16,
+            "received_groups": 16,
+            "response": "fc9ab4173fdb1f4938f2ff7a46b9677af5f6fb8ea92603f482be49bbe9f20cee"
+          },
+          "third_out": {
+            "active": 7,
+            "control": "8f5fbc6c37535349df450eb2501c5848468ba093dad19705dde0154bae798cef",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 767,
+              "frame_overhead": 0,
+              "model_versions": 490,
+              "model_weights": 5460,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 17367
+            },
+            "head": "80079769535663fbad39aa90cc64f548589be03cc049fb3247c59ce21c43ee4c",
+            "live_groups": 14,
+            "received_groups": 0,
+            "response": "af3008f37b049aa121739c7fa7e0a04c234e3be42c2ddc15d8e254b074bbd439"
+          }
+        },
+        "four_sum": {
+          "file_out": {
+            "active": 8,
+            "control": "b2dff12ad27b52cfeb34f53f43e843a60f4ee854fd81b4e4f9f6f002d33d2290",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 855,
+              "frame_overhead": 76,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 1482,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 19863
+            },
+            "head": "46a0a5132f1d125c29d1148a9774a280d2813d5410162afe9adb02306d2b611d",
+            "live_groups": 16,
+            "received_groups": 1,
+            "response": "7da99f97c5d4f22d0fa5a5bd0c0773522ab1dffb62b095b2ecb4a60693f8ec0f"
+          },
+          "rebuild": {
+            "active": 6,
+            "control": "740243b763a2737a7a0176f1b2500ccee7f4eccfd601ee98750d0abab23c9c2a",
+            "cost": {
+              "acknowledgements": 276,
+              "commands": 468,
+              "directory": 679,
+              "frame_overhead": 912,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 20355,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 240,
+              "total": 37688
+            },
+            "head": "c1e8cb138b32fa376738f30e73d9564c89d03a5ae1579423d06a1c6394e6f202",
+            "live_groups": 12,
+            "received_groups": 12,
+            "response": "070047bbe65eb9e11a616af6b36f4b99055cdeca457aa9e45cf9e0f55381eff3"
+          },
+          "seventh_out": {
+            "active": 6,
+            "control": "0f42032c4ed9144b0662cecf72a80166ce9e94005d095fca835a87eadae4aeff",
+            "cost": {
+              "acknowledgements": 322,
+              "commands": 546,
+              "directory": 679,
+              "frame_overhead": 0,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 16305
+            },
+            "head": "c1e8cb138b32fa376738f30e73d9564c89d03a5ae1579423d06a1c6394e6f202",
+            "live_groups": 12,
+            "received_groups": 0,
+            "response": "9e599382e52c8d522ba733cd2f1d5bb6b322f0d511b9fc859b66c2223c624cad"
+          },
+          "start": {
+            "active": 8,
+            "control": "aab65b48474235a02178fc30d999e62d8c9e26735f565f90e62bef6df5db7422",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 855,
+              "frame_overhead": 1216,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 27413,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 320,
+              "total": 47254
+            },
+            "head": "b51e2342a2e2529e19ef52645c413c13824cdb49622d1926939f69ae45bc27c6",
+            "live_groups": 16,
+            "received_groups": 16,
+            "response": "6daafa9e56cd2e9923cc54c8b7d6353b7cba818b8753fb7b02d4d3a3c652cbbb"
+          },
+          "third_out": {
+            "active": 7,
+            "control": "56e4632b728389f2d4b8d059909c1d56c8953ab693c1bcad95e13ac058effa82",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 767,
+              "frame_overhead": 0,
+              "model_versions": 490,
+              "model_weights": 5460,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 17367
+            },
+            "head": "80079769535663fbad39aa90cc64f548589be03cc049fb3247c59ce21c43ee4c",
+            "live_groups": 14,
+            "received_groups": 0,
+            "response": "5b5f95e68c515daa65f78cd9a9770da980a4fc4babc1f363c812471bccef5c3a"
+          }
+        },
+        "owner_concat": {
+          "file_out": {
+            "active": 8,
+            "control": "d58dda452d04d19f135cb8187109fe197671bc5b304a012c45e2b9f81854efe1",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 503,
+              "frame_overhead": 76,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 4396,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 22425
+            },
+            "head": "46a0a5132f1d125c29d1148a9774a280d2813d5410162afe9adb02306d2b611d",
+            "live_groups": 8,
+            "received_groups": 1,
+            "response": "724dc436b0a32576c08fc893ba25321645e4acb41a54eb173b80268e008b8903"
+          },
+          "rebuild": {
+            "active": 6,
+            "control": "18555a10826c8fc13ea9c2004cd05b87e8b6b4ed0385c15a0a6a130bdb9b6827",
+            "cost": {
+              "acknowledgements": 276,
+              "commands": 468,
+              "directory": 415,
+              "frame_overhead": 456,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 28099,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 240,
+              "total": 44712
+            },
+            "head": "c1e8cb138b32fa376738f30e73d9564c89d03a5ae1579423d06a1c6394e6f202",
+            "live_groups": 6,
+            "received_groups": 6,
+            "response": "753562b9295f950b42f266b267ff61e6bd84ac9ffe1540ae26db624fddb2dfd7"
+          },
+          "seventh_out": {
+            "active": 6,
+            "control": "519d41e240086d0f1a549700ec86196b42b33bf2f27a0b32ffc73fc201368306",
+            "cost": {
+              "acknowledgements": 322,
+              "commands": 546,
+              "directory": 415,
+              "frame_overhead": 0,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 16041
+            },
+            "head": "c1e8cb138b32fa376738f30e73d9564c89d03a5ae1579423d06a1c6394e6f202",
+            "live_groups": 6,
+            "received_groups": 0,
+            "response": "c8971e448bbb911912bd6d688034716c6011783c8490cda554a3db398920f7d7"
+          },
+          "start": {
+            "active": 8,
+            "control": "4451649ffb6bbedf1fb47331bba3105e80b3058dc90e9e10606464ce6c07c0b5",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 503,
+              "frame_overhead": 608,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 38784,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 320,
+              "total": 57665
+            },
+            "head": "b51e2342a2e2529e19ef52645c413c13824cdb49622d1926939f69ae45bc27c6",
+            "live_groups": 8,
+            "received_groups": 8,
+            "response": "1e17dfc2c799072649ff75f41aee58bc56d49c0919dbf12543384f31a68df651"
+          },
+          "third_out": {
+            "active": 7,
+            "control": "db8b9472ae974192b0b696bc6900337226eeff0d56adc8a16ed9f5cb1540c4dc",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 459,
+              "frame_overhead": 0,
+              "model_versions": 490,
+              "model_weights": 5460,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 17059
+            },
+            "head": "80079769535663fbad39aa90cc64f548589be03cc049fb3247c59ce21c43ee4c",
+            "live_groups": 7,
+            "received_groups": 0,
+            "response": "b2d7db12c5a565b3e6c0231ec6aa02e2ef12568068d215f4cccd49a1c5806d74"
+          }
+        },
+        "owner_sum": {
+          "file_out": {
+            "active": 8,
+            "control": "585381ce70db0ebbf36ad64cdb168595a09b844938666b53e85c0dad3d667416",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 503,
+              "frame_overhead": 76,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 2092,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 20121
+            },
+            "head": "46a0a5132f1d125c29d1148a9774a280d2813d5410162afe9adb02306d2b611d",
+            "live_groups": 8,
+            "received_groups": 1,
+            "response": "e5899aa9aef987f14d313794273832d57b8fe9f3893640d212b83f513da35b8d"
+          },
+          "rebuild": {
+            "active": 6,
+            "control": "4053e786d8afd1ebc2863123355a6bbfe03f15c80edc345fa091a6f2b0eb04b1",
+            "cost": {
+              "acknowledgements": 276,
+              "commands": 468,
+              "directory": 415,
+              "frame_overhead": 456,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 12759,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 240,
+              "total": 29372
+            },
+            "head": "c1e8cb138b32fa376738f30e73d9564c89d03a5ae1579423d06a1c6394e6f202",
+            "live_groups": 6,
+            "received_groups": 6,
+            "response": "8126b8108d6666a8112ecda4113ab192dcd987d05ba83fa873b6e8b03ea1ee4a"
+          },
+          "seventh_out": {
+            "active": 6,
+            "control": "f16cefa47174d3e2fb5fbacb081da004354a03d7495e582a7ac15d8d915a9e56",
+            "cost": {
+              "acknowledgements": 322,
+              "commands": 546,
+              "directory": 415,
+              "frame_overhead": 0,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 16041
+            },
+            "head": "c1e8cb138b32fa376738f30e73d9564c89d03a5ae1579423d06a1c6394e6f202",
+            "live_groups": 6,
+            "received_groups": 0,
+            "response": "38476275512b518bfc465a214a671640fe83f0350f566ba6c19ecb93deb0aeeb"
+          },
+          "start": {
+            "active": 8,
+            "control": "7247909ca6d1ad04cc5835014b646ff8c9a0ef25c69e2a386aa74e20720bac7e",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 503,
+              "frame_overhead": 608,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 17124,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 320,
+              "total": 36005
+            },
+            "head": "b51e2342a2e2529e19ef52645c413c13824cdb49622d1926939f69ae45bc27c6",
+            "live_groups": 8,
+            "received_groups": 8,
+            "response": "800bdbace9446fae966533c280179650e06a6f0ae571331d54ce43d74f069722"
+          },
+          "third_out": {
+            "active": 7,
+            "control": "8c00108a5a0b51f067edc642ba0ad7d7c2ad42b9f79080c74deb61b950b2206b",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 459,
+              "frame_overhead": 0,
+              "model_versions": 490,
+              "model_weights": 5460,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 17059
+            },
+            "head": "80079769535663fbad39aa90cc64f548589be03cc049fb3247c59ce21c43ee4c",
+            "live_groups": 7,
+            "received_groups": 0,
+            "response": "5b2214ce2c6561c0e31aee3f40d57630bd1dcc9ab1dcd356dd41a2cd0d9b1d42"
+          }
+        }
+      },
+      "primary_savings": {
+        "incremental": 29843,
+        "initial": 26819,
+        "rebuild": 19188
+      },
+      "smaller": true,
+      "totals": {
+        "file": {
+          "incremental": 119069,
+          "initial": 62824,
+          "rebuild": 48560
+        },
+        "four_concat": {
+          "incremental": 112332,
+          "initial": 58458,
+          "rebuild": 45300
+        },
+        "four_sum": {
+          "incremental": 100789,
+          "initial": 47254,
+          "rebuild": 37688
+        },
+        "owner_concat": {
+          "incremental": 113190,
+          "initial": 57665,
+          "rebuild": 44712
+        },
+        "owner_sum": {
+          "incremental": 89226,
+          "initial": 36005,
+          "rebuild": 29372
+        }
+      }
+    },
+    "syn": {
+      "consumer": {
+        "file_out": {
+          "correct": 606,
+          "head": "a729c72440c25b431819f2ac885821b5b3f1aaac4a2b47444f28de3df46e7c02",
+          "rows": 783,
+          "score_digest": "f8feef4fcffd8b2ab1242f946256ec4606ccbe85dee8e245217d3ae4950498b0"
+        },
+        "rebuild": {
+          "correct": 433,
+          "head": "7728c6a87fb1c0f7f8f4655b2f93f64365282a928c167f5b96eafb03ffe0f369",
+          "rows": 535,
+          "score_digest": "b25a9c2d557b770f61396677b0449076c28cf6fa95a29b1ffa827c6fca0deeda"
+        },
+        "seventh_out": {
+          "correct": 433,
+          "head": "7728c6a87fb1c0f7f8f4655b2f93f64365282a928c167f5b96eafb03ffe0f369",
+          "rows": 535,
+          "score_digest": "b25a9c2d557b770f61396677b0449076c28cf6fa95a29b1ffa827c6fca0deeda"
+        },
+        "start": {
+          "correct": 634,
+          "head": "bcbe9a49ee868fc6f56ca074f59c7369250011de8f9be9fa73df023d608d151e",
+          "rows": 817,
+          "score_digest": "2e599d20423834da2d018914200dfc51f195bda2a4375d91443d21043c9f49b9"
+        },
+        "third_out": {
+          "correct": 518,
+          "head": "70607cdb84c13ede7494e9af3ecd253c0e260942da418bcaa4108f1468063dcf",
+          "rows": 657,
+          "score_digest": "2afe27cf0133a7dccb0e0aa7a057eaf75806671e20ab63b8e3cec5c6d89a9784"
+        }
+      },
+      "exact": true,
+      "files": 44,
+      "methods": {
+        "file": {
+          "file_out": {
+            "active": 8,
+            "control": "8593271b386003b5054a0c9e7c1c8b6fac4354ef46b739f63478909a47e2a0d1",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 2043,
+              "frame_overhead": 0,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 19493
+            },
+            "head": "a729c72440c25b431819f2ac885821b5b3f1aaac4a2b47444f28de3df46e7c02",
+            "live_groups": 43,
+            "received_groups": 0,
+            "response": "d8b308573602b6d6b6b863c46e5bacf6247319a59af66cdb687481b0a2630836"
+          },
+          "rebuild": {
+            "active": 6,
+            "control": "8b0db45eed38edb54e6431ce158f7369d8c0b9d506666ca2628da6d0fa38a7c3",
+            "cost": {
+              "acknowledgements": 276,
+              "commands": 468,
+              "directory": 1559,
+              "frame_overhead": 2432,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 18466,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 240,
+              "total": 38199
+            },
+            "head": "7728c6a87fb1c0f7f8f4655b2f93f64365282a928c167f5b96eafb03ffe0f369",
+            "live_groups": 32,
+            "received_groups": 32,
+            "response": "86fb198541370045970219948fe9cf91db84f93d8a2c1323af8e9e88abc85a76"
+          },
+          "seventh_out": {
+            "active": 6,
+            "control": "0c8b2e968ec19f9aa95472455759c98ff5fb83953507634b11f6ae60dcf8cc6f",
+            "cost": {
+              "acknowledgements": 322,
+              "commands": 546,
+              "directory": 1559,
+              "frame_overhead": 0,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 17185
+            },
+            "head": "7728c6a87fb1c0f7f8f4655b2f93f64365282a928c167f5b96eafb03ffe0f369",
+            "live_groups": 32,
+            "received_groups": 0,
+            "response": "b7c1888b0c61adefc4d4f2980e519878fefc9aa329b36bb2d52134db12d386be"
+          },
+          "start": {
+            "active": 8,
+            "control": "f921c50572e376fe2ecc9e81d8f07b971f746906a6e2e2459d41919ea365246f",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 2087,
+              "frame_overhead": 3344,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 27320,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 320,
+              "total": 50521
+            },
+            "head": "bcbe9a49ee868fc6f56ca074f59c7369250011de8f9be9fa73df023d608d151e",
+            "live_groups": 44,
+            "received_groups": 44,
+            "response": "cde5d1e12e35981e4a79978560b1f7e1f1f52f9f86b627ce2c65405bd92beeb2"
+          },
+          "third_out": {
+            "active": 7,
+            "control": "5a6102d37a47d5e371cb269ebffc829b73d6f35d1a94b8fde1791da3107aba61",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 1779,
+              "frame_overhead": 0,
+              "model_versions": 490,
+              "model_weights": 5460,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 18379
+            },
+            "head": "70607cdb84c13ede7494e9af3ecd253c0e260942da418bcaa4108f1468063dcf",
+            "live_groups": 37,
+            "received_groups": 0,
+            "response": "b1b12f5a314c5d0d8a6a18839ce3dd279fc09f60606cd4c0a284f4a56c76cd16"
+          }
+        },
+        "four_concat": {
+          "file_out": {
+            "active": 8,
+            "control": "906ec6980c5196924372ce4560515755793844836b1ef7ac2572c8f6a68f88b0",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 855,
+              "frame_overhead": 76,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 608,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 18989
+            },
+            "head": "a729c72440c25b431819f2ac885821b5b3f1aaac4a2b47444f28de3df46e7c02",
+            "live_groups": 16,
+            "received_groups": 1,
+            "response": "0394e8c3529add2720b813d49825d35a5ff5b33d985bbeb0fb997e4321c46b85"
+          },
+          "rebuild": {
+            "active": 6,
+            "control": "75623679f1c26bd0ef500c75897a3e90d4828fa84055dfc8a3a3fd58d4e4e228",
+            "cost": {
+              "acknowledgements": 276,
+              "commands": 468,
+              "directory": 679,
+              "frame_overhead": 912,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 18439,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 240,
+              "total": 35772
+            },
+            "head": "7728c6a87fb1c0f7f8f4655b2f93f64365282a928c167f5b96eafb03ffe0f369",
+            "live_groups": 12,
+            "received_groups": 12,
+            "response": "ee9f691bcf77013a7b62139939c9f9db68b7aee92a394652b1035c096ba13c2d"
+          },
+          "seventh_out": {
+            "active": 6,
+            "control": "14e157d3ff4e4844abd1dc22138c00f9fa2380f12b6aea6eaca81d410e1b0992",
+            "cost": {
+              "acknowledgements": 322,
+              "commands": 546,
+              "directory": 679,
+              "frame_overhead": 0,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 16305
+            },
+            "head": "7728c6a87fb1c0f7f8f4655b2f93f64365282a928c167f5b96eafb03ffe0f369",
+            "live_groups": 12,
+            "received_groups": 0,
+            "response": "4a40c9de7f62a576d8b16d15ac495a1da957d98bcf4392fa2bd07faf3aa220c5"
+          },
+          "start": {
+            "active": 8,
+            "control": "596c266d7b26abb7cdb7a7e9be7b787805d6458814d4659b30dc44f08db05ba1",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 855,
+              "frame_overhead": 1216,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 27511,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 320,
+              "total": 47352
+            },
+            "head": "bcbe9a49ee868fc6f56ca074f59c7369250011de8f9be9fa73df023d608d151e",
+            "live_groups": 16,
+            "received_groups": 16,
+            "response": "7d5fe69b28ca79b6a684100f218d1d2db0d63e6086ace3ddd2780a8aeffefd9e"
+          },
+          "third_out": {
+            "active": 7,
+            "control": "c943a82c5ed4e386d0da5535331497cf52d59f0b61b1276a424f25e5e7dbb060",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 767,
+              "frame_overhead": 0,
+              "model_versions": 490,
+              "model_weights": 5460,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 17367
+            },
+            "head": "70607cdb84c13ede7494e9af3ecd253c0e260942da418bcaa4108f1468063dcf",
+            "live_groups": 14,
+            "received_groups": 0,
+            "response": "7230f27f90cea2e5e13cb335fdfb252422df6e68a110c07129e185c6b6fee6af"
+          }
+        },
+        "four_sum": {
+          "file_out": {
+            "active": 8,
+            "control": "2f88f43492ef72a13a67677c8887845ada4bce74515e5a7d471dcc283513acbd",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 855,
+              "frame_overhead": 76,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 813,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 19194
+            },
+            "head": "a729c72440c25b431819f2ac885821b5b3f1aaac4a2b47444f28de3df46e7c02",
+            "live_groups": 16,
+            "received_groups": 1,
+            "response": "f4e26a2858531b7c4d0897f50b0ec05c5f40fd0d160371eedf946426272d71a0"
+          },
+          "rebuild": {
+            "active": 6,
+            "control": "331530009c42eb3dfd1f6176371f401f142dbfbb4e4f3a2042e77c3909fb4e2d",
+            "cost": {
+              "acknowledgements": 276,
+              "commands": 468,
+              "directory": 679,
+              "frame_overhead": 912,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 14131,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 240,
+              "total": 31464
+            },
+            "head": "7728c6a87fb1c0f7f8f4655b2f93f64365282a928c167f5b96eafb03ffe0f369",
+            "live_groups": 12,
+            "received_groups": 12,
+            "response": "68b18e558befd97c123eb5c3ec1958301ba1a3bc7b62f450199ff5408ccdbbf4"
+          },
+          "seventh_out": {
+            "active": 6,
+            "control": "b7af91791210691a4dac2edade6f911721cd6004ced15872658033f2c5789b8c",
+            "cost": {
+              "acknowledgements": 322,
+              "commands": 546,
+              "directory": 679,
+              "frame_overhead": 0,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 16305
+            },
+            "head": "7728c6a87fb1c0f7f8f4655b2f93f64365282a928c167f5b96eafb03ffe0f369",
+            "live_groups": 12,
+            "received_groups": 0,
+            "response": "dafc783fbd2cdee8a9a6549df97255f1e07503f665431dda1841a6a05ef3b7e1"
+          },
+          "start": {
+            "active": 8,
+            "control": "d715abdaf93108182efefb7e60cadbb4ee970ed88382ac652d8fef67d052b9c3",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 855,
+              "frame_overhead": 1216,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 21064,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 320,
+              "total": 40905
+            },
+            "head": "bcbe9a49ee868fc6f56ca074f59c7369250011de8f9be9fa73df023d608d151e",
+            "live_groups": 16,
+            "received_groups": 16,
+            "response": "618cd0fb8f0d9107cd67ccf666f338065d10a6a9fd3111bf355e99e97fb96964"
+          },
+          "third_out": {
+            "active": 7,
+            "control": "f2eac441dbb99b71aee103ad2688e5930dec528342f1a1fe4cbcb9eb79a69dcb",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 767,
+              "frame_overhead": 0,
+              "model_versions": 490,
+              "model_weights": 5460,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 17367
+            },
+            "head": "70607cdb84c13ede7494e9af3ecd253c0e260942da418bcaa4108f1468063dcf",
+            "live_groups": 14,
+            "received_groups": 0,
+            "response": "a65dac64f324c10d28fe196d0c966ea7fbf0c21f58dd5965ee90a16c1576c6a6"
+          }
+        },
+        "owner_concat": {
+          "file_out": {
+            "active": 8,
+            "control": "931c25aad4e1ec259735735ff83be072cbdd7942da0b17f0124754de127ad749",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 503,
+              "frame_overhead": 76,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 950,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 18979
+            },
+            "head": "a729c72440c25b431819f2ac885821b5b3f1aaac4a2b47444f28de3df46e7c02",
+            "live_groups": 8,
+            "received_groups": 1,
+            "response": "076315348bc5807e1fc5846fe85ba166f06f475e3e0f48457381b075bd6f83b2"
+          },
+          "rebuild": {
+            "active": 6,
+            "control": "0b4f9cd90aeddae281d2a69a54929c42693b79b5a942af6bcf4d9904bc2544d0",
+            "cost": {
+              "acknowledgements": 276,
+              "commands": 468,
+              "directory": 415,
+              "frame_overhead": 456,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 18545,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 240,
+              "total": 35158
+            },
+            "head": "7728c6a87fb1c0f7f8f4655b2f93f64365282a928c167f5b96eafb03ffe0f369",
+            "live_groups": 6,
+            "received_groups": 6,
+            "response": "3eebc04516df751a85727446ffd69f4fdb0508cf753954fe0c4eb7dea233318b"
+          },
+          "seventh_out": {
+            "active": 6,
+            "control": "aa74483d43bf6a92b83581e12bbe992765722e295973aa19a4d15f84f3350078",
+            "cost": {
+              "acknowledgements": 322,
+              "commands": 546,
+              "directory": 415,
+              "frame_overhead": 0,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 16041
+            },
+            "head": "7728c6a87fb1c0f7f8f4655b2f93f64365282a928c167f5b96eafb03ffe0f369",
+            "live_groups": 6,
+            "received_groups": 0,
+            "response": "b7e0dfc7cf77fe900118184946cca7e6e9d7630bfa90c84688d595726975f1e9"
+          },
+          "start": {
+            "active": 8,
+            "control": "5e6d038029758b9eb614e6b626be9d91aa952297b2db5303b17a1e68c5a425b6",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 503,
+              "frame_overhead": 608,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 27670,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 320,
+              "total": 46551
+            },
+            "head": "bcbe9a49ee868fc6f56ca074f59c7369250011de8f9be9fa73df023d608d151e",
+            "live_groups": 8,
+            "received_groups": 8,
+            "response": "a82a4b7103a2cfe8a41b7f8cdf4c874ed7b990914894bb9955df9bed9f184496"
+          },
+          "third_out": {
+            "active": 7,
+            "control": "864ccb245c727c5fecae3b73575185e1d5587f1fcc4d45388b7b02e0e1eed3e6",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 459,
+              "frame_overhead": 0,
+              "model_versions": 490,
+              "model_weights": 5460,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 17059
+            },
+            "head": "70607cdb84c13ede7494e9af3ecd253c0e260942da418bcaa4108f1468063dcf",
+            "live_groups": 7,
+            "received_groups": 0,
+            "response": "186944021e609bd151fdcc449455f8eeab4de5722b159941675d504dfea5ab98"
+          }
+        },
+        "owner_sum": {
+          "file_out": {
+            "active": 8,
+            "control": "4cff34f1a035e87351aa0c2761ccee2a4a72d2a84a3a9af4550a534b5b3cab8d",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 503,
+              "frame_overhead": 76,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 1129,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 19158
+            },
+            "head": "a729c72440c25b431819f2ac885821b5b3f1aaac4a2b47444f28de3df46e7c02",
+            "live_groups": 8,
+            "received_groups": 1,
+            "response": "b32e70dccad5941faedc7dadd89a392971b2f5c87e4b9a650d891979fea8eff2"
+          },
+          "rebuild": {
+            "active": 6,
+            "control": "9c0c80d21f94f38a675ca60fdaa621d362195409bd248ff3f59ab01a5d00919c",
+            "cost": {
+              "acknowledgements": 276,
+              "commands": 468,
+              "directory": 415,
+              "frame_overhead": 456,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 11323,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 240,
+              "total": 27936
+            },
+            "head": "7728c6a87fb1c0f7f8f4655b2f93f64365282a928c167f5b96eafb03ffe0f369",
+            "live_groups": 6,
+            "received_groups": 6,
+            "response": "039becbfba1801c05ef50c5092af3466060af9604e67286ba711eeab7fd13c43"
+          },
+          "seventh_out": {
+            "active": 6,
+            "control": "567849975917ac6be2f82f29ff3f9b682a2a4e8ea05afaf4e4b87e2043f9b9bf",
+            "cost": {
+              "acknowledgements": 322,
+              "commands": 546,
+              "directory": 415,
+              "frame_overhead": 0,
+              "model_versions": 420,
+              "model_weights": 4680,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 16041
+            },
+            "head": "7728c6a87fb1c0f7f8f4655b2f93f64365282a928c167f5b96eafb03ffe0f369",
+            "live_groups": 6,
+            "received_groups": 0,
+            "response": "59561c2e2677f79adf8bc984ef5e33df56cbda57c2507e2857551d88185fc30a"
+          },
+          "start": {
+            "active": 8,
+            "control": "2bad5f8dd0d53d306192489c7fbf2ba8d5c7b066dfff3f2adf04181da6767ec1",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 503,
+              "frame_overhead": 608,
+              "model_versions": 560,
+              "model_weights": 6240,
+              "payload": 16427,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 320,
+              "total": 35308
+            },
+            "head": "bcbe9a49ee868fc6f56ca074f59c7369250011de8f9be9fa73df023d608d151e",
+            "live_groups": 8,
+            "received_groups": 8,
+            "response": "0c84648b5363ebe870204ee620fcf72f4d0b665a35bfb8cbaf1c57693367cc59"
+          },
+          "third_out": {
+            "active": 7,
+            "control": "f38e925196275b65fcd587669efa45a09149e3a55b88424d49849ea56f33972b",
+            "cost": {
+              "acknowledgements": 368,
+              "commands": 624,
+              "directory": 459,
+              "frame_overhead": 0,
+              "model_versions": 490,
+              "model_weights": 5460,
+              "payload": 0,
+              "return_head": 780,
+              "return_metadata": 38,
+              "return_statistics": 8840,
+              "startup": 0,
+              "total": 17059
+            },
+            "head": "70607cdb84c13ede7494e9af3ecd253c0e260942da418bcaa4108f1468063dcf",
+            "live_groups": 7,
+            "received_groups": 0,
+            "response": "afaced9541dd64ccb914a242051fe16eca0b3afd0ab3d87fd08d49ba84f89024"
+          }
+        }
+      },
+      "primary_savings": {
+        "incremental": 18012,
+        "initial": 15213,
+        "rebuild": 10263
+      },
+      "smaller": true,
+      "totals": {
+        "file": {
+          "incremental": 105578,
+          "initial": 50521,
+          "rebuild": 38199
+        },
+        "four_concat": {
+          "incremental": 100013,
+          "initial": 47352,
+          "rebuild": 35772
+        },
+        "four_sum": {
+          "incremental": 93771,
+          "initial": 40905,
+          "rebuild": 31464
+        },
+        "owner_concat": {
+          "incremental": 98630,
+          "initial": 46551,
+          "rebuild": 35158
+        },
+        "owner_sum": {
+          "incremental": 87566,
+          "initial": 35308,
+          "rebuild": 27936
+        }
+      }
+    }
+  },
+  "payment": false,
+  "pins": {
+    "public_transport_batch.py": "223ecfd6e9b9026aad12413ff7980f9f0a25224a0f83926dba94b67a9224f774",
+    "public_transport_batch_protocol.md": "79db414e2e97b9610987320091949be68b5155d2fc8c4ca1c941105617055ce5",
+    "public_transport_batch_run.py": "76a0fca4deab7c5e0312b49b89b61639159975888af8ca14d63d9fc33a00b8b4",
+    "public_transport_results.json": "8176888ea160c52b8b52c407ffa940c582205346c00b7e5dfb159a67a6dfed93"
+  },
+  "primary": "owner_sum",
+  "real_users": 0,
+  "receiving_heads": {
+    "build": {
+      "artifact_bytes": 29544,
+      "artifact_sha256": "8e56334c91bfc7d5ae16d144c2186611d19cd841b11c9b3c93dea993a10d5763",
+      "backend": "pinned-native-selfhost",
+      "compiler_wire_sha256": "13e68526c76a9d1a60aa2680ff3a1a3432cc05b6df77064648cae7cf6c7afc53",
+      "core_sha256": "7e181ff757f8e8499fb245ee59f1c98f462b912b8e7a7c4fb628326104a53220",
+      "fallback_used": false,
+      "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+      "object_sha256": "badffb6aa6fbfdacf063aa9aa4e133f1770cd489d03358d6d0157a06dd8c2ee7",
+      "python_emitter_used": false
+    },
+    "compiler": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "kernel": "396db997536ab629f1def8faa6f788df72bcf55c0146180f6bb28e0e6a4e28f1",
+    "results": {
+      "altered-rayon-file_out": {
+        "coordinates": 0,
+        "frame": "3d97c63bef573bddc4df161de6131323ded98cd613d9aa1d80b61abb04c27784",
+        "status": 103,
+        "vector": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "altered-rayon-rebuild": {
+        "coordinates": 0,
+        "frame": "e551b17f722ce2ac2d9d14dbae38f0aae136bda5daef6491bc644cab2c96c145",
+        "status": 103,
+        "vector": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "altered-rayon-seventh_out": {
+        "coordinates": 0,
+        "frame": "e551b17f722ce2ac2d9d14dbae38f0aae136bda5daef6491bc644cab2c96c145",
+        "status": 103,
+        "vector": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "altered-rayon-start": {
+        "coordinates": 0,
+        "frame": "e421644dfc95d741a63debd029e53bad339d423c816c93dd3b5f5bc12de61030",
+        "status": 103,
+        "vector": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "altered-rayon-third_out": {
+        "coordinates": 0,
+        "frame": "d52f01af3a258654e021b380699e4931d2a807390204c6e15fb21a3e05ec604a",
+        "status": 103,
+        "vector": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "altered-regex-file_out": {
+        "coordinates": 0,
+        "frame": "b5994a2988d6394da0371e6a275f1cb9c54ef0af5c390b1604601de06f79dfae",
+        "status": 103,
+        "vector": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "altered-regex-rebuild": {
+        "coordinates": 0,
+        "frame": "dd9b83b99f506913ec88260476de2618f6d9b231deebd152df74927219d36974",
+        "status": 103,
+        "vector": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "altered-regex-seventh_out": {
+        "coordinates": 0,
+        "frame": "dd9b83b99f506913ec88260476de2618f6d9b231deebd152df74927219d36974",
+        "status": 103,
+        "vector": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "altered-regex-start": {
+        "coordinates": 0,
+        "frame": "b64aa8b95fcce9ad3c0d5132541533f47fc06a2be3b527271ccc880c83598517",
+        "status": 103,
+        "vector": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "altered-regex-third_out": {
+        "coordinates": 0,
+        "frame": "93c1e71ac64787b6fb431cec03e64cbd4ddbef7a7ac3041fa9bbcbfafab04fad",
+        "status": 103,
+        "vector": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "altered-syn-file_out": {
+        "coordinates": 0,
+        "frame": "4c8ded0fcd79298e70051a88677556a54a2e5d83dc1378d41a157767c8e5a639",
+        "status": 103,
+        "vector": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "altered-syn-rebuild": {
+        "coordinates": 0,
+        "frame": "e31a148d94b8e66b2801f224dddc70e99ce302ccf1e2ca95d70918103fde4ac8",
+        "status": 103,
+        "vector": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "altered-syn-seventh_out": {
+        "coordinates": 0,
+        "frame": "e31a148d94b8e66b2801f224dddc70e99ce302ccf1e2ca95d70918103fde4ac8",
+        "status": 103,
+        "vector": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "altered-syn-start": {
+        "coordinates": 0,
+        "frame": "63955fbe0b259adfe2b862658733c1b01af97485bc8614d5e92c6c9c74a2067a",
+        "status": 103,
+        "vector": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "altered-syn-third_out": {
+        "coordinates": 0,
+        "frame": "836ca81e55598b34dcb0f489c51b6f447f46a63c85af0fec565c6f6aeb018d27",
+        "status": 103,
+        "vector": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "rayon-file_out": {
+        "coordinates": 195,
+        "frame": "941d9ee25638a71993e68d11d190ddf6d30f3561668fb099da17a5a66558f08d",
+        "status": 0,
+        "vector": "6aa0dad4a2b757df8c00d15a7caaa99674cac483da567cd3b3dd6351f2475aa3"
+      },
+      "rayon-rebuild": {
+        "coordinates": 195,
+        "frame": "2efed1dd8fc3c4cf2540c61f6336032812e86b35016bf3083cdb3590841789da",
+        "status": 0,
+        "vector": "8d871f0c400b112ebe47776a32cec7851b4005398e3596d4931af8f654cba0bc"
+      },
+      "rayon-seventh_out": {
+        "coordinates": 195,
+        "frame": "2efed1dd8fc3c4cf2540c61f6336032812e86b35016bf3083cdb3590841789da",
+        "status": 0,
+        "vector": "8d871f0c400b112ebe47776a32cec7851b4005398e3596d4931af8f654cba0bc"
+      },
+      "rayon-start": {
+        "coordinates": 195,
+        "frame": "936b91dc1da0614d8e14dbdb253f3fcf266454fbf6e030d59ce2a7b859454b32",
+        "status": 0,
+        "vector": "a39af6f5757e91b8d493255290a8be3c5f8bc1a624b64c0d8ddd0fd7cc9be5c1"
+      },
+      "rayon-third_out": {
+        "coordinates": 195,
+        "frame": "9a1232fa3474fca2da73134add7d19123f4e7640e535d9c10e53c6bf3cf04bb3",
+        "status": 0,
+        "vector": "2c52935e21b86d74c13e6f27ff60ebdc3544a677cb3d640a0af552918cfe04b1"
+      },
+      "regex-file_out": {
+        "coordinates": 195,
+        "frame": "0a0a6f0689be7ae49759381ea6d0f492c69f3b5ec99c2299489a7302bd908809",
+        "status": 0,
+        "vector": "dd7db7ae2d67fbdb9bcd0b81fcef4abd4eeea00650957d9796fe7082f3da7fbb"
+      },
+      "regex-rebuild": {
+        "coordinates": 195,
+        "frame": "a76f530377e6ea8b6c7082bfb0728e86b3b919a7dcae910adaf1ad99327550e0",
+        "status": 0,
+        "vector": "574a57cd604f41eedde8208664d6291debcdd1c8933728d6f3971141e40968df"
+      },
+      "regex-seventh_out": {
+        "coordinates": 195,
+        "frame": "a76f530377e6ea8b6c7082bfb0728e86b3b919a7dcae910adaf1ad99327550e0",
+        "status": 0,
+        "vector": "574a57cd604f41eedde8208664d6291debcdd1c8933728d6f3971141e40968df"
+      },
+      "regex-start": {
+        "coordinates": 195,
+        "frame": "1dafea5a6f3f00a3b36ed61ef8737f6205d3e32540d98e5608d176beed147db4",
+        "status": 0,
+        "vector": "aab92561a41dd85c70e09bd15daa512d86a3028f239db6a5b88eda7d567f5e66"
+      },
+      "regex-third_out": {
+        "coordinates": 195,
+        "frame": "4a8a456bd53c186a25d527ddb44174065b3996bd3195f70f4123ef4237721776",
+        "status": 0,
+        "vector": "e7f73d9d6c2a86812b3c94ba5ee8ca42661b8a02dd1d44fc2bf69d60afe28a8c"
+      },
+      "syn-file_out": {
+        "coordinates": 195,
+        "frame": "49957220d644d1df62f2e2bd72b86ccc7579e7e0d7790502ba0acf20682a77cb",
+        "status": 0,
+        "vector": "d915440c61397c37b3d4b9290e52bef911de63d2493f65f009e4b871bd6c1a95"
+      },
+      "syn-rebuild": {
+        "coordinates": 195,
+        "frame": "69c77f83a03a6a5387adf9a234b23a90775ceea820e34f07bd877f25bafc5601",
+        "status": 0,
+        "vector": "35b87efb77fd18e027a9f96199228b0a30d32b431718cca414c9bd0673843ec6"
+      },
+      "syn-seventh_out": {
+        "coordinates": 195,
+        "frame": "69c77f83a03a6a5387adf9a234b23a90775ceea820e34f07bd877f25bafc5601",
+        "status": 0,
+        "vector": "35b87efb77fd18e027a9f96199228b0a30d32b431718cca414c9bd0673843ec6"
+      },
+      "syn-start": {
+        "coordinates": 195,
+        "frame": "bd4af958774d0f9c1ad790dc43f9baf48111d92144d437c8f4e5f5d9b5a34f39",
+        "status": 0,
+        "vector": "0d7db1bcb13510cee3ea3011e74d85d6309a02ff08b48131538868924818f626"
+      },
+      "syn-third_out": {
+        "coordinates": 195,
+        "frame": "fbc981da5a40ffb8016d4aaa50cb7bdab5fa3ffb6468a386c16571b8d63fbf3a",
+        "status": 0,
+        "vector": "e3669a2ce5350f39cab7f46170b43340346fceeedbeb1e9387b58cb80330e4ef"
+      }
+    }
+  },
+  "reference": "file",
+  "schema": "trnm.public.cell-transport.v1/batch",
+  "training": "550af02de54bc093367a7c9e412612aad54689a12c6abeb2c40e6c7fb885abe4"
+}

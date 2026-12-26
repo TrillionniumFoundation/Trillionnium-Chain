@@ -1,0 +1,2234 @@
+{
+  "hia_native_call_ns": 158343508,
+  "rayon": {
+    "file_out": {
+      "central": {
+        "child_cpu_ns": 12397000,
+        "cpu_ns": 318188633,
+        "self_cpu_ns": 305791633,
+        "wall_ns": 317350767
+      },
+      "file": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 494314,
+          "self_cpu_ns": 494314,
+          "wall_ns": 493475
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 12358843,
+          "self_cpu_ns": 12358843,
+          "wall_ns": 12356111
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 250219949,
+          "self_cpu_ns": 250219949,
+          "wall_ns": 250223227
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 162091,
+          "self_cpu_ns": 162091,
+          "wall_ns": 162175
+        }
+      },
+      "four_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 530738,
+          "self_cpu_ns": 530738,
+          "wall_ns": 530241
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 10526500,
+          "self_cpu_ns": 10526500,
+          "wall_ns": 10523661
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 239812116,
+          "self_cpu_ns": 239812116,
+          "wall_ns": 239815287
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 2130706,
+          "self_cpu_ns": 2130706,
+          "wall_ns": 2130389
+        }
+      },
+      "four_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 1739665,
+          "self_cpu_ns": 1739665,
+          "wall_ns": 1738606
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 20642480,
+          "self_cpu_ns": 20642480,
+          "wall_ns": 20639804
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 655447960,
+          "self_cpu_ns": 655447960,
+          "wall_ns": 655466560
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 4995372,
+          "self_cpu_ns": 4995372,
+          "wall_ns": 4992793
+        }
+      },
+      "owner_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 626251,
+          "self_cpu_ns": 626251,
+          "wall_ns": 624504
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 32023960,
+          "self_cpu_ns": 32023960,
+          "wall_ns": 32022533
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 380109064,
+          "self_cpu_ns": 380109064,
+          "wall_ns": 380114996
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 18932820,
+          "self_cpu_ns": 18932820,
+          "wall_ns": 18929721
+        }
+      },
+      "owner_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 586091,
+          "self_cpu_ns": 586091,
+          "wall_ns": 584623
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 11337946,
+          "self_cpu_ns": 11337946,
+          "wall_ns": 11334835
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 346656351,
+          "self_cpu_ns": 346656351,
+          "wall_ns": 346724096
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 2287218,
+          "self_cpu_ns": 2287218,
+          "wall_ns": 2286154
+        }
+      },
+      "replay": {
+        "child_cpu_ns": 10215000,
+        "cpu_ns": 91165642,
+        "self_cpu_ns": 80950642,
+        "wall_ns": 88554718
+      }
+    },
+    "rebuild": {
+      "central": {
+        "child_cpu_ns": 14718000,
+        "cpu_ns": 493571985,
+        "self_cpu_ns": 478853985,
+        "wall_ns": 488317148
+      },
+      "file": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 1011263,
+          "self_cpu_ns": 1011263,
+          "wall_ns": 1008994
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 12616796,
+          "self_cpu_ns": 12616796,
+          "wall_ns": 12613888
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 473011852,
+          "self_cpu_ns": 473011852,
+          "wall_ns": 475550103
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 35530971,
+          "self_cpu_ns": 35530971,
+          "wall_ns": 35528701
+        }
+      },
+      "four_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 439363,
+          "self_cpu_ns": 439363,
+          "wall_ns": 437822
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 16622217,
+          "self_cpu_ns": 16622217,
+          "wall_ns": 16620112
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 451502241,
+          "self_cpu_ns": 451502241,
+          "wall_ns": 457147596
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 57458510,
+          "self_cpu_ns": 57458510,
+          "wall_ns": 57456467
+        }
+      },
+      "four_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 1399109,
+          "self_cpu_ns": 1399109,
+          "wall_ns": 1397952
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 15903760,
+          "self_cpu_ns": 15903760,
+          "wall_ns": 15922002
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 389571045,
+          "self_cpu_ns": 389571045,
+          "wall_ns": 390105020
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 33525571,
+          "self_cpu_ns": 33525571,
+          "wall_ns": 33552265
+        }
+      },
+      "owner_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 532161,
+          "self_cpu_ns": 532161,
+          "wall_ns": 530651
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 10672056,
+          "self_cpu_ns": 10672056,
+          "wall_ns": 10681976
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 247675057,
+          "self_cpu_ns": 247675057,
+          "wall_ns": 249429494
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 57549204,
+          "self_cpu_ns": 57549204,
+          "wall_ns": 57614613
+        }
+      },
+      "owner_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 488385,
+          "self_cpu_ns": 488385,
+          "wall_ns": 487547
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 7961910,
+          "self_cpu_ns": 7961910,
+          "wall_ns": 7965132
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 239967077,
+          "self_cpu_ns": 239967077,
+          "wall_ns": 240663110
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 11356824,
+          "self_cpu_ns": 11356824,
+          "wall_ns": 11375104
+        }
+      },
+      "replay": {
+        "child_cpu_ns": 7362000,
+        "cpu_ns": 29191173,
+        "self_cpu_ns": 21829173,
+        "wall_ns": 28271268
+      }
+    },
+    "seventh_out": {
+      "central": {
+        "child_cpu_ns": 11282000,
+        "cpu_ns": 285819291,
+        "self_cpu_ns": 274537291,
+        "wall_ns": 284932530
+      },
+      "file": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 3934746,
+          "self_cpu_ns": 3934746,
+          "wall_ns": 3932452
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 10607510,
+          "self_cpu_ns": 10607510,
+          "wall_ns": 10605064
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 403565876,
+          "self_cpu_ns": 403565876,
+          "wall_ns": 403572447
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 153718,
+          "self_cpu_ns": 153718,
+          "wall_ns": 153752
+        }
+      },
+      "four_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 493133,
+          "self_cpu_ns": 493133,
+          "wall_ns": 492424
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 21408038,
+          "self_cpu_ns": 21408038,
+          "wall_ns": 21405401
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 353986942,
+          "self_cpu_ns": 353986942,
+          "wall_ns": 354029273
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 163703,
+          "self_cpu_ns": 163703,
+          "wall_ns": 163807
+        }
+      },
+      "four_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 2272055,
+          "self_cpu_ns": 2272055,
+          "wall_ns": 2271742
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 10234716,
+          "self_cpu_ns": 10234716,
+          "wall_ns": 10232420
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 382521740,
+          "self_cpu_ns": 382521740,
+          "wall_ns": 382534802
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 156443,
+          "self_cpu_ns": 156443,
+          "wall_ns": 156526
+        }
+      },
+      "owner_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 433083,
+          "self_cpu_ns": 433083,
+          "wall_ns": 431913
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 17984561,
+          "self_cpu_ns": 17984561,
+          "wall_ns": 17982710
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 286192311,
+          "self_cpu_ns": 286192311,
+          "wall_ns": 286196410
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 311793,
+          "self_cpu_ns": 311793,
+          "wall_ns": 312402
+        }
+      },
+      "owner_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 614013,
+          "self_cpu_ns": 614013,
+          "wall_ns": 613237
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 8700998,
+          "self_cpu_ns": 8700998,
+          "wall_ns": 8698723
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 234661022,
+          "self_cpu_ns": 234661022,
+          "wall_ns": 234663222
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 120309,
+          "self_cpu_ns": 120309,
+          "wall_ns": 120242
+        }
+      },
+      "replay": {
+        "child_cpu_ns": 9101000,
+        "cpu_ns": 36623813,
+        "self_cpu_ns": 27522813,
+        "wall_ns": 33000971
+      }
+    },
+    "source": {
+      "child_cpu_ns": 1635140000,
+      "cpu_ns": 4246720283,
+      "self_cpu_ns": 2611580283,
+      "wall_ns": 4175025457
+    },
+    "start": {
+      "central": {
+        "child_cpu_ns": 25817000,
+        "cpu_ns": 611815274,
+        "self_cpu_ns": 585998274,
+        "wall_ns": 618293570
+      },
+      "file": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 726549,
+          "self_cpu_ns": 726549,
+          "wall_ns": 725357
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 28251926,
+          "self_cpu_ns": 28251926,
+          "wall_ns": 28249640
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 487852766,
+          "self_cpu_ns": 487852766,
+          "wall_ns": 487961369
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 33493434,
+          "self_cpu_ns": 33493434,
+          "wall_ns": 36370383
+        }
+      },
+      "four_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 493113,
+          "self_cpu_ns": 493113,
+          "wall_ns": 492404
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 29671785,
+          "self_cpu_ns": 29671785,
+          "wall_ns": 30662278
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 473356147,
+          "self_cpu_ns": 473356147,
+          "wall_ns": 582079674
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 117946771,
+          "self_cpu_ns": 117946771,
+          "wall_ns": 118459606
+        }
+      },
+      "four_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 652850,
+          "self_cpu_ns": 652850,
+          "wall_ns": 651645
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 32640135,
+          "self_cpu_ns": 32640135,
+          "wall_ns": 36649851
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 747577278,
+          "self_cpu_ns": 747577278,
+          "wall_ns": 759618067
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 52870714,
+          "self_cpu_ns": 52870714,
+          "wall_ns": 52869673
+        }
+      },
+      "owner_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 588214,
+          "self_cpu_ns": 588214,
+          "wall_ns": 587088
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 15112834,
+          "self_cpu_ns": 15112834,
+          "wall_ns": 15110285
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 302968151,
+          "self_cpu_ns": 302968151,
+          "wall_ns": 302980000
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 125858604,
+          "self_cpu_ns": 125858604,
+          "wall_ns": 125867202
+        }
+      },
+      "owner_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 529487,
+          "self_cpu_ns": 529487,
+          "wall_ns": 528570
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 13148786,
+          "self_cpu_ns": 13148786,
+          "wall_ns": 13145144
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 317315493,
+          "self_cpu_ns": 317315493,
+          "wall_ns": 320906667
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 18951998,
+          "self_cpu_ns": 18951998,
+          "wall_ns": 18948789
+        }
+      },
+      "replay": {
+        "child_cpu_ns": 20647000,
+        "cpu_ns": 57540086,
+        "self_cpu_ns": 36893086,
+        "wall_ns": 59245612
+      }
+    },
+    "third_out": {
+      "central": {
+        "child_cpu_ns": 21806000,
+        "cpu_ns": 585254507,
+        "self_cpu_ns": 563448507,
+        "wall_ns": 585030543
+      },
+      "file": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 538370,
+          "self_cpu_ns": 538370,
+          "wall_ns": 537552
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 11971837,
+          "self_cpu_ns": 11971837,
+          "wall_ns": 11968924
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 246633781,
+          "self_cpu_ns": 246633781,
+          "wall_ns": 246645016
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 204274,
+          "self_cpu_ns": 204274,
+          "wall_ns": 203988
+        }
+      },
+      "four_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 1286812,
+          "self_cpu_ns": 1286812,
+          "wall_ns": 1285963
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 11152791,
+          "self_cpu_ns": 11152791,
+          "wall_ns": 11149706
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 246299544,
+          "self_cpu_ns": 246299544,
+          "wall_ns": 246363030
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 182641,
+          "self_cpu_ns": 182641,
+          "wall_ns": 181905
+        }
+      },
+      "four_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 3289467,
+          "self_cpu_ns": 3289467,
+          "wall_ns": 3289089
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 44764139,
+          "self_cpu_ns": 44764139,
+          "wall_ns": 44762291
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 638551540,
+          "self_cpu_ns": 638551540,
+          "wall_ns": 638604207
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 135651,
+          "self_cpu_ns": 135651,
+          "wall_ns": 135615
+        }
+      },
+      "owner_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 486553,
+          "self_cpu_ns": 486553,
+          "wall_ns": 485974
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 27739695,
+          "self_cpu_ns": 27739695,
+          "wall_ns": 27746613
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 436981323,
+          "self_cpu_ns": 436981323,
+          "wall_ns": 436989657
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 348228,
+          "self_cpu_ns": 348228,
+          "wall_ns": 348016
+        }
+      },
+      "owner_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 540904,
+          "self_cpu_ns": 540904,
+          "wall_ns": 539585
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 15977008,
+          "self_cpu_ns": 15977008,
+          "wall_ns": 15973945
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 293363370,
+          "self_cpu_ns": 293363370,
+          "wall_ns": 293367339
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 307186,
+          "self_cpu_ns": 307186,
+          "wall_ns": 306844
+        }
+      },
+      "replay": {
+        "child_cpu_ns": 11730000,
+        "cpu_ns": 43665849,
+        "self_cpu_ns": 31935849,
+        "wall_ns": 43458467
+      }
+    }
+  },
+  "regex": {
+    "file_out": {
+      "central": {
+        "child_cpu_ns": 41182000,
+        "cpu_ns": 681894888,
+        "self_cpu_ns": 640712888,
+        "wall_ns": 687306974
+      },
+      "file": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 561484,
+          "self_cpu_ns": 561484,
+          "wall_ns": 560788
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 7078487,
+          "self_cpu_ns": 7078487,
+          "wall_ns": 7074185
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 377870764,
+          "self_cpu_ns": 377870764,
+          "wall_ns": 377882642
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 93699,
+          "self_cpu_ns": 93699,
+          "wall_ns": 93801
+        }
+      },
+      "four_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 541945,
+          "self_cpu_ns": 541945,
+          "wall_ns": 541178
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 7937143,
+          "self_cpu_ns": 7937143,
+          "wall_ns": 7934240
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 269128142,
+          "self_cpu_ns": 269128142,
+          "wall_ns": 269126495
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 1147084,
+          "self_cpu_ns": 1147084,
+          "wall_ns": 1146293
+        }
+      },
+      "four_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 571469,
+          "self_cpu_ns": 571469,
+          "wall_ns": 570271
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 17258492,
+          "self_cpu_ns": 17258492,
+          "wall_ns": 17255482
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 321162784,
+          "self_cpu_ns": 321162784,
+          "wall_ns": 321161230
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 1212241,
+          "self_cpu_ns": 1212241,
+          "wall_ns": 1210798
+        }
+      },
+      "owner_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 646440,
+          "self_cpu_ns": 646440,
+          "wall_ns": 645103
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 8787015,
+          "self_cpu_ns": 8787015,
+          "wall_ns": 8783449
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 284744444,
+          "self_cpu_ns": 284744444,
+          "wall_ns": 284741375
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 2637579,
+          "self_cpu_ns": 2637579,
+          "wall_ns": 2634525
+        }
+      },
+      "owner_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 606972,
+          "self_cpu_ns": 606972,
+          "wall_ns": 605415
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 8939712,
+          "self_cpu_ns": 8939712,
+          "wall_ns": 8935455
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 285224147,
+          "self_cpu_ns": 285224147,
+          "wall_ns": 285237695
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 1613467,
+          "self_cpu_ns": 1613467,
+          "wall_ns": 1611236
+        }
+      },
+      "replay": {
+        "child_cpu_ns": 13447000,
+        "cpu_ns": 49097888,
+        "self_cpu_ns": 35650888,
+        "wall_ns": 48519185
+      }
+    },
+    "rebuild": {
+      "central": {
+        "child_cpu_ns": 14807000,
+        "cpu_ns": 372112102,
+        "self_cpu_ns": 357305102,
+        "wall_ns": 369948555
+      },
+      "file": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 522026,
+          "self_cpu_ns": 522026,
+          "wall_ns": 520636
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 7479442,
+          "self_cpu_ns": 7479442,
+          "wall_ns": 7475005
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 268421732,
+          "self_cpu_ns": 268421732,
+          "wall_ns": 268424361
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 6589039,
+          "self_cpu_ns": 6589039,
+          "wall_ns": 6585624
+        }
+      },
+      "four_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 723354,
+          "self_cpu_ns": 723354,
+          "wall_ns": 721958
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 6077090,
+          "self_cpu_ns": 6077090,
+          "wall_ns": 6073792
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 302630034,
+          "self_cpu_ns": 302630034,
+          "wall_ns": 302643823
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 10576734,
+          "self_cpu_ns": 10576734,
+          "wall_ns": 10572958
+        }
+      },
+      "four_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 598820,
+          "self_cpu_ns": 598820,
+          "wall_ns": 597451
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 7591519,
+          "self_cpu_ns": 7591519,
+          "wall_ns": 7588337
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 243890194,
+          "self_cpu_ns": 243890194,
+          "wall_ns": 243893198
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 15043471,
+          "self_cpu_ns": 15043471,
+          "wall_ns": 15040487
+        }
+      },
+      "owner_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 326334,
+          "self_cpu_ns": 326334,
+          "wall_ns": 325952
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 6669770,
+          "self_cpu_ns": 6669770,
+          "wall_ns": 6666686
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 218020388,
+          "self_cpu_ns": 218020388,
+          "wall_ns": 218021895
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 16346817,
+          "self_cpu_ns": 16346817,
+          "wall_ns": 16344014
+        }
+      },
+      "owner_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 641082,
+          "self_cpu_ns": 641082,
+          "wall_ns": 639284
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 3990419,
+          "self_cpu_ns": 3990419,
+          "wall_ns": 3987674
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 274620813,
+          "self_cpu_ns": 274620813,
+          "wall_ns": 274633616
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 5296189,
+          "self_cpu_ns": 5296189,
+          "wall_ns": 5293585
+        }
+      },
+      "replay": {
+        "child_cpu_ns": 8662000,
+        "cpu_ns": 35999266,
+        "self_cpu_ns": 27337266,
+        "wall_ns": 35006044
+      }
+    },
+    "seventh_out": {
+      "central": {
+        "child_cpu_ns": 15530000,
+        "cpu_ns": 330594174,
+        "self_cpu_ns": 315064174,
+        "wall_ns": 326670980
+      },
+      "file": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 497239,
+          "self_cpu_ns": 497239,
+          "wall_ns": 496831
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 7877013,
+          "self_cpu_ns": 7877013,
+          "wall_ns": 7873624
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 281782474,
+          "self_cpu_ns": 281782474,
+          "wall_ns": 281786671
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 138285,
+          "self_cpu_ns": 138285,
+          "wall_ns": 138499
+        }
+      },
+      "four_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 561665,
+          "self_cpu_ns": 561665,
+          "wall_ns": 560898
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 5997421,
+          "self_cpu_ns": 5997421,
+          "wall_ns": 5993792
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 277612479,
+          "self_cpu_ns": 277612479,
+          "wall_ns": 277632260
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 128381,
+          "self_cpu_ns": 128381,
+          "wall_ns": 128314
+        }
+      },
+      "four_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 551389,
+          "self_cpu_ns": 551389,
+          "wall_ns": 550322
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 6425617,
+          "self_cpu_ns": 6425617,
+          "wall_ns": 6421318
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 278446578,
+          "self_cpu_ns": 278446578,
+          "wall_ns": 278449587
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 166657,
+          "self_cpu_ns": 166657,
+          "wall_ns": 166652
+        }
+      },
+      "owner_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 566001,
+          "self_cpu_ns": 566001,
+          "wall_ns": 565134
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 6868054,
+          "self_cpu_ns": 6868054,
+          "wall_ns": 6864577
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 310636495,
+          "self_cpu_ns": 310636495,
+          "wall_ns": 310649909
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 140860,
+          "self_cpu_ns": 140860,
+          "wall_ns": 140682
+        }
+      },
+      "owner_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 526342,
+          "self_cpu_ns": 526342,
+          "wall_ns": 525304
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 6713365,
+          "self_cpu_ns": 6713365,
+          "wall_ns": 6709453
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 281842972,
+          "self_cpu_ns": 281842972,
+          "wall_ns": 281855966
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 191345,
+          "self_cpu_ns": 191345,
+          "wall_ns": 191139
+        }
+      },
+      "replay": {
+        "child_cpu_ns": 6464000,
+        "cpu_ns": 35085043,
+        "self_cpu_ns": 28621043,
+        "wall_ns": 34844651
+      }
+    },
+    "source": {
+      "child_cpu_ns": 579041000,
+      "cpu_ns": 1562557015,
+      "self_cpu_ns": 983516015,
+      "wall_ns": 1498785739
+    },
+    "start": {
+      "central": {
+        "child_cpu_ns": 25537000,
+        "cpu_ns": 336663292,
+        "self_cpu_ns": 311126292,
+        "wall_ns": 336427499
+      },
+      "file": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 548114,
+          "self_cpu_ns": 548114,
+          "wall_ns": 547287
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 9460666,
+          "self_cpu_ns": 9460666,
+          "wall_ns": 9467534
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 307118227,
+          "self_cpu_ns": 307118227,
+          "wall_ns": 307231297
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 8904459,
+          "self_cpu_ns": 8904459,
+          "wall_ns": 8911323
+        }
+      },
+      "four_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 673771,
+          "self_cpu_ns": 673771,
+          "wall_ns": 672067
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 9051779,
+          "self_cpu_ns": 9051779,
+          "wall_ns": 9049472
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 298581514,
+          "self_cpu_ns": 298581514,
+          "wall_ns": 298596744
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 14560333,
+          "self_cpu_ns": 14560333,
+          "wall_ns": 14558240
+        }
+      },
+      "four_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 340456,
+          "self_cpu_ns": 340456,
+          "wall_ns": 340158
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 13279591,
+          "self_cpu_ns": 13279591,
+          "wall_ns": 13276352
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 502514631,
+          "self_cpu_ns": 502514631,
+          "wall_ns": 502516204
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 34988975,
+          "self_cpu_ns": 34988975,
+          "wall_ns": 34986635
+        }
+      },
+      "owner_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 570738,
+          "self_cpu_ns": 570738,
+          "wall_ns": 570592
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 9640143,
+          "self_cpu_ns": 9640143,
+          "wall_ns": 9636802
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 425047813,
+          "self_cpu_ns": 425047813,
+          "wall_ns": 425123794
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 23368751,
+          "self_cpu_ns": 23368751,
+          "wall_ns": 23366199
+        }
+      },
+      "owner_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 4500526,
+          "self_cpu_ns": 4500526,
+          "wall_ns": 4497708
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 10046898,
+          "self_cpu_ns": 10046898,
+          "wall_ns": 10007907
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 433694550,
+          "self_cpu_ns": 433694550,
+          "wall_ns": 433693154
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 17258543,
+          "self_cpu_ns": 17258543,
+          "wall_ns": 17254420
+        }
+      },
+      "replay": {
+        "child_cpu_ns": 39953000,
+        "cpu_ns": 215866262,
+        "self_cpu_ns": 175913262,
+        "wall_ns": 218963698
+      }
+    },
+    "third_out": {
+      "central": {
+        "child_cpu_ns": 16983000,
+        "cpu_ns": 373665446,
+        "self_cpu_ns": 356682446,
+        "wall_ns": 371715691
+      },
+      "file": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 511610,
+          "self_cpu_ns": 511610,
+          "wall_ns": 510331
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 9179919,
+          "self_cpu_ns": 9179919,
+          "wall_ns": 9152778
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 309183693,
+          "self_cpu_ns": 309183693,
+          "wall_ns": 310263593
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 170704,
+          "self_cpu_ns": 170704,
+          "wall_ns": 170317
+        }
+      },
+      "four_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 600101,
+          "self_cpu_ns": 600101,
+          "wall_ns": 599046
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 8763411,
+          "self_cpu_ns": 8763411,
+          "wall_ns": 8760384
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 322971431,
+          "self_cpu_ns": 322971431,
+          "wall_ns": 323007009
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 181560,
+          "self_cpu_ns": 181560,
+          "wall_ns": 181394
+        }
+      },
+      "four_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 617487,
+          "self_cpu_ns": 617487,
+          "wall_ns": 615410
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 7625249,
+          "self_cpu_ns": 7625249,
+          "wall_ns": 7619780
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 390889021,
+          "self_cpu_ns": 390889021,
+          "wall_ns": 390894827
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 135442,
+          "self_cpu_ns": 135442,
+          "wall_ns": 135605
+        }
+      },
+      "owner_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 541695,
+          "self_cpu_ns": 541695,
+          "wall_ns": 540357
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 7657287,
+          "self_cpu_ns": 7657287,
+          "wall_ns": 7653031
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 284391481,
+          "self_cpu_ns": 284391481,
+          "wall_ns": 284394466
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 183913,
+          "self_cpu_ns": 183913,
+          "wall_ns": 183307
+        }
+      },
+      "owner_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 537058,
+          "self_cpu_ns": 537058,
+          "wall_ns": 536321
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 7690356,
+          "self_cpu_ns": 7690356,
+          "wall_ns": 7699060
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 282088969,
+          "self_cpu_ns": 282088969,
+          "wall_ns": 282092954
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 140709,
+          "self_cpu_ns": 140709,
+          "wall_ns": 140402
+        }
+      },
+      "replay": {
+        "child_cpu_ns": 13698000,
+        "cpu_ns": 56207107,
+        "self_cpu_ns": 42509107,
+        "wall_ns": 54186312
+      }
+    }
+  },
+  "syn": {
+    "file_out": {
+      "central": {
+        "child_cpu_ns": 17271000,
+        "cpu_ns": 410765661,
+        "self_cpu_ns": 393494661,
+        "wall_ns": 414249683
+      },
+      "file": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 511790,
+          "self_cpu_ns": 511790,
+          "wall_ns": 511202
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 14413785,
+          "self_cpu_ns": 14413785,
+          "wall_ns": 14411380
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 374668371,
+          "self_cpu_ns": 374668371,
+          "wall_ns": 374674129
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 82082,
+          "self_cpu_ns": 82082,
+          "wall_ns": 82245
+        }
+      },
+      "four_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 785867,
+          "self_cpu_ns": 785867,
+          "wall_ns": 785186
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 9974860,
+          "self_cpu_ns": 9974860,
+          "wall_ns": 9971894
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 359233759,
+          "self_cpu_ns": 359233759,
+          "wall_ns": 359255309
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 1592696,
+          "self_cpu_ns": 1592696,
+          "wall_ns": 1590643
+        }
+      },
+      "four_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 691427,
+          "self_cpu_ns": 691427,
+          "wall_ns": 689612
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 6842717,
+          "self_cpu_ns": 6842717,
+          "wall_ns": 6839813
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 455212441,
+          "self_cpu_ns": 455212441,
+          "wall_ns": 455278963
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 1516443,
+          "self_cpu_ns": 1516443,
+          "wall_ns": 1515019
+        }
+      },
+      "owner_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 561194,
+          "self_cpu_ns": 561194,
+          "wall_ns": 560396
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 6189646,
+          "self_cpu_ns": 6189646,
+          "wall_ns": 6186716
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 257606433,
+          "self_cpu_ns": 257606433,
+          "wall_ns": 257619474
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 1921565,
+          "self_cpu_ns": 1921565,
+          "wall_ns": 1919539
+        }
+      },
+      "owner_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 494234,
+          "self_cpu_ns": 494234,
+          "wall_ns": 493376
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 5593140,
+          "self_cpu_ns": 5593140,
+          "wall_ns": 5590945
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 232263209,
+          "self_cpu_ns": 232263209,
+          "wall_ns": 232265615
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 1461602,
+          "self_cpu_ns": 1461602,
+          "wall_ns": 1460617
+        }
+      },
+      "replay": {
+        "child_cpu_ns": 8138000,
+        "cpu_ns": 49012250,
+        "self_cpu_ns": 40874250,
+        "wall_ns": 48979328
+      }
+    },
+    "rebuild": {
+      "central": {
+        "child_cpu_ns": 9103000,
+        "cpu_ns": 316951020,
+        "self_cpu_ns": 307848020,
+        "wall_ns": 316955293
+      },
+      "file": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 564479,
+          "self_cpu_ns": 564479,
+          "wall_ns": 563412
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 5734881,
+          "self_cpu_ns": 5734881,
+          "wall_ns": 5730608
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 300215511,
+          "self_cpu_ns": 300215511,
+          "wall_ns": 300214993
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 5952714,
+          "self_cpu_ns": 5952714,
+          "wall_ns": 5950347
+        }
+      },
+      "four_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 4690899,
+          "self_cpu_ns": 4690899,
+          "wall_ns": 4687468
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 6676310,
+          "self_cpu_ns": 6676310,
+          "wall_ns": 6674270
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 588122628,
+          "self_cpu_ns": 588122628,
+          "wall_ns": 604440458
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 11860211,
+          "self_cpu_ns": 11860211,
+          "wall_ns": 11857348
+        }
+      },
+      "four_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 720030,
+          "self_cpu_ns": 720030,
+          "wall_ns": 718266
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 197454587,
+          "self_cpu_ns": 197454587,
+          "wall_ns": 201602863
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 367770092,
+          "self_cpu_ns": 367770092,
+          "wall_ns": 367778510
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 34705004,
+          "self_cpu_ns": 34705004,
+          "wall_ns": 34702618
+        }
+      },
+      "owner_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 1286952,
+          "self_cpu_ns": 1286952,
+          "wall_ns": 1284713
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 17763863,
+          "self_cpu_ns": 17763863,
+          "wall_ns": 17761954
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 310889985,
+          "self_cpu_ns": 310889985,
+          "wall_ns": 310894742
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 18391846,
+          "self_cpu_ns": 18391846,
+          "wall_ns": 18388421
+        }
+      },
+      "owner_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 434005,
+          "self_cpu_ns": 434005,
+          "wall_ns": 433646
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 3649863,
+          "self_cpu_ns": 3649863,
+          "wall_ns": 3647245
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 228286271,
+          "self_cpu_ns": 228286271,
+          "wall_ns": 228288966
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 9609468,
+          "self_cpu_ns": 9609468,
+          "wall_ns": 9606684
+        }
+      },
+      "replay": {
+        "child_cpu_ns": 5431000,
+        "cpu_ns": 33335749,
+        "self_cpu_ns": 27904749,
+        "wall_ns": 33564466
+      }
+    },
+    "seventh_out": {
+      "central": {
+        "child_cpu_ns": 79524000,
+        "cpu_ns": 431477650,
+        "self_cpu_ns": 351953650,
+        "wall_ns": 437613747
+      },
+      "file": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 781731,
+          "self_cpu_ns": 781731,
+          "wall_ns": 779806
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 5177863,
+          "self_cpu_ns": 5177863,
+          "wall_ns": 5173656
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 239290541,
+          "self_cpu_ns": 239290541,
+          "wall_ns": 239288206
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 100580,
+          "self_cpu_ns": 100580,
+          "wall_ns": 100591
+        }
+      },
+      "four_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 428797,
+          "self_cpu_ns": 428797,
+          "wall_ns": 428240
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 4845038,
+          "self_cpu_ns": 4845038,
+          "wall_ns": 4840958
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 226939951,
+          "self_cpu_ns": 226939951,
+          "wall_ns": 226938161
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 111616,
+          "self_cpu_ns": 111616,
+          "wall_ns": 111677
+        }
+      },
+      "four_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 559671,
+          "self_cpu_ns": 559671,
+          "wall_ns": 558044
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 4255713,
+          "self_cpu_ns": 4255713,
+          "wall_ns": 4251797
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 226690339,
+          "self_cpu_ns": 226690339,
+          "wall_ns": 226688628
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 95833,
+          "self_cpu_ns": 95833,
+          "wall_ns": 95893
+        }
+      },
+      "owner_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 432382,
+          "self_cpu_ns": 432382,
+          "wall_ns": 432127
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 4285737,
+          "self_cpu_ns": 4285737,
+          "wall_ns": 4282293
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 231564951,
+          "self_cpu_ns": 231564951,
+          "wall_ns": 232384484
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 97905,
+          "self_cpu_ns": 97905,
+          "wall_ns": 97867
+        }
+      },
+      "owner_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 516277,
+          "self_cpu_ns": 516277,
+          "wall_ns": 514019
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 4081224,
+          "self_cpu_ns": 4081224,
+          "wall_ns": 4078478
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 225330958,
+          "self_cpu_ns": 225330958,
+          "wall_ns": 227412140
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 129793,
+          "self_cpu_ns": 129793,
+          "wall_ns": 129874
+        }
+      },
+      "replay": {
+        "child_cpu_ns": 4712000,
+        "cpu_ns": 20284466,
+        "self_cpu_ns": 15572466,
+        "wall_ns": 19768988
+      }
+    },
+    "source": {
+      "child_cpu_ns": 628402000,
+      "cpu_ns": 1397393081,
+      "self_cpu_ns": 768991081,
+      "wall_ns": 1272594896
+    },
+    "start": {
+      "central": {
+        "child_cpu_ns": 16656000,
+        "cpu_ns": 527705878,
+        "self_cpu_ns": 511049878,
+        "wall_ns": 521297908
+      },
+      "file": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 614653,
+          "self_cpu_ns": 614653,
+          "wall_ns": 612455
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 15845614,
+          "self_cpu_ns": 15845614,
+          "wall_ns": 15842303
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 385155998,
+          "self_cpu_ns": 385155998,
+          "wall_ns": 385493794
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 10389377,
+          "self_cpu_ns": 10389377,
+          "wall_ns": 10384837
+        }
+      },
+      "four_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 667682,
+          "self_cpu_ns": 667682,
+          "wall_ns": 665425
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 21613082,
+          "self_cpu_ns": 21613082,
+          "wall_ns": 21609554
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 297107804,
+          "self_cpu_ns": 297107804,
+          "wall_ns": 297121928
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 28121472,
+          "self_cpu_ns": 28121472,
+          "wall_ns": 28117855
+        }
+      },
+      "four_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 551419,
+          "self_cpu_ns": 551419,
+          "wall_ns": 549339
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 6825601,
+          "self_cpu_ns": 6825601,
+          "wall_ns": 6822066
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 269266477,
+          "self_cpu_ns": 269266477,
+          "wall_ns": 269267821
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 17478939,
+          "self_cpu_ns": 17478939,
+          "wall_ns": 17475298
+        }
+      },
+      "owner_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 669334,
+          "self_cpu_ns": 669334,
+          "wall_ns": 667739
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 6291487,
+          "self_cpu_ns": 6291487,
+          "wall_ns": 6287809
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 407111790,
+          "self_cpu_ns": 407111790,
+          "wall_ns": 407118575
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 15733947,
+          "self_cpu_ns": 15733947,
+          "wall_ns": 15729962
+        }
+      },
+      "owner_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 675353,
+          "self_cpu_ns": 675353,
+          "wall_ns": 674189
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 8091783,
+          "self_cpu_ns": 8091783,
+          "wall_ns": 8089030
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 327614009,
+          "self_cpu_ns": 327614009,
+          "wall_ns": 327628953
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 11194372,
+          "self_cpu_ns": 11194372,
+          "wall_ns": 11191967
+        }
+      },
+      "replay": {
+        "child_cpu_ns": 7099000,
+        "cpu_ns": 36783715,
+        "self_cpu_ns": 29684715,
+        "wall_ns": 35987233
+      }
+    },
+    "third_out": {
+      "central": {
+        "child_cpu_ns": 8023000,
+        "cpu_ns": 273704548,
+        "self_cpu_ns": 265681548,
+        "wall_ns": 273135253
+      },
+      "file": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 347226,
+          "self_cpu_ns": 347226,
+          "wall_ns": 346744
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 5656464,
+          "self_cpu_ns": 5656464,
+          "wall_ns": 5654071
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 273137099,
+          "self_cpu_ns": 273137099,
+          "wall_ns": 273140612
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 106589,
+          "self_cpu_ns": 106589,
+          "wall_ns": 106731
+        }
+      },
+      "four_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 1882837,
+          "self_cpu_ns": 1882837,
+          "wall_ns": 1880760
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 4179770,
+          "self_cpu_ns": 4179770,
+          "wall_ns": 4176610
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 267609035,
+          "self_cpu_ns": 267609035,
+          "wall_ns": 267623898
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 82402,
+          "self_cpu_ns": 82402,
+          "wall_ns": 82705
+        }
+      },
+      "four_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 493864,
+          "self_cpu_ns": 493864,
+          "wall_ns": 493087
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 7088422,
+          "self_cpu_ns": 7088422,
+          "wall_ns": 7088358
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 563445961,
+          "self_cpu_ns": 563445961,
+          "wall_ns": 563587134
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 149963,
+          "self_cpu_ns": 149963,
+          "wall_ns": 149856
+        }
+      },
+      "owner_concat": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 1492858,
+          "self_cpu_ns": 1492858,
+          "wall_ns": 1491530
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 6386388,
+          "self_cpu_ns": 6386388,
+          "wall_ns": 6383505
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 366473255,
+          "self_cpu_ns": 366473255,
+          "wall_ns": 366482675
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 106268,
+          "self_cpu_ns": 106268,
+          "wall_ns": 106519
+        }
+      },
+      "owner_sum": {
+        "check": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 1324919,
+          "self_cpu_ns": 1324919,
+          "wall_ns": 1323659
+        },
+        "prepare": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 7261739,
+          "self_cpu_ns": 7261739,
+          "wall_ns": 7259394
+        },
+        "receive_and_solve": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 348541943,
+          "self_cpu_ns": 348541943,
+          "wall_ns": 348540157
+        },
+        "send": {
+          "child_cpu_ns": 0,
+          "cpu_ns": 120609,
+          "self_cpu_ns": 120609,
+          "wall_ns": 120600
+        }
+      },
+      "replay": {
+        "child_cpu_ns": 34145000,
+        "cpu_ns": 132536027,
+        "self_cpu_ns": 98391027,
+        "wall_ns": 128873688
+      }
+    }
+  },
+  "training": {
+    "calibration": {
+      "child_cpu_ns": 3430000,
+      "cpu_ns": 44061460,
+      "self_cpu_ns": 40631460,
+      "wall_ns": 55060952
+    },
+    "fit": {
+      "child_cpu_ns": 23209000,
+      "cpu_ns": 891299291,
+      "self_cpu_ns": 868090291,
+      "wall_ns": 931706496
+    },
+    "hia_native_call_ns": 46515637,
+    "lengths": {
+      "child_cpu_ns": 0,
+      "cpu_ns": 811616260,
+      "self_cpu_ns": 811616260,
+      "wall_ns": 825575284
+    },
+    "train": {
+      "moments": {
+        "child_cpu_ns": 1542523000,
+        "cpu_ns": 4538782161,
+        "self_cpu_ns": 2996259161,
+        "wall_ns": 4647043155
+      },
+      "projection": {
+        "child_cpu_ns": 1410330000,
+        "cpu_ns": 2647097252,
+        "self_cpu_ns": 1236767252,
+        "wall_ns": 2560523406
+      }
+    },
+    "verification": {
+      "child_cpu_ns": 294796000,
+      "cpu_ns": 534636016,
+      "self_cpu_ns": 239840016,
+      "wall_ns": 567003376
+    }
+  },
+  "verification": {
+    "child_cpu_ns": 402633000,
+    "cpu_ns": 626099402,
+    "self_cpu_ns": 223466402,
+    "wall_ns": 605518459
+  }
+}
