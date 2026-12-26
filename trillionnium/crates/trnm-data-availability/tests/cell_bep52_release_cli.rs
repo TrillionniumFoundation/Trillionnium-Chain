@@ -838,3 +838,145 @@ fn cli_bep52_bounds_descriptor_io_deadline_and_refuses_existing_marker() {
         b"existing owner bytes"
     );
 }
+
+fn parallel_args(fixture: &Fixture, cache: &str, output: &str) -> Vec<String> {
+    let mut args = fixture.args(cache, output);
+    args.extend([
+        "--member-profile".to_owned(),
+        trnm_data_availability::cell::CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1.to_owned(),
+        "--max-peers".to_owned(),
+        "2".to_owned(),
+        "--request-window".to_owned(),
+        "4".to_owned(),
+    ]);
+    args
+}
+
+#[test]
+fn cli_parallel_complete_release_shares_ledger_and_rechecks_warm_bytes() {
+    let f = Fixture::new();
+    let first = f.peers();
+    let second = f.peers();
+    let endpoints: Vec<_> = first
+        .iter()
+        .zip(&second)
+        .map(|(a, b)| vec![a.address, b.address])
+        .collect();
+    f.write_owner(&f.owner_document(&endpoints));
+    let args = parallel_args(&f, "multi.sqlite", "cold.tcv1");
+    let output = cli(&args);
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let r = report(&output);
+    assert_eq!(r["schema"], "trnm.cell.bep52.release-fetch-parallel.v1");
+    assert_eq!(r["usage"]["connection_attempts"], 6);
+    assert_eq!(r["usage"]["completed_fetches"], 3);
+    assert_eq!(r["readback"]["completed"], 1);
+    assert_eq!(r["readback"]["reserved_bytes"], f.plan.payload_bytes());
+    assert_eq!(r["readback"]["reserved_chunks"], f.plan.chunks());
+    assert_eq!(r["max_peers"], 2);
+    assert_eq!(r["request_window"], 4);
+    assert_eq!(r["use_authority"], false);
+    assert_eq!(r["selection_authority"], false);
+    for member in r["members"].as_array().unwrap() {
+        let stats = &member["parallel"];
+        assert!((1..=2).contains(&stats["supplying_endpoints"].as_u64().unwrap()));
+        assert!((1..=2).contains(&stats["peak_active_peers"].as_u64().unwrap()));
+        assert!(stats["peak_staged_payload_bytes"].as_u64().unwrap() <= 2 * 4 * 1024 * 1024);
+    }
+    assert_eq!(
+        fs::read(f.path("cold.tcv1")).unwrap(),
+        f.plan.version().encode()
+    );
+    drop((first, second));
+    f.write_owner(&f.owner_document(&f.empty_peers()));
+    let cached = cli(&parallel_args(&f, "multi.sqlite", "warm.tcv1"));
+    assert!(
+        cached.status.success(),
+        "{}",
+        String::from_utf8_lossy(&cached.stderr)
+    );
+    let r = report(&cached);
+    assert_eq!(r["usage"]["connection_attempts"], 0);
+    assert_eq!(r["usage"]["received_bytes"], 0);
+    assert_eq!(r["readback"]["completed"], 1);
+    assert_eq!(r["readback"]["reserved_bytes"], f.plan.payload_bytes());
+    assert_eq!(
+        fs::read(f.path("warm.tcv1")).unwrap(),
+        f.plan.version().encode()
+    );
+}
+
+#[test]
+fn cli_parallel_refuses_bad_schedule_and_late_oversubscription_before_io() {
+    let f = Fixture::new();
+    let peers = f.peers();
+    let extra = f.peers();
+    let mut endpoints: Vec<_> = peers.iter().map(|p| vec![p.address]).collect();
+    endpoints[2].push(extra[2].address);
+    f.write_owner(&f.owner_document(&endpoints));
+    for (key, value) in [
+        ("--member-profile", "other"),
+        ("--max-peers", "0"),
+        ("--max-peers", "9"),
+        ("--max-peers", "1"),
+        ("--request-window", "0"),
+        ("--request-window", "65"),
+    ] {
+        let mut args = parallel_args(&f, "no.sqlite", "no.tcv1");
+        replace(&mut args, key, value.into());
+        assert!(!cli(&args).status.success(), "{key} {value}");
+    }
+    for key in ["--member-profile", "--max-peers", "--request-window"] {
+        let mut args = parallel_args(&f, "no.sqlite", "no.tcv1");
+        let i = args.iter().position(|v| v == key).unwrap();
+        args.drain(i..i + 2);
+        assert!(!cli(&args).status.success(), "{key}");
+    }
+    assert!(!f.path("no.sqlite").exists());
+    assert!(!f.path("no.tcv1").exists());
+    for peer in peers.into_iter().chain(extra) {
+        assert_eq!(peer.finish().accepted, 0);
+    }
+}
+
+#[test]
+fn cli_parallel_does_not_replenish_connections_or_publish_partial_release() {
+    let f = Fixture::new();
+    let peers = f.peers();
+    let endpoints: Vec<_> = peers.iter().map(|p| vec![p.address]).collect();
+    f.write_owner(&f.owner_document(&endpoints));
+    let mut args = parallel_args(&f, "short.sqlite", "partial.tcv1");
+    replace(&mut args, "--max-connections", "1".into());
+    let output = cli(&args);
+    assert!(!output.status.success());
+    let r = report(&output);
+    assert_eq!(r["failed_member"], 1);
+    assert_eq!(r["usage"]["connection_attempts"], 1);
+    assert_eq!(r["readback"]["completed"], 0);
+    assert_eq!(r["marker_linked"], false);
+    assert!(!f.path("partial.tcv1").exists());
+}
+
+#[test]
+fn cli_parallel_retries_an_unavailable_source_under_one_deadline() {
+    let f = Fixture::new();
+    let good = f.peers();
+    let rejects = Peer::new(&f.path("origin.sqlite"), None);
+    let mut endpoints: Vec<_> = good.iter().map(|p| vec![p.address]).collect();
+    endpoints[0].insert(0, rejects.address);
+    f.write_owner(&f.owner_document(&endpoints));
+    let r = cli(&parallel_args(&f, "retry.sqlite", "retry.tcv1"));
+    assert!(r.status.success(), "{}", String::from_utf8_lossy(&r.stderr));
+    let r = report(&r);
+    assert_eq!(r["usage"]["connection_attempts"], 4);
+    assert_eq!(r["readback"]["completed"], 1);
+    assert_eq!(r["marker_linked"], true);
+    assert_eq!(
+        fs::read(f.path("retry.tcv1")).unwrap(),
+        f.plan.version().encode()
+    );
+}
