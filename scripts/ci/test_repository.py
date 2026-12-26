@@ -44,6 +44,24 @@ class EvidenceBoundaryTests(unittest.TestCase):
                 with self.subTest(value=value):
                     path.write_text('{"quantum_security_bits":'+value+'}')
                     with self.assertRaises(Invalid):load(path)
+    def test_unregistered_raw_like_json_names_do_not_bypass_strict_intake(self):
+        # Retain the ordinary refusal/positive controls of the old
+        # historical-capture scanner without admitting any old raw exception.
+        # A filename resembling a capture cannot grant parsing authority.
+        with tempfile.TemporaryDirectory(prefix='trnm-strict-json-names-') as temporary:
+            root=pathlib.Path(temporary)
+            for name in ('policy.json','host-source-after.json','host-source-after-copy.json'):
+                path=root/name
+                for raw in ('','{"source":','{"value":NaN}'):
+                    with self.subTest(name=name,raw=raw):
+                        path.write_text(raw)
+                        with self.assertRaises((Invalid,json.JSONDecodeError)):
+                            load(path)
+                path.write_text('{"runtime_implemented":false,"release_ready":false}')
+                data=load(path)
+                self.assertIs(data['runtime_implemented'],False)
+                self.assertIs(data['release_ready'],False)
+                no_promotion(data)
     def test_extreme_json_exponents_are_not_policy_numbers(self):
         with tempfile.TemporaryDirectory(prefix='trnm-pq-exponent-') as temporary:
             path=pathlib.Path(temporary)/'policy.json'
