@@ -42,3 +42,5 @@ python3 -B replay.py "$PUBLIC_PANEL" | cmp - replay.json
 [有限缓存与离线撤回](RETENTION.md)独立核对七份上游摘要、25 种存储方案及任意相关的可用性下界。复算需设置 PUBLIC_RETENTION。
 
 [调用价格和服务比例](CALL_PRICES.md)检查 18 个方案、三种可选集合与最坏条件错误率。复算需设置 PUBLIC_CALLS。
+
+[迭代训练与重试代价](ROUNDS.md)重新核算十份公开摘要和两类失败假设。复算需设置 PUBLIC_ROUNDS。

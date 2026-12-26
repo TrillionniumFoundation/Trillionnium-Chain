@@ -1,0 +1,121 @@
+{
+  "all_cases": 24,
+  "conclusion": "Arithmetic on supplied summaries. No truth, consent, adoption or payment claim.",
+  "final_bytes_upper": 819812,
+  "fixed_direct_prefix": 35,
+  "full_comparison_bytes": 32160082,
+  "hypothetical_retry": [
+    {
+      "any_dependence": "19/500",
+      "failure_per_attempt": "1/1000",
+      "independent": 0.38194398360437093,
+      "max_marginal_for_95pct": "1/19240",
+      "required": 962,
+      "retries": 0
+    },
+    {
+      "any_dependence": "1037/2000",
+      "failure_per_attempt": "1/1000",
+      "independent": 0.7493740958317757,
+      "max_marginal_for_95pct": "1/9630",
+      "required": 962,
+      "retries": 1
+    },
+    {
+      "any_dependence": "509/750",
+      "failure_per_attempt": "1/1000",
+      "independent": 0.9262916948692711,
+      "max_marginal_for_95pct": "3/19280",
+      "required": 962,
+      "retries": 2
+    }
+  ],
+  "initial_bytes": 121086,
+  "limit": 7046652,
+  "network_retries_measured": false,
+  "one_round": {
+    "any_dependence": "487/500",
+    "failure_per_attempt": "1/1000",
+    "independent": 0.9743224148844496,
+    "max_marginal_for_95pct": "1/520",
+    "required": 26,
+    "retries": 0
+  },
+  "passed": [
+    {
+      "bytes": 6540722,
+      "different": 15,
+      "direction": "raw",
+      "mode": "euclidean",
+      "online": true,
+      "steps": 35,
+      "upper": "2848504535095750416091987/322326213901070885284000941"
+    },
+    {
+      "bytes": 6540889,
+      "different": 16,
+      "direction": "raw",
+      "mode": "source",
+      "online": true,
+      "steps": 35,
+      "upper": "1342813715501049683506095/161244346182324848644983889"
+    },
+    {
+      "bytes": 6612133,
+      "different": 14,
+      "direction": "center",
+      "mode": "euclidean",
+      "online": false,
+      "steps": 35,
+      "upper": "952458857960582411325117/107439201239937930796855619"
+    },
+    {
+      "bytes": 6612460,
+      "different": 18,
+      "direction": "center",
+      "mode": "source",
+      "online": false,
+      "steps": 35,
+      "upper": "2518077876847277832690939/322656436829507743694955269"
+    }
+  ],
+  "per_retry_upper": 33330,
+  "pins": {
+    "certify1": "dd8ca1342e243c8cac407305d0bde016f44600ff439dc690e7803057001fd4ea",
+    "certify2": "5e7f8a906d02f66d3e7ab65d53e923953f631f5839acac34a73df8ffe1609629",
+    "entropy1": "aeb172bec0ca5ac581adb025d4915f3925ea9786ac5f95a77a0b7fab97458c05",
+    "entropy2": "8e433d0fa9bb89b0a66c67c977226132f0691b20c72a2cd0642bbdbd576540ce",
+    "interval1": "ca588f3dead4a0734043113270520c802f107b2f412f197f7447962702f36f5e",
+    "interval2": "9c75c7cc7fc82997d448f40c5bd468718a7bd90988ff6af2276e54b243cade52",
+    "quant1": "9f6920658afcde3091aff8990ca12e29db533687c5ef5083b841f2444d6b8e1e",
+    "quant2": "ce1f94117bf8c73c5bf63777b373657cc5852fdcdf4aaa9bb410907f2cfab79d",
+    "vector1": "c28c0f9361beb9e984dc055b3d55f06ea6b93693cde6c38a294941fbb417b87c",
+    "vector2": "413b5b299547a3ba814011c842650025e41a4e2e7412cfc7270e6382be54bc26"
+  },
+  "pooled_retries": {
+    "early_attempts": 947,
+    "early_exchanges": 936,
+    "early_retry_limit": 8374,
+    "final_attempts": 28,
+    "final_exchanges": 26,
+    "final_retry_limit": 33330,
+    "iid_meets_95": true,
+    "iid_success": 0.9999913448282434,
+    "law": [
+      "3647/4000",
+      "947/12000",
+      "7/750"
+    ],
+    "maximum_marginal_for_95": "1/1765",
+    "projected_failure_rate": "1/1000",
+    "worst_completion": "3647/4000",
+    "worst_meets_95": false
+  },
+  "reserved_slack": 96089,
+  "sources": [
+    "96d87a6927c0818514d38b317d91b5b4e2568f5a",
+    "7a2ade7bf20bac79a755de4a7e7c1593d13b3a13"
+  ],
+  "step_bytes_upper": 206032,
+  "uncoded_bytes": 46256520
+}
