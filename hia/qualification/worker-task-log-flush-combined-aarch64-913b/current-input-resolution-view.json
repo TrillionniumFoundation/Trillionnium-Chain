@@ -1,0 +1,69 @@
+{
+  "all_original_bytes_independently_retained": true,
+  "complete_original_label": "publication-admission/complete-current-reference-closure.json",
+  "encoding": "compact_json_parts_with_complete_original_retained",
+  "entries": 35872,
+  "original_identity": {
+    "bytes": 48061463,
+    "sha256": "ee42a8ccf0570fab84ba2773d89cfbb18741f5d4c5fa2e62283461907ff1a975"
+  },
+  "parts": [
+    {
+      "identity": {
+        "bytes": 8388608,
+        "sha256": "0627af79d02a84dd5448f40ee738bde95b0b1cc553e10c28a7b4ea7622d0794b"
+      },
+      "offset": 0,
+      "path": "current-input-resolution-parts/00000.json.part"
+    },
+    {
+      "identity": {
+        "bytes": 8388608,
+        "sha256": "c731911a3b93bfeb0ac945041d66fe045cb4ce11d7756b9965f56256c4ab0257"
+      },
+      "offset": 8388608,
+      "path": "current-input-resolution-parts/00001.json.part"
+    },
+    {
+      "identity": {
+        "bytes": 8388608,
+        "sha256": "1b49c48392af79053c59d673dda78ad3153944ddc7f13f6b421d1319c4223677"
+      },
+      "offset": 16777216,
+      "path": "current-input-resolution-parts/00002.json.part"
+    },
+    {
+      "identity": {
+        "bytes": 8388608,
+        "sha256": "13219aa6adafdf59df04d7a204be32a95f951865fd9397d2c1c3c9aac1dfacbf"
+      },
+      "offset": 25165824,
+      "path": "current-input-resolution-parts/00003.json.part"
+    },
+    {
+      "identity": {
+        "bytes": 8388608,
+        "sha256": "75cd8dbb6e8498951b8209088d1798e3e721db81d6f9e5459c9028f80e8823a0"
+      },
+      "offset": 33554432,
+      "path": "current-input-resolution-parts/00004.json.part"
+    },
+    {
+      "identity": {
+        "bytes": 397969,
+        "sha256": "239fbba2b5fe0ae46bf9cbc03a7f5050cd5617cdf5a8870c00ad35894b5864d1"
+      },
+      "offset": 41943040,
+      "path": "current-input-resolution-parts/00005.json.part"
+    }
+  ],
+  "public_identity": {
+    "bytes": 1912,
+    "sha256": "db7efb366ada698a694fe77f28746a66df664783a371eade4d21230ba81e6147"
+  },
+  "reassembled_identity": {
+    "bytes": 42341009,
+    "sha256": "c2219f7279a7d96a244b9075886355fcd6db26a94ce474e6cdbf0c35fa15abfa"
+  },
+  "schema": "trnm.worker-task-log-flush.complete-original-json-public-view.v1"
+}

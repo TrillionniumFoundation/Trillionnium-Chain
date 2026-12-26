@@ -1,3 +1,7 @@
+#[cfg(unix)]
+#[path = "build_worker_ingress_flush_update_aarch64.rs"]
+mod worker_ingress_flush_update_aarch64;
+
 #[path = "build_worker_task_lock_aarch64.rs"]
 mod worker_task_lock_aarch64;
 
@@ -437,28 +441,37 @@ fn main() {
             println!("cargo::rustc-cfg=worker_ack_append_hia");
         }
     }
-    if let Some(profile) = std::env::var_os(INGRESS_PROFILE) {
-        assert!(
-            std::env::var_os("CARGO_FEATURE_WORKER_TASK_STATE_CANDIDATE").is_some(),
-            "Worker ingress update profile requires --features worker-task-state-candidate"
-        );
-        assert_eq!(
-            profile,
-            std::ffi::OsStr::new("selfhost"),
-            "unsupported Worker ingress update profile"
-        );
-        assert!(
-            std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
-                && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
-            "native Worker ingress update requires x86_64-unknown-linux-gnu host and target"
-        );
-        assert_eq!(
-            std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_INGRESS_FLUSH_UPDATE").as_deref(),
-            Ok("selfhost"),
-            "verified native Worker ingress update metadata is missing"
-        );
-        println!("cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-z,noexecstack,-z,relro,-z,now");
-        println!("cargo::rustc-cfg=worker_ingress_flush_update_hia");
+    #[cfg(unix)]
+    let direct_flush = worker_ingress_flush_update_aarch64::configure_if_selected();
+    #[cfg(not(unix))]
+    let direct_flush = false;
+    if !direct_flush {
+        if let Some(profile) = std::env::var_os(INGRESS_PROFILE) {
+            assert!(
+                std::env::var_os("CARGO_FEATURE_WORKER_TASK_STATE_CANDIDATE").is_some(),
+                "Worker ingress update profile requires --features worker-task-state-candidate"
+            );
+            assert_eq!(
+                profile,
+                std::ffi::OsStr::new("selfhost"),
+                "unsupported Worker ingress update profile"
+            );
+            assert!(
+                std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
+                    && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
+                "native Worker ingress update requires x86_64-unknown-linux-gnu host and target"
+            );
+            assert_eq!(
+                std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_INGRESS_FLUSH_UPDATE")
+                    .as_deref(),
+                Ok("selfhost"),
+                "verified native Worker ingress update metadata is missing"
+            );
+            println!(
+                "cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-z,noexecstack,-z,relro,-z,now"
+            );
+            println!("cargo::rustc-cfg=worker_ingress_flush_update_hia");
+        }
     }
     #[cfg(unix)]
     let direct_log = worker_log_aarch64::configure_if_selected();

@@ -13,7 +13,7 @@ pub const PATH_ENTRY_PROFILE: &str = "trnm.worker-task-lock.aarch64-rust-slice-e
 #[rustfmt::skip]
 pub const DIRECT_ENTRY_SHA256: &str = "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8";
 #[rustfmt::skip]
-pub const MANIFEST_SHA256: &str = "e9d9075ef5e207596371924b0a1679c37a60b680b00f1b392a52b71d5f985e66";
+pub const MANIFEST_SHA256: &str = "59b16ac7683c7faa1032d66236f622a088d32da03db86f541cf71b457fac8087";
 #[rustfmt::skip]
 pub const ARCHIVE_SHA256: &str = "c5ca4d8cc4faa6af9b736447d3c8e98ae472de24a2012711c7366fd98f5ddbe7";
 #[rustfmt::skip]
@@ -81,10 +81,10 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("hia/tools/direct_target.py", 12500, "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8"),
     ("hia/tools/toolchain.py", 14370, "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"),
     ("trillionnium/crates/trnm-worker-agent/Cargo.toml", 2121, "6cce2c72d451bc810113e218e66e684c641847dd4db23bd2a8b23a4a4f8dac37"),
-    ("trillionnium/crates/trnm-worker-agent/build.rs", 22561, "3df732118aa591c0e61ae400ed523af75e51e9770a695412c33b1732af6a6e64"),
+    ("trillionnium/crates/trnm-worker-agent/build.rs", 22999, "31016f2a49492378e99d2c0f84be4c7d283d781e6a02e27aa0903c3488fe2ce0"),
     ("trillionnium/crates/trnm-worker-agent/build_worker_task_lock_aarch64.rs", 4137, "def4592d2889ca1cc240d71855546943213000957a8163721a43236596ceea48"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml", 513, "7cdba1ca33306f72e7361dc85f15746f619277e50c98e7ce4c07028cc1f42edc"),
-    ("trillionnium/crates/trnm-worker-task-state-boundary/build.rs", 10326, "45b6b1b7ed1c9305562d75017cff16975e97a627eba926a7e6019c9fc9ed3ebb"),
+    ("trillionnium/crates/trnm-worker-task-state-boundary/build.rs", 10565, "660551fa22428a7ffbf94c18a8e26e5e978581aba316812d52f11b0e9c7c2d72"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/task_lock.rs", 3762, "a656099ae97a6ca8d5b2ac4ef16b1aa4b9fd481a83b7efc2b3c728491bcd103f"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/task_lock_aarch64_build.rs", 12198, "52e4b9b65048454389ad026e32d227c866ad9edb50eda2150f437aedc816a3c6"),
 ];

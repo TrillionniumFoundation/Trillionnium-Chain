@@ -176,7 +176,14 @@
       "hia/platform/worker_ingress_consumer_v7/qualify.py",
       "hia/platform/worker_ingress_consumer_v7/transform.py",
       "hia/platform/worker_ingress_consumer_v7/worker.py",
-      "hia/tests/test_worker_ingress_consumer_v7.py"
+      "hia/tests/test_worker_ingress_consumer_v7.py",
+      "hia/platform/worker_ingress_flush_update_aarch64_v1/README.md",
+      "hia/platform/worker_ingress_flush_update_aarch64_v1/authoring.py",
+      "hia/platform/worker_ingress_flush_update_aarch64_v1/borrowed_operations.py",
+      "hia/platform/worker_ingress_flush_update_aarch64_v1/build.py",
+      "hia/platform/worker_ingress_flush_update_aarch64_v1/contract.py",
+      "hia/platform/worker_ingress_flush_update_aarch64_v1/elf_binding.py",
+      "hia/platform/worker_ingress_flush_update_aarch64_v1/cargo.py"
     ],
     "platform/worker-journal-ack-append": [
       "hia/platform/worker_journal_ack_append_v2/authoring/generate_emitter.py",
@@ -3811,6 +3818,65 @@
         "hia/platform/worker_task_lock_aarch64_v1/worker_task_lock.h",
         "hia/platform/worker_task_lock_aarch64_v1/borrowed_extents.py",
         "hia/platform/worker_task_lock_aarch64_v1/wide_path_binding.py"
+      ]
+    },
+    {
+      "id": "platform/worker-journal-file-stdio-aarch64-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Linux AArch64 ordinary Worker File protocol foundation. The source-owned HIA constructor emits the reviewed 12,288-byte image with an ordinary entry in prior RX zero padding and seven byte-identical retained callable File operations. Qualification requires actual HIA constructor execution, complete object and image binding, original C11/C++17 callers, all 63 retained callable scenarios, and all 35 original Rust/native ordinary protocol cases including eight closed-descriptor and six errno-only notification controls. The ARM test view changes only architecture constants and the explicit private filter dependency. This ownership record does not itself claim completed qualification, Ingress composition, Cargo selection, whole Worker/Node/chain integration, self-hosted compiler, activation, or retirement. Literal platform ISA is not counted as rewritten business HIA.",
+      "sources": [
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_file/observe.py",
+        "hia/platform/worker_journal_file/original.py",
+        "hia/platform/worker_journal_file/qualify.py",
+        "hia/platform/worker_journal_file/rust_reference.rs",
+        "hia/platform/worker_journal_file/verification.py",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/README.md",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/abi.json",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/abi_check.c",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/adapter_linux_aarch64.S",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/contract.py",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/observe.py",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/protocol_validation.py",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/verification.py",
+        "hia/platform/worker_journal_file_stdio_aarch64_v1/worker_journal_file.h"
+      ]
+    },
+    {
+      "id": "platform/worker-journal-ingress-snapshot-aarch64-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Linux AArch64 Ingress Snapshot v3 callable foundation. Two source-owned HIA constructors emit the complete reader image and relocatable owner. Five original HIA business Cores and all other functions remain unchanged; the existing explicit six-word actual-slice entry profile is independently qualified for these operations while the compiler/shared bounded API and original bounded references remain intact. Required qualification executes the original eight constructor cases plus two complete payload probes, all seven original Rust methods, sixteen ownership refusals, four C11/C++17 callers, full serde/UTF-8/owned-error lifetimes, and 105 entry refusals with 70 original Core comparisons and 15 wider-extent calls. This ownership record does not itself claim completed qualification, ordinary Ingress transport, Cargo selection, whole Worker/Node/chain integration, compiler self hosting, activation or retirement. Literal platform ISA is not counted as rewritten business HIA. The additive AArch64 static package binds these same six original objects to ordinary Rust and C/C++ consumers, with a deterministic archive, private internal names, complete relocation/text checks, exact original runtime imports, and unique file-backed RX mappings for all native text and platform PLT ranges. Its qualification preserves the complete original seven Rust methods, sixteen ownership refusals, four C11/C++17 consumers and original budgets, and adds actual ELF permission/mapping/payload refusal controls. Static callable consumer acceptance does not select an ordinary Worker or Cargo path.",
+      "sources": [
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/emitter.hepta",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/reader_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_decisions_aarch64_v1/borrowed_extents.py",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/README.md",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/abi.json",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/adapter_linux_aarch64.S",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/authoring/generate.py",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/borrowed_operations.py",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/build.py",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/contract.py",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/elf_binding.py",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/entry_guards.c.in",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/owner_sections.ld",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/reader_adapter_linux_aarch64.S",
+        "hia/platform/worker_journal_ingress_snapshot_v3/caller.c",
+        "hia/platform/worker_journal_ingress_snapshot_v3/qualify.py",
+        "hia/platform/worker_journal_ingress_snapshot_v3/rust_boundary.rs",
+        "hia/platform/worker_journal_ingress_snapshot_v3/rust_regression_tests.rs",
+        "hia/platform/worker_journal_ingress_snapshot_v3/worker_journal_ingress_snapshot_v3.h",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_static_v1/README.md",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_static_v1/build.py",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_static_v1/elf_binding.py",
+        "hia/platform/worker_journal_ingress_snapshot_aarch64_static_v1/owner_sections.ld"
       ]
     }
   ],

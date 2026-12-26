@@ -18,6 +18,8 @@ mod clock_direct_build;
 mod decisions_build;
 #[cfg(unix)]
 mod decisions_direct_build;
+#[cfg(unix)]
+mod ingress_flush_update_aarch64_build;
 #[path = "ingress_flush_update_current_build.rs"]
 mod ingress_flush_update_build;
 mod journal_append_line_break_build;
@@ -95,7 +97,13 @@ fn main() {
     if !direct_ack {
         ack_append_build::configure();
     }
-    ingress_flush_update_build::configure();
+    #[cfg(unix)]
+    let direct_flush = ingress_flush_update_aarch64_build::configure_if_selected();
+    #[cfg(not(unix))]
+    let direct_flush = false;
+    if !direct_flush {
+        ingress_flush_update_build::configure();
+    }
     private_owner_bridge_build::configure();
     if !direct_decisions_selected {
         decisions_build::configure();

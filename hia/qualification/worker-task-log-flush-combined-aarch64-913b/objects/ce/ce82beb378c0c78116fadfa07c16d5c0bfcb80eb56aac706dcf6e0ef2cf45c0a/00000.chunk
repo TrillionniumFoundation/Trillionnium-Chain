@@ -1,0 +1,6 @@
+
+thread 'main' (186) panicked at crates/trnm-worker-task-state-boundary/ingress_flush_update_aarch64_build.rs:98:9:
+assertion `left == right` failed: Flush source mode differs
+  left: 384
+ right: 420
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

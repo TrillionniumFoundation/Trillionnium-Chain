@@ -4,7 +4,7 @@ pub const PROFILE: &str = "aarch64-direct";
 pub const TOOLCHAIN_COMMIT: &str = "62649f3b05e84ef1309837de52958ca6df8fb923";
 pub const OBJECT_COUNT: usize = 30;
 pub const MANIFEST_BYTES: usize = 5507383;
-pub const MANIFEST_SHA256: &str = "5327b8d5ea59df91c8e5191820c0f6dc8f481c57f1335ea02d464b575b83de42";
+pub const MANIFEST_SHA256: &str = "65515938ebc42bb4b8fa7c2f585581e2d7921f69137d1b830ddbbeb371462e7f";
 pub const ARCHIVE_HEX_BYTES: usize = 2661765;
 pub const ARCHIVE_HEX_SHA256: &str = "ab82c94d8006fc437125e87e6c8fea9632b14893e8b89bf3aa7c1da00dcf44f6";
 pub const ARCHIVE_BYTES: usize = 1317162;
@@ -172,7 +172,7 @@ pub const SOURCES: &[(&str, usize, u32, &str)] = &[
     ("hia/tools/direct_target.py", 12500, 0o644, "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8"),
     ("hia/tools/toolchain.py", 14370, 0o644, "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"),
     ("trillionnium/crates/trnm-worker-agent/Cargo.toml", 2121, 0o644, "6cce2c72d451bc810113e218e66e684c641847dd4db23bd2a8b23a4a4f8dac37"),
-    ("trillionnium/crates/trnm-worker-agent/build.rs", 22561, 0o644, "3df732118aa591c0e61ae400ed523af75e51e9770a695412c33b1732af6a6e64"),
+    ("trillionnium/crates/trnm-worker-agent/build.rs", 22999, 0o644, "31016f2a49492378e99d2c0f84be4c7d283d781e6a02e27aa0903c3488fe2ce0"),
     ("trillionnium/crates/trnm-worker-agent/src/assigned.rs", 13232, 0o644, "4b7732cfa315a208a88038a4a23799a4ef1a5053b36b404484c5c0ccca0a9bd2"),
     ("trillionnium/crates/trnm-worker-agent/src/audit.rs", 158708, 0o644, "271d82088fa1fd2f48fe6adb6258699311ea1d8f8d4b7a47007d252bdd5d5051"),
     ("trillionnium/crates/trnm-worker-agent/src/command_runtime_parse.rs", 1271, 0o644, "1e71661e37996bec208bedf9c538ff657e109295cc326e0a2d19ddf5a9ab018d"),
@@ -183,7 +183,7 @@ pub const SOURCES: &[(&str, usize, u32, &str)] = &[
     ("trillionnium/crates/trnm-worker-agent/src/worker_journal.rs", 55846, 0o644, "70d4d00f92f3fed579a5a98a0d1ca9042eae0649088a98415c07c75f77366cc1"),
     ("trillionnium/crates/trnm-worker-agent/src/workflow_ops.rs", 10067, 0o644, "5390e49c3c1979e8c997e841e452bc6005d7d7dcc9394f372208df0ea4fb6185"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml", 513, 0o644, "7cdba1ca33306f72e7361dc85f15746f619277e50c98e7ce4c07028cc1f42edc"),
-    ("trillionnium/crates/trnm-worker-task-state-boundary/build.rs", 10326, 0o644, "45b6b1b7ed1c9305562d75017cff16975e97a627eba926a7e6019c9fc9ed3ebb"),
+    ("trillionnium/crates/trnm-worker-task-state-boundary/build.rs", 10565, 0o644, "660551fa22428a7ffbf94c18a8e26e5e978581aba316812d52f11b0e9c7c2d72"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/clock_build.rs", 8230, 0o644, "1956706a428c58df985ef6e7c25fa85634ffc1b426639df4fa1a1385d6d363f8"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/clock_direct_build.rs", 9006, 0o644, "c5d91ca79bcb2f0546c716b51261709177c46fa935abdab7fffd5a1c814e8a53"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/decisions_build.rs", 5449, 0o644, "2669c6ccab2c79469e5e210883040916145659c6b9befdb33a97e8175d8bb363"),

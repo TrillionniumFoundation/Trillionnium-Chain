@@ -1,0 +1,4 @@
+
+thread 'main' (140) panicked at crates/trnm-worker-task-state-boundary/log_append_aarch64_build.rs:33:9:
+Worker Log source path is a symlink
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

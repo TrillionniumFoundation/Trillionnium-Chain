@@ -104,7 +104,7 @@ fn invoke(
     scratch: &mut [u8; WORK_BYTES + 17],
 ) -> Result<u64, UpdateError> {
     // SAFETY: this uniquely named symbol is statically linked from the exact
-    // source-bound, import-free Selfhost object. All three allocations are
+    // source-bound native object. All three allocations are
     // live and disjoint for this synchronous call. The HIA entry validates
     // every extent and retains no address. The full u64 ABI return is checked,
     // including its otherwise-unused upper bits.

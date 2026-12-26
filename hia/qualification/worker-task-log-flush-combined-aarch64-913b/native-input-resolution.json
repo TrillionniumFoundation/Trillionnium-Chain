@@ -1,0 +1,269 @@
+[
+  {
+    "complete_original_label": "retained-native-inputs/usr/bin/aarch64-linux-gnu-ar",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 68704,
+      "sha256": "ab710af51185b923aad18061b0659ae20d21b262b13e1539b92c82207b40824b"
+    },
+    "occurrences": [
+      "qualified/fresh-four-arm-carriers-r1/products/log/result.json/archiver",
+      "qualified/fresh-retained-ack-native-r1/products/ack/result.json/archiver",
+      "qualified/fresh-retained-task-native-r1/products/qualification/package/result.json/tools/ar"
+    ],
+    "path": "/usr/bin/aarch64-linux-gnu-ar",
+    "resolution_kind": "same_fixed_image_original_native_capture",
+    "retained_physical": {
+      "identity": {
+        "bytes": 68704,
+        "sha256": "ab710af51185b923aad18061b0659ae20d21b262b13e1539b92c82207b40824b"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-native-arm64-publication-controls-c-r1/whitespace-native-equivalence-r1/native-result/native-tools/usr/bin/aarch64-linux-gnu-ar"
+    }
+  },
+  {
+    "complete_original_label": "retained-native-inputs/usr/bin/aarch64-linux-gnu-gcc-14",
+    "current_path_observation": null,
+    "declared_modes": [],
+    "identity": {
+      "bytes": 1121152,
+      "sha256": "fb051a6c58961fb6aec758acf50d7d0375eecff740d0706388092829e3fb7a41"
+    },
+    "occurrences": [
+      "qualified/fresh-retained-task-native-r1/products/qualification/package/result.json/tools/cc"
+    ],
+    "path": "/usr/bin/aarch64-linux-gnu-gcc-14",
+    "resolution_kind": "same_fixed_image_original_native_capture",
+    "retained_physical": {
+      "identity": {
+        "bytes": 1121152,
+        "sha256": "fb051a6c58961fb6aec758acf50d7d0375eecff740d0706388092829e3fb7a41"
+      },
+      "mode": 448,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/append-platform-authoring-r1/products/qualification/cc-retained"
+    }
+  },
+  {
+    "complete_original_label": "current-qualified-native-linker/aarch64-linux-gnu-ld.bfd",
+    "current_path_observation": null,
+    "declared_modes": [],
+    "identity": {
+      "bytes": 2499576,
+      "sha256": "5a284e435cdf41bc05d93f0683da12b8a42608b93c79e187e7d03fab6a22ddf4"
+    },
+    "occurrences": [
+      "qualified/fresh-retained-task-native-r1/products/qualification/package/result.json/tools/ld"
+    ],
+    "path": "/usr/bin/aarch64-linux-gnu-ld.bfd",
+    "resolution_kind": "same_fixed_image_original_native_capture",
+    "retained_physical": {
+      "identity": {
+        "bytes": 2499576,
+        "sha256": "5a284e435cdf41bc05d93f0683da12b8a42608b93c79e187e7d03fab6a22ddf4"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-combined-arm64-publication-controls-b-r1/qualified-native-linker-capture-r1/originals/aarch64-linux-gnu-ld.bfd"
+    }
+  },
+  {
+    "complete_original_label": "retained-native-inputs/usr/bin/g++",
+    "current_path_observation": null,
+    "declared_modes": [],
+    "identity": {
+      "bytes": 1121152,
+      "sha256": "ac4f48ec03aa3988b0c087fd8a0ae681c2922354b321065ff49911b8ab20db73"
+    },
+    "occurrences": [
+      "qualified/fresh-retained-task-native-r1/products/qualification/package/result.json/tools/c++"
+    ],
+    "path": "/usr/bin/g++",
+    "resolution_kind": "same_fixed_image_original_native_capture",
+    "retained_physical": {
+      "identity": {
+        "bytes": 1121152,
+        "sha256": "ac4f48ec03aa3988b0c087fd8a0ae681c2922354b321065ff49911b8ab20db73"
+      },
+      "mode": 448,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/reader-callable-validation-r1/products/qualification/c++17/compiler-retained"
+    }
+  },
+  {
+    "complete_original_label": "retained-native-inputs/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/cargo",
+    "current_path_observation": null,
+    "declared_modes": [
+      511
+    ],
+    "identity": {
+      "bytes": 40615904,
+      "sha256": "959e627e4d7b8d8b618d32ae7af795ce9f1544656822eb9d407b4fd76a4f53b0"
+    },
+    "occurrences": [
+      "qualified/actual-task-configuration-controls-r1/products/proof/result.json/tools/cargo",
+      "qualified/native-worker-qualification-r2/products/proof/result.json/tools/cargo"
+    ],
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/cargo",
+    "resolution_kind": "same_fixed_image_original_native_capture",
+    "retained_physical": {
+      "identity": {
+        "bytes": 40615904,
+        "sha256": "959e627e4d7b8d8b618d32ae7af795ce9f1544656822eb9d407b4fd76a4f53b0"
+      },
+      "mode": 511,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-original-oracle-r2/products/qualification/original-ack/append/cargo-retained"
+    }
+  },
+  {
+    "complete_original_label": "current-qualified-native-tools/cargo-clippy",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 1359816,
+      "sha256": "12a715d13f2880fd3c69ae47a924c9254b1aabe7dc035dbef62b74bc1f41a1d2"
+    },
+    "occurrences": [
+      "qualified/actual-task-configuration-controls-r1/products/proof/result.json/tools/cargo-clippy",
+      "qualified/native-worker-qualification-r2/products/proof/result.json/tools/cargo-clippy"
+    ],
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/cargo-clippy",
+    "resolution_kind": "same_fixed_image_original_native_capture",
+    "retained_physical": {
+      "identity": {
+        "bytes": 1359816,
+        "sha256": "12a715d13f2880fd3c69ae47a924c9254b1aabe7dc035dbef62b74bc1f41a1d2"
+      },
+      "mode": 493,
+      "path": "/Users/qianqi/chain-hia-913b-worker-log-cargo-arm64-publication-controls-b-r1/five-original-native-tools-capture-r1/originals/cargo-clippy"
+    }
+  },
+  {
+    "complete_original_label": "current-qualified-native-tools/cargo-fmt",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 3715536,
+      "sha256": "0ab8e9f733c46dc1b3e0c6588553526822b9ef2eb5260ff628fac422f3831836"
+    },
+    "occurrences": [
+      "qualified/actual-task-configuration-controls-r1/products/proof/result.json/tools/cargo-fmt",
+      "qualified/native-worker-qualification-r2/products/proof/result.json/tools/cargo-fmt"
+    ],
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/cargo-fmt",
+    "resolution_kind": "same_fixed_image_original_native_capture",
+    "retained_physical": {
+      "identity": {
+        "bytes": 3715536,
+        "sha256": "0ab8e9f733c46dc1b3e0c6588553526822b9ef2eb5260ff628fac422f3831836"
+      },
+      "mode": 493,
+      "path": "/Users/qianqi/chain-hia-913b-worker-log-cargo-arm64-publication-controls-b-r1/five-original-native-tools-capture-r1/originals/cargo-fmt"
+    }
+  },
+  {
+    "complete_original_label": "current-qualified-native-tools/clippy-driver",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 17043928,
+      "sha256": "8b39f6755f61645a6c5a4bd1a43f05288c9ceb1ec3a8a9de43d9a1cc0b42a9bc"
+    },
+    "occurrences": [
+      "qualified/actual-task-configuration-controls-r1/products/proof/result.json/tools/clippy-driver",
+      "qualified/native-worker-qualification-r2/products/proof/result.json/tools/clippy-driver"
+    ],
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/clippy-driver",
+    "resolution_kind": "same_fixed_image_original_native_capture",
+    "retained_physical": {
+      "identity": {
+        "bytes": 17043928,
+        "sha256": "8b39f6755f61645a6c5a4bd1a43f05288c9ceb1ec3a8a9de43d9a1cc0b42a9bc"
+      },
+      "mode": 493,
+      "path": "/Users/qianqi/chain-hia-913b-worker-log-cargo-arm64-publication-controls-b-r1/five-original-native-tools-capture-r1/originals/clippy-driver"
+    }
+  },
+  {
+    "complete_original_label": "retained-native-inputs/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+    "current_path_observation": null,
+    "declared_modes": [
+      511
+    ],
+    "identity": {
+      "bytes": 2333568,
+      "sha256": "db0c9200524653ed0ff20a2950b49402879887ad4932c4de18606df9de5cf3d9"
+    },
+    "occurrences": [
+      "qualified/actual-task-configuration-controls-r1/products/proof/result.json/tools/rustc",
+      "qualified/native-worker-qualification-r2/products/proof/result.json/tools/rustc"
+    ],
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+    "resolution_kind": "same_fixed_image_original_native_capture",
+    "retained_physical": {
+      "identity": {
+        "bytes": 2333568,
+        "sha256": "db0c9200524653ed0ff20a2950b49402879887ad4932c4de18606df9de5cf3d9"
+      },
+      "mode": 511,
+      "path": "/Users/qianqi/chain-hia-913b-worker-ack-aarch64-product-r1/ack-original-oracle-r2/products/qualification/original-ack/append/rustc-retained"
+    }
+  },
+  {
+    "complete_original_label": "current-qualified-native-tools/rustdoc",
+    "current_path_observation": null,
+    "declared_modes": [
+      511
+    ],
+    "identity": {
+      "bytes": 16728448,
+      "sha256": "d92720efab2830957ef332a7c4b3386f7177bae34a457b601344f6f3f629d60f"
+    },
+    "occurrences": [
+      "qualified/actual-task-configuration-controls-r1/products/proof/result.json/tools/rustdoc",
+      "qualified/native-worker-qualification-r2/products/proof/result.json/tools/rustdoc"
+    ],
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustdoc",
+    "resolution_kind": "same_fixed_image_original_native_capture",
+    "retained_physical": {
+      "identity": {
+        "bytes": 16728448,
+        "sha256": "d92720efab2830957ef332a7c4b3386f7177bae34a457b601344f6f3f629d60f"
+      },
+      "mode": 511,
+      "path": "/Users/qianqi/chain-hia-913b-worker-log-cargo-arm64-publication-controls-b-r1/five-original-native-tools-capture-r1/originals/rustdoc"
+    }
+  },
+  {
+    "complete_original_label": "current-qualified-native-tools/rustfmt",
+    "current_path_observation": null,
+    "declared_modes": [
+      493
+    ],
+    "identity": {
+      "bytes": 5085904,
+      "sha256": "bcf95b78e41f5de49d4e2f736f03cfff47ae135515edaaa984921d5256f18d63"
+    },
+    "occurrences": [
+      "qualified/actual-task-configuration-controls-r1/products/proof/result.json/tools/rustfmt",
+      "qualified/native-worker-qualification-r2/products/proof/result.json/tools/rustfmt"
+    ],
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustfmt",
+    "resolution_kind": "same_fixed_image_original_native_capture",
+    "retained_physical": {
+      "identity": {
+        "bytes": 5085904,
+        "sha256": "bcf95b78e41f5de49d4e2f736f03cfff47ae135515edaaa984921d5256f18d63"
+      },
+      "mode": 493,
+      "path": "/Users/qianqi/chain-hia-913b-worker-log-cargo-arm64-publication-controls-b-r1/five-original-native-tools-capture-r1/originals/rustfmt"
+    }
+  }
+]

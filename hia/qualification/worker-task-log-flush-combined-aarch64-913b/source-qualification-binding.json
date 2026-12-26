@@ -1,0 +1,816 @@
+{
+  "all_original_qualification_source_roots_unchanged": true,
+  "all_qualified_source_files_byte_and_mode_identical": true,
+  "arm_and_x64_whole_source_identity_equal": true,
+  "complete_source_inverse": {
+    "identity": {
+      "bytes": 54523,
+      "sha256": "e9064d42c240fe3f87e597ed8cc936a505e974909cbd9c0707d08ce42ba2a501"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-combined-arm64-publication-b-r1/qualified-source-gates-r1/complete-source-inverse.json"
+  },
+  "postqualification_code_changes": [],
+  "postqualification_metadata_changes": {},
+  "product_changes": {
+    "config/hia-migration-additions-v2.json": {
+      "blob": "d94236fcc9144584c955c40d5131869d5fe9ed59",
+      "identity": {
+        "bytes": 311024,
+        "sha256": "8ec937b29f2762d30dd3235c26742731f859469fe7720a96d292d6ad95fdb9c6"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "blob": "4e2084fbbd6345de209c37fff09918af1f93c613",
+      "identity": {
+        "bytes": 881928,
+        "sha256": "3fc57d9d85943027035af419751f71746336a666d632f546df64535f0c89b80a"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_ingress_flush_update_aarch64_v1/README.md": {
+      "blob": "32e97db7a1a4aeea023b3c5cef11c5a49c572ca0",
+      "identity": {
+        "bytes": 2950,
+        "sha256": "f7c71f2e2f6710ee736ba85136d5f47c79428a629f844d854e28fd042ca73c89"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_ingress_flush_update_aarch64_v1/authoring.py": {
+      "blob": "389215f29a65bd27a447dd1fe02e75917aaebe62",
+      "identity": {
+        "bytes": 5880,
+        "sha256": "ec1ca7cf136cf8d3abe39da095aaeac33bb649273f9b56aaeb3df919fd069fb2"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_ingress_flush_update_aarch64_v1/borrowed_operations.py": {
+      "blob": "c487b58b0d49ccc02d5ba4dc275f93349710c689",
+      "identity": {
+        "bytes": 5193,
+        "sha256": "0184bc690ec7660964af8bfa11e53e19895d6a8d4a69d7f34a9129c4243bb879"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_ingress_flush_update_aarch64_v1/build.py": {
+      "blob": "429708405e433c82a6545051c4708704dc614209",
+      "identity": {
+        "bytes": 22732,
+        "sha256": "f4bfd028f49bb89fbfee1ba9d14db8c4a412fadc3aff217d8f10221705043bf6"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_ingress_flush_update_aarch64_v1/cargo.py": {
+      "blob": "7828bc9e62ed34daeeb03500876436bdc53f5444",
+      "identity": {
+        "bytes": 17303,
+        "sha256": "c43e339ea0c4a7de8bf21a2fc57af7afc7058b287223a7927659aa37ce37d37e"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_ingress_flush_update_aarch64_v1/contract.py": {
+      "blob": "f83f162d20e79bf483a9fdbe28cd457e5899c7dd",
+      "identity": {
+        "bytes": 2089,
+        "sha256": "737100e1dd754732de9c20f3901873c4e5556f20d6d827d37094b58110eb17c5"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_ingress_flush_update_aarch64_v1/elf_binding.py": {
+      "blob": "044e2602510320eb379e2dae2b5101fc21c6ca63",
+      "identity": {
+        "bytes": 2373,
+        "sha256": "5d2ac15290038ff3fb9790f450cfdce031b74bfae7caa782748d5e9997cfcd08"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_file_stdio_aarch64_v1/README.md": {
+      "blob": "fba5b1f5f2b858d6d3919191dee4162623c6c0eb",
+      "identity": {
+        "bytes": 2799,
+        "sha256": "a791c121b9237937608d8d3c08795a5590beadf6d8b2dde46e6a89e059ce7ab4"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_file_stdio_aarch64_v1/abi.json": {
+      "blob": "d720372f1bc03f2fa5271c37cee289ee5b6debce",
+      "identity": {
+        "bytes": 1770,
+        "sha256": "982c0c001d8e77ae875a145f54bd760697dad0c8227fdcb174530c0b7211fba1"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_file_stdio_aarch64_v1/abi_check.c": {
+      "blob": "20812a977817d4ad3a448cee65a6f77273488935",
+      "identity": {
+        "bytes": 3220,
+        "sha256": "96a442446cc3455761a0caeb1811140d3c95a08fa5a77b85289cf15046ddf695"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_file_stdio_aarch64_v1/adapter_linux_aarch64.S": {
+      "blob": "3103216d569d3f69c523db7510111517749d539e",
+      "identity": {
+        "bytes": 20663,
+        "sha256": "ca04c85d3c6c3f89c87c2afb2ff080ed1fc6a1706a6d11aef82863f6e702722e"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_file_stdio_aarch64_v1/authoring/generate_emitter.py": {
+      "blob": "183b6a3f9f099a46cf6604c52e38836e14d71313",
+      "identity": {
+        "bytes": 3287,
+        "sha256": "0c79071451c8c1133140584f66560d5a20b0a864742a268a3de6e8642d4b9c85"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_file_stdio_aarch64_v1/contract.py": {
+      "blob": "83763b85b14baa14dcdf3e0b6502a0f54b31ba59",
+      "identity": {
+        "bytes": 2642,
+        "sha256": "0d238c97584778c5bf3f66206652e216e8d89318b68b852f18c88c7ca4783b54"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_file_stdio_aarch64_v1/emitter.hepta": {
+      "blob": "cdf31e72bcf1894704740deacf6b987af0d9461c",
+      "identity": {
+        "bytes": 132267,
+        "sha256": "cef1ac5830dc32804c950056080061dd764e5ec2c6e7c71824b3cf8653ea9e3e"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_file_stdio_aarch64_v1/observe.py": {
+      "blob": "d2f2358eaf518cc8e038d25d0314d69319e43faf",
+      "identity": {
+        "bytes": 21451,
+        "sha256": "d64a0dba01c589e81656091c420a0668443db09ab576a3dce31861cfdf685c75"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_file_stdio_aarch64_v1/protocol_validation.py": {
+      "blob": "b6b66c6351366ad78cd5ef2f9e83c34dbd2d3670",
+      "identity": {
+        "bytes": 8350,
+        "sha256": "f74c8879cf60ad3682796af03fee6a2d4165873c1fc9377612b89cb8cc0f04fa"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_file_stdio_aarch64_v1/verification.py": {
+      "blob": "26691ad4527d7c1ec76a6d27964bd285e86b6536",
+      "identity": {
+        "bytes": 9136,
+        "sha256": "4238162eb2300c937dcf5ca604d1ff08586f5678d14e1fd2fa07ca19e6e33276"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_file_stdio_aarch64_v1/worker_journal_file.h": {
+      "blob": "d33ab2e9c5aa3cd4a4120dec9bf2c29b4b45d7a0",
+      "identity": {
+        "bytes": 3395,
+        "sha256": "8864e8eaa435e07410552daf6c03e10d5221722714cb0858f92fc4c7adff0e31"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_static_v1/README.md": {
+      "blob": "4524f33576c5e40e77bf782dc477e6c0e2afc105",
+      "identity": {
+        "bytes": 2355,
+        "sha256": "7d224fde2cf85e0269756de9f855bb448d68db0848fe361b4901f3b00c5db8ed"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_static_v1/build.py": {
+      "blob": "a849d4b306eae8626a3f632454464fef4b40408f",
+      "identity": {
+        "bytes": 19682,
+        "sha256": "7cd6ddba654e84799f9944a5a2e0e7465af3244df8aa96fbef13b1d5135a267c"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_static_v1/elf_binding.py": {
+      "blob": "629295ba634be0932437df2aeb23d6a0dbcd2356",
+      "identity": {
+        "bytes": 7644,
+        "sha256": "d7679ed64a4599b4987b30b4b15c1d415a8e16696324bce11fdea655af02b30a"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_static_v1/owner_sections.ld": {
+      "blob": "8b8f1718ec4c292868c314527d7980243d827450",
+      "identity": {
+        "bytes": 506,
+        "sha256": "10809e3e68c90bc623e2218d00a9663f1a942a1541299996675b3efccc4d2659"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/README.md": {
+      "blob": "632668c2e2ba0a9e0728d533038e3845010c7a9c",
+      "identity": {
+        "bytes": 4812,
+        "sha256": "f60dbdc17d4afb1341bc9009cabd791078b819d014b8aa98e63d14f9ef4697bf"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/abi.json": {
+      "blob": "a134409d3192e3a7637a8e00d8c99ed8d7b8c88f",
+      "identity": {
+        "bytes": 1684,
+        "sha256": "bb0574e04ebb0659d641bd6e3bc3afc373442a36c71bfcfc16568f25e313e217"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/adapter_linux_aarch64.S": {
+      "blob": "2eb7b07e5f9c73c280088cf9acd54bd677a56ce8",
+      "identity": {
+        "bytes": 16374,
+        "sha256": "7e92051cc6800ebbf575c6e8fac5b539b2a921f7562d4a71bd49d60658873e3e"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/authoring/generate.py": {
+      "blob": "9cad79aae479798d25797dd902b02524f71fd1df",
+      "identity": {
+        "bytes": 6967,
+        "sha256": "ff610bc0b825e5e8aea56801b2f52fc059a4d39d2e97cd2f0e96cd52df627479"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/borrowed_operations.py": {
+      "blob": "d77084a5c45b630254fece13603d1f95797c8aa4",
+      "identity": {
+        "bytes": 5021,
+        "sha256": "bd3ae9d4424da4530ccba0b1ebbf2cfa03888037169578c09f77b00f3f962a33"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/build.py": {
+      "blob": "92676f4353c7b82668650a1afcaa9aa1cee3f42e",
+      "identity": {
+        "bytes": 11716,
+        "sha256": "bfc56c1c7625836d7d8a477c05f11b5c75330f8c593713875a24810165a2caa3"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/contract.py": {
+      "blob": "525dfc6f615490748e0a7465036b302240fe607b",
+      "identity": {
+        "bytes": 12453,
+        "sha256": "d5a18d7a5e033c2b8fceb71bf1f7cc5396cdcb95d2b1f043275da80bf8f9cefd"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/elf_binding.py": {
+      "blob": "36f1174ae68e971dd45ffb7fbf6a24749f6d0ff7",
+      "identity": {
+        "bytes": 4911,
+        "sha256": "faa0474641e256c7cac806c8f3a29765243a80a67ec94ab99bbdd4e1691a313a"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/emitter.hepta": {
+      "blob": "9e0bdee4f488e761dc8ad875b394958fc82059eb",
+      "identity": {
+        "bytes": 147603,
+        "sha256": "f97958a94eada14c1f0b8f685965f3b6feee7a6e55eef59d9e0666215a217dc0"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/entry_guards.c.in": {
+      "blob": "b198fd652a29250755f6f0fc6f64b52c5e4198e8",
+      "identity": {
+        "bytes": 6441,
+        "sha256": "fd90dcdcfd16ea677cfe2a8eaaa19807b3442d86092b0e7a0c7e328457d7df29"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/owner_sections.ld": {
+      "blob": "a74bea153c791819ed0545533d73a39f180ef677",
+      "identity": {
+        "bytes": 498,
+        "sha256": "998915be84b79d04ecd86bbc4197df128b4c91351e99b330ef26fb4577c3121e"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/reader_adapter_linux_aarch64.S": {
+      "blob": "88e510999a41cb4484338d6527943bf47c42ada0",
+      "identity": {
+        "bytes": 10340,
+        "sha256": "f02b7f3163b1f64a018ca54c9b153bc849050b2f55d6235882dfe404a8712a95"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/worker_journal_ingress_snapshot_aarch64_v1/reader_emitter.hepta": {
+      "blob": "700e2726b1f1f3c1404ce8d51bda349c73e2b6ad",
+      "identity": {
+        "bytes": 114037,
+        "sha256": "cb931616869148091d973f01a28135da1a0e63a3017f91fa142e57a0e88840ed"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "blob": "48e27b2be774b4e2ef30f16b6b6478e5be452f3b",
+      "identity": {
+        "bytes": 22999,
+        "sha256": "31016f2a49492378e99d2c0f84be4c7d283d781e6a02e27aa0903c3488fe2ce0"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_ingress_flush_update_aarch64.rs": {
+      "blob": "7ad366651eb4917fbac90d2c0cdb002368eaae7e",
+      "identity": {
+        "bytes": 1342,
+        "sha256": "b211fd53062a7123eb96b11e615482571fbdce9c090e45baa42ae87f4a79f02b"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_group_signal_binding.rs": {
+      "blob": "142c168572c881d046c5c6be3b7d356d83dadac3",
+      "identity": {
+        "bytes": 3320,
+        "sha256": "57e3a61c4eb27abbf322b103a45c610ba5ee23b5b155c2a671fd920674bf4454"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_group_signal_manifest.json": {
+      "blob": "dd8bdd79147ba67667fcab86fb46e4cade9f85c3",
+      "identity": {
+        "bytes": 19609,
+        "sha256": "a4600f649c4b5e0086ba1e4da60e40f73f4e5d7c46f7a80a9e64827df7d3c935"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_binding.rs": {
+      "blob": "3f5c5a56f1a8bd5e2f1b7fdde4ea7f8154d96295",
+      "identity": {
+        "bytes": 3257,
+        "sha256": "74c40739ae918bb540322de248b706c7e524c1e5c6fc0c47992081174e2027d9"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_manifest.json": {
+      "blob": "9bc73516e23f32fa817629e3cf633d91cacd468d",
+      "identity": {
+        "bytes": 19118,
+        "sha256": "fb0b6b068fbf03f784054353b86e52200a79601126ad21100dd3eb23ebf8fe46"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_binding.rs": {
+      "blob": "a0abb13938d96522f30ff171150d80e9369a041c",
+      "identity": {
+        "bytes": 2820,
+        "sha256": "1a36fb6b9d1158bb348c0c82e23aab33eaa84c6773155e5e0e5cf306db01e1ea"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_manifest.json": {
+      "blob": "3b95cec5fc2f03d38a7ac467255159b39840e291",
+      "identity": {
+        "bytes": 17238,
+        "sha256": "2bd7b4afcf3577b5f9481a1eb05bfae26372f9a77a67fe38868fcceb8be84c9b"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_process_aarch64_binding.rs": {
+      "blob": "4a862b89b7bdb45755d95a9708dd9dae2086e005",
+      "identity": {
+        "bytes": 7555,
+        "sha256": "fcaad8c59a707d69911accd0b29d3e21af2d01de7c40ddfde4517a64761e91b0"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_process_aarch64_manifest.json": {
+      "blob": "1631ac2df3acf605240f2abc37024ce5f0607585",
+      "identity": {
+        "bytes": 98766,
+        "sha256": "6dcb5b34973268575fed4ba1eebf67211618d246b7f766a346f207010bd37221"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_waitid_binding.rs": {
+      "blob": "3a9e8016d5d8f7e7ec92c38d31ad0715ae4d35c7",
+      "identity": {
+        "bytes": 3271,
+        "sha256": "a86a0e272c6eabdaec707efb73fa176199e81e0d6c4a64aefcc83c09c8bbfce7"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_waitid_manifest.json": {
+      "blob": "5e74f0c7c445842e42810137c3cb752e42acfeb6",
+      "identity": {
+        "bytes": 19189,
+        "sha256": "a923e81bdf6f62c2246a299acc45e2b0279f4f7e49c989b5f4dc4ef25aaff5dc"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/build.rs": {
+      "blob": "e2ea4a1e7d2d2d7748cd14b397a2a54100fffd27",
+      "identity": {
+        "bytes": 10565,
+        "sha256": "660551fa22428a7ffbf94c18a8e26e5e978581aba316812d52f11b0e9c7c2d72"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/ingress_flush_update_aarch64_build.rs": {
+      "blob": "1190b4d61ef1d58ffcd5a4e51ee6a32dfdc70064",
+      "identity": {
+        "bytes": 10625,
+        "sha256": "d8445137f1a6daf94a328d35c58f1d1b26d43e9b45885c3df2db256cfbbf8c4b"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_binding.rs": {
+      "blob": "fa6539baf9eeb12af9155ff4654e38cf070d0f29",
+      "identity": {
+        "bytes": 12112,
+        "sha256": "db244d7185e5e190c2d0705f30226233573d22b454ddf3bd9b2f9af335e00bf6"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json": {
+      "blob": "d8948eb1f9593414c458474d8cf7d7dd070b10c2",
+      "identity": {
+        "bytes": 22310,
+        "sha256": "c2ac2511fcdd68db67986f40469edb96aae79520d583731ce70d1febc3342086"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/ack_append_binding.rs": {
+      "blob": "d55fdfb90bdc7c022a393d28d63b663ca4060cbc",
+      "identity": {
+        "bytes": 68386,
+        "sha256": "c24a68784a27ab5f4f2cd0a5eedc3b986dbc71e0fcafb93b7c1225b1a716ded4"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/ack_append_source.json": {
+      "blob": "bbcdc59ad6ef19371b1bfa3824fe4f14e127404e",
+      "identity": {
+        "bytes": 91420,
+        "sha256": "e93623f8b525e75182228b3ad595df1db582862fc2832a8248820198d650ae28"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/ingress_flush_update_binding.rs": {
+      "blob": "7bcac726867bedd6c8c27402ae6b0e17aae8276a",
+      "identity": {
+        "bytes": 50924,
+        "sha256": "ea9cbeb4225fd0ea8eb8945b039a40abe0c0ed6d076ec37019c7e82d833b0332"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/ingress_flush_update_source.json": {
+      "blob": "e76ae3c530dcbd69b2db9414418b2ae1ce066c2d",
+      "identity": {
+        "bytes": 63937,
+        "sha256": "8d2b3021dd64a0458c93d737098c7c80aa7cd9ed6b55b0785d2777756d26c225"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/log_append_binding.rs": {
+      "blob": "539800d13a0155d4075c1075c6f001a2223609fb",
+      "identity": {
+        "bytes": 72761,
+        "sha256": "5d990a7e18ed972e8777db9aa70f28846cdf8327a13994fb20f9e8194f3c54d4"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/log_append_source.json": {
+      "blob": "bf3a5db6d74573ab8aa6f471b8cc036ef53755b1",
+      "identity": {
+        "bytes": 92783,
+        "sha256": "845b20bd45d350d239d025f3ed4c51d1d1b965a9d0ffccf6a6b602e757574e7f"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/task_lock_binding.rs": {
+      "blob": "0aa49cabf9a00842a4636cc15783290f636e34f1",
+      "identity": {
+        "bytes": 65859,
+        "sha256": "9fe174a83f5b0ca8e2ad79e3814ac8da1af6ba23dd0ddce4494e262461c0e7e4"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/task_lock_source.json": {
+      "blob": "1e84df5c1dda13f1ce351e11a3e6d442522e9854",
+      "identity": {
+        "bytes": 82031,
+        "sha256": "68c94971d4bea1009d0d2cfeafdcbd84dcb957d719a717feab13372a73a71a5c"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/worker_clock_binding.rs": {
+      "blob": "6b3a47fba326c097fbf9bb79189cacdf84a490ad",
+      "identity": {
+        "bytes": 52335,
+        "sha256": "ca35c9aeb3a99c0c4e073cfb2c9c951c2d644c3997de1019e1aeb1ed5872288a"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/worker_clock_source.json": {
+      "blob": "8f807a7578fd4758482c96626cd30688c5f35170",
+      "identity": {
+        "bytes": 66407,
+        "sha256": "c0b8b97a7fb3635cc5c1686590086c8c06438321aed40ffd0520a93635eb656d"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/worker_decisions_binding.rs": {
+      "blob": "6477c49febff480aef04840722c43ae7708b87e6",
+      "identity": {
+        "bytes": 59902,
+        "sha256": "5c1e8c2cd0348f9a0485569b6ed8e942933e4ad41bbf42b2c9cb8839cfab3829"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/worker_decisions_source.json": {
+      "blob": "723eb8a20a5d4675b166b72c0a3ccb8486f6c498",
+      "identity": {
+        "bytes": 94180,
+        "sha256": "ed6415375f2ec098be6453682e11c7c99ff438c7f878d05c9fb9a3012f3777af"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_aarch64_v1/ingress_flush_update_binding.rs": {
+      "blob": "ee32ec2e47c9bc231f86bbca99d8a18ddb4e4e5c",
+      "identity": {
+        "bytes": 57627,
+        "sha256": "cc6c3fa55085aef600068556f364db29a6b2e28136ca07fd71f87d5e9e6a506a"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_aarch64_v1/ingress_flush_update_direct.hex": {
+      "blob": "5a0162a395f9bfbfa64ccd0644b17a17b0cec726",
+      "identity": {
+        "bytes": 295237,
+        "sha256": "7d28cc0961ab6d0dda2671dd7beaf6a04b46cb81db5dbd6c40a23d793334d3db"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_aarch64_v1/ingress_flush_update_source.json": {
+      "blob": "648634d8a265670ef4333703e41a1561dfc1f4ba",
+      "identity": {
+        "bytes": 87520,
+        "sha256": "037ed22eed17e2946f4c52ce295339f315a7493d6b543236bb00ecac021d293a"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_aarch64_v1/log_append_binding.rs": {
+      "blob": "3cbc3562a679fa01732b7645d90704b628e07001",
+      "identity": {
+        "bytes": 17627,
+        "sha256": "cbf672e0cd415ab3811e4fe3831681995f146b4effe75750be7cb36c40786d02"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_aarch64_v1/log_append_source.json": {
+      "blob": "3348cc58353bf5143998806bf37ecb45cbfc4462",
+      "identity": {
+        "bytes": 26888,
+        "sha256": "92828abe4314fe303e91ae1713305d19c463fe132d0eb879cdd18d0519fd326e"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_binding.rs": {
+      "blob": "50e285df30adc3381f99552bbf0aaacc10361a7b",
+      "identity": {
+        "bytes": 8802,
+        "sha256": "7abc75acad3f6eeb9f4cb1e750a3a1019413f18e810b685fe04034315116e794"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_source.json": {
+      "blob": "8ac213e44258330090668d4f6b912267e83df74e",
+      "identity": {
+        "bytes": 31515,
+        "sha256": "59b16ac7683c7faa1032d66236f622a088d32da03db86f541cf71b457fac8087"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_aarch64_binding.rs": {
+      "blob": "b43b7efb245bd238e7fcdcacc9b41f3e5e02ead7",
+      "identity": {
+        "bytes": 5445,
+        "sha256": "3836477ce1335cbaaddf7c89c93a24ff1dbed1a9cb6d8ee630183961d2466466"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_aarch64_manifest.json": {
+      "blob": "1993233c448aa58c96b8cea4758df4fc11fc47df",
+      "identity": {
+        "bytes": 25201,
+        "sha256": "3c48065488ee0ce8b54b356646e34a8a389c340d34f53e4d85ffb19c9ace940a"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_aarch64_binding.rs": {
+      "blob": "7c1582f71aa072d144096440dd9830ad486f555f",
+      "identity": {
+        "bytes": 29050,
+        "sha256": "e5dc301f85c4a58b9367fbc95894ab37fa9e5d9e13e7409e632a8603a1fe4f96"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_aarch64_manifest.json": {
+      "blob": "f5d8ad9930a8554a613c0200406e3a3a9afcefbf",
+      "identity": {
+        "bytes": 5507383,
+        "sha256": "65515938ebc42bb4b8fa7c2f585581e2d7921f69137d1b830ddbbeb371462e7f"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/ingress_flush_update.rs": {
+      "blob": "e5dfd9f14c1c9683f78205c39ff2e4cdab1164c4",
+      "identity": {
+        "bytes": 7216,
+        "sha256": "2be965df52d944704c1959efd256ad1acc9c088ad697d28252377bffade967c8"
+      },
+      "kind": "blob",
+      "mode": "100644",
+      "posix_mode": 420
+    }
+  },
+  "publication_source_map": {
+    "identity": {
+      "bytes": 2113592,
+      "sha256": "5ca873cc98947029b18d8afaee85fc8c12e618808b59b94725e4c8391a021c1f"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-combined-arm64-publication-b-r1/qualified-source-gates-r1/publication-source-map.json"
+  },
+  "qualified_runtime_instructions_unchanged": true,
+  "qualified_source_map": {
+    "identity": {
+      "bytes": 2113592,
+      "sha256": "5ca873cc98947029b18d8afaee85fc8c12e618808b59b94725e4c8391a021c1f"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/qualified-x64-metadata-admission-r3/source-after.json"
+  },
+  "requalification_claimed": false,
+  "schema": "trnm.worker-task-log-flush.exact-qualification-to-publication-sources.v1",
+  "source_count": 10931,
+  "source_gate": {
+    "identity": {
+      "bytes": 79067,
+      "sha256": "ce2bb71e03277463d0e3d44fe6f8bb3a809c293e3d9650fa2d3c840f25d1666d"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-combined-arm64-publication-b-r1/qualified-source-gates-r1/result.json"
+  },
+  "whole_source_map_byte_identical": true
+}

@@ -14,28 +14,28 @@
         "-Wextra",
         "-Werror",
         "-c",
-        "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/repository/hia/platform/worker_waitid_v1/abi_check.c",
+        "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/repository/hia/platform/worker_waitid_v1/abi_check.c",
         "-o",
-        "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/abi-check.o"
+        "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/abi-check.o"
       ],
-      "cwd": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/repository",
       "record": {
-        "bytes": 1085,
+        "bytes": 1030,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-00.json",
-        "sha256": "bfe991abb0d35a7cc2afd87cae9a6bc0e45c3aabb0612c934a9a264d412cd3bc"
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-00.json",
+        "sha256": "ffc2fc4739e2936cdd1d94950af910562d46f56d4a4fc4a961a28d97e4b41616"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-00.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-00.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-00.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-00.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -47,24 +47,24 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/repository",
       "record": {
-        "bytes": 824,
+        "bytes": 791,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-01.json",
-        "sha256": "e2d15de17bfa399a4c3a5fa49b2053654edc88a07182601356ef56b8b491e70f"
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-01.json",
+        "sha256": "603150d30afdd51f9ba9cb1c010b98d77a3d104bd460cb3d866bdc7123595fd9"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-01.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-01.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 41,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-01.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-01.stdout.raw",
         "sha256": "5fb4f3497f0e7c05a15064dda1f4d8c90369da070cb70bab040b7b9099c6780b"
       }
     },
@@ -77,24 +77,24 @@
         "--porcelain=v1",
         "--untracked-files=no"
       ],
-      "cwd": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/repository",
       "record": {
-        "bytes": 858,
+        "bytes": 825,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-02.json",
-        "sha256": "ce2ee3f3f79621255d31fcd7eefeda112d2348a82e543d92623dfa208b90ed6b"
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-02.json",
+        "sha256": "46938e1b9b984181a53ac5850c0ca2b3f13e34e7c41e47601b465f392dd47bf9"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-02.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-02.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-02.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-02.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -102,30 +102,30 @@
       "argv": [
         "/proc/self/fd/3"
       ],
-      "cwd": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/repository",
       "record": {
-        "bytes": 1022,
+        "bytes": 978,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-03.json",
-        "sha256": "e2dc35de976a8435c4e1eeae8302454bded6c5ef5e3d21541ab4a592a5f57704"
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-03.json",
+        "sha256": "94743dc576c0fe243f4e658a679ac54761cf5523f6e333d13ad0452f54e2e7f4"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-03.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-03.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdin": {
         "bytes": 9644,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-03.stdin.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-03.stdin.raw",
         "sha256": "ebd498ab49fac0fa70503475031509c06470ed27a42f0e16a92c8a257373e22a"
       },
       "stdout": {
         "bytes": 10232,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-03.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-03.stdout.raw",
         "sha256": "7d9f935327f9a6d35a6dcc244a882a51cbc37b8ba8745073319e35a4f1630a84"
       }
     },
@@ -134,27 +134,27 @@
         "/usr/bin/x86_64-linux-gnu-objcopy",
         "--redefine-sym",
         "f0=trnm_worker_waitid_step_hia_v1",
-        "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/worker-waitid-step-original.o",
-        "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/worker-waitid-step.o"
+        "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/worker-waitid-step-original.o",
+        "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/worker-waitid-step.o"
       ],
-      "cwd": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/repository",
       "record": {
-        "bytes": 1113,
+        "bytes": 1058,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-04.json",
-        "sha256": "4847ed36bd6265b0e34a5f3640888fcb35362ff29f48f4ace3c4f6f0687fa24b"
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-04.json",
+        "sha256": "686d8b6ae7d7895109d1597d10a8ad80357830cb7927facc5925f07e8321d654"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-04.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-04.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-04.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-04.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -163,27 +163,27 @@
         "/usr/bin/x86_64-linux-gnu-as",
         "--64",
         "-o",
-        "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/worker-waitid-transport.o",
-        "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/repository/hia/platform/worker_waitid_v1/linux_x64.S"
+        "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/worker-waitid-transport.o",
+        "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/repository/hia/platform/worker_waitid_v1/linux_x64.S"
       ],
-      "cwd": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/repository",
       "record": {
-        "bytes": 1038,
+        "bytes": 983,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-05.json",
-        "sha256": "4925e75ab3a8c7b8f7aa951570012e13c96c90009b6a53b6366771f9814e6bd1"
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-05.json",
+        "sha256": "21d9e409ad5614a3b2d44c13495660fee6c8549f4135af79bf3f433a95823888"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-05.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-05.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-05.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-05.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -191,26 +191,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-readelf",
         "-rW",
-        "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/worker-waitid-step.o"
+        "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/worker-waitid-step.o"
       ],
-      "cwd": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/repository",
       "record": {
-        "bytes": 905,
+        "bytes": 861,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-06.json",
-        "sha256": "7d52ebf039cbeb0ed99b0c14c308393bc94b67355fdacbd791dc93297d7b659e"
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-06.json",
+        "sha256": "b8e7014201be0de73a0128379d8ae6cd0983c3f5df6317953f3812f54ae5cf89"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-06.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-06.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 40,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-06.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-06.stdout.raw",
         "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
       }
     },
@@ -218,26 +218,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-readelf",
         "-rW",
-        "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/worker-waitid-transport.o"
+        "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/worker-waitid-transport.o"
       ],
-      "cwd": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/repository",
       "record": {
-        "bytes": 910,
+        "bytes": 866,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-07.json",
-        "sha256": "de9cf7c21cf307d75b98170b922d1d138cd6af082ebb50b7a1ed943486f0bbb7"
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-07.json",
+        "sha256": "e5834ee3795efb50f24820c80c03e1946725f3fb1ca0368203a25fc96eb29256"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-07.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-07.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 40,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-07.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-07.stdout.raw",
         "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
       }
     },
@@ -245,28 +245,28 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "crsD",
-        "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/libtrnm_worker_waitid.a",
-        "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/worker-waitid-step.o",
-        "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/worker-waitid-transport.o"
+        "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/libtrnm_worker_waitid.a",
+        "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/worker-waitid-step.o",
+        "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/worker-waitid-transport.o"
       ],
-      "cwd": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/repository",
       "record": {
-        "bytes": 1204,
+        "bytes": 1138,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-08.json",
-        "sha256": "825eb8325cbb8060fdb126d465178741f7eb2a7ad83c848ce8c09e2ae788217f"
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-08.json",
+        "sha256": "2e08550d1a4d967227f025ca13f0ae236170aea49b9e973ffc76d09f7f08eb10"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-08.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-08.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-08.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-08.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -274,26 +274,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "t",
-        "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/libtrnm_worker_waitid.a"
+        "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/libtrnm_worker_waitid.a"
       ],
-      "cwd": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/repository",
+      "cwd": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/repository",
       "record": {
-        "bytes": 901,
+        "bytes": 857,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-09.json",
-        "sha256": "b875d4125a82568443b06f1bd473cbb32553ac4e042e8de106dbfde415fa9bf9"
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-09.json",
+        "sha256": "93f1da887b8af30fc3fab166ceba242f215b3a8b23e9d058be394889afe2d98a"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-09.stderr.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-09.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 47,
         "mode": 420,
-        "path": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-09.stdout.raw",
+        "path": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/command-09.stdout.raw",
         "sha256": "8e2eb73dbac35626c9138a0392c8746a559c8ab3aea61f70441e0ecd7e8672c4"
       }
     }
@@ -343,7 +343,7 @@
     "kind": "object",
     "object_sha256": "7d9f935327f9a6d35a6dcc244a882a51cbc37b8ba8745073319e35a4f1630a84",
     "ok": true,
-    "output": "/data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/worker-waitid-step-original.o",
+    "output": "/data/chain-hia-913b-worker-task-log-flush-x64-b-r1/original-four-io-production-r1/static-products-r1/waitid/worker-waitid-step-original.o",
     "output_profile_selection": "selfhost_elf",
     "schema": "trnm.hia.selfhost-build.v1",
     "status": "native_emitted_not_executed"
@@ -426,9 +426,9 @@
       "sha256": "6cce2c72d451bc810113e218e66e684c641847dd4db23bd2a8b23a4a4f8dac37"
     },
     "trillionnium/crates/trnm-worker-agent/build.rs": {
-      "bytes": 22561,
+      "bytes": 22999,
       "mode": 420,
-      "sha256": "3df732118aa591c0e61ae400ed523af75e51e9770a695412c33b1732af6a6e64"
+      "sha256": "31016f2a49492378e99d2c0f84be4c7d283d781e6a02e27aa0903c3488fe2ce0"
     },
     "trillionnium/crates/trnm-worker-agent/build_worker_waitid.rs": {
       "bytes": 4693,

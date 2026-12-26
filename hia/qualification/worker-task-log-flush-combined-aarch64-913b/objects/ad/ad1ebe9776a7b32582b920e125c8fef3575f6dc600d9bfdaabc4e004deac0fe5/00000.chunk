@@ -1,0 +1,6 @@
+
+thread 'main' (40) panicked at crates/trnm-worker-agent/build.rs:64:5:
+assertion `left == right` failed: verified direct Worker clock metadata is missing
+  left: Ok("selfhost")
+ right: Ok("aarch64-direct")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

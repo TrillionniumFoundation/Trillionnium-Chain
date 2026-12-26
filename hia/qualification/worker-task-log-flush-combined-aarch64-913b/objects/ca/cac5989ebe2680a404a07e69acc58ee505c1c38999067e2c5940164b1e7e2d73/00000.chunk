@@ -1,0 +1,5 @@
+
+thread 'tests_clock::active_clock_preserves_original_observation' (15790) panicked at crates/trnm-worker-task-state-boundary/src/clock.rs:52:13:
+called `Result::unwrap()` on an `Err` value: Os { code: 5, kind: Uncategorized, message: "Input/output error" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+TRNM_WORKER_CLOCK_CALLS=1

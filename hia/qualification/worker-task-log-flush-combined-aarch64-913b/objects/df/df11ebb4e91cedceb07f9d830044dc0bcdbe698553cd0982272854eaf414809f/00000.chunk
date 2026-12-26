@@ -1,0 +1,4 @@
+.set wtl_try_lock_path,wtl_lock_image+2280
+.set wtl_lock_snapshot,wtl_lock_image+3048
+.set wtl_snapshot,wtl_lock_image+4328
+.set wtl_release,wtl_lock_image+4584

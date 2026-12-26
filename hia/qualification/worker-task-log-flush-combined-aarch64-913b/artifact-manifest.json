@@ -1,0 +1,1163 @@
+{
+  "admitted_file_count": 44322,
+  "all_deduplicated_originals_compared_byte_for_byte": true,
+  "all_original_files_reconstructed_equal": true,
+  "chunk_limit_bytes": 8388608,
+  "complete_current_finite_dependency_closure": true,
+  "complete_original_qualification_and_failure_catalog": {
+    "identity": {
+      "bytes": 465717,
+      "sha256": "a812db678c04fc5677d122cd140e79e9573ff4b70133ebd00a04e0c198a1d387"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-combined-arm64-publication-controls-b-r1/qualified-cargo-handoff-r1/complete-result-and-controller-catalog.json"
+  },
+  "current_input_resolution_public_view": {
+    "all_original_bytes_independently_retained": true,
+    "complete_original_label": "publication-admission/complete-current-reference-closure.json",
+    "encoding": "compact_json_parts_with_complete_original_retained",
+    "entries": 35872,
+    "original_identity": {
+      "bytes": 48061463,
+      "sha256": "ee42a8ccf0570fab84ba2773d89cfbb18741f5d4c5fa2e62283461907ff1a975"
+    },
+    "parts": [
+      {
+        "identity": {
+          "bytes": 8388608,
+          "sha256": "0627af79d02a84dd5448f40ee738bde95b0b1cc553e10c28a7b4ea7622d0794b"
+        },
+        "offset": 0,
+        "path": "current-input-resolution-parts/00000.json.part"
+      },
+      {
+        "identity": {
+          "bytes": 8388608,
+          "sha256": "c731911a3b93bfeb0ac945041d66fe045cb4ce11d7756b9965f56256c4ab0257"
+        },
+        "offset": 8388608,
+        "path": "current-input-resolution-parts/00001.json.part"
+      },
+      {
+        "identity": {
+          "bytes": 8388608,
+          "sha256": "1b49c48392af79053c59d673dda78ad3153944ddc7f13f6b421d1319c4223677"
+        },
+        "offset": 16777216,
+        "path": "current-input-resolution-parts/00002.json.part"
+      },
+      {
+        "identity": {
+          "bytes": 8388608,
+          "sha256": "13219aa6adafdf59df04d7a204be32a95f951865fd9397d2c1c3c9aac1dfacbf"
+        },
+        "offset": 25165824,
+        "path": "current-input-resolution-parts/00003.json.part"
+      },
+      {
+        "identity": {
+          "bytes": 8388608,
+          "sha256": "75cd8dbb6e8498951b8209088d1798e3e721db81d6f9e5459c9028f80e8823a0"
+        },
+        "offset": 33554432,
+        "path": "current-input-resolution-parts/00004.json.part"
+      },
+      {
+        "identity": {
+          "bytes": 397969,
+          "sha256": "239fbba2b5fe0ae46bf9cbc03a7f5050cd5617cdf5a8870c00ad35894b5864d1"
+        },
+        "offset": 41943040,
+        "path": "current-input-resolution-parts/00005.json.part"
+      }
+    ],
+    "public_identity": {
+      "bytes": 1912,
+      "sha256": "db7efb366ada698a694fe77f28746a66df664783a371eade4d21230ba81e6147"
+    },
+    "reassembled_identity": {
+      "bytes": 42341009,
+      "sha256": "c2219f7279a7d96a244b9075886355fcd6db26a94ce474e6cdbf0c35fa15abfa"
+    },
+    "schema": "trnm.worker-task-log-flush.complete-original-json-public-view.v1"
+  },
+  "current_native_reference_count": 11,
+  "current_qualification_reference_count": 35872,
+  "current_qualifications": {
+    "arm": {
+      "identity": {
+        "bytes": 19553,
+        "sha256": "fbec766dc232d23a69c11e80665b3bef5eae9bb2a5436ca6673b23bbdfc49c85"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/native-worker-qualification-r2/result.json"
+    },
+    "compiled_build_script_controls": {
+      "identity": {
+        "bytes": 13593,
+        "sha256": "88b9ff2ac71245776fb0e7ac721b608fb66ddb1153f5fa341b5017c8b1a689c5"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/actual-build-script-controls-r1/result.json"
+    },
+    "original_task_configuration_controls": {
+      "identity": {
+        "bytes": 14711,
+        "sha256": "e74e0a9c4532e1b303f56409b5054d3654dbfc5dd1e09656974de74a593e4f8a"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/actual-task-configuration-controls-r1/result.json"
+    },
+    "x64": {
+      "identity": {
+        "bytes": 967581,
+        "sha256": "1820e96d28bf3fea58995768e5b3933140ae29bde78d512bf99ac3132e8af210"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/complete-x64-originals-admission-r1/originals/evidence/retained-ten-component-x64-qualification-r3/products/result.json"
+    },
+    "x64_capture_runtime": {
+      "identity": {
+        "bytes": 2970,
+        "sha256": "e0cfd1d1a807fbc29fcde899a73bbe838b04a8d5a554130decd287aa26ff6c00"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/complete-x64-capture-runtime-reception-r1/result.json"
+    },
+    "x64_originals": {
+      "identity": {
+        "bytes": 5839,
+        "sha256": "f0d7513e19fb20397dbd76bdfea89ea97347e0686f307a439e899f666d6b72c6"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/complete-x64-originals-admission-r1/result.json"
+    }
+  },
+  "current_qualified_linker_originals": 1,
+  "encoded_unique_bytes": 2232941941,
+  "excluded_duplicate_or_build_cache_directories": [
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/actual-task-configuration-controls-r1/products/proof/binding-refusals/stale-archive/repository",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/actual-task-configuration-controls-r1/products/proof/binding-refusals/stale-linker-script/repository",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/actual-task-configuration-controls-r1/products/proof/binding-refusals/stale-manifest/repository",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/actual-task-configuration-controls-r1/products/proof/binding-refusals/stale-source/repository",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/actual-task-configuration-controls-r1/products/proof/cargo-home",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/actual-task-configuration-controls-r1/products/proof/refuse-missing-feature-target",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/actual-task-configuration-controls-r1/products/proof/refuse-unknown-profile-target",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/complete-x64-originals-admission-r1/extracted",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/complete-x64-originals-admission-r1/originals",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/native-worker-qualification-r2/products/proof/boundary-feature-unselected-target",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/native-worker-qualification-r2/products/proof/boundary-selected-target",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/native-worker-qualification-r2/products/proof/cargo-home",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/native-worker-qualification-r2/products/proof/default/target",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/native-worker-qualification-r2/products/proof/feature-unselected/target",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/native-worker-qualification-r2/products/proof/selected/target",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-aarch64-product-b-r1/repository",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-combined-arm64-publication-controls-b-r1/complete-artifact-collection-admission-r3",
+      "reason": "current admission files appended by assembly after this finite plan is sealed"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-flush-combined-arm64-publication-b-r1/repository",
+      "reason": "complete core source is retained by the real published parent and explicit source delta/inverse; every directly referenced source original is separately retained"
+    }
+  ],
+  "explicit_original_owner_and_test_source_files": 61,
+  "failure_original_labels": [
+    {
+      "error": "KeyError('expected_exit_code')",
+      "label": "qualified-originals/controls/actual-auxiliary-input-binding-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": null,
+      "label": "qualified-originals/controls/combined-native-matrix-definition-r2/runtime-originals-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": null,
+      "label": "qualified-originals/controls/combined-native-matrix-definition-r2/runtime-originals-r2/prior-seal-failure/result-original.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual original cached image command original-normal-cached-build')",
+      "label": "qualified-originals/controls/fixed-native-image-original-cache-recovery-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete original image identity/config/three layers')",
+      "label": "qualified-originals/controls/fixed-native-image-original-cache-recovery-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('file interval')",
+      "label": "qualified-originals/controls/native-input-mode-diagnosis-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete input identity')",
+      "label": "qualified-originals/controls/native-input-mode-readonly-completion-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('whole original Git index entries, flags, extensions and mode; only observed stat cache may refresh')",
+      "label": "qualified-originals/qualified/fresh-four-arm-carriers-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "NameError(\"name 'flush_builprior' is not defined\")",
+      "label": "qualified-originals/qualified/fresh-four-arm-carriers-readonly-completion-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual command failed: fixed-native-image')",
+      "label": "qualified-originals/qualified/native-flush-cargo-package-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "reference mode",
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/chain-hia-913b-worker-task-log-flush-controls-b-r1/combined-native-matrix-definition-r2/qualify-three-profile-task-log-flush-native.py\", line 354, in <module>\n    flush_package=json.loads(exact(cfg[\"flush_package\"]));flush_directory=Path(cfg[\"flush_package\"][\"path\"]).parent;flush_compiler=Path(cfg[\"flush_compiler\"])\n                             ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/qianqi/chain-hia-913b-worker-task-log-flush-controls-b-r1/combined-native-matrix-definition-r2/qualify-three-profile-task-log-flush-native.py\", line 57, in exact\n    if \"mode\" in ref:need(pin[\"mode\"]==ref[\"mode\"],\"reference mode\")\n                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/qianqi/chain-hia-913b-worker-task-log-flush-controls-b-r1/combined-native-matrix-definition-r2/qualify-three-profile-task-log-flush-native.py\", line 45, in need\n    if not v:raise ValueError(m)\n             ^^^^^^^^^^^^^^^^^^^\nValueError: reference mode\n",
+        "type": "ValueError"
+      },
+      "label": "qualified-originals/qualified/native-worker-qualification-r1/products/proof/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual command failed: native-three-profile-full-worker')",
+      "label": "qualified-originals/qualified/native-worker-qualification-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('all six actual source layers connect both full host views')",
+      "label": "qualified-originals/qualified/qualified-x64-metadata-admission-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('source reference included in the complete exact capsule /data/chain-hia-913b-worker-task-log-flush-x64-b-r1/repository/trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v5/task_lock_sections.ld')",
+      "label": "qualified-originals/qualified/qualified-x64-metadata-admission-r2/result.json",
+      "status": "FAIL"
+    }
+  ],
+  "files_count": 44365,
+  "files_shards": [
+    {
+      "identity": {
+        "bytes": 181924,
+        "sha256": "b9fe925f23a40bf221b3e5502884a4afcf5adf753a2e85fd70a16ccb6e14b25f"
+      },
+      "path": "manifests/files-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 184779,
+        "sha256": "424cb11140cbc004b38af2da61ea15c0a3f9f8efb9cc8027c272046277f56dcb"
+      },
+      "path": "manifests/files-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 184639,
+        "sha256": "a91eb6af5699ea7d33e9db42923bd9f890625a02ce164be9d984e243254a2256"
+      },
+      "path": "manifests/files-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 191336,
+        "sha256": "cceeb9ffe5b4ffc077d748126d06f7871975af18fb8225128744282de704940b"
+      },
+      "path": "manifests/files-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 202315,
+        "sha256": "54ab717844fadd63fca4e315e6b7bb903865bfb16805e7b6195a3409cb4a4904"
+      },
+      "path": "manifests/files-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 215476,
+        "sha256": "f6b9cfd4b0b1270e120de313818e9a7baf17e368288d4569ff5bee755b01677d"
+      },
+      "path": "manifests/files-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 217611,
+        "sha256": "2f4d9e23ef212fdc725a860bb12b4a1d763ba2b744d7f62a977c0fd51c2713dc"
+      },
+      "path": "manifests/files-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 223761,
+        "sha256": "68144c9dbe58e94663b47f148be77ac5db76b6256562607692ef28357ba5b7c0"
+      },
+      "path": "manifests/files-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 221110,
+        "sha256": "9afe335e6afdc0c80d4b78a9c4767adf89e3cd777f9509834dddc7946d67ad26"
+      },
+      "path": "manifests/files-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 229914,
+        "sha256": "f47fb336c26f699d6be700344e956d4802b4b946a634d4a5f5ce07b6f95b754a"
+      },
+      "path": "manifests/files-00009.json"
+    },
+    {
+      "identity": {
+        "bytes": 231735,
+        "sha256": "784c82227a41fd9794d9fd09c5bbd108dea0643686cb67ee400a5431a6c511c3"
+      },
+      "path": "manifests/files-00010.json"
+    },
+    {
+      "identity": {
+        "bytes": 237320,
+        "sha256": "3c220530d027a0f4f3a9015aa68c9f884c8584587b7d657dcf77b3d7d1821619"
+      },
+      "path": "manifests/files-00011.json"
+    },
+    {
+      "identity": {
+        "bytes": 219185,
+        "sha256": "ece21b2a5566faffee01a3cb7bfcb8be023d456b12ad2340a5e86afb2be42727"
+      },
+      "path": "manifests/files-00012.json"
+    },
+    {
+      "identity": {
+        "bytes": 220161,
+        "sha256": "af00c17b62e796dbcb595c0508b6625a885dd12511691a97c5a0a7a93a9724ea"
+      },
+      "path": "manifests/files-00013.json"
+    },
+    {
+      "identity": {
+        "bytes": 225288,
+        "sha256": "ec2686cc723c437110cb099e63f00d5479949690f5dcdc9fc8f187df71906fa3"
+      },
+      "path": "manifests/files-00014.json"
+    },
+    {
+      "identity": {
+        "bytes": 232162,
+        "sha256": "d2f9d79d7ff6990ffc30d298db7a80c39cf2ff407648c2de1e22ba092b55b1a2"
+      },
+      "path": "manifests/files-00015.json"
+    },
+    {
+      "identity": {
+        "bytes": 243715,
+        "sha256": "50984f2a4162fa7fc9bf5d0462810057b166bc3dcac65a7a309754db15b141f7"
+      },
+      "path": "manifests/files-00016.json"
+    },
+    {
+      "identity": {
+        "bytes": 243742,
+        "sha256": "6aacd7ea4771e70b10d142395a84349a901811ca96780337edab96d439f263c3"
+      },
+      "path": "manifests/files-00017.json"
+    },
+    {
+      "identity": {
+        "bytes": 243732,
+        "sha256": "d6859a098ce4a37509c245b32d1451b775bf944d4638024f20e1543d86ef9239"
+      },
+      "path": "manifests/files-00018.json"
+    },
+    {
+      "identity": {
+        "bytes": 243706,
+        "sha256": "3fffcf4dab18f219fb55b4ff6b1d78ed53a4af76f56879c6037573a509ff31d3"
+      },
+      "path": "manifests/files-00019.json"
+    },
+    {
+      "identity": {
+        "bytes": 243725,
+        "sha256": "b125f4406175a142286cb75c04235a76d9c69f75f7370bb04c95c327d9e32786"
+      },
+      "path": "manifests/files-00020.json"
+    },
+    {
+      "identity": {
+        "bytes": 243751,
+        "sha256": "8b8e63d6bcbad89e4935a00d981660d292cf6a65db2b2ccfff154551b1eeabb3"
+      },
+      "path": "manifests/files-00021.json"
+    },
+    {
+      "identity": {
+        "bytes": 243748,
+        "sha256": "ec418e62879ed7e08b7e4e8ba9078e3e12c7b571349e8d1c61223009a795aeca"
+      },
+      "path": "manifests/files-00022.json"
+    },
+    {
+      "identity": {
+        "bytes": 243735,
+        "sha256": "0bdfea7a690cac222d24329edfc7c4495b591c78cbdee655c64c81d78dd326c1"
+      },
+      "path": "manifests/files-00023.json"
+    },
+    {
+      "identity": {
+        "bytes": 243739,
+        "sha256": "59658a026346e4a6d0d46e29a3816094f6100c49f9dc098315ede549f48a3352"
+      },
+      "path": "manifests/files-00024.json"
+    },
+    {
+      "identity": {
+        "bytes": 243739,
+        "sha256": "12930d92b73ace856708bcfb746513031182f6c74397ec5e08f65d81c08f0568"
+      },
+      "path": "manifests/files-00025.json"
+    },
+    {
+      "identity": {
+        "bytes": 243702,
+        "sha256": "7d0d13cdb0606bf4a4ab68f6f28399474f5edd0f656090da28e8eec815dde3fb"
+      },
+      "path": "manifests/files-00026.json"
+    },
+    {
+      "identity": {
+        "bytes": 243737,
+        "sha256": "d34ce9b0eb5ba4070966007715cd530b19cbbceaec852289d45d80864dcbae15"
+      },
+      "path": "manifests/files-00027.json"
+    },
+    {
+      "identity": {
+        "bytes": 243720,
+        "sha256": "a1f6245624e48908df4d1861814f4b7633ee386682bafe89e69a626920d5ec08"
+      },
+      "path": "manifests/files-00028.json"
+    },
+    {
+      "identity": {
+        "bytes": 243718,
+        "sha256": "ec51596ad49027efad8d975f67c4b91ed9b6795185025418103b11fb8e6b2570"
+      },
+      "path": "manifests/files-00029.json"
+    },
+    {
+      "identity": {
+        "bytes": 243734,
+        "sha256": "ab7dcbf4becaa49343de4970785368e4221dc9c0ccf10f04b7c0b648246e3530"
+      },
+      "path": "manifests/files-00030.json"
+    },
+    {
+      "identity": {
+        "bytes": 243730,
+        "sha256": "27862459e74ee2fb72f68b92e9ea81d16b77c574780990f7e6f1e94c833c8e77"
+      },
+      "path": "manifests/files-00031.json"
+    },
+    {
+      "identity": {
+        "bytes": 243729,
+        "sha256": "147fd8d26761311b2fdcd0a4e67a57012f5b8aad59ed51ea052c81556bd79b86"
+      },
+      "path": "manifests/files-00032.json"
+    },
+    {
+      "identity": {
+        "bytes": 243736,
+        "sha256": "0931057f8e4a53d4503740b9287ef3a3b58d01946e9b8468b37ff29c659d45fd"
+      },
+      "path": "manifests/files-00033.json"
+    },
+    {
+      "identity": {
+        "bytes": 243715,
+        "sha256": "849a7b96f95ba8991bc696791764ba22b599cf33faf33a0d2063ca38280d1a7b"
+      },
+      "path": "manifests/files-00034.json"
+    },
+    {
+      "identity": {
+        "bytes": 243697,
+        "sha256": "2c1f7f5742fc4ac829f4ba71f1eb9eb88446d753a581a4f3efa4baefd481f41c"
+      },
+      "path": "manifests/files-00035.json"
+    },
+    {
+      "identity": {
+        "bytes": 243734,
+        "sha256": "b98930ba2cb2d1880f91561b7aa3f310cde664490d2a120e675319c22c9ef3f9"
+      },
+      "path": "manifests/files-00036.json"
+    },
+    {
+      "identity": {
+        "bytes": 243369,
+        "sha256": "034ceaa54f86d03d5f297276e5206f60f97e06b0af648111282e63c3a9cf16c2"
+      },
+      "path": "manifests/files-00037.json"
+    },
+    {
+      "identity": {
+        "bytes": 243715,
+        "sha256": "341fba073619b4ee12a3dfa41fc69bf2ccd872acf0833e69aed8b2bdd1e46243"
+      },
+      "path": "manifests/files-00038.json"
+    },
+    {
+      "identity": {
+        "bytes": 243736,
+        "sha256": "68875c5639c53c68fcba10087946a9e1de1e8030f3a7f67c3b1650d0ac9d8ca6"
+      },
+      "path": "manifests/files-00039.json"
+    },
+    {
+      "identity": {
+        "bytes": 243750,
+        "sha256": "a036cbec0f178ac927b016efa67508ccaeec1228e31f056a8c277d04ccf2ec03"
+      },
+      "path": "manifests/files-00040.json"
+    },
+    {
+      "identity": {
+        "bytes": 243694,
+        "sha256": "4d1fb5f83104277be06a9577d2a507858b1a0f7ddbc489d6f92ee96c68c50d29"
+      },
+      "path": "manifests/files-00041.json"
+    },
+    {
+      "identity": {
+        "bytes": 243740,
+        "sha256": "fd018e31ce05a1d065a0227451c9315beacbee3541db2dfec1e60f7d18b04ece"
+      },
+      "path": "manifests/files-00042.json"
+    },
+    {
+      "identity": {
+        "bytes": 243735,
+        "sha256": "ce3340f9328c0f2b74331fedcf1bf5eb83a5f8fbb49a5b99a42001d61383a943"
+      },
+      "path": "manifests/files-00043.json"
+    },
+    {
+      "identity": {
+        "bytes": 243752,
+        "sha256": "8d321328e4d9b27ff63aa798374bdb5e2766e8328ec64d190e085c74f9b2f889"
+      },
+      "path": "manifests/files-00044.json"
+    },
+    {
+      "identity": {
+        "bytes": 243731,
+        "sha256": "e965e9aa722cf1cab817f45a99e3f5afbdc19240c85a4d30a3723d3e54798b11"
+      },
+      "path": "manifests/files-00045.json"
+    },
+    {
+      "identity": {
+        "bytes": 243751,
+        "sha256": "902d20ec0e2d5450d6bf597fc6fae78d6aae6787a401be304dedc300fc274237"
+      },
+      "path": "manifests/files-00046.json"
+    },
+    {
+      "identity": {
+        "bytes": 243735,
+        "sha256": "59104a77171d2272ac6006bdc441ac68a07534fda2819a8f5a48e9139beca369"
+      },
+      "path": "manifests/files-00047.json"
+    },
+    {
+      "identity": {
+        "bytes": 243714,
+        "sha256": "4a70c2a98e71956a6810deaba78131f40d664a1ce71af203f437f45f755e1652"
+      },
+      "path": "manifests/files-00048.json"
+    },
+    {
+      "identity": {
+        "bytes": 243715,
+        "sha256": "e15d46e747f781c7d6915f41463c892835dedc9db9d395e01cb58c6e50d2d5f7"
+      },
+      "path": "manifests/files-00049.json"
+    },
+    {
+      "identity": {
+        "bytes": 243747,
+        "sha256": "e3bfd26ec5ea2e7345805ae9de5b2818e74a2aed23bf4ea2dee1dff5fa51cf2a"
+      },
+      "path": "manifests/files-00050.json"
+    },
+    {
+      "identity": {
+        "bytes": 243706,
+        "sha256": "1e098e2bd4da921c46c430cbad6aca4b6b97414505fc98b9889c8a4d6402731c"
+      },
+      "path": "manifests/files-00051.json"
+    },
+    {
+      "identity": {
+        "bytes": 243716,
+        "sha256": "d80a0f16dcb47a0319f23a82fc7886ac3bf310b23eecb95a1835c7ff71ca3eee"
+      },
+      "path": "manifests/files-00052.json"
+    },
+    {
+      "identity": {
+        "bytes": 243747,
+        "sha256": "c11aed407069186b734b41a95984bbe2b63ef3c6d479fd7d058249850ddc7885"
+      },
+      "path": "manifests/files-00053.json"
+    },
+    {
+      "identity": {
+        "bytes": 243719,
+        "sha256": "48829f5fa90e582ebc68fbd0275874c66da318bff974034c7df1585dd3d58696"
+      },
+      "path": "manifests/files-00054.json"
+    },
+    {
+      "identity": {
+        "bytes": 243754,
+        "sha256": "d077483f85848ddfb9fae535e6407484ee15d15c7453e26469e28e347a66ce6e"
+      },
+      "path": "manifests/files-00055.json"
+    },
+    {
+      "identity": {
+        "bytes": 243700,
+        "sha256": "43cf2a916686db189dcfefab7797fbd2eefc823755fea3f7b68b52ba0b1e2adf"
+      },
+      "path": "manifests/files-00056.json"
+    },
+    {
+      "identity": {
+        "bytes": 243691,
+        "sha256": "cfd4a7bf6065785ef33b4e9cb7bea6a0096820aa2ca3455ec4238ef1a57713d4"
+      },
+      "path": "manifests/files-00057.json"
+    },
+    {
+      "identity": {
+        "bytes": 243737,
+        "sha256": "e486602952b70844e213e4cc4c2b3f9d1b28d6d55fd6e2b56081ae12c064f41c"
+      },
+      "path": "manifests/files-00058.json"
+    },
+    {
+      "identity": {
+        "bytes": 243712,
+        "sha256": "0f0bceb849026bd61ea294ec64badf067689c9f162bddf06066f0f1923715a94"
+      },
+      "path": "manifests/files-00059.json"
+    },
+    {
+      "identity": {
+        "bytes": 242115,
+        "sha256": "f730c8d5ccc45f988045f1726ea319767e721342d3e5eddbad8d06f8ef0c8559"
+      },
+      "path": "manifests/files-00060.json"
+    },
+    {
+      "identity": {
+        "bytes": 243717,
+        "sha256": "347abecefce03b9ece849525e479f4ec7ec120daa36df50d0a75a27c6d40577a"
+      },
+      "path": "manifests/files-00061.json"
+    },
+    {
+      "identity": {
+        "bytes": 243741,
+        "sha256": "d1d87bbeaf8bc2b2fbbffc7e9a059d411619dbd2faa75502cd97bdad25861ba3"
+      },
+      "path": "manifests/files-00062.json"
+    },
+    {
+      "identity": {
+        "bytes": 243730,
+        "sha256": "0e3ebc4f60d8eb241c48e9e0a2dd63c2bbc7f7f77a82ed1fa61c3ae3a1f0d0ed"
+      },
+      "path": "manifests/files-00063.json"
+    },
+    {
+      "identity": {
+        "bytes": 243708,
+        "sha256": "54f8ecfe899ca8a19674c004801646539ce3ececa0baf6baeb670aca28a3257f"
+      },
+      "path": "manifests/files-00064.json"
+    },
+    {
+      "identity": {
+        "bytes": 243723,
+        "sha256": "b3f2fc039242224770390c625f8cea01dd76a67455a3dd8f7bc802f9df7d17c6"
+      },
+      "path": "manifests/files-00065.json"
+    },
+    {
+      "identity": {
+        "bytes": 243763,
+        "sha256": "074ca533ae486873a28e72284d6d9b9a3e5a8186b2fa33378eb23054ecd54179"
+      },
+      "path": "manifests/files-00066.json"
+    },
+    {
+      "identity": {
+        "bytes": 243736,
+        "sha256": "6c986a6683361d509550a39c639b1c6c37a93ebcb309405da71ed8226c44beae"
+      },
+      "path": "manifests/files-00067.json"
+    },
+    {
+      "identity": {
+        "bytes": 243739,
+        "sha256": "691209ce5ae70a9abbf17aea3611f798fab420b3da951b317b572984f17938f3"
+      },
+      "path": "manifests/files-00068.json"
+    },
+    {
+      "identity": {
+        "bytes": 243745,
+        "sha256": "c96e14e54b2c8da88bc33ee42c1515e3d936ec08264853ad5958a8c7616ee27e"
+      },
+      "path": "manifests/files-00069.json"
+    },
+    {
+      "identity": {
+        "bytes": 243738,
+        "sha256": "73ffa1ea5dc141eafc13fb08b00a97997266b91d6db2c53baeb90609fd43c7f1"
+      },
+      "path": "manifests/files-00070.json"
+    },
+    {
+      "identity": {
+        "bytes": 243700,
+        "sha256": "ca0766afd2af598d8d42ff29bfd13c02eca21ba288d9fdae09e3bbaa3fd089c4"
+      },
+      "path": "manifests/files-00071.json"
+    },
+    {
+      "identity": {
+        "bytes": 243738,
+        "sha256": "b4dffdc90239b8acbff6f65c8be9d14f4fc87746b3c84562da347ec7b52c586d"
+      },
+      "path": "manifests/files-00072.json"
+    },
+    {
+      "identity": {
+        "bytes": 243722,
+        "sha256": "896348c829f291fd9c2842f667a5420cee9e1d4dbc60304d3c7f9f4569eb6dba"
+      },
+      "path": "manifests/files-00073.json"
+    },
+    {
+      "identity": {
+        "bytes": 243716,
+        "sha256": "90ebf647527eec626722d0f8c784e9e193519ed49a35078e583630c3119b9653"
+      },
+      "path": "manifests/files-00074.json"
+    },
+    {
+      "identity": {
+        "bytes": 243735,
+        "sha256": "2f04140ab39dedb47d007bd77cea0c32fd0f4e452f8bbdc5f20b25b114a90e44"
+      },
+      "path": "manifests/files-00075.json"
+    },
+    {
+      "identity": {
+        "bytes": 243729,
+        "sha256": "77b6eb7726a6aa6e706935b78da885becb0c533c5b21a84ff9139097340486c3"
+      },
+      "path": "manifests/files-00076.json"
+    },
+    {
+      "identity": {
+        "bytes": 243729,
+        "sha256": "600c033a958d600f438ff9a15031c1ec68570e9ea427d63459e484800594c48a"
+      },
+      "path": "manifests/files-00077.json"
+    },
+    {
+      "identity": {
+        "bytes": 243737,
+        "sha256": "139d1e1c07f3e0f34258e822ef4a82f447b71f692788ee3823034ced42d8ca6e"
+      },
+      "path": "manifests/files-00078.json"
+    },
+    {
+      "identity": {
+        "bytes": 243717,
+        "sha256": "12507badae38ad00a3fadeac6256dcb8c185fdda915cb43ea74d5a533749c73d"
+      },
+      "path": "manifests/files-00079.json"
+    },
+    {
+      "identity": {
+        "bytes": 243694,
+        "sha256": "5e129f8090527a5118e9b029846a3e1c001363093f9b2c507c10ff2118da0e84"
+      },
+      "path": "manifests/files-00080.json"
+    },
+    {
+      "identity": {
+        "bytes": 243733,
+        "sha256": "34d5efea11d6a27e671937147eb41e17969eebe19c12bc01ab965d321618ef4d"
+      },
+      "path": "manifests/files-00081.json"
+    },
+    {
+      "identity": {
+        "bytes": 241177,
+        "sha256": "deef9122bbea16cce1ca18f0fe43de3e7ddfd4f5e869f647f7fd5455cd5e5729"
+      },
+      "path": "manifests/files-00082.json"
+    },
+    {
+      "identity": {
+        "bytes": 204827,
+        "sha256": "6cccd5ffee0c84ac3f2340f2b7a943875ddbcf738a41bacf0434431fdc25620e"
+      },
+      "path": "manifests/files-00083.json"
+    },
+    {
+      "identity": {
+        "bytes": 252379,
+        "sha256": "7a113cae5f292fd119edf7efb233fc9c0e817603ea8a156a3158d63143bb7a04"
+      },
+      "path": "manifests/files-00084.json"
+    },
+    {
+      "identity": {
+        "bytes": 253627,
+        "sha256": "6f9feb99a2dbd20ee7a352b7bf5c75b48c4eaa01bcdef5d8dec689da8beabd84"
+      },
+      "path": "manifests/files-00085.json"
+    },
+    {
+      "identity": {
+        "bytes": 250918,
+        "sha256": "c88271c3bfb9962ace3fd4722150f39acac2243ed9ceb702988467af5c1242cd"
+      },
+      "path": "manifests/files-00086.json"
+    },
+    {
+      "identity": {
+        "bytes": 239652,
+        "sha256": "257e45739e5d6c9bcb3e8d88e6428be940c349e8e362e7bfef3edbf207756cc9"
+      },
+      "path": "manifests/files-00087.json"
+    },
+    {
+      "identity": {
+        "bytes": 165052,
+        "sha256": "f75d34bd4def1361732f18d3e5baebcfa339eb30aac3ed74374165bb59729aea"
+      },
+      "path": "manifests/files-00088.json"
+    }
+  ],
+  "frozen_original_evidence_file_count": 38766,
+  "historical_external_ancestor_reference_materialization_claimed": false,
+  "new_git_file_limit_bytes": 16777216,
+  "objects_count": 15660,
+  "objects_shards": [
+    {
+      "identity": {
+        "bytes": 363624,
+        "sha256": "8de5ba720ff9937dfb99708d6d92ab1242e007e5729eed0598b25639391abcc8"
+      },
+      "path": "manifests/objects-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 363678,
+        "sha256": "8f80fbd83538ea02dcda2805b81ab7beaff9c28edd5aaac8b8b745a54ecddb53"
+      },
+      "path": "manifests/objects-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 363635,
+        "sha256": "b1cfc0904a92aa29d1cd4f8e5a22807d91c8b1d01204dc4a60a2b34e05415565"
+      },
+      "path": "manifests/objects-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 363605,
+        "sha256": "b6ef577bb34bed221973c6b5e999a310b3b4bf5eedbd6e4f4aaf33977c975bac"
+      },
+      "path": "manifests/objects-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 363561,
+        "sha256": "f3146c60253902230d12c298b3baa25dc2ed0256ed845a5e0b703f664e889752"
+      },
+      "path": "manifests/objects-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 363588,
+        "sha256": "e630842a55c347b304e9086b20c4fd0933ec040bbf674c77cbdd4c03906fa814"
+      },
+      "path": "manifests/objects-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 369610,
+        "sha256": "8139bc8764348193ac7c82a74b8f43f6dab9acf3f823dc5365ff7c3d129af7f1"
+      },
+      "path": "manifests/objects-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 363964,
+        "sha256": "9656618f5430c92a09bcb10a7b46d8868f80606c154a20bbb51eed8fe453335f"
+      },
+      "path": "manifests/objects-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 364644,
+        "sha256": "4d06c2e8f0b464975c030b6fe2f08cd4d898de0aecc28c9b8261815084f489c6"
+      },
+      "path": "manifests/objects-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 363990,
+        "sha256": "0faa4ee9428afddceab3a72ce497adea8d25cf7c8d1c44584f81044283872456"
+      },
+      "path": "manifests/objects-00009.json"
+    },
+    {
+      "identity": {
+        "bytes": 363578,
+        "sha256": "eadb4fa971055065b1e8520656415a742bf59332888c009936c8902d92f57d0b"
+      },
+      "path": "manifests/objects-00010.json"
+    },
+    {
+      "identity": {
+        "bytes": 364535,
+        "sha256": "0ec8bcb838f558eba98c0b1789569ae25171c6af14bc4ecb6847abfed33c913a"
+      },
+      "path": "manifests/objects-00011.json"
+    },
+    {
+      "identity": {
+        "bytes": 363619,
+        "sha256": "49c4d56e9eb0a4759601642a6b688076a7469b68fc7313902b5fb79a16f2b853"
+      },
+      "path": "manifests/objects-00012.json"
+    },
+    {
+      "identity": {
+        "bytes": 363931,
+        "sha256": "476ae73b44585cdca71db49a12c42b82d0509d792bd5f943204cb29166f129ae"
+      },
+      "path": "manifests/objects-00013.json"
+    },
+    {
+      "identity": {
+        "bytes": 363649,
+        "sha256": "b0d206879695439dccb7639249f1ddaaea73bca98f8cf920913f670361ad3dbb"
+      },
+      "path": "manifests/objects-00014.json"
+    },
+    {
+      "identity": {
+        "bytes": 363617,
+        "sha256": "1962ee9fb081275b735539188ec97ac653c1f67b77cb60cb4fbf9dbee5adb2ef"
+      },
+      "path": "manifests/objects-00015.json"
+    },
+    {
+      "identity": {
+        "bytes": 364638,
+        "sha256": "2e8684baf6f68f10ac5f82e41205898c454538327d9605eb5d18fc42a7777401"
+      },
+      "path": "manifests/objects-00016.json"
+    },
+    {
+      "identity": {
+        "bytes": 364293,
+        "sha256": "ec4da7b84243f4898d0feb6854761475173f9fd193a0b5bea6ed0d5f86224382"
+      },
+      "path": "manifests/objects-00017.json"
+    },
+    {
+      "identity": {
+        "bytes": 365205,
+        "sha256": "24c290cde68081a605332add5287e0d89848ef36da0c3281a2baf2dfeae30692"
+      },
+      "path": "manifests/objects-00018.json"
+    },
+    {
+      "identity": {
+        "bytes": 363611,
+        "sha256": "f781e436b9e43ae798e3db6b8dcd59b1304630ca265566d62d82b7907d59a35c"
+      },
+      "path": "manifests/objects-00019.json"
+    },
+    {
+      "identity": {
+        "bytes": 365855,
+        "sha256": "1cf6d37bf4c48f6fafdae61f78062750d7acb72c89eb8a530703c6ffa2b6ba9e"
+      },
+      "path": "manifests/objects-00020.json"
+    },
+    {
+      "identity": {
+        "bytes": 376291,
+        "sha256": "10631750e6414b9cf5f16168f7b56d1ede816cd2a3da34758dc36f0d2b4116e0"
+      },
+      "path": "manifests/objects-00021.json"
+    },
+    {
+      "identity": {
+        "bytes": 363575,
+        "sha256": "be64f34afd0222a8ddf5563dfefb886b101fd1616df61c802c71fbe98985ba51"
+      },
+      "path": "manifests/objects-00022.json"
+    },
+    {
+      "identity": {
+        "bytes": 363902,
+        "sha256": "bd6c64600a0a146db5341c4b3e08667abbbfee8511fd6e733f40abdb85eaf1ed"
+      },
+      "path": "manifests/objects-00023.json"
+    },
+    {
+      "identity": {
+        "bytes": 387677,
+        "sha256": "84b51394029ab835d98b94550ee60bb588cfd0a9062aaf56549f7395f2ecbd6f"
+      },
+      "path": "manifests/objects-00024.json"
+    },
+    {
+      "identity": {
+        "bytes": 376189,
+        "sha256": "a8e447a77ba50d67c9cf85e37af18b5975d492110fbd77ca7d23aec253d864d8"
+      },
+      "path": "manifests/objects-00025.json"
+    },
+    {
+      "identity": {
+        "bytes": 363570,
+        "sha256": "2560116fe2b3451d83bc084d536a715308c06b867a10614eeb15442bc70dd1a5"
+      },
+      "path": "manifests/objects-00026.json"
+    },
+    {
+      "identity": {
+        "bytes": 363847,
+        "sha256": "ec143f29e50f22a7f35ccd4385eecbb8db57b1873e074f20e31132055118a174"
+      },
+      "path": "manifests/objects-00027.json"
+    },
+    {
+      "identity": {
+        "bytes": 363974,
+        "sha256": "bde56d1832e3aab061ece20df2487de820c3139f36a404b4d9b15ed6b68793b0"
+      },
+      "path": "manifests/objects-00028.json"
+    },
+    {
+      "identity": {
+        "bytes": 363628,
+        "sha256": "dfabc0f8d168ff85c53efa5bab4d22d1972fa878490de78829e17c6693b30d99"
+      },
+      "path": "manifests/objects-00029.json"
+    },
+    {
+      "identity": {
+        "bytes": 363559,
+        "sha256": "3a8b3a2c063772ca117451d54b54fc2d18714f936897479a4197d0e1fc8275ae"
+      },
+      "path": "manifests/objects-00030.json"
+    },
+    {
+      "identity": {
+        "bytes": 116381,
+        "sha256": "a7c0b13b059fea7ea5d7bdf9766aa37a44c7784a5d1866a3c3666c1a4804cace"
+      },
+      "path": "manifests/objects-00031.json"
+    }
+  ],
+  "original_deb_archives_preserve_package_symlink_topology": true,
+  "original_file_bytes": 7518466241,
+  "original_linux_and_host_mode_views_retained": true,
+  "publication_source_map_identity": {
+    "bytes": 2113592,
+    "sha256": "5ca873cc98947029b18d8afaee85fc8c12e618808b59b94725e4c8391a021c1f"
+  },
+  "qualified_source_map_identity": {
+    "bytes": 2113592,
+    "sha256": "5ca873cc98947029b18d8afaee85fc8c12e618808b59b94725e4c8391a021c1f"
+  },
+  "raw_unique_bytes": 3926926157,
+  "research_targets": [],
+  "retained_native_input_originals": 36,
+  "schema": "trnm.worker-log.complete-original-artifacts.v1",
+  "supplemental_qualified_tool_originals": 5,
+  "x64_current_reference_count": 1058,
+  "x64_original_file_count": 2858
+}
