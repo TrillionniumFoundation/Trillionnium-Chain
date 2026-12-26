@@ -1,0 +1,245 @@
+{
+  "best_if_route_free": 482182,
+  "combined": {
+    "direct/bytes": {
+      "read_only": [
+        "0",
+        "5869/29"
+      ],
+      "solve_only": [
+        "0",
+        "5869/16"
+      ],
+      "solve_projection": [
+        "0",
+        "5869/16"
+      ],
+      "witness": [
+        "0",
+        "0"
+      ]
+    },
+    "direct/models": {
+      "read_only": [
+        "12183/10",
+        null
+      ],
+      "solve_only": [
+        "12183/10",
+        null
+      ],
+      "solve_projection": [
+        "0",
+        null
+      ],
+      "witness": [
+        "0",
+        "12183/10"
+      ]
+    },
+    "direct/price": {
+      "read_only": [
+        "5869/29",
+        "12183/10"
+      ],
+      "solve_only": [
+        "5869/16",
+        "12183/10"
+      ],
+      "solve_projection": [
+        "0",
+        "12183/10"
+      ],
+      "witness": [
+        "0",
+        "5869/29"
+      ]
+    },
+    "direct/replicate": null,
+    "tree/bytes": null,
+    "tree/models": null,
+    "tree/price": null,
+    "tree/replicate": null
+  },
+  "first_leg_pairs": {
+    "direct": 115,
+    "tree": 165
+  },
+  "inputs": {
+    "mixed": "caff0d9d9a42ab4b6c0646b94b21268c0cf1452354608a49a2e6500d8ab33a69",
+    "peer": {
+      "codec_counts": "a6b78c11b6651e9b9d4152cc565663be2977e281bb7d35f2423959e62add600f",
+      "energy_score": "b0758db7b9af01c4192a019b5c279a0e937fc8860624374d3211304d97791bc0",
+      "gather_counts": "7d34e1654ae9c4ea1c050afe696f1695bc79a7d02380464395084eded30cc24f",
+      "laplace_lock": "f1dd487d12fe5e4ebea8a579cd97394061441a51140b81f7b2a192759709152e",
+      "laplace_score": "900370b46f15f88fde8eb691ff630e6c6c9e794004d76e1c7dc64eb27b39a56d",
+      "peer_counts": "5d9a77c9bae39a44e2852270adad6eccc7ce548811f9873706c91409e493c8d5",
+      "tree_wire": "7b53703d209774dd295cb32f4bc5afbbb3fdd7aed6e72ab1a1e520b5f76ed0a4"
+    }
+  },
+  "internal_prices_are_rewards": false,
+  "restricted": {
+    "direct": {
+      "direct/bytes": {
+        "read_only": [
+          "0",
+          "5869/29"
+        ],
+        "solve_only": [
+          "0",
+          "5869/16"
+        ],
+        "solve_projection": [
+          "0",
+          "5869/16"
+        ],
+        "witness": [
+          "0",
+          "0"
+        ]
+      },
+      "direct/models": {
+        "read_only": [
+          "12183/10",
+          null
+        ],
+        "solve_only": [
+          "12183/10",
+          null
+        ],
+        "solve_projection": [
+          "0",
+          null
+        ],
+        "witness": [
+          "0",
+          "12183/10"
+        ]
+      },
+      "direct/price": {
+        "read_only": [
+          "5869/29",
+          "12183/10"
+        ],
+        "solve_only": [
+          "5869/16",
+          "12183/10"
+        ],
+        "solve_projection": [
+          "0",
+          "12183/10"
+        ],
+        "witness": [
+          "0",
+          "5869/29"
+        ]
+      },
+      "direct/replicate": null
+    },
+    "tree": {
+      "tree/bytes": {
+        "read_only": [
+          "0",
+          "4699/17"
+        ],
+        "solve_only": [
+          "0",
+          "4699/10"
+        ],
+        "solve_projection": [
+          "0",
+          "4699/10"
+        ],
+        "witness": [
+          "0",
+          "0"
+        ]
+      },
+      "tree/models": {
+        "read_only": [
+          "41022/17",
+          null
+        ],
+        "solve_only": [
+          "41022/13",
+          null
+        ],
+        "solve_projection": [
+          "0",
+          null
+        ],
+        "witness": [
+          "0",
+          "41022/17"
+        ]
+      },
+      "tree/price": {
+        "read_only": [
+          "4699/17",
+          "41022/17"
+        ],
+        "solve_only": [
+          "4699/10",
+          "41022/13"
+        ],
+        "solve_projection": [
+          "0",
+          "41022/13"
+        ],
+        "witness": [
+          "0",
+          "4699/17"
+        ]
+      },
+      "tree/replicate": null
+    }
+  },
+  "totals": {
+    "direct/bytes": [
+      482184,
+      26,
+      154
+    ],
+    "direct/models": [
+      500236,
+      0,
+      115
+    ],
+    "direct/price": [
+      488053,
+      10,
+      125
+    ],
+    "direct/replicate": [
+      592241,
+      115,
+      380
+    ],
+    "tree/bytes": [
+      533488,
+      62,
+      250
+    ],
+    "tree/models": [
+      702275,
+      0,
+      165
+    ],
+    "tree/price": [
+      538187,
+      52,
+      233
+    ],
+    "tree/replicate": [
+      592319,
+      115,
+      380
+    ]
+  },
+  "tree_equal": 26,
+  "tree_saves": {
+    "retail_0_2": 2
+  },
+  "tree_spends_more": 29,
+  "visibility_is_permission": false
+}
