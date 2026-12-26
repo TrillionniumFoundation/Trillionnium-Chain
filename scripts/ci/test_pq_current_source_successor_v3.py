@@ -91,9 +91,16 @@ class CurrentV3Tests(unittest.TestCase):
         self.refuse("invalid successor path roster")
 
     def test_extra_path_refused_even_at_exact_count(self):
-        path=next(p for p in sorted(s.CURRENT_DELTA_PATHS) if p in self.m["new_coverage_paths"] and p.startswith("scripts/"))
+        prior_paths=s.path_blob_roster(self.prior)
+        path=next(p for p in sorted(s.CURRENT_DELTA_PATHS) if p in self.m["new_coverage_paths"] and p not in prior_paths and p.startswith("scripts/"))
         self.replace_new_path(path,"scripts/ci/unreviewed_current_extra.py")
         self.refuse("partial, extra, or substituted current v3 delta roster",self.rehash_delta())
+
+    def test_previous_v2_reviewed_path_cannot_be_omitted_at_same_count(self):
+        prior_paths=s.path_blob_roster(self.prior)
+        path=next(p for p in sorted(s.CURRENT_DELTA_PATHS) if p in self.m["new_coverage_paths"] and p in prior_paths and p.startswith("scripts/"))
+        self.replace_new_path(path,"scripts/ci/unreviewed_replacement_for_prior.py")
+        self.refuse("previous v2 reviewed path omitted")
 
     def test_revocation_and_mm3_complete_new_only_groups(self):
         for group in (s.NEW_REVOCATION_FORMAL_BLOBS,s.NEW_MM3_QUALIFICATION_BLOBS):
