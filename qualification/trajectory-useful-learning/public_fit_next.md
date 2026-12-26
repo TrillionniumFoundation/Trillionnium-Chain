@@ -177,3 +177,23 @@ python -B public_fit_overlap_inventory.py "$HEADS431D" "$MANIFESTS" | cmp - publ
 python -B public_fit_aliases.py "$HEADS431C" "$HEADS431D" "$MANIFESTS" --through-431d | cmp - public_fit_431d.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
 ~~~
+
+## 26 December 13:04 UTC
+
+One new branch and three moved tips since the last published comparison bring the
+[public snapshot](public_fit_heads_432.json) to 432 references, 430 commits and
+428 distinct root trees. The new release capacity calculation evaluates scheduling
+given a supplied descriptor. It adds no new historical evaluation observations.
+All 225 crate tree versions were included in the inventory. The
+[comparison](public_fit_432.json) covers 305,020 path and object pairs.
+Across 51 classified pairs, 47 are eligible for the optimistic match and only
+31 distinct positions can be matched. At least 29 more independent observations
+would still be required to reach 60 even if every matched position were valid.
+No new pair qualified relative to the prior snapshot. No authority or payment
+was inferred from the scan.
+
+~~~sh
+python -B public_fit_overlap_inventory.py "$HEADS432" "$MANIFESTS" | cmp - public_fit_heads_432.json
+python -B public_fit_aliases.py "$HEADS431D" "$HEADS432" "$MANIFESTS" --through-432 | cmp - public_fit_432.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+~~~
