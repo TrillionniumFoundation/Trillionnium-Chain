@@ -93,6 +93,7 @@ case "${1:?required job}" in
     python3 scripts/ci/check_current_probability_joint.py joint-tests
     python3 formal/pon-nakamoto-v1/test_dynamic_participation_v1.py
     python3 formal/pon-nakamoto-v1/test_joint_production_tail_v1.py
+    python3 formal/pon-nakamoto-v1/test_joint_lifetime_service_v1.py
     python3 formal/pon-nakamoto-v1/certificate_event_coverage_tests.py -v
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_oracle_resources.py' -v
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_network_sim.py' -v
@@ -320,6 +321,7 @@ PY
     python3 formal/pon-nakamoto-v1/test_work_utility.py
     python3 formal/pon-nakamoto-v1/test_four_propositions_v1.py -v
     python3 formal/pon-nakamoto-v1/test_four_propositions_w1_v2.py -v
+    python3 formal/pon-nakamoto-v1/test_w1_execution_receipt_bridge_v1.py -v
     python3 formal/pon-nakamoto-v1/test_shared_cell_operator_v1.py
     python3 scripts/ci/test_shared_material_cost_v2.py
     python3 scripts/ci/test_shared_material_security_v1.py

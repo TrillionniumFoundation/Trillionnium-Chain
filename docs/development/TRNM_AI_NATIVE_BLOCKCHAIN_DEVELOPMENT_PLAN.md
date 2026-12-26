@@ -15964,3 +15964,10 @@ supply fresh worker execution, physical total cost, independent information or
 utility, old-task retention, payment permission, atomic cross-owner FinalUse,
 production activation or main integration. A later additive M12 existing-only
 open and four new controls remain outside this tested commit and NOT_RUN here.
+
+
+## Retained independently reviewed 2026-11-17 research continuations
+
+The [signed W1 receipt-origin reader](../research/PON_W1_EXECUTION_RECEIPT_BRIDGE_V1.md) retains its exact original pinned scalar/accounting source and negative controls; it authenticates only the statement of the pinned signing key, not physical execution, native admission, signer independence, payment, adoption or production. Its original donor is `34e3d8b9550c46708c2b62a5e7145922f68a7d6f`.
+
+The [joint lifetime/service finite-law checker](../protocol/pon-nakamoto-v1/details/JOINT_LIFETIME_SERVICE_V1.md) retains exact original source and tests from `aba692750bfc5c7dc1a840a885ef0ceca2018859`. It composes declared target/time/credit, entry debt, adaptive starts, complete service and non-refundable lifetime spending; actual environmental laws, all-strategy coverage, CP/CG/CQ, six-successor and lifetime risk remain open. Original frozen formal documents retain their historical identity; these two opt-in research continuations are separately registered in the original CI test lanes.

@@ -270,6 +270,43 @@ class TestSuccessor(unittest.TestCase):
         self.add(p, "c"*40, b, "source_advancements")
         self.refuse()
 
+    def test_exact_original_research_groups_and_repository_entry(self):
+        for group in (s.NEW_W1_RECEIPT_FORMAL_BLOBS, s.NEW_JOINT_LIFETIME_FORMAL_BLOBS,
+                      s.NEW_REPOSITORY_ENTRY_BLOBS):
+            self.add_exact_new_group(group)
+        effective = self.checked()
+        for group in (s.NEW_W1_RECEIPT_FORMAL_BLOBS, s.NEW_JOINT_LIFETIME_FORMAL_BLOBS,
+                      s.NEW_REPOSITORY_ENTRY_BLOBS):
+            self.assertEqual({p: effective["pinned_blobs"][p] for p in group}, group)
+        self.assertFalse(effective["assertions"]["production"])
+
+    def test_partial_original_receipt_group_refused(self):
+        p, b = next(iter(s.NEW_W1_RECEIPT_FORMAL_BLOBS.items()))
+        self.add(p, None, b, "new_coverage_paths")
+        self.refuse()
+
+    def test_partial_original_joint_group_refused(self):
+        p, b = next(iter(s.NEW_JOINT_LIFETIME_FORMAL_BLOBS.items()))
+        self.add(p, None, b, "new_coverage_paths")
+        self.refuse()
+
+    def test_original_joint_wrong_bytes_refused(self):
+        self.add_exact_new_group(s.NEW_JOINT_LIFETIME_FORMAL_BLOBS)
+        p = next(iter(s.NEW_JOINT_LIFETIME_FORMAL_BLOBS))
+        self.add(p, None, "c"*40, "new_coverage_paths")
+        self.refuse()
+
+    def test_original_receipt_frozen_pin_refused(self):
+        p, b = next(iter(s.NEW_W1_RECEIPT_FORMAL_BLOBS.items()))
+        self.old["pinned_blobs"][p] = "c"*40
+        self.old["required_paths"].append(p)
+        self.add(p, "c"*40, b, "source_advancements")
+        self.refuse()
+
+    def test_repository_entry_wrong_bytes_refused(self):
+        self.add("README.md", None, "c"*40, "new_coverage_paths")
+        self.refuse()
+
     def test_retained_host_new_lock_tamper_refused(self):
         self.add_retained_host_scope()
         path=next(iter(s.NEW_RETAINED_HOST_SOURCE_PATHS))
