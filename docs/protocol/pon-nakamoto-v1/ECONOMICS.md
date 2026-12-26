@@ -186,9 +186,27 @@ real-world training and operating costs are not measured. The 4-intake and
 This is a counterexample to decomposition-invariant attribution, not a cap bypass,
 forgery, unauthorized payer debit or independently governed public-network result.
 The [exact construction and successor conditions](details/NATIVE_MODEL_COMPOSITION_V4.md#retained-known-source-splitting-counterexample)
-preserve the public 25-row corpus, the existing profile and the source map. A fresh
-successor would need source-level aggregation, omission and entitlement before an
-explicit authorized internal allocation; identifying unknown common controllers
-and obtaining prospective evaluation remain separate obligations. A passing
-regression means that the counterexample was reproduced, not that the economic
-weakness was repaired or public economic security was qualified.
+preserve the public 25-row corpus, the existing profile and the source map. For this
+historical V4 profile, the required successor condition is source-level aggregation,
+omission and entitlement before an explicit authorized internal allocation. A
+passing V4 regression records the retained counterexample; it does not qualify
+public economic security.
+
+The explicitly selected `linear-factor-source-composition-dev-v6` profile now
+implements that known-source aggregation boundary. Its
+[source-composition owner](../../../trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs)
+uses the installed source/payee map to combine complete parent-relative updates,
+recomputes the full model, each source aggregate and each without-source model,
+and assigns each source's allocation weight to its configured representative.
+Other components of the same source receive zero allocation weight. The existing
+V4 profile and its historical observations remain unchanged.
+
+This bounded V6 implementation accepts two to four components and requires
+representable exact model composition. Under a fixed source map and unchanged
+source aggregates, its source-level entitlement is invariant to a permitted
+internal decomposition; transaction fees are still charged separately. It does
+not discover unknown common controllers or establish coalition resistance.
+Prospective acceptance, independent acceptance, Shapley fairness and public reward
+eligibility retain false qualification flags in the V6 record. The
+[single development plan](../../development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md)
+owns the remaining integrated funding, release, adoption and subsequent-use work.
