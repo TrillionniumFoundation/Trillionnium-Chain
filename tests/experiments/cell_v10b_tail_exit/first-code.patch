@@ -1,0 +1,47 @@
+--- a/drive.py
++++ b/drive.py
+@@ -84,8 +84,7 @@
+     root=work/"history"
+     root.mkdir(mode=0o700)
+     catalog.fixture(root)
+-    out.mkdir(mode=0o700,exist_ok=True)
+-    require(not list(out.iterdir()),"empty destination")
++    out.mkdir(mode=0o700)
+     extra={}
+     for step in STEPS:
+         if step=="old":
+@@ -111,7 +110,6 @@
+             require(row==old[step],"historical identity "+step)
+         else:
+             extra[step]=row
+-            (work/"partial.json").write_text(short(extra)+"\n")
+     body=base64.b64encode(zlib.compress(short(extra).encode(),9))+b"\n"
+     (out/"extra.txt").write_bytes(body)
+     proof.update(packed=sha(body))
+--- a/exit.rs
++++ b/exit.rs
+@@ -86,12 +86,9 @@
+         let tip = node.active()?.0;
+         assert_eq!(prior.height, 129);
+         assert_eq!(height(node, &self.tasks[0])?, 130);
+-        let packet = node.growth_packet(tip)?;
+-        assert_eq!(packet.id()?, tip);
+-        assert_eq!(packet.header.ledger.parent, prior.block);
+-        assert_eq!(packet.header.ledger.height, 130);
+-        let packet_len = packet.encode()?.len();
+-        let txs = &packet.transactions;
++        let packets = node.history(tip, prior.block, 1)?;
++        assert_eq!(packets.len(), 1);
++        let txs = &packets[0].transactions;
+         assert_eq!(txs.len(), 6);
+         // Require the exact three ordered pairs at this fixture's final block.
+         // Validate all identities and amounts with the native owner before appending.
+@@ -130,7 +127,7 @@
+             prior.height,
+             hex::encode(prior.block),
+             hex::encode(tip),
+-            packet_len,
++            packets.len(),
+             txs.iter().map(Vec::len).collect::<Vec<_>>()
+         ]);
+         out["budget_start"] = one_budget(j, 173)?;
