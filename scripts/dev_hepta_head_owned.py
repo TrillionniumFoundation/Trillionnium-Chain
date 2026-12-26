@@ -47,22 +47,44 @@ cpu_text,native,native_pin,receipt,request_pin,worker,worker_pin,pair,parent,can
 cpu=int(cpu_text)
 need(str(cpu)==cpu_text and 1<=cpu<=30,"HEAD_SHIM_CPU_DOMAIN")
 need(os.execve in os.supports_fd,"HEAD_SHIM_FD_EXEC_REQUIRED")
-with open("/proc/self/status","rb") as stream:
-    status=stream.read(65537)
-need(len(status)<=65536,"HEAD_SHIM_STATUS_BOUND")
-caps={}
-for line in status.decode("ascii").splitlines():
-    key,_,value=line.partition(":")
-    if key in ("CapEff","CapPrm","CapInh","CapAmb"):
-        value=value.strip()
-        need(0<len(value)<=16 and all(c in "0123456789abcdef" for c in value.lower()),"HEAD_SHIM_CAP_FORMAT")
-        caps[key]=int(value,16)
-need(set(caps)=={"CapEff","CapPrm","CapInh","CapAmb"} and all(value&(1<<24)==0 for value in caps.values()),"HEAD_SHIM_PRIVILEGED_CPU_OVERRIDE")
+def capability_sets():
+    with open("/proc/self/status","rb") as stream:
+        status=stream.read(65537)
+    need(len(status)<=65536,"HEAD_SHIM_STATUS_BOUND")
+    caps={}
+    for line in status.decode("ascii").splitlines():
+        key,_,value=line.partition(":")
+        if key in ("CapEff","CapPrm","CapInh","CapAmb"):
+            value=value.strip()
+            need(key not in caps and 0<len(value)<=16 and all(c in "0123456789abcdef" for c in value.lower()),"HEAD_SHIM_CAP_FORMAT")
+            caps[key]=int(value,16)
+    need(set(caps)=={"CapEff","CapPrm","CapInh","CapAmb"},"HEAD_SHIM_CAP_FORMAT")
+    return caps
+caps=capability_sets()
+# Preserve the original pre-admission prohibition on CAP_SYS_RESOURCE. Other
+# inherited capabilities are not needed by this worker; drop them rather than
+# allowing the host's inheritable/ambient set to cross the sealed execution edge.
+need(all(value&(1<<24)==0 for value in caps.values()),"HEAD_SHIM_PRIVILEGED_CPU_OVERRIDE")
 libc=ctypes.CDLL(None,use_errno=True)
 prctl=libc.prctl
 prctl.argtypes=[ctypes.c_int,ctypes.c_ulong,ctypes.c_ulong,ctypes.c_ulong,ctypes.c_ulong]
 prctl.restype=ctypes.c_int
 need(prctl(38,1,0,0,0)==0 and prctl(39,0,0,0,0)==1,"HEAD_SHIM_NO_NEW_PRIVS")
+# Linux capability API v3: two 32-bit words per set, pid 0 means self.
+# Clearing only this child uses no elevated permission; any unsupported or
+# refused operation fails closed before the worker or a success receipt.
+class CapHeader(ctypes.Structure):
+    _fields_=[("version",ctypes.c_uint32),("pid",ctypes.c_int)]
+class CapData(ctypes.Structure):
+    _fields_=[("effective",ctypes.c_uint32),("permitted",ctypes.c_uint32),("inheritable",ctypes.c_uint32)]
+capset=libc.capset
+capset.argtypes=[ctypes.POINTER(CapHeader),ctypes.POINTER(CapData)]
+capset.restype=ctypes.c_int
+need(prctl(47,4,0,0,0)==0,"HEAD_SHIM_AMBIENT_CLEAR") # PR_CAP_AMBIENT_CLEAR_ALL
+header=CapHeader(0x20080522,0) # _LINUX_CAPABILITY_VERSION_3
+need(capset(ctypes.byref(header),(CapData*2)())==0,"HEAD_SHIM_CAPABILITY_CLEAR")
+caps=capability_sets()
+need(all(value==0 for value in caps.values()),"HEAD_SHIM_CAPABILITY_READBACK")
 prior=resource.getrlimit(resource.RLIMIT_CPU)
 ceiling=min([cpu]+[value for value in prior if value!=resource.RLIM_INFINITY])
 need(ceiling>0,"HEAD_SHIM_INHERITED_CPU")
@@ -106,6 +128,7 @@ while True:
 need(check.hexdigest()==native_pin,"HEAD_SHIM_SEALED_ELF_PIN")
 used=time.clock_gettime_ns(time.CLOCK_PROCESS_CPUTIME_ID)
 need(used<ceiling*1_000_000_000 and resource.getrlimit(resource.RLIMIT_CPU)==(ceiling,ceiling),"HEAD_SHIM_CPU_EXHAUSTED")
+need(capability_sets()==caps,"HEAD_SHIM_CAPABILITY_READBACK")
 record=dict(schema="trnm-hepta-head-preexec-kernel-readback-v1",process_id=os.getpid(),request_sha256=request_pin,native_executable_sha256=native_pin,requested_cpu_seconds=cpu,installed_cpu_seconds=ceiling,cpu_before_exec_ns=used,monotonic_before_exec_ns=time.monotonic_ns(),core_limits=[0,0],no_new_privs=prctl(39,0,0,0,0),capability_sets=caps,memfd_seals=seals,elf_bytes=size)
 wire=json.dumps(record,sort_keys=True,separators=(",",":"),allow_nan=False).encode()+b"\n"
 out=os.open(receipt,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_CLOEXEC|os.O_NOFOLLOW,0o600)
@@ -114,7 +137,7 @@ with os.fdopen(out,"wb") as stream:
 directory=os.open(os.path.dirname(receipt),os.O_DIRECTORY|os.O_RDONLY|os.O_CLOEXEC)
 try: os.fsync(directory)
 finally: os.close(directory)
-need(resource.getrlimit(resource.RLIMIT_CPU)==(ceiling,ceiling) and prctl(39,0,0,0,0)==1,"HEAD_SHIM_FINAL_READBACK")
+need(resource.getrlimit(resource.RLIMIT_CPU)==(ceiling,ceiling) and prctl(39,0,0,0,0)==1 and capability_sets()==caps,"HEAD_SHIM_FINAL_READBACK")
 os.execve(sealed,[native,cpu_text,worker,worker_pin,pair,parent,candidate],dict(os.environ))
 '''
 
@@ -317,7 +340,7 @@ def validate_output(job, value, inputs, owned):
             "HEAD_OWNED_KERNEL_LIMIT")
     caps = kernel["capability_sets"]
     require(type(caps) is dict and set(caps) == {"CapEff", "CapPrm", "CapInh", "CapAmb"}
-            and all(owned.integer(n, 0, 2**64 - 1) and not n & (1 << 24)
+            and all(owned.integer(n, 0, 2**64 - 1) and n == 0
                     for n in caps.values()), "HEAD_OWNED_KERNEL_PRIVILEGE")
     require(type(output) is dict and set(output) == {
         "profile", "process_id", "kernel_process_cpu_seconds", "process_cpu_before_input_ns", "prediction"}

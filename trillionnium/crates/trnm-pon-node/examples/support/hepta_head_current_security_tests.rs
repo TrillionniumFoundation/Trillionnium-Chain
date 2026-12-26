@@ -106,6 +106,32 @@ fn grading_row_and_pair_mutation_cannot_be_rehashed_into_valid_identity() {
             reason,
         );
     }
+    // A different *valid* action label must not pass the genuine retained
+    // original digest. Regrading under a deliberately new digest is only a
+    // descriptive negative observation, not a reusable permission.
+    let mut label: GraderPlan = serde_json::from_slice(&c.plan).unwrap();
+    assert_eq!(
+        label.rows[0].expected_action_id,
+        prediction.pair.candidate_ids[0]
+    );
+    label.rows[0].expected_action_id = prediction.pair.candidate_ids[1].clone();
+    let replaced = serde_json::to_vec(&label).unwrap();
+    refusal(
+        grade_with_retained_labels(
+            &prediction,
+            &replaced,
+            sha(&c.plan),
+            &c.exposure,
+            sha(&c.exposure),
+        ),
+        "DENSE_EVAL_RETAINED_BYTES",
+    );
+    assert_eq!(
+        c.grade(&prediction, &replaced, &c.exposure)
+            .unwrap()
+            .future_success_count_delta,
+        -1
+    );
 }
 
 #[test]
@@ -233,6 +259,17 @@ fn grading_metadata_refuses_aliases_and_empty_exposure_even_without_prediction()
     let c = FreshCase::load("unique-gain");
     let identity = c.identity().unwrap();
     let prediction = c.prediction().unwrap();
+    let mut swapped: WorkerRequest = serde_json::from_slice(&c.worker).unwrap();
+    swapped.panels.swap(0, 1);
+    let swapped = serde_json::to_vec(&swapped).unwrap();
+    refusal(
+        admit_panel_identity(&swapped, sha(&swapped), &c.pair, &c.parent, &c.candidate),
+        "DENSE_EVAL_PANEL_SCHEDULE",
+    );
+    refusal(
+        evaluate_panel(&swapped, sha(&swapped), &c.pair, &c.parent, &c.candidate),
+        "DENSE_EVAL_PANEL_SCHEDULE",
+    );
     let mut exposure: Exposure = serde_json::from_slice(&c.exposure).unwrap();
     exposure.known_input_digests.clear();
     let exposure = serde_json::to_vec(&exposure).unwrap();
@@ -246,6 +283,25 @@ fn grading_metadata_refuses_aliases_and_empty_exposure_even_without_prediction()
     refusal(
         c.grade(&prediction, &plan, &exposure),
         "DENSE_EVAL_EXPOSURE_SET",
+    );
+    // The unique-maximum profile must independently reject an already known
+    // future input, even with newly rehashed, otherwise well-formed labels.
+    let mut exposure: Exposure = serde_json::from_slice(&c.exposure).unwrap();
+    exposure
+        .known_input_digests
+        .push(prediction.rows[0].input_digest);
+    exposure.known_input_digests.sort();
+    let exposure = serde_json::to_vec(&exposure).unwrap();
+    let mut plan: GraderPlan = serde_json::from_slice(&c.plan).unwrap();
+    plan.known_inputs_sha256 = sha(&exposure);
+    let plan = serde_json::to_vec(&plan).unwrap();
+    refusal(
+        validate_retained_labels(&identity, &plan, &exposure),
+        "DENSE_EVAL_KNOWN_FUTURE_INPUT",
+    );
+    refusal(
+        c.grade(&prediction, &plan, &exposure),
+        "DENSE_EVAL_KNOWN_FUTURE_INPUT",
     );
 }
 
