@@ -1,0 +1,122 @@
+{
+  "2": {
+    "comparisons": {
+      "feedback_pass": true,
+      "feedback_sum": 4006,
+      "feedback_wins": 32,
+      "route_pass": true,
+      "route_sum": [
+        14191,
+        14593,
+        13753,
+        14668
+      ],
+      "wins_all": 32
+    },
+    "feedback": {
+      "exploration_steps": 10270,
+      "extra_completed": 4006,
+      "extra_service_steps": 5840,
+      "min_completed_increment": 55,
+      "per_world_common_price_limit": "5/43",
+      "pooled_common_price_limit": "2003/8055",
+      "service_only_price_limit": "2003/2920"
+    },
+    "totals": {
+      "balanced": [
+        16321,
+        11936
+      ],
+      "n1": [
+        1628,
+        876
+      ],
+      "n16": [
+        16384,
+        4082
+      ],
+      "n2": [
+        8403,
+        2599
+      ],
+      "n4": [
+        12886,
+        3499
+      ],
+      "n8": [
+        16022,
+        4020
+      ],
+      "normal": [
+        16305,
+        4072
+      ],
+      "visited": [
+        16308,
+        8078
+      ]
+    }
+  },
+  "3": {
+    "comparisons": {
+      "feedback_pass": false,
+      "feedback_sum": 33,
+      "feedback_wins": 17,
+      "route_pass": false,
+      "route_sum": [
+        15,
+        6,
+        11,
+        -6
+      ],
+      "wins_all": 5
+    },
+    "feedback": {
+      "exploration_steps": 8408,
+      "extra_completed": 33,
+      "extra_service_steps": 77,
+      "min_completed_increment": -12
+    },
+    "totals": {
+      "balanced": [
+        1377,
+        773
+      ],
+      "n1": [
+        1366,
+        776
+      ],
+      "n16": [
+        1356,
+        752
+      ],
+      "n2": [
+        1339,
+        750
+      ],
+      "n4": [
+        1336,
+        776
+      ],
+      "n8": [
+        1347,
+        741
+      ],
+      "normal": [
+        1286,
+        746
+      ],
+      "visited": [
+        1396,
+        779
+      ]
+    }
+  },
+  "commit": "078f26e5dafe92e35c67dd57d46743694f9b4183",
+  "external_benefit_established": false,
+  "reward_eligible": false,
+  "two_input_limit_on_three_input_world": {
+    "forced": "49/1024",
+    "ordinary": "343/4096"
+  }
+}

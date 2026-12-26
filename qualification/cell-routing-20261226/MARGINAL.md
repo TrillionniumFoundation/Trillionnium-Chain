@@ -28,7 +28,7 @@
 
 ~~~sh
 set -eu
-python3 -B -m unittest discover
+python3 -B -m unittest test_replay test_marginal
 python3 -B marginal.py "$PUBLIC_TRIALS" | cmp - marginal.json
 python3 -B replay.py "$PUBLIC_PANEL" | cmp - replay.json
 ~~~

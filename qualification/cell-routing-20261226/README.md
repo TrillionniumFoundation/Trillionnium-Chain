@@ -28,3 +28,5 @@ python3 -B replay.py "$PUBLIC_PANEL" | cmp - replay.json
 [验收方案](PROTOCOL.md)已在计算前保存。署名权、独立挑战、未曝光数据、资源价格、终端收据、模型采用和 PoN 是分开的判据。这里是有历史曝光的模拟回放，未送入正式挑战，也没有分配奖励。上游主线和并行 PR 的观察范围见 [inventory.json](inventory.json)。
 
 [增量复核](MARGINAL.md)比较按任务计分的六种加入顺序、终局后在线更新和两次端点交换。六项最后加入的平均收益均为正，六项都有子群退化。
+
+[学生反馈的净收益](RECOVERY.md)给出二元与三元生成环境的分开判断，计入执行和探索动作。全目录测试还需设置 PUBLIC_CIRCUIT，详见该页。
