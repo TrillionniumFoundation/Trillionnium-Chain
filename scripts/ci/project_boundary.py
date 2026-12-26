@@ -18,6 +18,28 @@ PQ_V3_REVIEW = 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json'
 PQ_V3_CHECK = 'scripts/ci/check_pq_current_source_successor_v3.py'
 PQ_V3_TEST = 'scripts/ci/test_pq_current_source_successor_v3.py'
 PQ_V3_PATHS = (PQ_V3_SUCCESSOR, PQ_V3_REVIEW, PQ_V3_CHECK, PQ_V3_TEST)
+PQ_V4_SUCCESSOR = 'config/pon/pq-current-source-successor-v4.json'
+PQ_V4_REVIEW = 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V4.json'
+PQ_V4_CHECK = 'scripts/ci/check_pq_current_source_successor_v4.py'
+PQ_V4_TEST = 'scripts/ci/test_pq_current_source_successor_v4.py'
+PQ_V4_PATHS = (PQ_V4_SUCCESSOR, PQ_V4_REVIEW, PQ_V4_CHECK, PQ_V4_TEST)
+PQ_V4_PREVIOUS = {
+    'commit':'91fa7f9b46085e0de5ac86ec05570e65043acc80',
+    'tree':'37483d09be1a5fb0226342cddecd39bbbab1e890',
+    'manifest_blob':'9de7a58896ec8554eee33c6476857b9e2f6cd162',
+    'manifest_sha256':'96f4b6ddd1f2d31d1bb5b942fb2d29523c78b0efc49017386542314f48c5ec7c',
+    'review_blob':'baf88a8fddab2c6000846951bf90faf102316c54',
+    'review_sha256':'9d0cfe56cdf19dcb99c110ffe4812cc07b5d1ee28f80ae07b5f1a795e2ce3526',
+    'current_delta_sha256':'520504246ae2026ff01d2ecc85b01a03ffe581a14a978150410adb26da499bdf',
+    'exact_entry_count':539,
+}
+PQ_V4_ENTRY_COUNT = 603
+PQ_V4_DELTA_PATHS_SHA256 = 'd7d4dc809509061d849d3b73cfd4582a4a8f943543bf4fbdbe5e54439a2925ea'
+PQ_V4_NEW_ONLY_FORMAL_BLOBS = {
+    "qualification/decentralized_learning_20261205/cell_relation_cost/compare_packing.py": "fddfb4b1d40b052de30bfbc754503003698ae70f",
+    "qualification/decentralized_learning_20261205/cell_relation_cost/test_packed_comparison.py": "d1e310330c30c5337da435c65c9666e0faa21451"
+}
+
 PQ_V3_PREVIOUS = {
     'commit': 'f75653064f39ad954fff69477589c82ded9c86db',
     'tree': '0480ff44b29cea352cc5c528435a3a62d224a89b',
@@ -120,6 +142,12 @@ def require_pq_source_pins(mode, head):
     projected = {}
     # Any v3 publication marker selects the strict v3 route; no old-v2
     # fallback can excuse a partial or missing v3 manifest/review.
+    current_v4 = any(path.encode() in entries for path in PQ_V4_PATHS)
+    if current_v4:
+        fail_unless(all(path.encode() in entries for path in PQ_V4_PATHS),
+                    'incomplete explicit v4 publication paths')
+        fail_unless(all(path.encode() in entries for path in PQ_V3_PATHS),
+                    'v4 previous v3 publication paths absent')
     current_v3 = any(path.encode() in entries for path in PQ_V3_PATHS)
     version, successor_path, review_path = 'v2', PQ_SUCCESSOR, PQ_REVIEW
     prior = None
@@ -136,6 +164,17 @@ def require_pq_source_pins(mode, head):
                     'v3 frozen previous v2 raw identity differs')
         prior = json.loads(old_manifest_raw, object_pairs_hook=unique)
         version, successor_path, review_path = 'v3', PQ_V3_SUCCESSOR, PQ_V3_REVIEW
+    if current_v4:
+        fail_unless(regular_oid(PQ_V3_SUCCESSOR)==PQ_V4_PREVIOUS['manifest_blob'] and
+                    regular_oid(PQ_V3_REVIEW)==PQ_V4_PREVIOUS['review_blob'],
+                    'v4 frozen previous v3 manifest/review differs')
+        old_v3_manifest_raw=git_bytes('cat-file','blob',regular_oid(PQ_V3_SUCCESSOR))
+        old_v3_review_raw=git_bytes('cat-file','blob',regular_oid(PQ_V3_REVIEW))
+        fail_unless(hashlib.sha256(old_v3_manifest_raw).hexdigest()==PQ_V4_PREVIOUS['manifest_sha256'] and
+                    hashlib.sha256(old_v3_review_raw).hexdigest()==PQ_V4_PREVIOUS['review_sha256'],
+                    'v4 frozen previous v3 raw identity differs')
+        prior=json.loads(old_v3_manifest_raw,object_pairs_hook=unique)
+        version,successor_path,review_path='v4',PQ_V4_SUCCESSOR,PQ_V4_REVIEW
     if current_v3 or regular_oid(PQ_CORPUS) == PQ_PREDECESSOR or PQ_SUCCESSOR.encode() in entries:
         successor = read_json(successor_path)
         fail_unless(successor.get('schema') == 'trnm-pq-current-source-successor-'+version and
@@ -156,7 +195,28 @@ def require_pq_source_pins(mode, head):
         fail_unless(type(changes) is dict and type(new) is dict and type(rows) is dict and
                     set(changes) <= set(pins) and not set(new) & set(pins) and
                     set(rows) == set(changes) | set(new), 'invalid successor coverage')
-        if current_v3:
+        if current_v4:
+            fail_unless(successor.get('previous_v2')==PQ_V3_PREVIOUS and successor.get('previous_v3')==PQ_V4_PREVIOUS,
+                        'v4 previous frozen envelope identity differs')
+            fail_unless(len(changes)+len(new)==PQ_V4_ENTRY_COUNT and not set(changes)&set(new),
+                        'v4 exact current entry count differs')
+            old_map={p:r['new_blob'] for p,r in
+                     {**prior['source_advancements'],**prior['new_coverage_paths']}.items()}
+            new_map={p:r['new_blob'] for p,r in {**changes,**new}.items()}
+            fail_unless(len(old_map)==PQ_V4_PREVIOUS['exact_entry_count'] and set(old_map)<=set(new_map),
+                        'v4 previous reviewed path omitted')
+            delta={p:{'previous_blob':old_map.get(p),'current_blob':blob}
+                   for p,blob in new_map.items() if old_map.get(p)!=blob}
+            canonical_json=lambda v:json.dumps(v,sort_keys=True,separators=(',',':'),
+                                               ensure_ascii=False,allow_nan=False).encode('utf-8')
+            fail_unless(hashlib.sha256(canonical_json(sorted(delta))).hexdigest()==PQ_V4_DELTA_PATHS_SHA256,
+                        'v4 exact current delta path roster differs')
+            fail_unless(hashlib.sha256(canonical_json(delta)).hexdigest()==successor.get('current_delta_sha256'),
+                        'v4 exact current delta identities differ')
+            selected={p:row['current_blob'] for p,row in delta.items()
+                      if p not in old_map and p.startswith(('formal/','qualification/'))}
+            fail_unless(selected==PQ_V4_NEW_ONLY_FORMAL_BLOBS,'v4 exact new formal/qualification group differs')
+        elif current_v3:
             fail_unless(successor.get('previous_v2')==PQ_V3_PREVIOUS,
                         'v3 previous v2 scope identity differs')
             fail_unless(len(changes)+len(new)==PQ_V3_ENTRY_COUNT and not set(changes)&set(new),

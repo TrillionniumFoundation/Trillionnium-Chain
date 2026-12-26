@@ -232,6 +232,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/model-runtime-transformers527-cpu-candidate-v3.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/model-runtime-transformers527-cpu-candidate-v3.json"
+        )),
+    ),
+    (
         "config/pon/model-source-composition-v6.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -320,6 +327,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../config/pon/pq-current-source-successor-v3.json"
+        )),
+    ),
+    (
+        "config/pon/pq-current-source-successor-v4.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/pq-current-source-successor-v4.json"
         )),
     ),
     (
