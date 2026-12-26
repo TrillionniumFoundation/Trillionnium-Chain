@@ -1,0 +1,31 @@
+#[derive(Default)]
+struct Meter {
+    mode: usize,
+    counts: [std::cell::Cell<u64>; 12],
+    elapsed: [std::cell::Cell<u64>; 12],
+}
+
+impl Meter {
+    fn begin(&self, k: usize) -> Option<Instant> {
+        match self.mode {
+            2 => Some(Instant::now()),
+            3 => {
+                self.finish(k, Some(Instant::now()));
+                None
+            }
+            _ => None,
+        }
+    }
+    fn finish(&self, k: usize, started: Option<Instant>) {
+        if let Some(t) = started {
+            let nanos = ns(t);
+            self.counts[k].set(self.counts[k].get().checked_add(1).unwrap());
+            self.elapsed[k].set(self.elapsed[k].get().checked_add(nanos).unwrap());
+        }
+    }
+    fn snapshot(&self) -> Value {
+        let counts = self.counts.each_ref().map(|c| c.get());
+        let nanos = self.elapsed.each_ref().map(|v| v.get());
+        json!([counts,nanos])
+    }
+}
