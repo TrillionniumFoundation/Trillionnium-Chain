@@ -52,3 +52,5 @@ python3 -B replay.py "$PUBLIC_PANEL" | cmp - replay.json
 [接力训练的收益归属](PATH_VALUE.md)比较 24 条有序接力的到达、撤回与 Shapley 值，给出同时减少三类错误的价格反例。复算需设置 PUBLIC_ROUTES。
 
 [服务选路的验收偏差](METHOD_VALUE.md)以 18 个策略和全跳过作对照，精确算出依赖示范历史选型的最大损失。复算需设置 PUBLIC_METHODS。
+
+[六版联合决策与分配](FUSION_VALUE.md)给出 16 个有限游戏的精确最小最大欠额，核对同一角色重复登记的影响。复算需设置 PUBLIC_FUSION。
