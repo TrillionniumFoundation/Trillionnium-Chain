@@ -9,6 +9,7 @@
 | 可否反复看结果直到通过 | [序贯审计](SEQUENTIAL.md) | 在协议假设下控制总体误报，旧面板不足以通过 |
 | 旧仓库够不够独立文件 | [427 分支匹配证明](SLOTS.md) | 60 个位置最多填 31 个，排除既有曝光后没有新位置 |
 | 换一个查询单价，能否使四来源学生最优 | [64 个标签的定价](PRICE.md) | 同样正确数的校准对照少 568 次模拟读取 |
+| 四端训练能验算，是否带来净收益 | [七项原件复核](PEERS.md) | 八个阶段均未超过全部质量对照，压缩后同路径集中方案也更省 |
 
 配套的[Hepta 研究索引](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/research/cell-circuit-utility-20261226-e175/research/cell_utility/circuit_transfer)保留了训练、校准、执行、撤回与局限。每次复算按对应章节指定的提交取原件，避免引用后续变化的分支作为固定输入。
 
