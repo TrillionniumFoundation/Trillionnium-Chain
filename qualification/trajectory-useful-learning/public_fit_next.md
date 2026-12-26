@@ -93,3 +93,13 @@ python -B public_fit_overlap_inventory.py "$HEADS427B" "$MANIFESTS" | cmp - publ
 python -B public_fit_aliases.py "$HEADS427" "$HEADS427B" "$MANIFESTS" --through-427b | cmp - public_fit_427b.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
 ~~~
+
+## Observation at 08:19 UTC on 26 December
+
+The [428 heads](public_fit_heads_428.json) represent 426 commits and 224 crate trees. One branch was added and three changed since the second 427-head observation. The [metadata join](public_fit_428.json) grew from 294,066 to 295,756 path and content pairs. One more classified version occurred at a previously seen path. Across 51 classified pairs at 35 paths the optimistic matching bound remains 31 of 60. None of the 428 branches contributes a candidate with both a path and object absent from the previous observation and original source. These are upper bounds before qualification. No independent labels were added.
+
+~~~sh
+python -B public_fit_overlap_inventory.py "$HEADS428" "$MANIFESTS" | cmp - public_fit_heads_428.json
+python -B public_fit_aliases.py "$HEADS427B" "$HEADS428" "$MANIFESTS" --through-428 | cmp - public_fit_428.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+~~~

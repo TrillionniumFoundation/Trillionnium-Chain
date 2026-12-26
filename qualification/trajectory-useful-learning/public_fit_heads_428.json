@@ -1,0 +1,76 @@
+{
+  "authority": false,
+  "commits": 426,
+  "conflicted_class_paths": 0,
+  "crate_trees": 224,
+  "heads_digest": "d5e9b4995e55ae29698447388ca122627a33bdf5d593fa4ffa897a44012cf014",
+  "inventory_versions": {
+    "2541947b5dec96aac90b86785616d9d93853ac0d": 18,
+    "6de1c4198f74640abbaca8e070167ecddec5b2ea": 26,
+    "740d793cefa5e4fcf6cbe67bf88123864a67a412": 32,
+    "94b92f2a4877036ea3929a83f90ba3bbe8ca2ae3": 352
+  },
+  "missing_inventory_or_crates": 0,
+  "new_paths_per_ref": {
+    "0": 279,
+    "1": 2,
+    "2": 103,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "7": 3,
+    "8": 2,
+    "10": 1,
+    "11": 1,
+    "13": 1,
+    "19": 30,
+    "23": 1
+  },
+  "official": {
+    "config/pon/model-evidence-v3.json": {
+      "branches": 428,
+      "object_counts": {
+        "ff0abcc4c8345b3a568cf8d439a2542092f66d95": 428
+      }
+    },
+    "formal/pon-nakamoto-v1/vectors/model-task-windows-v1.json": {
+      "branches": 428,
+      "object_counts": {
+        "a8427174c6fe59ddaa98094a5dadac2b5ae1e50f": 428
+      }
+    },
+    "formal/pon-nakamoto-v1/vectors/model-task-windows-v1.manifest.json": {
+      "branches": 428,
+      "object_counts": {
+        "97a373282c2382fc5f389d2c6f0f036df661942a": 428
+      }
+    }
+  },
+  "old_paths_modified": 43,
+  "opened_candidate_rust_files": false,
+  "payment": false,
+  "production": false,
+  "program": "c250e107cd0a849f7ce0f09db7a158b8556c6d90715b9c4487395808ec0efe49",
+  "qualification": false,
+  "refs": 428,
+  "schema": "public-file-branch-inventory-v1",
+  "source_commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "trees": 424,
+  "union": {
+    "blobs_already_in_old_tree": 4,
+    "new_pairs": 51,
+    "new_path_and_unseen_blob_pairs": 47,
+    "new_path_blob_distinct_upper": 31,
+    "new_paths": 35,
+    "new_paths_by_class": {
+      "M00": 2,
+      "M04": 5,
+      "M10": 28
+    },
+    "paths_with_multiple_versions": 9,
+    "paths_with_only_old_blobs": 4,
+    "same_blob_multiple_new_paths": 0,
+    "unique_blobs": 51
+  },
+  "verified_new_independent_files": 0
+}
