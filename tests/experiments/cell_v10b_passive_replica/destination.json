@@ -1,0 +1,364 @@
+{
+  "binary": "99df7b3a164c4c5bfc4681db8f0ba01d79e62a4a96fbfd19de1a17fa18f805fa",
+  "compiler": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "driver": "44043ef2c17ca46fe19356e7070d9fd675ab8fc6e661767eaee494dc198fa53f",
+  "files": {
+    "packed": [
+      3158,
+      "e711d47af9017de7e38bad87fcfe0c9bf67603ce89f0fbaeade696a7a392d62c",
+      1553,
+      "06fa5e600fc71acfc5a463fd801625f5d5b5c44521f899ba18da22f21feef352",
+      2072,
+      "3ec714ab35d0bf394ab7f9dc095b7bd8dcc808612d635e045fe2a426da696b72"
+    ],
+    "parent": [
+      3126,
+      "a012269b5ee892ccb4c17618baedcc3c0f8345428601d59df5d11d0744784791",
+      1512,
+      "47ae004257108bddd0468a52abaa5d5670651f9354ebf965a26acfa60353b1db",
+      2016,
+      "ed8c280ff19370705d313d680ae75d13241f893cc88c4b3f13a510b5609667de"
+    ],
+    "plan-7.crp1": [
+      148795,
+      "943c3e1e59f754daa6293988085d57311b93eaf23d0c11490228f66b9a1cb84d",
+      11761,
+      "0a58f4c8f65b2669d03c749f6bd989d3294ae6f6a8059db53c08bb0a5c94e714",
+      15684,
+      "c51a0a3fc5bc388b5aade10a2c52bc353fc16c890b364686283bffecc87f886a"
+    ],
+    "s0": [
+      33874,
+      "c0567ee39ccb03ed919a77dbae11dc5f3c7627ef349c255580f5cdf1c6c0e7f0",
+      4723,
+      "ca63d8b4d639924f48ad7804e1c0c4ea21289bf95baefaa4753a56ca4ab644c8",
+      6300,
+      "526d2a4ed2946542e2e88b071bcc63dbad9e1045c6abb62af0dc3f92632f4776"
+    ],
+    "s1": [
+      33874,
+      "4c49105f8577d8fc6cc9919bdd5bfebe6211a8305e0dccc599f3eb4b887b801f",
+      6113,
+      "e5de475eba72d644e3437f3533a72e4ab855b2fad316390d0bfa96597d8a08ee",
+      8152,
+      "3abf87cf1650e7a641f774f134be134c561d1b746560b356395e13859aecb13c"
+    ],
+    "s2": [
+      33874,
+      "6d14a64e2ccf68108e8718a8e3d273250b68bf8cbd543ad775b89a1d49277d9c",
+      5893,
+      "c0d3cccc5aefb89f8aa3451b5c823e8be90dded2b41c0cae21df17edc038c18d",
+      7860,
+      "4c7e0c038fae92413e0fed76692a50bb9b85dc7d7abe571cc978c69cb5cbf8d6"
+    ],
+    "s3": [
+      33874,
+      "93f110084aa587f41e9fdfcf8864191c5181ca937f3d5eca7efbe4ca5decc1dc",
+      5880,
+      "43ab5f510a04718e314c67d754526e591ab20e0162ccc2a2aade8225e6b1df0d",
+      7840,
+      "4bdbcbad6cd85bb8e1790f8e46ec4367eebac914405fdfd1c99d9957d94ecd63"
+    ],
+    "s4": [
+      33874,
+      "1aa4956589217b304dbd7563e8a050e0ec0686a1a534f3fd96e3148680a1c918",
+      7012,
+      "b98f47df17a77335df1e2f3471731e629431fb2b0e1918894262a1216918c07e",
+      9352,
+      "1e4dfb6ef585c210bf9ea9da56fdb863e76e38a34468c14e1a5563c75785cd2c"
+    ],
+    "s5": [
+      33874,
+      "2fd94b714461bc99c9c79b1bab3481744a47f26ef084b63ae91fd22256318590",
+      7009,
+      "1cc3d2288f99b3fa193a772d7be1667c0da437ad87200611e4a26f935bf22a68",
+      9348,
+      "4aa5012278b223f34ce195b0e8293715810d283fa152cf4e1c525f16882963e9"
+    ]
+  },
+  "library": {
+    "libhex-51762e6a7918e424.rlib": "c78b3b4c8fa460651eb892c0a32cdd4cde0f16c5cee86c950fe9e1ac3389360e",
+    "libserde_json-dc4507fcf5b79aaf.rlib": "c32816dcd67679d64abb0e52194636027c18d7a88b7673be828c35d8b8a8cd6b",
+    "libtrnm_data_availability-4d5d6dc2a5571777.rlib": "06cd6938e9b6bce433eb403c829aa46c0104e47e8d41321fa435219cac0f68fb"
+  },
+  "owner": "4f16bc3f30dc244baa3dd1bd1ec9e58de63e50c1b0fa7eed07d60cc0c6d697ed",
+  "receiver": "984ab6ad177ad2cdf275f7890b427a0ae957b1a1",
+  "sources": {
+    "erasure.rs": "0eada2da9d8147c1e7a69166b9de0efcb99650b2ffca81238ca5a8473715069a",
+    "erasure/custody.rs": "80bf8742d87424f4dc0e33bd5ab730f3b18dcf85f416ad53bfd0b7f89ab401b7",
+    "erasure/provider.rs": "0d4f75ab92c9c4350ebc3c014244ae723cfdbd67a5b81af605bbfbd8931a9773",
+    "erasure/retained_plan.rs": "cc8e6866fd175d6b11ce5502330bcd0e605cd1d94d3420061f437534d6553708",
+    "erasure/retained_plan/file.rs": "bcb188315f9fbc48cced3ed661b9f5c454f5a895ba0b4ad2bdbf38f381e35a51",
+    "version_content.rs": "4b1df7fd0500303667873e560c66f90a86ed7cae0ae7784cc46bcc49e69ef57c",
+    "version_content_closure_v3.rs": "65bd7171aa9f70d8c2c426f9e024d47e0c98728d804896f3bd41c807e254227a"
+  },
+  "steps": [
+    [
+      "ingest",
+      "014",
+      {
+        "plan": "c07e4f3f20a839649c89c02d9c5445ac17fed570794fd9189e6f031f47de314f",
+        "record": {
+          "after": [
+            114843,
+            39,
+            39
+          ],
+          "before": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            [
+              0,
+              33874
+            ],
+            [
+              1,
+              33874
+            ],
+            [
+              4,
+              33874
+            ]
+          ]
+        }
+      }
+    ],
+    [
+      "restore",
+      "014",
+      {
+        "plan": "c07e4f3f20a839649c89c02d9c5445ac17fed570794fd9189e6f031f47de314f",
+        "record": {
+          "available": [
+            13,
+            13,
+            0,
+            0,
+            13,
+            0
+          ],
+          "chosen": [
+            0,
+            1,
+            4
+          ],
+          "held": [
+            114843,
+            39,
+            39
+          ],
+          "lineage": null
+        }
+      }
+    ],
+    [
+      "ingest",
+      "5",
+      {
+        "plan": "c07e4f3f20a839649c89c02d9c5445ac17fed570794fd9189e6f031f47de314f",
+        "record": {
+          "after": [
+            153124,
+            52,
+            52
+          ],
+          "before": [
+            114843,
+            39,
+            39
+          ],
+          "incoming": [
+            [
+              5,
+              33874
+            ]
+          ]
+        }
+      }
+    ],
+    [
+      "restore",
+      "0145",
+      {
+        "plan": "c07e4f3f20a839649c89c02d9c5445ac17fed570794fd9189e6f031f47de314f",
+        "record": {
+          "available": [
+            13,
+            13,
+            0,
+            0,
+            13,
+            13
+          ],
+          "chosen": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "codec": [
+            131278,
+            26,
+            13,
+            135496,
+            334522,
+            262556
+          ],
+          "held": [
+            153124,
+            52,
+            52
+          ],
+          "lineage": [
+            4,
+            20,
+            "e28cb41799d938e7567c919cd8ed1cab05e92cef4d7831e67aa6aba742c901690db17065b3a238ec8017d48e1ea78bc9cf70374bc74acee43a198b273d645c86",
+            "17b8df3ae0adc90bc3021728f6ccdb7e1f77d4fa0240a1fc34de56294ceb46039560aeedbb228b9ff4bd394e81d136e23332fe2d5f9be91e69af39ea5c9abe17",
+            2,
+            14,
+            131312
+          ],
+          "receiver": [
+            84661,
+            8,
+            7
+          ]
+        }
+      }
+    ],
+    [
+      "ingest",
+      "23",
+      {
+        "plan": "c07e4f3f20a839649c89c02d9c5445ac17fed570794fd9189e6f031f47de314f",
+        "record": {
+          "after": [
+            229686,
+            78,
+            78
+          ],
+          "before": [
+            153124,
+            52,
+            52
+          ],
+          "incoming": [
+            [
+              2,
+              33874
+            ],
+            [
+              3,
+              33874
+            ]
+          ]
+        }
+      }
+    ],
+    [
+      "restore",
+      "0123",
+      {
+        "plan": "c07e4f3f20a839649c89c02d9c5445ac17fed570794fd9189e6f031f47de314f",
+        "record": {
+          "available": [
+            13,
+            13,
+            13,
+            13,
+            13,
+            13
+          ],
+          "chosen": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "codec": [
+            131278,
+            26,
+            13,
+            135496,
+            334522,
+            262556
+          ],
+          "held": [
+            229686,
+            78,
+            78
+          ],
+          "lineage": [
+            4,
+            20,
+            "e28cb41799d938e7567c919cd8ed1cab05e92cef4d7831e67aa6aba742c901690db17065b3a238ec8017d48e1ea78bc9cf70374bc74acee43a198b273d645c86",
+            "17b8df3ae0adc90bc3021728f6ccdb7e1f77d4fa0240a1fc34de56294ceb46039560aeedbb228b9ff4bd394e81d136e23332fe2d5f9be91e69af39ea5c9abe17",
+            2,
+            14,
+            131312
+          ],
+          "receiver": [
+            84661,
+            8,
+            7
+          ]
+        }
+      }
+    ],
+    [
+      "restore",
+      "012345",
+      {
+        "plan": "c07e4f3f20a839649c89c02d9c5445ac17fed570794fd9189e6f031f47de314f",
+        "record": {
+          "available": [
+            13,
+            13,
+            13,
+            13,
+            13,
+            13
+          ],
+          "chosen": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "codec": [
+            131278,
+            0,
+            13,
+            203244,
+            334522,
+            262556
+          ],
+          "held": [
+            229686,
+            78,
+            78
+          ],
+          "lineage": [
+            4,
+            20,
+            "e28cb41799d938e7567c919cd8ed1cab05e92cef4d7831e67aa6aba742c901690db17065b3a238ec8017d48e1ea78bc9cf70374bc74acee43a198b273d645c86",
+            "17b8df3ae0adc90bc3021728f6ccdb7e1f77d4fa0240a1fc34de56294ceb46039560aeedbb228b9ff4bd394e81d136e23332fe2d5f9be91e69af39ea5c9abe17",
+            2,
+            14,
+            131312
+          ],
+          "receiver": [
+            84661,
+            8,
+            7
+          ]
+        }
+      }
+    ]
+  ]
+}

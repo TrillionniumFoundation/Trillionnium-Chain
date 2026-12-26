@@ -1,0 +1,70 @@
+{
+  "binary": "ce475c02e40382dd28dc51bb2892f8b954cfcd942edcb03275f27e0b50aa1de4",
+  "checkpoint": [
+    20,
+    "94c338d2bdca62b20b29bc4b9266c69a25c54cfb2ec8e013490e52cbb97d268e",
+    [
+      9860430,
+      10000000,
+      10000000,
+      4096,
+      4096,
+      4096,
+      4096
+    ],
+    87,
+    85537,
+    348,
+    87,
+    [
+      85537,
+      0,
+      0,
+      0,
+      798960,
+      63916800,
+      0
+    ]
+  ],
+  "compiled": {
+    "accounts.rs": "3ba544b54f7880cb6a5b07e6d6a430db61eec625d9a4233153fa9a9d5e8d9ed9",
+    "catalog.rs": "7ad7cda298b5cb10d334c0a80a4542a8b1b6d3eb2efe98937161e4837d8380a0",
+    "development_fixture.rs": "3aa57eb43cbcd3e625ca540d2eb00064596df1abfe339efd62f06adec6f9de4e"
+  },
+  "compiler": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "libs": {
+    "libhex-2fc7d26d85c71ab4.rlib": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "libserde_json-710556fa38a6f71c.rlib": "a5ddeb0baf9f12d933f2ce1e6afb980f66de3d01c321b698aa1885baa95a8798",
+    "libtrnm_crypto_primitives-eb88830ec114a33e.rlib": "30cefd4ef4fe244f803d075f566a270eac8a874fc2f3d4b3a4d4108d9a4594e9",
+    "libtrnm_data_availability-e7dc58a320cdda6d.rlib": "93b6443a171c3c3565cff737bac3266f1cda43315b78ac48a44473d686f054f8",
+    "libtrnm_mvcc_fee-6cb92e9a91928398.rlib": "14d7b8eded21153535830164222b9c4b38346320bfb19dd573e2eebc1127f2b7",
+    "libtrnm_pon_node-0b7c15a1bb9daeb6.rlib": "9f29d42867c7c124433d00bf5cd06189fc58058fdba001206d2ae851581632a2",
+    "libtrnm_protocol-6014ab795cf7737a.rlib": "b622b5177ffd743723625f9b3b26f506f582c29894c769fa7fbbff22fbd8e81e",
+    "libtrnm_service_settlement-a4fd972b2dd07ee1.rlib": "38555754feb679478630839c95b28f4ec0c9b8ae6a0b0cc4c19708da40c7fae8"
+  },
+  "owner": "4f16bc3f30dc244baa3dd1bd1ec9e58de63e50c1b0fa7eed07d60cc0c6d697ed",
+  "plan": "c07e4f3f20a839649c89c02d9c5445ac17fed570794fd9189e6f031f47de314f",
+  "source_load": [
+    7,
+    20,
+    "94c338d2bdca62b20b29bc4b9266c69a25c54cfb2ec8e013490e52cbb97d268e",
+    78,
+    131278,
+    13,
+    203244,
+    334522,
+    262556,
+    8,
+    7,
+    84661,
+    [
+      4,
+      20,
+      "e28cb41799d938e7567c919cd8ed1cab05e92cef4d7831e67aa6aba742c901690db17065b3a238ec8017d48e1ea78bc9cf70374bc74acee43a198b273d645c86",
+      "17b8df3ae0adc90bc3021728f6ccdb7e1f77d4fa0240a1fc34de56294ceb46039560aeedbb228b9ff4bd394e81d136e23332fe2d5f9be91e69af39ea5c9abe17",
+      2,
+      14,
+      131312
+    ]
+  ]
+}

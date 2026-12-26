@@ -1,0 +1,62 @@
+{
+  "source_revision": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "destination_revision": "984ab6ad177ad2cdf275f7890b427a0ae957b1a1",
+  "static_input": "ordinary local files",
+  "disk_cas_attempt": {
+    "action": "ingest",
+    "slots": "014",
+    "result": "Error: CacheWriterBusy",
+    "status": 1,
+    "completed_actions": 0
+  },
+  "tmpfs_repeat": {
+    "binary": "99df7b3a164c4c5bfc4681db8f0ba01d79e62a4a96fbfd19de1a17fa18f805fa",
+    "directory_fsynced": true,
+    "owner": "4f16bc3f30dc244baa3dd1bd1ec9e58de63e50c1b0fa7eed07d60cc0c6d697ed",
+    "reloaded": true,
+    "same_steps": true,
+    "steps_hash": "974fd851f95c012da43dc6e66f5af1c82b469c99d59f7ec6c329b6c3c71a4a77",
+    "synced": {
+      "owner.json": [
+        2995,
+        "4f16bc3f30dc244baa3dd1bd1ec9e58de63e50c1b0fa7eed07d60cc0c6d697ed"
+      ],
+      "packed.txt": [
+        2072,
+        "3ec714ab35d0bf394ab7f9dc095b7bd8dcc808612d635e045fe2a426da696b72"
+      ],
+      "parent.txt": [
+        2016,
+        "ed8c280ff19370705d313d680ae75d13241f893cc88c4b3f13a510b5609667de"
+      ],
+      "plan-7.crp1.txt": [
+        15684,
+        "c51a0a3fc5bc388b5aade10a2c52bc353fc16c890b364686283bffecc87f886a"
+      ],
+      "s0.txt": [
+        6300,
+        "526d2a4ed2946542e2e88b071bcc63dbad9e1045c6abb62af0dc3f92632f4776"
+      ],
+      "s1.txt": [
+        8152,
+        "3abf87cf1650e7a641f774f134be134c561d1b746560b356395e13859aecb13c"
+      ],
+      "s2.txt": [
+        7860,
+        "4c7e0c038fae92413e0fed76692a50bb9b85dc7d7abe571cc978c69cb5cbf8d6"
+      ],
+      "s3.txt": [
+        7840,
+        "4bdbcbad6cd85bb8e1790f8e46ec4367eebac914405fdfd1c99d9957d94ecd63"
+      ],
+      "s4.txt": [
+        9352,
+        "1e4dfb6ef585c210bf9ea9da56fdb863e76e38a34468c14e1a5563c75785cd2c"
+      ],
+      "s5.txt": [
+        9348,
+        "4aa5012278b223f34ce195b0e8293715810d283fa152cf4e1c525f16882963e9"
+      ]
+    }
+  }
+}
