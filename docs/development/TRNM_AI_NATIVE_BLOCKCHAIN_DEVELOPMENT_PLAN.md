@@ -21980,3 +21980,54 @@ validated integration commit. ARM64 Task/Log/Flush/Snapshot integration follows
 with actual Linux AArch64 execution and source-bound profile regeneration.
 No package retirement or production activation follows from source publication
 alone.
+
+
+## 2026-12-26 combined native ARM Worker integration
+
+The next source composition starts from the committed x64 integration
+`fb533828c6ea15e9711baea9df7b2a43748490c7` and adds the retained ARM Task,
+Ack, Log, Flush, and Snapshot providers together with the ARM process adapters.
+The existing x64 profiles and newer journal capabilities remain available.
+Independent selectors preserve the existing ordinary Worker interfaces.
+
+The filename-leaf classifier has its own one-member AArch64 archive and public
+symbol. The ARM original-thirty decisions successor validates that publication
+and captures its complete source closure before emission. Its current main and
+boundary-library inverse restores the exact x64 predecessor in a private source
+view, then executes the unchanged retained v6 reader chain. The inverse rejects
+changed current callers and verifies a complete forward round trip. The current
+publication captures physical source bytes and modes; retained observations
+keep their original source identities.
+
+Source composition requires fresh active x64 bindings as well as ARM bindings,
+followed by native Cargo tests on both architectures. The same native profiles
+must build with the frozen lockfile, pass original caller and ownership tests,
+strict linting, and their source-mutation refusal controls. Integrated Node
+publication follows the final Worker source and generated-binding freeze.
+The inventory records the added source ownership while package retirement
+remains subject to the existing full-stack gates.
+
+## 2026-12-26 strict native caller builds and exact formatting succession
+
+The first integrated x64 Cargo matrix exposed an Ack diagnostic position error,
+a native-only unused import, and a runner filter that selected no tests. The
+Ack fix preserves the original public JSON error category and position without
+expanding Ack's accepted error domain. The TCP caller now imports the Rust
+writer trait only where its ordinary writer or tests use it. The corrected
+initialization status filter executes the three original tests.
+
+Both retained TCP carrier producers execute against the corrected caller. Their
+machine archives remain byte-identical, while current source identities bind
+the reviewed Cargo feature table and ingress implementation. The final native
+matrix includes simultaneous selection of both TCP gates and their established
+transport precedence.
+
+Rust 1.95 formatting is applied to the six remaining current files. M05, M15
+and both Bench carriers are genuinely regenerated, with unchanged machine
+archives. The additive formatting successor binds 853 physical inputs and
+restores only the exact Bench and M05 predecessor sources in an independent
+reader view. All original assertions and fixtures remain unchanged. The three
+original native reader tests, seven selected Cargo cases, exact source interval
+readback, and the current formatting checks are separate recorded results.
+Historical versioned source-correspondence documents retain their original
+identities. Only the current aggregate source pins advance with this source.

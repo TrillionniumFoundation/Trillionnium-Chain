@@ -1,0 +1,78 @@
+[
+  {
+    "after_sha256": "c2624057e48ef534619d48f2a44012b1a49656e249432af3f484a2de94ea12d7",
+    "before_sha256": "db82fdc22a05ea0a13dfc321f6ff706677d1111e2cb53abff5db99b08047aafa",
+    "changed": [
+      {
+        "after": "1b97820f43eef8dd4b838e3e434411336dd8ec0a",
+        "before": "caef3b8817f65951983834e6cb791ecab82afeda",
+        "path": "config/hia-migration-additions-v2.json"
+      },
+      {
+        "after": "aec2305cc036f4ff554d857b9584b0c3e5d6e88f",
+        "before": "b62fe05548ef63082a0dca3f0f8326bde54850ba",
+        "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+      },
+      {
+        "after": "61493e42ca99a588037566fdc2d740c4d3caffaf",
+        "before": "0a1d5daf7e53bb4e1d669f4a883dbb0ae74ff38a",
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress.rs"
+      },
+      {
+        "after": "d6547af80adffaff968ac60b4fbe9af88ca68dd7",
+        "before": "e719e473412a64dec2f04a4f725818841538597b",
+        "path": "trillionnium/crates/trnm-pon-node/src/lib.rs"
+      },
+      {
+        "after": "f6399901f20c7e5e076618c560fdb0119490bbf3",
+        "before": "a0ae8b8800e936c86c1a10726b1b8923910dbb42",
+        "path": "trillionnium/crates/trnm-sqlite-io-boundary/src/vfs.rs"
+      },
+      {
+        "after": "88f66c642119985fb4d68ae772434ce9d72f501e",
+        "before": "a2e6b7810f20544e2ca20817942df1aa61e7e8b0",
+        "path": "trillionnium/crates/trnm-worker-agent/src/tests.rs"
+      }
+    ],
+    "pin_count": 3878,
+    "root": "/workspace/scratch/d9a3cc2ae06d/Trillionnium-Chain"
+  },
+  {
+    "after_sha256": "c2624057e48ef534619d48f2a44012b1a49656e249432af3f484a2de94ea12d7",
+    "before_sha256": "db82fdc22a05ea0a13dfc321f6ff706677d1111e2cb53abff5db99b08047aafa",
+    "changed": [
+      {
+        "after": "1b97820f43eef8dd4b838e3e434411336dd8ec0a",
+        "before": "caef3b8817f65951983834e6cb791ecab82afeda",
+        "path": "config/hia-migration-additions-v2.json"
+      },
+      {
+        "after": "aec2305cc036f4ff554d857b9584b0c3e5d6e88f",
+        "before": "b62fe05548ef63082a0dca3f0f8326bde54850ba",
+        "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+      },
+      {
+        "after": "61493e42ca99a588037566fdc2d740c4d3caffaf",
+        "before": "0a1d5daf7e53bb4e1d669f4a883dbb0ae74ff38a",
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress.rs"
+      },
+      {
+        "after": "d6547af80adffaff968ac60b4fbe9af88ca68dd7",
+        "before": "e719e473412a64dec2f04a4f725818841538597b",
+        "path": "trillionnium/crates/trnm-pon-node/src/lib.rs"
+      },
+      {
+        "after": "f6399901f20c7e5e076618c560fdb0119490bbf3",
+        "before": "a0ae8b8800e936c86c1a10726b1b8923910dbb42",
+        "path": "trillionnium/crates/trnm-sqlite-io-boundary/src/vfs.rs"
+      },
+      {
+        "after": "88f66c642119985fb4d68ae772434ce9d72f501e",
+        "before": "a2e6b7810f20544e2ca20817942df1aa61e7e8b0",
+        "path": "trillionnium/crates/trnm-worker-agent/src/tests.rs"
+      }
+    ],
+    "pin_count": 3878,
+    "root": "/tmp/chain-hia-d9a3cc-arm-integrated"
+  }
+]

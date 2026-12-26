@@ -11,6 +11,14 @@ worker-journal-read-framing-candidate = [
     "dep:trnm-worker-task-state-boundary",
     "trnm-worker-task-state-boundary/journal-read-framing-candidate",
 ]
+worker-clock-candidate = [
+    "dep:trnm-worker-task-state-boundary",
+    "trnm-worker-task-state-boundary/clock-candidate",
+]
+worker-group-signal-candidate = []
+worker-pidfd-candidate = []
+worker-waitid-candidate = []
+worker-pipe-drain-candidate = []
 worker-journal-blank-record-candidate = [
     "dep:trnm-worker-task-state-boundary",
     "trnm-worker-task-state-boundary/journal-blank-record-candidate",
@@ -31,7 +39,6 @@ worker-shell-program-candidate = [
     "dep:trnm-worker-task-state-boundary",
     "trnm-worker-task-state-boundary/shell-program-candidate",
 ]
-worker-pipe-drain-candidate = []
 worker-decisions-candidate = [
     "dep:trnm-worker-task-state-boundary",
     "trnm-worker-task-state-boundary/decisions-candidate",
@@ -40,6 +47,11 @@ worker-task-state-candidate = ["dep:trnm-worker-task-state-boundary"]
 worker-task-lock-candidate = [
     "dep:trnm-worker-task-state-boundary",
     "trnm-worker-task-state-boundary/task-lock-candidate",
+]
+
+worker-ingress-snapshot-candidate = [
+    "dep:trnm-worker-task-state-boundary",
+    "trnm-worker-task-state-boundary/ingress-snapshot-candidate",
 ]
 
 [dependencies]

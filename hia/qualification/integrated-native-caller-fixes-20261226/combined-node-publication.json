@@ -1,0 +1,2481 @@
+{
+  "archives": {
+    "database": {
+      "archive": {
+        "bytes": 23396,
+        "sha256": "c50763fd263b6d6ab294278900c8fd1acedeb815e38fe51d9d480229d7bcd64f"
+      },
+      "member_count": 2,
+      "private_raw_manifest": {
+        "bytes": 1010459,
+        "sha256": "e2513818da4f9294668e940fc0df9783ea62a1655e92f678d813c2359f5e0f72"
+      },
+      "public_manifest": {
+        "bytes": 1010388,
+        "sha256": "a2755b5df55558b04e9412f31c80175c0a60f7774a4d5dcc3ae2076293c769ce"
+      },
+      "verified_relative_receipts": [
+        {
+          "artifact": {
+            "bytes": 21112,
+            "sha256": "00fd4e3d917b4b6aa057621e0e8d88c54210ecd7ed61a9637982a910c3fbeb13"
+          },
+          "field": [
+            "step_receipt",
+            "output"
+          ],
+          "output": "node_db_metadata_statx_step.original.o"
+        }
+      ]
+    },
+    "directory": {
+      "archive": {
+        "bytes": 27848,
+        "sha256": "e8b4436305432406932158d7934452f50ac3aad9f03df060f729420370289365"
+      },
+      "member_count": 2,
+      "private_raw_manifest": {
+        "bytes": 1010593,
+        "sha256": "d548a30d8f97640d192dc23f09ca9bcd8d1f8d82c024a240dc2d613009fd645e"
+      },
+      "public_manifest": {
+        "bytes": 1010521,
+        "sha256": "f5caa181d514209697d14a957d950dda462f65c8cf1e7bb2d493b381731c1780"
+      },
+      "verified_relative_receipts": [
+        {
+          "artifact": {
+            "bytes": 26304,
+            "sha256": "0bbcaaaf5fe2811af6c031522e8a6ec53abc5c74ef341d21a3951ff43729a635"
+          },
+          "field": [
+            "step_receipt",
+            "output"
+          ],
+          "output": "node_directory_sync_step.original.o"
+        }
+      ]
+    },
+    "existing": {
+      "archive": {
+        "bytes": 16844,
+        "sha256": "a0b947b2baad7ccc2ec0452f115d24f29044a233ccb5d130a7817427fd9a0dfc"
+      },
+      "member_count": 2,
+      "private_raw_manifest": {
+        "bytes": 1010484,
+        "sha256": "4553331374ed0ef9cf7dfc0a1d9715429aaa5da4a0c9aca8dbafaea8ffce2c8e"
+      },
+      "public_manifest": {
+        "bytes": 1010413,
+        "sha256": "764c27a5bd836ab9650976c373b0468fd326c225a8d6e6e5a1788589962f6a92"
+      },
+      "verified_relative_receipts": [
+        {
+          "artifact": {
+            "bytes": 14392,
+            "sha256": "6d60f5ffd3837aabe34ece8a97b63eb799c13a7089d4a4555a925c72d846e7d6"
+          },
+          "field": [
+            "step_receipt",
+            "output"
+          ],
+          "output": "node_existing_owner_lock_step.original.o"
+        }
+      ]
+    },
+    "initialization": {
+      "archive": {
+        "bytes": 322928,
+        "sha256": "b17537d3b48f8fa6c33ac29517ac8f6ff5d990382935d9cb2539440fca51bc08"
+      },
+      "member_count": 29,
+      "private_raw_manifest": {
+        "bytes": 18694912,
+        "sha256": "e31a65db9b9810afc1dfa97b3425a61c6bf457473daecacd3e1a0f00544d0d4b"
+      },
+      "public_manifest": {
+        "bytes": 18685441,
+        "sha256": "7eb89eb990577d8fa172f646f826e32c690731c023c9c99b7398b1bfbbba6a8f"
+      },
+      "verified_relative_receipts": [
+        {
+          "artifact": {
+            "bytes": 13464,
+            "sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c"
+          },
+          "field": [
+            "build_records",
+            "node_init_io_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6208,
+            "sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f"
+          },
+          "field": [
+            "build_records",
+            "node_init_marker_encode",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 24432,
+            "sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d"
+          },
+          "field": [
+            "build_records",
+            "node_init_cleanup_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10936,
+            "sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354"
+          },
+          "field": [
+            "build_records",
+            "node_init_marker_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6968,
+            "sha256": "fe6c35564f6086dbdffd91bb0b31cc379728fe1e5d687e36e8dcad7127769b00"
+          },
+          "field": [
+            "build_records",
+            "node_init_path_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/node_init_path_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10552,
+            "sha256": "dc81e5f8ac14f7c9991e4217fe198b6c575b7ffda359e8e7a8cc6690d4114384"
+          },
+          "field": [
+            "build_records",
+            "node_init_guard_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/node_init_guard_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 20368,
+            "sha256": "e6636c25f51a4cf45213d050426c67deba4ffc73a474e395106bc4f955697c92"
+          },
+          "field": [
+            "build_records",
+            "node_init_schema_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/node_init_schema_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 15784,
+            "sha256": "30b5c7651e0468622d8cd4915c6f72212743ddeb59d2ea8174a7ae8fb763864c"
+          },
+          "field": [
+            "build_records",
+            "node_marker_metadata_statx_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/node_marker_metadata_statx_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10880,
+            "sha256": "3e2e7dda3f11439783f720edd46f60d35722b50c99d9c82402013b2eeb68dc9e"
+          },
+          "field": [
+            "build_records",
+            "node_marker_open_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/node_marker_open_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 19352,
+            "sha256": "c19c889b3178acd907377e15d44aedd49d17b540d63ec1b5fcf230c2787c879d"
+          },
+          "field": [
+            "build_records",
+            "node_path_metadata_statx_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/node_path_metadata_statx_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 14392,
+            "sha256": "1a4c0afcfea4b4d22a98445976202049e7671226fbbf957bce161f8dcb871ff3"
+          },
+          "field": [
+            "build_records",
+            "node_owner_lock_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/node_owner_lock_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10880,
+            "sha256": "2c95b46dda234da2d180c2049576c5c0b4d9267246db4174b8f19006e77af15a"
+          },
+          "field": [
+            "build_records",
+            "node_marker_create_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/node_marker_create_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 18368,
+            "sha256": "2e8fa3abd36a67bb23afaa774e53e4a08e75d81936ee60cb403314727224aff2"
+          },
+          "field": [
+            "build_records",
+            "node_path_exists_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/node_path_exists_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10816,
+            "sha256": "504d3178e333a6d10e7ea2eb969050d4b799f5d390e23d2571c5873056a013bf"
+          },
+          "field": [
+            "build_records",
+            "node_directory_permissions_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/node_directory_permissions_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 43104,
+            "sha256": "3a4df0f45c72db77654e2ee415f555e63344eda2aefec31199b8b548200b075b"
+          },
+          "field": [
+            "build_records",
+            "node_directory_create_all_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/node_directory_create_all_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 21112,
+            "sha256": "00fd4e3d917b4b6aa057621e0e8d88c54210ecd7ed61a9637982a910c3fbeb13"
+          },
+          "field": [
+            "build_records",
+            "node_directory_metadata_statx_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/node_directory_metadata_statx_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 40472,
+            "sha256": "5b2d951067165991c5fb253389a1d588af35aab3f261732d4af58b47fc6e2a3f"
+          },
+          "field": [
+            "build_records",
+            "node_directory_names_step",
+            "receipt",
+            "output"
+          ],
+          "output": "node_directory_names_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 13464,
+            "sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "build_records",
+            "node_init_io_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6208,
+            "sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "build_records",
+            "node_init_marker_encode",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 24432,
+            "sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "build_records",
+            "node_init_cleanup_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10936,
+            "sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "build_records",
+            "node_init_marker_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6968,
+            "sha256": "fe6c35564f6086dbdffd91bb0b31cc379728fe1e5d687e36e8dcad7127769b00"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "build_records",
+            "node_init_path_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/node_init_path_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10552,
+            "sha256": "dc81e5f8ac14f7c9991e4217fe198b6c575b7ffda359e8e7a8cc6690d4114384"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "build_records",
+            "node_init_guard_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/node_init_guard_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 20368,
+            "sha256": "e6636c25f51a4cf45213d050426c67deba4ffc73a474e395106bc4f955697c92"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "build_records",
+            "node_init_schema_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/node_init_schema_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 15784,
+            "sha256": "30b5c7651e0468622d8cd4915c6f72212743ddeb59d2ea8174a7ae8fb763864c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "build_records",
+            "node_marker_metadata_statx_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/node_marker_metadata_statx_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10880,
+            "sha256": "3e2e7dda3f11439783f720edd46f60d35722b50c99d9c82402013b2eeb68dc9e"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "build_records",
+            "node_marker_open_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/node_marker_open_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 19352,
+            "sha256": "c19c889b3178acd907377e15d44aedd49d17b540d63ec1b5fcf230c2787c879d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "build_records",
+            "node_path_metadata_statx_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/node_path_metadata_statx_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 14392,
+            "sha256": "1a4c0afcfea4b4d22a98445976202049e7671226fbbf957bce161f8dcb871ff3"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "build_records",
+            "node_owner_lock_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/node_owner_lock_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10880,
+            "sha256": "2c95b46dda234da2d180c2049576c5c0b4d9267246db4174b8f19006e77af15a"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "build_records",
+            "node_marker_create_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/node_marker_create_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 18368,
+            "sha256": "2e8fa3abd36a67bb23afaa774e53e4a08e75d81936ee60cb403314727224aff2"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "build_records",
+            "node_path_exists_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/node_path_exists_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10816,
+            "sha256": "504d3178e333a6d10e7ea2eb969050d4b799f5d390e23d2571c5873056a013bf"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "build_records",
+            "node_directory_permissions_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/node_directory_permissions_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 43104,
+            "sha256": "3a4df0f45c72db77654e2ee415f555e63344eda2aefec31199b8b548200b075b"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "build_records",
+            "node_directory_create_all_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/node_directory_create_all_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 21112,
+            "sha256": "00fd4e3d917b4b6aa057621e0e8d88c54210ecd7ed61a9637982a910c3fbeb13"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "build_records",
+            "node_directory_metadata_statx_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/node_directory_metadata_statx_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 13464,
+            "sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "build_records",
+            "node_init_io_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6208,
+            "sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "build_records",
+            "node_init_marker_encode",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 24432,
+            "sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "build_records",
+            "node_init_cleanup_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10936,
+            "sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "build_records",
+            "node_init_marker_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6968,
+            "sha256": "fe6c35564f6086dbdffd91bb0b31cc379728fe1e5d687e36e8dcad7127769b00"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "build_records",
+            "node_init_path_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/node_init_path_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10552,
+            "sha256": "dc81e5f8ac14f7c9991e4217fe198b6c575b7ffda359e8e7a8cc6690d4114384"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "build_records",
+            "node_init_guard_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/node_init_guard_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 20368,
+            "sha256": "e6636c25f51a4cf45213d050426c67deba4ffc73a474e395106bc4f955697c92"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "build_records",
+            "node_init_schema_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/node_init_schema_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 15784,
+            "sha256": "30b5c7651e0468622d8cd4915c6f72212743ddeb59d2ea8174a7ae8fb763864c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "build_records",
+            "node_marker_metadata_statx_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/node_marker_metadata_statx_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10880,
+            "sha256": "3e2e7dda3f11439783f720edd46f60d35722b50c99d9c82402013b2eeb68dc9e"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "build_records",
+            "node_marker_open_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/node_marker_open_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 19352,
+            "sha256": "c19c889b3178acd907377e15d44aedd49d17b540d63ec1b5fcf230c2787c879d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "build_records",
+            "node_path_metadata_statx_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/node_path_metadata_statx_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 14392,
+            "sha256": "1a4c0afcfea4b4d22a98445976202049e7671226fbbf957bce161f8dcb871ff3"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "build_records",
+            "node_owner_lock_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/node_owner_lock_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10880,
+            "sha256": "2c95b46dda234da2d180c2049576c5c0b4d9267246db4174b8f19006e77af15a"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "build_records",
+            "node_marker_create_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/node_marker_create_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 18368,
+            "sha256": "2e8fa3abd36a67bb23afaa774e53e4a08e75d81936ee60cb403314727224aff2"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "build_records",
+            "node_path_exists_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/node_path_exists_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 13464,
+            "sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "build_records",
+            "node_init_io_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6208,
+            "sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "build_records",
+            "node_init_marker_encode",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 24432,
+            "sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "build_records",
+            "node_init_cleanup_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10936,
+            "sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "build_records",
+            "node_init_marker_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6968,
+            "sha256": "fe6c35564f6086dbdffd91bb0b31cc379728fe1e5d687e36e8dcad7127769b00"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "build_records",
+            "node_init_path_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/node_init_path_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10552,
+            "sha256": "dc81e5f8ac14f7c9991e4217fe198b6c575b7ffda359e8e7a8cc6690d4114384"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "build_records",
+            "node_init_guard_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/node_init_guard_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 20368,
+            "sha256": "e6636c25f51a4cf45213d050426c67deba4ffc73a474e395106bc4f955697c92"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "build_records",
+            "node_init_schema_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/node_init_schema_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 15784,
+            "sha256": "30b5c7651e0468622d8cd4915c6f72212743ddeb59d2ea8174a7ae8fb763864c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "build_records",
+            "node_marker_metadata_statx_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/node_marker_metadata_statx_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10880,
+            "sha256": "3e2e7dda3f11439783f720edd46f60d35722b50c99d9c82402013b2eeb68dc9e"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "build_records",
+            "node_marker_open_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/node_marker_open_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 19352,
+            "sha256": "c19c889b3178acd907377e15d44aedd49d17b540d63ec1b5fcf230c2787c879d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "build_records",
+            "node_path_metadata_statx_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/node_path_metadata_statx_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 14392,
+            "sha256": "1a4c0afcfea4b4d22a98445976202049e7671226fbbf957bce161f8dcb871ff3"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "build_records",
+            "node_owner_lock_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/node_owner_lock_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10880,
+            "sha256": "2c95b46dda234da2d180c2049576c5c0b4d9267246db4174b8f19006e77af15a"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "build_records",
+            "node_marker_create_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/node_marker_create_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 13464,
+            "sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "build_records",
+            "node_init_io_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6208,
+            "sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "build_records",
+            "node_init_marker_encode",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 24432,
+            "sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "build_records",
+            "node_init_cleanup_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10936,
+            "sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "build_records",
+            "node_init_marker_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6968,
+            "sha256": "fe6c35564f6086dbdffd91bb0b31cc379728fe1e5d687e36e8dcad7127769b00"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "build_records",
+            "node_init_path_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/node_init_path_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10552,
+            "sha256": "dc81e5f8ac14f7c9991e4217fe198b6c575b7ffda359e8e7a8cc6690d4114384"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "build_records",
+            "node_init_guard_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/node_init_guard_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 20368,
+            "sha256": "e6636c25f51a4cf45213d050426c67deba4ffc73a474e395106bc4f955697c92"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "build_records",
+            "node_init_schema_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/node_init_schema_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 15784,
+            "sha256": "30b5c7651e0468622d8cd4915c6f72212743ddeb59d2ea8174a7ae8fb763864c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "build_records",
+            "node_marker_metadata_statx_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/node_marker_metadata_statx_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10880,
+            "sha256": "3e2e7dda3f11439783f720edd46f60d35722b50c99d9c82402013b2eeb68dc9e"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "build_records",
+            "node_marker_open_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/node_marker_open_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 19352,
+            "sha256": "c19c889b3178acd907377e15d44aedd49d17b540d63ec1b5fcf230c2787c879d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "build_records",
+            "node_path_metadata_statx_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/node_path_metadata_statx_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 14392,
+            "sha256": "1a4c0afcfea4b4d22a98445976202049e7671226fbbf957bce161f8dcb871ff3"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "build_records",
+            "node_owner_lock_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/node_owner_lock_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 13464,
+            "sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "build_records",
+            "node_init_io_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6208,
+            "sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "build_records",
+            "node_init_marker_encode",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 24432,
+            "sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "build_records",
+            "node_init_cleanup_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10936,
+            "sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "build_records",
+            "node_init_marker_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6968,
+            "sha256": "fe6c35564f6086dbdffd91bb0b31cc379728fe1e5d687e36e8dcad7127769b00"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "build_records",
+            "node_init_path_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/node_init_path_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10552,
+            "sha256": "dc81e5f8ac14f7c9991e4217fe198b6c575b7ffda359e8e7a8cc6690d4114384"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "build_records",
+            "node_init_guard_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/node_init_guard_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 20368,
+            "sha256": "e6636c25f51a4cf45213d050426c67deba4ffc73a474e395106bc4f955697c92"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "build_records",
+            "node_init_schema_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/node_init_schema_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 15784,
+            "sha256": "30b5c7651e0468622d8cd4915c6f72212743ddeb59d2ea8174a7ae8fb763864c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "build_records",
+            "node_marker_metadata_statx_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/node_marker_metadata_statx_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10880,
+            "sha256": "3e2e7dda3f11439783f720edd46f60d35722b50c99d9c82402013b2eeb68dc9e"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "build_records",
+            "node_marker_open_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/node_marker_open_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 19352,
+            "sha256": "c19c889b3178acd907377e15d44aedd49d17b540d63ec1b5fcf230c2787c879d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "build_records",
+            "node_path_metadata_statx_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/node_path_metadata_statx_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 13464,
+            "sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "build_records",
+            "node_init_io_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6208,
+            "sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "build_records",
+            "node_init_marker_encode",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 24432,
+            "sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "build_records",
+            "node_init_cleanup_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10936,
+            "sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "build_records",
+            "node_init_marker_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6968,
+            "sha256": "fe6c35564f6086dbdffd91bb0b31cc379728fe1e5d687e36e8dcad7127769b00"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "build_records",
+            "node_init_path_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/node_init_path_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10552,
+            "sha256": "dc81e5f8ac14f7c9991e4217fe198b6c575b7ffda359e8e7a8cc6690d4114384"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "build_records",
+            "node_init_guard_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/node_init_guard_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 20368,
+            "sha256": "e6636c25f51a4cf45213d050426c67deba4ffc73a474e395106bc4f955697c92"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "build_records",
+            "node_init_schema_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/node_init_schema_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 15784,
+            "sha256": "30b5c7651e0468622d8cd4915c6f72212743ddeb59d2ea8174a7ae8fb763864c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "build_records",
+            "node_marker_metadata_statx_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/node_marker_metadata_statx_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10880,
+            "sha256": "3e2e7dda3f11439783f720edd46f60d35722b50c99d9c82402013b2eeb68dc9e"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "build_records",
+            "node_marker_open_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/node_marker_open_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 13464,
+            "sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "build_records",
+            "node_init_io_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6208,
+            "sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "build_records",
+            "node_init_marker_encode",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 24432,
+            "sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "build_records",
+            "node_init_cleanup_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10936,
+            "sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "build_records",
+            "node_init_marker_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6968,
+            "sha256": "fe6c35564f6086dbdffd91bb0b31cc379728fe1e5d687e36e8dcad7127769b00"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "build_records",
+            "node_init_path_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/node_init_path_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10552,
+            "sha256": "dc81e5f8ac14f7c9991e4217fe198b6c575b7ffda359e8e7a8cc6690d4114384"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "build_records",
+            "node_init_guard_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/node_init_guard_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 20368,
+            "sha256": "e6636c25f51a4cf45213d050426c67deba4ffc73a474e395106bc4f955697c92"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "build_records",
+            "node_init_schema_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/node_init_schema_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 15784,
+            "sha256": "30b5c7651e0468622d8cd4915c6f72212743ddeb59d2ea8174a7ae8fb763864c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "build_records",
+            "node_marker_metadata_statx_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/node_marker_metadata_statx_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 13464,
+            "sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "build_records",
+            "node_init_io_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6208,
+            "sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "build_records",
+            "node_init_marker_encode",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 24432,
+            "sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "build_records",
+            "node_init_cleanup_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10936,
+            "sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "build_records",
+            "node_init_marker_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6968,
+            "sha256": "fe6c35564f6086dbdffd91bb0b31cc379728fe1e5d687e36e8dcad7127769b00"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "build_records",
+            "node_init_path_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/node_init_path_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10552,
+            "sha256": "dc81e5f8ac14f7c9991e4217fe198b6c575b7ffda359e8e7a8cc6690d4114384"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "build_records",
+            "node_init_guard_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/node_init_guard_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 20368,
+            "sha256": "e6636c25f51a4cf45213d050426c67deba4ffc73a474e395106bc4f955697c92"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "build_records",
+            "node_init_schema_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/node_init_schema_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 13464,
+            "sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "build_records",
+            "node_init_io_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6208,
+            "sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "build_records",
+            "node_init_marker_encode",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 24432,
+            "sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "build_records",
+            "node_init_cleanup_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10936,
+            "sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "build_records",
+            "node_init_marker_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6968,
+            "sha256": "fe6c35564f6086dbdffd91bb0b31cc379728fe1e5d687e36e8dcad7127769b00"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "build_records",
+            "node_init_path_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/node_init_path_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10552,
+            "sha256": "dc81e5f8ac14f7c9991e4217fe198b6c575b7ffda359e8e7a8cc6690d4114384"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "build_records",
+            "node_init_guard_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/node_init_guard_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 13464,
+            "sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "prior_seven_manifest",
+            "build_records",
+            "node_init_io_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6208,
+            "sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "prior_seven_manifest",
+            "build_records",
+            "node_init_marker_encode",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 24432,
+            "sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "prior_seven_manifest",
+            "build_records",
+            "node_init_cleanup_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10936,
+            "sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "prior_seven_manifest",
+            "build_records",
+            "node_init_marker_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6968,
+            "sha256": "fe6c35564f6086dbdffd91bb0b31cc379728fe1e5d687e36e8dcad7127769b00"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "prior_seven_manifest",
+            "build_records",
+            "node_init_path_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/node_init_path_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 13464,
+            "sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "prior_seven_manifest",
+            "prior_six_manifest",
+            "build_records",
+            "node_init_io_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6208,
+            "sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "prior_seven_manifest",
+            "prior_six_manifest",
+            "build_records",
+            "node_init_marker_encode",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 24432,
+            "sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "prior_seven_manifest",
+            "prior_six_manifest",
+            "build_records",
+            "node_init_cleanup_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 10936,
+            "sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "prior_seven_manifest",
+            "prior_six_manifest",
+            "build_records",
+            "node_init_marker_validation",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/node_init_marker_validation.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 13464,
+            "sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "prior_seven_manifest",
+            "prior_six_manifest",
+            "prior_five_manifest",
+            "build_records",
+            "node_init_io_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6208,
+            "sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "prior_seven_manifest",
+            "prior_six_manifest",
+            "prior_five_manifest",
+            "build_records",
+            "node_init_marker_encode",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 24432,
+            "sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "prior_seven_manifest",
+            "prior_six_manifest",
+            "prior_five_manifest",
+            "build_records",
+            "node_init_cleanup_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/node_init_cleanup_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 13464,
+            "sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "prior_seven_manifest",
+            "prior_six_manifest",
+            "prior_five_manifest",
+            "prior_three_manifest",
+            "build_records",
+            "node_init_io_step",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_io_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 6208,
+            "sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f"
+          },
+          "field": [
+            "prior_twentyseven_manifest",
+            "prior_twentyone_manifest",
+            "prior_nineteen_manifest",
+            "prior_seventeen_manifest",
+            "prior_fifteen_manifest",
+            "prior_thirteen_manifest",
+            "prior_eleven_manifest",
+            "prior_nine_manifest",
+            "prior_eight_manifest",
+            "prior_seven_manifest",
+            "prior_six_manifest",
+            "prior_five_manifest",
+            "prior_three_manifest",
+            "build_records",
+            "node_init_marker_encode",
+            "receipt",
+            "output"
+          ],
+          "output": "prior-twentyseven/prior-twentyone/prior-nineteen/prior-seventeen/prior-fifteen/prior-thirteen/prior-eleven/prior-nine/prior-eight/prior-seven/prior-six/prior-five/prior-three/node_init_marker_encode.original.o"
+        }
+      ]
+    },
+    "owner": {
+      "archive": {
+        "bytes": 18224,
+        "sha256": "0dd94ffdeecc3083be4efc31721e989448fca12339bb85b95624252d612283d5"
+      },
+      "member_count": 2,
+      "private_raw_manifest": {
+        "bytes": 1010485,
+        "sha256": "240237357b22679a759a2e2db8d2db3fe88914380015fe53846b0d9404dbb93a"
+      },
+      "public_manifest": {
+        "bytes": 1010417,
+        "sha256": "aea67a62668e35d9de8196850381c30c54bef80e04ba20c971577bb58c4fb415"
+      },
+      "verified_relative_receipts": [
+        {
+          "artifact": {
+            "bytes": 16384,
+            "sha256": "74f902e5d350e169e7be539929a653c91016e6aed40f48bd3bbd5016cd39cca5"
+          },
+          "field": [
+            "step_receipt",
+            "output"
+          ],
+          "output": "node_owner_metadata_statx_step.original.o"
+        }
+      ]
+    },
+    "path": {
+      "archive": {
+        "bytes": 254032,
+        "sha256": "3ce8a7884502a0f330f52782f41626932ad388ec1f375c2f218cba650c12abb8"
+      },
+      "member_count": 12,
+      "private_raw_manifest": {
+        "bytes": 1035219,
+        "sha256": "3ac259d78f35797f5eb377fb0e3d799676c523afca53bd9b67a5fc8a54103cfb"
+      },
+      "public_manifest": {
+        "bytes": 1034750,
+        "sha256": "f59f87a7ff4790a0e443f5f7eafc70c03453948ebe677cb1fb176038da08fcfa"
+      },
+      "verified_relative_receipts": [
+        {
+          "artifact": {
+            "bytes": 11000,
+            "sha256": "1f5db7f05ab2f6fb5826d39211981721656ce3f28401816bd5bdbe7e7f20a8e5"
+          },
+          "field": [
+            "build_records",
+            "readlink",
+            "receipt",
+            "output"
+          ],
+          "output": "node_readlink_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 7856,
+            "sha256": "74ffee90065f564a5d5df849bb47fc1f2122d4615444adf7a1a134156f51386a"
+          },
+          "field": [
+            "build_records",
+            "getcwd",
+            "receipt",
+            "output"
+          ],
+          "output": "node_getcwd_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 13096,
+            "sha256": "d01373e6640badc64a218a6f6df80e1881fcff298b4a09b63c0d708fe097efc5"
+          },
+          "field": [
+            "build_records",
+            "effective_access",
+            "receipt",
+            "output"
+          ],
+          "output": "node_effective_access_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 5144,
+            "sha256": "4811c46928fe5190c727477a7ff43f63ee964e4b4227cfeb59502a18c21161d2"
+          },
+          "field": [
+            "build_records",
+            "canonicalize_suffix",
+            "receipt",
+            "output"
+          ],
+          "output": "node_canonicalize_suffix.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 72584,
+            "sha256": "80ce9231887c299324b11f1a2b5b9744302ed70ccdfc6c6f29010b4088111393"
+          },
+          "field": [
+            "build_records",
+            "canonicalize",
+            "receipt",
+            "output"
+          ],
+          "output": "node_canonicalize_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 95368,
+            "sha256": "88dd1fd7628d42e5ab2f3b56e59964ec0b0c4122ea111e6cb8ceb830a7427c96"
+          },
+          "field": [
+            "build_records",
+            "getcwd_fallback",
+            "receipt",
+            "output"
+          ],
+          "output": "node_getcwd_fallback_step.original.o"
+        },
+        {
+          "artifact": {
+            "bytes": 37936,
+            "sha256": "3f56ffeb552f0a60ac164b683c43322bf178db68ff37a6d2828c7142a3082ed4"
+          },
+          "field": [
+            "build_records",
+            "getcwd_entries",
+            "receipt",
+            "output"
+          ],
+          "output": "node_getcwd_entries_step.original.o"
+        }
+      ]
+    }
+  },
+  "compiler": {
+    "bytes": 673903,
+    "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "generated": {
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_db_metadata_statx_binding.rs": {
+      "bytes": 974322,
+      "sha256": "523351815a56d84cd215bdc37062e3434e981f80d830d5a6ed9552b6295652ed"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_db_metadata_statx_selfhost.hex": {
+      "bytes": 46793,
+      "sha256": "4c1df8801b6b4efd4d788f261d9527bf21bc554b750039964c3408d9f89e86e1"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_db_metadata_statx_selfhost.manifest.json": {
+      "bytes": 1010388,
+      "sha256": "a2755b5df55558b04e9412f31c80175c0a60f7774a4d5dcc3ae2076293c769ce"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs": {
+      "bytes": 974390,
+      "sha256": "4a76db7c3b429908f9e4fad212b89b26b4ddc3477ef7d7da4499c18c05afad3f"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.hex": {
+      "bytes": 55697,
+      "sha256": "1b1b65eaf5433eb12bc1065d7e64c72137fa47f72c73867ee78d12c87ff1acfa"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json": {
+      "bytes": 1010521,
+      "sha256": "f5caa181d514209697d14a957d950dda462f65c8cf1e7bb2d493b381731c1780"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_existing_owner_lock_binding.rs": {
+      "bytes": 974322,
+      "sha256": "03659e89cf1f9d6e53442333424ec94ddebf7a011f3cc7fb227fc509852f6482"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_existing_owner_lock_selfhost.hex": {
+      "bytes": 33689,
+      "sha256": "4f0385619adb9039b2d7fe2a79cc05bff153101f1b677b7ac596ac316a562280"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_existing_owner_lock_selfhost.manifest.json": {
+      "bytes": 1010413,
+      "sha256": "764c27a5bd836ab9650976c373b0468fd326c225a8d6e6e5a1788589962f6a92"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs": {
+      "bytes": 974472,
+      "sha256": "ab54d4ac6daba56a347b722f652d04288d2adca9718e4895592abf1305938b72"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.hex": {
+      "bytes": 645857,
+      "sha256": "43f875e1db8eac39069519be6cab004e23e446f3cc1ab19ec2705c7403195721"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json": {
+      "bytes": 18685441,
+      "sha256": "7eb89eb990577d8fa172f646f826e32c690731c023c9c99b7398b1bfbbba6a8f"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_owner_metadata_statx_binding.rs": {
+      "bytes": 974322,
+      "sha256": "db3ee5463c6dc4537f0d47154ed2bb26fe5f9092f2ef40b9c608f20fef304b1d"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_owner_metadata_statx_selfhost.hex": {
+      "bytes": 36449,
+      "sha256": "532281d6830a30c095156cdb12c6ee9c8783c33f5b1a57253c1da92ce1f3b527"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_owner_metadata_statx_selfhost.manifest.json": {
+      "bytes": 1010417,
+      "sha256": "aea67a62668e35d9de8196850381c30c54bef80e04ba20c971577bb58c4fb415"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_path_primitives_binding.rs": {
+      "bytes": 974324,
+      "sha256": "3e6711d4b79a98d9bf90bbf41e9f4dc72da86f3692da14cc6352b1d08844238b"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_path_primitives_selfhost.hex": {
+      "bytes": 508065,
+      "sha256": "96cc9aa19bdaf99e348ecf3c0a2d3ba9cd258fdcdabc80181708937c7f134c5d"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_path_primitives_selfhost.manifest.json": {
+      "bytes": 1034750,
+      "sha256": "f59f87a7ff4790a0e443f5f7eafc70c03453948ebe677cb1fb176038da08fcfa"
+    }
+  },
+  "installed": true,
+  "parent_source_roster": {
+    "bytes": 342349,
+    "sha256": "d938cc4a520abea54875fa332c62f54de92df8b5ebda2b52f5727a76653f940d"
+  },
+  "production_activation": false,
+  "schema": "trnm.node-integrated-source.publication.v1",
+  "source_count": 5428,
+  "source_map_identity": {
+    "bytes": 962803,
+    "sha256": "435ca86adce34ca67b0d0992968795bf56bb071c354a965e6bd664a717fb9f6b"
+  },
+  "status": "EMITTED_AND_VALIDATED",
+  "whole_chain_native": false,
+  "whole_node_qualified": false
+}

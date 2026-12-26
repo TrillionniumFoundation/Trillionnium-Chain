@@ -1,0 +1,105 @@
+#define _GNU_SOURCE
+#include <inttypes.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <unistd.h>
+_Static_assert(sizeof(void *)==8 && sizeof(size_t)==8,"Linux AArch64 LP64");
+typedef uint32_t (*decision_fn)(const uint8_t *,size_t,uint8_t *,size_t,uint8_t *,size_t);
+typedef uint64_t (*bounded_fn)(const uint8_t *,size_t,uint8_t *,size_t,uint8_t *,size_t);
+@@DECLARATIONS@@
+struct entry {const char *name;decision_fn call;bounded_fn reference;};
+static const struct entry entries[]={
+@@ENTRIES@@
+};
+static unsigned guard_cases,positive_cases,reference_calls,reference_rejections;
+static void require(int ok,const char *message) {
+ if(!ok){fprintf(stderr,"Ingress actual-slice fixture: %s\n",message);exit(2);}
+}
+static void guard_call(const struct entry *entry,unsigned kind,unsigned which,unsigned variant) {
+ uint8_t arena[384],saved[384];
+ for (size_t i=0;i<sizeof arena;i++) arena[i]=(uint8_t)(i^0xa5U);
+ memcpy(saved,arena,sizeof arena);
+ uint8_t *p[3]={arena+32,arena+128,arena+224};
+ size_t n[3]={16,16,16};
+ uint32_t expected=0;
+ if (kind==1) {n[which]=(size_t)(UINT64_C(1)<<63);expected=UINT32_C(0x80000001);}
+ else if (kind==2) {p[which]=NULL;expected=UINT32_C(0x80000002);}
+ else if (kind==3) {p[which]=(uint8_t *)(uintptr_t)(UINTPTR_MAX-3U);n[which]=8;expected=UINT32_C(0x80000003);}
+ else if (kind==4) {p[which]=(uint8_t *)(uintptr_t)UINTPTR_MAX;n[which]=1;expected=UINT32_C(0x80000003);}
+ else {
+  static const unsigned pairs[3][2]={{0,1},{0,2},{1,2}};
+  unsigned left=pairs[which][0],right=pairs[which][1];
+  p[right]=p[left]+(variant==0?0:variant==1?8:-8);
+  expected=UINT32_C(0x80000004);
+ }
+ uint32_t actual=entry->call(p[0],n[0],p[1],n[1],p[2],n[2]);
+ if (actual!=expected || memcmp(arena,saved,sizeof arena)!=0) {
+  fprintf(stderr,"role=%s kind=%u range=%u variant=%u expected=%08" PRIx32 " actual=%08" PRIx32 "\n",entry->name,kind,which,variant,expected,actual);
+  exit(3);
+ }
+ guard_cases++;
+}
+struct region {uint8_t *map,*accessible,*p;size_t map_size,usable,length,prefix;};
+static struct region region_new(size_t length,uint8_t fill) {
+ long queried=sysconf(_SC_PAGESIZE);require(queried>0,"page size");
+ size_t page=(size_t)queried;require(length>0 && length<=32U*1024U*1024U,"fixture allocation extent");
+ size_t usable=((length+page-1)/page)*page,total=usable+2*page;
+ void *map=mmap(NULL,total,PROT_NONE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
+ require(map!=MAP_FAILED,"guarded mmap");
+ uint8_t *accessible=(uint8_t *)map+page;
+ require(mprotect(accessible,usable,PROT_READ|PROT_WRITE)==0,"writable inner pages");
+ memset(accessible,0x51,usable);
+ uint8_t *p=accessible+usable-length;memset(p,fill,length);
+ return (struct region){map,accessible,p,total,usable,length,usable-length};
+}
+static void region_prefix(const struct region *r) {
+ for (size_t i=0;i<r->prefix;i++) require(r->accessible[i]==0x51,"leading allocation canary");
+}
+static void region_drop(struct region *r) {
+ require(munmap(r->map,r->map_size)==0,"munmap");
+}
+
+static void compare_small(const struct entry *entry,unsigned empty_mask,unsigned permutation) {
+ static const unsigned orders[6][3]={{0,1,2},{0,2,1},{1,0,2},{1,2,0},{2,0,1},{2,1,0}};
+ uint8_t current[96],previous[96],*p[3],*q[3];size_t lengths[3]={16,16,16},cursor=16;
+ memset(current,0xa5,sizeof current);memcpy(previous,current,sizeof previous);
+ for(unsigned col=0;col<3;col++){unsigned i=orders[permutation][col];p[i]=current+cursor;q[i]=previous+cursor;cursor+=16;}
+ for(unsigned i=0;i<3;i++)if(empty_mask&(1U<<i)){lengths[i]=0;p[i]=NULL;}
+ uint64_t before=entry->reference(q[0],lengths[0],q[1],lengths[1],q[2],lengths[2]);
+ uint32_t after=entry->call(p[0],lengths[0],p[1],lengths[1],p[2],lengths[2]);
+ require(before<=UINT32_MAX,"accepted original Core status without ABI rejection");
+ require(after==(uint32_t)before && memcmp(current,previous,sizeof current)==0,"same complete original Core result and all allocation bytes");
+ reference_calls++;positive_cases++;
+}
+static void wide_extent(const struct entry *entry,unsigned which) {
+ size_t sizes[3]={16,16,16};sizes[which]=(1U<<20)+1U;
+ struct region regions[3]={region_new(sizes[0],0xa5),region_new(sizes[1],0xa5),region_new(sizes[2],0xa5)};
+ require(mprotect(regions[0].accessible,regions[0].usable,PROT_READ)==0,"actual input read-only");
+ uint64_t before=entry->reference(regions[0].p,sizes[0],regions[1].p,sizes[1],regions[2].p,sizes[2]);
+ require(before==(UINT64_C(1)<<32),"old one-MiB wrapper rejects the actual larger extent");
+ for(unsigned r=0;r<3;r++)for(size_t i=0;i<sizes[r];i++)require(regions[r].p[i]==0xa5,"old rejected call touches no complete caller allocation");
+ uint32_t after=entry->call(regions[0].p,sizes[0],regions[1].p,sizes[1],regions[2].p,sizes[2]);
+ require((after<UINT32_C(0x80000001) || after>UINT32_C(0x80000004)),"actual larger extents reach unchanged Core");
+ for(size_t i=0;i<sizes[0];i++)require(regions[0].p[i]==0xa5,"complete read-only input unchanged");
+ for(unsigned r=0;r<3;r++)region_prefix(&regions[r]);
+ printf("{\"role\":\"%s\",\"wide_extent\":%u,\"old_bounded_status\":%" PRIu64 ",\"actual_core_status\":%" PRIu32 "}\n",entry->name,which,before,after);
+ reference_calls++;reference_rejections++;positive_cases++;
+ for(unsigned r=0;r<3;r++)region_drop(&regions[r]);
+}
+int main(void) {
+ require(sizeof entries/sizeof entries[0]==5,"all five original Ingress operations");
+ for(size_t role=0;role<sizeof entries/sizeof entries[0];role++){
+  for(unsigned kind=1;kind<=4;kind++)for(unsigned which=0;which<3;which++)guard_call(&entries[role],kind,which,0);
+  for(unsigned pair=0;pair<3;pair++)for(unsigned variant=0;variant<3;variant++)guard_call(&entries[role],5,pair,variant);
+  for(unsigned mask=0;mask<8;mask++)compare_small(&entries[role],mask,0);
+  for(unsigned permutation=0;permutation<6;permutation++)compare_small(&entries[role],0,permutation);
+  for(unsigned which=0;which<3;which++)wide_extent(&entries[role],which);
+  printf("{\"role\":\"%s\",\"guard_rejections\":21,\"original_core_comparisons\":14,\"wide_extent_calls\":3}\n",entries[role].name);
+ }
+ require(guard_cases==105 && positive_cases==85 && reference_calls==85 && reference_rejections==15,"complete Ingress entry roster");
+ printf("{\"status\":\"PASS\",\"guard_rejections\":%u,\"positive_cases\":%u,\"bounded_reference_calls\":%u,\"bounded_reference_rejections\":%u}\n",guard_cases,positive_cases,reference_calls,reference_rejections);
+ return 0;
+}

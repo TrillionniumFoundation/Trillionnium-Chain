@@ -1,8 +1,185 @@
 #[cfg(unix)]
+#[path = "build_worker_ingress_snapshot_aarch64.rs"]
+mod worker_ingress_snapshot_aarch64;
+
+#[cfg(unix)]
+#[path = "build_worker_ingress_flush_update_aarch64.rs"]
+mod worker_ingress_flush_update_aarch64;
+
+#[path = "build_worker_task_lock_aarch64.rs"]
+mod worker_task_lock_aarch64;
+
+#[cfg(unix)]
+#[path = "build_worker_log_aarch64.rs"]
+mod worker_log_aarch64;
+
+#[cfg(unix)]
+#[path = "build_worker_ack_aarch64.rs"]
+mod worker_ack_aarch64;
+
+#[cfg(unix)]
+#[path = "build_worker_process_aarch64.rs"]
+mod worker_process_aarch64;
+
+#[cfg(unix)]
+#[path = "build_worker_group_signal.rs"]
+mod worker_group_signal;
+
+#[cfg(unix)]
+#[path = "build_worker_pidfd.rs"]
+mod worker_pidfd;
+
+#[cfg(unix)]
+#[path = "build_worker_waitid.rs"]
+mod worker_waitid;
+
+#[cfg(unix)]
 #[path = "build_worker_pipe.rs"]
 mod worker_pipe;
 
+fn configure_direct_clock() {
+    const PROFILE: &str = "TRNM_WORKER_CLOCK_PROFILE";
+    println!("cargo::rustc-check-cfg=cfg(worker_clock_hia)");
+    println!("cargo::rerun-if-env-changed={PROFILE}");
+    let Some(profile) = std::env::var_os(PROFILE) else {
+        return;
+    };
+    assert!(
+        std::env::var_os("CARGO_FEATURE_WORKER_CLOCK_CANDIDATE").is_some(),
+        "Worker clock profile requires --features worker-clock-candidate"
+    );
+    assert_eq!(
+        profile,
+        std::ffi::OsStr::new("aarch64-direct"),
+        "unsupported Worker direct clock profile"
+    );
+    if let Some(decisions) = std::env::var_os("TRNM_WORKER_DECISIONS_PROFILE") {
+        assert_eq!(
+            decisions,
+            std::ffi::OsStr::new("aarch64-direct"),
+            "direct clock and the original selfhost decisions owner cannot be mixed"
+        );
+    }
+    assert!(
+        std::env::var("HOST").as_deref() == Ok("aarch64-unknown-linux-gnu")
+            && std::env::var("TARGET").as_deref() == Ok("aarch64-unknown-linux-gnu"),
+        "native direct clock requires aarch64-unknown-linux-gnu host and target"
+    );
+    assert_eq!(
+        std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_CLOCK").as_deref(),
+        Ok("aarch64-direct"),
+        "verified direct Worker clock metadata is missing"
+    );
+    println!("cargo::rustc-cfg=worker_clock_hia");
+}
+
+fn configure_direct_decisions() -> bool {
+    let Some(profile) = std::env::var_os("TRNM_WORKER_DECISIONS_PROFILE") else {
+        return false;
+    };
+    if profile != std::ffi::OsStr::new("aarch64-direct") {
+        return false;
+    }
+    assert!(
+        std::env::var_os("CARGO_FEATURE_WORKER_DECISIONS_CANDIDATE").is_some()
+            && std::env::var_os("CARGO_FEATURE_WORKER_CLOCK_CANDIDATE").is_some(),
+        "direct Worker decisions require both existing decisions and clock features"
+    );
+    assert!(
+        std::env::var("HOST").as_deref() == Ok("aarch64-unknown-linux-gnu")
+            && std::env::var("TARGET").as_deref() == Ok("aarch64-unknown-linux-gnu"),
+        "direct Worker decisions require a native Linux AArch64 host and target"
+    );
+    assert_eq!(
+        std::env::var_os("TRNM_WORKER_CLOCK_PROFILE").as_deref(),
+        Some(std::ffi::OsStr::new("aarch64-direct")),
+        "direct Worker decisions require the explicit direct clock owner"
+    );
+    assert_eq!(
+        std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_DECISIONS").as_deref(),
+        Ok("aarch64-direct"),
+        "verified direct Worker decisions metadata is missing"
+    );
+    assert_eq!(
+        std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_CLOCK").as_deref(),
+        Ok("aarch64-direct"),
+        "verified direct Worker clock metadata is missing"
+    );
+    assert_eq!(
+        std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_SHELL_LEAF").as_deref(),
+        Ok("aarch64-direct"),
+        "verified direct Worker shell leaf metadata is missing"
+    );
+    println!("cargo::rustc-cfg=worker_decisions_hia");
+    true
+}
+
 fn main() {
+    let direct_task_lock = worker_task_lock_aarch64::configure_if_selected();
+    println!("cargo::rustc-check-cfg=cfg(worker_ingress_snapshot_v1_hia)");
+    #[cfg(unix)]
+    let _ = worker_ingress_snapshot_aarch64::configure_if_selected();
+    #[cfg(not(unix))]
+    assert!(
+        std::env::var_os("TRNM_WORKER_INGRESS_SNAPSHOT_PROFILE").is_none(),
+        "native Worker Snapshot requires Linux AArch64"
+    );
+    configure_direct_clock();
+    let direct_decisions = configure_direct_decisions();
+    #[cfg(unix)]
+    let direct_aarch64 = worker_process_aarch64::configure_if_selected();
+    #[cfg(not(unix))]
+    {
+        println!("cargo::rustc-check-cfg=cfg(worker_group_signal_hia)");
+        println!("cargo::rerun-if-env-changed=TRNM_WORKER_GROUP_SIGNAL_PROFILE");
+        assert!(
+            std::env::var_os("TRNM_WORKER_GROUP_SIGNAL_PROFILE").is_none(),
+            "native Worker group signal profile requires Linux x86-64"
+        );
+    }
+    #[cfg(unix)]
+    if !direct_aarch64 {
+        worker_group_signal::configure();
+    }
+    #[cfg(not(unix))]
+    {
+        println!("cargo::rustc-check-cfg=cfg(worker_pidfd_hia)");
+        println!("cargo::rerun-if-env-changed=TRNM_WORKER_PIDFD_PROFILE");
+        assert!(
+            std::env::var_os("TRNM_WORKER_PIDFD_PROFILE").is_none(),
+            "native Worker pidfd profile requires Linux x86-64"
+        );
+    }
+    #[cfg(unix)]
+    if !direct_aarch64 {
+        worker_pidfd::configure();
+    }
+    #[cfg(not(unix))]
+    {
+        println!("cargo::rustc-check-cfg=cfg(worker_waitid_hia)");
+        println!("cargo::rerun-if-env-changed=TRNM_WORKER_WAITID_PROFILE");
+        assert!(
+            std::env::var_os("TRNM_WORKER_WAITID_PROFILE").is_none(),
+            "native Worker waitid profile requires Linux x86-64"
+        );
+    }
+    #[cfg(unix)]
+    if !direct_aarch64 {
+        worker_waitid::configure();
+    }
+    #[cfg(not(unix))]
+    {
+        println!("cargo::rustc-check-cfg=cfg(worker_pipe_drain_hia)");
+        println!("cargo::rerun-if-env-changed=TRNM_WORKER_PIPE_DRAIN_PROFILE");
+        assert!(
+            std::env::var_os("TRNM_WORKER_PIPE_DRAIN_PROFILE").is_none(),
+            "native Worker pipe profile requires Linux x86-64"
+        );
+    }
+    #[cfg(unix)]
+    if !direct_aarch64 {
+        worker_pipe::configure();
+    }
     const SHELL_PROFILE: &str = "TRNM_WORKER_SHELL_PROFILE";
     println!("cargo::rustc-check-cfg=cfg(worker_shell_program_hia)");
     println!("cargo::rerun-if-env-changed={SHELL_PROFILE}");
@@ -172,7 +349,7 @@ fn main() {
     const DECISIONS_PROFILE: &str = "TRNM_WORKER_DECISIONS_PROFILE";
     println!("cargo::rustc-check-cfg=cfg(worker_decisions_hia)");
     println!("cargo::rerun-if-env-changed={DECISIONS_PROFILE}");
-    if let Some(profile) = std::env::var_os(DECISIONS_PROFILE) {
+    if let Some(profile) = std::env::var_os(DECISIONS_PROFILE).filter(|_| !direct_decisions) {
         assert!(
             std::env::var_os("CARGO_FEATURE_WORKER_DECISIONS_CANDIDATE").is_some(),
             "Worker decisions profile requires --features worker-decisions-candidate"
@@ -257,7 +434,7 @@ fn main() {
         );
         println!("cargo::rustc-cfg=worker_payload_digest_hia");
     }
-    if let Some(profile) = std::env::var_os(TASK_LOCK_PROFILE) {
+    if let Some(profile) = std::env::var_os(TASK_LOCK_PROFILE).filter(|_| !direct_task_lock) {
         assert!(
             std::env::var_os("CARGO_FEATURE_WORKER_TASK_LOCK_CANDIDATE").is_some(),
             "Worker task-lock build profile requires --features worker-task-lock-candidate"
@@ -287,84 +464,109 @@ fn main() {
         println!("cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-T,{script}");
         println!("cargo::rustc-cfg=worker_task_lock_hia");
     }
-    if let Some(profile) = std::env::var_os(ACK_APPEND_PROFILE) {
-        assert!(
-            std::env::var_os("CARGO_FEATURE_WORKER_TASK_STATE_CANDIDATE").is_some(),
-            "Worker Ack append profile requires --features worker-task-state-candidate"
-        );
-        assert_eq!(
-            profile,
-            std::ffi::OsStr::new("selfhost"),
-            "unsupported Worker Ack append profile"
-        );
-        assert!(
-            std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
-                && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
-            "native Worker Ack append requires x86_64-unknown-linux-gnu host and target"
-        );
-        let script = std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_ACK_APPEND_LINKER_SCRIPT")
-            .expect("verified native Worker Ack linker script metadata is missing");
-        assert!(
-            std::path::Path::new(&script).is_absolute()
-                && !script.contains([',', '\n', '\r', '\0']),
-            "invalid verified native Worker Ack linker script path"
-        );
-        println!("cargo::rerun-if-changed={script}");
-        println!("cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-T,{script}");
-        println!("cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-z,noexecstack,-z,relro,-z,now");
-        println!("cargo::rustc-cfg=worker_ack_append_hia");
+    #[cfg(unix)]
+    let direct_ack = worker_ack_aarch64::configure_if_selected();
+    #[cfg(not(unix))]
+    let direct_ack = false;
+    if !direct_ack {
+        if let Some(profile) = std::env::var_os(ACK_APPEND_PROFILE) {
+            assert!(
+                std::env::var_os("CARGO_FEATURE_WORKER_TASK_STATE_CANDIDATE").is_some(),
+                "Worker Ack append profile requires --features worker-task-state-candidate"
+            );
+            assert_eq!(
+                profile,
+                std::ffi::OsStr::new("selfhost"),
+                "unsupported Worker Ack append profile"
+            );
+            assert!(
+                std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
+                    && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
+                "native Worker Ack append requires x86_64-unknown-linux-gnu host and target"
+            );
+            let script =
+                std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_ACK_APPEND_LINKER_SCRIPT")
+                    .expect("verified native Worker Ack linker script metadata is missing");
+            assert!(
+                std::path::Path::new(&script).is_absolute()
+                    && !script.contains([',', '\n', '\r', '\0']),
+                "invalid verified native Worker Ack linker script path"
+            );
+            println!("cargo::rerun-if-changed={script}");
+            println!("cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-T,{script}");
+            println!(
+                "cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-z,noexecstack,-z,relro,-z,now"
+            );
+            println!("cargo::rustc-cfg=worker_ack_append_hia");
+        }
     }
-    if let Some(profile) = std::env::var_os(INGRESS_PROFILE) {
-        assert!(
-            std::env::var_os("CARGO_FEATURE_WORKER_TASK_STATE_CANDIDATE").is_some(),
-            "Worker ingress update profile requires --features worker-task-state-candidate"
-        );
-        assert_eq!(
-            profile,
-            std::ffi::OsStr::new("selfhost"),
-            "unsupported Worker ingress update profile"
-        );
-        assert!(
-            std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
-                && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
-            "native Worker ingress update requires x86_64-unknown-linux-gnu host and target"
-        );
-        assert_eq!(
-            std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_INGRESS_FLUSH_UPDATE").as_deref(),
-            Ok("selfhost"),
-            "verified native Worker ingress update metadata is missing"
-        );
-        println!("cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-z,noexecstack,-z,relro,-z,now");
-        println!("cargo::rustc-cfg=worker_ingress_flush_update_hia");
+    #[cfg(unix)]
+    let direct_flush = worker_ingress_flush_update_aarch64::configure_if_selected();
+    #[cfg(not(unix))]
+    let direct_flush = false;
+    if !direct_flush {
+        if let Some(profile) = std::env::var_os(INGRESS_PROFILE) {
+            assert!(
+                std::env::var_os("CARGO_FEATURE_WORKER_TASK_STATE_CANDIDATE").is_some(),
+                "Worker ingress update profile requires --features worker-task-state-candidate"
+            );
+            assert_eq!(
+                profile,
+                std::ffi::OsStr::new("selfhost"),
+                "unsupported Worker ingress update profile"
+            );
+            assert!(
+                std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
+                    && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
+                "native Worker ingress update requires x86_64-unknown-linux-gnu host and target"
+            );
+            assert_eq!(
+                std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_INGRESS_FLUSH_UPDATE")
+                    .as_deref(),
+                Ok("selfhost"),
+                "verified native Worker ingress update metadata is missing"
+            );
+            println!(
+                "cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-z,noexecstack,-z,relro,-z,now"
+            );
+            println!("cargo::rustc-cfg=worker_ingress_flush_update_hia");
+        }
     }
-    if let Some(profile) = std::env::var_os(LOG_APPEND_PROFILE) {
-        assert!(
-            std::env::var_os("CARGO_FEATURE_WORKER_TASK_STATE_CANDIDATE").is_some(),
-            "Worker Log append profile requires --features worker-task-state-candidate"
-        );
-        assert_eq!(
-            profile,
-            std::ffi::OsStr::new("selfhost"),
-            "unsupported Worker Log append profile"
-        );
-        assert_eq!(
-            std::env::var_os(ACK_APPEND_PROFILE).as_deref(),
-            Some(std::ffi::OsStr::new("selfhost")),
-            "native Worker Log append requires the shared Ack selfhost owner"
-        );
-        assert!(
-            std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
-                && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
-            "native Worker Log append requires x86_64-unknown-linux-gnu host and target"
-        );
-        assert_eq!(
-            std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_LOG_APPEND_REQUIRES_ACK").as_deref(),
-            Ok("selfhost"),
-            "verified native Worker Log shared-owner metadata is missing"
-        );
-        // The Ack block already supplies the only final reader/cache layout.
-        // Linking a second script or selecting an independent append owner
-        // here would separate state shared by Ack, Event and Progress.
-        println!("cargo::rustc-cfg=worker_log_append_hia");
+    #[cfg(unix)]
+    let direct_log = worker_log_aarch64::configure_if_selected();
+    #[cfg(not(unix))]
+    let direct_log = false;
+    if !direct_log {
+        if let Some(profile) = std::env::var_os(LOG_APPEND_PROFILE) {
+            assert!(
+                std::env::var_os("CARGO_FEATURE_WORKER_TASK_STATE_CANDIDATE").is_some(),
+                "Worker Log append profile requires --features worker-task-state-candidate"
+            );
+            assert_eq!(
+                profile,
+                std::ffi::OsStr::new("selfhost"),
+                "unsupported Worker Log append profile"
+            );
+            assert_eq!(
+                std::env::var_os(ACK_APPEND_PROFILE).as_deref(),
+                Some(std::ffi::OsStr::new("selfhost")),
+                "native Worker Log append requires the shared Ack selfhost owner"
+            );
+            assert!(
+                std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
+                    && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
+                "native Worker Log append requires x86_64-unknown-linux-gnu host and target"
+            );
+            assert_eq!(
+                std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_LOG_APPEND_REQUIRES_ACK")
+                    .as_deref(),
+                Ok("selfhost"),
+                "verified native Worker Log shared-owner metadata is missing"
+            );
+            // The Ack block already supplies the only final reader/cache layout.
+            // Linking a second script or selecting an independent append owner
+            // here would separate state shared by Ack, Event and Progress.
+            println!("cargo::rustc-cfg=worker_log_append_hia");
+        }
     }
 }

@@ -49,8 +49,8 @@ const PINS: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-bench/src/main.rs",
-        54918,
-        "1e9673b90d90c06b4ec72860961f63a65b07000847017946dfd205fa68ec4cf7",
+        54819,
+        "2b86a40fe84f6082b09d50f820e0dffb264018aaf15b42e8b77830424aa8aeb3",
     ),
     (
         "trillionnium/crates/trnm-bench/src/profile_epoch_text_native/mod.rs",
@@ -215,8 +215,8 @@ const REPORT_PINS: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-bench/src/main.rs",
-        54918,
-        "1e9673b90d90c06b4ec72860961f63a65b07000847017946dfd205fa68ec4cf7",
+        54819,
+        "2b86a40fe84f6082b09d50f820e0dffb264018aaf15b42e8b77830424aa8aeb3",
     ),
     (
         "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs",

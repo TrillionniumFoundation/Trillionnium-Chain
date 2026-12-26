@@ -1,0 +1,66 @@
+{
+  "abi": "AAPCS64",
+  "composition_entries": {
+    "checked_close": 2768,
+    "fatal": 2808,
+    "metadata": 2300
+  },
+  "elf_entry": 4096,
+  "elf_type": "ET_DYN",
+  "entries": {
+    "check_named": 1500,
+    "check_named_at": 2008,
+    "lock_for_io": 1112,
+    "open": 232,
+    "release": 1844,
+    "snapshot": 1776,
+    "try_lock": 888
+  },
+  "format": "ELF64LE",
+  "header_bytes": 232,
+  "image": {
+    "bytes": 12288,
+    "sha256": "c34e51f914ff25a39ce102ed56e6fcb3c29bcd0abf940bd101ffc65f6624a3aa"
+  },
+  "instruction_body": {
+    "bytes": 7961,
+    "sha256": "bd49cd8b920e9620026c230ff7345b035bec47dd66306b396ba1d46f90c664fe"
+  },
+  "machine": "aarch64",
+  "ordinary_stdin_protocol": true,
+  "owner_path_offset": 256,
+  "rw_bytes": 4096,
+  "rx_bytes": 8192,
+  "schema": "trnm.worker-journal-file.aarch64-ordinary.v1",
+  "snapshot_bytes": 128,
+  "source_assembly": {
+    "bytes": 20663,
+    "sha256": "ca04c85d3c6c3f89c87c2afb2ff080ed1fc6a1706a6d11aef82863f6e702722e"
+  },
+  "standalone_executable": true,
+  "statx_state_offset": 8192,
+  "syscall_only": true,
+  "retained_callable_image": {
+    "bytes": 12288,
+    "sha256": "e025f5aeb68050bddb83111dac27100ea6ddb4f4f33de38c6b07f935e0095ca3"
+  },
+  "ordinary_payload_interval": [
+    4096,
+    5660
+  ],
+  "ordinary_request_bytes": 32,
+  "ordinary_response_bytes": 160,
+  "stdin_buffer_bytes": 8192,
+  "stdin_private_state_bytes": 8208,
+  "stdio_entries": {
+    "ordinary": 4096,
+    "read_exact": 4736,
+    "stdin_read": 4892,
+    "stdout_write": 5072,
+    "stdout_exact": 5224,
+    "ordinary_init": 5292,
+    "open_null": 5588
+  },
+  "constructor_request_ascii": "WJFSTD01",
+  "private_stdio_entry_contract": "The ordinary entry owns stdin buffering and startup; callable File entry signatures are unchanged."
+}

@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 #[cfg(test)]
 use std::collections::BTreeMap;
-#[cfg(any(not(worker_decisions_hia), test))]
+#[cfg(any(not(any(worker_decisions_hia, worker_clock_hia)), test))]
 use std::time::{SystemTime, UNIX_EPOCH};
 use std::{
     collections::HashSet,
@@ -22,6 +22,8 @@ mod commit_salt;
 mod dispatch;
 mod flush;
 mod flush_submission;
+#[cfg(worker_ingress_snapshot_v1_hia)]
+mod ingress_snapshot_consumer_v1;
 mod proof_adapter;
 mod worker_journal;
 mod workflow;
@@ -251,17 +253,17 @@ pub(crate) fn result_with_fresh_salt(result_hash: String) -> Result<(String, Str
 }
 
 pub(crate) fn now_ms() -> u128 {
-    #[cfg(worker_decisions_hia)]
+    #[cfg(any(worker_decisions_hia, worker_clock_hia))]
     {
         trnm_worker_task_state_boundary::clock::now_ms()
     }
-    #[cfg(not(worker_decisions_hia))]
+    #[cfg(not(any(worker_decisions_hia, worker_clock_hia)))]
     {
         now_ms_original()
     }
 }
 
-#[cfg(any(not(worker_decisions_hia), test))]
+#[cfg(any(not(any(worker_decisions_hia, worker_clock_hia)), test))]
 pub(crate) fn now_ms_original() -> u128 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -373,6 +375,10 @@ impl std::ops::DerefMut for IngressSnapshot {
     }
 }
 
+#[cfg(worker_ingress_snapshot_v1_hia)]
+pub(crate) use ingress_snapshot_consumer_v1::load_ingress_snapshot;
+
+#[cfg(not(worker_ingress_snapshot_v1_hia))]
 pub(crate) fn load_ingress_snapshot(path: &Path) -> Result<IngressSnapshot> {
     let bytes = worker_journal::read_raw(path)?;
     Ok(IngressSnapshot {

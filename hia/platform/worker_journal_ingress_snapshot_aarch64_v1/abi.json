@@ -1,0 +1,40 @@
+{
+  "schema": "trnm.worker-ingress-snapshot.aarch64-callable-abi.v1",
+  "target": "aarch64-unknown-linux-gnu",
+  "owner_object": {
+    "bytes": 68952,
+    "sha256": "6f7b76222bd9d1dd9ef573ce24ededa3e89bfc9cbb981d0d3ec3774b0a424ce9",
+    "format": "ELF64LE ET_REL"
+  },
+  "reader_image": {
+    "bytes": 61440,
+    "sha256": "fd8188e7e3ff1c70b32eb39a4aed9efe0073dabaf53ccf882438418ee7fc1e41",
+    "format": "ELF64LE ET_DYN",
+    "rx_bytes": 57344,
+    "rw_bytes": 4096,
+    "entry": 0
+  },
+  "public_header": "hia/platform/worker_journal_ingress_snapshot_v3/worker_journal_ingress_snapshot_v3.h",
+  "public_symbols": [
+    "trnm_worker_journal_ingress_snapshot_diagnostic_context_v3",
+    "trnm_worker_journal_ingress_snapshot_diagnostic_release_v3",
+    "trnm_worker_journal_ingress_snapshot_diagnostic_view_v3",
+    "trnm_worker_journal_ingress_snapshot_digest_v3",
+    "trnm_worker_journal_ingress_snapshot_metadata_v3",
+    "trnm_worker_journal_ingress_snapshot_read_v3",
+    "trnm_worker_journal_ingress_snapshot_record_v3",
+    "trnm_worker_journal_ingress_snapshot_release_v3",
+    "trnm_worker_journal_ingress_snapshot_utf8_context_v3",
+    "trnm_worker_journal_ingress_snapshot_utf8_release_v3",
+    "trnm_worker_journal_ingress_snapshot_utf8_view_v3",
+    "trnm_worker_journal_ingress_snapshot_view_v3"
+  ],
+  "entry_profile": "trnm.worker-decisions.aarch64-rust-slice-extent.v1",
+  "bounded_reference_profile": "hepta.hia.program.direct-linux-aarch64-borrowed-bytes-main-reference.v1",
+  "original_business_program_count": 5,
+  "max_raw_bytes": 67108864,
+  "max_records": 100000,
+  "ordinary_transport": false,
+  "cargo_selection": false,
+  "whole_worker_qualified": false
+}

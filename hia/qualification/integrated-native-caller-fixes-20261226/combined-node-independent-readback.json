@@ -1,0 +1,69 @@
+{
+  "archives": [
+    {
+      "archive": {
+        "bytes": 23396,
+        "sha256": "c50763fd263b6d6ab294278900c8fd1acedeb815e38fe51d9d480229d7bcd64f"
+      },
+      "group": "database",
+      "identical_to_previous": true,
+      "member_count": 2
+    },
+    {
+      "archive": {
+        "bytes": 27848,
+        "sha256": "e8b4436305432406932158d7934452f50ac3aad9f03df060f729420370289365"
+      },
+      "group": "directory",
+      "identical_to_previous": true,
+      "member_count": 2
+    },
+    {
+      "archive": {
+        "bytes": 16844,
+        "sha256": "a0b947b2baad7ccc2ec0452f115d24f29044a233ccb5d130a7817427fd9a0dfc"
+      },
+      "group": "existing",
+      "identical_to_previous": true,
+      "member_count": 2
+    },
+    {
+      "archive": {
+        "bytes": 322928,
+        "sha256": "b17537d3b48f8fa6c33ac29517ac8f6ff5d990382935d9cb2539440fca51bc08"
+      },
+      "group": "initialization",
+      "identical_to_previous": true,
+      "member_count": 29
+    },
+    {
+      "archive": {
+        "bytes": 18224,
+        "sha256": "0dd94ffdeecc3083be4efc31721e989448fca12339bb85b95624252d612283d5"
+      },
+      "group": "owner",
+      "identical_to_previous": true,
+      "member_count": 2
+    },
+    {
+      "archive": {
+        "bytes": 254032,
+        "sha256": "3ce8a7884502a0f330f52782f41626932ad388ec1f375c2f218cba650c12abb8"
+      },
+      "group": "path",
+      "identical_to_previous": true,
+      "member_count": 12
+    }
+  ],
+  "installed_generated_files": 18,
+  "primary_and_arm_sources_identical": true,
+  "production_activation": false,
+  "source_count": 5428,
+  "source_map_identity": {
+    "bytes": 962803,
+    "sha256": "435ca86adce34ca67b0d0992968795bf56bb071c354a965e6bd664a717fb9f6b"
+  },
+  "status": "PASS",
+  "total_archive_members": 49,
+  "whole_node_qualified": false
+}

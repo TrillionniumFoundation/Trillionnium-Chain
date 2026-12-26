@@ -2,9 +2,9 @@
 // Source/archive binding only; emission is not Node qualification.
 pub const COMPILER_SHA256: &str =
     "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
-pub const MANIFEST_BYTES: usize = 882434;
+pub const MANIFEST_BYTES: usize = 1010521;
 pub const MANIFEST_SHA256: &str =
-    "5651da1f3534425f1383ea7982a8f2df6dadf4b1ef704b1a63d5adc597a77408";
+    "f5caa181d514209697d14a957d950dda462f65c8cf1e7bb2d493b381731c1780";
 pub const ARCHIVE_BYTES: usize = 27848;
 pub const ARCHIVE_SHA256: &str = "e8b4436305432406932158d7934452f50ac3aad9f03df060f729420370289365";
 pub const ARCHIVE_HEX_BYTES: usize = 55697;
@@ -148,8 +148,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "config/hia-migration-additions-v2.json",
-        359985,
-        "108459258e41ca17b84f46d3d575e48b3ccea1ecaaa64e110c8f8d262fb63181",
+        389143,
+        "26a6c43957416dba0e927b0055c5869772af76de1753c89e1504067c7490378b",
     ),
     (
         "config/hia-migration-v1.json",
@@ -384,7 +384,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     (
         "config/pon/pq-cross-branch-corpus-v1.json",
         964107,
-        "db82fdc22a05ea0a13dfc321f6ff706677d1111e2cb53abff5db99b08047aafa",
+        "c2624057e48ef534619d48f2a44012b1a49656e249432af3f484a2de94ea12d7",
     ),
     (
         "config/pon/pq-initial-root-material-required-tests-v1.json",
@@ -758,8 +758,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
-        1964434,
-        "bac537004c2e32bdc543753c2fde4250830a4ea4416def126313b77e8bf20e68",
+        1967517,
+        "f86c2667f94d33d51ce7babdef29e4dea55efa7d7f6b99856e6abdc8558d1d4b",
     ),
     (
         "evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json",
@@ -962,9 +962,49 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "3e4a614ee276ede7dc35ee85a3b07cf444201be433619bf88bb6073347283b47",
     ),
     (
+        "hia/platform/auth_delta_candidate/bind_prepared_node.py",
+        5516,
+        "28451b4a0d08e2d33758b22a984f5c2f3df9827ce12ac2eebe666a082f68926a",
+    ),
+    (
+        "hia/platform/auth_delta_candidate/build.py",
+        7618,
+        "1bc70acb8614ea9c73c6ede177d857951edc6c220651f015e07c63fa68f9609d",
+    ),
+    (
+        "hia/platform/auth_delta_candidate/prepare_node.py",
+        5284,
+        "c724e775e1da8284171f58867c2bc5b937a894866811d1f994286a81b5e7fd45",
+    ),
+    (
+        "hia/platform/auth_delta_candidate/qualify_signed_h1.py",
+        9867,
+        "ade9a8ab44e13793748f7ca3cd472676fbb79e1d638614ebfa3a50c7c8a677ce",
+    ),
+    (
+        "hia/platform/auth_delta_candidate/run_signed_h1.py",
+        10544,
+        "1f6da3939168883f361ba1e6e7474bc03c74a96b9a32a78c7770bcd4fb59fb4a",
+    ),
+    (
+        "hia/platform/auth_delta_candidate/verify_dual_source.py",
+        5068,
+        "33386d3e3b0e7a97a09cb978389c1077f6f87b26d99b6a8045bbd18e0a5d6691",
+    ),
+    (
         "hia/platform/bench/main_build.py",
         20825,
         "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3",
+    ),
+    (
+        "hia/platform/bench/main_emitter.hepta",
+        88019,
+        "4902c93649a580906930f20a6a6ee600e149d29213302d27d93048dd8d3b2410",
+    ),
+    (
+        "hia/platform/bench/startup_emitter.hepta",
+        11002,
+        "b00452f8ed1a2bd9c6e70898fefaf39bf970e8116fde184efd3c2a9d97b1a213",
     ),
     (
         "hia/platform/bench_profile_epoch_text_v1/README.md",
@@ -1022,6 +1062,166 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129",
     ),
     (
+        "hia/platform/cell_cache_held_sealed/emitter.hepta",
+        5611,
+        "41eb2ff9c2b6e0b26105bb8616c337d58195ef17450fbf13db3b4cda9fd2dfbe",
+    ),
+    (
+        "hia/platform/cell_cache_windowed_native/emitter.hepta",
+        24335,
+        "cfbd8fbd48a5b227d976dabfb15dcb4d9694401d4086980370d40c5c0d16d99c",
+    ),
+    (
+        "hia/platform/checked_bulk_copy_v34/copy.hepta",
+        9772,
+        "84fd757449b1fd36897dda3fdd9932501c38e32ded3f63e2aca12075773d6fba",
+    ),
+    (
+        "hia/platform/checkpoint_store/api_driver.hepta",
+        28886,
+        "66ab179def837b5ba0ffd65232ad5217e6d33a1b79b34f3e848ccc339f19df1b",
+    ),
+    (
+        "hia/platform/checkpoint_store/api_methods.hepta",
+        66861,
+        "ff162884785de1e42c63c10e7afd0554269eb07db1ae88ee52b8c59bb381047e",
+    ),
+    (
+        "hia/platform/checkpoint_store/api_objects.hepta",
+        116457,
+        "bc2ff409712ae6057734577fb3c6ec85618ec0ab814bee2a76bcbc4e18fc641b",
+    ),
+    (
+        "hia/platform/checkpoint_store/authority_fence.hepta",
+        40924,
+        "28b75abd0dceb57aba81f8d2ced36b2b9b2df0a8251b0644fb03241feb80750a",
+    ),
+    (
+        "hia/platform/checkpoint_store/authority_head.hepta",
+        71468,
+        "590ddf92ca4e1557a2f56dfc8997b5cb55f447e9da9135b27fe5350ff5c96163",
+    ),
+    (
+        "hia/platform/checkpoint_store/authority_open.hepta",
+        80517,
+        "d7641f398d44e407b00953e1e6a2bfe496e40d78aa12fcfa7d0c9b1324df6b6b",
+    ),
+    (
+        "hia/platform/checkpoint_store/authority_operations.hepta",
+        58029,
+        "ecb795072d2d989223accad95c0a8c3032037a983c575c1b816458a81ce4e4ac",
+    ),
+    (
+        "hia/platform/checkpoint_store/checkpoint_files.hepta",
+        68337,
+        "7c6ec3b9fe750f413bbcaadc66a67e1bcd9c4ad2e7cb99db85b5abb32e50b15f",
+    ),
+    (
+        "hia/platform/checkpoint_store/errno_text.hepta",
+        221424,
+        "70cb2fc6d2ae11e587ef702e652bff98e8497d5f575dc153240606194c198ebe",
+    ),
+    (
+        "hia/platform/checkpoint_store/error_formatter.hepta",
+        20653,
+        "85fb7c7e3164f7ecbe8170126d1992f8df51fef8ddfee7b3725e767282fd8cbe",
+    ),
+    (
+        "hia/platform/checkpoint_store/error_text_a.hepta",
+        263447,
+        "f966290cca274dbf3208b6182027abbcf975c601954449ac6a28fb23f20d5ec8",
+    ),
+    (
+        "hia/platform/checkpoint_store/error_text_b.hepta",
+        272795,
+        "7e17cdfd2af564a14ac103cbf4b558a5f28aa089fa8687095d05ca6a32186b84",
+    ),
+    (
+        "hia/platform/checkpoint_store/filesystem.hepta",
+        108508,
+        "9c807ec9aa8e32fef2e565880dce29aa281edc64472b158c161985af83d5bd83",
+    ),
+    (
+        "hia/platform/checkpoint_store/io.hepta",
+        36427,
+        "a614ec8fdac3da0f1c4a946a366c032a4e3cffbff9388d97145bebc84b77d05c",
+    ),
+    (
+        "hia/platform/checkpoint_store/ledger_files.hepta",
+        119415,
+        "20547a3fdd3c950b191fc7c9ebddb87d89299b839686cbe37075ef60a2afb040",
+    ),
+    (
+        "hia/platform/checkpoint_store/ledger_inventory.hepta",
+        87433,
+        "187cef14b89f3effb415f3b2eedcae98e151271825811ff23b42b9e9ba563235",
+    ),
+    (
+        "hia/platform/checkpoint_store/ledger_open.hepta",
+        97181,
+        "ddc859212dc772e0e3a2b5aa3403ae7fdf33d9323fb33cecc207f4b2ecbb9590",
+    ),
+    (
+        "hia/platform/checkpoint_store/ledger_operations.hepta",
+        34396,
+        "7ef74bab2a9bda09090531a11c7d3a4e4aa01508c40f5cb49f3ba02cab786b12",
+    ),
+    (
+        "hia/platform/checkpoint_store/ledger_recovery.hepta",
+        58666,
+        "b1d9612dfdd9ef285eff9ac933e59a7c042a8fbf55f3f208e78f5a9f8a969239",
+    ),
+    (
+        "hia/platform/checkpoint_store/linux_emitter.hepta",
+        143640,
+        "8130b691d94dd2bd30245b6f2ef15eaa4d139d23f20b2848a94fd8d17af5bbaf",
+    ),
+    (
+        "hia/platform/checkpoint_store/main.hepta",
+        101623,
+        "326ee999c13b3d279611ca8c2f29c10cfa98362578d0e1e0c378e7a1df0c76c9",
+    ),
+    (
+        "hia/platform/checkpoint_store/runtime.hepta",
+        60137,
+        "f05d44484a57491641f38549fcd111b8c5a572a98935eba1ee781b5c2a6297ab",
+    ),
+    (
+        "hia/platform/checkpoint_store/socket_owner.hepta",
+        110852,
+        "1592eab31fda1032758d82d995797843afec6b42683895da67498aced7256252",
+    ),
+    (
+        "hia/platform/checkpoint_store/socket_path.hepta",
+        37146,
+        "7dbb682a3afe8756b4840d6312a1e8886dc7118156270970b91cfa29c0b3dd5b",
+    ),
+    (
+        "hia/platform/checkpoint_store/transport_frame.hepta",
+        34831,
+        "fbc81105704c2d4670e5c3f2a5378dfe76fe1dd08025de94e80a9233a347c417",
+    ),
+    (
+        "hia/platform/checkpoint_store/unix_client.hepta",
+        48262,
+        "afc56c3c326ea49284a758596036a1ec9a94fee61c788475a12afc1347329200",
+    ),
+    (
+        "hia/platform/checkpoint_store/unix_daemon.hepta",
+        50076,
+        "df78ab7dc01c491ba95203bad03eaa6f438c985184bc431e49d096710882c6a0",
+    ),
+    (
+        "hia/platform/checkpoint_store/value_bridge.hepta",
+        52653,
+        "2ad4f012c78510c8c142782189d67f87fb7bba5edc99b47a45ef2090732d7f80",
+    ),
+    (
+        "hia/platform/checkpoint_store/values.hepta",
+        113492,
+        "9bc55d66d89e2e8ab39394ca4d456a575492b6275a2f7b336d2e49f31d84bc96",
+    ),
+    (
         "hia/platform/continuity_store/rust_oracle.py",
         27536,
         "d90846dad4e8df8908c5b7fdf20e68c1ed946f4533619dd75c55fff2aa757c90",
@@ -1035,6 +1235,26 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/platform/elf_object_storage.py",
         6237,
         "7733dd43eb625a37b2d2f8d690637833f2808daf21a83bd9fcd746ccdf05b82f",
+    ),
+    (
+        "hia/platform/execution_application/support.hepta",
+        167471,
+        "358a004a5384d5c3bcffca6083d55665057d3c9361e4f9fb422d884be18e37c1",
+    ),
+    (
+        "hia/platform/execution_batch/prefix.hepta",
+        80635,
+        "e9b945cc4210b0f6a234211f1c531d777c7c95b6bfd4cdd99c036ac7c217e7b3",
+    ),
+    (
+        "hia/platform/execution_batch/scoped_prefix.hepta",
+        100252,
+        "9d72c81093c91b52330edf86e81b06239070636932d61d3cd608080154081cb3",
+    ),
+    (
+        "hia/platform/execution_batch/support.hepta",
+        672577,
+        "4743b473ae305440ef8dbd906a2eff10e4779a03b2dc88086436e2ece83fd75e",
     ),
     (
         "hia/platform/execution_prepare/rust_oracle.py",
@@ -1137,9 +1357,434 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "2253f454cdcadd64880adab242c7dd0f419c111cce070e57c8a1dab159735345",
     ),
     (
+        "hia/platform/generation_native_mutation_v29/coordinator.hepta",
+        51873,
+        "e13b6dd00fcd89b16db6bea1175c74906fb301c1898bd92c26a98f9d1c1d53ab",
+    ),
+    (
+        "hia/platform/generation_native_mutation_v29/factory_emitter.hepta",
+        29802,
+        "6fe3cd81a3709bd0e11975aec83ba02b08acfcb4e4c534e35d171ae50594a0a0",
+    ),
+    (
+        "hia/platform/generation_native_mutation_v29/mutation_emitter.hepta",
+        66244,
+        "361b40713afd82e6fcec40ce2e846bc5ca91ae4f74f62d22cce01d5649dc30d8",
+    ),
+    (
+        "hia/platform/generation_owned_mutation_v22/checkpoint.hepta",
+        11027,
+        "aa972e51c901379e369fe11446a28eaa551af9762a28f3529d857d6c75722e68",
+    ),
+    (
+        "hia/platform/generation_owned_mutation_v22/checkpoint_emitter.hepta",
+        48088,
+        "af36144036e004f8d3f29f3ad92923ef740196d6b6b6fa87ac236eb2aa7a61d7",
+    ),
+    (
+        "hia/platform/generation_sqlite_append_v2/append.hepta",
+        63220,
+        "ddeee2151c4d03f5043d76a058fb253bd30395813bee2c8fe1308abc1aa7f996",
+    ),
+    (
+        "hia/platform/generation_sqlite_batch_append_v2/append.hepta",
+        11232,
+        "85eac707fddf00717b910f780cb6f7d1cd462c9e4eb9d01347c0f82de8739c33",
+    ),
+    (
+        "hia/platform/generation_sqlite_batch_reopen_v2/append.hepta",
+        7742,
+        "232b2b6069c9c177239407c8da2e0557b51068cdf74a30f197990f177e49549f",
+    ),
+    (
+        "hia/platform/generation_sqlite_checked_append_v2/append.hepta",
+        13520,
+        "d805cd9e609d0fd680b35abfc9e5aabfaf63b0d5606ed60993ef1391dbddf2df",
+    ),
+    (
+        "hia/platform/generation_sqlite_custody_v2/custody.hepta",
+        1476,
+        "3dd8e99dd82bcd1a2bb9e2932747a8604dd33156792e375c9f7b60b0eb28d8b0",
+    ),
+    (
+        "hia/platform/generation_sqlite_custody_v2/handoff.hepta",
+        3828,
+        "226c934398ae179e0c525f9bb638a023890a107a6cd190d8c302824853ca589a",
+    ),
+    (
+        "hia/platform/generation_sqlite_custody_v2/sidecars.hepta",
+        3116,
+        "35948ea57789a963242a7d15cdbb6554c5a48e05b92e3b69b7927df7c545b87c",
+    ),
+    (
+        "hia/platform/generation_sqlite_custody_v2/wal_checkpoint.hepta",
+        3418,
+        "a7fe2a61c14fb2179bef9e1f36a74faeae92f7af6083f2b99f5b7342e9e3aa25",
+    ),
+    (
+        "hia/platform/generation_sqlite_custody_v2/wal_restart.hepta",
+        5451,
+        "82ef1535df926ae4f886017455baf1bb421ce268e95fe74c894dd2e0df8f961c",
+    ),
+    (
+        "hia/platform/generation_sqlite_fenced_append_v2/append.hepta",
+        7963,
+        "ba629daf077fd68468e105fce13e772736686ae473554b6f4bcf268e16419270",
+    ),
+    (
+        "hia/platform/generation_sqlite_fenced_prepare_v21/fence.hepta",
+        20374,
+        "7c5651afb884759d38a97f7448b7c1f9f9389455b2ca1f2ea6b764490f4f11b3",
+    ),
+    (
+        "hia/platform/generation_sqlite_fenced_prepare_v21/frame.hepta",
+        15030,
+        "cf732b007dfe7b3f165c035dedb72b2d5f4a998b9c0994ff0ef8e99996ce2143",
+    ),
+    (
+        "hia/platform/generation_sqlite_held_snapshot_v3/fenced_binding.hepta",
+        3370,
+        "9ff9595236302502ec6d4415f3813895b426938e0ceeea10addb7f372bdbcbfb",
+    ),
+    (
+        "hia/platform/generation_sqlite_held_snapshot_v3/snapshot.hepta",
+        13121,
+        "5470f9a3d8044dac31207453bcfc708e6fa5d453c4e654625f23bba5b48f6fac",
+    ),
+    (
+        "hia/platform/generation_sqlite_initialize_v2/initialize.hepta",
+        69255,
+        "54a282c012f2e7d0462208a0496303c79ac227cb46520e7b630298035a0d8dac",
+    ),
+    (
+        "hia/platform/generation_sqlite_observation_v2/observation.hepta",
+        60725,
+        "85adb9ec600f58824ad9ba5659ea3694a4c7c9b1dfe44c8bbcd4486d5cb836d8",
+    ),
+    (
+        "hia/platform/generation_sqlite_owner_v2/append_binding.hepta",
+        6024,
+        "3cac7a9a6c365ace9c023984780256b3ea782678aca5d6ff99b831e6c219cd0f",
+    ),
+    (
+        "hia/platform/generation_sqlite_owner_v2/dispatch_binding.hepta",
+        4585,
+        "e4929c230b7a45eb5156d1f52ed242280bf85c26ce48d42e34985fa470532e63",
+    ),
+    (
+        "hia/platform/generation_sqlite_owner_v2/owner.hepta",
+        34550,
+        "e3ce5ad7ac32e3253531c17d9c88f153a062f632479d0c24541f783d1d8a4a42",
+    ),
+    (
+        "hia/platform/generation_sqlite_owner_v3/append.hepta",
+        5814,
+        "f24144567db4ae5691369519de4ee60d3e3d99c790340ef3c357100364552b6c",
+    ),
+    (
+        "hia/platform/generation_sqlite_owner_v3/owner.hepta",
+        25192,
+        "54a4fddb5911b86603ab145dc7be15bd2c60295f1a11e9570e598c751aee49aa",
+    ),
+    (
+        "hia/platform/generation_sqlite_owner_v4/held_binding.hepta",
+        2010,
+        "c5832be5802d2e7be3017a93c249938439969eee3ee7e8d53579f27e13390b90",
+    ),
+    (
+        "hia/platform/generation_sqlite_owner_v4/snapshot.hepta",
+        36432,
+        "ad222bd33ae120b1521f7dae6c43ed9547b1aec396772c9460fc3b0cfdccf89b",
+    ),
+    (
+        "hia/platform/generation_sqlite_owner_v5/initialize.hepta",
+        2693,
+        "c745043ca1a1817eb6fd99d2c6c755cf4ed83cd01d4d9148dfddd5d2f41b0a09",
+    ),
+    (
+        "hia/platform/generation_sqlite_owner_v5/initialize_binding.hepta",
+        2946,
+        "2512141ef47a6b015598dad39546a49af6895f904b57c235a8e224621fb83020",
+    ),
+    (
+        "hia/platform/generation_sqlite_owner_v5/owner.hepta",
+        11796,
+        "6f592de45dfc45d6c7ea964066082764aa67ff1230bbd2300892998e80e83c1a",
+    ),
+    (
+        "hia/platform/generation_sqlite_owner_v5/snapshot.hepta",
+        4810,
+        "a38015479560d632f4947c33277a1e925fb2f1e2287a97559a0e8e0e05bc3105",
+    ),
+    (
+        "hia/platform/generation_sqlite_pair_owner_v2/owner.hepta",
+        15525,
+        "5cd3ca3cc35db11cf322338731c74be4a909769ea224b8df4bae70937215028b",
+    ),
+    (
+        "hia/platform/generation_sqlite_pair_semantic_gate_v2/gate.hepta",
+        5202,
+        "1358f035f52e898d9cef7895fd14921841bae516df9ae1d68e40e65984607fe1",
+    ),
+    (
+        "hia/platform/generation_sqlite_path_preflight_v2/preflight.hepta",
+        5027,
+        "0c526a804cb00631c717799fff10441862013c6e28876a5e20aec6c0938619f0",
+    ),
+    (
+        "hia/platform/generation_sqlite_prepare_owner_v12/make_binding.hepta",
+        2590,
+        "b30869ee6db7ac4ed3890af59ff7c11a47202cf836ee8ca1f9cc0bc29a68e8e9",
+    ),
+    (
+        "hia/platform/generation_sqlite_prepare_owner_v12/owner.hepta",
+        76694,
+        "9cdac68319280c4b26517d66c359f4152fe9c9dec1e808f75175206701f94a4f",
+    ),
+    (
+        "hia/platform/generation_sqlite_prepare_owner_v12/replay_commit.hepta",
+        26506,
+        "79a42efc948ffffcf6b19bb64ff5882bd72c36be16f10f3aef0243d310e0cf7a",
+    ),
+    (
+        "hia/platform/generation_sqlite_prepare_v10/core.hepta",
+        86283,
+        "d2cbd42213cc1552fcf8714b2d4f7c24951c56c1a9e05e7dd9a9366d8c8bc551",
+    ),
+    (
+        "hia/platform/generation_sqlite_prepare_v10/event_root_binding.hepta",
+        4246,
+        "35b80c60c1085ce4ee38ff9279ddc8fcd1b3ff4dd6b88bd9c443f0eca90b28b0",
+    ),
+    (
+        "hia/platform/generation_sqlite_readback_current_v11/owner.hepta",
+        46179,
+        "df8ea5d3e2bf1d000fbeeedaea54b022aac6981f4c06cb7619b49d283d94a269",
+    ),
+    (
+        "hia/platform/generation_sqlite_readback_native_current_v14/callback.hepta",
+        2047,
+        "6f9c56e8c5c060edec4f4395dc1b050b480bc8009719e8875461ebfbb13e7bab",
+    ),
+    (
+        "hia/platform/generation_sqlite_readback_owned_witness_v18/carrier_emitter.hepta",
+        70899,
+        "6f96106d9c3d3f49b9e618158794a1c05821755eeccd27dd69488a8f8d1d6f58",
+    ),
+    (
+        "hia/platform/generation_sqlite_readback_owned_witness_v18/frame.hepta",
+        9757,
+        "3d42f546d0254df7448a1fd9c0fbdf106e61ee4fa35f2ee33c693173fe1dbb21",
+    ),
+    (
+        "hia/platform/generation_sqlite_readback_owner_v9/owner.hepta",
+        24731,
+        "9d2c83073847d40791aef81f204db1643ef87dd3b6bef34c62dff645ceb52cb3",
+    ),
+    (
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/carrier_emitter.hepta",
+        77475,
+        "add3f2bff8e5f14fb40a5b13853aaee63aa0fed6cb2fc766cd94401805a7da77",
+    ),
+    (
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/cleanup.hepta",
+        3712,
+        "980f69fa79902acac3c8c102c269d1da95b074a29800b581ceb797a3da9092df",
+    ),
+    (
+        "hia/platform/generation_sqlite_readback_v8/core.hepta",
+        50665,
+        "3331d2d60e601077d8d57074ab7bb9f21d6ffd54df6fadaced21d9c1af36598b",
+    ),
+    (
+        "hia/platform/generation_sqlite_readback_v8/row_binding.hepta",
+        5568,
+        "5a84bf353a4b21423a7e8870faaf0f201508a768a760e49964d955f0262c8392",
+    ),
+    (
+        "hia/platform/generation_sqlite_reconcile_append_v2/reconcile.hepta",
+        4156,
+        "a700dac5ab102ed554504c529d0dae3015025329c73ac848897e3f0bef9beae7",
+    ),
+    (
+        "hia/platform/generation_sqlite_reconcile_history_v2/reconcile.hepta",
+        5886,
+        "6b086d1aa11618faf4e6804d58acbbd04803e50b6dbbcb08cd26204344d89e36",
+    ),
+    (
+        "hia/platform/generation_sqlite_reopen_append_v2/append.hepta",
+        9678,
+        "f7c3b513ef2c5ec0c670565156d9e97ecaca50c04a20e6713db58f7fb201a003",
+    ),
+    (
+        "hia/platform/generation_sqlite_semantic_prefix_v2/snapshot.hepta",
+        5680,
+        "84c7c252b082ca3e52c635a9e3cad08416d790b9ab5cbe753533126d5df42b08",
+    ),
+    (
+        "hia/platform/generation_sqlite_snapshot_admitted_v2/snapshot.hepta",
+        4018,
+        "ada6b4981d0cec45f6f6dd0f618011952662eea7952ec82c67196b44a3a71690",
+    ),
+    (
+        "hia/platform/generation_sqlite_snapshot_checked_v2/snapshot.hepta",
+        8297,
+        "63d377f8a17ea498a81459ab03eaff8b691f6be19a4a25bcf22104fd18372d43",
+    ),
+    (
+        "hia/platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta",
+        7182,
+        "3575ceea8811b3a8234fa6bb5f5bcdf22218cc12339dcc0c688bdb98cc45199a",
+    ),
+    (
+        "hia/platform/generation_sqlite_snapshot_v2/snapshot.hepta",
+        50202,
+        "6ca6ea5a1972cc9e4427d6710ad2b9ef3c6f661dde1b147940420a97663f6f49",
+    ),
+    (
+        "hia/platform/generation_sqlite_two_record_prefix_v2/snapshot.hepta",
+        7072,
+        "39e6987c67eaf7e89297d2955beaa22244f3693fa6772d59f595ed153f235b9e",
+    ),
+    (
+        "hia/platform/generation_streaming_bulk_fold_v34/fold.hepta",
+        72692,
+        "18efa8b9c8933956941e512b958f9ba4afa834855d89fbc1f04ba26cdfd0ad12",
+    ),
+    (
+        "hia/platform/generation_streaming_checkpoint_v45/checkpoint.hepta",
+        165914,
+        "66f79d7e1547f477a7b7467b5b681c4a53b80880b76a0f16549a1c466bcd011a",
+    ),
+    (
+        "hia/platform/generation_streaming_dispatch_v40/dispatch.hepta",
+        258274,
+        "c8be0ae6b1e3947fb3db1c3d0ee1caea40f7aacc17e556434e95daa23a57e1ae",
+    ),
+    (
         "hia/platform/generation_streaming_local_mutation_v33/local-fixtures.jsonl",
         4232141,
         "0ee213b62eb70c76f4c79acc23567aa8ebb435b4cca5861d951291244626041d",
+    ),
+    (
+        "hia/platform/generation_streaming_local_mutation_v33/mutate.hepta",
+        238479,
+        "dd20904eb3b8fe9bd95a67a1f5be151fa899d579e562f07b8c73d31959e1cb33",
+    ),
+    (
+        "hia/platform/generation_streaming_payment_v41/payment.hepta",
+        227208,
+        "afceb925386104863926b28f7f380dcd46bb55821925767f59e3659b9bf87211",
+    ),
+    (
+        "hia/platform/generation_streaming_prepare_v32/codec.hepta",
+        43841,
+        "4e1030ddd73c90c3e8dccfd17a7fd9627b5b64fb4939a6ca78ff9b28edd3302f",
+    ),
+    (
+        "hia/platform/generation_streaming_prepare_v32/dispatch.hepta",
+        24535,
+        "9c634fb031094bfbed942d7c77827d7cc644ca19a6d1d1519798e21e35e9ecc5",
+    ),
+    (
+        "hia/platform/generation_streaming_prepare_v32/error_leaf.hepta",
+        13837,
+        "45dde88ac28264b45cdfda5f30e6d87babb1201715c204f5c05210db9c4137fe",
+    ),
+    (
+        "hia/platform/generation_streaming_prepare_v32/fold.hepta",
+        72562,
+        "171a3d0bb5edaa17f7460f247d4a0e5df2c88ec2ca5da34293e7cba42936cf68",
+    ),
+    (
+        "hia/platform/generation_streaming_prepare_v32/intent.hepta",
+        8514,
+        "9287b35d5686aaca7c48e3a34daac2efbde31383bf32ae059582de2ec08246ee",
+    ),
+    (
+        "hia/platform/generation_streaming_prepare_v32/prepare.hepta",
+        265577,
+        "23cf49c67ad7f7ff48c7995456ba7855c5438202f0a9d4fb1801ce662e4bf60f",
+    ),
+    (
+        "hia/platform/generation_streaming_prepare_v32/root_hash.hepta",
+        5478,
+        "80cd38d65686bf17c679877f16b5946490896eb3faeb8d234276c4023e3a0445",
+    ),
+    (
+        "hia/platform/generation_streaming_prepare_v32/settlement.hepta",
+        8942,
+        "0fb8ad9d7b6813d9d1ffe118d2ad4da91efbf72afbad86092e2f51debc092648",
+    ),
+    (
+        "hia/platform/generation_streaming_readback_v44/readback.hepta",
+        195472,
+        "2cc0f23a0a2d3b07c2412a67ce5e0b990b384a872c574320978e5ce625802605",
+    ),
+    (
+        "hia/platform/generation_streaming_reobserve_v43/reobserve.hepta",
+        186968,
+        "8e02f992e27d569126204d6a18bcd0c66b59dfc9f3e59ec6d69c8e70dcce226d",
+    ),
+    (
+        "hia/platform/generation_streaming_settlement_v42/settlement.hepta",
+        269537,
+        "60d912d1af1295148283b92ccca6629af9c2e23321203042646baaca931aab8a",
+    ),
+    (
+        "hia/platform/generation_streaming_verify_v39/verify.hepta",
+        318628,
+        "a4c054f2f286f268e0f331d6095ab109238b86cbcee9b90fcd416ca1a76d9b24",
+    ),
+    (
+        "hia/platform/generation_witness_binding_v15/owner.hepta",
+        40321,
+        "c0a0f42035b789884407d5c35633e9b2af6e1ae450e47402a7453d913d958257",
+    ),
+    (
+        "hia/platform/generation_witness_constructor_v17/admission.hepta",
+        10224,
+        "498715123822de98f92772c0d3a2b6b63c2aae050255f9bd1499c4e9f8c62502",
+    ),
+    (
+        "hia/platform/generation_witness_constructor_v17/carrier_emitter.hepta",
+        86392,
+        "60c3cae782d7923ff8789a7a1f02ffe29111b73c55ee857fabfb5899b4c151ed",
+    ),
+    (
+        "hia/platform/generation_witness_current_v13/owner.hepta",
+        54352,
+        "24564110e30b098570c6566bd3e98a1cdc6fd1ac68715fc360702c5969143c96",
+    ),
+    (
+        "hia/platform/generation_witness_linux_io_v26/io_emitter.hepta",
+        47101,
+        "4c1f0111c361e3086e9bc442290d3e1621ffbf76a0803d701d3b81062b9f84da",
+    ),
+    (
+        "hia/platform/generation_witness_owned_transport_v25/carrier_emitter.hepta",
+        84048,
+        "ceb902f8bf136e790a925f9e6f9191b281fb6b492ab74255ac1d053aba610ac8",
+    ),
+    (
+        "hia/platform/generation_witness_owned_transport_v25/terminal.hepta",
+        33803,
+        "ef042231c7423aab5fd6ae1da21f73c24d2caf38f23a8d32aa4e488229460071",
+    ),
+    (
+        "hia/platform/generation_witness_physical_result_v23/decision.hepta",
+        47734,
+        "9af7364dea98a2e27b1b13694bfd44ec62a288c93f9367f820b6bcf4a4c450aa",
+    ),
+    (
+        "hia/platform/generation_witness_request_v16/owner.hepta",
+        75727,
+        "fc01db009267dd15ee52f6fe9acdb21194fa485f5d774b066f94ef54c2002ca0",
+    ),
+    (
+        "hia/platform/genesis_store/owner_policy.hepta",
+        185994,
+        "85acbc6cc2d27234db2b82eabd0b43f6d7349ddd4b48d24f6bb083055bd09a4f",
     ),
     (
         "hia/platform/genesis_store/rust_oracle.py",
@@ -1150,6 +1795,26 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/platform/genesis_store/test_integrity.py",
         36824,
         "997ab21c9dc962d6c6fa6358116300c09b6885e757bdb0d0ddc38eb90523c9d1",
+    ),
+    (
+        "hia/platform/host_checkpoint/owner_policy.hepta",
+        141388,
+        "474aa5ce229c23723fe1f8bdcf7047c3e1bd3f2b95ed24f1a4c183702e86f3be",
+    ),
+    (
+        "hia/platform/host_resource/fixture_entry.hepta",
+        308,
+        "e48a9bfc877ac5e8f971813408c6888bcef31b54f1a3c61b5668c6341aa7c124",
+    ),
+    (
+        "hia/platform/host_resource/resource_policy.hepta",
+        78839,
+        "9fa7440f953d6e2e1c1fb0f93c5bc96a2a8348f0a9d1a446e156dabeeac6cac8",
+    ),
+    (
+        "hia/platform/integer_model_sealed_descriptor/emitter.hepta",
+        6278,
+        "45454b5bec2d60e167f37d5f06706447bfc972e73df0489c4f4559057261c4ba",
     ),
     (
         "hia/platform/linux_adapter_emitter.hepta",
@@ -1167,6 +1832,16 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "cb1703b4b8ae92b5acf72060e39a29f8888024fd4b5e0c2e398203c9a2ded08d",
     ),
     (
+        "hia/platform/mempool_node/node_methods.hepta",
+        98463,
+        "7300f02f3bc8e75e468d95221b8b9821d4ac8c73d60c2b9cc611e3761e46bc9e",
+    ),
+    (
+        "hia/platform/mempool_node/owner.hepta",
+        147325,
+        "76e6a38d842ecc37fbc1d3e8662bdf5e5f8a0ce2aa1bbc99013a72c9be95e5bd",
+    ),
+    (
         "hia/platform/mempool_qos_consumer_v1/CONTRACT.md",
         2072,
         "0d37aa5e18ca626b570423b4381ab93fe252d3dccdfa1ab8949ca093754812b6",
@@ -1180,6 +1855,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/platform/mempool_qos_consumer_v1/qualification-ordinary-x64.json",
         15747,
         "a7989d17733d2331698bfcf08fbd25d5e1226ed9f6b19de991e827cdfacf46c2",
+    ),
+    (
+        "hia/platform/mempool_typed/typed_fixture.hepta",
+        113474,
+        "61b809ed0de04b914f9bde237a9dffcf0ba8b12080b5aa04344da7292965067a",
     ),
     (
         "hia/platform/model_candidate_owner/README.md",
@@ -1702,6 +2382,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "1aec384f3f8f16d05a7fba261fdfd169a949b0bd4d44b0986c0d362a8771b9e1",
     ),
     (
+        "hia/platform/node_commitment/owner.hepta",
+        206929,
+        "fdd4e885de890589e22195fcbe206e82d205f0e61abef7c963b888b9264e8c55",
+    ),
+    (
         "hia/platform/node_db_metadata_statx_v1/CONTRACT.md",
         4432,
         "501639e7dee34679d75d25b4e4a308b6ae99b739197ed1b9cc66cb49563f8bd3",
@@ -1720,6 +2405,16 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/platform/node_db_metadata_statx_v1/step.hepta",
         21709,
         "b75903daed34d7085ef8e0ea6a694025d4791618ed47b2f611bf710e81d0c1cb",
+    ),
+    (
+        "hia/platform/node_delta/delta_fixture.hepta",
+        25930,
+        "ab766a2f5e2804962850c9ac89c197ea295c822957544cf55b52c2043a5c44c1",
+    ),
+    (
+        "hia/platform/node_delta/delta_owner.hepta",
+        45415,
+        "c540ab0e2c17926a4f20b813b89f0645a47275d3fe09b43ce38affaaef119473",
     ),
     (
         "hia/platform/node_directory_create_all_v1/CONTRACT.md",
@@ -3497,6 +4192,36 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "67196ef47abbe9ac6b3934bd44ae82a37d99a957c4a480cc91f4eb0a52741352",
     ),
     (
+        "hia/platform/node_owner/context.hepta",
+        12059,
+        "eced5ca80fd9151a7240b447339bb2d041c6fcfc0791c709a885eb266c33ddd6",
+    ),
+    (
+        "hia/platform/node_owner/disk_bridge.hepta",
+        12098,
+        "0131f281a2f98708f93e913d15832ac651b330c8c57bb7ca44e5d82aaf1c479a",
+    ),
+    (
+        "hia/platform/node_owner/json_value.hepta",
+        34148,
+        "de1f6333452fe768520580caff91225f3797037e5b606a271ad1b0c170298e7d",
+    ),
+    (
+        "hia/platform/node_owner/linux_emitter.hepta",
+        239028,
+        "4d387ac724f074ca92dea1c96518f166fee231f140f8f1880ddfd82627ed4341",
+    ),
+    (
+        "hia/platform/node_owner/prefix_bridge.hepta",
+        113469,
+        "6cabdbd3959b8126dcecc4b8d7130eb27d66b6683412b3d6d56c142037b81195",
+    ),
+    (
+        "hia/platform/node_owner/producer.hepta",
+        204920,
+        "4ebfec471ab60eb8fbdf8b471d1f93e7a41b3e6f2ec04b4648ed1798141113e9",
+    ),
+    (
         "hia/platform/node_owner_lock_v1/CONTRACT.md",
         13778,
         "eac65915893c6f16a40963620545ccc6fe440d70181e768bf37bdf4cef871d35",
@@ -3627,6 +4352,151 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "cb63208043abb002237e9b921a10d0e5d69cde7236d60d2f925e02e3cfcf88e0",
     ),
     (
+        "hia/platform/peer_lease_store/owner_policy.hepta",
+        206261,
+        "e5ced7b04332b4623544e98cb975ee67518a499fa71c67452201f9a41170a7da",
+    ),
+    (
+        "hia/platform/peer_lease_unix/cleanup.hepta",
+        26312,
+        "699d4d2df5f7639c859c123edc012951320929e365b09c032cef968281d3b0d0",
+    ),
+    (
+        "hia/platform/peer_lease_unix/client.hepta",
+        73971,
+        "293911d0a5f4451bc8a1b8ff055bab975ba1fa09ae39f23fece7af623815fa41",
+    ),
+    (
+        "hia/platform/peer_lease_unix/client_finish.hepta",
+        9477,
+        "0a985c4a45615d7a60c2e83abb4b98c95961677a2d5bedb23d449d649b6c98eb",
+    ),
+    (
+        "hia/platform/peer_lease_unix/client_io.hepta",
+        85126,
+        "b7cff76e141d30bfd4f3a84ec55c95becb3ab65fe1d1a3aac83b5953d41a9079",
+    ),
+    (
+        "hia/platform/peer_lease_unix/client_owner.hepta",
+        114488,
+        "3fc40f312c91d3b8c219e07f9e8003314cc6d779597a544e85b253da608c4244",
+    ),
+    (
+        "hia/platform/peer_lease_unix/codec.hepta",
+        21885,
+        "51edc0b9d45fa5888bb7b851950ab5d527f964ce4c5a359fd6f0c91b85ee98a8",
+    ),
+    (
+        "hia/platform/peer_lease_unix/common.hepta",
+        6630,
+        "4ab7b01bc03a5557db6d09d5fa434a043edb03b14fd99fb816375feb3872ff57",
+    ),
+    (
+        "hia/platform/peer_lease_unix/daemon_setup.hepta",
+        104562,
+        "5d8f69a87a45053e42c89e7eba62c696ad6f85937de5c5ae77ded4c41173f07a",
+    ),
+    (
+        "hia/platform/peer_lease_unix/errno.hepta",
+        2038,
+        "941c26b10b59bc23742a220c6982220a6744dbae5b202773c47e64fac2b2cbbb",
+    ),
+    (
+        "hia/platform/peer_lease_unix/errors.hepta",
+        138579,
+        "4f677f42380a4a6c0c41c4d67744bdc344d89ae6e0740c80dd3cf14d591e3b93",
+    ),
+    (
+        "hia/platform/peer_lease_unix/linux_emitter.hepta",
+        10099,
+        "79aad534dcc7e9ded9a2fe89b0fd233c4fc92ea358fa1db53cf3fd9ca4835ab9",
+    ),
+    (
+        "hia/platform/peer_lease_unix/paths.hepta",
+        22973,
+        "93e261082eb59a60c10d37d264a56467e90d551ef041ba404bcee6b1dbe51b07",
+    ),
+    (
+        "hia/platform/peer_lease_unix/service.hepta",
+        79133,
+        "0ada5bb180251c75f93b0fd96691ac1d10c1126b6dec81056ae7515c5ee320e5",
+    ),
+    (
+        "hia/platform/peer_lease_unix/store_bridge.hepta",
+        21198,
+        "4fc5d216b882f39bfd45f32d6d4c54c97c9a212ddbc2e05b230a5a9164c14cea",
+    ),
+    (
+        "hia/platform/peer_payload/commands.hepta",
+        67771,
+        "2362f5f1e957e56c35ca80900ea5e0933ec9e25e5ca9c9068aa3723c5d0cadf7",
+    ),
+    (
+        "hia/platform/peer_payload/file_policy.hepta",
+        39986,
+        "9182f741d901edc01b6f0b650a6c8e4e0b3fc279076462397006ef02cc5e990c",
+    ),
+    (
+        "hia/platform/peer_payload/filesystem.hepta",
+        140412,
+        "b6509a201764004214df5e24873b2eb6ae36cbbbf6495ae5a0ac95ff897ba025",
+    ),
+    (
+        "hia/platform/peer_payload/linux_emitter.hepta",
+        22361,
+        "2ac7ef354a009448bdabcdb571b79ee73764b9df1938ba85a085f82570d79b2a",
+    ),
+    (
+        "hia/platform/peer_payload/metadata_codec.hepta",
+        47901,
+        "90fc7d1b20f4cca4cabb8a171bbd6e4e6ad77398bc437f177915749643c8102f",
+    ),
+    (
+        "hia/platform/peer_payload/metadata_log.hepta",
+        52087,
+        "57d5d82a3249c5f0f1e24e745f05dde07b9e174fc7b99ae6de86a2fa085adb08",
+    ),
+    (
+        "hia/platform/peer_payload/metadata_runtime.hepta",
+        6001,
+        "8c4b306b2ff73d8ff180700f445c50cfc32bc9902cb301fb360dbb9a16e2be0b",
+    ),
+    (
+        "hia/platform/peer_payload/open.hepta",
+        182578,
+        "c192948d6194ead4527a4fbd85477e557d15d2009af76e5a6701f5ebc9fe32cf",
+    ),
+    (
+        "hia/platform/peer_payload/owner.hepta",
+        111428,
+        "874e8455f1048851be32779d7ff44ea08c331650de39a3b10a41971a6ef9b49f",
+    ),
+    (
+        "hia/platform/peer_payload/parent_bridge.hepta",
+        9484,
+        "5a227c6b6234ca32ad3bb11484c1d0ca8c420b934b2d65971cfbb74d1429f0c2",
+    ),
+    (
+        "hia/platform/peer_payload/publication.hepta",
+        43792,
+        "cbb1d9a62a5432405b0021ed5ee452caf954caed078b5bf0de0b4e2508acf6e4",
+    ),
+    (
+        "hia/platform/peer_payload/runtime_queries.hepta",
+        21681,
+        "317a01706ad6985f058c4b9815f11b6e23ff27f6407e681066b1c5ce625e1654",
+    ),
+    (
+        "hia/platform/peer_payload/snapshot_policy.hepta",
+        14911,
+        "5e1448c5ffee837a01fe2cd02b7d4967261b960c55c0a59804cbddc3bb912256",
+    ),
+    (
+        "hia/platform/peer_payload/view_fixture.hepta",
+        46731,
+        "22e25f49a1a6e97a696d3369e1f500f8209941e12d51995a318b9f299846c5ae",
+    ),
+    (
         "hia/platform/pq_auth/qualification/supervision.py",
         8327,
         "9924a816893016f560798b2679a4184c1b370fffa1277fd06fbf50c55bcc5550",
@@ -3640,6 +4510,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/platform/pq_combined_caller_v7/qualification.json",
         38134,
         "e537b97b6acf710e66623c32f593624db0f923f2a0eafb379b92706e785f9804",
+    ),
+    (
+        "hia/platform/pq_content_checked/controller.hepta",
+        47686,
+        "a1a873fd59a8dc87f5fa45efcb5ef49287b3cd67175dc15b4e1e38d8686b56c9",
     ),
     (
         "hia/platform/pq_public_verify_caller_v1/README.md",
@@ -3660,6 +4535,56 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/platform/pq_public_verify_caller_v1/qualification.json",
         19191,
         "049261f5d043a2a2b68dc1921f3653f14d775184c253913391bb123f5594608f",
+    ),
+    (
+        "hia/platform/pq_sign_matrix_cache_v24/auth.hepta",
+        442637,
+        "dbc11eb4b03f0f099f5ad18b471954898e690b6babbbba3b20a966cd9ff2d624",
+    ),
+    (
+        "hia/platform/pq_sign_matrix_cache_v24/cached-probe.hepta",
+        328876,
+        "9de7536d4263352daa2a58396550e12cc19c68cf36367eb891fffbdd50191584",
+    ),
+    (
+        "hia/platform/pq_sign_matrix_cache_v24/diagnostic-probe.hepta",
+        322238,
+        "2d0ec9b802166ce990734bfa74fa8e98a98583897687eb5c8f5e1e1ef76d9402",
+    ),
+    (
+        "hia/platform/pq_sign_matrix_cache_v24/owned_emitter.hepta",
+        372991,
+        "ac4fd7400bba92840ac7a8540f2a320671b090094caa353764673561b0bb577c",
+    ),
+    (
+        "hia/platform/pq_sign_optimized_v28/auth.hepta",
+        458954,
+        "01f68e2248d7323e7656000e3750ce631ef145f0f985864aaff4a95d0ddacb51",
+    ),
+    (
+        "hia/platform/pq_sign_optimized_v28/cached-probe.hepta",
+        345186,
+        "461722adc1c9875807b92244efdb9845ff2bfac9ba41ed6543cfb1438098fd61",
+    ),
+    (
+        "hia/platform/pq_sign_scalar_inline_v28/auth.hepta",
+        447348,
+        "cb12246ddbc46aa8e4f363f5e0081d1f11632364e0f15bec33abf614ea31a1dd",
+    ),
+    (
+        "hia/platform/pq_sign_scalar_inline_v28/cached-probe.hepta",
+        333580,
+        "088fe04b40ee1c6d2776f5c698b0b44a573ad513eb488f92875e21314f666d92",
+    ),
+    (
+        "hia/platform/pq_sign_twiddle_v28/auth.hepta",
+        454442,
+        "a16c4bf526c5519ef0775a2fdd26f9c868348284920e1cc2c3aa1bff58fb6dad",
+    ),
+    (
+        "hia/platform/pq_sign_twiddle_v28/cached-probe.hepta",
+        340674,
+        "d758edb34b387224b45100dbeb667e252b38a43ec626a91ebeab94ca5c8cbaf5",
     ),
     (
         "hia/platform/pq_spki_id_caller_v1/README.md",
@@ -3690,6 +4615,26 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/platform/qualification_preflight.py",
         1904,
         "5e870ef20c2feb0eeb2408398172e6089b2143a9b5d1163326fea76e70d21c2a",
+    ),
+    (
+        "hia/platform/relay_auth_capacity/fixture.hepta",
+        28767,
+        "c3d67a6bd6de36d8b5d20446d3509f6e67fee8dcfa0ae313ce7158b3ffeb7a75",
+    ),
+    (
+        "hia/platform/release_finality_files/owner.hepta",
+        22739,
+        "11b556e334b74429732b512edadf6754ce763c3fa49a6d055c8100c073478e03",
+    ),
+    (
+        "hia/platform/release_held_owner/controller.hepta",
+        179235,
+        "c0155cbadfbd7c36092c70b2487fe57bc03bff1df33e00c7f525241d2aa1701e",
+    ),
+    (
+        "hia/platform/release_held_owner/emitter.hepta",
+        203050,
+        "b55d4e3ffda85196e3a51d769204d7d15a1329898fd372931e87b3f8d990863b",
     ),
     (
         "hia/platform/request_status_selected_v1/CONTRACT.md",
@@ -3735,6 +4680,281 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/platform/research_work_schedule_history_precheck/transport.S",
         1829,
         "bd9341cb415e1340fec635eda394f3c17c112944ac3f324bbf94d32f97cd098a",
+    ),
+    (
+        "hia/platform/root_v3/ml_verify.hepta",
+        2968,
+        "fad7a3cb35e492e6a96f3d04a8c38f7ca2e240f8271295fdfd87171ef4a46ef7",
+    ),
+    (
+        "hia/platform/root_v3/owner.hepta",
+        101078,
+        "cda30b5736fe1c22c45e0f36d2827b93918f8c84bb6ecc918b3e3d8b2b6babc4",
+    ),
+    (
+        "hia/platform/root_v3/state.hepta",
+        167396,
+        "52e5e8b6bb524b3375125bc177df08d1559193376a75bc6dc7ad80cbb8412e36",
+    ),
+    (
+        "hia/platform/service_settlement/checked_committed_interval_codec.hepta",
+        5653,
+        "1e759f677ee3a8d7a416809c9ffb5caf7ed348689bcb8dafff69772f399bb702",
+    ),
+    (
+        "hia/platform/service_settlement/checksum_journal_read.hepta",
+        323,
+        "684d2e0a99fdf02208148d8fa7070aa710c478d961fbb777bdf4c548aece02d0",
+    ),
+    (
+        "hia/platform/service_settlement/command_journal_read.hepta",
+        326,
+        "05f5807ba447086989f7e6e6d019267bd1a754be72ed82407a0f2e1da736390e",
+    ),
+    (
+        "hia/platform/service_settlement/committed_interval_codec.hepta",
+        11400,
+        "8c273b31d08e142a74a1f5ed1fb62adedf5935c7713da7e9d3a0657c087244ac",
+    ),
+    (
+        "hia/platform/service_settlement/execution_context.hepta",
+        4824,
+        "4517d4543734316bac3a5c1d6839bc0eba7f9b4f6cb6d3e56840468d99c20a3e",
+    ),
+    (
+        "hia/platform/service_settlement/execution_journal_read.hepta",
+        324,
+        "b5eef70b37b10729cd14b48d89468d655eac4973a0b3597f3a4b31283811c09f",
+    ),
+    (
+        "hia/platform/service_settlement/first_replay_receipt_join.hepta",
+        2628,
+        "66703e187bafb9374ec632884631ee28cf4535dc2dbb42700bc14a649314856b",
+    ),
+    (
+        "hia/platform/service_settlement/held_cursor_same_block_replay.hepta",
+        744,
+        "f1e2fca663ce88c3f9c77fb2dcb4429eb56b5a909e8efc25d4a20234753104fe",
+    ),
+    (
+        "hia/platform/service_settlement/held_cursor_variable_dispatch.hepta",
+        4145,
+        "da281ae10d76045134014e5550f61591c56d39696c9283df9e30150aa93f6ba7",
+    ),
+    (
+        "hia/platform/service_settlement/held_cursor_variable_linear_replay.hepta",
+        1553,
+        "7c65b8502b4b62c68c2b5b1305d7e4b5b36e1b9e4b10166a0c6f2ce7c8bab83e",
+    ),
+    (
+        "hia/platform/service_settlement/held_cursor_variable_rollup_replay.hepta",
+        1444,
+        "e6c03236554a7384b31f899082766d65f5db8b58ba19db471965204e982c3ee6",
+    ),
+    (
+        "hia/platform/service_settlement/held_cursor_variable_settle_replay.hepta",
+        1442,
+        "4f15e71c800a7ea38ea1e7093647a9fb71e976aad5db99303b9cb6f245244a92",
+    ),
+    (
+        "hia/platform/service_settlement/held_first_replay.hepta",
+        46955,
+        "280a52581a69fa6778ccf1a3968244de6bef0871c994995251a721fb1361e3ef",
+    ),
+    (
+        "hia/platform/service_settlement/held_mixed_plan_replay.hepta",
+        1438,
+        "b5f659e6126a1871500464918dbff87e22698c68495b0dd7c8b5c2b04d03f9a5",
+    ),
+    (
+        "hia/platform/service_settlement/held_pair_replay.hepta",
+        312,
+        "9aa201fd612459ffb8991adc8637a9c0faebc9c904555d5d9de0b418b4391cbe",
+    ),
+    (
+        "hia/platform/service_settlement/held_rollup_replay.hepta",
+        316,
+        "792dcdbfeeee9e4c7098186ad84e79c9bb2f8d2a81f84d2379e288e0624bcdcb",
+    ),
+    (
+        "hia/platform/service_settlement/held_same_block_replay.hepta",
+        318,
+        "4385c26157c019d9555d864d1579d0dce1c4c384050ba4e9b3b02c53f68f6703",
+    ),
+    (
+        "hia/platform/service_settlement/held_settle_interval_helpers.hepta",
+        33253,
+        "20a5ff120f589735a32ef8f421a7b0835bfba857e58d1e676896f6fc32e898cb",
+    ),
+    (
+        "hia/platform/service_settlement/held_settle_replay.hepta",
+        314,
+        "90daf8fc5f86c009d6b4090a600e98f136ab3fdb66908ffb3bfda2ca143ed472",
+    ),
+    (
+        "hia/platform/service_settlement/held_state_shape.hepta",
+        2641,
+        "13d6a709fbebd14f2b53bc43053ecafc1a730aae5bd478976265719ccd8b78c4",
+    ),
+    (
+        "hia/platform/service_settlement/held_stream_bank_replay.hepta",
+        1542,
+        "de5f81fa1a5963bb091ee11f114cb3d5d50c401896c523b236e4a18245eb538f",
+    ),
+    (
+        "hia/platform/service_settlement/held_variable_first_replay.hepta",
+        332,
+        "5d6ea5a0a81843a1b5ff71d56b8e75fe6d38b899b95060f5ae67c1ee50ad65d3",
+    ),
+    (
+        "hia/platform/service_settlement/held_variable_pair_replay.hepta",
+        331,
+        "56d07071cf934eb70083a0fa93d89721b06c9b73db5778f9fa26fdb6cebbd30b",
+    ),
+    (
+        "hia/platform/service_settlement/held_variable_settle_replay.hepta",
+        333,
+        "4ba250d01d08a31057324cc3462e6f9e22d05376bbf0370e68288a239fe379bf",
+    ),
+    (
+        "hia/platform/service_settlement/held_variable_stream_replay.hepta",
+        1707,
+        "7ef5f7b485775f3fcd20eb5f75c508bd0b9ed5073da1a6d9dace53f92fd511ec",
+    ),
+    (
+        "hia/platform/service_settlement/identity_journal_read.hepta",
+        327,
+        "5b10aafb24b277b49cb9cca594f61804353a81f26e9d851ba1ffc61690788984",
+    ),
+    (
+        "hia/platform/service_settlement/journal_prefix_hashes.hepta",
+        5401,
+        "d6e2919f8f85e7eddd73ea89910211a00d5f3acefe40eb340ba165eca545fe80",
+    ),
+    (
+        "hia/platform/service_settlement/journal_read.hepta",
+        72574,
+        "c848325cef98f792e4efbfcd3c8244e400a6b6918a1ddae87cad8ca01afa2c93",
+    ),
+    (
+        "hia/platform/service_settlement/kernel_state_shape.hepta",
+        11146,
+        "8c3784211487919ca085465d4864ce833146d48712549a3e72237359847ab7ad",
+    ),
+    (
+        "hia/platform/service_settlement/marker_dispatch_plan.hepta",
+        4427,
+        "b0fcb74608cf898ae9c84a3a4ef50dad9f29a45178eedbf49dacb19ad751ba87",
+    ),
+    (
+        "hia/platform/service_settlement/marker_interval_cursor.hepta",
+        4204,
+        "826d99f3e93420aebecb4d009f339c79bfd106eb0805d1f413034dc2bfcc3a22",
+    ),
+    (
+        "hia/platform/service_settlement/marker_read.hepta",
+        61468,
+        "e4c462700fa1dc556b4b6793c3b7d5f8b7077bf7a413ad6fb1194834cceccef0",
+    ),
+    (
+        "hia/platform/service_settlement/metadata_read.hepta",
+        41097,
+        "a301872c3ecba4146519505b835480ef1c994c2c86ec7ebbf2f224e9fb59fd09",
+    ),
+    (
+        "hia/platform/service_settlement/operation_read.hepta",
+        28269,
+        "29ca0fd6fa181860e12f8d7677c57053d2c7947c3ff54e8d1c73faff9837e5b2",
+    ),
+    (
+        "hia/platform/service_settlement/preview_empty_decision.hepta",
+        7567,
+        "a95ee68128b0550ec0c18eccc6cc76c2925694904e83bd84042eb4427fb8c127",
+    ),
+    (
+        "hia/platform/service_settlement/preview_genesis_receipt.hepta",
+        10100,
+        "7e840dcc82cc414c6c87b94b9996234e56ed600b1f21e20f6097ab7e36e970ed",
+    ),
+    (
+        "hia/platform/service_settlement/preview_live_batch.hepta",
+        5090,
+        "72974ecaaccd119cd23ab14f55b219d257ec8549886c03dd0eebde9e2d34d15b",
+    ),
+    (
+        "hia/platform/service_settlement/preview_live_receipt.hepta",
+        11548,
+        "202a92c719df8110b824a1b60999f6cf7537ca22550f95e9436115fb21ac77e7",
+    ),
+    (
+        "hia/platform/service_settlement/preview_live_rollup.hepta",
+        14244,
+        "9d871d70d7381259806d6a49377040d15494094ded47c3eaf3bf327b92093d76",
+    ),
+    (
+        "hia/platform/service_settlement/preview_two_native_heads.hepta",
+        7969,
+        "5bbdcce41fb51e69e1f0c41cd8222dec1fa85704c0a922b9eb5b78a9b7ef7bfc",
+    ),
+    (
+        "hia/platform/service_settlement/receipt_command_id.hepta",
+        19133,
+        "a2b6a30d18c8638c8f9f1ffa46bcc7d6f1c2d6065bd58c183e4068695dc70629",
+    ),
+    (
+        "hia/platform/service_settlement/rollup_command_id.hepta",
+        10925,
+        "f89ca3e6af301bbc59342199ed116e81e5cbdac4296d2746ea97dae2910b03e2",
+    ),
+    (
+        "hia/platform/service_settlement/schema_read.hepta",
+        63114,
+        "1f952e588e4ec5b8439311fe5fd8342d2a941bfa3f9d1dc8332466b8ebba0177",
+    ),
+    (
+        "hia/platform/service_settlement/settle_command_id.hepta",
+        10107,
+        "3391b38460765998bb3f76ed73e474cab17b9fbb8794662a376882b0fa1ec3dd",
+    ),
+    (
+        "hia/platform/service_settlement/settlement_state_id.hepta",
+        2694,
+        "b8b5b320f465102e055210191956f23bce0289029ce4ac0bc8456adb927d2ff7",
+    ),
+    (
+        "hia/platform/service_settlement/state_root_read.hepta",
+        714,
+        "ad8a86b3bc01154f8a8ca5472742b3e936adf7a6ca645f5057e3b7e755ead69c",
+    ),
+    (
+        "hia/platform/service_settlement/store_header_read.hepta",
+        10320,
+        "de1d0241924d476212cca9e7273ea09752f8d60ca4f2e800b10dc2d8fdd6ec91",
+    ),
+    (
+        "hia/platform/service_settlement/store_open_lifecycle.hepta",
+        9170,
+        "401084e039a732d77cc3a6a23dcbe61a40a1fdb46dd626d9304785dbe9b221fb",
+    ),
+    (
+        "hia/platform/service_settlement/store_path_preflight.hepta",
+        5740,
+        "45b03097db1438eba1273ae5dbbbc144662dcd5c2adb3ebd5e5bcf3c1fe130ca",
+    ),
+    (
+        "hia/platform/service_settlement/store_post_open_path.hepta",
+        4587,
+        "5aa0e945abcf4a52078208cd7ce5d71e70d5f386a89950905e9d1ca3dd9f3549",
+    ),
+    (
+        "hia/platform/service_settlement/terminal_join.hepta",
+        20058,
+        "fb38ee6e468e938f643ee194ae53ac25d9991256673ad628aafc5be357ab7606",
+    ),
+    (
+        "hia/platform/service_settlement/transition_receipt_decode.hepta",
+        3313,
+        "16f53f7b8cc74d1ba4612017a947ec17a66bc2b9e67233f12a93095452d3e9f7",
     ),
     (
         "hia/platform/socket_nodelay_v1/CONSUMER.md",
@@ -4132,6 +5352,101 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "efe52b3b71ade3057165cab951e3609471e1c2be1033178cb7c750684dc6a9f1",
     ),
     (
+        "hia/platform/state_import_delta/owner.hepta",
+        130678,
+        "11441b5ac028eedd0419315e729419d9f2da1f21959057320103303cf0db9d5f",
+    ),
+    (
+        "hia/platform/state_import_derive/owner.hepta",
+        65075,
+        "d78c80c78ee97a6c87b8923dc014f183cf3ca15c80991b97cae05bcf8a996a2f",
+    ),
+    (
+        "hia/platform/state_import_row_stream/owner.hepta",
+        54095,
+        "ca7a7e179315d45979cf1d3f21e7e0398a19b1abe5b80d2e9c0bde32f0a3d2de",
+    ),
+    (
+        "hia/platform/state_import_rows/owner.hepta",
+        89968,
+        "0352aa09ea880406219630e94e681bd82a5ab3cb84c91210cedbbff9b306d796",
+    ),
+    (
+        "hia/platform/state_import_snapshot/checked_scan.hepta",
+        7526,
+        "015b90e312056549d4699a383b8498d6f526639efc75bf0bcf4317f208516abd",
+    ),
+    (
+        "hia/platform/state_import_snapshot/coordinator.hepta",
+        66294,
+        "d43fb0e6981aa057994dfc32083d46c69a77c282b489423b3016c89d7c3c0cf5",
+    ),
+    (
+        "hia/platform/state_import_sqlite/checked_digest_scan.hepta",
+        7506,
+        "4ab153692b1afba195aa4ba90ec50e068096edf5327b04036fa96a38b802613f",
+    ),
+    (
+        "hia/platform/state_import_sqlite/checked_write.hepta",
+        9394,
+        "6118ea17f962fbf7ebc50f21e03b1c1ea9a3cdaf8f856ba4b40d04235a09bec4",
+    ),
+    (
+        "hia/platform/state_import_sqlite/cold_read.hepta",
+        61169,
+        "d666acf5a825ade242d04a7a384770090ecd3c89d11d1eeb39e064120a5ac535",
+    ),
+    (
+        "hia/platform/state_import_sqlite/delete_delta.hepta",
+        18721,
+        "e53aef319842c09cc6246e936fab9a92c290a879d6306dd4723fa94f33ac36b7",
+    ),
+    (
+        "hia/platform/state_import_sqlite/digest_scan.hepta",
+        21214,
+        "fc907894f557c4053573634437314f0d91b8433c432a81b36a13aa0c416bd8cf",
+    ),
+    (
+        "hia/platform/state_import_sqlite/empty_write.hepta",
+        44109,
+        "ae028d0cc516817f69a75034f50082a76039e4787a1d09e732e977f18d7c7ca8",
+    ),
+    (
+        "hia/platform/state_import_sqlite/handoff_fence.hepta",
+        88323,
+        "33fa1cac5181d6dceb9498864f5ca9f54ff670b56eecce56c89186632810749f",
+    ),
+    (
+        "hia/platform/state_import_sqlite/handoff_read.hepta",
+        64212,
+        "761fc965a9b72e070a8c15e361a6a655492277a1b6881437fa9b0c7ed7544e06",
+    ),
+    (
+        "hia/platform/state_import_sqlite/handoff_transition.hepta",
+        33104,
+        "b8839ff3fd63d8760108e57a3962fd9fafd72a406aca7fc910d8c4a4f8ed689f",
+    ),
+    (
+        "hia/platform/state_import_sqlite/mixed_batch.hepta",
+        12857,
+        "5e293a79bb0932f37094667a8e7634e4dc5b109ec96b84016010244a103d434d",
+    ),
+    (
+        "hia/platform/state_import_sqlite/path_preflight.hepta",
+        11281,
+        "d6eaa9810542923e44882a40f9a847d20fde4065f1e03616d5ec0596fc7a936f",
+    ),
+    (
+        "hia/platform/state_import_sqlite/row_commitment.hepta",
+        22624,
+        "c77474f4fa78f1f8919b7e5deb3ec801b6c53a5266101509c8427d7656d0886a",
+    ),
+    (
+        "hia/platform/state_import_sqlite/vector_admission.hepta",
+        18034,
+        "e2fd0d1ba7ebc519e25a29ab03a39e2709b5b45b64d00643dd5f123c326f569b",
+    ),
+    (
         "hia/platform/state_root_partition_projection_v1/CONTRACT.md",
         1499,
         "de0d8e6a6cfc47b3a0972ac9810003041158e9c102df5db1244616da583ba15a",
@@ -4140,6 +5455,16 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/platform/state_root_partition_projection_v1/rust_reference_bench.rs",
         5266,
         "facef77b4e392d9d4e8e662cf498c12835774f7861e68ed7e72cfd80993e09fa",
+    ),
+    (
+        "hia/platform/task_kernel/archive_schema_read.hepta",
+        86087,
+        "8b4e962d2cac82ac3689483f7b4d2d0cdfa1a86284e9efaea7a4a44606fef737",
+    ),
+    (
+        "hia/platform/task_kernel/archive_snapshot_read.hepta",
+        49068,
+        "6c1ffa3c22cc295ae1a7a9c78101a1b58217f770208d77fca4323d499b6df75f",
     ),
     (
         "hia/platform/tcp_frame_composition_v1/CONTRACT.md",
@@ -4257,9 +5582,19 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "74577a4b4111b485334630ee60b27eccd21fa4bc7c6d92f6a1854e9fab195a5c",
     ),
     (
+        "hia/platform/typed_store/root_finalize.hepta",
+        6116,
+        "23d2b99ab7e311e189da17d7fa0acaaeeef8e9c4be648aab5ba4ee6df6b07ee4",
+    ),
+    (
         "hia/platform/typed_store/rust_oracle.py",
         24820,
         "601f95d000aeae5d456f11c848b3a0a1eb1b01975b7540b5615409d887b1a7e8",
+    ),
+    (
+        "hia/platform/typed_store/stage_policy.hepta",
+        206730,
+        "5f2365a958e1acfda95d5ac0a89fb96c05d81e2e6241655ddcf3aacbd8c8b1f8",
     ),
     (
         "hia/platform/typed_value_encode_bench_buffers_v1/README.md",
@@ -4305,6 +5640,51 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/platform/typed_value_encode_bench_buffers_v1/value_encode_selfhost.hex",
         226907,
         "c20ab74c396d02adda23ddedb67d4ed4e7beeb1f7010f60eb0e9f2b9c76e39c0",
+    ),
+    (
+        "hia/platform/work_owner/host_fixture.hepta",
+        312,
+        "63ec617c059a93b8e8e829bf44dcef77b089bb7b7df8db43a0a67a56400c2243",
+    ),
+    (
+        "hia/platform/work_owner/host_method.hepta",
+        17815,
+        "38dda5ec03f8b325a7f810f66d5e94819b8c81bbc7039471ce6eebac81904840",
+    ),
+    (
+        "hia/platform/work_owner/owner_fixture.hepta",
+        307,
+        "b3b0e178e485e4b72c2a9b104359033c6f0b0f94c3f9136294a58372d3412870",
+    ),
+    (
+        "hia/platform/work_owner/owner_policy.hepta",
+        56264,
+        "2b0757508ebad1371bca1da39544281adb7b5f3173f6976180156cff89e4c2ac",
+    ),
+    (
+        "hia/platform/work_owner/sha_fixture.hepta",
+        3050,
+        "c4caf30ba10d8d7a3d374e07499798cb03394cbbd9bc8511a500c113e96c1d3e",
+    ),
+    (
+        "hia/platform/work_owner/work_policy.hepta",
+        81537,
+        "189251711007fc1e2c278180de57343d453a40c7a7d535a58e8faa978cb55295",
+    ),
+    (
+        "hia/platform/worker_audit_sealed_query/emitter.hepta",
+        14251,
+        "9d16c98723e2dcbdded173a5b387dada6d24496df0b916638f3e6530eb1d4d7b",
+    ),
+    (
+        "hia/platform/worker_audit_sealed_query_lines/emitter.hepta",
+        9344,
+        "9f43aedb2f340a892b9aaa54e504cae834c4f16d4f24c5669ffdc17d63829297",
+    ),
+    (
+        "hia/platform/worker_child_snapshot/task_name.hepta",
+        997,
+        "9a8508931375b868808c65a8f4d0dbaafab6f4beec2a72e9b254c4457d7bf814",
     ),
     (
         "hia/platform/worker_clock/ORDINARY_CONSUMER.md",
@@ -4390,6 +5770,16 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/platform/worker_clock/workspace-roster-v1.json",
         4073,
         "02474d29d6d99fc66f632689fab061151b3b4a8e5c3c0899b42631225d18f809",
+    ),
+    (
+        "hia/platform/worker_clock_aarch64_v1/static_build.py",
+        15980,
+        "fdb6ba749905566aaad270b0e8396a294bf8a3fac69873c6378f3b2662b1e5d7",
+    ),
+    (
+        "hia/platform/worker_decisions/audit_cli.py",
+        10477,
+        "9698fceb23703e874ad5c88550bddb7b696778d00934b0247a812926d3ce9a7d",
     ),
     (
         "hia/platform/worker_decisions/audit_display_cli.py",
@@ -4587,9 +5977,24 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "7f49e9e0591a341b3a30d27b2717cc46b9fa37c357eab688fd2e7728d3e3b862",
     ),
     (
+        "hia/platform/worker_decisions/qualify.py",
+        52458,
+        "59a9be6bc342bde2c4be435f2063df38fb2e823e9d2c12a0d25dd9e59b7d8b2d",
+    ),
+    (
         "hia/platform/worker_decisions/static_build.py",
         27629,
         "1ebe04e593b20201dce6e4bab00db38e8e073182b62bf5f15926421210757fb2",
+    ),
+    (
+        "hia/platform/worker_decisions_aarch64_v2/source_history.json",
+        90485,
+        "ddd346a0422e142764d3aef28201e3a0da1721f460e52997c9a90731a25200a4",
+    ),
+    (
+        "hia/platform/worker_decisions_aarch64_v2/source_history.py",
+        7364,
+        "b457f7bea319c603e4881ceccfbf3b650544b37af3b6003725bc153d05fd5dcd",
     ),
     (
         "hia/platform/worker_ingress_flush_update/authoring/generate_update.py",
@@ -4720,6 +6125,21 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/platform/worker_journal_ack_append/worker_journal_ack_append.h",
         1735,
         "7efbab574aa2b0990afb5e73e3886cb0947dfc09ae48c54235e72911beb5ef83",
+    ),
+    (
+        "hia/platform/worker_journal_ack_decode/authoring/generate_parser.py",
+        14880,
+        "6d44268501b574fc4a29eaab5848461f775ee36604d73988f3b3a699c33587e4",
+    ),
+    (
+        "hia/platform/worker_journal_ack_decode/build.py",
+        15173,
+        "17dee6662d3a34b5c35f37c403e3095bd510576c5a373f0d6ce0c642830fc0cb",
+    ),
+    (
+        "hia/platform/worker_journal_ack_decode/original.py",
+        11012,
+        "f9706c57e13878f5291ad8c0ab3073900be74e47fc785f564681a53a5dc90d7a",
     ),
     (
         "hia/platform/worker_journal_ack_encode/README.md",
@@ -4880,6 +6300,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/platform/worker_journal_append_line_break/static_build.py",
         5583,
         "56e37121c0554d44c3ca344b85f6d11f746544c0acbfb87fc0866b7aad450b3e",
+    ),
+    (
+        "hia/platform/worker_journal_audit_stdin/emitter.hepta",
+        19967,
+        "da29a86d1fc676ad692f86047ebcdd4b3d66659b6fd6f803ed7e7ef8cb985b26",
     ),
     (
         "hia/platform/worker_journal_blank_record/static_build.py",
@@ -5147,6 +6572,16 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "befbb1d99230b2b558b5480b2ea249c2edc74b035bc6a7c87c139c5196ac8673",
     ),
     (
+        "hia/platform/worker_journal_next_task/authoring/generate_emitter.py",
+        5127,
+        "def7782238b7298332dbf10623aaefddc96253fa9fd5501bf3ddc6ec2ea8df7e",
+    ),
+    (
+        "hia/platform/worker_journal_next_task/authoring/generate_state_parser.py",
+        40366,
+        "d4780a833f96708a99431be9aca6b7cd4271160d254350aa44021223f377f280",
+    ),
+    (
         "hia/platform/worker_journal_next_task/contract.py",
         12834,
         "b0d4d0c9de7697b2c99b6d3d1e406193880458e22e8177ab2edd3aa1aeb458a4",
@@ -5212,6 +6647,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "08a2d465c922845b111bef2ee9b8ebf03c5457860dc1914a350ce3e8261e9a6d",
     ),
     (
+        "hia/platform/worker_journal_read/original.py",
+        5969,
+        "a06e8fdff19242e54eaac2506ce4f30d60abc6e8ba1ad1c613734246289791e4",
+    ),
+    (
         "hia/platform/worker_journal_read/validator.py",
         12547,
         "512939a46092e5c7586dde54aa0bb77bf5212e7672aeeb57a6b6e9579f382231",
@@ -5255,6 +6695,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/platform/worker_journal_value_validate_current_v2/composed.hepta",
         134344,
         "b1d82eb7d47ef86f9cc4f18121ee9e2f8ea18e86c5e39d64ac61a1ac58a7a19a",
+    ),
+    (
+        "hia/platform/worker_journal_write/authoring/generate_emitter.py",
+        4563,
+        "e1dee4afdbce109cb3fc8b366bfd7befedd965ba1bbb3abcebc5677eef6aeb93",
     ),
     (
         "hia/platform/worker_journal_write/contract.py",
@@ -6437,6 +7882,21 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "2ced7df55a1567e02419796d09ad80029355543319436478b3d77677736fcbc5",
     ),
     (
+        "hia/platform/worker_profiles_dual_arch_v1/CONTRACT.md",
+        1731,
+        "c7360a98507cd434244f8cf89a29ceab30a2f6c09e658d23463034fa9b0363f6",
+    ),
+    (
+        "hia/platform/worker_profiles_dual_arch_v1/rebind.py",
+        18106,
+        "72aeb5399c4c6a153fb37b8730506a6c4869d35f748e27de1d04102d8ca5102e",
+    ),
+    (
+        "hia/platform/worker_profiles_dual_arch_v1/source_roster.json",
+        280703,
+        "7d3099cab619a479cfb7fd9d592490bf2e58bee122431b0ef565394042fd3be3",
+    ),
+    (
         "hia/platform/worker_profiles_successor_v2/README.md",
         1723,
         "be2bfdc5e55bf7501c7054b8435d39c04210dd2f492da03bd645fb5464371d51",
@@ -6882,9 +8342,39 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "caadeefdeec3714c0c57e32092a8c818b989ea688a4c136a39071fa1977e64d5",
     ),
     (
+        "hia/platform/worker_shell_program_v1/parent_current.py",
+        15889,
+        "8d2d583528c64d3769d174046d9bc6e7b05815de9e63c4825c8ba9c5c4ede0a2",
+    ),
+    (
+        "hia/platform/worker_shell_program_v1/source_preservation.py",
+        17697,
+        "d951009d35509b15de7a12428f3da8778d1f25b35086d647c400a789fae00fd2",
+    ),
+    (
+        "hia/platform/worker_subreaper_install/libc_profile.py",
+        3233,
+        "3ef486222d15d0611d0f7d68adb7cd0434c93c61cb71d27c71cbc2eea4784854",
+    ),
+    (
         "hia/platform/worker_subreaper_install/original.py",
         11579,
         "a4fcd045f8287851b0fd4cfe1ce5ab98f93bf3e2e353c202109d33baa382b449",
+    ),
+    (
+        "hia/platform/worker_subreaper_shared/authoring/generate_emitter.py",
+        6221,
+        "56c4e42642b11121bf390e85f26b6a325f02f9729230d343c04f12e2536832e0",
+    ),
+    (
+        "hia/platform/worker_subreaper_shared/contract.py",
+        4395,
+        "4a81c7b38aa8cb7d92c1f2fd8e7492514f943096d7890431110a33fc5de1d3a7",
+    ),
+    (
+        "hia/platform/worker_subreaper_shared/controls.py",
+        16895,
+        "fe20ea7e6c63920df67b0c53b6feb5126444967d3173bd0dea79d064743e6231",
     ),
     (
         "hia/platform/worker_task_lock/README.md",
@@ -9122,6 +10612,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "1b05d99b93b4a78bc69a8411126319ad3367b59e4a9f127986d5bf5e380ff4b3",
     ),
     (
+        "hia/src/audit/event.hepta",
+        41492,
+        "539b42b1db02cca184f94302ce1ac373bcf175acac7c380dce7944427b99f7c9",
+    ),
+    (
         "hia/src/bench/LOGARITHM.md",
         8178,
         "c8763dac9f3d2bc18aad11732156a07759f9f0442c217314ef2505102338d303",
@@ -9130,6 +10625,21 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/src/bench/decimal.hepta",
         30272,
         "61b35f2fa696d7910577a9e16f4849eca4c6d32327a07069c9cb2dcca6ce9c23",
+    ),
+    (
+        "hia/src/bench/digests.hepta",
+        22885,
+        "066c0b91f42dadb34ca168f47bd3cdad5c2a935ddc8f4bdd5e5fa84555c673d3",
+    ),
+    (
+        "hia/src/bench/environment.hepta",
+        49819,
+        "dcb24e344a36313b431c8b61b0265f657d8a91850592e628d6f6b7ffc2330d1f",
+    ),
+    (
+        "hia/src/bench/envp.hepta",
+        29516,
+        "c44f748c8a5714aab4f61cc745e8f0390ee22da93061019d9e24322db872aca0",
     ),
     (
         "hia/src/bench/format_fixed.hepta",
@@ -9147,14 +10657,34 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "91c1a032912e2ab39defdfd0c35b7c5a2ace3d8f2e667a4cddbaca231f77a73c",
     ),
     (
+        "hia/src/bench/main_cli.hepta",
+        87014,
+        "943f6bc70471747811af5523c027ebdb82207e1da386a8a677999ab4c564de12",
+    ),
+    (
+        "hia/src/bench/main_diagnostics.hepta",
+        54888,
+        "fe824c9c908ab2e4b73e6d3ed41d48aea23a1c008db4dc6912f218bea455daf6",
+    ),
+    (
         "hia/src/bench/profile.hepta",
         41715,
         "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f",
     ),
     (
+        "hia/src/bench/repeat.hepta",
+        17691,
+        "0c5bf5724fa028765b9135322ee0172c4e6bf24491529ad75191c3a478e70272",
+    ),
+    (
         "hia/src/bench/report.hepta",
         200554,
         "f5716b3868209e8a47552f6dffaa35cb2603dd435c5d1b0a5c4044adc9521ae3",
+    ),
+    (
+        "hia/src/bench/startup_observer.hepta",
+        4515,
+        "4e1bcfbef1f9eb6c81df943c65b662dee014f6333ac655397304efb95a5c5baa",
     ),
     (
         "hia/src/bench/text.hepta",
@@ -9167,14 +10697,94 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "8f5a2b5c819521a4e4a53336e547f6648f278d95a561cef68470b387083f76a3",
     ),
     (
+        "hia/src/checkpoint/tile_activation_composed.hepta",
+        22681,
+        "dcf0c269bdac2296824c6840aa91a56a8500137ac9e5994bca868765bb13808f",
+    ),
+    (
+        "hia/src/checkpoint/tile_activation_profile.hepta",
+        19420,
+        "e331d7d877c87db10271214d1512cdd591330c7fe12db781d4989711950f8340",
+    ),
+    (
+        "hia/src/checkpoint/tile_activation_raw.hepta",
+        25754,
+        "19a81ce8865b109ed9d08ae1904b8605782cd10689aaaacf5c6435305dfec606",
+    ),
+    (
+        "hia/src/checkpoint/tile_activation_root_sequence.hepta",
+        353,
+        "d883121f05d0bae1f92e13bef9ea6b9d19d90e00aa0713a85d2213908304b22c",
+    ),
+    (
+        "hia/src/checkpoint/tile_activation_runtime_sequence.hepta",
+        392,
+        "a69fe509e7732d70f4ac8d9889dc39025032b225b19faa01798afca4ff5fe0d8",
+    ),
+    (
+        "hia/src/checkpoint/tile_activation_typed.hepta",
+        27843,
+        "f777a3a04cc8d92bcb7faced94c8576eb76ea402bf422f44bbb96a059c692e57",
+    ),
+    (
+        "hia/src/checkpoint/tile_activation_value.hepta",
+        7483,
+        "8e07d572da23b967ea1c45087551a3147e57116a6d5b537b324c10016144eb7f",
+    ),
+    (
         "hia/src/checkpoint/tile_assemble.hepta",
         9174,
         "ae121a6cfb98653107d71e256ffa32d958c5b20df839544a1a8871f6631eff90",
     ),
     (
+        "hia/src/checkpoint/tile_checkpoint_extract.hepta",
+        5668,
+        "fda19f46b5f4bb48a55f873a66f2b3ebd1e7ec7885380a9e4bf1d0357baae513",
+    ),
+    (
+        "hia/src/checkpoint/tile_context_binding.hepta",
+        2964,
+        "c281d99ace3e6722fa8411615217743b13ac023648b925e27d96ea0ac322c462",
+    ),
+    (
+        "hia/src/checkpoint/tile_descriptor_value.hepta",
+        41768,
+        "b3495d32c80af35e60d330d49289280c6636052391803d2d79d9d10fc4939890",
+    ),
+    (
+        "hia/src/checkpoint/tile_model_binding.hepta",
+        7001,
+        "9a1692293f3bda00428bca97ac6b8750ec09a88a3ff88e39a7d4ea5e112d0efa",
+    ),
+    (
+        "hia/src/checkpoint/tile_model_numeric.hepta",
+        11843,
+        "fd89343861ed7108c0908a2697498aecfeccceea8c878bf0b01271f139dc25f7",
+    ),
+    (
+        "hia/src/checkpoint/tile_policy_value.hepta",
+        22551,
+        "ad33f36f055c7d76849bb5ebc75580640ec9cc4e8baaecf8ca5495ce13a76fe8",
+    ),
+    (
         "hia/src/checkpoint/tile_quantize.hepta",
         7437,
         "c4e36511b86346227ed2b22b0f52e6a74ddd4342c3f55de5d4b10bd65591199d",
+    ),
+    (
+        "hia/src/checkpoint/tile_tensor_header.hepta",
+        28365,
+        "24ade90158c3b7cdff9e383627382236977094707cd3cfdf31ce3b78897e36fe",
+    ),
+    (
+        "hia/src/checkpoint/value_v2.hepta",
+        37010,
+        "b9da5875c99f8388886aca7cf1f6f8b3ae337da065e6210211ca096d0e79701e",
+    ),
+    (
+        "hia/src/checkpoint_store/external_journal_checkpoint_v1.hepta",
+        5070,
+        "2056a61209d6319abcd8c54be1b2e49ab58a0bd6d49364fd178f2b3036283c66",
     ),
     (
         "hia/src/codec/json_number.hepta",
@@ -9190,6 +10800,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/src/codec/json_value_encode.hepta",
         33335,
         "c5bbfa3378698e689dedab8c14618b56c3b3f67b9b0d929285c0fd4209eef8fd",
+    ),
+    (
+        "hia/src/codec/json_value_wire.hepta",
+        39174,
+        "d4ed727df55c1261b50d58fb48134acef59365cc6bccf9ce52fd63dc6cc9f7f7",
     ),
     (
         "hia/src/consensus/WORK_SCHEDULE_ANCHOR_APPEND.md",
@@ -9212,9 +10827,199 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "58da18aca7b6b8c2009a9d7a697759ba0767ac1a692176c42d80267cd9aafecd",
     ),
     (
+        "hia/src/consensus/asert_target.hepta",
+        13486,
+        "67c91482c5819699bb742761536c1f31abf1e069b749c5bee164adcb854d89c1",
+    ),
+    (
         "hia/src/consensus/growth_mandatory_capacity_report_v1.hepta",
         14111,
         "bcc2b0ebbab11f5f95aa2e26b6cbcc44a077aed19a2459384875f8401d6ff1d9",
+    ),
+    (
+        "hia/src/consensus/release_finality_availability_first_vote.hepta",
+        18956,
+        "1ab59263907d470c8e7dc73873015332174a981991d3b734353e828a5b70abbf",
+    ),
+    (
+        "hia/src/consensus/release_finality_availability_header_order.hepta",
+        13106,
+        "c73130f97dd652c4e3596a63d87e9c9d918a1b98d186937223aca7e6746586bc",
+    ),
+    (
+        "hia/src/consensus/release_finality_availability_prepare.hepta",
+        5908,
+        "689c590f74a7a453b526dd5877026e10d8b8c9778ee21ba0fe26a33298ba78a4",
+    ),
+    (
+        "hia/src/consensus/release_finality_availability_refusal.hepta",
+        2639,
+        "69c1d5b27aa6fe428626fad0f7fbce7d39df77b8c4b7aa04a78a3ebe865f98fb",
+    ),
+    (
+        "hia/src/consensus/release_finality_availability_votes_order.hepta",
+        14746,
+        "6081b34d8d766eced1e328a85aba3f0cf0aeb30e0ecc1239d223ad97447118bf",
+    ),
+    (
+        "hia/src/consensus/release_finality_bindings.hepta",
+        21559,
+        "687cdd99fe84dad387b0f27765a60a08ec9a79dc16989ed035c69728f8acf9f4",
+    ),
+    (
+        "hia/src/consensus/release_finality_bundle.hepta",
+        17676,
+        "3252a0a381864231c9f3f4f27d6ef34f1b3203cd1846cd47748e2ca1b3516d31",
+    ),
+    (
+        "hia/src/consensus/release_finality_bundle_spans.hepta",
+        9730,
+        "866581cbbacc05cf60ba662300d60d5742949a876095971722e5fe204576259f",
+    ),
+    (
+        "hia/src/consensus/release_finality_bundle_wire.hepta",
+        20658,
+        "ea9d39b00366fc020b3832bbe168960268cbfbaa623d2e670ba1d168fffc127d",
+    ),
+    (
+        "hia/src/consensus/release_finality_certificate.hepta",
+        13253,
+        "b545c585748ccedf57fb30b009b7f6a245d2af69171a97df118ca7d6b4ca6520",
+    ),
+    (
+        "hia/src/consensus/release_finality_certificate_json.hepta",
+        20895,
+        "026fee0a24d94ad93e556af0cfc7b50249c32dba2608bbd5fba5e31c01b1576b",
+    ),
+    (
+        "hia/src/consensus/release_finality_committee.hepta",
+        13986,
+        "24ea5001262056e30f70cc8e71aad95ba41442e499783efbdc4e630b4061dc33",
+    ),
+    (
+        "hia/src/consensus/release_finality_committee_header_order.hepta",
+        7034,
+        "bffc415e2bf8b53aaf7fbbeeb6f636b1489f1e0ae5a9c7d94e8a67a4b2e9242f",
+    ),
+    (
+        "hia/src/consensus/release_finality_committee_identity.hepta",
+        10289,
+        "bacec5426f8be227248f78269853828bdba0b65b85c66555529b1ba1ad20d785",
+    ),
+    (
+        "hia/src/consensus/release_finality_committee_json.hepta",
+        15881,
+        "f8a08f6c765ff2743deb4231bb7d09eb4653ba27390ef3a786f843ddd0f0748d",
+    ),
+    (
+        "hia/src/consensus/release_finality_committee_keys.hepta",
+        3203,
+        "8f8bf037e1536fae7e2a12d2e7772b27b6b57a04205fee15b3ac1c943ff48076",
+    ),
+    (
+        "hia/src/consensus/release_finality_committee_owner.hepta",
+        4933,
+        "892e4bf0e116f13f23b1501b69753be33aab6a8eeedb368cfab9dd4eac6b0810",
+    ),
+    (
+        "hia/src/consensus/release_finality_committee_roster_order.hepta",
+        11077,
+        "6c0bee638b741d28fd5192e68d69e2754a56d49ba127447c3f09372b15e3a087",
+    ),
+    (
+        "hia/src/consensus/release_finality_committee_wire.hepta",
+        7449,
+        "8f317233f730bc20760832e85fc39feae97b3c944a9b769e3b8018a4eb20189a",
+    ),
+    (
+        "hia/src/consensus/release_finality_context_order.hepta",
+        12328,
+        "b0764e5583edc5e9772c8a1cedd5548746b3e8685fa1021083c4c3882af4989f",
+    ),
+    (
+        "hia/src/consensus/release_finality_load_exact.hepta",
+        26875,
+        "daa3011de4e486731d6d83dc0462899e47c8eef0871c79c2f33c5b356dfbd11f",
+    ),
+    (
+        "hia/src/consensus/release_finality_load_order.hepta",
+        6374,
+        "2cb6ac8a0a63227d4297a2d232a884c76566470497895324064d8d09e8a9b8f7",
+    ),
+    (
+        "hia/src/consensus/release_finality_load_precedence.hepta",
+        8315,
+        "36109bcf9eb1ed37080f4d2fceff1a3458db5109c5ddd1f7048d93d062b89553",
+    ),
+    (
+        "hia/src/consensus/release_finality_load_segments.hepta",
+        3286,
+        "c8a324f671f31390af6d86d2feb271d7a9562f15d08cde85033422a2824df90b",
+    ),
+    (
+        "hia/src/consensus/release_finality_pair.hepta",
+        7664,
+        "69fb80a89e3728254ccbb5eb4d7d475e5e8f8aeeef6a69225fed7fe336eaa334",
+    ),
+    (
+        "hia/src/consensus/release_finality_phase_assemble.hepta",
+        6005,
+        "afe7f493e4da118859a83fe184602008e2150a51c7edd7fb26f97db7d46ff020",
+    ),
+    (
+        "hia/src/consensus/release_finality_public_raw_order.hepta",
+        25881,
+        "5806ea1da46e60a13517b4800e0833570e2e67bbed717ce9051e7fd2d2027181",
+    ),
+    (
+        "hia/src/consensus/release_finality_public_result.hepta",
+        8787,
+        "4cb92c4bf494981e19aeefa159facabdc28d176d326d0b6fbc2c809f498070b2",
+    ),
+    (
+        "hia/src/consensus/release_finality_quorum.hepta",
+        5823,
+        "e76cdd9006826dd174fc0ff3cfd011c2294363e0d74481cf9925320cd5d19176",
+    ),
+    (
+        "hia/src/consensus/release_finality_raw_capsule.hepta",
+        271,
+        "451d622282ecc0b0aed4288583a43d9928c1f9184d30daa18f7e20baa6cba070",
+    ),
+    (
+        "hia/src/consensus/release_finality_raw_prepare.hepta",
+        20905,
+        "1a2fb2f2395029b8c2435551c5598d490c0a83e79a4cebd6cdb563b7b8262d74",
+    ),
+    (
+        "hia/src/consensus/release_finality_semantic_refusal.hepta",
+        6684,
+        "4ec53514bfd6a5eedd045037208d71fbfcea56e3217c3a4c3bf0ed9aac600fe1",
+    ),
+    (
+        "hia/src/consensus/release_finality_statement_order.hepta",
+        13485,
+        "fb6fa702aeb0308911d8d18178635db1f7716f5519af52dce50a422d398ee3da",
+    ),
+    (
+        "hia/src/consensus/release_finality_subject_json.hepta",
+        34681,
+        "cef551bc3521da32b93649d5fb2b4ed153e8217812a5da085b8f75389132ffcc",
+    ),
+    (
+        "hia/src/consensus/release_finality_value_exact.hepta",
+        32812,
+        "3733f0e7290d746f16691ffd475ac0543e73e756867aa6d2776e694e5a314fcc",
+    ),
+    (
+        "hia/src/consensus/release_finality_vote_transcript.hepta",
+        11837,
+        "cac217b2d51b79bb75707c62e4e8b2cda7c4d2b303931547bf15fd523ed31ace",
+    ),
+    (
+        "hia/src/consensus/release_finality_vote_verify.hepta",
+        11678,
+        "14a06ace5adc60823cf813c60109851c8dae285f32e87fffaaa82a26d4a25c42",
     ),
     (
         "hia/src/consensus/work.hepta",
@@ -9232,6 +11037,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "cdee67c7032c74e7ab37454b269fd25ac3cb90104f8fbdb0fcb2cb606030c022",
     ),
     (
+        "hia/src/consensus/work_schedule_profile.hepta",
+        9771,
+        "0adaabfbcb6c6115388b09416b1366b99c909c62eb96731a4f218a1ec6738714",
+    ),
+    (
         "hia/src/consensus/work_schedule_target_route.hepta",
         19837,
         "25134d4cddab275538e747fbe288eb3655e91741819b82345d8a8a9303ca1303",
@@ -9247,6 +11057,16 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8",
     ),
     (
+        "hia/src/control_plane/guard.hepta",
+        74779,
+        "56361e967505a32d36dc48e2b0c5b59319e0e427ef0f76661162943562deadb8",
+    ),
+    (
+        "hia/src/control_plane/registry.hepta",
+        23797,
+        "67ba78837c8b56a9504462083fe295f32125a4cb640dc585799ced26f602c2ab",
+    ),
+    (
         "hia/src/crypto/FIXED_HASH32_TEXT.md",
         2193,
         "32c25ef4a749db0fe3e02a051360bc29ab742cb2695eb539edbe13c779bf13ca",
@@ -9255,6 +11075,26 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/src/crypto/ed25519_group.hepta",
         101344,
         "a7f58ca30c70c0099e2f7db45a05f250bfbf80b5f2742ed6a64c75f04468dcd3",
+    ),
+    (
+        "hia/src/crypto/ed25519_public_point_cache.hepta",
+        38984,
+        "3345ca7f0c27029eddb1d03bc008c9da8cff740320cb73f6b0633b0ff8ad21ac",
+    ),
+    (
+        "hia/src/crypto/ed25519_sign.hepta",
+        33639,
+        "0833bb9b6d2661fc49ccc794eb1410e787a51cec2eb0a079bff05b1861dc32e1",
+    ),
+    (
+        "hia/src/crypto/ed25519_verify.hepta",
+        7203,
+        "1b0e53c94ced4b72b63ec5f4aecaccd3111ca88d87049b558f6e09905f160200",
+    ),
+    (
+        "hia/src/crypto/ed25519_verify_joint.hepta",
+        10547,
+        "89c46086d971eaa7578e3b29f00012d4e8ceb5c569dddb8cb83550db4fe8db41",
     ),
     (
         "hia/src/crypto/fixed_hash32_text.hepta",
@@ -9277,9 +11117,29 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea",
     ),
     (
+        "hia/src/crypto/ml_dsa_owner.hepta",
+        66246,
+        "596b66b565ca27fc3479379ccb8440207adffc182a7fd796267ea8699cba2a05",
+    ),
+    (
         "hia/src/crypto/ml_dsa_poly.hepta",
         23302,
         "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2",
+    ),
+    (
+        "hia/src/crypto/ml_dsa_sign.hepta",
+        57491,
+        "b0c514055262ff9943941d3abf44088f3ce6b1a3536c520523ba89e08b55ba93",
+    ),
+    (
+        "hia/src/crypto/pon_hash.hepta",
+        7576,
+        "1812a7c38d5ef049eb84e43a8b23f7cd83dcec3c087fc19274e63c0e415d2f7d",
+    ),
+    (
+        "hia/src/crypto/pq_auth_owner.hepta",
+        96026,
+        "f32a87be2c8f6aee783cdde4975b1b1e15e39525dd0d791a4d10507dbdb6f32c",
     ),
     (
         "hia/src/crypto/pq_auth_verify.hepta",
@@ -9287,9 +11147,19 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "999a20145a5aa4eef275283f4456395d37b0aebac3e6fb0191b092e7975f7f54",
     ),
     (
+        "hia/src/crypto/pq_candidate_gate.hepta",
+        7008,
+        "6fc08511b7db95dbebe4004f6a0a3e5e382b59bdfb9992e404e659881338e70c",
+    ),
+    (
         "hia/src/crypto/pq_frame.hepta",
         52081,
         "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e",
+    ),
+    (
+        "hia/src/crypto/pq_profile_auth.hepta",
+        212929,
+        "f147599d981d051a6731aab01e47026f7aff978e033c9439376eeb24ea6124ff",
     ),
     (
         "hia/src/crypto/sha256_arena.hepta",
@@ -9312,6 +11182,371 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0",
     ),
     (
+        "hia/src/crypto/slh_dsa_sha2_256s.hepta",
+        36577,
+        "80afdd7dbc7a053f3da7ce1b771a462db9fc472a5e86acefbc77134e9d6450d5",
+    ),
+    (
+        "hia/src/data_availability/attestation_context_binding.hepta",
+        9233,
+        "84dbd44f507535c2d9e55cc6d9c91a88677dc824af8d1dc20c0cc5dc03a9932b",
+    ),
+    (
+        "hia/src/data_availability/attestation_coordinate.hepta",
+        4299,
+        "46bb66d5bd1abf1ae6dbfae55d01eab054833a3d8e9f01c017aa90221553d394",
+    ),
+    (
+        "hia/src/data_availability/attestation_verify.hepta",
+        10669,
+        "eeea0136d402f4765ca9cacebb45383fdc5a24f96fcca48fcfeffae177db9475",
+    ),
+    (
+        "hia/src/data_availability/author_authority_value.hepta",
+        5572,
+        "5050ece1375d0e45551ebdd9611530f607eac176015be2a78982ad28eb9f4acc",
+    ),
+    (
+        "hia/src/data_availability/availability_certificate_verify.hepta",
+        34065,
+        "adcaee20685b048dda70a16f95ba6bec8efd75842dfc46045d7326f790d8d310",
+    ),
+    (
+        "hia/src/data_availability/batch_author_transcript.hepta",
+        11971,
+        "d95596fbef218d52dcc5a445cdb07edc9de9375548a66a8aed5cfda2f9ed85f5",
+    ),
+    (
+        "hia/src/data_availability/batch_author_verify.hepta",
+        9546,
+        "1c35f02b288a7e146d8315146cef14e4fcd397560897466bfba789e9df9f7388",
+    ),
+    (
+        "hia/src/data_availability/batch_chunk_root.hepta",
+        16518,
+        "8dfce8b71cd98b685b22976550b19f6df23458c2034e759cf6d85067b24414e2",
+    ),
+    (
+        "hia/src/data_availability/batch_content_root.hepta",
+        16574,
+        "81ad94b178b2e06c4e4e7fb84c6505e8545502113025e2e9cfc1ab20048f3cbe",
+    ),
+    (
+        "hia/src/data_availability/bep52_bencode_access.hepta",
+        21304,
+        "5317579751f311a8759dc3f4287165f2a33f1db5b49f0cbdc0bd6ff08381ab91",
+    ),
+    (
+        "hia/src/data_availability/bep52_bencode_prefix.hepta",
+        33071,
+        "80f2f54b121e0a08f3b753b17027fb1105fc2a9a2fd9f90ade3b48447f0a132e",
+    ),
+    (
+        "hia/src/data_availability/bep52_binding.hepta",
+        17701,
+        "399d73200f69effe314973b7db8817cdfcb2bf62fb7d249e1ac451615432c2f0",
+    ),
+    (
+        "hia/src/data_availability/bep52_chunk_proof.hepta",
+        15967,
+        "472bc8b181cf46dddcfa473668c15ae1a5d0d53a0ef4c4d174e717cacbaf048d",
+    ),
+    (
+        "hia/src/data_availability/bep52_magnet_value.hepta",
+        9232,
+        "7e3cee99a80879d2f4bdb57e3abdb3eb49736bb0aa9aca2f58268ea4b6f40ed9",
+    ),
+    (
+        "hia/src/data_availability/bep52_metainfo.hepta",
+        11951,
+        "6795cc9d67cf44c6e5b9e1fa212f81bdb9393aab1de73df650e95a087998da65",
+    ),
+    (
+        "hia/src/data_availability/bep52_piece_compare.hepta",
+        9622,
+        "c8e2e0c54930126ca146df0932ee42832aae047c1a1c80c8b5ab10401e598fc8",
+    ),
+    (
+        "hia/src/data_availability/cell_adoption_receipt.hepta",
+        14555,
+        "7caf7127c2b87caad77e9866f19f5d1b298b5feefa8cb60e91bf0434b1ee74e0",
+    ),
+    (
+        "hia/src/data_availability/cell_cache_payload_cursor.hepta",
+        5246,
+        "85511ef642f55d26c9e5a6aa3443f32e0a891c18a75f9dd3a066612497c7701f",
+    ),
+    (
+        "hia/src/data_availability/cell_cache_payload_held_read.hepta",
+        6696,
+        "7602e539a7d616ddec67eda6e103cc68d67630ca44d7bfa634dd84e7fb07362b",
+    ),
+    (
+        "hia/src/data_availability/cell_cache_payload_transcript.hepta",
+        12261,
+        "fbbf20c864f1183caa3978d07850ef48e19b2201b2046040d49f837d462d2302",
+    ),
+    (
+        "hia/src/data_availability/cell_cache_payload_windowed.hepta",
+        10049,
+        "f09ac856cc485574e2a67f95b2582992b49dcf7ad434ee53c97f965dfbb42edb",
+    ),
+    (
+        "hia/src/data_availability/cell_chunk_delta_value.hepta",
+        5404,
+        "7f963e6e2ec232d3d728d0e78ae9e4dd66134f2569981de182c4386c96be68e7",
+    ),
+    (
+        "hia/src/data_availability/cell_closure_declared_context_relation.hepta",
+        10249,
+        "ab7ef5247a547bb0a5b35b37e026e0b5bfd50fa014d0b7bc93342f31f6dc6f4e",
+    ),
+    (
+        "hia/src/data_availability/cell_closure_manifest_relation.hepta",
+        5934,
+        "ea1af221912addba0097b0f7a5321e4f02ba4f5f8149044c0b7d156478d14b8c",
+    ),
+    (
+        "hia/src/data_availability/cell_complete_version.hepta",
+        21927,
+        "5b723faa5ad09f288981bbb5330ec7a27d65f2221b3306d321ba359245f498d6",
+    ),
+    (
+        "hia/src/data_availability/cell_complete_version_content.hepta",
+        10234,
+        "f2e55789919fb75ba16d25d95679339c16da4a51f5df5527937c6f282a9ee566",
+    ),
+    (
+        "hia/src/data_availability/cell_content_claim_verify.hepta",
+        4319,
+        "cb9a454487c4f78685c72c295c0133c8f629a485da1eb55303f6ba83186798e2",
+    ),
+    (
+        "hia/src/data_availability/cell_content_closure_observe.hepta",
+        12022,
+        "ee038ec11a566987eb54cb50de14a2a0ee6ac5074a8fccfbed54c45b9d898912",
+    ),
+    (
+        "hia/src/data_availability/cell_content_closure_value.hepta",
+        7574,
+        "4f56420521499c78a7f10b1557f90d57b4c7b04b57a39ae3933ec16f53b4bb68",
+    ),
+    (
+        "hia/src/data_availability/cell_content_manifest_construct.hepta",
+        9857,
+        "0baa35a419292fbf1bfb36ed63e735ad7748e60a83747cfb098b574dbbed7292",
+    ),
+    (
+        "hia/src/data_availability/cell_content_manifest_observe.hepta",
+        1236,
+        "7e9703bb26dc601a265ff58f047f7d9039c4d7c345b76204b502472580aa5d53",
+    ),
+    (
+        "hia/src/data_availability/cell_content_manifest_value.hepta",
+        5766,
+        "0aff3cd7be7127aa1204855ec0128a9ef60dd814f683ad1725dcc7dfcb037957",
+    ),
+    (
+        "hia/src/data_availability/cell_declared_recovery_placement.hepta",
+        36883,
+        "fd982d98a47883d462beb0ee0e20e33bf4edce72954536fb89f570e3bef8d837",
+    ),
+    (
+        "hia/src/data_availability/cell_dependency_closure.hepta",
+        55392,
+        "ef3724823024cf0cb66df6ffd2fd74d7af930a29a434b184d1782d38ee79399c",
+    ),
+    (
+        "hia/src/data_availability/cell_host_handoff_descriptor.hepta",
+        18610,
+        "26a53c2d36f573280e538a352e39aa81872c4c17ba12278994e7358254985c16",
+    ),
+    (
+        "hia/src/data_availability/cell_host_research_frame.hepta",
+        23267,
+        "ceeda21be2506121210d3f5e281bf7d5cd01e124811ae5f3aaaab6525bc7606e",
+    ),
+    (
+        "hia/src/data_availability/cell_manifest.hepta",
+        12443,
+        "c8ddd94eecde82e365bc9c3029e6bfa510a282077a1e540bbbc9cd123417f4b9",
+    ),
+    (
+        "hia/src/data_availability/cell_manifest_binding.hepta",
+        4691,
+        "d41b34397a5ea356e5a3c06790f0435571fed71669042a9f332f2be68bf9955f",
+    ),
+    (
+        "hia/src/data_availability/cell_manifest_chunk.hepta",
+        3132,
+        "796efe281dfc5ba65a9f04b9d4092aa5189b18ac7e57cb4c25933f181f4fe714",
+    ),
+    (
+        "hia/src/data_availability/cell_model_release_root.hepta",
+        14250,
+        "9d790366aa535d8daca8661b54b9df6a1afa1f78ac65685f2570c0e206997534",
+    ),
+    (
+        "hia/src/data_availability/cell_periodic_snapshot_policy.hepta",
+        7284,
+        "60b2de34334c70a49040631ecc159f3a9429ffe23ec6e6f4243ac43b182df5ab",
+    ),
+    (
+        "hia/src/data_availability/cell_recovery_placement_policy_value.hepta",
+        6709,
+        "a73544fd81897fd1d20e6ed969c8373f499402f97c32f10d96f54bd27a431c1e",
+    ),
+    (
+        "hia/src/data_availability/cell_release_manifest.hepta",
+        10125,
+        "a2f55053b9ee720285bc2b86464453180de99decdd8b6b1d55f230daffd8cec5",
+    ),
+    (
+        "hia/src/data_availability/cell_release_retention_canonical.hepta",
+        19988,
+        "74b3ff0ab583f6e583ad66dbbe09a23f1dac00e5269f53894d9dab78a5f58f9c",
+    ),
+    (
+        "hia/src/data_availability/cell_release_snapshot_content_equality.hepta",
+        8762,
+        "a5c8b14d46a60a6e63a4f57d5c7428d9473dc265308834e836b28359d3cb8d99",
+    ),
+    (
+        "hia/src/data_availability/cell_release_snapshot_metadata.hepta",
+        30863,
+        "d1e056ef7213db3fa8fc54d2278b2f4c8b308d751c604b3adab042c82604a5e4",
+    ),
+    (
+        "hia/src/data_availability/cell_retention_contract_value.hepta",
+        4628,
+        "f5c8810963caa1d8fc2d256dab3f525ed848dad0999f2aeff1e4bcae1e1c85cf",
+    ),
+    (
+        "hia/src/data_availability/cell_runtime_files_plan.hepta",
+        15522,
+        "191fcd2205334bdcc3887f2681ff34769de8b0f5e837645528f97776abff6b3a",
+    ),
+    (
+        "hia/src/data_availability/cell_runtime_files_root.hepta",
+        14894,
+        "3f661bb1cfb6bca9eeade38b440c76ffe206a9bf95b7d410d4c78483e408fb00",
+    ),
+    (
+        "hia/src/data_availability/cell_sealed_content_sha512_stream.hepta",
+        7655,
+        "4431ddb0a0b9f733c80bab8d9bf1587a13e14aa9115b31766f2f1ab316d23a1a",
+    ),
+    (
+        "hia/src/data_availability/cell_sealed_member_digest.hepta",
+        5564,
+        "af4c1a460525153d6dd4abd60c862674021fc572700ee91216baa0afc8f8e2c9",
+    ),
+    (
+        "hia/src/data_availability/cell_sealed_reader_session_elf.hepta",
+        22322,
+        "a3c80c0bc83ecb5bc1205cdab3ac87dd672891f5fbd7ca6ae2413614770d6ad0",
+    ),
+    (
+        "hia/src/data_availability/cell_sealed_roster_lookup.hepta",
+        3786,
+        "21f640b6a4f58abb58ac5bc904415d9406f11aa41a91f53d12f73640626eae38",
+    ),
+    (
+        "hia/src/data_availability/cell_sealed_verifier_stream_elf.hepta",
+        24541,
+        "a3a2e5c00a7e686ebfd03ae7d65a04d54413129fe20dad98de1e37f063278c87",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_contract.hepta",
+        23882,
+        "fe1e05fc249a105e0e47637f1c1504ebd8773ec4670df42423b532dba373d2d2",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_declared_spec_lookup.hepta",
+        5273,
+        "6345a833043033150bad4ac411cd6223e35a0104acd02f952f75745350e947ef",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_header_json.hepta",
+        43189,
+        "68dd05093634f59aac8aaf6db26fe49e54f51572a604055bed47c744b0bf27f5",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_header_json_wide.hepta",
+        30639,
+        "c04a95b2cf93262414277c6108b0e516d676271136d44ba9c39e689abaa02e45",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_header_metadata.hepta",
+        35646,
+        "943ad993247294bd73ddbe6a9b49f694aaf0e64448352bdc6abc0ebd15b47a41",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_header_spans.hepta",
+        19315,
+        "e855b603237b450887904eac8e7b8cd32d7ae3d1e6fbe03098ab671e5e91a86a",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_model_manifest.hepta",
+        34621,
+        "724c42e6377d28bf633f22849d3a3ccf8667f983a891919d6618359e0bb13432",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_reader_framing.hepta",
+        8888,
+        "017bb72c48d7b3158c1860cb8d2c7ed5b4d7c4f15248cd46673eef2a4f4639dc",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_reader_readback.hepta",
+        30650,
+        "dd73d8795fc857608f6cc1ec3f3183c59982b8158279e3c17e0798ab19626fc8",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_reader_readback_f32.hepta",
+        56232,
+        "05744aa2057cfbd4fe368a4e99bf7e530df206ca8e001f063d83f9db2a3aaa2a",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_reader_readback_four.hepta",
+        47174,
+        "c851d7f66b900d958d9913740885de4ab45087f345b177dccd8bc01cc47dccb2",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_reader_readback_layout.hepta",
+        49063,
+        "738fac64422f57046b7de49778ccf62d0a8b0fe32b343bd500b4ac5d4957d5f4",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_reader_readback_metadata.hepta",
+        33521,
+        "31ddf81a1917923d17643cdd34c56f53f7513f1b031344d0fc496a9983398c26",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_reader_readback_selected.hepta",
+        54558,
+        "56f176395327f4ec356da8a80855aeb6a160ea4cb450e7f8939634f42fe30300",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_reader_readback_spans.hepta",
+        42944,
+        "c031617e6f87448934785aefbc5dde2b697b85e6cb1bb213d6f98fbd07e1d1d0",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_reader_readback_three.hepta",
+        33524,
+        "edaeb6de50c58642610228205505ac6a700cbf8e056cef9d1f63406e6a15e586",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_reader_readback_wide.hepta",
+        20509,
+        "c3d0c7b7ed7a8a7bc9c50679ef11854605c7e0bc3051b08faa08b9a52ebe99a6",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_reader_readback_window.hepta",
+        55627,
+        "8e9f7d75a3dff78e69686efeda3b3434b1f77b2667b6687220ccdd8c1b803c72",
+    ),
+    (
         "hia/src/data_availability/cell_tensor_stream_readback.hepta",
         113556,
         "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6",
@@ -9325,6 +11560,141 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/src/data_availability/cell_tensor_stream_readback_bulk_v2.hepta",
         116071,
         "0fcaaf2d97238178d86fa9e37cae18a4ef8857c6eefc20793598a618e4461c52",
+    ),
+    (
+        "hia/src/data_availability/cell_tensor_view_bytes.hepta",
+        8476,
+        "7a6e1ddfdc9d432050a0c5584f417f3a68df09055a226b4b311bb0e4e03462f4",
+    ),
+    (
+        "hia/src/data_availability/cell_version_catalog_anchor_value.hepta",
+        2746,
+        "d07a1c1a1bfd8d0bc094dbcd826844dabcd24d6926b2bba275c6f304e6920468",
+    ),
+    (
+        "hia/src/data_availability/cell_version_commitment.hepta",
+        13430,
+        "b95c5161f3687fdb989fcbaae8754406d8e1567101622e9e1cec2695cd5cf4bc",
+    ),
+    (
+        "hia/src/data_availability/cell_version_content_lineage.hepta",
+        25058,
+        "7c7c7fce77ca3c7286d9195c149469547ee8bc94979478cae79609c228659e10",
+    ),
+    (
+        "hia/src/data_availability/cell_version_content_lookup.hepta",
+        2868,
+        "58af827e2842c9e9bf29687444d8391d74f87f44143becae074fc4e1367184ed",
+    ),
+    (
+        "hia/src/data_availability/cell_version_content_root_commitments.hepta",
+        7199,
+        "babb5645551af93092e2dbd56bb9fc0554944a303d8ed7c0ac32e05ee31f5b2c",
+    ),
+    (
+        "hia/src/data_availability/cell_version_declared_context_relation.hepta",
+        29423,
+        "c3f1f2d9c6dccac5c3849862d7cd2fd98bb81656ca671ff9ce8fb46b50ff470f",
+    ),
+    (
+        "hia/src/data_availability/cell_version_environment.hepta",
+        6464,
+        "e6e9da2b4d3a9cd48458dc812fa2caa1dde82795756fb318380c692144fa5b75",
+    ),
+    (
+        "hia/src/data_availability/cell_version_loader_pin_value.hepta",
+        4563,
+        "86e2724560857b93500877c30ce238a08ac4f6882b20973ef6303de338ae6b90",
+    ),
+    (
+        "hia/src/data_availability/cell_version_retention_canonical.hepta",
+        45799,
+        "52b29594d5e5ddfa507beaf3c5b0cd1188f3f015a783a11939790d3e93c91d75",
+    ),
+    (
+        "hia/src/data_availability/cell_version_retention_object_relation.hepta",
+        20180,
+        "938017f4c53f8ade28939b8345e08d969fc3ca505f41e91271c51b0f148a9ba2",
+    ),
+    (
+        "hia/src/data_availability/cell_version_retention_outer_terms.hepta",
+        9383,
+        "563da38d588863ce411029a927ba46eb39d74288235cd6b7462eacdd2e4a2b4c",
+    ),
+    (
+        "hia/src/data_availability/chunk_bound_inclusion.hepta",
+        13044,
+        "51641b6cb97e8d78b5427924aa2634c689ae3a60f911fa86153ac4c2b49a92cf",
+    ),
+    (
+        "hia/src/data_availability/chunk_commitments.hepta",
+        6549,
+        "df603b39e6028974f5ee299a6c2c41e60c5e89fdcc27559bee789e85db057e79",
+    ),
+    (
+        "hia/src/data_availability/chunk_inclusion_path.hepta",
+        11990,
+        "16ccd1db1e9eee0a9e66bb19f13cf774902c4f781816c61d04362cfca43a4b3f",
+    ),
+    (
+        "hia/src/data_availability/committee_definition.hepta",
+        18722,
+        "f67ef75441091a5792c16373bd160aed0c37586eb1018b7e9c229db0bb2854c8",
+    ),
+    (
+        "hia/src/data_availability/committee_id.hepta",
+        11820,
+        "c500f5f96a597342a43a42c85ffde38f980c2b674fc0a06af04179f19022f7c5",
+    ),
+    (
+        "hia/src/data_availability/member_definition.hepta",
+        5712,
+        "10c520dd65ceec52e5f272ed9ba94afe52aab9b235a96a318cef0e3a4103756b",
+    ),
+    (
+        "hia/src/data_availability/policy_value.hepta",
+        26641,
+        "90bd51c2fd296a4c18bfd5d5429b6a8306b9e20e7a3cb64ec72c466cf7065983",
+    ),
+    (
+        "hia/src/data_availability/rs46.hepta",
+        56102,
+        "ece97c3190e0e308928361bbcfad0b0aa6b9d7e643b232923c8d02c0331cf56d",
+    ),
+    (
+        "hia/src/data_availability/rs46_codeword_value.hepta",
+        12832,
+        "4f03fb66d11d86b7d70a09934318331d17fb0d5599d95077809531bc256b04ed",
+    ),
+    (
+        "hia/src/data_availability/rs46_committed_slot.hepta",
+        4900,
+        "6ccf11e568695cb852ebad804df156262399ec929315c8462e02ad5bcf1c9b9d",
+    ),
+    (
+        "hia/src/data_availability/rs46_shard_value.hepta",
+        9308,
+        "ca92abca4d6e3acd9ead959746a3571d036a96ba79a12423ab124dd862a2af11",
+    ),
+    (
+        "hia/src/data_availability/unsigned_batch_build.hepta",
+        36995,
+        "d26504061526394c087f9298f0d2e36a001f5bd9741819847a90c72b8190ba18",
+    ),
+    (
+        "hia/src/escrow/vault.hepta",
+        102628,
+        "71abae6d2a374763d225a93d85111babce026f3693cf8968934777b024e36b5a",
+    ),
+    (
+        "hia/src/executor/env_toggle.hepta",
+        8635,
+        "7859e1e544b955b7de33fba28dc8b6dc375e5c1a9567d3798355a6426510a3f9",
+    ),
+    (
+        "hia/src/executor/schedule.hepta",
+        122060,
+        "39d6e93c12288e86f134e059e116215f3ecf622ac82dc160c309a3ed69c591ed",
     ),
     (
         "hia/src/experimental/bench_profile_ln3_combined_blog_v1.hepta",
@@ -9347,6 +11717,16 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "558320e2e5548af14e14cd81b6d136cdce4822821a448c88df1d1fc670ba8a56",
     ),
     (
+        "hia/src/governance/boundary_fixture.hepta",
+        63575,
+        "c777a83189de0b94e88bf99edb380da19466a4012d6c483420bde7d7c2bca7a6",
+    ),
+    (
+        "hia/src/governance/guard.hepta",
+        156629,
+        "ba1de1302c47a7d21427f012ddcab2a9583e50f544f77edebfb590be7f4b3155",
+    ),
+    (
         "hia/src/math/binary64.hepta",
         21416,
         "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0",
@@ -9362,9 +11742,234 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "acad78c5dd176b411e7e41ff351b70b90ef0927fe3710bcc26f27b1f6149de89",
     ),
     (
+        "hia/src/mempool/lane_owner.hepta",
+        29932,
+        "bf11150e895a8370262795b8ea12997bbd9c35733881f0f3d0e01ef0006b06da",
+    ),
+    (
         "hia/src/mempool/lane_quota.hepta",
         19850,
         "8f53ea9a7799568382372fa70fd0b4ad89485204866ff7668e42be923919de6a",
+    ),
+    (
+        "hia/src/mempool/local_pool_policy.hepta",
+        15604,
+        "0f61839b822c8ab5a4e9d4e270e7614e36b5f652d9abb771080884b725e9525e",
+    ),
+    (
+        "hia/src/model/calibrated_paired_evaluation.hepta",
+        5713,
+        "33628811a2300c0eb15535e1e5e8cb6c9502aaec72809d0f87c48d17e538c999",
+    ),
+    (
+        "hia/src/model/cell_model_artifact.hepta",
+        18811,
+        "b64b1767478e4bf7794aa02ee3a9b1bc11d51d8766e224a3027321bea23a165a",
+    ),
+    (
+        "hia/src/model/cell_model_canonical.hepta",
+        9767,
+        "a59a4f29241a94746aa5ab96703d399bb594cac48e8ab461f9d11c2dbd8cb0d8",
+    ),
+    (
+        "hia/src/model/cell_policy_value.hepta",
+        16847,
+        "0983c87c18d246c2dd9033b2ec5f52aababd19389c157994f00acfa771373bea",
+    ),
+    (
+        "hia/src/model/cell_source_prepare.hepta",
+        17159,
+        "ba42d070cbabba673ecf590e998a06ff7b415fa7015157bf699f15be8d1cf0fa",
+    ),
+    (
+        "hia/src/model/cell_source_snippet.hepta",
+        7959,
+        "6698349bc970aa3a747c6af2474f294e7de85863107fa9392176c3ebab7d85ac",
+    ),
+    (
+        "hia/src/model/cell_state_optimizer.hepta",
+        369,
+        "902deb2679a2f5f74d4343bdd904d62ed9394a37e37289a6e693f08b1021a67f",
+    ),
+    (
+        "hia/src/model/cell_state_value.hepta",
+        19929,
+        "97810c35c3b0fdbce5d088c06b48ab3a61e2fd9b471b4888700139d52ea133e9",
+    ),
+    (
+        "hia/src/model/cell_training_coordinate.hepta",
+        9736,
+        "87dcbe2416a98a263d3749cb7ec72b43347f4897bce807890a2498f3a4968a5a",
+    ),
+    (
+        "hia/src/model/cell_training_value.hepta",
+        11760,
+        "1da555fc18a1b1dfcbdf32568a7df0e39787c9af7b24a8eece1a4ad77c84d274",
+    ),
+    (
+        "hia/src/model/held_calibration_select.hepta",
+        13529,
+        "0efab3fed71cad90a4de5be9149adce62ad29616f83cacd3cb3d329227870a56",
+    ),
+    (
+        "hia/src/model/paired_evaluation_score.hepta",
+        23734,
+        "766ab03cd0735c92123f29db79f025543fda2a961b341a286fc5d45715114681",
+    ),
+    (
+        "hia/src/model/source_revision.hepta",
+        18410,
+        "f6dc3d2ac91c5294aff129ffe951c20ef4eeb6d7ab0fb3b66d5f69c95c226866",
+    ),
+    (
+        "hia/src/model/source_v6_values.hepta",
+        13052,
+        "5eee0b497267db6bf06c187c478b3b5b8d663e2b1df36b14d7c65db2f27d7f49",
+    ),
+    (
+        "hia/src/model/tasks_root.hepta",
+        28748,
+        "8e7487537d506d78756ac8d1c6322cecb503fa257e0236f8ac1e52035a64b965",
+    ),
+    (
+        "hia/src/model/upgrade_canary_body.hepta",
+        15037,
+        "49edf3336fa7915470d5d48e0445c5c46dc67603cda9177322f66268ff410576",
+    ),
+    (
+        "hia/src/model/upgrade_canary_event_value.hepta",
+        4386,
+        "d271c86601979b8e04ac955402738571f75575231ef1658bb88c5bdf6933e3d4",
+    ),
+    (
+        "hia/src/model/upgrade_canary_prerequisite.hepta",
+        13143,
+        "2bf69976a9dd09653fecf9b2ab21fe187613350dd2abbdb580cfabe44a166bc0",
+    ),
+    (
+        "hia/src/model/upgrade_canary_receipt_binding.hepta",
+        5891,
+        "0bc7e4c35e50c53c34d5e4d7b5f2a0f7186aaaf6fdf9749a7f08484d34f1205b",
+    ),
+    (
+        "hia/src/model/upgrade_canary_signing_record.hepta",
+        24771,
+        "6d915d163972ff7c95e1f6d6624689be10811b44138767c3c5c98dcdf6b1a1b6",
+    ),
+    (
+        "hia/src/node/history_cte_acquire.hepta",
+        91682,
+        "0cd5f2f83d637c20032f92b23ff675d15a0b9ec3774e9009e83e546c4a83b3ee",
+    ),
+    (
+        "hia/src/node/history_cte_acquire_64.hepta",
+        296,
+        "a1898d6ebf34316f4c4a39e3fe6fedb6586bf858b35778634f124e235fbba3c4",
+    ),
+    (
+        "hia/src/node/history_cte_acquire_fold_64.hepta",
+        11452,
+        "b4bc7301576a8935212d0d21f92ab57cb2ea05df4ce7dac1e93fdadf4ec9cfa3",
+    ),
+    (
+        "hia/src/node/history_cte_fold.hepta",
+        1335,
+        "e922a5edeea3657b72a137fb5bafa1ede7da52bdb580a55ac6c833392b989024",
+    ),
+    (
+        "hia/src/node/history_cte_frame.hepta",
+        9052,
+        "25b6a425c76484fa73115e17cccad66c62d9d2e6ad99b1b34e301e6c25d7bc9f",
+    ),
+    (
+        "hia/src/node/history_inline_record.hepta",
+        8266,
+        "f7d8a985ddd65c6c65f7907c7353faf7fbbe2bd836741a74a50ced7d307f9893",
+    ),
+    (
+        "hia/src/node/history_page_cutoff.hepta",
+        6141,
+        "bd6c4ffb77c5ecf05e64d2469a52afd0276dde49eeb6b6308c01ee51ed00190d",
+    ),
+    (
+        "hia/src/node/history_page_fold.hepta",
+        22359,
+        "d6f322835231aefc704bf27d685c7cc3ad47a07c8233df7858bf87061d98d928",
+    ),
+    (
+        "hia/src/node/history_page_two_batch.hepta",
+        14028,
+        "e828c2af5bf33fe4f2a426cec256671f5f0492bf59ddef04b9e2b879a5c42bf3",
+    ),
+    (
+        "hia/src/node/reorg_lifecycle_selection.hepta",
+        5054,
+        "5bc78410990ab0cb4139c167a585dceed26f648f7a4f663182307de8062edbf2",
+    ),
+    (
+        "hia/src/node/resource_profile.hepta",
+        21490,
+        "8f9589b52d0e685e6b73f4d13cb16bb31173de7f6e3cca609174545c47715872",
+    ),
+    (
+        "hia/src/node/resource_request.hepta",
+        5859,
+        "3f950dc585dd86a88c9facb5ecf8ac347e6d7c2e2a529b6a067eb0dccbe5160e",
+    ),
+    (
+        "hia/src/node/resource_snapshot_fold.hepta",
+        21568,
+        "62a70a22741af2cb38a17ada8404445843b6ba879c2752373fe32d0fcb757ccd",
+    ),
+    (
+        "hia/src/node/resource_vector.hepta",
+        4316,
+        "d3dd98206a2ae1e8147ce304256383810f44d14780c9446e6c20e21af20a24ce",
+    ),
+    (
+        "hia/src/node/settings_development.hepta",
+        179998,
+        "cc4665532c22d8574bfc2bb66f42632d676eb3fa5b33f348df272c6d997aac3f",
+    ),
+    (
+        "hia/src/node/sqlite_auth_borrowed_rows_structure.hepta",
+        5068,
+        "a3fed2b83d684702c4a3a6478d4b2dde1870a0c181aa5ab15022001c5c296bef",
+    ),
+    (
+        "hia/src/node/sqlite_auth_delta_frontier.hepta",
+        21794,
+        "0c21dea76292677da20a1fac246a2dfaf7ae08e726d50e2827870e4778e501b4",
+    ),
+    (
+        "hia/src/node/sqlite_auth_delta_root.hepta",
+        28616,
+        "47cddd4414c7996bbcf95d99a09c568eba9c30150a177b946a6885181623e0d7",
+    ),
+    (
+        "hia/src/node/sqlite_canonical_object.hepta",
+        18716,
+        "20b24aff2539c6582575417c627444e865966435204fe06f1988cb78df9d6735",
+    ),
+    (
+        "hia/src/node/sqlite_delta_option_bytes_json.hepta",
+        4206,
+        "98150c6a98dc608f37fb23b9b65a103d6f2c6dec2a9935a01dfab5b622fd5ea0",
+    ),
+    (
+        "hia/src/node/sqlite_delta_tuple_json.hepta",
+        7389,
+        "ebd0ca7d13f12919e71e83126beffa13b9ead20ecef0dde886080bce094cced4",
+    ),
+    (
+        "hia/src/node/sqlite_delta_tuple_json_wide.hepta",
+        7390,
+        "05e3ea3ca1f207e495e576b492960e6a955c2070ec99890504a10c36adc46222",
+    ),
+    (
+        "hia/src/oracle/serde_json.hepta",
+        194949,
+        "fdfb6f8d17f115524568d3a6e456feb2a8865d42e5217653f79d0b20c05a7d0d",
     ),
     (
         "hia/src/oracle/values.hepta",
@@ -9372,14 +11977,39 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "4b7ccdbf345a94c1e2599406ba4717107c130d5a091797afbe5b7a3835b891ed",
     ),
     (
+        "hia/src/peer_lease/recovery_ack.hepta",
+        10118,
+        "4ee205fd7a0de7218a4eefce383ad2383d732b94b42150222efa206c003b1604",
+    ),
+    (
         "hia/src/peer_lease/recovery_projection_encoder_selfcontained_v2.hepta",
         121791,
         "706a7100d28f5471e094efc8e8fd575181733e80a5f639e5ba0ea7773a8b2593",
     ),
     (
+        "hia/src/peer_lease/values.hepta",
+        284003,
+        "dd3ea62eaf43abd541f4592fa3d769912befa99e6a66b17e8c6c09b65ffa4766",
+    ),
+    (
+        "hia/src/protocol/ilf2.hepta",
+        4482,
+        "49ce3b638a5a3377547542712c50ef8e77350b791584e22be434879f65a08727",
+    ),
+    (
         "hia/src/protocol/ilf3.hepta",
         7290,
         "2fcd0b8a53ab356731e029f1772a61a579132c753fa9c6cc5a4409d232c6d26b",
+    ),
+    (
+        "hia/src/protocol/pnx1.hepta",
+        20202,
+        "c2e617916fb5ecb65f66d4bb35d778c06f46d6b2e66bb5e7aded12e3cdd6f4aa",
+    ),
+    (
+        "hia/src/protocol/state_root.hepta",
+        221073,
+        "a5b236c0411fa5808b748beef6393508de7b1a40170b14cbeb7612b34ff75466",
     ),
     (
         "hia/src/protocol/state_root_compact.hepta",
@@ -9397,9 +12027,34 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "b0632a1cd5acdf14f22afb2fbfefbf7c2f1a7ca9ba7faa4a679f0d75ececdbe9",
     ),
     (
+        "hia/src/release_bundle/artifact_set_digest.hepta",
+        20241,
+        "5afb8ad0517b18d82c66426a51ff08c99874f1b21e38345dcfaf6e23bbbc2833",
+    ),
+    (
+        "hia/src/release_bundle/artifact_set_ordered_256.hepta",
+        324,
+        "552f59cd2691f4fcd18d4ef20d457f4d09b1d2ef64b62c4c23b6e18da6ab75ab",
+    ),
+    (
+        "hia/src/release_bundle/builder_provenance.hepta",
+        17832,
+        "1fe1afb96102835609a12c8ced8b27382179394e775af7b822dcddae55e9bcea",
+    ),
+    (
+        "hia/src/release_bundle/builder_provenance_ordered_256.hepta",
+        9752,
+        "b39f48d2630f730fb16f9e83b30b1337aac3dd33b21150825b117d2e5dd89019",
+    ),
+    (
         "hia/src/release_bundle/bundle_binding.hepta",
         11472,
         "c700085c079914a7e4799e65002ff443b754a4eb3dc48984826af4bc9f8ded3f",
+    ),
+    (
+        "hia/src/release_bundle/content_claim_frame.hepta",
+        6436,
+        "0cc01c98128b6a6247336b029f38b314281daed716eaf1759af30cc04c9b1a1f",
     ),
     (
         "hia/src/release_bundle/exact_source.hepta",
@@ -9407,9 +12062,214 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "0842a24871ef2a9177b13db54cb8433b57a63af4300d5ffe860cfba5ead6d340",
     ),
     (
+        "hia/src/release_bundle/file_descriptor.hepta",
+        3535,
+        "1861f782342c00311edc2cc469e56bcb3b4ac60f5aa1af799ac0a58298d80121",
+    ),
+    (
+        "hia/src/release_bundle/m15_checked_reply.hepta",
+        10899,
+        "51bc823570d8e6dc73c0ad1e7c2f8e9ef47c932da49372b9bc4139c39af7255e",
+    ),
+    (
+        "hia/src/release_bundle/m15_clock_interval.hepta",
+        7413,
+        "f30dbde8ab60b13e7e5ba7ee3782054e03cf07e85fac7086b7e9a403910e8a39",
+    ),
+    (
+        "hia/src/release_bundle/m15_protected_owner_binding.hepta",
+        11122,
+        "7bc3e4d1717094a6beb9da8f801a5c30d44a7e314c378f44363f8c16508a45d3",
+    ),
+    (
+        "hia/src/release_bundle/ordered_release_digest_256.hepta",
+        12820,
+        "4d5da03d6735fe546fb1b5df53836cd188a7cb5027e5a1bcc40198eba499e9cf",
+    ),
+    (
+        "hia/src/release_bundle/pq_bundle_callback_quorum.hepta",
+        354,
+        "6ae91a29da91d12c2d0b7b4b7246e6a9e05f0034ea0aacb01bf4359c108b5b25",
+    ),
+    (
+        "hia/src/release_bundle/pq_bundle_checkpoint.hepta",
+        6124,
+        "a423935319d0e1fc19e794977a5c211057b9abcee49bede6c051e68a42d92cec",
+    ),
+    (
+        "hia/src/release_bundle/pq_bundle_state.hepta",
+        11812,
+        "4442ef5abfcb8e6d9a535641818313733a80a81d3ca5a6a703b0ce39e2de8430",
+    ),
+    (
+        "hia/src/release_bundle/pq_quorum.hepta",
+        17305,
+        "8c3f530062e0bca5a0294edefff49606574282ade41e1b53c4921213a17f77b6",
+    ),
+    (
+        "hia/src/release_bundle/pq_role_identity.hepta",
+        3262,
+        "548daf91cf9ff84282e697e104f87d46dab94d910bdb10569e7c364d544e3926",
+    ),
+    (
+        "hia/src/release_bundle/pq_signature_set.hepta",
+        10008,
+        "d3c9ccedf81fedf92fdd3eff2182861e1fa1962fcae1f1b007cbbdefa5e2973c",
+    ),
+    (
+        "hia/src/release_bundle/pq_signing_message.hepta",
+        3862,
+        "cb5553b301169686e64755977869d49984251d038270fb9bcb3db8845d4ddd30",
+    ),
+    (
+        "hia/src/release_bundle/raw_artifact_sha256.hepta",
+        7614,
+        "d8a8e2552d8adf153c7b7b7e7df35e9fddd0b477e56a27843ad89c01780b93aa",
+    ),
+    (
+        "hia/src/release_bundle/root_envelope_v3.hepta",
+        27251,
+        "945ffa58a7517f14ef10bd75709fca0d6bb930951bca1f196ff0846e8df0457e",
+    ),
+    (
+        "hia/src/release_bundle/root_recovery_checkpoint_v3.hepta",
+        28452,
+        "7482290051501bac63c7f43e81d748a37459ca69b1438744ec61e055135efa18",
+    ),
+    (
+        "hia/src/release_bundle/root_release_intent_v3.hepta",
+        15648,
+        "da6ca480104bcc69608df51f245196f3003bf3da7fe3c036cd6a68332c0d8169",
+    ),
+    (
+        "hia/src/release_bundle/root_state_codec_v3.hepta",
+        31522,
+        "2f06489fa45b260338e8b922de74d84e904346b028a3398eb44451581825bec9",
+    ),
+    (
+        "hia/src/release_bundle/root_successor_identity_v3.hepta",
+        19922,
+        "9f89a2eaf5ca4bae9a3b7f7f336f8bb7f7b82e9c88d143f92deb8f5aa5b511ad",
+    ),
+    (
+        "hia/src/release_bundle/sbom_admission.hepta",
+        11289,
+        "2041349f0d9d5347125b5d0c443b50cedc584569432c7ee28129f4e99d377939",
+    ),
+    (
         "hia/src/release_bundle/sbom_digest.hepta",
         18482,
         "acefb203f3b6f6995a34c5911ccb83e887f9cdfbd08ecd2656b86baa920daa3d",
+    ),
+    (
+        "hia/src/release_bundle/sbom_ordered_256.hepta",
+        317,
+        "09b44027ccf27256df34dafc8fe8936ef2894f4b08063de0a4302fac16a3e3c5",
+    ),
+    (
+        "hia/src/release_bundle/sha512_transcript_bootstrap.hepta",
+        4446,
+        "32165778e46c19e819c4f8969758a5c27cb1619761cfd8d675859c20baf561d8",
+    ),
+    (
+        "hia/src/release_bundle/unsigned_candidate.hepta",
+        14060,
+        "c17c248cd0ac713467b65988d14df1bb273c10d70a41510c4c98e6be7aef7a5a",
+    ),
+    (
+        "hia/src/release_bundle/unsigned_candidate_128.hepta",
+        26949,
+        "fdc04164b4e8220f657842c380dd14fd05427de994981957c9d6115534faf1da",
+    ),
+    (
+        "hia/src/release_bundle/unsigned_candidate_256.hepta",
+        22724,
+        "f974c394f429269ce71c95ab933b8e673788e86c525e49b7611ee672ea2f6ea5",
+    ),
+    (
+        "hia/src/release_bundle/unsigned_prefix.hepta",
+        11107,
+        "2eea4cff4228500e0d8d0d9653276ecc3b24bf4103219e43d5903645e5602a6a",
+    ),
+    (
+        "hia/src/research_protocol/authority.hepta",
+        33867,
+        "a7e8c30a861a22bdc89cdcbdd3686cb341a4b45f497a3dbb2cec86bb1b644538",
+    ),
+    (
+        "hia/src/research_protocol/canonical.hepta",
+        35443,
+        "ac09a15d2b4f3c45cc1107867130d4d349b566bf60b6b3179944fa07d5513776",
+    ),
+    (
+        "hia/src/research_protocol/command.hepta",
+        74268,
+        "4927bd11a4e630d99af65c2b8c66a5f681d51b30b1dd5c9475c9467ae5f27e87",
+    ),
+    (
+        "hia/src/research_protocol/external_key.hepta",
+        18789,
+        "b39dd6d5e5a116c28f91a16adc184b8e69df025cada00918cfe141ee564e32af",
+    ),
+    (
+        "hia/src/research_protocol/hash.hepta",
+        8722,
+        "35c30130869b2fcb61abcbe38bcc80ffdde22f865109fc7bc842da27c35fdd6c",
+    ),
+    (
+        "hia/src/research_protocol/hepta_artifact_check.hepta",
+        8880,
+        "a2930d1d51f10a1778b78d76dc1559ee097af99c33a9d6f755f6d8cc31ab9cbb",
+    ),
+    (
+        "hia/src/research_protocol/hepta_artifact_checked_value.hepta",
+        792,
+        "993b0127decc21edc307707ef72b3ec53f1ce82f3163c75aa8b257b4df311b0d",
+    ),
+    (
+        "hia/src/research_protocol/hepta_artifact_value.hepta",
+        9653,
+        "4f9a978623edf26bec405f9d2acc7674975b52aab4641ba7eead17bb1893899b",
+    ),
+    (
+        "hia/src/research_protocol/payload.hepta",
+        146019,
+        "70f67ac299ef457a5dccf22132ab5821f9d2c23a3f7fdcf08fa8a8cf6a4010d2",
+    ),
+    (
+        "hia/src/research_protocol/state_graph.hepta",
+        56900,
+        "86c60b225638d567a8c8b08fbe83317f361f5fbe9662bff78b7722854fbf2742",
+    ),
+    (
+        "hia/src/research_protocol/state_index.hepta",
+        44652,
+        "23a9564937e71f3e44f47d2114221d52b425bce05e02e0078e853bb3f19a01b8",
+    ),
+    (
+        "hia/src/research_protocol/state_query.hepta",
+        24245,
+        "500f5048e832d16d32969f6c13db4c71cdbedeb9dc20b0e088b2b57f6064d812",
+    ),
+    (
+        "hia/src/research_protocol/state_transition.hepta",
+        79430,
+        "98b59113e9f63ad682c56856ea657564400d6d0f427f21b7a016ac3d54134665",
+    ),
+    (
+        "hia/src/research_protocol/state_values.hepta",
+        40273,
+        "ccfab3333323a379e784d91bfdf377d6756067196ed53e0b1b93bbc0770c8419",
+    ),
+    (
+        "hia/src/service_settlement/arithmetic.hepta",
+        28854,
+        "6563dcb31fb190e74a32828a5641df6a12a5c399cea268e3f75566ba91282fb5",
+    ),
+    (
+        "hia/src/service_settlement/bilateral.hepta",
+        23433,
+        "57b36d33e4b27ae317cb03ca7581a3484d7064b5260719354f25a4cdfd3e02e4",
     ),
     (
         "hia/src/service_settlement/codec.hepta",
@@ -9417,9 +12277,294 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "e7d413b363a660477d483b21062faac1a608760be9052bc22bd624a71e3918da",
     ),
     (
+        "hia/src/service_settlement/engine_control.hepta",
+        78271,
+        "2bd4af2969604516b71db01b937e28bb5391724925c445dc114031769c576dd6",
+    ),
+    (
+        "hia/src/service_settlement/generation_event_codec_v2.hepta",
+        12105,
+        "8720dcc42a5146070357ee5c47d79043ae8872963994d65b29c22cd2b9bb6ce0",
+    ),
+    (
+        "hia/src/service_settlement/generation_event_root_v2.hepta",
+        4216,
+        "d3737d511abfb70d980322d1641d469f2075f37662d31c445c38f78cf249cb99",
+    ),
+    (
+        "hia/src/service_settlement/generation_journal_append_v2.hepta",
+        6000,
+        "fa10a7b17cf5f778dc27858b654f2a0c8f652a672c492ce97aff3c4c470d94c5",
+    ),
+    (
+        "hia/src/service_settlement/generation_journal_boundary_v2.hepta",
+        5169,
+        "103050875ee53bf689476246ab9d2a55da562c59669e87f0f3e8fe7703c61f8f",
+    ),
+    (
+        "hia/src/service_settlement/generation_journal_row_v2.hepta",
+        5547,
+        "b37ba88e57bc5df8eecd050f2347dd3c7ba955eda3a6490feed8c98e8c6cf6c8",
+    ),
+    (
+        "hia/src/service_settlement/generation_native_lifecycle_v2.hepta",
+        6299,
+        "407586ad68769cdd5e50b78b01ce713a3de197942f82ab8ce87fe81fe5b57ba9",
+    ),
+    (
+        "hia/src/service_settlement/generation_native_prefix_v2.hepta",
+        9501,
+        "b55deaa74c5bec8844ed954f8bee5082d2653baa8e0314b92a57ac83b948232f",
+    ),
+    (
+        "hia/src/service_settlement/generation_native_suffix_v2.hepta",
+        11750,
+        "cebbb96ce684ca59244ecb4ab962cf8a81f6c8a0c479724e4ad12019342ce55d",
+    ),
+    (
+        "hia/src/service_settlement/generation_recovery_checkpoint_v3.hepta",
+        6257,
+        "e6a0abde3d13699feae44e1595340aea6aa84f31f45ece5c81dd33f642d63412",
+    ),
+    (
+        "hia/src/service_settlement/generation_recovery_context_v3.hepta",
+        3303,
+        "58da77d865ccce74199214e9a5336a4c078801327a0c7f64617bf77d6069bc18",
+    ),
+    (
+        "hia/src/service_settlement/generation_recovery_match_v3.hepta",
+        5007,
+        "5d790d667802ffbd2e07b51bfd32e4cfba85c950f7d8b292e7c6660efcfb1e2b",
+    ),
+    (
+        "hia/src/service_settlement/generation_replay_dispatch_v2.hepta",
+        24466,
+        "8dcae3871978259511e6fb823accabc5a2207f42220e1efff5f23e5a2ca2d82e",
+    ),
+    (
+        "hia/src/service_settlement/generation_replay_identity_index_v2.hepta",
+        8961,
+        "110256beffbc08fdf26edce1423644c8f2f90d0f14335f7a844977faebcd5b8d",
+    ),
+    (
+        "hia/src/service_settlement/generation_replay_intent_v2.hepta",
+        8510,
+        "b9294d8044b0202bfa9713da820e0b95dfc75f8b4883ec2db037d783450955cf",
+    ),
+    (
+        "hia/src/service_settlement/generation_replay_local_v2.hepta",
+        11210,
+        "4518a88d88f46033d2b44289ab7a124f52e8f07f4e60aab0e69e795ecc9e1b3a",
+    ),
+    (
+        "hia/src/service_settlement/generation_replay_payment_v2.hepta",
+        6681,
+        "bb1f0c7f7ee787a62634c872020f4d9ae6a5ccd2736640c7083022bddda3c44e",
+    ),
+    (
+        "hia/src/service_settlement/generation_replay_prepare_v2.hepta",
+        11040,
+        "2855151e45e82186fc9cba6af6a82b26a7f37fc3c742636d1b69fe5577ccf01e",
+    ),
+    (
+        "hia/src/service_settlement/generation_replay_settlement_v2.hepta",
+        8938,
+        "ddb7053bdf4b113960f801c05e967b29696e0a7f75be257ac35915a99216d97f",
+    ),
+    (
+        "hia/src/service_settlement/generation_replay_verified_v2.hepta",
+        11199,
+        "4e0fd61eba845004ff8305f34a0d62d6c4f1c9fb1cd65127dc72fc3eb3830aad",
+    ),
+    (
+        "hia/src/service_settlement/generation_two_record_payment_v2.hepta",
+        7772,
+        "ac775788f6e6cf13bddd91001a4e28053234992335d052cbd2359da0d8572ace",
+    ),
+    (
+        "hia/src/service_settlement/generation_two_record_prefix_v2.hepta",
+        13488,
+        "b9b8bea393e90ed7896eed47b1f526bc8a27cb1cd7733dfb66cba426820e1f12",
+    ),
+    (
+        "hia/src/service_settlement/generation_two_record_route_v2.hepta",
+        14414,
+        "a4c74ad875502d198b984031c07f1920a1512a95cae9b2be94e83459716ab8c6",
+    ),
+    (
+        "hia/src/service_settlement/generation_two_record_verified_settlement_v2.hepta",
+        16406,
+        "020a33e0e5a4e37b06a289b4637c08cb28b30806beded9e5b6d00be23056edd7",
+    ),
+    (
         "hia/src/service_settlement/payment_report_v1.hepta",
         27995,
         "13036827a678794c05fcf4a4785eb2f6cf6f9a62631aea6c728b452207342cbc",
+    ),
+    (
+        "hia/src/service_settlement/receipt.hepta",
+        52390,
+        "5aa5bdd779e87de753eff5f66c07ea1319e3550f5f5ad3042f3bf5f3e729d8b1",
+    ),
+    (
+        "hia/src/service_settlement/receipt_owned.hepta",
+        13862,
+        "aa607a3fa0c965e4fbfccf7435a6c23765b56953d68cbb43a563575cf82b8fc0",
+    ),
+    (
+        "hia/src/service_settlement/rollup.hepta",
+        54340,
+        "02b89c19e75bbbf2486c70a2aeac0d18ca1623ef7c8f4f1e1fc4fada06f499df",
+    ),
+    (
+        "hia/src/service_settlement/settle.hepta",
+        78392,
+        "f28d74da55bac362dce24ba597a707e4327c9bb8f4b384f08733760f9967830d",
+    ),
+    (
+        "hia/src/service_settlement/task_operation_binding_v2.hepta",
+        9012,
+        "5ca3978b121283f286a9a241da6460a1faa8a13700f339b26012087e54001f07",
+    ),
+    (
+        "hia/src/service_settlement/trust.hepta",
+        60835,
+        "fd554e1de98a1f8bf7d8d5c86413578a84e53d75e77c76324d802072d0303d18",
+    ),
+    (
+        "hia/src/service_settlement/trust_owned.hepta",
+        5462,
+        "713b0961839f200c57843b1f223cc8c541ef00314252ebdfe49577859ac64095",
+    ),
+    (
+        "hia/src/service_settlement/usage.hepta",
+        60325,
+        "7b9674ba658acb495c029bce678e0302998f4c6b65dc118a490352825a0b0231",
+    ),
+    (
+        "hia/src/service_settlement/values.hepta",
+        36050,
+        "5ac340fe8fefd92eb84bfd79957f389d095b6fb0de2459e3be0b7f7da585317b",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/close_collect_replay.hepta",
+        9052,
+        "fa15ca7567de985eea843ea950a4b609505160acff5ec9ce5e89016f72626a98",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/cumulative_record_replay.hepta",
+        7734,
+        "bf5232cf53e00c08af189fcc18bccc4a84300ac8e6bb1af058feca5df6aaa388",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/handle_record_replay.hepta",
+        9769,
+        "a70c7bb23e5a384a65cb8c92015661c4f1f11f72c7430de7cfa7f873fa04d202",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/handle_replay.hepta",
+        7131,
+        "054b62d67ee7a7ca2f8d67a16e62dcb458f6d1991e46f0e03c580ff937367fb7",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/lifecycle_json_emit.hepta",
+        26848,
+        "5de9cc753f38344b7dec1a752ce2537d224283934409234c5ee09048039aa203",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/lifecycle_json_size.hepta",
+        9417,
+        "3da9515230ce4dfee2d9f610fe05d4b15858da209e5eeeac2a8ca6b16ad5a6a8",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/mutation_record_replay.hepta",
+        13251,
+        "bc9ceebd387ef3f36ee6efc1320e59b1563a3aac0cc24e663a9b5f33919a5b51",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/observed_bind_replay.hepta",
+        17367,
+        "b483ed9131bf64d9bba1e58dfa4f9864aa2c6ccfbf08f5d84d2636b6737e1c0e",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/owned_last_close.hepta",
+        20735,
+        "be7fea0dd68811b56f2e72b2e5859f2205cf6cc8dbb41bd9667dbacce81c9eed",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/physical_wal_observation.hepta",
+        12019,
+        "a7674b7256dbb1bc7d836da808651bb8bec2c3ea11c288eb64021326b86a325f",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/real_vfs_receipt_fold.hepta",
+        6764,
+        "80758aad93616f6b9e2ba26991a523c10adfc1dceeb74ecd4e904d8a6c5958ea",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/record_evidence.hepta",
+        7579,
+        "bdd6e42c0e812de3ba8a8587fff32fd661608693729fbd0bca7abfd4d61e93ce",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/release_pending_replay.hepta",
+        6155,
+        "07c7de2e91ac1e460a69be694632f67a80b42293bdce2b28ddef1b16f1ce00b3",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/reservation_replay.hepta",
+        5354,
+        "88e2b3a033d3dede537098e05c5890ff58d6dfe3fb61809a779841cc94fd3a02",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/retained_lifecycle_json.hepta",
+        1762,
+        "ea2edd4d653958cc7fd2e7835594f8b2710a83efc27f13b6656c79f483a91783",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/shm_record_replay.hepta",
+        9011,
+        "90a219d2acf7ae26b43a5bbccdb41f743a42b9a2dab2a063234b8591c8930915",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/shm_replay.hepta",
+        11329,
+        "747c8df844ee7287f925667ca800ccdff311a0e48dceaf28b7e9ee3df9d2295f",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/stat_bound_replay.hepta",
+        4827,
+        "cd4e824a576dbef8669ab22152532d302f6d6738d28c069f36dc410b5463c565",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/two_shm_replay.hepta",
+        9908,
+        "e259571b2ae113cd7347874c96f54c1856159c3949f1f80d88ff8eafc0af2668",
+    ),
+    (
+        "hia/src/sqlite_io_boundary/typed_record_evidence.hepta",
+        2644,
+        "2e2f0dc6fed4961dbc5de19c6b4baf2fc61bb641142892e26442da2883564cae",
+    ),
+    (
+        "hia/src/state/cell_held_rows.hepta",
+        11803,
+        "e42611779f0646e377a0c8c1acd4604cad0de41b43dec29ebb8f0bded34def97",
+    ),
+    (
+        "hia/src/state/cell_held_train.hepta",
+        7882,
+        "0b9e37e3205b5b640fa3fc7c744bea6747dc25f4d2d2941075c6c328fd4618fc",
+    ),
+    (
+        "hia/src/state/cell_scalar_products.hepta",
+        5106,
+        "b3125aecdb80e3ca25a380cf781c4206fc6d7b19886806dee0b68da15946f45d",
+    ),
+    (
+        "hia/src/state/cell_source_train.hepta",
+        26678,
+        "fff00d7530fb1cae8b7a635e77c0687b831b26d05ab7b95680f724484d7136a1",
     ),
     (
         "hia/src/state/integer_evolution_binding.hepta",
@@ -9430,6 +12575,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/src/state/integer_evolution_derive.hepta",
         10818,
         "3e562205109ffa6676e00b02d348268249fb13029d3732aff976db09a038c696",
+    ),
+    (
+        "hia/src/state/integer_factor_binding.hepta",
+        45363,
+        "ab96a8964b154084eee0284f5c13840c35910a1d9ab0062f9759a64c72cb8f37",
     ),
     (
         "hia/src/state/integer_model_codec.hepta",
@@ -9447,9 +12597,29 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "9ee84012c3f66dbd3eb07493905ec097177b55c36077ba69f1a872f935804f15",
     ),
     (
+        "hia/src/state/integer_model_project.hepta",
+        19528,
+        "028636f883eeb3da31933ca6314e3a58713b15f998c50cdbd38e1463e75da5fe",
+    ),
+    (
+        "hia/src/state/integer_model_select.hepta",
+        13169,
+        "0f34424d5032b604c944664d025a137d0cfa2f3a677ea05640a3e42b5b479931",
+    ),
+    (
         "hia/src/state/integer_training_backward.hepta",
         12803,
         "4f14389112b7b5d4ead08e2e5cbbe934f4d04641178e818fe83c70db5fe08e42",
+    ),
+    (
+        "hia/src/state/integer_training_batch_update.hepta",
+        12789,
+        "f30857928ed01ff8671c4d9ec5eb8c4cec68f7dd2d76b683609227d84f7c47a2",
+    ),
+    (
+        "hia/src/state/integer_training_fused.hepta",
+        5208,
+        "516056b0c048468760003c76888d91e511f3a372d964ea4ed5eeb52d2a7bfe07",
     ),
     (
         "hia/src/state/json_string.hepta",
@@ -9457,14 +12627,294 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "cfc6dc4302db90b8e183532f7e46ee757850a719f194dbd08ce4581d5f835fbd",
     ),
     (
+        "hia/src/state/json_value.hepta",
+        48938,
+        "8bd1366dbc5e83461b12c1e1c6387356bf31ef5792268381993dc70aa3e668aa",
+    ),
+    (
+        "hia/src/state/routed_int257_batch_preparation.hepta",
+        12719,
+        "b9fa6cf926d33d36772be08fa62d0f13f45eb2ac70f4ca5132202b3058c916de",
+    ),
+    (
+        "hia/src/state/routed_int257_direct.hepta",
+        8957,
+        "addd9125a2bce9451dfe4b9615b0953ef6c6c98ceb2bbd09a5c42335e7895bbc",
+    ),
+    (
+        "hia/src/state/routed_int257_factor_preparation.hepta",
+        8997,
+        "5d96c990c9c1c334ce0c0e4937b289d8e1dd7fb66ff0d453d325a0e866738413",
+    ),
+    (
+        "hia/src/state/routed_int257_factored.hepta",
+        11391,
+        "e0951839cc0c6b95f1fe9dc0d1664b845f0701022f59b51c579043bb3e8f1aba",
+    ),
+    (
+        "hia/src/state/routed_int257_factored_multibatch.hepta",
+        11806,
+        "cce7a6f8ce60d4fcff88d930014f874af2a7ed72a7a20742f6429bcc6f6d8fdb",
+    ),
+    (
+        "hia/src/state/routed_int257_grouped.hepta",
+        13730,
+        "49b0c63840fc5acec31b08b92aeac99ff4ae14d49ac35be09e8667e1c5b66afe",
+    ),
+    (
+        "hia/src/state/routed_int257_grouped_multibatch.hepta",
+        12827,
+        "876f9dd7708a4e87dede0f9f64477b33d07066c28de9c1d78c90d2f365da18ab",
+    ),
+    (
+        "hia/src/state/routed_int257_model_commitment.hepta",
+        7717,
+        "a7e710c7e7dfa2a8d7211e952984eebba29ee85509c8e3ae39df369939654505",
+    ),
+    (
+        "hia/src/state/routed_int257_ordinary.hepta",
+        9052,
+        "c440bff6a36e0184a63c456965c6009fe17cbb1157741cf29e6ac5c2dd235156",
+    ),
+    (
+        "hia/src/state_import/checkpoint_context.hepta",
+        8577,
+        "bf76703ece6f7251fda38198cd832c7a2bfc573119d856531c839ef1cd565499",
+    ),
+    (
+        "hia/src/state_import/cutover_agreement_digest.hepta",
+        5283,
+        "d3a0fce3f58c423fce1f8e6f5594c3694613ce70d56722107c10e6bd5ca90f46",
+    ),
+    (
+        "hia/src/state_import/cutover_agreement_pin.hepta",
+        7575,
+        "11120622c0ae9429c99de675d37ca37f422e66fe1b7e2e550005dbd283ebadf8",
+    ),
+    (
+        "hia/src/state_import/cutover_attestation_shape.hepta",
+        2609,
+        "2dc308b70bfa89941377acad6a6962f9a8bca8ba487a563c7f90d2e277d5108f",
+    ),
+    (
+        "hia/src/state_import/cutover_observation_join.hepta",
+        11145,
+        "1f66575f5eda331f4d48787a987fde757bc35fdfe99a9ea570f654ec15d8a00b",
+    ),
+    (
+        "hia/src/state_import/cutover_signer_fold.hepta",
+        6227,
+        "030b5eab0d8e9618a6057ee08a9b95c19205befd5a1786f8ed1502b4b322b00d",
+    ),
+    (
+        "hia/src/state_import/durable_snapshot_shadow.hepta",
+        10147,
+        "0ad79418f3c505fc87493e32bc224e78404c307af500706066c9b7c3bf592b73",
+    ),
+    (
+        "hia/src/state_import/export_header_admission.hepta",
+        9368,
+        "67413dbb9800a860d5d4db9ba8c133ce40e47ba2a1061b61412ba9458af3c1cb",
+    ),
+    (
+        "hia/src/state_import/export_merkle_root.hepta",
+        8367,
+        "c4def921122e3f31fe2f0b32edca0a25393ba0419ddd9537227aa081294e4a4b",
+    ),
+    (
+        "hia/src/state_import/export_order_step.hepta",
+        8707,
+        "886e224763a755ea2d576d905143f06598881cbe4b0ec1fefb9ca5b8a38d7259",
+    ),
+    (
+        "hia/src/state_import/export_ordered_root_join.hepta",
+        8529,
+        "b4f0ac2a7b183e603e018e070d8c9c13c7a2032154f4fdac45897120e8d081dd",
+    ),
+    (
+        "hia/src/state_import/export_post_finality_fold.hepta",
+        50971,
+        "1c8adb5f050f72fe1bd68a08ed1b84fdc8cd3d28e1b77909d8d6e1baa5191963",
+    ),
+    (
+        "hia/src/state_import/export_row_validate.hepta",
+        8151,
+        "d65780da37f9cec24676f0f458d8c44eb3bfa301c43ce6396589ddc38a9cace8",
+    ),
+    (
+        "hia/src/state_import/finalized_export_header_digest.hepta",
+        6197,
+        "223a47dcf8e9c8e4211b632133c6e0c7c6b0d25f1241156799499ba3649dcb73",
+    ),
+    (
+        "hia/src/state_import/handoff_commitments.hepta",
+        12170,
+        "f93e0573e45c403535463af74697be124b068b653802557cce407aba8d333bdf",
+    ),
+    (
+        "hia/src/state_import/incremental_delta_base_witness.hepta",
+        8378,
+        "e9f22979e7a83aca6d004171f7d7b4a29e56bf35eb6496dc8ada3cef59de7218",
+    ),
+    (
+        "hia/src/state_import/incremental_delta_commitment.hepta",
+        20029,
+        "ffd36ef3f8715ce5fc61544e724227e899d319a2cdd2e68e8f9b6f265607965c",
+    ),
+    (
+        "hia/src/state_import/incremental_delta_derive_selectors.hepta",
+        6397,
+        "02b6e7758f587314afbdff92e9ac0efbe4b80cd7cf0d38e90fa1911e4f912aee",
+    ),
+    (
+        "hia/src/state_import/incremental_delta_header_validate.hepta",
+        16167,
+        "d0ec1bdd6f883c262a07c2af25a27f6d40180f39a65f9bf74f227f08b0653713",
+    ),
+    (
+        "hia/src/state_import/incremental_delta_projection_chain.hepta",
+        18044,
+        "4146be2ad9ee96d37b1b5607a24b1c0d3c352ea5ab125a33f6d4ba81e8951e7a",
+    ),
+    (
+        "hia/src/state_import/incremental_delta_target_projection.hepta",
+        17058,
+        "783ed21c1db0589c1592c744c023a42ee976cd76ae4332a6a384a86dd33444d5",
+    ),
+    (
+        "hia/src/state_import/incremental_delta_validate.hepta",
+        8266,
+        "e6f6273ccfa658437e3adc70a4da14e1e1aefd5b5a7868d1fbe975df8b6fea56",
+    ),
+    (
+        "hia/src/state_import/migration_plan.hepta",
+        11831,
+        "19e582b2506321170ada21b2759c274e43a87e78c5f68c991aab4d2e787fd93d",
+    ),
+    (
+        "hia/src/state_import/reserved_namespace.hepta",
+        24030,
+        "2329f97f55c6ee004e5349387c44d182986fde5614ade8f0e9e98c39f7c65554",
+    ),
+    (
+        "hia/src/state_import/target_delta_row_validate.hepta",
+        5799,
+        "0596844a84d9f7bfc98531a8e8ce21691e2d28fd707bd7af47bed1d9cbb8f78b",
+    ),
+    (
+        "hia/src/state_import/target_delta_rows_root.hepta",
+        15294,
+        "5b76d174ca8dd786af7c5fec7bec0fc2d1c1c0e34432eb4a076b31e7d8e3e669",
+    ),
+    (
+        "hia/src/task_kernel/archive_hash.hepta",
+        8087,
+        "2e39f5b7da3b8674ed4b1d30aa8e1ec4c5950686cf3fe17c7084511249ee5d3b",
+    ),
+    (
+        "hia/src/task_kernel/archive_inclusion_fold.hepta",
+        9580,
+        "b87ece65c4bf2c89e21acc03126557a947887bfe6161d4df98d51c61c6712182",
+    ),
+    (
+        "hia/src/task_kernel/archive_inclusion_header.hepta",
+        12798,
+        "de97fcab964795ee1fcf60e8b5641c0fca5fdc378ec1d73d7a33c697bdeabd1b",
+    ),
+    (
+        "hia/src/task_kernel/archive_inclusion_verify.hepta",
+        1884,
+        "44ec14e9b86dd78f437cbcb0922f72f6d88b16f08574d908f482fc452212e90d",
+    ),
+    (
+        "hia/src/task_kernel/archive_path.hepta",
+        7609,
+        "eb1f830f6629c17744d08ec393bfad13db20052f9b11cd5174626b87e1bcc282",
+    ),
+    (
+        "hia/src/task_kernel/archive_retained_plan.hepta",
+        311,
+        "dbd9ecf5004db13a5675f121d6da823ae162383f07e40c1d33d770325acbce8f",
+    ),
+    (
+        "hia/src/task_kernel/archive_sealed_plan.hepta",
+        324,
+        "10f57da6bc7a926decc6cc0312eea362287d15fb6f0c5a3066d26069eb08a445",
+    ),
+    (
+        "hia/src/task_kernel/archive_selection.hepta",
+        30691,
+        "073f560ffeab16bb24529d8b9c4fd0b8245ad8d67ec344c6d8741c84729b984f",
+    ),
+    (
+        "hia/src/task_kernel/archive_singleton_batch.hepta",
+        18435,
+        "b40172877e5110ff52b89febd618b0edddccc83fcd3e0063682edd3bb3b0f70a",
+    ),
+    (
+        "hia/src/task_kernel/archive_store_audit.hepta",
+        23332,
+        "5c808a65a959797b095e0e4748f4986289699d4d194396471f73a8aca54ecc48",
+    ),
+    (
+        "hia/src/task_kernel/archive_store_generation.hepta",
+        21696,
+        "17a521eb0f1b3957ecf1c1660759573f490682b1bcaeaef9b16879a012ec0199",
+    ),
+    (
+        "hia/src/task_kernel/archive_store_inventory.hepta",
+        14788,
+        "8620bbadaa379581c5b88773c169e0b5a1c8933473d1c44c595b674093429c77",
+    ),
+    (
+        "hia/src/task_kernel/archive_store_seal_chain.hepta",
+        10854,
+        "c49757b7482e2e5b41aaae0d398d3a5795f796bc6c4aa16bf4cd520f876cb147",
+    ),
+    (
+        "hia/src/task_kernel/archive_typed_selection.hepta",
+        26173,
+        "ac0b33a3afc4ae8ebc1f9102f492cb4a2cf5ee18dca9319b98057bcce03d4462",
+    ),
+    (
+        "hia/src/task_kernel/archive_variable_batch.hepta",
+        21211,
+        "5fcf44e1b0302ddb231eb850a059715783a43b7221dff601d058c898306aa11c",
+    ),
+    (
         "hia/src/transport/authenticated_request.hepta",
         205301,
         "230c616627c6ae6a5e4fced813bfb484a37c1bb5f2275d60c7a97ae4c5a985bc",
     ),
     (
+        "hia/src/transport/authenticated_response.hepta",
+        59636,
+        "439c4fd51200decb810f180e8c52162dbc0c802e00158add0635cbd4e9c3d5e0",
+    ),
+    (
+        "hia/src/transport/signed_response.hepta",
+        25551,
+        "ff5e4304e3d62213cca3e15d143885179fb78552b289f772993f38c34ff0a876",
+    ),
+    (
         "hia/src/types/market_reputation.hepta",
         2184,
         "859d3842adf2305ffa71ebbab575ec26d3660ca682f9d4403fd326a19755caba",
+    ),
+    (
+        "hia/src/types/relay_auth_history.hepta",
+        41912,
+        "3c01d9e93cb79c963fbd773ecbea08fd073d47f05339db71b96325905baf143b",
+    ),
+    (
+        "hia/src/types/relay_auth_preflight.hepta",
+        15126,
+        "c42d1dd6d163c6180bb950ad3ba95a230f2d40f50783f1c65ffa8bca7dae3581",
+    ),
+    (
+        "hia/src/types/relay_auth_values.hepta",
+        23182,
+        "4b959fc5e3617e22ed7d36dd43e354658b0a42789a3c1c7360d03e23242da926",
     ),
     (
         "hia/src/types/request_status.hepta",
@@ -9477,9 +12927,59 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "4f5510cb0d0f34db8319b573d9c1c48f62ee6f0f2e054f3ca2ca39a4a5e01e10",
     ),
     (
+        "hia/src/types/transcript.hepta",
+        73984,
+        "3b731a20d79e5fd54361c7b48490bd7bd8cf47e652120a8b6ae6cc1d8a448468",
+    ),
+    (
+        "hia/src/types/transfer.hepta",
+        53284,
+        "3cf8c23d7c0652e1e82bf0e36b9a3401bfecf3a38580e6bcbb556b149641caf4",
+    ),
+    (
+        "hia/src/verification/challenge_book.hepta",
+        21641,
+        "f7ba1df5bfedf74a393cfc8ed658f47c52ef0cf6732327b7637914eb3dbde594",
+    ),
+    (
+        "hia/src/verification/challenge_record.hepta",
+        26239,
+        "aaad53631159a9be63a821a4014937501cb116a9786be5915108d6b3dcf527aa",
+    ),
+    (
+        "hia/src/verification/closed_round.hepta",
+        19992,
+        "59a8334c55c10bb4dfc0284b714e0a19a9ea96ea67ed1f78f08ddcbcc0d2a6f2",
+    ),
+    (
         "hia/src/verification/integer_linear_context.hepta",
         22718,
         "f4ce28f24228b985d13b7f9c3ec60c132d12170b9f7519aa702099bab37f25e2",
+    ),
+    (
+        "hia/src/verification/integer_linear_normal.hepta",
+        16535,
+        "f154cd3de2fc51d14a02cf61792d20ba098436f1da77da9050737eaec25e00da",
+    ),
+    (
+        "hia/src/verification/integer_linear_verify.hepta",
+        81089,
+        "8028837407549b493bad0a5fb66e94c1f662c12feb1264c7b763f1ca91e93745",
+    ),
+    (
+        "hia/src/verification/profile_registry.hepta",
+        15722,
+        "f04efbc87164e2688e8ba0f61a6f005cd3f71a78cc212764af46b401b8882750",
+    ),
+    (
+        "hia/src/verification/statement_preflight.hepta",
+        20691,
+        "6a67ef57fd0a6bad04f2a9b3228393cd7cf424944ae342e9fc74c48428b9f7b9",
+    ),
+    (
+        "hia/src/work/verify.hepta",
+        37302,
+        "7f3d088b2bf3f8a275721d95a6bcb43da8e24800d3465b7ecb6208d567dc9ba1",
     ),
     (
         "hia/src/worker_agent/ack_flush_verdict.hepta",
@@ -9487,9 +12987,19 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "0e6faac9abbd48f7f32c1baa156ef914418fb69781cc7ca44a6bbb3610cf329c",
     ),
     (
+        "hia/src/worker_agent/ack_publish_receipt.hepta",
+        4236,
+        "358692e70ffce63d0e52580c864db80c2346a48444ec4b50122c8d1a2aef6344",
+    ),
+    (
         "hia/src/worker_agent/adapter_attempt_transition.hepta",
         5403,
         "4ac3cfb3cac10e7f90241579288d9d4cc8db4dc39c6469a5a72503c2a2a17673",
+    ),
+    (
+        "hia/src/worker_agent/adapter_error_truncate.hepta",
+        5646,
+        "2c69dd225a310690f3a8dff8c3b781037f4b3c2b201d0b1923b11e315d6a42e5",
     ),
     (
         "hia/src/worker_agent/adapter_error_truncate_v2.hepta",
@@ -9512,6 +13022,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "6b355e0a43057b24e8ef7f60975db5fc77f0405d4129f51c30a73df919d8ffd8",
     ),
     (
+        "hia/src/worker_agent/adapter_tx_receipt.hepta",
+        70090,
+        "edd9688dba9f630889789c11439d895d8ca1c5cc70c4ec1eef369bc2587575a6",
+    ),
+    (
         "hia/src/worker_agent/assigned_eligibility.hepta",
         6934,
         "dc0c885ea23596577038f6aad8e294891329ea675cd3e72a32f6b5cf645f4d3e",
@@ -9532,9 +13047,29 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "0ea9a6770c8f16c688e39a4c41af8247c45a4d45f8b21957e484c8cd66721944",
     ),
     (
+        "hia/src/worker_agent/audit_export_preselection.hepta",
+        376,
+        "23206f1845397e05653d30cf37fa007b46a025a3a4da1b9a91686de9d275b4fa",
+    ),
+    (
+        "hia/src/worker_agent/audit_export_row_decode.hepta",
+        30480,
+        "76666d1ec1b99b1ed1564f88cf7daf026e66a7f64979eaa88c59ca50ea638923",
+    ),
+    (
+        "hia/src/worker_agent/audit_export_row_lines_v2.hepta",
+        11781,
+        "1a09d58b1658c599374ef35268ba0dbc8f3096f979be17188c26d587d1b0f929",
+    ),
+    (
         "hia/src/worker_agent/audit_export_transaction.hepta",
         17299,
         "170bc3f8942fc597a4f921a0a690436cbe8105004851fd7630a91217ff76161c",
+    ),
+    (
+        "hia/src/worker_agent/audit_index_decode.hepta",
+        33428,
+        "c4b2b29bcde6e82b8150840ca9528c635da1817e7768b140e3c0dea03d7b03ff",
     ),
     (
         "hia/src/worker_agent/audit_index_group.hepta",
@@ -9575,6 +13110,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/src/worker_agent/audit_index_wire_measure.md",
         2797,
         "03c5338dc66b4851ec73fd855f2847680c70a21f209e6665a57f849a8a251a17",
+    ),
+    (
+        "hia/src/worker_agent/audit_jsonl_batch.hepta",
+        16336,
+        "a2df690ad3dfc5b8f73dd961a269c67d2ff18ab40e651be1f14f7e4b6514ab6b",
     ),
     (
         "hia/src/worker_agent/audit_jsonl_line.hepta",
@@ -9620,6 +13160,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/src/worker_agent/audit_metadata_normalize.hepta",
         10356,
         "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9",
+    ),
+    (
+        "hia/src/worker_agent/audit_owned_entry.hepta",
+        1518,
+        "5e6d4e99225f4378659308153c10ca003a645159f7219adc32d2b95d8914621f",
     ),
     (
         "hia/src/worker_agent/audit_path_format.hepta",
@@ -9747,6 +13292,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "529a982e04523f334c3c05e28af11738b26a0bec3238cc02f2e6f9f7b4a30a66",
     ),
     (
+        "hia/src/worker_agent/journal_ack_contains.hepta",
+        3628,
+        "c5257ddd861ccf168ca806b3a865a2e56d351a657ff3130a5de6bf1a2f21d6f3",
+    ),
+    (
         "hia/src/worker_agent/journal_ack_record_decode.hepta",
         71098,
         "b41135f5f0b7f95e807df2a6492d82f5191d21c5dc7af771e7a886761922bde1",
@@ -9755,6 +13305,16 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/src/worker_agent/journal_ack_record_encode.hepta",
         38880,
         "27a68948b567a3c5f1bc76f9950d9bc53d9c63ff35c9fb588e503a3496207eb1",
+    ),
+    (
+        "hia/src/worker_agent/journal_ack_set.hepta",
+        21276,
+        "3c062f4f25d426aa5f0fcf6ab5644cc58ba0c9c212bba0bcf8e2e745daac12af",
+    ),
+    (
+        "hia/src/worker_agent/journal_ack_typed.hepta",
+        13064,
+        "287251058649d34fbdc0dc390ef23aa738eb927265c14817181f5cc5415e5524",
     ),
     (
         "hia/src/worker_agent/journal_append_line_break.hepta",
@@ -9770,6 +13330,36 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/src/worker_agent/journal_append_policy.hepta",
         7838,
         "d0854d13c34e82573b464934fba5ed5d4e7d699f54409ba818efd444c0c60bc2",
+    ),
+    (
+        "hia/src/worker_agent/journal_audit_dto.hepta",
+        54890,
+        "95a0e9626e6876145dd1e2ddfa320ea04e504e1e8f184b0e724ceb2c1e479d57",
+    ),
+    (
+        "hia/src/worker_agent/journal_audit_dto_ordered_fields_v2.hepta",
+        7632,
+        "a1eaca960e61c190dcc15e12ff61447ddf3963220c695319e3468c9832dc0546",
+    ),
+    (
+        "hia/src/worker_agent/journal_audit_dto_reputation_v3.hepta",
+        13187,
+        "2210f8b0e52de7ad17870a506103b88f64c944d82b124c58086b2e1379c368d9",
+    ),
+    (
+        "hia/src/worker_agent/journal_audit_export.hepta",
+        18552,
+        "3beabb884a4bd1248ad7fda9f8b283c4dfb10e5c4e8f531322ceb67d7d10005e",
+    ),
+    (
+        "hia/src/worker_agent/journal_audit_export_v2.hepta",
+        8117,
+        "776eb7e053854d1cd51b8faaf1aae0e4a10de86c085e0e519155c38af1a592e0",
+    ),
+    (
+        "hia/src/worker_agent/journal_audit_export_v3.hepta",
+        23698,
+        "c5b0da46afc1d227545b759f13a402b25ee9270a7d77dfdb2f92ecd424eea4d0",
     ),
     (
         "hia/src/worker_agent/journal_blank_record.hepta",
@@ -9792,9 +13382,29 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "290fb15b76b6dad60c004000fc555314c46f4a542c5a7fa02ac2655a1b3f3b37",
     ),
     (
+        "hia/src/worker_agent/journal_ingress_encode.hepta",
+        45077,
+        "fe0f00f2b4897a12961b550246a35a3fb9207e074484f59dfd908b7242ed374e",
+    ),
+    (
+        "hia/src/worker_agent/journal_ingress_pack.hepta",
+        14809,
+        "53c0dbecaedfe9d0a2fd6030405517df791d93f6021bfe1b3b18a34b4e3c1bf1",
+    ),
+    (
+        "hia/src/worker_agent/journal_ingress_record_decode.hepta",
+        209607,
+        "b38b44d071ca78d6a015b07cdd67c6d9c8cb10a8298d5dea025c5e1ed849ca14",
+    ),
+    (
         "hia/src/worker_agent/journal_line_frame.hepta",
         5284,
         "f8cdc9694c0b039e6d7a0951a7c551b6c6e1e800cce4b67473435b0b061d5c5d",
+    ),
+    (
+        "hia/src/worker_agent/journal_lines_plan.hepta",
+        12008,
+        "5e54a2c124e9a9bd2e68a18e33245d4bb345b07ec6866e01b3ec45647a810612",
     ),
     (
         "hia/src/worker_agent/journal_log_record_encode.hepta",
@@ -9820,6 +13430,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/src/worker_agent/journal_record_capacity.md",
         756,
         "c07a8e3d334075f26818f076b726ce7c5f1aae0c1c15c1412a9bf56a78448f08",
+    ),
+    (
+        "hia/src/worker_agent/journal_snapshot_digest.hepta",
+        2717,
+        "8dcb64fbb26a3a8bb3ee052b5fd830718608fa795f5eb706cde5840f9505a9ad",
     ),
     (
         "hia/src/worker_agent/journal_state_parse.hepta",
@@ -9872,6 +13487,21 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "ca4c332a8f892ce370daf719a9b9f6a24e43e9d780ef1ac7fffe9e658a1f414c",
     ),
     (
+        "hia/src/worker_agent/persisted_ack_span.hepta",
+        4622,
+        "644f21933506fcade02b22b7b659e9f8f1317915c62ec26eae15da926c2cda93",
+    ),
+    (
+        "hia/src/worker_agent/proc_children.hepta",
+        25811,
+        "012f78d32ffb208fde406f470386164661a1b12682a304185dc24148c35424e3",
+    ),
+    (
+        "hia/src/worker_agent/proc_identity.hepta",
+        9430,
+        "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37",
+    ),
+    (
         "hia/src/worker_agent/shell_program.hepta",
         9852,
         "f5922868394b3d7cdefa142c79b994583a360992d46e98c558f356f5cbbdc3a6",
@@ -9897,9 +13527,29 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "c2d98be27ead133f92716cbab7ecb4cc00626e2cc4b3143e5d4423500b38fbd9",
     ),
     (
+        "hia/src/worker_agent/workflow_display_token.hepta",
+        5632,
+        "170e40a76e31aad517186f5102a2a2013a6d2b48da33e26874a1daf22684eabc",
+    ),
+    (
         "hia/src/worker_agent/workflow_templates.hepta",
         22133,
         "b7e5812609637b76323100fb08d9ef509979ef60fbb1cb377f0de68b2090920d",
+    ),
+    (
+        "hia/storage/owner_policy.hepta",
+        198342,
+        "fe9b18eea0b19ae40db8b831fcdc0d485690d562b7b2b73fe1223884a31f64b6",
+    ),
+    (
+        "hia/storage/sha256_framing.hepta",
+        10424,
+        "81296bb7b0cda34a374dbbb1d269a7d56cd196aba3eca7585e610f79c9d15eb4",
+    ),
+    (
+        "hia/tests/__init__.py",
+        67,
+        "ee993341b42b684a9bdfb9df86302b0c52c39b7350aed8d10270c9106a804c30",
     ),
     (
         "hia/tests/benchmark_da_cell_tensor_stream.py",
@@ -9937,9 +13587,34 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "72c527f166131d98e8ca6e3951233fc8bc0da9e37e31835acb99ab7a91f459a3",
     ),
     (
+        "hia/tests/check_worker_ack_append_consumer.py",
+        23527,
+        "242650afeb448ce24a2bad9c4cc54753a6548426185c72b450f448c8198ed5d7",
+    ),
+    (
+        "hia/tests/check_worker_ingress_flush_update_consumer.py",
+        18800,
+        "4d7b7706a02eef457a04a9d415f4abbe7f6d3f44a67b95502aede5ccddfad440",
+    ),
+    (
+        "hia/tests/check_worker_log_append_consumer.py",
+        26268,
+        "4031ec570e85e8eb158c218dc230bdf3c916ded1a6cfa339c2ebdd348a825dee",
+    ),
+    (
+        "hia/tests/check_worker_log_rust_bridge.py",
+        18342,
+        "c3fae80fbb532f1faae5b05797778e6cf01e2877aeca1fc7af1b9c9f4aee8413",
+    ),
+    (
         "hia/tests/check_worker_private_owner_bridge.py",
         13798,
         "a2491cd4dc7b3e9599a0fc71c25781248fa867abadf1c9e2f7a1dfedb7a24c43",
+    ),
+    (
+        "hia/tests/check_worker_task_lock_consumer.py",
+        30404,
+        "418092a054684a752aa2088483217d1a5288aa9a1ef1f1b552e145643311d52f",
     ),
     (
         "hia/tests/fixtures/bench_report_fixed_point_successor_epoch_text_v1.json",
@@ -11242,6 +14917,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "f83dc81af89804343cc002ca4135e97f4e225b7cd8d214eed7794354fa36431e",
     ),
     (
+        "hia/tests/test_worker_audit_export_transaction.py",
+        11906,
+        "365083f07526abb08ffdeff4ca2216ed965d74ec7b27d9fce70d85067ca66aaf",
+    ),
+    (
         "hia/tests/test_worker_audit_index_cli.py",
         13065,
         "d3927dcc9cbe32728db9f0c84195b30e9b10d5d04ca570a951d315b1850167c4",
@@ -11342,6 +15022,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "2071aeeed07712b75491e73d4a4cedf3f5094d138cb20f012e62e94d68f44071",
     ),
     (
+        "hia/tests/test_worker_audit_markdown_batch.py",
+        8486,
+        "577e4a4de0c041395e4e565389e8a1a385888cee4af6da5c2dfa20fbe37b1c88",
+    ),
+    (
         "hia/tests/test_worker_audit_original.py",
         40733,
         "67e6df2db1e9a2e7291cf75c0e4e547e05142578386081cf50e10eb7d5acecb1",
@@ -11407,6 +15092,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "b05cd8ce55c865d58eacc56e9142facec8b9f47cf2e6bf76b21d5ef903461e7b",
     ),
     (
+        "hia/tests/test_worker_audit_report.py",
+        7055,
+        "4d9842bb4295214567e5d54e19972b92bc6b223e65f64b85ce2649cb3e2dcf8a",
+    ),
+    (
         "hia/tests/test_worker_audit_reputation_fragment.py",
         8251,
         "259660c2891c4415919a2068e79e2cd1615d31e2a9b9b68f4098f85f3218f83b",
@@ -11430,6 +15120,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/tests/test_worker_audit_shell_projection.py",
         2780,
         "01c5329c262bea4e09b30e317d8f9db967f19adc312d7eded7fe06b455c29c31",
+    ),
+    (
+        "hia/tests/test_worker_audit_text.py",
+        5383,
+        "6935d3394f55b01f0559f611d0e894144dfa884a07e6fcae555404189c4201c2",
     ),
     (
         "hia/tests/test_worker_automatic_submission_record.py",
@@ -11655,6 +15350,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "hia/tests/test_worker_workflow_templates.py",
         16235,
         "546e0db5fcca8e341aecd514ae4ee695c184327a0d1b83b0aee011f948b707a6",
+    ),
+    (
+        "hia/tests/worker_ack_flush_original.py",
+        5920,
+        "80bb205dc03bf5834b9a77ae4d94d77668324c921632b0f91f214c98253b14be",
     ),
     (
         "hia/tests/worker_active_error_truncate_original.py",
@@ -11887,9 +15587,24 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "6398db83cda046c6090fcf8bbc2dd351a7e24d4fd4917ccc144ecff009fd78c1",
     ),
     (
+        "hia/tests/worker_shell_program_integrated_original.py",
+        2409,
+        "fb21b4462a63f39f6c4b6fb3fb8585825ec263422298472d0d20b4978c036849",
+    ),
+    (
+        "hia/tests/worker_shell_program_original.py",
+        2272,
+        "40165ffa7ba1237ee35a041031e52704f973683a9f4f2f787cffa1be09d93afd",
+    ),
+    (
         "hia/tests/worker_shell_program_selected.rs",
         1294,
         "99c755a1d994004681f32f589a89e64e1f7b140ad050ce7c08072ae2948c1876",
+    ),
+    (
+        "hia/tests/worker_terminal_control_original.py",
+        15462,
+        "39195f06967b54fc43037c1503c5213bc548898e395b1a9bcf9213f5f37201b6",
     ),
     (
         "hia/toolchain.lock.json",
@@ -11898,8 +15613,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "hia/tools/check_migration.py",
-        16641,
-        "7d76aac8dd7fe27114b8421c849481fa715656305b897c2f8820b4877b8eb76c",
+        18405,
+        "cbfeb4424b8ae7fa8634b07b4d922622b51ecdc8fa741a64bb5936e042f83ece",
     ),
     (
         "hia/tools/component_partition.py",
@@ -12814,7 +16529,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     (
         "trillionnium/crates/trnm-bench/build.rs",
         12542,
-        "0d5adc70d3e673ef4879a61f58c95af14f981b4a1201b0c38721eb0887aaf089",
+        "d7ce87a116bc030dc0dc6d31a86114be3580e203b8868fd7f08bfa4ae7dcb2be",
     ),
     (
         "trillionnium/crates/trnm-bench/native/profile_epoch_text_selfhost.hex",
@@ -12843,8 +16558,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-bench/src/main.rs",
-        54918,
-        "1e9673b90d90c06b4ec72860961f63a65b07000847017946dfd205fa68ec4cf7",
+        54819,
+        "2b86a40fe84f6082b09d50f820e0dffb264018aaf15b42e8b77830424aa8aeb3",
     ),
     (
         "trillionnium/crates/trnm-bench/src/profile_epoch_text_native/mod.rs",
@@ -14889,7 +18604,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     (
         "trillionnium/crates/trnm-mempool/native/mempool_qos_selfhost.manifest",
         2276,
-        "d6f13528317de2756593a46252577127a6069c56d431c175c6fe455cfc0fc571",
+        "11ca79b624af010b915d18c2dd778d46349ce27e0a057aa12cf0f58d9fff9f73",
     ),
     (
         "trillionnium/crates/trnm-mempool/src/admission_gate.rs",
@@ -15019,7 +18734,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     (
         "trillionnium/crates/trnm-mempool/src/lib.rs",
         190508,
-        "5f345690dbb4d4bd0c3cb62e4aa87ba6433b5f92e0a834fe5c03b589b049bd55",
+        "2a08262ecc55add6341011982d6c93bcff96d1309a91c9aea507dd97ba3998b7",
     ),
     (
         "trillionnium/crates/trnm-mempool/src/main.rs",
@@ -15028,8 +18743,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-mempool/src/qos_native.rs",
-        5194,
-        "72c57e817a6e07839bb8d793b305e371fc3c412ca9bc88a185d67b0f94455be6",
+        5131,
+        "8c05d7f57278187ad77907754fa5554b1ca33d34613a99635361df4fe5d7ace6",
     ),
     (
         "trillionnium/crates/trnm-mempool/src/qos_native_tests.rs",
@@ -16978,8 +20693,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-pon-node/src/ingress.rs",
-        245076,
-        "61328feccc56279314f68e940f10c28ac072b2f69e2b03c27b8680b2dc486c47",
+        245128,
+        "9f93c9c069019ef72a778bcdecc71562ccd75b1c9419dd4595c59210d7af09ef",
     ),
     (
         "trillionnium/crates/trnm-pon-node/src/ingress/account_scope_tests.rs",
@@ -17389,7 +21104,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     (
         "trillionnium/crates/trnm-pon-node/src/lib.rs",
         38091,
-        "543d11cbb4e00f800f9cdc6864e88e878fb46dece45d3626158ec2ef26313aad",
+        "62ef01f168ad961054af83c29b14530775e172c9abe90ea1b54d3f57e8bc3bd0",
     ),
     (
         "trillionnium/crates/trnm-pon-node/src/main.rs",
@@ -20149,7 +23864,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     (
         "trillionnium/crates/trnm-sqlite-io-boundary/native/reserve_growth_selfhost.manifest",
         2340,
-        "faefe4692678b3f327ec894a1f52e38f3cc6b411db779d1985992f5ad03d2f04",
+        "636c655864a14a0ea13a77fdb4849ba4d1b4f584ee7968f4b7e96c6337004397",
     ),
     (
         "trillionnium/crates/trnm-sqlite-io-boundary/src/ledger.rs",
@@ -20164,7 +23879,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     (
         "trillionnium/crates/trnm-sqlite-io-boundary/src/ledger_selected_tests.rs",
         5756,
-        "8482af9d09ca0a5410f23a155504503300a11cb698da881d6c86337d99daed14",
+        "f854532641b9c845404892d2c0af75d68167a761b9fc08b463af124efe3b5c5e",
     ),
     (
         "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs",
@@ -20343,8 +24058,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-sqlite-io-boundary/src/vfs.rs",
-        50729,
-        "bfad3d623a945f05a4937b9693a5d6e343e05cb1b899a2efb61a9f3f6f7a762d",
+        50777,
+        "3d378995f96b5eec470064b032a3d44933484b17b874ff161f74e144ca645e3d",
     ),
     (
         "trillionnium/crates/trnm-sqlite-io-boundary/tests/native_held_directory_v1.rs",
@@ -20529,7 +24244,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     (
         "trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.manifest",
         3271,
-        "58a1207a2151eb53da6e31307b9fa318abba22854c54e4dd2093b0f12a6496a7",
+        "b7e1715e4e81ec61fd26d2a835bdae3703e04f0a76b2b98ee483742d6bb24022",
     ),
     (
         "trillionnium/crates/trnm-transport/src/lib.rs",
@@ -21083,13 +24798,13 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/Cargo.toml",
-        2059,
-        "8fcec5b12271b7db7d586c9bfa0acf996c7868ed24f00c31cfe5cba15eeba31e",
+        2428,
+        "14595cd73d659c15457feafd8067462d630715d802b93d65a17bb16538021f31",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build.rs",
-        18484,
-        "65a75a856a4fc2a781a56369dfd95be8a062b5548a2f603effe6207a50245640",
+        25608,
+        "6ce00890a66a90ca002a3b70dd28d77876b94a8ff3630e3ab859e7a579cae35d",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/adapter.rs",
@@ -21268,8 +24983,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
-        32067,
-        "a8e8dd029f677310a36fc8d6b1df50e686574efe99e96b037f87021c6af94efa",
+        33861,
+        "51ab76c6762b5de90cab1bf60adc24879228e0a92a5443ce17f1e9cdb70777ff",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_parse.rs",
@@ -21358,8 +25073,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/main.rs",
-        79720,
-        "b29b64f8cbc42fa5b163c02989d0c7f8c7bf264d34d55ffd82b2df69852fe4ef",
+        80037,
+        "1b0a416638d9858a7f2f92bee67fbd595c68bcfa0a495b1af838c9db9c14e18d",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/native_ack_append.rs",
@@ -21563,8 +25278,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/tests.rs",
-        217341,
-        "0fc1d44f292b4fe53d21a30c50719d99f99ddc0613b08ae5b909a2d7c7bc5be9",
+        217725,
+        "7f0a13a60a6f2a0bfe47bb95bc020978468be12366aff24b146ad0dcbb809d04",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/tests_adapter_path.rs",
@@ -22178,8 +25893,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml",
-        528,
-        "46e53b468c336b09e63c73dc29a41f676b6d953311d7b3c72b06447af31467f7",
+        581,
+        "db6c3f49b48e944fd486bcfc9b106f1cb24fd4165f27318a4d0ff01a7104be99",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/ack_append_build.rs",
@@ -22193,8 +25908,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
-        9143,
-        "2e0f75a7ca82562cca8f17d2f52f658bc8b0565189667ddfd31f55f2da875f4c",
+        11194,
+        "afdc16632a18700abc8db693fe1c4bf0c00079d7f0deaac736ff7684adc9ecf2",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/clock_build.rs",
@@ -22833,8 +26548,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ack_append_binding.rs",
-        88208,
-        "5a6f5e79f4520c5e13cce3dbf1f3cff9f357ef0c5c30b3eef7c91533d560a61f",
+        228013,
+        "6e6caff996d2c0120168ed50dafeb65e1f9b05ac0976115a61ed19f01260247a",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ack_append_sections.ld",
@@ -22848,13 +26563,13 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ack_append_source.json",
-        115867,
-        "2893daeca8fb38b09214237ba83ce7b26d3044609d5c38c3e8827b55f072d084",
+        294939,
+        "9f8d448311738fb533aabadcdb8006f3bb52d2895aca09f8cdc4eb6474ed3d40",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ingress_flush_update_binding.rs",
-        70746,
-        "667b5c48240592de5449cfe9666f28b6dc5c1a99aed3e26398699c8594109af3",
+        227147,
+        "17ba462ad510a0b75d3f059d666a674b665a8a7b99e9bb9f6274f4393f676f78",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ingress_flush_update_selfhost.hex",
@@ -22863,8 +26578,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ingress_flush_update_source.json",
-        88384,
-        "3db8338631ec2adf6d60a4bddf8efd7c59ca3f795687df85f72529bc31e228cd",
+        288712,
+        "151047ecc49f0161457ba107cadf9361d290a6add4e127b7dc356b98b2304549",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_append_line_break_archive.hex",
@@ -22873,13 +26588,13 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_append_line_break_binding.rs",
-        2785,
-        "741f99f9325161c3aa330b590327681666619ca231662ec8c1c655149ece9d15",
+        226940,
+        "3152611e2ffd0d375b65d07f0e94fa24f17894fc276d1ee78b2a6738b32db474",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_append_line_break_manifest.json",
-        3753,
-        "2fa641314e0517d51e81a19bd945623778ab44525365ea69eb92f8d5d7fe0468",
+        287963,
+        "e0d90c93debc2c51a6a7ccc7cb575120e1515970c4c7387697cc5761168d8a69",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_blank_record_archive.hex",
@@ -22888,13 +26603,13 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_blank_record_binding.rs",
-        2759,
-        "75115158d186ecbc24582ae8df0f4b3a9f2a478b7fb49b40e47c9b876a7d2d85",
+        226940,
+        "05226c26160960546e309cc39cd6610b1acc43977b1aa729aac1b03cbd3efc3d",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_blank_record_manifest.json",
-        3717,
-        "360998cea397c0056708b429f754bde714c9205452ebaf7f1870b465ab52d35a",
+        287953,
+        "1cba8872991f67d913f7f5a1490b4d125958e51525838c474f948f84546c82ca",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_byte_extent_archive.hex",
@@ -22903,13 +26618,13 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_byte_extent_binding.rs",
-        2767,
-        "c7a77952c94895f0d348919dcd3643413190fb91cdaccfd50ee9ef9cb74483e7",
+        226940,
+        "29003cd8f2354fff4000eeeee77796e12fe87445f45209bd02ff1b78fb0369a6",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_byte_extent_manifest.json",
-        3723,
-        "52fc72d32934714b6a657f6d453360a5339c661e9a9d654817b2058edac694b3",
+        287951,
+        "b932f81cec91f8ff497cc0c780e61ef6a47cb826c0a44a17da1f892c398be2f1",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_record_capacity_archive.hex",
@@ -22918,18 +26633,18 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_record_capacity_binding.rs",
-        2953,
-        "0056402cd2cc0cfb1257df4037d0ebf7e43ed3f83cb8d0214ff5b7cd02e2c1ac",
+        226941,
+        "f8f5a150e71753eec25a4d4c92689b3bdcab19f4a0f71e9ac1ea08bf5838117a",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_record_capacity_manifest.json",
-        3953,
-        "808809c8fb320d392ecd4990c314b2b61f2dea1a9e593ddc1b28fd4fa0233246",
+        287959,
+        "b0895734cd19f03ea55ace9c64d0c9eefa7bdbcee2179fa6945cc3ec81e5a1f6",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/log_append_binding.rs",
-        92583,
-        "09fe803fda9577515bfcb79b6cdb737c6987b2d381da04632a7f26fdef45b6eb",
+        228400,
+        "4c554d3881526d9efbaa5ba7094c1b3794f63ff3d8d8f0089d2a61f4b6e704b5",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/log_append_selfhost.hex",
@@ -22938,8 +26653,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/log_append_source.json",
-        117232,
-        "6e5e65e66c7f6d151f672319c871aac3fedd199313eedcac34a6066d3fdf051b",
+        291245,
+        "678bff9e97a96fad29909f4978773ed246d8e11c46cd2a6e0905a721ff59eeab",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/shell_program_archive.hex",
@@ -22948,18 +26663,18 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/shell_program_binding.rs",
-        3324,
-        "18271f631f9313430799f6039eacc2aef09a7e9c895f7835a5e789c792f13968",
+        226941,
+        "8b130cfd933040136e3bf12bbf36268e12b24c16736c09f686a331c2ba4373c1",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/shell_program_manifest.json",
-        4415,
-        "f1a415a93a0c57c1110af57b9a46eead621a1b9d6afc4717b1683ac702a847ce",
+        287939,
+        "fa6a59cc736efa48d9f5e957bef7136b37f16c62d1b01bf1fe3421789a80dbbb",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/task_lock_binding.rs",
-        78862,
-        "8f9e9aee7c2454c90fad417c56ea57e9eda69a6938735dc60739145e15e3c04c",
+        227991,
+        "8f105ac2f8ad7c8a561aba5e173908882490bca38904d14348bb25cdaea47485",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/task_lock_sections.ld",
@@ -22973,13 +26688,13 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/task_lock_source.json",
-        97920,
-        "2a59d7b78df60fff1fed86e1f1f64ed4ee86e37c756a079570610fdcec7ae534",
+        288867,
+        "43fb358cdd037896912adb0dfd14525ab7067f8e27ba7da0d7c67bd5bb6fb2e3",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_clock_binding.rs",
-        61837,
-        "3cccc47878bd62c1611d70c4250a54a62e8fdb8ac2d7962d05e40607dd916064",
+        227245,
+        "851f911b0089d547dd1aefc1e1a6428365a091a9bef19f7c166d716195a8e872",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_clock_selfhost.hex",
@@ -22988,13 +26703,13 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_clock_source.json",
-        77981,
-        "41d46283805cd7145b3c00e786592cea45674b2240d34975ae3a9c1222219327",
+        289313,
+        "d15488bfd709678b54d6efad38b204d58cab11afb7d1fa72eac015b298eb0999",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_decisions_binding.rs",
-        71667,
-        "f2663f1d4e6b77e45bb548c99d01912728a1d03fbe671ae9351ed52ab6dbc547",
+        227143,
+        "ccc6a8384e9fca2e10135a607118bbb9e3e71c23f594316fb0655c025ebe8430",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_decisions_selfhost.hex",
@@ -23003,8 +26718,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_decisions_source.json",
-        108608,
-        "1d618569ae9b994bb784716aa3b0efb5b4bb01080ab965987a214e726d51bb01",
+        307420,
+        "2bf255bd75a95d0e5f8c15a1f98a3bcba8486be29f4b50af0971c55bf3bf048e",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_binding.rs",
@@ -23073,13 +26788,13 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/journal_read_framing_binding.rs",
-        2604,
-        "220b9cca7324e07f5bff5970d8f0e9f820a3550e33a33d7c49caafe990d765e3",
+        2605,
+        "16a2fcdbe2ef6517b53b924a6acf957ac70afe4d378fa1fa860089fe47ff5901",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/journal_read_framing_manifest.json",
-        3525,
-        "08015fbce510e3cbfeb269f271fcfc619a87d2380e0e19dd54d45963b70bb9d8",
+        3526,
+        "f7951671c656cf2afb581e16f9c81670dec0e15670e0aa91863988ac9df686fc",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/journal_record_capacity_archive.hex",
@@ -23168,13 +26883,13 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/shell_leaf_v1/shell_leaf_binding.rs",
-        3801,
-        "790232a59128fc66f0f4c80c4da6f1219cf896fc100934039734f058822502df",
+        3802,
+        "0e29a83e8d96221f8d5ae1539af96d1107bf6eb34c5b4347958f48278a06398b",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/shell_leaf_v1/shell_leaf_manifest.json",
-        5106,
-        "dcca441872b6bb8e6c0a3a8da109e051e7ceaa820c8643b31ecc736201e4ecb1",
+        5107,
+        "8c02bd012d9c3a20212b81c1b2afb29751c01d883ef848b00b25a2688a2163a7",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/shell_program_archive.hex",
@@ -23348,8 +27063,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/src/ingress_flush_update.rs",
-        7231,
-        "6947f56ada6c6cfff48fdfa8ce83619c5f75db37973ee63280eccbb93dba09da",
+        7216,
+        "2be965df52d944704c1959efd256ad1acc9c088ad697d28252377bffade967c8",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/src/journal_append_line_break.rs",
@@ -23378,8 +27093,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs",
-        6051,
-        "ecbd6844186225c8cc757d16e1e7dc0db8f2a75dc7915c46ec572c3a5c2db9cd",
+        6206,
+        "bbe4320733698d7da6083c63bb40b79992b3d82cb112bdb13f81aad609f81261",
     ),
     (
         "trillionnium/crates/trnm-worker-task-state-boundary/src/log_append.rs",

@@ -1,0 +1,61 @@
+{
+  "schema": "trnm.worker-journal-read-aarch64-abi.v1",
+  "target": "aarch64-unknown-linux-gnu",
+  "external_abi": "AAPCS64 LP64 synchronous calls",
+  "image_bytes": 61440,
+  "rx_bytes": 57344,
+  "rw_bytes": 4096,
+  "elf_entry": 0,
+  "standalone_executable": false,
+  "entries": {
+    "copy_chunk": 3304,
+    "read_fd": 2536,
+    "read_locked": 1256,
+    "read_raw": 232,
+    "release": 3560,
+    "snapshot": 2792,
+    "view": 3048
+  },
+  "image_sha256": "3e295e2881988f1ca8dab60afca139adb7a9406cb5dab523c30b3ca2f0e36e83",
+  "file_image_offset": 49152,
+  "file_image_sha256": "e025f5aeb68050bddb83111dac27100ea6ddb4f4f33de38c6b07f935e0095ca3",
+  "validator_text_offset": 8192,
+  "validator_text_bytes": 33712,
+  "validator_entry_offset": 32396,
+  "validator_text_sha256": "d48c7d6df4ac714f580aa4966bfbef187244731a08ac2adaa5b02c7ddc450c19",
+  "validator_source": "hia/src/worker_agent/journal_stream_validate.hepta",
+  "validator_source_unchanged": true,
+  "read_limit": 67108865,
+  "byte_limit": 67108864,
+  "record_limit": 100000,
+  "read_chunk_bytes": 65536,
+  "validator_chunk_bytes": 65536,
+  "result_mapping_bytes": 67117056,
+  "missing_result_mapping_bytes": 8192,
+  "snapshot_bytes": 128,
+  "data_offset": 4096,
+  "owner_magic_hex": "31444145524a5754",
+  "statx_cache_offset": 57344,
+  "status_categories": {
+    "stdio_errno": 1,
+    "rustix_errno": 2,
+    "original_semantic": 3,
+    "invalid_abi": 4,
+    "native_allocation_errno": 5,
+    "utf8_error": 6
+  },
+  "additional_semantic_reasons": {
+    "byte_capacity": 8,
+    "incomplete_record": 9,
+    "record_capacity": 10
+  },
+  "utf8_detail_words": [
+    "valid_up_to",
+    "error_len_zero_means_none"
+  ],
+  "runtime_host_business_proxy": false,
+  "whole_worker_native": false,
+  "rust_retired": false,
+  "production_activation": false,
+  "ordinary_stdin_transport_implemented": false
+}

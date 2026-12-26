@@ -1,0 +1,197 @@
+{
+  "archive": {
+    "bytes": 265873,
+    "filename": "fb533828-native-qualification-r1.tar.gz",
+    "sha256": "a8a7bd753160e09acff1fd719fcb2cc65123ac6396bd1b1040cd00e3b1911b8f"
+  },
+  "head": "fb533828c6ea15e9711baea9df7b2a43748490c7",
+  "matrix_terminal": {
+    "exit_code": 1,
+    "job": "1a2b484a6f2-d253-35870",
+    "timed_out": false
+  },
+  "note": "Original failures remain preserved; corrected status filter is a separate follow-up. Final corrected successor validation is pending.",
+  "source_verification": {
+    "after": "PASS",
+    "before": "PASS",
+    "files": 4733,
+    "manifest_sha256": "c5b213dd2031f872fa8d5867ff8d576ca602e0a6f88d1dc3a05381b1b07f2e27"
+  },
+  "stages": [
+    {
+      "exit_code": 0,
+      "name": "worker-shell-only-check",
+      "seconds": 44.778,
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "name": "worker-decisions-only-check",
+      "seconds": 16.705,
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "name": "worker-shell-decisions-build",
+      "seconds": 28.597,
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "name": "worker-pipe-shell-decisions-build",
+      "seconds": 5.649,
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "name": "worker-command-runtime-tests",
+      "seconds": 28.556,
+      "status": "PASS",
+      "tests": {
+        "failed": 0,
+        "filtered": 457,
+        "ignored": 0,
+        "measured": 0,
+        "outcome": "ok",
+        "passed": 19
+      }
+    },
+    {
+      "exit_code": 101,
+      "name": "worker-ack-diagnostic-regression",
+      "seconds": 12.708,
+      "status": "FAIL",
+      "tests": {
+        "failed": 1,
+        "filtered": 428,
+        "ignored": 0,
+        "measured": 0,
+        "outcome": "FAILED",
+        "passed": 0
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "node-init-tcp-build",
+      "seconds": 243.74,
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "name": "node-tcp-composition-tests",
+      "seconds": 796.751,
+      "status": "PASS",
+      "tests": {
+        "failed": 0,
+        "filtered": 1586,
+        "ignored": 0,
+        "measured": 0,
+        "outcome": "ok",
+        "passed": 7
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "node-init-marker-tests",
+      "seconds": 5.467,
+      "status": "PASS",
+      "tests": {
+        "failed": 0,
+        "filtered": 1588,
+        "ignored": 1,
+        "measured": 0,
+        "outcome": "ok",
+        "passed": 4
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "node-owner-fence-tests",
+      "seconds": 705.525,
+      "status": "PASS",
+      "tests": {
+        "failed": 0,
+        "filtered": 1600,
+        "ignored": 0,
+        "measured": 0,
+        "outcome": "ok",
+        "passed": 3
+      }
+    },
+    {
+      "exit_code": 0,
+      "name": "node-init-error-boundary-tests",
+      "reason": "test filter did not execute a nonempty passing test set",
+      "seconds": 34.419,
+      "status": "FAIL",
+      "tests": {
+        "failed": 0,
+        "filtered": 37,
+        "ignored": 0,
+        "measured": 0,
+        "outcome": "ok",
+        "passed": 0
+      }
+    },
+    {
+      "exit_code": 101,
+      "name": "combined-node-worker-clippy",
+      "seconds": 220.911,
+      "status": "FAIL"
+    },
+    {
+      "exit_code": 0,
+      "name": "changed-rustfmt-check",
+      "seconds": 0.607,
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "name": "combined-node-worker-final-build",
+      "seconds": 256.532,
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "name": "node-native-elf",
+      "seconds": 0.084,
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "name": "worker-native-elf",
+      "seconds": 0.003,
+      "status": "PASS"
+    }
+  ],
+  "status_filter_correction": {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "+1.95.0",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "/data/chain-hia-d9a3cc-native/Trillionnium-Chain/trillionnium/Cargo.toml",
+      "--jobs",
+      "2",
+      "--target-dir",
+      "/data/chain-hia-d9a3cc-native/target",
+      "-p",
+      "trnm-sqlite-io-boundary",
+      "--lib",
+      "--features",
+      "hia-node-init-io-native,hia-tcp-frame-io-native",
+      "--",
+      "node_init_io::status_tests",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit_code": 0,
+    "head": "fb533828c6ea15e9711baea9df7b2a43748490c7",
+    "nonempty_three_test_pass": true,
+    "seconds": 0.653,
+    "stderr": "/data/chain-hia-d9a3cc-native/fb533828-status-tests-r2.stderr",
+    "stdout": "/data/chain-hia-d9a3cc-native/fb533828-status-tests-r2.stdout"
+  }
+}

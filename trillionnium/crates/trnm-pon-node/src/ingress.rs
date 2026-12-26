@@ -7,7 +7,10 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
-#[cfg(any(test, not(feature = "hia-tcp-frame-native")))]
+#[cfg(any(
+    test,
+    not(any(feature = "hia-tcp-frame-native", feature = "hia-tcp-frame-io-native"))
+))]
 use std::io::Write;
 use std::{
     collections::BTreeSet,

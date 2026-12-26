@@ -1,0 +1,39 @@
+{
+  "abi": "AAPCS64",
+  "elf_entry": 0,
+  "elf_type": "ET_DYN",
+  "embedded_file": {
+    "bytes": 12288,
+    "sha256": "e025f5aeb68050bddb83111dac27100ea6ddb4f4f33de38c6b07f935e0095ca3"
+  },
+  "embedded_file_offset": 8192,
+  "entries": {
+    "lock_snapshot": 1000,
+    "release": 2664,
+    "snapshot": 2280,
+    "try_lock_path": 232
+  },
+  "format": "ELF64LE",
+  "header_bytes": 232,
+  "image": {
+    "bytes": 20480,
+    "sha256": "a6067e5a2165f8cc3ec4540861a7338b1ff631fef9ec7ab097e3b4faa6fa9d28"
+  },
+  "instruction_body": {
+    "bytes": 20248,
+    "sha256": "298b212aadf740468b01865b3b1381b65161c4448a0501938c5fc5378472dd4e"
+  },
+  "machine": "aarch64",
+  "ordinary_stdin_protocol": false,
+  "rw_bytes": 4096,
+  "rx_bytes": 16384,
+  "schema": "trnm.worker-journal-lock.aarch64-callable.v1",
+  "snapshot_bytes": 96,
+  "source_assembly": {
+    "bytes": 13110,
+    "sha256": "96054ced8b480f6db232f1643cbb0465d897981dda02ba62844bf45598192d7f"
+  },
+  "standalone_executable": false,
+  "statx_state_offset": 16384,
+  "syscall_only": true
+}

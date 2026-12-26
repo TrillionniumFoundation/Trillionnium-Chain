@@ -8,22 +8,37 @@ use std::{
 };
 
 const SOURCE: &str = "../../../hia/src/worker_agent/task_state_advance.hepta";
+#[cfg(unix)]
+mod ack_append_aarch64_build;
 #[path = "ack_append_current_build.rs"]
 mod ack_append_build;
 mod clock_build;
+#[cfg(unix)]
+mod clock_direct_build;
 mod decisions_build;
+#[cfg(unix)]
+mod decisions_direct_build;
+#[cfg(unix)]
+mod ingress_flush_update_aarch64_build;
 #[path = "ingress_flush_update_current_build.rs"]
 mod ingress_flush_update_build;
+#[cfg(unix)]
+mod ingress_snapshot_aarch64_build;
 mod journal_append_line_break_build;
 mod journal_blank_record_build;
 mod journal_byte_extent_build;
 mod journal_read_framing_build;
 mod journal_record_capacity_build;
+#[cfg(unix)]
+mod log_append_aarch64_build;
 #[path = "log_append_current_build.rs"]
 mod log_append_build;
 mod private_owner_bridge_build;
 mod shell_leaf_build;
+#[cfg(unix)]
+mod shell_leaf_direct_build;
 mod shell_program_build;
+mod task_lock_aarch64_build;
 #[path = "task_lock_current_build.rs"]
 mod task_lock_build;
 const SOURCE_SHA: &str = "c2d98be27ead133f92716cbab7ecb4cc00626e2cc4b3143e5d4423500b38fbd9";
@@ -51,16 +66,64 @@ fn main() {
     for path in [DIGEST_SOURCE, DIGEST_CRYPTO, DIGEST_HEX, DIGEST_TOOLCHAIN] {
         println!("cargo::rerun-if-changed={path}");
     }
-    let clock = clock_build::prepare();
+    #[cfg(unix)]
+    let direct_decisions = decisions_direct_build::prepare();
+    #[cfg(unix)]
+    let direct_leaf = shell_leaf_direct_build::prepare();
+    #[cfg(unix)]
+    let direct_decisions_selected = direct_decisions.is_some();
+    #[cfg(not(unix))]
+    let direct_decisions_selected = false;
+    #[cfg(unix)]
+    let direct_clock = clock_direct_build::prepare();
+    #[cfg(not(unix))]
+    assert!(
+        env::var_os("TRNM_WORKER_CLOCK_PROFILE").is_none(),
+        "direct Worker clock requires native Linux AArch64"
+    );
+    let clock = if direct_decisions_selected {
+        None
+    } else {
+        clock_build::prepare()
+    };
     select_task_state();
     select_payload_digest();
-    task_lock_build::configure();
-    log_append_build::configure();
-    ack_append_build::configure();
-    ingress_flush_update_build::configure();
+    if !task_lock_aarch64_build::configure_if_selected() {
+        task_lock_build::configure();
+    }
+    #[cfg(unix)]
+    let direct_log = log_append_aarch64_build::configure_if_selected();
+    #[cfg(not(unix))]
+    let direct_log = false;
+    if !direct_log {
+        log_append_build::configure();
+    }
+    #[cfg(unix)]
+    let direct_ack = ack_append_aarch64_build::configure_if_selected();
+    #[cfg(not(unix))]
+    let direct_ack = false;
+    if !direct_ack {
+        ack_append_build::configure();
+    }
+    #[cfg(unix)]
+    let direct_flush = ingress_flush_update_aarch64_build::configure_if_selected();
+    #[cfg(not(unix))]
+    let direct_flush = false;
+    if !direct_flush {
+        ingress_flush_update_build::configure();
+    }
+    #[cfg(unix)]
+    let _ = ingress_snapshot_aarch64_build::configure_if_selected();
+    #[cfg(not(unix))]
+    assert!(
+        env::var_os("TRNM_WORKER_INGRESS_SNAPSHOT_PROFILE").is_none(),
+        "native Worker Snapshot requires Linux AArch64"
+    );
     private_owner_bridge_build::configure();
-    decisions_build::configure();
-    shell_leaf_build::configure();
+    if !direct_decisions_selected {
+        decisions_build::configure();
+        shell_leaf_build::configure();
+    }
     shell_program_build::configure();
     journal_record_capacity_build::configure();
     journal_byte_extent_build::configure();
@@ -68,6 +131,12 @@ fn main() {
     journal_blank_record_build::configure();
     journal_read_framing_build::configure();
     clock_build::configure(clock);
+    #[cfg(unix)]
+    clock_direct_build::configure(direct_clock);
+    #[cfg(unix)]
+    decisions_direct_build::configure(direct_decisions);
+    #[cfg(unix)]
+    shell_leaf_direct_build::configure(direct_leaf);
 }
 
 fn select_task_state() {

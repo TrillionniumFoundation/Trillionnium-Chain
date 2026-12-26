@@ -1,0 +1,51 @@
+{
+  "abi": "AAPCS64",
+  "artifact": "ordinary shared ELF",
+  "constructor_request_bytes": 20488,
+  "constructor_request_tag": "WTLARM01",
+  "emitted_literals_are_business_hia": false,
+  "explicit_unlock_before_file_release": true,
+  "journal_image": {
+    "bytes": 20480,
+    "sha256": "a6067e5a2165f8cc3ec4540861a7338b1ff631fef9ec7ab097e3b4faa6fa9d28"
+  },
+  "kernel_page_bytes": 4096,
+  "link_flags": [
+    "-m",
+    "aarch64linux",
+    "-shared",
+    "-z",
+    "max-page-size=4096",
+    "-z",
+    "separate-code",
+    "-z",
+    "defs",
+    "-z",
+    "noexecstack",
+    "-z",
+    "relro",
+    "-z",
+    "now",
+    "--build-id=none",
+    "--hash-style=both",
+    "-Bsymbolic-functions"
+  ],
+  "machine": "aarch64",
+  "one_shared_file_statx_cache": true,
+  "path_source": "hia/src/worker_agent/task_lock_path.hepta",
+  "platform_object": {
+    "bytes": 23496,
+    "sha256": "297812e7c7e3f46f8757164a66d67bd3934753cfbb1c0e0ef6d6510e7d021c77"
+  },
+  "public_exports": [
+    "trnm_worker_task_lock_acquire_v1",
+    "trnm_worker_task_lock_release_v1",
+    "trnm_worker_task_lock_snapshot_v1"
+  ],
+  "runtime_imports": [],
+  "schema": "trnm.worker-task-lock.aarch64-callable.v1",
+  "source_assembly": {
+    "bytes": 4627,
+    "sha256": "806bd4eda1338079aa47ec39e92dd9a360d86bce5884572a664492c2ad999573"
+  }
+}

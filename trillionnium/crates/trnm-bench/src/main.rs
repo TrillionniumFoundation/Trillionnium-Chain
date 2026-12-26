@@ -4,7 +4,7 @@ use std::fs;
 use std::path::PathBuf;
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 use trnm_executor::{
-    GroupingStrategy, auto_adaptive_decision, build_parallel_groups_profile_with_strategy,
+    auto_adaptive_decision, build_parallel_groups_profile_with_strategy, GroupingStrategy,
 };
 use trnm_types::{ObjectRef, Tx};
 
@@ -966,11 +966,8 @@ mod tests {
             .expect("isolated output dir should canonicalize after persistence");
 
         assert!(path.starts_with(&resolved_out_dir));
-        assert!(
-            content.contains(
-                "profile.report.artifact_basename=executor-profile-summary-1700000000.txt"
-            )
-        );
+        assert!(content
+            .contains("profile.report.artifact_basename=executor-profile-summary-1700000000.txt"));
         assert!(content.contains(&format!("profile.report.path={}", path.display())));
         assert!(content.contains(&format!(
             "profile.report.output_line_count={}",
@@ -1052,16 +1049,12 @@ mod tests {
         .unwrap_err();
         assert_eq!(old_error.raw_os_error(), selected_error.raw_os_error());
         assert_eq!(selected_failure, old_failure);
-        assert!(
-            selected_failure
-                .iter()
-                .any(|s| s.starts_with("profile.report.path="))
-        );
-        assert!(
-            selected_failure
-                .iter()
-                .any(|s| s.starts_with("profile.report.artifact_basename="))
-        );
+        assert!(selected_failure
+            .iter()
+            .any(|s| s.starts_with("profile.report.path=")));
+        assert!(selected_failure
+            .iter()
+            .any(|s| s.starts_with("profile.report.artifact_basename=")));
         assert!(path.is_dir());
         fs::remove_dir_all(out).unwrap();
     }

@@ -9,6 +9,7 @@ links = "trnm_worker_task_state_boundary"
 
 [features]
 journal-read-framing-candidate = []
+clock-candidate = []
 journal-blank-record-candidate = []
 journal-append-line-break-candidate = []
 journal-byte-extent-candidate = []
@@ -16,6 +17,7 @@ journal-record-capacity-candidate = []
 shell-program-candidate = []
 decisions-candidate = []
 task-lock-candidate = []
+ingress-snapshot-candidate = []
 
 [build-dependencies]
 hex = "0.4"

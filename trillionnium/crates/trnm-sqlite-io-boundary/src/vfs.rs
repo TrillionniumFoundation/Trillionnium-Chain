@@ -1,12 +1,12 @@
 //! C callbacks are confined to this crate. No callback unwinds into SQLite.
 use crate::ledger::{Code, Ledger, RootReceipt};
 use crate::owner::Root;
-use crate::{BoundaryError, FILE_BYTES, ROOT_COUNT, Result, unix_abi};
+use crate::{unix_abi, BoundaryError, Result, FILE_BYTES, ROOT_COUNT};
 use rusqlite::ffi;
 use std::cell::{Cell, UnsafeCell};
-use std::ffi::{CStr, CString, c_char, c_int, c_void};
+use std::ffi::{c_char, c_int, c_void, CStr, CString};
 use std::mem::size_of;
-use std::panic::{AssertUnwindSafe, catch_unwind};
+use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::ptr;
 use std::sync::atomic::{AtomicI32, AtomicU32, Ordering};
 use std::sync::{Arc, Mutex};
@@ -948,7 +948,11 @@ unsafe extern "C" fn sector_size(file: *mut ffi::sqlite3_file) -> c_int {
             Ok(ffi::SQLITE_OK)
         })
     });
-    if rc == ffi::SQLITE_OK { result } else { 0 }
+    if rc == ffi::SQLITE_OK {
+        result
+    } else {
+        0
+    }
 }
 unsafe extern "C" fn characteristics(file: *mut ffi::sqlite3_file) -> c_int {
     let mut result = 0;
@@ -961,7 +965,11 @@ unsafe extern "C" fn characteristics(file: *mut ffi::sqlite3_file) -> c_int {
             Ok(ffi::SQLITE_OK)
         })
     });
-    if rc == ffi::SQLITE_OK { result } else { 0 }
+    if rc == ffi::SQLITE_OK {
+        result
+    } else {
+        0
+    }
 }
 
 unsafe extern "C" fn shm_map(

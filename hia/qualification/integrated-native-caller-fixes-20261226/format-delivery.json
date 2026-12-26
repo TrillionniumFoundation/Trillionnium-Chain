@@ -1,0 +1,367 @@
+{
+  "changed_files": {
+    "hia/platform/rustfmt_source_successor_v1/CONTRACT.md": {
+      "bytes": 1459,
+      "mode": 420,
+      "sha256": "f5a8e04c48d380a34af47adec9383e02d685a0938ca70cfd3de602f4657bc7da"
+    },
+    "hia/platform/rustfmt_source_successor_v1/qualify.py": {
+      "bytes": 5983,
+      "mode": 420,
+      "sha256": "172759bb1f8da1ca33fb4f4448985083890a37f51108f0a67c758a1254023ef9"
+    },
+    "hia/platform/rustfmt_source_successor_v1/source_history.json": {
+      "bytes": 170774,
+      "mode": 420,
+      "sha256": "e85a5b46a7e8f829d3b2473fd2d259c0f1550861dc6bc8028af30e3697cd1296"
+    },
+    "hia/platform/rustfmt_source_successor_v1/source_history.py": {
+      "bytes": 4082,
+      "mode": 420,
+      "sha256": "f78068ded84f3c5c7f1a086e0552adc10a93ff5dbeac3dd54f2febf4eb4f867f"
+    },
+    "hia/tests/test_rustfmt_current_source_history.py": {
+      "bytes": 1818,
+      "mode": 420,
+      "sha256": "9b8f3f75d723793ffbd91fb5dcb9a7c99724d79fa5fee042813a70c644544ae6"
+    },
+    "trillionnium/crates/trnm-bench/build.rs": {
+      "bytes": 12542,
+      "mode": 420,
+      "sha256": "d7ce87a116bc030dc0dc6d31a86114be3580e203b8868fd7f08bfa4ae7dcb2be"
+    },
+    "trillionnium/crates/trnm-bench/src/main.rs": {
+      "bytes": 54819,
+      "mode": 420,
+      "sha256": "2b86a40fe84f6082b09d50f820e0dffb264018aaf15b42e8b77830424aa8aeb3"
+    },
+    "trillionnium/crates/trnm-mempool/native/mempool_qos_selfhost.manifest": {
+      "bytes": 2276,
+      "mode": 420,
+      "sha256": "11ca79b624af010b915d18c2dd778d46349ce27e0a057aa12cf0f58d9fff9f73"
+    },
+    "trillionnium/crates/trnm-mempool/src/lib.rs": {
+      "bytes": 190508,
+      "mode": 420,
+      "sha256": "2a08262ecc55add6341011982d6c93bcff96d1309a91c9aea507dd97ba3998b7"
+    },
+    "trillionnium/crates/trnm-mempool/src/qos_native.rs": {
+      "bytes": 5131,
+      "mode": 420,
+      "sha256": "8c05d7f57278187ad77907754fa5554b1ca33d34613a99635361df4fe5d7ace6"
+    },
+    "trillionnium/crates/trnm-pon-node/src/lib.rs": {
+      "bytes": 38091,
+      "mode": 420,
+      "sha256": "62ef01f168ad961054af83c29b14530775e172c9abe90ea1b54d3f57e8bc3bd0"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/reserve_growth_selfhost.manifest": {
+      "bytes": 2340,
+      "mode": 420,
+      "sha256": "636c655864a14a0ea13a77fdb4849ba4d1b4f584ee7968f4b7e96c6337004397"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/ledger_selected_tests.rs": {
+      "bytes": 5756,
+      "mode": 420,
+      "sha256": "f854532641b9c845404892d2c0af75d68167a761b9fc08b463af124efe3b5c5e"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/vfs.rs": {
+      "bytes": 50777,
+      "mode": 420,
+      "sha256": "3d378995f96b5eec470064b032a3d44933484b17b874ff161f74e144ca645e3d"
+    }
+  },
+  "current_reader_input_count": 853,
+  "current_reader_inputs": {
+    "bytes": 153445,
+    "path": "/tmp/chain-hia-d9a3cc-current-format/successor-inputs-r3.json",
+    "sha256": "ef74d8907a9821c11145c0457b32d3cbcc22d295c92385cebc7b1c2fd1828144"
+  },
+  "earlier_attempts": {
+    "cargo_r1": "Outer durable-job wall timeout was 30 seconds; repeated with proper job budget, same frozen Rust consumers.",
+    "reader_r1": "New runner string typo, corrected only new code; no original tests ran.",
+    "reader_r2": "Exact sparse transport omitted four compiler ABI documents and one M05 HIA program; exact original inputs supplied without reader/assertion changes."
+  },
+  "evidence_archive": {
+    "bytes": 188923,
+    "path": "/tmp/chain-hia-d9a3cc-current-format/native-evidence-r1.tar.gz",
+    "sha256": "bf939b0868959555827d7ab21dc07a5ff6a831a0f5268a3a9fbc32894f772c16"
+  },
+  "evidence_file_count": 47,
+  "exact_inverse_refusal_tests": {
+    "errors": 0,
+    "failures": 0,
+    "status": "PASS",
+    "tests_run": 3
+  },
+  "historical_controls_unchanged": [
+    "config/pon/pq-root-source-correspondence-current-v5.json",
+    "config/pon/pq-root-source-correspondence-current-v6.json",
+    "config/pon/pq-root-source-correspondence-current-v7.json",
+    "config/pon/node-history-binding-current-scope-v2.json"
+  ],
+  "original_native_reader": {
+    "bench_rust_oracle_candidate_files": 28,
+    "bench_stateless_cases": 32,
+    "current_and_retained_sources_unchanged": true,
+    "elapsed_seconds": 19.778,
+    "result": {
+      "bytes": 8843,
+      "path": "/tmp/chain-hia-d9a3cc-current-format/native-evidence-r1/native-readers-r3/result.json",
+      "sha256": "dd91e49bab70aa46743aba005753dcb70e584f5a85b6ab808dbf208d90b74fe1"
+    },
+    "status": "UNCHANGED_NATIVE_READERS_WITH_EXACT_FORMAT_ADMISSION_PASS",
+    "tests": {
+      "errors": 0,
+      "expected_failures": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests_run": 3,
+      "unexpected_successes": 0
+    }
+  },
+  "patch": {
+    "bytes": 202215,
+    "path": "/tmp/chain-hia-d9a3cc-current-format/format-successor.patch",
+    "sha256": "70e90b4aeff7e751eabbbd27a12debb76e478ddb1024226833a23cec760d0380"
+  },
+  "preserved_original_inputs": 842,
+  "producer_publications": [
+    {
+      "actual_native_execution_separately_recorded": true,
+      "archive": {
+        "bytes": 17390,
+        "path": "/tmp/chain-hia-d9a3cc-current-format/native-m05-r1/libtrnm_mempool_qos_selfhost.a",
+        "sha256": "ace3e82a8b553b340c131fdcbebed8165ec0d8730c21ede3fe46cfcf42b6a58e"
+      },
+      "emission_status": "INSTALLED_NOT_EXECUTED",
+      "name": "native-m05-r1",
+      "receipt": {
+        "bytes": 177623,
+        "path": "/tmp/chain-hia-d9a3cc-current-format/native-m05-r1/receipt.json",
+        "sha256": "a4251d838fc3dc6e851f49df26965ab216b4b8748820c5ca7844a964406eaa0a"
+      },
+      "unchanged_repository_archive": "trillionnium/crates/trnm-mempool/native/mempool_qos_selfhost.hex"
+    },
+    {
+      "actual_native_execution_separately_recorded": true,
+      "archive": {
+        "bytes": 9400,
+        "path": "/tmp/chain-hia-d9a3cc-current-format/native-m15-r1/libtrnm_sqlite_reserve_growth_selfhost.a",
+        "sha256": "5a590c281c0100b886245ecaca124d7ef35be67ebfd54013c5578f3c3c141503"
+      },
+      "emission_status": "INSTALLED_NOT_EXECUTED",
+      "name": "native-m15-r1",
+      "receipt": {
+        "bytes": 3982,
+        "path": "/tmp/chain-hia-d9a3cc-current-format/native-m15-r1/receipt.json",
+        "sha256": "c088d3571ce25a6410b538d98646267dc98747c2c1b5d97619d25acb6f5e1367"
+      },
+      "unchanged_repository_archive": "trillionnium/crates/trnm-sqlite-io-boundary/native/reserve_growth_selfhost.hex"
+    },
+    {
+      "actual_native_execution_separately_recorded": true,
+      "archive": {
+        "bytes": 19448,
+        "path": "/tmp/chain-hia-d9a3cc-current-format/native-bench-epoch-r1/libtrnm_bench_profile_epoch_text_hia.a",
+        "sha256": "5276c2a7ac7faffa0178d33ace3bc601c5c373bd2bbabef80e748083164867a0"
+      },
+      "emission_status": "emitted_not_executed",
+      "name": "native-bench-epoch-r1",
+      "receipt": {
+        "bytes": 1776,
+        "path": "/tmp/chain-hia-d9a3cc-current-format/native-bench-epoch-r1/receipt.json",
+        "sha256": "33ca47551204ba62d4080142cc214410afbd2b72c76142c0e41addb031f5d990"
+      },
+      "unchanged_repository_archive": "trillionnium/crates/trnm-bench/native/profile_epoch_text_selfhost.hex"
+    },
+    {
+      "actual_native_execution_separately_recorded": true,
+      "archive": {
+        "bytes": 377154,
+        "path": "/tmp/chain-hia-d9a3cc-current-format/native-bench-report-r1/libtrnm_bench_profile_report_hia.a",
+        "sha256": "3bff00d8f941f32a2f3de60e79dd0eb0703e722ed1891531f1280d65d09b846f"
+      },
+      "emission_status": "emitted_not_executed",
+      "name": "native-bench-report-r1",
+      "receipt": {
+        "bytes": 4852,
+        "path": "/tmp/chain-hia-d9a3cc-current-format/native-bench-report-r1/receipt.json",
+        "sha256": "9240ae9aebb28ac88d3f60a4e643f89706e9dbe6d82bd1308af601e8b2208692"
+      },
+      "unchanged_repository_archive": "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex"
+    }
+  ],
+  "rustfmt": {
+    "result": {
+      "bytes": 2624,
+      "path": "/tmp/chain-hia-d9a3cc-current-format/native-evidence-r1/format-final-result.json",
+      "sha256": "316fd0e833f6910737a242ae1319c187c68579d8ffacf876b2bbcc33ab454f0b"
+    },
+    "rust_files": 7,
+    "status": "PASS"
+  },
+  "schema": "trnm.rust195-format-coherent-delivery.v1",
+  "scope": {
+    "cryptographic_algorithms_changed": false,
+    "global_rewrite_complete": false,
+    "original_assertions_changed": false,
+    "production_activated": false,
+    "whole_node_qualified": false
+  },
+  "selected_cargo": {
+    "all_commands_locked_offline": true,
+    "base_head": "fb533828c6ea15e9711baea9df7b2a43748490c7",
+    "cases": {
+      "bench-default": {
+        "first": [
+          "ok",
+          "13",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "records": 3,
+        "returncode": 0,
+        "seconds": 10.63740335500006,
+        "sums": {
+          "failed": 0,
+          "filtered_out": 0,
+          "ignored": 0,
+          "measured": 0,
+          "passed": 15
+        }
+      },
+      "bench-epoch": {
+        "first": [
+          "ok",
+          "16",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "records": 3,
+        "returncode": 0,
+        "seconds": 3.973519044000568,
+        "sums": {
+          "failed": 0,
+          "filtered_out": 0,
+          "ignored": 0,
+          "measured": 0,
+          "passed": 18
+        }
+      },
+      "bench-report": {
+        "first": [
+          "ok",
+          "17",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "records": 3,
+        "returncode": 0,
+        "seconds": 2.921013271999982,
+        "sums": {
+          "failed": 0,
+          "filtered_out": 0,
+          "ignored": 0,
+          "measured": 0,
+          "passed": 19
+        }
+      },
+      "mempool-default": {
+        "first": [
+          "ok",
+          "153",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "records": 166,
+        "returncode": 0,
+        "seconds": 21.46125848599968,
+        "sums": {
+          "failed": 0,
+          "filtered_out": 0,
+          "ignored": 0,
+          "measured": 0,
+          "passed": 420
+        }
+      },
+      "mempool-selected": {
+        "first": [
+          "ok",
+          "157",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "records": 166,
+        "returncode": 0,
+        "seconds": 17.754430011000295,
+        "sums": {
+          "failed": 0,
+          "filtered_out": 0,
+          "ignored": 0,
+          "measured": 0,
+          "passed": 424
+        }
+      },
+      "sqlite-default": {
+        "first": [
+          "ok",
+          "23",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "records": 4,
+        "returncode": 0,
+        "seconds": 28.327664542000093,
+        "sums": {
+          "failed": 0,
+          "filtered_out": 0,
+          "ignored": 4,
+          "measured": 0,
+          "passed": 24
+        }
+      },
+      "sqlite-selected": {
+        "first": [
+          "ok",
+          "26",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "records": 4,
+        "returncode": 0,
+        "seconds": 12.944575737999912,
+        "sums": {
+          "failed": 0,
+          "filtered_out": 0,
+          "ignored": 4,
+          "measured": 0,
+          "passed": 27
+        }
+      }
+    },
+    "counts_include_nested_test_process_output": true,
+    "result": {
+      "bytes": 4787,
+      "path": "/tmp/chain-hia-d9a3cc-current-format/native-evidence-r1/cargo-r2/result.json",
+      "sha256": "3887631d14705bcf10c6d1d93b947afa7f67c1cc836b53b4f974f70dba14b962"
+    },
+    "status": "PASS"
+  },
+  "status": "READY_FOR_PARENT_INTEGRATION",
+  "worker_1616_changed_input_overlap": []
+}
