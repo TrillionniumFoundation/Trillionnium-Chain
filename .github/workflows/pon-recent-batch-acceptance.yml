@@ -80,7 +80,7 @@ jobs:
           # CMH2 module export, current-parent clock guard and Q4 renewal advice.
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store.rs)" = 02bb226f0655173a8f68275556bf61a702868fcb
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/history_page.rs)" = abb5f3193ee4d7f02633be4e3f6fdd3e1365a5e9
-          test "$(git hash-object trillionnium/crates/trnm-pon-node/src/native_authenticated_tests.rs)" = 08fd7e4ff45a71500d9b90a6d45018addab8e7b5
+          test "$(git hash-object trillionnium/crates/trnm-pon-node/src/native_authenticated_tests.rs)" = eda1b4a403424a6c4e7f7f38a66a8ba3f648dc96
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_authenticated.rs)" = babaade9c1b7d7e8fceac68655f99efc8bd78cc4
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/task_observation.rs)" = 9f830268d71fcea84ceca7dc2469b9861f654d86
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_fixed_blob_tests.rs)" = 5e3769d3186026a7bac012be534f0d6cad5e362a

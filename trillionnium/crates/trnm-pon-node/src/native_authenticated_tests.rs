@@ -803,10 +803,18 @@ fn page_failure_keeps_original_error_when_observation_is_unavailable() {
 }
 
 #[test]
-#[should_panic(expected = "successful page missing required diagnostic")]
 fn a_successful_page_still_requires_its_observation() {
-    let missing: Result<u64> = Err("OWNER_PUBLIC_SERVICE_UNCLEAN_EPOCH".into());
-    let _ = page_diagnostic(&Ok([0; 32]), missing);
+    let failure = std::panic::catch_unwind(|| {
+        let missing: Result<u64> = Err("OWNER_PUBLIC_SERVICE_UNCLEAN_EPOCH".into());
+        let _ = page_diagnostic(&Ok([0; 32]), missing);
+    })
+    .expect_err("successful page without its required observation must panic");
+    let message = failure
+        .downcast_ref::<String>()
+        .map(String::as_str)
+        .or_else(|| failure.downcast_ref::<&str>().copied())
+        .expect("original diagnostic panic message");
+    assert!(message.contains("successful page missing required diagnostic"));
 }
 
 #[test]
