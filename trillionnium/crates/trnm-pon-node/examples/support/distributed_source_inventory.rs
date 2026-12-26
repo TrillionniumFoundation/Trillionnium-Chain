@@ -477,6 +477,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/w1-lifetime-current-source-v2-continuation-20261226.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-lifetime-current-source-v2-continuation-20261226.json"
+        )),
+    ),
+    (
         "config/pon/w1-lifetime-current-source-v2.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
