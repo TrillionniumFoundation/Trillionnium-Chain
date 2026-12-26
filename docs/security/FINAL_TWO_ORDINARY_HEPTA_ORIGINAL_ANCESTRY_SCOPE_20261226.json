@@ -1,0 +1,167 @@
+{
+  "complete_prior_ledger_sha256": "4a7888970c677398bc0e98407e2270e126688a1dc8b0aaf2d2ddd5709ad14cee",
+  "current_published_parent": "0ca7d6857c1988396463957f988a8f5d6f839297",
+  "full_local_disposition_sha256": "491db48db7a9a8837c7fb3e9ae12991048f52c4dd638c244db4e0bfaa99fce35",
+  "heads": [
+    "c8cdaf300e5d690c890e6811e90ad783f03c8763",
+    "0898a79f4bdb6fe355610ec277b4dc50998fb34e"
+  ],
+  "historical_native_qualified": false,
+  "named_hia_43_ancestry_sha256": "63c10f42e0f47c3f6ebbbe5558c73b66fe01547d6b2f27771927aebb17165358",
+  "per_original": [
+    {
+      "actual_active_deltas": [
+        {
+          "current_blob": "87da65e80ae3b6c83d909e9db6e2c39fd027aa43",
+          "current_mode": "100644",
+          "disposition": "HISTORICAL_ORIGINAL_BRIDGE_IDENTITY_SEPARATE_CURRENT_SOURCE_RECONCILED",
+          "donor_blob": "5c3a08ed86b96cee9a0542bcfba34fdb08636137",
+          "path": "integrations/hepta-selected-cell-current-source-v1/Cargo.lock",
+          "proposed_blob": "acaa38fcdbfa03f8577b93f885935aa77f82750b",
+          "review_ledger_sha256": "4a7888970c677398bc0e98407e2270e126688a1dc8b0aaf2d2ddd5709ad14cee"
+        },
+        {
+          "current_blob": "eb228f269a36c82d7a4305dca584ea065943c002",
+          "current_mode": "100644",
+          "disposition": "HISTORICAL_ORIGINAL_BRIDGE_IDENTITY_SEPARATE_CURRENT_SOURCE_RECONCILED",
+          "donor_blob": "e1877d79e0bea459d6bf50ffe3e36e1679b6a230",
+          "path": "integrations/hepta-selected-cell-current-source-v1/Cargo.toml",
+          "proposed_blob": "2277726663a81f207b90b0f3b7dff097e25fd915",
+          "review_ledger_sha256": "4a7888970c677398bc0e98407e2270e126688a1dc8b0aaf2d2ddd5709ad14cee"
+        },
+        {
+          "current_blob": "eaf5a867a9f2647080848da86b4014ae6ef50ba0",
+          "current_mode": "100644",
+          "disposition": "HISTORICAL_ORIGINAL_BRIDGE_IDENTITY_SEPARATE_CURRENT_SOURCE_RECONCILED",
+          "donor_blob": "81b9739bc4981e4df3c9587933e4b1ee59e7f15b",
+          "path": "integrations/hepta-selected-cell-current-source-v1/README.md",
+          "proposed_blob": "c722c7d736818ab4abc8fb356367e99b62ce6372",
+          "review_ledger_sha256": "4a7888970c677398bc0e98407e2270e126688a1dc8b0aaf2d2ddd5709ad14cee"
+        },
+        {
+          "current_blob": "0000000000000000000000000000000000000000",
+          "current_mode": "000000",
+          "disposition": "HISTORICAL_ORIGINAL_BRIDGE_IDENTITY_SEPARATE_CURRENT_SOURCE_RECONCILED",
+          "donor_blob": "15c14df2056642929c269a949c65b85f2a455b43",
+          "path": "integrations/hepta-selected-cell-current-source-v1/validation/dependency-scan-v1.json",
+          "proposed_blob": "15c14df2056642929c269a949c65b85f2a455b43",
+          "review_ledger_sha256": "4a7888970c677398bc0e98407e2270e126688a1dc8b0aaf2d2ddd5709ad14cee"
+        },
+        {
+          "current_blob": "0000000000000000000000000000000000000000",
+          "current_mode": "000000",
+          "disposition": "HISTORICAL_ORIGINAL_BRIDGE_IDENTITY_SEPARATE_CURRENT_SOURCE_RECONCILED",
+          "donor_blob": "1bf284796899838bb47fe9babcb32e13c25cc082",
+          "path": "integrations/hepta-selected-cell-current-source-v1/validation/linux-positive-logs-v1.tar.gz",
+          "proposed_blob": "1bf284796899838bb47fe9babcb32e13c25cc082",
+          "review_ledger_sha256": "4a7888970c677398bc0e98407e2270e126688a1dc8b0aaf2d2ddd5709ad14cee"
+        },
+        {
+          "current_blob": "0000000000000000000000000000000000000000",
+          "current_mode": "000000",
+          "disposition": "HISTORICAL_ORIGINAL_BRIDGE_IDENTITY_SEPARATE_CURRENT_SOURCE_RECONCILED",
+          "donor_blob": "998da9fde9340444410caf13d2a5517726af9855",
+          "path": "integrations/hepta-selected-cell-current-source-v1/validation/linux-positive-result-v1.json",
+          "proposed_blob": "998da9fde9340444410caf13d2a5517726af9855",
+          "review_ledger_sha256": "4a7888970c677398bc0e98407e2270e126688a1dc8b0aaf2d2ddd5709ad14cee"
+        },
+        {
+          "current_blob": "0000000000000000000000000000000000000000",
+          "current_mode": "000000",
+          "disposition": "HISTORICAL_ORIGINAL_BRIDGE_IDENTITY_SEPARATE_CURRENT_SOURCE_RECONCILED",
+          "donor_blob": "193b595516a810b9d12330796cabbdf4085c40c9",
+          "path": "integrations/hepta-selected-cell-current-source-v1/validation/macos-attempt-v1.json",
+          "proposed_blob": "193b595516a810b9d12330796cabbdf4085c40c9",
+          "review_ledger_sha256": "4a7888970c677398bc0e98407e2270e126688a1dc8b0aaf2d2ddd5709ad14cee"
+        },
+        {
+          "current_blob": "0000000000000000000000000000000000000000",
+          "current_mode": "000000",
+          "disposition": "HISTORICAL_ORIGINAL_BRIDGE_IDENTITY_SEPARATE_CURRENT_SOURCE_RECONCILED",
+          "donor_blob": "193f1c7bdfbf482cb99cb1148da5b9a11e79e1cd",
+          "path": "integrations/hepta-selected-cell-current-source-v1/validation/run_linux_positive.py",
+          "proposed_blob": "193f1c7bdfbf482cb99cb1148da5b9a11e79e1cd",
+          "review_ledger_sha256": "4a7888970c677398bc0e98407e2270e126688a1dc8b0aaf2d2ddd5709ad14cee"
+        },
+        {
+          "current_blob": "0000000000000000000000000000000000000000",
+          "current_mode": "000000",
+          "disposition": "HISTORICAL_ORIGINAL_BRIDGE_IDENTITY_SEPARATE_CURRENT_SOURCE_RECONCILED",
+          "donor_blob": "fc7b4e86ec5bd058187af47aa1e3c2d7c01e078e",
+          "path": "integrations/hepta-selected-cell-current-source-v1/validation/source-inputs-v1.json",
+          "proposed_blob": "fc7b4e86ec5bd058187af47aa1e3c2d7c01e078e",
+          "review_ledger_sha256": "4a7888970c677398bc0e98407e2270e126688a1dc8b0aaf2d2ddd5709ad14cee"
+        },
+        {
+          "current_blob": "7b8e510588b2733808c19cb53717607df63c6763",
+          "current_mode": "100644",
+          "disposition": "HISTORICAL_ORIGINAL_BRIDGE_IDENTITY_SEPARATE_CURRENT_SOURCE_RECONCILED",
+          "donor_blob": "dc35ab50710250bdff81e01ff83ea93050d25f14",
+          "path": "integrations/hepta-selected-cell-source-v1/README.md",
+          "proposed_blob": "708f6bdc21df37b9ad0e21290ef15b47489d0fc1",
+          "review_ledger_sha256": "4a7888970c677398bc0e98407e2270e126688a1dc8b0aaf2d2ddd5709ad14cee"
+        }
+      ],
+      "actual_merge_bases": [
+        "9f53ce833268a0734a0e22df1f3e412f5a357bb2"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "0f8854c9810231b4c797e1a47063c6ee53e6e389",
+      "actual_unmerged_count": 5,
+      "local_preview_merge": "d3478aa7b0df75e4d992dd50335d8c69d9146fcc",
+      "merge_log_sha256": "b5e5d84406b00a49509db2ae5b3df5ce9ea5ffbc8e4e437918f9a0e65571fc63",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "c8cdaf300e5d690c890e6811e90ad783f03c8763",
+      "parent": "0ca7d6857c1988396463957f988a8f5d6f839297",
+      "resolved_tree": "80f6e42a026b801f0a325c011d0d13c5d3667885",
+      "source_tree": "a74cca0dda612f31d19753d824e7eefce04ddb16"
+    },
+    {
+      "actual_active_deltas": [
+        {
+          "current_blob": "ab882d3a9c9aee2274152113fd9efba0c8b77679",
+          "current_mode": "100644",
+          "disposition": "HISTORICAL_DOC_CURRENT_REVIEWED_SCOPE",
+          "donor_blob": "35906573b7a16003d99554cb71c8a9b16539ade3",
+          "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+          "proposed_blob": "7fc1a4f7f648f5b83128c21905ac679e5ea5d387",
+          "review_ledger_sha256": "4a7888970c677398bc0e98407e2270e126688a1dc8b0aaf2d2ddd5709ad14cee"
+        },
+        {
+          "current_blob": "0000000000000000000000000000000000000000",
+          "current_mode": "000000",
+          "disposition": "OLD_EXTERNAL_NATIVE_HELD",
+          "donor_blob": "d087e2ffa0f80be2a9b45be83566c8b1ec7315a2",
+          "path": "trillionnium/crates/trnm-data-availability/examples/cell_hepta_owner_bridge_v1.rs",
+          "proposed_blob": "d087e2ffa0f80be2a9b45be83566c8b1ec7315a2",
+          "review_ledger_sha256": "4a7888970c677398bc0e98407e2270e126688a1dc8b0aaf2d2ddd5709ad14cee"
+        },
+        {
+          "current_blob": "0000000000000000000000000000000000000000",
+          "current_mode": "000000",
+          "disposition": "OLD_EXTERNAL_NATIVE_HELD",
+          "donor_blob": "2ea53ddc2a9bc4ad8785e471306f9ca15cafa287",
+          "path": "trillionnium/crates/trnm-data-availability/examples/cell_hepta_owner_bridge_v1/p2p.rs",
+          "proposed_blob": "2ea53ddc2a9bc4ad8785e471306f9ca15cafa287",
+          "review_ledger_sha256": "4a7888970c677398bc0e98407e2270e126688a1dc8b0aaf2d2ddd5709ad14cee"
+        }
+      ],
+      "actual_merge_bases": [
+        "50ac96cddeb58521d411517573a1e55423b12999"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "99112ec51e0631b61979a5ce6b4a4402c8f698ca",
+      "actual_unmerged_count": 1,
+      "local_preview_merge": "9da8faa7f241344fa93f5a44f3461d4057e37357",
+      "merge_log_sha256": "e1f507b89ea76fd48f0a42a94d035a8cc59477c0f30117cdcf7da14adc27304d",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "0898a79f4bdb6fe355610ec277b4dc50998fb34e",
+      "parent": "d3478aa7b0df75e4d992dd50335d8c69d9146fcc",
+      "resolved_tree": "80f6e42a026b801f0a325c011d0d13c5d3667885",
+      "source_tree": "444938357259eadd8f425d5b85494b0f89bc2241"
+    }
+  ],
+  "production_activation": false,
+  "schema": "trnm-next6-final-two-ordinary-hepta-original-ancestry-v1",
+  "scope": "Actual ordinary original c8/0898 ancestry; original 7abd included by c8 true ancestry, no separate parent. Named HIA43 intersections and direct ancestry zero; explicit HIA lexical historical archived evidence stay absent. Exact current original history CPU gate restored and dormant original 527 source32 actual retained; no old raw/payload, hosted/native model authority, external execution or production activation."
+}
