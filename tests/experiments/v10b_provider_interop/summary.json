@@ -1,0 +1,28 @@
+{
+  "archive_complete_for_selected_targets": true,
+  "by_crate": {
+    "trnm-crypto-primitives": {
+      "ok": 14
+    },
+    "trnm-data-availability": {
+      "ok": 2
+    },
+    "trnm-mvcc-fee": {
+      "ok": 44
+    },
+    "trnm-pon-node": {
+      "ignored": 1,
+      "ok": 130
+    }
+  },
+  "commit": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "fixture_only_runs": 1,
+  "incomplete_attempts": 1,
+  "normal_results": {
+    "ignored": 1,
+    "ok": 190
+  },
+  "paired_consumer_executed": false,
+  "targets": 23,
+  "whole_chain_pq_qualified": false
+}
