@@ -9,6 +9,8 @@ from pathlib import Path
 import tempfile
 import types
 
+from hia.tests import worker_shell_integration_inverse as leaf_integration
+
 ROOT = Path(__file__).resolve().parents[2]
 CAPSULE = "hia/tests/worker_audit_fourteenth_parent_original.py"
 CAPSULE_IDENTITY = (92921, 'ecf8f70cbbeaae04ed3b54fe74c180c650fb29231e672ebfd9ac0501e5794855')
@@ -62,6 +64,10 @@ def read_regular(path):
 
 def inverse(name, raw):
     require(name in ROWS, "unknown Worker shell projection path")
+    if name in leaf_integration.SOURCES:
+        require(leaf_integration.identity(raw) == leaf_integration.contract()["sources"][name]["current"],
+                "active Worker shell source identity differs: " + name)
+        raw = leaf_integration.inverse(name, raw)
     active, parent = ROWS[name]
     require(identity(raw) == active, "active Worker shell source identity differs: " + name)
     if name.endswith("/lib.rs"):
@@ -92,9 +98,12 @@ def inverse(name, raw):
 
 def capture(root):
     root = Path(root)
-    live = {name: read_regular(root / name) for name in (*ROWS, *EXTRA, CAPSULE)}
+    live = leaf_integration.capture(root)
+    live.update({name: read_regular(root / name) for name in (*ROWS, *EXTRA, CAPSULE)})
     for name, expected in EXTRA.items():
-        require(identity(live[name]) == expected, "Worker shell support source differs: " + name)
+        raw = (leaf_integration.inverse(name, live[name])
+               if name in leaf_integration.SOURCES else live[name])
+        require(identity(raw) == expected, "Worker shell support source differs: " + name)
     require(identity(live[CAPSULE]) == CAPSULE_IDENTITY, "fourteenth audit capsule identity differs")
     return live, {name: inverse(name, live[name]) for name in ROWS}
 
@@ -137,8 +146,11 @@ def binding(root=ROOT):
             "active audit support changed during binding")
     result.update({
         "shell_program_projection_applied": True,
+        "leaf_integration_projection_applied": True,
+        "leaf_integration_predecessor_commit": leaf_integration.PREDECESSOR,
+        "leaf_integration_contract_sha256": leaf_integration.CONTRACT_SHA256,
         "shell_program_active_sources": {name: {"bytes": size, "sha256": digest}
-                                         for name, (size, digest) in ( (n, ROWS[n][0]) for n in ROWS )},
+                                         for name, (size, digest) in ( (n, identity(live[n])) for n in ROWS )},
         "shell_program_parent_sources": {name: {"bytes": size, "sha256": digest}
                                          for name, (size, digest) in ( (n, ROWS[n][1]) for n in ROWS )},
     })

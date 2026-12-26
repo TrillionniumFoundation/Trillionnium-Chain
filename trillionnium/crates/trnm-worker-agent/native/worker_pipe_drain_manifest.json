@@ -1,0 +1,409 @@
+{
+  "actual_parent": null,
+  "archive": {
+    "bytes": 19392,
+    "mode": 420,
+    "sha256": "679521c6b48c28f5d5273f1344c8fb23409c90ac09432117964697005a9376b1"
+  },
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/d9a3cc2ae06d/Hepta",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/d9a3cc2ae06d/Trillionnium-Chain",
+      "record": {
+        "bytes": 647,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-00.json",
+        "sha256": "01e8361c815f56c2c4f5f3c24c8e11bd9411b2e64493232ef1358b243d499184"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-00.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-00.stdout.raw",
+        "sha256": "5fb4f3497f0e7c05a15064dda1f4d8c90369da070cb70bab040b7b9099c6780b"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/d9a3cc2ae06d/Hepta",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=no"
+      ],
+      "cwd": "/workspace/scratch/d9a3cc2ae06d/Trillionnium-Chain",
+      "record": {
+        "bytes": 681,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-01.json",
+        "sha256": "211c2fc1bfaa8a4ec0e3d9156f086591b715e4e892e8bfc9f84cacab988fcf6d"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-01.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-01.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "cwd": "/workspace/scratch/d9a3cc2ae06d/Trillionnium-Chain",
+      "record": {
+        "bytes": 805,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-02.json",
+        "sha256": "d71ed4aec19f64f698e8cb009abc82d854715a8b57e1e106898e9d38f90f99b6"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-02.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 19691,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-02.stdin.raw",
+        "sha256": "55b621ff2fc05535e35aa4bd8f7290af8b144b4124c1b362317218a5f3362753"
+      },
+      "stdout": {
+        "bytes": 18168,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-02.stdout.raw",
+        "sha256": "cc888f50493286367eefc7cc857a515c059fe18a092ca53243f839b590aa6e45"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_worker_pipe_step_hia_v1",
+        "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/worker-pipe-step-original.o",
+        "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/worker-pipe-step.o"
+      ],
+      "cwd": "/workspace/scratch/d9a3cc2ae06d/Trillionnium-Chain",
+      "record": {
+        "bytes": 824,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-03.json",
+        "sha256": "14f703eabfd70ed70635ccda11e200b2a82b3512f7f47a180995231b960e1721"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-03.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-03.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-as",
+        "--64",
+        "-o",
+        "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/worker-pipe-transport.o",
+        "/workspace/scratch/d9a3cc2ae06d/Trillionnium-Chain/hia/platform/worker_pipe_borrowed_v1/linux_x64.S"
+      ],
+      "cwd": "/workspace/scratch/d9a3cc2ae06d/Trillionnium-Chain",
+      "record": {
+        "bytes": 802,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-04.json",
+        "sha256": "2be000e175db5fcc1ba68db3dcdcb68619262e15d13570c21ffb9c6a64c613df"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-04.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-04.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-readelf",
+        "-rW",
+        "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/worker-pipe-step.o"
+      ],
+      "cwd": "/workspace/scratch/d9a3cc2ae06d/Trillionnium-Chain",
+      "record": {
+        "bytes": 685,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-05.json",
+        "sha256": "60ca257b0535a9370357a5ca6646d88813ff5196a393ae00d429ad893c8581d4"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-05.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 40,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-05.stdout.raw",
+        "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-readelf",
+        "-rW",
+        "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/worker-pipe-transport.o"
+      ],
+      "cwd": "/workspace/scratch/d9a3cc2ae06d/Trillionnium-Chain",
+      "record": {
+        "bytes": 690,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-06.json",
+        "sha256": "d1a424a3ffd6722048805cf4b0413310a9c11e28d18120a5f2c2e3ddc9907a6e"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-06.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 40,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-06.stdout.raw",
+        "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-ar",
+        "crsD",
+        "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/libtrnm_worker_pipe_borrowed.a",
+        "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/worker-pipe-step.o",
+        "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/worker-pipe-transport.o"
+      ],
+      "cwd": "/workspace/scratch/d9a3cc2ae06d/Trillionnium-Chain",
+      "record": {
+        "bytes": 859,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-07.json",
+        "sha256": "9a87601517ddd2a5954efcb3410d224c2b3e87714aac8b3d97c941d328681337"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-07.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-07.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-ar",
+        "t",
+        "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/libtrnm_worker_pipe_borrowed.a"
+      ],
+      "cwd": "/workspace/scratch/d9a3cc2ae06d/Trillionnium-Chain",
+      "record": {
+        "bytes": 690,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-08.json",
+        "sha256": "cc43cb7bc79a335d45812d399d821e4b183d8d40e0f39e99dccb36d73b28042b"
+      },
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-08.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 43,
+        "mode": 420,
+        "path": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/command-08.stdout.raw",
+        "sha256": "dd65cbade3eb96cfc8505a30f0cb8ce6412970486a96d173b8e709614d0429a3"
+      }
+    }
+  ],
+  "compiler": {
+    "bytes": 673903,
+    "mode": 320,
+    "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "emission": {
+    "artifact_bytes": 18168,
+    "artifact_sha256": "cc888f50493286367eefc7cc857a515c059fe18a092ca53243f839b590aa6e45",
+    "borrowed_entry_profile": "legacy-f0-private-buffers",
+    "chain_migration": {
+      "backend": "selfhost",
+      "composed_source_sha256": "56f31ec990a0f70fd0324d74b02e28871da2a97ac64c3f9408f83fd3065853d8",
+      "core_sha256": "e3f9146dd121e2cc1c08dacae3ddbc944ab2b49fce97fcd6e329c603ca21698f",
+      "hosted_build_driver": true,
+      "inputs": [
+        {
+          "path": "platform/worker_pipe_borrowed_v1/step.hepta",
+          "sha256": "56f31ec990a0f70fd0324d74b02e28871da2a97ac64c3f9408f83fd3065853d8"
+        },
+        {
+          "path": "components.json",
+          "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+        }
+      ],
+      "source_sha256": "56f31ec990a0f70fd0324d74b02e28871da2a97ac64c3f9408f83fd3065853d8",
+      "toolchain_repository": "TrillionniumFoundation/Hepta",
+      "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+      "whole_chain_native": false
+    },
+    "claims": {
+      "direct_machine_code": true,
+      "external_linker_used": false,
+      "fallback_used": false,
+      "python_emitter_used": false,
+      "self_hosted": true,
+      "whole_native_delivery_qualified": false
+    },
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "compiler_wire_sha256": "55b621ff2fc05535e35aa4bd8f7290af8b144b4124c1b362317218a5f3362753",
+    "exports": [
+      "f0"
+    ],
+    "kind": "object",
+    "object_sha256": "cc888f50493286367eefc7cc857a515c059fe18a092ca53243f839b590aa6e45",
+    "ok": true,
+    "output": "/workspace/scratch/d9a3cc2ae06d/worker-pipe-archive-v2/worker-pipe-step-original.o",
+    "output_profile_selection": "selfhost_elf",
+    "schema": "trnm.hia.selfhost-build.v1",
+    "status": "native_emitted_not_executed"
+  },
+  "members": [
+    "worker-pipe-step.o",
+    "worker-pipe-transport.o"
+  ],
+  "objects": {
+    "worker-pipe-step.o": {
+      "bytes": 18192,
+      "mode": 420,
+      "sha256": "e0ce139ee1d72ca5ec7477afbd1a2f707849a0dc05ec11eb582d5e535c02dbad"
+    },
+    "worker-pipe-transport.o": {
+      "bytes": 800,
+      "mode": 420,
+      "sha256": "aea2eded1c1ed3216ed03b80bb08a2ccc1ffcf680026e965d4bf0ed76ab20dc5"
+    }
+  },
+  "public_symbols": [
+    "trnm_worker_pipe_step_hia_v1",
+    "trnm_worker_pipe_read_once_v1",
+    "trnm_worker_pipe_fcntl_once_v1"
+  ],
+  "schema": "trnm.worker-pipe-borrowed.static-build.v1",
+  "source_map": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "mode": 420,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/worker_pipe_borrowed_v1/CONTRACT.md": {
+      "bytes": 2569,
+      "mode": 420,
+      "sha256": "afc55b155adcb6e37a8871f737adfc5344321f35db6e41dc8ca7ef7cf1c23a5c"
+    },
+    "hia/platform/worker_pipe_borrowed_v1/linux_x64.S": {
+      "bytes": 611,
+      "mode": 420,
+      "sha256": "507974c3dc54faefe3bf4ce856385297d6c52651f00914154d1b2fc2fe7e77f6"
+    },
+    "hia/platform/worker_pipe_borrowed_v1/static_build.py": {
+      "bytes": 8108,
+      "mode": 420,
+      "sha256": "b32e42695d072a8e1de701bfd51379b6763dba9a2d02c6c7098854060737387a"
+    },
+    "hia/platform/worker_pipe_borrowed_v1/step.hepta": {
+      "bytes": 19708,
+      "mode": 420,
+      "sha256": "56f31ec990a0f70fd0324d74b02e28871da2a97ac64c3f9408f83fd3065853d8"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "mode": 420,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "mode": 420,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 2059,
+      "mode": 420,
+      "sha256": "8fcec5b12271b7db7d586c9bfa0acf996c7868ed24f00c31cfe5cba15eeba31e"
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "bytes": 18484,
+      "mode": 420,
+      "sha256": "65a75a856a4fc2a781a56369dfd95be8a062b5548a2f603effe6207a50245640"
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_pipe.rs": {
+      "bytes": 4743,
+      "mode": 420,
+      "sha256": "85ca29325fb6d2667d634f6f9d30ea4343b62cb1e28f4a315f4103682ae3be35"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+      "bytes": 32067,
+      "mode": 420,
+      "sha256": "a8e8dd029f677310a36fc8d6b1df50e686574efe99e96b037f87021c6af94efa"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_pipe_hia.rs": {
+      "bytes": 5176,
+      "mode": 420,
+      "sha256": "f77d84447bb9dffbe8c71c2567813a2ff1b5efbac212a1875724b91b1a62ddb8"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_pipe_hia_tests.rs": {
+      "bytes": 7703,
+      "mode": 420,
+      "sha256": "07f0df60dfde1fe5a8797d4f13fd16a4eeb18601e08d56468f7d57758b1ed793"
+    }
+  },
+  "status": "PASS_STATIC_BUILD",
+  "whole_worker_qualified": false
+}

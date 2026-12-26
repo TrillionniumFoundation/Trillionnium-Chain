@@ -1,3 +1,7 @@
+#[cfg(unix)]
+#[path = "build_worker_pipe.rs"]
+mod worker_pipe;
+
 fn main() {
     const SHELL_PROFILE: &str = "TRNM_WORKER_SHELL_PROFILE";
     println!("cargo::rustc-check-cfg=cfg(worker_shell_program_hia)");
@@ -154,6 +158,17 @@ fn main() {
         );
         println!("cargo::rustc-cfg=worker_journal_read_framing_hia");
     }
+    #[cfg(not(unix))]
+    {
+        println!("cargo::rustc-check-cfg=cfg(worker_pipe_drain_hia)");
+        println!("cargo::rerun-if-env-changed=TRNM_WORKER_PIPE_DRAIN_PROFILE");
+        assert!(
+            std::env::var_os("TRNM_WORKER_PIPE_DRAIN_PROFILE").is_none(),
+            "native Worker pipe profile requires Linux x86-64"
+        );
+    }
+    #[cfg(unix)]
+    worker_pipe::configure();
     const DECISIONS_PROFILE: &str = "TRNM_WORKER_DECISIONS_PROFILE";
     println!("cargo::rustc-check-cfg=cfg(worker_decisions_hia)");
     println!("cargo::rerun-if-env-changed={DECISIONS_PROFILE}");
@@ -181,6 +196,11 @@ fn main() {
             std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_CLOCK").as_deref(),
             Ok("selfhost"),
             "verified native Worker clock metadata is missing"
+        );
+        assert_eq!(
+            std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_SHELL_LEAF").as_deref(),
+            Ok("selfhost"),
+            "verified native Worker shell leaf metadata is missing"
         );
         println!("cargo::rustc-cfg=worker_decisions_hia");
     }

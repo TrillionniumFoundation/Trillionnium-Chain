@@ -1,0 +1,455 @@
+{
+  "actual_published_parent": null,
+  "current_consumers": null,
+  "derived_stages": [
+    {
+      "consumers": {
+        "library": {
+          "edits": [
+            {
+              "after_hex": "235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6469726563746f72795f7065726d697373696f6e733b0a235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6469726563746f72795f73796e633b0a",
+              "before_hex": "235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6469726563746f72795f73796e633b0a",
+              "current_offset": null,
+              "prior_offset": null
+            }
+          ],
+          "mode": 420,
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs"
+        },
+        "store": {
+          "edits": [
+            {
+              "after_hex": "20202020202020202020202066733a3a6372656174655f6469725f616c6c2870617468293f3b0a202020202020202020202020235b6366672866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e617469766522295d0a2020202020202020202020206966206f7264696e6172795f696e697469616c697a6174696f6e5f707265636865636b207b0a2020202020202020202020202020202074726e6d5f73716c6974655f696f5f626f756e646172793a3a6e6f64655f6469726563746f72795f7065726d697373696f6e733a3a7365745f6d6f64655f303730302870617468293f3b0a2020202020202020202020207d20656c7365207b0a2020202020202020202020202020202066733a3a7365745f7065726d697373696f6e7328706174682c2066733a3a5065726d697373696f6e733a3a66726f6d5f6d6f646528306f37303029293f3b0a2020202020202020202020207d0a202020202020202020202020235b636667286e6f742866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e61746976652229295d0a20202020202020202020202066733a3a7365745f7065726d697373696f6e7328706174682c2066733a3a5065726d697373696f6e733a3a66726f6d5f6d6f646528306f37303029293f3b0a",
+              "before_hex": "20202020202020202020202066733a3a6372656174655f6469725f616c6c2870617468293f3b0a20202020202020202020202066733a3a7365745f7065726d697373696f6e7328706174682c2066733a3a5065726d697373696f6e733a3a66726f6d5f6d6f646528306f37303029293f3b0a",
+              "current_offset": null,
+              "prior_offset": null
+            }
+          ],
+          "mode": 420,
+          "path": "trillionnium/crates/trnm-pon-node/src/store.rs"
+        }
+      },
+      "input_sources": null,
+      "is_git_parent": false,
+      "leaf_namespace": "node_directory_permissions_v1",
+      "name": "permissions",
+      "output_sources": null
+    },
+    {
+      "consumers": {
+        "library": {
+          "edits": [
+            {
+              "after_hex": "235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6469726563746f72795f6372656174655f616c6c3b0a235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6469726563746f72795f7065726d697373696f6e733b0a",
+              "before_hex": "235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6469726563746f72795f7065726d697373696f6e733b0a",
+              "current_offset": null,
+              "prior_offset": null
+            }
+          ],
+          "mode": 420,
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs"
+        },
+        "store": {
+          "edits": [
+            {
+              "after_hex": "202020202020202020202020235b6366672866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e617469766522295d0a2020202020202020202020206966206f7264696e6172795f696e697469616c697a6174696f6e5f707265636865636b207b0a2020202020202020202020202020202074726e6d5f73716c6974655f696f5f626f756e646172793a3a6e6f64655f6469726563746f72795f6372656174655f616c6c3a3a6372656174655f6469725f616c6c2870617468293f3b0a2020202020202020202020207d20656c7365207b0a2020202020202020202020202020202066733a3a6372656174655f6469725f616c6c2870617468293f3b0a2020202020202020202020207d0a202020202020202020202020235b636667286e6f742866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e61746976652229295d0a20202020202020202020202066733a3a6372656174655f6469725f616c6c2870617468293f3b0a",
+              "before_hex": "20202020202020202020202066733a3a6372656174655f6469725f616c6c2870617468293f3b0a",
+              "current_offset": null,
+              "prior_offset": null
+            }
+          ],
+          "mode": 420,
+          "path": "trillionnium/crates/trnm-pon-node/src/store.rs"
+        }
+      },
+      "input_sources": null,
+      "is_git_parent": false,
+      "leaf_namespace": "node_directory_create_all_v1",
+      "name": "mkdir",
+      "output_sources": null
+    },
+    {
+      "consumers": {
+        "library": {
+          "edits": [
+            {
+              "after_hex": "235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6469726563746f72795f6d657461646174615f73746174783b0a235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6469726563746f72795f7065726d697373696f6e733b0a",
+              "before_hex": "235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6469726563746f72795f7065726d697373696f6e733b0a",
+              "current_offset": null,
+              "prior_offset": null
+            }
+          ],
+          "mode": 420,
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs"
+        },
+        "store": {
+          "edits": [
+            {
+              "after_hex": "73747275637420496e697469616c697a6174696f6e4469726563746f7279536e617073686f74207b0a202020206469726563746f72793a20626f6f6c2c0a2020202073796d6c696e6b3a20626f6f6c2c0a202020206465766963653a207536342c0a20202020696e6f64653a207536342c0a7d0a0a696d706c20496e697469616c697a6174696f6e4469726563746f7279536e617073686f74207b0a20202020666e2069735f646972282673656c6629202d3e20626f6f6c207b0a202020202020202073656c662e6469726563746f72790a202020207d0a0a20202020666e2069735f73796d6c696e6b282673656c6629202d3e20626f6f6c207b0a202020202020202073656c662e73796d6c696e6b0a202020207d0a0a20202020666e20646576282673656c6629202d3e20753634207b0a202020202020202073656c662e6465766963650a202020207d0a0a20202020666e20696e6f282673656c6629202d3e20753634207b0a202020202020202073656c662e696e6f64650a202020207d0a7d0a0a666e20696e697469616c697a6174696f6e5f6469726563746f72795f6d65746164617461280a20202020706174683a2026506174682c0a202020206f7264696e6172793a20626f6f6c2c0a29202d3e207374643a3a696f3a3a526573756c743c496e697469616c697a6174696f6e4469726563746f7279536e617073686f743e207b0a20202020235b6366672866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e617469766522295d0a202020206966206f7264696e617279207b0a20202020202020206c6574206d65746164617461203d2074726e6d5f73716c6974655f696f5f626f756e646172793a3a6e6f64655f6469726563746f72795f6d657461646174615f73746174783a3a6f6273657276652870617468293f3b0a202020202020202072657475726e204f6b28496e697469616c697a6174696f6e4469726563746f7279536e617073686f74207b0a2020202020202020202020206469726563746f72793a206d657461646174612e69735f64697228292c0a20202020202020202020202073796d6c696e6b3a206d657461646174612e69735f73796d6c696e6b28292c0a2020202020202020202020206465766963653a206d657461646174612e64657628292c0a202020202020202020202020696e6f64653a206d657461646174612e696e6f28292c0a20202020202020207d293b0a202020207d0a20202020235b636667286e6f742866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e61746976652229295d0a202020206c6574205f203d206f7264696e6172793b0a202020206c6574206d65746164617461203d2066733a3a73796d6c696e6b5f6d657461646174612870617468293f3b0a202020204f6b28496e697469616c697a6174696f6e4469726563746f7279536e617073686f74207b0a20202020202020206469726563746f72793a206d657461646174612e69735f64697228292c0a202020202020202073796d6c696e6b3a206d657461646174612e66696c655f7479706528292e69735f73796d6c696e6b28292c0a20202020202020206465766963653a206d657461646174612e64657628292c0a2020202020202020696e6f64653a206d657461646174612e696e6f28292c0a202020207d290a7d0a0a666e20696e697469616c697a6174696f6e5f6469726563746f7279286469726563746f72793a20626f6f6c2c2073796d6c696e6b3a20626f6f6c2c206f7264696e6172793a20626f6f6c29202d3e20526573756c743c28293e207b0a",
+              "before_hex": "666e20696e697469616c697a6174696f6e5f6469726563746f7279286469726563746f72793a20626f6f6c2c2073796d6c696e6b3a20626f6f6c2c206f7264696e6172793a20626f6f6c29202d3e20526573756c743c28293e207b0a",
+              "current_offset": null,
+              "prior_offset": null
+            },
+            {
+              "after_hex": "20202020202020206c6574206d65746164617461203d20696e697469616c697a6174696f6e5f6469726563746f72795f6d6574616461746128706174682c206f7264696e6172795f696e697469616c697a6174696f6e5f707265636865636b293f3b0a2020202020202020696e697469616c697a6174696f6e5f6469726563746f7279280a2020202020202020202020206d657461646174612e69735f64697228292c0a2020202020202020202020206d657461646174612e69735f73796d6c696e6b28292c0a2020202020202020202020206f7264696e6172795f696e697469616c697a6174696f6e5f707265636865636b2c0a2020202020202020293f3b0a",
+              "before_hex": "20202020202020206c6574206d65746164617461203d2066733a3a73796d6c696e6b5f6d657461646174612870617468293f3b0a2020202020202020696e697469616c697a6174696f6e5f6469726563746f7279280a2020202020202020202020206d657461646174612e69735f64697228292c0a2020202020202020202020206d657461646174612e66696c655f7479706528292e69735f73796d6c696e6b28292c0a2020202020202020202020206f7264696e6172795f696e697469616c697a6174696f6e5f707265636865636b2c0a2020202020202020293f3b0a",
+              "current_offset": null,
+              "prior_offset": null
+            }
+          ],
+          "mode": 420,
+          "path": "trillionnium/crates/trnm-pon-node/src/store.rs"
+        }
+      },
+      "input_sources": null,
+      "is_git_parent": false,
+      "leaf_namespace": "node_directory_metadata_statx_v1",
+      "name": "metadata",
+      "output_sources": null
+    }
+  ],
+  "document_relative_path": "hia/platform/node_initialization_current_v1/DIRECTORY_JOINT27.md",
+  "historical_intermediate_sources_are_not_published_parents": true,
+  "historical_leaf_evidence": {
+    "metadata": {
+      "core": {
+        "bytes": 10367,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-metadata-statx-design-r1/source-admission-r1/result.json",
+        "sha256": "40d153b6a2a4079d368de949a4f6f073462d42292fa49b39ce391472f1e631d4"
+      },
+      "core_runtime": {
+        "bytes": 8951,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-metadata-statx-design-r1/source-admission-r1/runtime-originals.json",
+        "sha256": "ce5a4fe1d770a0406b774e922a9406edb112a3f1000c0201133246bb2e27e0ec"
+      },
+      "finite": {
+        "bytes": 128878,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-metadata-statx-design-r1/bounded-validation-r1/result.json",
+        "sha256": "abc596d65e8ca6688e22eb6e65a35190741a18823603196160ade8d534286ff5"
+      },
+      "finite_runtime": {
+        "bytes": 4903,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-metadata-statx-design-r1/bounded-validation-r1/runtime-originals.json",
+        "sha256": "9216e0096496e1ae01e69f99d0884d2aab98117025afa8b25a74318572ed37d5"
+      },
+      "source_manifest": {
+        "bytes": 2455,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-metadata-statx-design-r1/preparation-r1/candidate-files.json",
+        "sha256": "416ea84108e62eb08b722551ac141894171ac38619dcf361403b0e063a522b00"
+      }
+    },
+    "mkdir": {
+      "core": {
+        "bytes": 10406,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-create-all-design-r1/source-admission-r1/result.json",
+        "sha256": "bc8f07b2dcf58d4878219e5d7aeeac7c0b296261a1de1f826f1c9f592270836e"
+      },
+      "core_runtime": {
+        "bytes": 9484,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-create-all-design-r1/source-admission-r1/runtime-originals.json",
+        "sha256": "1c810178206b0cbed2a597e234ce8369be7d72a7e602c7e8c9cb4537b2883f14"
+      },
+      "finite": {
+        "bytes": 124410,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-create-all-design-r1/bounded-validation-r1/result.json",
+        "sha256": "7931cdfd43fcf6d777227a015b56dc9ee8bbdbcdbed1a3d314dedc0e073674cd"
+      },
+      "finite_runtime": {
+        "bytes": 5536,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-create-all-design-r1/bounded-validation-r1/runtime-originals.json",
+        "sha256": "c765c75744753c16d3f1b858e56697547590d8b3d0ccb5933e184c180b9e5a3e"
+      },
+      "source_manifest": {
+        "bytes": 2409,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-create-all-design-r1/preparation-r2/candidate-files.json",
+        "sha256": "5fdd58949f28ef4315852ac263c3a0550dcbe08a9322fc1bf4e3df7b96580c73"
+      }
+    },
+    "permissions": {
+      "core": {
+        "bytes": 10441,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-permissions-design-r1/source-admission-r1/result.json",
+        "sha256": "a93920789ff518054090c7dcee6b565769c682aea570e48f69d508b6263fb0ea"
+      },
+      "core_runtime": {
+        "bytes": 10605,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-permissions-design-r1/source-admission-r1/runtime-originals.json",
+        "sha256": "d2dcff074a409dc782fe384e38ae6b9078292d024584464e660596193bcc7ce2"
+      },
+      "finite": {
+        "bytes": 98759,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-permissions-design-r1/bounded-validation-r1/result.json",
+        "sha256": "6210c55024831f037437906bb7a2c4847d514435fc831ddfc2319484a8e078fb"
+      },
+      "finite_runtime": {
+        "bytes": 6592,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-permissions-design-r1/bounded-validation-r1/runtime-originals.json",
+        "sha256": "348e2cfa73bdcfa76d691a61c0f6ac36e62593e8b5359509db80f49837baa71c"
+      },
+      "source_manifest": {
+        "bytes": 2421,
+        "mode": 420,
+        "path": "/home/qian-qi/chain-hia-913b-node-directory-permissions-design-r1/preparation-r1/candidate-files.json",
+        "sha256": "1ae9c648f619b34c4b424feeb47a941cae60a13da303576ac275e0ede014fbdc"
+      }
+    }
+  },
+  "leaf_modes": {
+    "hia/platform/node_directory_create_all_v1/CONTRACT.md": 420,
+    "hia/platform/node_directory_create_all_v1/linux_x64.S": 420,
+    "hia/platform/node_directory_create_all_v1/step.hepta": 420,
+    "hia/platform/node_directory_metadata_statx_v1/CONTRACT.md": 420,
+    "hia/platform/node_directory_metadata_statx_v1/linux_x64.S": 420,
+    "hia/platform/node_directory_metadata_statx_v1/step.hepta": 420,
+    "hia/platform/node_directory_permissions_v1/CONTRACT.md": 420,
+    "hia/platform/node_directory_permissions_v1/linux_x64.S": 420,
+    "hia/platform/node_directory_permissions_v1/step.hepta": 420,
+    "hia/tests/node_directory_create_all_layout.c": 420,
+    "hia/tests/node_directory_metadata_statx_layout.c": 420,
+    "hia/tests/node_directory_permissions_constants.c": 420,
+    "hia/tests/rust_node_directory_create_all_filesystem.rs": 420,
+    "hia/tests/rust_node_directory_create_all_mock.rs": 420,
+    "hia/tests/rust_node_directory_create_all_step.rs": 420,
+    "hia/tests/rust_node_directory_create_all_transport_mock.rs": 420,
+    "hia/tests/rust_node_directory_metadata_statx_filesystem.rs": 420,
+    "hia/tests/rust_node_directory_metadata_statx_mock.rs": 420,
+    "hia/tests/rust_node_directory_metadata_statx_step.rs": 420,
+    "hia/tests/rust_node_directory_metadata_statx_transport_mock.rs": 420,
+    "hia/tests/rust_node_directory_permissions_filesystem.rs": 420,
+    "hia/tests/rust_node_directory_permissions_mock.rs": 420,
+    "hia/tests/rust_node_directory_permissions_step.rs": 420,
+    "hia/tests/rust_node_directory_permissions_transport_mock.rs": 420,
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_create_all.rs": 420,
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_metadata_statx.rs": 420,
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_permissions.rs": 420
+  },
+  "leaf_sources": {
+    "hia/platform/node_directory_create_all_v1/CONTRACT.md": {
+      "bytes": 15224,
+      "sha256": "69c185a3db242ecffa1d51698eaa2f81286bd630ec41b27979ec6c3380146ded"
+    },
+    "hia/platform/node_directory_create_all_v1/linux_x64.S": {
+      "bytes": 6956,
+      "sha256": "8fb9f9ecb065f44eb39dc0abb359c8aa952ff43268feb7a6827bd6e357fe3769"
+    },
+    "hia/platform/node_directory_create_all_v1/step.hepta": {
+      "bytes": 44096,
+      "sha256": "2b300311e6c8704f0332329adeb99a30458f16485038cfd9ee301a4a904d5cbc"
+    },
+    "hia/platform/node_directory_metadata_statx_v1/CONTRACT.md": {
+      "bytes": 14473,
+      "sha256": "306c2971b6fc4a11c77ab90e104b2c106e6aa6113cfff75d6af183eeff082f03"
+    },
+    "hia/platform/node_directory_metadata_statx_v1/linux_x64.S": {
+      "bytes": 5574,
+      "sha256": "e42c9649418eefaf4b18790780bca880795ad66919a8dd0fdf1591927befa439"
+    },
+    "hia/platform/node_directory_metadata_statx_v1/step.hepta": {
+      "bytes": 21716,
+      "sha256": "601309acdf086f574d1a362afe43c5c98289755de6554888b06002ee442ad985"
+    },
+    "hia/platform/node_directory_permissions_v1/CONTRACT.md": {
+      "bytes": 9450,
+      "sha256": "b138045558b4c61ed82325b563c83c04e3dc92c41000e3d0eb1b7ef8241d1f88"
+    },
+    "hia/platform/node_directory_permissions_v1/linux_x64.S": {
+      "bytes": 3268,
+      "sha256": "dd065ac135e5f16fb5b14c338a0531bb25ceb268e49761ad5cb1bb0e3ee64687"
+    },
+    "hia/platform/node_directory_permissions_v1/step.hepta": {
+      "bytes": 10682,
+      "sha256": "c8342a2897928994df2080391cd6e2d00586376114bb577f942c674824d221fe"
+    },
+    "hia/tests/node_directory_create_all_layout.c": {
+      "bytes": 2125,
+      "sha256": "a9cbbab4bd79fcd27cb980d8ac870b044ed68187980c53b168cb375e7f2d1ae8"
+    },
+    "hia/tests/node_directory_metadata_statx_layout.c": {
+      "bytes": 6077,
+      "sha256": "e665a78b279003807f21927677a15be54e78625f1dd4b1b742fa04f385056936"
+    },
+    "hia/tests/node_directory_permissions_constants.c": {
+      "bytes": 1195,
+      "sha256": "5ed18a1e7f5930782cbde5f4240fa6df8b458fc3d59acbe8a5e63a313635536a"
+    },
+    "hia/tests/rust_node_directory_create_all_filesystem.rs": {
+      "bytes": 8138,
+      "sha256": "58b6e72e335e0db513c276e4e21ee1e21c94149feb1d3349f1358ee1ba23940a"
+    },
+    "hia/tests/rust_node_directory_create_all_mock.rs": {
+      "bytes": 3183,
+      "sha256": "8f8cade82807a66feadba9fa0dddd19e7343eb8bbaf3ac324596173e613e8132"
+    },
+    "hia/tests/rust_node_directory_create_all_step.rs": {
+      "bytes": 13330,
+      "sha256": "3f8fa637eed71e394126b8fef191e8b6325cb652108dbca69fb19d5ccdaaa486"
+    },
+    "hia/tests/rust_node_directory_create_all_transport_mock.rs": {
+      "bytes": 9071,
+      "sha256": "09b22216ad938db7fbf53ccbeab631eccd123d88904523e04f9d98413e71d6c9"
+    },
+    "hia/tests/rust_node_directory_metadata_statx_filesystem.rs": {
+      "bytes": 11861,
+      "sha256": "0efef111ae0df17568b312b81acdeaa911ea62a260de669fc66bdeba8b0bd4e0"
+    },
+    "hia/tests/rust_node_directory_metadata_statx_mock.rs": {
+      "bytes": 7000,
+      "sha256": "2b23209bcc05fe15dbda71ac9e9b704788dd9d0c6e9c2a748d47b8cb8490d03d"
+    },
+    "hia/tests/rust_node_directory_metadata_statx_step.rs": {
+      "bytes": 14060,
+      "sha256": "28cdbeb2107da8e6f75dfbe7560037eb45cbbb7a9b61e29861becbdb558009f3"
+    },
+    "hia/tests/rust_node_directory_metadata_statx_transport_mock.rs": {
+      "bytes": 9830,
+      "sha256": "877de6b6dc75ee7a7d1007f76873aeb44dbcde89e18d5c80efdf39e112ab6ada"
+    },
+    "hia/tests/rust_node_directory_permissions_filesystem.rs": {
+      "bytes": 8502,
+      "sha256": "9e88061c66a0ec3891cfbd66391fd980c29787f700d4fad8ac32174361beeaa0"
+    },
+    "hia/tests/rust_node_directory_permissions_mock.rs": {
+      "bytes": 2831,
+      "sha256": "2071c89d6437469b26ce3972cbf9fa4285bcac6ec1bae78a6751d260f54d5959"
+    },
+    "hia/tests/rust_node_directory_permissions_step.rs": {
+      "bytes": 4557,
+      "sha256": "aef8abd1a41e5bc213e616ceab4b31d6f4a330b7ba83aefb166a9471570b8dd0"
+    },
+    "hia/tests/rust_node_directory_permissions_transport_mock.rs": {
+      "bytes": 5924,
+      "sha256": "3332faa69a2df61c7c6d345311d45a9e9ace22772661c6d2b11420e7ba10d4a1"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_create_all.rs": {
+      "bytes": 4603,
+      "sha256": "3cf9285d4a323db0c6bf19f27c41f6627df17008e19aaa2981cf17ca51c2daec"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_metadata_statx.rs": {
+      "bytes": 6376,
+      "sha256": "6f0eaafa90798e68f99b3acc53731a5ff986bb0856e43db9771b88b76513d564"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_permissions.rs": {
+      "bytes": 2916,
+      "sha256": "1d00f7c5436c578141b2e32c2181b3aa66acd0c42e32564a6ebb716fbf23c9f0"
+    }
+  },
+  "original_parent_worker_sources_and_journal_must_be_inherited": true,
+  "parent_consumers": null,
+  "parent_qualification_evidence": null,
+  "pending_fields": [
+    "actual_published_parent",
+    "parent_qualification_evidence",
+    "parent_consumers",
+    "current_consumers",
+    "derived_stages[0].input_sources",
+    "derived_stages[0].output_sources",
+    "derived_stages[0].consumers.library.edits[0].prior_offset",
+    "derived_stages[0].consumers.library.edits[0].current_offset",
+    "derived_stages[0].consumers.store.edits[0].prior_offset",
+    "derived_stages[0].consumers.store.edits[0].current_offset",
+    "derived_stages[1].input_sources",
+    "derived_stages[1].output_sources",
+    "derived_stages[1].consumers.library.edits[0].prior_offset",
+    "derived_stages[1].consumers.library.edits[0].current_offset",
+    "derived_stages[1].consumers.store.edits[0].prior_offset",
+    "derived_stages[1].consumers.store.edits[0].current_offset",
+    "derived_stages[2].input_sources",
+    "derived_stages[2].output_sources",
+    "derived_stages[2].consumers.library.edits[0].prior_offset",
+    "derived_stages[2].consumers.library.edits[0].current_offset",
+    "derived_stages[2].consumers.store.edits[0].prior_offset",
+    "derived_stages[2].consumers.store.edits[0].current_offset",
+    "derived_stages[2].consumers.store.edits[1].prior_offset",
+    "derived_stages[2].consumers.store.edits[1].current_offset"
+  ],
+  "prepared_path_exists21_definition": {
+    "composition": {
+      "bytes": 50501,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-node-path-exists-publication-interface-fix-design-r1/definition-r1/source-composition.json",
+      "sha256": "ef55953090ea7427580a5dbb6e31533a20f9ff45141be2d67d42830b30823820"
+    },
+    "interface": {
+      "bytes": 11565,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-node-path-exists-publication-interface-fix-design-r1/definition-r1/interface.json",
+      "sha256": "b8e6c4076275694434e8f9b586b089fdaaa7a8a271d55ed2b9f133bfca0e2e9a"
+    },
+    "is_actual_published_parent": false
+  },
+  "product_scope": {
+    "node": {
+      "cargo_elf": 6,
+      "cli": 8,
+      "commands": 44,
+      "original_tests_per_profile": 5
+    },
+    "worker": {
+      "cargo_elf": 36,
+      "configurations": 9,
+      "product_suites": 27
+    }
+  },
+  "publication_scope": {
+    "added_initialization_members": 6,
+    "current_initialization_members": 27,
+    "parent_initialization_members": 21,
+    "product_qualification_performed": false,
+    "separate_directory_members": 2
+  },
+  "required_parent_stage": "actual published PathExists21",
+  "retained_support_sources": {
+    "hia/platform/node_directory_create_all_v1/INHERITANCE.md": {
+      "bytes": 4642,
+      "sha256": "986ed2956b13ae43a8f91280683139707c0a57497a188f0bad1d4557a3ea8edf"
+    },
+    "hia/platform/node_directory_create_all_v1/consumer_delta_v2.json": {
+      "bytes": 6695,
+      "sha256": "f4cf890e53b8973e9ee7de1eca02a2d170c9251ddf930b205b0c140a08615a97"
+    },
+    "hia/platform/node_directory_create_all_v1/consumer_delta_v2.py": {
+      "bytes": 7272,
+      "sha256": "02a5883b933613f5c24c15ffb3a125d0c900e53f63b2cd0d012e501e168c1c89"
+    },
+    "hia/platform/node_directory_metadata_statx_v1/consumer_inverse.json": {
+      "bytes": 17218,
+      "sha256": "809eb009cc41dd02a4d3a54e393417a49aea2bde99222dbf95b1ad7859fb8553"
+    },
+    "hia/platform/node_directory_metadata_statx_v1/consumer_original.py": {
+      "bytes": 4911,
+      "sha256": "9deebda22878d28fd295cd40678ad902f98e310b54c4db5d8caccad25a01de6c"
+    },
+    "hia/platform/node_directory_permissions_v1/INHERITANCE.md": {
+      "bytes": 4238,
+      "sha256": "c7e5526c593576f40e66fffe3420513961ff6efe92520ad6dfbd8d1e578d5728"
+    },
+    "hia/platform/node_directory_permissions_v1/consumer_delta_v2.json": {
+      "bytes": 6950,
+      "sha256": "b588733a9d54864447009fa65ec25d262cf0eb656c31bd04fc94bdc4302ef8ee"
+    },
+    "hia/platform/node_directory_permissions_v1/consumer_delta_v2.py": {
+      "bytes": 7132,
+      "sha256": "b90be4ec5ae151a86dd6355997c0fe687b526730dc24729a306f5acbbf490158"
+    },
+    "hia/platform/node_initialization_current_v1/DIRECTORY_JOINT27.md": {
+      "bytes": 6499,
+      "sha256": "bf620d61aa46e3dc1fcabccad8f9dd79d8da0d0287cd4d98802dcfbfd128a527"
+    }
+  },
+  "schema": "trnm.node-directory-joint27.source-contract.v1",
+  "status": "PENDING_ACTUAL_PUBLISHED_PATHEXISTS21"
+}

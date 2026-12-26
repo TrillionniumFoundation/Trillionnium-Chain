@@ -1,0 +1,144 @@
+{
+  "predecessor_commit": "1851ea0373889c0b6d3ef2705f13ef6b23a44986",
+  "schema": "trnm.worker-shell-leaf-integration-inverse.v1",
+  "sources": {
+    "hia/platform/worker_decisions/qualify.py": {
+      "current": {
+        "bytes": 52458,
+        "sha256": "59a9be6bc342bde2c4be435f2063df38fb2e823e9d2c12a0d25dd9e59b7d8b2d"
+      },
+      "inverse": [
+        {
+          "current": "    changed, change = corrupt_complete_text(images[\"ordinary\"], query_offsets_symbol, baselines[\"ordinary\"])\n    refuse(\"ordinary-complete-query-offsets-text-drift\", \"ordinary\", changed, change, True,\n           \"ordinary\", \"Worker consumer changed the complete native decision text\")\n    shell_program_symbol = \"trnm_worker_shell_leaf_hia_v1\"\n    changed, change = corrupt_complete_text(images[\"ordinary\"], shell_program_symbol, baselines[\"ordinary\"])\n    refuse(\"ordinary-complete-shell-program-text-drift\", \"ordinary\", changed, change, True,\n           \"ordinary\", \"Worker consumer changed the complete native decision text\")\n    changed, change = corrupt_complete_text(images[\"unit-test\"], native.TEST_ONLY_POLICY, retained)\n    refuse(\"optional-retained-policy-text-drift\", \"unit-test\", changed, change, True, \"ordinary\",\n           \"Worker consumer changed the complete native decision text\")\n",
+          "previous": "    changed, change = corrupt_complete_text(images[\"ordinary\"], query_offsets_symbol, baselines[\"ordinary\"])\n    refuse(\"ordinary-complete-query-offsets-text-drift\", \"ordinary\", changed, change, True,\n           \"ordinary\", \"Worker consumer changed the complete native decision text\")\n    changed, change = corrupt_complete_text(images[\"unit-test\"], native.TEST_ONLY_POLICY, retained)\n    refuse(\"optional-retained-policy-text-drift\", \"unit-test\", changed, change, True, \"ordinary\",\n           \"Worker consumer changed the complete native decision text\")\n"
+        },
+        {
+          "current": "    refuse(\"ordinary-executable-mapping-drift\", \"ordinary\", changed, change, True, \"ordinary\",\n           \"Native decision text differs from the actual executable segment mapping\")\n    for symbol in (native.TEST_ONLY_POLICY, llm_symbol, selection_symbol, display_symbol,\n                   *index_symbols, *jsonl_symbols, provenance_symbol, *query_symbols, validation_symbol, lookup_symbol, query_offsets_symbol, shell_program_symbol):\n        changed, change = inject_default_name(images[\"default\"], symbol)\n        refuse(\"default-forbids-\" + symbol, \"default\", changed, change, False, \"ordinary\",\n               \"Default Worker contains a selected decision or clock owner\")\n    refuse(\"unknown-artifact-role\", \"ordinary\", images[\"ordinary\"], None, True, \"unknown\",\n           \"Unknown Worker artifact role\")\n    require(len(observations) == len(native.required_symbols(\"ordinary\")) + 42,\n            \"Entry-role refusal roster differs\")\n    after = {name: file_identity(path) for name, path in paths.items()}\n    require(before == after, \"Actual Worker artifacts changed during entry-role controls\")\n    result = {\"schema\": \"trnm.worker-decisions-entry-roles.v12\", \"status\": \"PASS\",\n              \"baselines\": baselines, \"refusals\": observations, \"inputs_unchanged\": True,\n              \"mutated_images_executed\": False}\n    save(output / \"entry-role-controls.json\", result)\n",
+          "previous": "    refuse(\"ordinary-executable-mapping-drift\", \"ordinary\", changed, change, True, \"ordinary\",\n           \"Native decision text differs from the actual executable segment mapping\")\n    for symbol in (native.TEST_ONLY_POLICY, llm_symbol, selection_symbol, display_symbol,\n                   *index_symbols, *jsonl_symbols, provenance_symbol, *query_symbols, validation_symbol, lookup_symbol, query_offsets_symbol):\n        changed, change = inject_default_name(images[\"default\"], symbol)\n        refuse(\"default-forbids-\" + symbol, \"default\", changed, change, False, \"ordinary\",\n               \"Default Worker contains a selected decision or clock owner\")\n    refuse(\"unknown-artifact-role\", \"ordinary\", images[\"ordinary\"], None, True, \"unknown\",\n           \"Unknown Worker artifact role\")\n    require(len(observations) == len(native.required_symbols(\"ordinary\")) + 40,\n            \"Entry-role refusal roster differs\")\n    after = {name: file_identity(path) for name, path in paths.items()}\n    require(before == after, \"Actual Worker artifacts changed during entry-role controls\")\n    result = {\"schema\": \"trnm.worker-decisions-entry-roles.v11\", \"status\": \"PASS\",\n              \"baselines\": baselines, \"refusals\": observations, \"inputs_unchanged\": True,\n              \"mutated_images_executed\": False}\n    save(output / \"entry-role-controls.json\", result)\n"
+        }
+      ],
+      "previous": {
+        "bytes": 52092,
+        "sha256": "f35215beed6a40a4d5f231d87f61ce57608fb921cecfc2f93a20b22626ce5f5a"
+      }
+    },
+    "hia/platform/worker_decisions/static_build.py": {
+      "current": {
+        "bytes": 27629,
+        "sha256": "1ebe04e593b20201dce6e4bab00db38e8e073182b62bf5f15926421210757fb2"
+      },
+      "inverse": [
+        {
+          "current": "     \"trnm_worker_audit_query_offsets_hia_v1\"),\n    (\"audit_path_format\", \"hia/src/worker_agent/audit_path_format.hepta\",\n     \"trnm_worker_audit_path_format_hia_v1\"),\n    (\"shell_program\", \"hia/src/worker_agent/shell_program.hepta\",\n     \"trnm_worker_shell_leaf_hia_v1\"),\n)\nTEST_ONLY_POLICY = \"trnm_worker_adapter_retry_policy_hia_v1\"\nARTIFACT_ROLES = (\"ordinary\", \"unit-test\")\n",
+          "previous": "     \"trnm_worker_audit_query_offsets_hia_v1\"),\n    (\"audit_path_format\", \"hia/src/worker_agent/audit_path_format.hepta\",\n     \"trnm_worker_audit_path_format_hia_v1\"),\n)\nTEST_ONLY_POLICY = \"trnm_worker_adapter_retry_policy_hia_v1\"\nARTIFACT_ROLES = (\"ordinary\", \"unit-test\")\n"
+        },
+        {
+          "current": "    \"trillionnium/crates/trnm-worker-task-state-boundary/src/audit_lookup.rs\",\n    \"trillionnium/crates/trnm-worker-task-state-boundary/src/audit_query_offsets.rs\",\n    \"trillionnium/crates/trnm-worker-task-state-boundary/src/audit_path_format.rs\",\n    \"trillionnium/crates/trnm-worker-task-state-boundary/src/shell_program_leaf.rs\",\n    \"trillionnium/crates/trnm-worker-agent/src/tests.rs\",\n    \"hia/src/worker_agent/shell_program.md\",\n    \"hia/platform/worker_shell_program_v1/source_inverse.json\",\n    \"hia/tests/worker_shell_program_original.py\",\n    \"hia/tests/worker_shell_program_selected.rs\",\n    \"hia/tests/rust_worker_shell_program_native.rs\",\n    \"hia/tests/rust_worker_shell_program_boundary.rs\",\n    \"hia/tests/worker_retry_main_original.py\",\n    \"hia/tests/worker_retry_main_original_before_shell_v1.py\",\n    \"hia/tests/worker_shell_program_integrated_original.py\",\n    \"hia/platform/worker_shell_program_v1/integration_source_inverse.json\",\n)\n\n\n",
+          "previous": "    \"trillionnium/crates/trnm-worker-task-state-boundary/src/audit_lookup.rs\",\n    \"trillionnium/crates/trnm-worker-task-state-boundary/src/audit_query_offsets.rs\",\n    \"trillionnium/crates/trnm-worker-task-state-boundary/src/audit_path_format.rs\",\n)\n\n\n"
+        },
+        {
+          "current": "    require(binding[\"input\"] == {\"path\": journal_reference.JOURNAL_PATH, **journal_reference.CANDIDATE}\n            and binding[\"projection_applied\"] is True\n            and binding[\"ordinary_consumer_code_modified\"] is True\n            and binding[\"functional_equivalence_claim\"] is False\n            and binding[\"complete_new_to_previous_to_original_source_inverses\"] is True,\n            \"Current decisions publication requires the exact task identity lock repair revision\")\n    paths = {ROOT / name for name in CALLERS}\n",
+          "previous": "    require(binding[\"input\"] == {\"path\": journal_reference.JOURNAL_PATH, **journal_reference.CANDIDATE}\n            and binding[\"projection_applied\"] is True\n            and binding[\"ordinary_consumer_code_modified\"] is True\n            and binding[\"complete_new_to_previous_to_original_source_inverses\"] is True,\n            \"Current decisions publication requires the exact task identity lock repair revision\")\n    paths = {ROOT / name for name in CALLERS}\n"
+        }
+      ],
+      "previous": {
+        "bytes": 26752,
+        "sha256": "639f680c62f96eff241e5719cf1e0481b39292a9834454f4b3b1541f731c27ba"
+      }
+    },
+    "hia/tests/test_worker_shell_program.py": {
+      "current": {
+        "bytes": 8577,
+        "sha256": "b6e55cb4e8c07c4483864b720c0c0a89fb765594433ec86f6cb4ef39be6e44d7"
+      },
+      "inverse": [
+        {
+          "current": "ROOT = Path(__file__).resolve().parents[2]\nWORKER = ROOT / \"trillionnium/crates/trnm-worker-agent/src\"\nSOURCE = ROOT / \"hia/src/worker_agent/shell_program_classification.hepta\"\nORIGINALS = [('command_runtime_parse.rs', 'pub(crate) fn is_forbidden_shell_program(', '1b6d47940b66a2a97f70b18868fdceed3ee53e95f3b4d7c65efc900d30af1fb0'), ('llm_runtime_exec.rs', 'fn is_forbidden_shell_program(', '69994bb66c6dea8aba679396a53f4264c8b747314a46fe93382e77fb34351108'), ('main.rs', 'fn is_forbidden_shell_program_original(', '2e9589ca691177accbc58b6b32655346ad67d46cfce3f77f2734e39e85214c01')]\nOUTPUT = b\"\\xa5\" * 7\nSCRATCH = b\"\\x7d\" * 17\nSHELLS = (\"sh\", \"bash\", \"zsh\", \"dash\", \"ksh\", \"csh\", \"tcsh\", \"fish\", \"cmd\",\n",
+          "previous": "ROOT = Path(__file__).resolve().parents[2]\nWORKER = ROOT / \"trillionnium/crates/trnm-worker-agent/src\"\nSOURCE = ROOT / \"hia/src/worker_agent/shell_program_classification.hepta\"\nORIGINALS = [('command_runtime_parse.rs', 'pub(crate) fn is_forbidden_shell_program(', '1b6d47940b66a2a97f70b18868fdceed3ee53e95f3b4d7c65efc900d30af1fb0'), ('llm_runtime_exec.rs', 'fn is_forbidden_shell_program(', '69994bb66c6dea8aba679396a53f4264c8b747314a46fe93382e77fb34351108'), ('main.rs', 'fn is_forbidden_shell_program(', '69994bb66c6dea8aba679396a53f4264c8b747314a46fe93382e77fb34351108')]\nOUTPUT = b\"\\xa5\" * 7\nSCRATCH = b\"\\x7d\" * 17\nSHELLS = (\"sh\", \"bash\", \"zsh\", \"dash\", \"ksh\", \"csh\", \"tcsh\", \"fish\", \"cmd\",\n"
+        },
+        {
+          "current": "        body = original_function(WORKER / relative, declaration)\n        if hashlib.sha256(body).hexdigest() != digest:\n            raise ValueError(\"Original shell classifier source identity changed: \" + relative)\n        function_name = declaration.split(\"fn \", 1)[1].split(\"(\", 1)[0]\n        modules.append(f\"mod original_{index} {{\\nuse std::path::Path;\\n\".encode()\n                       + body\n                       + (\"\\npub fn evaluate(program: &str) -> bool { \" + function_name\n                          + \"(program) }\\n}\\n\").encode())\n    src.write_bytes(b\"\".join(modules) + br\"\"\"\nuse std::io::{self, Read, Write};\nfn main() -> io::Result<()> {\n",
+          "previous": "        body = original_function(WORKER / relative, declaration)\n        if hashlib.sha256(body).hexdigest() != digest:\n            raise ValueError(\"Original shell classifier source identity changed: \" + relative)\n        modules.append(f\"mod original_{index} {{\\nuse std::path::Path;\\n\".encode()\n                       + body\n                       + b\"\\npub fn evaluate(program: &str) -> bool { is_forbidden_shell_program(program) }\\n}\\n\")\n    src.write_bytes(b\"\".join(modules) + br\"\"\"\nuse std::io::{self, Read, Write};\nfn main() -> io::Result<()> {\n"
+        },
+        {
+          "current": "                paths.append(\"\".join(c.upper() if bits & (1 << j) else c\n                                     for j, c in enumerate(name)))\n        self.parity(paths, [1] * len(paths))\n\n    def test_full_path_and_leaf_profiles_link_with_distinct_contracts(self):\n        from hia.tools.toolchain import build_native\n        with tempfile.TemporaryDirectory(prefix=\"trnm-worker-shell-colink-\") as temporary:\n            directory = Path(temporary)\n            objects = []\n            for source, symbol in (\n                (SOURCE, \"trnm_worker_shell_program_hia_v1\"),\n                (ROOT / \"hia/src/worker_agent/shell_program.hepta\",\n                 \"trnm_worker_shell_leaf_hia_v1\"),\n            ):\n                original = directory / (symbol + \"-original.o\")\n                renamed = directory / (symbol + \".o\")\n                receipt, _ = build_native(\n                    source, original, kind=\"object\", byte_exports=(\"f0\",),\n                    backend=\"selfhost\", compiler=os.environ.get(\"HIA_NATIVE_COMPILER\"),\n                    compiler_sha256=os.environ.get(\"HIA_NATIVE_COMPILER_SHA256\"))\n                self.assertTrue(receipt[\"claims\"][\"self_hosted\"])\n                self.assertFalse(receipt[\"claims\"][\"fallback_used\"])\n                subprocess.run([\"objcopy\", \"--redefine-sym\", \"f0=\" + symbol,\n                                str(original), str(renamed)],\n                               check=True, capture_output=True, timeout=30)\n                objects.extend((\"-C\", \"link-arg=\" + str(renamed)))\n            executable = directory / \"both-profiles\"\n            subprocess.run([\n                os.environ.get(\"RUSTC\", \"rustc\"), \"--edition=2021\", \"--test\",\n                \"-Dwarnings\", \"-C\", \"opt-level=2\",\n                str(ROOT / \"hia/tests/rust_worker_shell_profiles_coexist.rs\"),\n                *objects, \"-o\", str(executable),\n            ], check=True, capture_output=True, timeout=30)\n            subprocess.run([str(executable)], check=True, capture_output=True, timeout=30)\n",
+          "previous": "                paths.append(\"\".join(c.upper() if bits & (1 << j) else c\n                                     for j, c in enumerate(name)))\n        self.parity(paths, [1] * len(paths))\n"
+        }
+      ],
+      "previous": {
+        "bytes": 6633,
+        "sha256": "9d030a4561f27a9c85fc09623d63f8a558dafe6a61165a758f008ef8a66498ec"
+      }
+    },
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+      "current": {
+        "bytes": 79720,
+        "sha256": "b29b64f8cbc42fa5b163c02989d0c7f8c7bf264d34d55ffd82b2df69852fe4ef"
+      },
+      "inverse": [
+        {
+          "current": "\n#[cfg(any(not(worker_shell_program_hia), test))]\nfn is_forbidden_shell_program(program: &str) -> bool {\n    #[cfg(worker_decisions_hia)]\n    {\n        let leaf = Path::new(program)\n            .file_name()\n            .and_then(|v| v.to_str())\n            .unwrap_or(program);\n        trnm_worker_task_state_boundary::shell_program_leaf::is_forbidden(leaf)\n            .expect(\"selected native Worker shell classifier refused its typed request\")\n    }\n    #[cfg(not(worker_decisions_hia))]\n    {\n        is_forbidden_shell_program_original(program)\n    }\n}\n\n#[cfg(all(not(worker_decisions_hia), any(not(worker_shell_program_hia), test)))]\nfn is_forbidden_shell_program_original(program: &str) -> bool {\n    let leaf = Path::new(program)\n        .file_name()\n        .and_then(|v| v.to_str())\n",
+          "previous": "\n#[cfg(any(not(worker_shell_program_hia), test))]\nfn is_forbidden_shell_program(program: &str) -> bool {\n    let leaf = Path::new(program)\n        .file_name()\n        .and_then(|v| v.to_str())\n"
+        },
+        {
+          "current": "    #[cfg(not(worker_shell_program_hia))]\n    let forbidden = is_forbidden_shell_program(&program);\n    #[cfg(worker_shell_program_hia)]\n    let forbidden =\n        trnm_worker_task_state_boundary::shell_program::is_forbidden(program.as_bytes())?;\n    if forbidden {\n        anyhow::bail!(\"shell interpreter is forbidden in adapter command spec\");\n    }\n",
+          "previous": "    #[cfg(not(worker_shell_program_hia))]\n    let forbidden = is_forbidden_shell_program(&program);\n    #[cfg(worker_shell_program_hia)]\n    let forbidden = trnm_worker_task_state_boundary::shell_program::is_forbidden(program.as_bytes())?;\n    if forbidden {\n        anyhow::bail!(\"shell interpreter is forbidden in adapter command spec\");\n    }\n"
+        }
+      ],
+      "previous": {
+        "bytes": 79113,
+        "sha256": "367f9330ab8e2459a712ef98f978bcb132fe12c4098d2f2768ffa4824b679ee3"
+      }
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs": {
+      "current": {
+        "bytes": 6051,
+        "sha256": "ecbd6844186225c8cc757d16e1e7dc0db8f2a75dc7915c46ec572c3a5c2db9cd"
+      },
+      "inverse": [
+        {
+          "current": "\n#[cfg(worker_decisions_hia)]\npub mod numeric_config;\n\n#[cfg(worker_decisions_hia)]\npub mod shell_program_leaf;\n\n#[cfg(worker_decisions_hia)]\npub mod terminal_control;\n",
+          "previous": "\n#[cfg(worker_decisions_hia)]\npub mod numeric_config;\n\n#[cfg(worker_decisions_hia)]\npub mod terminal_control;\n"
+        }
+      ],
+      "previous": {
+        "bytes": 5993,
+        "sha256": "877116457eca81032cd965928353622da005e3ae617e2c06ebf0bd479f5fb78b"
+      }
+    }
+  },
+  "support": {
+    "hia/src/worker_agent/shell_program.hepta": {
+      "bytes": 9852,
+      "sha256": "f5922868394b3d7cdefa142c79b994583a360992d46e98c558f356f5cbbdc3a6"
+    },
+    "hia/tests/rust_worker_shell_profiles_coexist.rs": {
+      "bytes": 1472,
+      "sha256": "3f71d874e764591085dab6c969ac614764447c6dbf2f0fdc99a84a94f2e2d8d2"
+    },
+    "hia/tests/rust_worker_shell_program_boundary.rs": {
+      "bytes": 2339,
+      "sha256": "163cdae046ec9ec452c1540d455d877ee75565a31fd9cb6caa8d7005dc7001ae"
+    },
+    "hia/tests/rust_worker_shell_program_native.rs": {
+      "bytes": 5833,
+      "sha256": "cbedc9e0bfd8ee6bd133e8290d2b5cdc75777cb6968a045c3eaf32bbd09a15b2"
+    },
+    "hia/tests/worker_audit_shell_projection_before_leaf.py": {
+      "bytes": 9597,
+      "sha256": "8b6a47916dcac01e2fb48f9db3959aa8f9badafdde4ea919c38fa1a49a135997"
+    },
+    "hia/tests/worker_audit_verified_fourteenth_parent_before_leaf.py": {
+      "bytes": 17634,
+      "sha256": "81eb12addc2d872d93f959d18fcd0a7e1ede99ffe77a6c0c9e4b10cc07ea8653"
+    },
+    "hia/tests/worker_shell_program_selected.rs": {
+      "bytes": 1294,
+      "sha256": "99c755a1d994004681f32f589a89e64e1f7b140ad050ce7c08072ae2948c1876"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/shell_program_leaf.rs": {
+      "bytes": 1889,
+      "sha256": "972eb545d7e6d51f379f429d188fa948b4986c0cd6e2050893038cf869ba3f00"
+    }
+  }
+}

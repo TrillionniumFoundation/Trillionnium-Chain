@@ -74,6 +74,9 @@ pub mod decisions;
 pub mod numeric_config;
 
 #[cfg(worker_decisions_hia)]
+pub mod shell_program_leaf;
+
+#[cfg(worker_decisions_hia)]
 pub mod terminal_control;
 
 #[cfg(worker_decisions_hia)]

@@ -1,0 +1,8 @@
+{
+  "schema": "trnm.node-publication.failed-attempt.v1",
+  "status": "FAILED",
+  "reason": "Retained directory validator uses standalone node_init_elf import; integrated package import did not provide its module alias",
+  "initialization_archive": "EMITTED_AND_VALIDATED",
+  "installation_started": false,
+  "resolution": "Load unchanged retained validators with a scoped explicit module alias; all six module loading controls pass"
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "trnm.node-publication.failed-attempt.v1",
+  "status": "FAILED",
+  "reason": "ENOSPC while serializing the freshly rebuilt predecessor manifest",
+  "stage": "node_directory_joint27_v1.static_build",
+  "installation_started": false,
+  "partial_output_original": "/workspace/scratch/d9a3cc2ae06d/node-integrated-publication-r1",
+  "partial_output_retained": "/tmp/chain-hia-d9a3cc/node-integrated-publication-r1-failed",
+  "retained_bytes": 97248945
+}

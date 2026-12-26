@@ -1,0 +1,176 @@
+{
+  "actual_parent": null,
+  "added_inputs": {
+    "hia/platform/node_existing_owner_lock_v1/CONTRACT.md": {
+      "bytes": 2997,
+      "mode": 420,
+      "sha256": "7e535f292a0ec2546b708b044f44a83fab1986c2c6e11228328388faa550a0a5"
+    },
+    "hia/platform/node_existing_owner_lock_v1/linux_x64.S": {
+      "bytes": 7194,
+      "mode": 420,
+      "sha256": "146a422158aeced8fdfa3920683346df1da5ee549c59c5689b61086195f2dfe0"
+    },
+    "hia/platform/node_existing_owner_lock_v1/static_build.py": {
+      "bytes": 11181,
+      "mode": 420,
+      "sha256": "1650d6248bbfdd08b84d670ca35bcc391b83738136535f3a4205f6a457527961"
+    },
+    "hia/platform/node_existing_owner_lock_v1/step.hepta": {
+      "bytes": 14527,
+      "mode": 420,
+      "sha256": "002e4faa6599d45a9e372f47a45caf17f241e5f3b22ebfac792e37b0d6fed304"
+    },
+    "hia/platform/node_initialization_current_v1/existing_owner_archive.py": {
+      "bytes": 23281,
+      "mode": 420,
+      "sha256": "be0d1ee9fb8af15bea23ed2c985b8324a90d2a21383b9a1bb3510cec4ee3d6a9"
+    },
+    "hia/tests/node_existing_owner_lock_layout.c": {
+      "bytes": 2548,
+      "mode": 420,
+      "sha256": "87384cd3ce7c9d1cc3c85b682c70c690c266bd61bb28f16b29e6f479deaa891a"
+    },
+    "hia/tests/rust_node_existing_owner_lock_filesystem.rs": {
+      "bytes": 15075,
+      "mode": 420,
+      "sha256": "ec2605b3e92ec0bacba370f533454bf9857451ee530712be6a3cec5b4267d3d7"
+    },
+    "hia/tests/rust_node_existing_owner_lock_mock.rs": {
+      "bytes": 5759,
+      "mode": 420,
+      "sha256": "296c7de7e0fa659dc353b8d98082e5793cdb3a50b1638bcf2f5253e4ebf8078d"
+    },
+    "hia/tests/rust_node_existing_owner_lock_step.rs": {
+      "bytes": 5671,
+      "mode": 420,
+      "sha256": "0fee4c8eec698b668aaaf5fba3cad9f6043c344cf4ceec96c301ab974832e7c8"
+    },
+    "hia/tests/rust_node_existing_owner_lock_transport_faults.rs": {
+      "bytes": 10128,
+      "mode": 420,
+      "sha256": "8ca4929479f2c7a8308715500b8a54d0efc5835bee4b8bbf9bdededa39ae8268"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_node_existing_owner_lock.rs": {
+      "bytes": 3520,
+      "mode": 420,
+      "sha256": "0c1a6e949dddc71d33121a2f8ef710c1aa9520cada79b3a5a89e00a72092859b"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_existing_owner_lock.rs": {
+      "bytes": 4957,
+      "mode": 420,
+      "sha256": "17c547609dc931e6bcc064aa083b32b2f3d25cfcd57a1ec5b785a0034f2d2ab1"
+    }
+  },
+  "changed_files": {
+    "hia/platform/node_initialization_current_v1/source_census.py": {
+      "after": {
+        "bytes": 8691,
+        "sha256": "eaf4a9fb2e73c2ebe3591bbf9aa70a97c50a2e7f46ca07dad7f83e04ad4a7df0"
+      },
+      "before": {
+        "bytes": 8474,
+        "sha256": "9bb24999c377ad7305d78336e383a74e3180f4dd53f1c5a8c883c0cd1d036c0d"
+      },
+      "edits": [
+        {
+          "after_hex": "20202020226869612f706c6174666f726d2f6e6f64655f6578697374696e675f6f776e65725f6c6f636b5f7631222c0a",
+          "after_offset": 1343,
+          "before_hex": "",
+          "before_offset": 1343
+        },
+        {
+          "after_hex": "20202020202020202020202020202020202020226e6f64655f706174685f7072696d6974697665735f62696e64696e672e7273222c0a20202020202020202020202020202020202020226e6f64655f6578697374696e675f6f776e65725f6c6f636b5f73656c66686f73742e686578222c20226e6f64655f6578697374696e675f6f776e65725f6c6f636b5f73656c66686f73742e6d616e69666573742e6a736f6e222c0a20202020202020202020202020202020202020226e6f64655f6578697374696e675f6f776e65725f6c6f636b5f62696e64696e672e72732229290a",
+          "after_offset": 3185,
+          "before_hex": "20202020202020202020202020202020202020226e6f64655f706174685f7072696d6974697665735f62696e64696e672e72732229290a",
+          "before_offset": 3137
+        }
+      ],
+      "mode": 420
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "after": {
+        "bytes": 412425,
+        "sha256": "d2b1fc86b3ed642f0cc35770994e43a748b1fbd7e5c11922a382b936bebda618"
+      },
+      "before": {
+        "bytes": 411979,
+        "sha256": "e8a92ca56cbd73e8f614f480b7d8c71949c1566cba9776f53a178c7a5e1d2c3d"
+      },
+      "edits": [
+        {
+          "after_hex": "202020206966206f7264696e617279207c7c20216578697374696e675f6f776e65725f6f6e6c79207b0a",
+          "after_offset": 32765,
+          "before_hex": "202020206966206f7264696e617279207b0a",
+          "before_offset": 32765
+        },
+        {
+          "after_hex": "20202020235b6366672866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e617469766522295d0a202020207b0a20202020202020207573652074726e6d5f73716c6974655f696f5f626f756e646172793a3a6e6f64655f6578697374696e675f6f776e65725f6c6f636b3a3a7b616371756972655f6578697374696e672c204f776e65724c6f636b4572726f727d3b0a202020202020202072657475726e20616371756972655f6578697374696e67286c6f636b292e6d61705f657272287c6572726f727c206d61746368206572726f72207b0a2020202020202020202020204f776e65724c6f636b4572726f723a3a496f286572726f7229203d3e206572726f722e696e746f28292c0a2020202020202020202020204f776e65724c6f636b4572726f723a3a42757379203d3e204572726f723a3a66726f6d28225752495445525f4255535922292c0a20202020202020207d293b0a202020207d0a",
+          "after_offset": 33084,
+          "before_hex": "",
+          "before_offset": 33060
+        },
+        {
+          "after_hex": "202020207b0a20202020202020206c6574205f203d206f7264696e6172793b0a20202020202020206c6574206f776e6572203d204f70656e4f7074696f6e733a3a6e657728290a2020202020202020202020202e63726561746528216578697374696e675f6f776e65725f6f6e6c79290a2020202020202020202020202e7472756e636174652866616c7365290a2020202020202020202020202e726561642874727565290a2020202020202020202020202e77726974652874727565290a2020202020202020202020202e6d6f646528306f363030290a2020202020202020202020202e637573746f6d5f666c616773286c6962633a3a4f5f4e4f464f4c4c4f57207c206c6962633a3a4f5f434c4f45584543290a2020202020202020202020202e6f70656e286c6f636b293f3b0a20202020202020206f776e65720a2020202020202020202020202e7472795f6c6f636b5f6578636c757369766528290a2020202020202020202020202e6d61705f657272287c5f7c204572726f723a3a66726f6d28225752495445525f425553592229293f3b0a20202020202020204f6b286f776e6572290a202020207d0a",
+          "after_offset": 33495,
+          "before_hex": "202020206c6574205f203d206f7264696e6172793b0a202020206c6574206f776e6572203d204f70656e4f7074696f6e733a3a6e657728290a20202020202020202e63726561746528216578697374696e675f6f776e65725f6f6e6c79290a20202020202020202e7472756e636174652866616c7365290a20202020202020202e726561642874727565290a20202020202020202e77726974652874727565290a20202020202020202e6d6f646528306f363030290a20202020202020202e637573746f6d5f666c616773286c6962633a3a4f5f4e4f464f4c4c4f57207c206c6962633a3a4f5f434c4f45584543290a20202020202020202e6f70656e286c6f636b293f3b0a202020206f776e65720a20202020202020202e7472795f6c6f636b5f6578636c757369766528290a20202020202020202e6d61705f657272287c5f7c204572726f723a3a66726f6d28225752495445525f425553592229293f3b0a202020204f6b286f776e6572290a",
+          "before_offset": 33113
+        }
+      ],
+      "mode": 420
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_node_init_io.rs": {
+      "after": {
+        "bytes": 9748,
+        "sha256": "b837b0349c4fa06ac793e7bb9d945f99b6d11925f4f0df37efe05e230ee32a36"
+      },
+      "before": {
+        "bytes": 9606,
+        "sha256": "dbe09af2389be31dec3f1c35c3b35079c4e9ca9646cd4635bfac48c3f35652a8"
+      },
+      "edits": [
+        {
+          "after_hex": "7d0a6d6f64206578697374696e675f6f776e65725f6c6f636b207b0a20202020696e636c7564652128226275696c645f6e6f64655f6578697374696e675f6f776e65725f6c6f636b2e727322293b0a",
+          "after_offset": 525,
+          "before_hex": "",
+          "before_offset": 525
+        },
+        {
+          "after_hex": "202020206578697374696e675f6f776e65725f6c6f636b3a3a636f6e66696775726528726f6f742c20266469726563746f72792c20266f7574707574293b0a",
+          "after_offset": 9579,
+          "before_hex": "",
+          "before_offset": 9500
+        }
+      ],
+      "mode": 420
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs": {
+      "after": {
+        "bytes": 5303,
+        "sha256": "b2b7e0f0a70fe94b0da6a08d299228ec8937ba5017c15ea5fbf496e04701b95f"
+      },
+      "before": {
+        "bytes": 5202,
+        "sha256": "6bbb5ff3e7100ccdd2bd3701a33d3c6db57c32f7c98f8d4593e22a21d23ea2a0"
+      },
+      "edits": [
+        {
+          "after_hex": "235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6578697374696e675f6f776e65725f6c6f636b3b0a",
+          "after_offset": 2035,
+          "before_hex": "",
+          "before_offset": 2035
+        }
+      ],
+      "mode": 420
+    }
+  },
+  "global_gates_open": 9,
+  "retired": 0,
+  "schema": "trnm.node-existing49.consumer-source-transition.v1",
+  "source_view_is_git_parent": false,
+  "status": "SOURCE_ONLY_NOT_QUALIFIED",
+  "store_layer_order": [
+    "path47",
+    "existing_owner_lock"
+  ]
+}

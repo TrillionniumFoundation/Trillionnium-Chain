@@ -933,7 +933,7 @@ pub fn now() -> Result<u64> {
         .map_err(|_| Error::from("CLOCK"))?
         .as_secs())
 }
-#[cfg(not(feature = "hia-tcp-frame-native"))]
+#[cfg(not(any(feature = "hia-tcp-frame-native", feature = "hia-tcp-frame-io-native")))]
 fn read_exact_deadline(
     stream: &mut TcpStream,
     mut bytes: &mut [u8],
@@ -957,7 +957,7 @@ fn read_exact_deadline(
 fn read_frame_budget(stream: &mut TcpStream, budget: Duration) -> Result<Vec<u8>> {
     read_frame_deadline(stream, Instant::now() + budget)
 }
-#[cfg(not(feature = "hia-tcp-frame-native"))]
+#[cfg(not(any(feature = "hia-tcp-frame-native", feature = "hia-tcp-frame-io-native")))]
 fn read_frame_deadline(stream: &mut TcpStream, deadline: Instant) -> Result<Vec<u8>> {
     let mut prefix = [0; 4];
     read_exact_deadline(stream, &mut prefix, deadline)?;
@@ -973,7 +973,7 @@ fn read_frame(stream: &mut TcpStream) -> Result<Vec<u8>> {
 fn write_frame(stream: &mut TcpStream, bytes: &[u8]) -> Result<()> {
     write_frame_deadline(stream, bytes, Instant::now() + Duration::from_secs(5))
 }
-#[cfg(not(feature = "hia-tcp-frame-native"))]
+#[cfg(not(any(feature = "hia-tcp-frame-native", feature = "hia-tcp-frame-io-native")))]
 fn write_frame_deadline(stream: &mut TcpStream, bytes: &[u8], deadline: Instant) -> Result<()> {
     ensure((1..=MAX_FRAME).contains(&bytes.len()), "FRAME_LIMIT")?;
     let prefix = (bytes.len() as u32).to_be_bytes();
@@ -1071,6 +1071,45 @@ fn test_public_client_write_route(write: fn(&mut TcpStream, &[u8], Instant) -> R
             .to_string(),
         "PUBLIC_CLIENT_DEADLINE"
     );
+}
+// The retained transport provider owns common ingress entries when both native
+// features are enabled. The boundary provider remains independently callable.
+#[cfg(all(
+    feature = "hia-tcp-frame-io-native",
+    not(feature = "hia-tcp-frame-native")
+))]
+fn native_frame_error(error: trnm_sqlite_io_boundary::tcp_frame_io::FrameError) -> Error {
+    use trnm_sqlite_io_boundary::tcp_frame_io::FrameError;
+    match error {
+        FrameError::Deadline => "FRAME_DEADLINE".into(),
+        FrameError::Eof => "FRAME_EOF".into(),
+        FrameError::Limit => "FRAME_LIMIT".into(),
+        FrameError::Io(source) => source.into(),
+    }
+}
+#[cfg(all(
+    feature = "hia-tcp-frame-io-native",
+    not(feature = "hia-tcp-frame-native")
+))]
+fn read_exact_deadline(stream: &mut TcpStream, bytes: &mut [u8], deadline: Instant) -> Result<()> {
+    trnm_sqlite_io_boundary::tcp_frame_io::read_exact_deadline(stream, bytes, deadline)
+        .map_err(native_frame_error)
+}
+#[cfg(all(
+    feature = "hia-tcp-frame-io-native",
+    not(feature = "hia-tcp-frame-native")
+))]
+fn read_frame_deadline(stream: &mut TcpStream, deadline: Instant) -> Result<Vec<u8>> {
+    trnm_sqlite_io_boundary::tcp_frame_io::read_frame_deadline(stream, deadline)
+        .map_err(native_frame_error)
+}
+#[cfg(all(
+    feature = "hia-tcp-frame-io-native",
+    not(feature = "hia-tcp-frame-native")
+))]
+fn write_frame_deadline(stream: &mut TcpStream, bytes: &[u8], deadline: Instant) -> Result<()> {
+    trnm_sqlite_io_boundary::tcp_frame_io::write_frame_deadline(stream, bytes, deadline)
+        .map_err(native_frame_error)
 }
 fn write_untrusted_error(
     stream: &mut TcpStream,
@@ -1916,7 +1955,10 @@ fn ordinary_reconnect_peer_addr(socket: &TcpStream) -> std::io::Result<SocketAdd
     }
 }
 
-fn ordinary_set_read_timeout(socket: &TcpStream, duration: Option<Duration>) -> std::io::Result<()> {
+fn ordinary_set_read_timeout(
+    socket: &TcpStream,
+    duration: Option<Duration>,
+) -> std::io::Result<()> {
     #[cfg(not(feature = "hia-socket-timeout-native"))]
     {
         socket.set_read_timeout(duration)
@@ -1927,7 +1969,10 @@ fn ordinary_set_read_timeout(socket: &TcpStream, duration: Option<Duration>) -> 
     }
 }
 
-fn ordinary_set_write_timeout(socket: &TcpStream, duration: Option<Duration>) -> std::io::Result<()> {
+fn ordinary_set_write_timeout(
+    socket: &TcpStream,
+    duration: Option<Duration>,
+) -> std::io::Result<()> {
     #[cfg(not(feature = "hia-socket-timeout-native"))]
     {
         socket.set_write_timeout(duration)
@@ -3325,7 +3370,8 @@ mod tests {
             assert_eq!(clone.read_timeout().unwrap(), Some(Duration::from_secs(5)));
             assert_eq!(clone.write_timeout().unwrap(), Some(Duration::from_secs(5)));
             let read_error = ordinary_set_read_timeout(&socket, Some(Duration::ZERO)).unwrap_err();
-            let write_error = ordinary_set_write_timeout(&socket, Some(Duration::ZERO)).unwrap_err();
+            let write_error =
+                ordinary_set_write_timeout(&socket, Some(Duration::ZERO)).unwrap_err();
             let original = socket.set_read_timeout(Some(Duration::ZERO)).unwrap_err();
             for error in [read_error, write_error] {
                 assert_eq!(error.kind(), original.kind());
@@ -6070,3 +6116,7 @@ mod tests {
 pub mod public_v2;
 
 pub mod public_v3;
+
+#[cfg(all(test, target_os = "linux", target_arch = "x86_64"))]
+#[path = "ingress_tcp_frame_tests.rs"]
+mod tcp_frame_composition_tests;

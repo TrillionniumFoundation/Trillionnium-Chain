@@ -1,0 +1,144 @@
+{
+  "all_pass": true,
+  "cases": [
+    {
+      "binary_sha256": "0e9ff476102035c70b8c3163fa09175afea8d52adeb0a4c0c73792dacef68629",
+      "case": "pipe",
+      "compile_argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "+1.95.0",
+        "--edition=2021",
+        "--test",
+        "-Dwarnings",
+        "-C",
+        "opt-level=2",
+        "/data/chain-hia-d9a3cc-native/worker-leaf-v1/hia/tests/rust_worker_pipe_borrowed_step.rs",
+        "-o",
+        "/data/chain-hia-d9a3cc-native/worker-leaf-v1/pipe-tests",
+        "-C",
+        "link-arg=/data/chain-hia-d9a3cc-native/worker-leaf-v1/objects/pipe.o"
+      ],
+      "compile_returncode": 0,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "06810690e0f397d4bb18aa543254a6e7f923f70f543a039e824dc0268f21c95a",
+      "wall_seconds": 1.0125281030000224
+    },
+    {
+      "binary_sha256": "7332e5fdb3452a8c2abe3591dcad597937bca1cf509b91556cae7e4827a16e17",
+      "case": "shell-native",
+      "compile_argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "+1.95.0",
+        "--edition=2021",
+        "--test",
+        "-Dwarnings",
+        "-C",
+        "opt-level=2",
+        "/data/chain-hia-d9a3cc-native/worker-leaf-v1/hia/tests/rust_worker_shell_program_native.rs",
+        "-o",
+        "/data/chain-hia-d9a3cc-native/worker-leaf-v1/shell-native-tests",
+        "--cfg",
+        "worker_decisions_hia",
+        "-C",
+        "link-arg=/data/chain-hia-d9a3cc-native/worker-leaf-v1/objects/leaf.o"
+      ],
+      "compile_returncode": 0,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f13b51d56770047c931b71744a637260481b7e7f9a3c33a8c76f9922cdcfa70d",
+      "wall_seconds": 0.7563778700000512
+    },
+    {
+      "binary_sha256": "e616c1f724ee865e4ec363ac94370063d6064c31e8a0f3db02a057ea7e7c17d1",
+      "case": "shell-boundary",
+      "compile_argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "+1.95.0",
+        "--edition=2021",
+        "--test",
+        "-Dwarnings",
+        "-C",
+        "opt-level=2",
+        "/data/chain-hia-d9a3cc-native/worker-leaf-v1/hia/tests/rust_worker_shell_program_boundary.rs",
+        "-o",
+        "/data/chain-hia-d9a3cc-native/worker-leaf-v1/shell-boundary-tests"
+      ],
+      "compile_returncode": 0,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "b140d738da526f084484efeed1e8300a12f8ff9c550b94af3d478f1f470bc060",
+      "wall_seconds": 0.6238224849998915
+    },
+    {
+      "binary_sha256": "7b29b56d37d2aafc9de920936a2b79ff5a871983d095527818a7eda467f7a136",
+      "case": "shell-coexist",
+      "compile_argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "+1.95.0",
+        "--edition=2021",
+        "--test",
+        "-Dwarnings",
+        "-C",
+        "opt-level=2",
+        "/data/chain-hia-d9a3cc-native/worker-leaf-v1/hia/tests/rust_worker_shell_profiles_coexist.rs",
+        "-o",
+        "/data/chain-hia-d9a3cc-native/worker-leaf-v1/shell-coexist-tests",
+        "-C",
+        "link-arg=/data/chain-hia-d9a3cc-native/worker-leaf-v1/objects/path.o",
+        "-C",
+        "link-arg=/data/chain-hia-d9a3cc-native/worker-leaf-v1/objects/leaf.o"
+      ],
+      "compile_returncode": 0,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "b30ae269691bebff6ebd1cf383ab96f453dd568855a276f3cdf13064a8407db4",
+      "wall_seconds": 0.34267554400003064
+    }
+  ],
+  "compiler": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "inputs": {
+    "hia/tests/rust_worker_pipe_borrowed_step.rs": {
+      "bytes": 8460,
+      "sha256": "55e133089802aa48f5acb76241346d258be09821b468f425c7b449068a197f27"
+    },
+    "hia/tests/rust_worker_shell_profiles_coexist.rs": {
+      "bytes": 1472,
+      "sha256": "3f71d874e764591085dab6c969ac614764447c6dbf2f0fdc99a84a94f2e2d8d2"
+    },
+    "hia/tests/rust_worker_shell_program_boundary.rs": {
+      "bytes": 2339,
+      "sha256": "163cdae046ec9ec452c1540d455d877ee75565a31fd9cb6caa8d7005dc7001ae"
+    },
+    "hia/tests/rust_worker_shell_program_native.rs": {
+      "bytes": 5833,
+      "sha256": "cbedc9e0bfd8ee6bd133e8290d2b5cdc75777cb6968a045c3eaf32bbd09a15b2"
+    },
+    "hia/tests/worker_shell_program_selected.rs": {
+      "bytes": 1294,
+      "sha256": "99c755a1d994004681f32f589a89e64e1f7b140ad050ce7c08072ae2948c1876"
+    },
+    "objects/leaf.o": {
+      "bytes": 7024,
+      "sha256": "a4c9950f38c9ccf91e65c4ec5ea34fd1746151775d9acae3f76a76e6d96172b3"
+    },
+    "objects/path.o": {
+      "bytes": 6168,
+      "sha256": "9576e496acf0d1cb6f4617f1a77e1b83b9b7c8a88699008e30f7f707fc615e82"
+    },
+    "objects/pipe.o": {
+      "bytes": 18192,
+      "sha256": "e0ce139ee1d72ca5ec7477afbd1a2f707849a0dc05ec11eb582d5e535c02dbad"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/shell_program.rs": {
+      "bytes": 1678,
+      "sha256": "60879fcf46953df8448915d2cc421342320e7002af6b99d1eb09ce0ce4c3ac6e"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/shell_program_leaf.rs": {
+      "bytes": 1889,
+      "sha256": "972eb545d7e6d51f379f429d188fa948b4986c0cd6e2050893038cf869ba3f00"
+    }
+  },
+  "schema": "trnm.worker-distinct-native-components.execution.v1",
+  "whole_worker_qualified": false
+}

@@ -2,6 +2,10 @@
 use anyhow::Result;
 use std::{process::Output, time::Duration};
 
+#[cfg(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia))]
+#[path = "command_runtime_pipe_hia.rs"]
+mod native_pipe;
+
 /// Total captured stdout + stderr, not a chain-validity or model-token limit.
 #[cfg(unix)]
 const MAX_OUTPUT_BYTES: usize = 8 * 1024 * 1024;
@@ -29,12 +33,13 @@ pub(crate) fn run_command_with_timeout(
 mod unix {
     use super::{CLEANUP_BUDGET, MAX_OUTPUT_BYTES};
     use anyhow::{Context, Result};
-    use rustix::{
-        fs::{fcntl_getfl, fcntl_setfl, OFlags},
-        process::{kill_process_group, waitid, Pid, Signal, WaitId, WaitIdOptions},
-    };
+    #[cfg(not(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia)))]
+    use rustix::fs::{fcntl_getfl, fcntl_setfl, OFlags};
+    use rustix::process::{kill_process_group, waitid, Pid, Signal, WaitId, WaitIdOptions};
+    #[cfg(not(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia)))]
+    use std::io::ErrorKind;
     use std::{
-        io::{ErrorKind, Read},
+        io::Read,
         os::{fd::AsFd, unix::process::CommandExt},
         process::{Command, Output, Stdio},
         thread,
@@ -468,6 +473,12 @@ else:
         }
     }
 
+    #[cfg(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia))]
+    fn nonblocking(pipe: &impl AsFd) -> Result<()> {
+        super::native_pipe::nonblocking(pipe)
+    }
+
+    #[cfg(not(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia)))]
     fn nonblocking(pipe: &impl AsFd) -> Result<()> {
         fcntl_setfl(pipe, fcntl_getfl(pipe)? | OFlags::NONBLOCK)?;
         Ok(())
@@ -475,6 +486,16 @@ else:
 
     // Fair bounded work per stream: a continuously writing stdout cannot starve
     // stderr or the deadline. There are no reader threads left blocked on EOF.
+    #[cfg(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia))]
+    fn drain<R: Read + super::native_pipe::Pipe>(
+        pipe: &mut Option<R>,
+        bytes: &mut Vec<u8>,
+        remaining: &mut usize,
+    ) -> Result<bool> {
+        super::native_pipe::drain(pipe, bytes, remaining)
+    }
+
+    #[cfg(not(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia)))]
     fn drain<R: Read>(
         pipe: &mut Option<R>,
         bytes: &mut Vec<u8>,

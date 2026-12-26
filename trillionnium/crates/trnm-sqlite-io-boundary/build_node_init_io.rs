@@ -10,6 +10,18 @@ use std::{
 mod directory_sync {
     include!("build_node_directory_sync.rs");
 }
+mod db_metadata_statx {
+    include!("build_node_db_metadata_statx.rs");
+}
+mod owner_metadata_statx {
+    include!("build_node_owner_metadata_statx.rs");
+}
+mod path_primitives {
+    include!("build_node_path_primitives.rs");
+}
+mod existing_owner_lock {
+    include!("build_node_existing_owner_lock.rs");
+}
 mod binding {
     include!("native/node_init_io_binding.rs");
 }
@@ -255,6 +267,10 @@ pub fn configure() {
     println!("cargo:rustc-link-search=native={}", output.display());
     println!("cargo:rustc-link-lib=static={library}");
     directory_sync::configure(root, &directory, &output);
+    db_metadata_statx::configure(root, &directory, &output);
+    owner_metadata_statx::configure(root, &directory, &output);
+    path_primitives::configure(root, &directory, &output);
+    existing_owner_lock::configure(root, &directory, &output);
     println!("cargo:metadata=node_init_io=selfhost");
     println!("cargo:rustc-cfg=node_init_io_hia");
 }

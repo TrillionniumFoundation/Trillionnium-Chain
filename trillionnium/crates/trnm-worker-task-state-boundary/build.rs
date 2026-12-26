@@ -22,6 +22,7 @@ mod journal_record_capacity_build;
 #[path = "log_append_current_build.rs"]
 mod log_append_build;
 mod private_owner_bridge_build;
+mod shell_leaf_build;
 mod shell_program_build;
 #[path = "task_lock_current_build.rs"]
 mod task_lock_build;
@@ -59,6 +60,7 @@ fn main() {
     ingress_flush_update_build::configure();
     private_owner_bridge_build::configure();
     decisions_build::configure();
+    shell_leaf_build::configure();
     shell_program_build::configure();
     journal_record_capacity_build::configure();
     journal_byte_extent_build::configure();

@@ -1,0 +1,158 @@
+{
+  "actual_parent": null,
+  "current_module_pins": null,
+  "future_committed_reference_shape": {
+    "blob": null,
+    "identity": {
+      "bytes": null,
+      "sha256": null
+    },
+    "mode": null,
+    "relative_path": "explicit path in actual parent commit"
+  },
+  "future_external_source_commit_reference_shape": {
+    "identity": {
+      "bytes": null,
+      "sha256": null
+    },
+    "path": null
+  },
+  "future_parent_fields_required": [
+    "commit",
+    "tree",
+    "previous_commit",
+    "qualification",
+    "capture",
+    "worker_source_before",
+    "worker_source_after",
+    "source_commit_binding",
+    "journal_source_transition"
+  ],
+  "historical_incoming_commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "integration_source_inverse": {
+    "identity": {
+      "bytes": 1803,
+      "sha256": "34faecd6b03583782fa0dcf5a4af0886996a371de445b5a8e47908bdd2ba7064"
+    },
+    "path": "hia/platform/worker_shell_program_v1/integration_source_inverse.json"
+  },
+  "journal_compatibility": {
+    "actual_parent": null,
+    "historical_inverse_used_for_new_parent_git_equality": false,
+    "journal_modified_by_shell_overlay": false,
+    "product_qualification_performed": false,
+    "required_inherited_journal_case_count": 7,
+    "required_parent_contains_functional_journal_repair": true
+  },
+  "legacy_reader_capsule": {
+    "identity": {
+      "bytes": 13790,
+      "sha256": "ae78cbe709f200f4952b31b56310165ce34764f59f3e1b3419087bcbcb618e10"
+    },
+    "path": "hia/tests/worker_retry_main_original_before_shell_v1.py"
+  },
+  "new_bridge": {
+    "identity": {
+      "bytes": 1895,
+      "sha256": "f519494f6ddd19fe55f2ae8b3546c8f8b683107b2eb803779f04ba508dbc2348"
+    },
+    "path": "trillionnium/crates/trnm-worker-task-state-boundary/src/shell_program.rs"
+  },
+  "new_entry": [
+    "shell_program",
+    "hia/src/worker_agent/shell_program.hepta",
+    "trnm_worker_shell_program_hia_v1"
+  ],
+  "new_member": {
+    "identity": {
+      "bytes": 7032,
+      "sha256": "1f071ed4c59056eb4f4e25a89de4995b457c9fbf8d8912a627bff3f4f13e2217"
+    },
+    "name": "shell_program.o",
+    "text": {
+      "bytes": 6418,
+      "sha256": "d56ece670a1991cea7029a3984d28a60c6d9af05d68de67f03c5dbd6d826c08a"
+    }
+  },
+  "original_tests": {
+    "bytes": 215688,
+    "ids": [
+      "tests::parse_command_spec_rejects_invalid_quote",
+      "tests::parse_command_spec_rejects_shell_interpreter_programs",
+      "tests::parse_command_spec_accepts_non_shell_binary"
+    ],
+    "path": "trillionnium/crates/trnm-worker-agent/src/tests.rs",
+    "sha256": "aef3b81062ae91a50353b145fe9db0f7954e0f69b0332999ab67a4719940ecb8"
+  },
+  "retained_journal_repair": {
+    "added_test_roster": [
+      "worker_journal::task_identity_optimistic_commit_tests::blocked_data_sync_allows_a_later_commit_and_recomputes_the_stale_identity",
+      "worker_journal::task_identity_optimistic_commit_tests::failed_data_sync_leaves_absent_or_existing_state_unchanged",
+      "worker_journal::task_identity_optimistic_commit_tests::directory_sync_error_retains_the_published_target_and_releases_ownership",
+      "worker_journal::task_identity_optimistic_commit_tests::replaced_snapshot_lock_inode_is_refused_before_publication",
+      "worker_journal::task_identity_optimistic_commit_tests::state_recheck_requires_exact_bytes_and_the_original_inode",
+      "worker_journal::task_identity_optimistic_commit_tests::prepublication_cleanup_does_not_unlink_a_replacement_temporary",
+      "worker_journal::task_identity_optimistic_commit_tests::one_wait_budget_spans_acquisitions_rechecks_and_every_conflict_retry"
+    ],
+    "complete_new_to_previous_to_original_source_inverses": true,
+    "functional_change": "task-identity-lock-publication-repair",
+    "functional_equivalence_claim": false,
+    "input": {
+      "bytes": 42158,
+      "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "sha256": "d21b7835b49726447edbe40295663e40a314fb52ad967ad3f90b1fdf52814c15"
+    },
+    "native_entries_executed_by_source_reader": false,
+    "only_declared_complete_source_versions": true,
+    "ordinary_consumer_code_modified": true,
+    "original": {
+      "bytes": 11258,
+      "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "sha256": "7a9cb50d12fdfbffcf990cb8cbd896e4c1888d60226a64f9c0681bca47193d08"
+    },
+    "previous": {
+      "bytes": 17316,
+      "path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "sha256": "ad9d72872e44e5a04a84581584eed4506f0ddd2429716689c57f7a975385facc"
+    },
+    "projection_applied": true,
+    "reader": {
+      "bytes": 18231,
+      "path": "hia/tests/worker_journal_original_v3.py",
+      "sha256": "08c06b056e3ac6072818b597641ba23356535a1b250c1c9abdad0a4cd2c95719"
+    },
+    "retained_reader": {
+      "bytes": 5548,
+      "path": "hia/tests/worker_journal_original_v2.py",
+      "sha256": "ad1c489432e54c57377ec08892dc1952bda929bc211122512e3d01c3af84d24f"
+    },
+    "schema": "trnm.worker-journal-original-v3.v1",
+    "source_interval_unchanged": true,
+    "tests_executed_by_source_reader": 0
+  },
+  "schema": "trnm.worker-shell-program.actual-parent-contract.v1",
+  "scope": {
+    "actual_elf_paths": 36,
+    "appended_archive_members": 1,
+    "complete_profiles": 9,
+    "complete_suites": 27,
+    "full_worker_execution_performed": false,
+    "ordinary_decision_symbols_after": 30,
+    "ordinary_decision_symbols_before": 29,
+    "original_parser_test_source_unchanged": true,
+    "prior_complete_archive_members": 30,
+    "production_activation": false,
+    "unit_decision_symbols_after": 31,
+    "unit_decision_symbols_before": 30,
+    "whole_worker_native": false
+  },
+  "source_inverse": {
+    "identity": {
+      "bytes": 13885,
+      "sha256": "cf575bd55bae59a586268a21e6607760797d7d0b326aa108a7c66c1387ed1287"
+    },
+    "path": "hia/platform/worker_shell_program_v1/source_inverse.json"
+  },
+  "status": "PENDING_ACTUAL_CURRENT_CONVERGENCE_COMMIT",
+  "test_only_policy": "trnm_worker_adapter_retry_policy_hia_v1"
+}

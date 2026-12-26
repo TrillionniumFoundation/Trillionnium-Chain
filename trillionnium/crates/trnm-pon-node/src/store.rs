@@ -65,6 +65,7 @@ use crate::{
     consensus::{self, Work},
     development_public, ensure, maintenance, sequence_root, Error, Packet, Result, Settings,
 };
+#[cfg(not(feature = "hia-node-init-io-native"))]
 use fs2::FileExt;
 pub use history_page::HistoryPageReadCounters;
 pub(crate) use operator_continuous_owner::PublicContinuousScope;
@@ -499,9 +500,14 @@ fn initialization_schema_is_existing(
     ordinary: bool,
 ) -> Result<bool> {
     #[cfg(feature = "hia-node-init-io-native")]
-    if ordinary {
+    if ordinary || existing_owner_only {
         use trnm_sqlite_io_boundary::node_init_schema_validation::{classify, SchemaVerdict};
         return match classify(current, expected, intent)? {
+            SchemaVerdict::NeedsInitialization | SchemaVerdict::IntentRequired
+                if existing_owner_only && !ordinary =>
+            {
+                ensure(false, "PQ_EXISTING_OWNER_INITIALIZED").map(|()| false)
+            }
             SchemaVerdict::NeedsInitialization => Ok(false),
             SchemaVerdict::Existing => Ok(true),
             SchemaVerdict::IntentRequired => {
@@ -525,23 +531,52 @@ fn initialization_schema_is_existing(
 // Only the new existing-owner path uses this additional constructor boundary.
 // It grants no authority and cannot repair or enroll an incomplete namespace.
 fn existing_owner_boundary(directory: &Path, identity: (u64, u64), owner: &File) -> Result<()> {
-    let current = fs::symlink_metadata(directory)?;
+    let current = initialization_directory_metadata(directory, true)?;
     ensure(
         current.is_dir() && (current.dev(), current.ino()) == identity,
         "NAMESPACE_CHANGED",
     )?;
     let lock = directory.join("owner.lock");
-    plain(&lock)?;
-    let named = fs::metadata(&lock)?;
-    let held = owner.metadata()?;
+    initialization_plain(&lock, true)?;
+    let named = initialization_database_identity(&lock, true)?;
+    let held = initialization_owner_identity(owner, true)?;
     ensure(
         (named.dev(), named.ino()) == (held.dev(), held.ino()),
         "OWNER_REPLACED",
     )?;
-    match fs::symlink_metadata(directory.join("initializing.json")) {
+    match initialization_directory_metadata(&directory.join("initializing.json"), true) {
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),
         Err(error) => Err(error.into()),
         Ok(_) => Err("PQ_EXISTING_OWNER_INITIALIZATION".into()),
+    }
+}
+
+#[cfg(not(feature = "hia-node-init-io-native"))]
+fn existing_owner_database(dbpath: &Path) -> Result<()> {
+    let current = fs::symlink_metadata(dbpath)?;
+    ensure(
+        current.is_file() && !current.file_type().is_symlink() && current.nlink() == 1,
+        "PQ_EXISTING_OWNER_REQUIRED",
+    )
+}
+#[cfg(feature = "hia-node-init-io-native")]
+fn existing_owner_database(dbpath: &Path) -> Result<()> {
+    use trnm_sqlite_io_boundary::node_init_path_validation::{
+        classify, PathObservation, PathVerdict,
+    };
+    let current = trnm_sqlite_io_boundary::node_path_metadata_statx::observe(dbpath)?;
+    match classify(PathObservation::Metadata {
+        regular: current.is_file(),
+        symlink: current.is_symlink(),
+        links: current.nlink(),
+    })? {
+        PathVerdict::Accepted => Ok(()),
+        PathVerdict::Namespace => ensure(false, "PQ_EXISTING_OWNER_REQUIRED"),
+        PathVerdict::PropagateIo => Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            "pathname native requested a nonexistent I/O error",
+        )
+        .into()),
     }
 }
 
@@ -581,6 +616,160 @@ fn initialization_workers(workers: usize, ordinary: bool) -> Result<()> {
     ensure([1, 2, 4, 8].contains(&workers), "WORKERS")
 }
 
+struct InitializationDirectorySnapshot {
+    directory: bool,
+    symlink: bool,
+    device: u64,
+    inode: u64,
+}
+
+impl InitializationDirectorySnapshot {
+    fn is_dir(&self) -> bool {
+        self.directory
+    }
+
+    fn is_symlink(&self) -> bool {
+        self.symlink
+    }
+
+    fn dev(&self) -> u64 {
+        self.device
+    }
+
+    fn ino(&self) -> u64 {
+        self.inode
+    }
+}
+
+fn initialization_directory_metadata(
+    path: &Path,
+    ordinary: bool,
+) -> std::io::Result<InitializationDirectorySnapshot> {
+    #[cfg(feature = "hia-node-init-io-native")]
+    if ordinary {
+        let metadata = trnm_sqlite_io_boundary::node_directory_metadata_statx::observe(path)?;
+        return Ok(InitializationDirectorySnapshot {
+            directory: metadata.is_dir(),
+            symlink: metadata.is_symlink(),
+            device: metadata.dev(),
+            inode: metadata.ino(),
+        });
+    }
+    #[cfg(not(feature = "hia-node-init-io-native"))]
+    let _ = ordinary;
+    let metadata = fs::symlink_metadata(path)?;
+    Ok(InitializationDirectorySnapshot {
+        directory: metadata.is_dir(),
+        symlink: metadata.file_type().is_symlink(),
+        device: metadata.dev(),
+        inode: metadata.ino(),
+    })
+}
+
+fn initialization_canonical_directory(path: &Path, ordinary: bool) -> std::io::Result<PathBuf> {
+    #[cfg(feature = "hia-node-init-io-native")]
+    if ordinary {
+        return trnm_sqlite_io_boundary::node_canonicalize::canonicalize_with_fallback(
+            path,
+            trnm_sqlite_io_boundary::node_getcwd_fallback::getcwd_fallback,
+        );
+    }
+    #[cfg(not(feature = "hia-node-init-io-native"))]
+    let _ = ordinary;
+    path.canonicalize()
+}
+
+struct InitializationDatabaseIdentity {
+    device: u64,
+    inode: u64,
+}
+
+impl InitializationDatabaseIdentity {
+    fn dev(&self) -> u64 {
+        self.device
+    }
+
+    fn ino(&self) -> u64 {
+        self.inode
+    }
+}
+
+fn initialization_database_identity(
+    path: &Path,
+    ordinary: bool,
+) -> std::io::Result<InitializationDatabaseIdentity> {
+    #[cfg(feature = "hia-node-init-io-native")]
+    if ordinary {
+        let metadata = trnm_sqlite_io_boundary::node_db_metadata_statx::observe(path)?;
+        return Ok(InitializationDatabaseIdentity {
+            device: metadata.dev(),
+            inode: metadata.ino(),
+        });
+    }
+    #[cfg(not(feature = "hia-node-init-io-native"))]
+    let _ = ordinary;
+    let metadata = fs::metadata(path)?;
+    Ok(InitializationDatabaseIdentity {
+        device: metadata.dev(),
+        inode: metadata.ino(),
+    })
+}
+
+fn initialization_owner_identity(
+    file: &File,
+    ordinary: bool,
+) -> std::io::Result<InitializationDatabaseIdentity> {
+    #[cfg(feature = "hia-node-init-io-native")]
+    if ordinary {
+        let metadata = trnm_sqlite_io_boundary::node_owner_metadata_statx::observe(file)?;
+        return Ok(InitializationDatabaseIdentity {
+            device: metadata.dev(),
+            inode: metadata.ino(),
+        });
+    }
+    #[cfg(not(feature = "hia-node-init-io-native"))]
+    let _ = ordinary;
+    let metadata = file.metadata()?;
+    Ok(InitializationDatabaseIdentity {
+        device: metadata.dev(),
+        inode: metadata.ino(),
+    })
+}
+
+fn initialization_owner_marker_present(path: &Path, ordinary: bool) -> Result<bool> {
+    #[cfg(feature = "hia-node-init-io-native")]
+    if ordinary {
+        return match initialization_directory_metadata(
+            &path.join("owner-task-policy.required"),
+            true,
+        ) {
+            Ok(_) => Ok(true),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(false),
+            Err(error) => Err(error.into()),
+        };
+    }
+    #[cfg(not(feature = "hia-node-init-io-native"))]
+    let _ = ordinary;
+    owner_marker_present(path)
+}
+
+fn initialization_migration_pending(path: &Path, ordinary: bool) -> Result<bool> {
+    #[cfg(feature = "hia-node-init-io-native")]
+    if ordinary {
+        return match initialization_directory_metadata(
+            &path.join("authenticated-migration.pending"),
+            true,
+        ) {
+            Ok(_) => Ok(true),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(false),
+            Err(error) => Err(error.into()),
+        };
+    }
+    #[cfg(not(feature = "hia-node-init-io-native"))]
+    let _ = ordinary;
+    authenticated_migration_pending(path)
+}
+
 fn initialization_directory(directory: bool, symlink: bool, ordinary: bool) -> Result<()> {
     #[cfg(feature = "hia-node-init-io-native")]
     if ordinary {
@@ -590,6 +779,22 @@ fn initialization_directory(directory: bool, symlink: bool, ordinary: bool) -> R
     #[cfg(not(feature = "hia-node-init-io-native"))]
     let _ = ordinary;
     ensure(directory && !symlink, "NAMESPACE")
+}
+
+fn initialization_entries(path: &Path, required: bool, ordinary: bool) -> Result<()> {
+    #[cfg(feature = "hia-node-init-io-native")]
+    if ordinary {
+        for name in trnm_sqlite_io_boundary::node_directory_names::open(path)? {
+            let name = name?;
+            initialization_entry(&name, required, ordinary)?;
+        }
+        return Ok(());
+    }
+    for entry in fs::read_dir(path)? {
+        let name = entry?.file_name();
+        initialization_entry(&name, required, ordinary)?;
+    }
+    Ok(())
 }
 
 fn initialization_entry(name: &std::ffi::OsStr, required: bool, ordinary: bool) -> Result<()> {
@@ -621,6 +826,62 @@ fn initialization_inode(previous: (u64, u64), current: (u64, u64), ordinary: boo
     ensure(previous == current, "NAMESPACE_CHANGED")
 }
 
+fn initialization_owner(lock: &Path, existing_owner_only: bool, ordinary: bool) -> Result<File> {
+    // The complete native open/flock operation must share the existing exec fence.
+    #[cfg(all(
+        feature = "hia-node-init-io-native",
+        any(
+            feature = "hia-research-schedule-precheck-native",
+            feature = "hia-classical-auth-native"
+        )
+    ))]
+    let _spawn_fence = crate::native_process_owner_fence::acquire()?;
+    #[cfg(feature = "hia-node-init-io-native")]
+    if ordinary || !existing_owner_only {
+        use trnm_sqlite_io_boundary::node_owner_lock::{acquire, OwnerLockError};
+        return acquire(lock).map_err(|error| match error {
+            OwnerLockError::Io(error) => error.into(),
+            OwnerLockError::Busy => Error::from("WRITER_BUSY"),
+        });
+    }
+    #[cfg(feature = "hia-node-init-io-native")]
+    {
+        use trnm_sqlite_io_boundary::node_existing_owner_lock::{acquire_existing, OwnerLockError};
+        acquire_existing(lock).map_err(|error| match error {
+            OwnerLockError::Io(error) => error.into(),
+            OwnerLockError::Busy => Error::from("WRITER_BUSY"),
+        })
+    }
+    #[cfg(not(feature = "hia-node-init-io-native"))]
+    {
+        let _ = ordinary;
+        let owner = OpenOptions::new()
+            .create(!existing_owner_only)
+            .truncate(false)
+            .read(true)
+            .write(true)
+            .mode(0o600)
+            .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
+            .open(lock)?;
+        {
+            #[cfg(any(
+                feature = "hia-research-schedule-precheck-native",
+                feature = "hia-classical-auth-native"
+            ))]
+            let _spawn_fence = crate::native_process_owner_fence::acquire()?;
+            owner
+                .try_lock_exclusive()
+                .map_err(|_| Error::from("WRITER_BUSY"))?;
+        }
+        Ok(owner)
+    }
+}
+
+#[cfg(feature = "hia-node-init-io-native")]
+fn initialization_create_marker(marker: &Path) -> std::io::Result<File> {
+    trnm_sqlite_io_boundary::node_marker_create::create(marker)
+}
+
 #[cfg(not(feature = "hia-node-init-io-native"))]
 fn initialization_plain(path: &Path, _ordinary: bool) -> Result<()> {
     plain(path)
@@ -633,11 +894,11 @@ fn initialization_plain(path: &Path, ordinary: bool) -> Result<()> {
     use trnm_sqlite_io_boundary::node_init_path_validation::{
         classify, PathObservation, PathVerdict,
     };
-    let observed = fs::symlink_metadata(path);
+    let observed = trnm_sqlite_io_boundary::node_path_metadata_statx::observe(path);
     let facts = match &observed {
         Ok(metadata) => PathObservation::Metadata {
             regular: metadata.is_file(),
-            symlink: metadata.file_type().is_symlink(),
+            symlink: metadata.is_symlink(),
             links: metadata.nlink(),
         },
         Err(error) => PathObservation::IoError {
@@ -706,12 +967,9 @@ fn bounded_initialization_marker_file_native(
 fn validate_initialization_marker(path: &Path, expected: &[u8]) -> Result<()> {
     use trnm_sqlite_io_boundary::node_init_marker_validation::{self, MarkerVerdict};
 
-    // Preserve the original open flags and descriptor metadata observation.
-    let mut file = OpenOptions::new()
-        .read(true)
-        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC)
-        .open(path)?;
-    let metadata = file.metadata()?;
+    // Preserve marker-open ownership and observe the same descriptor through HIA.
+    let mut file = trnm_sqlite_io_boundary::node_marker_open::open(path)?;
+    let metadata = trnm_sqlite_io_boundary::node_marker_metadata_statx::observe(&file)?;
     let result = node_init_marker_validation::prepare(
         &mut file,
         metadata.mode(),
@@ -1496,6 +1754,8 @@ pub struct Node {
     directory: PathBuf,
     directory_id: (u64, u64),
     database_id: (u64, u64),
+    // Retain the selected constructor I/O route for namespace rechecks.
+    ordinary_namespace_io: bool,
     settings: Settings,
     workers: usize,
     state_backend: StateBackend,
@@ -1827,7 +2087,10 @@ impl Node {
         hook: Option<&mut Hook<'_>>,
     ) -> Result<Self> {
         // The legacy opener is never a fallback for a required-policy namespace.
-        ensure(!owner_marker_present(path)?, "OWNER_TASK_POLICY_REQUIRED")?;
+        ensure(
+            !initialization_owner_marker_present(path, true)?,
+            "OWNER_TASK_POLICY_REQUIRED",
+        )?;
         Self::open_inner(path, settings, workers, hook, None, None, None)
     }
     /// Explicit fresh storage namespace. Consensus profiles and header root bytes
@@ -1846,7 +2109,10 @@ impl Node {
         workers: usize,
         hook: Option<&mut Hook<'_>>,
     ) -> Result<Self> {
-        ensure(!owner_marker_present(path)?, "OWNER_TASK_POLICY_REQUIRED")?;
+        ensure(
+            !initialization_owner_marker_present(path, true)?,
+            "OWNER_TASK_POLICY_REQUIRED",
+        )?;
         Self::open_selected(
             path,
             settings,
@@ -2038,6 +2304,13 @@ impl Node {
             SelectedOpen::InitializeOrRecover { observation_only } => (observation_only, false),
             SelectedOpen::ExistingPqOwner => (false, true),
         };
+        let ordinary_initialization_precheck = !observation_only
+            && !existing_owner_only
+            && matches!(
+                state_backend,
+                StateBackend::Legacy | StateBackend::AuthenticatedV1
+            );
+        let initialization_read_io = ordinary_initialization_precheck || existing_owner_only;
         ensure(
             !existing_owner_only
                 || matches!(
@@ -2054,7 +2327,7 @@ impl Node {
             )?;
         }
         ensure(
-            !authenticated_migration_pending(path)?,
+            !initialization_migration_pending(path, initialization_read_io)?,
             "NATIVE_STATE_MIGRATION_PENDING",
         )?;
         ensure(
@@ -2144,26 +2417,34 @@ impl Node {
             .map(|p| p.required_marker.as_slice())
             .or_else(|| mining_owner.as_ref().map(|p| p.marker.as_slice()))
             .or_else(|| continuous_owner.as_ref().map(|p| p.marker.as_slice()));
-        let ordinary_initialization_precheck = !observation_only
-            && !existing_owner_only
-            && matches!(
-                state_backend,
-                StateBackend::Legacy | StateBackend::AuthenticatedV1
-            );
-        initialization_workers(workers, ordinary_initialization_precheck)?;
+        initialization_workers(workers, initialization_read_io)?;
         settings.replay_checkpoint_tile_material()?;
-        if !path.exists() {
+        if !initialization_exists(path, initialization_read_io)? {
             ensure(!existing_owner_only, "PQ_EXISTING_OWNER_REQUIRED")?;
+            #[cfg(feature = "hia-node-init-io-native")]
+            if ordinary_initialization_precheck {
+                trnm_sqlite_io_boundary::node_directory_create_all::create_dir_all(path)?;
+            } else {
+                fs::create_dir_all(path)?;
+            }
+            #[cfg(not(feature = "hia-node-init-io-native"))]
             fs::create_dir_all(path)?;
+            #[cfg(feature = "hia-node-init-io-native")]
+            if ordinary_initialization_precheck {
+                trnm_sqlite_io_boundary::node_directory_permissions::set_mode_0700(path)?;
+            } else {
+                fs::set_permissions(path, fs::Permissions::from_mode(0o700))?;
+            }
+            #[cfg(not(feature = "hia-node-init-io-native"))]
             fs::set_permissions(path, fs::Permissions::from_mode(0o700))?;
         }
-        let metadata = fs::symlink_metadata(path)?;
+        let metadata = initialization_directory_metadata(path, initialization_read_io)?;
         initialization_directory(
             metadata.is_dir(),
-            metadata.file_type().is_symlink(),
-            ordinary_initialization_precheck,
+            metadata.is_symlink(),
+            initialization_read_io,
         )?;
-        let directory = path.canonicalize()?;
+        let directory = initialization_canonical_directory(path, initialization_read_io)?;
         let dbpath = directory.join("native.sqlite");
         let marker = directory.join("initializing.json");
         ensure(
@@ -2178,33 +2459,13 @@ impl Node {
             &directory.join("native.sqlite-wal"),
             &directory.join("native.sqlite-shm"),
         ] {
-            initialization_plain(p, ordinary_initialization_precheck)?;
+            initialization_plain(p, initialization_read_io)?;
         }
-        let owner = OpenOptions::new()
-            .create(!existing_owner_only)
-            .truncate(false)
-            .read(true)
-            .write(true)
-            .mode(0o600)
-            .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
-            .open(&lock)?;
-        {
-            #[cfg(any(
-                feature = "hia-research-schedule-precheck-native",
-                feature = "hia-classical-auth-native"
-            ))]
-            let _spawn_fence = crate::native_process_owner_fence::acquire()?;
-            owner
-                .try_lock_exclusive()
-                .map_err(|_| Error::from("WRITER_BUSY"))?;
-        }
+        let owner =
+            initialization_owner(&lock, existing_owner_only, ordinary_initialization_precheck)?;
         if existing_owner_only {
             existing_owner_boundary(&directory, (metadata.dev(), metadata.ino()), &owner)?;
-            let current = fs::symlink_metadata(&dbpath)?;
-            ensure(
-                current.is_file() && !current.file_type().is_symlink() && current.nlink() == 1,
-                "PQ_EXISTING_OWNER_REQUIRED",
-            )?;
+            existing_owner_database(&dbpath)?;
         }
         let ddl = state_backend.ddl();
         let schema_id = state_backend.selected_schema_id(&settings);
@@ -2218,15 +2479,27 @@ impl Node {
             let genesis = settings.genesis();
             trnm_sqlite_io_boundary::node_init_io::encode_marker(&genesis, &parameters, &schema_id)?
         };
-        if !existing_owner_only && !dbpath.exists() && !marker.exists() {
-            for entry in fs::read_dir(&directory)? {
-                let name = entry?.file_name();
-                initialization_entry(
-                    &name,
-                    required_owner_marker.is_some(),
-                    ordinary_initialization_precheck,
-                )?;
-            }
+        if !existing_owner_only
+            && !initialization_exists(&dbpath, initialization_read_io)?
+            && !initialization_exists(&marker, initialization_read_io)?
+        {
+            initialization_entries(
+                &directory,
+                required_owner_marker.is_some(),
+                ordinary_initialization_precheck,
+            )?;
+            #[cfg(feature = "hia-node-init-io-native")]
+            let mut intent = if ordinary_initialization_precheck {
+                initialization_create_marker(&marker)?
+            } else {
+                OpenOptions::new()
+                    .write(true)
+                    .create_new(true)
+                    .mode(0o600)
+                    .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
+                    .open(&marker)?
+            };
+            #[cfg(not(feature = "hia-node-init-io-native"))]
             let mut intent = OpenOptions::new()
                 .write(true)
                 .create_new(true)
@@ -2242,7 +2515,7 @@ impl Node {
             sync_dir(&directory)?;
             cut(&mut hook, "init-intent")?;
         }
-        let intent = marker.exists();
+        let intent = initialization_exists(&marker, initialization_read_io)?;
         ensure(
             !existing_owner_only || !intent,
             "PQ_EXISTING_OWNER_INITIALIZATION",
@@ -2262,13 +2535,13 @@ impl Node {
         let mut initialized = false;
         let mut prior_inode = None;
         let mut retained_existing = None;
-        if dbpath.exists() {
-            let m = fs::metadata(&dbpath)?;
+        if initialization_exists(&dbpath, initialization_read_io)? {
+            let m = initialization_database_identity(&dbpath, initialization_read_io)?;
             prior_inode = Some((m.dev(), m.ino()));
             if existing_owner_only {
                 cut(&mut hook, "existing-owner-before-open")?;
                 existing_owner_boundary(&directory, (metadata.dev(), metadata.ino()), &owner)?;
-                plain(&dbpath)?;
+                initialization_plain(&dbpath, initialization_read_io)?;
             }
             // Existing-only validates this very RW connection and retains it;
             // it never probes one connection and later reopens with CREATE.
@@ -2377,7 +2650,7 @@ impl Node {
             &directory.join("native.sqlite-wal"),
             &directory.join("native.sqlite-shm"),
         ] {
-            initialization_plain(p, ordinary_initialization_precheck)?;
+            initialization_plain(p, initialization_read_io)?;
         }
         ensure(
             !observation_only || initialized,
@@ -2393,13 +2666,9 @@ impl Node {
         } else {
             Connection::open(&dbpath)?
         };
-        let dm = fs::metadata(&dbpath)?;
+        let dm = initialization_database_identity(&dbpath, initialization_read_io)?;
         if let Some(previous) = prior_inode {
-            initialization_inode(
-                previous,
-                (dm.dev(), dm.ino()),
-                ordinary_initialization_precheck,
-            )?;
+            initialization_inode(previous, (dm.dev(), dm.ino()), initialization_read_io)?;
         }
         db.busy_timeout(Duration::from_secs(5))?;
         if observation_only {
@@ -2499,6 +2768,7 @@ impl Node {
             directory,
             directory_id: (metadata.dev(), metadata.ino()),
             database_id: (dm.dev(), dm.ino()),
+            ordinary_namespace_io: initialization_read_io,
             settings,
             workers,
             state_backend,
@@ -3171,10 +3441,10 @@ impl Node {
             snapshot.check()?;
         }
         ensure(
-            !authenticated_migration_pending(&self.directory)?,
+            !initialization_migration_pending(&self.directory, self.ordinary_namespace_io)?,
             "NATIVE_STATE_MIGRATION_PENDING",
         )?;
-        let meta = fs::symlink_metadata(&self.directory)?;
+        let meta = initialization_directory_metadata(&self.directory, self.ordinary_namespace_io)?;
         ensure(
             meta.is_dir() && (meta.dev(), meta.ino()) == self.directory_id,
             "NAMESPACE_CHANGED",
@@ -3185,15 +3455,21 @@ impl Node {
             "native.sqlite-shm",
             "owner.lock",
         ] {
-            plain(&self.directory.join(name))?;
+            initialization_plain(&self.directory.join(name), self.ordinary_namespace_io)?;
         }
-        let dm = fs::metadata(self.directory.join("native.sqlite"))?;
+        let dm = initialization_database_identity(
+            &self.directory.join("native.sqlite"),
+            self.ordinary_namespace_io,
+        )?;
         ensure(
             (dm.dev(), dm.ino()) == self.database_id,
             "DATABASE_REPLACED",
         )?;
-        let actual = fs::metadata(self.directory.join("owner.lock"))?;
-        let held = self.owner.metadata()?;
+        let actual = initialization_database_identity(
+            &self.directory.join("owner.lock"),
+            self.ordinary_namespace_io,
+        )?;
+        let held = initialization_owner_identity(&self.owner, self.ordinary_namespace_io)?;
         ensure(
             (actual.dev(), actual.ino()) == (held.dev(), held.ino()),
             "OWNER_REPLACED",
@@ -9775,3 +10051,14 @@ pub use storage_service::{
     NativeCellShardParentGroupReadbackV3, NativeCellShardParentGroupV3,
     NATIVE_CELL_SHARD_PARENT_GROUP_WIDTH_V3,
 };
+
+// PATH_EXISTS_V1_ORDINARY_INITIALIZATION_BEGIN
+fn initialization_exists(path: &Path, ordinary: bool) -> Result<bool> {
+    #[cfg(feature = "hia-node-init-io-native")]
+    if ordinary {
+        return Ok(trnm_sqlite_io_boundary::node_path_exists::exists(path)?);
+    }
+    let _ = ordinary;
+    Ok(path.exists())
+}
+// PATH_EXISTS_V1_ORDINARY_INITIALIZATION_END

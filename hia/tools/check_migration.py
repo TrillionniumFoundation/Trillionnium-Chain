@@ -109,6 +109,21 @@ _NODE_TEST_WITNESSES = {
     "platform/node-init-schema-v1": frozenset({
         _NODE_TEST_PREFIX + "src/node_init_schema_validation.rs",
     }),
+    "platform/node-directory-create-all-v1": frozenset({
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_create_all.rs",
+    }),
+    "platform/node-directory-metadata-statx-v1": frozenset({
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_metadata_statx.rs",
+    }),
+    "platform/node-directory-names-v1": frozenset({
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_names.rs",
+    }),
+    "platform/node-directory-permissions-v1": frozenset({
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_permissions.rs",
+    }),
+    "platform/node-path-exists-v1": frozenset({
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_path_exists.rs",
+    }),
 }
 
 

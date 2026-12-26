@@ -1,8 +1,20 @@
 #![deny(unsafe_op_in_unsafe_fn)]
 // Standalone functional boundary tests. This file never starts a Node process.
 extern crate self as trnm_sqlite_io_boundary;
+#[path = "../../trillionnium/crates/trnm-sqlite-io-boundary/src/node_path_metadata_statx.rs"]
+mod native_path_metadata_statx;
 #[path = "../../trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs"]
 pub mod node_init_path_validation;
+
+// Preserve the original owned-error injection seam while successful selected
+// observations use the complete actual pathname-metadata bridge and native entry.
+pub mod node_path_metadata_statx {
+    pub use super::native_path_metadata_statx::PathMetadata;
+
+    pub fn observe(path: &std::path::Path) -> std::io::Result<PathMetadata> {
+        super::observed_fs::pathname_metadata(path)
+    }
+}
 
 use node_init_path_validation::{classify, PathObservation, PathVerdict};
 use std::fs;
@@ -247,12 +259,28 @@ mod observed_fs {
     std::thread_local! {
         static NEXT: RefCell<Option<io::Error>> = const { RefCell::new(None) };
         static CALLS: Cell<usize> = const { Cell::new(0) };
+        static PATH_BRIDGE_CALLS: Cell<usize> = const { Cell::new(0) };
     }
     pub fn inject(error: io::Error) {
         NEXT.with(|next| assert!(next.borrow_mut().replace(error).is_none()));
     }
     pub fn count() -> usize {
         CALLS.with(|calls| calls.get())
+    }
+    pub fn path_bridge_count() -> usize {
+        PATH_BRIDGE_CALLS.with(|calls| calls.get())
+    }
+    pub fn pathname_metadata(
+        path: &Path,
+    ) -> io::Result<super::native_path_metadata_statx::PathMetadata> {
+        CALLS.with(|calls| calls.set(calls.get() + 1));
+        match NEXT.with(|next| next.borrow_mut().take()) {
+            Some(error) => Err(error),
+            None => {
+                PATH_BRIDGE_CALLS.with(|calls| calls.set(calls.get() + 1));
+                super::native_path_metadata_statx::observe(path)
+            }
+        }
     }
     pub fn symlink_metadata(path: &Path) -> io::Result<Metadata> {
         CALLS.with(|calls| calls.set(calls.get() + 1));
@@ -319,9 +347,11 @@ fn exact_node_helper_retains_error_payload_and_one_filesystem_observation() {
                 error.get_ref().unwrap().downcast_ref::<Payload>().unwrap() as *const Payload;
             observed_fs::inject(error);
             let before_fs = observed_fs::count();
+            let before_path_bridge = observed_fs::path_bridge_count();
             let before_native = native_calls();
             let answer = route(Path::new("injected-observation-only"));
             assert_eq!(observed_fs::count() - before_fs, 1);
+            assert_eq!(observed_fs::path_bridge_count() - before_path_bridge, 0);
             assert_eq!(native_calls() - before_native, expected_native);
             if kind == io::ErrorKind::NotFound {
                 answer.unwrap();
@@ -396,14 +426,18 @@ fn exact_node_helper_matches_original_for_real_path_metadata() {
     ] {
         let fs_before = observed_fs::count();
         let native_before = native_calls();
+        let path_bridge_before = observed_fs::path_bridge_count();
         let original = summarized(node_source::original(path));
         assert_eq!(observed_fs::count() - fs_before, 1);
         assert_eq!(native_calls() - native_before, 0);
+        assert_eq!(observed_fs::path_bridge_count() - path_bridge_before, 0);
         let fs_before = observed_fs::count();
         let native_before = native_calls();
+        let path_bridge_before = observed_fs::path_bridge_count();
         let selected = summarized(node_source::selected(path));
         assert_eq!(observed_fs::count() - fs_before, 1);
         assert_eq!(native_calls() - native_before, 1);
+        assert_eq!(observed_fs::path_bridge_count() - path_bridge_before, 1);
         assert_eq!(selected, original, "{}", path.display());
     }
     assert_eq!(fs::read(&regular).unwrap(), b"retained regular source");

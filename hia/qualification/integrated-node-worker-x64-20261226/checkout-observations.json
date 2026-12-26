@@ -1,0 +1,23 @@
+{
+  "schema": "trnm.integrated-source.checkout-observations.v1",
+  "source_integrity_negative_tests": {
+    "status": "PASS",
+    "tests": 43,
+    "initial_attempt": "16 import errors because the indexed bounded_process.py was absent from the sparse checkout",
+    "resolution": "Materialized the exact indexed process helper and reran unchanged tests"
+  },
+  "markdown_link_index_check": {
+    "scope": "Every local Markdown document currently materialized, including all docs and all new integration documents",
+    "missing_target_from_git_index_count": 0,
+    "indexed_targets_not_materialized": 755,
+    "indexed_directories_not_materialized": 6,
+    "status": "PASS_INDEX_TARGETS"
+  },
+  "full_local_repository_check": {
+    "status": "BLOCKED_BY_SPARSE_HISTORY",
+    "first_unmaterialized_link": "evidence/pon-v1/README.md",
+    "source_or_checks_modified": false
+  },
+  "retirement_accepted": false,
+  "production_activation": false
+}

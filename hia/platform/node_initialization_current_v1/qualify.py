@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import json
+import importlib.util
 import os
 from pathlib import Path
 import platform
@@ -13,10 +14,22 @@ import sys
 import traceback
 
 from node_init_elf import (ARCHIVE_PIN, COMPILER_SHA, Elf, MEMBERS, PUBLIC, STEP, CLEANUP_STEP, MARKER_ENTRY, PATH_ENTRY, GUARD_ENTRY, SCHEMA_ENTRY, CALLS,
+                           NINE, ELEVEN, METADATA_MEMBERS, METADATA_ENTRY, METADATA_STEP,
+                           OPEN_MEMBERS, OPEN_ENTRY, OPEN_STEP,
+                           THIRTEEN, PATH_METADATA_MEMBERS, PATH_METADATA_ENTRY, PATH_METADATA_STEP,
+                           FIFTEEN, OWNER_LOCK_MEMBERS, OWNER_LOCK_ENTRY, OWNER_LOCK_STEP,
+                           SEVENTEEN, CREATE_MEMBERS, CREATE_ENTRY, CREATE_STEP,
+                           NINETEEN, EXISTS_MEMBERS, EXISTS_ENTRY, EXISTS_STEP,
                            exact_refusal, identity, inspect_elf, require, validate_archive)
+import db_metadata_archive as database
+import owner_metadata_archive as ownermetadata
+import path_primitives_archive as pathprimitives
+import existing_owner_archive as existingowner
+from directory_joint27_qualification import mutation_controls as joint27_mutation_controls
+from directory_names29_qualification import mutation_controls as names29_mutation_controls
 from directory_archive import (validate_directory_archive, inspect_directory_elf,
                                directory_mutation_controls)
-from qualification_common import (DIRECTORY_HEX, DIRECTORY_MANIFEST, current_binding, mode_snapshot,
+from qualification_common import (DIRECTORY_HEX, DIRECTORY_MANIFEST, current_binding, metadata_consumer_binding, open_consumer_binding, path_metadata_consumer_binding, owner_lock_consumer_binding, create_consumer_binding, exists_consumer_binding, directory_permissions_consumer_binding, directory_create_all_consumer_binding, directory_metadata_consumer_binding, directory_names_consumer_binding, db_metadata_consumer_binding, owner_metadata_consumer_binding, path_primitives_consumer_binding, existing_owner_consumer_binding, existing_io_consumer_binding, mode_snapshot,
                                   BOUNDARY, CALLERS, CUTS, FEATURE, HEX, INTEGRATION,
                                   MANIFEST, NODE, PLATFORM, PROFILE, RUSTFMT_PATHS,
                                   RUNNER_PATHS, UNIT_ACTIVE, UNIT_CHILD, UNIT_PREFIX,
@@ -25,36 +38,29 @@ from qualification_common import (DIRECTORY_HEX, DIRECTORY_MANIFEST, current_bin
                                   require_roster, require_test_pass, save, snapshot,
                                   source_path, validate_source_contract, validate_status)
 
-SCHEMA = "trnm.node-initialization-current.initialization-qualification.v1"
+SCHEMA = "trnm.fixed4fa.node-initialization-qualification.v1"
 LIBRARY = "trnm_node_init_io_hia_" + ARCHIVE_PIN[1][:16]
 MODE_ROLES = ("ordinary", "unit", "integration")
 CLI_BACKENDS = ("legacy-v2", "authenticated-v1")
 
-BINDING_TEST_NAMES = (
-    "test_identical_duplicate_retains_actual_event",
-    "test_distinct_paths_and_alias_spellings_are_refused",
-    "test_extra_duplicate_missing_witness_and_default_are_refused",
-    "test_exact_single_search_is_preserved",
-    "test_actual_archives_keep_nine_plus_two_members",
-    "test_directory_manifest_refuses_stale_emission_or_modified_archive",
-    "test_generated_outputs_cannot_enter_shared_input_map",
-    "test_original_process_scope_and_implementation_are_retained",
-    "test_selected_build_binds_both_real_archives_without_rewriting_event",
-    "test_changed_directory_link_and_distinct_search_are_refused",
-    "test_default_build_refuses_directory_archive_selection",
-    "test_merged_binding_names_real_remote_parent_and_original_tests",
-)
+BINDING_TEST_NAMES = ("test_identical_duplicate_retains_actual_event", "test_distinct_paths_and_alias_spellings_are_refused", "test_extra_duplicate_missing_witness_and_default_are_refused", "test_exact_single_search_is_preserved", "test_actual_archives_keep_nine_plus_two_members", "test_directory_manifest_refuses_stale_emission_or_modified_archive", "test_generated_outputs_cannot_enter_shared_input_map", "test_original_process_scope_and_implementation_are_retained", "test_selected_build_binds_both_real_archives_without_rewriting_event", "test_changed_directory_link_and_distinct_search_are_refused", "test_default_build_refuses_directory_archive_selection", "test_merged_binding_names_real_remote_parent_and_original_tests", "test_metadata_step_transport_and_private_cache_contract_are_bound", "test_metadata_manifest_rejects_old_or_unbound_inputs", "test_metadata_manifest_rejects_transport_and_symbol_changes", "test_metadata_consumer_binding_refuses_changed_or_unselected_sources", "test_open_step_transport_and_owned_descriptor_contract_are_bound", "test_open_manifest_rejects_old_or_unbound_inputs", "test_open_manifest_rejects_transport_symbols_or_wrong_members", "test_open_consumer_binding_refuses_changed_or_unselected_sources", "test_path_metadata_step_transport_and_no_follow_contract_are_bound", "test_path_metadata_manifest_rejects_old_or_unbound_inputs", "test_path_metadata_manifest_rejects_transport_symbols_or_wrong_members", "test_path_metadata_consumer_and_original_test_injection_are_bound", "test_owner_step_transport_and_owned_writer_contract_are_bound", "test_owner_manifest_rejects_old_or_unbound_inputs", "test_owner_manifest_rejects_transport_symbols_or_wrong_members", "test_owner_consumer_preserves_original_routes_and_error_split", "test_create_step_transport_and_exclusive_marker_contract_are_bound", "test_create_manifest_rejects_old_or_unbound_inputs", "test_create_manifest_rejects_transport_symbols_or_wrong_members", "test_create_consumer_preserves_original_creation_and_followup_order", "test_exists_step_transport_and_following_metadata_contract_are_bound", "test_exists_manifest_rejects_old_or_unbound_inputs", "test_exists_manifest_rejects_transport_symbols_or_wrong_members", "test_exists_consumer_preserves_original_false_and_ordinary_routes", "test_directory_permissions_step_transport_and_source_chain_are_bound", "test_directory_permissions_manifest_rejects_old_or_unbound_inputs", "test_directory_permissions_manifest_rejects_transport_symbols_or_wrong_members", "test_directory_permissions_consumer_preserves_complete_ordinary_source_inverse", "test_directory_create_all_step_transport_and_source_chain_are_bound", "test_directory_create_all_manifest_rejects_old_or_unbound_inputs", "test_directory_create_all_manifest_rejects_transport_symbols_or_wrong_members", "test_directory_create_all_consumer_preserves_complete_ordinary_source_inverse", "test_directory_metadata_step_transport_and_source_chain_are_bound", "test_directory_metadata_manifest_rejects_old_or_unbound_inputs", "test_directory_metadata_manifest_rejects_transport_symbols_or_wrong_members", "test_directory_metadata_consumer_preserves_complete_ordinary_source_inverse", "test_directory_names_step_transport_and_source_chain_are_bound", "test_directory_names_manifest_rejects_old_or_unbound_inputs", "test_directory_names_manifest_rejects_transport_symbols_or_wrong_members", "test_directory_names_consumer_preserves_complete_ordinary_source_inverse",)
 
 def require_binding_regressions(record):
     text = regular(Path(record["stderr"]["path"])).read_bytes().decode("utf-8")
     names = re.findall(r"^(test_[a-z0-9_]+) \([^\n]+\) \.\.\. ok$", text, re.MULTILINE)
-    require(len(names) == 12 and len(set(names)) == 12 and set(names) == set(BINDING_TEST_NAMES)
-            and len(re.findall(r"^Ran 12 tests in [0-9.]+s$", text, re.MULTILINE)) == 1
+    count = len(BINDING_TEST_NAMES)
+    require(len(names) == count and len(set(names)) == count and set(names) == set(BINDING_TEST_NAMES)
+            and len(re.findall(r"^Ran " + str(count) + r" tests in [0-9.]+s$", text, re.MULTILINE)) == 1
             and text.rstrip().endswith("\nOK"),
             "versioned binding regression roster did not completely pass")
-    return {"tests_started": 12, "tests_finished": 12, "tests_passed": 12,
+    return {"tests_started": count, "tests_finished": count, "tests_passed": count,
             "tests": names, "original_directory_tests_retained": 4,
-            "current_merge_tests": 8, "native_or_cargo_execution": False}
+            "current_merge_tests": 8, "metadata_binding_tests": 4, "open_binding_tests": 4,
+            "path_metadata_binding_tests": 4, "owner_lock_binding_tests": 4,
+            "marker_create_binding_tests": 4, "path_exists_binding_tests": 4,
+            "directory_permissions_binding_tests": 4, "directory_create_all_binding_tests": 4,
+            "directory_metadata_binding_tests": 4, "directory_names_binding_tests": 4,
+            "native_or_cargo_execution": False}
 
 def tool_snapshot(settings):
     rust = Path(settings["rust_bin"])
@@ -142,6 +148,12 @@ def reviewed_link_searches(mode, event):
         and "trnm_sqlite_layout_witness" in event.get("cfgs", [])
         and event.get("linked_libs", []).count("static=trnm_sqlite_layout_witness") == 1):
         return [expected]
+    if (mode == "selected" and paths == [expected, expected, expected]
+        and event.get("cfgs", []).count("trnm_sqlite_layout_witness") == 1
+        and event.get("cfgs", []).count("tcp_frame_io_hia") == 1
+        and event.get("linked_libs", []).count("static=trnm_sqlite_layout_witness") == 1
+        and event.get("linked_libs", []).count("static=trnm_tcp_frame_io") == 1):
+        return [expected]
     raise ValueError("unreviewed repeated or distinct Cargo link search path")
 
 def build_binding(rows, metadata, mode, target_root, archive, evidence,
@@ -154,7 +166,8 @@ def build_binding(rows, metadata, mode, target_root, archive, evidence,
     record = initialization_build_binding(rows, metadata, mode, target_root, archive, evidence)
     record["link_search_provenance"] = {
         "actual": list(event["linked_paths"]), "unique": searches,
-        "identical_witness_repeat": len(event["linked_paths"]) == 2,
+        "identical_witness_repeat": len(event["linked_paths"]) in (2, 3),
+        "identical_tcp_repeat": len(event["linked_paths"]) == 3,
         "actual_event_preserved": True,
     }
     library = "trnm_node_directory_sync_hia_" + directory_manifest["archive"]["sha256"][:16]
@@ -192,8 +205,13 @@ def build_binding(rows, metadata, mode, target_root, archive, evidence,
     }
     return record
 
-def mutation_controls(raw, members):
+def nine_mutation_controls(raw, members):
     """Mutate copies in memory only; no mutant is written or executed."""
+    Elf, inspect_elf = NINE.Elf, NINE.inspect_elf
+    MEMBERS, PUBLIC, CALLS = NINE.MEMBERS, NINE.PUBLIC, NINE.CALLS
+    STEP, CLEANUP_STEP = NINE.STEP, NINE.CLEANUP_STEP
+    MARKER_ENTRY, PATH_ENTRY = NINE.MARKER_ENTRY, NINE.PATH_ENTRY
+    GUARD_ENTRY, SCHEMA_ENTRY = NINE.GUARD_ENTRY, NINE.SCHEMA_ENTRY
     baseline = inspect_elf(raw, members, "selected")
     parsed = Elf(raw)
     records = []
@@ -242,6 +260,308 @@ def mutation_controls(raw, members):
     return {"schema": "trnm.node-init-schema.elf-controls.v6", "status": "PASS",
             "cases": records, "mutants_executed": 0, "original_elf_unchanged": identity(raw)}
 
+def metadata_mutation_controls(raw, members):
+    """Retain all twenty-four predecessor controls and add five metadata controls."""
+    baseline = inspect_elf(raw, members, "selected")
+    original = nine_mutation_controls(raw, {name: members[name] for name in NINE.MEMBERS})
+    records = list(original["cases"])
+    require(len(records) == 24, "retained nine-member negative-control roster differs")
+    metadata = {row["member"]: row for row in baseline["objects"] if row["member"] in METADATA_MEMBERS}
+    require(tuple(metadata) == METADATA_MEMBERS, "metadata negative-control input roster differs")
+    for name, item in metadata.items():
+        changed = bytearray(raw)
+        changed[item["file_offset"]] ^= 1
+        record = exact_refusal(lambda data=bytes(changed): inspect_elf(data, members, "selected"),
+                               "native text differs: " + name)
+        records.append({"name": "complete-text-" + name, "mutation_offset": item["file_offset"],
+                        "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    item = metadata[METADATA_MEMBERS[1]]
+    offset = item["file_offset"] + CALLS[METADATA_MEMBERS[1]]["offset"]
+    changed = bytearray(raw)
+    changed[offset] ^= 1
+    record = exact_refusal(lambda: inspect_elf(bytes(changed), members, "selected"),
+                           "native text differs: " + METADATA_MEMBERS[1])
+    records.append({"name": "resolved-call-" + METADATA_MEMBERS[1], "mutation_offset": offset,
+                    "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    parsed = Elf(raw)
+    symtab = parsed.section(".symtab")
+    for name in (METADATA_STEP, METADATA_ENTRY):
+        symbol = parsed.symbol(name)
+        changed = bytearray(raw)
+        offset = symtab["offset"] + 24 * symbol["index"]
+        struct.pack_into("<I", changed, offset, 0)
+        record = exact_refusal(lambda data=bytes(changed): inspect_elf(data, members, "selected"),
+                               "ELF symbol missing or duplicated: " + name)
+        records.append({"name": "missing-" + name, "mutation_offset": offset,
+                        "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    require(len(records) == 29 and len({row["name"] for row in records}) == 29,
+            "metadata negative-control roster differs")
+    return {"schema": "trnm.node-marker-metadata-statx.elf-controls.v1", "status": "PASS",
+            "cases": records, "retained_nine_controls": 24, "additional_metadata_controls": 5,
+            "mutants_executed": 0, "original_elf_unchanged": identity(raw)}
+
+def open_mutation_controls(raw, members):
+    """Retain all twenty-nine controls and add seven nonexecuting open controls."""
+    baseline = inspect_elf(raw, members, "selected")
+    original = metadata_mutation_controls(raw, members)
+    records = list(original["cases"])
+    require(len(records) == 29, "retained metadata negative-control roster differs")
+    opened = {row["member"]: row for row in baseline["objects"] if row["member"] in OPEN_MEMBERS}
+    require(tuple(opened) == OPEN_MEMBERS, "open negative-control input roster differs")
+    for name, item in opened.items():
+        changed = bytearray(raw)
+        changed[item["file_offset"]] ^= 1
+        record = exact_refusal(lambda data=bytes(changed): inspect_elf(data, members, "selected"),
+                               "native text differs: " + name)
+        records.append({"name": "complete-text-" + name, "mutation_offset": item["file_offset"],
+                        "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    item = opened[OPEN_MEMBERS[1]]
+    offset = item["file_offset"] + CALLS[OPEN_MEMBERS[1]]["offset"]
+    changed = bytearray(raw)
+    changed[offset] ^= 1
+    record = exact_refusal(lambda: inspect_elf(bytes(changed), members, "selected"),
+                           "native text differs: " + OPEN_MEMBERS[1])
+    records.append({"name": "resolved-call-" + OPEN_MEMBERS[1], "mutation_offset": offset,
+                    "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    parsed = Elf(raw)
+    symtab = parsed.section(".symtab")
+    for name in (OPEN_STEP, OPEN_ENTRY):
+        symbol = parsed.symbol(name)
+        changed = bytearray(raw)
+        offset = symtab["offset"] + 24 * symbol["index"]
+        struct.pack_into("<I", changed, offset, 0)
+        record = exact_refusal(lambda data=bytes(changed): inspect_elf(data, members, "selected"),
+                               "ELF symbol missing or duplicated: " + name)
+        records.append({"name": "missing-" + name, "mutation_offset": offset,
+                        "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    for name, other in zip(OPEN_MEMBERS, METADATA_MEMBERS):
+        changed_members = dict(members)
+        changed_members[name] = members[other]
+        record = exact_refusal(
+            lambda inputs=changed_members: inspect_elf(raw, inputs, "selected"),
+            "reviewed native object bytes differ: " + name)
+        records.append({"name": "wrong-member-" + name, "replacement_member": other,
+                        "original_elf": identity(raw), "original_object": identity(members[name]),
+                        "mutant_object": identity(members[other]), **record})
+    require(len(records) == 36 and len({row["name"] for row in records}) == 36,
+            "open negative-control roster differs")
+    return {"schema": "trnm.node-marker-open.elf-controls.v1", "status": "PASS",
+            "cases": records, "retained_nine_controls": 24, "retained_metadata_controls": 5,
+            "additional_open_controls": 7, "mutants_executed": 0,
+            "original_elf_unchanged": identity(raw)}
+
+def path_metadata_mutation_controls(raw, members):
+    """Retain all thirty-six controls and add seven nonexecuting pathname controls."""
+    baseline = inspect_elf(raw, members, "selected")
+    original = open_mutation_controls(raw, members)
+    records = list(original["cases"])
+    require(len(records) == 36, "retained marker-open negative-control roster differs")
+    path_metadata = {row["member"]: row for row in baseline["objects"] if row["member"] in PATH_METADATA_MEMBERS}
+    require(tuple(path_metadata) == PATH_METADATA_MEMBERS, "pathname-metadata negative-control input roster differs")
+    for name, item in path_metadata.items():
+        changed = bytearray(raw)
+        changed[item["file_offset"]] ^= 1
+        record = exact_refusal(lambda data=bytes(changed): inspect_elf(data, members, "selected"),
+                               "native text differs: " + name)
+        records.append({"name": "complete-text-" + name, "mutation_offset": item["file_offset"],
+                        "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    item = path_metadata[PATH_METADATA_MEMBERS[1]]
+    offset = item["file_offset"] + CALLS[PATH_METADATA_MEMBERS[1]]["offset"]
+    changed = bytearray(raw)
+    changed[offset] ^= 1
+    record = exact_refusal(lambda: inspect_elf(bytes(changed), members, "selected"),
+                           "native text differs: " + PATH_METADATA_MEMBERS[1])
+    records.append({"name": "resolved-call-" + PATH_METADATA_MEMBERS[1], "mutation_offset": offset,
+                    "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    parsed = Elf(raw)
+    symtab = parsed.section(".symtab")
+    for name in (PATH_METADATA_STEP, PATH_METADATA_ENTRY):
+        symbol = parsed.symbol(name)
+        changed = bytearray(raw)
+        offset = symtab["offset"] + 24 * symbol["index"]
+        struct.pack_into("<I", changed, offset, 0)
+        record = exact_refusal(lambda data=bytes(changed): inspect_elf(data, members, "selected"),
+                               "ELF symbol missing or duplicated: " + name)
+        records.append({"name": "missing-" + name, "mutation_offset": offset,
+                        "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    for name, other in zip(PATH_METADATA_MEMBERS, OPEN_MEMBERS):
+        changed_members = dict(members)
+        changed_members[name] = members[other]
+        record = exact_refusal(
+            lambda inputs=changed_members: inspect_elf(raw, inputs, "selected"),
+            "reviewed native object bytes differ: " + name)
+        records.append({"name": "wrong-member-" + name, "replacement_member": other,
+                        "original_elf": identity(raw), "original_object": identity(members[name]),
+                        "mutant_object": identity(members[other]), **record})
+    require(len(records) == 43 and len({row["name"] for row in records}) == 43,
+            "pathname-metadata negative-control roster differs")
+    return {"schema": "trnm.node-path-metadata-statx.elf-controls.v1", "status": "PASS",
+            "cases": records, "retained_nine_controls": 24, "retained_metadata_controls": 5,
+            "retained_open_controls": 7, "additional_path_metadata_controls": 7,
+            "mutants_executed": 0,
+            "original_elf_unchanged": identity(raw)}
+
+def owner_lock_mutation_controls(raw, members):
+    """Retain all forty-three controls and add seven nonexecuting owner-lock controls."""
+    baseline = inspect_elf(raw, members, "selected")
+    original = path_metadata_mutation_controls(raw, members)
+    records = list(original["cases"])
+    require(len(records) == 43, "retained pathname-metadata negative-control roster differs")
+    owner_lock = {row["member"]: row for row in baseline["objects"] if row["member"] in OWNER_LOCK_MEMBERS}
+    require(tuple(owner_lock) == OWNER_LOCK_MEMBERS, "owner-lock negative-control input roster differs")
+    for name, item in owner_lock.items():
+        changed = bytearray(raw)
+        changed[item["file_offset"]] ^= 1
+        record = exact_refusal(lambda data=bytes(changed): inspect_elf(data, members, "selected"),
+                               "native text differs: " + name)
+        records.append({"name": "complete-text-" + name, "mutation_offset": item["file_offset"],
+                        "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    item = owner_lock[OWNER_LOCK_MEMBERS[1]]
+    offset = item["file_offset"] + CALLS[OWNER_LOCK_MEMBERS[1]]["offset"]
+    changed = bytearray(raw)
+    changed[offset] ^= 1
+    record = exact_refusal(lambda: inspect_elf(bytes(changed), members, "selected"),
+                           "native text differs: " + OWNER_LOCK_MEMBERS[1])
+    records.append({"name": "resolved-call-" + OWNER_LOCK_MEMBERS[1], "mutation_offset": offset,
+                    "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    parsed = Elf(raw)
+    symtab = parsed.section(".symtab")
+    for name in (OWNER_LOCK_STEP, OWNER_LOCK_ENTRY):
+        symbol = parsed.symbol(name)
+        changed = bytearray(raw)
+        offset = symtab["offset"] + 24 * symbol["index"]
+        struct.pack_into("<I", changed, offset, 0)
+        record = exact_refusal(lambda data=bytes(changed): inspect_elf(data, members, "selected"),
+                               "ELF symbol missing or duplicated: " + name)
+        records.append({"name": "missing-" + name, "mutation_offset": offset,
+                        "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    for name, other in zip(OWNER_LOCK_MEMBERS, PATH_METADATA_MEMBERS):
+        changed_members = dict(members)
+        changed_members[name] = members[other]
+        record = exact_refusal(
+            lambda inputs=changed_members: inspect_elf(raw, inputs, "selected"),
+            "reviewed native object bytes differ: " + name)
+        records.append({"name": "wrong-member-" + name, "replacement_member": other,
+                        "original_elf": identity(raw), "original_object": identity(members[name]),
+                        "mutant_object": identity(members[other]), **record})
+    require(len(records) == 50 and len({row["name"] for row in records}) == 50,
+            "owner-lock negative-control roster differs")
+    return {"schema": "trnm.node-owner-lock.elf-controls.v1", "status": "PASS",
+            "cases": records, "retained_nine_controls": 24, "retained_metadata_controls": 5,
+            "retained_open_controls": 7, "retained_path_metadata_controls": 7,
+            "additional_owner_lock_controls": 7,
+            "mutants_executed": 0,
+            "original_elf_unchanged": identity(raw)}
+
+def create_mutation_controls(raw, members):
+    """Retain all fifty controls and add seven nonexecuting marker-create controls."""
+    baseline = inspect_elf(raw, members, "selected")
+    original = owner_lock_mutation_controls(raw, members)
+    records = list(original["cases"])
+    require(len(records) == 50, "retained owner-lock negative-control roster differs")
+    marker_create = {row["member"]: row for row in baseline["objects"] if row["member"] in CREATE_MEMBERS}
+    require(tuple(marker_create) == CREATE_MEMBERS, "marker-create negative-control input roster differs")
+    for name, item in marker_create.items():
+        changed = bytearray(raw)
+        changed[item["file_offset"]] ^= 1
+        record = exact_refusal(lambda data=bytes(changed): inspect_elf(data, members, "selected"),
+                               "native text differs: " + name)
+        records.append({"name": "complete-text-" + name, "mutation_offset": item["file_offset"],
+                        "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    item = marker_create[CREATE_MEMBERS[1]]
+    offset = item["file_offset"] + CALLS[CREATE_MEMBERS[1]]["offset"]
+    changed = bytearray(raw)
+    changed[offset] ^= 1
+    record = exact_refusal(lambda: inspect_elf(bytes(changed), members, "selected"),
+                           "native text differs: " + CREATE_MEMBERS[1])
+    records.append({"name": "resolved-call-" + CREATE_MEMBERS[1], "mutation_offset": offset,
+                    "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    parsed = Elf(raw)
+    symtab = parsed.section(".symtab")
+    for name in (CREATE_STEP, CREATE_ENTRY):
+        symbol = parsed.symbol(name)
+        changed = bytearray(raw)
+        offset = symtab["offset"] + 24 * symbol["index"]
+        struct.pack_into("<I", changed, offset, 0)
+        record = exact_refusal(lambda data=bytes(changed): inspect_elf(data, members, "selected"),
+                               "ELF symbol missing or duplicated: " + name)
+        records.append({"name": "missing-" + name, "mutation_offset": offset,
+                        "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    for name, other in zip(CREATE_MEMBERS, OWNER_LOCK_MEMBERS):
+        changed_members = dict(members)
+        changed_members[name] = members[other]
+        record = exact_refusal(
+            lambda inputs=changed_members: inspect_elf(raw, inputs, "selected"),
+            "reviewed native object bytes differ: " + name)
+        records.append({"name": "wrong-member-" + name, "replacement_member": other,
+                        "original_elf": identity(raw), "original_object": identity(members[name]),
+                        "mutant_object": identity(members[other]), **record})
+    require(len(records) == 57 and len({row["name"] for row in records}) == 57,
+            "marker-create negative-control roster differs")
+    return {"schema": "trnm.node-marker-create.elf-controls.v1", "status": "PASS",
+            "cases": records, "retained_nine_controls": 24, "retained_metadata_controls": 5,
+            "retained_open_controls": 7, "retained_path_metadata_controls": 7,
+            "retained_owner_lock_controls": 7, "additional_marker_create_controls": 7,
+            "mutants_executed": 0,
+            "original_elf_unchanged": identity(raw)}
+
+def exists_mutation_controls(raw, members):
+    """Retain all fifty-seven controls and add seven nonexecuting path-exists controls."""
+    baseline = inspect_elf(raw, members, "selected")
+    original = create_mutation_controls(raw, members)
+    records = list(original["cases"])
+    require(len(records) == 57, "retained marker-create negative-control roster differs")
+    path_exists = {row["member"]: row for row in baseline["objects"] if row["member"] in EXISTS_MEMBERS}
+    require(tuple(path_exists) == EXISTS_MEMBERS, "path-exists negative-control input roster differs")
+    for name, item in path_exists.items():
+        changed = bytearray(raw)
+        changed[item["file_offset"]] ^= 1
+        record = exact_refusal(lambda data=bytes(changed): inspect_elf(data, members, "selected"),
+                               "native text differs: " + name)
+        records.append({"name": "complete-text-" + name, "mutation_offset": item["file_offset"],
+                        "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    item = path_exists[EXISTS_MEMBERS[1]]
+    offset = item["file_offset"] + CALLS[EXISTS_MEMBERS[1]]["offset"]
+    changed = bytearray(raw)
+    changed[offset] ^= 1
+    record = exact_refusal(lambda: inspect_elf(bytes(changed), members, "selected"),
+                           "native text differs: " + EXISTS_MEMBERS[1])
+    records.append({"name": "resolved-call-" + EXISTS_MEMBERS[1], "mutation_offset": offset,
+                    "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    parsed = Elf(raw)
+    symtab = parsed.section(".symtab")
+    for name in (EXISTS_STEP, EXISTS_ENTRY):
+        symbol = parsed.symbol(name)
+        changed = bytearray(raw)
+        offset = symtab["offset"] + 24 * symbol["index"]
+        struct.pack_into("<I", changed, offset, 0)
+        record = exact_refusal(lambda data=bytes(changed): inspect_elf(data, members, "selected"),
+                               "ELF symbol missing or duplicated: " + name)
+        records.append({"name": "missing-" + name, "mutation_offset": offset,
+                        "original_elf": identity(raw), "mutant": identity(bytes(changed)), **record})
+    for name, other in zip(EXISTS_MEMBERS, CREATE_MEMBERS):
+        changed_members = dict(members)
+        changed_members[name] = members[other]
+        record = exact_refusal(
+            lambda inputs=changed_members: inspect_elf(raw, inputs, "selected"),
+            "reviewed native object bytes differ: " + name)
+        records.append({"name": "wrong-member-" + name, "replacement_member": other,
+                        "original_elf": identity(raw), "original_object": identity(members[name]),
+                        "mutant_object": identity(members[other]), **record})
+    require(len(records) == 64 and len({row["name"] for row in records}) == 64,
+            "path-exists negative-control roster differs")
+    return {"schema": "trnm.node-path-exists.elf-controls.v1", "status": "PASS",
+            "cases": records, "retained_nine_controls": 24, "retained_metadata_controls": 5,
+            "retained_open_controls": 7, "retained_path_metadata_controls": 7,
+            "retained_owner_lock_controls": 7, "retained_marker_create_controls": 7,
+            "additional_path_exists_controls": 7,
+            "mutants_executed": 0,
+            "original_elf_unchanged": identity(raw)}
+
+def mutation_controls(raw, members):
+    return names29_mutation_controls(raw, members, lambda data, inputs:
+        joint27_mutation_controls(data, inputs, exists_mutation_controls))
+
 def cargo_environment(settings, output, mode, action):
     """Give every artifact-producing action its own immutable target namespace."""
     roles = {"ordinary-build": "ordinary", "unit-build": "unit",
@@ -254,7 +574,11 @@ def cargo_environment(settings, output, mode, action):
 
 
 def execute_mode(root, output, settings, commands, mode, archive, members,
-                 directory_archive, directory_members, directory_manifest):
+                 directory_archive, directory_members, directory_manifest,
+                 db_archive, db_members, db_manifest,
+                 owner_archive, owner_members, owner_manifest,
+                 path_archive, path_members, path_manifest,
+                 existing_archive, existing_members, existing_manifest):
     env = environment(settings, output, mode)
     for name in ("CARGO_TARGET_DIR", "TMPDIR"):
         Path(env[name]).mkdir(parents=True, mode=0o700, exist_ok=True)
@@ -274,16 +598,41 @@ def execute_mode(root, output, settings, commands, mode, archive, members,
         content = path.read_bytes()
         inspection = inspect_elf(content, members, mode)
         directory_inspection = inspect_directory_elf(content, directory_members, mode)
+        db_inspection = database.inspect_db_elf(content, db_members, mode)
+        owner_inspection = ownermetadata.inspect_owner_elf(content, owner_members, mode)
+        path_inspection = pathprimitives.inspect_path_elf(content, path_members, mode)
+        existing_inspection = existingowner.inspect_existing_owner_elf(content, existing_members, mode)
         copied = mode_dir / (role + ".elf")
         copied.write_bytes(content)
         copied.chmod(0o700)
         role_evidence = mode_dir / role
         role_evidence.mkdir()
-        bindings.append(build_binding(rows, metadata, mode, Path(build_env["CARGO_TARGET_DIR"]),
-                                      archive, role_evidence, directory_archive, directory_manifest))
+        binding = build_binding(rows, metadata, mode, Path(build_env["CARGO_TARGET_DIR"]),
+                                archive, role_evidence, directory_archive, directory_manifest)
+        binding["database_metadata"] = database.bind_cargo_archive(
+            binding["event"], regular(Path(binding["output"]["path"])).read_bytes(),
+            mode, Path(build_env["CARGO_TARGET_DIR"]), db_archive, db_manifest,
+            role_evidence, binding["link_search_provenance"]["unique"], regular)
+        binding["owner_metadata"] = ownermetadata.bind_cargo_archive(
+            binding["event"], regular(Path(binding["output"]["path"])).read_bytes(),
+            mode, Path(build_env["CARGO_TARGET_DIR"]), owner_archive, owner_manifest,
+            role_evidence, binding["link_search_provenance"]["unique"], regular)
+        binding["path_primitives"] = pathprimitives.bind_cargo_archive(
+            binding["event"], regular(Path(binding["output"]["path"])).read_bytes(),
+            mode, Path(build_env["CARGO_TARGET_DIR"]), path_archive, path_manifest,
+            role_evidence, binding["link_search_provenance"]["unique"], regular)
+        binding["existing_owner"] = existingowner.bind_cargo_archive(
+            binding["event"], regular(Path(binding["output"]["path"])).read_bytes(),
+            mode, Path(build_env["CARGO_TARGET_DIR"]), existing_archive, existing_manifest,
+            role_evidence, binding["link_search_provenance"]["unique"], regular)
+        bindings.append(binding)
         artifacts[role] = {"cargo_path": str(path), "path": str(copied), **identity(content),
                            "cargo_event": event, "inspection": inspection,
-                           "directory_inspection": directory_inspection}
+                           "directory_inspection": directory_inspection,
+                           "database_metadata_inspection": db_inspection,
+                           "owner_metadata_inspection": owner_inspection,
+                           "path_primitives_inspection": path_inspection,
+                           "existing_owner_inspection": existing_inspection}
     unit = artifacts["unit"]["path"]
     integration = artifacts["integration"]["path"]
     unit_roster = commands.run(mode + "-unit-roster", [unit, UNIT_PREFIX, "--list"], env, timeout=120)
@@ -391,6 +740,58 @@ def execute_cli(root, output, settings, commands, modes):
 def require_interval(before, after, diagnostic):
     require(before == after, diagnostic)
 
+FINAL_PRODUCT_SELECTION_PIN = {"bytes": 42613, "sha256": "40593fd27a1c9f88c5a394aee45331e9193861a0a9edb8a6ff543949f9f3c82f"}
+TCP_BEHAVIOR_TESTS = ("ingress::tcp_frame_composition_tests::eof_and_frame_limits_keep_real_error_identity", "ingress::tcp_frame_composition_tests::exact_read_preserves_partial_buffer_and_final_empty_check", "ingress::tcp_frame_composition_tests::expired_deadline_and_invalid_write_keep_first_error_and_no_bytes", "ingress::tcp_frame_composition_tests::maximum_frame_roundtrip_preserves_allocation_and_payload", "ingress::tcp_frame_composition_tests::os_errors_remain_boxed_io_errors_and_do_not_become_deadline_codes", "ingress::tcp_frame_composition_tests::prefix_body_progress_and_socket_borrow_are_preserved", "ingress::tcp_frame_composition_tests::reference::original_wrappers_preserve_five_second_budget", "ingress::tests::test_slow_partial_frame_cannot_extend_the_absolute_deadline",)
+
+def execute_tcp_scope(root, output, settings, modes, original_commands, fresh_native_refs):
+    """Additional behavior tests use this batch's existing, complete Node unit ELFs."""
+    path = source_path(root, "hia/platform/final_product_selection_v1/verify.py")
+    raw = path.read_bytes()
+    require(identity(raw) == FINAL_PRODUCT_SELECTION_PIN, "final selection verifier source differs")
+    spec = importlib.util.spec_from_file_location("_combined4fa_final_selection", path)
+    audit = importlib.util.module_from_spec(spec)
+    exec(compile(raw, str(path), "exec"), audit.__dict__)
+    extra_output = output / "tcp-behavior"
+    extra_output.mkdir(mode=0o700)
+    extra = Commands(root, extra_output)
+    result = {"schema": "trnm.fixed4fa.additional-tcp-product-scope.v1", "status": "FAIL",
+              "commands": extra.records, "modes": {}, "tests_per_mode": 8,
+              "original_44_command_records_reused_or_relabelled": False,
+              "existing_current_unit_artifacts_used": True}
+    save(extra_output / "initial-result.json", result)
+    try:
+        for mode in ("default", "selected"):
+            unit = modes[mode]["artifacts"]["unit"]["path"]
+            env = environment(settings, output, mode)
+            listed = extra.run(mode + "-tcp-unit-roster",
+                               [unit, "ingress::tcp_frame_composition_tests::", "--list"], env, timeout=120)
+            require_roster(listed, TCP_BEHAVIOR_TESTS[:7])
+            listed = extra.run(mode + "-original-slow-frame-roster",
+                               [unit, "--exact", TCP_BEHAVIOR_TESTS[7], "--list"], env, timeout=120)
+            require_roster(listed, TCP_BEHAVIOR_TESTS[7:])
+            executed = []
+            for index, name in enumerate(TCP_BEHAVIOR_TESTS):
+                stdout = extra.run(mode + "-tcp-behavior-" + str(index),
+                                   [unit, "--exact", name, "--nocapture", "--test-threads=1"],
+                                   env, timeout=300)
+                require_test_pass(stdout, name)
+                executed.append(name)
+            selection = audit.audit_node_mode(root, modes[mode], original_commands, fresh_native_refs)
+            result["modes"][mode] = {"executed_tests": executed, "selection_and_loaded_text": selection}
+        require(len(extra.records) == 20, "additional TCP command roster differs")
+        extra.reread()
+        require(path.read_bytes() == raw, "final selection verifier changed during execution")
+        result.update(status="PASS_ADDITIONAL_CURRENT_TCP_SCOPE", actual_commands=20,
+                      actual_tests=16, selected_native_objects=2,
+                      original_44_command_scope_preserved=True)
+    except BaseException as error:
+        result["error"] = {"type": type(error).__name__, "message": str(error),
+                           "traceback": traceback.format_exc()}
+        save(extra_output / "result.json", result)
+        raise
+    save(extra_output / "result.json", result)
+    return result
+
 def qualify(root, output, contract_path, contract_sha256):
     root, output, contract_path = Path(root), Path(output), Path(contract_path)
     require(root.is_absolute() and root.resolve() == root, "checkout path is not canonical")
@@ -403,7 +804,17 @@ def qualify(root, output, contract_path, contract_sha256):
               "production_activation": False, "research_targets_executed": 0, "node_cleanup_qualified": False,
               "node_marker_validation_qualified": False, "node_path_validation_qualified": False,
               "node_guard_validation_qualified": False, "node_schema_validation_qualified": False,
-              "node_directory_sync_qualified": False,
+              "node_directory_sync_qualified": False, "node_marker_metadata_statx_qualified": False,
+              "node_marker_open_qualified": False, "node_path_metadata_statx_qualified": False,
+              "node_owner_lock_qualified": False, "node_marker_create_qualified": False,
+              "node_path_exists_qualified": False,
+              "node_directory_permissions_qualified": False,
+              "node_directory_create_all_qualified": False,
+              "node_directory_metadata_statx_qualified": False,
+              "node_directory_names_qualified": False, "node_db_metadata_statx_qualified": False,
+              "node_owner_metadata_statx_qualified": False, "node_path_primitives_qualified": False,
+              "node_canonicalize_qualified": False, "node_existing_owner_lock_qualified": False,
+              "node_existing_io_routing_qualified": False, "tcp_frame_io_qualified": False,
               "root": str(root), "output": str(output), "modes": {}, "commands": commands.records}
     before = None
     try:
@@ -422,7 +833,36 @@ def qualify(root, output, contract_path, contract_sha256):
         directory_manifest = json.loads(directory_manifest_raw)
         directory_archive, directory_members = validate_directory_archive(
             source_path(root, DIRECTORY_HEX).read_bytes(), directory_manifest)
-        before = validate_source_contract(root, contract, manifest, directory_manifest)
+        db_manifest_raw = source_path(root, database.DB_MANIFEST_PATH).read_bytes()
+        db_manifest = json.loads(db_manifest_raw)
+        db_archive, db_members = database.validate_db_archive(
+            source_path(root, database.DB_HEX_PATH).read_bytes(), db_manifest)
+        require(source_path(root, database.DB_BINDING_PATH).read_bytes()
+                == database.render_binding(db_manifest_raw),
+                "database metadata generated Rust binding differs")
+        owner_manifest_raw = source_path(root, ownermetadata.OWNER_MANIFEST_PATH).read_bytes()
+        owner_manifest = json.loads(owner_manifest_raw)
+        owner_archive, owner_members = ownermetadata.validate_owner_archive(
+            source_path(root, ownermetadata.OWNER_HEX_PATH).read_bytes(), owner_manifest)
+        require(source_path(root, ownermetadata.OWNER_BINDING_PATH).read_bytes()
+                == ownermetadata.render_binding(owner_manifest_raw),
+                "owner metadata generated Rust binding differs")
+        path_manifest_raw = source_path(root, pathprimitives.PATH_MANIFEST_PATH).read_bytes()
+        path_manifest = json.loads(path_manifest_raw)
+        path_archive, path_members = pathprimitives.validate_path_archive(
+            source_path(root, pathprimitives.PATH_HEX_PATH).read_bytes(), path_manifest)
+        require(source_path(root, pathprimitives.PATH_BINDING_PATH).read_bytes()
+                == pathprimitives.render_binding(path_manifest_raw),
+                "path primitives generated Rust binding differs")
+        existing_manifest_raw = source_path(root, existingowner.EXISTING_OWNER_MANIFEST_PATH).read_bytes()
+        existing_manifest = json.loads(existing_manifest_raw)
+        existing_archive, existing_members = existingowner.validate_existing_owner_archive(
+            source_path(root, existingowner.EXISTING_OWNER_HEX_PATH).read_bytes(), existing_manifest)
+        require(source_path(root, existingowner.EXISTING_OWNER_BINDING_PATH).read_bytes()
+                == existingowner.render_binding(existing_manifest_raw),
+                "existing owner generated Rust binding differs")
+        before = validate_source_contract(root, contract, manifest, directory_manifest,
+                                          db_manifest, owner_manifest, path_manifest, existing_manifest)
         report["source_before"] = before
         tools_before = tool_snapshot(settings)
         require(tools_before == contract["tools"], "qualification tool identities differ")
@@ -431,7 +871,30 @@ def qualify(root, output, contract_path, contract_sha256):
         report["native_manifest"] = identity(manifest_raw)
         report["directory_archive"] = identity(directory_archive)
         report["directory_manifest"] = identity(directory_manifest_raw)
+        report["database_metadata_archive"] = identity(db_archive)
+        report["database_metadata_manifest"] = identity(db_manifest_raw)
+        report["db_metadata_consumer_binding"] = contract["db_metadata_consumer_binding"]
+        report["owner_metadata_archive"] = identity(owner_archive)
+        report["owner_metadata_manifest"] = identity(owner_manifest_raw)
+        report["owner_metadata_consumer_binding"] = contract["owner_metadata_consumer_binding"]
+        report["path_primitives_archive"] = identity(path_archive)
+        report["path_primitives_manifest"] = identity(path_manifest_raw)
+        report["path_primitives_consumer_binding"] = contract["path_primitives_consumer_binding"]
+        report["existing_owner_archive"] = identity(existing_archive)
+        report["existing_owner_manifest"] = identity(existing_manifest_raw)
+        report["existing_owner_consumer_binding"] = contract["existing_owner_consumer_binding"]
+        report["existing_io_consumer_binding"] = contract["existing_io_consumer_binding"]
         report["merged_source_binding"] = contract["merged_source_binding"]
+        report["metadata_consumer_binding"] = contract["metadata_consumer_binding"]
+        report["open_consumer_binding"] = contract["open_consumer_binding"]
+        report["path_metadata_consumer_binding"] = contract["path_metadata_consumer_binding"]
+        report["owner_lock_consumer_binding"] = contract["owner_lock_consumer_binding"]
+        report["create_consumer_binding"] = contract["create_consumer_binding"]
+        report["exists_consumer_binding"] = contract["exists_consumer_binding"]
+        report["directory_permissions_consumer_binding"] = contract["directory_permissions_consumer_binding"]
+        report["directory_create_all_consumer_binding"] = contract["directory_create_all_consumer_binding"]
+        report["directory_metadata_consumer_binding"] = contract["directory_metadata_consumer_binding"]
+        report["directory_names_consumer_binding"] = contract["directory_names_consumer_binding"]
         report["source_modes_before"] = contract["source_modes"]
         base_env = environment(settings, output, "default")
         Path(base_env["TMPDIR"]).mkdir(parents=True, mode=0o700)
@@ -448,15 +911,25 @@ def qualify(root, output, contract_path, contract_sha256):
         commands.run("versioned-binding-regressions",
                      [sys.executable, "-B", "-m", "unittest", "-v",
                       "hia.tests.test_node_directory_sync_qualification",
-                      "hia.tests.test_node_initialization_current_qualification"], base_env, timeout=300)
+                      "hia.tests.test_node_initialization_current_qualification"], base_env, timeout=600)
         report["binding_regressions"] = require_binding_regressions(commands.records[-1])
         for mode in ("default", "selected"):
             report["modes"][mode] = execute_mode(
                 root, output, settings, commands, mode, archive, members,
-                directory_archive, directory_members, directory_manifest)
+                directory_archive, directory_members, directory_manifest,
+                db_archive, db_members, db_manifest,
+                owner_archive, owner_members, owner_manifest,
+                path_archive, path_members, path_manifest,
+                existing_archive, existing_members, existing_manifest)
+        report["additional_tcp_scope"] = execute_tcp_scope(
+            root, output, settings, report["modes"], commands.records, contract["fresh_native_refs"])
         selected = Path(report["modes"]["selected"]["artifacts"]["ordinary"]["path"]).read_bytes()
         report["elf_controls"] = mutation_controls(selected, members)
         report["directory_elf_controls"] = directory_mutation_controls(selected, directory_members)
+        report["database_metadata_elf_controls"] = database.db_mutation_controls(selected, db_members)
+        report["owner_metadata_elf_controls"] = ownermetadata.owner_mutation_controls(selected, owner_members)
+        report["path_primitives_elf_controls"] = pathprimitives.path_mutation_controls(selected, path_members)
+        report["existing_owner_elf_controls"] = existingowner.existing_owner_mutation_controls(selected, existing_members)
         commands.run("scoped-rustfmt", [str(Path(settings["rust_bin"]) / "rustfmt"), "--edition", "2021",
                      "--config", "skip_children=true", "--check", *[str(root / path) for path in RUSTFMT_PATHS]], base_env)
         report["scoped_rustfmt"] = "PASS"
@@ -469,6 +942,34 @@ def qualify(root, output, contract_path, contract_sha256):
                          "source modes changed during qualification")
         require_interval(contract["merged_source_binding"], current_binding(root),
                          "merged source projection changed during qualification")
+        require_interval(contract["metadata_consumer_binding"], metadata_consumer_binding(root),
+                         "metadata consumer binding changed during qualification")
+        require_interval(contract["open_consumer_binding"], open_consumer_binding(root),
+                         "open consumer binding changed during qualification")
+        require_interval(contract["path_metadata_consumer_binding"], path_metadata_consumer_binding(root),
+                         "pathname-metadata consumer binding changed during qualification")
+        require_interval(contract["owner_lock_consumer_binding"], owner_lock_consumer_binding(root),
+                         "owner-lock consumer binding changed during qualification")
+        require_interval(contract["create_consumer_binding"], create_consumer_binding(root),
+                         "marker-create consumer binding changed during qualification")
+        require_interval(contract["exists_consumer_binding"], exists_consumer_binding(root),
+                         "path-exists consumer binding changed during qualification")
+        require_interval(contract["directory_permissions_consumer_binding"], directory_permissions_consumer_binding(root),
+                         "directory_permissions_consumer_binding changed during qualification")
+        require_interval(contract["directory_create_all_consumer_binding"], directory_create_all_consumer_binding(root),
+                         "directory_create_all_consumer_binding changed during qualification")
+        require_interval(contract["directory_metadata_consumer_binding"], directory_metadata_consumer_binding(root),
+                         "directory_metadata_consumer_binding changed during qualification")
+        require_interval(contract["db_metadata_consumer_binding"], db_metadata_consumer_binding(root),
+                         "database metadata consumer binding changed during qualification")
+        require_interval(contract["owner_metadata_consumer_binding"], owner_metadata_consumer_binding(root),
+                         "owner metadata/entry consumer binding changed during qualification")
+        require_interval(contract["path_primitives_consumer_binding"], path_primitives_consumer_binding(root),
+                         "path primitives/canonicalize consumer binding changed during qualification")
+        require_interval(contract["existing_owner_consumer_binding"], existing_owner_consumer_binding(root),
+                         "existing-only owner consumer binding changed during qualification")
+        require_interval(contract["existing_io_consumer_binding"], existing_io_consumer_binding(root),
+                         "six-layer existing I/O consumer source changed during qualification")
         report["tools_after"] = tool_snapshot(settings)
         require_interval(tools_before, report["tools_after"], "tool bytes changed during qualification")
         report["git_after"] = git_snapshot(root, commands, base_env, "after")
@@ -481,6 +982,10 @@ def qualify(root, output, contract_path, contract_sha256):
                         "actual or copied Cargo executable changed")
                 inspect_elf(Path(artifact["path"]).read_bytes(), members, mode["mode"])
                 inspect_directory_elf(Path(artifact["path"]).read_bytes(), directory_members, mode["mode"])
+                database.inspect_db_elf(Path(artifact["path"]).read_bytes(), db_members, mode["mode"])
+                ownermetadata.inspect_owner_elf(Path(artifact["path"]).read_bytes(), owner_members, mode["mode"])
+                pathprimitives.inspect_path_elf(Path(artifact["path"]).read_bytes(), path_members, mode["mode"])
+                existingowner.inspect_existing_owner_elf(Path(artifact["path"]).read_bytes(), existing_members, mode["mode"])
             for binding in mode["build_bindings"]:
                 require(file_identity(Path(binding["output"]["path"])) ==
                         {key: binding["output"][key] for key in ("bytes", "sha256")},
@@ -497,6 +1002,26 @@ def qualify(root, output, contract_path, contract_sha256):
                     require(regular(Path(item["path"])).read_bytes() == directory_archive
                             and regular(Path(item["captured_path"])).read_bytes() == directory_archive,
                             "linked directory-sync archive changed")
+                if "archive" in binding["database_metadata"]:
+                    item = binding["database_metadata"]["archive"]
+                    require(regular(Path(item["path"])).read_bytes() == db_archive
+                            and regular(Path(item["captured_path"])).read_bytes() == db_archive,
+                            "linked database metadata archive changed")
+                if "archive" in binding["owner_metadata"]:
+                    item = binding["owner_metadata"]["archive"]
+                    require(regular(Path(item["path"])).read_bytes() == owner_archive
+                            and regular(Path(item["captured_path"])).read_bytes() == owner_archive,
+                            "linked owner metadata archive changed")
+                if "archive" in binding["path_primitives"]:
+                    item = binding["path_primitives"]["archive"]
+                    require(regular(Path(item["path"])).read_bytes() == path_archive
+                            and regular(Path(item["captured_path"])).read_bytes() == path_archive,
+                            "linked path primitives archive changed")
+                if "archive" in binding["existing_owner"]:
+                    item = binding["existing_owner"]["archive"]
+                    require(regular(Path(item["path"])).read_bytes() == existing_archive
+                            and regular(Path(item["captured_path"])).read_bytes() == existing_archive,
+                            "linked existing owner archive changed")
         for path, expected in report["cli"]["stores"].items():
             require(comparable_store(store_snapshot(Path(path))) == expected, "final CLI store bytes changed")
         for call in report["cli"]["invocations"]:
@@ -509,13 +1034,36 @@ def qualify(root, output, contract_path, contract_sha256):
         report.update(status="PASS", node_initialization_qualified=True, node_cleanup_qualified=True,
                       node_marker_validation_qualified=True, node_path_validation_qualified=True,
                       node_guard_validation_qualified=True, node_schema_validation_qualified=True,
-                      node_directory_sync_qualified=True,
+                      node_directory_sync_qualified=True, node_marker_metadata_statx_qualified=True,
+                      node_marker_open_qualified=True, node_path_metadata_statx_qualified=True,
+                      node_owner_lock_qualified=True, node_marker_create_qualified=True,
+                      node_path_exists_qualified=True,
+                      node_directory_permissions_qualified=True,
+                      node_directory_create_all_qualified=True,
+                      node_directory_metadata_statx_qualified=True,
+                      node_directory_names_qualified=True, node_db_metadata_statx_qualified=True,
+                      node_owner_metadata_statx_qualified=True,
+                      node_path_primitives_qualified=True, node_canonicalize_qualified=True,
+                      node_existing_owner_lock_qualified=True, node_existing_io_routing_qualified=True,
+                      tcp_frame_io_qualified=True, additional_tcp_archive_members_verified=2,
+                      original_command_count=44, additional_command_count=20, total_command_count=64,
+                      std_private_cache_shared=False, whole_process_std_error_history_equivalent=False,
                       original_tests_per_profile=5, original_ignored_child_in_unit_roster=1,
                       actual_cli_invocations=8, actual_cargo_artifacts=6,
-                      full_archive_members_verified=11, initialization_archive_members_verified=9,
+                      full_archive_members_verified=49, initialization_archive_members_verified=29,
+                      database_metadata_archive_members_verified=2,
+                      owner_metadata_archive_members_verified=2,
+                      path_primitives_archive_members_verified=12,
+                      existing_owner_archive_members_verified=2,
                       directory_archive_members_verified=2, predecessor_three_members_unchanged=True,
                       predecessor_five_members_unchanged=True, predecessor_six_members_unchanged=True,
                       predecessor_seven_members_unchanged=True, predecessor_eight_members_unchanged=True,
+                      predecessor_nine_members_unchanged=True, predecessor_eleven_members_unchanged=True,
+                      predecessor_thirteen_members_unchanged=True, predecessor_fifteen_members_unchanged=True,
+                      predecessor_seventeen_members_unchanged=True,
+                      predecessor_nineteen_members_unchanged=True,
+                      predecessor_twentyone_members_unchanged=True,
+                      predecessor_twentyseven_members_unchanged=True,
                       source_interval_unchanged=True,
                       native_interval_unchanged=True, whole_node_qualified=False)
     except BaseException as error:

@@ -1,0 +1,131 @@
+{
+  "actual_published_parent": null,
+  "consumers": {
+    "library": {
+      "current": null,
+      "edit": {
+        "after_hex": "235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6469726563746f72795f7065726d697373696f6e733b0a235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6469726563746f72795f73796e633b0a",
+        "before_hex": "235b63666728616c6c2866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e6174697665222c206e6f64655f696e69745f696f5f68696129295d0a707562206d6f64206e6f64655f6469726563746f72795f73796e633b0a"
+      },
+      "mode": 420,
+      "offset": null,
+      "parent": null,
+      "path": "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs"
+    },
+    "store": {
+      "current": null,
+      "edit": {
+        "after_hex": "20202020202020202020202066733a3a6372656174655f6469725f616c6c2870617468293f3b0a202020202020202020202020235b6366672866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e617469766522295d0a2020202020202020202020206966206f7264696e6172795f696e697469616c697a6174696f6e5f707265636865636b207b0a2020202020202020202020202020202074726e6d5f73716c6974655f696f5f626f756e646172793a3a6e6f64655f6469726563746f72795f7065726d697373696f6e733a3a7365745f6d6f64655f303730302870617468293f3b0a2020202020202020202020207d20656c7365207b0a2020202020202020202020202020202066733a3a7365745f7065726d697373696f6e7328706174682c2066733a3a5065726d697373696f6e733a3a66726f6d5f6d6f646528306f37303029293f3b0a2020202020202020202020207d0a202020202020202020202020235b636667286e6f742866656174757265203d20226869612d6e6f64652d696e69742d696f2d6e61746976652229295d0a20202020202020202020202066733a3a7365745f7065726d697373696f6e7328706174682c2066733a3a5065726d697373696f6e733a3a66726f6d5f6d6f646528306f37303029293f3b0a",
+        "before_hex": "20202020202020202020202066733a3a6372656174655f6469725f616c6c2870617468293f3b0a20202020202020202020202066733a3a7365745f7065726d697373696f6e7328706174682c2066733a3a5065726d697373696f6e733a3a66726f6d5f6d6f646528306f37303029293f3b0a"
+      },
+      "mode": 420,
+      "offset": null,
+      "parent": null,
+      "path": "trillionnium/crates/trnm-pon-node/src/store.rs"
+    }
+  },
+  "future_current_consumers": null,
+  "future_parent_consumers": null,
+  "historical_fixture": {
+    "finite": {
+      "bytes": 98759,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-node-directory-permissions-design-r1/bounded-validation-r1/result.json",
+      "sha256": "6210c55024831f037437906bb7a2c4847d514435fc831ddfc2319484a8e078fb"
+    },
+    "is_actual_path_exists_parent": false,
+    "original_inverse": {
+      "bytes": 5383,
+      "mode": 420,
+      "path": "/home/qian-qi/chain-hia-913b-node-directory-permissions-design-r1/candidate-r1/hia/platform/node_directory_permissions_v1/consumer_inverse.json",
+      "sha256": "3626edd64d507fb89eb5afd7283ae5239469173966d01894d474683da366df1a"
+    },
+    "permission_source_manifest": {
+      "bytes": 2421,
+      "mode": 420,
+      "path": "/home/qian-qi/chain-hia-913b-node-directory-permissions-design-r1/preparation-r1/candidate-files.json",
+      "sha256": "1ae9c648f619b34c4b424feeb47a941cae60a13da303576ac275e0ede014fbdc"
+    },
+    "prepared_marker19_parent": {
+      "bytes": 903,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-node-marker-create-consumer-design-r1/format-preparation-r2/source-manifest.json",
+      "sha256": "c79992619f1c44a3845f479ed8d8b02027b6f16e0894f3f0b7c3a1fb3c41d2f5"
+    }
+  },
+  "invariants": {
+    "all_unrelated_parent_bytes_preserved": true,
+    "helper_performs_no_publication_or_installation": true,
+    "independent_published_parent_admission_required": true,
+    "only_one_permission_call_and_module_inserted": true,
+    "parent_five_path_exists_sites_preserved_by_complete_unchanged_prefix_and_suffix": true,
+    "whole_prepared_marker19_store_must_never_replace_actual21_store": true
+  },
+  "leaf_modes": {
+    "hia/platform/node_directory_permissions_v1/CONTRACT.md": 420,
+    "hia/platform/node_directory_permissions_v1/linux_x64.S": 420,
+    "hia/platform/node_directory_permissions_v1/step.hepta": 420,
+    "hia/tests/node_directory_permissions_constants.c": 420,
+    "hia/tests/rust_node_directory_permissions_filesystem.rs": 420,
+    "hia/tests/rust_node_directory_permissions_mock.rs": 420,
+    "hia/tests/rust_node_directory_permissions_step.rs": 420,
+    "hia/tests/rust_node_directory_permissions_transport_mock.rs": 420,
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_permissions.rs": 420
+  },
+  "leaf_sources": {
+    "hia/platform/node_directory_permissions_v1/CONTRACT.md": {
+      "bytes": 9450,
+      "sha256": "b138045558b4c61ed82325b563c83c04e3dc92c41000e3d0eb1b7ef8241d1f88"
+    },
+    "hia/platform/node_directory_permissions_v1/linux_x64.S": {
+      "bytes": 3268,
+      "sha256": "dd065ac135e5f16fb5b14c338a0531bb25ceb268e49761ad5cb1bb0e3ee64687"
+    },
+    "hia/platform/node_directory_permissions_v1/step.hepta": {
+      "bytes": 10682,
+      "sha256": "c8342a2897928994df2080391cd6e2d00586376114bb577f942c674824d221fe"
+    },
+    "hia/tests/node_directory_permissions_constants.c": {
+      "bytes": 1195,
+      "sha256": "5ed18a1e7f5930782cbde5f4240fa6df8b458fc3d59acbe8a5e63a313635536a"
+    },
+    "hia/tests/rust_node_directory_permissions_filesystem.rs": {
+      "bytes": 8502,
+      "sha256": "9e88061c66a0ec3891cfbd66391fd980c29787f700d4fad8ac32174361beeaa0"
+    },
+    "hia/tests/rust_node_directory_permissions_mock.rs": {
+      "bytes": 2831,
+      "sha256": "2071c89d6437469b26ce3972cbf9fa4285bcac6ec1bae78a6751d260f54d5959"
+    },
+    "hia/tests/rust_node_directory_permissions_step.rs": {
+      "bytes": 4557,
+      "sha256": "aef8abd1a41e5bc213e616ceab4b31d6f4a330b7ba83aefb166a9471570b8dd0"
+    },
+    "hia/tests/rust_node_directory_permissions_transport_mock.rs": {
+      "bytes": 5924,
+      "sha256": "3332faa69a2df61c7c6d345311d45a9e9ace22772661c6d2b11420e7ba10d4a1"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_permissions.rs": {
+      "bytes": 2916,
+      "sha256": "1d00f7c5436c578141b2e32c2181b3aa66acd0c42e32564a6ebb716fbf23c9f0"
+    }
+  },
+  "parent_directory_member_count": 2,
+  "parent_initialization_member_count": 21,
+  "parent_qualification_evidence": null,
+  "pending_fields": [
+    "actual_published_parent",
+    "parent_qualification_evidence",
+    "future_parent_consumers",
+    "future_current_consumers",
+    "consumers.store.parent",
+    "consumers.store.current",
+    "consumers.store.offset",
+    "consumers.library.parent",
+    "consumers.library.current",
+    "consumers.library.offset"
+  ],
+  "required_parent_stage": "PathExists21",
+  "schema": "trnm.node-directory-permissions.consumer-delta.v2",
+  "status": "PENDING_ACTUAL_PUBLISHED_PATHEXISTS21"
+}

@@ -1,0 +1,214 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_shell_program_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  extent:usize = buffer.len(input)
+  two:usize = const() {"value":2}
+  is_two:bool = compare.eq(extent,two)
+  branch is_two match2(input) length3(input,extent)
+block length3(l3i:readbuf,l3n:usize)
+  three:usize = const() {"value":3}
+  is_three:bool = compare.eq(l3n,three)
+  branch is_three match3(l3i) length4(l3i,l3n)
+block length4(l4i:readbuf,l4n:usize)
+  four:usize = const() {"value":4}
+  is_four:bool = compare.eq(l4n,four)
+  branch is_four match4(l4i) length10(l4i,l4n)
+block length10(l10i:readbuf,l10n:usize)
+  ten:usize = const() {"value":10}
+  is_ten:bool = compare.eq(l10n,ten)
+  branch is_ten match10(l10i) allowed()
+block match2(m2i:readbuf)
+  m2p0:usize = const() {"value":0}
+  m2c0:u8 = call(m2i,m2p0) {"function":"sp_ascii_lower"}
+  m2p1:usize = const() {"value":1}
+  m2c1:u8 = call(m2i,m2p1) {"function":"sp_ascii_lower"}
+  m2_sh_0v:u8 = const() {"value":115}
+  m2_sh_0q:bool = compare.eq(m2c0,m2_sh_0v)
+  m2_sh_1v:u8 = const() {"value":104}
+  m2_sh_1q:bool = compare.eq(m2c1,m2_sh_1v)
+  m2_sh_1a:bool = bool.and(m2_sh_0q,m2_sh_1q)
+  branch m2_sh_1a forbidden() allowed()
+block match3(m3i:readbuf)
+  m3p0:usize = const() {"value":0}
+  m3c0:u8 = call(m3i,m3p0) {"function":"sp_ascii_lower"}
+  m3p1:usize = const() {"value":1}
+  m3c1:u8 = call(m3i,m3p1) {"function":"sp_ascii_lower"}
+  m3p2:usize = const() {"value":2}
+  m3c2:u8 = call(m3i,m3p2) {"function":"sp_ascii_lower"}
+  m3_zsh_0v:u8 = const() {"value":122}
+  m3_zsh_0q:bool = compare.eq(m3c0,m3_zsh_0v)
+  m3_zsh_1v:u8 = const() {"value":115}
+  m3_zsh_1q:bool = compare.eq(m3c1,m3_zsh_1v)
+  m3_zsh_1a:bool = bool.and(m3_zsh_0q,m3_zsh_1q)
+  m3_zsh_2v:u8 = const() {"value":104}
+  m3_zsh_2q:bool = compare.eq(m3c2,m3_zsh_2v)
+  m3_zsh_2a:bool = bool.and(m3_zsh_1a,m3_zsh_2q)
+  m3_ksh_0v:u8 = const() {"value":107}
+  m3_ksh_0q:bool = compare.eq(m3c0,m3_ksh_0v)
+  m3_ksh_1v:u8 = const() {"value":115}
+  m3_ksh_1q:bool = compare.eq(m3c1,m3_ksh_1v)
+  m3_ksh_1a:bool = bool.and(m3_ksh_0q,m3_ksh_1q)
+  m3_ksh_2v:u8 = const() {"value":104}
+  m3_ksh_2q:bool = compare.eq(m3c2,m3_ksh_2v)
+  m3_ksh_2a:bool = bool.and(m3_ksh_1a,m3_ksh_2q)
+  m3_csh_0v:u8 = const() {"value":99}
+  m3_csh_0q:bool = compare.eq(m3c0,m3_csh_0v)
+  m3_csh_1v:u8 = const() {"value":115}
+  m3_csh_1q:bool = compare.eq(m3c1,m3_csh_1v)
+  m3_csh_1a:bool = bool.and(m3_csh_0q,m3_csh_1q)
+  m3_csh_2v:u8 = const() {"value":104}
+  m3_csh_2q:bool = compare.eq(m3c2,m3_csh_2v)
+  m3_csh_2a:bool = bool.and(m3_csh_1a,m3_csh_2q)
+  m3_cmd_0v:u8 = const() {"value":99}
+  m3_cmd_0q:bool = compare.eq(m3c0,m3_cmd_0v)
+  m3_cmd_1v:u8 = const() {"value":109}
+  m3_cmd_1q:bool = compare.eq(m3c1,m3_cmd_1v)
+  m3_cmd_1a:bool = bool.and(m3_cmd_0q,m3_cmd_1q)
+  m3_cmd_2v:u8 = const() {"value":100}
+  m3_cmd_2q:bool = compare.eq(m3c2,m3_cmd_2v)
+  m3_cmd_2a:bool = bool.and(m3_cmd_1a,m3_cmd_2q)
+  m3_union1:bool = bool.or(m3_zsh_2a,m3_ksh_2a)
+  m3_union2:bool = bool.or(m3_union1,m3_csh_2a)
+  m3_union3:bool = bool.or(m3_union2,m3_cmd_2a)
+  branch m3_union3 forbidden() allowed()
+block match4(m4i:readbuf)
+  m4p0:usize = const() {"value":0}
+  m4c0:u8 = call(m4i,m4p0) {"function":"sp_ascii_lower"}
+  m4p1:usize = const() {"value":1}
+  m4c1:u8 = call(m4i,m4p1) {"function":"sp_ascii_lower"}
+  m4p2:usize = const() {"value":2}
+  m4c2:u8 = call(m4i,m4p2) {"function":"sp_ascii_lower"}
+  m4p3:usize = const() {"value":3}
+  m4c3:u8 = call(m4i,m4p3) {"function":"sp_ascii_lower"}
+  m4_bash_0v:u8 = const() {"value":98}
+  m4_bash_0q:bool = compare.eq(m4c0,m4_bash_0v)
+  m4_bash_1v:u8 = const() {"value":97}
+  m4_bash_1q:bool = compare.eq(m4c1,m4_bash_1v)
+  m4_bash_1a:bool = bool.and(m4_bash_0q,m4_bash_1q)
+  m4_bash_2v:u8 = const() {"value":115}
+  m4_bash_2q:bool = compare.eq(m4c2,m4_bash_2v)
+  m4_bash_2a:bool = bool.and(m4_bash_1a,m4_bash_2q)
+  m4_bash_3v:u8 = const() {"value":104}
+  m4_bash_3q:bool = compare.eq(m4c3,m4_bash_3v)
+  m4_bash_3a:bool = bool.and(m4_bash_2a,m4_bash_3q)
+  m4_dash_0v:u8 = const() {"value":100}
+  m4_dash_0q:bool = compare.eq(m4c0,m4_dash_0v)
+  m4_dash_1v:u8 = const() {"value":97}
+  m4_dash_1q:bool = compare.eq(m4c1,m4_dash_1v)
+  m4_dash_1a:bool = bool.and(m4_dash_0q,m4_dash_1q)
+  m4_dash_2v:u8 = const() {"value":115}
+  m4_dash_2q:bool = compare.eq(m4c2,m4_dash_2v)
+  m4_dash_2a:bool = bool.and(m4_dash_1a,m4_dash_2q)
+  m4_dash_3v:u8 = const() {"value":104}
+  m4_dash_3q:bool = compare.eq(m4c3,m4_dash_3v)
+  m4_dash_3a:bool = bool.and(m4_dash_2a,m4_dash_3q)
+  m4_tcsh_0v:u8 = const() {"value":116}
+  m4_tcsh_0q:bool = compare.eq(m4c0,m4_tcsh_0v)
+  m4_tcsh_1v:u8 = const() {"value":99}
+  m4_tcsh_1q:bool = compare.eq(m4c1,m4_tcsh_1v)
+  m4_tcsh_1a:bool = bool.and(m4_tcsh_0q,m4_tcsh_1q)
+  m4_tcsh_2v:u8 = const() {"value":115}
+  m4_tcsh_2q:bool = compare.eq(m4c2,m4_tcsh_2v)
+  m4_tcsh_2a:bool = bool.and(m4_tcsh_1a,m4_tcsh_2q)
+  m4_tcsh_3v:u8 = const() {"value":104}
+  m4_tcsh_3q:bool = compare.eq(m4c3,m4_tcsh_3v)
+  m4_tcsh_3a:bool = bool.and(m4_tcsh_2a,m4_tcsh_3q)
+  m4_fish_0v:u8 = const() {"value":102}
+  m4_fish_0q:bool = compare.eq(m4c0,m4_fish_0v)
+  m4_fish_1v:u8 = const() {"value":105}
+  m4_fish_1q:bool = compare.eq(m4c1,m4_fish_1v)
+  m4_fish_1a:bool = bool.and(m4_fish_0q,m4_fish_1q)
+  m4_fish_2v:u8 = const() {"value":115}
+  m4_fish_2q:bool = compare.eq(m4c2,m4_fish_2v)
+  m4_fish_2a:bool = bool.and(m4_fish_1a,m4_fish_2q)
+  m4_fish_3v:u8 = const() {"value":104}
+  m4_fish_3q:bool = compare.eq(m4c3,m4_fish_3v)
+  m4_fish_3a:bool = bool.and(m4_fish_2a,m4_fish_3q)
+  m4_pwsh_0v:u8 = const() {"value":112}
+  m4_pwsh_0q:bool = compare.eq(m4c0,m4_pwsh_0v)
+  m4_pwsh_1v:u8 = const() {"value":119}
+  m4_pwsh_1q:bool = compare.eq(m4c1,m4_pwsh_1v)
+  m4_pwsh_1a:bool = bool.and(m4_pwsh_0q,m4_pwsh_1q)
+  m4_pwsh_2v:u8 = const() {"value":115}
+  m4_pwsh_2q:bool = compare.eq(m4c2,m4_pwsh_2v)
+  m4_pwsh_2a:bool = bool.and(m4_pwsh_1a,m4_pwsh_2q)
+  m4_pwsh_3v:u8 = const() {"value":104}
+  m4_pwsh_3q:bool = compare.eq(m4c3,m4_pwsh_3v)
+  m4_pwsh_3a:bool = bool.and(m4_pwsh_2a,m4_pwsh_3q)
+  m4_union1:bool = bool.or(m4_bash_3a,m4_dash_3a)
+  m4_union2:bool = bool.or(m4_union1,m4_tcsh_3a)
+  m4_union3:bool = bool.or(m4_union2,m4_fish_3a)
+  m4_union4:bool = bool.or(m4_union3,m4_pwsh_3a)
+  branch m4_union4 forbidden() allowed()
+block match10(m10i:readbuf)
+  m10p0:usize = const() {"value":0}
+  m10c0:u8 = call(m10i,m10p0) {"function":"sp_ascii_lower"}
+  m10p1:usize = const() {"value":1}
+  m10c1:u8 = call(m10i,m10p1) {"function":"sp_ascii_lower"}
+  m10p2:usize = const() {"value":2}
+  m10c2:u8 = call(m10i,m10p2) {"function":"sp_ascii_lower"}
+  m10p3:usize = const() {"value":3}
+  m10c3:u8 = call(m10i,m10p3) {"function":"sp_ascii_lower"}
+  m10p4:usize = const() {"value":4}
+  m10c4:u8 = call(m10i,m10p4) {"function":"sp_ascii_lower"}
+  m10p5:usize = const() {"value":5}
+  m10c5:u8 = call(m10i,m10p5) {"function":"sp_ascii_lower"}
+  m10p6:usize = const() {"value":6}
+  m10c6:u8 = call(m10i,m10p6) {"function":"sp_ascii_lower"}
+  m10p7:usize = const() {"value":7}
+  m10c7:u8 = call(m10i,m10p7) {"function":"sp_ascii_lower"}
+  m10p8:usize = const() {"value":8}
+  m10c8:u8 = call(m10i,m10p8) {"function":"sp_ascii_lower"}
+  m10p9:usize = const() {"value":9}
+  m10c9:u8 = call(m10i,m10p9) {"function":"sp_ascii_lower"}
+  m10_powershell_0v:u8 = const() {"value":112}
+  m10_powershell_0q:bool = compare.eq(m10c0,m10_powershell_0v)
+  m10_powershell_1v:u8 = const() {"value":111}
+  m10_powershell_1q:bool = compare.eq(m10c1,m10_powershell_1v)
+  m10_powershell_1a:bool = bool.and(m10_powershell_0q,m10_powershell_1q)
+  m10_powershell_2v:u8 = const() {"value":119}
+  m10_powershell_2q:bool = compare.eq(m10c2,m10_powershell_2v)
+  m10_powershell_2a:bool = bool.and(m10_powershell_1a,m10_powershell_2q)
+  m10_powershell_3v:u8 = const() {"value":101}
+  m10_powershell_3q:bool = compare.eq(m10c3,m10_powershell_3v)
+  m10_powershell_3a:bool = bool.and(m10_powershell_2a,m10_powershell_3q)
+  m10_powershell_4v:u8 = const() {"value":114}
+  m10_powershell_4q:bool = compare.eq(m10c4,m10_powershell_4v)
+  m10_powershell_4a:bool = bool.and(m10_powershell_3a,m10_powershell_4q)
+  m10_powershell_5v:u8 = const() {"value":115}
+  m10_powershell_5q:bool = compare.eq(m10c5,m10_powershell_5v)
+  m10_powershell_5a:bool = bool.and(m10_powershell_4a,m10_powershell_5q)
+  m10_powershell_6v:u8 = const() {"value":104}
+  m10_powershell_6q:bool = compare.eq(m10c6,m10_powershell_6v)
+  m10_powershell_6a:bool = bool.and(m10_powershell_5a,m10_powershell_6q)
+  m10_powershell_7v:u8 = const() {"value":101}
+  m10_powershell_7q:bool = compare.eq(m10c7,m10_powershell_7v)
+  m10_powershell_7a:bool = bool.and(m10_powershell_6a,m10_powershell_7q)
+  m10_powershell_8v:u8 = const() {"value":108}
+  m10_powershell_8q:bool = compare.eq(m10c8,m10_powershell_8v)
+  m10_powershell_8a:bool = bool.and(m10_powershell_7a,m10_powershell_8q)
+  m10_powershell_9v:u8 = const() {"value":108}
+  m10_powershell_9q:bool = compare.eq(m10c9,m10_powershell_9v)
+  m10_powershell_9a:bool = bool.and(m10_powershell_8a,m10_powershell_9q)
+  branch m10_powershell_9a forbidden() allowed()
+block allowed()
+  no:u32 = const() {"value":0}
+  ret(no)
+block forbidden()
+  yes:u32 = const() {"value":1}
+  ret(yes)
+end
+
+fn sp_ascii_lower(source:readbuf,position:usize) -> (u8) effects(read,trap) entry(entry)
+block entry(source:readbuf,position:usize)
+  observed:u8 = buffer.load(source,position)
+  uppercase_begin:u8 = const() {"value":65}
+  uppercase_end:u8 = const() {"value":90}
+  at_or_above:bool = compare.ge(observed,uppercase_begin)
+  at_or_below:bool = compare.le(observed,uppercase_end)
+  uppercase:bool = bool.and(at_or_above,at_or_below)
+  case_bit:u8 = const() {"value":32}
+  folded:u8 = bit.or(observed,case_bit)
+  result:u8 = select(uppercase,folded,observed)
+  ret(result)
+end

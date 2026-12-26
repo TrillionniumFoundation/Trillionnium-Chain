@@ -1,0 +1,119 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_node_canonicalize_suffix_v1
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  f0_valid:u32 = call(i) {"function":"suffix_valid"}
+  f0_one:u32 = const() {"value":1}
+  f0_ok:bool = compare.eq(f0_valid,f0_one)
+  branch f0_ok capacity(i,o) invalid()
+block capacity(f1_i:readbuf,f1_o:mutbuf)
+  f1_size:usize = buffer.len(f1_o)
+  f1_one:usize = const() {"value":1}
+  f1_ok:bool = compare.ge(f1_size,f1_one)
+  branch f1_ok publish(f1_i,f1_o) short()
+block publish(f2_i:readbuf,f2_o:mutbuf)
+  f2_size:usize = buffer.len(f2_i)
+  f2_one:usize = const() {"value":1}
+  f2_end:usize = int.sub.wrap(f2_size,f2_one)
+  f2_at:usize = const() {"value":0}
+  f2_decision:u8 = call(f2_i,f2_at,f2_end) {"function":"suffix_decide"}
+  _ = buffer.store(f2_o,f2_at,f2_decision)
+  f2_success:u32 = const() {"value":0}
+  ret(f2_success)
+block invalid()
+  f3_refused:u32 = const() {"value":4294967295}
+  ret(f3_refused)
+block short()
+  f4_refused:u32 = const() {"value":4294967294}
+  ret(f4_refused)
+end
+
+fn suffix_valid(i:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(i:readbuf)
+  v0_size:usize = buffer.len(i)
+  v0_one:usize = const() {"value":1}
+  v0_enough:bool = compare.ge(v0_size,v0_one)
+  branch v0_enough terminator(i,v0_size) invalid()
+block terminator(v1_i:readbuf,v1_size:usize)
+  v1_one:usize = const() {"value":1}
+  v1_last:usize = int.sub.wrap(v1_size,v1_one)
+  v1_byte:u8 = buffer.load(v1_i,v1_last)
+  v1_zero:u8 = const() {"value":0}
+  v1_ok:bool = compare.eq(v1_byte,v1_zero)
+  branch v1_ok begin(v1_i,v1_last) invalid()
+block begin(v2_i:readbuf,v2_last:usize)
+  v2_at:usize = const() {"value":0}
+  jump scan(v2_i,v2_at,v2_last)
+block scan(v3_i:readbuf,v3_at:usize,v3_last:usize)
+  v3_done:bool = compare.eq(v3_at,v3_last)
+  branch v3_done valid() octet(v3_i,v3_at,v3_last)
+block octet(v4_i:readbuf,v4_at:usize,v4_last:usize)
+  v4_value:u8 = buffer.load(v4_i,v4_at)
+  v4_zero:u8 = const() {"value":0}
+  v4_nul:bool = compare.eq(v4_value,v4_zero)
+  branch v4_nul invalid() again(v4_i,v4_at,v4_last)
+block again(v5_i:readbuf,v5_at:usize,v5_last:usize)
+  v5_one:usize = const() {"value":1}
+  v5_next:usize = int.add.wrap(v5_at,v5_one)
+  jump scan(v5_i,v5_next,v5_last)
+block valid()
+  v6_valid:u32 = const() {"value":1}
+  ret(v6_valid)
+block invalid()
+  v7_invalid:u32 = const() {"value":0}
+  ret(v7_invalid)
+end
+
+fn suffix_decide(i:readbuf,start:usize,end:usize) -> (u8) effects(read,trap) entry(entry)
+block entry(i:readbuf,start:usize,end:usize)
+  jump outer(i,start,end)
+block outer(d1_i:readbuf,d1_at:usize,d1_end:usize)
+  d1_done:bool = compare.eq(d1_at,d1_end)
+  branch d1_done no() slash(d1_i,d1_at,d1_end)
+block slash(d2_i:readbuf,d2_at:usize,d2_end:usize)
+  d2_byte:u8 = buffer.load(d2_i,d2_at)
+  d2_slash:u8 = const() {"value":47}
+  d2_is_slash:bool = compare.eq(d2_byte,d2_slash)
+  branch d2_is_slash advance(d2_i,d2_at,d2_end) no()
+block advance(d3_i:readbuf,d3_at:usize,d3_end:usize)
+  d3_one:usize = const() {"value":1}
+  d3_next:usize = int.add.wrap(d3_at,d3_one)
+  jump slashes(d3_i,d3_next,d3_end)
+block slashes(d4_i:readbuf,d4_at:usize,d4_end:usize)
+  d4_done:bool = compare.eq(d4_at,d4_end)
+  branch d4_done yes() slash_byte(d4_i,d4_at,d4_end)
+block slash_byte(d5_i:readbuf,d5_at:usize,d5_end:usize)
+  d5_byte:u8 = buffer.load(d5_i,d5_at)
+  d5_slash:u8 = const() {"value":47}
+  d5_is_slash:bool = compare.eq(d5_byte,d5_slash)
+  branch d5_is_slash advance(d5_i,d5_at,d5_end) dot(d5_i,d5_at,d5_end,d5_byte)
+block dot(d6_i:readbuf,d6_at:usize,d6_end:usize,d6_byte:u8)
+  d6_dot:u8 = const() {"value":46}
+  d6_is_dot:bool = compare.eq(d6_byte,d6_dot)
+  branch d6_is_dot after_dot(d6_i,d6_at,d6_end) no()
+block after_dot(d7_i:readbuf,d7_at:usize,d7_end:usize)
+  d7_one:usize = const() {"value":1}
+  d7_next:usize = int.add.wrap(d7_at,d7_one)
+  d7_done:bool = compare.eq(d7_next,d7_end)
+  branch d7_done yes() second_dot(d7_i,d7_next,d7_end)
+block second_dot(d8_i:readbuf,d8_at:usize,d8_end:usize)
+  d8_byte:u8 = buffer.load(d8_i,d8_at)
+  d8_dot:u8 = const() {"value":46}
+  d8_is_dot:bool = compare.eq(d8_byte,d8_dot)
+  branch d8_is_dot after_second_dot(d8_i,d8_at,d8_end) outer(d8_i,d8_at,d8_end)
+block after_second_dot(d9_i:readbuf,d9_at:usize,d9_end:usize)
+  d9_one:usize = const() {"value":1}
+  d9_next:usize = int.add.wrap(d9_at,d9_one)
+  d9_done:bool = compare.eq(d9_next,d9_end)
+  branch d9_done yes() lookahead(d9_i,d9_next)
+block lookahead(d10_i:readbuf,d10_at:usize)
+  d10_byte:u8 = buffer.load(d10_i,d10_at)
+  d10_slash:u8 = const() {"value":47}
+  d10_required:bool = compare.eq(d10_byte,d10_slash)
+  branch d10_required yes() no()
+block yes()
+  d11_yes:u8 = const() {"value":1}
+  ret(d11_yes)
+block no()
+  d12_no:u8 = const() {"value":0}
+  ret(d12_no)
+end

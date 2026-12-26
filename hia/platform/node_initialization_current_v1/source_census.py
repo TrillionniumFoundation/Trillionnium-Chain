@@ -16,11 +16,30 @@ BOUNDARY = "trillionnium/crates/trnm-sqlite-io-boundary"
 PREFIX = "hia/platform/node_initialization_current_v1/"
 PLATFORMS = (
     PREFIX.rstrip("/"), "hia/platform/node_init_schema_validation_v1",
+    "hia/platform/node_marker_metadata_statx_v1", "hia/platform/node_marker_open_v1",
+    "hia/platform/node_path_metadata_statx_v1", "hia/platform/node_owner_lock_v1",
+    "hia/platform/node_marker_create_v1", "hia/platform/node_path_exists_v1",
+    "hia/platform/node_directory_permissions_v1", "hia/platform/node_directory_create_all_v1",
+    "hia/platform/node_directory_metadata_statx_v1", "hia/platform/node_directory_joint27_v1",
+    "hia/platform/node_db_metadata_statx_v1",
+    "hia/platform/node_owner_metadata_statx_v1",
+    "hia/platform/node_existing_owner_lock_v1",
+    "hia/platform/node_readlink_v1",
+    "hia/platform/node_getcwd_v1",
+    "hia/platform/node_getcwd_fallback_v1",
+    "hia/platform/node_getcwd_entries_v1",
+    "hia/platform/node_effective_access_v1",
+    "hia/platform/node_canonicalize_suffix_v1",
+    "hia/platform/node_canonicalize_v1",
+    "hia/platform/node_path_primitives_v1",
+    "hia/platform/node_directory_names_v1", "hia/platform/node_directory_names29_v1",
     "hia/platform/node_directory_sync_v1", "hia/platform/node_init_guard_validation_v1",
     "hia/platform/node_init_path_validation_v1",
     "hia/platform/node_init_marker_validation_v1",
     "hia/platform/node_init_cleanup_v1", "hia/platform/node_init_io_v1",
     "hia/platform/sqlite_node_init_marker_encode",
+    "hia/platform/tcp_frame_io_v1", "hia/platform/tcp_frame_composition_v1",
+    "hia/platform/worker_pipe_borrowed_v1", "hia/platform/final_product_selection_v1",
 )
 DORMANT = {
     "trillionnium/crates/trnm-w1-tile-bridge/build.rs": (3193, "4475759c78c992d56ea5addbe59285c0acfd5cd4d495fafa9c7fa0a88e4613cb"),
@@ -29,7 +48,19 @@ DORMANT = {
 GENERATED = tuple(BOUNDARY + "/native/" + name for name in
                   ("node_init_io_selfhost.hex", "node_init_io_selfhost.manifest.json", "node_init_io_binding.rs",
                    "node_directory_sync_selfhost.hex", "node_directory_sync_selfhost.manifest.json",
-                   "node_directory_sync_binding.rs"))
+                   "node_directory_sync_binding.rs",
+                   "node_db_metadata_statx_selfhost.hex", "node_db_metadata_statx_selfhost.manifest.json",
+                   "node_db_metadata_statx_binding.rs",
+                   "node_owner_metadata_statx_selfhost.hex", "node_owner_metadata_statx_selfhost.manifest.json",
+                   "node_owner_metadata_statx_binding.rs",
+                   "node_path_primitives_selfhost.hex", "node_path_primitives_selfhost.manifest.json",
+                   "node_path_primitives_binding.rs",
+                   "node_existing_owner_lock_selfhost.hex", "node_existing_owner_lock_selfhost.manifest.json",
+                   "node_existing_owner_lock_binding.rs"))
+GENERATED += tuple(BOUNDARY + "/native/tcp_frame_io" + suffix
+                   for suffix in ("_archive.hex", "_manifest.json", "_binding.rs"))
+GENERATED += tuple("trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain" + suffix
+                   for suffix in ("_archive.hex", "_manifest.json", "_binding.rs"))
 WITNESS = BOUNDARY + "/unix_layout_witness.c"
 WITNESS_PIN = {"bytes": 3256, "sha256": "c2951d602d504cb319be5367a8245b6e44a91f0a4f2ebf57f86599b289d1a2e1"}
 WITNESS_GIT_BLOB = "68d25a4b68a112828721019b35b4c4414988ce29"

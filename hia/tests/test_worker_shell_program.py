@@ -17,7 +17,7 @@ from hia.tests.native_support import NativeModule
 ROOT = Path(__file__).resolve().parents[2]
 WORKER = ROOT / "trillionnium/crates/trnm-worker-agent/src"
 SOURCE = ROOT / "hia/src/worker_agent/shell_program_classification.hepta"
-ORIGINALS = [('command_runtime_parse.rs', 'pub(crate) fn is_forbidden_shell_program(', '1b6d47940b66a2a97f70b18868fdceed3ee53e95f3b4d7c65efc900d30af1fb0'), ('llm_runtime_exec.rs', 'fn is_forbidden_shell_program(', '69994bb66c6dea8aba679396a53f4264c8b747314a46fe93382e77fb34351108'), ('main.rs', 'fn is_forbidden_shell_program(', '69994bb66c6dea8aba679396a53f4264c8b747314a46fe93382e77fb34351108')]
+ORIGINALS = [('command_runtime_parse.rs', 'pub(crate) fn is_forbidden_shell_program(', '1b6d47940b66a2a97f70b18868fdceed3ee53e95f3b4d7c65efc900d30af1fb0'), ('llm_runtime_exec.rs', 'fn is_forbidden_shell_program(', '69994bb66c6dea8aba679396a53f4264c8b747314a46fe93382e77fb34351108'), ('main.rs', 'fn is_forbidden_shell_program_original(', '2e9589ca691177accbc58b6b32655346ad67d46cfce3f77f2734e39e85214c01')]
 OUTPUT = b"\xa5" * 7
 SCRATCH = b"\x7d" * 17
 SHELLS = ("sh", "bash", "zsh", "dash", "ksh", "csh", "tcsh", "fish", "cmd",
@@ -44,9 +44,11 @@ def rust_reference(directory):
         body = original_function(WORKER / relative, declaration)
         if hashlib.sha256(body).hexdigest() != digest:
             raise ValueError("Original shell classifier source identity changed: " + relative)
+        function_name = declaration.split("fn ", 1)[1].split("(", 1)[0]
         modules.append(f"mod original_{index} {{\nuse std::path::Path;\n".encode()
                        + body
-                       + b"\npub fn evaluate(program: &str) -> bool { is_forbidden_shell_program(program) }\n}\n")
+                       + ("\npub fn evaluate(program: &str) -> bool { " + function_name
+                          + "(program) }\n}\n").encode())
     src.write_bytes(b"".join(modules) + br"""
 use std::io::{self, Read, Write};
 fn main() -> io::Result<()> {
@@ -134,3 +136,34 @@ class WorkerShellProgram(unittest.TestCase):
                 paths.append("".join(c.upper() if bits & (1 << j) else c
                                      for j, c in enumerate(name)))
         self.parity(paths, [1] * len(paths))
+
+    def test_full_path_and_leaf_profiles_link_with_distinct_contracts(self):
+        from hia.tools.toolchain import build_native
+        with tempfile.TemporaryDirectory(prefix="trnm-worker-shell-colink-") as temporary:
+            directory = Path(temporary)
+            objects = []
+            for source, symbol in (
+                (SOURCE, "trnm_worker_shell_program_hia_v1"),
+                (ROOT / "hia/src/worker_agent/shell_program.hepta",
+                 "trnm_worker_shell_leaf_hia_v1"),
+            ):
+                original = directory / (symbol + "-original.o")
+                renamed = directory / (symbol + ".o")
+                receipt, _ = build_native(
+                    source, original, kind="object", byte_exports=("f0",),
+                    backend="selfhost", compiler=os.environ.get("HIA_NATIVE_COMPILER"),
+                    compiler_sha256=os.environ.get("HIA_NATIVE_COMPILER_SHA256"))
+                self.assertTrue(receipt["claims"]["self_hosted"])
+                self.assertFalse(receipt["claims"]["fallback_used"])
+                subprocess.run(["objcopy", "--redefine-sym", "f0=" + symbol,
+                                str(original), str(renamed)],
+                               check=True, capture_output=True, timeout=30)
+                objects.extend(("-C", "link-arg=" + str(renamed)))
+            executable = directory / "both-profiles"
+            subprocess.run([
+                os.environ.get("RUSTC", "rustc"), "--edition=2021", "--test",
+                "-Dwarnings", "-C", "opt-level=2",
+                str(ROOT / "hia/tests/rust_worker_shell_profiles_coexist.rs"),
+                *objects, "-o", str(executable),
+            ], check=True, capture_output=True, timeout=30)
+            subprocess.run([str(executable)], check=True, capture_output=True, timeout=30)

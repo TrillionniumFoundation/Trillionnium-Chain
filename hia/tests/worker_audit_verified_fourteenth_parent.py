@@ -75,10 +75,15 @@ def run_kind(root, kind, *, timeout=240):
         projection.require(projection.identity(recovered) == tuple(expected),
                            "old guard source differs: " + relative)
         parent_tests[relative] = recovered
+    parent_support = {}
     for relative, expected in PARENT_SUPPORT.items():
-        projection.require(projection.identity(material[relative]) == tuple(expected),
+        raw = material[relative]
+        if relative in projection.leaf_integration.SOURCES:
+            raw = projection.leaf_integration.inverse(relative, raw)
+        projection.require(projection.identity(raw) == tuple(expected),
                            "old guard support source differs: " + relative)
-    original = {**material, **prior, **parent_tests,
+        parent_support[relative] = raw
+    original = {**material, **prior, **parent_tests, **parent_support,
                 "hia/tests/worker_audit_original.py": live[projection.CAPSULE],
                 "hia/tests/worker_retry_main_original.py": material["hia/tests/worker_retry_main_fourteenth_parent_original.py"]}
     with tempfile.TemporaryDirectory(prefix="trnm-worker-verified-fourteenth-") as name:
