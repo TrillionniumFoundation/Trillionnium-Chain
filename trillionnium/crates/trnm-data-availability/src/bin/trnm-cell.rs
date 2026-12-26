@@ -1,6 +1,7 @@
 //! Explicit configured-peer cell cache pilot. This executable cannot publish a
 //! Chain release, change CURRENT, or authorize model execution.
 
+mod cell_bep52;
 mod cell_closure;
 mod cell_model;
 mod cell_pq;
@@ -38,7 +39,7 @@ use trnm_protocol::pq_frame::ml_dsa_65_key_id_from_spki;
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
 const USAGE: &str = "trnm-cell: finite configured-peer content cache (no model authority)
-Writers (pack,fetch,verify,prepare-release,fetch-release,fetch-closure,verify-release) also require --cache-max-bytes N --cache-max-chunks N --cache-max-manifests N --cache-max-db-bytes N. Persisted TCL4/schema4 caps must match on every reopen; the main DB image cap derives separate WAL/SHM file-length caps; held readers can refuse writes before mutation. No allocated-block reservation or journal/TEMP/output/global-disk quota is claimed.
+Writers (pack,fetch,verify,prepare-release,fetch-release,fetch-closure,fetch-bep52-release,verify-release) also require --cache-max-bytes N --cache-max-chunks N --cache-max-manifests N --cache-max-db-bytes N. Persisted TCL4/schema4 caps must match on every reopen; the main DB image cap derives separate WAL/SHM file-length caps; held readers can refuse writes before mutation. No allocated-block reservation or journal/TEMP/output/global-disk quota is claimed.
 pack --store DB --input FILE --family FAMILY --base HEX --parent HEX --tokenizer HEX --layout HEX --runtime HEX [--chunk-bytes 1048576]
 serve --store DB --bind IP:PORT --seconds N [--request-ms 2000] [--max-connections 8192] [--bounded-workers 1..4 --max-served-bytes N --availability true|false]
   --transport single-request-v1 (default), persistent-v2 or persistent-rarest-v3. Persistent profiles require bounded workers, --max-served-bytes N, --max-requests N and --max-requests-per-connection N; the V1 availability flag must be false. V3 includes bounded inventory on its own TCQ3/TCS3 connections.
@@ -54,6 +55,11 @@ fetch-release --store DB --release-file OWNER_TCR1 --release HEX --peers IP:PORT
   One aggregate reservation covers all declared members. Output is the exact TCR1 completion marker, not weights or use authority.
   All release/closure/model/tensor fetch commands accept the same explicit --transport and --scheduling profiles as fetch. Persistent frame, connection and byte budgets span every member, including manifest preflight.
 verify-release --store DB --release-file OWNER_TCR1 --release HEX --max-bytes N --max-chunks N (--seconds N | --overall-ms N)
+fetch-bep52-release --experimental-profile cell-bep52-complete-release-tcp-v2 --store DB --version-file OWNER_TCV1 --version HEX128 --plan HEX128 --owner-file OWNER_JSON --operation HEX64 --peer-id HEX40 --output ABSENT_TCV1 (--seconds N | --overall-ms N) --request-ms N --max-connections N --max-received-bytes N --max-sent-bytes N --max-messages N --max-readback-bytes N --max-readback-chunks N
+  Experimental configured-peer complete TCV1 acquisition. OWNER_JSON uses trnm.cell.bep52.release-cli-input.v1 with independent model/environment loader contexts and canonical members (manifest, mapping, absolute mapping_file, peers). Each member admits at most eight explicit endpoints; an empty list is cache-only. Unknown fields/profiles are refused; no DHT discovery or signature-policy fallback.
+  One original deadline and aggregate session cover all members and peer retries, followed by one complete content readback. Existing 16 GiB/4096-chunk release bounds apply. Network counters include refused/partial traffic; readback counters cover the final scan, not all cache IO. Input files are bounded regular files; filesystem IO is cooperative.
+  Cache/output parents must already exist and stay under trusted owner control. Canonical parent paths plus original filenames must keep the marker distinct from the cache and its -wal/-shm/-journal sidecars. Concurrent parent/name replacement is outside this path-based publication contract.
+  Returns a JSON content observation and exact no-clobber TCV1 marker only. A failed post-admission operation retains usage/refusals; a marker linked before a late error remains for owner reconciliation. This is one invocation, not persistent operation recovery. No CURRENT, typed tensor load, FinalUse, funding or activation authority.
 prepare-model-root --closure-file OWNER_TCD1 --closure HEX --parent-root-files FILE,FILE --output ABSENT_TMR1
   An empty --parent-root-files value explicitly declares an origin. Nonempty parents are decoded and checked for identity/family/older generation.
 fetch-model-root --model-root-file OWNER_TMR1 --model-root HEX (all fetch-closure options except --closure-file)
@@ -99,6 +105,7 @@ fn run() -> Result<()> {
         "manifest" => manifest(&mut args),
         "prepare-release" => prepare_release(&mut args),
         "fetch-release" => fetch_release(&mut args),
+        "fetch-bep52-release" => cell_bep52::fetch(&mut args),
         "fetch-closure" => cell_closure::fetch(&mut args),
         "prepare-model-root" => cell_model::prepare(&mut args),
         "fetch-model-root" => cell_closure::fetch_model(&mut args),
@@ -125,8 +132,13 @@ fn pack(args: &mut Args) -> Result<()> {
     args.finish()?;
     let manifest =
         CellStoreV1::open(&store, cache_config)?.pack_file(&input, context, chunk_bytes)?;
-    println!("{{\"schema\":\"trnm.cell.pack.v1\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{},\"chunks\":{}}}",
-        digest_hex(manifest.id()), digest_hex(manifest.payload_sha256()), manifest.size(), manifest.chunks().len());
+    println!(
+        "{{\"schema\":\"trnm.cell.pack.v1\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{},\"chunks\":{}}}",
+        digest_hex(manifest.id()),
+        digest_hex(manifest.payload_sha256()),
+        manifest.size(),
+        manifest.chunks().len()
+    );
     Ok(())
 }
 
@@ -213,10 +225,15 @@ fn serve(args: &mut Args) -> Result<()> {
             } else {
                 "trnm.cell.serve.persistent.v2"
             };
-            println!("{{\"schema\":\"{schema}\",\"request_attempts\":{},\"connections\":{},\"overloaded\":{},\"completed\":{},\"peak_active_workers\":{},\"sent_response_bytes\":{}}}",
-                report.request_attempts, report.serving.accepted_connections,
-                report.serving.overloaded_connections, report.serving.completed_requests,
-                report.serving.peak_active_workers, report.serving.sent_response_bytes);
+            println!(
+                "{{\"schema\":\"{schema}\",\"request_attempts\":{},\"connections\":{},\"overloaded\":{},\"completed\":{},\"peak_active_workers\":{},\"sent_response_bytes\":{}}}",
+                report.request_attempts,
+                report.serving.accepted_connections,
+                report.serving.overloaded_connections,
+                report.serving.completed_requests,
+                report.serving.peak_active_workers,
+                report.serving.sent_response_bytes
+            );
             return Ok(());
         }
         let listener = TcpListener::bind(bind)?;
@@ -242,8 +259,14 @@ fn serve(args: &mut Args) -> Result<()> {
             };
             serve(&listener, &store, &AtomicBool::new(false), serving)?
         };
-        println!("{{\"schema\":\"trnm.cell.serve.bounded.v1\",\"connections\":{},\"overloaded\":{},\"completed\":{},\"peak_active_workers\":{},\"sent_response_bytes\":{}}}",
-            report.accepted_connections, report.overloaded_connections, report.completed_requests, report.peak_active_workers, report.sent_response_bytes);
+        println!(
+            "{{\"schema\":\"trnm.cell.serve.bounded.v1\",\"connections\":{},\"overloaded\":{},\"completed\":{},\"peak_active_workers\":{},\"sent_response_bytes\":{}}}",
+            report.accepted_connections,
+            report.overloaded_connections,
+            report.completed_requests,
+            report.peak_active_workers,
+            report.sent_response_bytes
+        );
         return Ok(());
     }
     let store = CellStoreV1::open_read_only(&store)?;
@@ -322,12 +345,12 @@ fn fetch(args: &mut Args) -> Result<()> {
         "persistent-v2" => {
             return Err(
                 CellErrorV1::Invalid("persistent transport requires ordered scheduling").into(),
-            )
+            );
         }
         "persistent-rarest-v3" => {
             return Err(
                 CellErrorV1::Invalid("persistent V3 requires rarest-first-v1 scheduling").into(),
-            )
+            );
         }
         _ => return Err(CellErrorV1::Invalid("fetch transport profile").into()),
     };
@@ -361,19 +384,39 @@ fn fetch(args: &mut Args) -> Result<()> {
         } else {
             "trnm.cell.fetch.persistent.v2"
         };
-        println!("{{\"schema\":\"{schema}\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{},\"cached_chunks\":{},\"downloaded_chunks\":{},\"downloaded_bytes\":{},\"received_response_bytes\":{},\"max_response_bytes\":{},\"connection_attempts\":{},\"request_attempts\":{},\"rejected_responses\":{},\"suppliers\":{}}}",
-            digest_hex(pinned), digest_hex(fetch.payload_sha256), fetch.payload_bytes,
-            fetch.cached_chunks, fetch.downloaded_chunks, fetch.downloaded_bytes,
-            fetch.received_response_bytes, max_response_bytes, fetch.connection_attempts,
-            report.request_attempts, fetch.rejected_responses, fetch.supplying_peers.len());
+        println!(
+            "{{\"schema\":\"{schema}\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{},\"cached_chunks\":{},\"downloaded_chunks\":{},\"downloaded_bytes\":{},\"received_response_bytes\":{},\"max_response_bytes\":{},\"connection_attempts\":{},\"request_attempts\":{},\"rejected_responses\":{},\"suppliers\":{}}}",
+            digest_hex(pinned),
+            digest_hex(fetch.payload_sha256),
+            fetch.payload_bytes,
+            fetch.cached_chunks,
+            fetch.downloaded_chunks,
+            fetch.downloaded_bytes,
+            fetch.received_response_bytes,
+            max_response_bytes,
+            fetch.connection_attempts,
+            report.request_attempts,
+            fetch.rejected_responses,
+            fetch.supplying_peers.len()
+        );
         return Ok(());
     }
     let store = CellStoreV1::open(&store, cache_config)?;
     let (_, report) = fetch(&store, pinned, &peers, peer, &output)?;
-    println!("{{\"schema\":\"trnm.cell.fetch.v1\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{},\"cached_chunks\":{},\"downloaded_chunks\":{},\"downloaded_bytes\":{},\"received_response_bytes\":{},\"max_response_bytes\":{},\"connection_attempts\":{},\"rejected_responses\":{},\"suppliers\":{}}}",
-        digest_hex(pinned), digest_hex(report.payload_sha256), report.payload_bytes, report.cached_chunks,
-        report.downloaded_chunks, report.downloaded_bytes, report.received_response_bytes,
-        max_response_bytes, report.connection_attempts, report.rejected_responses, report.supplying_peers.len());
+    println!(
+        "{{\"schema\":\"trnm.cell.fetch.v1\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{},\"cached_chunks\":{},\"downloaded_chunks\":{},\"downloaded_bytes\":{},\"received_response_bytes\":{},\"max_response_bytes\":{},\"connection_attempts\":{},\"rejected_responses\":{},\"suppliers\":{}}}",
+        digest_hex(pinned),
+        digest_hex(report.payload_sha256),
+        report.payload_bytes,
+        report.cached_chunks,
+        report.downloaded_chunks,
+        report.downloaded_bytes,
+        report.received_response_bytes,
+        max_response_bytes,
+        report.connection_attempts,
+        report.rejected_responses,
+        report.supplying_peers.len()
+    );
     Ok(())
 }
 
@@ -385,8 +428,12 @@ fn verify(args: &mut Args) -> Result<()> {
     let store = CellStoreV1::open(&store, cache_config)?;
     let manifest = store.manifest(pinned)?.ok_or(CellErrorV1::Unavailable)?;
     store.verify_complete(&manifest)?;
-    println!("{{\"schema\":\"trnm.cell.verify.v1\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{}}}",
-        digest_hex(pinned), digest_hex(manifest.payload_sha256()), manifest.size());
+    println!(
+        "{{\"schema\":\"trnm.cell.verify.v1\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{}}}",
+        digest_hex(pinned),
+        digest_hex(manifest.payload_sha256()),
+        manifest.size()
+    );
     Ok(())
 }
 
@@ -476,7 +523,10 @@ fn prepare_release(args: &mut Args) -> Result<()> {
     )?;
     println!(
         "{{\"schema\":\"trnm.cell.release.prepare.v1\",\"release\":\"{}\",\"cells\":{},\"payload_bytes\":{},\"chunks\":{}}}",
-        digest_hex(report.release_id), report.cells, report.payload_bytes, report.chunks
+        digest_hex(report.release_id),
+        report.cells,
+        report.payload_bytes,
+        report.chunks
     );
     Ok(())
 }
@@ -523,11 +573,23 @@ fn fetch_release(args: &mut Args) -> Result<()> {
     let observed =
         fetch_release_with_options_to_file(&store, &release, pinned, &peers, options, &output)?;
     let report = observed.report;
-    println!("{{\"schema\":\"trnm.cell.release.fetch.v1\",\"release\":\"{}\",\"cells\":{},\"payload_bytes\":{},\"chunks\":{},\"cached_chunks\":{},\"downloaded_chunks\":{},\"downloaded_bytes\":{},\"received_response_bytes\":{},\"max_response_bytes\":{},\"connection_attempts\":{},\"rejected_responses\":{},\"suppliers\":{},\"transport\":\"{}\",\"request_attempts\":{}}}",
-        digest_hex(report.release_id), report.cells, report.payload_bytes, report.chunks,
-        report.cached_chunks, report.downloaded_chunks, report.downloaded_bytes,
-        report.received_response_bytes, max_response_bytes, report.connection_attempts,
-        report.rejected_responses, report.supplying_peers.len(), transport_name, observed.request_attempts);
+    println!(
+        "{{\"schema\":\"trnm.cell.release.fetch.v1\",\"release\":\"{}\",\"cells\":{},\"payload_bytes\":{},\"chunks\":{},\"cached_chunks\":{},\"downloaded_chunks\":{},\"downloaded_bytes\":{},\"received_response_bytes\":{},\"max_response_bytes\":{},\"connection_attempts\":{},\"rejected_responses\":{},\"suppliers\":{},\"transport\":\"{}\",\"request_attempts\":{}}}",
+        digest_hex(report.release_id),
+        report.cells,
+        report.payload_bytes,
+        report.chunks,
+        report.cached_chunks,
+        report.downloaded_chunks,
+        report.downloaded_bytes,
+        report.received_response_bytes,
+        max_response_bytes,
+        report.connection_attempts,
+        report.rejected_responses,
+        report.supplying_peers.len(),
+        transport_name,
+        observed.request_attempts
+    );
     Ok(())
 }
 
@@ -734,7 +796,11 @@ fn sign_release(args: &mut Args) -> Result<()> {
         &key,
     )?;
     cell_pq::write_new(&output, &auth.encode()?)?;
-    println!("{{\"schema\":\"trnm.cell.release.authorization.v2\",\"release\":\"{}\",\"key_id\":\"{}\",\"bytes\":3509}}",digest_hex(pinned),digest_hex(signer_key_id));
+    println!(
+        "{{\"schema\":\"trnm.cell.release.authorization.v2\",\"release\":\"{}\",\"key_id\":\"{}\",\"bytes\":3509}}",
+        digest_hex(pinned),
+        digest_hex(signer_key_id)
+    );
     Ok(())
 }
 
