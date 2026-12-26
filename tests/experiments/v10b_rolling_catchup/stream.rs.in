@@ -1,0 +1,221 @@
+use std::sync::mpsc::{sync_channel,SyncSender,Receiver};
+use std::time::Duration;
+
+struct Live {
+    id: Hash,
+    raw: Vec<u8>,
+    state: State,
+    started: u64,
+    bound: u64,
+    ready: u64,
+    controls: Vec<Vec<u8>>,
+    pending: Vec<Vec<u8>>,
+}
+
+fn collect_batch(packet:&Packet,id:Hash,work:u64,unit:u64) -> Batch {
+    let queries=packet.transactions.iter().map(|raw|(hash(b"tx-id",&[raw]),id)).collect();
+    Batch{height:packet.header.height,queries,including_work:work,unit}
+}
+
+fn timeline(anchor:Instant,cfg:Settings,size:u64,base:u64,last:u64,
+            cadence:u64,send:SyncSender<Live>) {
+    let mut source=open("producer",&cfg,false,8);
+    let (mut tip,height,_)=source.read_active().unwrap();
+    assert_eq!(height,base);
+    let miner=development_public(77).unwrap();
+    let mut batches=Vec::new();
+    for h in base+1..=last {
+        let due=10_000_000_000+(h-base-1)*cadence;
+        if let Some(wait)=Duration::from_nanos(due).checked_sub(anchor.elapsed()) {
+            std::thread::sleep(wait);
+        }
+        let started=ns(anchor);
+        assert!(started>=due);
+        let now=cfg.genesis_time()+10*h;
+        let target=source.expected_target(tip).unwrap();
+        assert_eq!(number(&consensus::required_work(target).unwrap().bytes()),2);
+        let count=if (h-1)%16<10 {size} else {0};
+        let txs=transfers(&cfg,loaded(h-1)*size,count);
+        let bound=ns(anchor);
+        let packet=source.make(tip,txs,miner,now,4096).unwrap();
+        assert_eq!(packet.header.height,h);
+        assert_eq!(packet.header.target,target);
+        assert_eq!(packet.header.timestamp,now);
+        tip=source.admit(&packet,now).unwrap();
+        assert_eq!(packet.id().unwrap(),tip);
+        assert_eq!(source.activate_observed(tip,now).unwrap(),tip);
+        let (active,generation,state)=source.read_active().unwrap();
+        assert_eq!((active,generation),(tip,h));
+        if count>0 { batches.push(collect_batch(&packet,tip,2*h,2)); }
+        let mut controls=Vec::new();
+        let mut pending=Vec::new();
+        for depth in [5,6] {
+            if h-depth>base && (h-depth-1)%16<10 {
+                let item=&batches[(loaded(h-depth)-loaded(base)-1) as usize];
+                retain_expected(&source,item,now,&mut controls);
+            }
+        }
+        if h==base+7 {
+            for item in &batches { retain_expected(&source,item,now,&mut pending); }
+        }
+        let raw=packet.encode().unwrap();
+        let ready=ns(anchor);
+        send.send(Live{id:tip,raw,state,started,bound,ready,controls,pending}).unwrap();
+    }
+}
+
+// Planned clean switch of the application owner while the producer keeps working.
+fn replace_owner(node:Node,cfg:&Settings,live:&mut Vec<Batch>,done:&mut BTreeSet<Hash>,
+                 view:&View,control:&[Vec<u8>],anchor:Instant) -> (Node,Value) {
+    use std::io::Write;
+    let entered=ns(anchor);
+    assert_eq!(live.len(),7);
+    assert_eq!(control.len(),live.len());
+    assert_eq!(done.len(),live[0].queries.len());
+    let active=node.read_active().unwrap();
+    let mut saved=Vec::new();
+    let mut statuses=Vec::new();
+    for (index,item) in live.iter().enumerate() {
+        check_response(&node,item,view,control,&mut statuses,cfg);
+        assert_eq!(statuses[index][3],index==0);
+        assert!(item.queries.iter().all(|(tx,_)|done.contains(tx)==(index==0)));
+        saved.push((item.height,item.including_work,item.unit,item.queries.clone(),
+                    hex::encode(&control[index])));
+    }
+    let bytes=serde_json::to_vec(&(view.tip,view.height,saved)).unwrap();
+    let mut file=std::fs::OpenOptions::new().write(true).create_new(true).open("progress.new").unwrap();
+    file.write_all(&bytes).unwrap();
+    file.sync_all().unwrap();
+    drop(file);
+    std::fs::rename("progress.new","progress.json").unwrap();
+    std::fs::File::open(".").unwrap().sync_all().unwrap();
+    let tag=digest(&bytes);
+    let size=bytes.len();
+    drop(bytes);
+    live.clear();
+    done.clear();
+    let leave=ns(anchor);
+    drop(node);
+    let closed=ns(anchor);
+    let node=open("joining",cfg,true,8);
+    let reopened=ns(anchor);
+    assert_eq!(node.read_active().unwrap(),active);
+    let data=std::fs::read("progress.json").unwrap();
+    assert_eq!(data.len(),size);
+    assert_eq!(digest(&data),tag);
+    type Saved=(u64,u64,u64,Vec<(Hash,Hash)>,String);
+    let (id,h,rows):(Hash,u64,Vec<Saved>)=serde_json::from_slice(&data).unwrap();
+    assert_eq!((id,h),(view.tip,view.height));
+    let mut recovered=Vec::new();
+    for (i,(height,including_work,unit,queries,body)) in rows.into_iter().enumerate() {
+        assert_eq!(height,h-6+i as u64);
+        assert_eq!(hex::decode(body).unwrap(),control[i]);
+        let item=Batch{height,including_work,unit,queries};
+        check_response(&node,&item,view,control,&mut recovered,cfg);
+        if recovered[i][3]==true {
+            for (tx,_) in &item.queries {assert!(done.insert(*tx));}
+        }
+        live.push(item);
+    }
+    assert_eq!(recovered,statuses);
+    assert_eq!(done.len(),live[0].queries.len());
+    let qualify=ns(anchor);
+    (node,json!({"times":[entered,leave,closed,reopened,qualify],"bytes":size,
+                 "tag":tag,"before":statuses,"after":recovered}))
+}
+
+fn consume(mut peer:Node,cfg:&Settings,anchor:Instant,base:u64,last:u64,size:u64,
+           mut archive:Vec<(Hash,Vec<u8>)>,old:&[Batch],old_ids:BTreeSet<Hash>,
+           rx:Receiver<Live>,sender:std::thread::JoinHandle<()>) -> Value {
+    let mut ids=old_ids;
+    let mut live=Vec::new();
+    let mut done=BTreeSet::new();
+    let mut prior=archive.last().unwrap().0;
+    let mut trace=Vec::new();
+    let mut progress=Value::Null;
+    for h in base+1..=last {
+        let item=rx.recv().unwrap();
+        let received=ns(anchor);
+        assert!(received>=item.ready);
+        let now=cfg.genesis_time()+10*h;
+        let packet=Packet::decode(&item.raw).unwrap();
+        assert_eq!(packet.encode().unwrap(),item.raw);
+        assert_eq!(packet.id().unwrap(),item.id);
+        assert_eq!(packet.header.timestamp,now);
+        assert_eq!(packet.header.height,h);
+        assert_eq!(peer.expected_target(prior).unwrap(),packet.header.target);
+        assert_eq!(number(&consensus::required_work(packet.header.target).unwrap().bytes()),2);
+        let count=if (h-1)%16<10 {size} else {0};
+        assert_eq!(packet.transactions.len() as u64,count);
+        let admit=ns(anchor);
+        assert_eq!(peer.admit(&packet,now).unwrap(),item.id);
+        let activate=ns(anchor);
+        assert_eq!(peer.activate_observed(item.id,now).unwrap(),item.id);
+        let active=ns(anchor);
+        let state=peer.read_active().unwrap();
+        assert_eq!((state.0,state.1),(item.id,h));
+        assert_eq!(state.2,item.state);
+        assert_eq!(root(&state.2).unwrap(),packet.header.state);
+        ledger(&state.2,h,size,&archive,cfg.genesis());
+        if count>0 {
+            let group=collect_batch(&packet,item.id,2*h,2);
+            for (tx,_) in &group.queries { assert!(ids.insert(*tx)); }
+            live.push(group);
+        }
+        let view=View{height:h,tip:item.id,work:2*h,now,generation:h};
+        let mut answers=Vec::new();
+        for depth in [5,6] {
+            if h-depth>base && (h-depth-1)%16<10 {
+                let request=&live[(loaded(h-depth)-loaded(base)-1) as usize];
+                check_response(&peer,request,&view,&item.controls,&mut answers,cfg);
+                if depth==6 {
+                    for (tx,_) in &request.queries { assert!(done.insert(*tx)); }
+                }
+            }
+        }
+        assert_eq!(answers.len(),item.controls.len());
+        assert_eq!(done.len() as u64,(loaded(h-6)-loaded(base))*size);
+        let verified=ns(anchor);
+        if h==base+7 {
+            (peer,progress)=replace_owner(peer,cfg,&mut live,&mut done,&view,&item.pending,anchor);
+        }
+        assert_eq!(done.len() as u64,(loaded(h-6)-loaded(base))*size);
+        let committed=ns(anchor);
+        trace.push(json!([h,hex::encode(item.id),item.raw.len(),digest(&item.raw),hex::encode(packet.header.state),
+                         hex::encode(packet.header.receipts),item.started,item.bound,item.ready,
+                         received,admit,activate,active,verified,committed,done.len(),answers]));
+        prior=item.id;
+        archive.push((prior,item.raw));
+    }
+    sender.join().unwrap();
+    assert_eq!(ids.len() as u64,size*loaded(last));
+    assert_eq!(done.len() as u64,size*(loaded(last)-loaded(base)));
+    let expected=peer.read_active().unwrap();
+    drop(peer);
+    let closed=ns(anchor);
+    let source=open("producer",cfg,false,8);
+    let peer=open("joining",cfg,true,8);
+    let reopened=ns(anchor);
+    for node in [&source,&peer] {
+        assert_eq!(node.read_active().unwrap(),expected);
+        let stats=node.stats().unwrap();
+        assert_eq!(stats["production_activation"],false);
+        assert_eq!(stats["height"],last);
+        assert_eq!(stats["tip"],hex::encode(prior));
+        assert_eq!(number(&hex::decode(stats["chainwork_hex"].as_str().unwrap()).unwrap()),2*last);
+        for (block,bytes) in &archive {
+            assert_eq!(node.packet(*block).unwrap().encode().unwrap(),*bytes);
+        }
+    }
+    let recovered=ns(anchor);
+    let view=View{height:last,tip:prior,work:2*last,now:cfg.genesis_time()+10*last,generation:last};
+    let mut rechecked=Vec::new();
+    for batch in old.iter().chain(live.iter()) {
+        let (e,_)=observe((&source,&peer),cfg,batch,&view);
+        rechecked.push(e);
+    }
+    assert_eq!(rechecked.len() as u64,loaded(last));
+    let checked=ns(anchor);
+    json!({"trace":trace,"progress":progress,"closed":closed,"reopened":reopened,
+           "recovered":recovered,"rechecked":rechecked,"checked":checked,"distinct":ids.len()})
+}
