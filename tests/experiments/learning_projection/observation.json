@@ -1,0 +1,102 @@
+{
+  "captures": [
+    {
+      "earlier": 96897,
+      "kind": "CHECKPOINT_V2",
+      "length": 3965,
+      "phase": "adopted_acked",
+      "public": 88462
+    },
+    {
+      "earlier": 100906,
+      "kind": "COMPLETION_V1",
+      "length": 4725,
+      "phase": "adopted_acked",
+      "public": 92471
+    },
+    {
+      "earlier": 83333,
+      "kind": "READBACK_V1",
+      "length": 13520,
+      "phase": "adopted_acked",
+      "public": 74898
+    },
+    {
+      "earlier": 79326,
+      "kind": "CHECKPOINT_V2",
+      "length": 3965,
+      "phase": "adopted_pending",
+      "public": 70891
+    },
+    {
+      "earlier": 65454,
+      "kind": "READBACK_V1",
+      "length": 13826,
+      "phase": "adopted_pending",
+      "public": 57019
+    },
+    {
+      "earlier": 134065,
+      "kind": "CHECKPOINT_V2",
+      "length": 3665,
+      "phase": "retained_acked",
+      "public": 125630
+    },
+    {
+      "earlier": 137775,
+      "kind": "COMPLETION_V1",
+      "length": 4414,
+      "phase": "retained_acked",
+      "public": 129340
+    },
+    {
+      "earlier": 122182,
+      "kind": "READBACK_V1",
+      "length": 11838,
+      "phase": "retained_acked",
+      "public": 113747
+    },
+    {
+      "earlier": 118474,
+      "kind": "CHECKPOINT_V2",
+      "length": 3665,
+      "phase": "retained_pending",
+      "public": 110039
+    },
+    {
+      "earlier": 106267,
+      "kind": "READBACK_V1",
+      "length": 12160,
+      "phase": "retained_pending",
+      "public": 97832
+    }
+  ],
+  "historical_manifest_sha256": "20494674f908eb9b2565a561b5a5567abb5666b6fdfa450f8e89daf02dec31e7",
+  "independent_operator_verified": false,
+  "model_quality_verified": false,
+  "original_log_verified": false,
+  "original_refusal": "original native stdout changed",
+  "original_tests_executed": 0,
+  "production_activation": false,
+  "projected_tests": [
+    "test_acknowledged_output_does_not_invent_model_stop_or_episode_end",
+    "test_another_distinct_next_run_is_not_the_observed_original_run",
+    "test_capture_refuses_missing_or_duplicate_native_completion",
+    "test_changed_prior_evidence_is_refused_after_attacker_rehashes_every_receipt",
+    "test_cli_requires_all_five_materials_and_their_separate_pins",
+    "test_completed_bytes_require_exact_pin_and_bounded_original_codec",
+    "test_extra_rehashed_next_use_cannot_complete_twice",
+    "test_final_journal_and_use_fields_must_match_original_actor_after_rehash",
+    "test_final_stage_still_requires_original_actor_predecessor_and_time",
+    "test_foreign_original_completed_checkpoint_is_refused",
+    "test_original_native_terminal_bytes_bind_retained_and_adopted_use",
+    "test_original_pending_output_is_refused_even_with_completed_checkpoint",
+    "test_selection_cut_cannot_stand_in_for_final_receipt"
+  ],
+  "public_capture_manifest_sha256": "98555b1ee910b7e24b2185b66a6e79158ec320cefc0a8474479669b56a4b5ac8",
+  "public_log_sha256": "f5469040f3f54e4e65b62edf3224ca7e5c7e444ce20b8aa0f824ba2ec4214bdf",
+  "qualification": "HOLD_NO_GO",
+  "recorded_source_log_sha256": "dd87a08e99c8fd1f9d4aa3fff7032d71f8b429574cc8e590098af22245f4003e",
+  "retained_files": 30,
+  "scope": "public redacted projection in a disposable directory"
+}
