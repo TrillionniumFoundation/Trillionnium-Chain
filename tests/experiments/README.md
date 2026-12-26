@@ -125,6 +125,9 @@ transactions and useful model outcomes have different denominators.
 | Can a reader follow another generation? | [Slot handoff](cell_v10b_joint_handoff/README.md), [catalog handoff](cell_v10b_catalog_handoff/README.md) | Development transactions, cold reads and six-slot replay. |
 | Can records survive process handoff? | [Passive replica](cell_v10b_passive_replica/README.md), [writer reopen](cell_v10b_writer_reopen/README.md) | Same-operator experiments, including finite missing-piece recovery. |
 | What if durable effects arrive in different orders? | [In-flight](cell_v10b_inflight_accounting/README.md), [pre-copy](cell_v10b_pre_copy/README.md), [repair close](cell_v10b_repair_close/README.md) | Physical completion, journal observation, payment and expiration can occur in different processes. |
+| Can entry survive a CPU quota? | [Cold controls](v10b_quota_entry/README.md), [retained history](v10b_warm_entry/README.md) | Fixed release deadlines expose misses hidden by gating the next block on a busy reader. Warm entry shifts work to an earlier process. |
+| Which costs can be reduced? | [Account controls](v10b_account_cost_limits/README.md), [record reuse](v10b_record_handoff/README.md), [packet decoding](v10b_packet_reuse/README.md), [readback scopes](v10b_history_scope/README.md) | Wall and thread clocks can disagree. Identical suffix data does not establish that the second walk can be omitted. |
+| Can a repaired Cell survive a term change? | [Per-height reads](cell_v10b_height_reads/README.md), [two storage terms](cell_v10b_cross_term/README.md), [policy changes](cell_v10b_cross_policy/README.md) | Check the selected version, physical coverage and live authorization separately. The two devices had one operator. |
 
 ## Offline readback
 
@@ -370,6 +373,15 @@ python3 -B "$d"/v10b_mldsa_identity/annotate.py
 python3 -B "$d"/v10b_mldsa_identity/test_bind.py
 python3 -B "$d"/v10b_named_authority/compare.py
 python3 -B "$d"/v10b_named_authority/test_compare.py
+python3 -B "$d"/v10b_record_handoff/test_handoff.py
+python3 -B "$d"/cell_v10b_height_reads/verify.py
+python3 -B "$d"/cell_v10b_cross_term/verify.py
+python3 -B "$d"/v10b_packet_reuse/test_packet.py
+python3 -B "$d"/v10b_quota_entry/test_cuts.py
+python3 -B "$d"/cell_v10b_cross_policy/verify.py
+python3 -B "$d"/v10b_account_cost_limits/test_cost.py
+python3 -B "$d"/v10b_history_scope/test_scope.py
+python3 -B "$d"/v10b_warm_entry/test_handover.py
 ```
 
 Separately, run `python3 -B tests/experiments/public_pq_records/observe.py`.
