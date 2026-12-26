@@ -186,27 +186,67 @@ real-world training and operating costs are not measured. The 4-intake and
 This is a counterexample to decomposition-invariant attribution, not a cap bypass,
 forgery, unauthorized payer debit or independently governed public-network result.
 The [exact construction and successor conditions](details/NATIVE_MODEL_COMPOSITION_V4.md#retained-known-source-splitting-counterexample)
-preserve the public 25-row corpus, the existing profile and the source map. For this
-historical V4 profile, the required successor condition is source-level aggregation,
-omission and entitlement before an explicit authorized internal allocation. A
-passing V4 regression records the retained counterexample; it does not qualify
+preserve the public 25-row corpus, the existing profile and the source map. A fresh
+successor would need source-level aggregation, omission and entitlement before an
+explicit authorized internal allocation; identifying unknown common controllers
+and obtaining prospective evaluation remain separate obligations. A passing
+regression means that the counterexample was reproduced, not that the economic
+weakness was repaired or public economic security was qualified.
+
+## Existing V6 successors and the exact source-partition boundary
+
+The preceding successor requirement describes the retained V4 policy. Two
+separately selected development V6 profiles now implement source-level
+aggregation. They do not modify V4, upgrade the default profile or qualify
 public economic security.
 
-The explicitly selected `linear-factor-source-composition-dev-v6` profile now
-implements that known-source aggregation boundary. Its
-[source-composition owner](../../../trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs)
-uses the installed source/payee map to combine complete parent-relative updates,
-recomputes the full model, each source aggregate and each without-source model,
-and assigns each source's allocation weight to its configured representative.
-Other components of the same source receive zero allocation weight. The existing
-V4 profile and its historical observations remain unchanged.
+| Profile | Implemented allocation boundary |
+| --- | --- |
+| [Revision 17 source settlement](../../../trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs), [policy](../../../config/pon/model-composition-v6.json) | Aggregate complete parent-relative updates by installed source before source omission, positive-part valuation, one source-level floor and remaining-cap application. Divide each resulting gross source entitlement internally among its signed contribution owners. |
+| [Revision 18 full-source composition](../../../trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs), [policy](../../../config/pon/model-source-composition-v6.json) | Evaluate complete source aggregates and complete leave-source-out models. Allocate one positive leaf to the smallest contribution ID owned by the installed source's authorized payee; all other leaves of that source have zero weight. The original release owner retains funding, source caps, claims, maturity and refunds. |
 
-This bounded V6 implementation accepts two to four components and requires
-representable exact model composition. Under a fixed source map and unchanged
-source aggregates, its source-level entitlement is invariant to a permitted
-internal decomposition; transaction fees are still charged separately. It does
-not discover unknown common controllers or establish coalition resistance.
-Prospective acceptance, independent acceptance, Shapley fairness and public reward
-eligibility retain false qualification flags in the V6 record. The
-[single development plan](../../development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md)
-owns the remaining integrated funding, release, adoption and subsequent-use work.
+These profiles have distinct signed contexts, policies and state records.
+The maintained revision 17 policy admits one to four components; revision 18
+requires two to four components and two to four sources, within each profile's
+existing exact model and admission rules. The installed author-to-source and
+source-to-payee maps are explicit assumptions;
+they do not discover unknown common control.
+
+A limited invariant follows from the implemented arithmetic. Fix the profile,
+parent model $M$, source roster and installed identity map, evaluation tasks and
+policy, release context, budget and relevant starting source-cap state. Consider
+two representations that both pass admission and all required exact-arithmetic
+and model-representability checks. If each source has the same complete
+parent-relative update
+$\Delta_s=\sum_{i\in s}(M_i-M)$, then both representations derive the same
+complete model $M+\sum_s\Delta_s$, source-only models $M+\Delta_s$, and
+source-omission models $M+\sum_{t\ne s}\Delta_t$. Deterministic evaluation
+therefore gives the same source weights and gross source entitlements under
+the fixed profile. Revision 17 applies
+$\min(\mathrm{remaining\ cap}_s,\lfloor B w_s/\sum_t w_t\rfloor)$
+once per source, with a zero-total-weight refund; an admitted revision 18
+release applies its one source floor through the authorized representative
+leaf. The premise excludes intermediate clipping; failed evaluation is
+rejected rather than assigned zero utility.
+
+This statement does not equate admission outcomes for arbitrary partitions,
+component identities, internal allocation roots, transaction fees or net
+profit. It does not prove unknown-source Sybil resistance, coalition-proof
+incentives, truthful contribution, Shapley fairness or future model benefit.
+
+The [retained exact-C observation](../../../evidence/chain-source-composition-v6-20261112-6478/README.md)
+identifies execution commit `b5c193ad6695bd883c0554da3bc9365364bb4478`
+and tree `9c62b7aa114f1f3cf68b8136b75de3ccb64c0490`. Its original signed-M06
+V6 observation used 2, 3 and 4 total components: the same known source received
+66,666 gross in every case, the other source received 33,333, and one unit
+remained as refund dust. After that source's actual transaction fees, its net
+was 60,051, 56,980 and 53,941 respectively. This is a finite historical
+partition/funding observation, not a new execution on the current source,
+an adversarial cost lower bound or a public economic-security certificate.
+
+That evidence retains the old V4 failure. Its nonzero-parent V6 control is a
+derivation unit test; a complete second-generation signed funding/claim/refund
+trace remains open. The cold-reopen observation leaves the current model
+unadopted. A complete PNW1 release/adoption chain, independent future-task
+benefit and unknown-controller attribution remain unqualified. All existing
+HOLD and false production/public-reward qualifications remain unchanged.
