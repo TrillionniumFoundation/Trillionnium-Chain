@@ -1,0 +1,113 @@
+// Test-only reader. No routes from the production owner or admission code.
+struct DepLease<'r, 'd> {
+    handle: Option<rusqlite::CachedStatement<'d>>,
+    slot: Option<&'r mut Option<rusqlite::CachedStatement<'d>>>,
+}
+impl<'r, 'd> std::ops::Deref for DepLease<'r, 'd> {
+    type Target = rusqlite::CachedStatement<'d>;
+    fn deref(&self) -> &Self::Target {
+        self.handle.as_ref().unwrap()
+    }
+}
+impl<'r, 'd> std::ops::DerefMut for DepLease<'r, 'd> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        self.handle.as_mut().unwrap()
+    }
+}
+impl Drop for DepLease<'_, '_> {
+    fn drop(&mut self) {
+        if let Some(slot) = self.slot.take() {
+            let mut handle = self.handle.take().unwrap();
+            handle.clear_bindings();
+            *slot = Some(handle);
+        }
+    }
+}
+
+struct DepPlans<'d> {
+    db: &'d Connection,
+    retain: bool,
+    probe: bool,
+    calls: [u64; 4],
+    opens: [u64; 4],
+    steps: Vec<[u64; 7]>,
+    progress: &'d std::cell::Cell<u64>,
+    slots: [Option<rusqlite::CachedStatement<'d>>; 4],
+}
+
+impl<'d> DepPlans<'d> {
+    fn prepare_cached(&mut self, sql: &'static str) -> rusqlite::Result<DepLease<'_, 'd>> {
+        let i = match sql {
+            "SELECT substr(data,1,?) FROM native_state_commitments WHERE block=?" => 0,
+            NATIVE_BLOCK_SQL => 1,
+            NATIVE_PARENT_SQL => 2,
+            DELTA_ROWS_SQL => 3,
+            _ => unreachable!(),
+        };
+        self.calls[i] += 1;
+        let handle = match self.slots[i].take() {
+            Some(handle) => handle,
+            None => {
+                self.opens[i] += 1;
+                self.db.prepare_cached(sql)?
+            }
+        };
+        let slot = if self.retain { Some(&mut self.slots[i]) } else { None };
+        Ok(DepLease { handle: Some(handle), slot })
+    }
+}
+
+impl super::Node {
+    #[doc(hidden)]
+    pub fn dev_dep_walks(&self, snapshot: impl Fn() -> Vec<u64>)
+        -> (Vec<(usize, usize, usize, u64, u64, [u64; 4], [u64; 4], Vec<u64>, Vec<u64>, Vec<u64>)>,
+            Vec<[u64; 7]>)
+    {
+        assert!(self.db.is_autocommit());
+        let (head, height) = self.active().unwrap();
+        let tx = self.db.unchecked_transaction().unwrap();
+        let mut results = Vec::new();
+        let mut log = Vec::new();
+        let cache = Some(&self.authenticated_arithmetic);
+        let orders = [[0,1,2], [2,1,0], [1,2,0], [0,2,1], [2,0,1], [1,0,2]];
+        // The first full pass records the dependency progression and warms the snapshot.
+        for (round, order) in std::iter::once(&[3usize][..])
+            .chain(orders.iter().cycle().take(12).map(|triplet| &triplet[..])).enumerate()
+        {
+            for (pos, &mode) in order.iter().enumerate() {
+                let before = snapshot();
+                let count = std::cell::Cell::new(0u64);
+                let mut progress = || {
+                    count.set(count.get() + 1);
+                    Ok(())
+                };
+                let start = std::time::Instant::now();
+                let (calls, opens) = if mode == 0 {
+                    verify_history_with_readback(&tx, &self.settings, head, &mut progress, cache, None).unwrap();
+                    ([0;4], [0;4])
+                } else {
+                    let mut plans = DepPlans {
+                        db: &tx, retain: mode == 2, probe: mode == 3, calls: [0;4], opens: [0;4],
+                        steps: Vec::new(), progress: &count, slots: [None,None,None,None],
+                    };
+                    dep_verify_history_with_readback(&mut plans, &tx, &self.settings,
+                                                     head, &mut progress, cache, None).unwrap();
+                    if mode == 3 {
+                        log = std::mem::take(&mut plans.steps);
+                    }
+                    (plans.calls, plans.opens)
+                };
+                let elapsed = u64::try_from(start.elapsed().as_nanos()).unwrap();
+                let after = snapshot();
+                let diff = before[..72].iter().zip(&after[..72])
+                    .map(|(a, b)| b.checked_sub(*a).unwrap()).collect::<Vec<_>>();
+                results.push((round, pos, mode, elapsed, count.get(), calls, opens,
+                              before[72..].to_vec(), diff, after[72..].to_vec()));
+            }
+        }
+        tx.commit().unwrap();
+        assert_eq!(self.active().unwrap(), (head, height));
+        assert_eq!(log.len() as u64, height + 1);
+        (results, log)
+    }
+}
