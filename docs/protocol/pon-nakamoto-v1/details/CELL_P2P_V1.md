@@ -557,17 +557,31 @@ Cells in the network. Local inference still needs the active weights and KV/
 activation memory. Remote execution of missing layers is a separate compute,
 privacy and latency protocol, not implemented by P2P byte fetch.
 
-BitTorrent v2 wire compatibility, a DHT and persistent request multiplexing are
-**reviewable PN5 adapter options**. Explicit TCQ2/TCS2 currently implements
-bounded sequential reuse, not multiplexing, and TCI1/TIS1 implements bounded
-inventory hints. Neither replaces the default TCQ1/TCS1 profile or the
-development rendezvous. Benchmark these profiles against the current serial and
-four-worker configurations using the same release, cached prefix, hosts, network
-faults, concurrency and total budgets. Record setup cost, verified useful MB/s,
+The original TCQ1/TCS1 profile above remains configured-peer transport.
+TCQ2/TCS2 adds bounded sequential reuse, and TCI1/TIS1 adds bounded inventory
+hints. Separate opt-in [BEP52 TCP](../../../development/specs/pon/CELL_BEP52_PEER_V1.md)
+and [larger storage-piece](../../../development/specs/pon/CELL_STORAGE_CAPACITY_V2.md)
+APIs are implemented, including explicit request windows and parallel peers.
+The [read-only DHT lookup](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs)
+can follow policy-admitted hints within one finite session; it does not start
+a DHT server, announce a provider or dial returned TCP endpoints automatically.
+These APIs do not silently replace the default transport or release owner.
+
+The retained [libtorrent interoperability observation](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/4922a13bfd0573c6a0a817d0c0124453d052e2e5/evidence/bep52-libtorrent-interop-20261207-7dca/README.md)
+records scoped localhost transfer with libtorrent 2.0.13 and the separate 2.0.12
+tail incompatibility. It is historical evidence for its fixed executable and
+inputs, not a new execution on the current source. An always-running public
+swarm, independently operated custody, sustained repair and ordinary Hepta
+admission remain separate PN3/PN5 qualification work.
+
+Compare profiles using the same release, cached prefix, hosts, network,
+concurrency and total reservations. Record setup cost, verified useful MB/s,
 time to complete the least-available mandatory object, CPU/RSS/disk cost and
-honest service under flash crowds; higher raw socket throughput alone fails the
-comparison. A rare-piece scheduler must use bounded observations and queues;
-untrusted availability claims cannot create unbounded probes or work.
+complete-release failures, and honest service under flash crowds. A rare-piece
+scheduler must use bounded observations and queues; untrusted availability
+claims cannot create unbounded probes or work. A bounded inventory or DHT hint is not a measured
+supply guarantee, and higher raw socket throughput alone does not qualify the
+complete version.
 
 Deliver discovery after PN3 works with configured providers. Use a separately
 versioned peer/provider envelope with bounded TTL, candidate count, lookup hops,
