@@ -3895,6 +3895,23 @@
         "hia/platform/worker_journal_write_aarch64_v1/adapter_linux_aarch64.S",
         "hia/platform/worker_journal_write_aarch64_v1/authoring/generate.py"
       ]
+    },
+    {
+      "id": "platform/worker-journal-replace-aarch64-v1",
+      "sources": [
+        "hia/platform/worker_journal_replace_aarch64_v1/emitter.hepta"
+      ],
+      "tests": [
+        "hia/tests/test_worker_journal_replace.py",
+        "hia/platform/worker_journal_replace_aarch64_v1/CONTRACT.md",
+        "hia/platform/worker_journal_replace_aarch64_v1/adapter_linux_aarch64.S",
+        "hia/platform/worker_journal_replace_aarch64_v1/authoring/generate.py",
+        "hia/platform/worker_journal_replace_aarch64_v1/layout-required.ld",
+        "hia/platform/worker_journal_replace_aarch64_v1/normal_linux_aarch64.inc"
+      ],
+      "retirement_accepted": false,
+      "node_integration_complete": false,
+      "scope": "Linux AArch64 journal CAS/replace native foundation with the original six-word borrowed callable ABI and persistent ordinary stdin/stdout protocol. The source-owned HIA constructor emits the complete 74,256-byte owner and retains the exact Lock and Reader payloads. Four actual linked objects compose that owner, the already qualified atomic Writer, and the two unchanged original HIA business cores through explicitly qualified actual-slice entries. Eleven actual constructor calls, 24 native composition commands, all five original semantic tests (48 Rust/native pairs, 59 observations and 118 processes), and 42 entry-domain refusals with 14 original-Core comparisons passed under the recorded original budgets. All original Rust dependency and compiler inputs, failures, source bytes and operating-system observations remain retained. Literal platform ISA is not counted as rewritten business HIA. This record does not claim Cargo selection, a self-hosted ARM compiler, whole Worker/Node/chain completion, production activation or legacy retirement. The six published product sources preserve the qualified bytes; only this ownership record and its existing corpus Git-object registration are projected after qualification."
     }
   ],
   "production_activation": false,
