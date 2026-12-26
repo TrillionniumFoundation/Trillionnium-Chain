@@ -45,6 +45,8 @@ transactions and useful model outcomes have different denominators.
 | Can both funding stages wait for confirmation? | [Reservation calendar](cell_funding_pipeline/README.md) | 128 fresh cases. The width-dependent rule covered 32/32 selected cases with 12 fewer tasks than the universal reserve. It gave up 36 blocks of aggregate coverage. |
 | Can a client save work by waiting? | [Schedule proof](confirmation_schedule/README.md), [native comparison](confirmation_native_schedule/README.md) | In twelve mixed cases a three-block allowance cut query CPU but raised logical p95 from 60 to 90 seconds. At 256 items per block, both schedules issued identical requests. |
 | Does a single shared cache finish sooner? | [Four policies and restart](cell_shared_store/README.md), [ext4 and tmpfs pairs](cell_store_disk/README.md) | Shared first passes finished 6/16. All ten retries needed new grants. Direct writes won all eight ext4 pairs on the second host. |
+| Do storage payments cover the receipt fees? | [Native debits, credits and restart](cell_service_payment/README.md) | A provider collecting the original 1,000 units spent 1,372 on receipts. Across 40 cases, 144 payments were confirmed and reread. Four cases withheld all settlement. |
+| Can two-version replicas meet a deadline? | [Correlated domain model](cell_domain_coverage/README.md) | A one-domain loss requires 49 slots for the best aligned placement. The 45-slot construction assumes cross-version piece selection and greater storage. |
 
 ## Offline readback
 
@@ -123,6 +125,9 @@ python3 -B "$d"/confirmation_native_schedule/verify.py
 python3 -B "$d"/confirmation_native_schedule/test_verify.py
 python3 -B "$d"/cell_shared_store/verify.py
 python3 -B "$d"/cell_store_disk/verify.py
+python3 -B "$d"/cell_service_payment/verify.py
+python3 -B "$d"/cell_service_payment/test_verify.py
+python3 -B "$d"/cell_domain_coverage/verify.py
 python3 -B formal/throughput-v1/test_release_capacity.py
 python3 -B formal/throughput-v1/test_release_admission.py
 ```
