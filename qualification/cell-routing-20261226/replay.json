@@ -1,0 +1,155 @@
+{
+  "domains": {
+    "airline": {
+      "failure_reasons": {
+        "claude": [
+          "replies",
+          "old"
+        ],
+        "gpt": [
+          "all",
+          "uniform",
+          "reply",
+          "tools"
+        ],
+        "mini": [
+          "reply"
+        ],
+        "o4": [
+          "replies"
+        ]
+      },
+      "groups": 10,
+      "positions": 1607,
+      "versus": {
+        "all": {
+          "losses": 3,
+          "macro_delta": "1010762895084436072457/89413106915680932384000",
+          "minimum_leave_one_task_out": "7499803670810611789/2117678848002969451200",
+          "ties": 1,
+          "wins": 6,
+          "worst_task_delta": "-51589/978380"
+        },
+        "reply": {
+          "losses": 2,
+          "macro_delta": "426470003009962964729/22353276728920233096000",
+          "minimum_leave_one_task_out": "-107077776528702749417/40235898112056419572800",
+          "ties": 0,
+          "wins": 8,
+          "worst_task_delta": "-12936951/42070340"
+        },
+        "shared": {
+          "losses": 3,
+          "macro_delta": "56848854994760125211/2554660197590883782400",
+          "minimum_leave_one_task_out": "68768508952567817/6476603317836043392",
+          "ties": 1,
+          "wins": 6,
+          "worst_task_delta": "-187/2208"
+        },
+        "single": {
+          "losses": 1,
+          "macro_delta": "1178073058396913374231/22353276728920233096000",
+          "minimum_leave_one_task_out": "1541293295458539288737/40235898112056419572800",
+          "ties": 1,
+          "wins": 8,
+          "worst_task_delta": "-811/32016"
+        },
+        "uniform": {
+          "losses": 2,
+          "macro_delta": "7683039738415004832989/619013817108560301120000",
+          "minimum_leave_one_task_out": "800038053795222663007/102006502255917683424000",
+          "ties": 0,
+          "wins": 8,
+          "worst_task_delta": "-271037/5762880"
+        }
+      }
+    },
+    "retail": {
+      "failure_reasons": {
+        "claude": [
+          "all",
+          "uniform",
+          "single",
+          "replies"
+        ],
+        "gpt": [
+          "all",
+          "uniform",
+          "replies"
+        ],
+        "mini": [
+          "all"
+        ],
+        "o4": []
+      },
+      "groups": 23,
+      "positions": 4692,
+      "versus": {
+        "all": {
+          "losses": 14,
+          "macro_delta": "-24116301912936724458252449/3914390826483905134153987200",
+          "minimum_leave_one_task_out": "-27232217039677221912332849/3744199920984604910929900800",
+          "ties": 1,
+          "wins": 8,
+          "worst_task_delta": "-155111/4917744"
+        },
+        "reply": {
+          "losses": 0,
+          "macro_delta": "364811767320263287892641901473/1952498144250171880916008815360",
+          "minimum_leave_one_task_out": "19480019442395302479649332569/109859230622771819386578501120",
+          "ties": 0,
+          "wins": 23,
+          "worst_task_delta": "27563/619080"
+        },
+        "shared": {
+          "losses": 7,
+          "macro_delta": "18372112241522455862358713/926672114024761215432372480",
+          "minimum_leave_one_task_out": "153062463019530438266747221/8686543816684283393357369856",
+          "ties": 0,
+          "wins": 16,
+          "worst_task_delta": "-13/450"
+        },
+        "single": {
+          "losses": 3,
+          "macro_delta": "2805800830638727956769292783/75678222645355499260310419200",
+          "minimum_leave_one_task_out": "36143836101553328504169391/1113659463677472229917611520",
+          "ties": 0,
+          "wins": 20,
+          "worst_task_delta": "-3199/71760"
+        },
+        "uniform": {
+          "losses": 9,
+          "macro_delta": "14331889855871351610440651201/3405520019040997466713968864000",
+          "minimum_leave_one_task_out": "73571648764754061055768877/24492134821478242650443712000",
+          "ties": 0,
+          "wins": 14,
+          "worst_task_delta": "-30949/1217700"
+        }
+      }
+    }
+  },
+  "equal_domain_delta": {
+    "all": "1900928007109400670794012812483/739160011751850783489631908672000",
+    "reply": "532733165396849039402884874885273/5174120082262955484427423360704000",
+    "shared": "1555152176952327410561038882939/73916001175185078348963190867200",
+    "single": "77420258124106486019385065617609/1724706694087651828142474453568000",
+    "uniform": "1289921416119356804817318107785847/155223602467888664532822700821120000"
+  },
+  "groups": 33,
+  "joint_passes": 1,
+  "missing": [
+    "fresh_challenges",
+    "consumer_outcomes",
+    "priced_resources",
+    "independent_execution_and_permissions",
+    "installation_readback"
+  ],
+  "positions": 6299,
+  "source": "2debe5e2f61fdc00d252d2461b03d4e057e9dd3b",
+  "status": "historical_simulation_only",
+  "verified_inputs": {
+    "airline": "a1aaf6867b19694da5f70f9a190415c51105a7b52e9fa82e849f63d56a0d5472",
+    "results": "5889168935c11338c24f74f04d5eff20125c74a10502fcf83ea44c7e6d94b743",
+    "retail": "ca01457a954ffe26f08fefb6f05b8adb0897413fbd316a2033efd4e58dc5436c"
+  }
+}
