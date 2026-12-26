@@ -1,0 +1,218 @@
+{
+  "modules": {
+    "1": {
+      "build": {
+        "artifact_bytes": 21352,
+        "artifact_sha256": "47d66c27ea64ebc89b2bd4beffd43506a0ef401ca47869366fac93e340d4d9f1",
+        "backend": "pinned-native-selfhost",
+        "compiler_wire_sha256": "23142ca752d60a99c876f5c03b03eb4b319356ab67c1920d42e6cbeed148334c",
+        "core_sha256": "06aac890597651d69cf6938cfa4cd0d5ea6f8424efe1b59d8d5c37493c3f359e",
+        "fallback_used": false,
+        "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+        "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+        "object_sha256": "bfeb99dbda4bfc5bea53348a5f42bf26c2ac88bb466ed4be3603db139bd319a5",
+        "python_emitter_used": false
+      },
+      "provenance": {
+        "candidate_revision": "f11f84e83efb62e46dd8e1b23fc58fb041af00ec",
+        "compiler_binding_scope": "original candidate binding; not rerun full compiler qualification",
+        "compiler_binding_sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "source_git_blob": "24b06341ac255eba900059876580e3827e7fa537",
+        "source_path": "hia/src/verification/q24_ridge_residual.hepta",
+        "source_sha256": "119ad27b202b264a6ff0cc2c236219e77bed7246e11b3db910f7c3d080837fba",
+        "toolchain_lock_sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "toolchain_tracked_clean": true
+      },
+      "source": "e9ffb86a538a36a79fa9d91c5c9ca855746534c9bc4bf6a5047c0d3f09156d51"
+    },
+    "2": {
+      "build": {
+        "artifact_bytes": 25448,
+        "artifact_sha256": "01e9062cf918112644f0f67ee74bffc3266717f6a6ed645636b2c7d8fde5b564",
+        "backend": "pinned-native-selfhost",
+        "compiler_wire_sha256": "e1bafb037a7eba2446d69f478bf8ab6ea6a90af5b921a2e7bdfbf1bc7c0d63a1",
+        "core_sha256": "05466b84f090841de148a72148fe7079da9f764ace8e194019fdbc8e5b70560a",
+        "fallback_used": false,
+        "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+        "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+        "object_sha256": "83ff5346eab54b86a11b6aa21ec2489fb5bbc1dbb3f773e09709f180e4346312",
+        "python_emitter_used": false
+      },
+      "provenance": {
+        "candidate_revision": "f11f84e83efb62e46dd8e1b23fc58fb041af00ec",
+        "compiler_binding_scope": "original candidate binding; not rerun full compiler qualification",
+        "compiler_binding_sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "source_git_blob": "24b06341ac255eba900059876580e3827e7fa537",
+        "source_path": "hia/src/verification/q24_ridge_residual.hepta",
+        "source_sha256": "119ad27b202b264a6ff0cc2c236219e77bed7246e11b3db910f7c3d080837fba",
+        "toolchain_lock_sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "toolchain_tracked_clean": true
+      },
+      "source": "9644be4dcdcb8c393c90a69e475a1431a3872c8e45c6d4f5e8b73fdeea946703"
+    },
+    "4": {
+      "build": {
+        "artifact_bytes": 25448,
+        "artifact_sha256": "9499ad3013d1eef277d5535d50a1b6a3486f25ab286b4e84946db5182e4916b2",
+        "backend": "pinned-native-selfhost",
+        "compiler_wire_sha256": "e9577b12ef46c0bb11fc72f63740ae567dd721817e7ea89a862311ce2497652d",
+        "core_sha256": "1d907de288c66a2bf480ef18d897b271df5ff40811fe2358163e6d8381b0adb0",
+        "fallback_used": false,
+        "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+        "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+        "object_sha256": "4199f5c5dd5eb6accc1ceaa27bb726bb518c51ee2095bf2b7986ed067d21b37c",
+        "python_emitter_used": false
+      },
+      "provenance": {
+        "candidate_revision": "f11f84e83efb62e46dd8e1b23fc58fb041af00ec",
+        "compiler_binding_scope": "original candidate binding; not rerun full compiler qualification",
+        "compiler_binding_sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "source_git_blob": "24b06341ac255eba900059876580e3827e7fa537",
+        "source_path": "hia/src/verification/q24_ridge_residual.hepta",
+        "source_sha256": "119ad27b202b264a6ff0cc2c236219e77bed7246e11b3db910f7c3d080837fba",
+        "toolchain_lock_sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "toolchain_tracked_clean": true
+      },
+      "source": "8948732fefad020416efc7fa056e1047806d5dedf6d40d9102a6113966447733"
+    },
+    "8": {
+      "build": {
+        "artifact_bytes": 25448,
+        "artifact_sha256": "ed448bde76902c920972904559fb2bbadb4a983a62fe23927e4c78f3b12892f0",
+        "backend": "pinned-native-selfhost",
+        "compiler_wire_sha256": "a39814c844ab6f01ea0bd960acb34d8193e144dd9a2aa58a18d62031cd06aa30",
+        "core_sha256": "fa7e0cdb293cb771c575ff7b26c7a5c600e0254c943709f6a2ba5af446f55361",
+        "fallback_used": false,
+        "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+        "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+        "object_sha256": "4b2a8de0c6ae0b34159796f3f2628934c55829ee2500f62f06c8d1b6c3be6622",
+        "python_emitter_used": false
+      },
+      "provenance": {
+        "candidate_revision": "f11f84e83efb62e46dd8e1b23fc58fb041af00ec",
+        "compiler_binding_scope": "original candidate binding; not rerun full compiler qualification",
+        "compiler_binding_sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "source_git_blob": "24b06341ac255eba900059876580e3827e7fa537",
+        "source_path": "hia/src/verification/q24_ridge_residual.hepta",
+        "source_sha256": "119ad27b202b264a6ff0cc2c236219e77bed7246e11b3db910f7c3d080837fba",
+        "toolchain_lock_sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "toolchain_tracked_clean": true
+      },
+      "source": "2dab2dddac48c7a8a9d6f62b59d923272384a618e0c3eb83e985985426326628"
+    }
+  },
+  "outputs": {
+    "bad-magic": [
+      100,
+      "2bbe19e9974944cac3df86b35e48b8675356588e58cb60f7e88099bc01a5f199"
+    ],
+    "biased-class": [
+      101,
+      "2bbe19e9974944cac3df86b35e48b8675356588e58cb60f7e88099bc01a5f199"
+    ],
+    "cancellation": [
+      0,
+      "8e5a998f4c5d826dd521f06e84ed934c811057408f5055f1566561a136806310"
+    ],
+    "class10": [
+      101,
+      "2bbe19e9974944cac3df86b35e48b8675356588e58cb60f7e88099bc01a5f199"
+    ],
+    "empty": [
+      102,
+      "2bbe19e9974944cac3df86b35e48b8675356588e58cb60f7e88099bc01a5f199"
+    ],
+    "empty-count": [
+      100,
+      "2bbe19e9974944cac3df86b35e48b8675356588e58cb60f7e88099bc01a5f199"
+    ],
+    "excess": [
+      100,
+      "2bbe19e9974944cac3df86b35e48b8675356588e58cb60f7e88099bc01a5f199"
+    ],
+    "feature": [
+      101,
+      "2bbe19e9974944cac3df86b35e48b8675356588e58cb60f7e88099bc01a5f199"
+    ],
+    "first": [
+      101,
+      "2bbe19e9974944cac3df86b35e48b8675356588e58cb60f7e88099bc01a5f199"
+    ],
+    "intercept": [
+      101,
+      "2bbe19e9974944cac3df86b35e48b8675356588e58cb60f7e88099bc01a5f199"
+    ],
+    "maximum": [
+      0,
+      "d5f31371689520e9b5d08dd08c8236a5d74c5a46171f8f5bf8a6f1bcc7ada6cc"
+    ],
+    "missing": [
+      102,
+      "2bbe19e9974944cac3df86b35e48b8675356588e58cb60f7e88099bc01a5f199"
+    ],
+    "mixed": [
+      0,
+      "f1fce21d0ad699d466d1311bfa593a7b7ca7272a48eaec961c2ab1df22aa7fab"
+    ],
+    "more": [
+      102,
+      "2bbe19e9974944cac3df86b35e48b8675356588e58cb60f7e88099bc01a5f199"
+    ],
+    "one": [
+      0,
+      "fb6483a69ee02b2578d5caa26536685109da9f1aa912c29810c30935e00dbb5e"
+    ],
+    "pair": [
+      0,
+      "2b4b0b66da07ae68d121b952629b789c730d51dbe44a54afe294d3d6f12f4ade"
+    ],
+    "partial": [
+      102,
+      "2bbe19e9974944cac3df86b35e48b8675356588e58cb60f7e88099bc01a5f199"
+    ],
+    "random1": [
+      0,
+      "f8d28dbff877ef8277625b5d28f390e9152622cef9acb918f27195c533c8a78a"
+    ],
+    "random128": [
+      0,
+      "419498cb2a2b1fe7b1e279299cbe73d3d2e5d09d974f9b0b80a4e038f23e80a4"
+    ],
+    "random2": [
+      0,
+      "c0c767c1d4ddf10cd4e176eb3fe80ce6cd349ce3fb89317f48c17a9dd59a6c86"
+    ],
+    "random257": [
+      0,
+      "7595b3ff75f947a8539c99ce215849719fefefb5a6764bfe6c326e30de41697b"
+    ],
+    "random3": [
+      0,
+      "23e51978ccf3375e63906bf8919d94140cc8e17c3c90f53b1f5b9faf3b35e2ed"
+    ],
+    "random31": [
+      0,
+      "431036315647695aae643fbd2ae5bc08a88b2089770a090cdbe8468fef64729a"
+    ],
+    "random63": [
+      0,
+      "f3bfa6905007926dc44dba2be4bfcec7bcb25f97edb1a11dfac06c0f05d2c658"
+    ],
+    "random7": [
+      0,
+      "36aa1bacc0c6e9d9b000d54cfdbfa129a3846de6f2f77e25d9a55a47a8c38be6"
+    ],
+    "small-output": [
+      102,
+      "b904be043116c7900cc6d60afa168a24ac1dbe6c5897995281d2e2123a07ce6f"
+    ]
+  }
+}

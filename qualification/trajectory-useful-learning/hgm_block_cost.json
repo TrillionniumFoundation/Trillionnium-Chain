@@ -1,0 +1,317 @@
+{
+  "build": {
+    "1": 147805240,
+    "2": 105155671,
+    "4": 105640530,
+    "8": 155982550
+  },
+  "initial": {
+    "1": {
+      "calls": {
+        "bad-magic": 1022,
+        "biased-class": 3134,
+        "cancellation": 819557795,
+        "class10": 2944,
+        "empty": 1572,
+        "empty-count": 1021,
+        "excess": 2905,
+        "feature": 2975,
+        "first": 962,
+        "intercept": 3204,
+        "maximum": 1031628037,
+        "missing": 1252,
+        "mixed": 690605255,
+        "more": 1102,
+        "one": 221838,
+        "pair": 262508,
+        "partial": 1522,
+        "random1": 199805,
+        "random128": 6461016,
+        "random2": 271982,
+        "random257": 9455125,
+        "random3": 319322,
+        "random31": 1608379,
+        "random63": 3144571,
+        "random7": 494592,
+        "small-output": 6089
+      },
+      "native": 2564259929,
+      "worker": 2724441685
+    },
+    "2": {
+      "calls": {
+        "bad-magic": 1883,
+        "biased-class": 4266,
+        "cancellation": 506577276,
+        "class10": 4306,
+        "empty": 3074,
+        "empty-count": 1893,
+        "excess": 1633,
+        "feature": 4246,
+        "first": 1742,
+        "intercept": 4426,
+        "maximum": 625945748,
+        "missing": 2694,
+        "mixed": 489003295,
+        "more": 1863,
+        "one": 136802,
+        "pair": 146116,
+        "partial": 4226,
+        "random1": 190341,
+        "random128": 3746185,
+        "random2": 182590,
+        "random257": 7539270,
+        "random3": 218403,
+        "random31": 991878,
+        "random63": 1936045,
+        "random7": 342457,
+        "small-output": 9283
+      },
+      "native": 1637001941,
+      "worker": 1791114721
+    },
+    "4": {
+      "calls": {
+        "bad-magic": 1052,
+        "biased-class": 3515,
+        "cancellation": 665445413,
+        "class10": 3195,
+        "empty": 1502,
+        "empty-count": 1121,
+        "excess": 1061,
+        "feature": 2884,
+        "first": 3505,
+        "intercept": 2895,
+        "maximum": 388327465,
+        "missing": 2634,
+        "mixed": 468973877,
+        "more": 1342,
+        "one": 174668,
+        "pair": 172676,
+        "partial": 4417,
+        "random1": 133768,
+        "random128": 4516049,
+        "random2": 141109,
+        "random257": 7625869,
+        "random3": 200286,
+        "random31": 874734,
+        "random63": 2007850,
+        "random7": 246695,
+        "small-output": 9875
+      },
+      "native": 1538879457,
+      "worker": 1718508671
+    },
+    "8": {
+      "calls": {
+        "bad-magic": 1893,
+        "biased-class": 5358,
+        "cancellation": 451025940,
+        "class10": 4387,
+        "empty": 2083,
+        "empty-count": 2353,
+        "excess": 1823,
+        "feature": 4076,
+        "first": 1612,
+        "intercept": 5178,
+        "maximum": 440779475,
+        "missing": 1943,
+        "mixed": 690989374,
+        "more": 2144,
+        "one": 166977,
+        "pair": 179195,
+        "partial": 2353,
+        "random1": 148710,
+        "random128": 3539465,
+        "random2": 175850,
+        "random257": 6970560,
+        "random3": 206726,
+        "random31": 949735,
+        "random63": 1801915,
+        "random7": 285653,
+        "small-output": 13119
+      },
+      "native": 1597267897,
+      "worker": 1848340412
+    }
+  },
+  "median": {
+    "1": 2621188474,
+    "2": 1469158005,
+    "4": 1418653138,
+    "8": 1261719338
+  },
+  "repeat": {
+    "calls": {
+      "bad-magic": 1552,
+      "biased-class": 4717,
+      "cancellation": 401435722,
+      "class10": 3926,
+      "empty": 1943,
+      "empty-count": 2474,
+      "excess": 1452,
+      "feature": 3865,
+      "first": 1512,
+      "intercept": 3936,
+      "maximum": 452551623,
+      "missing": 1732,
+      "mixed": 397335223,
+      "more": 1482,
+      "one": 263249,
+      "pair": 177412,
+      "partial": 2514,
+      "random1": 158825,
+      "random128": 3134959,
+      "random2": 168980,
+      "random257": 6323097,
+      "random3": 195069,
+      "random31": 919791,
+      "random63": 1679335,
+      "random7": 287446,
+      "small-output": 11317
+    },
+    "native": 1264673153,
+    "worker": 1593032516
+  },
+  "trials": [
+    {
+      "order": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "times": {
+        "1": {
+          "calls": {
+            "cancellation": 871247090,
+            "maximum": 899213282,
+            "mixed": 1005626060
+          },
+          "native": 2776086432,
+          "worker": 2973937727
+        },
+        "2": {
+          "calls": {
+            "cancellation": 499215938,
+            "maximum": 505226886,
+            "mixed": 513660037
+          },
+          "native": 1518102861,
+          "worker": 1705023898
+        },
+        "4": {
+          "calls": {
+            "cancellation": 459612465,
+            "maximum": 422974738,
+            "mixed": 421695056
+          },
+          "native": 1304282259,
+          "worker": 1498212648
+        },
+        "8": {
+          "calls": {
+            "cancellation": 423592003,
+            "maximum": 429863235,
+            "mixed": 408264100
+          },
+          "native": 1261719338,
+          "worker": 1422011023
+        }
+      }
+    },
+    {
+      "order": [
+        2,
+        4,
+        8,
+        1
+      ],
+      "times": {
+        "1": {
+          "calls": {
+            "cancellation": 849640272,
+            "maximum": 761679165,
+            "mixed": 826831372
+          },
+          "native": 2438150809,
+          "worker": 2595004881
+        },
+        "2": {
+          "calls": {
+            "cancellation": 480938556,
+            "maximum": 507589370,
+            "mixed": 480630079
+          },
+          "native": 1469158005,
+          "worker": 1665119561
+        },
+        "4": {
+          "calls": {
+            "cancellation": 428747379,
+            "maximum": 612303590,
+            "mixed": 430467204
+          },
+          "native": 1471518173,
+          "worker": 1627448501
+        },
+        "8": {
+          "calls": {
+            "cancellation": 403947794,
+            "maximum": 426786816,
+            "mixed": 375886021
+          },
+          "native": 1206620631,
+          "worker": 1385368661
+        }
+      }
+    },
+    {
+      "order": [
+        4,
+        8,
+        1,
+        2
+      ],
+      "times": {
+        "1": {
+          "calls": {
+            "cancellation": 930554162,
+            "maximum": 868517867,
+            "mixed": 822116445
+          },
+          "native": 2621188474,
+          "worker": 2794601902
+        },
+        "2": {
+          "calls": {
+            "cancellation": 504393861,
+            "maximum": 477620007,
+            "mixed": 484287162
+          },
+          "native": 1466301030,
+          "worker": 1625536304
+        },
+        "4": {
+          "calls": {
+            "cancellation": 434729937,
+            "maximum": 565595164,
+            "mixed": 418328037
+          },
+          "native": 1418653138,
+          "worker": 1661003206
+        },
+        "8": {
+          "calls": {
+            "cancellation": 529275593,
+            "maximum": 389900493,
+            "mixed": 464190194
+          },
+          "native": 1383366280,
+          "worker": 1594057094
+        }
+      }
+    }
+  ],
+  "winner": 8
+}
