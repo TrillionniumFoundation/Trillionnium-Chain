@@ -365,6 +365,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/pq-current-source-successor-v9.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/pq-current-source-successor-v9.json"
+        )),
+    ),
+    (
         "config/pon/pq-initial-root-material-required-tests-v1.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1720,6 +1727,62 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-data-availability/examples/quantized_window_selected_memo_positive_v1.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/real_model_release.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/real_model_release.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/real_model_release/consume.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/real_model_release/consume.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/real_model_release/driver.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/real_model_release/driver.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/real_model_release/prepare.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/real_model_release/prepare.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/real_model_release/serve.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/real_model_release/serve.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/real_model_retention.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/real_model_retention.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/real_model_retention/driver.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/real_model_retention/driver.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/real_model_retention/observe.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/real_model_retention/observe.rs"
         )),
     ),
     (

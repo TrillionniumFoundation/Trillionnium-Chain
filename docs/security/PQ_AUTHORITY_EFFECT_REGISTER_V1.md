@@ -687,3 +687,12 @@ refusals, exact route fields, bounded regular-file reads and all false
 qualification flags remain. These 44 paths are a curated inventory; source
 consistency supplies no complete call graph, runtime reachability or whole-chain
 security result. Earlier dated review records retain their original identities.
+
+## Bounded V8 current-source correspondence, 2026-12-26
+
+The seven reviewed route definitions, 44 required paths, historical lineage anchor and all HOLD/false qualification flags remain unchanged. The preceding current-content digest `a42390a0cb9517b651fcfc08db2c9c06ac7e95bf5d0579b3f1bd0e688b60bedc` is retained here as review history; the newly reviewed map is `4b83675ed22cd094f1917fa073a1480be943ca1c0c38ca7c6bff8df31f730f28`. Only two locked source files changed in V8:
+
+- `trillionnium/crates/trnm-pon-node/src/ingress.rs`: prior SHA-256 `4dc3565c11573ebfa399f1d3384592d040315982017d6d8dcdc3e2128dda6bd0`; current 224080 bytes, SHA-256 `ee818d07bd51b43eea64ae7ea19859fe77734b9c41df071e404b076bb17a6081`.
+- `trillionnium/crates/trnm-research-protocol/src/command.rs`: prior SHA-256 `e71870bb7a406dc625180477003de0bd99e8f8104bfc0b701eb1613d89bee35b`; current 12313 bytes, SHA-256 `6b696a2ace4d7831ad27cc62e00f31959b78f5e7046bb50b0b7f7d829e00f2c5`.
+
+The ingress edit applies the existing bounded-frame check at the direct authenticated-byte parser entrance and retains signature/canonical checks. The research command edit explicitly names a public signer sequence while preserving its legacy wire field and signed encoding. All other 42 source hashes and route categories remain byte-for-byte identical. The guard still rejects a substituted previous pair or arbitrary rehashed manifest. This is current source consistency only, not provenance authentication, runtime reachability, cryptographic acceptance or production qualification.

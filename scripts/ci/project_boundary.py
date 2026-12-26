@@ -136,6 +136,38 @@ PQ_V8_EXACT_SOURCE_BLOBS = {
     "trillionnium/crates/trnm-worker-agent/src/workflow_ops.rs": "b17653d42c821ce63223f53c51d1dc2b47ab2448"
 }
 
+PQ_V9_SUCCESSOR = 'config/pon/pq-current-source-successor-v9.json'
+PQ_V9_REVIEW = 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V9.json'
+PQ_V9_CHECK = 'scripts/ci/check_pq_current_source_successor_v9.py'
+PQ_V9_TEST = 'scripts/ci/test_pq_current_source_successor_v9.py'
+PQ_V9_PATHS = (PQ_V9_SUCCESSOR, PQ_V9_REVIEW, PQ_V9_CHECK, PQ_V9_TEST)
+PQ_V9_PREVIOUS = {
+    "commit": "56b7bce07de87ad83a063769ed6b27cc92496086",
+    "current_delta_sha256": "1d57ff5f255bf8f04e096b953800096eea1ac617e8e999a15c20312610146ec9",
+    "exact_entry_count": 616,
+    "manifest_blob": "638f038b29dc9e00700c76408b4bec381347f5f9",
+    "manifest_sha256": "8ed3d49f3a2f1edcd436b26549a4abfeba512b0468c978d7f55dda8aeb7c3c32",
+    "review_blob": "706a2a345908876fd15153bf2a05ecae9e175b63",
+    "review_sha256": "3871eaea1fb0512bcf9c0849cf6f7b158335ddd80996fdf0edf6ccb1ff6a16b6",
+    "tree": "84099909dbc47dfc4b2ec3307bc28739d447fc69"
+}
+PQ_V9_ENTRY_COUNT = 626
+PQ_V9_DELTA_PATHS_SHA256 = '37bd1c9c0e75b6e9418bed2e9860730115f61dca26c3db0e8cf4e98aabb3d544'
+PQ_V9_EXACT_SOURCE_BLOBS = {
+    "config/pon/pq-authority-effects-v1.json": "be3787e7d4abc63e21e76c1ccb2724aa4b2cb3e0",
+    "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md": "9c00ac5ff457a9ab6784dbcb40bc42a320860755",
+    "scripts/ci/pq_authority_effect_register.py": "31947aa2ac47d0f35d7cdb4a40d5a280804ad48d",
+    "scripts/ci/test_pq_authority_effect_register.py": "6b7f90f05072626a3eb96b1fad2b8a738405d7e1",
+    "trillionnium/crates/trnm-data-availability/examples/real_model_release.rs": "f66c79aef086eaca9e18fa896155b511d545dba2",
+    "trillionnium/crates/trnm-data-availability/examples/real_model_release/consume.rs": "eeb1532f65b77a65db1b9473811b33f15d3aa489",
+    "trillionnium/crates/trnm-data-availability/examples/real_model_release/driver.rs": "a3f37006199798950b66bc50807e9cf581ad9cee",
+    "trillionnium/crates/trnm-data-availability/examples/real_model_release/prepare.rs": "7fd6ce445359c337d9b551029371afe95a9a8d94",
+    "trillionnium/crates/trnm-data-availability/examples/real_model_release/serve.rs": "ae6d507dd82f368ea0c1463a912c7f0b626d9eba",
+    "trillionnium/crates/trnm-data-availability/examples/real_model_retention.rs": "4d820c1cd2c717570b3d6d386f5d019d1dc47e6a",
+    "trillionnium/crates/trnm-data-availability/examples/real_model_retention/driver.rs": "e11cb0bd4424400f2b7ac49f93904b59d4976839",
+    "trillionnium/crates/trnm-data-availability/examples/real_model_retention/observe.rs": "0e4caa8fdb4ab292b696374786106edd7e9ef220"
+}
+
 PQ_V3_PREVIOUS = {
     'commit': 'f75653064f39ad954fff69477589c82ded9c86db',
     'tree': '0480ff44b29cea352cc5c528435a3a62d224a89b',
@@ -238,6 +270,12 @@ def require_pq_source_pins(mode, head):
     projected = {}
     # Any v3 publication marker selects the strict v3 route; no old-v2
     # fallback can excuse a partial or missing v3 manifest/review.
+    current_v9 = any(path.encode() in entries for path in PQ_V9_PATHS)
+    if current_v9:
+        fail_unless(all(path.encode() in entries for path in PQ_V9_PATHS),
+                    'incomplete explicit v9 publication paths')
+        fail_unless(all(path.encode() in entries for path in PQ_V8_PATHS),
+                    'v9 previous v8 publication paths absent')
     current_v8 = any(path.encode() in entries for path in PQ_V8_PATHS)
     if current_v8:
         fail_unless(all(path.encode() in entries for path in PQ_V8_PATHS),
@@ -343,6 +381,18 @@ def require_pq_source_pins(mode, head):
         prior=json.loads(old_v7_manifest_raw,object_pairs_hook=unique)
         prior_review=json.loads(old_v7_review_raw,object_pairs_hook=unique)
         version,successor_path,review_path='v8',PQ_V8_SUCCESSOR,PQ_V8_REVIEW
+    if current_v9:
+        fail_unless(regular_oid(PQ_V8_SUCCESSOR)==PQ_V9_PREVIOUS['manifest_blob'] and
+                    regular_oid(PQ_V8_REVIEW)==PQ_V9_PREVIOUS['review_blob'],
+                    'v9 frozen previous v8 manifest/review differs')
+        old_v8_manifest_raw=git_bytes('cat-file','blob',regular_oid(PQ_V8_SUCCESSOR))
+        old_v8_review_raw=git_bytes('cat-file','blob',regular_oid(PQ_V8_REVIEW))
+        fail_unless(hashlib.sha256(old_v8_manifest_raw).hexdigest()==PQ_V9_PREVIOUS['manifest_sha256'] and
+                    hashlib.sha256(old_v8_review_raw).hexdigest()==PQ_V9_PREVIOUS['review_sha256'],
+                    'v9 frozen previous v8 raw identity differs')
+        prior=json.loads(old_v8_manifest_raw,object_pairs_hook=unique)
+        prior_review=json.loads(old_v8_review_raw,object_pairs_hook=unique)
+        version,successor_path,review_path='v9',PQ_V9_SUCCESSOR,PQ_V9_REVIEW
     if current_v3 or regular_oid(PQ_CORPUS) == PQ_PREDECESSOR or PQ_SUCCESSOR.encode() in entries:
         successor = read_json(successor_path)
         fail_unless(successor.get('schema') == 'trnm-pq-current-source-successor-'+version and
@@ -363,7 +413,38 @@ def require_pq_source_pins(mode, head):
         fail_unless(type(changes) is dict and type(new) is dict and type(rows) is dict and
                     set(changes) <= set(pins) and not set(new) & set(pins) and
                     set(rows) == set(changes) | set(new), 'invalid successor coverage')
-        if current_v8:
+        if current_v9:
+            fail_unless(successor.get('previous_v2')==PQ_V3_PREVIOUS and
+                        successor.get('previous_v3')==PQ_V4_PREVIOUS and
+                        successor.get('previous_v4')==PQ_V5_PREVIOUS and
+                        successor.get('previous_v5')==PQ_V6_PREVIOUS and
+                        successor.get('previous_v6')==PQ_V7_PREVIOUS and
+                        successor.get('previous_v7')==PQ_V8_PREVIOUS and
+                        successor.get('previous_v8')==PQ_V9_PREVIOUS,
+                        'v9 previous frozen envelope identity differs')
+            fail_unless(len(changes)+len(new)==PQ_V9_ENTRY_COUNT and not set(changes)&set(new),
+                        'v9 exact current entry count differs')
+            old_map={p:r['new_blob'] for p,r in
+                     {**prior['source_advancements'],**prior['new_coverage_paths']}.items()}
+            new_map={p:r['new_blob'] for p,r in {**changes,**new}.items()}
+            fail_unless(len(old_map)==PQ_V9_PREVIOUS['exact_entry_count'] and set(old_map)<=set(new_map),
+                        'v9 previous reviewed path omitted')
+            delta={p:{'previous_blob':old_map.get(p),'current_blob':blob}
+                   for p,blob in new_map.items() if old_map.get(p)!=blob}
+            canonical_json=lambda v:json.dumps(v,sort_keys=True,separators=(',',':'),
+                                               ensure_ascii=False,allow_nan=False).encode('utf-8')
+            fail_unless(hashlib.sha256(canonical_json(sorted(delta))).hexdigest()==PQ_V9_DELTA_PATHS_SHA256,
+                        'v9 exact current delta path roster differs')
+            fail_unless(hashlib.sha256(canonical_json(delta)).hexdigest()==successor.get('current_delta_sha256'),
+                        'v9 exact current delta identities differ')
+            fail_unless(not any(p.startswith(('formal/','qualification/','evidence/')) for p in delta),
+                        'v9 no historical/formal/qualification advancement allowed')
+            fail_unless(all(delta.get(p,{}).get('current_blob')==blob
+                            for p,blob in PQ_V9_EXACT_SOURCE_BLOBS.items()),
+                        'v9 exact reviewed ordinary source blob differs')
+            fail_unless(all(rows[p]==row for p,row in prior_review['rows'].items() if p not in delta),
+                        'v9 unchanged previous review row differs')
+        elif current_v8:
             fail_unless(successor.get('previous_v2')==PQ_V3_PREVIOUS and
                         successor.get('previous_v3')==PQ_V4_PREVIOUS and
                         successor.get('previous_v4')==PQ_V5_PREVIOUS and
