@@ -1,0 +1,200 @@
+{
+  "bytes": 4048128,
+  "config": {
+    "control": "99/100",
+    "cut": 10373491182,
+    "direct": {
+      "enable": [
+        -27366108,
+        3299502,
+        33052644
+      ],
+      "lambda_used": "303/10000",
+      "moment_upper": "8249391331814374995293/8250000000000000000000",
+      "reference": "99/100",
+      "required": 184055,
+      "stop": [
+        370659281,
+        -52673833,
+        -801424404
+      ]
+    },
+    "inverse": {
+      "enable": [
+        -49670376,
+        -22815276,
+        3337449
+      ],
+      "lambda_used": "259/10000",
+      "moment_upper": "32997903656140641446737/33000000000000000000000",
+      "reference": "1/100",
+      "required": 213760,
+      "stop": [
+        662012174,
+        363732556,
+        -63270639
+      ]
+    },
+    "pairs": 229035,
+    "per_member": 15269,
+    "tolerance": "1/2000"
+  },
+  "numpy": "2.3.5",
+  "payment": false,
+  "production": false,
+  "rows": {
+    "adaptive": {
+      "any": {
+        "-1": 0,
+        "0": 0,
+        "1": 1024
+      },
+      "decisions": "c033e88f7d55aaed406ae9e33548560563ae30d7333263de88bd9aaa561bdedf",
+      "first": 0,
+      "frames": 12512,
+      "max_pairs": 207660,
+      "outcomes": "71d49b07dcecdc3902673e1c04d4e002e1e93058fb0e55532ff0fd4ff7e29003",
+      "pairs": 92471040,
+      "trials": 1024,
+      "unanimous": {
+        "-1": 0,
+        "0": 0,
+        "1": 1024
+      }
+    },
+    "ambiguous": {
+      "any": {
+        "-1": 0,
+        "0": 748,
+        "1": 678
+      },
+      "decisions": "94ddddf385c3db16d53ff21dfc146b3dcb0243c4519ffb077ee2b38bd7f6d270",
+      "first": 0,
+      "frames": 28128,
+      "max_pairs": 229035,
+      "outcomes": "7e23b799cec0842ba5470cfe7d45533b80e9b4df029421c30297b93f8e1b6d1e",
+      "pairs": 220929165,
+      "trials": 1024,
+      "unanimous": {
+        "-1": 0,
+        "0": 346,
+        "1": 276
+      }
+    },
+    "fair": {
+      "any": {
+        "-1": 0,
+        "0": 1024,
+        "1": 0
+      },
+      "decisions": "b528c414314458cf2456cd51c089c1797fb84df6fcfcd3a90b56f311b7c5fc97",
+      "first": 1024,
+      "frames": 512,
+      "max_pairs": 300,
+      "outcomes": "7910be442a9b5c5eb7bd397749b0c0898bb7c76b8f45e94e06f66c1201891ee2",
+      "pairs": 307200,
+      "trials": 1024,
+      "unanimous": {
+        "-1": 0,
+        "0": 1024,
+        "1": 0
+      }
+    },
+    "null": {
+      "any": {
+        "-1": 0,
+        "0": 1024,
+        "1": 0
+      },
+      "decisions": "fb95eecdc1c149265fab632e3ed572373198a4134452fc84ca1472792bb5e5f5",
+      "first": 0,
+      "frames": 31232,
+      "max_pairs": 229035,
+      "outcomes": "27bf473f9c62e3c5ec836d617787027cfe8fccb1b88c29cd4156f203dd3b2240",
+      "pairs": 234531840,
+      "trials": 1024,
+      "unanimous": {
+        "-1": 0,
+        "0": 1024,
+        "1": 0
+      }
+    },
+    "null_inverse": {
+      "any": {
+        "-1": 0,
+        "0": 1024,
+        "1": 0
+      },
+      "decisions": "fb95eecdc1c149265fab632e3ed572373198a4134452fc84ca1472792bb5e5f5",
+      "first": 0,
+      "frames": 31232,
+      "max_pairs": 229035,
+      "outcomes": "2625b05129f09656e45a6a9dac0afb40fc343d46dd093daad9db57a016b75d96",
+      "pairs": 234531840,
+      "trials": 1024,
+      "unanimous": {
+        "-1": 0,
+        "0": 1024,
+        "1": 0
+      }
+    },
+    "strong": {
+      "any": {
+        "-1": 0,
+        "0": 0,
+        "1": 1024
+      },
+      "decisions": "3dcd1ad9a55f63257a8721f308bd3423367181211cc64714f4382feba360f40d",
+      "first": 0,
+      "frames": 13216,
+      "max_pairs": 226860,
+      "outcomes": "2ba43d96cd577dc679d0928d43b9d9bcbd7e4e20767b18f4c6da905a48739453",
+      "pairs": 96053760,
+      "trials": 1024,
+      "unanimous": {
+        "-1": 0,
+        "0": 0,
+        "1": 1024
+      }
+    },
+    "strong_inverse": {
+      "any": {
+        "-1": 1024,
+        "0": 2,
+        "1": 0
+      },
+      "decisions": "18c2347ab39a68b2e5f9038bf739bcd7b226efe50011e7a56206103966c8d84e",
+      "first": 0,
+      "frames": 16480,
+      "max_pairs": 229035,
+      "outcomes": "26e20b3061bdc59a38c0b24603695af6273d152491f2395b75a7e8c5dd0ea9e1",
+      "pairs": 111368190,
+      "trials": 1024,
+      "unanimous": {
+        "-1": 1022,
+        "0": 0,
+        "1": 0
+      }
+    },
+    "untracked": {
+      "any": {
+        "-1": 0,
+        "0": 0,
+        "1": 1024
+      },
+      "decisions": "a9b657fac18faf5200009b37539136adbf6fb543f9c5666dc5bebf02deefaf01",
+      "first": 0,
+      "frames": 11264,
+      "max_pairs": 157740,
+      "outcomes": "2b1ef8690f07d5d4321ab265450a71c7546cf31ceb92228f1f8b443d2624037d",
+      "pairs": 78558720,
+      "trials": 1024,
+      "unanimous": {
+        "-1": 0,
+        "0": 0,
+        "1": 1024
+      }
+    }
+  },
+  "trace": "f0d5a98f739d82b748cbdd35552f4551a477cdb50c830501978af546e3988748"
+}
