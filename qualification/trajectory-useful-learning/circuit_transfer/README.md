@@ -23,6 +23,7 @@
 | 少查的部分怎么验真 | [终局与核验代价](PAID.md) | 在每项复查都收费且无其他证据时，全查并不能留下确定性正收益。给出固定有限批次的抽样界 |
 | 能否从最初的票价表独立验算 | [五份原材料](MARKET.md) | 独立程序重建 112 条策略路径和 512 个批次的估计误差 |
 | 所有端都可以发送就最好吗 | [完整权限子集](SUPPLIERS.md) | 512 次新增中 182 次降分，主设置四端平均贡献为正而末次增量全负 |
+| 末层内部写入怎样复核 | [按列整数误差界](PROJECTED.md)与[接收端再生成](SELF_CHECK.md) | 匹配 3,712 个 Q24 系数。省去 7,888 字节后仍验证所有列。正确求解本身不计独立收益 |
 
 配套的[Hepta 研究索引](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/research/cell-circuit-utility-20261226-e175/research/cell_utility/circuit_transfer)保留了训练、校准、执行、撤回与局限。每次复算按对应章节指定的提交取原件，避免引用后续变化的分支作为固定输入。
 
