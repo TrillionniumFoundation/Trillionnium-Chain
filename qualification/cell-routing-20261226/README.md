@@ -1,5 +1,17 @@
 # 轨迹模仿的证据复算
 
+## 多来源投递相同纠正
+
+[在线贡献复核](ONLINE_VALUE.md)检查相同功能的副本、成本和所有子集。两个方向各一人时，按退出损失合计 363，实际增量为 256。64 个会话整批交换时每个来源退出都可替代，合计又为零。四台设备逐字节重现同一报告。它只重放[结构化模拟](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b96a72aaaf81f0392f546173c8ccea46cef9a498/research/cell_routing_20261226/TICKET_ONLINE.md)，没有授权支付或共识接收。
+
+~~~sh
+export TICKETS="$PUBLIC_LINKS"
+python3 -B online_value.py "$TICKETS" | cmp - online_value.json
+python3 -B -m unittest test_online_value
+~~~
+
+运行时让 PUBLIC_LINKS 指向同时含有 online_lock.json 与 online_lattice.json 的上述固定 Hepta 研究目录。仅含早期记忆实验的旧提交不够。
+
 **1/8 折满足全部开发条件。没有可结算的有用工作。** [独立复算程序](replay.py)只读取已发布的[三份汇总](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/2debe5e2f61fdc00d252d2461b03d4e057e9dd3b/research/cell_routing_20261226/results)，不导入学生或训练脚本。它复核任务计数到分数和拒绝原因的映射。模拟执行本身及样本来源并未由另一个运营者见证。
 
 | 选边学生相对对照的首动作优势 | 航空 10 题 | 零售 23 题 | 两域等权 |
