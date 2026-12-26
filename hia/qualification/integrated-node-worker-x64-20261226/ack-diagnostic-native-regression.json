@@ -1,0 +1,413 @@
+{
+  "compiler": {
+    "bytes": 2333568,
+    "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+    "sha256": "db0c9200524653ed0ff20a2950b49402879887ad4932c4de18606df9de5cf3d9"
+  },
+  "machine": "aarch64",
+  "parser": {
+    "bytes": 30404,
+    "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/current-integration-source-r1/hia/tests/check_worker_task_lock_consumer.py",
+    "sha256": "418092a054684a752aa2088483217d1a5288aa9a1ef1f1b552e145643311d52f"
+  },
+  "profiles": {
+    "fixed": {
+      "artifact": {
+        "bytes": 9691232,
+        "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/suite",
+        "sha256": "1d5a3760c49fad313ecedf410af401d2f2f37799540347bc9999ed406336b112"
+      },
+      "commands": [
+        {
+          "after": {
+            "bytes": 16920,
+            "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/native_ack_json_error.rs",
+            "sha256": "5c9d3b74a57e58a48a3a873961767354b8c174a2c31f19c76f380a842da34a6e"
+          },
+          "argv": [
+            "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustfmt",
+            "--edition",
+            "2021",
+            "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/native_ack_json_error.rs"
+          ],
+          "before": {
+            "bytes": 16920,
+            "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/before-rustfmt.rs",
+            "sha256": "5c9d3b74a57e58a48a3a873961767354b8c174a2c31f19c76f380a842da34a6e"
+          },
+          "formatter": {
+            "bytes": 5085904,
+            "path": "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustfmt",
+            "sha256": "bcf95b78e41f5de49d4e2f736f03cfff47ae135515edaaa984921d5256f18d63"
+          },
+          "name": "rustfmt",
+          "returncode": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/format.stderr.raw",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/format.stdout.raw",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "argv": [
+            "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+            "--edition=2021",
+            "--test",
+            "--crate-name",
+            "ack_diagnostic_fixed",
+            "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/main.rs",
+            "-o",
+            "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/suite",
+            "-L",
+            "dependency=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps",
+            "--extern",
+            "serde=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps/libserde-c74240ac8885b9b1.rlib",
+            "--extern",
+            "serde_json=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps/libserde_json-b842c58e13e00717.rlib",
+            "--extern",
+            "anyhow=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps/libanyhow-d6f68a1af926b933.rlib",
+            "--extern",
+            "trnm_worker_task_state_boundary=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps/libtrnm_worker_task_state_boundary-75da2bc5c6d80806.rlib",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/anyhow-246a88cf447a3c4f/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/curve25519-dalek-91709b7413d98ca4/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/curve25519-dalek-da2790f97d98ddba/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/generic-array-fb4bfc2ef3f5eeb6/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/getrandom-cdc45924b9bda90e/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/libc-3c6acf15a1df79d3/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/libc-cd049f1823ed6462/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/proc-macro2-21d3c0ecf05bc1db/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/quote-a28e231a2cdd3d05/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/rustix-339f4c6749d7766b/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/serde-1dad4bc98cf2fc57/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/serde_core-2bc74ea558493dc9/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/serde_json-46ac974a44f08f3b/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/trnm-types-7952e4f572aff9f4/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/trnm-worker-agent-512cedb3f2bc8497/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/trnm-worker-agent-fcc3f842337c46a3/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/trnm-worker-task-state-boundary-4d3f3b7263f0e943/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/trnm-worker-task-state-boundary-a10a2a5ee2fe2506/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/zmij-c11f3c89c83d0b41/out"
+          ],
+          "expected_returncode": 0,
+          "name": "compile",
+          "returncode": 0,
+          "seconds": 0.3278803825378418,
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/compile.stderr.raw",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/compile.stdout.raw",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "argv": [
+            "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/suite",
+            "--list",
+            "--format",
+            "terse"
+          ],
+          "expected_returncode": 0,
+          "name": "list",
+          "returncode": 0,
+          "seconds": 0.002952098846435547,
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/list.stderr.raw",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 655,
+            "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/list.stdout.raw",
+            "sha256": "b12550adb9b1327982cf9b4d357de1904d8a6ea515aa40a7e4cc0347cf62007f"
+          }
+        },
+        {
+          "argv": [
+            "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/suite",
+            "--test-threads=1"
+          ],
+          "expected_returncode": 0,
+          "name": "run",
+          "returncode": 0,
+          "seconds": 1.4827709197998047,
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/run.stderr.raw",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 804,
+            "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/run.stdout.raw",
+            "sha256": "bdd232efc734a6aaf62ae4d483f20d8398d4efa06dc4ca25263cf26d868f5195"
+          }
+        }
+      ],
+      "dependencies": {
+        "anyhow": {
+          "bytes": 1622062,
+          "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps/libanyhow-d6f68a1af926b933.rlib",
+          "sha256": "bbc5670dd20f1eee045165709245a5d19ea9477a34965a509a93ead4c7022e8c"
+        },
+        "serde": {
+          "bytes": 1150898,
+          "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps/libserde-c74240ac8885b9b1.rlib",
+          "sha256": "2a6c9933d2b1c3eff77c91201ffa61dd3a616ffd8136819668f8cb7da2824dfe"
+        },
+        "serde_json": {
+          "bytes": 4595824,
+          "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps/libserde_json-b842c58e13e00717.rlib",
+          "sha256": "89a5fc0440eaac9d90a93c397850b40d8897af1849d064a64fdeb4669d15e511"
+        },
+        "trnm_worker_task_state_boundary": {
+          "bytes": 3037050,
+          "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps/libtrnm_worker_task_state_boundary-75da2bc5c6d80806.rlib",
+          "sha256": "bfc9cf1bebaaf50d41585d07c07b66bfc06de6219b1f51008fdc0bbec8526a56"
+        }
+      },
+      "elf_machine": 183,
+      "observation": {
+        "complete_roster_executed": true,
+        "exit_code": 0,
+        "failed": 0,
+        "failed_names": [],
+        "passed": 6,
+        "status": "PASS",
+        "summary": [
+          [
+            "ok",
+            "6",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "timed_out": false
+      },
+      "roster": [
+        "native_ack_json_error::tests::all_reachable_history_reasons_preserve_original_serde_and_anyhow_errors",
+        "native_ack_json_error::tests::final_possible_history_column_uses_constant_prefix_storage_with_linear_work",
+        "native_ack_json_error::tests::generic_public_factory_covers_the_other_four_reasons_without_admitting_them_to_ack",
+        "native_ack_json_error::tests::invalid_reasons_categories_phases_and_positions_refuse_before_prefix_reads",
+        "native_ack_json_error::tests::invalid_unicode_fragment_preserves_public_reader_positions",
+        "native_ack_json_error::tests::virtual_prefix_preserves_real_positions_including_multibyte_input_columns"
+      ],
+      "source": {
+        "bytes": 16920,
+        "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/fixed/native_ack_json_error.rs",
+        "sha256": "5c9d3b74a57e58a48a3a873961767354b8c174a2c31f19c76f380a842da34a6e"
+      }
+    },
+    "original": {
+      "artifact": {
+        "bytes": 9686424,
+        "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/original/suite",
+        "sha256": "58a2cb2e605103498b7eba544a577672bfe3e321ac4a9abbf2a0a9e6d13d367f"
+      },
+      "commands": [
+        {
+          "argv": [
+            "/usr/local/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin/rustc",
+            "--edition=2021",
+            "--test",
+            "--crate-name",
+            "ack_diagnostic_original",
+            "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/original/main.rs",
+            "-o",
+            "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/original/suite",
+            "-L",
+            "dependency=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps",
+            "--extern",
+            "serde=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps/libserde-c74240ac8885b9b1.rlib",
+            "--extern",
+            "serde_json=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps/libserde_json-b842c58e13e00717.rlib",
+            "--extern",
+            "anyhow=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps/libanyhow-d6f68a1af926b933.rlib",
+            "--extern",
+            "trnm_worker_task_state_boundary=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps/libtrnm_worker_task_state_boundary-75da2bc5c6d80806.rlib",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/anyhow-246a88cf447a3c4f/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/curve25519-dalek-91709b7413d98ca4/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/curve25519-dalek-da2790f97d98ddba/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/generic-array-fb4bfc2ef3f5eeb6/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/getrandom-cdc45924b9bda90e/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/libc-3c6acf15a1df79d3/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/libc-cd049f1823ed6462/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/proc-macro2-21d3c0ecf05bc1db/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/quote-a28e231a2cdd3d05/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/rustix-339f4c6749d7766b/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/serde-1dad4bc98cf2fc57/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/serde_core-2bc74ea558493dc9/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/serde_json-46ac974a44f08f3b/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/trnm-types-7952e4f572aff9f4/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/trnm-worker-agent-512cedb3f2bc8497/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/trnm-worker-agent-fcc3f842337c46a3/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/trnm-worker-task-state-boundary-4d3f3b7263f0e943/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/trnm-worker-task-state-boundary-a10a2a5ee2fe2506/out",
+            "-L",
+            "native=/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/build/zmij-c11f3c89c83d0b41/out"
+          ],
+          "expected_returncode": 0,
+          "name": "compile",
+          "returncode": 0,
+          "seconds": 0.3977012634277344,
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/original/compile.stderr.raw",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/original/compile.stdout.raw",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "argv": [
+            "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/original/suite",
+            "--list",
+            "--format",
+            "terse"
+          ],
+          "expected_returncode": 0,
+          "name": "list",
+          "returncode": 0,
+          "seconds": 0.002990245819091797,
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/original/list.stderr.raw",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 560,
+            "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/original/list.stdout.raw",
+            "sha256": "f32b6c801dc16c7388b6e10ff4f34c8d1af213ef7edd0fc0851435bf6bf8eca8"
+          }
+        },
+        {
+          "argv": [
+            "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/original/suite",
+            "--test-threads=1"
+          ],
+          "expected_returncode": 101,
+          "name": "run",
+          "returncode": 101,
+          "seconds": 1.450415849685669,
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/original/run.stderr.raw",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 1419,
+            "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/original/run.stdout.raw",
+            "sha256": "d31569a6ae3fb756f698dec0188db24d1052ac20f025bd8a59283900565b3576"
+          }
+        }
+      ],
+      "dependencies": {
+        "anyhow": {
+          "bytes": 1622062,
+          "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps/libanyhow-d6f68a1af926b933.rlib",
+          "sha256": "bbc5670dd20f1eee045165709245a5d19ea9477a34965a509a93ead4c7022e8c"
+        },
+        "serde": {
+          "bytes": 1150898,
+          "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps/libserde-c74240ac8885b9b1.rlib",
+          "sha256": "2a6c9933d2b1c3eff77c91201ffa61dd3a616ffd8136819668f8cb7da2824dfe"
+        },
+        "serde_json": {
+          "bytes": 4595824,
+          "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps/libserde_json-b842c58e13e00717.rlib",
+          "sha256": "89a5fc0440eaac9d90a93c397850b40d8897af1849d064a64fdeb4669d15e511"
+        },
+        "trnm_worker_task_state_boundary": {
+          "bytes": 3037050,
+          "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/worker-matrix-r1/products/selected/target/debug/deps/libtrnm_worker_task_state_boundary-75da2bc5c6d80806.rlib",
+          "sha256": "bfc9cf1bebaaf50d41585d07c07b66bfc06de6219b1f51008fdc0bbec8526a56"
+        }
+      },
+      "elf_machine": 183,
+      "observation": {
+        "complete_roster_executed": true,
+        "exit_code": 101,
+        "failed": 1,
+        "failed_names": [
+          "native_ack_json_error::tests::generic_public_factory_covers_the_other_four_reasons_without_admitting_them_to_ack"
+        ],
+        "passed": 4,
+        "status": "FAIL",
+        "summary": [
+          [
+            "FAILED",
+            "4",
+            "1",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "timed_out": false
+      },
+      "roster": [
+        "native_ack_json_error::tests::all_reachable_history_reasons_preserve_original_serde_and_anyhow_errors",
+        "native_ack_json_error::tests::final_possible_history_column_uses_constant_prefix_storage_with_linear_work",
+        "native_ack_json_error::tests::generic_public_factory_covers_the_other_four_reasons_without_admitting_them_to_ack",
+        "native_ack_json_error::tests::invalid_reasons_categories_phases_and_positions_refuse_before_prefix_reads",
+        "native_ack_json_error::tests::virtual_prefix_preserves_real_positions_including_multibyte_input_columns"
+      ],
+      "source": {
+        "bytes": 15551,
+        "path": "/Users/qianqi/chain-hia-d9a3cc-arm64/ack-diagnostic-native-regression-r5/original/native_ack_json_error.rs",
+        "sha256": "a2c0ed1443ccee0204f93adc6ab352ea51801d8e9fc6de1c12f8e22ebd152d7f"
+      }
+    }
+  },
+  "qemu_used": false,
+  "status": "PASS_NATIVE_REPRODUCTION_AND_FIXED_ORIGINAL_SUITE_PLUS_REGRESSION"
+}

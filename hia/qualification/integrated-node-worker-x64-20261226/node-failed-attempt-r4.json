@@ -1,0 +1,22 @@
+{
+  "schema": "trnm.node-publication.failed-observation.v1",
+  "attempt": "r4-ack",
+  "status": "REFUSED_MISSING_PINNED_TOOLCHAIN_ROOT",
+  "reason": "HIA_TOOLCHAIN_ROOT was absent; unchanged toolchain guard rejected the build before native emission",
+  "exit_code": 1,
+  "installed": false,
+  "compiler_replaced": false,
+  "output_directory": "/tmp/chain-hia-d9a3cc/node-integrated-publication-r4-ack",
+  "logs": {
+    "stdout": {
+      "path": "/tmp/chain-hia-d9a3cc/node-publication-r4-ack.stdout",
+      "bytes": 155,
+      "sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16"
+    },
+    "stderr": {
+      "path": "/tmp/chain-hia-d9a3cc/node-publication-r4-ack.stderr",
+      "bytes": 5706,
+      "sha256": "291a47e0bf7d92a9f4060b9ae58dae0306635dd9311d76bc75e706a3eaa37345"
+    }
+  }
+}

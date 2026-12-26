@@ -1,0 +1,23 @@
+{
+  "actor": "ProfHepta",
+  "branch": "feature/chain-hia-native",
+  "channel": "HeptaRuntime operator host mac",
+  "first_attempt": {
+    "operator_job_id": "1a2b4a178d9-d253-35e9c",
+    "reason": "GitHub connection timeout",
+    "stage": "administrator identity API read",
+    "status": "FAILED_BEFORE_PUSH"
+  },
+  "force_used": false,
+  "head": "7afff1eb6fb4d45c2daf5957d2c88ee579b01bc3",
+  "main_modified": false,
+  "operation": "normal git push",
+  "operator_job_id": "1a2b4a3093a-d253-35eeb",
+  "pre_push_hook": "PASS",
+  "previous_head": "1851ea0373889c0b6d3ef2705f13ef6b23a44986",
+  "production_activation": false,
+  "qualification_claims_added_by_push": false,
+  "remote_readback": "7afff1eb6fb4d45c2daf5957d2c88ee579b01bc3",
+  "repository": "https://github.com/TrillionniumFoundation/Trillionnium-Chain",
+  "schema": "trnm.git-publication.v1"
+}
