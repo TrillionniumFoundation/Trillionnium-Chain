@@ -913,6 +913,10 @@ REPOSITORY_TRUTH_BLOCK = r'''    bash scripts/project-preflight.sh --audit
     python3 scripts/test_dev_runtime_artifact_original_races.py
     python3 scripts/test_dev_paired_performance_fresh.py
     python3 scripts/test_dev_loop_identity_fresh.py
+    python3 scripts/test_dev_frozen_evaluation_identity_fresh.py
+    python3 scripts/test_dev_circuit_private_receipt.py
+    python3 scripts/test_dev_hepta_head_owned_fresh.py
+    python3 scripts/test_pft_raw_statistics_readback.py
     python3 scripts/ci/test_ci_contract.py
     python3 scripts/ci/test_ci_execution.py
     python3 scripts/ci/test_capture_chain_hepta_identity.py
@@ -1677,6 +1681,16 @@ def check_independent_conformance(script: str, required: set[str]) -> None:
     require(code_lines(lanes['repository-truth']).count(command) == 1
             and code_lines(script).count(command) == 1,
             'original paired loop identity controls must execute exactly once in repository-truth')
+    # Restored original frozen/readback and owned admission controls, plus
+    # independently authored PFT raw-statistics research relation. They must
+    # execute as ordinary named source tests, not old private native campaigns.
+    for command in ('python3 scripts/test_dev_frozen_evaluation_identity_fresh.py',
+                    'python3 scripts/test_dev_circuit_private_receipt.py',
+                    'python3 scripts/test_dev_hepta_head_owned_fresh.py',
+                    'python3 scripts/test_pft_raw_statistics_readback.py'):
+        require(code_lines(lanes['repository-truth']).count(command) == 1
+                and code_lines(script).count(command) == 1,
+                'recovered frozen, private receipt, Hepta admission and PFT relation controls must execute exactly once in repository-truth')
     for command in CURRENT_READER_COMMANDS:
         require(code_lines(lanes['repository-truth']).count(command) == 1
                 and code_lines(script).count(command) == 1,
