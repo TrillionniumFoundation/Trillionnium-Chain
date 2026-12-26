@@ -95,6 +95,12 @@ pub use bep52_peer::{
 };
 pub use bep52_peer::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1};
 pub use bep52_storage::{
+    fetch_cell_bep52_storage_parallel_ready_batch_v1,
+    fetch_cell_bep52_storage_parallel_ready_quantum_v1, CellBep52StorageReadyBatchFetchReportV1,
+    CellBep52StorageReadyQuantumFetchReportV1, CellBep52StorageServiceQuantumV1,
+    CellBep52StorageServiceReportV1,
+};
+pub use bep52_storage::{
     fetch_cell_bep52_storage_parallel_v1, fetch_cell_bep52_storage_parallel_with_content_v2,
     CellBep52StorageParallelFetchReportV1, CellBep52StorageParallelismV1,
     MAX_CELL_BEP52_PARALLEL_PEERS_V1,
