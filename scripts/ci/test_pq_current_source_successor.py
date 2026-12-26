@@ -307,6 +307,32 @@ class TestSuccessor(unittest.TestCase):
         self.add("README.md", None, "c"*40, "new_coverage_paths")
         self.refuse()
 
+    def test_exact_native_credit_research_group(self):
+        self.add_exact_new_group(s.NEW_NATIVE_CREDIT_FORMAL_BLOBS)
+        effective = self.checked()
+        self.assertEqual({p: effective["pinned_blobs"][p]
+                          for p in s.NEW_NATIVE_CREDIT_FORMAL_BLOBS},
+                         s.NEW_NATIVE_CREDIT_FORMAL_BLOBS)
+        self.assertFalse(effective["assertions"]["production"])
+
+    def test_partial_native_credit_research_group_refused(self):
+        p, b = next(iter(s.NEW_NATIVE_CREDIT_FORMAL_BLOBS.items()))
+        self.add(p, None, b, "new_coverage_paths")
+        self.refuse()
+
+    def test_wrong_native_credit_research_source_refused(self):
+        self.add_exact_new_group(s.NEW_NATIVE_CREDIT_FORMAL_BLOBS)
+        p = next(iter(s.NEW_NATIVE_CREDIT_FORMAL_BLOBS))
+        self.add(p, None, "c"*40, "new_coverage_paths")
+        self.refuse()
+
+    def test_frozen_native_credit_research_pin_cannot_advance(self):
+        p, b = next(iter(s.NEW_NATIVE_CREDIT_FORMAL_BLOBS.items()))
+        self.old["pinned_blobs"][p] = "c"*40
+        self.old["required_paths"].append(p)
+        self.add(p, "c"*40, b, "source_advancements")
+        self.refuse()
+
     def test_retained_host_new_lock_tamper_refused(self):
         self.add_retained_host_scope()
         path=next(iter(s.NEW_RETAINED_HOST_SOURCE_PATHS))

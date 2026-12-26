@@ -3194,6 +3194,11 @@ class MergedQualificationLaneTests(unittest.TestCase):
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_credit_envelope_contract.py' -v\n",
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_normalized_search_cost.py' -v\n",
         ), '    python3 scripts/ci/test_project_boundary.py\n'),
+        'original_attempt_and_artifact_races': (
+            'repository-truth', '    python3 scripts/ci/test_applicability.py\n', (
+                '    python3 scripts/test_dev_attempt_original_controls.py\n',
+                '    python3 scripts/test_dev_runtime_artifact_original_races.py\n',
+            ), '    python3 scripts/ci/test_ci_contract.py\n'),
         'pq_effect_root': ('repository-truth', '    python3 scripts/ci/pq_lifetime_current_v2.py\n', (
             '    python3 scripts/ci/test_pq_authority_effect_register.py\n',
             '    python3 scripts/ci/pq_authority_effect_register.py\n',
@@ -3347,6 +3352,9 @@ class MergedQualificationLaneTests(unittest.TestCase):
                 with self.subTest(group=group, lane=lane, command=command, mutation=label):
                     with self.assertRaises(ValueError):
                         self.checked(changed)
+
+    def test_original_attempt_and_artifact_races_cannot_skip_duplicate_move_or_swallow_failure(self):
+        self.reject_command_mutations('original_attempt_and_artifact_races')
 
     def test_credit_commands_cannot_change_position_multiplicity_or_failure_policy(self):
         self.reject_command_mutations('credit')
