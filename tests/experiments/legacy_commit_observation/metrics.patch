@@ -1,0 +1,37 @@
+--- a/trillionnium/crates/trnm-pon-node/src/store.rs
++++ b/trillionnium/crates/trnm-pon-node/src/store.rs
+@@ -5414,7 +5414,9 @@
+             };
+             cpu.native_admission_complete(&complete)?;
+         }
+-        let commit_observation = (self.state_backend == StateBackend::AuthenticatedV1).then(|| {
++        let commit_observation = (self.state_backend == StateBackend::AuthenticatedV1
++            || self.native_legacy_reorg_observation_enabled())
++        .then(|| {
+             self.authenticated_arithmetic
+                 .history
+                 .observe_sql_commit(native_authenticated::SqlCommitSite::AdmissionPersistence)
+@@ -6164,7 +6166,9 @@
+         };
+         transaction_result?;
+         let commit_observation = (self.state_backend == StateBackend::AuthenticatedV1
+-            || self.legacy_reorg_step_observation_enabled(commit_site))
++            || self.legacy_reorg_step_observation_enabled(commit_site)
++            || (matches!(commit_site, native_authenticated::SqlCommitSite::Atomic)
++                && self.native_legacy_reorg_observation_enabled()))
+         .then(|| {
+             self.authenticated_arithmetic
+                 .history
+--- a/trillionnium/crates/trnm-pon-node/src/store/native_authenticated/history_arithmetic.rs
++++ b/trillionnium/crates/trnm-pon-node/src/store/native_authenticated/history_arithmetic.rs
+@@ -517,8 +517,8 @@
+ impl SqlCommitAccounting {
+     fn legacy_reorg_observation(&self) -> Value {
+         let mut value = self.observation();
+-        value["schema"] = json!("pon-native-legacy-reorg-sql-commit-call-observation-v1");
+-        value["scope"] = json!("explicitly enabled Legacy owner only; actual Transaction::commit API intervals at reorg_step and reorg_termination; reorg_step includes intent, detach/attach and final publication; admission_persistence and atomic are not enabled by this mode; errors may include existing rollback-on-drop; not isolated SQL statement time or physical fsync");
++        value["schema"] = json!("experimental-legacy-sql-commit-call-observation-v1");
++        value["scope"] = json!("Temporary Legacy diagnostics cover admission persistence, shared atomic and reorganization commits. Only API intervals are measured.");
+         value
+     }
+     fn fail(&self) {

@@ -1,0 +1,51 @@
+{
+  "base": {
+    "binary": "e0ebdc4db98cf806a5c625b743dd9b1f363a48e04d8ea187a8659e65c4c1b5a0",
+    "snapshot": "e8b4e0de06c44cbab26edff2878244e29f3f0296cf86eb6aa6b53ea7041227ff"
+  },
+  "dependencies": {
+    "fs2": "c45817e1c01d1da1b4bb3eb92bcc2218a5573b9f4a127342c59f3953a6755ee2",
+    "hex": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "libc": "03e5cc69c49c4f4a320d9dfd94ed23420e1b1f1b05caac5ae4cd8b23abc6f5d2",
+    "nix": "7189ba6f496b7cc1383bc361b057b270729a1adad84b530bb882457f4460bcbb",
+    "rusqlite": "d84609f02b253c700babc5a24ddea4325a9dc08b26a6a94c8b9bff2be69b75c2",
+    "rustix": "a86b96c5fa56d6022bd87e08249f6ba5425e42aada5123d0f8bd436e1aa72f33",
+    "serde": "0c1be989e50025c1b8fc1ce2b5cbf3074e98aac8a6c068427876723b51f36e12",
+    "serde_json": "e67cf75317b67e914203364c9969cb6c439271416ad43a8164e3a4189a98e68e",
+    "sha2": "177c9a788b3f81a235432e871832ebacc3a55929cb70331e468e846e89cf72df",
+    "tempfile": "05818ba60d4053a1d9b2fb659cf0533a0b32a669406307cab09ae2d2d20fb848",
+    "trnm_crypto_primitives": "1453fe74f58becc438af3426fdfa3a05aa698d45c9b4973d83de32f40f67f3a9",
+    "trnm_data_availability": "03f5770e1ece09a597b76ef9938281e65449e31a71f9738732944855078570f6",
+    "trnm_mempool": "011fca85f70407b81450d40133a3132c63ffbe57b428f79d4ab061c43d7c2ae1",
+    "trnm_mvcc_fee": "aae0fe5f8314752f744e1fde5c2a134d50c813b7f31d0c0ad60f161fc8c19991",
+    "trnm_protocol": "4a27f2b39b712ef19463408c9154dc1e4e6df05a565e70c3b65e0b6c45741a49",
+    "trnm_release_bundle": "e4c5f5bb09da0b2d880bbe88962d9b2a2efe4e9caff7082a5b7dff1584f93efe",
+    "trnm_service_settlement": "053e3bbdad1f5244a34927336ff21d3fba7242bd929916781071084d25bbd407",
+    "trnm_sqlite_io_boundary": "6a1d7e91a84e8c1fecbfc71fc0ccdda25728eb6146a51d34ed48d129ac52ea85",
+    "trnm_transport": "43f4972501a727e36ca37de3b50594769df419576d6353c8712ef62de8795866",
+    "zeroize": "45f2363450b9e753f2284858d4e347dad6ce80a5db0bb2a10ccae19a928f7814"
+  },
+  "flags": [
+    "--edition=2021",
+    "--crate-name=trnm_pon_node",
+    "--crate-type=rlib",
+    "--cfg",
+    "feature=\"default\"",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "debug-assertions=yes",
+    "-C",
+    "overflow-checks=yes",
+    "-C",
+    "debuginfo=0",
+    "-C",
+    "codegen-units=2"
+  ],
+  "instrumented": {
+    "binary": "ecd13e12667f8f33ebdda3d7864792827ecf37a888965262becc955a24c7a317",
+    "snapshot": "d285e1a181f9b9493b562d54cea44a07076c34b15877f965b73fdab363617501"
+  },
+  "patch_sha256": "6f5c18c02ea9d82c8642e77ffca1127ba84e6f58df7eddb1aba9a26198c186bd",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)"
+}

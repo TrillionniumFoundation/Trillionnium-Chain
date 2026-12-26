@@ -1,0 +1,32 @@
+{
+  "callers": {
+    "base": "eb6438201ff999a20865de6679c1f58cdf2831ebd0725861f6ed4d4e142f7485",
+    "instrumented": "e8fa12d598fe5d1e82d0cf0451f031662490f7d6b4538d13ca92a2cfdf1a112d"
+  },
+  "flags": [
+    "--edition",
+    "2021",
+    "-C",
+    "opt-level=2",
+    "-C",
+    "codegen-units=1",
+    "-C",
+    "debug-assertions=yes",
+    "-C",
+    "overflow-checks=yes",
+    "-C",
+    "debuginfo=0"
+  ],
+  "source": {
+    "common.rs": "f8820cd2abd573e6f662cad25aeb8988422aa9bcc8deaf5aa0a18233dc55e3e6",
+    "cpu.rs": "6dde901807708838c6e8bc41c9e7684fc7cc0c962e7475574b2211b87614d99d",
+    "observer.rs": "eeb2575888756a3e437d1a6750a0764a4e8c0d810ce79f83de0869ba6a69cd2d",
+    "transfers.rs": "e48957ca57f7dbcca8aa13e8da7741cecf64817b444b065e3ce6619b9d91028f"
+  },
+  "stdout_sha256": {
+    "64": "65df37e3b0154bf9a8e82563b2ddd929652f323619c31126f9dfbeacb8f7c667",
+    "256": "9f64e1e1988c4c523d5d66765bb28ecb1daef72116e459c544657c813b9fdc7f",
+    "checkpoints": "fb70d4a014690c286bd64fbb1b1d3871850902ce001da59efb6165679f1e5c77",
+    "reference": "3f9ce41634f5427d73567936eb99a0fdc40706e9eca1ea56e9c9a62c8aa5da96"
+  }
+}

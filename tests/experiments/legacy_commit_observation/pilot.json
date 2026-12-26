@@ -1,0 +1,14 @@
+{
+  "phase": "clean-reopen-after-admission",
+  "variant": "base",
+  "enabled": false,
+  "batch": 64,
+  "height": 1,
+  "exit_code": 101,
+  "observer_sha256": "093a0bed3e6e1b27b7154d788fbec0fe0d1f34f23ced6a247cf73419c01a10a1",
+  "binary_sha256": "52db4972e06fb12faebbc5717fa1b8a378d214c4e699f0a094a7e94c2ec34bfe",
+  "expected_generation": 0,
+  "reopened_generation": 1,
+  "reopened_tip": "1db3f4d2d3fd54cd45094918a205bcd1793c4247d5eded68b046f8c4465bd6f6",
+  "cause": "Initial observer assumed a normal reopen retains the previous active tip. The original Node recovered the stored successor. This pilot produced no timed run."
+}
