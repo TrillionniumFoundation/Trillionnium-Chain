@@ -89,6 +89,30 @@ class LoopIdentityTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "ambiguous"):
                 loop.schemas({"schema": version}, owned=True, raw_owned=True)
 
+    def test_exact_request_and_delivery_namespaces_and_unknown_identity_refusal(self):
+        # Preserve the original Rust test's literal two-way namespace check;
+        # current active policy additionally distinguishes both owned epochs.
+        pairs = (
+            ("hepta.paired-learning.loop-identity.v1", {}, "v2"),
+            ("hepta.paired-learning.loop-identity.v2", {}, "v3"),
+            ("hepta.paired-learning.loop-identity.v1", {"owned": True}, "v4"),
+            ("hepta.paired-learning.loop-identity.v2", {"owned": True}, "v5"),
+            ("hepta.paired-learning.loop-identity.v1", {"raw_owned": True}, "v6"),
+            ("hepta.paired-learning.loop-identity.v2", {"raw_owned": True}, "v7"),
+        )
+        for version, flags, wire in pairs:
+            with self.subTest(version=version, flags=flags):
+                self.assertEqual(loop.schemas({"schema": version}, **flags), (
+                    f"trnm-isolated-bound-paired-evaluation-request-{wire}",
+                    f"trnm-isolated-bound-paired-evaluation-delivery-{wire}",
+                ))
+        for identity in ({}, {"schema": True},
+                         {"schema": "hepta.paired-learning.loop-identity.v3"}):
+            for flags in ({}, {"owned": True}, {"raw_owned": True}):
+                with self.subTest(identity=identity, flags=flags), self.assertRaisesRegex(
+                        ValueError, "unknown loop identity"):
+                    loop.schemas(identity, **flags)
+
     def test_fresh_embedded_catalog_hash_and_tampering(self):
         candidate = self.frozen["candidate"]
         candidate["paired_source_exposure"] = dict(schema="hepta.paired-learning.source-exposure.v1",
