@@ -1,0 +1,114 @@
+{
+  "authority": false,
+  "bundle": "a8d86d46b5713648bc7355b766fc27d5182da36770c3558d22c84a40015e6c0b",
+  "calibration_scores": {
+    "best_single": [
+      "238",
+      "297"
+    ],
+    "current": [
+      "832",
+      "1485"
+    ],
+    "mean_merge": [
+      "79",
+      "99"
+    ],
+    "pooled": [
+      "710",
+      "891"
+    ]
+  },
+  "candidate": "96d2dccb8e8f20d187d0d4d3db6398cf955898919e35e5e45fbe2be5be2860c9",
+  "chosen": "best_single",
+  "control_artifacts": {
+    "best_single": "c2805d644c23d7319e8ca7f2602939d3f2b18c3a7c383bdc83a5bd8d2e847ff6",
+    "current": "1ef836a1499ea49c01d40c9bcaab8960a9039998d0a88ecb8789eb871849aa45",
+    "mean_merge": "dab60c45b62d5bb49b10859986b743ad2f1d75280b98c9dfa047ccb7590ab7d4",
+    "pooled": "3eaf405e8c1d5fdb0e0278b6ff65813f93c935aea67d06555d0aa5a0cc3bb238"
+  },
+  "native_bytes": 15674,
+  "native_id": "39269e5b1d5a1d9c6d2aa74b372fc43fc0609cc9d6a0071be0e1ac8a64c6f90d",
+  "new_independent_files": 0,
+  "old_candidate": "03c7231077e8da4cab09bdc224773e7986546c722e75bc71433b60f70c569223",
+  "original_bundle": "579b9a311007b785fc2d836ebd65a34d1b4bcbf567d7d27af63e4f2197dca89e",
+  "original_chosen": "best_single",
+  "partitions": {
+    "calibration": {
+      "files": 33,
+      "rows": 125,
+      "tasks_digest": "e4cf015441b8583e22139756fa74110ac54ea2a0ce91172b1e1a1e4dabf3df82"
+    },
+    "consumer": {
+      "files": 34,
+      "rows": 430,
+      "tasks_digest": "4b2c11d65997be5aad1f23abca140b66656bf596c1fee6ac0ceed1d73be2c770"
+    },
+    "evaluation_a": {
+      "files": 33,
+      "rows": 371,
+      "tasks_digest": "e59b5fe5753a28eeecaa36d6d5f859e4f2b1599586859862fef7eeaf254a109b"
+    },
+    "evaluation_b": {
+      "files": 31,
+      "rows": 302,
+      "tasks_digest": "efa515a275dfe01263afedcbead471a1037fa77abaf03542e3c7b6b144e1d7f9"
+    },
+    "train": {
+      "files": 189,
+      "rows": 1601,
+      "tasks_digest": "6a2670d0d37dad591480d6e9afd4d44bb96bbb020b7b2be29cc2d78ce5e1cbd3"
+    }
+  },
+  "payment": false,
+  "pins": {
+    "full_observations": "8bc7c5f5ee5e926bad6e2fda47694ddc1b68bf264d64e866c3ed824adf839aeb",
+    "numpy_version": "2.3.5",
+    "pinned_interfaces": "6fad764dfa67a2c0a9ec531456c8d61588ddc3f4de08780850b970a94e07c702",
+    "plan": "7ea64e68c7576969dfbdf501c8f37bd983117e6a",
+    "programs": {
+      "public_fit_quality.py": "b1403c84737c56e5b32629c68f56ca54d25088f930a6161ab20b349e951ae78e",
+      "public_fit_quality_seal.py": "0bef97a85a32880db2eeb19269c771eafa469bd8fc0bbe2a6465ecdfd9a8b61e"
+    },
+    "protocol": "4c21b0f67608ddba792a802822f230627deb6737eea29c4abcecda3676002f80",
+    "source": "8089632b9307882fdade69e20d951bcdcf6d3d15"
+  },
+  "plan": "575f8af2c9ef99d4addeae3edd0c54f824e725be",
+  "production": false,
+  "programs": {
+    "public_fit_capacity.py": "ed578762dbb7ef78c3d66c52b099bb2ecbb9edb75a95b78b12a5317bee1a40ec",
+    "public_fit_quality.py": "b1403c84737c56e5b32629c68f56ca54d25088f930a6161ab20b349e951ae78e",
+    "public_fit_quality_run.py": "78a144eab1653c8a83956509c46f0e3e13f1c4a5d6701e7f170b9dd194a3af89",
+    "public_fit_quality_seal.py": "0bef97a85a32880db2eeb19269c771eafa469bd8fc0bbe2a6465ecdfd9a8b61e",
+    "public_fit_scatter.py": "d9d5347c45d0d80b86f1fcb0a41ddde3c7b84f706c003b01031e80da7b5d61fc",
+    "public_fit_specialists.py": "cee5b7d7002c63bfa32017acacf313f6f9c4c420ab3301915ee57bfad2cf1079",
+    "public_fit_specialists_protocol.md": "ce14aa0a0eab123d3ad66ddfe1eb1aac0942a3e788d670fe1c6f645958dddafa",
+    "public_fit_specialists_run.py": "73f12bdf15056f4dd6791232f558890a0c051f516cf97df619d7f53a90a63626",
+    "public_fit_specialists_test.py": "280a84f476efbd42b58420ab433d740aa8ef358e78f16481fe57b300ddfa2f3b"
+  },
+  "references": {
+    "ridge": "1a4952610075aab2aeed61725c35f492f509a0d7aed2b02e5dc8eb904f9d889e",
+    "scatter": "b93006d81538daa23904f81b5edff4b7598d4ead7080e59eb31542f030231226"
+  },
+  "ridge_lock": "b062a2a4e9fa49c6adf6cceacb1af4a2022fddb7cd1e36be786160ddf762476d",
+  "scatter_lock": "5ee83919932045d2edbb0a79b314207849c286c2b136584cbf68fea524429cd5",
+  "schema": "public-fit-directional-specialists-v1",
+  "training": {
+    "bytes": 15893,
+    "equations_checked": 4,
+    "files": 189,
+    "inverse_temperature": 8,
+    "iterations": 24,
+    "parameters": 3855,
+    "penalties": [
+      0.125,
+      0.5
+    ],
+    "rows": 1601,
+    "training_routes": [
+      89,
+      389,
+      1123
+    ]
+  }
+}
