@@ -166,7 +166,9 @@ impl CellBep52PeerSessionV1 {
     pub fn cancellation_handle(&self) -> Arc<AtomicBool> {
         Arc::clone(&self.cancelled)
     }
-    /// At most eight original failure descriptions, each capped at 256 chars.
+    /// Original failure descriptions are bounded by the constructor-admitted
+    /// connection reservation (eight in V1, the declared complete-release
+    /// reservation in V2). Each description is capped at 256 chars.
     /// A refusal includes transport or local-store failure, not a fraud verdict.
     pub fn refusals(&self) -> &[(SocketAddr, String)] {
         &self.refusals
