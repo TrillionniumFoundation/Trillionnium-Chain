@@ -1,0 +1,121 @@
+{
+  "acceptance_for_payment": false,
+  "consistent": [
+    "pool_local>dedup_local",
+    "pool_local>dedup_mean",
+    "pool_local>dedup_risk",
+    "pool_mean>dedup_local",
+    "pool_mean>dedup_mean",
+    "pool_mean>dedup_risk",
+    "pool_risk>dedup_local",
+    "pool_risk>dedup_mean",
+    "pool_risk>dedup_risk"
+  ],
+  "duality_gaps": 0,
+  "groups": {
+    "day": {
+      "accepted": 46,
+      "certificate_digest": "eef454c5b44f01be6f80f80b567c82aec6cdc2e5c4a6f009fd2b553c500c141a",
+      "example": {
+        "bound": "1181/8800",
+        "cert": [
+          "-4",
+          "-4",
+          "-4",
+          "-4",
+          "-4",
+          "-4",
+          "-4",
+          "-4",
+          "-4",
+          "-4",
+          "-4",
+          "-4"
+        ],
+        "discrete": "1181/8800",
+        "fractional": 0,
+        "gap": "0",
+        "positive": true,
+        "rows": 60,
+        "strict": false
+      },
+      "false_negatives": 0,
+      "interior": 0,
+      "largest_gap": "0",
+      "nonintegral": 0,
+      "pairs": 110,
+      "thresholds": 1320,
+      "worse_discrete": 0
+    },
+    "route": {
+      "accepted": 9,
+      "certificate_digest": "e2ff9d48129d1794a0070bf70a28b836184dc283af7ccbe79aadbc539fcfa3b5",
+      "example": {
+        "bound": "-1807/10000",
+        "cert": [
+          "807/250",
+          "807/250",
+          "807/250",
+          "807/250",
+          "807/250",
+          "807/250",
+          "807/250",
+          "807/250",
+          "807/250",
+          "807/250",
+          "807/250",
+          "807/250"
+        ],
+        "discrete": "-97/500",
+        "fractional": 12,
+        "gap": "133/10000",
+        "positive": false,
+        "rows": 1056,
+        "strict": true
+      },
+      "false_negatives": 0,
+      "interior": 30,
+      "largest_gap": "253/15000",
+      "nonintegral": 465,
+      "pairs": 110,
+      "thresholds": 1320,
+      "worse_discrete": 30
+    },
+    "service": {
+      "accepted": 46,
+      "certificate_digest": "2399a8b4cf2ca07447b7f75f0440840ede705b4378134c973d443fe4d96afb0c",
+      "example": {
+        "bound": "9601/88000",
+        "cert": [
+          "-4",
+          "-4",
+          "-4",
+          "-4",
+          "-4",
+          "-4",
+          "-4",
+          "-4",
+          "-4",
+          "-4",
+          "-4",
+          "-4"
+        ],
+        "discrete": "9601/88000",
+        "fractional": 0,
+        "gap": "0",
+        "positive": true,
+        "rows": 72,
+        "strict": false
+      },
+      "false_negatives": 0,
+      "interior": 0,
+      "largest_gap": "0",
+      "nonintegral": 0,
+      "pairs": 110,
+      "thresholds": 1320,
+      "worse_discrete": 0
+    }
+  },
+  "lower_inequalities": 130680,
+  "packet": "d0961c4f32823ed15dec7c8f37f488ee8c3faa504ba37e2387460be16072738b"
+}
