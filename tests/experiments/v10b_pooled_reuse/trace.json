@@ -1,0 +1,169 @@
+{
+  "A": {
+    "correct": {
+      "consumer": {
+        "composed": 170,
+        "mean_merge": 177,
+        "pooled": 179,
+        "rows": 338
+      },
+      "evaluation_a": {
+        "composed": 155,
+        "mean_merge": 167,
+        "pooled": 165,
+        "rows": 230
+      },
+      "evaluation_b": {
+        "composed": 169,
+        "mean_merge": 178,
+        "pooled": 174,
+        "rows": 244
+      }
+    },
+    "independent_output_sha256": "dd9e62bf9c4f983a965be757064e31b91681c0c00fdd4ff225a5b169ebb6287e",
+    "matched_candidate_integers": 3855,
+    "matched_control_matrices": [
+      "best_single",
+      "current",
+      "mean_merge",
+      "pooled"
+    ],
+    "matched_pooled_integers": 771,
+    "owner": [
+      {
+        "actual": 8,
+        "inputs": "8546aef2873b17687403f8ce2a8268fd03ba36da995a1fa0208c50608132677d",
+        "n": 60,
+        "quantized": "c5a0bdc3360995ad6a94c4f5c132d5af26a5c040c30e71410b192e555e4a08d7",
+        "requested": 8
+      },
+      {
+        "actual": 120,
+        "inputs": "5f27eb6842e20de79d7b3341c549bba18666cd13c39f52dcecefd135099fbf7e",
+        "n": 151,
+        "quantized": "199688c4df8910cb8cc640c3f8f1a54048d601481c6c6550a2c6992b29a7afd6",
+        "requested": 120
+      },
+      {
+        "actual": 120,
+        "inputs": "f1213c1748aad8de6ea434d83e1487e88f2ae006aa856d90da42fa469bd5213e",
+        "n": 1057,
+        "quantized": "0397998d9dd780fa6eeaf2124188268479293415282621d4cf97f5565cb524d1",
+        "requested": 120
+      },
+      {
+        "actual": 120,
+        "inputs": "f1213c1748aad8de6ea434d83e1487e88f2ae006aa856d90da42fa469bd5213e",
+        "n": 1057,
+        "quantized": "0397998d9dd780fa6eeaf2124188268479293415282621d4cf97f5565cb524d1",
+        "requested": 120
+      }
+    ],
+    "sample_steps": 482040,
+    "selected": "mean_merge",
+    "step_count": 728,
+    "worker_replays": [
+      {
+        "actual": 120,
+        "inputs": "fd5f982729f4826b509af204b458fe1c4c1a56e51d3f177489cd18469e3d9499",
+        "n": 630,
+        "quantized": "7701199ef3e5fe742b1469ec43a1d9a62e2b6e93aad15c4767c8cd3fe0d4ae28",
+        "requested": 120
+      },
+      {
+        "actual": 120,
+        "inputs": "6897a6b8c88f3d77945cf75737aac7e98262f06d40888ba6d91a5b5cba05213b",
+        "n": 494,
+        "quantized": "d3cab5af6fa2c7f2b18fb149ef9dee87ebb622b2cece4146241d588e6820fa9a",
+        "requested": 120
+      },
+      {
+        "actual": 120,
+        "inputs": "5fbd1f3b2860e8c9aa5a98384396327251a93752559ab8fc526a1125731f09c7",
+        "n": 624,
+        "quantized": "35276aef02c4cd1b685122aabbde6e76e7eeba9a1acf5ba9b747c67d4c8ccbdf",
+        "requested": 120
+      }
+    ]
+  },
+  "B": {
+    "correct": {
+      "consumer": {
+        "composed": 170,
+        "mean_merge": 177,
+        "pooled": 179,
+        "rows": 338
+      },
+      "evaluation_a": {
+        "composed": 155,
+        "mean_merge": 167,
+        "pooled": 165,
+        "rows": 230
+      },
+      "evaluation_b": {
+        "composed": 169,
+        "mean_merge": 178,
+        "pooled": 174,
+        "rows": 244
+      }
+    },
+    "independent_output_sha256": "dd9e62bf9c4f983a965be757064e31b91681c0c00fdd4ff225a5b169ebb6287e",
+    "matched_candidate_integers": 3855,
+    "matched_control_matrices": [
+      "best_single",
+      "current",
+      "mean_merge",
+      "pooled"
+    ],
+    "matched_pooled_integers": 771,
+    "owner": [
+      {
+        "actual": 8,
+        "inputs": "8546aef2873b17687403f8ce2a8268fd03ba36da995a1fa0208c50608132677d",
+        "n": 60,
+        "quantized": "c5a0bdc3360995ad6a94c4f5c132d5af26a5c040c30e71410b192e555e4a08d7",
+        "requested": 8
+      },
+      {
+        "actual": 120,
+        "inputs": "5f27eb6842e20de79d7b3341c549bba18666cd13c39f52dcecefd135099fbf7e",
+        "n": 151,
+        "quantized": "199688c4df8910cb8cc640c3f8f1a54048d601481c6c6550a2c6992b29a7afd6",
+        "requested": 120
+      },
+      {
+        "actual": 120,
+        "inputs": "f1213c1748aad8de6ea434d83e1487e88f2ae006aa856d90da42fa469bd5213e",
+        "n": 1057,
+        "quantized": "0397998d9dd780fa6eeaf2124188268479293415282621d4cf97f5565cb524d1",
+        "requested": 120
+      }
+    ],
+    "sample_steps": 355200,
+    "selected": "mean_merge",
+    "step_count": 608,
+    "worker_replays": [
+      {
+        "actual": 120,
+        "inputs": "fd5f982729f4826b509af204b458fe1c4c1a56e51d3f177489cd18469e3d9499",
+        "n": 630,
+        "quantized": "7701199ef3e5fe742b1469ec43a1d9a62e2b6e93aad15c4767c8cd3fe0d4ae28",
+        "requested": 120
+      },
+      {
+        "actual": 120,
+        "inputs": "6897a6b8c88f3d77945cf75737aac7e98262f06d40888ba6d91a5b5cba05213b",
+        "n": 494,
+        "quantized": "d3cab5af6fa2c7f2b18fb149ef9dee87ebb622b2cece4146241d588e6820fa9a",
+        "requested": 120
+      },
+      {
+        "actual": 120,
+        "inputs": "5fbd1f3b2860e8c9aa5a98384396327251a93752559ab8fc526a1125731f09c7",
+        "n": 624,
+        "quantized": "35276aef02c4cd1b685122aabbde6e76e7eeba9a1acf5ba9b747c67d4c8ccbdf",
+        "requested": 120
+      }
+    ]
+  }
+}

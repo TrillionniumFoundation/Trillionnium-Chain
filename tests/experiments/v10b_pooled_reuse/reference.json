@@ -1,0 +1,35 @@
+{
+  "repeated_payloads": {
+    "base.json": "986a601a86e9476b4215de7fea85a450aa6a44eef1d2005884915d60bb874174",
+    "calibration.json": "916d6fadd3eadfcf9a2241af5d0dea051368e31768491bbea0e29859c9c7a8dd",
+    "consumer-result.json": "897dc1f9de8a90ac665939326c23f6eda751500d36edb84030b18bdd85237b8b",
+    "consumer.json": "c5fb98e3b320d88a5af2ca208da8fc01b88d30d9aa7bac3375f326bed8af1255",
+    "evaluation-bundle.json": "41dcaa8251018d8a032098f79f99e6a7bba1768781a17b271adfcdc1bd96d8aa",
+    "evaluation_a-result.json": "550695144c76922a885ad8bc5234282bb9966db948c412b1f8ad5fefb59c760e",
+    "evaluation_a.json": "762dd9b9775690a879862f777a103044c922149141518c996fa0970f3b5cc517",
+    "evaluation_b-result.json": "e5ae29744b5c4388a0b2aa97d8360d8cbe6d7bac51652d444ec56b46f9f4fad2",
+    "evaluation_b.json": "a36793398f62df8cc952d2e74317461cd7388defed6a581319c1030e35cc6b95",
+    "model-work.bin": "2ec94f58f7786d783b4843ed6851ca694e47dea7a341f522392229c4ca4a8ad0",
+    "model.json": "218cbdeb3a47df249fd04191399b3867647939934af143329bc5f953de2ecebc",
+    "node-0.json": "7a0860eeaa7e2c771c94be623f1820e4db9497f0af13e311660deb7caed524ad",
+    "node-1.json": "368ba9d8fb13a318a1b2a7534d3e0b9611cbe0c7aa4e3f5c4fb2ed927c1ff1bc",
+    "node-2.json": "0d1edf4092741aa1b8181919e56b1f04c449ddb29bec5145b0a7b59818c9ee97",
+    "report.json": "7da385044bdff001fb65fb8e6675fa9cf8c75c92a6c0c561aa828f23ab01d121",
+    "train.json": "dd0e261a34f99bffe2785b78f305e58980439e9b6d7347eafbe46c2258d05ace"
+  },
+  "sources": {
+    "independent_sha256": "9e1576c5714a7fe3bd0b8a4cb83383638ffe8fb5ef33ef74925238e19589c38d",
+    "revision": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+    "source_sha256": {
+      "config/pon/module-contracts-v1.json": "fb8195c3893cd26bd9708eefe47ee5b315a45197437279be5326a122ceb36dcb",
+      "config/pon/module-maturity-v1.json": "86da7e012c3b25e6753b2a87104ab193bd4d915eb81a1e691824c5a7cb3e104f",
+      "config/portability-inventory-v1.json": "e766e17c0b85a79066f09ba609beca4439e91bc66b3039fa7b10f3b00fa0b390",
+      "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+      "formal/pon-nakamoto-v1/evaluation.py": "64abdc175b20a446421371380e244f401f658662a55e925f4bfb76c956f87842",
+      "formal/pon-nakamoto-v1/evaluation_bundle.py": "69468989c22369f812a866fde48ed4c8dd16f15306620a222527d4e645f5699f",
+      "formal/pon-nakamoto-v1/experiments/model_loop.py": "aba522de7344ca3440f94ff5c2a06f28586e74516abb17b3a24addfecb1e4dcb",
+      "formal/pon-nakamoto-v1/ledger.py": "129e64be6e26a97f0bfbbc698fee573c6d5b8fea2ef361e9e7ab2fe0ddd0333e",
+      "formal/pon-nakamoto-v1/model_contract.py": "e09bc14470c4115803fbb831700078f9b050d5c36d3b19693565e5047d5531bd"
+    }
+  }
+}

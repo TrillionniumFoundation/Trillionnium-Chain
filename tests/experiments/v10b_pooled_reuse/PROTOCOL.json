@@ -1,0 +1,12 @@
+{
+  "source": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "code": "formal/pon-nakamoto-v1/experiments/model_loop.py",
+  "code_sha256": "aba522de7344ca3440f94ff5c2a06f28586e74516abb17b3a24addfecb1e4dcb",
+  "design": "Paired public retrospective functional and timing comparison. Candidate and evaluation inputs already exposed. No economic rights.",
+  "arms": ["A is the original unedited loop", "B replaces only the post-evaluation second pooled fit with the exact already verified frozen pooled base and checks the retained first fit. No earlier code is modified."],
+  "order": ["AB","BA","BA","AB","BA","AB","AB","BA"],
+  "preparation": "Discard no attempts. One separate untimed-by-analysis warmup per arm, in BA order. Independent fresh Python process and empty output for each arm. Within-pair equal PYTHONHASHSEED. OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, OMP_NUM_THREADS equal 1. Use local source objects only.",
+  "timing": "Outer monotonic wall ns and RUSAGE_CHILDREN user plus system seconds including waited descendants. Record owner and inner worker wall fields separately. Keep all pairs. Report median paired absolute and relative time differences, paired wins and totals by order. No external fees or throughput claims.",
+  "comparison": "The only excluded fields in historical JSON observations are duration_seconds and end_to_end_seconds. Require exact bytes for model, bundle, per-split inputs, seed and model-work.bin. Require matching retained non-duration fields for training, comparison and classification receipts. Preserve all original criteria and controls.",
+  "limits": "The second deterministic computation is not an independent data source. Eliminating it also eliminates a rerun, so compare both against the independent optimizer outside the timed route. Do not infer full runtime equivalence."
+}

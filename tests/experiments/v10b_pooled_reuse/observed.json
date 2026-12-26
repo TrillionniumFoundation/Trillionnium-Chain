@@ -1,0 +1,592 @@
+{
+  "artifact_sha256": "218cbdeb3a47df249fd04191399b3867647939934af143329bc5f953de2ecebc",
+  "bundle_sha256": "41dcaa8251018d8a032098f79f99e6a7bba1768781a17b271adfcdc1bd96d8aa",
+  "isolated_warmup": [
+    {
+      "arm": "B",
+      "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+      "cpu_us": 2247386,
+      "durations": {
+        "consumer-result.json": 0.265805040995474,
+        "evaluation_a-result.json": 0.20570271399628837,
+        "evaluation_b-result.json": 0.20483024598797783,
+        "node-0.json": 0.06938693800475448,
+        "node-1.json": 0.05827075301203877,
+        "node-2.json": 0.06327812100062147,
+        "report.json": 2.176816808001604
+      },
+      "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+      "raw_file_root": "5eea7bb0c5432a4fc1edc2048f6944d88e80c6815700e9d47754789107ce93fc",
+      "seed": 39103,
+      "system_us": 167413,
+      "unchanged_files": [
+        "base.json",
+        "calibration.json",
+        "consumer.json",
+        "evaluation-bundle.json",
+        "evaluation_a.json",
+        "evaluation_b.json",
+        "model-work.bin",
+        "model.json",
+        "train.json"
+      ],
+      "user_us": 2079973,
+      "wall_ns": 2317775903
+    },
+    {
+      "arm": "A",
+      "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+      "cpu_us": 2197292,
+      "durations": {
+        "consumer-result.json": 0.2561588190001203,
+        "evaluation_a-result.json": 0.20414674100175034,
+        "evaluation_b-result.json": 0.2418754429963883,
+        "node-0.json": 0.06274656399909873,
+        "node-1.json": 0.05824720200325828,
+        "node-2.json": 0.06548600699170493,
+        "report.json": 2.1208531849988503
+      },
+      "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+      "raw_file_root": "154c39470e2f25059b8fc93868f6d55655fda1b3201586b58b868d62e6b3b51d",
+      "seed": 39103,
+      "system_us": 147725,
+      "unchanged_files": [
+        "base.json",
+        "calibration.json",
+        "consumer.json",
+        "evaluation-bundle.json",
+        "evaluation_a.json",
+        "evaluation_b.json",
+        "model-work.bin",
+        "model.json",
+        "train.json"
+      ],
+      "user_us": 2049567,
+      "wall_ns": 2267668771
+    }
+  ],
+  "numpy": "2.4.2",
+  "openblas_threads": 1,
+  "pairs": [
+    [
+      {
+        "arm": "A",
+        "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+        "cpu_us": 2172651,
+        "durations": {
+          "consumer-result.json": 0.26614669799164403,
+          "evaluation_a-result.json": 0.2014557020011125,
+          "evaluation_b-result.json": 0.20867872799863108,
+          "node-0.json": 0.06400553800631315,
+          "node-1.json": 0.0594173870049417,
+          "node-2.json": 0.06111352000152692,
+          "report.json": 2.15414726799645
+        },
+        "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+        "raw_file_root": "25fccc383a9a8dc76c385b8f41bcd6fd22b8fba1488a992e47762d6b1cfb15d9",
+        "seed": 39104,
+        "system_us": 157871,
+        "unchanged_files": [
+          "base.json",
+          "calibration.json",
+          "consumer.json",
+          "evaluation-bundle.json",
+          "evaluation_a.json",
+          "evaluation_b.json",
+          "model-work.bin",
+          "model.json",
+          "train.json"
+        ],
+        "user_us": 2014780,
+        "wall_ns": 2267336502
+      },
+      {
+        "arm": "B",
+        "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+        "cpu_us": 2131132,
+        "durations": {
+          "consumer-result.json": 0.25959731699549593,
+          "evaluation_a-result.json": 0.19620808699983172,
+          "evaluation_b-result.json": 0.1971824890060816,
+          "node-0.json": 0.0680980500037549,
+          "node-1.json": 0.06371388399566058,
+          "node-2.json": 0.060853424001834355,
+          "report.json": 2.051196323998738
+        },
+        "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+        "raw_file_root": "3406d4dfb1f11b5d39529e4041d7c26dc912434baded00c95ce3fa3282adb011",
+        "seed": 39104,
+        "system_us": 121304,
+        "unchanged_files": [
+          "base.json",
+          "calibration.json",
+          "consumer.json",
+          "evaluation-bundle.json",
+          "evaluation_a.json",
+          "evaluation_b.json",
+          "model-work.bin",
+          "model.json",
+          "train.json"
+        ],
+        "user_us": 2009828,
+        "wall_ns": 2167216665
+      }
+    ],
+    [
+      {
+        "arm": "B",
+        "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+        "cpu_us": 2153673,
+        "durations": {
+          "consumer-result.json": 0.2591459340037545,
+          "evaluation_a-result.json": 0.19762619301036466,
+          "evaluation_b-result.json": 0.20317382299981546,
+          "node-0.json": 0.06190768300439231,
+          "node-1.json": 0.05657353499555029,
+          "node-2.json": 0.06662340898765251,
+          "report.json": 2.1111998220003443
+        },
+        "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+        "raw_file_root": "aacb489401069947e033a400c1d8a1db178790005d51c518470f502e1a3b1b28",
+        "seed": 39105,
+        "system_us": 149388,
+        "unchanged_files": [
+          "base.json",
+          "calibration.json",
+          "consumer.json",
+          "evaluation-bundle.json",
+          "evaluation_a.json",
+          "evaluation_b.json",
+          "model-work.bin",
+          "model.json",
+          "train.json"
+        ],
+        "user_us": 2004285,
+        "wall_ns": 2217527725
+      },
+      {
+        "arm": "A",
+        "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+        "cpu_us": 2124125,
+        "durations": {
+          "consumer-result.json": 0.25793021300341934,
+          "evaluation_a-result.json": 0.19016265899699647,
+          "evaluation_b-result.json": 0.20371634300681762,
+          "node-0.json": 0.061372926997137256,
+          "node-1.json": 0.05768374200852122,
+          "node-2.json": 0.061163922990090214,
+          "report.json": 2.077984163988731
+        },
+        "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+        "raw_file_root": "7d0848183546c38a9d294cb430937a9637f0f9f85339c84bac4bbd5310951c52",
+        "seed": 39105,
+        "system_us": 138670,
+        "unchanged_files": [
+          "base.json",
+          "calibration.json",
+          "consumer.json",
+          "evaluation-bundle.json",
+          "evaluation_a.json",
+          "evaluation_b.json",
+          "model-work.bin",
+          "model.json",
+          "train.json"
+        ],
+        "user_us": 1985455,
+        "wall_ns": 2217189151
+      }
+    ],
+    [
+      {
+        "arm": "B",
+        "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+        "cpu_us": 2186687,
+        "durations": {
+          "consumer-result.json": 0.2564541790052317,
+          "evaluation_a-result.json": 0.20592661498812959,
+          "evaluation_b-result.json": 0.20212826399074402,
+          "node-0.json": 0.061538880996522494,
+          "node-1.json": 0.0635644029971445,
+          "node-2.json": 0.06057714800408576,
+          "report.json": 2.0948201330029406
+        },
+        "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+        "raw_file_root": "448dbcf5b56d1ea2518ca62395931515df4e9ccab8d6e18e235855cef1f29f47",
+        "seed": 39106,
+        "system_us": 187685,
+        "unchanged_files": [
+          "base.json",
+          "calibration.json",
+          "consumer.json",
+          "evaluation-bundle.json",
+          "evaluation_a.json",
+          "evaluation_b.json",
+          "model-work.bin",
+          "model.json",
+          "train.json"
+        ],
+        "user_us": 1999002,
+        "wall_ns": 2217631933
+      },
+      {
+        "arm": "A",
+        "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+        "cpu_us": 2231370,
+        "durations": {
+          "consumer-result.json": 0.26937263300351333,
+          "evaluation_a-result.json": 0.19325718100299127,
+          "evaluation_b-result.json": 0.212205713003641,
+          "node-0.json": 0.0663337239966495,
+          "node-1.json": 0.06123874901095405,
+          "node-2.json": 0.06389031199796591,
+          "report.json": 2.144766661003814
+        },
+        "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+        "raw_file_root": "8cf840ee017be10f8872f20db19543d53f020c9d328c16e5f278ca1b8c68f459",
+        "seed": 39106,
+        "system_us": 156593,
+        "unchanged_files": [
+          "base.json",
+          "calibration.json",
+          "consumer.json",
+          "evaluation-bundle.json",
+          "evaluation_a.json",
+          "evaluation_b.json",
+          "model-work.bin",
+          "model.json",
+          "train.json"
+        ],
+        "user_us": 2074777,
+        "wall_ns": 2269155833
+      }
+    ],
+    [
+      {
+        "arm": "A",
+        "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+        "cpu_us": 2230766,
+        "durations": {
+          "consumer-result.json": 0.2769803999981377,
+          "evaluation_a-result.json": 0.20174050600326154,
+          "evaluation_b-result.json": 0.214438381997752,
+          "node-0.json": 0.06191743799718097,
+          "node-1.json": 0.05899506001151167,
+          "node-2.json": 0.06263318700075615,
+          "report.json": 2.159805971008609
+        },
+        "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+        "raw_file_root": "51ff3b01a68eb3ee06165592aab70202077561c1962222b417c2b5cdefd7647b",
+        "seed": 39107,
+        "system_us": 165954,
+        "unchanged_files": [
+          "base.json",
+          "calibration.json",
+          "consumer.json",
+          "evaluation-bundle.json",
+          "evaluation_a.json",
+          "evaluation_b.json",
+          "model-work.bin",
+          "model.json",
+          "train.json"
+        ],
+        "user_us": 2064812,
+        "wall_ns": 2270848809
+      },
+      {
+        "arm": "B",
+        "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+        "cpu_us": 2180276,
+        "durations": {
+          "consumer-result.json": 0.270786950000911,
+          "evaluation_a-result.json": 0.19056879900745116,
+          "evaluation_b-result.json": 0.20945522900728974,
+          "node-0.json": 0.061628654002561234,
+          "node-1.json": 0.05706105400167871,
+          "node-2.json": 0.0633952530042734,
+          "report.json": 2.0718137759977253
+        },
+        "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+        "raw_file_root": "5c579ea81051fb4e0fa9c75350ed54997e39d54e77b0db7436c5fd5932db63fc",
+        "seed": 39107,
+        "system_us": 156679,
+        "unchanged_files": [
+          "base.json",
+          "calibration.json",
+          "consumer.json",
+          "evaluation-bundle.json",
+          "evaluation_a.json",
+          "evaluation_b.json",
+          "model-work.bin",
+          "model.json",
+          "train.json"
+        ],
+        "user_us": 2023597,
+        "wall_ns": 2217551923
+      }
+    ],
+    [
+      {
+        "arm": "B",
+        "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+        "cpu_us": 2174559,
+        "durations": {
+          "consumer-result.json": 0.256789134000428,
+          "evaluation_a-result.json": 0.19643078600347508,
+          "evaluation_b-result.json": 0.20665089499379974,
+          "node-0.json": 0.06061454200244043,
+          "node-1.json": 0.05700848400010727,
+          "node-2.json": 0.06740120801259764,
+          "report.json": 2.0623979740048526
+        },
+        "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+        "raw_file_root": "55f1c5606b186d8136cbbb3f3a7a34da8be9fd8563caff1705c805779f30ba60",
+        "seed": 39108,
+        "system_us": 168476,
+        "unchanged_files": [
+          "base.json",
+          "calibration.json",
+          "consumer.json",
+          "evaluation-bundle.json",
+          "evaluation_a.json",
+          "evaluation_b.json",
+          "model-work.bin",
+          "model.json",
+          "train.json"
+        ],
+        "user_us": 2006083,
+        "wall_ns": 2217361714
+      },
+      {
+        "arm": "A",
+        "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+        "cpu_us": 2207770,
+        "durations": {
+          "consumer-result.json": 0.2563931879994925,
+          "evaluation_a-result.json": 0.19466778299829457,
+          "evaluation_b-result.json": 0.2303485940065002,
+          "node-0.json": 0.06121148300007917,
+          "node-1.json": 0.056654442989383824,
+          "node-2.json": 0.06150439400516916,
+          "report.json": 2.104244899994228
+        },
+        "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+        "raw_file_root": "0c8184f83aec463803c8319560314719445a9f35832fab0fa8e7860e59f9f845",
+        "seed": 39108,
+        "system_us": 169480,
+        "unchanged_files": [
+          "base.json",
+          "calibration.json",
+          "consumer.json",
+          "evaluation-bundle.json",
+          "evaluation_a.json",
+          "evaluation_b.json",
+          "model-work.bin",
+          "model.json",
+          "train.json"
+        ],
+        "user_us": 2038290,
+        "wall_ns": 2217236736
+      }
+    ],
+    [
+      {
+        "arm": "A",
+        "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+        "cpu_us": 2199217,
+        "durations": {
+          "consumer-result.json": 0.2659105799975805,
+          "evaluation_a-result.json": 0.19848221899883356,
+          "evaluation_b-result.json": 0.20150751101027709,
+          "node-0.json": 0.06214908500260208,
+          "node-1.json": 0.057821548005449586,
+          "node-2.json": 0.06332091099466197,
+          "report.json": 2.1416857599979267
+        },
+        "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+        "raw_file_root": "022bd18d74ee769eccb17fb4a02f20d1486cfb7c8111569899bbd0e0cfa11515",
+        "seed": 39109,
+        "system_us": 154844,
+        "unchanged_files": [
+          "base.json",
+          "calibration.json",
+          "consumer.json",
+          "evaluation-bundle.json",
+          "evaluation_a.json",
+          "evaluation_b.json",
+          "model-work.bin",
+          "model.json",
+          "train.json"
+        ],
+        "user_us": 2044373,
+        "wall_ns": 2267115848
+      },
+      {
+        "arm": "B",
+        "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+        "cpu_us": 2159909,
+        "durations": {
+          "consumer-result.json": 0.2727979769988451,
+          "evaluation_a-result.json": 0.19309345798683353,
+          "evaluation_b-result.json": 0.2096201249951264,
+          "node-0.json": 0.06081209200783633,
+          "node-1.json": 0.05751599599898327,
+          "node-2.json": 0.0642283039924223,
+          "report.json": 2.157245813999907
+        },
+        "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+        "raw_file_root": "356f72a823ecde58ea283841a1d8d85da330db0632658bddeb16f5d298cbb921",
+        "seed": 39109,
+        "system_us": 176855,
+        "unchanged_files": [
+          "base.json",
+          "calibration.json",
+          "consumer.json",
+          "evaluation-bundle.json",
+          "evaluation_a.json",
+          "evaluation_b.json",
+          "model-work.bin",
+          "model.json",
+          "train.json"
+        ],
+        "user_us": 1983054,
+        "wall_ns": 2267637918
+      }
+    ],
+    [
+      {
+        "arm": "A",
+        "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+        "cpu_us": 2210977,
+        "durations": {
+          "consumer-result.json": 0.2652707570086932,
+          "evaluation_a-result.json": 0.19649521600513253,
+          "evaluation_b-result.json": 0.21429184600128792,
+          "node-0.json": 0.06550615599553566,
+          "node-1.json": 0.05830089199298527,
+          "node-2.json": 0.060054001995013095,
+          "report.json": 2.1597548599966103
+        },
+        "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+        "raw_file_root": "09a9c2b52a3e9c0dd627b2b16b56baed48bdd46eea404bd6781a6411eb22220a",
+        "seed": 39110,
+        "system_us": 147625,
+        "unchanged_files": [
+          "base.json",
+          "calibration.json",
+          "consumer.json",
+          "evaluation-bundle.json",
+          "evaluation_a.json",
+          "evaluation_b.json",
+          "model-work.bin",
+          "model.json",
+          "train.json"
+        ],
+        "user_us": 2063352,
+        "wall_ns": 2268392601
+      },
+      {
+        "arm": "B",
+        "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+        "cpu_us": 2159306,
+        "durations": {
+          "consumer-result.json": 0.2637359729997115,
+          "evaluation_a-result.json": 0.19779122500040103,
+          "evaluation_b-result.json": 0.20903463099966757,
+          "node-0.json": 0.0779652079945663,
+          "node-1.json": 0.05798208000487648,
+          "node-2.json": 0.06133903299632948,
+          "report.json": 2.3286660379962996
+        },
+        "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+        "raw_file_root": "341fe5894fb93ffc64a74aa172c0bdd78bb628020e6fb010f452eb5c165d2e2a",
+        "seed": 39110,
+        "system_us": 146368,
+        "unchanged_files": [
+          "base.json",
+          "calibration.json",
+          "consumer.json",
+          "evaluation-bundle.json",
+          "evaluation_a.json",
+          "evaluation_b.json",
+          "model-work.bin",
+          "model.json",
+          "train.json"
+        ],
+        "user_us": 2012938,
+        "wall_ns": 2467604619
+      }
+    ],
+    [
+      {
+        "arm": "B",
+        "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+        "cpu_us": 2135136,
+        "durations": {
+          "consumer-result.json": 0.26386676299443934,
+          "evaluation_a-result.json": 0.19978131199604832,
+          "evaluation_b-result.json": 0.20744880099664442,
+          "node-0.json": 0.06158577399037313,
+          "node-1.json": 0.058363636999274604,
+          "node-2.json": 0.06271282200759742,
+          "report.json": 2.0792913300101645
+        },
+        "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+        "raw_file_root": "a1eacddf0c7c83a29702384e0e05080a06c0869866060575b8332bb82d60940d",
+        "seed": 39111,
+        "system_us": 160244,
+        "unchanged_files": [
+          "base.json",
+          "calibration.json",
+          "consumer.json",
+          "evaluation-bundle.json",
+          "evaluation_a.json",
+          "evaluation_b.json",
+          "model-work.bin",
+          "model.json",
+          "train.json"
+        ],
+        "user_us": 1974892,
+        "wall_ns": 2217260586
+      },
+      {
+        "arm": "A",
+        "canonical_stdout_hash": "96b41183d80f055c67dece6eb34f61e37f228455baf4b17b2feb55b3ec4c8c4d",
+        "cpu_us": 2223310,
+        "durations": {
+          "consumer-result.json": 0.3006966209941311,
+          "evaluation_a-result.json": 0.19827932999760378,
+          "evaluation_b-result.json": 0.20840542900259607,
+          "node-0.json": 0.06305503098701593,
+          "node-1.json": 0.06870160999824293,
+          "node-2.json": 0.06318117800401524,
+          "report.json": 2.1489591610006755
+        },
+        "normalized_file_root": "a4f39700fd0123f708b2924346957ed0770edb4c64322a247b2927de4ca180be",
+        "raw_file_root": "bbd7148b46a903f4418323fe363f8523ef03740742a58e58f87b8e9f3dbd9ac4",
+        "seed": 39111,
+        "system_us": 162728,
+        "unchanged_files": [
+          "base.json",
+          "calibration.json",
+          "consumer.json",
+          "evaluation-bundle.json",
+          "evaluation_a.json",
+          "evaluation_b.json",
+          "model-work.bin",
+          "model.json",
+          "train.json"
+        ],
+        "user_us": 2060582,
+        "wall_ns": 2267577178
+      }
+    ]
+  ],
+  "program_sha256": {
+    "A": "aba522de7344ca3440f94ff5c2a06f28586e74516abb17b3a24addfecb1e4dcb",
+    "B": "e576ef0c8963b09b0d4e6f06a87271402d8107f3e4cba7d1ecdedde6f0a055a1"
+  },
+  "protocol_sha256": "906caeca18858310df248aadb505ef6e03a14b455e01542858a2cb30e8a13527",
+  "python": "3.14.4",
+  "scope": "same public input and hardware; fresh processes, no independent efficacy or settlement",
+  "source": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c"
+}

@@ -1,0 +1,84 @@
+{
+  "distinct_unfiltered_roots": 18,
+  "equal_excluding_durations_each": 7,
+  "exact_raw_files_each": 9,
+  "metrics": {
+    "AB": {
+      "cpu_us": {
+        "a_median": 2205097.0,
+        "b_median": 2159607.5,
+        "paired_max_pct": 2.33702,
+        "paired_median_pct": 2.08717,
+        "paired_median_saved": 46004.5,
+        "paired_min_pct": 1.78736,
+        "paired_wins": 4,
+        "pairs": 4,
+        "total_saved_pct": 2.0762
+      },
+      "wall_ns": {
+        "a_median": 2267864551.5,
+        "b_median": 2242594920.5,
+        "paired_max_pct": 4.41575,
+        "paired_median_pct": 1.16199,
+        "paired_median_saved": 26387408.0,
+        "paired_min_pct": -8.78208,
+        "paired_wins": 2,
+        "pairs": 4,
+        "total_saved_pct": -0.51046
+      }
+    },
+    "BA": {
+      "cpu_us": {
+        "a_median": 2215540.0,
+        "b_median": 2164116.0,
+        "paired_max_pct": 3.96589,
+        "paired_median_pct": 1.75338,
+        "paired_median_saved": 38947.0,
+        "paired_min_pct": -1.39107,
+        "paired_wins": 3,
+        "pairs": 4,
+        "total_saved_pct": 1.55373
+      },
+      "wall_ns": {
+        "a_median": 2242406957.0,
+        "b_median": 2217444719.5,
+        "paired_max_pct": 2.27062,
+        "paired_median_pct": 1.10666,
+        "paired_median_saved": 25095807.0,
+        "paired_min_pct": -0.01527,
+        "paired_wins": 2,
+        "pairs": 4,
+        "total_saved_pct": 1.13003
+      }
+    },
+    "both": {
+      "cpu_us": {
+        "a_median": 2209373.5,
+        "b_median": 2159607.5,
+        "paired_max_pct": 3.96589,
+        "paired_median_pct": 1.95674,
+        "paired_median_saved": 43101.0,
+        "paired_min_pct": -1.39107,
+        "paired_wins": 7,
+        "pairs": 8,
+        "total_saved_pct": 1.81537
+      },
+      "wall_ns": {
+        "a_median": 2267456840.0,
+        "b_median": 2217539824.0,
+        "paired_max_pct": 4.41575,
+        "paired_median_pct": 1.10666,
+        "paired_median_saved": 25095807.0,
+        "paired_min_pct": -8.78208,
+        "paired_wins": 4,
+        "pairs": 8,
+        "total_saved_pct": 0.30513
+      }
+    }
+  },
+  "nominal_sample_step_reduction_pct": 26.31317,
+  "original_sample_steps": 482040,
+  "pairs": 8,
+  "runs": 18,
+  "sample_steps_removed": 126840
+}
