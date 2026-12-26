@@ -49,6 +49,11 @@ transactions and useful model outcomes have different denominators.
 | Can two-version replicas meet a deadline? | [Correlated domain model](cell_domain_coverage/README.md) | A one-domain loss requires 49 slots for the best aligned placement. The 45-slot construction assumes cross-version piece selection and greater storage. |
 | Can separate processes supply pieces of one matrix? | [Pinned warm updates](cell_piece_sources/README.md) | In four local updates, splitting the missing indices reduced peak TCQ3 response bytes from 262,326 to 131,182. Direct BEP52 with intact files finished earlier in all four pairs. |
 | Is an aggregate break-even price enough? | [Provider cash flows](cell_provider_terms/README.md) | At 324 units per member and zero other cost, just one of 15 task partitions covered each provider's fees. Opening funds were still required. |
+| Who funds continued storage? | [Repeated funding](cell_renewal_capital/README.md), [two original ledger terms](cell_renewal_native/README.md) | Eight local ledgers confirmed 64 payments. Eighteen scheduled reads per run required explicit retirement at the handoff. The sponsor spent 8,840 units per run. |
+| What if one source is missing at cold start? | [Signed discovery and split transfer](cell_piece_cold/README.md) | All weights arrived in three incomplete attempts. Only the later 44-byte configuration allowed a full read. |
+| Can a published V5 update reach confirmation on a continuous chain? | [Native two-ledger history](model_chain_replay/README.md) | Four repetitions of one 318-block path confirmed two distinct releases. A neutral candidate retained the second model. |
+| Does the next confirmed score preserve previous performance? | [Separate task windows](model_window_retention/README.md) | Three confirmed successors scored equally on new rows but got 0, 6 and 6 out of 6 on the previous rows. |
+| Can peers deliver the actual released model bytes? | [History to M09](cell_v5_materialization/README.md) | Twelve local transfers and 20 offline process reads matched both ILM3 artifacts. The adapter supplies the mapping and development authorization. |
 
 ## Offline readback
 
@@ -132,6 +137,16 @@ python3 -B "$d"/cell_service_payment/test_verify.py
 python3 -B "$d"/cell_domain_coverage/verify.py
 python3 -B "$d"/cell_piece_sources/verify.py
 python3 -B "$d"/cell_provider_terms/test_terms.py
+python3 -B "$d"/cell_renewal_capital/verify.py
+python3 -B "$d"/cell_renewal_capital/test_capital.py
+python3 -B "$d"/cell_renewal_native/verify.py
+python3 -B "$d"/cell_renewal_native/test_verify.py
+python3 -B "$d"/cell_piece_cold/verify.py
+python3 -B "$d"/model_chain_replay/verify.py
+python3 -B "$d"/model_chain_replay/test_history.py
+python3 -B "$d"/model_window_retention/verify.py
+python3 -B "$d"/model_window_retention/test_retention.py
+python3 -B "$d"/cell_v5_materialization/verify.py
 python3 -B formal/throughput-v1/test_release_capacity.py
 python3 -B formal/throughput-v1/test_release_admission.py
 ```
