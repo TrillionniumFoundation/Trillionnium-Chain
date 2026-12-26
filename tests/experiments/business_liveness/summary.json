@@ -1,0 +1,155 @@
+{
+  "business_liveness": {
+    "derived_from_chain_growth": false,
+    "failure_bound": null,
+    "metric": "eligible-honest-transaction-inclusion-and-service"
+  },
+  "finite": {
+    "arbitrary_prefix_checks": 25272,
+    "ordered_receiver": {
+      "cases": 96,
+      "service_and_release_vectors": 463739
+    },
+    "service": {
+      "cases": 936,
+      "complete_patterns": 39264,
+      "strict_improvements": 189
+    },
+    "work": {
+      "admissible_vectors": 9184,
+      "minima": 378,
+      "thresholds": 1458
+    }
+  },
+  "native_by_case_per_owner_order": {
+    "bytes": {
+      "first_confirmed_heights": [
+        7,
+        7,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9
+      ],
+      "high_only_bound": 3,
+      "inclusion_heights": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3
+      ],
+      "last_first_confirmation": 9,
+      "latest_inclusion_bound": 3,
+      "query_rows_per_owner_before_reopen": 63,
+      "transactions_by_height_through_inclusion": [
+        2,
+        3,
+        3
+      ],
+      "wire_through_confirmation": 447180
+    },
+    "count": {
+      "first_confirmed_heights": [
+        7,
+        7,
+        8,
+        8,
+        8,
+        8,
+        9,
+        9
+      ],
+      "high_only_bound": 3,
+      "inclusion_heights": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      "last_first_confirmation": 9,
+      "latest_inclusion_bound": 3,
+      "query_rows_per_owner_before_reopen": 64,
+      "transactions_by_height_through_inclusion": [
+        2,
+        4,
+        2
+      ],
+      "wire_through_confirmation": 447180
+    },
+    "single": {
+      "first_confirmed_heights": [
+        7,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        8
+      ],
+      "high_only_bound": 2,
+      "inclusion_heights": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "last_first_confirmation": 8,
+      "latest_inclusion_bound": 2,
+      "query_rows_per_owner_before_reopen": 60,
+      "transactions_by_height_through_inclusion": [
+        4,
+        4
+      ],
+      "wire_through_confirmation": 397672
+    },
+    "vary": {
+      "first_confirmed_heights": [
+        7,
+        7,
+        9,
+        9,
+        9,
+        9,
+        10,
+        10
+      ],
+      "high_only_bound": 6,
+      "inclusion_heights": [
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4
+      ],
+      "last_first_confirmation": 10,
+      "latest_inclusion_bound": 4,
+      "query_rows_per_owner_before_reopen": 66,
+      "transactions_by_height_through_inclusion": [
+        2,
+        0,
+        4,
+        2
+      ],
+      "wire_through_confirmation": 496688
+    }
+  },
+  "native_histories": 8
+}
