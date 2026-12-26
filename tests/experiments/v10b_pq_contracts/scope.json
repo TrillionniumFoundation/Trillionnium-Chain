@@ -1,0 +1,42 @@
+{
+  "gates": 7,
+  "intersections": {
+    "cell_discovery_v1_fetch_cache": {
+      "authorization": [
+        "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs"
+      ],
+      "migration_and_rollback": [
+        "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/directory.rs"
+      ]
+    },
+    "compat_transfer_type_v1": {},
+    "hepta_admission_compare_v1": {
+      "authorization": [
+        "trillionnium/crates/trnm-research-protocol/src/hepta_handoff.rs",
+        "trillionnium/crates/trnm-research-protocol/src/hepta_handoff/pq.rs"
+      ]
+    },
+    "native_pnx1_account_transfer": {
+      "authorization": [
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "trillionnium/crates/trnm-pon-node/src/public_submit.rs"
+      ]
+    },
+    "portable_consumption_settlement_v1": {},
+    "reference_release_finality_v2_observer": {},
+    "research_command_state_v1": {}
+  },
+  "paths": 95,
+  "production": false,
+  "qualified": 0,
+  "routes": 7,
+  "shared": [
+    "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/discovery/pq/directory.rs",
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+    "trillionnium/crates/trnm-pon-node/src/public_submit.rs",
+    "trillionnium/crates/trnm-research-protocol/src/hepta_handoff.rs",
+    "trillionnium/crates/trnm-research-protocol/src/hepta_handoff/pq.rs"
+  ],
+  "status": "HOLD"
+}
