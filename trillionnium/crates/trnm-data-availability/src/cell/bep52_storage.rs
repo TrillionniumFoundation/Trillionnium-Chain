@@ -32,6 +32,9 @@ pub use peer::{
     CELL_BEP52_STORAGE_SOURCE_PROFILE_V1,
 };
 pub(in crate::cell) use peer::{CellBep52StoragePartialSeedV1, SourceWorkBudget};
+pub use peer::{
+    CellBep52StorageRosterSourceSessionV1, CELL_BEP52_STORAGE_ROSTER_SOURCE_PROFILE_V1,
+};
 
 pub const CELL_BEP52_STORAGE_PROFILE_V2: &str = "cell-bep52-storage-binding-v2";
 pub const CELL_BEP52_LEAF_BYTES_V2: u32 = 16_384;

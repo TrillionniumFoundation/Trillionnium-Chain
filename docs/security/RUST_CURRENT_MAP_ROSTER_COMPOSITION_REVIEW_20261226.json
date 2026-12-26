@@ -1,0 +1,66 @@
+{
+  "donor": "2b135e85e8fae4b53aafa046e6369d8d6f0c815e",
+  "exact_donor_rust_files": [
+    "trillionnium/crates/trnm-data-availability/src/cell.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/bounded_source.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/bounded_source.rs"
+  ],
+  "maps": {
+    "config/pon/hash-use-cell-custody-repair-resources-current-v1.json": {
+      "current_digest": "bee049d5d0ed8da8a6821c639510e4a5e4ed65ce4649ce5e1de5d39b34dca77d",
+      "new_cell": {
+        "bytes": 17115,
+        "sha256": "d071301a2781a86952ff6d25e077d6cdd0528479e860f75acdc5cc58b116203b"
+      },
+      "old_cell": {
+        "bytes": 16999,
+        "sha256": "2514be9a5e52c5a78d88f658af29728aa89178f29879f904ec580d594c1b6330"
+      },
+      "only_current_cell_row_changed": true,
+      "preserved_newer_parent_rows": [
+        "trillionnium/crates/trnm-data-availability/src/cell/custody_resources_adversarial_tests.rs",
+        "trillionnium/crates/trnm-data-availability/src/cell/custody_tests.rs"
+      ],
+      "source_count": 7
+    },
+    "config/pon/hash-use-contract-v1.json": {
+      "current_digest": "50224f5798047cca9606a1e9b1170e6e5cd08ca12e5cc27084b8954ba2b89de1",
+      "new_cell": {
+        "bytes": 17115,
+        "sha256": "d071301a2781a86952ff6d25e077d6cdd0528479e860f75acdc5cc58b116203b"
+      },
+      "old_cell": {
+        "bytes": 16999,
+        "sha256": "2514be9a5e52c5a78d88f658af29728aa89178f29879f904ec580d594c1b6330"
+      },
+      "only_current_cell_row_changed": true,
+      "preserved_newer_parent_rows": [
+        "trillionnium/crates/trnm-pon-node/src/lib.rs",
+        "trillionnium/crates/trnm-pon-node/src/store.rs"
+      ],
+      "source_count": 31
+    },
+    "config/pon/pq128-source-correspondence-current-v2.json": {
+      "current_digest": "165935b33d5982cd4939b2005fdbb1d154357d8228ff85faaeeb0e6787f50944",
+      "new_cell": "d071301a2781a86952ff6d25e077d6cdd0528479e860f75acdc5cc58b116203b",
+      "old_cell": "2514be9a5e52c5a78d88f658af29728aa89178f29879f904ec580d594c1b6330",
+      "only_current_cell_row_changed": true,
+      "preserved_newer_parent_rows": [
+        "trillionnium/crates/trnm-pon-node/src/store.rs"
+      ],
+      "source_count": 21
+    }
+  },
+  "ordinary_conflict_tree": "49f3d3ee13996bdab14fe7e7824b84041bdd20a4",
+  "parent": "9472fb9c6de0f7ec484417c3323b9d6ede85ec2f",
+  "qualification": {
+    "hosted_ci": false,
+    "production_activation": false,
+    "whole_chain_pq_qualified": false
+  },
+  "schema": "trnm-rust-current-map-roster-composition-review-v1",
+  "source_review": "Cell and storage re-export additions are exactly 3 lines each relative to already formatted current source; donor source bytes retained. Current independent Mac/composite Node rows and seventh custody adversarial source remain in newest current declarations; only exact newly reviewed cell export row advances. Original historical corpus and all other current source rows unchanged."
+}
