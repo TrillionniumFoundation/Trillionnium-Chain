@@ -65,9 +65,10 @@ class DarwinCleanupTests(unittest.TestCase):
         census = self.census(child, [child.pid])
         with mock.patch.object(owner.sys, 'platform', 'darwin'), \
                 mock.patch.object(owner.os, 'waitid', side_effect=[None, None, self.status(child)]) as wait, \
+                mock.patch.object(owner.time, 'monotonic', return_value=10.0), \
                 mock.patch.object(owner.time, 'sleep') as sleep, \
                 mock.patch.object(ctypes, 'CDLL', return_value=types.SimpleNamespace(proc_listpids=census)):
-            self.assertTrue(owner._darwin_only_exited_leader(child))
+            self.assertTrue(owner._darwin_only_exited_leader(child, 10.02))
         self.assertEqual(wait.call_count, 3)
         self.assertEqual(sleep.call_count, 2)
         census.assert_called_once()
@@ -76,13 +77,13 @@ class DarwinCleanupTests(unittest.TestCase):
         child = self.child()
         with mock.patch.object(owner.sys, 'platform', 'darwin'), \
                 mock.patch.object(owner.os, 'waitid', return_value=None) as wait, \
-                mock.patch.object(owner.time, 'monotonic', side_effect=[10.0, 10.0, 10.051]), \
+                mock.patch.object(owner.time, 'monotonic', side_effect=[10.0, 10.006, 10.011]), \
                 mock.patch.object(owner.time, 'sleep') as sleep, \
                 mock.patch.object(ctypes, 'CDLL') as load, \
                 mock.patch.object(owner.os, 'killpg') as signal_group:
-            self.assertFalse(owner._darwin_only_exited_leader(child))
+            self.assertFalse(owner._darwin_only_exited_leader(child, 10.01))
         self.assertEqual(wait.call_count, 2)
-        sleep.assert_called_once_with(.001)
+        sleep.assert_called_once_with(.005)
         load.assert_not_called()
         signal_group.assert_not_called()
 
@@ -161,9 +162,10 @@ class DarwinCleanupTests(unittest.TestCase):
             self.assertEqual(sig, signal.SIGKILL)
             seen.append(pid)
             raise PermissionError(errno.EPERM, 'controlled kernel denial')
-        def decide(child):
+        def decide(child, deadline=None):
             self.assertEqual(seen, [child.pid])
             self.assertIsNone(child.returncode)
+            self.assertIsInstance(deadline, float)
             return accept
         try:
             with mock.patch.object(owner.os, 'killpg', side_effect=deny), \

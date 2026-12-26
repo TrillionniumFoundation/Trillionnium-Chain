@@ -88,7 +88,11 @@ class CurrentProbabilityJointTests(unittest.TestCase):
         old = subprocess.check_output(["git", "-C", str(current.ROOT), "cat-file", "blob",
             "b8579d1ea76e8c84214570f3f08d84595bfc77b6"])
         self.assertNotEqual(fresh, old)
-        for raw in (fresh + b"\n", old):
+        previous_current = subprocess.check_output(["git", "-C", str(current.ROOT), "cat-file", "blob",
+            "252abc1d84a34e38cdccea04e349666190648968"])
+        self.assertEqual(current.git_blob(previous_current), "252abc1d84a34e38cdccea04e349666190648968")
+        self.assertNotEqual(fresh, previous_current)
+        for raw in (fresh + b"\n", old, previous_current):
             p.write_bytes(raw)
             with self.assertRaisesRegex(ValueError, "CURRENT_SUPPORT_DIGEST"):
                 current.current_check(self.root)
