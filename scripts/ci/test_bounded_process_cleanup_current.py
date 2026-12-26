@@ -28,7 +28,9 @@ class OwnedGroupCleanupTests(unittest.TestCase):
         if Path('/proc').is_dir():
             try:
                 return proc.read_text().rsplit(')', 1)[1].split()[0] == 'Z'
-            except FileNotFoundError:
+            except (FileNotFoundError, ProcessLookupError):
+                # Linux can remove /proc/<pid>/stat between open and read;
+                # ESRCH has the same vanished-process meaning as ENOENT.
                 return True
         result = subprocess.run(['ps', '-o', 'stat=', '-p', str(pid)],
                                 capture_output=True, check=False, timeout=2)
@@ -82,6 +84,19 @@ os._exit({status})
                         os.kill(int(marker.read_text()), signal.SIGKILL)
                     except ProcessLookupError:
                         pass
+
+    def test_linux_proc_disappeared_during_read_is_stopped(self):
+        with mock.patch.object(os, 'kill'), \
+                mock.patch.object(Path, 'is_dir', return_value=True), \
+                mock.patch.object(Path, 'read_text', side_effect=ProcessLookupError):
+            self.assertTrue(self.stopped(43210))
+
+    def test_linux_proc_permission_failure_is_not_stopped_evidence(self):
+        with mock.patch.object(os, 'kill'), \
+                mock.patch.object(Path, 'is_dir', return_value=True), \
+                mock.patch.object(Path, 'read_text', side_effect=PermissionError):
+            with self.assertRaises(PermissionError):
+                self.stopped(43210)
 
     def test_success_stops_descendant_with_closed_pipes(self):
         self.silent_descendant(0)
