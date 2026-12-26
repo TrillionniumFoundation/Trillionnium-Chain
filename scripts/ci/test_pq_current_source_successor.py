@@ -61,6 +61,55 @@ class TestSuccessor(unittest.TestCase):
         self.add(self.evidence,"2"*40,"b"*40,"source_advancements")
         self.refuse()
 
+    def add_formal_scope(self):
+        for path in sorted(s.NEW_FORMAL_SOURCE_PATHS):
+            self.add(path,None,"a"*40,"new_coverage_paths")
+        self.add(s.NEW_FORMAL_CONFIG_PATH,None,"b"*40,"new_coverage_paths")
+
+    def test_exact_new_formal_scope_and_frozen_old_formal_pin(self):
+        historical="formal/pon-nakamoto-v1/old-relation.rs"
+        self.old["pinned_blobs"][historical]="c"*40
+        self.old["required_paths"].append(historical)
+        self.add_formal_scope()
+        effective=self.checked()
+        self.assertEqual(effective["pinned_blobs"][historical],"c"*40)
+        self.assertEqual(set(s.NEW_FORMAL_SOURCE_PATHS) & set(effective["required_paths"]),
+                         s.NEW_FORMAL_SOURCE_PATHS)
+        self.assertIn(s.NEW_FORMAL_CONFIG_PATH,effective["required_paths"])
+        self.assertFalse(effective["assertions"]["production"])
+
+    def test_incomplete_new_formal_scope_refused(self):
+        self.add(next(iter(s.NEW_FORMAL_SOURCE_PATHS)),None,"a"*40,"new_coverage_paths")
+        self.add(s.NEW_FORMAL_CONFIG_PATH,None,"b"*40,"new_coverage_paths")
+        self.refuse()
+
+    def test_new_formal_configuration_without_source_refused(self):
+        self.add(s.NEW_FORMAL_CONFIG_PATH,None,"b"*40,"new_coverage_paths")
+        self.refuse()
+
+    def test_extra_new_formal_path_refused(self):
+        self.add_formal_scope()
+        self.add("formal/pon-nakamoto-v1/w1_current_v3/src/additional.rs",None,"c"*40,
+                 "new_coverage_paths")
+        self.refuse()
+
+    def test_other_new_formal_scope_refused(self):
+        self.add("formal/pon-nakamoto-v1/other/src/main.rs",None,"a"*40,"new_coverage_paths")
+        self.refuse()
+
+    def test_old_formal_pin_even_in_named_new_scope_remains_frozen(self):
+        path=next(iter(s.NEW_FORMAL_SOURCE_PATHS))
+        self.old["pinned_blobs"][path]="c"*40
+        self.old["required_paths"].append(path)
+        self.add(path,"c"*40,"a"*40,"source_advancements")
+        self.refuse()
+
+    def test_new_formal_review_pin_tamper_refused(self):
+        self.add_formal_scope()
+        path=next(iter(s.NEW_FORMAL_SOURCE_PATHS))
+        self.m["new_coverage_paths"][path]["new_blob"]="c"*40
+        self.refuse()
+
     def test_missing_review_row(self):
         del self.review["rows"][self.path]
         self.refuse()

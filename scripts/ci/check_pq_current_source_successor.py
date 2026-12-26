@@ -32,6 +32,18 @@ REVIEW_LEDGER = "docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V2.json"
 HEX40 = re.compile(r"[0-9a-f]{40}\Z")
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 SOURCE_PREFIXES = (".github/", "config/", "docs/", "scripts/", "tests/", "trillionnium/")
+# An independently reviewed isolated formal research package may be bound only
+# as the exact complete set of *new* paths. Existing formal/evidence pins can
+# never advance, and no other formal path is admitted by this exception.
+NEW_FORMAL_CONFIG_PATH = "config/pon/w1-risc0-migration-current-v3.json"
+NEW_FORMAL_SOURCE_PATHS = frozenset((
+    "formal/pon-nakamoto-v1/w1_current_v3/Cargo.lock",
+    "formal/pon-nakamoto-v1/w1_current_v3/Cargo.toml",
+    "formal/pon-nakamoto-v1/w1_current_v3/README.md",
+    "formal/pon-nakamoto-v1/w1_current_v3/SOURCE_RECONCILIATION.md",
+    "formal/pon-nakamoto-v1/w1_current_v3/src/main.rs",
+    "formal/pon-nakamoto-v1/w1_current_v3/src/profile.rs",
+))
 MAX_ADVANCEMENTS = 512
 PROJECTION_SUMMARY = "docs/security/public-evidence-redaction-20261224-r004.json"
 PROJECTION_SUMMARY_BLOB = "39a96ca509420cb2c7dd1ed040d38b2d566ba441"
@@ -137,6 +149,13 @@ def validate_successor(predecessor, manifest, review):
             and not set(diff)&set(new), "invalid successor path roster")
     require(set(diff)<=set(pins) and not set(new)&set(pins),
             "old pin omitted or replaced by new-path declaration")
+    # This isolated opt-in scope is complete or absent, never a partial claim.
+    # All pre-existing formal pins still follow the original frozen rule below.
+    selected_formal = set(new) & NEW_FORMAL_SOURCE_PATHS
+    require(not selected_formal or selected_formal == NEW_FORMAL_SOURCE_PATHS,
+            "incomplete isolated new formal source coverage")
+    require((NEW_FORMAL_CONFIG_PATH in new) == bool(selected_formal),
+            "isolated new formal source/configuration correspondence differs")
     digest(manifest["review_ledger_sha256"],HEX64,"review ledger identity")
     exact_fields(review,("schema","reviewed_source_commit","reviewed_source_tree","rows","receipt_index"),"review")
     require(review["schema"]==REVIEW_SCHEMA and
@@ -169,7 +188,8 @@ def validate_successor(predecessor, manifest, review):
     used_receipts=set()
     merged=dict(pins)
     for path,pin in sorted({**diff,**new}.items()):
-        require(safe_source(path),"non-current-source/evidence advancement refused")
+        require(safe_source(path) or (path in new and path in NEW_FORMAL_SOURCE_PATHS),
+                "non-current-source/evidence advancement refused")
         exact_fields(pin,("old_blob","new_blob","review_row_sha256"),"path binding")
         digest(pin["new_blob"],HEX40,"new Git blob")
         digest(pin["review_row_sha256"],HEX64,"review row identity")
