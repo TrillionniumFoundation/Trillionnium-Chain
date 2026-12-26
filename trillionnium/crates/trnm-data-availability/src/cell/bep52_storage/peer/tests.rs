@@ -138,6 +138,12 @@ fn native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows(
     let destination =
         CellStoreV1::open(&f.directory.path().join("receiver.sqlite"), config()).unwrap();
     let mut session = CellBep52PeerSessionV1::new([92; 32], reservation).unwrap();
+    #[cfg(all(feature = "normal-phase-observer", target_os = "linux"))]
+    let publication_collector =
+        crate::normal_phase_observer::Collector::begin_with_publication_trace(
+            "bep52.normal_tcp.4mib_plus_251.two_original_chunks",
+        )
+        .unwrap();
     let result = fetch_cell_bep52_storage_v2(
         &destination,
         &f.binding,
@@ -145,8 +151,23 @@ fn native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows(
         *b"-CV2001-read-peer001",
         &mut session,
     );
+    #[cfg(all(feature = "normal-phase-observer", target_os = "linux"))]
+    let publication_snapshot = publication_collector.finish();
     worker.join().unwrap().unwrap();
+    #[cfg(all(feature = "normal-phase-observer", target_os = "linux"))]
+    eprintln!("normal_publication_trace={}", publication_snapshot.json());
     let report = result.unwrap();
+    #[cfg(all(feature = "normal-phase-observer", target_os = "linux"))]
+    {
+        assert!(publication_snapshot.complete());
+        let observation = publication_snapshot.json();
+        let trace = &observation["publication_trace"];
+        assert_eq!(trace["attempted_publications"], 2);
+        assert_eq!(trace["retained_publications"], 2);
+        assert_eq!(trace["records"][0]["publication_id"], 1);
+        assert_eq!(trace["records"][1]["publication_id"], 2);
+        assert_eq!(observation["phases"]["receiver_chunk_publish"]["calls"], 2);
+    }
     assert_eq!(report.payload_bytes, f.bytes.len() as u64);
     assert_eq!(report.downloaded_bytes, f.bytes.len() as u64);
     assert_eq!(report.downloaded_chunks, 2);
