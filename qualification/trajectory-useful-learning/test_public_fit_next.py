@@ -460,3 +460,32 @@ class NextTests(unittest.TestCase):
 
     def test_followup_434j(self):
         self.check_434_update("434i", "434j", 4, [327016, 327282])
+
+    def test_followup_434k(self):
+        self.check_434_update("434j", "434k", 4, [327282, 327513])
+
+    def test_followup_434l(self):
+        self.check_434_update("434k", "434l", 4, [327513, 327799])
+
+    def test_followup_434m(self):
+        self.check_434_update("434l", "434m", 4, [327799, 328132])
+
+    def test_followup_434n(self):
+        def read(name):
+            return json.loads((graph.HERE / ("public_fit_" + name + ".json")).read_bytes())
+
+        a, b, r = read("heads_434m"), read("heads_434n"), read("434n")
+        self.assertEqual((a["heads_digest"], b["heads_digest"]), (r["older"], r["newer"]))
+        self.assertEqual((b["refs"], b["commits"], b["trees"], b["crate_trees"]), (434, 432, 430, 226))
+        self.assertEqual((r["branches_added"], r["branches_changed"], r["branches_removed"]), (0,4,0))
+        self.assertEqual(r["pairs_by_snapshot"][1:], [328132,328636])
+        self.assertEqual((r["classified_added"], r["classified_removed"]), (1,0))
+        self.assertEqual(r["counts_by_class"], {"M00":0,"M04":0,"M10":1})
+        self.assertEqual(r["branch_matching_distribution"], {"0":433,"1":1})
+        self.assertEqual((r["against_source"]["matching"], r["against_source"]["eligible_pairs"]), (32,49))
+        delta = r["against_source_and_434m"]
+        self.assertEqual((delta["matching"], delta["new_paths"], delta["new_blobs"]), (1,1,1))
+        self.assertEqual((b["union"]["new_pairs"], b["union"]["new_paths"]), (53,36))
+        self.assertEqual(a["official"],b["official"])
+        self.assertFalse(any(r[k] for k in ("payment", "authority", "opened_candidate_bodies",
+                                             "verified_independent_files")))
