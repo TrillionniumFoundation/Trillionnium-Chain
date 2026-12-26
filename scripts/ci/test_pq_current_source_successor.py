@@ -270,13 +270,11 @@ class TestSuccessor(unittest.TestCase):
         self.add(p, "c"*40, b, "source_advancements")
         self.refuse()
 
-    def test_exact_original_research_groups_and_repository_entry(self):
-        for group in (s.NEW_W1_RECEIPT_FORMAL_BLOBS, s.NEW_JOINT_LIFETIME_FORMAL_BLOBS,
-                      s.NEW_REPOSITORY_ENTRY_BLOBS):
+    def test_exact_original_research_groups(self):
+        for group in (s.NEW_W1_RECEIPT_FORMAL_BLOBS, s.NEW_JOINT_LIFETIME_FORMAL_BLOBS):
             self.add_exact_new_group(group)
         effective = self.checked()
-        for group in (s.NEW_W1_RECEIPT_FORMAL_BLOBS, s.NEW_JOINT_LIFETIME_FORMAL_BLOBS,
-                      s.NEW_REPOSITORY_ENTRY_BLOBS):
+        for group in (s.NEW_W1_RECEIPT_FORMAL_BLOBS, s.NEW_JOINT_LIFETIME_FORMAL_BLOBS):
             self.assertEqual({p: effective["pinned_blobs"][p] for p in group}, group)
         self.assertFalse(effective["assertions"]["production"])
 
@@ -303,8 +301,18 @@ class TestSuccessor(unittest.TestCase):
         self.add(p, "c"*40, b, "source_advancements")
         self.refuse()
 
-    def test_repository_entry_wrong_bytes_refused(self):
-        self.add("README.md", None, "c"*40, "new_coverage_paths")
+    def test_owner_cleared_root_readme_cannot_enter_current_source_coverage(self):
+        for blob in ("e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+                     "1022ee00f68f2dc4f4164e1381f9b1b4681f2666", "c"*40):
+            with self.subTest(blob=blob):
+                self.add("README.md", None, blob, "new_coverage_paths")
+                self.refuse()
+
+    def test_owner_cleared_root_readme_cannot_advance_historical_pin(self):
+        old = "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        self.old["pinned_blobs"]["README.md"] = old
+        self.old["required_paths"].append("README.md")
+        self.add("README.md", old, "1022ee00f68f2dc4f4164e1381f9b1b4681f2666", "source_advancements")
         self.refuse()
 
     def test_exact_native_credit_research_group(self):
