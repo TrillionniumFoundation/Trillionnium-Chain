@@ -1,0 +1,219 @@
+{
+  "constant": {
+    "ceiling": "-67303/2650112",
+    "counts": {
+      "bad": 3,
+      "bad_direct": 4,
+      "baseline": 116805420,
+      "direct_rounds": 6623,
+      "discordant": 3,
+      "less": 233,
+      "mode_disagreement": 1280,
+      "more": 283,
+      "n": 1280,
+      "paid": 119497540,
+      "proxy": 106004480,
+      "rounds": 9266
+    },
+    "draws_saved": -2692120,
+    "round_delta": 2643,
+    "savings_units_100": {
+      "0": -269212000,
+      "1": -375216480,
+      "10": -1329256800,
+      "20": -2389301600,
+      "25": -2919324000,
+      "5": -799234400
+    },
+    "valid": true
+  },
+  "fair": {
+    "ceiling": null,
+    "counts": {
+      "bad": 0,
+      "bad_direct": 0,
+      "baseline": 819200,
+      "direct_rounds": 1280,
+      "discordant": 0,
+      "less": 0,
+      "mode_pilot": 1280,
+      "more": 0,
+      "n": 1280,
+      "paid": 819200,
+      "proxy": 0,
+      "rounds": 1280
+    },
+    "draws_saved": 0,
+    "round_delta": 0,
+    "savings_units_100": {
+      "0": 0,
+      "1": 0,
+      "10": 0,
+      "20": 0,
+      "25": 0,
+      "5": 0
+    },
+    "valid": true
+  },
+  "inflated": {
+    "ceiling": "20323871/58117120",
+    "counts": {
+      "bad": 0,
+      "bad_direct": 0,
+      "baseline": 170675200,
+      "direct_rounds": 7680,
+      "discordant": 0,
+      "less": 1280,
+      "mode_proxy": 1280,
+      "more": 0,
+      "n": 1280,
+      "paid": 8084232,
+      "proxy": 464936960,
+      "rounds": 12631
+    },
+    "draws_saved": 162590968,
+    "round_delta": 4951,
+    "savings_units_100": {
+      "0": 16259096800,
+      "1": 15794159840,
+      "10": 11609727200,
+      "20": 6960357600,
+      "25": 4635672800,
+      "5": 13934412000
+    },
+    "valid": true
+  },
+  "opposite": {
+    "ceiling": "-4619/262144",
+    "counts": {
+      "bad": 5,
+      "bad_direct": 9,
+      "baseline": 118151040,
+      "direct_rounds": 6651,
+      "discordant": 5,
+      "less": 235,
+      "mode_disagreement": 1280,
+      "more": 253,
+      "n": 1280,
+      "paid": 119074840,
+      "proxy": 52428800,
+      "rounds": 7951
+    },
+    "draws_saved": -923800,
+    "round_delta": 1300,
+    "savings_units_100": {
+      "0": -92380000,
+      "1": -144808800,
+      "10": -616668000,
+      "20": -1140956000,
+      "25": -1403100000,
+      "5": -354524000
+    },
+    "valid": true
+  },
+  "positive": {
+    "ceiling": "3395523/15857920",
+    "counts": {
+      "bad": 0,
+      "bad_direct": 4,
+      "baseline": 117410240,
+      "direct_rounds": 6637,
+      "discordant": 0,
+      "less": 1280,
+      "mode_proxy": 1280,
+      "more": 0,
+      "n": 1280,
+      "paid": 8753504,
+      "proxy": 507453440,
+      "rounds": 13669
+    },
+    "draws_saved": 108656736,
+    "round_delta": 7032,
+    "savings_units_100": {
+      "0": 10865673600,
+      "1": 10358220160,
+      "10": 5791139200,
+      "20": 716604800,
+      "25": -1820662400,
+      "5": 8328406400
+    },
+    "valid": true
+  },
+  "reversed": {
+    "ceiling": "54600559/253030400",
+    "counts": {
+      "bad": 0,
+      "bad_direct": 4,
+      "baseline": 117926200,
+      "direct_rounds": 6645,
+      "discordant": 0,
+      "less": 1280,
+      "mode_proxy": 1280,
+      "more": 0,
+      "n": 1280,
+      "paid": 8725082,
+      "proxy": 506060800,
+      "rounds": 13635
+    },
+    "draws_saved": 109201118,
+    "round_delta": 6990,
+    "savings_units_100": {
+      "0": 10920111800,
+      "1": 10414051000,
+      "10": 5859503800,
+      "20": 798895800,
+      "25": -1731408200,
+      "5": 8389807800
+    },
+    "valid": true
+  },
+  "shift": {
+    "ceiling": "77521/13107200",
+    "counts": {
+      "bad": 9,
+      "bad_direct": 6,
+      "baseline": 119106220,
+      "direct_rounds": 6671,
+      "discordant": 9,
+      "less": 264,
+      "mode_disagreement": 1280,
+      "more": 242,
+      "n": 1280,
+      "paid": 117555800,
+      "proxy": 262144000,
+      "rounds": 13038
+    },
+    "draws_saved": 1550420,
+    "round_delta": 6367,
+    "savings_units_100": {
+      "0": 155042000,
+      "1": -107102000,
+      "10": -2466398000,
+      "20": -5087838000,
+      "25": -6398558000,
+      "5": -1155678000
+    },
+    "valid": true
+  },
+  "untrusted": {
+    "ceiling": null,
+    "counts": {
+      "bad": 1280,
+      "bad_direct": 0,
+      "baseline": 170675200,
+      "direct_rounds": 7680,
+      "discordant": 1,
+      "less": 1280,
+      "mode_proxy": 1280,
+      "more": 0,
+      "n": 1280,
+      "paid": 4864805,
+      "proxy": 258990080,
+      "rounds": 7603
+    },
+    "draws_saved": 165810395,
+    "round_delta": -77,
+    "savings_units_100": null,
+    "valid": false
+  }
+}
