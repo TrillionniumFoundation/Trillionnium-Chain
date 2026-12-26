@@ -39,9 +39,14 @@ pub use parallel::{
 
 mod window;
 pub use window::{CellBep52StorageRequestWindowV1, MAX_CELL_BEP52_REQUEST_WINDOW_V1};
+mod partial;
+pub(in crate::cell) use partial::CellBep52StoragePartialSeedV1;
 mod source;
 pub(in crate::cell) use source::SourceWorkBudget;
-pub use source::{CellBep52SourceWorkLimitsV1, CellBep52SourceWorkUsageV1};
+pub use source::{
+    CellBep52SourceWorkLimitsV1, CellBep52SourceWorkUsageV1, CellBep52StorageSourceSessionV1,
+    CELL_BEP52_STORAGE_SOURCE_PROFILE_V1,
+};
 
 #[derive(Clone, Copy)]
 struct StorageFetchPlan<'a> {
@@ -444,6 +449,15 @@ struct SourceChunk {
     levels: Vec<Vec<CellDigestV1>>,
 }
 
+/// Private wire machinery, deliberately distinct from either source proof.
+/// A complete seed uses every piece; the explicit partial source supplies only
+/// indices read back under its existing owner before this connection.
+struct StorageSourceView<'a> {
+    store: &'a CellStoreV1,
+    binding: &'a CellBep52StorageBindingV2,
+    pieces: Option<&'a [u32]>,
+}
+
 impl<'a> CellBep52StorageSeedV2<'a> {
     pub fn prepare(
         store: &'a CellStoreV1,
@@ -495,6 +509,43 @@ impl<'a> CellBep52StorageSeedV2<'a> {
 
     pub(in crate::cell) fn serve_admitted_connection_with_work(
         &self,
+        stream: TcpStream,
+        local_peer_id: [u8; 20],
+        session: &mut CellBep52PeerSessionV1,
+        work: Option<&mut SourceWorkBudget>,
+    ) -> CellResultV1<()> {
+        self.source_view()
+            .serve_admitted_connection_with_work(stream, local_peer_id, session, work)
+    }
+
+    fn source_view(&self) -> StorageSourceView<'_> {
+        StorageSourceView {
+            store: self.store,
+            binding: self.binding,
+            pieces: None,
+        }
+    }
+
+    #[cfg(test)]
+    fn load_chunk<'b>(
+        &self,
+        index: usize,
+        source: &'b mut Option<SourceChunk>,
+        deadline: Instant,
+        work: &mut Option<&mut SourceWorkBudget>,
+    ) -> CellResultV1<&'b SourceChunk> {
+        self.source_view().load_chunk(index, source, deadline, work)
+    }
+}
+
+impl StorageSourceView<'_> {
+    fn has_piece(&self, index: usize) -> bool {
+        self.pieces
+            .is_none_or(|pieces| pieces.binary_search(&(index as u32)).is_ok())
+    }
+
+    fn serve_admitted_connection_with_work(
+        &self,
         mut stream: TcpStream,
         local_peer_id: [u8; 20],
         session: &mut CellBep52PeerSessionV1,
@@ -526,10 +577,12 @@ impl<'a> CellBep52StorageSeedV2<'a> {
             deadline,
         )?;
         let count = self.binding.manifest().chunks().len();
-        let mut bitfield = vec![0xff; 1 + count.div_ceil(8)];
+        let mut bitfield = vec![0; 1 + count.div_ceil(8)];
         bitfield[0] = 5;
-        if !count.is_multiple_of(8) {
-            *bitfield.last_mut().unwrap() <<= 8 - count % 8;
+        for index in 0..count {
+            if self.has_piece(index) {
+                bitfield[1 + index / 8] |= 1 << (7 - index % 8);
+            }
         }
         session.send_frame(stream, &bitfield, deadline)?;
         let mut their_metadata_id = None;
@@ -585,6 +638,7 @@ impl<'a> CellBep52StorageSeedV2<'a> {
                     let (index, begin, length) = parse_block_request(&body)?;
                     let chunk = self.binding.manifest().chunks().get(index as usize);
                     let valid = interested
+                        && self.has_piece(index as usize)
                         && chunk.is_some_and(|chunk| {
                             length > 0
                                 && length <= CELL_BEP52_LEAF_BYTES_V2
@@ -634,6 +688,7 @@ impl<'a> CellBep52StorageSeedV2<'a> {
     ) -> CellResultV1<&'b SourceChunk> {
         check_deadline(deadline)?;
         source::checkpoint(work)?;
+        require(self.has_piece(index), "BEP52 source piece not held")?;
         if source.as_ref().is_none_or(|chunk| chunk.index != index) {
             // Release the previous payload before allocating the next one.
             // The owner keeps at most one 4-MiB storage chunk, including while
@@ -696,6 +751,17 @@ impl<'a> CellBep52StorageSeedV2<'a> {
         Ok(chunk.levels[height as usize][index % nodes_per_piece])
     }
 
+    fn has_hash(&self, height: u32, index: usize) -> bool {
+        let piece_height = subtree_width(self.binding.manifest()).trailing_zeros();
+        if height >= piece_height {
+            // Independently pinned piece roots and their ancestors need no
+            // claim that the source holds the corresponding payload bytes.
+            return true;
+        }
+        let piece = index / (1usize << (piece_height - height));
+        piece >= self.binding.manifest().chunks().len() || self.has_piece(piece)
+    }
+
     /// Serve standard leaf- and logical-piece-layer hash requests, including
     /// zero padding and the requested uncle path. CBL2 is never sent on TCP.
     fn hash_reply(
@@ -731,12 +797,18 @@ impl<'a> CellBep52StorageSeedV2<'a> {
             response[0] = 23;
             return Ok(response);
         }
+        let implied = length.trailing_zeros();
+        let have_hashes = (index..index + length).all(|offset| self.has_hash(base, offset))
+            && (implied..=proofs).all(|height| self.has_hash(base + height, (index >> height) ^ 1));
+        if !have_hashes {
+            response[0] = 23;
+            return Ok(response);
+        }
         response[0] = 22;
         for offset in index..index + length {
             check_deadline(deadline)?;
             response.extend_from_slice(&self.hash_at(base, offset, source, deadline, work)?);
         }
-        let implied = length.trailing_zeros();
         for height in implied..=proofs {
             check_deadline(deadline)?;
             response.extend_from_slice(&self.hash_at(

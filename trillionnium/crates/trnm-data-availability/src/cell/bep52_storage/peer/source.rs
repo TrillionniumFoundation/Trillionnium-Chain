@@ -24,6 +24,9 @@ use crate::cell::{
     MAX_CHUNK_BYTES,
 };
 
+mod owner;
+pub use owner::{CellBep52StorageSourceSessionV1, CELL_BEP52_STORAGE_SOURCE_PROFILE_V1};
+
 const MAX_LOADS: u64 = 131_072;
 const READ_RESERVATION: u64 = 2 * MAX_CHUNK_BYTES as u64;
 const MAX_READ_RESERVATION: u64 = MAX_LOADS * READ_RESERVATION;

@@ -88,7 +88,10 @@ pub use bep52_peer::{
     MAX_CELL_BEP52_RELEASE_PAYLOAD_V2,
 };
 pub use bep52_peer::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1};
-pub use bep52_peer::{CellBep52ReleaseSourceSessionV1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1};
+pub use bep52_peer::{
+    CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1, CellBep52ReleaseSourceSessionV1,
+    CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1,
+};
 pub use bep52_storage::{
     fetch_cell_bep52_storage_parallel_v1, fetch_cell_bep52_storage_parallel_with_content_v2,
     CellBep52StorageParallelFetchReportV1, CellBep52StorageParallelismV1,
@@ -104,7 +107,10 @@ pub use bep52_storage::{
     MAX_CELL_BEP52_STORAGE_MAPPING_BYTES_V2, MAX_CELL_BEP52_STORAGE_METAINFO_BYTES_V2,
     MAX_CELL_BEP52_STORAGE_PIECES_V2,
 };
-pub use bep52_storage::{CellBep52SourceWorkLimitsV1, CellBep52SourceWorkUsageV1};
+pub use bep52_storage::{
+    CellBep52SourceWorkLimitsV1, CellBep52SourceWorkUsageV1, CellBep52StorageSourceSessionV1,
+    CELL_BEP52_STORAGE_SOURCE_PROFILE_V1,
+};
 pub use cache_budget::{CellCacheConfigV4, CellCacheUsageV2};
 pub use closure::{
     CellClosureFileV1, CellFileRoleV1, CellLoaderContextV1, CellReleaseClosureV1,
