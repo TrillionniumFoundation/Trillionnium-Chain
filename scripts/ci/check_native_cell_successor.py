@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tomllib
 
 from ci_observation import run
 from verify_ci_source import verify
@@ -19,11 +20,11 @@ BASE = "d9083dd15359da3abf3c2d81c0f2f01291aeaf38"
 TREES = {
     "trillionnium": "a60131473c1c9e2780703eec8b4c58e192b174ce",
     "config": "e56b6f2600e0af1d4e55e785483fedebca06a251",
-    "tests/fuzz": "b6398980cbf98d7814d8211c4780c62727a2fb0b",
+    "tests/fuzz": "7b1101f61814f3392814f9ba06974faa64116693",
 }
 PINS = {
     "trillionnium/Cargo.lock": "cd517d6cfbdc53a16661f99600d877e428f67a391b5b871e5c9cb17db8f1787c",
-    "tests/fuzz/Cargo.lock": "4e2f4e313eb39f71391fa8016ff22d8436f25ff9b46a17522bef58a9c0469de6",
+    "tests/fuzz/Cargo.lock": "1b8ff3d14728ff2b4614a17083c229ad45940c1e4524abfe008ef8b8fd737f93",
     "scripts/ci/qualify_native_cell_task_computation_dev_v1.py": "fa391d601f56667a4e79f07f5c640854ca4c662b42781d81ace6f9036ece203b",
     "scripts/ci/test_qualify_native_cell_task_computation_dev_v1.py": "d1f1baa6e095a49fa55ed3aaf83936c257068821b1e50b194259d072382b3823",
     "scripts/ci/ci_observation.py": "389154c792fd3c734621278fb4188e9863ff599efb0c9b863316f540a94eab4a",
@@ -57,19 +58,50 @@ def confirm_source(expected):
     require(historical.LOCK != PINS["trillionnium/Cargo.lock"], "historical lock identity changed")
 
 
-def graph_counts(label, raw):
+def metadata(raw):
     records = [json.loads(line) for line in raw.splitlines() if line.startswith("{")]
     require(len(records) == 1, "ambiguous metadata")
-    graph = records[0]
+    return records[0]
+
+
+def graph_counts(label, raw, *, all_features=False):
+    graph = metadata(raw)
     packages = [p["id"] for p in graph["packages"]]
     nodes = [n["id"] for n in graph["resolve"]["nodes"]]
     members = graph["workspace_members"]
     counts = (len(members), len(packages))
-    require(counts == GRAPH[label], "different graph cardinality")
+    expected = (26, 187) if all_features and label == "trillionnium" else GRAPH[label]
+    require(counts == expected, "different graph cardinality")
     require(len(set(packages)) == len(packages) and len(set(members)) == len(members)
             and set(members) <= set(packages) and sorted(nodes) == sorted(packages), "graph identities differ")
     require(Path(graph["workspace_root"]).resolve() == ROOT / label, "different workspace")
     return counts
+
+
+# Default native metadata excludes these optional OpenSSL packages. The
+# all-feature graph must contain every locked identity, including all five.
+OPTIONAL_NATIVE = {
+    ("foreign-types", "0.3.2"), ("foreign-types-shared", "0.1.1"),
+    ("openssl", "0.10.81"), ("openssl-macros", "0.1.1"), ("openssl-sys", "0.9.117"),
+}
+
+
+def check_locked_graph(label, raw, *, all_features=False):
+    packages = metadata(raw)["packages"]
+    locked = tomllib.loads((ROOT / label / "Cargo.lock").read_text())["package"]
+
+    def identity(record):
+        return (record["name"], record["version"], record.get("source"))
+
+    expected = {identity(p) for p in locked}
+    require(len(expected) == len(locked), "duplicate lock identities")
+    if label == "trillionnium" and not all_features:
+        skipped = {item for item in expected if item[:2] in OPTIONAL_NATIVE}
+        require(len(skipped) == 5, "optional package roster changed")
+        expected -= skipped
+    observed = {identity(p) for p in packages}
+    require(len(packages) == len(observed) and observed == expected, "resolved lock identities differ")
+    return len(observed)
 
 
 def artifacts(raw, target):
@@ -168,6 +200,12 @@ def main():
             raw = command(label.replace("/", "-"), ["cargo", "metadata", "--locked", "--manifest-path",
                                                     label + "/Cargo.toml", "--format-version", "1"])
             report["graphs"][label] = graph_counts(label, raw)
+            check_locked_graph(label, raw)
+        complete = command("native-features", ["cargo", "metadata", "--locked", "--all-features",
+                                              "--manifest-path", "trillionnium/Cargo.toml",
+                                              "--format-version", "1"])
+        report["all_feature_graph"] = graph_counts("trillionnium", complete, all_features=True)
+        check_locked_graph("trillionnium", complete, all_features=True)
         controls(command, target / "tests", report)
         command("clippy", ["cargo", "clippy", "--locked", "--manifest-path", "trillionnium/Cargo.toml",
                            "--workspace", "--all-targets", "--all-features", "--target-dir", str(target / "lint"),
