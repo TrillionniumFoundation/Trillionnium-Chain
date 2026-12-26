@@ -1,6 +1,9 @@
 //! Actual TCP controls for the shared-owner parallel data phase.
 use super::*;
-use std::sync::{atomic::AtomicUsize, Arc};
+use std::sync::{
+    atomic::{AtomicBool, AtomicUsize},
+    Arc,
+};
 
 fn policy(peers: usize, maximum: usize) -> CellBep52StorageParallelismV1 {
     CellBep52StorageParallelismV1::new(peers, window(maximum)).unwrap()
@@ -330,21 +333,54 @@ fn parallel_native_peers_both_observe_requests_before_either_can_reply() {
 fn parallel_partial_body_peer_times_out_without_losing_other_verified_chunks() {
     let f = fixture(131_072, 65_536);
     let reservation = limits();
-    let (bad, bad_worker) = scripted_peer(&f, reservation, |stream, session, binding, payload| {
-        let first = request(stream, session)?;
-        let reply = piece(&first, binding, payload);
-        let deadline = session.deadline();
-        session.write_all(stream, &(reply.len() as u32).to_be_bytes(), deadline)?;
-        session.write_all(stream, &reply[..10], deadline)?;
-        thread::sleep(Duration::from_millis(250));
-        drain_closed(stream, session);
-        Ok(())
-    });
-    let (good, good_worker) = start_seed(&f.cache, &f.binding, reservation);
+    // Both peers must observe the data phase before the healthy supplier can
+    // finish either chunk; otherwise it can finish the whole file while the
+    // scripted peer is still negotiating, testing setup closure instead.
+    let partial_sent = Arc::new(AtomicBool::new(false));
+    let bad_sent = partial_sent.clone();
+    let (bad, bad_worker) =
+        scripted_peer(&f, reservation, move |stream, session, binding, payload| {
+            let first = request(stream, session)?;
+            let reply = piece(&first, binding, payload);
+            let deadline = session.deadline();
+            session.write_all(stream, &(reply.len() as u32).to_be_bytes(), deadline)?;
+            session.write_all(stream, &reply[..10], deadline)?;
+            bad_sent.store(true, Ordering::Release);
+            // Withhold the rest through the actual consumer request deadline,
+            // rather than relying on a shorter wall-clock sleep.
+            drain_closed(stream, session);
+            Ok(())
+        });
+    let (good, good_worker) =
+        scripted_peer(&f, reservation, move |stream, session, binding, payload| {
+            let first = request(stream, session)?;
+            while !partial_sent.load(Ordering::Acquire) {
+                check_deadline(reservation.deadline)?;
+                thread::sleep(Duration::from_millis(1));
+            }
+            send(stream, session, &piece(&first, binding, payload))?;
+            loop {
+                let Some(body) = session.read_frame(stream, session.deadline(), true)? else {
+                    break;
+                };
+                if body == [3] {
+                    break;
+                }
+                require(
+                    body.first() == Some(&6),
+                    "partial timeout healthy fixture request",
+                )?;
+                send(stream, session, &piece(&body, binding, payload))?;
+            }
+            Ok(())
+        });
     let destination =
         CellStoreV1::open(&f.directory.path().join("partial-peer.sqlite"), config()).unwrap();
     let mut client_limits = reservation;
-    client_limits.request_timeout = Duration::from_millis(80);
+    // Leave headroom for real socket setup on busy builders. The bad peer
+    // never sends its remaining frame, so the original request deadline is
+    // still enforced and must be the recorded refusal.
+    client_limits.request_timeout = Duration::from_secs(1);
     let mut session = CellBep52PeerSessionV1::new([172; 32], client_limits).unwrap();
     let result = fetch_cell_bep52_storage_parallel_v1(
         &destination,
@@ -360,6 +396,9 @@ fn parallel_partial_body_peer_times_out_without_losing_other_verified_chunks() {
     assert_eq!(report.fetch.supplying_peers, BTreeSet::from([good]));
     assert_eq!(report.fetch.downloaded_chunks, 2);
     assert_eq!(session.usage().refused_connections, 1);
+    assert_eq!(session.refusals().len(), 1);
+    assert_eq!(session.refusals()[0].0, bad);
+    assert!(session.refusals()[0].1.contains("original deadline"));
     assert_eq!(session.usage().connection_attempts, 2);
     assert!(session.usage().received_bytes > f.bytes.len() as u64);
     assert_eq!(destination.cache_usage().unwrap().chunk_rows, 2);

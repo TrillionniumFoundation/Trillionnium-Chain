@@ -17,7 +17,7 @@ use super::{
 
 mod peer;
 pub(super) use checked_bytes::CheckedStorageBytes;
-pub(in crate::cell) use peer::SourceWorkBudget;
+pub(in crate::cell) use peer::{CellBep52StoragePartialSeedV1, SourceWorkBudget};
 pub use peer::{
     fetch_cell_bep52_storage_parallel_v1, fetch_cell_bep52_storage_parallel_with_content_v2,
     CellBep52StorageParallelFetchReportV1, CellBep52StorageParallelismV1,
