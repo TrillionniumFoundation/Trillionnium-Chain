@@ -1,0 +1,65 @@
+{
+  "binary_sha256": "b48ecbf3923bcff529727d2a67e4cc89c07262c9e8c94dba9d127d3556f36aa6",
+  "cohorts": [
+    {
+      "candidate_faster": 29,
+      "candidate_median_ns": 18142326.5,
+      "paired_ratio_median": 1.0095093733880227,
+      "pairs": 60,
+      "per_process_paired_ratio_medians": [
+        1.028653536322212,
+        0.9888853032233149,
+        1.103311332699941,
+        0.9293561438009227,
+        1.0308080227179741
+      ],
+      "reference_median_ns": 19958104.0,
+      "senders": 2
+    },
+    {
+      "candidate_faster": 32,
+      "candidate_median_ns": 28222387.0,
+      "paired_ratio_median": 0.9764751194185197,
+      "pairs": 60,
+      "per_process_paired_ratio_medians": [
+        0.8378332605084887,
+        0.8939354371579699,
+        1.1726026757583656,
+        0.9198669645908826,
+        1.29369419199481
+      ],
+      "reference_median_ns": 29522452.5,
+      "senders": 64
+    },
+    {
+      "candidate_faster": 32,
+      "candidate_median_ns": 42580933.5,
+      "paired_ratio_median": 0.9820060124978958,
+      "pairs": 60,
+      "per_process_paired_ratio_medians": [
+        0.7797045080042069,
+        0.9130020480295273,
+        0.9149493297824391,
+        0.8676204872053348,
+        1.1090198389052912
+      ],
+      "reference_median_ns": 46485548.5,
+      "senders": 256
+    }
+  ],
+  "independent_trials": false,
+  "observed_records": 420,
+  "original_stdout_sha256": [
+    "38788292d1956037890bbdc6e73235a2581b1e7b5c8d164feef73041b4abc229",
+    "6a62c2286fbb843a5cf171be8ad6af593bde88de45583aa1ff063f3cbc406ad9",
+    "0f203da71017e6d366c5e76485bd4dfa243803948fc7a2da3c77278aaee25f9e",
+    "7e19420427b561c0ed5708dbb186a033a4ba566338c2c3925f4c1fe481ff8024",
+    "3dcc4ab3ef9694dd1bee814010d290e522d179cf6aa7587eafd5eb1b31124d4c"
+  ],
+  "production_activation": false,
+  "qualification": "HOLD_NO_GO",
+  "qualified_confirmed_tps": null,
+  "qualified_wan_tps": null,
+  "recorded_warmups": 60,
+  "schema": "trnm-local-m06-five-process-v1"
+}
