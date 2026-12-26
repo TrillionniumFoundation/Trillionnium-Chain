@@ -125,3 +125,13 @@ python -B public_fit_overlap_inventory.py "$HEADS429" "$MANIFESTS" | cmp - publi
 python -B public_fit_aliases.py "$HEADS428B" "$HEADS429" "$MANIFESTS" --through-429 | cmp - public_fit_429.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
 ~~~
+
+## 26 December 10:13 UTC
+
+The [next 429 heads](public_fit_heads_429b.json) have the same numbers of commits, roots and crate trees. Three tips changed. The [cross-snapshot check](public_fit_429b.json) sees 295,810 distinct path and object pairs, up 17. The same 51 pairs on 35 paths enter the frozen classification. No new pair clears both history and source exclusions. The original capacity remains at most 31 of 60. Zero file bodies were vouched for as independently useful by this count.
+
+~~~sh
+python -B public_fit_overlap_inventory.py "$HEADS429B" "$MANIFESTS" | cmp - public_fit_heads_429b.json
+python -B public_fit_aliases.py "$HEADS429" "$HEADS429B" "$MANIFESTS" --through-429b | cmp - public_fit_429b.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+~~~
