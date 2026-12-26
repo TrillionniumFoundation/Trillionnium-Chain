@@ -53,3 +53,13 @@ python -B public_fit_overlap_inventory.py "$HEADS387" "$MANIFESTS" | cmp - publi
 python -B public_fit_aliases.py "$HEADS367" "$HEADS387" "$MANIFESTS" --through-387 | cmp - public_fit_387.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_capacity
 ~~~
+
+## Seventh follow-up across 403 heads
+
+The 05:31 UTC December 26 [observation](public_fit_heads_403.json) contains 401 tips, 399 root trees and 219 crate trees. Compared with 387 heads, 16 branches appeared and two changed. Main remained at 660e56dd. The [full-tree comparison](public_fit_403.json) grew from 277,815 to 293,902 distinct path and blob pairs. No classified pair was added or removed. All 403 branches have a zero match after excluding the earlier inventory. Counting even previously observed candidates relative to the original source permits at most 31 distinct matches, still at least 29 short of the required 60. The three official evidence object identities did not change. This bound examines names and file identities only and verifies no independent training file. A new version of an existing path can change behavior without increasing this bound.
+
+~~~bash
+python -B public_fit_overlap_inventory.py "$HEADS403" "$MANIFESTS" | cmp - public_fit_heads_403.json
+python -B public_fit_aliases.py "$HEADS387" "$HEADS403" "$MANIFESTS" --through-403 | cmp - public_fit_403.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_capacity
+~~~
