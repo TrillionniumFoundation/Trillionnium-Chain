@@ -1,0 +1,356 @@
+#!/usr/bin/env python3
+"""Explicit reviewed current-source successor; preserve original PQ corpus gate.
+
+The predecessor corpus is never rewritten and the original default checker
+continues to fail closed on any byte mismatch. This separate entry requires
+a caller-pinned successor manifest and exact review ledger, retains all
+original evidence pins, and executes the *same entire original validation*
+against an independently reviewed current source binding. It is intended for
+an authorized private overlay only; public redaction is not raw evidence.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+from pathlib import Path
+import re
+import sys
+
+import check_pq_research_integration as original
+
+SCHEMA = "trnm-pq-current-source-successor-v2"
+REVIEW_SCHEMA = "trnm-pq-current-source-successor-review-v2"
+HISTORICAL_CORPUS_BLOB = "b90978c1461d4f4ba2bedd750b12ded8718ead8b"
+HISTORICAL_CORPUS_COMMIT = "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88"
+REVIEWED_PREDECESSOR_BLOB = "4e6380685b4a82a23f722425bbb7ee401c2b8093"
+MANIFEST = "config/pon/pq-current-source-successor-v2.json"
+REVIEW_LEDGER = "docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V2.json"
+HEX40 = re.compile(r"[0-9a-f]{40}\Z")
+HEX64 = re.compile(r"[0-9a-f]{64}\Z")
+SOURCE_PREFIXES = (".github/", "config/", "docs/", "scripts/", "tests/", "trillionnium/")
+MAX_ADVANCEMENTS = 512
+PROJECTION_SUMMARY = "docs/security/public-evidence-redaction-20261224-r004.json"
+PROJECTION_SUMMARY_BLOB = "39a96ca509420cb2c7dd1ed040d38b2d566ba441"
+PROJECTION_SOURCE = "821b87f24c26478a6a29614a90dbbebe47647d22"
+EXPECTED_OVERLAY_PATH_COUNT = 208
+MAX_GIT_METADATA = 32 * 1024 * 1024
+
+
+class SuccessorError(ValueError):
+    pass
+
+
+def require(ok, msg):
+    if not ok:
+        raise SuccessorError(msg)
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                      allow_nan=False).encode("utf-8")
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def exact_fields(value, fields, label):
+    require(type(value) is dict and set(value)==set(fields), "invalid fields: "+label)
+
+
+def digest(value, pattern, label):
+    require(type(value) is str and pattern.fullmatch(value) is not None, "invalid digest: "+label)
+
+
+def strict_json(raw):
+    def unique(pairs):
+        result = {}
+        for k,v in pairs:
+            require(k not in result, "duplicate JSON key")
+            result[k]=v
+        return result
+    def nonfinite(_):
+        raise SuccessorError("nonfinite JSON")
+    try:
+        value=json.loads(raw,object_pairs_hook=unique,parse_constant=nonfinite)
+    except (UnicodeError,json.JSONDecodeError,RecursionError) as exc:
+        raise SuccessorError("invalid JSON") from exc
+    require(type(value) is dict, "manifest must be object")
+    return value
+
+
+def safe_source(path):
+    # Only current non-evidence source surfaces may advance. Historic
+    # evidence/formal/qualification pin substitutions are not admitted here.
+    return (type(path) is str and path.startswith(SOURCE_PREFIXES)
+            and "\\" not in path and "\x00" not in path
+            and all(k not in ("", ".", "..") for k in path.split("/")))
+
+
+def validate_successor(predecessor, manifest, review):
+    """Check structural and exact review correspondence; no source-byte claims."""
+    exact_fields(manifest, ("schema","status","historical_corpus_commit",
+                            "historical_corpus_blob","predecessor_corpus_blob",
+                            "reviewed_source_commit","reviewed_source_tree",
+                            "source_advancements","new_coverage_paths",
+                            "review_ledger_sha256","qualification"), "successor")
+    require(manifest["schema"]==SCHEMA and manifest["status"]=="research-only-hold-no-go",
+            "unsupported current successor status")
+    require(manifest["historical_corpus_commit"]==HISTORICAL_CORPUS_COMMIT
+            and manifest["historical_corpus_blob"]==HISTORICAL_CORPUS_BLOB
+            and manifest["predecessor_corpus_blob"]==REVIEWED_PREDECESSOR_BLOB,
+            "historical/predecessor identity changed")
+    for key in ("reviewed_source_commit","reviewed_source_tree"):
+        digest(manifest[key],HEX40,key)
+    q={"historical_corpus_qualified":False,"whole_chain_pq_qualified":False,
+       "cryptographic_acceptance":False,"production_activation":False,
+       "public_projection_substitutes_original":False}
+    require(canonical(manifest["qualification"])==canonical(q),"qualification promotion")
+    require(predecessor.get("schema")=="trnm-pq-cross-branch-corpus-v1"
+            and predecessor.get("status")=="research-only-hold-no-go",
+            "invalid predecessor HOLD corpus")
+    pins=predecessor.get("pinned_blobs");required=predecessor.get("required_paths")
+    require(type(pins) is dict and type(required) is list and set(required)<=set(pins),
+            "invalid predecessor roster")
+    diff,new=manifest["source_advancements"],manifest["new_coverage_paths"]
+    require(type(diff) is dict and type(new) is dict and len(diff)+len(new)<=MAX_ADVANCEMENTS
+            and not set(diff)&set(new), "invalid successor path roster")
+    require(set(diff)<=set(pins) and not set(new)&set(pins),
+            "old pin omitted or replaced by new-path declaration")
+    digest(manifest["review_ledger_sha256"],HEX64,"review ledger identity")
+    exact_fields(review,("schema","reviewed_source_commit","reviewed_source_tree","rows","receipt_index"),"review")
+    require(review["schema"]==REVIEW_SCHEMA and
+            review["reviewed_source_commit"]==manifest["reviewed_source_commit"] and
+            review["reviewed_source_tree"]==manifest["reviewed_source_tree"],
+            "review/source identity mismatch")
+    rows=review["rows"]
+    require(type(rows) is dict and set(rows)==set(diff)|set(new),"unreviewed/extra path")
+    receipt_index=review["receipt_index"]
+    require(type(receipt_index) is dict and 0<len(receipt_index)<=MAX_ADVANCEMENTS*8,
+            "missing/excessive independent receipt index")
+    for identity,record in receipt_index.items():
+        digest(identity,HEX64,"receipt identity")
+        exact_fields(record,("kind","scope","tested_source_commit","log_sha256",
+                             "observation","limitations"),"receipt contents")
+        require(sha(canonical(record))==identity,"receipt contents differ from bound identity")
+        require(record["kind"] in ("actual-test-log-digest","test-observation-without-raw-log",
+                                   "manual-static-delta-review"),"unknown validation evidence kind")
+        require(type(record["scope"]) is str and 10<=len(record["scope"])<=300,
+                "invalid receipt scope")
+        if record["tested_source_commit"] is not None:
+            digest(record["tested_source_commit"],HEX40,"tested receipt source commit")
+        if record["kind"]=="actual-test-log-digest":
+            digest(record["log_sha256"],HEX64,"actual raw log digest")
+        else:
+            require(record["log_sha256"] is None,"non-log observation cannot claim raw log digest")
+        for key in ("observation","limitations"):
+            require(type(record[key]) is str and 10<=len(record[key])<=4000,
+                    "missing receipt observation or limitations")
+    used_receipts=set()
+    merged=dict(pins)
+    for path,pin in sorted({**diff,**new}.items()):
+        require(safe_source(path),"non-current-source/evidence advancement refused")
+        exact_fields(pin,("old_blob","new_blob","review_row_sha256"),"path binding")
+        digest(pin["new_blob"],HEX40,"new Git blob")
+        digest(pin["review_row_sha256"],HEX64,"review row identity")
+        require(pin["old_blob"]==pins.get(path) and pin["new_blob"]!=pin["old_blob"],
+                "wrong original pin or unchanged advancement")
+        row=rows[path]
+        exact_fields(row,("path","old_blob","new_blob","origin_commit",
+                          "source_diff_sha256","review_scope","review_notes",
+                          "validation_receipts"),"review row")
+        require(row["path"]==path and row["old_blob"]==pin["old_blob"] and
+                row["new_blob"]==pin["new_blob"] and
+                sha(canonical(row))==pin["review_row_sha256"],
+                "review row not bound to exact path identities")
+        digest(row["origin_commit"],HEX40,"review origin")
+        digest(row["source_diff_sha256"],HEX64,"exact source delta")
+        require(row["review_scope"]=="current-source-identity-and-bounded-review",
+                "unsupported review scope")
+        require(type(row["review_notes"]) is str and 20<=len(row["review_notes"])<=4000,
+                "missing path review explanation")
+        receipts=row["validation_receipts"]
+        require(type(receipts) is list and 0<len(receipts)<=32,"missing validation receipts")
+        for r in receipts:
+            exact_fields(r,("scope","sha256"),"validation receipt")
+            require(type(r["scope"]) is str and 10<=len(r["scope"])<=300,"invalid receipt scope")
+            digest(r["sha256"],HEX64,"validation receipt digest")
+            require(r["sha256"] in receipt_index and
+                    receipt_index[r["sha256"]]["scope"]==r["scope"],
+                    "unbound or mismatched validation receipt")
+            used_receipts.add(r["sha256"])
+        merged[path]=pin["new_blob"]
+    require(used_receipts==set(receipt_index),"unused review receipt")
+    result=dict(predecessor)
+    result["pinned_blobs"]=merged
+    result["required_paths"]=required+sorted(new)
+    require(all(result[k]==predecessor[k] for k in predecessor if k not in ("pinned_blobs","required_paths")),
+            "predecessor semantic declaration changed")
+    require(all(merged[p]==oid for p,oid in pins.items() if p.startswith(("evidence/","formal/","qualification/"))),
+            "historical pin substituted")
+    return result
+
+
+def git_metadata(root, *args):
+    env={k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(GIT_NO_REPLACE_OBJECTS="1",GIT_NO_LAZY_FETCH="1",
+               GIT_TERMINAL_PROMPT="0",GIT_OPTIONAL_LOCKS="0")
+    p=subprocess.run(["git","--no-replace-objects","-c","protocol.allow=never",
+                      "-C",str(root),*args],env=env,capture_output=True,
+                     timeout=120,check=False)
+    require(p.returncode==0 and len(p.stdout)<=MAX_GIT_METADATA,
+            "Git source identity unavailable or oversized")
+    return p.stdout
+
+
+def committed_entries(root, commit):
+    out={}
+    for x in git_metadata(root,"ls-tree","-r","-z","--full-tree",commit).split(b"\0"):
+        if not x: continue
+        meta,p=x.split(b"\t",1)
+        mode,kind,oid=meta.decode("ascii").split()
+        path=p.decode("utf-8")
+        require(path not in out and not path.startswith("/") and
+                all(k not in ("",".","..") for k in path.split("/")),
+                "invalid committed path")
+        digest(oid,HEX40,"committed object")
+        out[path]=(mode,kind,oid)
+    return out
+
+
+def overlay_scope(root, expected_head, expected_tree, manifest, effective):
+    """Verify exact current Git source and only original evidence private substitutions."""
+    digest(expected_head,HEX40,"trusted expected head")
+    digest(expected_tree,HEX40,"trusted expected tree")
+    require(root.resolve(strict=True)==root and
+            git_metadata(root,"rev-parse","--show-toplevel").decode().strip()==str(root),
+            "aliased or wrong worktree")
+    require(git_metadata(root,"rev-parse","HEAD").decode().strip()==expected_head and
+            git_metadata(root,"rev-parse","HEAD^{tree}").decode().strip()==expected_tree,
+            "current HEAD/tree differs from independently supplied identity")
+    git_metadata(root,"merge-base","--is-ancestor",manifest["reviewed_source_commit"],expected_head)
+    require(git_metadata(root,"rev-parse",manifest["reviewed_source_commit"]+"^{tree}").decode().strip()
+            ==manifest["reviewed_source_tree"],"reviewed source checkpoint tree mismatch")
+    entries=committed_entries(root,expected_head)
+    pins=effective["pinned_blobs"]
+    # No sparse checkout omission can evade original PQ source coverage:
+    # enumerate immutable tree metadata as well as original worktree traversal.
+    for directory in original.PQ_SOURCE_DIRS:
+        for path,entry in entries.items():
+            if not path.startswith(directory+"/"):
+                continue
+            rel=Path(path[len(directory)+1:])
+            if rel.suffix not in (".rs",".py",".c") or (
+                    directory not in original.COMPLETE_OWNER_SOURCE_DIRS and
+                    not original.is_pq_source(rel.parts)):
+                continue
+            require(entry[:2] in (("100644","blob"),("100755","blob")) and
+                    pins.get(path)==entry[2],
+                    "unreviewed committed current PQ coverage path: "+path)
+    for path,oid in pins.items():
+        require(path in entries and entries[path][:2] in (("100644","blob"),("100755","blob")),
+                "committed pin path missing or nonregular: "+path)
+        if not path.startswith("evidence/"):
+            require(entries[path][2]==oid,"current committed source pin differs: "+path)
+    # Read only public metadata for overlay roster. Actual historical raw byte
+    # identity is still checked by the complete original validator below.
+    summary_raw=original._safe_regular(root,PROJECTION_SUMMARY)
+    require(original._git_blob(summary_raw)==PROJECTION_SUMMARY_BLOB,
+            "public projection summary changed")
+    summary=strict_json(summary_raw)
+    require(summary.get("source_ref")==PROJECTION_SOURCE and len(summary.get("batches",[]))==34,
+            "historical projection anchor/manifest roster")
+    projected=set()
+    for row in summary["batches"]:
+        raw=original._safe_regular(root,row["path"])
+        require(original._git_blob(raw)==row["blob"],"projection manifest changed")
+        b=strict_json(raw)
+        require(b["source_ref"]==PROJECTION_SOURCE and len(b["paths"])==row["paths"],
+                "projection batch identity")
+        for item in b["paths"]:
+            require(item["path"] not in projected,"duplicate projection path")
+            projected.add(item["path"])
+    require(len(projected)==5000,"public projection roster changed")
+    selected=set(pins)&projected
+    require(len(selected)==EXPECTED_OVERLAY_PATH_COUNT and
+            all(p.startswith("evidence/") and entries[p][2]!=pins[p] for p in selected),
+            "historical raw overlay selection differs")
+    changed={x.decode("utf-8") for x in git_metadata(root,"diff","--no-ext-diff","--no-renames",
+                                                     "--name-only","-z").split(b"\0") if x}
+    require(changed==selected,"private overlay changed paths not exact historical intersection")
+    require(not git_metadata(root,"diff","--cached","--name-only","-z"),
+            "private overlay index changed")
+    require(not git_metadata(root,"ls-files","--others","--exclude-standard","-z"),
+            "private overlay has untracked inputs")
+    return selected
+
+
+def inspect(root, expected_head, expected_tree, expected_manifest_sha256, expected_review_sha256):
+    """Caller must obtain the expected identities from independent trusted review,
+    never by recomputing them from the candidate it is about to qualify."""
+    root=Path(root).absolute()
+    digest(expected_manifest_sha256,HEX64,"external expected manifest")
+    digest(expected_review_sha256,HEX64,"external expected review ledger")
+    predecessor_raw=original._safe_regular(root,original.REL_MANIFEST)
+    require(original._git_blob(predecessor_raw)==REVIEWED_PREDECESSOR_BLOB,
+            "unreviewed predecessor corpus identity")
+    manifest_raw=original._safe_regular(root,MANIFEST)
+    review_raw=original._safe_regular(root,REVIEW_LEDGER)
+    require(sha(manifest_raw)==expected_manifest_sha256 and sha(review_raw)==expected_review_sha256,
+            "external reviewed successor/ledger digest mismatch")
+    predecessor=strict_json(predecessor_raw)
+    manifest=strict_json(manifest_raw); review=strict_json(review_raw)
+    require(manifest["review_ledger_sha256"]==expected_review_sha256,"review ledger identity mismatch")
+    effective=validate_successor(predecessor,manifest,review)
+    selected=overlay_scope(root,expected_head,expected_tree,manifest,effective)
+    # Execute the entire original contract: every retained original pin
+    # bytes, all current source bytes, all original coverage traversal,
+    # native-provider, network, account, domain and HOLD constraints.
+    observed=original._check_manifest(root,effective)
+    require(observed["status"]=="HOLD_NO_GO" and observed["cryptographic_acceptance"] is False,
+            "original complete validator did not retain HOLD")
+    require(original._safe_regular(root,original.REL_MANIFEST)==predecessor_raw
+            and original._safe_regular(root,MANIFEST)==manifest_raw
+            and original._safe_regular(root,REVIEW_LEDGER)==review_raw,
+            "metadata changed during complete verification")
+    require(overlay_scope(root,expected_head,expected_tree,manifest,effective)==selected,
+            "private overlay/source identity changed during original verification")
+    return {"schema":"trnm-pq-current-source-successor-check-v2",
+            "status":"PASS_CURRENT_SUCCESSOR_CONTRACT_HOLD_NO_GO",
+            "tested_commit":expected_head,"tested_tree":expected_tree,
+            "private_original_overlay_paths":len(selected),
+            "manifest_sha256":expected_manifest_sha256,
+            "review_ledger_sha256":expected_review_sha256,
+            "current_source_advancements":len(manifest["source_advancements"]),
+            "new_source_coverage_paths":len(manifest["new_coverage_paths"]),
+            "original_corpus_unchanged":True,
+            "original_complete_validator":observed,
+            "historical_semantics_qualified":False,
+            "independent_review_identity_supplied_externally":True,
+            "review_owner_authenticated_here":False,
+            "production_activation":False,"whole_chain_pq_qualified":False,
+            "public_projection_substitution_used":False}
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root",type=Path,required=True)
+    p.add_argument("--expected-head",required=True)
+    p.add_argument("--expected-tree",required=True)
+    p.add_argument("--expected-manifest-sha256",required=True)
+    p.add_argument("--expected-review-sha256",required=True)
+    args=p.parse_args()
+    try:
+        result=inspect(args.root,args.expected_head,args.expected_tree,args.expected_manifest_sha256,args.expected_review_sha256)
+    except (SuccessorError,original.IntegrityError,OSError,subprocess.SubprocessError,ValueError,KeyError,TypeError,RecursionError,UnicodeError) as exc:
+        print(json.dumps({"status":"REFUSE_CURRENT_SUCCESSOR","reason":str(exc),
+                          "whole_chain_pq_qualified":False,"production_activation":False},sort_keys=True),file=sys.stderr)
+        return 2
+    print(json.dumps(result,sort_keys=True)); return 0
+
+
+if __name__=="__main__":
+    sys.exit(main())

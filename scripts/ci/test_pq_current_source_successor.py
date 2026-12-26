@@ -1,0 +1,123 @@
+"""Finite structural successor controls; no real owner-reviewed current source claims."""
+from copy import deepcopy
+import unittest
+
+import check_pq_current_source_successor as s
+
+
+class TestSuccessor(unittest.TestCase):
+    def setUp(self):
+        self.path="trillionnium/crates/c/src/owner.rs"
+        self.new="trillionnium/crates/c/src/new.rs"
+        self.evidence="evidence/raw"
+        self.old={"schema":"trnm-pq-cross-branch-corpus-v1","status":"research-only-hold-no-go",
+                  "pinned_blobs":{self.path:"1"*40,self.evidence:"2"*40},
+                  "required_paths":[self.path,self.evidence],"assertions":{"production":False}}
+        self.review={"schema":s.REVIEW_SCHEMA,"reviewed_source_commit":"3"*40,
+                     "reviewed_source_tree":"4"*40,"rows":{},"receipt_index":{}}
+        self.m={"schema":s.SCHEMA,"status":"research-only-hold-no-go",
+                "historical_corpus_commit":s.HISTORICAL_CORPUS_COMMIT,
+                "historical_corpus_blob":s.HISTORICAL_CORPUS_BLOB,
+                "predecessor_corpus_blob":s.REVIEWED_PREDECESSOR_BLOB,
+                "reviewed_source_commit":"3"*40,"reviewed_source_tree":"4"*40,
+                "source_advancements":{},"new_coverage_paths":{},"review_ledger_sha256":"5"*64,
+                "qualification":{"historical_corpus_qualified":False,"whole_chain_pq_qualified":False,
+                                 "cryptographic_acceptance":False,"production_activation":False,
+                                 "public_projection_substitutes_original":False}}
+        self.add(self.path,"1"*40,"6"*40,"source_advancements")
+        self.add(self.new,None,"7"*40,"new_coverage_paths")
+
+    def add(self,path,old,new,category):
+        evidence={"kind":"manual-static-delta-review","scope":"synthetic finite control",
+                  "tested_source_commit":None,"log_sha256":None,
+                  "observation":"Only a synthetic test fixture, never a real reviewed source.",
+                  "limitations":"No historical, native or production qualification."}
+        identity=s.sha(s.canonical(evidence)); self.review["receipt_index"][identity]=evidence
+        row={"path":path,"old_blob":old,"new_blob":new,"origin_commit":"8"*40,
+             "source_diff_sha256":"9"*64,"review_scope":"current-source-identity-and-bounded-review",
+             "review_notes":"Synthetic test only, never a real review.",
+             "validation_receipts":[{"scope":"synthetic finite control","sha256":identity}]}
+        self.review["rows"][path]=row
+        self.m[category][path]={"old_blob":old,"new_blob":new,
+                                "review_row_sha256":s.sha(s.canonical(row))}
+
+    def checked(self):
+        return s.validate_successor(self.old,self.m,self.review)
+
+    def refuse(self):
+        with self.assertRaises(s.SuccessorError): self.checked()
+
+    def test_exact_current_advancement_and_new_coverage(self):
+        p=self.checked()
+        self.assertEqual(p["pinned_blobs"][self.evidence],self.old["pinned_blobs"][self.evidence])
+        self.assertEqual(p["pinned_blobs"][self.path],"6"*40)
+        self.assertIn(self.new,p["required_paths"])
+        self.assertEqual(p["assertions"],self.old["assertions"])
+        self.assertEqual(self.old["pinned_blobs"][self.path],"1"*40)
+
+    def test_historical_raw_evidence_repin_refused(self):
+        self.add(self.evidence,"2"*40,"b"*40,"source_advancements")
+        self.refuse()
+
+    def test_missing_review_row(self):
+        del self.review["rows"][self.path]
+        self.refuse()
+
+    def test_unreviewed_changed_pin(self):
+        self.m["source_advancements"][self.path]["new_blob"]="b"*40
+        self.refuse()
+
+    def test_old_blob_mismatch(self):
+        self.m["source_advancements"][self.path]["old_blob"]="b"*40
+        self.refuse()
+
+    def test_same_blob_not_advancement(self):
+        self.m["source_advancements"][self.path]["new_blob"]="1"*40
+        self.refuse()
+
+    def test_new_path_already_in_old_roster(self):
+        self.old["pinned_blobs"][self.new]="b"*40
+        self.refuse()
+
+    def test_review_receipt_mutation_even_if_pin_same(self):
+        self.review["rows"][self.path]["validation_receipts"][0]["sha256"]="b"*64
+        self.refuse()
+
+    def test_missing_validation_receipts(self):
+        self.review["rows"][self.path]["validation_receipts"]=[]
+        self.m["source_advancements"][self.path]["review_row_sha256"]=s.sha(s.canonical(self.review["rows"][self.path]))
+        self.refuse()
+
+    def test_report_scope_is_not_proof(self):
+        self.review["rows"][self.path]["review_scope"]="complete-pq-proof"
+        self.m["source_advancements"][self.path]["review_row_sha256"]=s.sha(s.canonical(self.review["rows"][self.path]))
+        self.refuse()
+
+    def test_no_qualification_promotion(self):
+        self.m["qualification"]["production_activation"]=True
+        self.refuse()
+
+    def test_predecessor_identity_cannot_change(self):
+        self.m["predecessor_corpus_blob"]="b"*40
+        self.refuse()
+
+    def test_path_traversal(self):
+        self.add("scripts/ci/../../escape",None,"b"*40,"new_coverage_paths")
+        self.refuse()
+
+    def test_bound_receipt_contents_mutation_rejected(self):
+        row=next(iter(self.review["receipt_index"].values()))
+        row["observation"]="different synthetic observation"
+        self.refuse()
+
+    def test_nonlog_cannot_claim_raw_digest(self):
+        row=next(iter(self.review["receipt_index"].values()))
+        row["log_sha256"]="f"*64
+        self.refuse()
+
+    def test_extra_manifest_field_cannot_narrow_original(self):
+        self.m["required_paths"]=[]
+        self.refuse()
+
+
+if __name__=="__main__":unittest.main()

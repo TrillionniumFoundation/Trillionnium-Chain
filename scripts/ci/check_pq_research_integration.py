@@ -1827,6 +1827,11 @@ def check(root: Path) -> dict:
     # checkout ancestors instead of silently selecting their resolved target.
     root = Path(root).absolute()
     m = _json(root, REL_MANIFEST)
+    return _check_manifest(root, m)
+
+
+def _check_manifest(root: Path, m: dict) -> dict:
+    """Shared original validation; default current-v1 entry remains unchanged."""
     if m.get("schema") != "trnm-pq-cross-branch-corpus-v1" or m.get("status") != "research-only-hold-no-go":
         raise IntegrityError("corpus must remain research/HOLD")
     if m.get("parent_profile") != "pon-nakamoto-v1":
