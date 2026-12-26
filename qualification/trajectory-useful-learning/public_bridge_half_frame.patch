@@ -1,0 +1,11 @@
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs
+@@ -367,4 +367,7 @@
+     assert_eq!(report.fetch.downloaded_chunks, 2);
+     assert_eq!(session.usage().refused_connections, 1);
++    assert_eq!(session.refusals().len(), 1);
++    assert_eq!(session.refusals()[0].0, bad);
++    assert!(session.refusals()[0].1.contains("BEP52 original deadline"));
+     assert_eq!(session.usage().connection_attempts, 2);
+     assert!(session.usage().received_bytes > f.bytes.len() as u64);

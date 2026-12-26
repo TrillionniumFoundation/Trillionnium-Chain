@@ -1,0 +1,35 @@
+{
+  "direct": {
+    "early_eof_count": {
+      "passed_deadline_false": 20
+    },
+    "early_eof_strict": {
+      "failed_broken_pipe_before_check": 1,
+      "failed_deadline_reason": 19
+    },
+    "parallel_partial_body_peer_times_out_without_losing_other_verified_chunks": {
+      "passed": 20
+    }
+  },
+  "patch_sha256": "1b9853caa80c46535d27f64bb565e3f8044691a84ce2badee6e43b0c658254cd",
+  "rotated": {
+    "early_eof_count": {
+      "passed_deadline_false": 12
+    },
+    "early_eof_strict": {
+      "failed_deadline_reason": 12
+    },
+    "one_trigger_with_positive_count": {
+      "passed": 12
+    },
+    "one_trigger_with_strict_count": {
+      "failed_count_1_expected_2": 12
+    },
+    "parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared": {
+      "passed": 12
+    },
+    "parallel_partial_body_peer_times_out_without_losing_other_verified_chunks": {
+      "passed": 12
+    }
+  }
+}
