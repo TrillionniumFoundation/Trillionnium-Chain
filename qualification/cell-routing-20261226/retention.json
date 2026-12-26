@@ -1,0 +1,138 @@
+{
+  "cost": {
+    "airline": {
+      "base": 194943,
+      "complete": 848476,
+      "extra": 11055,
+      "total": 205998,
+      "traffic": 15979
+    },
+    "retail": {
+      "base": 316660,
+      "complete": 1481013,
+      "extra": 0,
+      "total": 316660,
+      "traffic": 0
+    }
+  },
+  "individual_checks": 3250,
+  "layouts": 25,
+  "mean": [
+    {
+      "bytes": 0,
+      "half_independent": "3/4",
+      "half_unrestricted": "2/3",
+      "missing": [
+        2,
+        2
+      ],
+      "records": [
+        "empty",
+        "empty"
+      ]
+    },
+    {
+      "bytes": 3200,
+      "half_independent": "19/24",
+      "half_unrestricted": "3/4",
+      "missing": [
+        2,
+        1
+      ],
+      "records": [
+        "empty",
+        "peer_2"
+      ]
+    },
+    {
+      "bytes": 4727,
+      "half_independent": "7/8",
+      "half_unrestricted": "5/6",
+      "missing": [
+        2,
+        0
+      ],
+      "records": [
+        "empty",
+        "sum"
+      ]
+    },
+    {
+      "bytes": 9097,
+      "half_independent": "11/12",
+      "half_unrestricted": "11/12",
+      "missing": [
+        1,
+        0
+      ],
+      "records": [
+        "peer_1",
+        "sum"
+      ]
+    },
+    {
+      "bytes": 11055,
+      "half_independent": "1",
+      "half_unrestricted": "1",
+      "missing": [
+        0,
+        0
+      ],
+      "records": [
+        "sum",
+        "sum"
+      ]
+    }
+  ],
+  "minimum": [
+    {
+      "bytes": 0,
+      "half_independent": "1/4",
+      "half_unrestricted": "0",
+      "missing": [
+        2,
+        2
+      ],
+      "records": [
+        "empty",
+        "empty"
+      ]
+    },
+    {
+      "bytes": 7570,
+      "half_independent": "1/2",
+      "half_unrestricted": "1/2",
+      "missing": [
+        1,
+        1
+      ],
+      "records": [
+        "peer_1",
+        "peer_2"
+      ]
+    },
+    {
+      "bytes": 11055,
+      "half_independent": "1",
+      "half_unrestricted": "1",
+      "missing": [
+        0,
+        0
+      ],
+      "records": [
+        "sum",
+        "sum"
+      ]
+    }
+  ],
+  "pins": {
+    "offline1": "8ce129512f05e785801540a254ba2df33f40f2d60a312ccd363ee21dcda224d8",
+    "offline2": "bc32cbad7001862efd9d3e642a37c6b9e805fafee43d2bc3abb930000399dc9e",
+    "reselect_fit1": "1c1cc6c78de0477ac9bc3f5043c466b35b414143d9bf5164aa4c4982c7a7e94d",
+    "reselect_fit2": "464df0726f7d21b16b804660f4cc625857a29ea80ed376837baca9a7fa14d43c",
+    "reselect_results": "ddd59ec808737a13c955af5cc4ce7d299609395279fd5ec1700ac95b99a6eef9",
+    "supplement1": "5ec71051505dafcb56604cf6a69fec9b13eae249db99ab64593438afa96fc6d4",
+    "supplement2": "609192315691806e84d453627ba575ed6c1a5fba2fad2af35fb12cb8838e56ec"
+  },
+  "revision": "20196c0dc8b86d4187a812764a3592533f1e6f3c"
+}

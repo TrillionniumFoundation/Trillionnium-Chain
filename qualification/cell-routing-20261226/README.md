@@ -38,3 +38,5 @@ python3 -B replay.py "$PUBLIC_PANEL" | cmp - replay.json
 [逐账户保护与计算预算](FRONTIER.md)在固定的 23 个策略上证明了共同混合的精确收益上限，核对两种计权的全部双账户交互及 180 个末次编辑。复算需设置 PUBLIC_ROSTER。
 
 [观察分辨率与两个服务目标](OBSERVATION.md)复核 144 个教师与受试位置上的共同上界、11 种分配的固定损失和查全临界权重。复算需设置 PUBLIC_OBSERVATION。
+
+[有限缓存与离线撤回](RETENTION.md)独立核对七份上游摘要、25 种存储方案及任意相关的可用性下界。复算需设置 PUBLIC_RETENTION。
