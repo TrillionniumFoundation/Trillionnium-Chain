@@ -85,6 +85,58 @@ synthetic_growth_v2_native() {
 
 
 
+class ChainHeptaOriginalHistoryCpuWorkflowTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from check_ci_contract import check_chain_hepta_history_cpu_workflow
+        cls.check = staticmethod(check_chain_hepta_history_cpu_workflow)
+        cls.workflow = (ROOT / '.github/workflows/chain-hepta-closure-candidate.yml').read_text()
+
+    def test_original_history_cpu_command_and_trigger_paths_are_active(self):
+        self.check(self.workflow)
+
+    def test_original_history_cpu_trigger_paths_cannot_be_removed_duplicated_or_stubbed(self):
+        for path in (
+                'scripts/test_pon_history_kernel_cpu_observation.py',
+                'scripts/pon_public_v3_phase_read.py',
+                'scripts/pon_public_v3_policy_read.py',
+                'scripts/ci/run_from_zero_native.py'):
+            line = '      - ' + path + '\n'
+            self.assertEqual(self.workflow.count(line), 1)
+            for replacement in ('', line * 2, '      # - ' + path + '\n'):
+                with self.subTest(path=path, replacement=replacement), self.assertRaises(ValueError):
+                    self.check(self.workflow.replace(line, replacement))
+
+    def test_original_history_cpu_command_cannot_be_missing_masked_moved_or_skipped(self):
+        command = '              python3 -B scripts/test_pon_history_kernel_cpu_observation.py -v\n'
+        self.assertEqual(self.workflow.count(command), 1)
+        for replacement in ('', command * 2, '              # ' + command.lstrip(),
+                            '              true # ' + command.lstrip(),
+                            command.rstrip() + ' || true\n',
+                            '              exit 0\n' + command,
+                            '              if false; then\n' + command + '              fi\n'):
+            with self.subTest(replacement=replacement), self.assertRaises(ValueError):
+                self.check(self.workflow.replace(command, replacement))
+        for before, after in (
+                ('          set -euo pipefail\n', '          set -uo pipefail\n'),
+                ('        lane: [head, prospective-merge]\n', '        lane: [head]\n'),
+                ('  contracts:\n', '  contracts:\n    if: false\n'),
+                ('          esac\n', '          esac\n        if: false\n'),
+                ('\npermissions:\n', '\non:\n  push:\npermissions:\n'),
+                ('        suite: [scope, proof-profile, campaign-reader]\n',
+                 '        suite: [scope, proof-profile]\n'),
+                ('      - name: Check the selected evidence contract\n',
+                 '      - name: Check the selected evidence contract\n        continue-on-error: true\n'),
+                ('      - name: Check the selected evidence contract\n',
+                 '      - name: Check the selected evidence contract\n        if: false\n')):
+            with self.subTest(before=before, after=after), self.assertRaises(ValueError):
+                self.check(self.workflow.replace(before, after))
+        moved = self.workflow.replace(command, '').replace('            scope)\n',
+                                                            '            scope)\n' + command)
+        with self.assertRaises(ValueError):
+            self.check(moved)
+
+
 class TypedPendingWorkerWiringTests(unittest.TestCase):
     # Deliberately independent of the checker's reviewed module/method roster.
     GROUPS = (

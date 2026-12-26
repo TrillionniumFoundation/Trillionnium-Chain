@@ -2555,6 +2555,57 @@ def check_typed_pending_worker_controls(root: Path) -> dict:
             'tests_executed': False}
 
 
+CHAIN_HEPTA_HISTORY_CPU_PATHS = (
+    'scripts/test_pon_history_kernel_cpu_observation.py',
+    'scripts/pon_public_v3_phase_read.py',
+    'scripts/pon_public_v3_policy_read.py',
+    'scripts/ci/run_from_zero_native.py',
+)
+
+
+def check_chain_hepta_history_cpu_workflow(text: str) -> None:
+    # Original campaign-reader data-contract tests run on both exact source lanes.
+    # An occurrence in an inactive branch, comment or success-masked shell is not a gate.
+    header, separator, jobs = text.partition('\npermissions:\n')
+    require(bool(separator) and header.startswith(
+            'name: Chain Hepta closure evidence contracts\non:\n  pull_request:\n    paths:\n'),
+            'Chain Hepta original pull-request source scope')
+    for path in CHAIN_HEPTA_HISTORY_CPU_PATHS:
+        require(header.count('      - ' + path + '\n') == 1,
+                'Chain Hepta original history CPU trigger: ' + path)
+    require('continue-on-error' not in text and text.count('\non:\n') == 1 and
+            text.count('\njobs:\n') == 1 and
+            'jobs:\n  contracts:\n    runs-on: ubuntu-24.04\n' in jobs and
+            '        suite: [scope, proof-profile, campaign-reader]\n' in jobs and
+            '        lane: [head, prospective-merge]\n' in jobs,
+            'Chain Hepta original history CPU exact failure-propagating lanes')
+    step = ('      - name: Check the selected evidence contract\n'
+            '        run: |\n'
+            '          set -euo pipefail\n'
+            '          case "$SUITE" in\n'
+            '            scope)\n'
+            '              python3 scripts/test_cell_learning_scope_join.py -v\n'
+            '              python3 scripts/test_cell_learning_training_no_update_join.py -v\n'
+            '              ;;\n'
+            '            proof-profile)\n'
+            '              python3 scripts/ci/test_pq_proof_profile_binding.py -v\n'
+            '              python3 scripts/ci/pq_proof_profile_binding.py \\\n'
+            '                --expected-profile-descriptor-sha256 ')
+    end = ('\n              ;;\n'
+           '            campaign-reader)\n'
+           '              python3 scripts/ci/test_audit_native_campaign_outcomes.py -v\n'
+           '              python3 -B scripts/test_pon_history_kernel_cpu_observation.py -v\n'
+           '              ;;\n'
+           '            *) exit 2 ;;\n'
+           '          esac\n')
+    expected = (re.escape(step) + r'[0-9a-f]{64}' + re.escape(end) +
+                re.escape('      - name: Recheck the actual source\n'))
+    require(len(re.findall(expected, text)) == 1 and
+            text.count('      - name: Check the selected evidence contract\n') == 1 and
+            text.count('python3 -B scripts/test_pon_history_kernel_cpu_observation.py -v') == 1,
+            'Chain Hepta original history CPU command must execute once in campaign-reader')
+
+
 def validate(root: Path = ROOT) -> dict:
     # Discovery can exit successfully with zero tests when a pattern disappears.
     # These mandatory files are executed explicitly and must also exist at review.
@@ -2571,6 +2622,12 @@ def validate(root: Path = ROOT) -> dict:
         require(source.is_file() and not source.is_symlink(),
                 'required useful Cell test source is missing: ' + name)
     check_manual_research_workflows(root)
+    for relative in CHAIN_HEPTA_HISTORY_CPU_PATHS:
+        source = root / relative
+        require(source.is_file() and not source.is_symlink(),
+                'Chain Hepta original history CPU source is missing: ' + relative)
+    check_chain_hepta_history_cpu_workflow(
+        (root / '.github/workflows/chain-hepta-closure-candidate.yml').read_text())
     typed_pending_worker_controls = check_typed_pending_worker_controls(root)
     inline_source_pins = check_inline_source_pins(root)
     pq_release_authority_controls = check_pq_release_authority_controls(root)

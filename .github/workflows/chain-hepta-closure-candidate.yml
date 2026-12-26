@@ -18,6 +18,10 @@ on:
       - scripts/ci/test_w1_upstream_security.py
       - scripts/ci/audit_native_campaign_outcomes.py
       - scripts/ci/test_audit_native_campaign_outcomes.py
+      - scripts/test_pon_history_kernel_cpu_observation.py
+      - scripts/pon_public_v3_phase_read.py
+      - scripts/pon_public_v3_policy_read.py
+      - scripts/ci/run_from_zero_native.py
       - config/pon/pq-proof-profile-binding-v1.json
       - config/pon/w1-upstream-security-v1.json
       - config/pon/w1-qrom-implementation-current-v2.json
@@ -75,6 +79,7 @@ jobs:
               ;;
             campaign-reader)
               python3 scripts/ci/test_audit_native_campaign_outcomes.py -v
+              python3 -B scripts/test_pon_history_kernel_cpu_observation.py -v
               ;;
             *) exit 2 ;;
           esac
