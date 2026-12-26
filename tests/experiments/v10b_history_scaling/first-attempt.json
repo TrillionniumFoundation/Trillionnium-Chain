@@ -1,0 +1,17 @@
+{
+  "schema": "history-scaling-failed-observation-1",
+  "source": "Recorded diagnostic copied from the first native run. No complete sample was emitted.",
+  "script": "0245f21b41088d836840c2513f11df00825174bc7790cd406956ef5af22e8a54",
+  "caller": "5653017cbf0cf2269df7b9e52cdf0c5fefb02462f410a660d18991037ff65918",
+  "begin": [
+    0,
+    64,
+    128
+  ],
+  "site": "observer.rs:59:5",
+  "check": "outstanding reward key count equals height",
+  "left": 20,
+  "right": 21,
+  "status": "failed observer assertion",
+  "included_in_measurements": false
+}
