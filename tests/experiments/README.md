@@ -90,6 +90,25 @@ transactions and useful model outcomes have different denominators.
 | Does a complete Base suffice? | [V10b dependencies](cell_v10b_dependency_delivery/README.md) | Replicating only the Base left 0/4 versions usable after a known source omission. Two copies of every required object on three providers served 6/6. |
 | When do fewer bytes reduce latency? | [Frame timings](packet_relay_timing/README.md) | With 16 of 256 transactions missing, the ID relay won 4/6 matched-cache pairs at 1 ms and 0/6 at 8 ms of additional round-trip time. |
 | When is reusing a parent state cheaper? | [V10b root and snapshot costs](v10b_state_root_cost/README.md) | Charging the seed cost left 64/128 individual calls and 192/192 two-call subsets ahead of rebuilding. Subsets overlap. |
+| Which V10b procedures have contracts? | [Document and registry inventory](v10b_document_scope/README.md) | 39 documented operations, 25 profiles and no registered ordinary product entrypoint. |
+| Which declarations have a passing case? | [Case and group readback](v10b_selector_readback/README.md) | 600 of 638 distinct selectors passed inside successful groups. Another 25 passed inside failed groups. |
+| Why did three execution expectations fail? | [Account hint controls](account_hint_conformance/README.md) | Two original builds failed the same counter checks. An isolated test adjustment passed on both. |
+| How much does worker parallelism cost? | [Paired Node replays](v10b_node_replay/README.md) | Eight workers reduced elapsed time and increased process CPU in 16/16 pairs. |
+| Do arithmetic hits eliminate history work? | [History reader observations](v10b_owner_reuse/README.md) | 515 packet hits and 16 computations still accompanied 48 history checks per 16-block history. |
+| How does retained history affect the same load? | [Growing native histories](v10b_history_scaling/README.md) | Per-height service time rose across 128 blocks while input counts repeated. |
+| Does borrowing matched rows improve elapsed time? | [Paired packet readback](v10b_packet_row_copy/README.md) | Two of eight pairs finished faster with the isolated change. No robust speedup. |
+| Which arithmetic caches save time? | [Fixed snapshot comparisons](v10b_history_factorial/README.md) | Clearing all three pools increased wall time in 64/64 matched full walks. |
+| Where is delta time spent? | [Detailed SQLite and CPU timings](v10b_delta_stages/README.md) | Advancing the SQL result cursor was the largest interval in all 64 detailed walks. |
+| Can an owner request multiple members together? | [Isolated V3 batch experiment](cell_v10b_owner_batch/README.md) | The candidate patch shares scheduling and retains admission costs. It has no production authority. |
+| Are interrupted batches free? | [Batch lifecycle](cell_v10b_batch_lifecycle/README.md) | Cancelling an admitted four-member batch kept all four attempts and the two-pass reservation. |
+| Does the placement of four changes matter? | [Adjacent and scattered edits](cell_v10b_version_migration/README.md) | Four adjacent changes required 4 MiB of fresh payload and four scattered changes required 16 MiB. |
+| Can tiny updates replace large piece transfers? | [Sparse update controls](cell_v10b_sparse_updates/README.md) | A 168-byte application change reduced bytes but lost the local time comparison. |
+| When do small updates help? | [Paced TCP delivery](cell_v10b_paced_updates/README.md) | The sparse path won 12/12 pairs at 16 MiB/s and 0/12 at 128 MiB/s on loopback. |
+| Can a consumer retain the model lineage? | [Native shard placement](cell_v10b_retained_shards/README.md) | Of 256 enumerated cases, 88 yielded the child and 38 yielded both versions with retained history. |
+| Must four providers overlap in time? | [Configured peer TCP](cell_v10b_shard_loopback/README.md) | Two disjoint pairs supplied both versions in 16/16 trials with retained shards. |
+| How large is the metadata bill? | [Manifest transport](cell_v10b_control_projection/README.md) | Reusing fields and compression saved a further 3,144 bytes over plain compression on one fixture. |
+| Can the unregistered training step be replayed? | [Original controlled M16 training](v10b_m16_training/README.md) | 3,855 candidate and 771 pooled coordinates matched independent arithmetic. Zero eligible held-out partitions. |
+| Does eliminating duplicate pooled training pay off? | [Pooled training reuse](v10b_pooled_reuse/README.md) | 126,840 fewer sample steps saved a median 1.96% process CPU in eight pairs. Four finished sooner. |
 
 ## Offline readback
 
@@ -244,6 +263,34 @@ python3 -B "$d"/packet_relay_timing/verify.py
 python3 -B "$d"/v10b_state_root_cost/test_cost.py
 python3 -B "$d"/v10b_state_root_cost/verify.py
 python3 -B "$d"/v10b_state_root_cost/reuse.py
+python3 -B "$d"/v10b_document_scope/test_scope.py
+python3 -B "$d"/v10b_selector_readback/test_readback.py
+python3 -B "$d"/v10b_selector_readback/readback.py
+python3 -B "$d"/account_hint_conformance/test_fix.py
+python3 -B "$d"/v10b_node_replay/test_replay.py
+python3 -B "$d"/v10b_node_replay/verify.py
+python3 -B "$d"/v10b_owner_reuse/test_owner.py
+python3 -B "$d"/v10b_owner_reuse/verify.py
+python3 -B "$d"/v10b_owner_reuse/shape.py
+python3 -B "$d"/v10b_history_scaling/test_scaling.py
+python3 -B "$d"/v10b_history_scaling/verify.py
+python3 -B "$d"/v10b_packet_row_copy/test_rows.py
+python3 -B "$d"/v10b_packet_row_copy/inventory.py
+python3 -B "$d"/v10b_history_factorial/test_factorial.py
+python3 -B "$d"/v10b_history_factorial/verify_raw.py "$d"/v10b_history_factorial/observations
+python3 -B "$d"/v10b_history_factorial/effects.py
+python3 -B "$d"/v10b_delta_stages/test_delta.py
+python3 -B "$d"/v10b_delta_stages/summarize.py
+python3 -B "$d"/cell_v10b_owner_batch/validate.py
+python3 -B "$d"/cell_v10b_batch_lifecycle/verify.py
+python3 -B "$d"/cell_v10b_version_migration/check.py
+python3 -B "$d"/cell_v10b_sparse_updates/verify.py
+python3 -B "$d"/cell_v10b_paced_updates/audit_pairs.py
+python3 -B "$d"/cell_v10b_retained_shards/audit_shards.py
+python3 -B "$d"/cell_v10b_shard_loopback/check_loop.py
+python3 -B "$d"/cell_v10b_control_projection/check_projection.py
+python3 -B "$d"/v10b_m16_training/verify.py
+python3 -B "$d"/v10b_pooled_reuse/verify.py
 python3 -B formal/throughput-v1/test_release_capacity.py
 python3 -B formal/throughput-v1/test_release_admission.py
 ```
@@ -255,6 +302,7 @@ Use a separate checkout and pass its path to the successor checker's
 `--root` argument. Consult that revision's original checks for qualification.
 
 For a source-level V10b recheck, use the candidate as a separate clean
-checkout. Give its absolute path to the replay scope checker and the
-three Cell readbacks via their `--candidate` argument. The commands above
+checkout. Give its absolute path to the replay scope checker and use
+the per-experiment instructions for candidate-dependent checks.
+The commands above
 only reconstruct the retained observations and the finite controls.
