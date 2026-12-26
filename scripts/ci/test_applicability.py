@@ -5,6 +5,8 @@ from copy import deepcopy
 import json
 import os
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -106,19 +108,144 @@ class ParserCacheMutationTests(unittest.TestCase):
                 check_test_selector(self.root, 'bound.rs::test_bound')
 
 
+class RustAttributeScanTests(unittest.TestCase):
+    """Current source binding must finish even with ambiguous attribute runs."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix='pon-attribute-scan-')
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.path = self.root / 'bound.rs'
+
+    def bind(self, text, symbol='bound'):
+        self.path.write_text(text)
+        check_test_selector(self.root, 'bound.rs::' + symbol)
+
+    def test_normal_attributes_and_unicode_whitespace_stay_bound(self):
+        for text in [
+            '#[test]\nfn bound() {}',
+            '#[test]#[ignore]#[allow(dead_code)] fn bound() {}',
+            '#[test]\n#[ignore]\n#[allow(dead_code)]\nfn bound () {}',
+            '#[test]\u2003#[ignore]\r\nfn\u2003bound\u2003() {}',
+            '#[test]#[outer[inner]] fn bound() {}',
+            '#[test]#[outer] remaining ] fn bound() {}',
+        ]:
+            with self.subTest(source=text):
+                self.bind(text)
+
+    def test_attribute_line_and_exact_callable_boundaries_stay_required(self):
+        for text in [
+            '#[test] #[attr(\n)] fn bound() {}',
+            '#[test] fn bound_extra() {}\nfn bound() {}',
+            '#[test] fn bound<T>() {}\nfn bound() {}',
+            '#[test] #[ignore] fn other() {}\nfn bound() {}',
+        ]:
+            with self.subTest(source=text), self.assertRaisesRegex(
+                    ValueError, '^not an attributed Rust test selector$'):
+                self.bind(text)
+
+    def test_overlapping_literal_symbols_do_not_bind_another_name(self):
+        for symbol in ['abababab', 'aaaaa', '\u00e9\u00e9\u00e9']:
+            with self.subTest(symbol=symbol):
+                self.bind('#[test] fn ' + symbol + 'extra() {}\n#[test] fn ' + symbol + '() {}', symbol)
+                with self.assertRaisesRegex(ValueError, '^not an attributed Rust test selector$'):
+                    self.bind('#[test] fn ' + symbol + 'extra() {}\nfn ' + symbol + '() {}', symbol)
+
+    def test_source_beyond_parse_cache_limit_keeps_its_final_test(self):
+        padding = '/*' + 'x' * (1024 * 1024) + '*/\n'
+        self.bind(padding + '#[test]\nfn bound() {}')
+        with self.assertRaisesRegex(ValueError, '^not an attributed Rust test selector$'):
+            self.bind(padding + 'fn bound() {}')
+
+    def bounded_binding(self, text, expected):
+        self.path.write_text(text)
+        # This known child only imports the current checker and reads this one
+        # fixture. subprocess.run kills and reaps it on timeout; it creates no
+        # grandchildren or output files, and the fixture is cleaned afterwards.
+        child = '''import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from report_module_evidence import check_test_selector
+root = Path(sys.argv[2])
+selector = 'bound.rs::bound'
+print('BOUND-ENTERED', flush=True)
+try:
+    check_test_selector(root, selector)
+except ValueError as error:
+    if sys.argv[3] != 'refuse' or str(error) != 'not an attributed Rust test selector':
+        raise
+    print('BOUND-REFUSE')
+else:
+    if sys.argv[3] != 'accept':
+        raise AssertionError('unattributed helper was accepted')
+    print('BOUND-ACCEPT')
+'''
+        try:
+            result = subprocess.run(
+                [sys.executable, '-I', '-B', '-c', child,
+                 str(Path(__file__).resolve().parent), str(self.root), expected],
+                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                timeout=3.0, check=False,
+            )
+        except subprocess.TimeoutExpired:
+            self.fail('current attributed-test binding exceeded the 3-second fixture deadline')
+        self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
+        self.assertEqual(result.stderr, b'')
+        self.assertEqual(result.stdout, ('BOUND-ENTERED\nBOUND-' + expected.upper() + '\n').encode())
+
+    def test_ambiguous_attributes_refuse_unattributed_helper_within_deadline(self):
+        prefix = '#[test]' + '#[allow(dead_code)]' * 512 + 'fn other() {}\n'
+        self.bounded_binding(prefix + 'fn bound() {}', 'refuse')
+
+    def test_ambiguous_attributes_do_not_block_a_later_real_test(self):
+        prefix = '#[test]' + '#[allow(dead_code)]' * 512 + 'fn other() {}\n'
+        self.bounded_binding(prefix + '#[test] fn bound() {}', 'accept')
+
+
 class NativeContinuationApplicabilityTests(unittest.TestCase):
     """Source navigation must not substitute old domains or grant acceptance."""
 
     def setUp(self):
         profiles = json.loads((ROOT / REGISTRY).read_text())['profiles']
         self.profiles = [row for row in profiles if row['id'] in NATIVE_CONTINUATION_PROFILES]
-        self.assertEqual(len(self.profiles), 2)
+        self.assertEqual({row['id'] for row in self.profiles}, {
+            'native-growth-reference-v2', 'native-local-budget-obligations-v1',
+            'native-cell-task-computation-dev-v1',
+        })
+        self.assertEqual(len(self.profiles), 3)
 
     def test_actual_owners_and_all_native_recovery_controls_are_bound(self):
         for profile in self.profiles:
             validate_native_continuation_profile(profile)
             for selector in profile['tests']:
                 check_test_selector(ROOT, selector)
+
+    def test_cell_task_bridge_literal_ten_original_controls_remain_source_only(self):
+        bridge = next(p for p in self.profiles if p['id'] == 'native-cell-task-computation-dev-v1')
+        prefix = ('trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/'
+                  'reconciliation/cell_task_computation/tests.rs::')
+        required = {prefix + name for name in (
+            'prior_commitments_and_native_context_match_independent_golden_vectors',
+            'computed_task_observation_is_read_only_on_both_backends',
+            'same_input_other_task_and_unbound_claim_do_not_cross_namespaces',
+            'every_frozen_commitment_and_foreign_owner_are_checked_before_computation',
+            'canonical_inputs_and_actual_cell_relation_cannot_be_replaced_by_flags',
+            'expired_live_window_does_not_rewrite_historical_computation',
+            'changed_parent_or_generation_never_rebinds_original_begin',
+            'recovered_pending_cannot_supply_a_later_parent',
+            'foreign_m12_append_after_full_replay_refuses_the_exact_postcheck',
+            'native_epoch_change_after_full_replay_refuses_the_exact_postcheck',
+        )}
+        self.assertEqual(set(bridge['tests']), required)
+        self.assertEqual(len(bridge['tests']), 10)
+        self.assertEqual(bridge['evidence_class'], 'source-binding')
+        for field in ('configuration', 'revision_pointer', 'consensus_revision', 'receipt'):
+            self.assertIsNone(bridge[field])
+        for selector in sorted(required):
+            mutation = deepcopy(bridge)
+            mutation['tests'].remove(selector)
+            with self.subTest(selector=selector), self.assertRaises(ValueError):
+                validate_native_continuation_profile(mutation)
 
     def test_growth_cannot_reuse_old_profile_or_local_budget_claim_consensus(self):
         for original in self.profiles:
@@ -334,7 +461,20 @@ class ApplicabilityTests(unittest.TestCase):
 
     def test_native_authenticated_profile_is_explicit_local_source_navigation(self):
         result = validate(self.root)
-        self.assertEqual(len(result['profiles']), 24)
+        # The current source registry includes the explicitly research-only
+        # native Cell/Task bridge. Count the complete exact roster independently.
+        self.assertEqual(len(result['profiles']), 25)
+        self.assertEqual({p['id'] for p in result['profiles']}, {
+            'evaluation-v1', 'lifecycle-v2', 'lifecycle-v3', 'lifecycle-v4',
+            'checkpoint-tile-v1', 'local-pool-reconciliation', 'protected-hello-handoff',
+            'integer-factor-v2', 'public-intake-v3-r10', 'continuity-v1',
+            'model-evidence-v3', 'model-composition-v4', 'native-evaluation-quorum-v2',
+            'w1-verifier-equivalence', 'history-state-resource-bounds', 'internal-error-identity',
+            'account-archive-research-v1', 'model-window-history-v1',
+            'native-authenticated-storage-v1', 'model-evolution-v5', 'model-task-windows-v1',
+            'cell-p2p-v1', 'native-growth-reference-v2', 'native-local-budget-obligations-v1',
+            'native-cell-task-computation-dev-v1',
+        })
         profile = next(p for p in result['profiles'] if p['id'] == NATIVE_STORAGE_PROFILE)
         self.assertEqual(profile['entrypoint'], NATIVE_STORAGE_ENTRY)
         for field in ('configuration', 'revision_pointer', 'consensus_revision', 'receipt'):

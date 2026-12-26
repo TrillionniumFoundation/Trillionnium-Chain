@@ -1,0 +1,106 @@
+{
+  "schema": "trnm-cell-custody-repair-resource-domain-current-v1",
+  "status": "HOLD_NO_GO",
+  "original_hash_use_contract": {
+    "schema": "trnm-hash-use-contract-v1",
+    "reviewed_semantics_sha256": "29189f8e96a255472577479d46204b2b403a1f8e27806da6aa616e417ced0b5b",
+    "declared_use_count": 19,
+    "declared_source_count": 31
+  },
+  "domain": {
+    "primitive": "FIPS180-4/SHA-256",
+    "output_bits": 256,
+    "truncation": "none",
+    "domain_tag_hex": "74726e6d2e63656c6c2d637573746f64792d7265706169722d7265736f75726365732e763100",
+    "symbols": [
+      "CellCustodyRepairResourcePolicyV1::id",
+      "CellCustodyRepairResourcePolicyV1::validate",
+      "assess_version_custody_repair_resources"
+    ],
+    "framing": [
+      "literal domain with terminating NUL, version commitment64, model policy32, environment policy32, observed height LE64",
+      "resource count LE16; strictly increasing nonzero resource IDs32 with capacity LE64",
+      "component count LE16; exact replica slot order model then environment, replica index LE16, component tag byte; store, operation, contract commitment, repair owner each32",
+      "charge count LE16 per component; strictly increasing known resource IDs32, positive multiplier LE16 bounded1024, fixed byte units LE64",
+      "all fields hashed in this exact order; no truncation or framing omitted"
+    ],
+    "attack_games": [
+      "fixed-message-second-preimage",
+      "chosen-pair-collision"
+    ],
+    "input_scope": "A finite caller-declared conditional byte-work resource policy. Expected policy ID is supplied independently by resource owner; subsequent assessment binds version, both policies, observed height, all component identities and original observations.",
+    "legacy_reference_roles": [
+      "version commitment",
+      "model policy",
+      "environment policy",
+      "store ID",
+      "operation ID",
+      "contract commitment",
+      "repair owner",
+      "resource ID"
+    ],
+    "open_obligations": [
+      "Authenticated independent selection of the expected policy and all referenced identities.",
+      "Concrete valid-input/target populations, lifetime bounds, and chosen-pair/fixed-message attack reductions remain unqualified.",
+      "Declared affine costs are not evidence of measured physical resource truth or complete reconciliation/renewal costs."
+    ]
+  },
+  "assessment": {
+    "copy_envelope_only_for": "ReconcileThenRestore",
+    "other_recovery_actions_preserved_as_unresolved": true,
+    "checked_affine_arithmetic": true,
+    "headroom_and_deficit_saturating_difference": true,
+    "reserves_resources": false,
+    "funds_work": false,
+    "dispatches_work": false,
+    "proves_physical_capacity": false
+  },
+  "fixed_vector": {
+    "encoding_bytes": 692,
+    "sha256": "0adedc54aad39613451c818b710807595032f068d9a7a6ec2efd647a45969dc0",
+    "rust_test": "resource_policy_v1_matches_independent_fixed_width_commitment"
+  },
+  "source_files": {
+    "trillionnium/crates/trnm-data-availability/src/cell.rs": {
+      "bytes": 18255,
+      "sha256": "8cba7034e52ee97b8dd766746e8cf8e2478d908a250b9a708763347d1ddf666b"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/custody.rs": {
+      "bytes": 35767,
+      "sha256": "d4025f0edd1cc61b32d744698d6e6d65b94905e0555869c9f77ff90de68c5fc2"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/custody_resources.rs": {
+      "bytes": 13853,
+      "sha256": "a3e9100ba14e22275c5c640d3e1abc3a9e72273802d993f9687ce4ee7342326c"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/custody_resources_tests.rs": {
+      "bytes": 12389,
+      "sha256": "0bd3a67af388a764ca2fafc707049d9193b34e1715fabafb9c0a21f75613b54e"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/custody_tests.rs": {
+      "bytes": 49589,
+      "sha256": "72157c974a944061e48b5a13e3fc6a47dec9eea67f8be9c6ceb5378145c665ee"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 41856,
+      "sha256": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/custody_resources_adversarial_tests.rs": {
+      "bytes": 9124,
+      "sha256": "99f7c065602fc9e58e66559bd98936e6f8dc6372bd6e19d426bda120a34868f7"
+    }
+  },
+  "qualification": {
+    "actual_lifetime_failure_bound": null,
+    "whole_chain_pq_qualified": false,
+    "pq_128_qualified": false,
+    "production_activation": false,
+    "composition_coverage_proved": false,
+    "theorem_applicability_verified": false,
+    "source_semantics_refinement_proved": false,
+    "complete_callgraph_coverage_proved": false,
+    "source_hashes_supply_security_bits": false,
+    "migration_authorized": false,
+    "resource_authority_granted": false
+  }
+}

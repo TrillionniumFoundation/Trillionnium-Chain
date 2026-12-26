@@ -803,8 +803,17 @@ impl PublicRequestObserver {
         // Registration publishes each slot once. Reading another record must
         // never hold a registry lock that can make an accepted connection vanish.
         for cell in self.0.rows.iter().filter_map(OnceLock::get) {
+            // Acquire each owner closure BEFORE copying any mutable row. A
+            // later close cannot make this earlier live copy look complete.
+            let connection_closed = cell.connection_closed.load(Ordering::Acquire);
+            let task_closed = cell.task_closed.load(Ordering::Acquire);
             if let Ok(row) = cell.row.lock() {
                 let mut value = row.clone();
+                // Never retain the reactor row while waiting for another
+                // owner: reactor updates use try_lock and must not be lost.
+                drop(row);
+                #[cfg(test)]
+                snapshot_lock_tests::after_row_copy();
                 match cell.task.lock() {
                     Ok(task) => {
                         value.full_work_started = task.full_work_started;
@@ -828,8 +837,8 @@ impl PublicRequestObserver {
                 }
                 let (phases, phase_failures) = cell.phases.snapshot();
                 value.submit_phases = phases;
-                value.connection_closed = cell.connection_closed.load(Ordering::Acquire);
-                value.task_closed = cell.task_closed.load(Ordering::Acquire);
+                value.connection_closed = connection_closed;
+                value.task_closed = task_closed;
                 // A task-close acquire observes the preceding creation store.
                 // Reading creation first could combine an older false with a
                 // newly published close in this explicitly live snapshot.
@@ -1223,6 +1232,13 @@ impl Drop for ConnectionObservation {
     }
 }
 
+/// Explicit optional local phase diagnostics. Callback outcomes never replace
+/// the original action, deadline, resource decision or native error.
+pub(in crate::ingress) trait PhaseBoundaryObserver: Send + Sync {
+    fn begin(&self, phase: SubmitPhase) -> bool;
+    fn end(&self, phase: SubmitPhase, accepted: Option<bool>);
+}
+
 /// The same bounded phase recorder serves a network task and an explicitly
 /// observed local History packet. Local packets create no connection or CPU
 /// account and do not enter the listener's accepted-connection denominator.
@@ -1237,6 +1253,15 @@ impl TaskObservation {
             phases: PhaseRecorder::new(epoch),
         }
     }
+    pub(in crate::ingress) fn set_boundary_observer(
+        &self,
+        observer: Arc<dyn PhaseBoundaryObserver>,
+    ) -> bool {
+        // Explicit local History diagnostics only; never attach to a network
+        // task or replace an already installed sidecar.
+        self.network.is_none() && self.phases.0.boundary.set(observer).is_ok()
+    }
+
     pub(in crate::ingress) fn phase_snapshot(&self) -> ([SubmitPhaseObservation; 19], u64) {
         self.phases.snapshot()
     }
@@ -1358,6 +1383,7 @@ struct PhaseRecorderInner {
     rows: Mutex<[SubmitPhaseObservation; 19]>,
     active: AtomicU32,
     failures: AtomicU64,
+    boundary: OnceLock<Arc<dyn PhaseBoundaryObserver>>,
 }
 impl PhaseRecorder {
     fn new(epoch: Instant) -> Self {
@@ -1366,6 +1392,7 @@ impl PhaseRecorder {
             rows: Mutex::new(submit_phases()),
             active: AtomicU32::new(0),
             failures: AtomicU64::new(0),
+            boundary: OnceLock::new(),
         }))
     }
     fn failed(&self) {
@@ -1448,7 +1475,7 @@ impl PhaseRecorder {
         if recordable {
             self.0.active.fetch_or(1 << phase as u32, Ordering::Release);
         }
-        SubmitPhaseGuard {
+        let mut guard = SubmitPhaseGuard {
             observation: self,
             phase,
             started,
@@ -1456,7 +1483,14 @@ impl PhaseRecorder {
             accepted: None,
             error_code: None,
             recordable,
+            boundary_recorded: false,
+        };
+        // The optional sampler runs AFTER the original wall/CPU clocks start.
+        // It cannot grant authority and none of its errors replace the action.
+        if let Some(boundary) = self.0.boundary.get().filter(|_| recordable) {
+            guard.boundary_recorded = boundary.begin(phase);
         }
+        guard
     }
 }
 
@@ -1470,6 +1504,7 @@ pub(in crate::ingress) struct SubmitPhaseGuard<'a> {
     accepted: Option<bool>,
     error_code: Option<&'static str>,
     recordable: bool,
+    boundary_recorded: bool,
 }
 impl SubmitPhaseGuard<'_> {
     pub(in crate::ingress) fn finish(mut self, accepted: bool) {
@@ -1488,6 +1523,17 @@ impl Drop for SubmitPhaseGuard<'_> {
     fn drop(&mut self) {
         if !self.recordable {
             return;
+        }
+        // End sampling is also inside the original phase clocks. Drop during
+        // unwind retains unknown native completion without a fallback success.
+        if let Some(boundary) = self
+            .observation
+            .0
+            .boundary
+            .get()
+            .filter(|_| self.boundary_recorded)
+        {
+            boundary.end(self.phase, self.accepted);
         }
         self.observation
             .0
@@ -2821,3 +2867,7 @@ mod tests {
         assert_eq!(impossible_end.finish(), None);
     }
 }
+
+#[cfg(test)]
+#[path = "request_observation_snapshot_tests.rs"]
+mod snapshot_lock_tests;

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only portable-source integrity. Does not certify a runnable consensus."""
 from __future__ import annotations
-import decimal,hashlib,json,math,pathlib,re,subprocess,sys,tomllib
+import decimal,json,math,pathlib,re,subprocess,sys,tomllib
 from urllib.parse import unquote,urlsplit
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 MODULES={f'M{i:02d}' for i in range(18)}
@@ -53,9 +53,12 @@ def parse_bounded_json_float(token):
     return value
 def load(path):
     require(not path.is_symlink(),'aliased JSON policy source '+str(path))
-    return json.loads(path.read_text(),object_pairs_hook=unique,
-                      parse_constant=reject_nonfinite_json_constant,
-                      parse_float=parse_bounded_json_float)
+    try:
+        return json.loads(path.read_text(encoding='utf-8'),object_pairs_hook=unique,
+                          parse_constant=reject_nonfinite_json_constant,
+                          parse_float=parse_bounded_json_float)
+    except (ValueError,UnicodeError) as error:
+        raise Invalid('invalid JSON '+str(path)+': '+str(error)) from error
 def no_promotion(value):
     if isinstance(value,dict):
         for key,item in value.items():
@@ -160,8 +163,11 @@ def check(root=ROOT):
     # Every current Markdown link, not just selected navigation, must resolve locally.
     links=0;files=all_files(root)
     for p in files:
-        relative=str(p.relative_to(root))
-        if relative.startswith(('config/portability-inventory','scripts/ci/check_repository','scripts/ci/test_repository')):continue
+        relative=p.relative_to(root).as_posix()
+        # Only the exact original source-self paths are exempt. Similar
+        # filenames, including malformed JSON, get the normal strict walk.
+        if relative in {'config/portability-inventory-v1.json','scripts/ci/check_repository.py',
+                        'scripts/ci/test_repository.py'}:continue
         require(not FORBIDDEN_NAME.search(p.name),'retired filename '+relative)
         if p.suffix=='.json':load(p)
         if p.suffix=='.toml':tomllib.loads(p.read_text())

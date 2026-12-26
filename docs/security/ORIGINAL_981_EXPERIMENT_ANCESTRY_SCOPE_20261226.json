@@ -1,0 +1,71 @@
+{
+  "actual_active_deltas": [
+    {
+      "auto_merge_blob": "ca01a19e590c9151819ceff01acac5f396a0d765",
+      "current_blob": "865a83fd9b8021fc51a9e3ce9f864005182a1ff9",
+      "historical_donor_blob": "b16fc77a3f32da5bd2a22d4aa273ff1b8ba95c79",
+      "path": "scripts/experiments/authenticated_update_v1/README.md",
+      "scope_disposition": "CURRENT_SCOPED_README_HISTORICAL_REPORT_RETAINED_IN_ANCESTRY"
+    },
+    {
+      "auto_merge_blob": "d97a27f3ac3ca030cf94d77840019ddae2cfc3b5",
+      "current_blob": "0000000000000000000000000000000000000000",
+      "historical_donor_blob": "d97a27f3ac3ca030cf94d77840019ddae2cfc3b5",
+      "path": "scripts/experiments/authenticated_update_v1/first_suite.jsonl",
+      "scope_disposition": "ORIGINAL_HISTORICAL_RESULTS_ANCESTRY_ONLY"
+    },
+    {
+      "auto_merge_blob": "4a7555f8ebc58f523c6de885cdd54734dfcffa50",
+      "current_blob": "0000000000000000000000000000000000000000",
+      "historical_donor_blob": "4a7555f8ebc58f523c6de885cdd54734dfcffa50",
+      "path": "scripts/experiments/authenticated_update_v1/observed.jsonl",
+      "scope_disposition": "ORIGINAL_HISTORICAL_RESULTS_ANCESTRY_ONLY"
+    },
+    {
+      "auto_merge_blob": "f9ca4cb45cfbecb4a4a5040e16c3406dca1273b1",
+      "current_blob": "0000000000000000000000000000000000000000",
+      "historical_donor_blob": "f9ca4cb45cfbecb4a4a5040e16c3406dca1273b1",
+      "path": "scripts/experiments/authenticated_update_v1/repeat.jsonl",
+      "scope_disposition": "ORIGINAL_HISTORICAL_RESULTS_ANCESTRY_ONLY"
+    },
+    {
+      "auto_merge_blob": "6181011b0f30ab0e16417198ed362b42bad84178",
+      "current_blob": "43baba2dfe2775b8950e1e855c3495b7dc6a3c6d",
+      "historical_donor_blob": "44cc5b0013afac85b593385a4e4de9075161e39d",
+      "path": "scripts/experiments/package_transfer_v1/README.md",
+      "scope_disposition": "CURRENT_SCOPED_README_HISTORICAL_REPORT_RETAINED_IN_ANCESTRY"
+    },
+    {
+      "auto_merge_blob": "6b40c3875bb6f47cd6cae2ea1ed7c36355aa5f1c",
+      "current_blob": "0000000000000000000000000000000000000000",
+      "historical_donor_blob": "6b40c3875bb6f47cd6cae2ea1ed7c36355aa5f1c",
+      "path": "scripts/experiments/package_transfer_v1/RESULTS.md",
+      "scope_disposition": "ORIGINAL_HISTORICAL_RESULTS_ANCESTRY_ONLY"
+    },
+    {
+      "auto_merge_blob": "44c422e206e6ea0d13776f5de99ebc3121959caa",
+      "current_blob": "0000000000000000000000000000000000000000",
+      "historical_donor_blob": "44c422e206e6ea0d13776f5de99ebc3121959caa",
+      "path": "scripts/experiments/package_transfer_v1/transfer.jsonl",
+      "scope_disposition": "ORIGINAL_HISTORICAL_RESULTS_ANCESTRY_ONLY"
+    }
+  ],
+  "actual_conflict_count": 2,
+  "actual_conflicted_merge_tree": "02604f96264771dd795cf06128d1d0ff74705e17",
+  "actual_merge_base": "08a2c32eec1e01fdbcf90da3ad3abdbb24437933",
+  "current_fuzz_lock_retained": true,
+  "current_parent": "12273cf83c6c955b7e280fb4862a80cded6a9847",
+  "exact_current_original_paths": 73,
+  "full_review_ledger_sha256": "3aa7582e0bee1dc6cf8672a52f0142e64f1711ad4df01a33d34a4e51e55ece89",
+  "historical_raw_result_paths_activated": false,
+  "ordinary_HIA_active_tree_unchanged": true,
+  "original_native_runtime_qualification_transferred": false,
+  "original_parent": "981349d35344e634872d94e9421b74a4f1170342",
+  "original_tree": "1e4b146d39757a75609308e6aaf46dc05433044e",
+  "production_activation": false,
+  "reviewed_original_differential_rows": 91,
+  "schema": "trnm-981-original-source-ancestry-disposition-v1",
+  "scope": "Actual normal Git conflict resolution: retain two scoped current README paths and explicit absence of five original historical raw/results; original exact source/test/design already retained in current candidate, current lock superset unchanged. Historical original raw retained only as Git ancestry, no fresh qualification.",
+  "source_only": 12,
+  "source_only_candidate": "fce98947bf1c8ac6b4cee6ecf7a67289c7780ac6"
+}

@@ -1,0 +1,383 @@
+{
+  "all_feature_graph": [
+    26,
+    187
+  ],
+  "binaries": {
+    "cell_native_v1": "43148b081ed0f1c7ff1abedb4bed704016f4d525bc88d0ae16ff7a208ca11321",
+    "native_task_operation_v2": "0a77a343b68db6ca45181a67cfac015eb7e278a6e4545099f90d79806368baa5",
+    "trnm_pon_node": "e58e65e3a8e8decd19aaa81a43a36e34156a67744ed00cec4668db6514a88cc6"
+  },
+  "commands": [
+    {
+      "elapsed_ns": 5091046628,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "rustc",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 4821840519,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "cargo",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 4950432655,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "e240eb273726c426bb311797bff9f4ab95cc597d9652a3b21b9f999ec1b19db2",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "preflight",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 13388363177,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "format",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 6989773819,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "1caaff3a76d008609ebe6d3eac0bb2f07d879bc408f7fd5fa25d4c0b80ac57a0",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "test_ci_source_integrity",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 5003222027,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "8055e2e86ee66349c484d5792c56019dcf1f4350eb290aef3a10a7493df5be4b",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "test_qualify_native_cell_task_computation_dev_v1",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 5068691670,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "1d82c7f7d40d99585b09c42359f88a3e7defb7b24ae828b65c0a83b2cc414000",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "test_native_cell_successor",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 155726091657,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "992fcff463006c4f0f506f70e1feed37ed24c0c491ec025e8397a6bc4a97e071",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "canonical",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 5024574847,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "inventory",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 5092582101,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "ee34587b221a75d06483076c83453dad03bdee79667ecdb839d02bec10d84855",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "trillionnium",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 5037555524,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "92a44d61a8993c1e57e7fd860b05ec8f989c73d032b02acfe40ef1d482b6ddc0",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "tests-fuzz",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 4982794864,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "9a3b0b3c82f43a553e5af5e0b203c0b5d652f0677f172a710d5837a6120f15b9",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "native-features",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 5069060512,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "707f9036c68fdffe76b998afc9ef2ed8a35e40d0e66b5630b4d2fa5a5595f8f0",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "vectors",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 355014169205,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "ecf49b79ba2af56add91e19c0ed25384a14cacc8db96608cd6faef73b608c98d",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "build",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 14680995495,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "1fc381d2b643bf287c4cc3a38579fd671b88d15f45a0b0cdbffd14174f73e818",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "bridge-list",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 14934198389,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "2900542d6dcc7fc45923e277452b4a904c2d33f4baf45eef1e5718dc7a66e260",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "bridge",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 15963919381,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "1fc381d2b643bf287c4cc3a38579fd671b88d15f45a0b0cdbffd14174f73e818",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "funding-list",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 46702746185,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "edbe1221ea3db82ad045f050e8865a8e7f4b0b40f8c565d74ef6e9d3e7ad1af4",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "funding",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 37744353635,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "7a27a255662c4c53795651af5ca39c0716ac8757bdc3a3efd664b31b47dcc39c",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "cell-list",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 49569756213,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "4ae45f1c6e628981f3a8da322ecae77258cd0a5b842e5b3d1c84370483606088",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "cell",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 34609834281,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "5ec60c5b3db8d9e89741a83d387c068da1fe9ac99511aed99b163e2ab6b7f7dd",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "task-list",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 51576440311,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "f2d2c0db081257f322229150ea1f4900a9f8816a348e355d92127eadbbb5fd5d",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "task",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 26113792297,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "1e72187acad2b81d0f3214eae8fcb6de98219dfbca9ff492e0ac1be8bc5f399b",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "rustdoc",
+      "timed_out": false
+    },
+    {
+      "elapsed_ns": 107914076302,
+      "executed": true,
+      "exit_code": 0,
+      "log_sha256": "d1083ff7de82e0082bd3c1c05c08d779dd748cc0886e16fb6f711513adcd4089",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "step": "clippy",
+      "timed_out": false
+    }
+  ],
+  "commit": "e41783be6085e74f405ef79772fd8ca3f5a5931c",
+  "compile_fail": true,
+  "graphs": {
+    "tests/fuzz": [
+      1,
+      153
+    ],
+    "trillionnium": [
+      26,
+      182
+    ]
+  },
+  "historical_ci_qualified": false,
+  "hosted_ci": false,
+  "passed": {
+    "bridge": [
+      "store::task_operation_v2::reconciliation::cell_task_computation::tests::canonical_inputs_and_actual_cell_relation_cannot_be_replaced_by_flags",
+      "store::task_operation_v2::reconciliation::cell_task_computation::tests::changed_parent_or_generation_never_rebinds_original_begin",
+      "store::task_operation_v2::reconciliation::cell_task_computation::tests::computed_task_observation_is_read_only_on_both_backends",
+      "store::task_operation_v2::reconciliation::cell_task_computation::tests::every_frozen_commitment_and_foreign_owner_are_checked_before_computation",
+      "store::task_operation_v2::reconciliation::cell_task_computation::tests::expired_live_window_does_not_rewrite_historical_computation",
+      "store::task_operation_v2::reconciliation::cell_task_computation::tests::foreign_m12_append_after_full_replay_refuses_the_exact_postcheck",
+      "store::task_operation_v2::reconciliation::cell_task_computation::tests::native_epoch_change_after_full_replay_refuses_the_exact_postcheck",
+      "store::task_operation_v2::reconciliation::cell_task_computation::tests::prior_commitments_and_native_context_match_independent_golden_vectors",
+      "store::task_operation_v2::reconciliation::cell_task_computation::tests::recovered_pending_cannot_supply_a_later_parent",
+      "store::task_operation_v2::reconciliation::cell_task_computation::tests::same_input_other_task_and_unbound_claim_do_not_cross_namespaces"
+    ],
+    "cell": [
+      "a_following_native_task_really_consumes_the_verified_successor_model_and_state",
+      "every_w1_tile_requires_full_material_product_transcript_and_challenge",
+      "historical_is_repeatable_after_expiry_but_live_checks_both_clock_cuts",
+      "malformed_owner_schema_numbers_masks_and_utf8_fail_before_any_proof",
+      "maximum_batch_and_raw_source_token_cap_replay_all_columns_and_reject_one_more",
+      "native_cli_refuses_writable_symlinked_missing_owner_inputs_and_new_store_creation",
+      "ordinary_native_cli_uses_separate_owner_input_and_real_node_parent_for_cold_historical_replay",
+      "owner_pin_and_foreign_task_never_come_from_the_claim",
+      "rehashed_intermediate_tensor_and_checkpoint_substitution_fail_after_valid_w1",
+      "seven_python_v2_controls_match_native_complete_values_and_all_five_w1_tiles",
+      "state_counter_weight_and_action_rules_refuse_instead_of_saturation_or_fallback",
+      "two_real_node_stores_and_cold_recovery_agree_on_history_after_active_tip_changes"
+    ],
+    "funding": [
+      "store::funding::tests::native_budget_bridge_signed_escrow_anchor_reorg_and_unknown_effect_replay",
+      "store::funding::tests::native_funding_authenticated_rejects_late_generation_commit",
+      "store::funding::tests::native_funding_legacy_rejects_late_generation_commit",
+      "store::funding::tests::native_funding_rejects_late_context_replacement",
+      "store::funding::tests::native_no_gain_research_fee_preserves_escrow_source_and_chainwork",
+      "store::funding::tests::native_payment_authenticated_rejects_late_generation_commit",
+      "store::funding::tests::native_payment_bridge_evaluated_release_claim_and_individual_reward_maturity",
+      "store::funding::tests::native_payment_bridge_quota_exact_consumer_authorized_operations_and_native_fees",
+      "store::funding::tests::native_payment_bridge_reference_task_requires_confirmed_gsc2_transition",
+      "store::funding::tests::native_payment_bridge_task_exact_signed_transition_net_balance_and_reorg",
+      "store::funding::tests::native_payment_legacy_rejects_late_generation_commit",
+      "store::funding::tests::native_payment_rejects_late_context_replacement"
+    ],
+    "task": [
+      "current_paid_observation_rechecks_original_receipts_and_settlement_on_both_backends",
+      "ordinary_task_cannot_claim_full_contract_v2_admission",
+      "real_old_funding_rows_cannot_backfill_a_later_native_begin_or_reservation",
+      "unknown_output_uses_native_once_fence_and_real_delivery_on_both_backends"
+    ]
+  },
+  "payment_authority": false,
+  "physical_costs_verified": false,
+  "pins": {
+    "scripts/ci/ci_observation.py": "389154c792fd3c734621278fb4188e9863ff599efb0c9b863316f540a94eab4a",
+    "scripts/ci/qualify_native_cell_task_computation_dev_v1.py": "fa391d601f56667a4e79f07f5c640854ca4c662b42781d81ace6f9036ece203b",
+    "scripts/ci/test_qualify_native_cell_task_computation_dev_v1.py": "d1f1baa6e095a49fa55ed3aaf83936c257068821b1e50b194259d072382b3823",
+    "scripts/ci/verify_ci_source.py": "0ddfd07719eae98913348c82b06d3e4522d721c353d9b01d6deac0dfda619946",
+    "scripts/experiments/native_cell_task_computation_dev_v1/encoding_vectors.py": "2ab5f6e1030d7f669ee82db5b8a01be9f4d9ae5814e8727b30a5f39540eeb6d8",
+    "tests/fuzz/Cargo.lock": "1b8ff3d14728ff2b4614a17083c229ad45940c1e4524abfe008ef8b8fd737f93",
+    "trillionnium/Cargo.lock": "cd517d6cfbdc53a16661f99600d877e428f67a391b5b871e5c9cb17db8f1787c"
+  },
+  "production_activation": false,
+  "result": "LOCAL_SCOPED_REPLAY_PASSED",
+  "schema": "cell-successor-native-replay-v1",
+  "trees": {
+    "config": "e56b6f2600e0af1d4e55e785483fedebca06a251",
+    "tests/fuzz": "7b1101f61814f3392814f9ba06974faa64116693",
+    "trillionnium": "a60131473c1c9e2780703eec8b4c58e192b174ce"
+  },
+  "worker_execution_verified": false
+}

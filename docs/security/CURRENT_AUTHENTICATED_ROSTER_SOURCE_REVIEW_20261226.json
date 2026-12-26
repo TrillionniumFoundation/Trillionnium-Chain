@@ -1,0 +1,50 @@
+{
+  "actual_default_native_observation": {
+    "current_accounts_pass": 5,
+    "ignored": 1,
+    "ignored_names": [
+      "store::native_authenticated::stored_delta_stream_tests::retained_delta_stream_cost_preserves_all_paired_observations"
+    ],
+    "legacy_tail_pass": 6,
+    "metadata_pass": 9,
+    "pass": 111,
+    "postwrite_pass": 34
+  },
+  "actual_required_include_ignored_full_suite_qualified_here": false,
+  "additive_exact_names": [
+    "store::native_authenticated::history_arithmetic::legacy_activation_tail::tests::completion_counts_do_not_reset_and_overflow_is_null",
+    "store::native_authenticated::history_arithmetic::legacy_activation_tail::tests::disabled_paths_do_not_read_diagnostic_clocks",
+    "store::native_authenticated::history_arithmetic::legacy_activation_tail::tests::known_boundaries_and_completed_prefix_are_fixed_and_relative",
+    "store::native_authenticated::history_arithmetic::legacy_activation_tail::tests::missing_reversed_overflow_and_cross_thread_clocks_remain_unknown",
+    "store::native_authenticated::history_arithmetic::legacy_activation_tail::tests::unavailable_accounting_does_not_replace_native_results",
+    "store::native_authenticated::history_arithmetic::legacy_activation_tail::tests::unwinding_retains_prefix_without_error_or_panic_payload",
+    "store::native_authenticated::post_write_readback::tests::native_metadata_insert_current_state_final_callback_and_cancellation_remain_required",
+    "store::native_authenticated::post_write_readback::tests::native_metadata_insert_extra_indexes_with_matching_catalog_use_full_reader",
+    "store::native_authenticated::post_write_readback::tests::native_metadata_insert_extra_sql_never_reenables_a_write_scope",
+    "store::native_authenticated::post_write_readback::tests::native_metadata_insert_graph_damage_on_both_sides_of_capture_is_rechecked",
+    "store::native_authenticated::post_write_readback::tests::native_metadata_insert_keeps_current_graph_and_original_independent_reader",
+    "store::native_authenticated::post_write_readback::tests::native_metadata_insert_keeps_original_connection_and_transaction_owners",
+    "store::native_authenticated::post_write_readback::tests::native_metadata_insert_last_parent_callback_cannot_certify_damaged_graph",
+    "store::native_authenticated::post_write_readback::tests::native_metadata_insert_rejects_triggers_even_with_a_matching_expected_catalog",
+    "store::native_authenticated::post_write_readback::tests::native_metadata_insert_unrelated_table_index_keeps_the_original_pk_path"
+  ],
+  "current_exact_roster_count": 112,
+  "current_required_guard": "Actual successful one-invocation original 112 exact names, including original97 from frozen digest, six legacy-tail and nine metadata controls, no ignored/failed and 34 postwrite; original --include-ignored unchanged. Prior default actual 111+1 ignored does not satisfy it.",
+  "current_source_checkpoint": "fbd163093623e42942c842e4efedabe1e926a115",
+  "current_workspace_registry_scope": "Exact 34 postwrite expected from frozen original25 plus nine named metadata controls, selected69. Historical selected60 retained separately. Parser/registry synthetic controls are not new native execution.",
+  "historical_97_original_raw_sha256": "244f253489f52e62e8985323ca2041de293039981b1c2bd86f1ddab6a5f0e692",
+  "native_cohort_name_list_sha256": "b1f92b43cd0fa676ab249e6121773bcd4e6853cbfd6184c1c05d3dc088ca73b0",
+  "native_cohort_observed_on": "6b9de63e890dee32e15f284adfe3bd02fa6da7b0",
+  "native_cohort_raw_sha256": "62041898444a2d11665e7ca429786cfb34ab1a0d0b6c7a9757203e863125a72b",
+  "original_failure_preserved": "fbd163 original repository-truth actual 112 != stale103, sparse fixture missing errors separately resolved with exact tracked fixture bytes.",
+  "original_historical_fixtures_unchanged": true,
+  "original_names_retained": 97,
+  "previous_103_guard_sha256": "d429b5b5ef4fa43f2cc828d9ea889cfa92619053e78fdd8899bfd3673259cbb6",
+  "previous_workspace_25_guard_sha256": "2e6f389f8c25f8b3298979a58ce3eda54980439a2dda4342427f7a6b51f8859e",
+  "qualification": {
+    "hosted_ci": false,
+    "production_activation": false,
+    "whole_chain_pq_qualified": false
+  },
+  "schema": "trnm-current-authenticated-roster-review-v1"
+}

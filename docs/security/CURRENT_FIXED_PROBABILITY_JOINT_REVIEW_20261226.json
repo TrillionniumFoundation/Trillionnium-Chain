@@ -1,0 +1,27 @@
+{
+  "schema": "trnm-current-fixed-probability-joint-review-v1",
+  "original_fixed_contract_preserved": true,
+  "original_joint_manifest_preserved": true,
+  "original_formal_readers_tests_preserved": true,
+  "previous_joint_source_map_sha256": "c054bb9b2f0c5ec695c8e999799d3df86dde068681a14eb52e2033fb4f4dda0e",
+  "current_continuation_sha256": "961d68a7e6bd02e28b563c7c5791554b61118b6595ce73474b91b393594b178c",
+  "original_fixed_sources": 4,
+  "original_joint_sources": 23,
+  "current_changed_sources": {
+    "trillionnium/Cargo.lock": "Previously reviewed exact dependency closure and ML-DSA provider security advance, no historical proof substitution.",
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": "Previously reviewed exact fixed 66-byte framing, retained callback and refusal budget, no work eligibility or probability claim.",
+    "trillionnium/crates/trnm-pon-node/src/lib.rs": "Previously reviewed isolated PFT research/test additions and test-only Mac FIFO fixtures.",
+    "trillionnium/crates/trnm-pon-node/src/store.rs": "Previously reviewed exact actual native readback epoch and platform test fixture continuity."
+  },
+  "historical_commands_run_original_unmodified_scripts": true,
+  "historical_original_source_blobs_verified_against_original_map": true,
+  "original_fixed_tests_actual_passed": 16,
+  "original_joint_tests_actual_passed": 35,
+  "new_current_refusal_controls_actual_passed": 7,
+  "current_semantics_formally_verified": false,
+  "native_execution_performed": false,
+  "actual_lifetime_failure_bound": null,
+  "security_probability_calibrated": false,
+  "qualification": "HOLD_NO_GO",
+  "production_activation": false
+}

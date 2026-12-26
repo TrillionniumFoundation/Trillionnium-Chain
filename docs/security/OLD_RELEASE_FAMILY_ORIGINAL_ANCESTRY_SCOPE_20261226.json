@@ -1,0 +1,39 @@
+{
+  "schema": "trnm-rust-old-release-family-ancestry-scope-v1",
+  "scope": "Actual original ancestry retained. No obsolete scheduling, historical test outcome, protected HIA path, or former raw evidence activated. Preserve current tree and frozen formal/corpus source. Current literal control file separately qualified; full aggregate and hosted gates remain open.",
+  "first": {
+    "donor": "8d8e50e4256c1f4a5e0bcaa6dfb4d0e19eb5510f",
+    "actual_sequential_merge_tree": "64f298ecdf42c14e7903965ff892ad144a3dac87",
+    "conflicts": 7,
+    "changed_paths": 78,
+    "review_sha256": "ac36941ab434cfcbc514f9ef163afa948be71a3703748f2402e74e5d0f0ab4e6",
+    "reconciled_commit": "e6b731cecd0ca6187c6fd26b1e913a6250baee16"
+  },
+  "second": {
+    "donor": "cf53f57d12af8fe4dc4d0273cfac630e999155a2",
+    "actual_sequential_merge_tree": "61d9d9cfc9d4afe97647f0e63c558fe7d39be9f0",
+    "conflicts": 1,
+    "changed_paths": 90,
+    "historical_only": 88,
+    "current_source_preserved": [
+      ".github/workflows/pon-recent-batch-acceptance.yml",
+      "config/pon/pq-cross-branch-corpus-v1.json"
+    ],
+    "review_sha256": "5734be58cf9d861c2a2dea0ba3228abf2459b23eceffb9251b94d01a8bf5be8c"
+  },
+  "original_exact_historical_index_sha256": "d4997b133b09db94183b3cd6ee95332fc2dfb2afb612a0600922291f7c9aecef",
+  "original_exact_r21_body_refusal": {
+    "source": "cf53f57d12af8fe4dc4d0273cfac630e999155a2",
+    "passed": 3,
+    "failed": 0,
+    "raw_sha256": "4b127b3b87c0bddc4ba9fe9de4a5ed91337401bf002f88f5a103c4404fc13bb1"
+  },
+  "current_literal_guard": {
+    "commit": "92ea6e17d37696957d3370fe5c4790c46aede31c",
+    "tests_passed": 114,
+    "raw_sha256": "08fe66e4b1ae43ba0e78c794c21660cdd69394012351744fd8fed2d8a120d56e",
+    "separate_candidate_not_in_this_tree": true
+  },
+  "old_r20_r21_original_no_go_retained": true,
+  "production_qualification": false
+}

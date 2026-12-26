@@ -1,0 +1,102 @@
+{
+  "current_path": "config/pon/w1-qrom-implementation-current-v2-source-continuation-20261226.json",
+  "current_rust_sources": 124,
+  "current_selected_project_delta": [
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs"
+  ],
+  "current_sha256": "904a499f0e0a2a020dfdd1c021ab9d59b29c2a578b9fb6f5d4819c50198d471a",
+  "current_source_files": 146,
+  "exact_changed_paths": {
+    "trillionnium/Cargo.lock": {
+      "current": {
+        "bytes": 41856,
+        "path": "trillionnium/Cargo.lock",
+        "sha256": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc"
+      },
+      "previous": {
+        "bytes": 42127,
+        "path": "trillionnium/Cargo.lock",
+        "sha256": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
+      }
+    },
+    "trillionnium/Cargo.toml": {
+      "current": {
+        "bytes": 2845,
+        "path": "trillionnium/Cargo.toml",
+        "sha256": "6a01ce94d84bf6d139807397db2e18e2567a3740f344e5924478c7591c4ae09a"
+      },
+      "previous": {
+        "bytes": 2204,
+        "path": "trillionnium/Cargo.toml",
+        "sha256": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b"
+      }
+    },
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
+      "current": {
+        "bytes": 1016,
+        "path": "trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+        "sha256": "2a943d4159486f381a61ae7f8f360cd319bd609675145f2c3ce1006690051209"
+      },
+      "previous": {
+        "bytes": 1016,
+        "path": "trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+        "sha256": "5ab0c24b08430a326f58c9ce3aa4a85eef538c4b11b2cb08287e5201b41892de"
+      }
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": {
+      "current": {
+        "bytes": 106379,
+        "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+        "sha256": "7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4"
+      },
+      "previous": {
+        "bytes": 106066,
+        "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+        "sha256": "7af17da8488782bf403275b5fd401ad469dd460fd0ecda38a0edb4e714c5494e"
+      }
+    },
+    "trillionnium/crates/trnm-protocol/Cargo.toml": {
+      "current": {
+        "bytes": 684,
+        "path": "trillionnium/crates/trnm-protocol/Cargo.toml",
+        "sha256": "13eac94e6a11e649c094cb7b6ce88241a1d4c321a9157f644519456fe8143f6d"
+      },
+      "previous": {
+        "bytes": 684,
+        "path": "trillionnium/crates/trnm-protocol/Cargo.toml",
+        "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+      }
+    },
+    "trillionnium/crates/trnm-protocol/src/funded_service_task_v1.rs": {
+      "current": {
+        "bytes": 14269,
+        "path": "trillionnium/crates/trnm-protocol/src/funded_service_task_v1.rs",
+        "sha256": "d2226533609ac4737dfe4240220c3f81e6728689165b7b6a9e74df6d988ab571"
+      },
+      "previous": {
+        "bytes": 14038,
+        "path": "trillionnium/crates/trnm-protocol/src/funded_service_task_v1.rs",
+        "sha256": "c7c501901dd9fe38b447db61069a6d605379c5a02555acc874ffebfb2c948cb1"
+      }
+    }
+  },
+  "exact_new_path": {
+    "bytes": 5494,
+    "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/noise_frame.rs",
+    "sha256": "5efc10dbb10209fcb3d460dee5c89febe89bda5c870e61e7564ca1268d3da0cc"
+  },
+  "historical_contract_changed": false,
+  "old_current_contract_changed": false,
+  "previous_current_path": "config/pon/w1-qrom-implementation-current-v2.json",
+  "previous_current_sha256": "b8249228d4399f12f58cb593599536b2831bb11145af59b74b7217435a68d6c1",
+  "previous_rust_sources": 123,
+  "previous_source_files": 145,
+  "qualification": {
+    "fresh_cryptographic_verification": false,
+    "native_binary_executed": false,
+    "production_activation": false,
+    "whole_chain_pq_qualified": false
+  },
+  "schema": "trnm-current-w1-qrom-source-continuation-review-v1",
+  "source_review": "Exact per-expansion full-limb immutable noise framing preserves original SHA256 complete bytes and every callback, counter and rejection budget; reference kernels unchanged. Funded contract reservation_sequence rename same original little-endian bytes and hash domain; reviewed provider/lock/test-profile changes match current root dependency review. No guest/receipt/control tree/profile change, no current proof/production qualification."
+}

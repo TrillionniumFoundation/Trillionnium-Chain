@@ -1,0 +1,63 @@
+{
+  "schema": "trnm-model-runtime-migration-candidate-v3",
+  "id": "transformers-527-cpu312-candidate-v3",
+  "status": "isolated-adapter-candidate-not-installed",
+  "python": "CPython 3.12",
+  "platforms": [
+    "linux-x86_64",
+    "linux-aarch64"
+  ],
+  "minimum_glibc": "2.34",
+  "lock_path": "scripts/ci/model-runtime-527-cpu-requirements.txt",
+  "lock_sha256": "b268444fae314544ac776aca7b0c84aaa8bb3be559aa69fe6c9fb04d586b9e3a",
+  "package_roots": {
+    "torch": "2.9.1+cpu",
+    "transformers": "5.27.0",
+    "peft": "0.22.0",
+    "numpy": "1.26.4",
+    "cryptography": "50.0.2",
+    "filelock": "4.4.2",
+    "packaging": "26.3",
+    "accelerate": "1.15.0"
+  },
+  "loader_required_controls": {
+    "use_kernels": false,
+    "USE_HUB_KERNELS": "0",
+    "attn_implementation": "eager",
+    "local_files_only": true,
+    "trust_remote_code": false,
+    "weight_format": "safetensors",
+    "input_storage_dtype": "bfloat16",
+    "accumulation_dtype": "float32",
+    "loaded_rope_profile": "default-only-explicit-theta",
+    "tokenizer_extra_special_tokens_binding": true,
+    "tokenizer_semantics": "fixed-source-BPE-Digits-ByteLevel-preserved",
+    "tokenizer_backend_original_fields": "all-except-explicit-added-tokens",
+    "tokenizer_post_processor": "verify-exact-constructor-empty-template-then-restore-original-null"
+  },
+  "active_installation_entrances_migrated": false,
+  "model_tests_executed": false,
+  "qualification": false,
+  "historical_runner_and_campaign_unchanged": true,
+  "adapter_module": "scripts/llm_base_material_527_v3.py",
+  "binding_namespace": "_trnm_base_material_527_v3",
+  "runtime_profile": "trnm-transformers527-cpu312-base-material-v3",
+  "planned_actual_controls": {
+    "preserved_snapshot_obligations": 7,
+    "new_adapter_boundaries": 13,
+    "migration_probes": 8,
+    "total": 32,
+    "executed": 0,
+    "skip_acceptance": 0,
+    "tokenizer_original_semantics": 4
+  },
+  "binding_scope": "local-loaded-object-consistency-only-not-an-arbitrary-Python-sandbox",
+  "reference_contract": {
+    "source": "captured-pinned-tokenizer-original-semantics",
+    "file_path_reference": "explicit GPT2Tokenizer.from_pretrained with Tokenizer.from_file backend supplied",
+    "unadapted_AutoTokenizer_path_equivalence_claimed": false,
+    "full_tokenizer_state_comparison": true,
+    "original_v2_v4_result": "27 passed, 1 failed, 0 skipped; unchanged",
+    "file_path_reference_post_processor": "restore the original Tokenizer.from_file processor after upstream construction"
+  }
+}

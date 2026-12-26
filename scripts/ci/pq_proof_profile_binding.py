@@ -32,6 +32,7 @@ DEFAULT_MANIFEST = 'config/pon/pq-proof-profile-binding-v1.json'
 PROFILE = 'trnm-w1-risc0-3.0.6-poseidon2-join-v2'
 NATIVE_PROFILE = 'pon-nakamoto-v1-pq-research-native-pnw1'
 MAPPING = 'config/pon/w1-qrom-implementation-current-v2.json'
+PRECEDING_PROFILE_DESCRIPTOR_SHA256 = '2b107d47346897e951fe690b154ec6e927ce22de5b422fc52379df48fdd15cb4'
 MAX_BYTES = 2 * 1024 * 1024
 AUDIT_HELPERS = frozenset({
     'scripts/w1_control_tree_audit.py',
@@ -223,7 +224,9 @@ def validate_declarations(binding, mapping, system):
     return system_result, sorted(selected_primitives - registered)
 
 
-def inspect(root, manifest=DEFAULT_MANIFEST, expected_profile_descriptor_sha256=None):
+def inspect(root, manifest=DEFAULT_MANIFEST, expected_profile_descriptor_sha256=None,
+            *, current_source_continuation=True):
+    require(type(current_source_continuation) is bool, 'invalid source continuation selector')
     if expected_profile_descriptor_sha256 is not None:
         require(type(expected_profile_descriptor_sha256) is str
                 and re.fullmatch(r'[0-9a-f]{64}', expected_profile_descriptor_sha256),
@@ -237,12 +240,16 @@ def inspect(root, manifest=DEFAULT_MANIFEST, expected_profile_descriptor_sha256=
     fields(binding, 'schema scope selected_profile_id mapping_contract system_lifetime_register '
            'expected_identity excluded_profile_sources theorem_reference', 'binding')
     contract_raw = pinned(root, binding['mapping_contract'], observations)
-    mapping = lifetime.strict_json(contract_raw)
+    preceding_mapping = lifetime.strict_json(contract_raw)
+    mapping = preceding_mapping
     system_path = lifetime.DEFAULT_MANIFEST
     system_raw = read_regular(root, system_path, lifetime.MAX_BYTES)
     observations[system_path] = system_raw
     system = lifetime.strict_json(system_raw)
-    system_result, missing_primitives = validate_declarations(binding, mapping, system)
+    system_result, missing_primitives = validate_declarations(binding, preceding_mapping, system)
+    current_raw = None
+    if current_source_continuation:
+        mapping, current_raw = upstream.verified_current_mapping(root, contract_raw, observations)
 
     inputs = {}
     for group in ('project_files', 'saved_v2_files'):
@@ -316,7 +323,7 @@ def inspect(root, manifest=DEFAULT_MANIFEST, expected_profile_descriptor_sha256=
     require(b"'manuscript_date': '2026-01-01'" in evaluator,
             'evaluator theorem revision differs')
 
-    upstream_security = upstream.inspect(root)
+    upstream_security = upstream.inspect(root, current_source_continuation=current_source_continuation)
     upstream_identity = upstream_security['selected_identity']
     require(upstream_identity['profile_id'] == PROFILE
             and upstream_identity['hash_suite'] == identity['hash_suite']
@@ -340,6 +347,17 @@ def inspect(root, manifest=DEFAULT_MANIFEST, expected_profile_descriptor_sha256=
         'source_inputs': {path: sha(data) for path, data in sorted(inputs.items())},
         'upstream_snapshot_sha256': mapping['upstream_snapshot']['sha256'],
     }
+    preceding_descriptor = dict(descriptor)
+    preceding_descriptor['source_inputs'] = {
+        row['path']: row['sha256'] for group in ('project_files', 'saved_v2_files')
+        for row in preceding_mapping[group]
+    }
+    preceding_profile_digest = sha(json.dumps(preceding_descriptor, sort_keys=True,
+                                                separators=(',', ':')).encode('utf-8'))
+    if current_raw is not None:
+        require(preceding_profile_digest == PRECEDING_PROFILE_DESCRIPTOR_SHA256,
+                'preceding proof profile descriptor identity differs')
+        descriptor['current_source_mapping_sha256'] = sha(current_raw)
     profile_digest = sha(json.dumps(descriptor, sort_keys=True, separators=(',', ':')).encode('utf-8'))
     if expected_profile_descriptor_sha256 is not None:
         require(profile_digest == expected_profile_descriptor_sha256,
@@ -350,6 +368,9 @@ def inspect(root, manifest=DEFAULT_MANIFEST, expected_profile_descriptor_sha256=
     return {
         'schema': RESULT_SCHEMA, 'status': status,
         'selected_profile_id': PROFILE, 'selected_profile_descriptor_sha256': profile_digest,
+        'preceding_profile_descriptor_sha256': preceding_profile_digest,
+        'current_source_continuation_verified': current_raw is not None,
+        'current_source_mapping_sha256': sha(current_raw) if current_raw is not None else None,
         'candidate_profile_identity_matched': expected_profile_descriptor_sha256 is not None,
         'selected_identity': identity, 'binding_manifest_sha256': sha(raw),
         'source_binding_scope': 'selected-project-and-fixture-files-only',

@@ -13,6 +13,11 @@ import tempfile
 import textwrap
 import unittest
 
+from authenticated_suite_historical_guards import (
+    METADATA_INSERT_CONTROLS, PREVIOUS_103_GREP, PREVIOUS_103_INLINE,
+    PREVIOUS_103_GUARD_SHA256, PREVIOUS_WORKSPACE_INLINE, PREVIOUS_WORKSPACE_GUARD_SHA256,
+)
+
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / '.github/workflows/pon-recent-batch-acceptance.yml'
 EVIDENCE = ROOT / 'evidence/authenticated-suite-count-20261106'
@@ -36,7 +41,7 @@ LEGACY_TAIL_CONTROLS = {
 }
 
 # Frozen verbatim from the c3e53d2 workflow. These four observations established
-# the historical 97-control roster; they cannot establish the current 103.
+# the historical 97-control roster; they cannot establish the previous 103 or current 112.
 HISTORICAL_LOG_SHA256 = {
     127701926958: '244f253489f52e62e8985323ca2041de293039981b1c2bd86f1ddab6a5f0e692',
     127701927002: 'e51a5d58671626c3d6e48b4e908a18724da393de0bcedd7c1d1ffeece2a4dc62',
@@ -66,7 +71,10 @@ if (len(names) != 97 or len(set(names)) != 97 or len(post_write) != 25
 HISTORICAL_GUARD_SHA256 = '5a904c2a6eb22c9b38f1853b599a83ea6194488173ca90a423b67a2883d2b007'
 
 
-def workflow_guards(historical=False):
+def workflow_guards(historical=False, previous103=False):
+    assert not (historical and previous103)
+    if previous103:
+        return PREVIOUS_103_GREP, PREVIOUS_103_INLINE
     if historical:
         return HISTORICAL_GREP, HISTORICAL_INLINE
     text = WORKFLOW.read_text()
@@ -77,8 +85,8 @@ def workflow_guards(historical=False):
     return grep, code
 
 
-def check(log, old=False, historical=False):
-    pattern, code = workflow_guards(historical=historical)
+def check(log, old=False, historical=False, previous103=False):
+    pattern, code = workflow_guards(historical=historical, previous103=previous103)
     if old:
         assert historical, 'the 91-control comparison is historical only'
         pattern = pattern.replace('97 passed', '91 passed')
@@ -87,7 +95,8 @@ def check(log, old=False, historical=False):
     with tempfile.TemporaryDirectory(prefix='auth-suite-guard-') as directory:
         path = Path(directory) / 'native.log'
         path.write_text(log)
-        inline = subprocess.run([sys.executable, '-B', '-c', code, str(path)], capture_output=True)
+        inline = subprocess.run([sys.executable, '-B', '-c', code, str(path)], cwd=ROOT,
+                                env=dict(os.environ, GITHUB_WORKSPACE=str(ROOT)), capture_output=True)
     return grep.returncode == 0, inline.returncode == 0
 
 
@@ -98,14 +107,25 @@ def fixture(job):
     return raw.decode()
 
 
-def synthetic_current_parser_control():
-    """Parser input only: it is not a native observation or execution receipt."""
+def synthetic_previous_103_parser_control():
+    """Explicit synthetic control for the preserved previous-103 guard only."""
     names = re.findall(r'^test (store::native_authenticated::\w[\w:]*) \.\.\. ok$',
                        fixture(JOBS[0]), re.M)
     names += sorted(LEGACY_TAIL_CONTROLS)
-    return ('SYNTHETIC READER CONTROL ONLY; no native execution\n'
+    return ('SYNTHETIC PREVIOUS-103 READER CONTROL ONLY; no native execution\n'
             + ''.join(f'test {name} ... ok\n' for name in names)
             + 'test result: ok. 103 passed; 0 failed; 0 ignored; 0 measured; '
+              '0 filtered out; finished in 0.00s\n')
+
+
+def synthetic_current_parser_control():
+    """Current parser input only: it is not a native execution receipt."""
+    names = re.findall(r'^test (store::native_authenticated::\w[\w:]*) \.\.\. ok$',
+                       fixture(JOBS[0]), re.M)
+    names += sorted(LEGACY_TAIL_CONTROLS | METADATA_INSERT_CONTROLS)
+    return ('SYNTHETIC CURRENT READER CONTROL ONLY; no native execution\n'
+            + ''.join(f'test {name} ... ok\n' for name in names)
+            + 'test result: ok. 112 passed; 0 failed; 0 ignored; 0 measured; '
               '0 filtered out; finished in 0.00s\n')
 
 
@@ -118,10 +138,22 @@ def registry_fixtures():
     return result
 
 
-def workspace_registry_check(registries, old=False):
+def synthetic_current_registries(registries=None):
+    """Explicit synthetic extension of actual historical registrations; not execution."""
+    if registries is None:
+        registries = registry_fixtures()
+    result = dict(registries)
+    result['node'] += '\nSYNTHETIC CURRENT REGISTRY CONTROL ONLY\n' + ''.join(
+        f'{name}: test\n' for name in sorted(METADATA_INSERT_CONTROLS))
+    return result
+
+
+def workspace_registry_check(registries, old=False, historical=False):
     workflow = WORKSPACE_WORKFLOW.read_text()
-    code = textwrap.dedent(workflow.split("<<'PYREGISTRY'\n", 1)[1].split('        PYREGISTRY\n', 1)[0])
+    code = PREVIOUS_WORKSPACE_INLINE if historical else textwrap.dedent(
+        workflow.split("<<'PYREGISTRY'\n", 1)[1].split('        PYREGISTRY\n', 1)[0])
     if old:
+        assert historical
         corrected = f'prefix("node", "postwrite-readback", "{POSTWRITE_PREFIX}", 25)'
         assert corrected in code
         code = code.replace(corrected, corrected.replace(', 25)', ', 23)'))
@@ -131,8 +163,8 @@ def workspace_registry_check(registries, old=False):
         for crate, text in registries.items():
             (controls / f'{crate}-registry.log').write_text(text)
         result = subprocess.run([sys.executable, '-B', '-c', code],
-                                env=dict(os.environ, TRNM_CI_RECEIPT_DIR=directory),
-                                capture_output=True, text=True)
+                                env=dict(os.environ, TRNM_CI_RECEIPT_DIR=directory, GITHUB_WORKSPACE=str(ROOT)),
+                                cwd=ROOT, capture_output=True, text=True)
         selected = controls / 'selected-tests.tsv'
         return result, selected.read_text() if selected.exists() else None
 
@@ -153,11 +185,15 @@ class AuthenticatedSuiteCount(unittest.TestCase):
         source = [name for names in owned.values() for name in names]
         tail = store / 'native_authenticated/history_arithmetic/legacy_activation_tail/tests.rs'
         added = owned[tail]
-        self.assertEqual(len(source), 103)
+        self.assertEqual(len(source), 112)
         self.assertEqual(len(added), 6)
-        self.assertCountEqual([LEGACY_TAIL_PREFIX + name for name in added],
-                              LEGACY_TAIL_CONTROLS)
-        retained = [name for path, names in owned.items() if path != tail for name in names]
+        self.assertCountEqual([LEGACY_TAIL_PREFIX + name for name in added], LEGACY_TAIL_CONTROLS)
+        metadata_names = {name.rsplit('::', 1)[1] for name in METADATA_INSERT_CONTROLS}
+        postwrite = store / 'native_authenticated/post_write_readback/tests.rs'
+        self.assertEqual(metadata_names, set(owned[postwrite]) & metadata_names)
+        self.assertEqual(len(metadata_names), 9)
+        retained = [name for path, names in owned.items() if path != tail
+                    for name in names if name not in metadata_names]
         self.assertEqual(len(retained), 97)
         for job in JOBS:
             names = re.findall(r'^test (store::native_authenticated::\w[\w:]*) \.\.\. ok$', fixture(job), re.M)
@@ -165,14 +201,15 @@ class AuthenticatedSuiteCount(unittest.TestCase):
             self.assertEqual(len(set(names)), 97)
             historical_names = [name.rsplit('::', 1)[1] for name in names]
             self.assertCountEqual(retained, historical_names)
-            self.assertCountEqual(source, historical_names + added)
+            self.assertCountEqual(source, historical_names + added + sorted(metadata_names))
             self.assertEqual(sum('::post_write_readback::tests::' in name for name in names), 25)
             self.assertEqual(sum('::current_accounts_tests::' in name for name in names), 5)
 
     def test_missing_duplicate_wrong_group_and_current_identity_rejected(self):
-        for log, historical in ((fixture(JOBS[0]), True),
-                                (synthetic_current_parser_control(), False)):
-            self.assertEqual(check(log, historical=historical), (True, True))
+        for log, historical, previous103 in ((fixture(JOBS[0]), True, False),
+                (synthetic_previous_103_parser_control(), False, True),
+                (synthetic_current_parser_control(), False, False)):
+            self.assertEqual(check(log, historical=historical, previous103=previous103), (True, True))
             names = re.findall(r'^test (store::native_authenticated::\w[\w:]*) \.\.\. ok$', log, re.M)
             first = f'test {names[0]} ... ok\n'
             for changed in (log.replace(first, '', 1), log + first,
@@ -180,11 +217,12 @@ class AuthenticatedSuiteCount(unittest.TestCase):
                             log.replace('::current_accounts_tests::', '::other::', 1)):
                 with self.subTest(historical=historical, changed=changed[:60]):
                     self.assertNotEqual(changed, log)
-                    self.assertFalse(check(changed, historical=historical)[1])
+                    self.assertFalse(check(changed, historical=historical, previous103=previous103)[1])
 
     def test_reduced_extra_failed_ignored_partial_and_repeated_summary_rejected(self):
-        for log, historical, count in ((fixture(JOBS[0]), True, 97),
-                                       (synthetic_current_parser_control(), False, 103)):
+        for log, historical, previous103, count in ((fixture(JOBS[0]), True, False, 97),
+                (synthetic_previous_103_parser_control(), False, True, 103),
+                (synthetic_current_parser_control(), False, False, 112)):
             changes = [(f'{count} passed', f'{value} passed')
                        for value in (count - 6, count - 1, count + 1)]
             changes += [('0 failed', '1 failed'), ('0 ignored', '1 ignored'),
@@ -193,44 +231,56 @@ class AuthenticatedSuiteCount(unittest.TestCase):
                 with self.subTest(historical=historical, new=new):
                     changed = log.replace(old, new)
                     self.assertNotEqual(changed, log)
-                    self.assertEqual(check(changed, historical=historical), (False, False))
+                    self.assertEqual(check(changed, historical=historical, previous103=previous103), (False, False))
             summary = next(line for line in log.splitlines() if line.startswith('test result:'))
-            self.assertEqual(check(log.replace(summary, ''), historical=historical), (False, False))
-            self.assertFalse(check(log + summary + '\n', historical=historical)[1])
+            self.assertEqual(check(log.replace(summary, ''), historical=historical, previous103=previous103), (False, False))
+            self.assertFalse(check(log + summary + '\n', historical=historical, previous103=previous103)[1])
 
     def test_historical_guard_stays_frozen(self):
         pattern, code = workflow_guards(historical=True)
         self.assertEqual(hashlib.sha256((pattern + '\0' + code).encode()).hexdigest(),
                          HISTORICAL_GUARD_SHA256)
         self.assertEqual(set(HISTORICAL_LOG_SHA256), set(JOBS))
+        self.assertEqual(hashlib.sha256((PREVIOUS_103_GREP + '\0' + PREVIOUS_103_INLINE).encode()).hexdigest(),
+                         PREVIOUS_103_GUARD_SHA256)
+        self.assertEqual(hashlib.sha256(PREVIOUS_WORKSPACE_INLINE.encode()).hexdigest(),
+                         PREVIOUS_WORKSPACE_GUARD_SHA256)
 
     def test_current_guard_requires_current_roster_and_refuses_historical_qualification(self):
         current = synthetic_current_parser_control()
+        previous = synthetic_previous_103_parser_control()
         self.assertEqual(check(current), (True, True))
         self.assertEqual(check(current, historical=True), (False, False))
+        self.assertEqual(check(current, previous103=True), (False, False))
+        self.assertEqual(check(previous, previous103=True), (True, True))
+        self.assertEqual(check(previous), (False, False))
         for job in JOBS:
             with self.subTest(job=job):
                 self.assertEqual(check(fixture(job)), (False, False))
+                self.assertEqual(check(fixture(job), previous103=True), (False, False))
 
     def test_each_new_control_must_be_unique_named_and_successful(self):
-        log = synthetic_current_parser_control()
-        self.assertEqual(check(log), (True, True))
-        for name in LEGACY_TAIL_CONTROLS:
-            line = f'test {name} ... ok\n'
-            duplicate = next(other for other in LEGACY_TAIL_CONTROLS if other != name)
-            changes = {
-                'missing': log.replace(line, '', 1),
-                'extra-duplicate': log + line,
-                'same-count-duplicate': log.replace(line, f'test {duplicate} ... ok\n', 1),
-                'substitute': log.replace(line, f'test {LEGACY_TAIL_PREFIX}unexpected_control ... ok\n', 1),
-                'wrong-group': log.replace(line, line.replace(LEGACY_TAIL_PREFIX, PREFIX + 'other::'), 1),
-                'failed': log.replace(line, line.replace(' ... ok', ' ... FAILED'), 1),
-                'ignored': log.replace(line, line.replace(' ... ok', ' ... ignored'), 1),
-            }
-            for label, changed in changes.items():
-                with self.subTest(control=name, change=label):
-                    self.assertNotEqual(changed, log)
-                    self.assertFalse(check(changed)[1])
+        for log, controls, previous103 in (
+                (synthetic_previous_103_parser_control(), LEGACY_TAIL_CONTROLS, True),
+                (synthetic_current_parser_control(), LEGACY_TAIL_CONTROLS | METADATA_INSERT_CONTROLS, False)):
+            self.assertEqual(check(log, previous103=previous103), (True, True))
+            for name in controls:
+                line = f'test {name} ... ok\n'
+                duplicate = next(other for other in controls if other != name)
+                prefix = LEGACY_TAIL_PREFIX if name in LEGACY_TAIL_CONTROLS else POSTWRITE_PREFIX
+                changes = {
+                    'missing': log.replace(line, '', 1),
+                    'extra-duplicate': log + line,
+                    'same-count-duplicate': log.replace(line, f'test {duplicate} ... ok\n', 1),
+                    'substitute': log.replace(line, f'test {prefix}unexpected_control ... ok\n', 1),
+                    'wrong-group': log.replace(line, line.replace(prefix, PREFIX + 'other::'), 1),
+                    'failed': log.replace(line, line.replace(' ... ok', ' ... FAILED'), 1),
+                    'ignored': log.replace(line, line.replace(' ... ok', ' ... ignored'), 1),
+                }
+                for label, changed in changes.items():
+                    with self.subTest(previous103=previous103, control=name, change=label):
+                        self.assertNotEqual(changed, log)
+                        self.assertFalse(check(changed, previous103=previous103)[1])
 
     def test_original_execution_and_downstream_requirements_unchanged(self):
         text = WORKFLOW.read_text()
@@ -245,64 +295,86 @@ class AuthenticatedSuiteCount(unittest.TestCase):
 class WorkspaceSemanticRegistry(unittest.TestCase):
     def test_actual_native_registry_passes_current_guard_and_rejects_stale_count(self):
         registries = registry_fixtures()
-        result, selected = workspace_registry_check(registries)
+        historical, selected = workspace_registry_check(registries, historical=True)
+        self.assertEqual(historical.returncode, 0, historical.stderr)
+        self.assertEqual(json.loads(historical.stdout)['selected_count'], 60)
+        self.assertEqual(len(selected.splitlines()), 60)
+        old, omitted = workspace_registry_check(registries, old=True, historical=True)
+        self.assertNotEqual(old.returncode, 0)
+        self.assertIn('postwrite-readback: expected 23 actual registered controls, got 25', old.stderr)
+        self.assertIsNone(omitted)
+        stale, output = workspace_registry_check(registries)
+        self.assertNotEqual(stale.returncode, 0)
+        self.assertIsNone(output)
+        result, current = workspace_registry_check(synthetic_current_registries(registries))
         self.assertEqual(result.returncode, 0, result.stderr)
         report = json.loads(result.stdout)
-        self.assertEqual(report['selected_count'], 60)
-        self.assertEqual(len(selected.splitlines()), 60)
-        self.assertEqual(len(set(selected.splitlines())), 60)
+        self.assertEqual(report['selected_count'], 69)
+        self.assertEqual(len(current.splitlines()), 69)
+        self.assertEqual(len(set(current.splitlines())), 69)
         self.assertEqual({group['group']: group['expected_count'] for group in report['groups']}, {
             'full-root-arithmetic': 5, 'unchanged-canonical-map': 6, 'account-root-digest': 3,
             'growth-return-observations': 2, 'canonical-ascii': 7, 'reorg-tail': 6,
             'direct-append-readback': 2, 'current-sql-root': 1,
-            'prepared-current-history': 3, 'postwrite-readback': 25,
+            'prepared-current-history': 3, 'postwrite-readback': 34,
         })
-        old, omitted = workspace_registry_check(registries, old=True)
-        self.assertNotEqual(old.returncode, 0)
-        self.assertIn('postwrite-readback: expected 23 actual registered controls, got 25', old.stderr)
-        self.assertIsNone(omitted)
 
     def test_selected_postwrite_roster_matches_source_and_four_executed_native_logs(self):
-        result, selected = workspace_registry_check(registry_fixtures())
+        result, selected = workspace_registry_check(registry_fixtures(), historical=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         observed = [line.split('\t')[2] for line in selected.splitlines()
                     if line.split('\t')[1] == 'postwrite-readback']
+        self.assertEqual(len(observed), 25)
+        for job in JOBS:
+            executed = re.findall(r'^test (' + re.escape(POSTWRITE_PREFIX) + r'[\w:]+) \.\.\. ok$', fixture(job), re.M)
+            self.assertCountEqual(observed, executed)
         source = ROOT / 'trillionnium/crates/trnm-pon-node/src/store/native_authenticated/post_write_readback/tests.rs'
         expected = [POSTWRITE_PREFIX + name for name in re.findall(r'#\[test\]\s*fn (\w+)\(', source.read_text())]
         for path, module in re.findall(r'#\[path = "([^"]+)"\]\s*mod (\w+);', source.read_text()):
             expected += [POSTWRITE_PREFIX + module + '::' + name for name in
                          re.findall(r'#\[test\]\s*fn (\w+)\(', (source.parent / path).read_text())]
-        self.assertEqual(len(expected), 25)
-        self.assertCountEqual(observed, expected)
-        for job in JOBS:
-            executed = re.findall(r'^test (' + re.escape(POSTWRITE_PREFIX) + r'[\w:]+) \.\.\. ok$', fixture(job), re.M)
-            self.assertCountEqual(observed, executed)
+        self.assertEqual(len(expected), 34)
+        self.assertCountEqual(expected, observed + sorted(METADATA_INSERT_CONTROLS))
+        current, rows = workspace_registry_check(synthetic_current_registries())
+        self.assertEqual(current.returncode, 0, current.stderr)
+        selected_now = [line.split('\t')[2] for line in rows.splitlines()
+                        if line.split('\t')[1] == 'postwrite-readback']
+        self.assertCountEqual(selected_now, expected)
 
     def test_empty_missing_duplicate_extra_and_wrong_group_registries_rejected(self):
-        registries = registry_fixtures()
-        line = next(line + '\n' for line in registries['node'].splitlines()
-                    if line.startswith(POSTWRITE_PREFIX))
-        for label, node in (
-                ('empty', ''), ('missing', registries['node'].replace(line, '', 1)),
-                ('duplicate', registries['node'] + line),
-                ('extra', registries['node'] + POSTWRITE_PREFIX + 'unexpected_control: test\n'),
-                ('wrong-group', registries['node'].replace(line, line.replace(POSTWRITE_PREFIX, 'other::'), 1))):
-            with self.subTest(label=label):
-                result, selected = workspace_registry_check(dict(registries, node=node))
-                self.assertNotEqual(result.returncode, 0)
-                self.assertIsNone(selected)
+        for registries, historical in ((registry_fixtures(), True), (synthetic_current_registries(), False)):
+            line = next(line + '\n' for line in registries['node'].splitlines() if line.startswith(POSTWRITE_PREFIX))
+            for label, node in (('empty', ''), ('missing', registries['node'].replace(line, '', 1)),
+                    ('duplicate', registries['node'] + line),
+                    ('extra', registries['node'] + POSTWRITE_PREFIX + 'unexpected_control: test\n'),
+                    ('wrong-group', registries['node'].replace(line, line.replace(POSTWRITE_PREFIX, 'other::'), 1))):
+                with self.subTest(historical=historical, label=label):
+                    result, selected = workspace_registry_check(dict(registries, node=node), historical=historical)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIsNone(selected)
 
     def test_missing_exact_control_in_each_crate_rejected(self):
-        registries = registry_fixtures()
-        for crate, name in (
-                ('m06', 'pon_commitment::unchanged_snapshot_tests::unchanged_snapshot_shares_only_after_full_actual_bytes_match'),
-                ('node', 'store::append_readback_tests::direct_append_keeps_complete_rows_events_state_and_cold_reopen')):
-            with self.subTest(crate=crate):
-                changed = dict(registries)
-                changed[crate] = changed[crate].replace(name + ': test\n', '', 1)
-                result, selected = workspace_registry_check(changed)
+        for registries, historical in ((registry_fixtures(), True), (synthetic_current_registries(), False)):
+            for crate, name in (
+                    ('m06', 'pon_commitment::unchanged_snapshot_tests::unchanged_snapshot_shares_only_after_full_actual_bytes_match'),
+                    ('node', 'store::append_readback_tests::direct_append_keeps_complete_rows_events_state_and_cold_reopen')):
+                with self.subTest(historical=historical, crate=crate):
+                    changed = dict(registries)
+                    changed[crate] = changed[crate].replace(name + ': test\n', '', 1)
+                    result, selected = workspace_registry_check(changed, historical=historical)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn('missing exact control:', result.stderr)
+                    self.assertIsNone(selected)
+
+    def test_current_workspace_each_new_name_exact_and_no_same_count_substitution(self):
+        registries = synthetic_current_registries()
+        for name in METADATA_INSERT_CONTROLS:
+            line = name + ': test\n'
+            for value in (registries['node'].replace(line, '', 1),
+                          registries['node'].replace(line, POSTWRITE_PREFIX + 'unreviewed_current_control: test\n', 1),
+                          registries['node'] + line):
+                result, selected = workspace_registry_check(dict(registries, node=value))
                 self.assertNotEqual(result.returncode, 0)
-                self.assertIn('missing exact control:', result.stderr)
                 self.assertIsNone(selected)
 
     def test_original_build_and_execution_contract_remains_required(self):

@@ -106,8 +106,13 @@ funding remain open; these file-length caps are not total-disk quotas. See the e
 
 These are target obligations inside the existing PN0–PN6 plan and I05/I09/I10
 interfaces. The current TCM1/TCR1 byte path, TCL4 cache, development rendezvous
-and v1 single-manifest retention contract remain their separate implemented
-components; none already implements a complete neural release-closure codec.
+and v1 single-manifest retention contract remain separate implemented components.
+The [storage convergence candidate](../development/specs/pon/CELL_STORAGE_CONVERGENCE_DEV_V1.md)
+also implements TCV1/TCV2 complete-version codecs, the TCA3 retained-set owner,
+CPS1 snapshots, CRC1/CSP1 recovery and CHB1 sealed model/environment handoff.
+These component implementations do not qualify ordinary Hepta CURRENT/FinalUse,
+independent paid custody or the PN5 WAN campaign; their remaining owner seams are
+tracked in [BT owner convergence](../development/specs/pon/CELL_BT_OWNER_CONVERGENCE_V1.md).
 
 | Existing stage / owner seam | Required implementation and exit |
 | --- | --- |
@@ -127,8 +132,10 @@ Freeze workload/source/profile, numeric latency/resource/sample thresholds and
 failure matrix before measurement. Report verified MB/s, complete-release
 availability, cold/warm loader latency, repair debt and unique confirmed chain
 TPS separately. Compare persistent connections, bounded rare-piece scheduling,
-BT v2/DHT or erasure coding only against the same workload and original budgets;
-they remain reviewed options until selected, implemented and qualified. GC must
+BT v2/DHT or erasure coding only against the same workload and original budgets.
+BEP52 and erasure recovery have candidate implementations; qualification and
+deployment adoption remain separate. Any additional DHT or scheduling design
+still requires explicit selection, implementation and qualification. GC must
 preserve all lease/reorg/rollback roots and shared dependencies. Model integrity,
 availability, quality and local installation remain four independently checked
 claims, with failed cohorts preserved under their actual source identities.

@@ -1,0 +1,172 @@
+{
+  "current_guide_parent": "85787ca6ac8ba0bc31e46fbaa35aa3e5c1fa4729",
+  "current_local_parent": "7268ce5fb0b407a7de707d3f1b1c7eecd230b923",
+  "extra_current_guide_resolution_sha256": "59254a16c3bfcfd1fbf256229a6f8a101ee1579d52c1b2d1e36c6b8123919b14",
+  "full_local_disposition_sha256": "a684389439b1a00bf86b9a526fc6fb7506d278920d1a83bfb8f89f9a7238c6e2",
+  "heads": [
+    "0af5022410ba53e06df417a737e77c5a3a4c44d6",
+    "fb347fae8c495abd26c7781682bb5a8fe0a2f24e",
+    "5c9f04b048f05d2fb913c4c2a00d0049e752e481",
+    "84e68b4f7a9b2f48f9c47ed05c9a44229d186e30",
+    "5a3543fdb332f0c5d6c54f58968ab1227ca4fb24",
+    "a6125015af22c43b0883e07783889cf119c35803",
+    "dfeb13521a88ba6d01794e2a96360c66450c6e46"
+  ],
+  "historical_native_qualified": false,
+  "ledgers": [
+    "b203b333a5ac6b7a965e4c2722dfe0ed70ff5e09c3ddf59b6dd1f892fe65ecf7",
+    "d13af1861438393cf2b04af33d9595d3e760ac853dc4f48bdfc18515c0baadfd",
+    "7e1a24c7b4e2624adeeb2464874c0139d6de4f5cd9e908d68277c1c84e8312c0",
+    "49b6cfe1db3faed47ab6a9a2a5995589dfdf390d66ba59fd009ede21ed788f07"
+  ],
+  "per_original": [
+    {
+      "actual_active_deltas_count": 1,
+      "actual_active_deltas_sha256": "7b1a69a22604e16481941978b4c08f7d90fc6aad68b7c30c97560e0bb995ba64",
+      "actual_merge_bases": [
+        "529f8ebfef49fd0c82df925dd3e78c06f0a2b95e"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "f5bd73f9564d95a3e87d461cef7c0cf4848706d3",
+      "actual_unmerged_count": 1,
+      "dispositions": {
+        "ROOT_EXACT_UNIQUE_ORDINARY_LOCK_OR_DEVICE_SCOPE_KEEP_CURRENT": 1
+      },
+      "local_preview_merge": "c51fbdad7b635360058da10797f9ca2920af2641",
+      "merge_log_sha256": "3049f74933fd14268a75e0978b417f569f823730dbc6d04e0673ad2118989b1b",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "0af5022410ba53e06df417a737e77c5a3a4c44d6",
+      "parent": "7268ce5fb0b407a7de707d3f1b1c7eecd230b923",
+      "resolved_tree": "de2528f3917edbc909f025e0829f615c0147fe0a",
+      "source_tree": "c0b4f7ee789e3b7683d95d13d1e46623368384fb"
+    },
+    {
+      "actual_active_deltas_count": 0,
+      "actual_active_deltas_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "actual_merge_bases": [
+        "529f8ebfef49fd0c82df925dd3e78c06f0a2b95e"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "de2528f3917edbc909f025e0829f615c0147fe0a",
+      "actual_unmerged_count": 1,
+      "dispositions": {},
+      "local_preview_merge": "31a7aa0a567881668beed999024a43fb66821c96",
+      "merge_log_sha256": "a9ca550984f1c85c5dc844bfaa882ff558b7865a4a685284d4c817261bb3078b",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "fb347fae8c495abd26c7781682bb5a8fe0a2f24e",
+      "parent": "c51fbdad7b635360058da10797f9ca2920af2641",
+      "resolved_tree": "de2528f3917edbc909f025e0829f615c0147fe0a",
+      "source_tree": "b793455ecb4cacb528dc92eb7327555b3af736be"
+    },
+    {
+      "actual_active_deltas_count": 3825,
+      "actual_active_deltas_sha256": "5b55e49545bfbf5e79fc92fac937832ec54d7369f92c4e1ca0170d74dadcf86d",
+      "actual_merge_bases": [
+        "dd6e1c3cbeacbdc532b0679297835b3a0aac78f0"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "8055272ee804ac1d361adc1eff9ee9f87f687534",
+      "actual_unmerged_count": 1795,
+      "dispositions": {
+        "CURRENT_DA_SCOPE_DOCUMENT_REVIEWED": 1,
+        "CURRENT_EXACT_REBIND_NATIVE_SOURCE_REVIEWED": 7,
+        "CURRENT_REVIEWED_DOCUMENT_AUTHORITY_KEEP_ACTIVE": 38,
+        "EXACT_ACTION_PIN_ONLY_CURRENT_ADVANCE": 11,
+        "EXACT_PRIOR_ORDINARY_SOURCE_REVIEW": 130,
+        "FORMER_EXACT_SOURCE_ADVANCED_CURRENT_REVIEW": 11,
+        "KEEP_EXACT_CURRENT_PRIVACY_REDACTED_BYTES_METADATA_ONLY": 3353,
+        "ORDINARY_CURRENT_SUCCESSOR_DIRECT_SOURCE_REVIEW": 31,
+        "REUSE_EXACT_PRIOR_V31_NATIVE_PATH_DONOR_CURRENT": 242,
+        "ROOT_APPROVED_ACTUAL_PRIOR_EXACT_GUIDE_CURRENT_SUCCESSOR_85787_RETAIN_F9FC3BB": 1
+      },
+      "local_preview_merge": "bdf8f84cc8048798fce7fbaabc3430c538f1f682",
+      "merge_log_sha256": "806098171ee7f10c91bc53f2c95d1dbe71d60ff889b7da20c028e8226f5819f4",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "5c9f04b048f05d2fb913c4c2a00d0049e752e481",
+      "parent": "31a7aa0a567881668beed999024a43fb66821c96",
+      "resolved_tree": "de2528f3917edbc909f025e0829f615c0147fe0a",
+      "source_tree": "fabf47e992da991dc9534d3c68d5d730c6bc20db"
+    },
+    {
+      "actual_active_deltas_count": 0,
+      "actual_active_deltas_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "actual_merge_bases": [
+        "db93026b9314bfd8bc4350945036998f1b7d34aa"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "de2528f3917edbc909f025e0829f615c0147fe0a",
+      "actual_unmerged_count": 1,
+      "dispositions": {},
+      "local_preview_merge": "13db81fd916ab846e36108e2f6ad3e5e964f10ed",
+      "merge_log_sha256": "a9ca550984f1c85c5dc844bfaa882ff558b7865a4a685284d4c817261bb3078b",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "84e68b4f7a9b2f48f9c47ed05c9a44229d186e30",
+      "parent": "bdf8f84cc8048798fce7fbaabc3430c538f1f682",
+      "resolved_tree": "de2528f3917edbc909f025e0829f615c0147fe0a",
+      "source_tree": "4e85966ae98b0081fcc2f9d0e8af313bc4f7d005"
+    },
+    {
+      "actual_active_deltas_count": 2,
+      "actual_active_deltas_sha256": "286329fe74287fbeb5f732bb2144a5c9b9f652dd62cd2ffdac7c082fbb542bd3",
+      "actual_merge_bases": [
+        "7b84a9b008bd8f2237b8b1edb086b88cbb14e050"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "0c468ef7ccc7b7cd694e782b09024a4352a7cbf7",
+      "actual_unmerged_count": 1,
+      "dispositions": {
+        "HISTORICAL_NONDEPLOYABLE_FAULT_SUBJECT_ONLY_KEEP_EXACT_CORRECT_CURRENT_PREIMAGE": 2
+      },
+      "local_preview_merge": "656a17a14a1cf5ce551c2f53634e05bf256a38aa",
+      "merge_log_sha256": "146014db42424b4cf8d8e7e1cd61e1e4e16e6f9fee4057e25d5c8effe7719dc2",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "5a3543fdb332f0c5d6c54f58968ab1227ca4fb24",
+      "parent": "13db81fd916ab846e36108e2f6ad3e5e964f10ed",
+      "resolved_tree": "de2528f3917edbc909f025e0829f615c0147fe0a",
+      "source_tree": "8aaedd754add07c6c10668cbac0a4c16f0925315"
+    },
+    {
+      "actual_active_deltas_count": 1,
+      "actual_active_deltas_sha256": "65f8950d6e63bc81b705ce48212560e02a48e7289e09d07fbb4e87a2b6e429b2",
+      "actual_merge_bases": [
+        "7b84a9b008bd8f2237b8b1edb086b88cbb14e050"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "3e3d6643608d873b0f7d4db7db85980407aa79da",
+      "actual_unmerged_count": 1,
+      "dispositions": {
+        "HISTORICAL_NONDEPLOYABLE_FAULT_SUBJECT_ONLY_KEEP_EXACT_CORRECT_CURRENT_PREIMAGE": 1
+      },
+      "local_preview_merge": "481678d80272f70d389bc6d3a2ca2c1dbdd7c74a",
+      "merge_log_sha256": "0473b7cf643ec85ec0de1e849579111d89463901e3ae3773cb427084950cc0ad",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "a6125015af22c43b0883e07783889cf119c35803",
+      "parent": "656a17a14a1cf5ce551c2f53634e05bf256a38aa",
+      "resolved_tree": "de2528f3917edbc909f025e0829f615c0147fe0a",
+      "source_tree": "619160c1d6f320532fe641c574d295dee3fc2d10"
+    },
+    {
+      "actual_active_deltas_count": 1,
+      "actual_active_deltas_sha256": "953350e56e087e49f9eaaf89fe826b057e3ab25159ef04de22a8fc3e53d059bf",
+      "actual_merge_bases": [
+        "7b84a9b008bd8f2237b8b1edb086b88cbb14e050"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "3cbec0c1edee737c10ab2d6bed3631060941368e",
+      "actual_unmerged_count": 1,
+      "dispositions": {
+        "HISTORICAL_NONDEPLOYABLE_FAULT_SUBJECT_ONLY_KEEP_EXACT_CORRECT_CURRENT_PREIMAGE": 1
+      },
+      "local_preview_merge": "ade3479359a5c6f02154fdc605e9f2ce9821c67d",
+      "merge_log_sha256": "2a21b8e89a5563c29a4f0054808d389d6cdd8a3ed075be89c609afef62dc4900",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "dfeb13521a88ba6d01794e2a96360c66450c6e46",
+      "parent": "481678d80272f70d389bc6d3a2ca2c1dbdd7c74a",
+      "resolved_tree": "de2528f3917edbc909f025e0829f615c0147fe0a",
+      "source_tree": "5e22043264cf22e9b6dac0744e683f9d41d3fd58"
+    }
+  ],
+  "production_activation": false,
+  "schema": "trnm-next6-direct-pinned-fault-historical-original-ancestry-v1",
+  "scope": "Actual reviewed ordinary direct lock/device source, original 5c9 fixed historical addressability and separate 84e pool subject, nondeployable fault subjects preserved only through true original ancestry. All current corrected source/lock, private projection scope, frozen V2/V3 metadata and HIA remain unchanged. No historical native four-arm outcomes transferred, no old raw restoration, no deletion authorization."
+}

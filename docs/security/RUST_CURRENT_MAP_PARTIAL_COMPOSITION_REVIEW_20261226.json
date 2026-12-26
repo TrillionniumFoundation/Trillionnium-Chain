@@ -1,0 +1,64 @@
+{
+  "base_commit": "56c3b531e132586295ca59a7529ca8e4c9ac9f35",
+  "cell_source_review": "Only additive exports of ordinary partial release and storage source owner sessions; no previously reviewed domain semantics changed. Complete current DA native and negative controls independently executed. Current map tests are rerun after composition.",
+  "changes": {
+    "config/pon/hash-use-cell-custody-repair-resources-current-v1.json": {
+      "changed_only_cell_pin": true,
+      "new_cell_pin": {
+        "bytes": 16995,
+        "sha256": "044820f8c3fa1d662f7985e6b00b87f0384f97ad1495fea88f0b4c6165fc93d7"
+      },
+      "new_map_digest": "af1b53e0a3ca32819febe0bbe68e3235cb3b6cdfe857896bef8964ad6509fb35",
+      "old_cell_pin": {
+        "bytes": 16790,
+        "sha256": "56e8b64af160c8782acf52864f6d78fb943e51dc2866a7f3af022997bf960e75"
+      }
+    },
+    "config/pon/hash-use-contract-v1.json": {
+      "changed_only_cell_pin": true,
+      "new_cell_pin": {
+        "bytes": 16995,
+        "sha256": "044820f8c3fa1d662f7985e6b00b87f0384f97ad1495fea88f0b4c6165fc93d7"
+      },
+      "new_map_digest": "2deb5b91dd56798ca975a81f609a452020182c791383bce85259e4c1d1fb9bba",
+      "old_cell_pin": {
+        "bytes": 16790,
+        "sha256": "56e8b64af160c8782acf52864f6d78fb943e51dc2866a7f3af022997bf960e75"
+      }
+    },
+    "config/pon/pq128-source-correspondence-current-v2.json": {
+      "changed_only_cell_pin": true,
+      "new_cell_pin": "044820f8c3fa1d662f7985e6b00b87f0384f97ad1495fea88f0b4c6165fc93d7",
+      "new_map_digest": "870b272992a28344f12a390a03e5ad51833683c77f9ec2d550b0b18e55d0062a",
+      "old_cell_pin": "56e8b64af160c8782acf52864f6d78fb943e51dc2866a7f3af022997bf960e75"
+    }
+  },
+  "donor_commit": "c8a6c91d263a21646b5e1078ba1e7c9a5d551ca5",
+  "exact_donor_rust_files": [
+    "trillionnium/crates/trnm-data-availability/src/cell.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source/partial.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/source.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/partial.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/partial/tests.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source/owner.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/source_owner.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs"
+  ],
+  "historical_corpus_changed": false,
+  "ordinary_merge_tree_before_resolution": "6033124898f4411a2a5ab26304da7a9d5e802d2e",
+  "preserved_current_mac_map_rows": true,
+  "preserved_seven_source_custody_declaration": true,
+  "qualification": {
+    "hosted_ci": false,
+    "production_activation": false,
+    "whole_chain_pq_qualified": false
+  },
+  "schema": "trnm-rust-current-map-partial-composition-review-v1"
+}

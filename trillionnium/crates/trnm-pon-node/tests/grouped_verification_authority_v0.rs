@@ -739,3 +739,149 @@ fn two_owner_files_with_the_same_policy_are_a_global_cap_counterexample() {
         second.snapshot().unwrap()["policy"]["policy"]
     );
 }
+
+// Original research-only public version/permit controls, using this test's
+// existing independent DEV fixture. No historical material, proof generation,
+// receiver networking, business completion or production permission is used.
+#[test]
+fn same_generation_distinct_model_version_cannot_rebind_relation_or_burned_permit() {
+    use admission::{AdmissionError, ResearchLedger, VerificationMode, VerificationRequest};
+
+    let directory = tempfile::tempdir().unwrap();
+    let f = fixture_at(directory.path(), 8, 4);
+    let (model, requests) = material();
+    let valid = verified(&f.node, &model, &requests);
+    let intent = valid.body().intent();
+    assert_eq!(valid.policy_id(), f.relation.admission_policy());
+    let candidate = f.relation.candidate_for_nonce(1).unwrap();
+    let claim = f.relation.canonical_claim(candidate).unwrap();
+    assert_eq!(claim.model_commitment, intent.model_commitment);
+    assert_ne!(model.version, intent.model_commitment);
+    assert_eq!(valid.chainwork_awarded(), 0);
+
+    // Change only the version; all numeric model coordinates and requests
+    // remain exactly the same, as does the declared model generation.
+    let mut revised = model.clone();
+    revised.version = [19; 32];
+    let revision = verified(&f.node, &revised, &requests);
+    assert_ne!(revision.policy_id(), valid.policy_id());
+    assert_ne!(revision.capsule_sha256(), valid.capsule_sha256());
+    assert_ne!(
+        revision.body().intent().model_commitment,
+        intent.model_commitment
+    );
+    assert_eq!(
+        revision.body().intent().model_generation,
+        intent.model_generation
+    );
+    let prepare = |m, r, now| {
+        FrozenRelation::prepare(verified(&f.node, &model, &requests), m, r, &f.node, now)
+    };
+    assert!(matches!(
+        prepare(revised, requests.clone(), NOW),
+        Err(AuthorityError::MaterialBinding)
+    ));
+    let mut different = model.clone();
+    different.base[0][0] += 1;
+    assert!(matches!(
+        prepare(different, requests.clone(), NOW),
+        Err(AuthorityError::MaterialBinding)
+    ));
+    let mut inputs = requests.clone();
+    inputs[0].x[0] += 1;
+    assert!(matches!(
+        prepare(model.clone(), inputs, NOW),
+        Err(AuthorityError::MaterialBinding)
+    ));
+    assert!(matches!(
+        prepare(model.clone(), requests.clone(), intent.expires_ns),
+        Err(AuthorityError::Context)
+    ));
+
+    let policy = f.policy.observation();
+    assert_eq!(policy["relation"], hex::encode(f.relation.fingerprint()));
+    assert_eq!(policy["receivers"].as_array().unwrap().len(), 2);
+    assert_eq!(policy["global_public_network_cap"], false);
+    assert_eq!(policy["anti_clone_or_rollback"], false);
+    let owner =
+        VerificationAuthority::create(&directory.path().join("owner.sqlite"), f.policy.clone())
+            .unwrap();
+    assert_eq!(owner.snapshot().unwrap()["reserved"], 0);
+
+    let request = |capsule, mode| {
+        VerificationRequest::from_digests(1, claim.statement_commitment, [24; 32], capsule, mode)
+    };
+    let normal = request(valid.capsule_sha256(), VerificationMode::Untrusted);
+    let foreign = request(revision.capsule_sha256(), VerificationMode::Untrusted);
+    let other = request(valid.capsule_sha256(), VerificationMode::Record);
+    let path = directory.path().join("ledger.sqlite");
+    let mut ledger = ResearchLedger::create(&path, &valid).unwrap();
+    assert_eq!(
+        ledger
+            .reserve_verification(&valid, &normal, &f.node, intent.expires_ns)
+            .unwrap_err(),
+        AdmissionError::Window
+    );
+    for (index, mismatch) in [&foreign, &other].iter().enumerate() {
+        let permit = ledger
+            .reserve_verification(&valid, &normal, &f.node, NOW)
+            .unwrap();
+        assert_eq!(permit.observation()["sequence"], index + 1);
+        assert_eq!(
+            ledger
+                .claim_verification(&valid, permit.id(), mismatch)
+                .unwrap_err(),
+            AdmissionError::VerificationBinding
+        );
+        assert_eq!(
+            ledger
+                .claim_verification(&valid, permit.id(), &normal)
+                .unwrap_err(),
+            AdmissionError::VerificationPermit
+        );
+    }
+
+    let pending = ledger
+        .reserve_verification(&valid, &normal, &f.node, NOW)
+        .unwrap();
+    assert_eq!(pending.observation()["sequence"], 3);
+    assert_eq!(
+        ledger
+            .claim_verification(&revision, pending.id(), &normal)
+            .unwrap_err(),
+        AdmissionError::JournalContext
+    );
+    drop(ledger);
+    assert!(matches!(
+        ResearchLedger::open(&path, &revision),
+        Err(AdmissionError::JournalContext)
+    ));
+    let mut reopened = ResearchLedger::open(&path, &valid).unwrap();
+    assert_eq!(
+        reopened.observation().unwrap()["verification_budget"]["spent"],
+        2
+    );
+    // Burning a permit does not run a verifier or produce a consumer receipt.
+    drop(
+        reopened
+            .claim_verification(&valid, pending.id(), &normal)
+            .unwrap(),
+    );
+    drop(reopened);
+    let mut reopened = ResearchLedger::open(&path, &valid).unwrap();
+    assert_eq!(
+        reopened
+            .claim_verification(&valid, pending.id(), &normal)
+            .unwrap_err(),
+        AdmissionError::VerificationPermit
+    );
+    let observation = reopened.observation().unwrap();
+    assert_eq!(observation["attempts"], serde_json::json!([]));
+    assert_eq!(observation["business_credit"], 0);
+    assert_eq!(observation["chainwork_awarded"], 0);
+    assert_eq!(observation["external_demand_authenticated"], false);
+    assert_eq!(observation["production_activation"], false);
+    assert_eq!(observation["verification_budget"]["reserved"], 3);
+    assert_eq!(observation["verification_budget"]["spent"], 3);
+    assert_eq!(owner.snapshot().unwrap()["reserved"], 0);
+}

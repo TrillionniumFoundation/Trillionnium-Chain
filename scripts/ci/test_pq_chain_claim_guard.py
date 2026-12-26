@@ -305,6 +305,9 @@ class TestClaimGuard(unittest.TestCase):
                  for path in event['source_paths']}
         for path in paths:
             self.put(path, (source_root / path).read_bytes())
+        # Establish the positive control before testing a changed claim or
+        # source. An unrelated stale source pin must not satisfy a negative.
+        self.assertEqual(inspect(self.root)['status'], 'HOLD')
 
     def put(self, path, data):
         target = self.root / path

@@ -22,7 +22,7 @@ COUNTS = {
     "legal-native-controls": (13, 0),
     "factorial-kernel-tests": (19, 0), "factorial-example-tests": (11, 0),
     "header-binding-tests": (1, 0), "history-w1-tests": (5, 0),
-    "history-import-tests": (41, 1), "cpu-completion-tests": (11, 0),
+    "history-import-tests": (42, 1), "cpu-completion-tests": (11, 0),
 }
 HISTORY = [
     "deadline_controls::final_resource_completion_preserves_error_priority_and_original_deadline",
@@ -124,7 +124,7 @@ class NativeGateTests(unittest.TestCase):
             roster = ROSTERS[profile]
             ignored = len(roster['ignored'])
             self.assertEqual(COUNTS[suite], (len(roster['names']) - ignored, ignored))
-        # Integrated source registration: 42 cases, one original child.
+        # Integrated source registration: 43 cases, one original child.
         history_root = ROOT / 'trillionnium/crates/trnm-pon-node/src/ingress'
         actual = []
         for filename, module in (
@@ -134,10 +134,10 @@ class NativeGateTests(unittest.TestCase):
             actual += ['ingress::history_import::tests::' + module + name for name in
                        re.findall(r'#\[test\]\s+(?:#\[[^\]]+\]\s+)*fn (\w+)',
                                   (history_root / filename).read_text())]
-        self.assertEqual(len(actual), 42)
+        self.assertEqual(len(actual), 43)
         self.assertCountEqual(actual, ROSTERS['history-import']['names'])
         history = ROSTERS['history-import']
-        self.assertEqual(len(history['names']), 42)
+        self.assertEqual(len(history['names']), 43)
         self.assertEqual(history['ignored'], [
             'ingress::history_import::tests::history_kill_cut_child'])
         for name in (
@@ -150,6 +150,21 @@ class NativeGateTests(unittest.TestCase):
                 'ingress::history_import::tests::history_shared_owner_checks_host_once_before_each_uncontended_action',
         ):
             self.assertEqual(history['names'].count(name), 1)
+
+
+    def test_current_history_admission_boundaries_are_mandatory(self):
+        suite = "history-import-tests"
+        name = "ingress::history_import::tests::observed_history_exposes_four_admission_persistence_boundaries"
+        original = self.logs[suite]
+        line = f"test {name} ... ok\n"
+        self.assertEqual(original.count(line), 1)
+        self.assertEqual(self.run_gate(), 0)
+        for mutant in (original.replace(line, ""), original + line,
+                       original.replace(name, name + "_substitute"),
+                       original.replace(line, line.replace("... ok", "... FAILED")),
+                       original.replace(line, line.replace("... ok", "... ignored"))):
+            self.rejects(suite, mutant)
+        self.logs[suite] = original
 
 
     def test_previous_incomplete_positive_fixture_is_refused(self):
@@ -288,10 +303,11 @@ class NativeGateTests(unittest.TestCase):
     def test_original_old_counts_cannot_certify_the_current_roster(self):
         for suite, old, current in (("legal-native-controls", 8, 13),
                                     ("factorial-example-tests", 6, 11),
-                                    ("history-import-tests", 28, 41),
-                                    ("history-import-tests", 33, 41),
-                                    ("history-import-tests", 38, 41),
-                                    ("history-import-tests", 40, 41),
+                                    ("history-import-tests", 28, 42),
+                                    ("history-import-tests", 33, 42),
+                                    ("history-import-tests", 38, 42),
+                                    ("history-import-tests", 40, 42),
+                                    ("history-import-tests", 41, 42),
                                     ("factorial-kernel-tests", 14, 19)):
             self.rejects(suite, self.logs[suite].replace(f"{current} passed;", f"{old} passed;"))
 

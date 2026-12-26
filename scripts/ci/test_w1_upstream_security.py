@@ -92,10 +92,14 @@ class UpstreamSecurityTests(unittest.TestCase):
 
     def refused(self, fixture, message):
         with self.assertRaisesRegex(security.UpstreamSecurityError, message):
-            security.inspect(fixture.root)
+            security.inspect(fixture.root, current_source_continuation=False)
 
     def test_real_selected_sources_are_withdrawn_without_claiming_a_w1_exploit(self):
         result = security.inspect(ROOT)
+        self.assertIs(result['current_source_continuation_verified'], True)
+        self.assertEqual(result['preceding_mapping_contract_sha256'],
+                         security.current_mapping.PREVIOUS_CURRENT_CONTRACT_SHA256)
+        self.assertEqual(result['current_source_mapping_sha256'], security.current_mapping.CONTRACT_SHA256)
         self.assertEqual(result['status'], 'KNOWN_AFFECTED_SELECTED_PROFILE')
         self.assertEqual(len(result['affected_locked_packages']), 15)
         requirements = {row['id']: row['sdk_requirement'] for row in result['backend_observations']}
@@ -111,7 +115,7 @@ class UpstreamSecurityTests(unittest.TestCase):
 
     def test_source_bound_diagnostic_keeps_historical_replay_separate(self):
         fixture = self.fixture()
-        report = security.inspect(fixture.root)
+        report = security.inspect(fixture.root, current_source_continuation=False)
         self.assertEqual(report['status'], 'KNOWN_AFFECTED_SELECTED_PROFILE')
         self.assertFalse(report['current_proof_use_eligible'])
         self.assertTrue(report['selected_inputs_before_after_equal'])
@@ -126,7 +130,7 @@ class UpstreamSecurityTests(unittest.TestCase):
         for backend in security.BACKENDS:
             fixture.set_versions(backend, mixed)
         fixture.write()
-        result = security.inspect(fixture.root)
+        result = security.inspect(fixture.root, current_source_continuation=False)
         self.assertEqual(len(result['affected_locked_packages']), 12)
         self.assertIn('MIXED_OR_UNREVIEWED_PATCH_RELEASE_FAMILY', result['blockers'])
         self.assertFalse(result['current_proof_use_eligible'])
@@ -136,7 +140,7 @@ class UpstreamSecurityTests(unittest.TestCase):
         for backend in security.BACKENDS:
             fixture.set_versions(backend, security.PATCH_RELEASE)
         fixture.write()
-        report = security.inspect(fixture.root)
+        report = security.inspect(fixture.root, current_source_continuation=False)
         self.assertEqual(report['status'], 'UNREVIEWED_MIGRATION')
         self.assertEqual(report['affected_locked_packages'], [])
         self.assertIn('guest_image_id', report['retained_historical_identity_fields'])
@@ -152,7 +156,7 @@ class UpstreamSecurityTests(unittest.TestCase):
                 versions = dict(security.PATCH_RELEASE, **{'risc0-zkvm': version})
                 fixture.set_versions('v2_verifier', versions)
                 fixture.write()
-                result = security.inspect(fixture.root)
+                result = security.inspect(fixture.root, current_source_continuation=False)
                 self.assertIn('UNREVIEWED_PACKAGE_VERSION_OR_SOURCE', result['blockers'])
                 self.assertFalse(result['current_proof_use_eligible'])
 
@@ -161,7 +165,7 @@ class UpstreamSecurityTests(unittest.TestCase):
         fixture.set_versions('v2_verifier', security.PATCH_RELEASE,
                              source='git+https://example.invalid/unreviewed-risc0')
         fixture.write()
-        report = security.inspect(fixture.root)
+        report = security.inspect(fixture.root, current_source_continuation=False)
         self.assertTrue(any(row['assessment'] == 'UNREVIEWED_PACKAGE_SOURCE'
                             for row in report['unreviewed_locked_packages']))
         self.assertFalse(report['current_proof_use_eligible'])
@@ -217,15 +221,31 @@ class UpstreamSecurityTests(unittest.TestCase):
 
     def test_a_mutated_report_boolean_cannot_create_current_use_authority(self):
         fixture = self.fixture()
-        report = security.inspect(fixture.root)
+        report = security.inspect(fixture.root, current_source_continuation=False)
         report['current_proof_use_eligible'] = True
         report['migration_approved'] = True
         with self.assertRaises(security.UpstreamSecurityError):
             security.require_current(report)
 
+    def test_actual_current_mode_never_falls_back_to_preceding_mapping(self):
+        with self.assertRaisesRegex(security.SourceReadError, 'nonregular/oversize source'):
+            security.inspect(ROOT, current_source_continuation=False)
+        fixture = self.fixture()
+        with self.assertRaisesRegex(security.UpstreamSecurityError, 'preceding selected mapping'):
+            security.inspect(fixture.root, current_source_continuation=True)
+
+    def test_default_current_cli_rejects_unreviewed_historical_fixture(self):
+        fixture = self.fixture()
+        result = subprocess.run([sys.executable, str(SCRIPT), '--root', str(fixture.root)],
+                                capture_output=True, timeout=15, check=False)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn(b'preceding selected mapping', result.stderr)
+        self.assertFalse(result.stdout)
+
     def test_cli_diagnostic_zero_and_current_use_nonzero_are_distinct(self):
         fixture = self.fixture()
-        command = [sys.executable, str(SCRIPT), '--root', str(fixture.root)]
+        command = [sys.executable, str(SCRIPT), '--root', str(fixture.root),
+                   '--historical-mapping-only']
         historical = subprocess.run(command, capture_output=True, timeout=15, check=False)
         current = subprocess.run(command + ['--require-current'], capture_output=True,
                                  timeout=15, check=False)
@@ -241,13 +261,13 @@ class UpstreamSecurityTests(unittest.TestCase):
         raw = register.read_bytes()
         register.write_bytes(raw.replace(b'{', b'{"schema":"injected",', 1))
         with self.assertRaises(security.lifetime.BudgetError):
-            security.inspect(fixture.root)
+            security.inspect(fixture.root, current_source_continuation=False)
         fixture.write()
         path = fixture.root / security.RECEIPT
         path.unlink()
         path.symlink_to(fixture.root / security.GUEST_ELF)
         with self.assertRaises(security.SourceReadError):
-            security.inspect(fixture.root)
+            security.inspect(fixture.root, current_source_continuation=False)
 
 
 if __name__ == '__main__':

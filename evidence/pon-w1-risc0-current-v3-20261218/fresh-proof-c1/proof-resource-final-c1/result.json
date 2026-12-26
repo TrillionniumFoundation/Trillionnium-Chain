@@ -1,0 +1,22 @@
+{
+  "all_proof_costs_qualified": false,
+  "argv": [
+    "/usr/bin/systemctl",
+    "--user",
+    "show",
+    "hepta-runtime-job-1a2890837e2-774e-5346",
+    "--property=Id,LoadState,ActiveState,SubState,Result,ExecMainCode,ExecMainStatus,MemoryCurrent,MemoryPeak,CPUUsageNSec,CPUQuotaPerSecUSec,MemoryMax,InvocationID,ExecMainStartTimestamp,ExecMainExitTimestamp"
+  ],
+  "ended_unix_ns": 1797600973402849741,
+  "job_id": "1a2890837e2-774e-5346",
+  "migration_approved": false,
+  "returncode": 0,
+  "schema": "TRNM-W1-CURRENT-V3-PROOF-FINAL-RESOURCE-OBSERVATION1",
+  "started_unix_ns": 1797600973397404197,
+  "stderr": "",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "Id=hepta-runtime-job-1a2890837e2-774e-5346.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\nInvocationID=\nResult=success\nExecMainStartTimestamp=\nExecMainExitTimestamp=\nExecMainCode=0\nExecMainStatus=0\nMemoryCurrent=[not set]\nMemoryPeak=[not set]\nCPUUsageNSec=[not set]\nCPUQuotaPerSecUSec=infinity\nMemoryMax=infinity\n",
+  "stdout_sha256": "8b1de5c6442304fef8882dfd12b2794d4fb33aef62a4b36c64bb545ec6b95800",
+  "uid": 1000,
+  "xdg_runtime_dir": "/run/user/1000"
+}

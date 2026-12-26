@@ -1,0 +1,82 @@
+{
+  "current_fixed_source_sha256": {
+    "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+    "formal/pon-nakamoto-v1/mandatory_units_relation.py": "329e330e74fba915a2b1458aa71cb983e67b10d14db3bdea4e78539b5c940834",
+    "formal/pon-nakamoto-v1/work_oracle.py": "2b90584fc4f102e9eb40ed5ab138746f4a4b3748544cd287f076a8804c955c18",
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": "7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4"
+  },
+  "current_joint_source_sha256": {
+    "PROJECT_BOUNDARY.json": "3ba7894e49ab212718bcf4876affc0db931fa33a0d38d8ba0529c6b164a26ae9",
+    "config/consensus-mainline.json": "a3a703bd9fc1244f0c0190fee52b9cfae68c2a2c0008bbdf704bf0c0b03416f3",
+    "config/pon-nakamoto-v1.json": "906a85681c7da5108bdbd7f8187c53aa4ab797ac3a72bfb154d46c91e621b085",
+    "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+    "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+    "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+    "formal/pon-nakamoto-v1/fixed_probability_contract.py": "5d797bfe7b82f11613162636d2ae30778b4e17070e6570705041e86e9fbd75bc",
+    "formal/pon-nakamoto-v1/fixed_probability_contract_v1.json": "916cbdcf0f163844d269a7152305de952022f92065d0f70f77a752baa6cba092",
+    "formal/pon-nakamoto-v1/mandatory_units_relation.py": "329e330e74fba915a2b1458aa71cb983e67b10d14db3bdea4e78539b5c940834",
+    "formal/pon-nakamoto-v1/work_oracle.py": "2b90584fc4f102e9eb40ed5ab138746f4a4b3748544cd287f076a8804c955c18",
+    "trillionnium/Cargo.lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": "7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4",
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012",
+    "trillionnium/crates/trnm-pon-node/src/consensus.rs": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d",
+    "trillionnium/crates/trnm-pon-node/src/lib.rs": "0d9a2d655397ea31c056a448a5da8d826820cba6f9f44e77b3bca015ee0e7f50",
+    "trillionnium/crates/trnm-pon-node/src/store.rs": "a3fc532afc98ca0e95d3a48da43e261350e1b2f120d7780b252be74e448ce7a4",
+    "trillionnium/crates/trnm-pon-node/src/store/growth.rs": "79d4048bf04061cb839bb3c23f19ef1c63b0bdabb77aa68dc981abc152131ea2",
+    "trillionnium/crates/trnm-pon-node/src/store/growth/confirmation.rs": "b80069fdbe8c508b560838db8220ce2de3a519f4875de666bf8031248674d431",
+    "trillionnium/crates/trnm-pon-node/src/store/growth/profile.rs": "20cd8d967d0ac817d7b7c4b1f353d3c56dde642ef2175a70feeaed5b5c0fc73a",
+    "trillionnium/crates/trnm-pon-node/src/store/growth/recovery.rs": "5ba2704b48e02dc1aa8a33eb3226b9e21f0e6c127fc976d4c7ae2bfd538863b1",
+    "trillionnium/crates/trnm-pon-node/src/store/growth/work_checked.rs": "6e961948607155c6846c947a9c767e8727028bc98d3445b015a8ceefb2096842",
+    "trillionnium/crates/trnm-protocol/src/pon_growth.rs": "37b8c818e6dd7341b25cd3c1e66a8b5fe0aecca2c60201272a9a2551db147d5f",
+    "trillionnium/crates/trnm-protocol/src/pon_wire.rs": "ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b"
+  },
+  "current_native_execution_performed": false,
+  "current_security_probability_calibrated": false,
+  "historical_joint_map_sha256": "c054bb9b2f0c5ec695c8e999799d3df86dde068681a14eb52e2033fb4f4dda0e",
+  "historical_support_sha256": {
+    "config/pon/evaluation-round-v1.json": "f65de29ae87bbcdb1cfb3a54bba22323e68d7decfd2976395468c1ba559f5d33",
+    "config/pon/joint-consensus-qualification-v1.json": "433d1eae36ce71eb114cb92b4c7328581e78355fc5e7418aea481c30d815f146",
+    "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+    "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+    "docs/protocol/pon-nakamoto-v1/details/DYNAMIC_PARTICIPATION_V1.md": "f0ff1503c7ce5a9b19cb265f3f327862de50a879ea51642179845b7cb85c74c1",
+    "docs/protocol/pon-nakamoto-v1/details/FIXED_PROBABILITY_COST_CONTRACT_V1.md": "04d2bf96cebde01ee983a0d92ab466b71c6f8d1574745a52d442ec2e84ad7829",
+    "docs/protocol/pon-nakamoto-v1/details/JOINT_CONSENSUS_DAA_AUDIT_20261108.md": "e8f0ce993256717b67e12033667aa03069d3ef66889c670ad99a2486713df3f2",
+    "formal/pon-nakamoto-v1/CREDIT_ENVELOPE_CONTRACT_V1.md": "e6644ec5d759a15a825487dd8fe50ffb02a8daf1dd521030e62c7857b6063af9",
+    "formal/pon-nakamoto-v1/NATIVE_FORK_MAPPING_V1.md": "aeaf1d009f123d5525d502cb079b4efd806569b3639501ab0da5f240b2d3e6f9",
+    "formal/pon-nakamoto-v1/NATIVE_RISK_LEDGER_V1.md": "58a72603cbdfa134288bad49b16b4316d01818d30b0eae580b532f244fe79766",
+    "formal/pon-nakamoto-v1/STATEFUL_RESOURCE_TAIL_V1.md": "b3457f80f58ac1651b028bc80213756ebf2ba68b1c504b30ced96f9c78098d6d",
+    "formal/pon-nakamoto-v1/WORK_SCALE_SECURITY_CONTRACT_V1.md": "29c128cf14ea9b85da419f3885f505f8c417a6a3ca34b058ee061fd620439201",
+    "formal/pon-nakamoto-v1/bounded_process.py": "16fa98206e75db5e925a31508e889df9d1968c32f518554f52c2a0711047b356",
+    "formal/pon-nakamoto-v1/joint_consensus_qualification.py": "14c6a9eef9da884bed2d24d4b07980b5ce8146760c162ec1b9827287b735f4ec",
+    "formal/pon-nakamoto-v1/test_fixed_probability_contract.py": "d84bf207c8aec58de95912f6f282109145e6fa1be010e942908d2122a2c4cf51",
+    "formal/pon-nakamoto-v1/test_joint_consensus_qualification.py": "b91c318b3a5edf49a0db8392eb71b50b9740791148b043027796cb168c3e82e0",
+    "scripts/ci/pq_source_reader.py": "b3eb3f23b42c012dc1a5a07daa479db5e2982b2a20006f047552c9f13e1a65cb"
+  },
+  "prior_fixed_contract_sha256": "916cbdcf0f163844d269a7152305de952022f92065d0f70f77a752baa6cba092",
+  "prior_joint_manifest_sha256": "433d1eae36ce71eb114cb92b4c7328581e78355fc5e7418aea481c30d815f146",
+  "production_activation": false,
+  "qualification": "HOLD_NO_GO",
+  "schema": "trnm-current-fixed-probability-joint-source-continuation-v1",
+  "source_advancements": {
+    "trillionnium/Cargo.lock": {
+      "current_sha256": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+      "historical_blob": "19530b3bce6b679ae87cb5b92b0578faf781c0b3",
+      "historical_sha256": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": {
+      "current_sha256": "7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4",
+      "historical_blob": "b89112abb32b692c83cf94a3e85fce58c5798628",
+      "historical_sha256": "7af17da8488782bf403275b5fd401ad469dd460fd0ecda38a0edb4e714c5494e"
+    },
+    "trillionnium/crates/trnm-pon-node/src/lib.rs": {
+      "current_sha256": "0d9a2d655397ea31c056a448a5da8d826820cba6f9f44e77b3bca015ee0e7f50",
+      "historical_blob": "594d06db78ce4d3b3d5c417f6abe3a0a93b3df6b",
+      "historical_sha256": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "current_sha256": "a3fc532afc98ca0e95d3a48da43e261350e1b2f120d7780b252be74e448ce7a4",
+      "historical_blob": "7942a89b4395834183741df95a43872fa4db002c",
+      "historical_sha256": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820"
+    }
+  }
+}

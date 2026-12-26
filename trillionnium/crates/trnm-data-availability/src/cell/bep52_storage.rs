@@ -16,9 +16,44 @@ use super::{
 };
 
 mod peer;
+pub(super) use checked_bytes::CheckedStorageBytes;
 pub use peer::{
-    fetch_cell_bep52_storage_v2, CellBep52StorageFetchReportV2, CellBep52StorageSeedV2,
-    CELL_BEP52_STORAGE_PEER_PROFILE_V2,
+    fetch_cell_bep52_storage_parallel_ready_batch_v1,
+    fetch_cell_bep52_storage_parallel_ready_quantum_v1, CellBep52StorageReadyBatchFetchReportV1,
+    CellBep52StorageReadyQuantumFetchReportV1, CellBep52StorageServiceQuantumV1,
+    CellBep52StorageServiceReportV1,
+};
+pub use peer::{
+    fetch_cell_bep52_storage_parallel_ready_scheduled_v1, CellBep52StorageReadyLatencyV1,
+    CellBep52StorageReadyScheduledFetchReportV1, CellBep52StorageScheduleReportV1,
+    CellBep52StorageServiceScheduleV1, CELL_BEP52_READY_LATENCY_BOUNDS_NS_V1,
+};
+#[cfg(unix)]
+pub use peer::{
+    fetch_cell_bep52_storage_parallel_ready_wait_v1, CellBep52StorageWaitKindV1,
+    CellBep52StorageWaitReportV1, CellBep52StorageWaitV1, CELL_BEP52_IDLE_WAIT_COUNT_NAMES_V1,
+};
+pub use peer::{
+    fetch_cell_bep52_storage_parallel_v1, fetch_cell_bep52_storage_parallel_with_content_v2,
+    CellBep52StorageParallelFetchReportV1, CellBep52StorageParallelismV1,
+    MAX_CELL_BEP52_PARALLEL_PEERS_V1,
+};
+pub use peer::{
+    fetch_cell_bep52_storage_v2, fetch_cell_bep52_storage_windowed_v2,
+    CellBep52StorageFetchReportV2, CellBep52StorageRequestWindowV1, CellBep52StorageSeedV2,
+    CELL_BEP52_STORAGE_PEER_PROFILE_V2, MAX_CELL_BEP52_REQUEST_WINDOW_V1,
+};
+#[cfg(unix)]
+pub(in crate::cell) use peer::{
+    fetch_storage_members_scheduled, MemberScheduleLimits, ScheduledMemberInput,
+};
+pub use peer::{
+    CellBep52SourceWorkLimitsV1, CellBep52SourceWorkUsageV1, CellBep52StorageSourceSessionV1,
+    CELL_BEP52_STORAGE_SOURCE_PROFILE_V1,
+};
+pub(in crate::cell) use peer::{CellBep52StoragePartialSeedV1, SourceWorkBudget};
+pub use peer::{
+    CellBep52StorageRosterSourceSessionV1, CELL_BEP52_STORAGE_ROSTER_SOURCE_PROFILE_V1,
 };
 
 pub const CELL_BEP52_STORAGE_PROFILE_V2: &str = "cell-bep52-storage-binding-v2";
@@ -322,6 +357,15 @@ impl CellBep52StorageBindingV2 {
         Ok(())
     }
 
+    fn checked_storage_bytes_until<'a>(
+        &'a self,
+        index: u32,
+        bytes: &'a [u8],
+        deadline: Instant,
+    ) -> CellResultV1<CheckedStorageBytes<'a>> {
+        CheckedStorageBytes::new(self, index, bytes, deadline)
+    }
+
     fn checked_chunk_levels(
         &self,
         index: u32,
@@ -427,6 +471,64 @@ impl CellBep52StorageBindingV2 {
         require(hash == self.pieces_root(), "BEP52 storage leaf root")
     }
 
+    /// Publish one bounded batch of complete, independently mapped TCM1 chunks.
+    ///
+    /// This entry point accepts one to eight strictly increasing storage indices
+    /// from this binding. It does not accept partial transport leaves or grant
+    /// whole-file, version, availability, execution, or release authority.
+    /// Callers still retain their original full-file/TCV2 verification duties.
+    ///
+    /// Exact lengths and the complete index roster are checked before allocating
+    /// private payload copies. Each private copy must pass the original TCM1
+    /// digest and BEP52 subtree check before the existing bounded FULL cache
+    /// transaction can publish any member. Equal digests at distinct valid
+    /// indices are allowed; only duplicate or out-of-order indices are rejected.
+    ///
+    /// The same absolute deadline covers copying, verification, writer admission
+    /// and publication. Hashing and filesystem/SQLite calls remain cooperative.
+    /// Additional private payload storage is at most the existing eight-chunk
+    /// cache batch limit (32 MiB); callers retain their own input allocation.
+    pub fn store_complete_storage_chunks_v1(
+        &self,
+        chunks: &[(u32, &[u8])],
+        deadline: Instant,
+        store: &CellStoreV1,
+    ) -> CellResultV1<()> {
+        check_deadline(deadline)?;
+        require(
+            !chunks.is_empty() && chunks.len() <= super::store::MAX_CHUNK_COMMIT_BATCH,
+            "BEP52 storage complete batch bound",
+        )?;
+        let mut previous = None;
+        for (index, bytes) in chunks {
+            check_deadline(deadline)?;
+            require(
+                previous.is_none_or(|previous| previous < *index),
+                "BEP52 storage complete batch order",
+            )?;
+            let expected = self
+                .manifest
+                .chunks()
+                .get(*index as usize)
+                .ok_or(CellErrorV1::Invalid("BEP52 storage chunk index"))?;
+            super::store::verify_chunk_length(expected, bytes)?;
+            previous = Some(*index);
+        }
+        let mut private_chunks = Vec::with_capacity(chunks.len());
+        for (index, bytes) in chunks {
+            check_deadline(deadline)?;
+            let private_bytes = bytes.to_vec();
+            self.verify_storage_chunk_until(*index, &private_bytes, Some(deadline))?;
+            private_chunks.push((*index, private_bytes));
+        }
+        check_deadline(deadline)?;
+        let entries: Vec<_> = private_chunks
+            .iter()
+            .map(|(index, bytes)| (&self.manifest.chunks()[*index as usize], bytes.as_slice()))
+            .collect();
+        store.put_chunk_batch_with_deadline(&entries, Some(deadline))
+    }
+
     pub fn begin_storage_chunk(
         &self,
         index: u32,
@@ -444,6 +546,51 @@ impl CellBep52StorageBindingV2 {
             bytes: Vec::with_capacity(expected.size as usize),
             deadline,
         })
+    }
+}
+
+// The private fields live in a child module so even the receiving peer module
+// cannot fabricate a witness. Its only constructor performs the complete
+// original byte and BEP52 checks under the caller's unchanged deadline.
+mod checked_bytes {
+    use super::{CellBep52StorageBindingV2, CellDigestV1, CellManifestV1, CellResultV1, Instant};
+
+    pub(in crate::cell) struct CheckedStorageBytes<'a> {
+        binding: &'a CellBep52StorageBindingV2,
+        storage_index: u32,
+        bytes: &'a [u8],
+    }
+
+    impl<'a> CheckedStorageBytes<'a> {
+        pub(super) fn new(
+            binding: &'a CellBep52StorageBindingV2,
+            storage_index: u32,
+            bytes: &'a [u8],
+            deadline: Instant,
+        ) -> CellResultV1<Self> {
+            binding.verify_storage_chunk_until(storage_index, bytes, Some(deadline))?;
+            Ok(Self {
+                binding,
+                storage_index,
+                bytes,
+            })
+        }
+
+        pub(in crate::cell) fn manifest(&self) -> &CellManifestV1 {
+            self.binding.manifest()
+        }
+
+        pub(in crate::cell) fn manifest_id(&self) -> CellDigestV1 {
+            self.binding.manifest_id()
+        }
+
+        pub(in crate::cell) fn index(&self) -> usize {
+            self.storage_index as usize
+        }
+
+        pub(in crate::cell) fn bytes(&self) -> &[u8] {
+            self.bytes
+        }
     }
 }
 

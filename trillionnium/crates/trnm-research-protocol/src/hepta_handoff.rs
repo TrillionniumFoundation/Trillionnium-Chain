@@ -18,9 +18,10 @@ use crate::canonical::{CanonicalCbor, CanonicalDecodeError, Decoder, Encoder, CA
 use crate::command::AuthorityRole;
 use crate::state::AuthoritySetV1;
 use crate::types::{Digest32, ExternalKey};
-use ed25519_dalek::{Signature, Signer, SigningKey, VerifyingKey};
+use ed25519_dalek::{Signer, SigningKey};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
+use trnm_crypto_primitives::{decode_signature, verifying_key_from_hex, WeakEd25519Key};
 
 pub const HEPTA_HANDOFF_VERSION: u8 = 1;
 pub const MAX_HANDOFF_PAYLOAD_BYTES: u64 = 64 * 1024 * 1024;
@@ -257,13 +258,20 @@ impl SignedHeptaAdmissionV1 {
             .as_slice()
             .try_into()
             .map_err(|_| HeptaHandoffError::InvalidSignature)?;
-        let verifying_key = VerifyingKey::from_bytes(&self.public_key)
-            .map_err(|_| HeptaHandoffError::InvalidPublicKey)?;
+        let verifying_key =
+            verifying_key_from_hex(&hex::encode(self.public_key)).map_err(|error| {
+                // Preserve the legacy verify_strict refusal class for a canonical
+                // weak point; malformed/aliased encodings are invalid public keys.
+                if error.is::<WeakEd25519Key>() {
+                    HeptaHandoffError::InvalidSignature
+                } else {
+                    HeptaHandoffError::InvalidPublicKey
+                }
+            })?;
+        let signature = decode_signature("hepta handoff signature", &hex::encode(signature_bytes))
+            .map_err(|_| HeptaHandoffError::InvalidSignature)?;
         verifying_key
-            .verify_strict(
-                &self.signing_bytes(),
-                &Signature::from_bytes(&signature_bytes),
-            )
+            .verify_strict(&self.signing_bytes(), &signature)
             .map_err(|_| HeptaHandoffError::InvalidSignature)
     }
 

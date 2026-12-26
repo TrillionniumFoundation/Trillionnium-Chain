@@ -1,0 +1,25 @@
+{
+  "actual_source_scope_tests": {
+    "all_passed": true,
+    "proof_profile": 42,
+    "qrom_current_ci": 13,
+    "upstream": 16
+  },
+  "affected_locked_packages": 15,
+  "current_binding_manifest_unchanged": true,
+  "current_source_mapping_sha256": "904a499f0e0a2a020dfdd1c021ab9d59b29c2a578b9fb6f5d4819c50198d471a",
+  "current_source_profile_descriptor_sha256": "1e7d82812a38e2c856ad5dfaa333871ea6f63b540ba3d0ddb9bac34e4ae81073",
+  "historical_config_reader_receipt_sdk_unchanged": true,
+  "preceding_current_mapping_sha256": "b8249228d4399f12f58cb593599536b2831bb11145af59b74b7217435a68d6c1",
+  "preceding_profile_descriptor_sha256": "2b107d47346897e951fe690b154ec6e927ce22de5b422fc52379df48fdd15cb4",
+  "qualification": {
+    "current_proof_use_eligible": false,
+    "hosted_ci": false,
+    "production_activation": false,
+    "whole_chain_pq_qualified": false
+  },
+  "reader_design": "Normal current readers require explicit fixed continuation and exact frozen preceding identity; separately explicitly selected historical/synthetic mode has no current-use authority, never runtime fallback. Current descriptor distinguishes actual current source mapping and exact source bytes. Prior descriptor reconstructed from exact frozen source row declaration and current unchanged selected proof identity; no historical proof rerun claimed.",
+  "schema": "trnm-current-w1-downstream-profile-continuation-review-v1",
+  "selected_proof_identity_retained": true,
+  "upstream_register_unchanged": true
+}

@@ -423,9 +423,13 @@ fn continuously_distinct_bad_products_exhaust_one_original_prepaid_domain() {
     let mut paid = 0_u64;
     let mut attempted = 0_u64;
     let mut exhausted = false;
-    for index in 0..512 {
+    // Refusal depends on measured CPU, not on how many requests have run.
+    // A fast release build can finish 512 before the next start is denied.
+    // Keep the original frozen credit and a finite, one-pass fixture bound.
+    const PRODUCT_CELLS: usize = 4096;
+    for index in 0..PRODUCT_CELLS {
         let mut bad = packet.clone();
-        let offset = 4 + 8 * 4096 + index * 4;
+        let offset = 4 + 8 * PRODUCT_CELLS + index * 4;
         let old = u32::from_le_bytes(bad.proof[offset..offset + 4].try_into().unwrap());
         // Different canonical C cell on every attempt. Valid A/B, the real
         // trace and its ticket stay intact: refusal requires the full original
@@ -465,6 +469,7 @@ fn continuously_distinct_bad_products_exhaust_one_original_prepaid_domain() {
             }
         }
     }
+    println!("METERED_FACT_EXHAUSTION paid_ns={paid} attempted={attempted} exhausted={exhausted}");
     assert!(
         exhausted && attempted > 0,
         "paid={paid} attempted={attempted}"

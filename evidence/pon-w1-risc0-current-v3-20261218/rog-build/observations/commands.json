@@ -1,0 +1,76 @@
+[
+  {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/rustc",
+      "--version",
+      "--verbose"
+    ],
+    "elapsed_ns": 164621325,
+    "ended_unix_ns": 1797594849398093394,
+    "name": "rustc-version",
+    "returncode": 0,
+    "started_unix_ns": 1797594849233278476,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 196,
+    "stdout_sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+    "timed_out": false
+  },
+  {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "--version",
+      "--verbose"
+    ],
+    "elapsed_ns": 114229822,
+    "ended_unix_ns": 1797594849512646182,
+    "name": "cargo-version",
+    "returncode": 0,
+    "started_unix_ns": 1797594849398417051,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 339,
+    "stdout_sha256": "c034ed37e1ee0ec102326f27e9b3b8fe6a481f8c8ad28df58a2e117b241c0f0e",
+    "timed_out": false
+  },
+  {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "fmt",
+      "--manifest-path",
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/formal/pon-nakamoto-v1/w1_current_v3/Cargo.toml",
+      "--",
+      "--check"
+    ],
+    "elapsed_ns": 164238428,
+    "ended_unix_ns": 1797594849677190393,
+    "name": "fmt-check",
+    "returncode": 0,
+    "started_unix_ns": 1797594849512952656,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false
+  },
+  {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "test",
+      "--locked",
+      "--manifest-path",
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/formal/pon-nakamoto-v1/w1_current_v3/Cargo.toml",
+      "--no-fail-fast"
+    ],
+    "elapsed_ns": 40137024684,
+    "ended_unix_ns": 1797594889814526400,
+    "name": "current-profile-tests",
+    "returncode": 101,
+    "started_unix_ns": 1797594849677502829,
+    "stderr_bytes": 9077,
+    "stderr_sha256": "d8be23ad465a3b9a955ce49ce54746053032c7f2ed7f9323ca523da09139b660",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false
+  }
+]

@@ -1,0 +1,29 @@
+
+running 10 tests
+test store::task_operation_v2::reconciliation::cell_task_computation::tests::canonical_inputs_and_actual_cell_relation_cannot_be_replaced_by_flags ... ok
+test store::task_operation_v2::reconciliation::cell_task_computation::tests::changed_parent_or_generation_never_rebinds_original_begin ... ok
+test store::task_operation_v2::reconciliation::cell_task_computation::tests::computed_task_observation_is_read_only_on_both_backends ... ok
+test store::task_operation_v2::reconciliation::cell_task_computation::tests::every_frozen_commitment_and_foreign_owner_are_checked_before_computation ... ok
+test store::task_operation_v2::reconciliation::cell_task_computation::tests::expired_live_window_does_not_rewrite_historical_computation ... ok
+test store::task_operation_v2::reconciliation::cell_task_computation::tests::foreign_m12_append_after_full_replay_refuses_the_exact_postcheck ... ok
+test store::task_operation_v2::reconciliation::cell_task_computation::tests::native_epoch_change_after_full_replay_refuses_the_exact_postcheck ... ok
+test store::task_operation_v2::reconciliation::cell_task_computation::tests::prior_commitments_and_native_context_match_independent_golden_vectors ... ok
+test store::task_operation_v2::reconciliation::cell_task_computation::tests::recovered_pending_cannot_supply_a_later_parent ... ok
+test store::task_operation_v2::reconciliation::cell_task_computation::tests::same_input_other_task_and_unbound_claim_do_not_cross_namespaces ... ok
+
+successes:
+
+successes:
+    store::task_operation_v2::reconciliation::cell_task_computation::tests::canonical_inputs_and_actual_cell_relation_cannot_be_replaced_by_flags
+    store::task_operation_v2::reconciliation::cell_task_computation::tests::changed_parent_or_generation_never_rebinds_original_begin
+    store::task_operation_v2::reconciliation::cell_task_computation::tests::computed_task_observation_is_read_only_on_both_backends
+    store::task_operation_v2::reconciliation::cell_task_computation::tests::every_frozen_commitment_and_foreign_owner_are_checked_before_computation
+    store::task_operation_v2::reconciliation::cell_task_computation::tests::expired_live_window_does_not_rewrite_historical_computation
+    store::task_operation_v2::reconciliation::cell_task_computation::tests::foreign_m12_append_after_full_replay_refuses_the_exact_postcheck
+    store::task_operation_v2::reconciliation::cell_task_computation::tests::native_epoch_change_after_full_replay_refuses_the_exact_postcheck
+    store::task_operation_v2::reconciliation::cell_task_computation::tests::prior_commitments_and_native_context_match_independent_golden_vectors
+    store::task_operation_v2::reconciliation::cell_task_computation::tests::recovered_pending_cannot_supply_a_later_parent
+    store::task_operation_v2::reconciliation::cell_task_computation::tests::same_input_other_task_and_unbound_claim_do_not_cross_namespaces
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 1575 filtered out; finished in 4.87s
+

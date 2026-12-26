@@ -15797,3 +15797,177 @@ own final gate and archive readbacks.
 See [the exact continuation evidence](../../evidence/branch-consolidation-20261114/continuation-20261115-cache/README.md)
 for native receipts, per-call costs, independent review, failed/corrected binding
 observations, complete branch maps and source identities.
+
+## Original Rust source consolidation — 2026-11-16 America/New_York
+
+Continue the full 26-package Rust audit on main source
+`59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88`. The original Rust implementation,
+tests and Cargo manifests match the audited HIA branch's retained Rust sources;
+only the generated distributed source inventory differs. Apply the reviewed
+Rust and existing-tooling changes from cleanup commit
+`bc76c89348c536de11de8e943cd14a0999bfc016` directly to this main baseline.
+The HIA implementation continues on its existing feature branches.
+
+The source audit identified 283 files outside the Cargo module closure. Retain
+the two externally compiled mempool quota/fairness references and the current
+native PQ fixture byte for byte. Remove the remaining 280 disconnected files:
+executor 14, mempool 36, oracle 10, types 44 and worker-agent 176, totalling
+28,860 old physical lines. Preserve all 459 Cargo source roots and every
+previously connected source. Migrate 28 useful test functions into connected
+modules: executor 9, oracle 4, mempool 7 and worker-agent 8. The worker receipt
+test contains 11 cases, with a further ESC-only refusal assertion in an existing
+test. Existing production Rust behavior and public APIs are unchanged by this
+source consolidation.
+
+Remove two identical duplicate dev-dependency declarations while keeping their
+normal dependencies and the original Cargo.lock. Reuse the shared history
+diagnostic helpers, preserve their controls and add their workflow path trigger.
+Regenerate the distributed inventory from this candidate's actual main paths.
+Update only existing current PQ pins for changed inputs; keep its keyset,
+required-path roster and all other declarations intact. The unchanged 145-input
+W1 current closure and all frozen historical source contracts retain their
+original bytes and execution identities.
+
+The four HIA-only original-oracle wiring changes in the earlier cleanup remain
+separately attributable to that commit and PR #950. Preserve their Git history
+before retiring the superseded Rust cleanup branch; porting them into the active
+HIA workflow must preserve its newer jobs and controls. Both HIA feature branches
+remain outside Rust branch retirement. The intended final Rust development tree
+is main's single authoritative workspace, with no alternate active Rust cleanup
+branch after its changes are accepted.
+
+Final exact-source Cargo, retained tests, formatting, strict Clippy, source
+negative controls and required hosted checks remain the merge criteria. Earlier
+pre-commit test feedback and the successful Rust shards on bc76 keep their own
+identities. The existing native four-second, sixteen-worker confirmation failure
+remains a real protocol-contract failure until an unchanged-contract execution
+succeeds; source cleanup and branch consolidation do not change that boundary.
+
+### 2026-12-01 native Task-bound Cell computation: source candidate
+
+Add the explicit read-only [development observation](specs/pon/NATIVE_CELL_TASK_COMPUTATION_DEV_V1.md)
+on current main `59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88`. Prior canonical
+owner/model/input/policy/work/output commitments contain no future native
+parent. After the original reservation/begin, the concrete Node injects the
+complete native binding and its original retained anchors into a fresh Cell
+claim namespace. It replays the actual computation and rechecks exact Node
+epoch/source/pins and M12 head. Original unbound Cell behavior stays intact.
+
+The existing applicability map records source symbols and ten authored controls;
+it grants no execution acceptance. Source, native runner and later evidence are
+separate stages. At this source stage native tests, pinned formatting and hosted
+qualification remain NOT_RUN. The complete original Cell and native Task targets
+remain required, alongside the new controls, private-type compile-fail check,
+Cargo graph/lock, strict Clippy and all original source/inventory/link gates.
+
+This is a bounded observation across two SQLite owners, not atomic FinalUse.
+A new task-bound claim can reuse calculation results; it is not evidence of
+new worker execution, independent information, measured total cost or useful
+learning. No cost/completion event, payment, worker authority, signing-key
+revocation, gain, adoption, consensus weight or production activation is added.
+Pressure/scheduling work remains paused and is outside this increment.
+
+### 2026-12-01 isolated native Cell/Task qualification runner
+
+Keep source epoch `f6b8ff1521d6b1cd77b4fc4f7f6635fafd39aab1` (original
+source `d8392d15c6cca9a9270993ae9b138f8a8bd89849` plus the original embedded
+inventory refresh) separate from this runner. One exact CI branch push selects
+Ubuntu 24.04, original Rust 1.95, two Cargo build jobs, one test thread and a
+90-minute job limit. No pull-request, timer or workflow-run trigger is added.
+
+The runner requires actual executable names and success rows for 38 native
+controls: ten new bridge controls, all twelve original funding controls, the
+complete twelve-case native Cell target and complete four-case native Task
+target. It separately checks the private observation's compile-fail example,
+complete pinned formatting, Cargo graph/lock and full workspace all-target
+all-feature strict Clippy. Native and Clippy targets are fresh and outside the
+upload tree. Original source guards verify the full tracked bytes before and
+after commands; actual compiler source paths/freshness and ELF digests bind
+the binaries. No empty filter or cached smaller executable can supply a pass.
+
+The three qualification bookkeeping controls passed locally without compiling
+or executing Rust. Actual native results and pinned gates remain NOT_RUN until
+this new immutable source runs. ELF identities are retained; ELF bytes are not
+claimed archived. Original failures and complete command logs remain required.
+This scope performs no pressure/traffic/scheduling experiment and grants no
+worker, cost, quality, payment, FinalUse or production authority.
+
+### 2026-12-01 native Cell/Task qualification: real fork fixture correction
+
+The first immutable runner at
+`43353489487166866e3fd9cdcaf46c104f33c865` compiled with Rust 1.95 and
+passed its full tracked-source, formatting, project, source-negative,
+runner-negative, sole-plan, embedded-inventory, independent encoding and
+locked Cargo graph gates. Its [original run](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46647326863)
+then executed nine bridge controls successfully and failed one authored
+fork fixture. The remaining 28 native controls, private-type rustdoc and
+strict Clippy were not executed. The original report's zero completed-group
+count does not replace the actual nine-pass/one-fail log. The complete
+141,895-byte [original failure artifact](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46647326863/artifacts/15488453529)
+is retained with SHA256
+`87fdbcc96733e10ffd04069c057da1cfdf5e5ed42ebd90752ade3c84f5297a5d`.
+
+Correct only the existing fixture: activating the lighter original tip is
+a no-op; a distinct equal-work fork also leaves the active tuple unchanged;
+a genuinely heavier fork changes the selected tip and advances generation.
+Keep the original retained begin, complete pin map, historical verification,
+both original-begin-current refusals, both backends and all ten test names.
+No production fork choice, live parent, expiry, epoch or fence rule changes.
+
+Preparation used a genuine shallow sparse checkout: all original tree
+metadata and index identities were verified, with 44 files materialized and
+41,799 tracked paths omitted. This is not full source-byte or native
+qualification. The actual original project preflight passed. The pinned
+Rust 1.95 formatter's initial failure, format write and final passing check
+for the one edited module are retained. An earlier preparation guard
+incorrectly expected a literal package edition; its failure is retained,
+and the successful continuation reads the original inherited workspace
+edition without reapplying the patch.
+
+Freeze this fixture source separately from the runner's source-epoch update.
+The existing isolated push-only workflow, 90-minute budget, 38 actual native
+controls, one compile-fail rustdoc, strict Clippy and all original full-source
+gates remain required on the new immutable head. At this source stage those
+new hosted results remain NOT_RUN. Original failures are not overwritten.
+Pressure/scheduling remains paused. No execution, physical-cost, useful-work,
+payment, FinalUse or production authority is granted.
+
+
+### 2026-12-01: native Cell / Task bridge original qualification readback
+
+The [independent native bridge evidence](../../evidence/native-cell-task-computation-dev-v1-20261201-fadf/README.md)
+retains both original runs and complete original ZIPs. Initial source
+`43353489487166866e3fd9cdcaf46c104f33c865` actually passed nine bridge tests and
+failed one fork fixture; the following 28 native cases, private-type rustdoc and
+Clippy did not execute. That failure is not overwritten.
+
+The fixture-only source `dad8dd0f3c000ef935cd30368dee5400478b3a57`, with runner
+`28a76e469272ee091aae31efdaae87f9e83fcad6`, passed all original 10 bridge, 12
+funding, 12 Cell and four Task cases, plus one private-type compile-fail rustdoc.
+Run 46677431698 / job 142749079024 retained the original Rust 1.95, separate fresh
+native and Clippy targets, complete original scope and all strict workspace
+all-target/all-feature Clippy checks. Six full source fences agree on tree
+`3388467378df7223188491891ebd55c6ca716971`, 41843 tracked entries and 3999651803
+tracked bytes. These full hosted checks are distinct from the sparse Mac
+preparation checkout. Actual compiler/ELF identities are recorded; ELF bytes
+were not uploaded. The 1585 unit inventory was listed, but only the two stated
+unit groups were executed, so this is not all-workspace test qualification.
+
+The readback rechecks all 75 successful and 51 failed artifact member identities,
+actual case lines, exact filtered/ignored counts and original source-fenced
+command results. It executes no model, native test, pressure or scheduling job.
+The evidence branch has no matching inherited push workflow and creates no PR
+or dispatch. Original tests and scientific thresholds are unchanged.
+
+This closes only the stated development observation qualification. It does not
+supply fresh worker execution, physical total cost, independent information or
+utility, old-task retention, payment permission, atomic cross-owner FinalUse,
+production activation or main integration. A later additive M12 existing-only
+open and four new controls remain outside this tested commit and NOT_RUN here.
+
+
+## Retained independently reviewed 2026-11-17 research continuations
+
+The [signed W1 receipt-origin reader](../research/PON_W1_EXECUTION_RECEIPT_BRIDGE_V1.md) retains its exact original pinned scalar/accounting source and negative controls; it authenticates only the statement of the pinned signing key, not physical execution, native admission, signer independence, payment, adoption or production. Its original donor is `34e3d8b9550c46708c2b62a5e7145922f68a7d6f`.
+
+The [joint lifetime/service finite-law checker](../protocol/pon-nakamoto-v1/details/JOINT_LIFETIME_SERVICE_V1.md) retains exact original source and tests from `aba692750bfc5c7dc1a840a885ef0ceca2018859`. It composes declared target/time/credit, entry debt, adaptive starts, complete service and non-refundable lifetime spending; actual environmental laws, all-strategy coverage, CP/CG/CQ, six-successor and lifetime risk remain open. Original frozen formal documents retain their historical identity; these two opt-in research continuations are separately registered in the original CI test lanes.

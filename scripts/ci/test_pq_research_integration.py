@@ -163,6 +163,45 @@ class CorpusGateTests(unittest.TestCase):
         q.parent.mkdir(parents=True, exist_ok=True)
         q.write_text(json.dumps(self.manifest))
 
+    def test_current_paid_refusal_owner_sources_are_required_and_bound_without_qualification(self):
+        # The retired exact-body delay hint is not a current runtime owner.
+        # Bind the live FIFO/refill permit, paid CPU bucket, and observation
+        # boundary by independent literal paths; neither pins nor scheduling
+        # evidence can grant a successful window or a validity verdict.
+        paths = (
+            "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
+            "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/scalar_cpu.rs",
+            "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/request_observation.rs",
+        )
+        self.assertTrue(set(paths).issubset(NATIVE_REQUIRED_PATHS))
+        original = copy.deepcopy(self.manifest)
+        for path in paths:
+            for omission in ("required", "pin", "required-and-pin"):
+                with self.subTest(path=path, omission=omission):
+                    self.manifest = copy.deepcopy(original)
+                    if omission in ("required", "required-and-pin"):
+                        self.manifest["required_paths"].remove(path)
+                    if omission in ("pin", "required-and-pin"):
+                        del self.manifest["pinned_blobs"][path]
+                    self.save()
+                    with self.assertRaises(IntegrityError):
+                        check(self.root)
+        self.manifest = original
+        self.save()
+        for path in paths:
+            source = self.root / path
+            before = source.read_bytes()
+            try:
+                source.write_bytes(before + b"changed current paid refusal owner")
+                with self.subTest(path=path), self.assertRaisesRegex(IntegrityError, "changed source"):
+                    check(self.root)
+            finally:
+                source.write_bytes(before)
+        result = check(self.root)
+        self.assertEqual(result["status"], "HOLD_NO_GO")
+        self.assertIs(result["cryptographic_acceptance"], False)
+        self.assertIs(result["node_activated"], False)
+
     def test_typed_pending_worker_requires_each_path_and_pin(self):
         # This reviewed scope is deliberately independent of the reader roster.
         paths = (
