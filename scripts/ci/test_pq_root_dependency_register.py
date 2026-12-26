@@ -58,6 +58,26 @@ PREVIOUS_SOURCE_PINS = {
 }
 
 
+# Preserve the immediately preceding 46-input source snapshot and all prior
+# historical source reconstruction controls. This current-source review only
+# advances five explicitly reviewed source identities.
+PREVIOUS_46_SOURCE_SNAPSHOT_SHA256 = (
+    "c6366414d2ecc0bc598a2a4143be69ceb5091555a70dd50dfb94a04b35fb69ec"
+)
+PREVIOUS_46_SOURCE_PINS = {
+    "trillionnium/Cargo.lock":
+        "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+    "trillionnium/Cargo.toml":
+        "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml":
+        "5ab0c24b08430a326f58c9ce3aa4a85eef538c4b11b2cb08287e5201b41892de",
+    "trillionnium/crates/trnm-pon-node/src/lib.rs":
+        "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
+    "trillionnium/crates/trnm-protocol/Cargo.toml":
+        "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc",
+}
+
+
 # Exact preceding 975af9eb values; preserve its 45-input canonical identity.
 PREVIOUS_CURRENT_SOURCE_PINS = {
     "trillionnium/crates/trnm-crypto-primitives/Cargo.toml":
@@ -533,7 +553,7 @@ class ReviewedSourceTests(ContractCase):
         self.assertEqual(len(report["source_files_sha256"]), 46)
         self.assertEqual(report["review_base_revision"], "5c04c60e463462d9df8884786e0d5bb32af08a64")
         self.assertEqual(report["declared_source_snapshot_sha256"],
-                         "c6366414d2ecc0bc598a2a4143be69ceb5091555a70dd50dfb94a04b35fb69ec")
+                         "9872e117bdd84fc5ebc952be4bcebf00489fbfcc085a011741dd41cd63a23ff1")
         self.assertIn(NATIVE_OWNER, report["source_files_sha256"])
         self.assertIn("formal/pon-nakamoto-v1/pq_root_effect_readback_v2.py", report["source_files_sha256"])
         self.remains_unqualified(report)
@@ -553,6 +573,7 @@ class ReviewedSourceTests(ContractCase):
 
     def test_preceding_forty_five_input_snapshot_keeps_its_original_identity(self):
         previous = deepcopy(self.data)
+        previous["source_files_sha256"].update(PREVIOUS_46_SOURCE_PINS)
         previous["review_base_revision"] = "975af9eb4a7f15b405de602552fa05021a176c11"
         previous["source_files_sha256"].pop(COST_EXAMPLE)
         previous["source_files_sha256"].update(PREVIOUS_CURRENT_SOURCE_PINS)
@@ -566,6 +587,16 @@ class ReviewedSourceTests(ContractCase):
         self.data = previous
         self.write()
         self.inspect_refuses("review_base_revision")
+
+    def test_preceding_forty_six_input_snapshot_keeps_its_original_identity(self):
+        previous = deepcopy(self.data)
+        previous["source_files_sha256"].update(PREVIOUS_46_SOURCE_PINS)
+        self.assertEqual(len(previous["source_files_sha256"]), 46)
+        self.assertEqual(register.source_snapshot_digest(previous["source_files_sha256"]),
+                         PREVIOUS_46_SOURCE_SNAPSHOT_SHA256)
+        self.data = previous
+        self.write()
+        self.inspect_refuses("frozen reviewed snapshot")
 
     def test_cost_observation_source_is_required_and_cannot_repin_its_own_review(self):
         path = self.root / COST_EXAMPLE
@@ -606,6 +637,7 @@ class ReviewedSourceTests(ContractCase):
 
     def test_previous_review_identity_is_preserved_as_a_refused_input(self):
         previous = deepcopy(self.data)
+        previous["source_files_sha256"].update(PREVIOUS_46_SOURCE_PINS)
         previous["review_base_revision"] = PREVIOUS_REVIEW_BASE
         # The separately added cost example was absent from the original review.
         previous["source_files_sha256"].pop(COST_EXAMPLE)
@@ -623,6 +655,7 @@ class ReviewedSourceTests(ContractCase):
     def test_each_superseded_source_pin_is_refused_under_the_current_review(self):
         current = deepcopy(self.data)
         superseded = list(PREVIOUS_SOURCE_PINS.items())
+        superseded.extend(PREVIOUS_46_SOURCE_PINS.items())
         superseded.append((
             "trillionnium/crates/trnm-crypto-primitives/src/lib.rs",
             "4dc3fd4c60ee7548adb5b50f8658a8ff9529dcbbeae98bb590f03458a707f0a6",
