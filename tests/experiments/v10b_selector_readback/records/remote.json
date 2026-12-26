@@ -1,0 +1,298 @@
+{
+ "v10b-reg-join-a-reader.log": {
+  "log_sha256": "b7a5a2068d4b8f5dc1a352b7bcc170daa454e8265cd81f1f828f47a805ee1a62",
+  "observed": {},
+  "ran": 0,
+  "result": "FAILED",
+  "size": 994
+ },
+ "v10b-reg-join-a-round.log": {
+  "log_sha256": "0d435162cc41ff4921742f7adda0d2c6475d6154368032cc71a2e1f97c733383",
+  "observed": {
+   "test_evaluation_round.ClosedRoundTests.test_all_six_arrival_orders_close_to_the_same_state_with_all_workers": "ok",
+   "test_evaluation_round.ClosedRoundTests.test_author_in_roster_is_excluded_not_permitted_to_evaluate_self": "ok",
+   "test_evaluation_round.ClosedRoundTests.test_complete_round_can_publish_mature_and_claim_exactly_once": "ok",
+   "test_evaluation_round.ClosedRoundTests.test_duplicate_replacement_wrong_plan_and_score_overflow_reject": "ok",
+   "test_evaluation_round.ClosedRoundTests.test_legacy_and_unknown_native_policy_cannot_accept_new_context": "ok",
+   "test_evaluation_round.ClosedRoundTests.test_ordinary_native_cli_uses_successor_and_reopens_only_its_namespace": "ok",
+   "test_evaluation_round.ClosedRoundTests.test_scalar_rule_rejects_boolean_and_unregistered_attestor": "ok",
+   "test_evaluation_round.ClosedRoundTests.test_two_fast_high_scores_do_not_unlock_and_missing_vote_expires": "ok",
+   "test_evaluation_round.ClosedRoundTests.test_zero_full_round_has_no_adoption_or_reward": "ok"
+  },
+  "ran": 9,
+  "result": "OK",
+  "size": 1662
+ },
+ "v10b-reg-join-b-numerics.log": {
+  "log_sha256": "28782e6928ee6cfd42aadfae8596c5c98aee53dc2e8c41ca0674e4ae1d8a3f16",
+  "observed": {
+   "test_model_composition_oracle.ModelCompositionOracleTests.test_base_and_expert_logits_add_without_scaling_or_rounding": "ok",
+   "test_model_composition_oracle.ModelCompositionOracleTests.test_boolean_and_float_are_not_integer_coefficients": "ok",
+   "test_model_composition_oracle.ModelCompositionOracleTests.test_codec_round_trip_and_invalid_minimum": "ok",
+   "test_model_composition_oracle.ModelCompositionOracleTests.test_exact_subset_checks_use_all_coordinates": "ok",
+   "test_model_composition_oracle.ModelCompositionOracleTests.test_nonzero_parent_is_counted_once": "ok",
+   "test_model_composition_oracle.ModelCompositionOracleTests.test_router_and_class_ties_use_the_lowest_index": "ok",
+   "test_model_composition_oracle.ModelCompositionOracleTests.test_unsigned_budget_domain_excludes_bools_and_overflow": "ok",
+   "test_model_composition_oracle.ModelCompositionOracleTests.test_wide_intermediates_and_invalid_omission": "ok"
+  },
+  "ran": 8,
+  "result": "OK",
+  "size": 1402
+ },
+ "v10b-reg-join-b-reader.log": {
+  "log_sha256": "1fb4265778a29de588f996aa702f234481e9a2ca9ac8f27f50f4f0cf1e57762a",
+  "observed": {
+   "test_model_composition.NativeModelCompositionTests.test_actual_native_codec_composition_inference_and_subset_boundaries": "ok",
+   "test_model_composition.NativeModelCompositionTests.test_full_signed_native_release_results_match_independent_computation": "ok",
+   "test_model_composition.NativeModelCompositionTests.test_nonzero_parent_and_floored_source_limit_are_observed": "ok",
+   "test_model_composition.NativeModelCompositionTests.test_observed_receipts_scores_and_weights_do_not_supply_expected_answers": "ok",
+   "test_model_composition.NativeModelCompositionTests.test_stale_incomplete_or_noninteger_observations_are_rejected": "ok"
+  },
+  "ran": 5,
+  "result": "OK",
+  "size": 1062
+ },
+ "v10b-reg-join-c-test_artifacts.log": {
+  "log_sha256": "f0d35e3884b3551a9f88732b2ee0f9acf55ccb9e735e71e21b0219a4ec94284a",
+  "observed": {},
+  "ran": 1,
+  "result": "FAILED",
+  "size": 1162
+ },
+ "v10b-reg-join-c-test_continuity_transitions.log": {
+  "log_sha256": "ca6871e353313e13fb718b1438d3c7ea63823f36f7db403d4cae0350cbd8a96d",
+  "observed": {
+   "test_continuity_transitions.NativeTransitions.test_real_native_context_state_root_receipt_capacity_and_rejection": "ok",
+   "test_continuity_transitions.OracleControls.test_archive_256_boundary_and_orphan_record_cleanup": "ok",
+   "test_continuity_transitions.OracleControls.test_archive_created_only_after_reveal_end_and_reserved_before": "ok",
+   "test_continuity_transitions.OracleControls.test_bad_queue_is_rejected_with_exact_unchanged_parent": "ok",
+   "test_continuity_transitions.OracleControls.test_cleanup_precedes_refund_and_deadline_is_strict": "ok",
+   "test_continuity_transitions.OracleControls.test_comparison_rejects_missing_rows_changed_receipts_roots_and_capacity": "ok",
+   "test_continuity_transitions.OracleControls.test_overlap_deduplicates_and_zero_reward_still_creates_account": "ok",
+   "test_continuity_transitions.OracleControls.test_public_storage_namespace_is_fresh_and_legacy_context_stays_unchanged": "ok",
+   "test_continuity_transitions.OracleControls.test_six_explicit_small_fixtures_are_not_full_capacity_claims": "ok",
+   "test_continuity_transitions.OracleControls.test_sixteen_then_four_refunds_preserve_funds_and_nonce": "ok"
+  },
+  "ran": 10,
+  "result": "OK",
+  "size": 1858
+ },
+ "v10b-reg-join-c-test_contracts.log": {
+  "log_sha256": "ed334d3cd0b011b89b11a37d5a18cba4c27b089d481ef6f1652500b01bd75057",
+  "observed": {
+   "test_contracts.CodecTests.test_allocation_proof_root_and_payee_are_bound": "ok",
+   "test_contracts.CodecTests.test_fixed_vectors_without_native_dependency": "ok",
+   "test_contracts.CodecTests.test_header_mutations_bind_all_fields": "ok",
+   "test_contracts.CodecTests.test_json_float_and_duplicate_rejected": "ok",
+   "test_contracts.CodecTests.test_sparse_root_absence_empty_and_order": "ok",
+   "test_contracts.DiskReorgTests.test_every_reorg_process_crash_cut_recovers_exactly": "ok",
+   "test_contracts.DiskReorgTests.test_false_parameter_context_rejects_and_releases_owner": "ok",
+   "test_contracts.DiskReorgTests.test_foreign_database_rejected_without_schema_writes": "ok",
+   "test_contracts.DiskReorgTests.test_root_substitution_rejects_before_persistence": "ok",
+   "test_contracts.DiskReorgTests.test_same_work_keeps_existing_tip": "ok",
+   "test_contracts.DiskReorgTests.test_two_writer_admission_is_rejected": "ok",
+   "test_contracts.ExecutionTests.test_cancel_and_late_receipt_are_monotonic": "ok",
+   "test_contracts.ExecutionTests.test_contribution_cannot_swap_parent_family_or_claim_self_eval": "ok",
+   "test_contracts.ExecutionTests.test_expiry_fee_balance_rejections": "ok",
+   "test_contracts.ExecutionTests.test_free_consumer_is_not_charged_or_implicitly_authorized": "ok",
+   "test_contracts.ExecutionTests.test_mandatory_expiry_returns_reserved_funds": "ok",
+   "test_contracts.ExecutionTests.test_signature_nonce_and_no_write_on_reject": "ok",
+   "test_contracts.ExecutionTests.test_task_receipt_does_not_self_settle": "ok"
+  },
+  "ran": 18,
+  "result": "OK",
+  "size": 2423
+ },
+ "v10b-reg-join-c-test_interop.log": {
+  "log_sha256": "c0f01c37466da2c790b89f602a8d03d8a68f5bc3c43ebcf5eee54c0495acaa3b",
+  "observed": {
+   "test_interop.InteropTests.test_rejection_vectors": "ok"
+  },
+  "ran": 1,
+  "result": "OK",
+  "size": 178
+ },
+ "v10b-reg-join-c-test_invariants.log": {
+  "log_sha256": "2922a201139a71f70e8411f87e33b15baf18a86cd05f228b3d6d8481c58d65ba",
+  "observed": {
+   "test_invariants.CandidateWindowTests.test_full_history_window_reopens_without_old_signed_replay": "ok",
+   "test_invariants.CandidateWindowTests.test_positive_evaluation_expires_and_cannot_be_adopted_late": "ok",
+   "test_invariants.CandidateWindowTests.test_round_is_part_of_contribution_and_signature_identity": "ok",
+   "test_invariants.CapacityTests.test_expiry_releases_capacity_without_dropping_current_parent_nullifier": "ok",
+   "test_invariants.CapacityTests.test_generation_retirement_keeps_claim_authority_in_release_root": "ok",
+   "test_invariants.CapacityTests.test_zero_score_history_does_not_consume_pending_capacity": "ok",
+   "test_invariants.CheapAdmissionTests.test_short_envelope_rejects_before_proof": "ok",
+   "test_invariants.CheapAdmissionTests.test_transaction_count_rejects_before_root_or_work_replay": "ok",
+   "test_invariants.DuplicateAdmissionTests.test_exact_verified_duplicate_does_not_repeat_expensive_work": "ok",
+   "test_invariants.DuplicateAdmissionTests.test_same_block_id_with_changed_certificate_never_uses_valid_cache": "ok",
+   "test_invariants.EffectLinearizationTests.test_crash_after_entry_commit_rejects_replay": "ok",
+   "test_invariants.EffectLinearizationTests.test_revoke_committed_first_prevents_entry": "ok",
+   "test_invariants.EffectLinearizationTests.test_revoker_cannot_commit_inside_entry_transaction": "ok",
+   "test_invariants.InitializationTests.test_every_initialization_cut_recovers_only_our_exact_intent": "ok",
+   "test_invariants.InitializationTests.test_injected_trigger_rejects_before_writable_open": "ok",
+   "test_invariants.InitializationTests.test_unmarked_empty_database_is_not_reinitialized": "ok",
+   "test_invariants.InitializationTests.test_wrong_initialization_context_is_rejected": "ok",
+   "test_invariants.RestartForkTests.test_admitted_before_activation_is_selected_on_restart": "ok",
+   "test_invariants.RestartForkTests.test_append_retains_one_physical_state_slot": "ok",
+   "test_invariants.RestartForkTests.test_storage_replay_beyond_4096_does_not_invent_finality": "ok",
+   "test_invariants.StreamingReplayTests.test_missing_checkpoints_spill_and_cancel_without_height_veto": "ok"
+  },
+  "ran": 21,
+  "result": "OK",
+  "size": 3374
+ },
+ "v10b-reg-join-c-test_native_execution.log": {
+  "log_sha256": "591bf7fce2817140c3409a2d7dbd683deb1379d37f9b01842c3426c750f91945",
+  "observed": {
+   "test_native_execution.NativeExecutionTests.test_all_twelve_tags_match_for_1_2_4_8_workers": "ok",
+   "test_native_execution.NativeExecutionTests.test_bad_signature_rejects_entire_block_without_parent_mutation": "ok",
+   "test_native_execution.NativeExecutionTests.test_block_scoped_workers_and_no_duplicate_main_signature_on_conflict": "FAIL",
+   "test_native_execution.NativeExecutionTests.test_capacity_prefix_commands_do_not_speculate_unbounded_snapshots": "ok",
+   "test_native_execution.NativeExecutionTests.test_exact_artifact_copy_across_authors_does_not_gain_second_intake": "ok",
+   "test_native_execution.NativeExecutionTests.test_funding_dependency_replays_state_not_main_signature": "FAIL",
+   "test_native_execution.NativeExecutionTests.test_hot_recipient_conflict_reexecutes_once_in_canonical_order": "FAIL",
+   "test_native_execution.NativeExecutionTests.test_hot_sender_degrades_to_serial_without_speculation": "ok",
+   "test_native_execution.NativeExecutionTests.test_independent_senders_commit_without_false_conflicts": "ok",
+   "test_native_execution.NativeExecutionTests.test_later_invalid_signature_does_not_change_canonical_error": "ok",
+   "test_native_execution.NativeExecutionTests.test_missing_native_binary_is_not_reference_fallback": "ok",
+   "test_native_execution.NativeExecutionTests.test_native_round_boundary_retires_history_and_rejects_old_signature": "ok",
+   "test_native_execution.NativeExecutionTests.test_revision3_first_pair_is_order_sensitive_and_late_third_rejects": "ok",
+   "test_native_execution.NativeExecutionTests.test_single_signature_context_cannot_be_reused_for_another_payload": "ok",
+   "test_native_execution.NativeExecutionTests.test_spent_quota_retirement_preserves_consent_identity": "ok",
+   "test_native_execution.NativeExecutionTests.test_terminal_task_retirement_cannot_reopen_same_resource_id": "ok",
+   "test_native_execution.NativeExecutionTests.test_three_signed_release_generations_preserve_payout_and_retirement": "ok",
+   "test_native_execution.NativeExecutionTests.test_unclaimed_release_budget_refunds_at_reserved_deadline": "ok",
+   "test_native_execution.NativeExecutionTests.test_wrong_native_context_rejects_even_an_empty_block": "ok"
+  },
+  "ran": 19,
+  "result": "FAILED",
+  "size": 5590
+ },
+ "v10b-reg-join-c-test_native_session.log": {
+  "log_sha256": "86fb5ee7fc327fa18d36bffd7a22f0caf74e781b1d12a5f801a6d08baf913380",
+  "observed": {
+   "test_native_session.ExpiryAndBudgetTests.test_empty_expiry_block_runs_through_real_ledger_and_restart": "ok",
+   "test_native_session.ExpiryAndBudgetTests.test_expiry_receipt_drop_reorder_and_substitution_cannot_be_rehashed": "ok",
+   "test_native_session.ExpiryAndBudgetTests.test_maximum_sample_budget_funds_actual_hot_sender_not_an_estimated_score": "ERROR",
+   "test_native_session.ExpiryAndBudgetTests.test_real_quota_and_release_expiry_share_existing_receipt_semantics": "ok",
+   "test_native_session.ExpiryAndBudgetTests.test_sample_bounds_reject_before_artifact_creation": "ERROR",
+   "test_native_session.ExpiryAndBudgetTests.test_sixteen_expiry_receipts_precede_same_block_transaction": "ok",
+   "test_native_session.FramedProcessTests.test_invalid_timeout_and_limit_fail_before_process_creation": "ok",
+   "test_native_session.FramedProcessTests.test_response_size_and_timeout_reap_owned_process": "ok",
+   "test_native_session.FramedProcessTests.test_stderr_flood_is_bounded_and_owned": "ok",
+   "test_native_session.NativeSessionTests.test_all_twelve_tags_run_in_1_2_4_8_worker_persistent_sessions": "ok",
+   "test_native_session.NativeSessionTests.test_bad_signature_closes_cache_and_never_changes_parent": "ok",
+   "test_native_session.NativeSessionTests.test_duplicate_json_unknown_field_and_float_fail_closed": "ok",
+   "test_native_session.NativeSessionTests.test_exact_repeat_is_pure_cache_and_parent_switch_rebuilds": "ok",
+   "test_native_session.NativeSessionTests.test_missing_session_binary_is_not_reference_fallback": "ok",
+   "test_native_session.NativeSessionTests.test_null_is_not_absence_and_unchanged_null_survives": "ok",
+   "test_native_session.NativeSessionTests.test_real_ledger_make_admit_recover_uses_explicit_native_session": "ok",
+   "test_native_session.NativeSessionTests.test_tampered_delta_reply_rejects_and_reaps_child": "ok",
+   "test_native_session.NativeSessionTests.test_wrong_sequence_does_not_advance_native_state": "ok",
+   "test_native_session.SessionBoundaryTests.test_boolean_before_value_does_not_alias_integer_zero": "ok",
+   "test_native_session.SessionBoundaryTests.test_boolean_sequence_alias_is_rejected_on_open_and_execute": "ok",
+   "test_native_session.SessionBoundaryTests.test_changed_selected_binary_cannot_reuse_previous_success": "ok",
+   "test_native_session.SessionBoundaryTests.test_client_pages_confirm_and_reorg_with_explicit_session_after_restart": "ok",
+   "test_native_session.SessionBoundaryTests.test_exact_predecessor_memo_does_not_skip_returned_root_verification": "ok",
+   "test_native_session.SessionBoundaryTests.test_lost_reply_discards_advanced_cache_and_retries_same_input": "ok",
+   "test_native_session.SessionBoundaryTests.test_multiple_selected_backends_reject_before_starting_cache": "ok",
+   "test_native_session.SessionBoundaryTests.test_receipt_count_metrics_and_delta_order_substitution_reject": "ok",
+   "test_native_session.SessionBoundaryTests.test_type_distinct_predecessor_reopens_instead_of_python_equality": "ok"
+  },
+  "ran": 27,
+  "result": "FAILED",
+  "size": 6017
+ },
+ "v10b-reg-join-d-observer.log": {
+  "log_sha256": "4301921a8475601bc25664d3f200ddacbfaf53b60b63f36c28bf60b556f1552b",
+  "observed": {
+   "__main__.Probe.test_block_scoped_workers_and_no_duplicate_main_signature_on_conflict": "FAIL",
+   "__main__.Probe.test_funding_dependency_replays_state_not_main_signature": "FAIL",
+   "__main__.Probe.test_hot_recipient_conflict_reexecutes_once_in_canonical_order": "FAIL",
+   "__main__.Probe.test_hot_sender_degrades_to_serial_without_speculation": "ok",
+   "__main__.Probe.test_independent_senders_commit_without_false_conflicts": "ok"
+  },
+  "ran": 5,
+  "result": "observed",
+  "size": 4412
+ },
+ "v10b-reg-join-d-session.log": {
+  "log_sha256": "e51d9e5338368ef0a357acbfc7e7a0c28b69e21344bfb51e3c3e1a444ef60d12",
+  "observed": {
+   "test_native_session.ExpiryAndBudgetTests.test_empty_expiry_block_runs_through_real_ledger_and_restart": "ok",
+   "test_native_session.ExpiryAndBudgetTests.test_expiry_receipt_drop_reorder_and_substitution_cannot_be_rehashed": "ok",
+   "test_native_session.ExpiryAndBudgetTests.test_maximum_sample_budget_funds_actual_hot_sender_not_an_estimated_score": "ok",
+   "test_native_session.ExpiryAndBudgetTests.test_real_quota_and_release_expiry_share_existing_receipt_semantics": "ok",
+   "test_native_session.ExpiryAndBudgetTests.test_sample_bounds_reject_before_artifact_creation": "ok",
+   "test_native_session.ExpiryAndBudgetTests.test_sixteen_expiry_receipts_precede_same_block_transaction": "ok",
+   "test_native_session.FramedProcessTests.test_invalid_timeout_and_limit_fail_before_process_creation": "ok",
+   "test_native_session.FramedProcessTests.test_response_size_and_timeout_reap_owned_process": "ok",
+   "test_native_session.FramedProcessTests.test_stderr_flood_is_bounded_and_owned": "ok",
+   "test_native_session.NativeSessionTests.test_all_twelve_tags_run_in_1_2_4_8_worker_persistent_sessions": "ok",
+   "test_native_session.NativeSessionTests.test_bad_signature_closes_cache_and_never_changes_parent": "ok",
+   "test_native_session.NativeSessionTests.test_duplicate_json_unknown_field_and_float_fail_closed": "ok",
+   "test_native_session.NativeSessionTests.test_exact_repeat_is_pure_cache_and_parent_switch_rebuilds": "ok",
+   "test_native_session.NativeSessionTests.test_missing_session_binary_is_not_reference_fallback": "ok",
+   "test_native_session.NativeSessionTests.test_null_is_not_absence_and_unchanged_null_survives": "ok",
+   "test_native_session.NativeSessionTests.test_real_ledger_make_admit_recover_uses_explicit_native_session": "ok",
+   "test_native_session.NativeSessionTests.test_tampered_delta_reply_rejects_and_reaps_child": "ok",
+   "test_native_session.NativeSessionTests.test_wrong_sequence_does_not_advance_native_state": "ok",
+   "test_native_session.SessionBoundaryTests.test_boolean_before_value_does_not_alias_integer_zero": "ok",
+   "test_native_session.SessionBoundaryTests.test_boolean_sequence_alias_is_rejected_on_open_and_execute": "ok",
+   "test_native_session.SessionBoundaryTests.test_changed_selected_binary_cannot_reuse_previous_success": "ok",
+   "test_native_session.SessionBoundaryTests.test_client_pages_confirm_and_reorg_with_explicit_session_after_restart": "ok",
+   "test_native_session.SessionBoundaryTests.test_exact_predecessor_memo_does_not_skip_returned_root_verification": "ok",
+   "test_native_session.SessionBoundaryTests.test_lost_reply_discards_advanced_cache_and_retries_same_input": "ok",
+   "test_native_session.SessionBoundaryTests.test_multiple_selected_backends_reject_before_starting_cache": "ok",
+   "test_native_session.SessionBoundaryTests.test_receipt_count_metrics_and_delta_order_substitution_reject": "ok",
+   "test_native_session.SessionBoundaryTests.test_type_distinct_predecessor_reopens_instead_of_python_equality": "ok"
+  },
+  "ran": 27,
+  "result": "OK",
+  "size": 4637
+ },
+ "v10b-reg-join-e-test_paired_work.log": {
+  "log_sha256": "4e3fed445d0d1b9344f01df10794fa4fff14ded66b3acc2868f4036b3ad46993",
+  "observed": {
+   "test_paired_work.PairedWorkOracleTests.test_periodic_selector_rejects_nonmaintenance_and_malformed_inputs": "ok"
+  },
+  "ran": 1,
+  "result": "FAILED",
+  "size": 1099
+ },
+ "v10b-reg-join-e-test_work_backend.log": {
+  "log_sha256": "aa263e5c4787e58a482d8b1d8af378760b7158c6ba7fbd8ca21d722e11d94c66",
+  "observed": {
+   "test_work_backend.NativeWorkBridgeTests.test_proof_bytes_and_verified_product_equal_oracle": "ok",
+   "test_work_backend.NativeWorkBridgeTests.test_wrong_statement_and_bad_trace_reject_without_fallback": "ok"
+  },
+  "ran": 2,
+  "result": "OK",
+  "size": 416
+ },
+ "v10b-reg-join-e-test_zero_work.log": {
+  "log_sha256": "90c234a5dd1ef714fd888d75464d55ab567e6aedc52efdd167fe9551aa2a3118",
+  "observed": {
+   "test_zero_work.ZeroWorkOracleTests.test_all_five_complete_zero_producers_match_original_python_bytes": "ok",
+   "test_zero_work.ZeroWorkOracleTests.test_all_operations_check_complete_extent_canonical_fields_and_arguments": "ok",
+   "test_zero_work.ZeroWorkOracleTests.test_general_controls_are_actually_supported_by_generic_and_paired": "ok",
+   "test_zero_work.ZeroWorkOracleTests.test_missing_and_unknown_operations_are_errors_with_empty_stdout": "ok",
+   "test_zero_work.ZeroWorkOracleTests.test_zero_only_operations_refuse_complete_canonical_nonzero_material": "ok"
+  },
+  "ran": 5,
+  "result": "OK",
+  "size": 1149
+ },
+ "v10b-reg-join-f-test_paired_work.log": {
+  "log_sha256": "622a5fb723f5834490f8604826a2e441cb86a5123539681d1e411da82d05e6d3",
+  "observed": {
+   "test_paired_work.PairedWorkOracleTests.test_bounded_bridge_rejects_lengths_fields_and_extra_arguments": "ok",
+   "test_paired_work.PairedWorkOracleTests.test_field_controls_cover_wraparound_dense_and_zero_without_admission_claims": "ok",
+   "test_paired_work.PairedWorkOracleTests.test_fixed_genesis_maintenance_full_bytes_match_the_scalar_relation": "ok",
+   "test_paired_work.PairedWorkOracleTests.test_periodic_selector_rejects_nonmaintenance_and_malformed_inputs": "ok"
+  },
+  "ran": 4,
+  "result": "OK",
+  "size": 995
+ }
+}

@@ -1,0 +1,880 @@
+{
+  "case_log_sha256": "566ee2c8b298485b5f4ddb469a5489287e01097ccc5f79d317be9fe64ce7e1b2",
+  "exceptions": [
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    168,
+    365,
+    366,
+    367,
+    368,
+    415,
+    454,
+    459,
+    463,
+    539,
+    609,
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620,
+    621,
+    622,
+    623,
+    624,
+    625,
+    626,
+    627,
+    631
+  ],
+  "group_pass_and_failed_group": [
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    97,
+    98,
+    99,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    163,
+    176,
+    177,
+    178,
+    179,
+    180
+  ],
+  "group_pass_and_other_outcome": [
+    64,
+    69,
+    97,
+    98,
+    99,
+    176,
+    177,
+    178,
+    179,
+    180
+  ],
+  "groups": {
+    "all": {
+      "error": 0,
+      "failed": 2,
+      "ignored": 5,
+      "pass_body_only": 25,
+      "pass_group": 600,
+      "total": 638,
+      "unobserved": 6
+    },
+    "module/M00": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 4,
+      "total": 4,
+      "unobserved": 0
+    },
+    "module/M01": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 13,
+      "total": 18,
+      "unobserved": 4
+    },
+    "module/M02": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 2,
+      "pass_group": 4,
+      "total": 6,
+      "unobserved": 0
+    },
+    "module/M03": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 35,
+      "total": 40,
+      "unobserved": 4
+    },
+    "module/M04": {
+      "error": 0,
+      "failed": 1,
+      "ignored": 0,
+      "pass_body_only": 2,
+      "pass_group": 6,
+      "total": 9,
+      "unobserved": 0
+    },
+    "module/M05": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 7,
+      "total": 8,
+      "unobserved": 0
+    },
+    "module/M06": {
+      "error": 0,
+      "failed": 1,
+      "ignored": 2,
+      "pass_body_only": 1,
+      "pass_group": 113,
+      "total": 117,
+      "unobserved": 0
+    },
+    "module/M07": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 3,
+      "pass_body_only": 3,
+      "pass_group": 45,
+      "total": 51,
+      "unobserved": 0
+    },
+    "module/M08": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 1,
+      "pass_body_only": 3,
+      "pass_group": 14,
+      "total": 18,
+      "unobserved": 0
+    },
+    "module/M09": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 9,
+      "total": 9,
+      "unobserved": 0
+    },
+    "module/M10": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 2,
+      "pass_group": 19,
+      "total": 21,
+      "unobserved": 0
+    },
+    "module/M11": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 27,
+      "total": 28,
+      "unobserved": 0
+    },
+    "module/M12": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 3,
+      "pass_group": 6,
+      "total": 9,
+      "unobserved": 0
+    },
+    "module/M13": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 3,
+      "pass_group": 9,
+      "total": 12,
+      "unobserved": 0
+    },
+    "module/M14": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 7,
+      "pass_group": 11,
+      "total": 18,
+      "unobserved": 0
+    },
+    "module/M15": {
+      "error": 0,
+      "failed": 1,
+      "ignored": 2,
+      "pass_body_only": 2,
+      "pass_group": 35,
+      "total": 40,
+      "unobserved": 0
+    },
+    "module/M16": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 2,
+      "total": 2,
+      "unobserved": 0
+    },
+    "module/M17": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 2,
+      "pass_body_only": 0,
+      "pass_group": 336,
+      "total": 341,
+      "unobserved": 3
+    },
+    "operation/M00.DecodeHeader": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 2,
+      "total": 2,
+      "unobserved": 0
+    },
+    "operation/M00.DecodeTransaction": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 3,
+      "total": 3,
+      "unobserved": 0
+    },
+    "operation/M01.VerifyTransactionSignature": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 0,
+      "total": 2,
+      "unobserved": 1
+    },
+    "operation/M01.VerifyWork": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 13,
+      "total": 16,
+      "unobserved": 3
+    },
+    "operation/M02.AdmitBlock": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 2,
+      "total": 3,
+      "unobserved": 0
+    },
+    "operation/M02.ChooseBranch": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 2,
+      "total": 3,
+      "unobserved": 0
+    },
+    "operation/M03.EnterExternalEffect": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 2,
+      "total": 2,
+      "unobserved": 0
+    },
+    "operation/M03.RunWorkAttempt": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 33,
+      "total": 38,
+      "unobserved": 4
+    },
+    "operation/M04.AuthenticateRequest": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 4,
+      "total": 4,
+      "unobserved": 0
+    },
+    "operation/M04.PropagateVerifiedBlock": {
+      "error": 0,
+      "failed": 1,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 1,
+      "total": 3,
+      "unobserved": 0
+    },
+    "operation/M04.ReadFrame": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 1,
+      "total": 2,
+      "unobserved": 0
+    },
+    "operation/M05.ReconsiderAfterReorg": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 4,
+      "total": 4,
+      "unobserved": 0
+    },
+    "operation/M05.ValidateTransaction": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 3,
+      "total": 4,
+      "unobserved": 0
+    },
+    "operation/M06.DeriveBranchDelta": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 2,
+      "pass_body_only": 0,
+      "pass_group": 29,
+      "total": 31,
+      "unobserved": 0
+    },
+    "operation/M06.ExecuteCandidate": {
+      "error": 0,
+      "failed": 1,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 87,
+      "total": 89,
+      "unobserved": 0
+    },
+    "operation/M07.OpenNamespace": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 1,
+      "pass_body_only": 2,
+      "pass_group": 25,
+      "total": 28,
+      "unobserved": 0
+    },
+    "operation/M07.StageBranch": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 2,
+      "pass_body_only": 1,
+      "pass_group": 22,
+      "total": 25,
+      "unobserved": 0
+    },
+    "operation/M08.PlanReorg": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 1,
+      "pass_body_only": 1,
+      "pass_group": 7,
+      "total": 9,
+      "unobserved": 0
+    },
+    "operation/M08.RecoverAndPublish": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 1,
+      "pass_body_only": 3,
+      "pass_group": 12,
+      "total": 16,
+      "unobserved": 0
+    },
+    "operation/M09.FetchWithoutAuthor": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 7,
+      "total": 7,
+      "unobserved": 0
+    },
+    "operation/M09.ValidateArtifact": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 6,
+      "total": 6,
+      "unobserved": 0
+    },
+    "operation/M10.PublishEvaluatedRelease": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 8,
+      "total": 9,
+      "unobserved": 0
+    },
+    "operation/M10.SubmitContribution": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 1,
+      "total": 2,
+      "unobserved": 0
+    },
+    "operation/M10.SubmitFactorContribution": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 12,
+      "total": 12,
+      "unobserved": 0
+    },
+    "operation/M11.AdmitEvaluation": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 5,
+      "total": 6,
+      "unobserved": 0
+    },
+    "operation/M11.EvaluateFrozenModel": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 24,
+      "total": 24,
+      "unobserved": 0
+    },
+    "operation/M12.ClaimContributionReward": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 2,
+      "pass_group": 5,
+      "total": 7,
+      "unobserved": 0
+    },
+    "operation/M12.ConsumeSponsoredQuota": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 5,
+      "total": 6,
+      "unobserved": 0
+    },
+    "operation/M13.RebuildBranchState": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 1,
+      "pass_group": 1,
+      "total": 2,
+      "unobserved": 0
+    },
+    "operation/M13.VerifyIncomingHistory": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 2,
+      "pass_group": 8,
+      "total": 10,
+      "unobserved": 0
+    },
+    "operation/M14.ConsumePublishedModel": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 1,
+      "total": 1,
+      "unobserved": 0
+    },
+    "operation/M14.QueryCurrentState": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 7,
+      "pass_group": 10,
+      "total": 17,
+      "unobserved": 0
+    },
+    "operation/M15.SendDurableAuthenticatedRequest": {
+      "error": 0,
+      "failed": 1,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 10,
+      "total": 11,
+      "unobserved": 0
+    },
+    "operation/M15.StartExecutableSpecPeer": {
+      "error": 0,
+      "failed": 1,
+      "ignored": 2,
+      "pass_body_only": 2,
+      "pass_group": 19,
+      "total": 24,
+      "unobserved": 0
+    },
+    "operation/M15.StopAndReconcile": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 8,
+      "total": 8,
+      "unobserved": 0
+    },
+    "operation/M16.CompareOrAbstain": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 2,
+      "total": 2,
+      "unobserved": 0
+    },
+    "operation/M16.TrainCompatibleCandidate": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 0,
+      "total": 0,
+      "unobserved": 0
+    },
+    "operation/M17.CheckDetailedContracts": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 5,
+      "total": 5,
+      "unobserved": 0
+    },
+    "operation/M17.QualifyExecutedCampaign": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 2,
+      "pass_body_only": 0,
+      "pass_group": 331,
+      "total": 336,
+      "unobserved": 3
+    },
+    "operations": {
+      "error": 0,
+      "failed": 2,
+      "ignored": 4,
+      "pass_body_only": 24,
+      "pass_group": 539,
+      "total": 574,
+      "unobserved": 5
+    },
+    "overlap": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 2,
+      "pass_body_only": 3,
+      "pass_group": 242,
+      "total": 251,
+      "unobserved": 4
+    },
+    "profile/account-archive-research-v1": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 70,
+      "total": 70,
+      "unobserved": 0
+    },
+    "profile/cell-p2p-v1": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 7,
+      "total": 7,
+      "unobserved": 0
+    },
+    "profile/checkpoint-tile-v1": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 1,
+      "total": 1,
+      "unobserved": 0
+    },
+    "profile/continuity-v1": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 1,
+      "pass_body_only": 0,
+      "pass_group": 13,
+      "total": 14,
+      "unobserved": 0
+    },
+    "profile/evaluation-v1": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 1,
+      "total": 1,
+      "unobserved": 0
+    },
+    "profile/history-state-resource-bounds": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 2,
+      "pass_body_only": 4,
+      "pass_group": 15,
+      "total": 21,
+      "unobserved": 0
+    },
+    "profile/integer-factor-v2": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 4,
+      "total": 4,
+      "unobserved": 0
+    },
+    "profile/internal-error-identity": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 7,
+      "total": 7,
+      "unobserved": 0
+    },
+    "profile/lifecycle-v2": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 1,
+      "total": 1,
+      "unobserved": 0
+    },
+    "profile/lifecycle-v3": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 1,
+      "total": 1,
+      "unobserved": 0
+    },
+    "profile/lifecycle-v4": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 1,
+      "total": 1,
+      "unobserved": 0
+    },
+    "profile/local-pool-reconciliation": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 3,
+      "total": 3,
+      "unobserved": 0
+    },
+    "profile/model-composition-v4": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 12,
+      "total": 12,
+      "unobserved": 0
+    },
+    "profile/model-evidence-v3": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 3,
+      "total": 3,
+      "unobserved": 0
+    },
+    "profile/model-evolution-v5": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 10,
+      "total": 10,
+      "unobserved": 0
+    },
+    "profile/model-task-windows-v1": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 7,
+      "total": 7,
+      "unobserved": 0
+    },
+    "profile/model-window-history-v1": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 3,
+      "total": 3,
+      "unobserved": 0
+    },
+    "profile/native-authenticated-storage-v1": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 2,
+      "pass_body_only": 0,
+      "pass_group": 63,
+      "total": 65,
+      "unobserved": 0
+    },
+    "profile/native-cell-task-computation-dev-v1": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 10,
+      "total": 10,
+      "unobserved": 0
+    },
+    "profile/native-evaluation-quorum-v2": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 9,
+      "total": 9,
+      "unobserved": 0
+    },
+    "profile/native-growth-reference-v2": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 1,
+      "pass_body_only": 0,
+      "pass_group": 3,
+      "total": 4,
+      "unobserved": 0
+    },
+    "profile/native-local-budget-obligations-v1": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 6,
+      "total": 6,
+      "unobserved": 0
+    },
+    "profile/protected-hello-handoff": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 1,
+      "total": 1,
+      "unobserved": 0
+    },
+    "profile/public-intake-v3-r10": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 20,
+      "total": 21,
+      "unobserved": 1
+    },
+    "profile/w1-verifier-equivalence": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 0,
+      "pass_body_only": 0,
+      "pass_group": 48,
+      "total": 52,
+      "unobserved": 4
+    },
+    "profiles": {
+      "error": 0,
+      "failed": 0,
+      "ignored": 3,
+      "pass_body_only": 4,
+      "pass_group": 303,
+      "total": 315,
+      "unobserved": 5
+    },
+    "python": {
+      "error": 0,
+      "failed": 1,
+      "ignored": 0,
+      "pass_body_only": 7,
+      "pass_group": 356,
+      "total": 365,
+      "unobserved": 1
+    },
+    "rust": {
+      "error": 0,
+      "failed": 1,
+      "ignored": 5,
+      "pass_body_only": 18,
+      "pass_group": 244,
+      "total": 273,
+      "unobserved": 5
+    }
+  },
+  "head": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "operations_without_selectors": [
+    "M16.TrainCompatibleCandidate"
+  ]
+}
