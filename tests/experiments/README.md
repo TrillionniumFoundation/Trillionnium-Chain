@@ -74,6 +74,12 @@ transactions and useful model outcomes have different denominators.
 | How do credit and block-count floors differ? | [Conditional interval bounds](credit_count_windows/README.md) | An assumed two-thirds share on one vector gives counts 43, 54 or 60 depending on interval coverage. No share was established. |
 | Can two required replay owners process at once? | [Paired receiver barrier](paired_receiver_barrier/README.md) | Parallel per-height replay reduced elapsed time in 16 pairs. Both owners performed their full checks. |
 | How often did simultaneous consumers obtain whole versions? | [Concurrent BEP52 clients](cell_bep52_fanout/README.md) | With three local sources, 99/120 concurrent fresh opens delivered complete versions. Two alternative source policies each reached 120/120. |
+| Which progress survives a planned stop? | [Reader recovery](paired_reader_recovery/README.md) | 100 stops across 13 two-owner histories retained 2,560 unique receipts per history. |
+| Does a separate process remove source-open contention? | [Process delivery](cell_bep52_processes/README.md) | Three fresh opens failed before payload. Pre-opened controls all delivered. Offline reads succeeded with current permission. |
+| Which current review rows have matching named source? | [V10 public ledger](source_review_scope/README.md) | 488 of 642 rows refer to a log and a matching file identity. This count gives no assurance of execution. |
+| Does a progress checkpoint save total time? | [Bounded application reads](reader_checkpoint/README.md) | Rechecking fewer rows under added assumptions reduced scan time. Retaining full checks cost more time in four pairs. |
+| Which pieces survive an orderly transfer stop? | [Partial delivery](cell_bep52_resume/README.md) | 36 interrupted runs retained all verified pieces. Their usefulness depended on the next version. |
+| Can a transaction cache reduce block traffic? | [Native packet reconstruction](packet_relay_cost/README.md) | Reusing existing transactions saved post-production bytes. Sending them just to prime the cache increased total traffic. |
 
 ## Offline readback
 
@@ -201,6 +207,15 @@ python3 -B "$d"/credit_count_windows/evaluate.py
 python3 -B "$d"/paired_receiver_barrier/test_pairs.py
 python3 -B "$d"/paired_receiver_barrier/verify.py
 python3 -B "$d"/cell_bep52_fanout/audit.py --brief
+python3 -B "$d"/paired_reader_recovery/test_recovery.py
+python3 -B "$d"/paired_reader_recovery/verify.py
+python3 -B "$d"/cell_bep52_processes/audit.py --brief
+python3 -B "$d"/source_review_scope/test_scope.py
+python3 -B "$d"/reader_checkpoint/test_checkpoint.py
+python3 -B "$d"/reader_checkpoint/audit.py
+python3 -B "$d"/cell_bep52_resume/audit.py --brief
+python3 -B "$d"/packet_relay_cost/test_relay.py
+python3 -B "$d"/packet_relay_cost/verify.py
 python3 -B formal/throughput-v1/test_release_capacity.py
 python3 -B formal/throughput-v1/test_release_admission.py
 ```
