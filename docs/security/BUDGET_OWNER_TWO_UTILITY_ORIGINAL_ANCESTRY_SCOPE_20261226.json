@@ -1,0 +1,105 @@
+{
+  "external_native_qualified": false,
+  "full_local_disposition_sha256": "0b3efbd4374a45d3257473b458012fb9ad59b586478d90cf9edb4199acb2ad91",
+  "heads": [
+    "88d8c306c6edff9a843850113d617b879e02f219",
+    "8d147847cbfc2f8c85bef54a9ff0de162aef41f4",
+    "8276a9f3b65985deefecc99afa8a15384cdcb847",
+    "d4ce4d422137473ead25424bae4783676f99ed8d"
+  ],
+  "ledgers": [
+    "2b4718451b6be75126d7fad13fec2b3a1cbe4e5356bf1533ad8e0564fe7a9046",
+    "3f0fd51f818a0139f19248cb5f004755efc71b7d534c0c6a09fafda8d3c278f1",
+    "4abafb174d2bd48dff0873f5121b6fd2ed8d983cc7bccd3b54f8bc6d991cf549",
+    "2a25ee6cee145892e0614464efdd8fca42a443df5271cf0a543f7e69728a5d89"
+  ],
+  "local_current_parent": "432cb9c2b9aaa789402446ea22e0037af5a0316b",
+  "per_original": [
+    {
+      "actual_active_deltas_count": 31,
+      "actual_active_deltas_sha256": "f2a798f39f9c4d96cb42fe5f0a702915ffbdacd5118689f6d7069b687bbbf9f1",
+      "actual_merge_bases": [
+        "7b84a9b008bd8f2237b8b1edb086b88cbb14e050"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "307e51565b8a7758bc1ea6a2cfec650152752dc6",
+      "dispositions": {
+        "frozen historical source map/checker, absent current active base; no repin or restoration; hosted owns versioned successor source envelope": 2,
+        "historical ancestor metadata/raw identity retained only in original Git ancestry; no raw retrieval or source restoration": 26,
+        "historical task plan section original ancestor; current separate source-scoped document": 1,
+        "original exact source fixture + current approved scoped successor": 2
+      },
+      "local_preview_merge": "96bdf33b604bf43a42ec9ae06ec7a32754bf9684",
+      "merge_log_sha256": "3741c2235ca115cf0dbf05e4a99b54ae8c5d56e4773ec144e0cb93958b0667f3",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "88d8c306c6edff9a843850113d617b879e02f219",
+      "parent": "432cb9c2b9aaa789402446ea22e0037af5a0316b",
+      "resolved_tree": "9f1dcaabd2ad4ef60bdd7595bb38f7746419cb1f",
+      "source_tree": "bb0ac632a5bf188ef03d9d62547dd4c300db8770"
+    },
+    {
+      "actual_active_deltas_count": 46,
+      "actual_active_deltas_sha256": "3a6a545a2c7d28ea5ffabf1e8dec92f3995915a59526dc7a6c687448aee343f8",
+      "actual_merge_bases": [
+        "98a5b3d09ce9c55619c05ae6e72670803c33e16e"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "f3e7f9c62d85a4a774cc491233c86c493345ea14",
+      "dispositions": {
+        "DORMANT_OLD_FUNDED_WORKFLOW_ONLY_TOOLCHAIN_HOME_ISOLATION": 1,
+        "HISTORICAL_EXACT_ORIGINAL_SUBSET9_ACTUAL": 1,
+        "HISTORICAL_EXACT_PATH_ONLY_RAW_OR_PRIVATE_CROSS_REPO_HOLD": 41,
+        "HISTORICAL_HOST_READER_PURE_SYNTHETIC_CONTROLS_ACTUAL": 1,
+        "HISTORICAL_SOURCE_MAP_OLD_OWNER_RETAIN_CURRENT_STRICT_SUCCESSOR": 2
+      },
+      "local_preview_merge": "a9cda26ab7b121e67cf3271605f8cbe53cedfe13",
+      "merge_log_sha256": "07a213b298e7b8bbd3f269f7ffc6cf236dc1db5874f2bf0e90b4e35f55b6bcb9",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "8d147847cbfc2f8c85bef54a9ff0de162aef41f4",
+      "parent": "96bdf33b604bf43a42ec9ae06ec7a32754bf9684",
+      "resolved_tree": "9f1dcaabd2ad4ef60bdd7595bb38f7746419cb1f",
+      "source_tree": "8bba8d5322aab8b30d129809f53e25ae0cb83d01"
+    },
+    {
+      "actual_active_deltas_count": 5,
+      "actual_active_deltas_sha256": "edf18a8d6c1a94126396df155b89ea5870c3483c7d9b38dc6116115fd122faea",
+      "actual_merge_bases": [
+        "679cfd74935fc9c3dec0dfdb85f9b15330ce22b8"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "988e2e723690529453a7827c67a63c13279dd466",
+      "dispositions": {
+        "DORMANT_PUBLIC_SAVED_SNAPSHOT_METADATA_SOURCE_ONLY": 5
+      },
+      "local_preview_merge": "08d3ab7cbdf515fa630f81584170f23d5ea2cb68",
+      "merge_log_sha256": "7b47627c13415214d0acfe3e85344734b5e8e5e439f695e575b4fc250a2ea237",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "8276a9f3b65985deefecc99afa8a15384cdcb847",
+      "parent": "a9cda26ab7b121e67cf3271605f8cbe53cedfe13",
+      "resolved_tree": "9f1dcaabd2ad4ef60bdd7595bb38f7746419cb1f",
+      "source_tree": "40676beae8df91832199e6c7abdf87177a817e9b"
+    },
+    {
+      "actual_active_deltas_count": 4,
+      "actual_active_deltas_sha256": "8ea1c56f4f830e161e309a5076eb16c985d6419b8e34618217845f7f75d1678f",
+      "actual_merge_bases": [
+        "9321c2819a4c1f01597d0a9e9c1a6e2395f049e3"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "d3f32ff06d1103cef436d0ab1cd5555333e62fc2",
+      "dispositions": {
+        "DORMANT_PUBLIC_AGGREGATE_PURE_ARITHMETIC_RESEARCH_ONLY": 4
+      },
+      "local_preview_merge": "45a6a6dabf80c8f65495f94c665a462f985645bc",
+      "merge_log_sha256": "56703f82f315d7f8b2e46c29c9bcf5db48d2af3d627a57cbea6f918fe86a009b",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "d4ce4d422137473ead25424bae4783676f99ed8d",
+      "parent": "08d3ab7cbdf515fa630f81584170f23d5ea2cb68",
+      "resolved_tree": "9f1dcaabd2ad4ef60bdd7595bb38f7746419cb1f",
+      "source_tree": "b92479c1c627a138386027560f2d0e721e1b14ef"
+    }
+  ],
+  "production_activation": false,
+  "schema": "trnm-next6-budget-owner-two-utility-original-ancestry-v1",
+  "scope": "Actual ordinary original ancestry only; current independently qualified budget V3 source-only driver preserved, no prior faulty native subject or evidence restored; owner source current hold, newest public utility dormant exact arithmetic and saved metadata replay only, no original raw/training/production authority. Current active tree and HIA unchanged."
+}

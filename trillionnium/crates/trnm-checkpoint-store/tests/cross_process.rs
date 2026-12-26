@@ -1,3 +1,5 @@
+#![cfg(unix)]
+
 use std::{
     fs,
     os::unix::fs::PermissionsExt,
@@ -191,6 +193,30 @@ fn daemon_cold_restart_requires_external_pin_and_rejects_complete_snapshot_rollb
     );
     assert_eq!(live_head.record_count(), 2);
     drop(child);
+
+    #[cfg(not(target_os = "linux"))]
+    {
+        // The stale-socket liveness probe is intentionally Linux-only:
+        // ECONNREFUSED does not establish owner death on other Unix kernels.
+        // First verify the real refusal, then this test's owner (which has
+        // killed and reaped its own synthetic child) removes only its known
+        // disposable socket. Do not change production stale recovery policy.
+        let before_log = fs::read(&log).unwrap();
+        let before_anchor = fs::read(&anchor).unwrap();
+        let refused = failed_command(
+            Command::new(binary)
+                .arg("reopen")
+                .arg(&socket)
+                .arg(&log)
+                .arg(&expected_file),
+        );
+        assert!(String::from_utf8_lossy(&refused.stderr)
+            .contains("safe stale checkpoint socket recovery is only supported on Linux"));
+        assert!(socket.exists());
+        assert_eq!(fs::read(&log).unwrap(), before_log);
+        assert_eq!(fs::read(&anchor).unwrap(), before_anchor);
+        fs::remove_file(&socket).unwrap();
+    }
 
     // Healthy real-process restart consumes exactly the external input.
     let restarted = daemon(

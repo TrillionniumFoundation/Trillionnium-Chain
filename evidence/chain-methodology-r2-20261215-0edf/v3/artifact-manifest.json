@@ -1,0 +1,128 @@
+{
+  "archive_members": 23,
+  "base_public_research_commit": "23cc76059e2faf993361a4c01b402ca77829715a",
+  "content_files": 21,
+  "existing_studies_reexecuted_for_publication": false,
+  "files": [
+    {
+      "bytes": 9126,
+      "path": "finite-cohort-batch-v1/REPORT_ZH.md",
+      "sha256": "0de407f54ffb90c1aad2be4d004b7353c9959fc7a141cc1dd00970a3206ff9f0"
+    },
+    {
+      "bytes": 1719,
+      "path": "finite-cohort-batch-v1/artifact-manifest.json",
+      "sha256": "59eaf0ecee8886d8d7ae12bfeea5ec3f8cdaa5f2854e0d10946bfbd9f8577ced"
+    },
+    {
+      "bytes": 5882,
+      "path": "finite-cohort-batch-v1/base-study.py",
+      "sha256": "3312dd454e67b3744c2863a09efe7a55cc0e561e1e22e2bbec4d38889631fb84"
+    },
+    {
+      "bytes": 3593,
+      "path": "finite-cohort-batch-v1/derived-cost-tradeoffs.json",
+      "sha256": "4d96354d9fe51c27da8914bdc85533249073f6345137bdbd6161daa4fde38ce1"
+    },
+    {
+      "bytes": 438,
+      "path": "finite-cohort-batch-v1/execution.json",
+      "sha256": "48976ed463581e28b99e67888a5ec1341fd18260d3a8975bc7b57d99af6dc458"
+    },
+    {
+      "bytes": 0,
+      "path": "finite-cohort-batch-v1/original.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 430,
+      "path": "finite-cohort-batch-v1/original.stdout",
+      "sha256": "e48c633eb67b85c20ed6ed368eabed56a40d5328030bf132b9fa686716006c3e"
+    },
+    {
+      "bytes": 596,
+      "path": "finite-cohort-batch-v1/preexecution-freeze.json",
+      "sha256": "c37c65598aa1cffbd7f37396708f48c5c7d553e69fa0bea76aaa1070a88471fd"
+    },
+    {
+      "bytes": 1704,
+      "path": "finite-cohort-batch-v1/preregistration.json",
+      "sha256": "92921d3657e4dc082b5b723c00f54c27604e0fcb6a2b28ddc051228234863b44"
+    },
+    {
+      "bytes": 153161,
+      "path": "finite-cohort-batch-v1/results.json",
+      "sha256": "96480e1ada434d382d53a686148209dbf2bb0a54eececec28fa1687b42331259"
+    },
+    {
+      "bytes": 4175,
+      "path": "finite-cohort-batch-v1/study_batch.py",
+      "sha256": "e68f5fec11e5ccd97b9bcf015a9aafc884f7624adddfbcf67bc21898e07cfbb7"
+    },
+    {
+      "bytes": 4727,
+      "path": "finite-cohort-v1/CONDITIONAL_PROFILE_ZH.md",
+      "sha256": "c0cc57f6b5c226d667fb78bfcd698bce5f45e20af6c8e5e05f27e2d6a47262c7"
+    },
+    {
+      "bytes": 1229,
+      "path": "finite-cohort-v1/CONTRACT_CLARIFICATIONS_V1.md",
+      "sha256": "2099851418b4556ecd7ecff4b99431f75d9bd5d90eec3bee116c563a7f386178"
+    },
+    {
+      "bytes": 1580,
+      "path": "finite-cohort-v1/artifact-manifest.json",
+      "sha256": "84f341b31a98d91f471e648ed77ac4238244590714d0c8dfde7c96e8f3e6b164"
+    },
+    {
+      "bytes": 550,
+      "path": "finite-cohort-v1/execution.json",
+      "sha256": "98a081fdf9fefa1be8425e778e70786e66068366364d35aa5b2c6a242a4c05e2"
+    },
+    {
+      "bytes": 0,
+      "path": "finite-cohort-v1/original.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 550,
+      "path": "finite-cohort-v1/original.stdout",
+      "sha256": "fad3a65b817b3ad506187d09fcdd4168168a051cf3ed674361277050bd3835db"
+    },
+    {
+      "bytes": 436,
+      "path": "finite-cohort-v1/preexecution-freeze.json",
+      "sha256": "fb5ae8e3710cc7846c8a8e79c2b2df04dc6a9559792d2c31f6f1c39f29a7ecb3"
+    },
+    {
+      "bytes": 1693,
+      "path": "finite-cohort-v1/preregistration.json",
+      "sha256": "9ae57639406abc155fe447f0ffd2d843f27f0e1df505d43b978201a82e98c53f"
+    },
+    {
+      "bytes": 521971,
+      "path": "finite-cohort-v1/results.json",
+      "sha256": "2b7912a413e0d7b6a959fa25638c2f05d9af4079ec3478eba8f4be06d9ee7223"
+    },
+    {
+      "bytes": 5882,
+      "path": "finite-cohort-v1/study.py",
+      "sha256": "3312dd454e67b3744c2863a09efe7a55cc0e561e1e22e2bbec4d38889631fb84"
+    }
+  ],
+  "native_executed": false,
+  "native_test_logs_included": false,
+  "operator_account_or_runtime_logs_included": false,
+  "original_results_preserved": true,
+  "payload_bytes": 719442,
+  "private_hepta_source_included": false,
+  "private_source_pins_included": false,
+  "production": false,
+  "raw_security_advisory_or_exploit_included": false,
+  "real_dataset_or_uniform_sampler_qualified": false,
+  "real_model_uniform_interaction_bounds_proved": false,
+  "risk_wire_deployed": false,
+  "risk_wire_effects_mask": 0,
+  "schema": "chain-public-finite-cohort-evidence-v3",
+  "whole_distributed_fwer_qualified": false
+}

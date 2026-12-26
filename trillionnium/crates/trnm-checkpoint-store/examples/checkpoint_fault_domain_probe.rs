@@ -5,6 +5,7 @@
 //! A second host must actually retain and return the fresh pin to establish the
 //! limited two-host observation; two local directories alone do not do that.
 
+#[cfg(unix)]
 use std::{
     env,
     error::Error,
@@ -14,16 +15,20 @@ use std::{
     process::ExitCode,
 };
 
+#[cfg(unix)]
 use trnm_checkpoint_store::{
     read_external_journal_checkpoint_v1, write_new_external_journal_checkpoint_v1,
     ExternalCheckpointAuthorityV2,
 };
+#[cfg(unix)]
 use trnm_checkpoint_types::{
     BlockId, EffectWatermarkV2, ExternalCheckpointFieldsV2, ExternalCheckpointV2, StateRoot,
 };
 
+#[cfg(unix)]
 type ProbeResult<T> = Result<T, Box<dyn Error>>;
 
+#[cfg(unix)]
 fn checkpoint(
     generation: u64,
     previous: [u8; 32],
@@ -56,6 +61,7 @@ fn checkpoint(
     })?)
 }
 
+#[cfg(unix)]
 fn new_private_directory(path: &Path) -> ProbeResult<()> {
     // Deliberately no create_dir_all and no overwrite of an existing namespace.
     fs::create_dir(path)?;
@@ -63,6 +69,7 @@ fn new_private_directory(path: &Path) -> ProbeResult<()> {
     Ok(())
 }
 
+#[cfg(unix)]
 fn prepare(root: &Path, state_root: [u8; 32]) -> ProbeResult<()> {
     if !root.is_absolute() {
         return Err("probe directory must be absolute".into());
@@ -98,6 +105,7 @@ fn prepare(root: &Path, state_root: [u8; 32]) -> ProbeResult<()> {
     Ok(())
 }
 
+#[cfg(unix)]
 fn verify(log: &Path, pin: &Path) -> ProbeResult<()> {
     let expected = read_external_journal_checkpoint_v1(pin)?;
     let owner = ExternalCheckpointAuthorityV2::reopen_with_external_checkpoint(log, expected)?;
@@ -112,6 +120,7 @@ fn verify(log: &Path, pin: &Path) -> ProbeResult<()> {
     Ok(())
 }
 
+#[cfg(unix)]
 fn run() -> ProbeResult<()> {
     let arguments: Vec<_> = env::args_os().skip(1).collect();
     match arguments.as_slice() {
@@ -126,6 +135,7 @@ fn run() -> ProbeResult<()> {
     }
 }
 
+#[cfg(unix)]
 fn main() -> ExitCode {
     match run() {
         Ok(()) => ExitCode::SUCCESS,
@@ -134,4 +144,10 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+#[cfg(not(unix))]
+fn main() -> std::process::ExitCode {
+    eprintln!("checkpoint_fault_domain_probe status=refused error=requires Unix private checkpoint authority semantics");
+    std::process::ExitCode::FAILURE
 }

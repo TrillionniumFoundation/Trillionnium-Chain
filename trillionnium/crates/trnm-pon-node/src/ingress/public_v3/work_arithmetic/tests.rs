@@ -48,6 +48,36 @@ fn arithmetic_profile_has_exact_separate_bytes_and_rejects_cross_profile_challen
         (
             &raw,
             &raw_cookie,
+            "af19bd40e20d1ad8f9ab010c6b40bd26e38a2dfff8105d1af2c92a2b8dcd8a94",
+        ),
+        (
+            &raw,
+            &raw_cookie,
+            "f42c4a65fe07c39b2ec4349231742f20714f4d9b0c12842ff6cb30cdb2e04748",
+        ),
+        (
+            &raw,
+            &raw_cookie,
+            "eac3a96f115592a98d5ebea84ef80b7752f8abbc4270ef7cc6d1e4050510505e",
+        ),
+        (
+            &arithmetic,
+            &arithmetic_cookie,
+            "37a27527894ee8fae2149d33f2e7ad425d55ae3552d630675637620c6de683ae",
+        ),
+        (
+            &arithmetic,
+            &arithmetic_cookie,
+            "82f9ad5d5398fce56e8cb3a4e3dbb98293b1a4d3d4a998caa0578997267cdba6",
+        ),
+        (
+            &arithmetic,
+            &arithmetic_cookie,
+            "667cdcf6e494b3b8339e917561e792491dd2afc36b5c3177c765dfc3966f9ebd",
+        ),
+        (
+            &raw,
+            &raw_cookie,
             "0f3f0e42d13eb44419c55538198d7bee00206d62c067287e0b9dada7e9d19751",
         ),
         (

@@ -1,3 +1,5 @@
+#![cfg(unix)]
+
 //! Public-API regressions: these also compile against the unpatched adapter.
 
 use std::{
@@ -313,10 +315,17 @@ fn assert_copied_lease_refusal(second: &mut Daemon, socket: &Path, original: u64
         if let Some(status) = second.child.try_wait().unwrap() {
             assert!(!status.success(), "second owner unexpectedly succeeded");
             let stderr = second.stderr();
+            // Linux performs the bounded liveness probe. Other Unix kernels
+            // deliberately refuse all automatic stale-socket inference. Both
+            // must preserve the original live listener and reject this owner.
+            let expected = if cfg!(target_os = "linux") {
+                "checkpoint socket listener is still live"
+            } else {
+                "safe stale checkpoint socket recovery is only supported on Linux"
+            };
             assert!(
-                stderr.contains("lock checkpoint socket owner")
-                    && stderr.contains("checkpoint socket listener is still live"),
-                "copied record was not rejected by the live-listener probe: {stderr}"
+                stderr.contains("lock checkpoint socket owner") && stderr.contains(expected),
+                "copied record was not rejected by the platform ownership policy: {stderr}"
             );
             break;
         }

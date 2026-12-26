@@ -25,6 +25,7 @@ class ProofProfileBindingTests(unittest.TestCase):
         cls.mapping = json.loads((ROOT / binding.MAPPING).read_bytes())
         cls.system = json.loads((ROOT / binding.lifetime.DEFAULT_MANIFEST).read_bytes())
         cls.paths = {binding.DEFAULT_MANIFEST, binding.MAPPING,
+                     binding.upstream.current_mapping.CONTRACT,
                      binding.lifetime.DEFAULT_MANIFEST, binding.upstream.DEFAULT_MANIFEST}
         cls.paths.update(row['path'] for group in ('project_files', 'saved_v2_files', 'audit_helpers')
                          for row in cls.mapping[group])
@@ -68,6 +69,11 @@ class ProofProfileBindingTests(unittest.TestCase):
             'queries': 50, 'inverse_rate': 4, 'folding_factor': 16, 'final_min_degree': 256,
         })
         self.assertIs(result['candidate_profile_identity_matched'], False)
+        self.assertIs(result['current_source_continuation_verified'], True)
+        self.assertEqual(result['preceding_profile_descriptor_sha256'],
+                         binding.PRECEDING_PROFILE_DESCRIPTOR_SHA256)
+        self.assertEqual(result['current_source_mapping_sha256'],
+                         binding.upstream.current_mapping.CONTRACT_SHA256)
         self.assertEqual(len(result['open_obligations']), 15)
         self.assertTrue(all(row['state'] == 'UNRESOLVED' for row in result['open_obligations']))
         self.assertIsNone(result['actual_lifetime_failure_bound'])
@@ -92,6 +98,8 @@ class ProofProfileBindingTests(unittest.TestCase):
         result = binding.inspect(ROOT)
         self.assertEqual(result['status'], 'PROFILE_BOUND_UPSTREAM_REVOKED_HOLD')
         self.assertIs(result['current_proof_use_eligible'], False)
+        self.assertEqual(result['preceding_profile_descriptor_sha256'],
+                         '2b107d47346897e951fe690b154ec6e927ce22de5b422fc52379df48fdd15cb4')
 
     def test_upstream_withdrawal_uses_the_same_real_profile_and_artifact_bytes(self):
         result = binding.inspect(ROOT)
@@ -160,7 +168,7 @@ class ProofProfileBindingTests(unittest.TestCase):
 
     def test_declared_audit_helpers_are_observed_without_changing_profile_identity(self):
         result = binding.inspect(ROOT, expected_profile_descriptor_sha256=
-                                 '2b107d47346897e951fe690b154ec6e927ce22de5b422fc52379df48fdd15cb4')
+                                 '1e7d82812a38e2c856ad5dfaa333871ea6f63b540ba3d0ddb9bac34e4ae81073')
         for row in self.mapping['audit_helpers']:
             self.assertEqual(result['source_files_sha256'][row['path']], row['sha256'])
         self.assertEqual(result['selected_input_observation_count'], len(self.paths))
@@ -328,6 +336,24 @@ class ProofProfileBindingTests(unittest.TestCase):
         with self.assertRaisesRegex(binding.ProfileError, 'parameters differ'):
             binding.inspect(root)
 
+    def test_missing_current_continuation_cannot_fall_back_to_frozen_mapping(self):
+        root = self.checkout()
+        (root / binding.upstream.current_mapping.CONTRACT).unlink()
+        with self.assertRaisesRegex(binding.SourceReadError, 'missing source'):
+            binding.inspect(root)
+
+    def test_current_continuation_tamper_is_refused_with_old_mapping_unchanged(self):
+        root = self.checkout()
+        path = root / binding.upstream.current_mapping.CONTRACT
+        raw = path.read_bytes()
+        path.write_bytes(raw + b'\n')
+        with self.assertRaisesRegex(binding.upstream.UpstreamSecurityError, 'unreviewed selected current source continuation'):
+            binding.inspect(root)
+
+    def test_frozen_preceding_mode_refuses_changed_actual_source(self):
+        with self.assertRaisesRegex(binding.SourceReadError, 'nonregular/oversize source'):
+            binding.inspect(ROOT, current_source_continuation=False)
+
     def test_missing_saved_receipt_has_no_source_or_git_fallback(self):
         root = self.checkout()
         (root / 'evidence/pon-w1-full-v2-20261105/succinct.bin').unlink()
@@ -375,6 +401,7 @@ class ProofProfileBindingTests(unittest.TestCase):
 
     def test_wrong_candidate_profile_descriptor_is_refused(self):
         for digest in ('0' * 64,
+                       '2b107d47346897e951fe690b154ec6e927ce22de5b422fc52379df48fdd15cb4',
                        '9e5766a7eb14cb972531e12aa0be6d21a1e545400d89add72656b63c0f6407ad',
                        'da0c97f1c549e10ecfc066f6b0a9721147dc3d430eab6f53d502cbc7b91dd48c',
                        '89e80683454b5b5e0152c0454602f0cf631e88ab1da62aaac18a350391fdaf69'):

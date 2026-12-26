@@ -1,0 +1,29 @@
+{
+  "bytes": 53396192,
+  "ended_unix_ns": 1797594899342125250,
+  "members": [
+    {
+      "bytes": 15044744,
+      "name": "cargo-risczero",
+      "path": "/home/qian-qi/trnm-w1-current-v3-20261218-tools/cargo-risczero",
+      "sha256": "5a537ac2a00f67603737d1f059e532ecda8c4c1a52b73cd1ef5a4314546019af",
+      "version_returncode": 2,
+      "version_stderr": "error: unexpected argument '--version' found\n\nUsage: cargo <COMMAND>\n\nFor more information, try '--help'.\n",
+      "version_stdout": ""
+    },
+    {
+      "bytes": 81308904,
+      "name": "r0vm",
+      "path": "/home/qian-qi/trnm-w1-current-v3-20261218-tools/r0vm",
+      "sha256": "5cbe854677218af734a28f47df71daf43bf552c124a296300ef724ddb726fe6a",
+      "version_returncode": 0,
+      "version_stderr": "",
+      "version_stdout": "risc0-r0vm 3.2.0\n"
+    }
+  ],
+  "migration_approved": false,
+  "schema": "TRNM-W1-CURRENT-V3-OFFICIAL-BACKEND1",
+  "sha256": "76a7b1459ebbf5ec664f8ab4d7b8d69735eaa993ec0fa444156e581aec03dbfc",
+  "started_unix_ns": 1797594878120060187,
+  "url": "https://github.com/risc0/risc0/releases/download/v3.2.0/cargo-risczero-x86_64-unknown-linux-gnu.tgz"
+}

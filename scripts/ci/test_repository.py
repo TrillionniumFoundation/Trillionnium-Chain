@@ -4,6 +4,87 @@ from __future__ import annotations
 import copy,json,pathlib,shutil,tempfile,unittest
 from check_repository import ROOT,Invalid,check,graph_acyclic,no_promotion,unique,check_mainline_consensus_research_claim,load,contained
 
+class RepositoryDocumentScopeTests(unittest.TestCase):
+    """Authored source-scan regression; no original raw capture exception."""
+
+    def setUp(self):
+        from check_repository import FROZEN_MAINLINE_CONSENSUS_RESEARCH
+        self.temporary=tempfile.TemporaryDirectory(prefix='trnm-doc-scan-synthetic-')
+        self.addCleanup(self.temporary.cleanup)
+        self.root=pathlib.Path(self.temporary.name)
+
+        # Minimal ordinary source contract through the actual repository walk.
+        # The unrelated workflow/CI checks are deliberately absent afterwards,
+        # so this cannot be mistaken for a complete repository PASS.
+        self.put_json('config/portability-inventory-v1.json', {
+            'runtime_implemented':False,'old_protocol_compatibility':False,
+            'packages':[{'package':'trnm-synthetic','module':'M00',
+                         'path':'trillionnium/crates/trnm-synthetic',
+                         'consensus_authority':False,'production_activation':False}]})
+        self.put('trillionnium/Cargo.toml','[workspace]\nmembers=["crates/trnm-synthetic"]\n')
+        self.put('trillionnium/crates/trnm-synthetic/Cargo.toml',
+                 '[package]\nname="trnm-synthetic"\nversion="0.1.0"\n')
+        self.put('trillionnium/crates/trnm-synthetic/src/lib.rs','pub fn fixture() {}\n')
+        self.put('trillionnium/Cargo.lock','[[package]]\nname="trnm-synthetic"\nversion="0.1.0"\n')
+        self.put_json('config/consensus-mainline.json',FROZEN_MAINLINE_CONSENSUS_RESEARCH)
+        self.put_json('config/pon-nakamoto-v1.json',{
+            'selected_development_target':'pon-nakamoto-v1',
+            'fork_choice':'maximum-fully-validated-cumulative-required-work',
+            'validator_voting':False,'quality_weighted_chainwork':False,
+            'automatic_bft_fallback':False,'automatic_hash_only_fallback':False,
+            'work_profile':{
+                'status':'implemented-experimental-not-security-qualified',
+                'concrete_profile_id':'pon-matmul-transcript-64-v1',
+                'canonical_codec_frozen':True,'codec_scope':'experimental-genesis-only',
+                'cost_hardness_accepted':False,'independent_verifier':False,
+                'quality_is_work':False,'historical_training_is_fresh_work':False},
+            'implementation':{key:False for key in (
+                'runtime_implemented','work_profile_qualified','public_model_efficacy_measured',
+                'public_model_product_loop_accepted','reorg_external_effects_qualified',
+                'independent_security_accepted','independent_economics_accepted')},
+            'retirement':{'history_only':True,'old_protocol_decoders_present':False},
+            'module_targets':[{'id':f'M{i:02d}','technical_spec':'docs/fixture.md'}
+                              for i in range(18)]})
+        self.put('docs/fixture.md','# Ordinary synthetic source fixture\n')
+        (self.root/'docs/protocol').mkdir()
+
+    def put(self,relative,body):
+        path=self.root/relative
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_text(body,encoding='utf-8')
+        return path
+
+    def put_json(self,relative,value):
+        return self.put(relative,json.dumps(value))
+
+    def test_similarly_named_checker_or_inventory_is_not_exempt(self):
+        # Establish that the synthetic baseline reaches the later, deliberately
+        # absent workflow, without faking any downstream repository result.
+        with self.assertRaises(FileNotFoundError) as absent:
+            check(self.root)
+        self.assertTrue(str(absent.exception.filename).endswith('trnm-required-baseline.yml'))
+        for relative in ('scripts/ci/check_repository_injected.json',
+                         'scripts/ci/test_repository_injected.json',
+                         'config/portability-inventory-injected.json'):
+            with self.subTest(relative=relative):
+                path=self.put(relative,'')
+                try:
+                    with self.assertRaises(Invalid) as raised:
+                        check(self.root)
+                    self.assertIn('invalid JSON '+str(path),str(raised.exception))
+                finally:
+                    path.unlink()
+
+    def test_unregistered_stdout_json_is_strict_with_path_diagnostics(self):
+        path=self.root/'unregistered.stdout.json'
+        for raw in (b'',b'{"value":NaN}',b'{"value":1,"value":2}',b'{"value":1e309}',b'\xff'):
+            with self.subTest(raw=raw):
+                path.write_bytes(raw)
+                with self.assertRaises(Invalid) as raised:load(path)
+                self.assertIn('invalid JSON '+str(path),str(raised.exception))
+        path.write_bytes(b'{"runtime_implemented":false}')
+        self.assertIs(load(path)['runtime_implemented'],False)
+
 class EvidenceBoundaryTests(unittest.TestCase):
     def test_current_claims_are_unactivated(self):
         no_promotion(json.loads((ROOT/'config/consensus-mainline.json').read_text()))
@@ -44,6 +125,24 @@ class EvidenceBoundaryTests(unittest.TestCase):
                 with self.subTest(value=value):
                     path.write_text('{"quantum_security_bits":'+value+'}')
                     with self.assertRaises(Invalid):load(path)
+    def test_unregistered_raw_like_json_names_do_not_bypass_strict_intake(self):
+        # Retain the ordinary refusal/positive controls of the old
+        # historical-capture scanner without admitting any old raw exception.
+        # A filename resembling a capture cannot grant parsing authority.
+        with tempfile.TemporaryDirectory(prefix='trnm-strict-json-names-') as temporary:
+            root=pathlib.Path(temporary)
+            for name in ('policy.json','host-source-after.json','host-source-after-copy.json'):
+                path=root/name
+                for raw in ('','{"source":','{"value":NaN}'):
+                    with self.subTest(name=name,raw=raw):
+                        path.write_text(raw)
+                        with self.assertRaises((Invalid,json.JSONDecodeError)):
+                            load(path)
+                path.write_text('{"runtime_implemented":false,"release_ready":false}')
+                data=load(path)
+                self.assertIs(data['runtime_implemented'],False)
+                self.assertIs(data['release_ready'],False)
+                no_promotion(data)
     def test_extreme_json_exponents_are_not_policy_numbers(self):
         with tempfile.TemporaryDirectory(prefix='trnm-pq-exponent-') as temporary:
             path=pathlib.Path(temporary)/'policy.json'

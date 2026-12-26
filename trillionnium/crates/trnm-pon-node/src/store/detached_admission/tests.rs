@@ -1326,3 +1326,239 @@ fn held_parent_continuation_checks_original_owner_epoch_and_current_clock() {
 #[cfg(target_os = "linux")]
 #[path = "prepared_held_native_completion_tests.rs"]
 mod native_completion_controls;
+
+// Adapt the historical executed-delta controls to the current full union.
+// This is native lifecycle conformance, not a changed-row fast path or an
+// elapsed-time/Host-CPU qualification. Every original union position remains.
+mod full_union_persistence {
+    use super::*;
+    use std::collections::BTreeSet;
+
+    fn facts(node: &Node) -> BTreeMap<String, Vec<Vec<String>>> {
+        let tables = node
+            .db
+            .prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")
+            .unwrap()
+            .query_map([], |row| row.get::<_, String>(0))
+            .unwrap()
+            .collect::<rusqlite::Result<Vec<_>>>()
+            .unwrap();
+        tables
+            .into_iter()
+            .map(|table| {
+                assert!(table
+                    .bytes()
+                    .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_'));
+                let mut statement = node.db.prepare(&format!("SELECT * FROM {table}")).unwrap();
+                let columns = statement.column_count();
+                let mut rows = statement
+                    .query_map([], |row| {
+                        (0..columns)
+                            .map(|column| {
+                                row.get::<_, rusqlite::types::Value>(column)
+                                    .map(|value| format!("{value:?}"))
+                            })
+                            .collect::<rusqlite::Result<Vec<_>>>()
+                    })
+                    .unwrap()
+                    .collect::<rusqlite::Result<Vec<_>>>()
+                    .unwrap();
+                rows.sort();
+                (table, rows)
+            })
+            .collect()
+    }
+
+    fn enlarged_settings() -> Settings {
+        let mut settings = Settings::development(Some(1)).unwrap();
+        for index in 0..512 {
+            settings.initial.insert(
+                format!("execution-delta-fixture:{index:04}"),
+                serde_json::json!({"unchanged": index}),
+            );
+        }
+        let root = settings.state_root(&settings.initial).unwrap();
+        settings.genesis = hash(
+            b"genesis",
+            &[
+                &settings.network(),
+                &settings.parameters(),
+                &root,
+                &settings.genesis_time().to_le_bytes(),
+            ],
+        );
+        settings
+    }
+
+    fn literal_union(before: &State, after: &State) -> (usize, Vec<Delta>, Vec<usize>, Vec<usize>) {
+        // The original independent oracle: materialize the complete key union,
+        // canonicalize both cells, and distinguish absence from actual null.
+        let keys: BTreeSet<_> = before.keys().chain(after.keys()).collect();
+        let count = keys.len();
+        let mut rows = Vec::new();
+        let mut changed = Vec::new();
+        let mut unchanged_fixture = Vec::new();
+        for (index, key) in keys.into_iter().enumerate() {
+            let a = before.get(key).map(canonical).transpose().unwrap();
+            let b = after.get(key).map(canonical).transpose().unwrap();
+            if a != b {
+                rows.push((key.clone(), a, b));
+                changed.push(index);
+            } else if key.starts_with("execution-delta-fixture:") {
+                assert!(a.is_some());
+                unchanged_fixture.push(index);
+            }
+        }
+        assert_eq!(unchanged_fixture.len(), 512);
+        assert!(count > 512 && !rows.is_empty() && rows.len() < 10);
+        (count, rows, changed, unchanged_fixture)
+    }
+
+    fn record_union_step(counter: &AtomicUsize, point: ExecutionProgress) {
+        if let ExecutionProgress::PersistenceDelta { index } = point {
+            // Count and order, not merely the existence of a callback.
+            assert_eq!(counter.fetch_add(1, Ordering::Relaxed), index);
+        }
+    }
+
+    #[test]
+    fn held_and_detached_full_union_match_literal_sql_and_cold_reopen() {
+        for authenticated in [false, true] {
+            let directory = tempfile::tempdir().unwrap();
+            let settings = enlarged_settings();
+            let detached_path = directory.path().join("detached");
+            let held_path = directory.path().join("held");
+            let mut detached = open(&detached_path, &settings, authenticated);
+            let mut held = open(&held_path, &settings, authenticated);
+            let candidate = packet(&detached, settings.genesis(), 1, 1, 1001, 0);
+            let outcome = executed(&detached, &candidate);
+            let (union, expected, _, _) =
+                literal_union(&outcome.admission.prior, &outcome.admission.output.state);
+            let detached_steps = AtomicUsize::new(0);
+            let held_steps = AtomicUsize::new(0);
+            let id = detached
+                .commit_shared_admission(
+                    outcome,
+                    1000,
+                    &ExecutionControl::new(
+                        &|point| {
+                            record_union_step(&detached_steps, point);
+                            Ok(())
+                        },
+                        &(),
+                    ),
+                    None,
+                )
+                .unwrap();
+            assert_eq!(
+                held.admit_work_checked_with_progress(
+                    WorkCheckedPacket::verify(candidate).unwrap(),
+                    1000,
+                    &|point| {
+                        record_union_step(&held_steps, point);
+                        Ok(())
+                    },
+                )
+                .unwrap(),
+                id
+            );
+            assert_eq!(detached_steps.load(Ordering::Relaxed), union);
+            assert_eq!(held_steps.load(Ordering::Relaxed), union);
+            assert_eq!(detached.delta_rows(id).unwrap(), expected);
+            assert_eq!(held.delta_rows(id).unwrap(), expected);
+            assert_eq!(facts(&detached), facts(&held));
+            for node in [&mut detached, &mut held] {
+                node.activate_observed(id, 1000).unwrap();
+            }
+            let final_state = detached.read_active().unwrap();
+            let final_facts = facts(&detached);
+            assert_eq!(facts(&held), final_facts);
+            assert_eq!(held.read_active().unwrap(), final_state);
+            drop((detached, held));
+            for path in [&detached_path, &held_path] {
+                let reopened = open(path, &settings, authenticated);
+                assert_eq!(reopened.read_active().unwrap(), final_state);
+                assert_eq!(facts(&reopened), final_facts);
+                assert_eq!(reopened.delta_rows(id).unwrap(), expected);
+            }
+        }
+    }
+
+    #[test]
+    fn changed_and_unchanged_union_checkpoints_cancel_both_native_owners_atomically() {
+        let settings = enlarged_settings();
+        let template = tempfile::tempdir().unwrap();
+        let producer = open(template.path(), &settings, true);
+        let candidate = packet(&producer, settings.genesis(), 1, 1, 1001, 0);
+        let outcome = executed(&producer, &candidate);
+        let (union, _, changed, unchanged) =
+            literal_union(&outcome.admission.prior, &outcome.admission.output.state);
+        drop(outcome);
+        let mut indices: BTreeSet<_> = changed.into_iter().collect();
+        // Real unchanged rows, including a late one, are original cancellation
+        // positions too. Do not replace these with changed-row-only callbacks.
+        indices.extend([unchanged[0], unchanged[256], unchanged[511]]);
+        let stops = indices
+            .into_iter()
+            .map(|index| ExecutionProgress::PersistenceDelta { index })
+            .chain([ExecutionProgress::BeforeDurableCommit])
+            .collect::<Vec<_>>();
+        for detached in [false, true] {
+            for &stop in &stops {
+                let directory = tempfile::tempdir().unwrap();
+                let mut node = open(directory.path(), &settings, true);
+                let before = facts(&node);
+                let state = node.read_active().unwrap();
+                let steps = AtomicUsize::new(0);
+                let reached = AtomicUsize::new(0);
+                let control = |point| {
+                    record_union_step(&steps, point);
+                    if point == stop {
+                        reached.fetch_add(1, Ordering::Relaxed);
+                        Err(Error::new(crate::ErrorCode::PublicRequestCancelled))
+                    } else {
+                        Ok(())
+                    }
+                };
+                let error = if detached {
+                    let outcome = executed(&node, &candidate);
+                    node.commit_shared_admission(
+                        outcome,
+                        1000,
+                        &ExecutionControl::new(&control, &()),
+                        None,
+                    )
+                    .unwrap_err()
+                } else {
+                    node.admit_work_checked_with_progress(
+                        WorkCheckedPacket::verify(candidate.clone()).unwrap(),
+                        1000,
+                        &control,
+                    )
+                    .unwrap_err()
+                };
+                assert!(error.is(crate::ErrorCode::PublicRequestCancelled));
+                assert!(!error.requires_owner_stop());
+                assert_eq!(reached.load(Ordering::Relaxed), 1);
+                assert_eq!(
+                    steps.load(Ordering::Relaxed),
+                    match stop {
+                        ExecutionProgress::PersistenceDelta { index } => index + 1,
+                        ExecutionProgress::BeforeDurableCommit => union,
+                        _ => unreachable!(),
+                    }
+                );
+                assert_eq!(facts(&node), before);
+                assert_eq!(node.read_active().unwrap(), state);
+                drop(node);
+                let mut reopened = open(directory.path(), &settings, true);
+                assert_eq!(facts(&reopened), before);
+                assert_eq!(reopened.read_active().unwrap(), state);
+                assert_eq!(
+                    reopened.admit(&candidate, 1000).unwrap(),
+                    candidate.id().unwrap()
+                );
+            }
+        }
+    }
+}

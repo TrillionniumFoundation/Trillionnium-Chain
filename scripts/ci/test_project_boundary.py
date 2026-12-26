@@ -7,6 +7,7 @@ is used. The same entry point is exercised in dev/audit/staged/push modes.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -19,6 +20,12 @@ ROOT = Path(__file__).resolve().parents[2]
 BRANCH = 'fix/chain-boundary-regression'
 HTTPS = 'https://github.com/TrillionniumFoundation/Trillionnium-Chain'
 ORIGINS = (HTTPS, HTTPS + '.git', 'git@github.com:TrillionniumFoundation/Trillionnium-Chain.git')
+
+
+PQ_CORPUS = 'config/pon/pq-cross-branch-corpus-v1.json'
+PQ_SOURCE = 'fixture-pq-source'
+PQ_SUCCESSOR = 'config/pon/pq-current-source-successor-v2.json'
+PQ_REVIEW = 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V2.json'
 
 
 class ProjectBoundaryTests(unittest.TestCase):
@@ -54,6 +61,8 @@ class ProjectBoundaryTests(unittest.TestCase):
                    '[package]\nname = "fixture"\nversion = "0.0.0"\n')
         self.write('config/portability-inventory-v1.json',
                    json.dumps({'packages': [{'package': 'fixture'}]}))
+        self.write(PQ_SOURCE, 'reviewed fixture source\n')
+        self.write_pq_manifest()
         self.git('init', '-b', BRANCH)
         self.git('config', 'user.name', 'Boundary regression fixture')
         self.git('config', 'user.email', 'boundary-regression@example.invalid')
@@ -75,6 +84,14 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def write_policy(self):
         self.write('PROJECT_BOUNDARY.json', json.dumps(self.policy))
+
+    def write_pq_manifest(self):
+        raw = (self.root / PQ_SOURCE).read_bytes()
+        oid = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+        self.write(PQ_CORPUS, json.dumps({
+            'schema': 'trnm-pq-cross-branch-corpus-v1',
+            'pinned_blobs': {PQ_SOURCE: oid},
+        }))
 
     def git(self, *args):
         return subprocess.run(['git', *args], cwd=self.root, env=self.env,
@@ -100,6 +117,457 @@ class ProjectBoundaryTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertIn(reason, result.stderr)
         self.assertNotIn('"result": "PASS"', result.stdout)
+
+    def test_pq_pins_use_index_and_pushed_commit_not_worktree_repair(self):
+        self.write(PQ_SOURCE, 'changed current source\n')
+        self.write_pq_manifest()
+        self.passed(self.preflight('--staged'))
+        self.passed(self.preflight('--push', updates=self.update()))
+        self.git('add', PQ_SOURCE)
+        self.rejected(self.preflight('--staged'), 'stale source ' + PQ_SOURCE)
+        self.passed(self.preflight('--push', updates=self.update()))
+        self.git('commit', '-m', 'Fixture with stale current-source manifest')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.rejected(self.preflight('--push', updates=self.update()), 'stale source ' + PQ_SOURCE)
+        self.git('add', PQ_CORPUS)
+        self.passed(self.preflight('--staged'))
+        self.rejected(self.preflight('--push', updates=self.update()), 'stale source ' + PQ_SOURCE)
+        self.git('commit', '-m', 'Rebind reviewed current-source fixture')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.passed(self.preflight('--push', updates=self.update()))
+
+    def test_pq_missing_linked_and_unmerged_sources_are_rejected(self):
+        for path in (PQ_SOURCE, PQ_CORPUS):
+            with self.subTest(path=path):
+                oid = self.git('rev-parse', 'HEAD:' + path)
+                self.git('rm', path)
+                self.rejected(self.preflight('--staged'), 'missing, linked or unmerged source ' + path)
+                (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+                (self.root / path).symlink_to('missing-target')
+                self.git('add', path)
+                self.rejected(self.preflight('--staged'), 'missing, linked or unmerged source ' + path)
+                self.git('update-index', '--force-remove', path)
+                subprocess.run(['git', 'update-index', '--index-info'], cwd=self.root,
+                               env=self.env, text=True, input=f'100644 {oid} 2\t{path}\n',
+                               capture_output=True, check=True, timeout=10)
+                self.rejected(self.preflight('--staged'), 'missing, linked or unmerged source ' + path)
+                self.passed(self.preflight('--push', updates=self.update()))
+                self.git('reset', 'HEAD', '--', path)
+                (self.root / path).unlink()
+                self.git('checkout', '--', path)
+
+    def test_pq_push_rejects_missing_and_linked_committed_sources(self):
+        self.git('rm', PQ_SOURCE)
+        self.git('commit', '-m', 'Missing pinned fixture')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.write(PQ_SOURCE, 'reviewed fixture source\n')
+        why = 'missing, linked or unmerged source ' + PQ_SOURCE
+        self.rejected(self.preflight('--push', updates=self.update()), why)
+        (self.root / PQ_SOURCE).unlink()
+        (self.root / PQ_SOURCE).symlink_to(PQ_CORPUS)
+        self.git('add', PQ_SOURCE)
+        self.git('commit', '-m', 'Linked pinned fixture')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.rejected(self.preflight('--push', updates=self.update()), why)
+
+    def test_pq_manifest_rejects_ambiguous_and_invalid_source_pins(self):
+        original = (self.root / PQ_CORPUS).read_text()
+        manifest = json.loads(original)
+        oid = manifest['pinned_blobs'][PQ_SOURCE]
+        duplicate = original[:-1] + ', "pinned_blobs": {"' + PQ_SOURCE + '": "' + oid + '"}}'
+        for payload, why in (
+            (duplicate, 'duplicate corpus field'),
+            ('{"schema":"foreign","pinned_blobs":{}}', 'unexpected corpus schema'),
+            (json.dumps(dict(manifest, pinned_blobs={})), 'empty or malformed pinned source roster'),
+            (json.dumps(dict(manifest, pinned_blobs={PQ_SOURCE: 'not-an-object-id'})), 'malformed source identity'),
+            (json.dumps(dict(manifest, pinned_blobs={'../' + PQ_SOURCE: oid})), 'noncanonical pinned source path'),
+            (json.dumps(dict(manifest, pinned_blobs={'./' + PQ_SOURCE: oid})), 'noncanonical pinned source path'),
+            (json.dumps(dict(manifest, pinned_blobs={PQ_CORPUS: oid})), 'noncanonical pinned source path'),
+        ):
+            with self.subTest(reason=why):
+                self.write(PQ_CORPUS, payload)
+                self.git('add', PQ_CORPUS)
+                self.write(PQ_CORPUS, original)
+                self.rejected(self.preflight('--staged'), why)
+                self.passed(self.preflight('--push', updates=self.update()))
+
+    def test_successor_for_staged_and_push_source_pins(self):
+        old = self.git('rev-parse', 'HEAD:' + PQ_SOURCE)
+        base = self.git('rev-parse', 'HEAD:' + PQ_CORPUS)
+        self.write(PQ_SOURCE, 'reviewed new fixture source\n')
+        new = self.git('hash-object', PQ_SOURCE)
+        row = {'path': PQ_SOURCE, 'old_blob': old, 'new_blob': new}
+        canonical = lambda v: json.dumps(v, sort_keys=True, separators=(',', ':'),
+                                         ensure_ascii=False).encode()
+        scope = {'reviewed_source_commit': self.head, 'reviewed_source_tree': self.git('rev-parse', 'HEAD^{tree}')}
+        ledger = {'schema': 'trnm-pq-current-source-successor-review-v2', **scope, 'rows': {PQ_SOURCE: row}}
+        raw = canonical(ledger)
+        self.write(PQ_REVIEW, raw.decode())
+        manifest = {'schema': 'trnm-pq-current-source-successor-v2', 'status': 'research-only-hold-no-go',
+                    'predecessor_corpus_blob': base, **scope, 'review_ledger_sha256': hashlib.sha256(raw).hexdigest(),
+                    'source_advancements': {PQ_SOURCE: {'old_blob': old, 'new_blob': new,
+                        'review_row_sha256': hashlib.sha256(canonical(row)).hexdigest()}}, 'new_coverage_paths': {}}
+        self.write(PQ_SUCCESSOR, canonical(manifest).decode())
+        self.git('add', PQ_SOURCE, PQ_SUCCESSOR, PQ_REVIEW)
+        self.passed(self.preflight('--staged'))
+        self.git('commit', '-m', 'Reviewed successor fixture')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.passed(self.preflight('--push', updates=self.update()))
+        self.write(PQ_SOURCE, 'unreviewed source\n')
+        self.git('add', PQ_SOURCE)
+        self.rejected(self.preflight('--staged'), 'stale source ' + PQ_SOURCE)
+        self.passed(self.preflight('--push', updates=self.update()))
+        self.git('reset', 'HEAD', '--', PQ_SOURCE)
+        self.write(PQ_REVIEW, '{}')
+        self.git('add', PQ_REVIEW)
+        self.rejected(self.preflight('--staged'), 'successor review ledger differs')
+        self.passed(self.preflight('--push', updates=self.update()))
+
+    def test_current_v3_partial_marker_cannot_fallback_to_v2(self):
+        markers = ('config/pon/pq-current-source-successor-v3.json',
+                   'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json',
+                   'scripts/ci/check_pq_current_source_successor_v3.py',
+                   'scripts/ci/test_pq_current_source_successor_v3.py')
+        for marker in markers:
+            with self.subTest(marker=marker):
+                self.write(marker,'{}')
+                self.git('add',marker)
+                self.rejected(self.preflight('--staged'),'incomplete explicit v3 publication paths')
+                self.passed(self.preflight('--push',updates=self.update()))
+                self.git('reset','HEAD','--',marker)
+                (self.root/marker).unlink()
+        self.write(markers[0],'{}')
+        self.git('add',markers[0])
+        self.git('commit','-m','Incomplete v3 marker fixture')
+        self.head=self.git('rev-parse','HEAD')
+        self.rejected(self.preflight('--push',updates=self.update()),'incomplete explicit v3 publication paths')
+
+    def test_current_v3_all_markers_without_exact_previous_v2_refused(self):
+        paths = (PQ_SUCCESSOR, PQ_REVIEW,
+                 'config/pon/pq-current-source-successor-v3.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json',
+                 'scripts/ci/check_pq_current_source_successor_v3.py',
+                 'scripts/ci/test_pq_current_source_successor_v3.py')
+        for path in paths:
+            self.write(path,'{}')
+        self.git('add',*paths)
+        self.rejected(self.preflight('--staged'),'v3 frozen previous v2 manifest/review differs')
+        self.git('commit','-m','V3 marker and wrong prior fixture')
+        self.head=self.git('rev-parse','HEAD')
+        self.rejected(self.preflight('--push',updates=self.update()),'v3 frozen previous v2 manifest/review differs')
+
+    def test_current_v4_partial_marker_cannot_fallback_to_v3_or_v2(self):
+        markers=('config/pon/pq-current-source-successor-v4.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V4.json',
+                 'scripts/ci/check_pq_current_source_successor_v4.py',
+                 'scripts/ci/test_pq_current_source_successor_v4.py')
+        for marker in markers:
+            with self.subTest(marker=marker):
+                self.write(marker,'{}')
+                self.git('add',marker)
+                self.rejected(self.preflight('--staged'),'incomplete explicit v4 publication paths')
+                self.passed(self.preflight('--push',updates=self.update()))
+                self.git('reset','HEAD','--',marker)
+                (self.root/marker).unlink()
+        self.write(markers[0],'{}')
+        self.git('add',markers[0]);self.git('commit','-m','Incomplete v4 marker fixture')
+        self.head=self.git('rev-parse','HEAD')
+        self.rejected(self.preflight('--push',updates=self.update()),'incomplete explicit v4 publication paths')
+
+    def test_current_v4_all_markers_without_exact_previous_v3_refused(self):
+        # Use only exact prior published V2 metadata, not private payload.
+        for path in (PQ_SUCCESSOR,PQ_REVIEW):
+            target=self.root/path;target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(ROOT/path,target)
+        paths=('config/pon/pq-current-source-successor-v3.json',
+               'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json',
+               'scripts/ci/check_pq_current_source_successor_v3.py',
+               'scripts/ci/test_pq_current_source_successor_v3.py',
+               'config/pon/pq-current-source-successor-v4.json',
+               'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V4.json',
+               'scripts/ci/check_pq_current_source_successor_v4.py',
+               'scripts/ci/test_pq_current_source_successor_v4.py')
+        for path in paths:self.write(path,'{}')
+        self.git('add',PQ_SUCCESSOR,PQ_REVIEW,*paths)
+        self.rejected(self.preflight('--staged'),'v4 frozen previous v3 manifest/review differs')
+        self.git('commit','-m','V4 marker and wrong V3 prior fixture')
+        self.head=self.git('rev-parse','HEAD')
+        self.rejected(self.preflight('--push',updates=self.update()),'v4 frozen previous v3 manifest/review differs')
+
+    def test_current_v5_partial_marker_cannot_fallback_to_v4_v3_or_v2(self):
+        markers=('config/pon/pq-current-source-successor-v5.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V5.json',
+                 'scripts/ci/check_pq_current_source_successor_v5.py',
+                 'scripts/ci/test_pq_current_source_successor_v5.py')
+        for marker in markers:
+            with self.subTest(marker=marker):
+                self.write(marker,'{}')
+                self.git('add',marker)
+                self.rejected(self.preflight('--staged'),'incomplete explicit v5 publication paths')
+                self.passed(self.preflight('--push',updates=self.update()))
+                self.git('reset','HEAD','--',marker)
+                (self.root/marker).unlink()
+        self.write(markers[0],'{}')
+        self.git('add',markers[0]);self.git('commit','-m','Incomplete v5 marker fixture')
+        self.head=self.git('rev-parse','HEAD')
+        self.rejected(self.preflight('--push',updates=self.update()),'incomplete explicit v5 publication paths')
+
+    def test_current_v5_all_markers_without_exact_previous_v4_refused(self):
+        for path in (PQ_SUCCESSOR,PQ_REVIEW,
+                     'config/pon/pq-current-source-successor-v3.json',
+                     'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json'):
+            target=self.root/path;target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(ROOT/path,target)
+        paths=('scripts/ci/check_pq_current_source_successor_v3.py',
+               'scripts/ci/test_pq_current_source_successor_v3.py',
+               'config/pon/pq-current-source-successor-v4.json',
+               'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V4.json',
+               'scripts/ci/check_pq_current_source_successor_v4.py',
+               'scripts/ci/test_pq_current_source_successor_v4.py',
+               'config/pon/pq-current-source-successor-v5.json',
+               'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V5.json',
+               'scripts/ci/check_pq_current_source_successor_v5.py',
+               'scripts/ci/test_pq_current_source_successor_v5.py')
+        for path in paths:self.write(path,'{}')
+        self.git('add',PQ_SUCCESSOR,PQ_REVIEW,*paths,
+                 'config/pon/pq-current-source-successor-v3.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json')
+        self.rejected(self.preflight('--staged'),'v5 frozen previous v4 manifest/review differs')
+        self.git('commit','-m','V5 marker and wrong V4 prior fixture')
+        self.head=self.git('rev-parse','HEAD')
+        self.rejected(self.preflight('--push',updates=self.update()),'v5 frozen previous v4 manifest/review differs')
+
+    def test_current_v6_partial_marker_cannot_fallback_to_v5_v3_or_v2(self):
+        markers=('config/pon/pq-current-source-successor-v6.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V6.json',
+                 'scripts/ci/check_pq_current_source_successor_v6.py',
+                 'scripts/ci/test_pq_current_source_successor_v6.py')
+        for marker in markers:
+            with self.subTest(marker=marker):
+                self.write(marker,'{}')
+                self.git('add',marker)
+                self.rejected(self.preflight('--staged'),'incomplete explicit v6 publication paths')
+                self.passed(self.preflight('--push',updates=self.update()))
+                self.git('reset','HEAD','--',marker)
+                (self.root/marker).unlink()
+        self.write(markers[0],'{}')
+        self.git('add',markers[0]);self.git('commit','-m','Incomplete v6 marker fixture')
+        self.head=self.git('rev-parse','HEAD')
+        self.rejected(self.preflight('--push',updates=self.update()),'incomplete explicit v6 publication paths')
+
+    def test_current_v6_all_markers_without_exact_previous_v5_refused(self):
+        for path in (PQ_SUCCESSOR,PQ_REVIEW,
+                     'config/pon/pq-current-source-successor-v3.json',
+                     'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json',
+                     'config/pon/pq-current-source-successor-v4.json',
+                     'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V4.json'):
+            target=self.root/path;target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(ROOT/path,target)
+        paths=('scripts/ci/check_pq_current_source_successor_v3.py',
+               'scripts/ci/test_pq_current_source_successor_v3.py',
+               'scripts/ci/check_pq_current_source_successor_v4.py',
+               'scripts/ci/test_pq_current_source_successor_v4.py',
+               'config/pon/pq-current-source-successor-v5.json',
+               'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V5.json',
+               'scripts/ci/check_pq_current_source_successor_v5.py',
+               'scripts/ci/test_pq_current_source_successor_v5.py',
+               'config/pon/pq-current-source-successor-v6.json',
+               'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V6.json',
+               'scripts/ci/check_pq_current_source_successor_v6.py',
+               'scripts/ci/test_pq_current_source_successor_v6.py')
+        for path in paths:self.write(path,'{}')
+        self.git('add',PQ_SUCCESSOR,PQ_REVIEW,*paths,
+                 'config/pon/pq-current-source-successor-v3.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json',
+                 'config/pon/pq-current-source-successor-v4.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V4.json')
+        self.rejected(self.preflight('--staged'),'v6 frozen previous v5 manifest/review differs')
+        self.git('commit','-m','V6 marker and wrong V5 prior fixture')
+        self.head=self.git('rev-parse','HEAD')
+        self.rejected(self.preflight('--push',updates=self.update()),'v6 frozen previous v5 manifest/review differs')
+
+    def test_current_v7_partial_marker_cannot_fallback_to_v6_v3_or_v2(self):
+        markers=('config/pon/pq-current-source-successor-v7.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V7.json',
+                 'scripts/ci/check_pq_current_source_successor_v7.py',
+                 'scripts/ci/test_pq_current_source_successor_v7.py')
+        for marker in markers:
+            with self.subTest(marker=marker):
+                self.write(marker,'{}')
+                self.git('add',marker)
+                self.rejected(self.preflight('--staged'),'incomplete explicit v7 publication paths')
+                self.passed(self.preflight('--push',updates=self.update()))
+                self.git('reset','HEAD','--',marker)
+                (self.root/marker).unlink()
+        self.write(markers[0],'{}')
+        self.git('add',markers[0]);self.git('commit','-m','Incomplete v7 marker fixture')
+        self.head=self.git('rev-parse','HEAD')
+        self.rejected(self.preflight('--push',updates=self.update()),'incomplete explicit v7 publication paths')
+
+    def test_current_v7_all_markers_without_exact_previous_v6_refused(self):
+        for path in (PQ_SUCCESSOR,PQ_REVIEW,
+                     'config/pon/pq-current-source-successor-v3.json',
+                     'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json',
+                     'config/pon/pq-current-source-successor-v4.json',
+                     'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V4.json',
+                     'config/pon/pq-current-source-successor-v5.json',
+                     'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V5.json'):
+            target=self.root/path;target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(ROOT/path,target)
+        paths=('scripts/ci/check_pq_current_source_successor_v3.py',
+               'scripts/ci/test_pq_current_source_successor_v3.py',
+               'scripts/ci/check_pq_current_source_successor_v4.py',
+               'scripts/ci/test_pq_current_source_successor_v4.py',
+               'scripts/ci/check_pq_current_source_successor_v5.py',
+               'scripts/ci/test_pq_current_source_successor_v5.py',
+               'config/pon/pq-current-source-successor-v6.json',
+               'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V6.json',
+               'scripts/ci/check_pq_current_source_successor_v6.py',
+               'scripts/ci/test_pq_current_source_successor_v6.py',
+               'config/pon/pq-current-source-successor-v7.json',
+               'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V7.json',
+               'scripts/ci/check_pq_current_source_successor_v7.py',
+               'scripts/ci/test_pq_current_source_successor_v7.py')
+        for path in paths:self.write(path,'{}')
+        self.git('add',PQ_SUCCESSOR,PQ_REVIEW,*paths,
+                 'config/pon/pq-current-source-successor-v3.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json',
+                 'config/pon/pq-current-source-successor-v4.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V4.json',
+                 'config/pon/pq-current-source-successor-v5.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V5.json')
+        self.rejected(self.preflight('--staged'),'v7 frozen previous v6 manifest/review differs')
+        self.git('commit','-m','V7 marker and wrong V6 prior fixture')
+        self.head=self.git('rev-parse','HEAD')
+        self.rejected(self.preflight('--push',updates=self.update()),'v7 frozen previous v6 manifest/review differs')
+
+    def test_current_v8_partial_marker_cannot_fallback_to_v7_v3_or_v2(self):
+        markers=('config/pon/pq-current-source-successor-v8.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V8.json',
+                 'scripts/ci/check_pq_current_source_successor_v8.py',
+                 'scripts/ci/test_pq_current_source_successor_v8.py')
+        for marker in markers:
+            with self.subTest(marker=marker):
+                self.write(marker,'{}')
+                self.git('add',marker)
+                self.rejected(self.preflight('--staged'),'incomplete explicit v8 publication paths')
+                self.passed(self.preflight('--push',updates=self.update()))
+                self.git('reset','HEAD','--',marker)
+                (self.root/marker).unlink()
+        self.write(markers[0],'{}')
+        self.git('add',markers[0]);self.git('commit','-m','Incomplete v8 marker fixture')
+        self.head=self.git('rev-parse','HEAD')
+        self.rejected(self.preflight('--push',updates=self.update()),'incomplete explicit v8 publication paths')
+
+    def test_current_v8_all_markers_without_exact_previous_v7_refused(self):
+        for path in (PQ_SUCCESSOR,PQ_REVIEW,
+                     'config/pon/pq-current-source-successor-v3.json',
+                     'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json',
+                     'config/pon/pq-current-source-successor-v4.json',
+                     'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V4.json',
+                     'config/pon/pq-current-source-successor-v5.json',
+                     'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V5.json',
+                     'config/pon/pq-current-source-successor-v6.json',
+                     'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V6.json'):
+            target=self.root/path;target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(ROOT/path,target)
+        paths=('scripts/ci/check_pq_current_source_successor_v3.py',
+               'scripts/ci/test_pq_current_source_successor_v3.py',
+               'scripts/ci/check_pq_current_source_successor_v4.py',
+               'scripts/ci/test_pq_current_source_successor_v4.py',
+               'scripts/ci/check_pq_current_source_successor_v5.py',
+               'scripts/ci/test_pq_current_source_successor_v5.py',
+               'scripts/ci/check_pq_current_source_successor_v6.py',
+               'scripts/ci/test_pq_current_source_successor_v6.py',
+               'config/pon/pq-current-source-successor-v7.json',
+               'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V7.json',
+               'scripts/ci/check_pq_current_source_successor_v7.py',
+               'scripts/ci/test_pq_current_source_successor_v7.py',
+               'config/pon/pq-current-source-successor-v8.json',
+               'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V8.json',
+               'scripts/ci/check_pq_current_source_successor_v8.py',
+               'scripts/ci/test_pq_current_source_successor_v8.py')
+        for path in paths:self.write(path,'{}')
+        self.git('add',PQ_SUCCESSOR,PQ_REVIEW,*paths,
+                 'config/pon/pq-current-source-successor-v3.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json',
+                 'config/pon/pq-current-source-successor-v4.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V4.json',
+                 'config/pon/pq-current-source-successor-v5.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V5.json',
+                 'config/pon/pq-current-source-successor-v6.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V6.json')
+        self.rejected(self.preflight('--staged'),'v8 frozen previous v7 manifest/review differs')
+        self.git('commit','-m','V8 marker and wrong V7 prior fixture')
+        self.head=self.git('rev-parse','HEAD')
+        self.rejected(self.preflight('--push',updates=self.update()),'v8 frozen previous v7 manifest/review differs')
+
+    def test_current_v9_partial_marker_cannot_fallback_to_v8_v3_or_v2(self):
+        markers=('config/pon/pq-current-source-successor-v9.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V9.json',
+                 'scripts/ci/check_pq_current_source_successor_v9.py',
+                 'scripts/ci/test_pq_current_source_successor_v9.py')
+        for marker in markers:
+            with self.subTest(marker=marker):
+                self.write(marker,'{}')
+                self.git('add',marker)
+                self.rejected(self.preflight('--staged'),'incomplete explicit v9 publication paths')
+                self.passed(self.preflight('--push',updates=self.update()))
+                self.git('reset','HEAD','--',marker)
+                (self.root/marker).unlink()
+        self.write(markers[0],'{}')
+        self.git('add',markers[0]);self.git('commit','-m','Incomplete v9 marker fixture')
+        self.head=self.git('rev-parse','HEAD')
+        self.rejected(self.preflight('--push',updates=self.update()),'incomplete explicit v9 publication paths')
+
+    def test_current_v9_all_markers_without_exact_previous_v8_refused(self):
+        for path in (PQ_SUCCESSOR,PQ_REVIEW,
+                     'config/pon/pq-current-source-successor-v3.json',
+                     'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json',
+                     'config/pon/pq-current-source-successor-v4.json',
+                     'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V4.json',
+                     'config/pon/pq-current-source-successor-v5.json',
+                     'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V5.json',
+                     'config/pon/pq-current-source-successor-v6.json',
+                     'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V6.json',
+                     'config/pon/pq-current-source-successor-v7.json',
+                     'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V7.json'):
+            target=self.root/path;target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(ROOT/path,target)
+        paths=('scripts/ci/check_pq_current_source_successor_v3.py',
+               'scripts/ci/test_pq_current_source_successor_v3.py',
+               'scripts/ci/check_pq_current_source_successor_v4.py',
+               'scripts/ci/test_pq_current_source_successor_v4.py',
+               'scripts/ci/check_pq_current_source_successor_v5.py',
+               'scripts/ci/test_pq_current_source_successor_v5.py',
+               'scripts/ci/check_pq_current_source_successor_v6.py',
+               'scripts/ci/test_pq_current_source_successor_v6.py',
+               'scripts/ci/check_pq_current_source_successor_v7.py',
+               'scripts/ci/test_pq_current_source_successor_v7.py',
+               'config/pon/pq-current-source-successor-v8.json',
+               'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V8.json',
+               'scripts/ci/check_pq_current_source_successor_v8.py',
+               'scripts/ci/test_pq_current_source_successor_v8.py',
+               'config/pon/pq-current-source-successor-v9.json',
+               'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V9.json',
+               'scripts/ci/check_pq_current_source_successor_v9.py',
+               'scripts/ci/test_pq_current_source_successor_v9.py')
+        for path in paths:self.write(path,'{}')
+        self.git('add',PQ_SUCCESSOR,PQ_REVIEW,*paths,
+                 'config/pon/pq-current-source-successor-v3.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json',
+                 'config/pon/pq-current-source-successor-v4.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V4.json',
+                 'config/pon/pq-current-source-successor-v5.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V5.json',
+                 'config/pon/pq-current-source-successor-v6.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V6.json',
+                 'config/pon/pq-current-source-successor-v7.json',
+                 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V7.json')
+        self.rejected(self.preflight('--staged'),'v9 frozen previous v8 manifest/review differs')
+        self.git('commit','-m','V9 marker and wrong V8 prior fixture')
+        self.head=self.git('rev-parse','HEAD')
+        self.rejected(self.preflight('--push',updates=self.update()),'v9 frozen previous v8 manifest/review differs')
 
     def test_checkout_https_without_suffix_audits_detached_head(self):
         self.git('checkout', '--detach', self.head)

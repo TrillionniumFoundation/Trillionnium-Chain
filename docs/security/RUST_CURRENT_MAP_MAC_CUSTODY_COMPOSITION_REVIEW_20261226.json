@@ -1,0 +1,99 @@
+{
+  "changed_rows": {
+    "hash": {
+      "trillionnium/crates/trnm-pon-node/src/lib.rs": {
+        "new": {
+          "bytes": 39770,
+          "sha256": "0d9a2d655397ea31c056a448a5da8d826820cba6f9f44e77b3bca015ee0e7f50"
+        },
+        "old": {
+          "bytes": 38592,
+          "sha256": "8cfafc9b64daf399d82d29d77bcb1025b9d7f8fe9699f905c9946fbf432c3ae7"
+        }
+      },
+      "trillionnium/crates/trnm-pon-node/src/store.rs": {
+        "new": {
+          "bytes": 396268,
+          "sha256": "679e7e3a5ed2ae6881a2762c1e3b597ad4c5c3f37bd144404689b506507c5148"
+        },
+        "old": {
+          "bytes": 396112,
+          "sha256": "ca4779e8a552d23bc454d8d153340a25b95fd3e9c85f5de682d1ae40c9d98250"
+        }
+      }
+    },
+    "lifetime": {
+      "trillionnium/crates/trnm-pon-node/src/store.rs": {
+        "new": "679e7e3a5ed2ae6881a2762c1e3b597ad4c5c3f37bd144404689b506507c5148",
+        "old": "ca4779e8a552d23bc454d8d153340a25b95fd3e9c85f5de682d1ae40c9d98250"
+      }
+    }
+  },
+  "current_map_sha256": "b1ee6def7d235a0b87d61c63f1f7257c1aaec2a21b76896f39f8d1158b1aa305",
+  "historical_corpus_changed": false,
+  "input_tree": "f4068c943157c5828aa86bc41e4e565b84867e17",
+  "inventory_check_log_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a",
+  "lifetime_map_sha256": "ae59ae39deb0a4e529207fd51a78b111b05d12de415e879ddce45f1d8d88f556",
+  "lifetime_snapshot_sha256": "412b4aee2211f8d4b8f270e942a9d3b0ed7f54c9afa39bb20deae0e9b1298a53",
+  "old_19_semantic_sha256": "29189f8e96a255472577479d46204b2b403a1f8e27806da6aa616e417ced0b5b",
+  "original_control_receipts": {
+    "authority-cli": {
+      "exit_code": 0,
+      "log_sha256": "a8d3b3185df26fae9355e9db24ef47c0e9bef5216f825d42d5a8fca6e1e323f4",
+      "test_count": 0
+    },
+    "authority-tests": {
+      "exit_code": 0,
+      "log_sha256": "7f35c1fcabe594f407e4bacef41c5ba15d42373f45660f08ae19ebba486f8e78",
+      "test_count": 18
+    },
+    "claim-cli": {
+      "exit_code": 0,
+      "log_sha256": "7c197cf1872918c758950ceeb749a2b0416aa1b7b046c55c0efbc1da4967b7ac",
+      "test_count": 0
+    },
+    "claim-tests": {
+      "exit_code": 0,
+      "log_sha256": "0513b20c70d1bf7131121031524e1d1b7bf6c71631df9887a2504e821c4a2717",
+      "test_count": 57
+    },
+    "custody-cli": {
+      "exit_code": 0,
+      "log_sha256": "c1a6f7eec207bfbc199cd639545739d830f198b2757536ae411c1adffd409c5e",
+      "test_count": 0
+    },
+    "custody-tests": {
+      "exit_code": 0,
+      "log_sha256": "c1ffc6f55c4f74877ef24d54d2667f23077e94aa8da6b609866f5a4321ed79ac",
+      "test_count": 12
+    },
+    "hash-before": {
+      "exit_code": 2,
+      "log_sha256": "9496fe00861c352cb6bdab573a67f96cf30ac140749ea9e5373c4f8726a37331",
+      "test_count": 0
+    },
+    "hash-cli": {
+      "exit_code": 0,
+      "log_sha256": "ec0500b33a4073ab442565c9b553ab2f820db60f44605ffa6dd79099e5bade78",
+      "test_count": 0
+    },
+    "hash-tests": {
+      "exit_code": 0,
+      "log_sha256": "d50e33c9a3b096a949ae2a00577ba9dccf77da3745fe58c384a1e5236c5246fd",
+      "test_count": 33
+    },
+    "lifetime-before": {
+      "exit_code": 2,
+      "log_sha256": "187a474a4eb71f2baac472721140bfbc6ac8a431ab15b44772683d7c47148904",
+      "test_count": 0
+    },
+    "lifetime-tests": {
+      "exit_code": 0,
+      "log_sha256": "f2131d135d631869a8f413ee06be79d1bec91104d22a5c1bbde973cd37415827",
+      "test_count": 25
+    }
+  },
+  "production_activation": false,
+  "review_scope": "Mac donor exact node lib/store test-only Apple fixture helpers and existing non-Apple path; independent custody current cell export/map/standalone domain remains exact; no old usage or historical model/lock semantic change.",
+  "schema": "trnm-current-map-mac-custody-composition-review-v1"
+}

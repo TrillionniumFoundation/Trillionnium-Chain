@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-u\",\n      \"-\"\n    ],\n    \"created_unix_ms\": 1797600663816,\n    \"cwd\": \"/home/qian-qi/trnm-w1-current-v3-20261218-build-c1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a289595908-774e-5737\",\n    \"idempotency_key\": \"trnm-w1-current-v3-independent-verify-c2-20261218\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a289595908-774e-5737\",\n    \"request_digest\": \"33f8217b2f3d9feba28133984e799f35d9c95a7a73d23d9bdf3b8390dd2538a2\",\n    \"request_fingerprint\": 3744779903115829227,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a289595908-774e-5737\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a289595908-774e-5737\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+      "type": "text"
+    }
+  ],
+  "isError": false,
+  "structuredContent": null
+}

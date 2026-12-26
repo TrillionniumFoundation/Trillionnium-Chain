@@ -416,6 +416,31 @@ class QualificationTests(unittest.TestCase):
         self.row(self.packet["learning"]["stages"]["load"])["bundle_sha256"] = pin("different-loaded-bundle")
         self.assertIn("STAGE_VERSION_MISMATCH:load", self.run_review()["learning_blockers"])
 
+    def test_selection_record_must_bind_the_selected_manifest_and_bundle(self):
+        # Matching later loads cannot repair a selection of a different artifact.
+        # NoUpdate must bind the actual retained parent at selection as well.
+        for no_update in (False, True):
+            for field in ("manifest_sha256", "bundle_sha256"):
+                for replacement in (None, pin("foreign-selection")):
+                    with self.subTest(no_update=no_update, field=field, replacement=replacement):
+                        control = QualificationTests(methodName="runTest")
+                        control.setUp()
+                        try:
+                            control.complete(no_update=no_update)
+                            selection = control.row(control.packet["learning"]["stages"]["selection"])
+                            selection[field] = replacement
+                            review = control.run_review()
+                            self.assertIn("STAGE_VERSION_MISMATCH:selection", review["learning_blockers"])
+                            stages = gate.stage_qualification_gaps(review)["stages"]
+                            self.assertIs(stages["selection"]["stage_context_consistent"], False)
+                            self.assertIn("STAGE_CONTEXT_NOT_ESTABLISHED", stages["selection"]["blockers"])
+                            for later in ("load", "next_task"):
+                                self.assertIs(stages[later]["stage_context_consistent"], True)
+                            self.assertEqual(review["qualification"], "HOLD_NO_GO")
+                            self.assertIs(review["production_activation"], False)
+                        finally:
+                            control.doCleanups()
+
     def test_readback_for_one_stage_cannot_stand_in_for_another(self):
         self.complete()
         self.packet["learning"]["stages"]["installation"] = self.packet["learning"]["stages"]["load"]

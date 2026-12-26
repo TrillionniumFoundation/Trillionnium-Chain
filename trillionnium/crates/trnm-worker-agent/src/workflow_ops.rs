@@ -45,13 +45,20 @@ fn command_shell_token(value: &str) -> String {
     format!("'{}'", value.replace('\'', "'\\''"))
 }
 
-pub(crate) fn commit_template(task_id: u64, worker: &str, commit_hash: &str, nonce: u64) -> String {
+/// The fourth CLI field is the public transaction sequence (legacy wire
+/// "nonce"), not encryption IV material or the private commitment salt.
+pub(crate) fn commit_template(
+    task_id: u64,
+    worker: &str,
+    commit_hash: &str,
+    transaction_sequence: u64,
+) -> String {
     format!(
         "trnm-node tx commit-result {} {} {} {}",
         task_id,
         command_shell_token(worker),
         command_shell_token(commit_hash),
-        nonce
+        transaction_sequence
     )
 }
 

@@ -20,6 +20,11 @@ import tomllib
 import pq_lifetime_budget as lifetime
 from pq_source_reader import SourceReadError, read_regular
 
+# Import only the checked-in fixed continuation verifier, not code supplied by
+# a mapping or a caller's inspected fixture root.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import w1_qrom_current_implementation_audit as current_mapping
+
 
 SCHEMA = 'trnm-w1-upstream-security-v1'
 RESULT_SCHEMA = 'trnm-w1-upstream-security-result-v1'
@@ -176,7 +181,25 @@ def constant(raw, name):
     return matches[0]
 
 
-def inspect(root, manifest=DEFAULT_MANIFEST):
+def verified_current_mapping(root, previous_raw, observations):
+    """Explicit current source only; retain the exact prior mapping identity."""
+    require(sha(previous_raw) == current_mapping.PREVIOUS_CURRENT_CONTRACT_SHA256,
+            'preceding selected mapping differs from reviewed historical identity')
+    current_raw = read_regular(root, current_mapping.CONTRACT, 128 * 1024)
+    require(sha(current_raw) == current_mapping.CONTRACT_SHA256,
+            'unreviewed selected current source continuation')
+    previous = lifetime.strict_json(previous_raw)
+    current = lifetime.strict_json(current_raw)
+    try:
+        current_mapping.verify_current_continuation(previous, current)
+    except current_mapping.AuditError as error:
+        raise UpstreamSecurityError(str(error)) from error
+    observations[current_mapping.CONTRACT] = current_raw
+    return current, current_raw
+
+
+def inspect(root, manifest=DEFAULT_MANIFEST, *, current_source_continuation=True):
+    require(type(current_source_continuation) is bool, 'invalid source continuation selector')
     root = Path(root)
     observations = {}
     raw = read_regular(root, lifetime.relative_path(manifest, 'security register'), MAX_BYTES)
@@ -200,6 +223,9 @@ def inspect(root, manifest=DEFAULT_MANIFEST):
             'unsupported selected mapping schema')
     require(mapping.get('profile_id') == register['selected_profile_id'],
             'selected profile differs from mapping')
+    current_raw = None
+    if current_source_continuation:
+        mapping, current_raw = verified_current_mapping(root, mapping_raw, observations)
     selected = {}
     for group in ('project_files', 'saved_v2_files'):
         roster = mapping.get(group)
@@ -269,6 +295,9 @@ def inspect(root, manifest=DEFAULT_MANIFEST):
         'current_proof_use_eligible': False, 'migration_approved': False,
         'actual_w1_exploit_reproduced': False, 'groth16_use_inferred_from_lock_presence': False,
         'source_binding_scope': 'selected-declarations-and-artifact-bytes-not-a-loaded-build',
+        'preceding_mapping_contract_sha256': sha(mapping_raw),
+        'current_source_continuation_verified': current_raw is not None,
+        'current_source_mapping_sha256': sha(current_raw) if current_raw is not None else None,
         'selected_inputs_before_after_equal': True,
         'source_files_sha256': {path: sha(value) for path, value in sorted(observations.items())},
         'required_migration_evidence': [
@@ -301,9 +330,12 @@ def main(argv=None):
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument('--manifest', default=DEFAULT_MANIFEST)
     parser.add_argument('--require-current', action='store_true')
+    parser.add_argument('--historical-mapping-only', action='store_true',
+                        help='explicit historical/synthetic diagnostic; never a current-source continuation or current-use approval')
     args = parser.parse_args(argv)
     try:
-        report = inspect(args.root, args.manifest)
+        report = inspect(args.root, args.manifest,
+                         current_source_continuation=not args.historical_mapping_only)
         print(json.dumps(report, sort_keys=True, allow_nan=False))
         if args.require_current:
             require_current(report)

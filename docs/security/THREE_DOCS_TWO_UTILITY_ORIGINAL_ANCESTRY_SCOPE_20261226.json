@@ -1,0 +1,124 @@
+{
+  "base": "91fa7f9b46085e0de5ac86ec05570e65043acc80",
+  "external_native_qualified": false,
+  "full_local_disposition_sha256": "a5b04e5cf8ee2dcd25ad71e9f40231b2528e09215c84d30761524584a889be86",
+  "heads": [
+    "630e9cea6e36359ff47c621bf3d93809013d9257",
+    "10f3122ffc841080ce55b7beec07716111511280",
+    "30d05adb11813d010adcbef30bd94c7e303b0202",
+    "679cfd74935fc9c3dec0dfdb85f9b15330ce22b8",
+    "9321c2819a4c1f01597d0a9e9c1a6e2395f049e3"
+  ],
+  "ledgers": [
+    "05a8dd68ed64ce4e08f4d49a1cb34156b6160e47edfd718f3183b7d9b5ed7e21",
+    "c4a5df444a7f1009954f793e49dbe4a2bf4b248a43a22486ef2eebff9d33015a",
+    "43b8af221bd997262b73bf4d1f1cfb4a295b1911ea20b4f01f2a1082e34c27cc"
+  ],
+  "per_original": [
+    {
+      "actual_active_deltas_count": 43,
+      "actual_active_deltas_sha256": "c67fee87d4be83cc48a0cb65dda0f8c93e4f83a192ca226076c48f261dae59b8",
+      "actual_merge_bases": [
+        "ad2732aac49280915bf4745cf0b392c1682d77a6"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "8af4182b8ac5ae47910e560c0790279432488d9f",
+      "dispositions": {
+        "HISTORICAL_EXACT_BRANCH_HOST_AND_CIRCUIT_WORKFLOW_ONLY": 1,
+        "HISTORICAL_MIXED_PLAN_EXACT_CONTENT_RETAIN_CURRENT": 1,
+        "HISTORICAL_OLD_SOURCE_MAP_RETAIN_FULL_CURRENT_FROZEN_GATE": 2,
+        "PRESERVE_CURRENT_ABSENCE_HISTORICAL_CONTEXT_ONLY": 35,
+        "RETAIN_CURRENT_REVIEWED_PQ_MAP_AND_HOLD": 4
+      },
+      "local_preview_merge": "3579cb71adffb5635ada7f74fc785729cff53ba5",
+      "merge_log_sha256": "42023662096e90397608a80c4c20ead6f4be26b1615cc7600e9ec7ae73a85c0e",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "630e9cea6e36359ff47c621bf3d93809013d9257",
+      "parent": "91fa7f9b46085e0de5ac86ec05570e65043acc80",
+      "resolved_tree": "37483d09be1a5fb0226342cddecd39bbbab1e890",
+      "source_tree": "7d904336ccbb42ce546335f3cb43cef3cccbb331"
+    },
+    {
+      "actual_active_deltas_count": 52,
+      "actual_active_deltas_sha256": "61a1fc06296bb88c3449a011a85e2b40aac87e341900d1eb93da486e60ece7a0",
+      "actual_merge_bases": [
+        "ad2732aac49280915bf4745cf0b392c1682d77a6"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "3ef68b3e21374722c40163796802d79d018da440",
+      "dispositions": {
+        "HISTORICAL_EXACT_DUAL_FEATURE_ENGINEERING_ONLY": 2,
+        "HISTORICAL_MIXED_PLAN_EXACT_CONTENT_RETAIN_CURRENT": 1,
+        "HISTORICAL_OLD_SOURCE_MAP_RETAIN_FULL_CURRENT_FROZEN_GATE": 2,
+        "PRESERVE_CURRENT_ABSENCE_HISTORICAL_CONTEXT_ONLY": 47
+      },
+      "local_preview_merge": "77ba4933479897d6cb412353dc46d29887841e5e",
+      "merge_log_sha256": "54d39cd3b5298d826eb33c91f6626d374a75b1213f86c930a942bbee1982c702",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "10f3122ffc841080ce55b7beec07716111511280",
+      "parent": "3579cb71adffb5635ada7f74fc785729cff53ba5",
+      "resolved_tree": "37483d09be1a5fb0226342cddecd39bbbab1e890",
+      "source_tree": "e3707d9e522430594e5b37cc304de19ee7a4f947"
+    },
+    {
+      "actual_active_deltas_count": 32,
+      "actual_active_deltas_sha256": "57ce5d2f7b467ba4675f7809e35ec7eab500e3ac7d54260bb8c997bf0168e1b4",
+      "actual_merge_bases": [
+        "ad2732aac49280915bf4745cf0b392c1682d77a6"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "29b55580399c2dbf85a348afb98dbc14cb45fbc8",
+      "dispositions": {
+        "PRESERVE_CURRENT_ABSENCE_HISTORICAL_CONTEXT_ONLY": 32
+      },
+      "local_preview_merge": "4afb391bcaa3ff0d81906480cb70801b4d55beec",
+      "merge_log_sha256": "51486264a0b69d0f6ccd3ff2646728dae49037618c1275b508a302cb62aa4e1f",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "30d05adb11813d010adcbef30bd94c7e303b0202",
+      "parent": "77ba4933479897d6cb412353dc46d29887841e5e",
+      "resolved_tree": "37483d09be1a5fb0226342cddecd39bbbab1e890",
+      "source_tree": "410f66f671a3d5ce8424aa47b6ee1edf002c84c7"
+    },
+    {
+      "actual_active_deltas_count": 24,
+      "actual_active_deltas_sha256": "39e5b61ee147e1b458f5ca01297b0803a5ebcce03d04c7c19a5f7eb4ec69ea1e",
+      "actual_merge_bases": [
+        "a274332bda924f0296b45383e1a2964884ecf5d7"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "53e4e339d354aeb115606bf29fd5c0c11b3789e8",
+      "dispositions": {
+        "DORMANT_PUBLIC_RESEARCH_ONLY_ORIGINAL_HISTORY_NO_ACTIVE_RESTORE": 24
+      },
+      "local_preview_merge": "d8a9b3746910a9c474f983e107bc4cf30e184d5d",
+      "merge_log_sha256": "f9d8fe106751c2c07e0ca2143298f57b6dafcda0156a1f96eda81ba439ab0961",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "679cfd74935fc9c3dec0dfdb85f9b15330ce22b8",
+      "parent": "4afb391bcaa3ff0d81906480cb70801b4d55beec",
+      "resolved_tree": "37483d09be1a5fb0226342cddecd39bbbab1e890",
+      "source_tree": "3259dc5befbb5342b29115047ad8b14400eeb7ed"
+    },
+    {
+      "actual_active_deltas_count": 5,
+      "actual_active_deltas_sha256": "76e545038404a9e3e877c56ac90cbb37b4ab35c0014bd91980afcde6cbd11824",
+      "actual_merge_bases": [
+        "a274332bda924f0296b45383e1a2964884ecf5d7"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "0c645eb5b033c6c8c05d2d9bb73d979ffcaa4276",
+      "dispositions": {
+        "DORMANT_EXACT_PUBLIC_AGGREGATE_RESEARCH_SOURCE_ONLY": 5
+      },
+      "local_preview_merge": "83fde0e63e1a523a3b173d1169fa42ab838951e8",
+      "merge_log_sha256": "210bbb0dacc7424463a5f4b23dda89c672393c2cd9baf706cd4e3bcc5fe4fa67",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "9321c2819a4c1f01597d0a9e9c1a6e2395f049e3",
+      "parent": "d8a9b3746910a9c474f983e107bc4cf30e184d5d",
+      "resolved_tree": "37483d09be1a5fb0226342cddecd39bbbab1e890",
+      "source_tree": "b1d20ab5038ad5e378e1a0c3ef9aa691b649f296"
+    }
+  ],
+  "production_activation": false,
+  "schema": "trnm-next6-three-docs-two-utility-original-ancestry-v1",
+  "scope": "Actual ordinary original ancestry only; preserve current active source and all HIA paths exactly. Old raw and historical dormant public research source not activated. Original external pressure/circuit/native authority remains HOLD; original seven-process/aggregate replay scope independently bounded and all old utility signals/authority false."
+}

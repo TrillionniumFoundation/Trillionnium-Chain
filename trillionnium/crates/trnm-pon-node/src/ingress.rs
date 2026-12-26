@@ -27,6 +27,9 @@ use trnm_transport::{
     proof_admission::bounded_ingress, AuthenticatedPeerFrameV0, IoDigest32V0, PeerSessionIdentityV0,
 };
 const MAX_FRAME: usize = 2 * 1024 * 1024;
+// Handshake messages contain only bounded identifiers and classical signatures.
+const MAX_ADMISSION_READY_FRAME: usize = 512;
+const MAX_ADMISSION_CHALLENGE_FRAME: usize = 1024;
 const AUTH_REQUEST_SCHEMA: &str = "trnm-authenticated-request-v1";
 const AUTH_RESPONSE_SCHEMA: &str = "trnm-authenticated-response-v1";
 const MAX_AUTHENTICATED_PEERS: usize = 64;
@@ -513,6 +516,9 @@ fn authenticate_request(
     settings: &Settings,
     server: &AuthenticatedServer,
 ) -> Result<VerifiedAuthenticatedRequest> {
+    // Refuse out-of-contract frames at the decoder itself, independent of
+    // the current transport caller and before allocating parsed values.
+    ensure((1..=MAX_FRAME).contains(&bytes.len()), "FRAME_LIMIT")?;
     let envelope: AuthenticatedRequest = serde_json::from_slice(bytes)?;
     ensure(serde_json::to_vec(&envelope)? == bytes, "AUTH_NONCANONICAL")?;
     ensure(envelope.schema == AUTH_REQUEST_SCHEMA, "AUTH_SCHEMA")?;
@@ -625,6 +631,7 @@ fn verify_authenticated_response(
     replay_nonce: u64,
     request_digest: Hash,
 ) -> Result<(bool, bool, Value)> {
+    ensure((1..=MAX_FRAME).contains(&bytes.len()), "FRAME_LIMIT")?;
     let response: AuthenticatedResponse = serde_json::from_slice(bytes)?;
     ensure(
         serde_json::to_vec(&response)? == bytes,
@@ -888,10 +895,20 @@ fn read_frame_budget(stream: &mut TcpStream, budget: Duration) -> Result<Vec<u8>
     read_frame_deadline(stream, Instant::now() + budget)
 }
 fn read_frame_deadline(stream: &mut TcpStream, deadline: Instant) -> Result<Vec<u8>> {
+    read_frame_deadline_with_maximum(stream, deadline, MAX_FRAME)
+}
+fn read_frame_deadline_with_maximum(
+    stream: &mut TcpStream,
+    deadline: Instant,
+    maximum: usize,
+) -> Result<Vec<u8>> {
     let mut prefix = [0; 4];
     read_exact_deadline(stream, &mut prefix, deadline)?;
     let length = u32::from_be_bytes(prefix) as usize;
-    ensure((1..=MAX_FRAME).contains(&length), "FRAME_LIMIT")?;
+    ensure(
+        (1..=maximum.min(MAX_FRAME)).contains(&length),
+        "FRAME_LIMIT",
+    )?;
     let mut bytes = vec![0; length];
     read_exact_deadline(stream, &mut bytes, deadline)?;
     Ok(bytes)
@@ -1013,7 +1030,8 @@ fn write_protected_request_bound(
         let mut negotiated = None;
         for attempt in 0..HELLO_CLIENT_ATTEMPTS {
             write_frame_deadline(stream, &hello_wire, deadline)?;
-            let ready_wire = read_frame_deadline(stream, deadline)?;
+            let ready_wire =
+                read_frame_deadline_with_maximum(stream, deadline, MAX_ADMISSION_READY_FRAME)?;
             if serde_json::from_slice::<Value>(&ready_wire)?["error"] == RESERVED_READ_ONLY_BUSY {
                 ensure(attempt + 1 < HELLO_CLIENT_ATTEMPTS, RESERVED_READ_ONLY_BUSY)?;
                 let remaining = deadline
@@ -2230,10 +2248,14 @@ fn protected_response(
     expected_server: Option<&str>,
     expected_profile: Option<Hash>,
 ) -> Result<Vec<u8>> {
-    let first = read_frame(stream)?;
     if !matches!(request, Request::Submit { .. }) {
-        return Ok(first);
+        return read_frame(stream);
     }
+    let first = read_frame_deadline_with_maximum(
+        stream,
+        Instant::now() + Duration::from_secs(5),
+        MAX_ADMISSION_CHALLENGE_FRAME,
+    )?;
     let challenge: AdmissionChallenge =
         serde_json::from_slice(&first).map_err(|_| "ADMISSION_REQUIRED")?;
     ensure(
@@ -2688,6 +2710,9 @@ pub fn receive_public_page_from_before_observed(
         .ok_or_else(|| crate::Error::from("PUBLIC_HOST_KERNEL_REQUIRED"))
     })?;
     observe_host(observation, HistoryHostPhase::Initial, || kernel.verify())?;
+    if let Some(observer) = observation {
+        observer.bind_kernel_cpu(&kernel);
+    }
     let native = history_import::receive_observed(
         history_import::Owner::Exclusive(node),
         page,
@@ -2973,6 +2998,39 @@ mod account_scope_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn admission_phase_frames_reject_oversized_prefix_before_body() {
+        for maximum in [MAX_ADMISSION_READY_FRAME, MAX_ADMISSION_CHALLENGE_FRAME] {
+            let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+            let mut client = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
+            let (mut server, _) = listener.accept().unwrap();
+            // No body is sent: the exact phase limit must reject immediately
+            // rather than allocate the ordinary-frame maximum and read a body.
+            server
+                .write_all(&((maximum + 1) as u32).to_be_bytes())
+                .unwrap();
+            let error = read_frame_deadline_with_maximum(
+                &mut client,
+                Instant::now() + Duration::from_secs(1),
+                maximum,
+            )
+            .unwrap_err();
+            assert!(error.to_string().contains("FRAME_LIMIT"));
+            let body = vec![b'x'; maximum];
+            server.write_all(&(maximum as u32).to_be_bytes()).unwrap();
+            server.write_all(&body).unwrap();
+            assert_eq!(
+                read_frame_deadline_with_maximum(
+                    &mut client,
+                    Instant::now() + Duration::from_secs(1),
+                    maximum,
+                )
+                .unwrap(),
+                body
+            );
+        }
+    }
 
     #[test]
     fn packet_hex_decoder_matches_retained_canonical_domain() {
@@ -5166,6 +5224,14 @@ mod tests {
     fn test_authenticated_bytes_bind_session_signature_and_canonical_request() {
         let settings = Settings::development(Some(now().unwrap() - 100)).unwrap();
         let (server, client) = authentication_fixture(&settings);
+        for invalid in [&[][..], &vec![b' '; MAX_FRAME + 1][..]] {
+            assert_eq!(
+                authenticate_request(invalid, &settings, &server)
+                    .unwrap_err()
+                    .to_string(),
+                "FRAME_LIMIT"
+            );
+        }
         let bytes = authenticated_request_bytes(&settings, &client, 1, Request::Head).unwrap();
         let verified = authenticate_request(&bytes, &settings, &server).unwrap();
         assert_eq!(verified.frame.replay_nonce(), 1);

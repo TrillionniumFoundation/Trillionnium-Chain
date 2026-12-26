@@ -1,0 +1,247 @@
+{
+  "schema": "trnm-public-methodology-evidence-v1",
+  "scope": "Conditional research and source review; no production or whole-project completion claim.",
+  "files": [
+    {
+      "path": "r2/availability/STORAGE_AVAILABILITY_DERIVATION_ZH.md",
+      "bytes": 8495,
+      "sha256": "fb39c9996d320947a8556f8037b255d82816dc8ef6c134724662181e9d796a3c"
+    },
+    {
+      "path": "r2/availability/availability_models.py",
+      "bytes": 4085,
+      "sha256": "1bc31d41064a9795e76e7e6f5a4fce976ff5ee26d52c01a1f23d189566cc5c3c"
+    },
+    {
+      "path": "r2/availability/generate_results.py",
+      "bytes": 2291,
+      "sha256": "525567b87a3ef1508f7ebac8b32f8aa83c6dc4ccb9fdf7743cdcbedbf6a23968"
+    },
+    {
+      "path": "r2/availability/results.json",
+      "bytes": 11555,
+      "sha256": "85d80cc17f1a71f7814f2c59d71a805bb91303500ed0b5b744c3eee3b5fdfb90"
+    },
+    {
+      "path": "r2/availability/test_availability_models.py",
+      "bytes": 4108,
+      "sha256": "bf41982fc65c3f3b1c1a2f0289ca8206d7cc9cccc8150f6929c89a59f69be0ae"
+    },
+    {
+      "path": "r2/chunk-update/CHUNK_UPDATE_COST_ZH.md",
+      "bytes": 6804,
+      "sha256": "f4c63180b81fa4cb72a9a65264424f6ff51a8ec47992835e6ae97fc639d52683"
+    },
+    {
+      "path": "r2/chunk-update/chunk_update_study.py",
+      "bytes": 6089,
+      "sha256": "37ca767da68342ea5296a685eca1e26dee0f7aa38d28b32e3c5639633db9922f"
+    },
+    {
+      "path": "r2/chunk-update/preregistration.json",
+      "bytes": 1319,
+      "sha256": "77b599043610fcf49a381de93d856ae5b41078e730970bd3130f106ca3f56cf9"
+    },
+    {
+      "path": "r2/chunk-update/results.json",
+      "bytes": 68384,
+      "sha256": "c43af41766f75900ac3f135d38f92135aa44b1925cdf80460af8f9b67fd68050"
+    },
+    {
+      "path": "r2/chunk-update/tcv1-capacity-lower-bound.json",
+      "bytes": 1163,
+      "sha256": "6820df19fe6ccfc068ed271f88444337f87510bac294ae4b61131433c9bf60c4"
+    },
+    {
+      "path": "r2/custody/CUSTODY_THRESHOLDS_ZH.md",
+      "bytes": 7594,
+      "sha256": "642f2ce3270297bff9b28e22a37104061730b46f6c87b294672ec784dfa8bfb2"
+    },
+    {
+      "path": "r2/custody/custody_study.mjs",
+      "bytes": 2418,
+      "sha256": "52fab990bb8f4b9af35fa412ca3c6bf62f1c8fa41289b57d57ab54b06227e053"
+    },
+    {
+      "path": "r2/custody/preregistration.json",
+      "bytes": 1143,
+      "sha256": "ac7f70ede47370445fc90a842b54fd544eb68899b32c9f7851292716cb3f08c3"
+    },
+    {
+      "path": "r2/custody/results.json",
+      "bytes": 73403,
+      "sha256": "034226db7f4336691a5ca6d40f41beab5b3050ca35062a4405858ba1a3b96c6b"
+    },
+    {
+      "path": "r2/quality-gate/CONTINUOUS_EVALUATION_RISK_ZH.md",
+      "bytes": 8610,
+      "sha256": "f219658c20c697a1800f2b78974e9111c39a54d2a5ca4154562bd8747c689d13"
+    },
+    {
+      "path": "r2/quality-gate/DECENTRALIZED_RISK_ALLOCATION_ZH.md",
+      "bytes": 7092,
+      "sha256": "ed86df77d6544e4164bcb907c19b5fa4f7a4addcba624cb5a808693a4d0e4634"
+    },
+    {
+      "path": "r2/quality-gate/FIXEDPOINT_EPROCESS_CONTRACT_ZH.md",
+      "bytes": 5034,
+      "sha256": "d29e02175a563652f8ce88726853a6e2a9c144f809214ccfba3f15f67dfb076d"
+    },
+    {
+      "path": "r2/quality-gate/SEQUENTIAL_EVALUATION_ZH.md",
+      "bytes": 12976,
+      "sha256": "efaf4110d7e788aa8dbad5ff690b1649dfaf7970129e0d5f853c9d67a8372c77"
+    },
+    {
+      "path": "r2/quality-gate/fixedpoint-execution-readback-v1.json",
+      "bytes": 981,
+      "sha256": "3ccd5e70f3ef25d2f05904a6996536f9c5ea612cf23eb4be9bda4b153ad83a71"
+    },
+    {
+      "path": "r2/quality-gate/fixedpoint-original.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "r2/quality-gate/fixedpoint-original.stdout",
+      "bytes": 2820,
+      "sha256": "ac7cc5f5830b144128be0498d0f1cb21664748b10dbe0fd14e0d6a3dee7b0617"
+    },
+    {
+      "path": "r2/quality-gate/fixedpoint-preregistration.json",
+      "bytes": 1756,
+      "sha256": "333f343d7ccea5bcf55f64a279ab7aaad2e8daf8226141307573ff21c42e66ee"
+    },
+    {
+      "path": "r2/quality-gate/fixedpoint-source-freeze-v1.json",
+      "bytes": 1154,
+      "sha256": "b2d0594510b16a312478a78188c47fcee306319aec5abfaebc1f915f3a5d9cbe"
+    },
+    {
+      "path": "r2/quality-gate/fixedpoint-study-results.json",
+      "bytes": 28112,
+      "sha256": "92ba8d0085e49da480f6dfe2933a4f2b522e46df2c8fd8c3237d1ec18a51cdd7"
+    },
+    {
+      "path": "r2/quality-gate/fixedpoint_quality_study.py",
+      "bytes": 11295,
+      "sha256": "983d08a1f101b5a109ab9ccf67fd141d9d3cd390bcc54cce03ba41d6ae59b36e"
+    },
+    {
+      "path": "r2/quality-gate/generate_results.py",
+      "bytes": 2877,
+      "sha256": "1b7743ce45bd92d83f1e0acae91813e4890599fb1835ea2da8c9d67695a7cebe"
+    },
+    {
+      "path": "r2/quality-gate/interval-followup-v1/INTERVAL_CERTIFIED_EPROCESS_ZH.md",
+      "bytes": 7260,
+      "sha256": "5f34683c66784a8b1b59a59aac67e9535d69993278dfb45226acbdfd14dfe33b"
+    },
+    {
+      "path": "r2/quality-gate/interval-followup-v1/interval-preregistration.json",
+      "bytes": 1346,
+      "sha256": "7b967cd8136366734c378f051d187a52ed892ddc114faa7bce47fd2989d98cb2"
+    },
+    {
+      "path": "r2/quality-gate/interval-followup-v1/interval-study-core.mjs",
+      "bytes": 4780,
+      "sha256": "1e96c638a22fe35822be4e554743a9d19557d0a71f2b470552a4d0ba8c9ac303"
+    },
+    {
+      "path": "r2/quality-gate/interval-followup-v1/interval-study-results.json",
+      "bytes": 9254,
+      "sha256": "fd9093ddf72a6dcd5ca08e1dc27cbadc7d3d8c4db15218238f0f1eb08524f8ac"
+    },
+    {
+      "path": "r2/quality-gate/interval-followup-v1/interval-supplement-core.mjs",
+      "bytes": 1955,
+      "sha256": "285f091cc4fe17a06e5e1c524ed4d25012119261356025c4d6b0424ed48026dd"
+    },
+    {
+      "path": "r2/quality-gate/interval-followup-v1/interval-supplement-preregistration.json",
+      "bytes": 529,
+      "sha256": "1c7c1cbc51edb51f903e21bf13ce32baab00cd552694888722cea837a0f5504e"
+    },
+    {
+      "path": "r2/quality-gate/interval-followup-v1/interval-supplement-results.json",
+      "bytes": 1980,
+      "sha256": "adab0e9a2b746d2fe8d9e09e4e94f4a6f8eec10e69257a3e1472baf96a20abf4"
+    },
+    {
+      "path": "r2/quality-gate/interval-followup-v1/verify_interval_evidence.mjs",
+      "bytes": 994,
+      "sha256": "a2be7e664817d31868289f786caacf2c68dac356a44c30fa76a31fa9bc15bfa3"
+    },
+    {
+      "path": "r2/quality-gate/namespace-budget-results.json",
+      "bytes": 2991,
+      "sha256": "6aa0acabd08471f3fc9234f8ef9827a43551e5a3ea5e8bb68664d9df6100124a"
+    },
+    {
+      "path": "r2/quality-gate/namespace-study-manifest.json",
+      "bytes": 1168,
+      "sha256": "84e06e0407022aa8723f9e18857aab1cf7d17b1e54979ce7b78a7c5d7acaf2bd"
+    },
+    {
+      "path": "r2/quality-gate/namespace_budget_study.py",
+      "bytes": 3581,
+      "sha256": "35df2f05b9af2515fc1e4f8b7d5933ad56a71e6be6a91a84591925a86089efc7"
+    },
+    {
+      "path": "r2/quality-gate/quality_bounds.py",
+      "bytes": 4084,
+      "sha256": "337abc5e90f71243036358f16f062230f8d42bc6be7662e2db777f83c12eb4b7"
+    },
+    {
+      "path": "r2/quality-gate/results.json",
+      "bytes": 28000,
+      "sha256": "ff85196ebbcdccb258ec580afb205fb36e18fb7406024cca52978bdae883a658"
+    },
+    {
+      "path": "r2/quality-gate/sequential-execution-readback.json",
+      "bytes": 792,
+      "sha256": "03526c9c10fb8ea60be9e9f57dbfc8ab4c72c40f45f9a33eb6008579b867d926"
+    },
+    {
+      "path": "r2/quality-gate/sequential-study-preregistration.json",
+      "bytes": 955,
+      "sha256": "c37722aad5892e117a3da28fb8556dc7a67fd838227d933c461b050c370797a6"
+    },
+    {
+      "path": "r2/quality-gate/sequential-study-results.json",
+      "bytes": 30919,
+      "sha256": "431311e53d5e757513e584895d2f59d205fa304e5615cecc1c18dfffbb32d3b6"
+    },
+    {
+      "path": "r2/quality-gate/sequential_quality_study.py",
+      "bytes": 7473,
+      "sha256": "f8515a8181640618c1484523b5b6e0f4da0c0b5f6dc6091796e5115c326ef974"
+    },
+    {
+      "path": "r2/quality-gate/test_quality_bounds.py",
+      "bytes": 3820,
+      "sha256": "39cd126e2836e0f54aceb56d698f0d4db98fe92178af8280bcc5265d253eaac1"
+    },
+    {
+      "path": "r2/root/pq-network-v1/PQ_TRANSPORT_SOURCE_REVIEW_ZH.md",
+      "bytes": 6115,
+      "sha256": "0582a94f0abc2c2512246de84547d0a97d1ae4cd2961059f64d7bc460e2e22c4"
+    },
+    {
+      "path": "r2/root/pq-network-v1/source-manifest.json",
+      "bytes": 2630,
+      "sha256": "d44bb8eff2750f6bd8b6a3ca301caf02f73b9f18eeb36f0154c253f73aaa3dfb"
+    },
+    {
+      "path": "r2/root/pq-transport-v1/source-manifest.json",
+      "bytes": 1219,
+      "sha256": "b68d63131aed56e18eadef2f35a3d9568c20449935f84c519c3408124bacf145"
+    }
+  ],
+  "private_hepta_source_included": false,
+  "raw_security_advisory_or_exploit_included": false,
+  "native_test_logs_included": false,
+  "production": false,
+  "monte_carlo_original_result_preserved": true,
+  "source_notes": "PQ and Cell protocol conclusions bind fixed public Git objects. Full private integration evidence is separate."
+}

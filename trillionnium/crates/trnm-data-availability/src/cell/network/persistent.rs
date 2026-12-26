@@ -499,6 +499,12 @@ fn serve_connection_profile(
     requests_left: &AtomicU64,
     responses: &ResponseBudget,
 ) -> u64 {
+    // This protocol has one in-flight request and writes the small header
+    // and payload separately. Do not delay the second write for a header ACK.
+    // A failed option affects only this connection. No request is read.
+    if stream.set_nodelay(true).is_err() {
+        return 0;
+    }
     let (max_requests, profile) = request_profile;
     let mut completed = 0;
     for _ in 0..max_requests {
@@ -662,6 +668,13 @@ fn serve_cells_persistent_inner(
                     let store = readers[index].take().unwrap();
                     let connection_deadline =
                         deadline.min(Instant::now() + limits.serving.request_timeout);
+                    // Darwin may inherit O_NONBLOCK from the listener. The
+                    // deadline helpers use blocking I/O; retain the deadline
+                    // computed above and the ordinary join-all failure path.
+                    if let Err(error) = stream.set_nonblocking(false) {
+                        failure = Some(error.into());
+                        break;
+                    }
                     let responses = &responses;
                     let requests_left = &requests_left;
                     match thread::Builder::new()

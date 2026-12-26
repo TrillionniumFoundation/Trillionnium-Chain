@@ -85,6 +85,58 @@ synthetic_growth_v2_native() {
 
 
 
+class ChainHeptaOriginalHistoryCpuWorkflowTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from check_ci_contract import check_chain_hepta_history_cpu_workflow
+        cls.check = staticmethod(check_chain_hepta_history_cpu_workflow)
+        cls.workflow = (ROOT / '.github/workflows/chain-hepta-closure-candidate.yml').read_text()
+
+    def test_original_history_cpu_command_and_trigger_paths_are_active(self):
+        self.check(self.workflow)
+
+    def test_original_history_cpu_trigger_paths_cannot_be_removed_duplicated_or_stubbed(self):
+        for path in (
+                'scripts/test_pon_history_kernel_cpu_observation.py',
+                'scripts/pon_public_v3_phase_read.py',
+                'scripts/pon_public_v3_policy_read.py',
+                'scripts/ci/run_from_zero_native.py'):
+            line = '      - ' + path + '\n'
+            self.assertEqual(self.workflow.count(line), 1)
+            for replacement in ('', line * 2, '      # - ' + path + '\n'):
+                with self.subTest(path=path, replacement=replacement), self.assertRaises(ValueError):
+                    self.check(self.workflow.replace(line, replacement))
+
+    def test_original_history_cpu_command_cannot_be_missing_masked_moved_or_skipped(self):
+        command = '              python3 -B scripts/test_pon_history_kernel_cpu_observation.py -v\n'
+        self.assertEqual(self.workflow.count(command), 1)
+        for replacement in ('', command * 2, '              # ' + command.lstrip(),
+                            '              true # ' + command.lstrip(),
+                            command.rstrip() + ' || true\n',
+                            '              exit 0\n' + command,
+                            '              if false; then\n' + command + '              fi\n'):
+            with self.subTest(replacement=replacement), self.assertRaises(ValueError):
+                self.check(self.workflow.replace(command, replacement))
+        for before, after in (
+                ('          set -euo pipefail\n', '          set -uo pipefail\n'),
+                ('        lane: [head, prospective-merge]\n', '        lane: [head]\n'),
+                ('  contracts:\n', '  contracts:\n    if: false\n'),
+                ('          esac\n', '          esac\n        if: false\n'),
+                ('\npermissions:\n', '\non:\n  push:\npermissions:\n'),
+                ('        suite: [scope, proof-profile, campaign-reader]\n',
+                 '        suite: [scope, proof-profile]\n'),
+                ('      - name: Check the selected evidence contract\n',
+                 '      - name: Check the selected evidence contract\n        continue-on-error: true\n'),
+                ('      - name: Check the selected evidence contract\n',
+                 '      - name: Check the selected evidence contract\n        if: false\n')):
+            with self.subTest(before=before, after=after), self.assertRaises(ValueError):
+                self.check(self.workflow.replace(before, after))
+        moved = self.workflow.replace(command, '').replace('            scope)\n',
+                                                            '            scope)\n' + command)
+        with self.assertRaises(ValueError):
+            self.check(moved)
+
+
 class TypedPendingWorkerWiringTests(unittest.TestCase):
     # Deliberately independent of the checker's reviewed module/method roster.
     GROUPS = (
@@ -1115,7 +1167,8 @@ class EvaluationQuorumLaneTests(unittest.TestCase):
                      'test_useful_cell_multimodal_relation_v3.py',
                      'test_lifecycle_cost_v1.py', 'test_cell_lottery_cost_audit_v1.py',
                      'test_service_work_settlement_v1.py', 'test_four_propositions_v1.py',
-                     'test_four_propositions_w1_v2.py'):
+                     'test_four_propositions_w1_v2.py',
+                     'test_w1_execution_receipt_bridge_v1.py'):
             command = '    python3 formal/pon-nakamoto-v1/' + name + ' -v\n'
             self.assertEqual(self.script.count(command), 1)
             variants = {
@@ -1820,7 +1873,8 @@ class CiContractTests(unittest.TestCase):
                      'test_useful_cell_multimodal_relation_v3.py',
                      'test_lifecycle_cost_v1.py', 'test_cell_lottery_cost_audit_v1.py',
                      'test_service_work_settlement_v1.py', 'test_four_propositions_v1.py',
-                     'test_four_propositions_w1_v2.py'):
+                     'test_four_propositions_w1_v2.py',
+                     'test_w1_execution_receipt_bridge_v1.py'):
             path = self.root / 'formal/pon-nakamoto-v1' / name
             command = next(line.strip() for line in script.splitlines()
                            if line.strip() == 'python3 formal/pon-nakamoto-v1/' + name + ' -v')
@@ -2874,16 +2928,23 @@ class W1PostwinLaneTests(unittest.TestCase):
             ('("source-builder", 8)', '("source-builder", 0)'),
             ('("owned-runtime-reader", 7)', '("owned-runtime-reader", 0)'),
             ('("owned-runtime-reader", 7)', '("owned-runtime-reader", 5)'),
-            ('("kaggle-worker-contract", 12)', '("kaggle-worker-contract", 0)'),
+            ('("kaggle-worker-contract", 13)', '("kaggle-worker-contract", 0)'),
             ('("winner-identity", 4)', '("winner-identity", 0)'),
             ('("deployment-evidence-binding", 12)', '("deployment-evidence-binding", 0)'),
             ('("deployment-evidence-binding", 12)', '("deployment-evidence-binding", 9)'),
             ('("deployment-comparison-audit", 20)', '("deployment-comparison-audit", 0)'),
             ('("deployment-comparison-audit", 20)', '("deployment-comparison-audit", 10)'),
-            ('("owned-process-collector", 16)', '("owned-process-collector", 0)'),
-            ('("owned-process-collector", 16)', '("owned-process-collector", 13)'),
-            ('("owned-process-collector", 16)', '("owned-process-collector", 14)'),
-            ('("owned-process-collector", 16)', '("owned-process-collector", 15)'),
+            ('("owned-process-collector", 18)', '("owned-process-collector", 0)'),
+            ('("owned-process-collector", 18)', '("owned-process-collector", 13)'),
+            ('("owned-process-collector", 18)', '("owned-process-collector", 14)'),
+            ('("owned-process-collector", 18)', '("owned-process-collector", 15)'),
+            ('("owned-process-collector", 18)', '("owned-process-collector", 16)'),
+            ('("owned-process-collector", 18)', '("owned-process-collector", 17)'),
+            ('    "ClosedExecGateSignalControls.test_closed_unreleased_gate_defers_term_without_extending_original_kill_threshold",\n', ''),
+            ('    "ClosedExecGateSignalControls.test_released_root_or_unconfirmed_gate_keeps_original_term_cleanup",\n',
+             '    "ClosedExecGateSignalControls.test_wrong_control",\n'),
+            ('if collector_observed != list(collector_expected):',
+             'if False:'),
             (' or "skipped=" in text', ''),
             ('      export TMPDIR="$w1_contract_tmp"\n', ''),
             ('      trap \'rm -rf -- "$w1_contract_tmp"\' EXIT\n', ''),
@@ -3064,6 +3125,32 @@ class W1PostwinLaneTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.workflow_check(self.workflow.replace(block, block.replace(before, after, 1), 1))
 
+    def test_current_host_staging_is_exact_for_native_and_v2_required_builds(self):
+        for name, profile, prefix in (("native", "native-cost", "native"), ("verifier_v2", "v2-verifier", "v2")):
+            block = self.step(name)
+            for before, after in (
+                    ('--profile ' + profile, '--profile retained-host-v2'),
+                    ('--expected-head "$EXPECTED_SOURCE"', '--expected-head "$EXPECTED_HEAD"'),
+                    ('w1_manifest="$w1_stage/formal/', 'w1_manifest="formal/'),
+                    ('--destination "$w1_stage" --verify', '--destination "$w1_stage"'),
+                    ('cmp "$W1_PROFILE_OUT/' + prefix + '-host-source-before.json"',
+                     'true # cmp "$W1_PROFILE_OUT/' + prefix + '-host-source-before.json"'),
+                    ('cargo +1.95.0 metadata --locked', 'cargo +1.95.0 metadata'),
+                    ('-- -D warnings', '-- -A warnings')):
+                with self.subTest(step=name, before=before):
+                    self.assertIn(before, block)
+                    with self.assertRaises(ValueError):
+                        self.workflow_check(self.workflow.replace(block, block.replace(before, after, 1), 1))
+        block = self.step("verifier_v2")
+        for before, after in (
+                ('-p test_stage_w1_current_host.py -v', '-p no_tests.py -v'),
+                ("!= ['12']", "!= ['0']"),
+                ('test_wrong_original_or_alternate_lock_refused', 'test_unreviewed_lock')):
+            with self.subTest(control=before):
+                self.assertIn(before, block)
+                with self.assertRaises(ValueError):
+                    self.workflow_check(self.workflow.replace(block, block.replace(before, after, 1), 1))
+
     def test_saved_58_suite_keeps_all_original_inputs_readback_and_four_minutes(self):
         block = self.step('receipt_controls_v2')
         mutations = (
@@ -3166,6 +3253,26 @@ class MergedQualificationLaneTests(unittest.TestCase):
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_credit_envelope_contract.py' -v\n",
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_normalized_search_cost.py' -v\n",
         ), '    python3 scripts/ci/test_project_boundary.py\n'),
+        'original_attempt_and_artifact_races': (
+            'repository-truth', '    python3 scripts/ci/test_applicability.py\n', (
+                '    python3 scripts/test_dev_attempt_original_controls.py\n',
+                '    python3 scripts/test_dev_runtime_artifact_original_races.py\n',
+            ), '    python3 scripts/test_dev_paired_performance_fresh.py\n'),
+        'circuit_paired_structural_readback': (
+            'repository-truth', '    python3 scripts/test_dev_runtime_artifact_original_races.py\n',
+            ('    python3 scripts/test_dev_paired_performance_fresh.py\n',),
+            '    python3 scripts/test_dev_loop_identity_fresh.py\n'),
+        'original_paired_loop_identity': (
+            'repository-truth', '    python3 scripts/test_dev_paired_performance_fresh.py\n',
+            ('    python3 scripts/test_dev_loop_identity_fresh.py\n',),
+            '    python3 scripts/test_dev_frozen_evaluation_identity_fresh.py\n'),
+        'recovered_current_frozen_head_pft_guards': (
+            'repository-truth', '    python3 scripts/test_dev_loop_identity_fresh.py\n', (
+                '    python3 scripts/test_dev_frozen_evaluation_identity_fresh.py\n',
+                '    python3 scripts/test_dev_circuit_private_receipt.py\n',
+                '    python3 scripts/test_dev_hepta_head_owned_fresh.py\n',
+                '    python3 scripts/test_pft_raw_statistics_readback.py\n',
+            ), '    python3 scripts/ci/test_ci_contract.py\n'),
         'pq_effect_root': ('repository-truth', '    python3 scripts/ci/pq_lifetime_current_v2.py\n', (
             '    python3 scripts/ci/test_pq_authority_effect_register.py\n',
             '    python3 scripts/ci/pq_authority_effect_register.py\n',
@@ -3237,19 +3344,21 @@ class MergedQualificationLaneTests(unittest.TestCase):
             ), '    python3 scripts/ci/test_pon_w1_cost_matrix_reader.py\n'),
         'fixed_probability': ('repository-truth',
                               "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_work_scale_contract.py' -v\n", (
-            "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_fixed_probability_contract.py' -v\n",
+            "    python3 scripts/ci/check_current_probability_joint.py fixed-tests\n",
+            "    python3 scripts/ci/test_current_probability_joint.py\n",
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_credit_feasibility.py' -v\n",
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_amortized_cost_potential.py' -v\n",
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_amortized_cost_potential_independent.py' -v\n",
-            '    python3 formal/pon-nakamoto-v1/fixed_probability_contract.py\n',
+            '    python3 scripts/ci/check_current_probability_joint.py fixed-check\n',
             '    python3 formal/pon-nakamoto-v1/fixed_probability_reuse_probe.py --check\n',
         ), '    python3 formal/pon-nakamoto-v1/stateful_tail.py\n'),
         'joint_consensus_qualification': ('repository-truth',
             '    python3 formal/pon-nakamoto-v1/test_joint_consensus_boundaries.py -v\n', (
-            '    python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --check\n',
-            '    python3 formal/pon-nakamoto-v1/test_joint_consensus_qualification.py\n',
+            '    python3 scripts/ci/check_current_probability_joint.py joint-check\n',
+            '    python3 scripts/ci/check_current_probability_joint.py joint-tests\n',
             '    python3 formal/pon-nakamoto-v1/test_dynamic_participation_v1.py\n',
             '    python3 formal/pon-nakamoto-v1/test_joint_production_tail_v1.py\n',
+            '    python3 formal/pon-nakamoto-v1/test_joint_lifetime_service_v1.py\n',
         ), '    python3 formal/pon-nakamoto-v1/certificate_event_coverage_tests.py -v\n'),
         'joint_resource_competition': ('repository-truth',
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_network_sim.py' -v\n", (
@@ -3317,6 +3426,18 @@ class MergedQualificationLaneTests(unittest.TestCase):
                 with self.subTest(group=group, lane=lane, command=command, mutation=label):
                     with self.assertRaises(ValueError):
                         self.checked(changed)
+
+    def test_original_attempt_and_artifact_races_cannot_skip_duplicate_move_or_swallow_failure(self):
+        self.reject_command_mutations('original_attempt_and_artifact_races')
+
+    def test_original_circuit_dataflow_readback_cannot_skip_duplicate_move_or_swallow_failure(self):
+        self.reject_command_mutations('circuit_paired_structural_readback')
+
+    def test_original_paired_loop_identity_cannot_skip_duplicate_move_or_swallow_failure(self):
+        self.reject_command_mutations('original_paired_loop_identity')
+
+    def test_recovered_current_frozen_head_pft_guards_cannot_skip_duplicate_move_or_swallow_failure(self):
+        self.reject_command_mutations('recovered_current_frozen_head_pft_guards')
 
     def test_credit_commands_cannot_change_position_multiplicity_or_failure_policy(self):
         self.reject_command_mutations('credit')
@@ -3399,6 +3520,86 @@ class MergedQualificationLaneTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         self.checked(self.script.replace(marker + block, marker + replacement, 1))
 
+
+
+class DistributedRoleReceiptControls(unittest.TestCase):
+    """Actual shell expansion only; no Cargo, native role or upload execution."""
+
+    COMMAND = 'TRNM_DISTRIBUTED_TEST_BINARY="${CARGO_TARGET_DIR:-trillionnium/target}/release/examples/distributed_pipeline" TRNM_DISTRIBUTED_TEST_OUTPUT="${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/distributed-conformance-$$" cargo test --offline --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test distributed_roles -- --ignored --test-threads=1'
+    RECEIPT_EXPORT = 'printf \'TRNM_CI_RECEIPT_DIR=%s/ci-observations\\n\' "$RUNNER_TEMP" >> "$GITHUB_ENV"'
+    REQUIRED = {'repository-truth', 'protocol-contract', 'fuzz-smoke',
+                'rust-baseline', 'external-evidence-contract'}
+
+    def setUp(self):
+        self.script = (ROOT / 'scripts/ci/ci_job.sh').read_text()
+        check_independent_conformance(self.script, self.REQUIRED)
+        lines = [line.strip() for line in self.script.splitlines()
+                 if line.strip().startswith('TRNM_DISTRIBUTED_TEST_BINARY=')]
+        self.assertEqual(lines, [self.COMMAND])
+
+    def test_head_and_merge_receipts_expand_inside_already_uploaded_root(self):
+        workflow = (ROOT / '.github/workflows/trnm-required-baseline.yml').read_text()
+        head = workflow.split('  protocol-contract:\n', 1)[1].split('  fuzz-smoke:\n', 1)[0]
+        merge = workflow.split('  prospective-merge:\n', 1)[1]
+        for block in (head, merge):
+            self.assertIn(self.RECEIPT_EXPORT, block)
+            self.assertIn('path: ${{ runner.temp }}/ci-observations/', block)
+            self.assertIn('if: always()\n        uses: actions/upload-artifact@', block)
+        with tempfile.TemporaryDirectory(prefix='distributed receipt fixture ') as temporary:
+            root = Path(temporary)
+            target = root / 'target with spaces'
+            receipts = root / 'ci-observations'
+            env = {'PATH': '/usr/bin:/bin', 'RUNNER_TEMP': temporary,
+                   'TRNM_CI_RECEIPT_DIR': str(receipts), 'CARGO_TARGET_DIR': str(target)}
+            # Shell expands the actual command and injects its real environment
+            # into a local function, not Cargo. Nothing writes a real receipt.
+            stub = 'cargo() { printf "%s\\n" "$TRNM_DISTRIBUTED_TEST_BINARY" "$TRNM_DISTRIBUTED_TEST_OUTPUT" "$@"; }\n'
+            def expand(command, child_env):
+                result = subprocess.run(['bash', '-eu', '-c', stub + command],
+                                        env=child_env, text=True, capture_output=True, timeout=5)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stderr, '')
+                return result.stdout.splitlines()
+            actual = expand(self.COMMAND, env)
+            self.assertEqual(actual[0], str(target / 'release/examples/distributed_pipeline'))
+            self.assertTrue(Path(actual[1]).is_relative_to(receipts))
+            self.assertEqual(actual[2:], ['test', '--offline', '--locked', '--manifest-path',
+                'trillionnium/Cargo.toml', '-p', 'trnm-pon-node', '--test', 'distributed_roles',
+                '--', '--ignored', '--test-threads=1'])
+            previous = self.COMMAND.replace(
+                '${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/distributed-conformance-$$',
+                '${RUNNER_TEMP:-/tmp}/trnm-distributed-conformance-$$')
+            self.assertNotEqual(previous, self.COMMAND)
+            lost = expand(previous, env)
+            self.assertFalse(Path(lost[1]).is_relative_to(receipts))
+            self.assertEqual(lost[2:], actual[2:])
+            fallback = expand(self.COMMAND, {key: value for key, value in env.items()
+                                             if key != 'TRNM_CI_RECEIPT_DIR'})
+            self.assertTrue(Path(fallback[1]).is_relative_to(root))
+            self.assertRegex(Path(fallback[1]).parent.name, r'^trnm-ci-\d+$')
+            self.assertRegex(Path(fallback[1]).name, r'^distributed-conformance-\d+$')
+            self.assertEqual(fallback[2:], actual[2:])
+
+    def test_distributed_receipt_command_cannot_be_omitted_moved_or_relaxed(self):
+        command = '    ' + self.COMMAND + '\n'
+        original = self.script
+        mutations = (
+            original.replace(command, '', 1),
+            original.replace(command, command * 2, 1),
+            original.replace(command, '    # ' + self.COMMAND + '\n', 1),
+            original.replace(command, '    if false; then\n' + command + '    fi\n', 1),
+            original.replace(command, command.rstrip() + ' || true\n', 1),
+            original.replace(command, command.replace('--ignored ', ''), 1),
+            original.replace(command, command.replace(
+                '${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/distributed-conformance-$$',
+                '${RUNNER_TEMP:-/tmp}/trnm-distributed-conformance-$$'), 1),
+            original.replace(command, '', 1).replace('  fuzz-smoke)\n', '  fuzz-smoke)\n' + command, 1),
+            original.replace('  fuzz-smoke)\n', '  fuzz-smoke)\n' + command, 1),
+        )
+        for changed in mutations:
+            self.assertNotEqual(changed, original)
+            with self.subTest(mutation=changed[:50]), self.assertRaises(ValueError):
+                check_independent_conformance(changed, self.REQUIRED)
 
 
 class CellCurrentApiReadbackTests(unittest.TestCase):

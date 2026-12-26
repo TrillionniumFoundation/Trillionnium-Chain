@@ -13,6 +13,45 @@ pub(super) fn read_frame_v2(
     timeout: Duration,
 ) -> Result<Vec<u8>, ExternalCheckpointAuthorityErrorV2> {
     let started = Instant::now();
+    #[cfg(target_os = "macos")]
+    {
+        // Darwin rejects SO_RCVTIMEO with EINVAL after the peer closes even
+        // while the receive buffer still holds a complete frame. Only drain
+        // already-available bytes without blocking; the same elapsed deadline
+        // still applies before and after every read. An empty live buffer
+        // fails closed instead of reusing the previous longer socket timeout.
+        // Both callers pass freshly connected/accepted blocking streams.
+        let mut drain_only = false;
+        let result = read_frame_with_budget_v2(
+            stream,
+            timeout,
+            || started.elapsed(),
+            |stream, remaining| {
+                if drain_only {
+                    return Ok(());
+                }
+                match stream.set_read_timeout(Some(remaining)) {
+                    Ok(()) => Ok(()),
+                    Err(error) if error.kind() == io::ErrorKind::InvalidInput => {
+                        stream.set_nonblocking(true)?;
+                        drain_only = true;
+                        Ok(())
+                    }
+                    Err(error) => Err(error),
+                }
+            },
+        );
+        if drain_only {
+            stream.set_nonblocking(false).map_err(|source| {
+                ExternalCheckpointAuthorityErrorV2::Io {
+                    stage: "restore checkpoint frame blocking mode",
+                    source,
+                }
+            })?;
+        }
+        result
+    }
+    #[cfg(not(target_os = "macos"))]
     read_frame_with_budget_v2(
         stream,
         timeout,
@@ -174,6 +213,37 @@ mod tests {
             }
             other => panic!("unexpected frame result: {other:?}"),
         }
+    }
+
+    #[test]
+    fn buffered_complete_frame_after_peer_close_is_read_within_budget() {
+        use std::io::Write;
+        let (mut receiver, mut sender) = UnixStream::pair().unwrap();
+        receiver
+            .set_read_timeout(Some(Duration::from_secs(5)))
+            .unwrap();
+        sender.write_all(&[0, 0, 0, 2, b'o', b'k']).unwrap();
+        drop(sender);
+        assert_eq!(
+            read_frame_v2(&mut receiver, Duration::from_secs(5)).unwrap(),
+            b"ok"
+        );
+    }
+
+    #[test]
+    fn buffered_incomplete_frame_after_peer_close_is_refused() {
+        use std::io::Write;
+        let (mut receiver, mut sender) = UnixStream::pair().unwrap();
+        receiver
+            .set_read_timeout(Some(Duration::from_secs(5)))
+            .unwrap();
+        sender.write_all(&[0, 0, 0, 2, b'o']).unwrap();
+        drop(sender);
+        assert_io(
+            read_frame_v2(&mut receiver, Duration::from_secs(5)),
+            "read frame body",
+            io::ErrorKind::UnexpectedEof,
+        );
     }
 
     #[test]

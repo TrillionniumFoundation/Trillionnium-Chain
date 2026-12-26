@@ -27,7 +27,7 @@ jobs:
           ref: ${{ env.TESTED_SHA }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12.3"
       - name: Verify actual source and original native ABI
@@ -123,7 +123,7 @@ jobs:
           git diff --cached --exit-code
           test -z "$(git status --porcelain --untracked-files=normal)"
           bash scripts/project-preflight.sh --audit
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: aggregate-owner-controls-${{ matrix.lane }}-${{ github.run_attempt }}
@@ -150,6 +150,16 @@ jobs:
           ref: ${{ env.TESTED_SHA }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Select CPython with non-reaping wait support on macOS
+        if: runner.os == 'macOS'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.14.3"
+      - name: Verify actual process observation capability
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -c 'import os,sys; required=("waitid","P_PID","WEXITED","WNOHANG","WNOWAIT","CLD_EXITED","CLD_KILLED","CLD_DUMPED","killpg"); missing=[n for n in required if not hasattr(os,n)]; print(sys.version, sys.executable); assert not missing, missing'
       - name: Verify actual source and ordered main merge
         id: identity
         shell: bash
@@ -183,10 +193,10 @@ jobs:
           set -euo pipefail
           python3 - <<'PY' 2>&1 | tee "$RUNNER_TEMP/owned-cleanup/tests.log"
           import importlib, json, sys, unittest
-          sys.path[:0] = ['formal/pon-nakamoto-v1', 'scripts']
+          sys.path[:0] = ['scripts/ci', 'scripts', 'formal/pon-nakamoto-v1']
           failed = False
           rows = []
-          for name, expected in [('test_bounded_process', 26), ('test_bounded_process_cleanup', 12), ('test_bounded_process_darwin', 14), ('test_qualification_runtime', 32)]:
+          for name, expected in [('test_bounded_process_current', 26), ('test_bounded_process_cleanup_current', 14), ('test_bounded_process_darwin_current', 17), ('test_bounded_process_darwin_transition_current', 12), ('test_qualification_runtime', 32)]:
               module = importlib.import_module(name)
               suite = unittest.defaultTestLoader.loadTestsFromModule(module)
               count = suite.countTestCases()
@@ -210,7 +220,7 @@ jobs:
           git diff --cached --exit-code
           test -z "$(git status --porcelain --untracked-files=normal)"
           bash scripts/project-preflight.sh --audit
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: owned-cleanup-${{ matrix.runner }}-${{ matrix.lane }}-${{ github.run_attempt }}

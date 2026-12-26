@@ -1,0 +1,154 @@
+{
+  "schema": "trnm-current-v3-root-build-review-v1",
+  "phases": [
+    {
+      "phase": "observations-c2",
+      "source_roster_identical": true,
+      "source_paths": 120,
+      "current_locally_read_matching_paths": 120,
+      "not_materialized_here": [],
+      "commands": [
+        {
+          "name": "rustc-version",
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "name": "cargo-version",
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "name": "fmt-check",
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "name": "current-profile-tests",
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "name": "original-relation-tests",
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "name": "locked-resolved-metadata",
+          "returncode": 101,
+          "timed_out": false
+        }
+      ]
+    },
+    {
+      "phase": "observations-c3",
+      "source_roster_identical": true,
+      "source_paths": 120,
+      "current_locally_read_matching_paths": 120,
+      "not_materialized_here": [],
+      "commands": [
+        {
+          "name": "rustc-version",
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "name": "cargo-version",
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "name": "fmt-check",
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "name": "locked-resolved-metadata",
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "name": "clippy",
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "name": "release-binary",
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "name": "compiled-profile",
+          "returncode": 0,
+          "timed_out": false
+        },
+        {
+          "name": "native-original-relation",
+          "returncode": 0,
+          "timed_out": false
+        }
+      ]
+    }
+  ],
+  "checked_streams": 28,
+  "proof_success_claimed": false,
+  "migration_approved": false,
+  "metadata": {
+    "packages": 309,
+    "workspace_members": 1,
+    "resolve_nodes": 309,
+    "risc0_packages": [
+      {
+        "name": "risc0-binfmt",
+        "version": "3.0.6"
+      },
+      {
+        "name": "risc0-build",
+        "version": "3.0.8"
+      },
+      {
+        "name": "risc0-circuit-keccak",
+        "version": "4.2.0"
+      },
+      {
+        "name": "risc0-circuit-recursion",
+        "version": "4.2.0"
+      },
+      {
+        "name": "risc0-circuit-rv32im",
+        "version": "4.2.0"
+      },
+      {
+        "name": "risc0-core",
+        "version": "3.0.2"
+      },
+      {
+        "name": "risc0-groth16",
+        "version": "3.0.7"
+      },
+      {
+        "name": "risc0-zkos-v1compat",
+        "version": "2.2.3"
+      },
+      {
+        "name": "risc0-zkp",
+        "version": "3.0.6"
+      },
+      {
+        "name": "risc0-zkvm",
+        "version": "3.2.0"
+      },
+      {
+        "name": "risc0-zkvm-platform",
+        "version": "2.2.3"
+      }
+    ]
+  },
+  "binary": {
+    "bytes": 45960512,
+    "path": "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/formal/pon-nakamoto-v1/w1_current_v3/target/release/w1-current-v3",
+    "sha256": "10f38435d233c1901912d31e5616427831ef2f3a3fa1697e374a1b6ccf0f04a4"
+  },
+  "current_profile_stdout": "{\"consensus_admission\":false,\"control_id\":\"0806a4232e95bb395fab8472fde2293dac64a1347eeb1a74e3a70972e74d6a31\",\"control_root\":\"361e9e5b78c94f38bce5bb51b4c8c0464ade2e6b1a57500bb857a33443d0d775\",\"current_proof_use_eligible\":false,\"hash_suite\":\"poseidon2\",\"image_id\":[1958252411,3287394615,1805488136,1516578702,78549041,790278610,301018785,4279049364],\"migration_approved\":false,\"post_quantum_soundness_qualified\":false,\"production_qualified\":false,\"profile_id\":\"trnm-w1-risc0-3.2.0-poseidon2-join-v3\",\"proof_backend_executed\":false,\"schema\":\"TRNM-W1-CURRENT-V3-COMPILED-PROFILE1\",\"sdk\":\"3.2.0\",\"verifier_parameters\":\"d6f799c1857ba2e9471f6eaae59ddea2e2763c2cc9489429ae4ef10b073dd5c2\"}\n",
+  "native_relation_stdout": "{\"complete_native_relation_ns\":853669,\"consensus_admission\":false,\"current_proof_use_eligible\":false,\"journal_sha256\":\"56a5fcd0a18fc4db36aa37583dc8f7f75fe8f811482eec36d9b7121bae6f07ee\",\"migration_approved\":false,\"post_quantum_soundness_qualified\":false,\"production_qualified\":false,\"profile_id\":\"trnm-w1-risc0-3.2.0-poseidon2-join-v3\",\"proof_backend_executed\":false,\"schema\":\"TRNM-W1-CURRENT-V3-NATIVE1\"}\n"
+}

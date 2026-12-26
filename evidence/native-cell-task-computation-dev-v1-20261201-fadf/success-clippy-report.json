@@ -1,0 +1,82 @@
+{
+  "commands": [
+    {
+      "command": [
+        "rustc",
+        "-Vv"
+      ],
+      "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+      "elapsed_ns": 8038663324,
+      "executed": true,
+      "exit_code": 0,
+      "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "log": "compiler.log",
+      "log_sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "cargo",
+        "-V"
+      ],
+      "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+      "elapsed_ns": 8054311191,
+      "executed": true,
+      "exit_code": 0,
+      "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "log": "cargo.log",
+      "log_sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "timed_out": false
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--target-dir",
+        "/home/runner/work/_temp/cell-task-target-clippy",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+      "elapsed_ns": 111816439562,
+      "executed": true,
+      "exit_code": 0,
+      "expected_source": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "log": "strict-workspace-clippy.log",
+      "log_sha256": "59fc9b57001dd232dbbc80e16312dbcd9d4e788e8451bfe743fa6d63f5488002",
+      "process_exit_code": 0,
+      "source_after_verified": true,
+      "source_before_verified": true,
+      "source_verified": true,
+      "timed_out": false
+    }
+  ],
+  "elf_bytes_archived": false,
+  "expected_commit": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+  "native_cases_passed": 0,
+  "payment_authority": false,
+  "phase": "clippy",
+  "physical_costs_verified": false,
+  "pressure_execution": false,
+  "production_activation": false,
+  "source_epoch": "dad8dd0f3c000ef935cd30368dee5400478b3a57",
+  "status": "PASSED_CLIPPY_ONLY",
+  "useful_work_qualified": false,
+  "whole_workspace_tests_executed": false,
+  "worker_execution_verified": false
+}

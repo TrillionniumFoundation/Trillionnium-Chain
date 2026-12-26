@@ -1,0 +1,27 @@
+{
+  "base_commit": "97c899b64c2a9fadbaf64b371f588b4bc0dbfd27",
+  "changed_store_row_only": true,
+  "current_map_digests": {
+    "scripts/ci/hash_use_contract.py": {
+      "REVIEWED_SOURCE_MAP_SHA256": "e1ec8ba1cf62e3bda49579f042b949a975ca79b25ee9242e8ec544020151bd6e"
+    },
+    "scripts/ci/pq_lifetime_current_v2.py": {
+      "EXPECTED_CURRENT_FILES_SHA256": "f4fe84b9c6e6739561cf646c517689a5b89c0ac921d5f68a76344304f8f1051b",
+      "EXPECTED_MAP_SHA256": "9df81f709217e420f4c319128f6cc26797f998709b3cbd27a9226a37808d2456"
+    }
+  },
+  "donor_commit": "4df7d5d7924902b7c3d0d80f26472399bf379f45",
+  "ordinary_merge_tree_before_resolution": "4cd64a0deaff45e59821a2a92cfe991e3da957a8",
+  "previous_store_sha256": "679e7e3a5ed2ae6881a2762c1e3b597ad4c5c3f37bd144404689b506507c5148",
+  "qualification": {
+    "hosted_ci": false,
+    "production_activation": false,
+    "whole_chain_pq_qualified": false
+  },
+  "schema": "trnm-rust-current-map-node-epoch-composition-review-v1",
+  "scope": "Exact native donor 15/23 and six named controls plus seven-page original physical Rust1.95 passed on donor. Current composite keeps Mac test-only differences and exact donor read epoch additions; no current aggregate native test pass claimed. Store readback integrity original remains before new epoch check.",
+  "store_blob": "612177a24a61002a0d74426344811c5c8ac4824a",
+  "store_sha256": "a3fc532afc98ca0e95d3a48da43e261350e1b2f120d7780b252be74e448ce7a4",
+  "workflow_pin_changes_only": true,
+  "workflow_preserves_original_selectors_and_adds_verified_controls": true
+}

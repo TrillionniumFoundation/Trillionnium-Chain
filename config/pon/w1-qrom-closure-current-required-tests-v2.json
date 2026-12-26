@@ -1,5 +1,5 @@
 {
-  "expected_tests": 110,
+  "expected_tests": 116,
   "qualification": {
     "complete_w1_soundness_qualified": false,
     "consensus_admission": false,
@@ -16,7 +16,11 @@
       "tests": [
         "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_cli_rejects_changed_source_without_success_report",
         "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_cli_reports_new_schema_without_historical_comparison",
+        "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_current_provider_does_not_accept_old_version_or_other_checksum",
+        "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_current_provider_feature_change_refuses_even_with_rebound_test_pin",
         "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_current_selected_source_observation_preserves_unknown_security",
+        "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_current_survey_preserves_original_exact_anchors",
+        "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_each_current_lifetime_continuation_path_mutation_refuses",
         "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_historical_reader_and_contract_hashes_are_independently_frozen",
         "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_historical_reader_mutation_is_refused",
         "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_historical_reader_still_rejects_current_source",
@@ -25,6 +29,8 @@
         "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_noncanonical_paths_and_symlink_roots_are_refused",
         "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_only_the_reviewed_store_source_delta_is_present",
         "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_other_selected_source_mutation_is_refused",
+        "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_preceding_current_lifetime_map_is_independently_frozen",
+        "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_preceding_current_lifetime_map_mutation_refuses",
         "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_private_current_context_does_not_change_legacy_function_or_pins",
         "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_source_and_manifest_changed_together_do_not_repin_the_reader",
         "test_w1_lifetime_current_observation.CurrentLifetimeObservationTests.test_store_source_mutation_is_refused"

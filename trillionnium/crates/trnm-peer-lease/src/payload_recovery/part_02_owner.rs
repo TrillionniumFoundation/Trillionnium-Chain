@@ -318,6 +318,7 @@ impl PayloadReplayRecoveryOwnerV1 {
         namespace: PayloadReplayNamespaceV1,
         target: PayloadReplayRecoveryTargetV1,
     ) -> Result<Self, PayloadReplayRecoveryErrorV1> {
+        crate::require_private_storage_platform()?;
         target.validate()?;
         let payload_path = payload_path.as_ref();
         let acknowledgement_root = acknowledgement_root.as_ref().to_path_buf();

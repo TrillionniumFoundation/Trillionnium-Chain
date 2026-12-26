@@ -1,0 +1,94 @@
+{
+  "current_distributed_receipt_source": "aac063917935ebd505a2d247340356a99cbd68e5",
+  "current_local_preview_parent": "7c6fcdb82b2b1b29b22c426cddfc4e3a85c6b7cb",
+  "external_native_circuit_qualified": false,
+  "full_local_disposition_sha256": "86d71998dab7e7aab030d87fd73549d3d8e940155aacc6f3f1f43ae3eb9dd5e2",
+  "heads": [
+    "00c9afee30543d2ad3f995b1948c25d2f10292a4",
+    "62495a500d448f15239ceb3f83721b4bac9d7725"
+  ],
+  "ledger_sha256": "23818799d4cef6188239daae16b3386f54658213e95b04529fbd217fd5abd745",
+  "per_original": [
+    {
+      "actual_active_deltas": [
+        {
+          "actual_proposed_blob": "8e1acf0915f42f1a6f8c0596e412f7e35a306d82",
+          "current_blob": "6251bc95b8bc9fb8e2242bcdd6db656a16f7808f",
+          "current_mode": "100644",
+          "current_scope": "Keep reviewed current active source or absence; original exact source remains true Git ancestry.",
+          "disposition": "ORIGINAL_OWNED_RECOVERY_EXACT_HISTORICAL_SOURCE_AND_CURRENT_STRICT_SUCCESSOR",
+          "original_donor": [
+            "100644",
+            "blob",
+            "cfd28736e541892939fe3df7dd0affa3608ce1b1"
+          ],
+          "path": "scripts/dev_owned_evaluation.py",
+          "prior_disposition": null
+        },
+        {
+          "actual_proposed_blob": "ca6fdfabdb6950393bc367eafdb6dbb7c2805f32",
+          "current_blob": "d990047eebf793c6de644743afeb6145225550dc",
+          "current_mode": "100644",
+          "current_scope": "Keep reviewed current active source or absence; original exact source remains true Git ancestry.",
+          "disposition": "ORIGINAL_OWNED_RECOVERY_EXACT_HISTORICAL_SOURCE_AND_CURRENT_STRICT_SUCCESSOR",
+          "original_donor": [
+            "100644",
+            "blob",
+            "eff0017111c2965d194639902fbf4fa8d3e63774"
+          ],
+          "path": "scripts/test_dev_owned_evaluation.py",
+          "prior_disposition": null
+        }
+      ],
+      "actual_merge_bases": [
+        "8f96d96f9269476ebd47d6bdcf294eaef82295d1"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "e047f8135bb45ebc11b7666cbb437d1604c2b198",
+      "disposition_counts": {
+        "BLOCKED_ORIGINAL_NATIVE_CIRCUIT_MATERIAL_NAMESPACE": 1,
+        "HISTORICAL_MIXED_SCOPE_PLAN_CONTENT_REVIEWED": 1,
+        "HISTORICAL_OLDER_CIRCUIT_SOURCE_RETAIN_LATEST_STRICT_CURRENT_READER": 2,
+        "HISTORICAL_OLD_SOURCE_MAP_ONLY_CURRENT_FROZEN_GATE_RETAIN": 2,
+        "ORIGINAL_OWNED_RECOVERY_EXACT_HISTORICAL_SOURCE_AND_CURRENT_STRICT_SUCCESSOR": 2,
+        "REUSE_OLD_DONOR_DISPOSITION_CURRENT_IDENTITY_REBOUND": 1,
+        "REUSE_PRIOR_EXACT_SOURCE_DISPOSITION": 437
+      },
+      "local_preview_merge": "411a3f6076e5747ce0f76712ebf06470177e9500",
+      "merge_log_sha256": "7c2758662993463b051552c2b90246264048afcfe700e2652b4a191330a6d872",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "00c9afee30543d2ad3f995b1948c25d2f10292a4",
+      "parent": "7c6fcdb82b2b1b29b22c426cddfc4e3a85c6b7cb",
+      "resolved_tree": "a6bcdfb6fbe730521a8b05a332f83965ebe3bbd3",
+      "reviewed_original_variants": 446,
+      "source_tree": "e2af04abb3017877cb440485029bbe9f29f24ddc"
+    },
+    {
+      "actual_active_deltas": [],
+      "actual_merge_bases": [
+        "efe83d0bc7b0d75c222760a248e23dec3e00f2b2"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "a6bcdfb6fbe730521a8b05a332f83965ebe3bbd3",
+      "disposition_counts": {
+        "BLOCKED_ORIGINAL_NATIVE_CIRCUIT_MATERIAL_NAMESPACE": 1,
+        "HISTORICAL_OLDER_CIRCUIT_SOURCE_RETAIN_LATEST_STRICT_CURRENT_READER": 2,
+        "ORIGINAL_DISTRIBUTED_RECEIPT_PATH_REPAIRED_NEXT5": 2,
+        "REUSE_PRIOR_EXACT_SOURCE_DISPOSITION": 746
+      },
+      "local_preview_merge": "a36164a55d82b14174050c13c1ca63e246d99f3f",
+      "merge_log_sha256": "3e99633ef67e0a12add4cb8c20f98b9a8d78fdb9096b80ffa9e08c2fe79c848f",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "62495a500d448f15239ceb3f83721b4bac9d7725",
+      "parent": "411a3f6076e5747ce0f76712ebf06470177e9500",
+      "resolved_tree": "a6bcdfb6fbe730521a8b05a332f83965ebe3bbd3",
+      "reviewed_original_variants": 751,
+      "source_tree": "70133902b539c76ee23c3bcbfb809ab3407401dc"
+    }
+  ],
+  "production_activation": false,
+  "published_current_parent": "5d2c74b8632be38bd05dea8bf2e30e6b9d9d14fc",
+  "raw_material_published": false,
+  "schema": "trnm-ordinary-recovery-receipt-two-original-ancestry-v1",
+  "scope": "Two ordinary historical sources; reviewed current receipt and owner controls retained. Old raw, HIA, stale owner maps, historical workflow/producers not activated. Exact current active tree unchanged."
+}

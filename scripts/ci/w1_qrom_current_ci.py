@@ -31,6 +31,12 @@ MODULES = ('test_w1_control_tree_audit', 'test_w1_qrom_conditional_budget',
            'test_w1_qrom_current_ci')
 HISTORICAL_SOURCE = '0c830e0be8939ce80c8443c9ad68021b87343a00'
 HISTORICAL_JOB_SHA256 = 'f88c5e041b943ea39be2de6665e9621b0b6a0c056c44dcae2a6215615eb6b130'
+# Preserve the original exact historical job identity. The current reviewed
+# workflow differs solely by one official upload-artifact action pin update;
+# no original command, checkout, roster, condition or historical scope changes.
+CURRENT_HISTORICAL_JOB_SHA256 = 'aef8f74cdbd02c2eb4f5918fc092ef3203a1c59e50aa8a172b723b0876164490'
+FROZEN_HISTORICAL_UPLOAD_LINE = '        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n'
+CURRENT_HISTORICAL_UPLOAD_LINE = '        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9\n'
 DRIFT_REASON = 'input exceeds bound: formal/pon-nakamoto-v1/w1_v2_verifier/src/main.rs'
 # Independent reviewed order: a jointly edited report/map cannot erase or add drift.
 REVIEWED_DIFFERENCE_PATHS = (
@@ -125,9 +131,16 @@ def validate_historical_job(workflow):
     require(workflow.count(start) == workflow.count(end) == 1
             and workflow.index(start) < workflow.index(end), 'QROM source job layout differs')
     historical = workflow[workflow.index(start):workflow.index(end)]
-    require(sha(historical.encode()) == HISTORICAL_JOB_SHA256,
+    require(sha(historical.encode()) == CURRENT_HISTORICAL_JOB_SHA256,
             'historical job source, original gates or scope changed')
-    return HISTORICAL_JOB_SHA256
+    require(historical.count(CURRENT_HISTORICAL_UPLOAD_LINE) == 1
+            and historical.count(FROZEN_HISTORICAL_UPLOAD_LINE) == 0,
+            'exact reviewed historical upload action differs')
+    frozen = historical.replace(CURRENT_HISTORICAL_UPLOAD_LINE,
+                                FROZEN_HISTORICAL_UPLOAD_LINE, 1)
+    require(sha(frozen.encode()) == HISTORICAL_JOB_SHA256,
+            'original frozen historical job identity differs')
+    return CURRENT_HISTORICAL_JOB_SHA256
 
 
 def load_roster(root):
@@ -424,6 +437,7 @@ def verify(root, out, kind, source, head, base, steps):
             'implementation_sha256': sha(implementation_raw), 'historical_drift_sha256': sha(drift_raw),
             'required_named_controls': roster['expected_tests'],
             'historical_job_sha256': historical_job,
+            'frozen_historical_job_sha256': HISTORICAL_JOB_SHA256,
             'supplemental_completion_sha256': supplemental_digests}
     except (Exception, SystemExit) as error:
         errors.append(str(error))

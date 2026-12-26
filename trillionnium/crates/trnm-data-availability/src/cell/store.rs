@@ -138,30 +138,44 @@ impl CellStoreV1 {
         let writer_deadline = Instant::now() + super::cache_wal::WRITER_BUDGET;
         let deadline = caller_deadline.map_or(writer_deadline, |end| end.min(writer_deadline));
         super::cache_wal::remaining(deadline)?;
-        let _permit = super::cache_wal::acquire(identity, deadline)?;
+        let _permit = normal_publication_measure!(
+            WriterPermit,
+            super::cache_wal::acquire(identity, deadline)
+        )?;
         // A lock released at expiry must not admit a late local write.
         super::cache_wal::remaining(deadline)?;
-        super::cache_wal::check_path(&self.path)?;
-        super::cache_wal::check_sidecars(&self.path, self.config)?;
+        normal_publication_measure!(PrewriteFileChecks, {
+            super::cache_wal::check_path(&self.path)?;
+            super::cache_wal::check_sidecars(&self.path, self.config)
+        })?;
         if caller_deadline.is_some() {
             // Do not inherit a previous standalone write's five-second SQLite
             // busy handler while reasserting the pager/checkpoint policy.
             self.connection.busy_timeout(std::time::Duration::ZERO)?;
         }
-        super::cache_wal::configure(&self.connection)?;
-        super::cache_wal::checkpoint_zero(&self.connection, &self.path)?;
+        normal_publication_measure!(PagerPolicy, super::cache_wal::configure(&self.connection))?;
+        normal_publication_measure!(
+            WalCheckpointWrapper,
+            super::cache_wal::checkpoint_zero(&self.connection, &self.path)
+        )?;
         self.connection
             .busy_timeout(super::cache_wal::remaining(deadline)?)?;
-        let transaction = rusqlite::Transaction::new_unchecked(
-            &self.connection,
-            rusqlite::TransactionBehavior::Immediate,
+        let transaction = normal_publication_measure!(
+            BeginImmediate,
+            rusqlite::Transaction::new_unchecked(
+                &self.connection,
+                rusqlite::TransactionBehavior::Immediate,
+            )
         )?;
-        let value = operation(&transaction)?;
+        let value = normal_publication_measure!(SqliteOperation, operation(&transaction))?;
         if caller_deadline.is_some() {
             super::cache_wal::remaining(deadline)?;
         }
-        transaction.commit()?;
-        super::cache_wal::check_sidecars(&self.path, self.config)?;
+        normal_publication_measure!(Commit, transaction.commit())?;
+        normal_publication_measure!(
+            PostwriteSidecars,
+            super::cache_wal::check_sidecars(&self.path, self.config)
+        )?;
         Ok(value)
     }
 
@@ -242,7 +256,10 @@ impl CellStoreV1 {
         bytes: &[u8],
         deadline: Option<Instant>,
     ) -> CellResultV1<()> {
-        verify_chunk_with_deadline(expected, bytes, deadline)?;
+        normal_publication_measure!(
+            InputFullValidation,
+            verify_chunk_with_deadline(expected, bytes, deadline)
+        )?;
         self.write_with_deadline(deadline, |connection| {
             connection.execute(
                 "INSERT INTO cell_chunks_v1(hash, bytes) VALUES (?1, ?2)
@@ -283,9 +300,11 @@ impl CellStoreV1 {
         )?;
         // Reject a malformed member before changing even the first cache row.
         // Per-chunk lengths also bound this batch by 8 * MAX_CHUNK_BYTES.
-        for (expected, bytes) in chunks {
-            verify_chunk_with_deadline(expected, bytes, deadline)?;
-        }
+        normal_publication_measure!(InputFullValidation, {
+            for (expected, bytes) in chunks {
+                verify_chunk_with_deadline(expected, bytes, deadline)?;
+            }
+        });
         self.write_with_deadline(deadline, |transaction| {
             {
                 let mut statement = transaction.prepare_cached(
@@ -699,3 +718,116 @@ pub(super) fn verify_chunk_length(expected: &CellChunkV1, bytes: &[u8]) -> CellR
         "chunk length",
     )
 }
+
+// Prepared opt-in addition to the fixed E cell/store.rs, appended verbatim.
+// The original store remains an unchanged prefix. No old API calls this method.
+// This reuses B3's already studied grouping, but calls the original non-observed
+// batch/manifest helpers; it adds no writer, SQL, timer or publication authority.
+
+impl CellStoreV1 {
+    /// Pack one ordinary file with 16-KiB chunks, committing at most eight
+    /// consecutive chunks in each original FULL cache transaction.
+    ///
+    /// The caller supplies one absolute deadline, at most 60 seconds away.
+    /// Reading and hashing happen before acquiring the writer permit. The
+    /// original writer still uses min(caller deadline, now + five seconds),
+    /// quota triggers, sidecar checks and its original no-retry behavior.
+    ///
+    /// The manifest is stored only after every chunk call, the full ordered
+    /// digest and the EOF check succeed. This is NOT a file-atomic operation:
+    /// previous batches may remain on error, and a writer may return an error
+    /// after COMMIT succeeds but its post-commit sidecar check fails. An error
+    /// therefore gives no blanket "nothing committed" or safe-retry promise.
+    /// Successful output is the same TCM1 as pack_file(path, context, 16384)
+    /// for the same stable input bytes. Failure prefixes/availability can differ.
+    pub fn pack_file_batched_16k_until(
+        &self,
+        path: &Path,
+        context: CellContextV1,
+        deadline: Instant,
+    ) -> CellResultV1<CellManifestV1> {
+        const CHUNK: u32 = 16_384;
+        const BATCH: usize = 8;
+        context.validate()?;
+        require(
+            BATCH <= MAX_CHUNK_COMMIT_BATCH,
+            "original chunk batch bound",
+        )?;
+        require(
+            deadline.saturating_duration_since(Instant::now())
+                <= std::time::Duration::from_secs(60),
+            "batch pack remaining deadline",
+        )?;
+        check_data_deadline(Some(deadline))?;
+        let mut file = File::open(path)?;
+        let metadata = file.metadata()?;
+        require(
+            metadata.is_file() && (1..=MAX_CELL_BYTES).contains(&metadata.len()),
+            "input file size/type",
+        )?;
+        require(
+            metadata.len().div_ceil(u64::from(CHUNK)) <= 16_384,
+            "chunk count",
+        )?;
+        let mut total = 0_u64;
+        let mut full = Sha256::new();
+        let mut chunks = Vec::new();
+        // Exactly one staging payload allocation, at most 128 KiB. Chunk
+        // descriptors/manifest and the existing SQLite working set are separate.
+        let mut staging = vec![0_u8; BATCH * CHUNK as usize];
+        while total < metadata.len() {
+            check_data_deadline(Some(deadline))?;
+            let mut expected = Vec::<CellChunkV1>::with_capacity(BATCH);
+            let mut spans = Vec::<(usize, usize)>::with_capacity(BATCH);
+            for slot in 0..BATCH {
+                if total == metadata.len() {
+                    break;
+                }
+                check_data_deadline(Some(deadline))?;
+                let count = (metadata.len() - total).min(u64::from(CHUNK)) as usize;
+                let offset = slot * CHUNK as usize;
+                let data = &mut staging[offset..offset + count];
+                file.read_exact(data)?;
+                total += count as u64;
+                check_data_deadline(Some(deadline))?;
+                let sha256 = Sha256::digest(&*data).into();
+                check_data_deadline(Some(deadline))?;
+                expected.push(CellChunkV1 {
+                    size: count as u32,
+                    sha256,
+                });
+                spans.push((offset, count));
+            }
+            let references = expected
+                .iter()
+                .zip(&spans)
+                .map(|(chunk, (offset, count))| (chunk, &staging[*offset..*offset + *count]))
+                .collect::<Vec<_>>();
+            // The ORIGINAL helper rechecks every member before its ORIGINAL
+            // writer starts. No chunk_present shortcut, partial hash or SQL copy.
+            self.put_chunk_batch_with_deadline(&references, Some(deadline))?;
+            drop(references);
+            for (offset, count) in &spans {
+                check_data_deadline(Some(deadline))?;
+                full.update(&staging[*offset..*offset + *count]);
+            }
+            chunks.extend(expected);
+        }
+        check_data_deadline(Some(deadline))?;
+        require(file.read(&mut [0; 1])? == 0, "input grew during pack")?;
+        check_data_deadline(Some(deadline))?;
+        let manifest = CellManifestV1::new(context, total, full.finalize().into(), CHUNK, chunks)?;
+        self.put_manifest_with_deadline(manifest.id(), &manifest.encode(), Some(deadline))
+    }
+}
+
+// Separate opt-in general chunk-size compatibility path. The qualified 16-KiB
+// implementation above and all original writer/publication code remain unchanged.
+#[path = "pack_file_batch.rs"]
+mod pack_file_batch;
+#[cfg(test)]
+#[path = "pack_file_batch_owner_tests.rs"]
+mod pack_file_batch_owner_tests;
+#[cfg(test)]
+#[path = "pack_file_batch_tests.rs"]
+mod pack_file_batch_tests;
