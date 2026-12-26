@@ -4,9 +4,10 @@ use crate::canonical::{
 use crate::types::{
     ExternalKey, ResearchCommandV1, ResearchPayloadValidationError, PROTOCOL_VERSION,
 };
-use ed25519_dalek::{Signature, Signer, SigningKey, VerifyingKey};
+use ed25519_dalek::{Signer, SigningKey};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
+use trnm_crypto_primitives::{decode_signature, verifying_key_from_hex};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[repr(u8)]
@@ -238,16 +239,13 @@ impl SignedResearchCommandV1 {
             .as_slice()
             .try_into()
             .map_err(|_| SignedResearchCommandValidationError::InvalidSignature)?;
-        let verifying_key = VerifyingKey::from_bytes(&self.public_key)
+        let verifying_key = verifying_key_from_hex(&hex::encode(self.public_key))
             .map_err(|_| SignedResearchCommandValidationError::InvalidPublicKey)?;
-        if verifying_key.is_weak() {
-            return Err(SignedResearchCommandValidationError::InvalidPublicKey);
-        }
+        let signature =
+            decode_signature("research command signature", &hex::encode(signature_bytes))
+                .map_err(|_| SignedResearchCommandValidationError::InvalidSignature)?;
         verifying_key
-            .verify_strict(
-                &self.signing_bytes(),
-                &Signature::from_bytes(&signature_bytes),
-            )
+            .verify_strict(&self.signing_bytes(), &signature)
             .map_err(|_| SignedResearchCommandValidationError::InvalidSignature)
     }
 
