@@ -54,3 +54,5 @@ python3 -B replay.py "$PUBLIC_PANEL" | cmp - replay.json
 [服务选路的验收偏差](METHOD_VALUE.md)以 18 个策略和全跳过作对照，精确算出依赖示范历史选型的最大损失。复算需设置 PUBLIC_METHODS。
 
 [六版联合决策与分配](FUSION_VALUE.md)给出 16 个有限游戏的精确最小最大欠额，核对同一角色重复登记的影响。复算需设置 PUBLIC_FUSION。
+
+[逐个到达时的准入](ARRIVAL_VALUE.md)复算 81 个状态和 108 个决定。四轮平均相对全收多命中 17 个请求，整段全对少 0.375 段。复算需设置 PUBLIC_ARRIVAL。
