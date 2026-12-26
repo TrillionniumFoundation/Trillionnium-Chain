@@ -1,0 +1,83 @@
+{
+  "all_packet_bytes": 294294907,
+  "all_packet_positions": 5926,
+  "all_proof_bytes": 291488088,
+  "archived_close_to_adoption_window_blocks": 8,
+  "distinct_renewal_commands": 1,
+  "local_pool_admissions_per_elapsed_second": 39.246672440722584,
+  "local_renewal_packet_positions_per_elapsed_second": 39.36819858411073,
+  "measured_model_gain": null,
+  "measured_public_tps": null,
+  "packet_review": {
+    "evaluation": {
+      "branch_tip": "eebb9ca24bf60e1aa038fd72849ac96f99560a94379f07c925235667506ce9dd",
+      "bytes": 215510756,
+      "ordered_sha256": "55237244c0ca6f590704e486208378aaf99c403de4ffe400a0312479c0d8fcc1",
+      "packets": 4353,
+      "proof_bytes": 214115364,
+      "timeline": [
+        [
+          4112,
+          "commit",
+          "candidate",
+          4106
+        ],
+        [
+          4128,
+          "reveal",
+          "commit",
+          4122
+        ],
+        [
+          4144,
+          "dispute",
+          "reveal",
+          4138
+        ],
+        [
+          4150,
+          "dispute",
+          "dispute",
+          4144
+        ],
+        [
+          4224,
+          "round-ended",
+          "adoption-window",
+          4218
+        ]
+      ],
+      "transaction_positions": 8
+    },
+    "pool": {
+      "bytes": 28777504,
+      "last_nonce": 4500,
+      "ordered_sha256": "ce80c150ebbec3f8bfc2820a109972f6dfb8f3832768624fa64949626bfb237d",
+      "packets": 563,
+      "proof_bytes": 27692844,
+      "receipt_head": "b06f488db9c03142bce6c61e4c7221d56e085844fe3ee87a37e398b830874920",
+      "stage_max_ns": 2389865667,
+      "stage_median_ns": 42326252,
+      "stage_ns": 32063542985,
+      "stage_p95_ns": 85480760,
+      "transaction_positions": 4500
+    },
+    "renewal": {
+      "bytes": 50006647,
+      "final_tip": "6d08062fd1579a7860014b3918b92026806b64e78cb95d24549b664d65f2bb6d",
+      "ordered_sha256": "3a7edc44f03addaffc212d37ede0dbd7dd6798d2f75bc0e916b781b82d6814fa",
+      "packets": 1010,
+      "proof_bytes": 49679880,
+      "renewed": [
+        900,
+        905,
+        999
+      ],
+      "transaction_positions": 3
+    }
+  },
+  "pool_admissions_per_logical_second": 0.7992895204262878,
+  "pool_bytes_per_admission": 6395.000888888889,
+  "pool_proof_fraction": 0.962308753392928,
+  "pool_stage_fraction": 0.2796416375158497
+}
