@@ -1,0 +1,61 @@
+{
+  "baseline": {
+    "files": 322,
+    "listing": "8bbc7a665ebeaa7d57ae0776fbbadb71d111b329b301e058a9a1e5641e19d0a1",
+    "lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+    "sha": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+    "tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51"
+  },
+  "binary": "26d4706f6be2e90d19f4079a3554a46070547b94e6da4f301e5673693c3c60ff",
+  "deps": {
+    "libhex-2fc7d26d85c71ab4.rlib": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "libserde_json-710556fa38a6f71c.rlib": "a5ddeb0baf9f12d933f2ce1e6afb980f66de3d01c321b698aa1885baa95a8798",
+    "libtrnm_crypto_primitives-eb88830ec114a33e.rlib": "30cefd4ef4fe244f803d075f566a270eac8a874fc2f3d4b3a4d4108d9a4594e9",
+    "libtrnm_data_availability-e7dc58a320cdda6d.rlib": "93b6443a171c3c3565cff737bac3266f1cda43315b78ac48a44473d686f054f8",
+    "libtrnm_mvcc_fee-6cb92e9a91928398.rlib": "14d7b8eded21153535830164222b9c4b38346320bfb19dd573e2eebc1127f2b7",
+    "libtrnm_pon_node-0b7c15a1bb9daeb6.rlib": "9f29d42867c7c124433d00bf5cd06189fc58058fdba001206d2ae851581632a2",
+    "libtrnm_protocol-6014ab795cf7737a.rlib": "b622b5177ffd743723625f9b3b26f506f582c29894c769fa7fbbff22fbd8e81e",
+    "libtrnm_service_settlement-a4fd972b2dd07ee1.rlib": "38555754feb679478630839c95b28f4ec0c9b8ae6a0b0cc4c19708da40c7fae8"
+  },
+  "files": {
+    "joint.py": "2fd2b8c9e2a927dbeaf7971bfac5c5755a773eca163209baea0e7c9d5aa310f3",
+    "joint.rs": "0dd1dc87c1c586d0da23e568708a39a856cfe11a3db1c7671853fad205d984ec"
+  },
+  "fixture": "d8d9913245440fcbd86887d3bc27d0cd92444ca591ca96fd90b7a798b2e15a8c",
+  "helpers": {
+    "accounts.rs": "82838d12be558cf2dd979f7f86a8aa41c26397c090cdb87bb8143ea6261870c5",
+    "development_fixture.rs": "3aa57eb43cbcd3e625ca540d2eb00064596df1abfe339efd62f06adec6f9de4e",
+    "joint.rs": "0dd1dc87c1c586d0da23e568708a39a856cfe11a3db1c7671853fad205d984ec"
+  },
+  "owner_sources": {
+    "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+    "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+    "trillionnium/crates/trnm-data-availability/src/cell/erasure/provider.rs": "0d4f75ab92c9c4350ebc3c014244ae723cfdbd67a5b81af605bbfbd8931a9773",
+    "trillionnium/crates/trnm-data-availability/src/cell/retained.rs": "e9b4e6e1dde309ec644e0a80ed702eb098c3a5cb788f9153ffa1de0c78354128",
+    "trillionnium/crates/trnm-data-availability/src/cell/retention.rs": "b6295308de834a6610cb133f4c810556c426d6da4fdcdc458a99838c5bb00904",
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs": "d7f91b3aa3def4ae7c37fd5b3c9b2f66c673dcb88848c00a56537920591b7319",
+    "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs": "34a0af3447bf09a13f61e734127c266addaf1a621993371521bc4a52c4fa04bd",
+    "trillionnium/crates/trnm-data-availability/src/cell/version_content_closure_v3.rs": "65bd7171aa9f70d8c2c426f9e024d47e0c98728d804896f3bd41c807e254227a",
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs": "86365541647e8ded120c87c43959074578ad78c933baeab4e4b0b9387b2c5059",
+    "trillionnium/crates/trnm-pon-node/src/store/funding.rs": "d2a1fb9c474b4e95b1c5f295aa16a23325e7cbad386ad2cf8bf7769473bda9fc",
+    "trillionnium/crates/trnm-pon-node/src/store/storage_service/shard.rs": "6d5ed788928927bce0aaad7a6292ea0fc74d3740c8eee96c445fbbfe4553726d",
+    "trillionnium/crates/trnm-pon-node/src/store/storage_service/version_shard_plan_tests.rs": "d10e7a28a800344700ba21e936dc8421a16123c0ad7ad3809a03fae1b298670f",
+    "trillionnium/crates/trnm-service-settlement/src/native_budget.rs": "ca9cbdcf910d777d703793fcb0667426f3003c7c76b4c99feb750dc01815fe81"
+  },
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "smoke": false,
+  "trials": {
+    "four-continuity.txt": "982ee6d612140404774980fb843fb19a933436b096e30ac1e43b6dbfec8ed4cf",
+    "four-final.txt": "049f3971a4b2278daa96e277595e9948ef756926f77b5e312cdda356267f66cf",
+    "four-initial.txt": "4b83ee297c66811d281a05bfdabd2a83597ee4957e6b67a8ea8aac3f0e95e025",
+    "four-overlap.txt": "e2210a14d72782ad7125632235bf0fd0a41db1a33d3319b41b57947e89f46142",
+    "mixed-continuity.txt": "9499aa3781fc281bc6683e4ebc25490cdc7ac03a70af820e60196841daeec6f6",
+    "mixed-final.txt": "a3c92ea2592d98dfdd2a85d4b8d961300cfc8f564e639ccebb08611796a4a46a",
+    "mixed-initial.txt": "da5b17ef4e14afea694d7c090dca32ccebdab5afd9a1370bcdb670f8d36f791f",
+    "mixed-overlap.txt": "6a8f8c14e75e38bac439600bb1a347e8974f2773a04ddcca3ea355213cee4d3f",
+    "six-continuity.txt": "c8e74c34e2e8a7dc57300b964f76a1c6658c2889eb13198ab46b151d5dd4f19e",
+    "six-final.txt": "6cad571cc2a3421b61cc077bbe6dce1a53027269298efdee52111df4ae3e85ca",
+    "six-initial.txt": "773835bd391d552145b9f2e07682dc1858dcac0bf84f48a7a5e78c10a9c76de8",
+    "six-overlap.txt": "bc44502b889ea3ef1bcf325eba3b309915ed65b802c6a2ab9c75e6304bb55ccf"
+  }
+}
