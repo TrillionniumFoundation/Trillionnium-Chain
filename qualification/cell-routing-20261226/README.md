@@ -34,3 +34,5 @@ python3 -B replay.py "$PUBLIC_PANEL" | cmp - replay.json
 [顺序检验复算](STOPPING.md)独立重建全部 384 个首次决定时点。全目录测试另需 PUBLIC_STOP。
 
 [分工的错误代价](PRICING.md)给出统一非负价格下的精确上下界。复算需设置 PUBLIC_DISPATCH。
+
+[逐账户保护与计算预算](FRONTIER.md)在固定的 23 个策略上证明了共同混合的精确收益上限，核对两种计权的全部双账户交互及 180 个末次编辑。复算需设置 PUBLIC_ROSTER。
