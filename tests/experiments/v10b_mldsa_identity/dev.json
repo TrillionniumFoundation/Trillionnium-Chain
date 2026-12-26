@@ -1,0 +1,111 @@
+{
+  "agrees": false,
+  "binary": "ca22310e2ee66ccfbfd5844d194aa5df7ac34daffd0f855a8c8b6e34bf00c791",
+  "c_binary": "8886d0ef6575b5fe794e8a87cbe1516adeb8d3f4794527bd63a5ed410efca7bc",
+  "cargo": {
+    "ml_dsa": {
+      "features": [
+        "alloc",
+        "zeroize"
+      ],
+      "filename": "libml_dsa-08bda52668fb76b4.rlib",
+      "fresh": true,
+      "kind": "lib",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "sha256": "64839f5cb9c70c66860c45149bf8e9f66929aa3c23e830090c116bce36f99b25"
+    },
+    "pq_message_oracle": {
+      "features": [
+        "default"
+      ],
+      "filename": "pq_message_oracle",
+      "fresh": true,
+      "kind": "example",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "sha256": "ca22310e2ee66ccfbfd5844d194aa5df7ac34daffd0f855a8c8b6e34bf00c791"
+    },
+    "trnm_crypto_primitives": {
+      "features": [
+        "default"
+      ],
+      "filename": "libtrnm_crypto_primitives-6ddc96685f571532.rlib",
+      "fresh": true,
+      "kind": "lib",
+      "profile": {
+        "debug_assertions": true,
+        "debuginfo": 2,
+        "opt_level": "0",
+        "overflow_checks": true,
+        "test": false
+      },
+      "sha256": "b36e6615c6b56c5a6c365dcbcf961cfadf0a279168b26de2ab7d979e0b8cb7ca"
+    }
+  },
+  "commit": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "hosted": false,
+  "independently_attested": false,
+  "lock": {
+    "checksum": "38e28827319205698f363692c269e81a627ed8a4817b0e2e94e26a062c39614f",
+    "crate": "trnm-crypto-primitives",
+    "crate_version": "0.1.0",
+    "dependency": "ml-dsa",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "version": "0.1.3"
+  },
+  "lock_sha256": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+  "logs": {
+    "artifacts": "1bd0130173d21a6ca9da7480bed9c440588e900da0a612c2f0a1dd39fdc561be",
+    "differential": "842ab60c83cd433173708d542c5cb60099c20524a45fba53a2634c8370d857e9",
+    "metadata": "eea5a9262da44feb0d0d9f2ca49706825177ca0b8a093e4d55556ed9ecb19c08"
+  },
+  "mode": "dev",
+  "observation": "RustCrypto ml-dsa 0.1.3; pure, empty context",
+  "original": {
+    "adapter_sha256": "2c8639b02cebb49e9eea8a079080b33913b808c10176784d07fbc75afb7233a6",
+    "canonical_backend": "RustCrypto ml-dsa 0.1.1; pure, empty context",
+    "categories": {
+      "application_message_limit": 1,
+      "cross_backend_negative": 80,
+      "native_to_rust_positive": 20,
+      "nonempty_context_refused_by_application": 40,
+      "strict_spki": 25,
+      "wrong_key_pin": 20,
+      "wycheproof_application_policy": 210
+    },
+    "fixed_seed_signatures": 20,
+    "independent_security_accepted": false,
+    "native_verification_cases": 391,
+    "production_activation": false,
+    "result": "PASS",
+    "runner_sha256": "222395c704bc8b63ef47e196c1fc9e99b8735b51532307504777a92fb3217218",
+    "rust_verification_cases": 396,
+    "schema": "trnm.pq.mldsa-native-differential.v1",
+    "upstream": {
+      "commit": "834a90d5e846ffa1e1611bd24e160bb2e9b86d35",
+      "files": 112,
+      "source_sha256": "a540cabc7c7160e5792be229bc1c47948d2cb2d8627d7121598478aa97675418"
+    },
+    "vector_sha256": "1ca235f61928421a173a171780beb00264ae9155dc33c52a11e1766cc7979034",
+    "wycheproof": {
+      "invalid": 131,
+      "total": 210,
+      "valid": 79
+    }
+  },
+  "production": false,
+  "report_sha256": "abffa8295de23710c297bc5859165418135d92c8df9d37c3cebd18e01f0c43bc",
+  "resolved": "registry+https://github.com/rust-lang/crates.io-index#ml-dsa@0.1.3",
+  "tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51"
+}

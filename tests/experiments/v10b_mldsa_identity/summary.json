@@ -1,0 +1,26 @@
+{
+  "host_attested": false,
+  "independent_c_image_equal": true,
+  "original_cases_per_build": 210,
+  "original_report_modified": false,
+  "profiles": [
+    {
+      "binary": "ca22310e2ee66ccfbfd5844d194aa5df7ac34daffd0f855a8c8b6e34bf00c791",
+      "build": "dev",
+      "label_match": false,
+      "linked_observation": "RustCrypto ml-dsa 0.1.3; pure, empty context",
+      "original": "RustCrypto ml-dsa 0.1.1; pure, empty context",
+      "production": false
+    },
+    {
+      "binary": "f83a038477a5c5e9cfa6f8c6c0ffdd31cf91262a053e632881b01a61f520e753",
+      "build": "release",
+      "label_match": false,
+      "linked_observation": "RustCrypto ml-dsa 0.1.3; pure, empty context",
+      "original": "RustCrypto ml-dsa 0.1.1; pure, empty context",
+      "production": false
+    }
+  ],
+  "version_label_correction_required": true,
+  "whole_chain_pq_qualified": false
+}
