@@ -1,0 +1,50 @@
+{
+  "inference": "cb66179c48a998ddfbe122983d31d2457cb8822ca084defe4c52040bedde096b",
+  "libraries": {
+    "getrandom": "39886ff011408a03c8882c0ea39b94abf62c77432d876d776eacc7f59dd705e2",
+    "hex": "056c999745597dbe470696374934a2b0a184d6c59bbb8375ad07b85896f2a1eb",
+    "serde_json": "5a8c9a8e92c2d270ba418dc3c1b7e3e2b9b3669b0ee5b95aca2d8b132ca3cf6e",
+    "sha2": "f19422cc653d19c15cb961b975c07aa9073a69e1a8a88148a2c6c353b23e3460",
+    "trnm_crypto_primitives": "91a6711c228e48b8eadc374fdb950188262fbca522b9652503883e4e35296235",
+    "trnm_data_availability": "54e5b0d859e35b72c23244274600e5eb227f395e12481e00b2b30ccb0dd0dbf4",
+    "trnm_protocol": "92d5278d5f37bf083d41c798e08442f8d2699b24d48c92aaafb3928d0ad046f7",
+    "zeroize": "ae51e054f5f3dad66a6ab425d6054b365372187a4addeba72c7fb07bd28ca7b3"
+  },
+  "lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+  "native": {
+    "bep52.rs": "c33ff4435a2227d1de962b40d3e7bb5cb913b6a13c2a442aed1399fe36732447",
+    "bep52_peer.rs": "729d21eeb57198c7ed493cfa820238a0b08542543a972738718845cd35855c92",
+    "bep52_peer/dht.rs": "b3c39232d0f8c1a97a95c59a5234e0708b9fabeb887965a3ddaee7e64df10e83",
+    "bep52_peer/dht/lookup.rs": "77946a4470b6da9d0b3b666142bb8ac25b89352237296841ea8b303fc95b6709",
+    "pq/content.rs": "3cadbf25d0c0b77bc7cf79c034d500de6d224cbf8efa0a84b0ce9c47bb9dd134",
+    "release_snapshot.rs": "8b8ec738cfdc47b62b1686b833f36dc94618a7bff246c592c2fb61fcc9947869",
+    "residency.rs": "9e6b8f5ece6fad5290dec3e1c4923baf2426db05e6007500fd8b5036625fa9da",
+    "residency/release_selection.rs": "159737b6ef1743aeb5727ae3b5740670b1a9d18b586dc0826d0d0d3c260099c2",
+    "residency/tensor.rs": "183097dee2b18671da09bc9dce4079139e14aa240fb9c80cab9f36c0d781ec60",
+    "tensor.rs": "73499faf43769355947c598040ddedf9139341bb1a1745924425cd5f11f6c5e8",
+    "version.rs": "e0d11e7cddbb670af8411bed97612e738edf9a7c89b161e1ee4cdd9178cda832",
+    "version_content.rs": "4b1df7fd0500303667873e560c66f90a86ed7cae0ae7784cc46bcc49e69ef57c",
+    "version_retention/inventory.rs": "214e4e46294dd28598285c763a5ad73a9d42d3f050ff9e1e2b9817510fcd612c",
+    "version_retention/owner.rs": "a049f3a7ed9a5b849827df2622c9e5f80f8bd1f57ea831a0f16a314ddbb1846e"
+  },
+  "peer": "ae04781928c27040fc8830aead95bbf55789696e1eca1c4357124224d5ba1e8c",
+  "previous": {
+    "fixture.py": "1e782e9ece8a9a9f92d9a55560b1a659317a2709510a9bc41149f7f81ef01278",
+    "retrieve.rs": "6d841884e083cb2f2b129398d69e5b0f677ef4bede25b069d0e5756cb112274a",
+    "run.py": "8d7650fcf48943e7c15f4e6257784fb4386f70af57bcef448c37d9b13a461736"
+  },
+  "probe": {
+    "forward.rs": "b95499ffe82c78491667e0dd2a1ab87bbc0a56d8c0bf4fdf2bc862a71b079df1",
+    "inference.rs": "ec3c35c9dcca61cdd9ed2ae4e3f9bd163907f223c258b592011425dc43a66e02",
+    "model.py": "23de7812b348a61c088dc556cd3a01451048cab893dd92bfa149e0785f443f2a",
+    "run.py": "83aa3464f213c0d34e42a05c65be952a1bdefb52e0afd859a44202a8c1101cff"
+  },
+  "records": {
+    "pair-1.jsonl": "e1febc1104b6577f1f0796c5fbc7044a349ab6beda3c4f427ec7cf16975f0b22",
+    "pair-2.jsonl": "ca76e8e15a11e8744b095c49f5c19f8fb7aaf1f5194a0d1245237a18fb309f22",
+    "pair-3.jsonl": "2fc348921b2b30a7f12ea0c0f722621d600c59ab9a52cbe6328e3c74dccb2b1f",
+    "pair-4.jsonl": "b9d344a1cece67d73c4e30ada2c0c77b9d0d16aef3804216fc5d88b8bc7d6134"
+  },
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "source": "660e56ddb933c9a30740599d86ea932d07dc6f5e"
+}
