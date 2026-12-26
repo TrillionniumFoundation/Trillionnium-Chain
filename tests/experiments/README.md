@@ -37,6 +37,12 @@ transactions and useful model outcomes have different denominators.
 | How much service can be reserved after confirmation? | [Prospective terms](cell_planned_lease/README.md) | Two plans each covered two blocks in 24 on-time cases. All 12 one-block late controls missed dispatch. |
 | What does the control channel add? | [Five delivery profiles](cell_owner_metadata/README.md) | Includes independently fresh policy inputs and signed statements. In the normal fixture a dictionary hit saved 943 bytes over independent compression. A miss added 64 bytes. |
 | Can the ordinary signed Head result be interpreted as a request rate? | [Original and paced calls](head_cadence/README.md) | Eight of ten original rounds stopped before completion. All 768 deliberately paced calls completed. Neither series establishes sustained capacity. |
+| What is a sufficient conditional delivery rate? | [Burst service bounds](delivery_service_bound/README.md) | A FIFO model matches 53,248 schedules. It consumes the earlier 320 block records without generating new network measurements. The original qualification remains on hold. |
+| Can the SQLite history count be reduced? | [Journal prototype](head_prefix_cache/README.md), [live read-only comparison](head_owner_shadow/README.md) | Separate synthetic costs and 1,462 agreeing observer snapshots at two real development stores. The server is unchanged. |
+| Do retained bytes grant current execution permission? | [Restart and renewal](cell_custody_restart/README.md) | All 16 replicas recovered content. Only eight with current authorization proceeded to synthetic inference. |
+| Can several file sources supply one larger release? | [Direct and staged downloads](cell_multisource_delivery/README.md) | 84 releases from single-file providers. Reusing a prior release reduced payload from 1,573,202 to 524,318 bytes. Parallel staging did not win consistently. |
+| When is it safe to skip evaluations? | [Paired strata](public_stratified_eval/README.md) | Conditional sampling and known bounds reduce synthetic costs. Incorrect assumptions about the skipped stratum can overturn the decision. |
+| Can both funding stages wait for confirmation? | [Reservation calendar](cell_funding_pipeline/README.md) | 128 fresh cases. The width-dependent rule covered 32/32 selected cases with 12 fewer tasks than the universal reserve. It gave up 36 blocks of aggregate coverage. |
 
 ## Offline readback
 
@@ -93,6 +99,22 @@ python3 -B "$d"/cell_owner_metadata/verify.py --vectors
 python3 -B "$d"/head_cadence/check_sources.py .
 python3 -B "$d"/head_cadence/verify.py
 python3 -B "$d"/head_cadence/test_verify.py
+python3 -B "$d"/delivery_service_bound/verify.py
+python3 -B "$d"/delivery_service_bound/verify.py --replay "$d"/two_node_replay
+python3 -B "$d"/delivery_service_bound/verify.py --source .
+python3 -B "$d"/delivery_service_bound/test_model.py
+python3 -B "$d"/head_prefix_cache/verify.py
+python3 -B "$d"/head_prefix_cache/verify.py --source .
+python3 -B "$d"/head_prefix_cache/state_model.py
+python3 -B "$d"/head_prefix_cache/test_verify.py
+python3 -B "$d"/head_owner_shadow/verify.py
+python3 -B "$d"/head_owner_shadow/verify.py --source .
+python3 -B "$d"/head_owner_shadow/test_verify.py
+python3 -B "$d"/cell_custody_restart/verify.py
+python3 -B "$d"/cell_multisource_delivery/combined.py
+python3 -B "$d"/public_stratified_eval/test_paired_cost.py
+python3 -B "$d"/cell_funding_pipeline/account.py
+python3 -B "$d"/cell_funding_pipeline/test_reservation.py
 python3 -B formal/throughput-v1/test_release_capacity.py
 python3 -B formal/throughput-v1/test_release_admission.py
 ```
