@@ -1,0 +1,367 @@
+{
+  "exits": [
+    {
+      "after-rename": {
+        "after": 1,
+        "before": 1,
+        "replies": [
+          [
+            "duplicate",
+            1
+          ],
+          [
+            "duplicate",
+            1
+          ]
+        ],
+        "work": [
+          {
+            "bytes": 1629,
+            "files": 4
+          }
+        ]
+      },
+      "before-cas": {
+        "after": 1,
+        "before": 0,
+        "replies": [
+          [
+            "applied",
+            1
+          ],
+          [
+            "duplicate",
+            1
+          ]
+        ],
+        "work": [
+          {
+            "bytes": 168,
+            "files": 4
+          },
+          {
+            "bytes": 168,
+            "files": 4
+          },
+          {
+            "bytes": 168,
+            "files": 4
+          }
+        ]
+      },
+      "before-rename": {
+        "after": 1,
+        "before": 0,
+        "replies": [
+          [
+            "applied",
+            1
+          ],
+          [
+            "duplicate",
+            1
+          ]
+        ],
+        "work": [
+          {
+            "bytes": 3258,
+            "files": 7
+          },
+          {
+            "bytes": 3258,
+            "files": 7
+          },
+          {
+            "bytes": 3258,
+            "files": 7
+          }
+        ]
+      },
+      "exit-after-export": {
+        "after": 1,
+        "before": 0,
+        "replies": [
+          [
+            "applied",
+            1
+          ],
+          [
+            "duplicate",
+            1
+          ]
+        ],
+        "work": [
+          {
+            "bytes": 1713,
+            "files": 5
+          },
+          {
+            "bytes": 1713,
+            "files": 5
+          },
+          {
+            "bytes": 1713,
+            "files": 5
+          }
+        ]
+      },
+      "exit-before-export": {
+        "after": 1,
+        "before": 0,
+        "replies": [
+          [
+            "applied",
+            1
+          ],
+          [
+            "duplicate",
+            1
+          ]
+        ],
+        "work": [
+          {
+            "bytes": 1629,
+            "files": 4
+          },
+          {
+            "bytes": 1629,
+            "files": 4
+          },
+          {
+            "bytes": 1629,
+            "files": 4
+          }
+        ]
+      },
+      "no-reply": {
+        "after": 1,
+        "before": 1,
+        "replies": [
+          [
+            "duplicate",
+            1
+          ],
+          [
+            "duplicate",
+            1
+          ]
+        ],
+        "work": [
+          {
+            "bytes": 0,
+            "files": 0
+          }
+        ]
+      }
+    },
+    {
+      "after-rename": {
+        "after": 2,
+        "before": 2,
+        "replies": [
+          [
+            "duplicate",
+            2
+          ],
+          [
+            "duplicate",
+            2
+          ]
+        ],
+        "work": [
+          {
+            "bytes": 3090,
+            "files": 4
+          }
+        ]
+      },
+      "before-cas": {
+        "after": 2,
+        "before": 1,
+        "replies": [
+          [
+            "applied",
+            2
+          ],
+          [
+            "duplicate",
+            2
+          ]
+        ],
+        "work": [
+          {
+            "bytes": 1629,
+            "files": 4
+          },
+          {
+            "bytes": 1629,
+            "files": 4
+          },
+          {
+            "bytes": 1629,
+            "files": 4
+          }
+        ]
+      },
+      "before-rename": {
+        "after": 2,
+        "before": 1,
+        "replies": [
+          [
+            "applied",
+            2
+          ],
+          [
+            "duplicate",
+            2
+          ]
+        ],
+        "work": [
+          {
+            "bytes": 4719,
+            "files": 7
+          },
+          {
+            "bytes": 4719,
+            "files": 7
+          },
+          {
+            "bytes": 4719,
+            "files": 7
+          }
+        ]
+      },
+      "exit-after-export": {
+        "after": 2,
+        "before": 1,
+        "replies": [
+          [
+            "applied",
+            2
+          ],
+          [
+            "duplicate",
+            2
+          ]
+        ],
+        "work": [
+          {
+            "bytes": 3174,
+            "files": 5
+          },
+          {
+            "bytes": 3174,
+            "files": 5
+          },
+          {
+            "bytes": 3174,
+            "files": 5
+          }
+        ]
+      },
+      "exit-before-export": {
+        "after": 2,
+        "before": 1,
+        "replies": [
+          [
+            "applied",
+            2
+          ],
+          [
+            "duplicate",
+            2
+          ]
+        ],
+        "work": [
+          {
+            "bytes": 3090,
+            "files": 4
+          },
+          {
+            "bytes": 3090,
+            "files": 4
+          },
+          {
+            "bytes": 3090,
+            "files": 4
+          }
+        ]
+      },
+      "no-reply": {
+        "after": 2,
+        "before": 2,
+        "replies": [
+          [
+            "duplicate",
+            2
+          ],
+          [
+            "duplicate",
+            2
+          ]
+        ],
+        "work": [
+          {
+            "bytes": 0,
+            "files": 0
+          }
+        ]
+      }
+    }
+  ],
+  "races": [
+    {
+      "different": [
+        [
+          "applied",
+          1
+        ],
+        [
+          "stale",
+          null
+        ]
+      ],
+      "same": [
+        [
+          "applied",
+          1
+        ],
+        [
+          "duplicate",
+          1
+        ]
+      ]
+    },
+    {
+      "different": [
+        [
+          "applied",
+          2
+        ],
+        [
+          "stale",
+          null
+        ]
+      ],
+      "same": [
+        [
+          "applied",
+          2
+        ],
+        [
+          "duplicate",
+          2
+        ]
+      ]
+    }
+  ],
+  "real_consumer": false,
+  "refused": [
+    "missing-middle",
+    "earlier",
+    "missing-suffix",
+    "unknown-work",
+    "partial-suffix"
+  ],
+  "settlement": false
+}
