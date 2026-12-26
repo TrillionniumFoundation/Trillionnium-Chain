@@ -197,3 +197,20 @@ python -B public_fit_overlap_inventory.py "$HEADS432" "$MANIFESTS" | cmp - publi
 python -B public_fit_aliases.py "$HEADS431D" "$HEADS432" "$MANIFESTS" --through-432 | cmp - public_fit_432.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
 ~~~
+
+## 26 December 13:38 UTC
+
+All four moved tips were included in the [432 reference inventory](public_fit_heads_432b.json).
+The number of distinct path and object pairs increased from 305,020 to 305,100 across
+428 unique root trees. The [source comparison](public_fit_432b.json) still places the
+independent position ceiling at 31 out of the 60 required for this study. None of the
+80 new pairs entered the classified set. The ceiling is optimistic because it ignores
+content validity and real independence. Risk calculations, retrospective choices and
+release simulations can improve a decision without supplying an independent new outcome.
+No observation was accepted for payment.
+
+~~~sh
+python -B public_fit_overlap_inventory.py "$HEADS432B" "$MANIFESTS" | cmp - public_fit_heads_432b.json
+python -B public_fit_aliases.py "$HEADS432" "$HEADS432B" "$MANIFESTS" --through-432b | cmp - public_fit_432b.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+~~~
