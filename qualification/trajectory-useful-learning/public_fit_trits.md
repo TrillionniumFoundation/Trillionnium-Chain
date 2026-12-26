@@ -52,3 +52,11 @@ cmp "$out/first/results.json" "$out/second/results.json"
 cmp "$out/first/results.json" public_fit_trits_results.json
 python -B -m unittest test_public_fit_compact test_public_fit_compact_results test_public_fit_order test_public_fit_order_results test_public_fit_dispatch test_public_fit_dispatch_results test_public_fit_quality test_public_native_fit_full
 ~~~
+
+## 两项实验的文件归属
+
+此前这份目录实验误用了[七进程退出重训](public_fit_compact.md)的六个路径。提交 bd548b18146f5265717051d570988f05745114c6 从 c4f16796089000ecf0ae54f8358b45a00da86c73 原样恢复这六个文件，同时把目录实验移到 public_fit_trits 系列。原预案和两项测试保留原先的独立文件名。移动后分别重新执行两项实验的正序程序，两个非计时结果均与各自的原记录逐字节相同。计时数据沿用原实验。增加[文件归属检查](test_public_fit_trits_isolation.py)防止再次混用。
+
+~~~sh
+python -B -m unittest public_fit_compact_test public_fit_compact_results_test test_public_fit_compact test_public_fit_compact_results test_public_fit_trits_isolation
+~~~
