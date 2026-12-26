@@ -19,8 +19,20 @@ import tomllib
 from types import ModuleType
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTRACT = 'config/pon/w1-qrom-implementation-current-v2.json'
-CONTRACT_SHA256 = 'b8249228d4399f12f58cb593599536b2831bb11145af59b74b7217435a68d6c1'
+PREVIOUS_CURRENT_CONTRACT = 'config/pon/w1-qrom-implementation-current-v2.json'
+PREVIOUS_CURRENT_CONTRACT_SHA256 = 'b8249228d4399f12f58cb593599536b2831bb11145af59b74b7217435a68d6c1'
+CONTRACT = 'config/pon/w1-qrom-implementation-current-v2-source-continuation-20261226.json'
+CONTRACT_SHA256 = '904a499f0e0a2a020dfdd1c021ab9d59b29c2a578b9fb6f5d4819c50198d471a'
+CURRENT_SOURCE_ADVANCEMENTS = frozenset((
+    'trillionnium/Cargo.lock',
+    'trillionnium/Cargo.toml',
+    'trillionnium/crates/trnm-crypto-primitives/Cargo.toml',
+    'trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs',
+    'trillionnium/crates/trnm-protocol/Cargo.toml',
+    'trillionnium/crates/trnm-protocol/src/funded_service_task_v1.rs',
+))
+CURRENT_SOURCE_ADDITIONS = frozenset(('trillionnium/crates/trnm-crypto-primitives/src/pon_work/noise_frame.rs',))
+CURRENT_REVIEW_ADDITION = 'current_source_continuation_20261226'
 SOURCE = '5c04c60e463462d9df8884786e0d5bb32af08a64'
 LEGACY_READER = 'scripts/w1_qrom_implementation_audit.py'
 LEGACY_READER_SHA256 = 'c6fc6c36e4c2ce198c1dad465a7d36495253f844438f46df652715ea6dc8b354'
@@ -87,6 +99,32 @@ def pinned(root, rows):
     return result
 
 
+def verify_current_continuation(previous, current):
+    """Bind an additive current source inventory, never rewrite the prior proof profile."""
+    require(set(previous) == set(current), 'current continuation fields differ')
+    for key in set(previous) - {'project_files', 'local_path_closure', 'reviewed_changes'}:
+        require(previous[key] == current[key], 'preceding contract section differs: ' + key)
+    original_project = {row['path']: row for row in previous['project_files']}
+    continued_project = {row['path']: row for row in current['project_files']}
+    require(list(original_project) == list(continued_project)
+            and {name for name in original_project if original_project[name] != continued_project[name]}
+            == {'trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs'},
+            'unreviewed preceding project continuation')
+    before, after = previous['local_path_closure'], current['local_path_closure']
+    require(set(before) == set(after), 'preceding local closure fields differ')
+    for key in set(before) - {'files'}:
+        require(before[key] == after[key], 'preceding local closure metadata differs: ' + key)
+    old, new = ({row['path']: row for row in contract['files']} for contract in (before, after))
+    require(len(old) == len(before['files']) == 145 and len(new) == len(after['files']) == 146
+            and set(new) - set(old) == CURRENT_SOURCE_ADDITIONS and set(old) <= set(new)
+            and {name for name in old if old[name] != new[name]} == CURRENT_SOURCE_ADVANCEMENTS,
+            'unreviewed current local closure continuation')
+    prior_review, next_review = previous['reviewed_changes'], current['reviewed_changes']
+    require(set(next_review) == set(prior_review) | {CURRENT_REVIEW_ADDITION}
+            and all(prior_review[key] == next_review[key] for key in prior_review),
+            'preceding reviewed changes were removed or altered')
+
+
 def load_current(root):
     root = Path(root)
     require(root.absolute() == root.resolve(strict=True), 'source root/ancestor is an alias')
@@ -96,9 +134,14 @@ def load_current(root):
     audit.__file__ = str(root / LEGACY_READER)
     exec(compile(original, audit.__file__, 'exec'), audit.__dict__)
     historical, historical_raw = audit.load_contract(root)
+    previous_raw = read_regular(root, PREVIOUS_CURRENT_CONTRACT, 128 * 1024)
+    require(sha(previous_raw) == PREVIOUS_CURRENT_CONTRACT_SHA256,
+            'preceding current implementation contract changed')
+    previous = audit.strict_json(previous_raw)
     raw = read_regular(root, CONTRACT, 128 * 1024)
     require(sha(raw) == CONTRACT_SHA256, 'unreviewed current implementation contract')
     current = audit.strict_json(raw)
+    verify_current_continuation(previous, current)
     require(current['schema'] == 'TRNM-W1-QROM-IMPLEMENTATION-CONTRACT2'
             and current['source_base_commit'] == SOURCE, 'current source namespace differs')
     # Historical fixtures, helpers, proof obligations, parameters and unknown
@@ -277,10 +320,12 @@ def build_report(root):
     after, after_graph = local_closure(root, contract)
     require(before == after and graph == after_graph, 'local closure changed during mapping')
     require(read_regular(root, CONTRACT, 128 * 1024) == raw
+            and sha(read_regular(root, PREVIOUS_CURRENT_CONTRACT, 128 * 1024)) == PREVIOUS_CURRENT_CONTRACT_SHA256
             and sha(read_regular(root, LEGACY_READER)) == LEGACY_READER_SHA256,
             'reader or contract changed during mapping')
     report.update({
         'generator_sha256': sha(Path(__file__).read_bytes()),
+        'preceding_current_contract_sha256': PREVIOUS_CURRENT_CONTRACT_SHA256,
         'local_path_closure': {'scope': contract['local_path_closure']['scope'],
             'files': contract['local_path_closure']['files'], 'path_edges': graph,
             'literal_include_files': contract['local_path_closure']['literal_include_files'],
