@@ -2,103 +2,280 @@
   "historical_corpus_blob": "b90978c1461d4f4ba2bedd750b12ded8718ead8b",
   "historical_corpus_commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
   "new_coverage_paths": {
-    "scripts/ci/check_pq_current_source_successor.py": {
-      "new_blob": "04746c9b06de6aa574a989ccf87df47c9445b2c7",
+    "config/pon/hash-use-cell-custody-repair-resources-current-v1.json": {
+      "new_blob": "26d7ea29adf80a801fe55a9935aa6c1663987ecd",
       "old_blob": null,
-      "review_row_sha256": "00e62085c2568e602bb6e64e00480499122d9569bf2a473bea51307d0a8de049"
+      "review_row_sha256": "22d75510ceb7ae012032728a03584c0198446d8bb4264408d68532a4754e1bff"
+    },
+    "docs/security/RUST_CURRENT_MAP_MAC_CUSTODY_COMPOSITION_REVIEW_20261226.json": {
+      "new_blob": "14f9c55b46e108dc13df9d6134346e46381a4c5e",
+      "old_blob": null,
+      "review_row_sha256": "affbb10e9707085ce0f601dc6b37c5068edace812ec5f2d51cf013ed79e0fb1d"
+    },
+    "scripts/ci/cell_custody_repair_resource_domain_v1.py": {
+      "new_blob": "2faa3e015ae3379f06bfa916f866518a6b4626ca",
+      "old_blob": null,
+      "review_row_sha256": "bf9f4ae7831c7a8f34d6a43bdeb950f3b4cf69b67423c8384fb5081bc1a58e1c"
+    },
+    "scripts/ci/check_pq_current_source_successor.py": {
+      "new_blob": "d772baa612b2588656ef79ed5fa454c388304723",
+      "old_blob": null,
+      "review_row_sha256": "d5e06b6390e71c072f3db4e261f78835682ed57f68a63477b44143f81f1acf37"
+    },
+    "scripts/ci/test_cell_custody_repair_resource_domain_v1.py": {
+      "new_blob": "e466d5eabeae86cd1ecc0df7a29dab628f46e9fa",
+      "old_blob": null,
+      "review_row_sha256": "5726a6677d50e24dca99cb55503743f54b3b136c752d57789fa61c197d59866c"
     },
     "scripts/ci/test_pq_current_source_successor.py": {
-      "new_blob": "235e304adefcee29192b87a672009e52101dbf10",
+      "new_blob": "770b0a5262ce81dfc58721a51267dd665b0debf9",
       "old_blob": null,
-      "review_row_sha256": "f13ef5cd966cc3a4deff75211530d7fcc839c1b17871a67561a09e2118812f89"
+      "review_row_sha256": "60198db964c1879b41dd92abbceda96d5ec5d1df7e11895fa02b3cd86383b66f"
     },
     "scripts/dev_circuit_evaluation.py": {
       "new_blob": "53f1925f3ebb0871f7cf75cdda00d730c69e32bf",
       "old_blob": null,
-      "review_row_sha256": "e9ddcd837417a1edfee3f90ca2fc95d1d08f37fc2f874bce9c0a83e75dfa2e4a"
+      "review_row_sha256": "d6f705fde8f7a0af66e706f5f28a5abaeeefa6b780c715ebf141cf7c521a6974"
     },
     "scripts/dev_hepta_head_owned.py": {
       "new_blob": "dcd4a1a4f1a481ea326931f3efd810cae4b1bf40",
       "old_blob": null,
-      "review_row_sha256": "8c7e0a14e8c7ef85b671e019b700eabbd8c261b02726191a06bb783d80f44151"
+      "review_row_sha256": "2b19a6f3d9bf045651992286e5f8be981ffd220738ff47ae1e50170fd501077e"
+    },
+    "scripts/experiments/discovery_cost_v1/README.md": {
+      "new_blob": "d46a84f2454ac6382f97a791a10f98d01bdfd779",
+      "old_blob": null,
+      "review_row_sha256": "1fd635f9a35b7217f7cd29608673d056068f588c546c4a6263c4dcf9b3e96f84"
+    },
+    "scripts/experiments/discovery_cost_v1/analyze.py": {
+      "new_blob": "a75d44243425f909811802b769f26725bbadefa3",
+      "old_blob": null,
+      "review_row_sha256": "bdbdc527f79325ad5c608fbbd2e8f1a72b30c70d7ccaefa1e08292f01110dafd"
+    },
+    "scripts/experiments/discovery_cost_v1/measured.jsonl": {
+      "new_blob": "c40cea8c23ce9c125e166381aa6e665d5aa4863c",
+      "old_blob": null,
+      "review_row_sha256": "dfd4341fd91cde47073f28a625e83b92c6ccbe7f4a80bb7e82fe29d8e645067a"
+    },
+    "scripts/experiments/discovery_cost_v1/observed.rs": {
+      "new_blob": "4a79ad43fc13ff47e4f476a184570ad9e4801012",
+      "old_blob": null,
+      "review_row_sha256": "722999ad7177afe3b7748750c7bce9fff13ed6bdbf8de44bc7922a4a54c78fb6"
+    },
+    "scripts/experiments/discovery_cost_v1/run.sh": {
+      "new_blob": "7f8843c4b2475d998b2236d9e615b664d06345b3",
+      "old_blob": null,
+      "review_row_sha256": "7a51dcdef3a11d6ffc486fc4e54434ee4b3dff4217c834167aaba6342bf004ca"
+    },
+    "scripts/experiments/discovery_cost_v1/test_analyze.py": {
+      "new_blob": "0249da85e44a4901297b91156be9273548807a75",
+      "old_blob": null,
+      "review_row_sha256": "e24074264a58fac1876773be63090cf3978623882025b7d57bb59b83f449d73d"
+    },
+    "scripts/experiments/manifest_packing_v1/README.md": {
+      "new_blob": "53e839a88ee7dfa938a08d250da815c77eff5780",
+      "old_blob": null,
+      "review_row_sha256": "2c6b4aee44e43fd5d10230f90cf4d334746b41e6119a91ce437c9acc712afcbc"
+    },
+    "scripts/experiments/manifest_packing_v1/cohort.py": {
+      "new_blob": "9fca7e62a97f684c3b275df73a634ed90f47676e",
+      "old_blob": null,
+      "review_row_sha256": "80253deb31a38fe7ddd146a2e1aa5914be5d3679cbe2c89b3f103d26d9e61e08"
+    },
+    "scripts/experiments/manifest_packing_v1/counts.json": {
+      "new_blob": "814c548ecda3f4071aacc4bbd56bc8ec0424843a",
+      "old_blob": null,
+      "review_row_sha256": "d365e836264d39d04c63c5125de18b6cd943a6a874f8ae7e103fe2f6e51875e5"
+    },
+    "scripts/experiments/manifest_packing_v1/reference.py": {
+      "new_blob": "0007737aa4918714ebfc4ce32abf172fa29106af",
+      "old_blob": null,
+      "review_row_sha256": "40cd7b9ee176ad32fb5a66054111c5aefd9affae8a226490d7ba8e1dd49ef3c4"
+    },
+    "scripts/experiments/manifest_packing_v1/robust.py": {
+      "new_blob": "100aa4cbb7a33a48b3d723f75c86bceaf00acbbf",
+      "old_blob": null,
+      "review_row_sha256": "98234d7f8a8ededaa35a5ed24f2d82df4a88ad4691f4cf3615924f1798c29443"
+    },
+    "scripts/experiments/manifest_packing_v1/solve.py": {
+      "new_blob": "9e29e46f326f93d10dea63549c5388a03ee40bbc",
+      "old_blob": null,
+      "review_row_sha256": "af256e95753614f5abbdb89606fbd52f68be56e3d9b038eb05286cef6e5945c4"
+    },
+    "scripts/experiments/manifest_packing_v1/test_layout.py": {
+      "new_blob": "b9484f51076f3d936ae272bbf640e5230ba766b3",
+      "old_blob": null,
+      "review_row_sha256": "8d59051d1806e990bf4088f611dc3c2ce12f92dd84c4bfdb2864c3eaf5c7e17c"
     },
     "scripts/test_dev_circuit_private_receipt.py": {
       "new_blob": "7274b4b6a1ad2e46df846c70284b31c9d8b42116",
       "old_blob": null,
-      "review_row_sha256": "f9791592cb4ac20121d488676275df1097ac731a7813dec025e6e2606f292cca"
+      "review_row_sha256": "ba4d8ca32f58cee63cde52d11c8e2e30c85d19d144405ce56810ba99f3e3e1fa"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs": {
       "new_blob": "7d686cd681c7345253e69d8e2413af71b7ebe0c2",
       "old_blob": null,
-      "review_row_sha256": "45a0f8b2358be6695c62a2ad1c1470fd8a685729d903dc7d1f6d2aebec2dfc8a"
+      "review_row_sha256": "cf053f1a362a8487244e8f22728931c406abe65027467d67d6e2f25c4701fb95"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/complete_observation.rs": {
       "new_blob": "b3719e354a84affe7852d670fb413a35267b2c76",
       "old_blob": null,
-      "review_row_sha256": "dbaa1e3d7b6f0a036c482121416cda355b3a1b6f69edf088b8e1c2defb057851"
+      "review_row_sha256": "d3682357eb2feba2f3dc6b6c597d00e7ff5ea81e44b67faffc869c7dcc91b5be"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/custody_resources.rs": {
+      "new_blob": "99de20798eeb071669d1b81963189b2c657b8d3d",
+      "old_blob": null,
+      "review_row_sha256": "49eae3dd03bdaaa436956205c560bdedf9f6f6d450adea20d209938871f2c52c"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/custody_resources_adversarial_tests.rs": {
+      "new_blob": "110c1576213d31036dd39c9e78293df03e11f1dd",
+      "old_blob": null,
+      "review_row_sha256": "36d755dc8005193df763a494fd12d2091363e88d11585d704f074c1c4f77fb0d"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/custody_resources_tests.rs": {
+      "new_blob": "80b57b3fd9c6e3941f56a24c48f12c29ea17f128",
+      "old_blob": null,
+      "review_row_sha256": "bab255da4436585a21f3c1430d01507af715fd370d83dcdad545772156ce659f"
     },
     "trillionnium/crates/trnm-mvcc-fee/examples/pon_execute_session.rs": {
       "new_blob": "59f4dae9155b905e62ff5b50c34a9162fbd6e37e",
       "old_blob": null,
-      "review_row_sha256": "e5a1aafe770c6d1c2fe532d4e3d0b451574e98024b914b12b42d148706197bcc"
+      "review_row_sha256": "eb73fcf01cc8e1353abc65f76b419de625b4abf3574689dc1f711ea79a6ca6d5"
     },
     "trillionnium/crates/trnm-mvcc-fee/src/strict_json_integer_lex.rs": {
       "new_blob": "cd4288458a2fe852d0b3d8dcb66a8875a51b223a",
       "old_blob": null,
-      "review_row_sha256": "0aab948b4f0bb1acdc4a42e14b64f46cbc072eb4a001753b72473ffb0c993345"
+      "review_row_sha256": "bf6a1972ad09b22037f7984fa806c5b25e817460fc850f2b5aea474ff891257d"
+    },
+    "trillionnium/crates/trnm-pon-node/examples/node_commit_observation_v1.rs": {
+      "new_blob": "3ceb8874541fcec7792d3b12fb5140c103b0385e",
+      "old_blob": null,
+      "review_row_sha256": "63ac8bb5559fc910a260c3c18d09fab481f87073c36d1d7d91f7419d1a0eb038"
     },
     "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_current_security_tests.rs": {
       "new_blob": "f200d0dbb982599ca72e7d8bd84a4a63dde556c9",
       "old_blob": null,
-      "review_row_sha256": "9da7f52a37b8a654a9fbeb142c800a1067605d804436163fabbda7a1b039ec91"
+      "review_row_sha256": "cd25f1e3806dfe47759487fe9755f8726265dc278e1bd449433e50576596327a"
     },
     "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_grading.rs": {
       "new_blob": "2aa2b236c121b14838e09b9d351c2956598b139b",
       "old_blob": null,
-      "review_row_sha256": "7d194a3a3b09608a0d955fbde9c592d6a10515350ec10fc0278a21a28feb8c16"
+      "review_row_sha256": "2b2ca7174e8f2f28be32d003fa43e3756a0bcc822587e5dcef00c7717c68783c"
     },
     "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner.rs": {
       "new_blob": "4d69c301f9f453086c7225c12778ebb05f2c9cd0",
       "old_blob": null,
-      "review_row_sha256": "4888a713005d7589df185419d901e8b88ef2299ac0936378003d6a2d6b0a60ec"
+      "review_row_sha256": "5afd5744b46108a54f160e9b22e499b472744527ccadc8d98d4bf92e15c0cdc6"
     },
     "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner_current_security_tests.rs": {
       "new_blob": "7efc5102e166d578d52b099dc71cc98be6b4e893",
       "old_blob": null,
-      "review_row_sha256": "2afb19adf03b1c58af36bb0659eed110da1998d89f3a5aa0ce3167611f00ea3a"
+      "review_row_sha256": "92116b3b7c50d7ad48289bb4addeef0216f6c11556d93de6e64503ee30b6325d"
     },
     "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_fresh_tests.rs": {
       "new_blob": "a41b8f8c6c0a91d3b0b73da8f619e5ce22c20278",
       "old_blob": null,
-      "review_row_sha256": "33eee69c0e6339784246c1026c4b31f15ce8c682c03916b1276918178db65dae"
+      "review_row_sha256": "ac303e6f3817623c2cb0feef4f81407dfff9fae626096ece5b3710b382fff6ed"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/history_import/attribution/tests.rs": {
+      "new_blob": "d97c12d84e89db40ec116e76e97f80a61a05a11d",
+      "old_blob": null,
+      "review_row_sha256": "7dd9134f7f407e83d935ce883623d58d0cdaea2e727027ab65dff9ad56a0a40a"
+    },
+    "trillionnium/crates/trnm-pon-node/src/operator_task_policy_file_tests.rs": {
+      "new_blob": "f791589dadfb308b4982c4dc3c9a00c57b217643",
+      "old_blob": null,
+      "review_row_sha256": "9af611956d2b0b45effc7c0ef8095057dbb2b79918686d35257732bb678a0719"
+    },
+    "trillionnium/crates/trnm-pon-node/src/pft_fresh_current_tests.rs": {
+      "new_blob": "51460a04bd1c80440fbabcd9b756cd549f6acdbb",
+      "old_blob": null,
+      "review_row_sha256": "ddfd6cfe69796084ab306ce74b44f0a780b592328fef0fe92a0bbb8eeb36d78e"
+    },
+    "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1.rs": {
+      "new_blob": "b700b24299aaa6f58e12c8cf65ab4f82c56f7139",
+      "old_blob": null,
+      "review_row_sha256": "bcb9059f38b6e67ecd32517e184701452577163799d6ff094967ad7916188bb9"
+    },
+    "trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1/binding_tests.rs": {
+      "new_blob": "11814b0d0f60ba271e2db3656d396f781101e20e",
+      "old_blob": null,
+      "review_row_sha256": "5b0039849151a5ebae1ea464d3e829d41ef441d53910a0498f02233595e61544"
     },
     "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness/development_observation.rs": {
       "new_blob": "85d9c7897fafa8186c4ccf155f7e8754a59427d6",
       "old_blob": null,
-      "review_row_sha256": "2233ed35c78be828c533870d23bfc611ea6a66bf26816433207a5b63f6054374"
+      "review_row_sha256": "9f4c58ca56fa7b1d899e7d7bfb090cb1438eaa561a7839b99faddaeda2cc5e03"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/authenticated_migration_tests.rs": {
+      "new_blob": "d012a042bd88285e6ecd30733d9c8b2eb26a4c92",
+      "old_blob": null,
+      "review_row_sha256": "b8c2a957b30300260f99ba7f4c98788b4d6e7ccd332ecbcbd0ac6c029be2fc2e"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/growth_reservation_io.rs": {
+      "new_blob": "b425329a02a39fcb4300e5d82941936260a11e6e",
+      "old_blob": null,
+      "review_row_sha256": "af739d44f756591170bb914b1908ed838807a5ef723b912808cc8eaf170b44d1"
     },
     "trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness/combined_tests/failure_observation.rs": {
       "new_blob": "235d2dd754dfe1497e2fe274d0113a48b3c08695",
       "old_blob": null,
-      "review_row_sha256": "c2dfcd9dc54287d407b0e83f8d929afe65b2890b861f844b9e0ebc6b4f3c9496"
+      "review_row_sha256": "40950b7743cf2ff5a8d78a9ada9baa4343de5387ed10afaf1cca1a9b8a43627b"
     },
     "trillionnium/crates/trnm-research-protocol/src/command.rs": {
       "new_blob": "638def65704613892057eb378170d67d13b96b9b",
       "old_blob": null,
-      "review_row_sha256": "633318cff247978943dbabe6b621c9976a99f9e84a96c3d32caa9ee2d74450f3"
+      "review_row_sha256": "0c8c65cd7960b6a5f69add1c804ecf2770ef19fb88e0a35bf4673b451daaa188"
     },
     "trillionnium/crates/trnm-research-protocol/src/state.rs": {
       "new_blob": "6a36c0667ea842a13eca92113f12a0c10b325ed9",
       "old_blob": null,
-      "review_row_sha256": "bc0585694f0508f9eb38cb31f855de06e1b8499658db9e612fa194c1d919d50f"
+      "review_row_sha256": "0e1e3e3ea116e56dea8c9f7154a74e093a57089ec325b907a8ec5da9790fff9b"
     },
     "trillionnium/crates/trnm-research-protocol/tests/protocol_v1.rs": {
       "new_blob": "aa621640ebac3e8baca63b2f442ef305f82cacc6",
       "old_blob": null,
-      "review_row_sha256": "64672d957b471f8c0e813a7082bf92547cd8e638234e2b9a9bb62dc7ad4ca9ad"
+      "review_row_sha256": "29b36c0ef551284904107b53440a2a3575f6d2850e5b23dfcb2e0d3c81790d4b"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+      "new_blob": "7574fbbeaa28dfcf3f4aa7a1e7853859acfb617b",
+      "old_blob": null,
+      "review_row_sha256": "100a9fabf3a684006e8aa6e111389b54a857f3c229fe6d4f301cf69d0c7be15a"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/tests_submission_dispatch_regressions.rs": {
+      "new_blob": "56872ef19f0aa5286f4fedbe06eff0ee45006b6f",
+      "old_blob": null,
+      "review_row_sha256": "910697a73aad72a8bc502439e4c0fe5280ac5e19decdcb1e4830414390a00c2c"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/tests_worker_scalar_regressions.rs": {
+      "new_blob": "1da127987d496732c718d0ab646a0c5fc2edacd9",
+      "old_blob": null,
+      "review_row_sha256": "97c21a9c1d5f83075960b0f19e1f98d1e9ffeb3d77e2142afe789096bb983429"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs": {
+      "new_blob": "a726d22dd2bb7f02da7a5c65f9b3a3eeda02d95b",
+      "old_blob": null,
+      "review_row_sha256": "d05d75843374f5da41f3d578df4ebf9e1b57f037b67cb7fa7f838e8864d94f0e"
     }
   },
   "predecessor_corpus_blob": "4e6380685b4a82a23f722425bbb7ee401c2b8093",
+  "provider_contract": {
+    "current_provider": "RustCrypto/ml-dsa-0.1.3",
+    "current_version": "=0.1.3",
+    "default_features": false,
+    "features": [
+      "alloc",
+      "zeroize"
+    ],
+    "historical_provider": "RustCrypto/ml-dsa-0.1.1",
+    "historical_provider_evidence_requalified": false,
+    "historical_version": "=0.1.1",
+    "independent_openssl": "pq-native-openssl-differential-only-no-fallback",
+    "optional": false,
+    "qualification_scope": "current-provider-source-and-lock-correspondence-only",
+    "registry_archive_sha256": "38e28827319205698f363692c269e81a627ed8a4817b0e2e94e26a062c39614f",
+    "registry_source": "registry+https://github.com/rust-lang/crates.io-index"
+  },
   "qualification": {
     "cryptographic_acceptance": false,
     "historical_corpus_qualified": false,
@@ -106,435 +283,470 @@
     "public_projection_substitutes_original": false,
     "whole_chain_pq_qualified": false
   },
-  "review_ledger_sha256": "166c4a451f3287e329f96529acadba23f2ab5795cfaf7abbd952c1afa4919704",
-  "reviewed_source_commit": "d982cad229cd60f500761052e7c95939be67452b",
-  "reviewed_source_tree": "058c86cfee16009a554c1d5c48c360ba517bbec0",
+  "review_ledger_sha256": "c08d5cfa5ec24f448162feb62af6a8bf2fa1916de545d1279696bf31185e23b8",
+  "reviewed_source_commit": "847735e7588576729ab6febaffbe2c0199b8f496",
+  "reviewed_source_tree": "c95097ad74ed801fc20497778cd14b29b8921acd",
   "schema": "trnm-pq-current-source-successor-v2",
   "source_advancements": {
     ".github/workflows/pon-recent-batch-acceptance.yml": {
-      "new_blob": "ce773fe22e944428296a064bfc66024775a87e42",
+      "new_blob": "364c62a1e30f149f10fbe4fb2ad82e075eefbc57",
       "old_blob": "217249fb98ba5169984414e06f4c8d7658a35faf",
-      "review_row_sha256": "180bdec3f6e5a51e070132679e455d981084568ffe4791aa48b05de7e5eb6aad"
+      "review_row_sha256": "ced0d766a3613b99d36164cf32f3a159c5deead2188814a6722dfe71606178f0"
     },
     "config/pon/applicability-v1.json": {
       "new_blob": "11d4af4233fce82e9962bf98fe29aef0395b903d",
       "old_blob": "3a4eab9a7693c9e0553d7d43463772005ee061f3",
-      "review_row_sha256": "120f88815c9ad7438c227b147e89a6f8c2b573722632aa2293aa669416441f6c"
+      "review_row_sha256": "0f07231e87582d10621bc565a16c504ef3ddc78834bda94938d73bc48342e67b"
     },
     "config/pon/hash-use-contract-v1.json": {
-      "new_blob": "eaa3f2cc370f4dfbda8bae95d3c13f664da665aa",
+      "new_blob": "dd789c1d97c98c7100a75b39d5a8694d7e7a3464",
       "old_blob": "20edf2ad65dd2e2b1feb0e8eb3b9bce197d8cebd",
-      "review_row_sha256": "58c226b16ceb9b6ffc1b9f8cfc09664c167c37a324e0384562c047b2c06965e1"
+      "review_row_sha256": "a994582c994196b14b2214ddd75ecc1ffaf46a762211be5dd2665be8d6dec12e"
     },
     "config/pon/pq-authority-effects-v1.json": {
-      "new_blob": "a31fad1672a4f438cde25745ac718b974e15782f",
+      "new_blob": "26c2c4cdd7fcf7b8357a5d31cf8f37f058e2c124",
       "old_blob": "d58899deac0685d9a7049bc6ba4cdfa274539ec9",
-      "review_row_sha256": "cddd38417261cf86c7abc38ce2b05871aea6ddb3232ac029faa181eb7b1583ca"
+      "review_row_sha256": "952b48b8ae191ac2e35199be53f252dc96b22e45167eacae8a29841abddddb6b"
     },
     "config/pon/pq128-source-correspondence-current-v2.json": {
-      "new_blob": "b80e7e833c8784fd396c520aca07fd15bc3215ff",
+      "new_blob": "42cc0792450187b41a6af35c368efbfbbab7fe83",
       "old_blob": "7692d1ad8f1aba6b8ed0b544da52fb304dee65ca",
-      "review_row_sha256": "44b0716cd687cc6bec822d7265ee70ce421676e1f85185412d592256127bf237"
+      "review_row_sha256": "7892a2cd51b5d5b13afacc11fa8c2bef47fe3c0e264104104ed8f9f87427ebac"
     },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
       "new_blob": "b50c8fbb137d6d4253db4486915a91933db74e7c",
       "old_blob": "ce1812fca6d21d1e94fe749252c08893fcde770a",
-      "review_row_sha256": "98c054b889c9ba6c666c1e0fca44a755bfaee854e7b7a893eb21e62cbf145d06"
+      "review_row_sha256": "c685de348d65b5612f01f4233bd0afb4f94bc13e4b47a76700ed2e509e9747ae"
     },
     "docs/development/specs/pon/CELL_ORDINARY_HOST_HANDOFF_V2.md": {
       "new_blob": "9cc6968ce1d57337a939f097f22e4ab4e2b6c1bc",
       "old_blob": "568a68d48ece8aa856928fe87a14f7db07e47996",
-      "review_row_sha256": "429102e9e6cac5e2ead47bcb5930cad5bc5cf86f9b5757bfde9effc7a55838f7"
+      "review_row_sha256": "6905f2f046259648dcae41638b4a50ee706c4c92f1cae37c4dc689cc21fc73ca"
     },
     "docs/development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md": {
       "new_blob": "d6adcff29a3ad33f6d855617af7ef371c9fa20c5",
       "old_blob": "edd0f3942e798f20fd78474f451b28147adce191",
-      "review_row_sha256": "0fd0ab36b06b558698b0050f56d119f3790231a1069a00c4f01f9657e551fa69"
+      "review_row_sha256": "1f0930bb1b7efbad2bcd85d4d1a98b434c33e12b4a7ec2d16e9ab4a2ea67b01c"
     },
     "scripts/ci/check_pq_research_integration.py": {
-      "new_blob": "e73e244c34b775ac938120b15bfa999177136788",
+      "new_blob": "e6e8e7ea3e98df2478e8732c7794e62b1d4e3f37",
       "old_blob": "af9c246b57f363f79f8cb699060094a638fafc61",
-      "review_row_sha256": "1c7f2e307421b83e29ac80ac7aa9eb30cc2d0f8ac400f36078ca61d16fbddcea"
+      "review_row_sha256": "45f5c44282889ee16b70525dfb37c3392b9783bfe030e38457179cccbd09abd7"
     },
     "scripts/ci/hash_use_contract.py": {
-      "new_blob": "6f676b668caf3b18de62cd103b40361b0c94fe04",
+      "new_blob": "776067b3bdd1bc4eb33e099ac47cc52c68dfc0f6",
       "old_blob": "bfe426e42fb0010e9a3febbfccee973029336d56",
-      "review_row_sha256": "b22473dcf7fae7d8e6d765ee7bb0bc2cf2481ac205805c675e201e0ee52b5988"
+      "review_row_sha256": "e2fb088e84d1cc8566a1af536b6f0c0ffd5580b1f570eb58fb28b114b8b6f05f"
     },
     "scripts/ci/model-runtime-cpu-requirements.txt": {
       "new_blob": "b7022e8fc30bfff4cbd10edcefc460010c198a1b",
       "old_blob": "6796d0737af36e1521d89f6937df288fe67167a1",
-      "review_row_sha256": "5b03b86863c2aaef3f4d582bca6b2a2c56169a58cdcc47b69b6958c870555a8e"
+      "review_row_sha256": "ca2d9b8e9d4bb862a3f8344d88834789c1288f7e105149ccf29bed12c6b8b9f0"
     },
     "scripts/ci/pq_authority_effect_register.py": {
-      "new_blob": "cc42160c4399f64b4e2ffdc87b443f44d992eab5",
+      "new_blob": "6db17700186f6dfd08699f25ceea558cb8ccf21a",
       "old_blob": "d982a13f36afdd35c1b0cb00db769f8ad656bcd6",
-      "review_row_sha256": "8bbd9dc2ac1478c5a495a68912c47550d56963330dc20b1038951dd474baf681"
+      "review_row_sha256": "700ed5ce5752ca78c56303d37415bde3daa1b33f8111c3b9c655265a34fdc626"
     },
     "scripts/ci/pq_lifetime_current_v2.py": {
-      "new_blob": "5adb0880d5b2d6431c198fe2a0e288806a673d90",
+      "new_blob": "f17150769ddba8bbce292c663877abc067c7e099",
       "old_blob": "82468a45e454928dbe9b16eb38fa7e77feeefcbe",
-      "review_row_sha256": "8b93687362410724bf8ca482762be76e3d2335152fe4b50146a7de24a7e1b7ca"
+      "review_row_sha256": "ad5fa0ee2efc9e2a3b84ad6ba8db1f85f5920dc9d4a52b7279fbc1ed718b5fdf"
     },
     "scripts/ci/run_from_zero_native.py": {
       "new_blob": "a341bd4cbef288012f7f40e204670130f653fbea",
       "old_blob": "2aba481576bc5a09a2d546e467e1b19d6e9de7bd",
-      "review_row_sha256": "4fe4f5a848bfc45f4cb1fa438806e6fcb0d09f4a65246d033c27c0afb2c2b417"
+      "review_row_sha256": "ce44f32626aaa09932c4131ec7323642de5e6136336c196627e3f4cbd2140fab"
     },
     "scripts/ci/test_llm_cell_host_handoff.py": {
       "new_blob": "c0fe7355dd4d1ea25e7a7cf0f187a0ee722b41ee",
       "old_blob": "c11c27571496843887f31f500aae69d90ac18da1",
-      "review_row_sha256": "82df1b9c25eea1a3cf7dc132c6878af4b4e8b31da9d29f9012a638ed8cb80e5e"
+      "review_row_sha256": "2be4516f2ea67cc38cf8ab8d89d9ef5540b462ac86102e4d61c0df811d61fce6"
     },
     "scripts/ci/test_llm_cell_installed_host.py": {
       "new_blob": "b63b82cb3f5b2e7b3f38c5f1eb8c122c65123825",
       "old_blob": "5c4c8297c9fc1c2d7f4fe4f87865ee385e849034",
-      "review_row_sha256": "35beb849fa93ceea7c1a6b6bd2a7700fe919f40decee8f3d38d4b23b5f589810"
+      "review_row_sha256": "11334fb852237a630a0dbc5568f5abfeab56cc6228e9a8a678e93553e2062ff2"
     },
     "scripts/ci/test_pon_public_v3_phase_read.py": {
       "new_blob": "f2c29b1b3a48d096059e8f3a5e9724f20910fdd2",
       "old_blob": "ec44035e965267b180273ed3187e373767c38134",
-      "review_row_sha256": "56718ea826109b249f648f4972e58c5fe6cae2f70d357c6d0993f27b30718ae9"
+      "review_row_sha256": "e97e68a2becefb70d3f39834c58a34babca8f407626ca63e4b09fbcd14a029f8"
     },
     "scripts/ci/test_pq_authority_effect_register.py": {
-      "new_blob": "4bec8802df11235cbd7454e35c9a6c1565bd50ab",
+      "new_blob": "335b21a51088697b328736a56913cf0ccd6dc2ec",
       "old_blob": "153472d17cfbf978a418771f0796778072606c8a",
-      "review_row_sha256": "d929ab11dbf44d31c50df219d36abecdfd6e6db82161f5cf62c714f3626a8de6"
+      "review_row_sha256": "e6c7c36ed6a5cf5f7a02f5072ec416f53798ae09c16d391950ec75e49e144e18"
     },
     "scripts/llm_cell_host_handoff.py": {
       "new_blob": "f71d808130f1d7145419b20c271a27e921f4f8a0",
       "old_blob": "ba245691983091df938d538d4095c9dcfc8c6989",
-      "review_row_sha256": "1bb063a2a628120a1d1ad18c8d7b587c6e9b2ce918efce1e8ebf730718b0c295"
+      "review_row_sha256": "f060b9bcacf5984d205ecfa7030c1c85f253f75a3cd20020d024632728a3e349"
     },
     "scripts/pon_public_v3_phase_read.py": {
       "new_blob": "df3675b862e0b335a11d3fe8d768e76cf63990f5",
       "old_blob": "4bb2f24c599f4a4fc64248f24fc2066753ddb966",
-      "review_row_sha256": "ce0fd58c4ef367ba5d880f9606f3709987f909cf0c1790bacc84122758e0aec1"
+      "review_row_sha256": "e3256c48849be05c4b1dc706be002957699d38bd4ed08abce9b0edc32a09d326"
     },
     "scripts/run_llm_cell_native_handoff.py": {
       "new_blob": "4d4b1a3db45e8a50db3192dffc0c2e93d5ba300a",
       "old_blob": "a498861a8709cfa8bb300b59380c3cff0705b216",
-      "review_row_sha256": "d86b97a67df30d081a7efa0b18c820d4d0e8c408c8062510a3e432168998e341"
+      "review_row_sha256": "b8ca8b6029aabae8baed25771fc5b37cdc7395993040637acd1d14b150ab55d2"
     },
     "scripts/test_w1_owned_process_collector_v1.py": {
       "new_blob": "0708b52b20808a84ed2a0d0ac4615d8a2221d6c3",
       "old_blob": "530169ab9de7079958ada8f2f4d66702ea54cca0",
-      "review_row_sha256": "157f737a75440af928887c731e81b5f3c18823a5b0cea386acca554d1aea2ffb"
+      "review_row_sha256": "86eb87902f1d80f4b7791009aff7ef4dc9735b9ecd28447e604ee6227113c15c"
     },
     "scripts/w1_owned_process_collector_v1.py": {
       "new_blob": "ab08314f46f218667faf0ccfaa4b8cf5c79ec338",
       "old_blob": "7049001ace23192d6d32e4f438ca85e4b0ac16cc",
-      "review_row_sha256": "b3211d704dd7bd1cacd1f90287fd7bd8b585f96a1d54b6fb4f651ea17a3757c0"
+      "review_row_sha256": "ec52a6e59c3b42ab7f118d967c21c9a4de75ab15449121e0ed6b7f7dbe73783d"
     },
     "tests/fuzz/Cargo.lock": {
       "new_blob": "97f5c7d453b80dda0e3aa54f72ff235b40c50be1",
       "old_blob": "2b646dfb7dba937b3ffc7ea134671d6153ce846e",
-      "review_row_sha256": "83bf27a1a04ceeb145a24d7cb56ac18141217ce4361f2226fd0c75ff048c51fe"
+      "review_row_sha256": "7229ed056b906775df195fc6313315e46506df314f0a41d9abb20add64f20a94"
     },
     "tests/fuzz/Cargo.toml": {
       "new_blob": "bdc7f83e1f7ba64552522a49fc4c05303a7e9e30",
       "old_blob": "a55d73741e6971601f1f3df6dec9b19a924d9a8e",
-      "review_row_sha256": "5179d8061e1762f4168087c915afea2e2defd2b5b81b260c24aecfb885da5d00"
+      "review_row_sha256": "5885e05fd89458fd26e9a686063ad2f22997c62d06cc1653ffd9b8b8d8f7f022"
     },
     "trillionnium/Cargo.lock": {
       "new_blob": "9667aa9eb8b35cab0a810675b18e46efaef24028",
       "old_blob": "19530b3bce6b679ae87cb5b92b0578faf781c0b3",
-      "review_row_sha256": "a1299a13605f5665b846e35470c43475420fdd87d423b8b2250aefb4dd9fb973"
+      "review_row_sha256": "52b75137145cd2fc011bfb31c04784ee8314a5ec6f990ad9c26870de35129bb1"
     },
     "trillionnium/Cargo.toml": {
       "new_blob": "f9ea9ca126b41aa4d6c3944d6cf3b2d0ed29243f",
       "old_blob": "44df8f8d5eec880d10da42c12a903c03658cfc65",
-      "review_row_sha256": "3c05b46c0425576c62705ae8ff97ce5454880580b236fc06c4ceebef91214990"
+      "review_row_sha256": "46683d5ee15117b16ffabba122a25003f32654f936f3e2b34d9b069fe93a4865"
     },
     "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
       "new_blob": "4cec86b114cbad5bde39a751ef85ae67f1b6b0fa",
       "old_blob": "433712fbe135626c520b88e55c58e62198d50d07",
-      "review_row_sha256": "6b116a8772baf952fbf0db076aab92d7ed24b09853aea1ed9bc736f0677bb263"
+      "review_row_sha256": "e42609ea4210ddde644bb8704fd46f2550657e13661b3f6c6283147483b4c398"
     },
     "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": {
       "new_blob": "c8a18f75782430f72a4f9f06d42524a124faabec",
       "old_blob": "b89112abb32b692c83cf94a3e85fce58c5798628",
-      "review_row_sha256": "71462569726936fedd1acd5bf1c3f4460d813ece3cf6c1878b502bb554e0dbda"
+      "review_row_sha256": "3c50b99030bce2a60fd4783883136808c4f4f01af81f8a769626041672b9c88e"
     },
     "trillionnium/crates/trnm-data-availability/Cargo.toml": {
       "new_blob": "87a3c343a65654dab532405cb733fb2f8d051ff6",
       "old_blob": "c8587cf09dc20b7b5b463bbbcade44957d707415",
-      "review_row_sha256": "ad339c3d433cabcb8b6e7eafa97a3139bf33ff7f5d69d060db7ff83f35b25004"
+      "review_row_sha256": "3b6f8a59f91ad1ce7c8ee383909933929319181317c5155be373c990a87cafd5"
     },
     "trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs": {
       "new_blob": "a06bdfad5e1bff7e6ce9526c7200115777d61fdd",
       "old_blob": "c0926385d14c823929c9549999dd4b8c8e15d66d",
-      "review_row_sha256": "587cca03b7ce261f38dac967b7797f6e438e1e9cce25bad50ec363634c6c497c"
+      "review_row_sha256": "0ffe98633df9c910b7b3dac5de6430ff883ffd1c6eeb551e95dfce2eaf38d994"
     },
     "trillionnium/crates/trnm-data-availability/src/cell.rs": {
-      "new_blob": "ed721c4f0c098d312e88db39e0f8abd9038d9cfa",
+      "new_blob": "0be3c213bfd8f412f61178a376b732dae52c1bea",
       "old_blob": "5dfe1c4fe26b53940cdfedea887bab08cc6bcd26",
-      "review_row_sha256": "e1e9655f0448ee1da9969e988373a1f3dfe83a601db0cad77ac17396adb11a49"
+      "review_row_sha256": "a3cdbda46279bf1294753524cb79d90b0281de57a91805eca24cb7abf7ca3ad9"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs": {
       "new_blob": "0c61e2b15ada13a539f1c1745528669679c4f418",
       "old_blob": "5895ac1f316b267913386240384e22104e427471",
-      "review_row_sha256": "abdc1f1788d1759527500beee23d443d683f5f52261c8e38c41f7cad2be0d0ad"
+      "review_row_sha256": "4478e48923665ea570dd8b6289f12d0e91669bcb43772027ca1bac30d94be8bd"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht.rs": {
       "new_blob": "ddb44d4bcd0b040a3a810899c28796c7e499f21f",
       "old_blob": "6b926441d02710db4fdebf50798e0ad4e3eb4e33",
-      "review_row_sha256": "cd153acc54ac1fd2bb33a04f64aa91ab263650fc78bb5349740088fe30b4bce8"
+      "review_row_sha256": "2727b03e0a14693085e0e912da56ffcbcc073f48c4c80c118c23679b21b2dc47"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs": {
       "new_blob": "b48a9a24487d43d15d7b930417e0a2c7817f4c22",
       "old_blob": "609d070e46963ffefa5ba6b651bc2291ac367597",
-      "review_row_sha256": "22c9b3f5d2e65442868ae5fae123e09f028a3279f06449bfe2cacdcf0c13f63a"
+      "review_row_sha256": "fd4c3781805ea6b1ed591a5c69415aba9821ee6031aa6a04cbc20339708ddab9"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs": {
       "new_blob": "72ac829fdf272e0da85af48417fc074d62e12ec8",
       "old_blob": "755a932e31c51a4a4c0f52c465341ee88dccc7b8",
-      "review_row_sha256": "2db1de815609ca268dcb949ed83750a4d524221ef3b9f71cac706307a5bd9b20"
+      "review_row_sha256": "725ce6f5c66eca205e3765c52d6ea6caa3d36a4c64fa0cd1cb34f6686becbe32"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs": {
       "new_blob": "aafaf9dfdacac50bc60fd6fdabc7c91c26ddbab5",
       "old_blob": "e284a9167a209a51faa1c1f07eb9de65c9807478",
-      "review_row_sha256": "0f0dc99f9e32b38776fb342e24f126ecf678b0b28b3e9c232fefc58fbbeafc85"
+      "review_row_sha256": "ab1db1b686f9abaf6dde8336bb4e026fe357966203fb1aa0a3efd719a405c260"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/tests.rs": {
       "new_blob": "9be45cf46f99b9bf2dd1a349c75d1298edc3aec4",
       "old_blob": "72eef932c5281556b13296b5610c2a0b5d93fc09",
-      "review_row_sha256": "135c54e39b591d1e2e9c29b6d60c37d286da385344ae4e38fc830aa1750052ac"
+      "review_row_sha256": "550f757d64713eb117fb9b11c4240bdff097814e4a33328a49063ea16de716ef"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs": {
       "new_blob": "0a44e53acee0daa753d132de7b2d22fbcb02c793",
       "old_blob": "7e6e6cfe54a5484f7471fad7f657de5c98766e03",
-      "review_row_sha256": "0f83740a27c971ab4b856ba3118a1476255d6b24b01ae4c00b44056f71583db0"
+      "review_row_sha256": "8f444c9e7f3afe0a4abbb7e67ede35f66f125e78a7f53dd552dc9ee4f33e7e72"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs": {
       "new_blob": "14ba436ce9022545ac4d39cc2224abd2cf080cb4",
       "old_blob": "8d72f106ad0dbcbeeedefb7d75fa98aad7c83a83",
-      "review_row_sha256": "d405a7c562d133f8ebff352d355f31c47fd47b2947a598380203eb11f9c67dd1"
+      "review_row_sha256": "b3ff5db28d37240ca65588e1bdce5964509a50a533d53a226b0a18ad4da1d183"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs": {
       "new_blob": "dc9d740fc662bb50bf841b17a4f61a9f4c0a00e1",
       "old_blob": "c297ce187ba0e6603fe6ca92832e6d6a26abf9f0",
-      "review_row_sha256": "f630d4eab9321cc3a51572c60ec90337fc68e8e68548a74dd63faf9b491eac30"
+      "review_row_sha256": "821993f8cba01909aef53bb2a9e9449d695490108d4f0f1097ba74c76cd10015"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/tests.rs": {
       "new_blob": "7194c767be70ff41aaa097bfbaae26d23224ded9",
       "old_blob": "00beb54459c1fe18c7aaaf0ee3dc2ebf8f276b78",
-      "review_row_sha256": "f5e0635a3773e8d22b3a4ff9c85c50d7814a1162286e935a672f8487580e1b28"
+      "review_row_sha256": "6120d6d0c76fb67efb57a21c98d328371662f83ec27834a7c898912e525824ed"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/custody_tests.rs": {
+      "new_blob": "901369440ac83e5d582f7fe87be5b45f36de6a2b",
+      "old_blob": "fb615369cf2b73c0206bf85b38a756ae2b746192",
+      "review_row_sha256": "280ca8be5540162842dcfba626bae6602fd9f3f4b4841a554af90d5bedb94964"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/network/persistent.rs": {
       "new_blob": "711d929fc653f700052ed72b9338c08a6505f159",
       "old_blob": "f1bf1975b35d5f4ee6706c65a7d73ffbf199fb58",
-      "review_row_sha256": "a759c3ce658a82356bb42d9e8aa01744e8d98bc6fb7c364a0683ddcd022f598c"
+      "review_row_sha256": "06e580436f2c6e8bc055339fe999c58888249fc59bd036ed13dfa96a40831e7d"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/network/persistent/rarest_tests.rs": {
       "new_blob": "b53a7dc0479c88c98cf8960d738b6678fb2ac3a4",
       "old_blob": "eead173cd3d562a930982a972802bb8872bd0341",
-      "review_row_sha256": "20552824877f3876a59b25d51d97ea0b04e4e451f2fa6f99a1960f93601f4d47"
+      "review_row_sha256": "637ad0741b80b18db946db00b16529e07181fc90b13ff201780e3bddb78615ea"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/network/persistent/tests.rs": {
       "new_blob": "0e526f21be8d989a3f848636d18d563e5cb787c4",
       "old_blob": "7db76c5f46476cc3b0f7d8eeec6a6f5e4b1d94a1",
-      "review_row_sha256": "cd05f157c90b6d5cb63dfa7e5eb76002da187e26cc0d2882b8affba14a17df7f"
+      "review_row_sha256": "a31daf9d7d4883b95712963a22c0e2d493def527823522fb437e86e7dc3f1986"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/network/serving.rs": {
       "new_blob": "a8f86252799d9b5a9d9a0a92c0050b03ede0c7b4",
       "old_blob": "ee37a45ca055dcbacdc3dffda3c8e95b7aa3d0c9",
-      "review_row_sha256": "a8890ed834a3d236e138d0668142832317f5a3e4cdfb34ddf3127b1cb3f07544"
+      "review_row_sha256": "69f77ab9fa8c768272ed2edeb81630501482e794451da3e9f4f60146d78be0c7"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/network/serving/tests.rs": {
       "new_blob": "fae581af82f47c5a66a2ef3c5cecddac4a86fb71",
       "old_blob": "208d6d6030dd0a2314ebae43cb98d2c56da49fb2",
-      "review_row_sha256": "511c2dbcdc353a7780078c86177eaa12d75d69fe1caa4c7c6bf242db3ea3d34d"
+      "review_row_sha256": "334d2fa330c3437e1b50f27fc9890724c9c11d1fd8d29b6ac94dafd7d7b091df"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs": {
+      "new_blob": "667f3703aa7452bec5c4e13de4acd5507739dc54",
+      "old_blob": "7ee70f247ae392279a0c26347dc6d5659b5ab109",
+      "review_row_sha256": "3539016d2831223ba2a6716d6a3da29a85c595a43f6afe1f9d6319256095c670"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/store.rs": {
       "new_blob": "886661595219f525a575558b5eeab1513c91ff91",
       "old_blob": "eb18bccfc79019c6fe2a8231c7ad92f90991bfcd",
-      "review_row_sha256": "25dcc76274b26fc83d09f0260bff1283f9f21f76bda349681f1feeaa0fc27be0"
+      "review_row_sha256": "c4511d7e1c87ac9d2d2c2965521edcb627ccfa288bfe75652db7b379e0d20371"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs": {
       "new_blob": "8e401ef0a10c16fcf25bc8867546dfa5ecc5d95a",
       "old_blob": "880cae5f3ee7c9bcc1e8444d4193cd884acddf93",
-      "review_row_sha256": "ff9c41e058ba9715783b00a0176c48859afbc9c4e5a8cab33b841c826fe22563"
+      "review_row_sha256": "092d0b1c595bcbf24d0e16dd49373d8c562a00928a21cde608570d949dbb06dd"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/version_content/tests.rs": {
       "new_blob": "5bb57fdfa232d1fad200fe1d22daef7675ab8228",
       "old_blob": "6735f581a019e8388fd3bd46846210a72aed1dfe",
-      "review_row_sha256": "9fa7b6a49de6349632d08c7f22a82d3b9446f6ba5196d27db0db5b8d2bde1084"
+      "review_row_sha256": "52f721a6da10aa5ad25024aa9fd95c0d1bf7e868de93b4ccfb884066aad9fb07"
     },
     "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
       "new_blob": "0c11de8c1b85cc4a25194eee22d57bc721bbf023",
       "old_blob": "9b1a425ee25044a19c3cd1813075fbdc52b8c68c",
-      "review_row_sha256": "7fc69a89eef84a9b50597dc86f538582ae4d2a6d26a29c8f06a88824049e5255"
+      "review_row_sha256": "a638f5dfd0d694d06c1418678f5105d8865f56f9b356f854707151e5222dbf5c"
     },
     "trillionnium/crates/trnm-mvcc-fee/src/checkpoint_tile_material_v1.rs": {
       "new_blob": "729c4f0c89c8eff0d36ac78d39dd87d9e02c1a5a",
       "old_blob": "a6a85234ead46189ef32993d5af530afbd69b9b2",
-      "review_row_sha256": "0f607282064c2c1c22e9134c7713722f0df87bde9c31fe22268a2a2e04e2efe7"
+      "review_row_sha256": "9dd2f38770f0f2f2bc43d1c6412459295dfffd44cb866e7ebb43ae8e8841a502"
     },
     "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
-      "new_blob": "e95b3f5d66a0458dbb114dab283df742f3974ea0",
+      "new_blob": "1bd8feb2353e06034c4397be754dd0c3ee4f8cbc",
       "old_blob": "8621d54d02e8b29eb0cde6757bafe2e5baf5968b",
-      "review_row_sha256": "42681d3709317cb28511c10ba214a097fd3062c30ebb4b5f443e1f5ae7c43f1b"
+      "review_row_sha256": "507fd2c510defe893a13507ca592adb70bab7de5253845ab54921d810d8357d8"
     },
     "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs": {
       "new_blob": "bb8906796d51a8fc96b2365fd5378bc012fd31bc",
       "old_blob": "c70b9948f48d8349f63420b6c82d70ef9cf2afa6",
-      "review_row_sha256": "7dd90a898c27fa89fa2e824f8a5152a42283f584e0b798a406129be0fbc9d0ef"
+      "review_row_sha256": "52efa8a3f8ee592690b127c5745b96cf717396065456ab21f985371272044b19"
     },
     "trillionnium/crates/trnm-pon-node/src/host_kernel_parent_resource_tests.rs": {
       "new_blob": "824598abfcce09f0e8190776c5e9e70c0c551edf",
       "old_blob": "77deace0b5f56d960ff3314909254a18bc4d100b",
-      "review_row_sha256": "4f460a3f848c8b4390680ddc90e0bb9407a8175ba4b13498db11cd960b8ef5cf"
+      "review_row_sha256": "f08ece984d7a034a15a215bb070793f7fb610cd07c44fc10c4b70163e3e0ca54"
     },
     "trillionnium/crates/trnm-pon-node/src/ingress.rs": {
       "new_blob": "86142eda4baf2a866a2cf213817da2ad7ba0a969",
       "old_blob": "a9aef9689af378bd115a54c25a076941ef2cbb96",
-      "review_row_sha256": "c7e8ad4f6c98760623ad9960df7e6c3d912ea450aaf17748fa4670c6b99ed1f7"
+      "review_row_sha256": "261cb6c584b4c7e578bcbc980ca101c292cafdf939659066ebf10463c934fb18"
     },
     "trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs": {
       "new_blob": "e36f35f34172363ae0ee4367bb565f350f159c03",
       "old_blob": "5bc6aff0a362fa6923ef7db2c1ea48b6fbf3e943",
-      "review_row_sha256": "7ac7cdebb15e43340ec0aeefa2cb8b0781bf7f3ecb700dee4003125125f88a6f"
+      "review_row_sha256": "3cfc298927ad1a8e08c84d8bb280f9cf9d5e39e677f78492da079a573a971169"
     },
     "trillionnium/crates/trnm-pon-node/src/ingress/history_import/observation.rs": {
       "new_blob": "5f0ef618735f83ebeb195f41a3e330be4c6c51ae",
       "old_blob": "e1634d90de8a0d23eb4ddfba4187e64e7a8e372b",
-      "review_row_sha256": "f90d9fa92e6d1a2492cf22b1c965f0c7f2c92b03f8deea17e7a413e7dc37e96f"
+      "review_row_sha256": "035172e7cbbcf65b3c2cd1f99299be4639938bf840839cc9034c746aa5eed2f6"
     },
     "trillionnium/crates/trnm-pon-node/src/ingress/history_import_tests.rs": {
       "new_blob": "4bc452a5ba0e40dc5262204e6b621cf5a4ae5d84",
       "old_blob": "30bc194cbc1a2bd29c7c142deac388d402c17378",
-      "review_row_sha256": "f36dbf86b74ef137383ac22bb63603faa8f53d3bb2fff0c8eaae74bf8f8e1bfc"
+      "review_row_sha256": "3a4330c7fc6d619eb8c2b02c433dda64f428e9c4305ca04da35344f082d31a63"
     },
     "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs": {
       "new_blob": "6bd5daaf11ef06e95edd32f089d62ffdc0c9def5",
       "old_blob": "00bcc318245ef6548054b3be352f7ee13eefe183",
-      "review_row_sha256": "478c62521132f5fd77fd2fcb7943e73d90d8f6055fcc2dbae1df45c637c43b4b"
+      "review_row_sha256": "86e2172aacd7a81d4dd0b9f3f305fc742cb1eda527f240a78fb2ce3d70ea7a13"
     },
     "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/canonical_packet/tests.rs": {
       "new_blob": "85fcf846a3d24f221068a52d835a760ec4a04892",
       "old_blob": "854cb332d50ff1a23021515968cbf03b23e171ca",
-      "review_row_sha256": "6312b21aa7e86dcefe5551b5e9f1697f2953ad71e83ab1f376cdf7b2e2e02e08"
+      "review_row_sha256": "e725457450bfcecd8734dd108e69ddec2d9b9259f69935495d6fb8a5c6801b67"
     },
     "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/request_observation.rs": {
       "new_blob": "a87f5368127fb755ba88e5ff2e87e2ec324795b7",
       "old_blob": "7919f646c4fd9f44000b0f59493fa71e84f991ea",
-      "review_row_sha256": "e22f276440cd1579957e09ba968fc79c8f4b8a0d0d0e55c10c07eb5b02ee8332"
+      "review_row_sha256": "80335c0e516783940047ca5c6c928ef1212e46fd755bbd8d78e23f8fa6c7303a"
     },
     "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/scalar_cpu.rs": {
       "new_blob": "1d3c2bf8d79782e4f239fab1779d235ad8ec9e54",
       "old_blob": "a7fd76834d321f57cc46a6559e2bcc3f046de0c5",
-      "review_row_sha256": "d5d21ab634296129d9900f8a822202310e2d17f524da86736a05c32955734b93"
+      "review_row_sha256": "47c3cd0ea22e874d9bce7c961d1f33a0401b45264f973d8f2d11f83201bd37c3"
     },
     "trillionnium/crates/trnm-pon-node/src/lib.rs": {
-      "new_blob": "3b3240cdb4e1e10ce3e09886034ad86c95060359",
+      "new_blob": "899f5cdbb861ffcf1d941891195583df736ad59e",
       "old_blob": "594d06db78ce4d3b3d5c417f6abe3a0a93b3df6b",
-      "review_row_sha256": "b347fd1404d7eb4d55508960fe7a8d82d3bd16fe064871812eb753b67d141cf1"
+      "review_row_sha256": "0fc23f48b4d4b1f15f40259ee28e0950e03dbf2707519236d89c164c44089c19"
     },
     "trillionnium/crates/trnm-pon-node/src/native_authenticated_tests.rs": {
       "new_blob": "47581cc13ee3b76cbd3726d80777fb7cd1835397",
       "old_blob": "c98c5333ab3609b30b11fd0a700917ce7f2a8999",
-      "review_row_sha256": "f948421673402d35aef9288ed2490a0437a528929a78c95fde8fbbf66063e505"
+      "review_row_sha256": "0fbb5f88660742b1bbb169fb702e8ee02e59f9c9bfdf7b654ac4796b1feb7706"
     },
     "trillionnium/crates/trnm-pon-node/src/packet_observer_cli.rs": {
       "new_blob": "9e6be2e5b2b27d9267567002b1d66bff1f86ba80",
       "old_blob": "4ee03e9a0be1e008d46d1073349b9803e4c89ffd",
-      "review_row_sha256": "42c3896b6eceb7aa8245c6f63027fa982caca5c61e5fc4200e56b5d08a0cab5e"
+      "review_row_sha256": "8f1b80fca15319f1fb2300653d845225e255c77057503d4b3e3e94ad7e4b1803"
     },
     "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness.rs": {
       "new_blob": "b9d6866a9c0dce22cdb8f0bdced65bfd5676fbe3",
       "old_blob": "8d3773f7d4cd73b2a9ee7b6b236ac46d306947f1",
-      "review_row_sha256": "6ac02e738b0dabbc5541e9815a84d480bb424cb76c138f31ee03daf67de95422"
+      "review_row_sha256": "5889d0820d1e44024fa34e47f26851025f28582001d3a6f7aee53fc4fddcc5c1"
     },
     "trillionnium/crates/trnm-pon-node/src/pq_tls_cli.rs": {
       "new_blob": "dc9240bd2441441a12edbab3dc5e49ad0a80e1e2",
       "old_blob": "25e776f78ed8e6843d4bc53c15433108823dfa86",
-      "review_row_sha256": "5a258f6d2271a3556f08e9850a8adc0df91c253523cd0e4339e4fd4d4fa241b9"
+      "review_row_sha256": "583cbd613af22e137cb4bed8b53adb85a2d20ff62be5350e501f4079a94aedad"
     },
     "trillionnium/crates/trnm-pon-node/src/pq_tls_cli_witness.rs": {
       "new_blob": "0377c1c156f4135c7e4ef6fa90d2fcf3ec9a83c8",
       "old_blob": "fb37302bce9b0c771314bcee49fd85be933f76f7",
-      "review_row_sha256": "f7f25a3d35171895663ed8b68af5836f2e218edb2d7a5dfcd76c55f828ebccfb"
+      "review_row_sha256": "838e0bee60c9f7340f664bbede2cd450aa830c4de9da62b81c04946f20f229a0"
     },
     "trillionnium/crates/trnm-pon-node/src/store.rs": {
-      "new_blob": "0d506e9e808ef8f0c994fa61c60df434c9f8d6e9",
+      "new_blob": "1780a8c1da18acf0fc9aac5098dc2c0080fd141a",
       "old_blob": "7942a89b4395834183741df95a43872fa4db002c",
-      "review_row_sha256": "0a68dc20675d5455897feca8e2272f4107b63ae2fd7e1091ac17ec551ff53986"
+      "review_row_sha256": "4fdfd67a50b15b326d9b2ec1a1b9ab3d28e1fc742cb4df9ca0a837cdba34ebbf"
     },
     "trillionnium/crates/trnm-pon-node/src/store/funding.rs": {
       "new_blob": "f5495d673a925d9081c05024abb6b6d1e002d618",
       "old_blob": "80aa1ec11fa31cda61da655623fb4f46aefd3dd7",
-      "review_row_sha256": "ef18d32ef9f05eb9af7022721ef417735d27335df0b9e01979ba3c24a7f43170"
+      "review_row_sha256": "55c9b3e4b23da4cbad619c0fa1d6a9fcc6d8e04e6ee168ddb01c630b40535e38"
     },
     "trillionnium/crates/trnm-pon-node/src/store/historical_commitment_tests.rs": {
       "new_blob": "3fb919ec4e391220a44138c013b56923f0158f4e",
       "old_blob": "a4a7f64b1d6dcb64ab14d7165121e9514a2d8ad4",
-      "review_row_sha256": "57a2dca395c39426b1448416fb7ec8a8fb1dcd92dafff58e67fc1e441f8ca074"
+      "review_row_sha256": "746486a27cb00fd4d2b12abb28c9613ed83c4529aac0b7147e3c6629314b0637"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/native_authenticated.rs": {
+      "new_blob": "4a17366fee9591e3229b44617064e2d13af2df33",
+      "old_blob": "babaade9c1b7d7e8fceac68655f99efc8bd78cc4",
+      "review_row_sha256": "4d9618cc1d693ca4a62db0674e725dd345e481bd46f4df03ceb376a83f8d9ec2"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/native_authenticated/post_write_readback.rs": {
+      "new_blob": "49c35e856238d4ab6324c5d484f67d3284443ac6",
+      "old_blob": "07d6e1befd669b0c34cccc09bbe36a0c83fb9263",
+      "review_row_sha256": "627eee3c60b063b79dc7cd9128fe021d1bc23400bfb68adaa56422f321101689"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/native_authenticated/post_write_readback/tests.rs": {
+      "new_blob": "de7025a5dde1031c5145c6bc146c94542943be7f",
+      "old_blob": "dc1e968a55cfc5cba02683f90f4a9c7abd687766",
+      "review_row_sha256": "dbe6a42391733a9523b555c6f0d54df571b302c9a1a644d54c2687da770986f0"
     },
     "trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness/combined_tests.rs": {
       "new_blob": "81b832ba1d30f895fafb821e6297418a8a5adc64",
       "old_blob": "17b55a5edc0c48e08d324be9fc69aa060b7bafc4",
-      "review_row_sha256": "d95e31d52089647f25812a119e6243cfc8eede0a1d8f3b591b1e13b998243573"
+      "review_row_sha256": "6e85cd4d6563c69188f9d00702ff2663648d7dd9915ab9b3feef1b8826556065"
     },
     "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2.rs": {
       "new_blob": "c01f9e5a3af4dd83c4b5a5344b84cfca602cbe58",
       "old_blob": "5209bf9aa11a27d6d9e5412cf2f70c6a4fc32ebe",
-      "review_row_sha256": "60f22b452a3a1c2e9d18bd710af3324162ab1c262abdbd60ea8b96288d7cf3b3"
+      "review_row_sha256": "abe71ba97914f0e502b3147768b0f11657bdcac634e35dc0e7c2973f49221093"
     },
     "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation.rs": {
       "new_blob": "dca0532fa2faa4d7546993765b3d0b26814f115c",
       "old_blob": "8eb8638b78e8260d316aa15c84c7a95f7ac5e6ed",
-      "review_row_sha256": "ab3a12c5ef8f240902be4c203491b200600414bf39038e2c5f96181d7b93f8a0"
+      "review_row_sha256": "962fda8995cf1f5f509f1228f6ce349ffd55708e225019dd1f00706b805308a4"
     },
     "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs": {
       "new_blob": "244c42c951f5f3bf8da98861ef957fc3e34e33a0",
       "old_blob": "7d27c2e45b51b8d3baa6206398c2cc434d51d902",
-      "review_row_sha256": "5ae10af039f8fba34079b78b49beec2e8cbb4c65b51ed84cd240936b47e73872"
+      "review_row_sha256": "6808362cbdf3b3af51ab1c3bda27b039f877682c921e194afed924f1ad6f3a6a"
     },
     "trillionnium/crates/trnm-pon-node/tests/pq_tls_refusal_diagnostics.rs": {
       "new_blob": "93d557343477b1c6cb3f8d4871ef5b52b18e5293",
       "old_blob": "5eea5cad9f13b21eb20944d36cf30655e45dd292",
-      "review_row_sha256": "5d2210b12948134794f0799d8d53ec30253422b9111f3f2d9883130355704428"
+      "review_row_sha256": "f1d26ddd37f5f1f16c5b6f4928aa2ba66d4b92ef0aaea40fac045879770f61e3"
     },
     "trillionnium/crates/trnm-pon-node/tests/pq_tls_witness_cli/refusal_diagnostics.rs": {
       "new_blob": "f667741bf7078d0269fa45ecbd276e3ce0f414ef",
       "old_blob": "ac389ebc3e45ba21ceaf08bafaf4d720d10ac9bd",
-      "review_row_sha256": "4803a673184dbfc2d4c3767891abca0f7155e9818af1e52e2686fb38c5209576"
+      "review_row_sha256": "5cf0b06f176567e772b2459833ee5bcf2f6cc62ef8214dc92a4a6b58755b94bf"
     },
     "trillionnium/crates/trnm-pon-node/tests/pq_tls_witness_cli/support.rs": {
       "new_blob": "68b90d7166a48f8c314169023ead3e4943a113af",
       "old_blob": "5cfbc87f1aa76c0db8cd6dd08c25f6294a6844b8",
-      "review_row_sha256": "304e2c8e2a01332d35cc7178b05877e0b3ec8f594455c74cc376fee425fccbb3"
+      "review_row_sha256": "8fb075ec10f848c74c75dea446b046323357dd1499b7f11cadc764490920a0da"
     },
     "trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs": {
       "new_blob": "05ef392e4421f5ba06c0f2253d02c3df31929c4e",
       "old_blob": "dededee2bfae0f6d9ba20b7a68c15d1ad2826933",
-      "review_row_sha256": "59b853f4c123154871acc40121ef23ab83061511810f25f53635a96cbfe4b629"
+      "review_row_sha256": "3e20f8e2f9883cd465c61b7d62171af5d6b7eee7551cc363567136ad985ed43b"
     },
     "trillionnium/crates/trnm-protocol/src/funded_service_task_v1.rs": {
       "new_blob": "bf83fe19886c9cbc73f1fb1a546a3896f304b1b5",
       "old_blob": "fcb274af627df537f7debe5cf922e6fed766bd7c",
-      "review_row_sha256": "cec90abdd9f90da530df68acbfb7b03890a4b1fe0a5d39a10b7083e6a860f160"
+      "review_row_sha256": "2d6965d4ac5407d31715a8e9cd9eb15d7ddff6004f860a38c3777cce7297a904"
     },
     "trillionnium/crates/trnm-research-protocol/Cargo.toml": {
       "new_blob": "38b4219fc908c1818cd432e556cdb9d43e57d4c1",
       "old_blob": "0cc1c71d4fee1bb88f5db32cf09ae9599109b2a9",
-      "review_row_sha256": "0994156a174d5ec328c19bb0e8b851efac7528d6647a15c4773d058467a8e1d7"
+      "review_row_sha256": "61bca90b28786c295ddc7bf38d87062fec638d81d27f14fc468a46ab042d9fc2"
     },
     "trillionnium/crates/trnm-research-protocol/src/hepta_handoff.rs": {
       "new_blob": "d6b702390714a7e63b3e7faf3a42793a487976a6",
       "old_blob": "9ba0d14f0bb939dd2294095a0a0f6f0ea3ee62b5",
-      "review_row_sha256": "adc4190134a5f423e3be6a8d4305b6bf94b61ccd38b0f5e9b9c1cde3851b8212"
+      "review_row_sha256": "c8231b419cc4e5c3a50c3f6543cc8392bcc8c1588eb67e69c3818b043bfb030c"
     },
     "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml": {
       "new_blob": "ca1b5f1be585701807b1315b02dcffcb4001ea7c",
       "old_blob": "8f61cb972d60e67d8b83db6e9111998f372b5c95",
-      "review_row_sha256": "3afae5bf313aa31f7c56a863c78bdb4b5c95c7fb64a86eedba06a0b73eee1342"
+      "review_row_sha256": "ec3b5b9a872f6f35ce4bdfd61e8fcbab5672c016dd583393ad648e7bebe64bf8"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/transaction_scope.rs": {
+      "new_blob": "09d74ebd3d4dea08ca17eee2098ae3fa9cda2983",
+      "old_blob": "83151e30dde1867777b03706a318f6ffd0057339",
+      "review_row_sha256": "c019b4d8e66110345f5304bc455fe3c51a6909a2dafeb428161475f2595b25d0"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/transaction_scope_tests.rs": {
+      "new_blob": "8517dc90edb7c15217063a0455496a926a14c42b",
+      "old_blob": "b41f4d33552e93432334bb6818c5b5766edb7c2f",
+      "review_row_sha256": "9c2182f03b68ac7bcdcefacbb3d4dbb18a8b5b3547ec1b9c1db865c91f7bad58"
     },
     "trillionnium/crates/trnm-types/src/relay.rs": {
       "new_blob": "ffab3fa1f4c667420de2558fa5331f79f4c84737",
       "old_blob": "e090f7807a8f039fecc05fa98446a20263b830ab",
-      "review_row_sha256": "ee652479769ff7a606f076ab6cbb2b7b29d4674792c211f83b92ada2c7ee135a"
+      "review_row_sha256": "a72b2204a28abcc715ab80970844a34d84135fe89551694c84469d23d5977736"
     }
   },
   "status": "research-only-hold-no-go"
