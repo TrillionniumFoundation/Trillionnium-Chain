@@ -20,6 +20,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/codeql-real-exact-source.yml"
 EXPORT_WORKFLOW = ROOT / ".github/workflows/codeql-analysis-export.yml"
+VALIDATION_WORKFLOW = ROOT / ".github/workflows/codeql-exporter-pr-validation.yml"
 
 
 def step(text, name):
@@ -49,23 +50,25 @@ class CodeqlRetentionTests(unittest.TestCase):
             capture_output=True, text=True, check=False,
         )
 
-    def require_pr_source_contract(self, workflow, exporter):
+    def require_pr_source_contract(self, workflow, exporter, validation):
         # Read the literal event mapping, refusing any PR branch/path/type filter.
         # No event or job is dispatched by these local workflow controls.
         for text, expected_events in ((workflow, {"push", "pull_request"}),
-                                      (exporter, {"pull_request", "workflow_dispatch", "workflow_run"})):
+                                      (exporter, {"workflow_dispatch", "workflow_run"}),
+                                      (validation, {"pull_request"})):
             self.assertNotIn("pull_request_target", text)
             sections = re.findall(r"^on:\n(.*?)(?=^\S|\Z)", text, re.MULTILINE | re.DOTALL)
             self.assertEqual(len(sections), 1)
             events = list(re.finditer(r"^  ([a-z_]+):[^\n]*", sections[0], re.MULTILINE))
             self.assertEqual(len(events), len(expected_events))
             self.assertEqual({event.group(1) for event in events}, expected_events)
-            index = next(i for i, event in enumerate(events) if event.group(1) == "pull_request")
-            self.assertEqual(events[index].group(0), "  pull_request:")
-            end = events[index + 1].start() if index + 1 < len(events) else len(sections[0])
-            body = sections[0][events[index].end():end]
-            self.assertEqual([line for line in body.splitlines()
-                              if line.strip() and not line.lstrip().startswith("#")], [])
+            if "pull_request" in expected_events:
+                index = next(i for i, event in enumerate(events) if event.group(1) == "pull_request")
+                self.assertEqual(events[index].group(0), "  pull_request:")
+                end = events[index + 1].start() if index + 1 < len(events) else len(sections[0])
+                body = sections[0][events[index].end():end]
+                self.assertEqual([line for line in body.splitlines()
+                                  if line.strip() and not line.lstrip().startswith("#")], [])
         guard = ("    if: github.event_name != 'pull_request' || "
                  "github.event.pull_request.head.repo.full_name == github.repository\n")
         self.assertEqual(workflow.count(guard), 1)
@@ -122,9 +125,55 @@ class CodeqlRetentionTests(unittest.TestCase):
                     self.require_local_only_permissions(self.workflow.replace(old, new, 1))
 
     def test_local_sarif_covers_exporter_pr_scope_with_immutable_same_repository_sources(self):
-        self.require_pr_source_contract(self.workflow, EXPORT_WORKFLOW.read_text(encoding="utf-8"))
+        self.require_pr_source_contract(self.workflow, EXPORT_WORKFLOW.read_text(encoding="utf-8"),
+                                        VALIDATION_WORKFLOW.read_text(encoding="utf-8"))
+
+    def require_validation_contract(self, validation):
+        # A PR candidate is tested only inside a PR-only, read-only workflow.
+        # The privileged consumer is not another job in this trust domain.
+        sections = re.findall(r"^on:\n(.*?)(?=^\S|\Z)", validation, re.MULTILINE | re.DOTALL)
+        self.assertEqual(sections, ["  pull_request:\n"])
+        self.assertEqual(re.findall(r"^  ([a-z-]+): ([^\n]+)$",
+                                    validation.split("permissions:\n", 1)[1].split("#", 1)[0],
+                                    re.MULTILINE), [("contents", "read")])
+        self.assertEqual(re.findall(r"^  ([a-z-]+):\n", validation.split("jobs:\n", 1)[1],
+                                    re.MULTILINE), ["validate-exporter"])
+        self.assertEqual(re.findall(r"^    if: (.+)$", validation, re.MULTILINE), [
+            "github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository"])
+        self.assertEqual(re.findall(r"^    permissions:\n((?:      [^\n]*\n)+)",
+                                    validation, re.MULTILINE), ["      contents: read\n"])
+        self.require_no_export_cache_capability(validation)
+        self.assertNotIn("GITHUB_TOKEN", validation)
+        self.assertNotIn("scripts/export_codeql_analysis.py", validation)
+        self.assertNotIn("actions/cache", validation)
+        self.assertNotIn("download-artifact", validation)
+        self.assertNotIn("continue-on-error", validation)
+        self.assertNotIn("workflow_dispatch", validation)
+        self.assertNotIn("workflow_run", validation)
+        self.assertEqual(re.findall(r"^      EXPORTER_HEAD: (.+)$", validation, re.MULTILINE),
+                         ["${{ github.event.pull_request.head.sha }}"])
+        checkout = step(validation, "Checkout the exact candidate for offline exporter controls")
+        self.assertEqual(field(checkout, "ref"), "${{ env.EXPORTER_HEAD }}")
+        self.assertEqual(field(checkout, "fetch-depth"), "0")
+        self.assertEqual(field(checkout, "persist-credentials"), "false")
+        before = step(validation, "Validate candidate exporter without an API token")
+        after = step(validation, "Verify unchanged candidate exporter source")
+        for command in ('python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPORTER_HEAD"',
+                        'bash scripts/project-preflight.sh --audit',
+                        'python3 scripts/test_export_codeql_analysis.py',
+                        'python3 scripts/ci/test_codeql_retention.py'):
+            self.assertEqual(before.count(command), 1)
+        self.assertIn("        if: always()\n", after)
+        self.assertIn('python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPORTER_HEAD"', after)
 
     def require_export_completion_contract(self, exporter):
+        sections = re.findall(r"^on:\n(.*?)(?=^\S|\Z)", exporter, re.MULTILINE | re.DOTALL)
+        self.assertEqual(len(sections), 1)
+        self.assertEqual(re.findall(r"^  ([a-z_]+):[^\n]*", sections[0], re.MULTILINE),
+                         ["workflow_run", "workflow_dispatch"])
+        self.assertEqual(re.findall(r"^  ([a-z-]+):\n", exporter.split("jobs:\n", 1)[1],
+                                    re.MULTILINE), ["export"])
+        self.assertNotIn("validate-exporter", exporter)
         event = re.search(r"^  workflow_run:\n(.*?)(?=^  [a-z_]+:|^\S)", exporter,
                           re.MULTILINE | re.DOTALL).group(1)
         self.assertEqual(event, "    workflows: [CodeQL]\n    types: [completed]\n")
@@ -135,10 +184,7 @@ class CodeqlRetentionTests(unittest.TestCase):
         self.require_no_export_cache_capability(exporter)
         self.assertRegex(exporter, r"      head_sha:\n        description: [^\n]+\n"
                          r"        required: true\n        type: string\n")
-        validation, consumer = exporter.split("  validate-exporter:\n", 1)[1].split("  export:\n", 1)
-        self.assertIn("    permissions:\n      contents: read\n", validation)
-        self.assertNotIn("GITHUB_TOKEN", validation)
-        self.assertNotIn("scripts/export_codeql_analysis.py", validation)
+        consumer = exporter.split("  export:\n", 1)[1]
         self.assertEqual(re.findall(r"^    if: (.+)$", consumer, re.MULTILINE), [
             "github.repository == 'TrillionniumFoundation/Trillionnium-Chain' "
             "&& github.event.repository.default_branch == 'main' "
@@ -198,10 +244,12 @@ class CodeqlRetentionTests(unittest.TestCase):
             with self.subTest(workflow_cache=change):
                 with self.assertRaises(AssertionError):
                     self.require_no_export_cache_capability(exporter.replace("cache-mode: none\n", change, 1))
-        for job in ("validate-exporter", "export"):
+        validation = VALIDATION_WORKFLOW.read_text(encoding="utf-8")
+        self.require_no_export_cache_capability(validation)
+        for workflow, job in ((validation, "validate-exporter"), (exporter, "export")):
             for mode in ("read", "write", "write-only", "none", "${{ inputs.cache_mode }}"):
                 with self.subTest(job=job, cache_override=mode):
-                    changed = exporter.replace(f"  {job}:\n", f"  {job}:\n    cache-mode: {mode}\n", 1)
+                    changed = workflow.replace(f"  {job}:\n", f"  {job}:\n    cache-mode: {mode}\n", 1)
                     with self.assertRaises(AssertionError):
                         self.require_no_export_cache_capability(changed)
 
@@ -251,6 +299,7 @@ class CodeqlRetentionTests(unittest.TestCase):
 
     def test_pr_trigger_and_source_mutations_are_refused(self):
         exporter = EXPORT_WORKFLOW.read_text(encoding="utf-8")
+        validation = VALIDATION_WORKFLOW.read_text(encoding="utf-8")
         changes = [
             ("  pull_request:\n", "  pull_request:\n    branches: [main]\n"),
             ("  pull_request:\n", "  pull_request:\n    branches-ignore: ['fix/**']\n"),
@@ -272,10 +321,44 @@ class CodeqlRetentionTests(unittest.TestCase):
             with self.subTest(replacement=new):
                 self.assertIn(old, self.workflow)
                 with self.assertRaises(AssertionError):
-                    self.require_pr_source_contract(self.workflow.replace(old, new, 1), exporter)
-        with self.assertRaises(AssertionError):
-            self.require_pr_source_contract(self.workflow,
-                exporter.replace("  pull_request:\n", "  pull_request:\n    branches: [main]\n", 1))
+                    self.require_pr_source_contract(self.workflow.replace(old, new, 1), exporter, validation)
+        for old, new in changes[:7]:
+            with self.subTest(validation_trigger=new):
+                self.assertIn(old, validation)
+                with self.assertRaises(AssertionError):
+                    self.require_pr_source_contract(self.workflow, exporter, validation.replace(old, new, 1))
+
+    def test_exporter_pr_validation_is_exact_read_only_and_separate(self):
+        exporter = EXPORT_WORKFLOW.read_text(encoding="utf-8")
+        validation = VALIDATION_WORKFLOW.read_text(encoding="utf-8")
+        self.require_pr_source_contract(self.workflow, exporter, validation)
+        self.require_validation_contract(validation)
+        self.require_export_completion_contract(exporter)
+
+    def test_mixed_privilege_events_and_pr_validation_regressions_are_refused(self):
+        exporter = EXPORT_WORKFLOW.read_text(encoding="utf-8")
+        validation = VALIDATION_WORKFLOW.read_text(encoding="utf-8")
+        for changed in (exporter.replace("on:\n", "on:\n  pull_request:\n", 1),
+                        exporter.replace("jobs:\n", "jobs:\n  validate-exporter:\n", 1)):
+            with self.assertRaises(AssertionError):
+                self.require_export_completion_contract(changed)
+        for old, new in (
+            ("  pull_request:\n", "  pull_request:\n  workflow_dispatch:\n"),
+            ("  pull_request:\n", "  pull_request:\n  workflow_run:\n"),
+            ("  contents: read\n", "  contents: write\n"),
+            ("      contents: read\n", "      contents: write\n"),
+            ("cache-mode: none\n", "cache-mode: read\n"),
+            ("          persist-credentials: false\n", "          persist-credentials: true\n"),
+            ("          ref: ${{ env.EXPORTER_HEAD }}\n", "          ref: main\n"),
+            ("          python3 scripts/test_export_codeql_analysis.py\n", ""),
+            ("          python3 scripts/ci/test_codeql_retention.py\n", ""),
+            ("        if: always()\n", ""),
+            ("      PYTHONDONTWRITEBYTECODE: \"1\"\n", "      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n"),
+        ):
+            with self.subTest(replacement=new):
+                self.assertIn(old, validation)
+                with self.assertRaises(AssertionError):
+                    self.require_validation_contract(validation.replace(old, new, 1))
 
     def test_failure_retention_does_not_hide_or_skip_real_analysis(self):
         analyze = step(self.workflow, "Generate local exact-source SARIF for exact source SHA")
