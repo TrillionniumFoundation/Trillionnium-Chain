@@ -1,0 +1,407 @@
+{
+  "active": {
+    "parent_cpu_ns": 3386471712,
+    "wall_ns": 9410165951
+  },
+  "archive": {
+    "parent_cpu_ns": 17519070,
+    "wall_ns": 888330997
+  },
+  "fit": {
+    "cpu_ns": 479336560,
+    "wall_ns": 547422450
+  },
+  "prepare": {
+    "candidate": {
+      "parent_cpu_ns": 802412,
+      "wall_ns": 2371575
+    },
+    "frequency": {
+      "parent_cpu_ns": 162852,
+      "wall_ns": 162716
+    },
+    "full_index": {
+      "parent_cpu_ns": 1500139,
+      "wall_ns": 1656514
+    },
+    "old_index": {
+      "parent_cpu_ns": 1284698,
+      "wall_ns": 1374267
+    },
+    "shift": {
+      "parent_cpu_ns": 1112663,
+      "wall_ns": 2340157
+    },
+    "single": {
+      "parent_cpu_ns": 1433830,
+      "wall_ns": 1436382
+    }
+  },
+  "rebuild": {
+    "parent_cpu_ns": 7621467010,
+    "wall_ns": 27196966215
+  },
+  "reverse": true,
+  "runs": {
+    "candidate": {
+      "consumer": {
+        "encode": {
+          "parent_cpu_ns": 1784842,
+          "wall_ns": 1788503
+        },
+        "reference": {
+          "parent_cpu_ns": 143982525,
+          "wall_ns": 246454732
+        },
+        "service": {
+          "parent_cpu_ns": 100400405,
+          "wall_ns": 517888195
+        },
+        "verify": {
+          "parent_cpu_ns": 2708163,
+          "wall_ns": 4715608
+        }
+      },
+      "distribute": {
+        "parent_cpu_ns": 130373,
+        "wall_ns": 1835835
+      },
+      "evaluation_a": {
+        "encode": {
+          "parent_cpu_ns": 2285706,
+          "wall_ns": 2289482
+        },
+        "reference": {
+          "parent_cpu_ns": 73277694,
+          "wall_ns": 99608216
+        },
+        "service": {
+          "parent_cpu_ns": 32933510,
+          "wall_ns": 179623124
+        },
+        "verify": {
+          "parent_cpu_ns": 1729059,
+          "wall_ns": 1729955
+        }
+      },
+      "evaluation_b": {
+        "encode": {
+          "parent_cpu_ns": 1419338,
+          "wall_ns": 3768727
+        },
+        "reference": {
+          "parent_cpu_ns": 60657701,
+          "wall_ns": 87830718
+        },
+        "service": {
+          "parent_cpu_ns": 50358291,
+          "wall_ns": 293871082
+        },
+        "verify": {
+          "parent_cpu_ns": 2284084,
+          "wall_ns": 9672683
+        }
+      }
+    },
+    "frequency": {
+      "consumer": {
+        "encode": {
+          "parent_cpu_ns": 7351552,
+          "wall_ns": 7354217
+        },
+        "reference": {
+          "parent_cpu_ns": 952956,
+          "wall_ns": 953912
+        },
+        "service": {
+          "parent_cpu_ns": 418457282,
+          "wall_ns": 1277593029
+        },
+        "verify": {
+          "parent_cpu_ns": 1426168,
+          "wall_ns": 1658567
+        }
+      },
+      "distribute": {
+        "parent_cpu_ns": 85247,
+        "wall_ns": 133261
+      },
+      "evaluation_a": {
+        "encode": {
+          "parent_cpu_ns": 2190375,
+          "wall_ns": 8223211
+        },
+        "reference": {
+          "parent_cpu_ns": 241108,
+          "wall_ns": 241305
+        },
+        "service": {
+          "parent_cpu_ns": 60058126,
+          "wall_ns": 336609888
+        },
+        "verify": {
+          "parent_cpu_ns": 1048818,
+          "wall_ns": 1049807
+        }
+      },
+      "evaluation_b": {
+        "encode": {
+          "parent_cpu_ns": 1225151,
+          "wall_ns": 1226003
+        },
+        "reference": {
+          "parent_cpu_ns": 70715,
+          "wall_ns": 70777
+        },
+        "service": {
+          "parent_cpu_ns": 119136754,
+          "wall_ns": 626237210
+        },
+        "verify": {
+          "parent_cpu_ns": 1214174,
+          "wall_ns": 1216018
+        }
+      }
+    },
+    "full_index": {
+      "consumer": {
+        "encode": {
+          "parent_cpu_ns": 1687457,
+          "wall_ns": 1688243
+        },
+        "reference": {
+          "parent_cpu_ns": 114741,
+          "wall_ns": 114643
+        },
+        "service": {
+          "parent_cpu_ns": 24176407,
+          "wall_ns": 50427600
+        },
+        "verify": {
+          "parent_cpu_ns": 1223517,
+          "wall_ns": 1224762
+        }
+      },
+      "distribute": {
+        "parent_cpu_ns": 71066,
+        "wall_ns": 1283260
+      },
+      "evaluation_a": {
+        "encode": {
+          "parent_cpu_ns": 1373901,
+          "wall_ns": 1375389
+        },
+        "reference": {
+          "parent_cpu_ns": 141750,
+          "wall_ns": 142165
+        },
+        "service": {
+          "parent_cpu_ns": 19288316,
+          "wall_ns": 41215785
+        },
+        "verify": {
+          "parent_cpu_ns": 899357,
+          "wall_ns": 900011
+        }
+      },
+      "evaluation_b": {
+        "encode": {
+          "parent_cpu_ns": 1232391,
+          "wall_ns": 1233325
+        },
+        "reference": {
+          "parent_cpu_ns": 69033,
+          "wall_ns": 69075
+        },
+        "service": {
+          "parent_cpu_ns": 16530104,
+          "wall_ns": 32642816
+        },
+        "verify": {
+          "parent_cpu_ns": 1116028,
+          "wall_ns": 1150201
+        }
+      }
+    },
+    "old_index": {
+      "consumer": {
+        "encode": {
+          "parent_cpu_ns": 3167186,
+          "wall_ns": 3791953
+        },
+        "reference": {
+          "parent_cpu_ns": 118677,
+          "wall_ns": 118770
+        },
+        "service": {
+          "parent_cpu_ns": 404780723,
+          "wall_ns": 675687193
+        },
+        "verify": {
+          "parent_cpu_ns": 1478817,
+          "wall_ns": 1479656
+        }
+      },
+      "distribute": {
+        "parent_cpu_ns": 694252,
+        "wall_ns": 10872736
+      },
+      "evaluation_a": {
+        "encode": {
+          "parent_cpu_ns": 1528831,
+          "wall_ns": 1529502
+        },
+        "reference": {
+          "parent_cpu_ns": 110164,
+          "wall_ns": 110197
+        },
+        "service": {
+          "parent_cpu_ns": 24964259,
+          "wall_ns": 50497867
+        },
+        "verify": {
+          "parent_cpu_ns": 904694,
+          "wall_ns": 905208
+        }
+      },
+      "evaluation_b": {
+        "encode": {
+          "parent_cpu_ns": 1166623,
+          "wall_ns": 1167575
+        },
+        "reference": {
+          "parent_cpu_ns": 67851,
+          "wall_ns": 67872
+        },
+        "service": {
+          "parent_cpu_ns": 17166973,
+          "wall_ns": 34859697
+        },
+        "verify": {
+          "parent_cpu_ns": 868390,
+          "wall_ns": 868954
+        }
+      }
+    },
+    "shift": {
+      "consumer": {
+        "encode": {
+          "parent_cpu_ns": 13280321,
+          "wall_ns": 13285473
+        },
+        "reference": {
+          "parent_cpu_ns": 111469457,
+          "wall_ns": 111994861
+        },
+        "service": {
+          "parent_cpu_ns": 466799595,
+          "wall_ns": 852127926
+        },
+        "verify": {
+          "parent_cpu_ns": 980778,
+          "wall_ns": 981393
+        }
+      },
+      "distribute": {
+        "parent_cpu_ns": 68292,
+        "wall_ns": 1188446
+      },
+      "evaluation_a": {
+        "encode": {
+          "parent_cpu_ns": 2960148,
+          "wall_ns": 2962579
+        },
+        "reference": {
+          "parent_cpu_ns": 92558450,
+          "wall_ns": 92564238
+        },
+        "service": {
+          "parent_cpu_ns": 164395475,
+          "wall_ns": 352013393
+        },
+        "verify": {
+          "parent_cpu_ns": 1216728,
+          "wall_ns": 1217300
+        }
+      },
+      "evaluation_b": {
+        "encode": {
+          "parent_cpu_ns": 2107080,
+          "wall_ns": 2109159
+        },
+        "reference": {
+          "parent_cpu_ns": 61902984,
+          "wall_ns": 61922517
+        },
+        "service": {
+          "parent_cpu_ns": 205580825,
+          "wall_ns": 321038360
+        },
+        "verify": {
+          "parent_cpu_ns": 1241294,
+          "wall_ns": 1242539
+        }
+      }
+    },
+    "single": {
+      "consumer": {
+        "encode": {
+          "parent_cpu_ns": 4276895,
+          "wall_ns": 4278629
+        },
+        "reference": {
+          "parent_cpu_ns": 150051386,
+          "wall_ns": 196713595
+        },
+        "service": {
+          "parent_cpu_ns": 188248394,
+          "wall_ns": 853807269
+        },
+        "verify": {
+          "parent_cpu_ns": 1752203,
+          "wall_ns": 1753851
+        }
+      },
+      "distribute": {
+        "parent_cpu_ns": 63475,
+        "wall_ns": 1459516
+      },
+      "evaluation_a": {
+        "encode": {
+          "parent_cpu_ns": 2313357,
+          "wall_ns": 2465818
+        },
+        "reference": {
+          "parent_cpu_ns": 87117287,
+          "wall_ns": 123973870
+        },
+        "service": {
+          "parent_cpu_ns": 71695126,
+          "wall_ns": 314968013
+        },
+        "verify": {
+          "parent_cpu_ns": 3159665,
+          "wall_ns": 7710726
+        }
+      },
+      "evaluation_b": {
+        "encode": {
+          "parent_cpu_ns": 1613247,
+          "wall_ns": 1614260
+        },
+        "reference": {
+          "parent_cpu_ns": 46197278,
+          "wall_ns": 54793050
+        },
+        "service": {
+          "parent_cpu_ns": 34019743,
+          "wall_ns": 214472015
+        },
+        "verify": {
+          "parent_cpu_ns": 1827075,
+          "wall_ns": 1827884
+        }
+      }
+    }
+  }
+}

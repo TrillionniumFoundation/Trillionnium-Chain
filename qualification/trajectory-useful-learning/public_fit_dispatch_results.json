@@ -1,0 +1,721 @@
+{
+  "all_pass": false,
+  "archive": 360026,
+  "comparison": {
+    "consumer": false,
+    "evaluation_a": false,
+    "evaluation_b": false
+  },
+  "external_consumers": 0,
+  "independent_files": 0,
+  "inventory": 2829,
+  "panels": {
+    "consumer": {
+      "candidate": {
+        "break_even": {
+          "frequency": 5,
+          "full_index": null,
+          "old_index": 3,
+          "shift": 1,
+          "single": null
+        },
+        "busiest_shard": 378,
+        "bytes": [
+          132870,
+          12854,
+          15764,
+          37691
+        ],
+        "calls": [
+          430,
+          150,
+          126,
+          378
+        ],
+        "cold": 212399,
+        "file_average": "2529926827/2040940440",
+        "files": 34,
+        "first": 269,
+        "install": 13220,
+        "lookup_bytes": 66309,
+        "lookups": 654,
+        "per_request": 1.5209302325581395,
+        "period": 199179,
+        "receipt": "1f9a06d089a85380eb89c22dea8d43a7d7fb893cac4077106be860be5568f0ad",
+        "requests": 430,
+        "router_bytes": 132870,
+        "second": 98,
+        "third": 63,
+        "worst": 3
+      },
+      "frequency": {
+        "break_even": {
+          "candidate": null,
+          "full_index": null,
+          "old_index": 1,
+          "shift": null,
+          "single": null
+        },
+        "busiest_shard": 430,
+        "bytes": [
+          132870,
+          14330,
+          15313,
+          39823
+        ],
+        "calls": [
+          430,
+          186,
+          115,
+          430
+        ],
+        "cold": 202350,
+        "file_average": "45/34",
+        "files": 34,
+        "first": 244,
+        "install": 14,
+        "lookup_bytes": 69466,
+        "lookups": 731,
+        "per_request": 1.7,
+        "period": 202336,
+        "receipt": "1f9a06d089a85380eb89c22dea8d43a7d7fb893cac4077106be860be5568f0ad",
+        "requests": 430,
+        "router_bytes": 132870,
+        "second": 71,
+        "third": 115,
+        "worst": 3
+      },
+      "full_index": {
+        "break_even": {
+          "candidate": 1,
+          "frequency": 1,
+          "old_index": 1,
+          "shift": 1,
+          "single": 1
+        },
+        "busiest_shard": 244,
+        "bytes": [
+          132870,
+          9615,
+          15313,
+          32197
+        ],
+        "calls": [
+          430,
+          71,
+          115,
+          244
+        ],
+        "cold": 201325,
+        "file_average": "1",
+        "files": 34,
+        "first": 430,
+        "install": 11330,
+        "lookup_bytes": 57125,
+        "lookups": 430,
+        "per_request": 1.0,
+        "period": 189995,
+        "receipt": "1f9a06d089a85380eb89c22dea8d43a7d7fb893cac4077106be860be5568f0ad",
+        "requests": 430,
+        "router_bytes": 132870,
+        "second": 0,
+        "third": 0,
+        "worst": 1
+      },
+      "old_index": {
+        "break_even": {
+          "candidate": null,
+          "frequency": null,
+          "full_index": null,
+          "shift": null,
+          "single": null
+        },
+        "busiest_shard": 430,
+        "bytes": [
+          132870,
+          14330,
+          15313,
+          39823
+        ],
+        "calls": [
+          430,
+          186,
+          115,
+          430
+        ],
+        "cold": 208754,
+        "file_average": "45/34",
+        "files": 34,
+        "first": 244,
+        "install": 6418,
+        "lookup_bytes": 69466,
+        "lookups": 731,
+        "per_request": 1.7,
+        "period": 202336,
+        "receipt": "1f9a06d089a85380eb89c22dea8d43a7d7fb893cac4077106be860be5568f0ad",
+        "requests": 430,
+        "router_bytes": 132870,
+        "second": 71,
+        "third": 115,
+        "worst": 3
+      },
+      "shift": {
+        "break_even": {
+          "candidate": null,
+          "frequency": 5,
+          "full_index": null,
+          "old_index": 3,
+          "single": null
+        },
+        "busiest_shard": 378,
+        "bytes": [
+          132870,
+          12895,
+          15805,
+          37691
+        ],
+        "calls": [
+          430,
+          151,
+          127,
+          378
+        ],
+        "cold": 212481,
+        "file_average": "182890711/145781460",
+        "files": 34,
+        "first": 269,
+        "install": 13220,
+        "lookup_bytes": 66391,
+        "lookups": 656,
+        "per_request": 1.5255813953488373,
+        "period": 199261,
+        "receipt": "1f9a06d089a85380eb89c22dea8d43a7d7fb893cac4077106be860be5568f0ad",
+        "requests": 430,
+        "router_bytes": 132870,
+        "second": 96,
+        "third": 65,
+        "worst": 3
+      },
+      "single": {
+        "break_even": {
+          "candidate": 1,
+          "frequency": 4,
+          "full_index": null,
+          "old_index": 2,
+          "shift": 1
+        },
+        "busiest_shard": 382,
+        "bytes": [
+          132870,
+          12567,
+          15723,
+          37855
+        ],
+        "calls": [
+          430,
+          143,
+          125,
+          382
+        ],
+        "cold": 211138,
+        "file_average": "233920061/185540040",
+        "files": 34,
+        "first": 267,
+        "install": 12123,
+        "lookup_bytes": 66145,
+        "lookups": 650,
+        "per_request": 1.5116279069767442,
+        "period": 199015,
+        "receipt": "1f9a06d089a85380eb89c22dea8d43a7d7fb893cac4077106be860be5568f0ad",
+        "requests": 430,
+        "router_bytes": 132870,
+        "second": 106,
+        "third": 57,
+        "worst": 3
+      }
+    },
+    "evaluation_a": {
+      "candidate": {
+        "break_even": {
+          "frequency": 4,
+          "full_index": null,
+          "old_index": 2,
+          "shift": 1,
+          "single": null
+        },
+        "busiest_shard": 320,
+        "bytes": [
+          114639,
+          15695,
+          11511,
+          30204
+        ],
+        "calls": [
+          371,
+          148,
+          95,
+          320
+        ],
+        "cold": 185269,
+        "file_average": "3438323515009/2819731691700",
+        "files": 33,
+        "first": 214,
+        "install": 13220,
+        "lookup_bytes": 57410,
+        "lookups": 563,
+        "per_request": 1.517520215633423,
+        "period": 172049,
+        "receipt": "a66fee9aa9286e18a4679844bc0c151a077285a61ec37073ffe97050e1c09df3",
+        "requests": 371,
+        "router_bytes": 114639,
+        "second": 122,
+        "third": 35,
+        "worst": 3
+      },
+      "frequency": {
+        "break_even": {
+          "candidate": null,
+          "full_index": null,
+          "old_index": 1,
+          "shift": null,
+          "single": null
+        },
+        "busiest_shard": 371,
+        "bytes": [
+          114639,
+          17745,
+          11142,
+          32295
+        ],
+        "calls": [
+          371,
+          198,
+          86,
+          371
+        ],
+        "cold": 175835,
+        "file_average": "14/11",
+        "files": 33,
+        "first": 173,
+        "install": 14,
+        "lookup_bytes": 61182,
+        "lookups": 655,
+        "per_request": 1.7654986522911051,
+        "period": 175821,
+        "receipt": "a66fee9aa9286e18a4679844bc0c151a077285a61ec37073ffe97050e1c09df3",
+        "requests": 371,
+        "router_bytes": 114639,
+        "second": 112,
+        "third": 86,
+        "worst": 3
+      },
+      "full_index": {
+        "break_even": {
+          "candidate": 1,
+          "frequency": 1,
+          "old_index": 1,
+          "shift": 1,
+          "single": 1
+        },
+        "busiest_shard": 173,
+        "bytes": [
+          114639,
+          14219,
+          11142,
+          24177
+        ],
+        "calls": [
+          371,
+          112,
+          86,
+          173
+        ],
+        "cold": 175507,
+        "file_average": "1",
+        "files": 33,
+        "first": 371,
+        "install": 11330,
+        "lookup_bytes": 49538,
+        "lookups": 371,
+        "per_request": 1.0,
+        "period": 164177,
+        "receipt": "a66fee9aa9286e18a4679844bc0c151a077285a61ec37073ffe97050e1c09df3",
+        "requests": 371,
+        "router_bytes": 114639,
+        "second": 0,
+        "third": 0,
+        "worst": 1
+      },
+      "old_index": {
+        "break_even": {
+          "candidate": null,
+          "frequency": null,
+          "full_index": null,
+          "shift": null,
+          "single": null
+        },
+        "busiest_shard": 371,
+        "bytes": [
+          114639,
+          17745,
+          11142,
+          32295
+        ],
+        "calls": [
+          371,
+          198,
+          86,
+          371
+        ],
+        "cold": 182239,
+        "file_average": "14/11",
+        "files": 33,
+        "first": 173,
+        "install": 6418,
+        "lookup_bytes": 61182,
+        "lookups": 655,
+        "per_request": 1.7654986522911051,
+        "period": 175821,
+        "receipt": "a66fee9aa9286e18a4679844bc0c151a077285a61ec37073ffe97050e1c09df3",
+        "requests": 371,
+        "router_bytes": 114639,
+        "second": 112,
+        "third": 86,
+        "worst": 3
+      },
+      "shift": {
+        "break_even": {
+          "candidate": null,
+          "frequency": 4,
+          "full_index": null,
+          "old_index": 2,
+          "single": null
+        },
+        "busiest_shard": 321,
+        "bytes": [
+          114639,
+          15777,
+          11552,
+          30245
+        ],
+        "calls": [
+          371,
+          150,
+          96,
+          321
+        ],
+        "cold": 185433,
+        "file_average": "3456604250809/2819731691700",
+        "files": 33,
+        "first": 212,
+        "install": 13220,
+        "lookup_bytes": 57574,
+        "lookups": 567,
+        "per_request": 1.528301886792453,
+        "period": 172213,
+        "receipt": "a66fee9aa9286e18a4679844bc0c151a077285a61ec37073ffe97050e1c09df3",
+        "requests": 371,
+        "router_bytes": 114639,
+        "second": 122,
+        "third": 37,
+        "worst": 3
+      },
+      "single": {
+        "break_even": {
+          "candidate": 1,
+          "frequency": 4,
+          "full_index": null,
+          "old_index": 2,
+          "shift": 1
+        },
+        "busiest_shard": 326,
+        "bytes": [
+          114639,
+          15285,
+          11593,
+          30450
+        ],
+        "calls": [
+          371,
+          138,
+          97,
+          326
+        ],
+        "cold": 184090,
+        "file_average": "699665205431/563946338340",
+        "files": 33,
+        "first": 208,
+        "install": 12123,
+        "lookup_bytes": 57328,
+        "lookups": 561,
+        "per_request": 1.5121293800539084,
+        "period": 171967,
+        "receipt": "a66fee9aa9286e18a4679844bc0c151a077285a61ec37073ffe97050e1c09df3",
+        "requests": 371,
+        "router_bytes": 114639,
+        "second": 136,
+        "third": 27,
+        "worst": 3
+      }
+    },
+    "evaluation_b": {
+      "candidate": {
+        "break_even": {
+          "frequency": 9,
+          "full_index": null,
+          "old_index": 5,
+          "shift": 1,
+          "single": 9
+        },
+        "busiest_shard": 278,
+        "bytes": [
+          93318,
+          4809,
+          7744,
+          32238
+        ],
+        "calls": [
+          302,
+          61,
+          61,
+          278
+        ],
+        "cold": 151329,
+        "file_average": "13465234/11715737",
+        "files": 31,
+        "first": 227,
+        "install": 13220,
+        "lookup_bytes": 44791,
+        "lookups": 400,
+        "per_request": 1.3245033112582782,
+        "period": 138109,
+        "receipt": "76c81d81f3143d5cec5dc68b0325b768768f67147c6fad0e994b16f3b3342ca9",
+        "requests": 302,
+        "router_bytes": 93318,
+        "second": 52,
+        "third": 23,
+        "worst": 3
+      },
+      "frequency": {
+        "break_even": {
+          "candidate": null,
+          "full_index": null,
+          "old_index": 1,
+          "shift": null,
+          "single": null
+        },
+        "busiest_shard": 302,
+        "bytes": [
+          93318,
+          5629,
+          7498,
+          33222
+        ],
+        "calls": [
+          302,
+          81,
+          55,
+          302
+        ],
+        "cold": 139681,
+        "file_average": "40/31",
+        "files": 31,
+        "first": 221,
+        "install": 14,
+        "lookup_bytes": 46349,
+        "lookups": 438,
+        "per_request": 1.4503311258278146,
+        "period": 139667,
+        "receipt": "76c81d81f3143d5cec5dc68b0325b768768f67147c6fad0e994b16f3b3342ca9",
+        "requests": 302,
+        "router_bytes": 93318,
+        "second": 26,
+        "third": 55,
+        "worst": 3
+      },
+      "full_index": {
+        "break_even": {
+          "candidate": 1,
+          "frequency": 3,
+          "old_index": 1,
+          "shift": 1,
+          "single": 1
+        },
+        "busiest_shard": 221,
+        "bytes": [
+          93318,
+          3374,
+          7498,
+          29901
+        ],
+        "calls": [
+          302,
+          26,
+          55,
+          221
+        ],
+        "cold": 145421,
+        "file_average": "1",
+        "files": 31,
+        "first": 302,
+        "install": 11330,
+        "lookup_bytes": 40773,
+        "lookups": 302,
+        "per_request": 1.0,
+        "period": 134091,
+        "receipt": "76c81d81f3143d5cec5dc68b0325b768768f67147c6fad0e994b16f3b3342ca9",
+        "requests": 302,
+        "router_bytes": 93318,
+        "second": 0,
+        "third": 0,
+        "worst": 1
+      },
+      "old_index": {
+        "break_even": {
+          "candidate": null,
+          "frequency": null,
+          "full_index": null,
+          "shift": null,
+          "single": null
+        },
+        "busiest_shard": 302,
+        "bytes": [
+          93318,
+          5629,
+          7498,
+          33222
+        ],
+        "calls": [
+          302,
+          81,
+          55,
+          302
+        ],
+        "cold": 146085,
+        "file_average": "40/31",
+        "files": 31,
+        "first": 221,
+        "install": 6418,
+        "lookup_bytes": 46349,
+        "lookups": 438,
+        "per_request": 1.4503311258278146,
+        "period": 139667,
+        "receipt": "76c81d81f3143d5cec5dc68b0325b768768f67147c6fad0e994b16f3b3342ca9",
+        "requests": 302,
+        "router_bytes": 93318,
+        "second": 26,
+        "third": 55,
+        "worst": 3
+      },
+      "shift": {
+        "break_even": {
+          "candidate": null,
+          "frequency": 10,
+          "full_index": null,
+          "old_index": 5,
+          "single": null
+        },
+        "busiest_shard": 279,
+        "bytes": [
+          93318,
+          4891,
+          7785,
+          32279
+        ],
+        "calls": [
+          302,
+          63,
+          62,
+          279
+        ],
+        "cold": 151493,
+        "file_average": "15947017/12780804",
+        "files": 31,
+        "first": 224,
+        "install": 13220,
+        "lookup_bytes": 44955,
+        "lookups": 404,
+        "per_request": 1.3377483443708609,
+        "period": 138273,
+        "receipt": "76c81d81f3143d5cec5dc68b0325b768768f67147c6fad0e994b16f3b3342ca9",
+        "requests": 302,
+        "router_bytes": 93318,
+        "second": 54,
+        "third": 24,
+        "worst": 3
+      },
+      "single": {
+        "break_even": {
+          "candidate": null,
+          "frequency": 9,
+          "full_index": null,
+          "old_index": 4,
+          "shift": 1
+        },
+        "busiest_shard": 280,
+        "bytes": [
+          93318,
+          4809,
+          7785,
+          32320
+        ],
+        "calls": [
+          302,
+          61,
+          62,
+          280
+        ],
+        "cold": 150355,
+        "file_average": "29561501/25561608",
+        "files": 31,
+        "first": 225,
+        "install": 12123,
+        "lookup_bytes": 44914,
+        "lookups": 403,
+        "per_request": 1.3344370860927153,
+        "period": 138232,
+        "receipt": "76c81d81f3143d5cec5dc68b0325b768768f67147c6fad0e994b16f3b3342ca9",
+        "requests": 302,
+        "router_bytes": 93318,
+        "second": 53,
+        "third": 24,
+        "worst": 3
+      }
+    }
+  },
+  "payment": false,
+  "probes": 9609,
+  "production": false,
+  "retirement_and_tests": 3999,
+  "schema": "public-archive-routing-v1",
+  "source": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "stale_rejections": 13,
+  "total_with_close": 3472659,
+  "training": "b062a2a4e9fa49c6adf6cceacb1af4a2022fddb7cd1e36be786160ddf762476d",
+  "workers": [
+    {
+      "calls": 6643,
+      "close": 25,
+      "rx": 72923,
+      "tx": 2032363
+    },
+    {
+      "calls": 2205,
+      "close": 25,
+      "rx": 122858,
+      "tx": 161888
+    },
+    {
+      "calls": 1620,
+      "close": 25,
+      "rx": 148841,
+      "tx": 122168
+    },
+    {
+      "calls": 5787,
+      "close": 25,
+      "rx": 389636,
+      "tx": 421882
+    }
+  ]
+}
