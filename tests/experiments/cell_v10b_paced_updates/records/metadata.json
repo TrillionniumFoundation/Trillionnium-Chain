@@ -1,0 +1,35 @@
+{
+  "binary": "bcdd3fd422d3fa8d93533d4d5991d3e30a0d450d563ba128ffb1fe75b0b41ed7",
+  "files": {
+    "round-0.txt": "e98146c510dcac67a0a895223b2da785d6968f933a8178f4edf720269160f5fb",
+    "round-1.txt": "7ae3f33e5c583a6697457df2c5cb8faa32121cd24d8bb29011b46d2e50038069",
+    "round-2.txt": "8618353e7169201ec84ab287fab706c31d5ca46959b951bc0843af2f0fd185e0",
+    "round-3.txt": "811924201529de1c8efca0e9a45ba035dae0e6fcf6e8e9e7e352259b00487e95",
+    "round-4.txt": "7147f63f2497e68f39c06306a86e47ee55bba400da6a2d85b557a635c4117049",
+    "round-5.txt": "e097bce593c22b9eec5700ddec376eccc09153ca87ca0da0315b294ee27ff189"
+  },
+  "library": {
+    "libhex-2fc7d26d85c71ab4.rlib": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "librustix-a1af3d27a12e026b.rlib": "a86b96c5fa56d6022bd87e08249f6ba5425e42aada5123d0f8bd436e1aa72f33",
+    "libserde_json-9733387d040083fa.rlib": "a602a1ec42d3302424563a86f85ea025fb7a728c9374b7a3db11c0b353427c17",
+    "libsha2-9f922834f7213f62.rlib": "0221958ab46b532ab9bec8ca65b9dbd6518f1e94f8a4d6a23832a576f59f4d0c",
+    "libtempfile-3eeabcd6c176d59d.rlib": "c0020252622d013dc29c609e35a8232590d335eb0e13c769a9df962fe137261a",
+    "libtrnm_data_availability-20820597bacddc51.rlib": "b860e562fdad6713ea98a45879ae3626bd6362e55be3b96157d2af6c7de567ad"
+  },
+  "nice": 10,
+  "prior": "db67837171ee900d90bf42659b06c745de15b0f21ed862162e1a7e07f616a52c",
+  "python": "3.14.4",
+  "scripts": {
+    "paced.py": "fb9dc778160d28be95222b7a6fa8123545efc3ae5d2b37f3359a14b6a77ca16b",
+    "plan.json": "d021816485afc0e7022517f2e0d48099ee866ad86fab81fd0e91988f7b0e1e91",
+    "relay.py": "2f6436a3115a0eec430ca0011e75ae745ec8eabcd04e22d017fb49e099980941"
+  },
+  "smoke": false,
+  "source": {
+    "files": 322,
+    "listing": "8bbc7a665ebeaa7d57ae0776fbbadb71d111b329b301e058a9a1e5641e19d0a1",
+    "lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+    "sha": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+    "tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51"
+  }
+}

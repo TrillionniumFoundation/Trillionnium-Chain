@@ -1,0 +1,41 @@
+{
+  "candidate": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "prior": "db67837171ee900d90bf42659b06c745de15b0f21ed862162e1a7e07f616a52c",
+  "cases": [
+    "packed",
+    "spread"
+  ],
+  "rates_mib_s": [
+    16,
+    48,
+    128,
+    0
+  ],
+  "pairs_per_cell": 6,
+  "prior_extra_ms": [
+    107.109,
+    277.538
+  ],
+  "prior_saved_peer_bytes": [
+    4201791,
+    16808212
+  ],
+  "external_metadata_and_pins_bytes": 484,
+  "prediction_side_faster": [
+    [
+      true,
+      false,
+      false,
+      false
+    ],
+    [
+      true,
+      true,
+      false,
+      false
+    ]
+  ],
+  "estimator": "median of within-round sparse minus direct total update nanoseconds",
+  "proxy": "One aggregate FIFO across all sockets and both directions, zero rate means uncapped.",
+  "scope": "All pairs start with a verified parent. First and last deliveries are outside the shaped update."
+}
