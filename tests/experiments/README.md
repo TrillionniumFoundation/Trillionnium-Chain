@@ -47,6 +47,8 @@ transactions and useful model outcomes have different denominators.
 | Does a single shared cache finish sooner? | [Four policies and restart](cell_shared_store/README.md), [ext4 and tmpfs pairs](cell_store_disk/README.md) | Shared first passes finished 6/16. All ten retries needed new grants. Direct writes won all eight ext4 pairs on the second host. |
 | Do storage payments cover the receipt fees? | [Native debits, credits and restart](cell_service_payment/README.md) | A provider collecting the original 1,000 units spent 1,372 on receipts. Across 40 cases, 144 payments were confirmed and reread. Four cases withheld all settlement. |
 | Can two-version replicas meet a deadline? | [Correlated domain model](cell_domain_coverage/README.md) | A one-domain loss requires 49 slots for the best aligned placement. The 45-slot construction assumes cross-version piece selection and greater storage. |
+| Can separate processes supply pieces of one matrix? | [Pinned warm updates](cell_piece_sources/README.md) | In four local updates, splitting the missing indices reduced peak TCQ3 response bytes from 262,326 to 131,182. Direct BEP52 with intact files finished earlier in all four pairs. |
+| Is an aggregate break-even price enough? | [Provider cash flows](cell_provider_terms/README.md) | At 324 units per member and zero other cost, just one of 15 task partitions covered each provider's fees. Opening funds were still required. |
 
 ## Offline readback
 
@@ -128,6 +130,8 @@ python3 -B "$d"/cell_store_disk/verify.py
 python3 -B "$d"/cell_service_payment/verify.py
 python3 -B "$d"/cell_service_payment/test_verify.py
 python3 -B "$d"/cell_domain_coverage/verify.py
+python3 -B "$d"/cell_piece_sources/verify.py
+python3 -B "$d"/cell_provider_terms/test_terms.py
 python3 -B formal/throughput-v1/test_release_capacity.py
 python3 -B formal/throughput-v1/test_release_admission.py
 ```
