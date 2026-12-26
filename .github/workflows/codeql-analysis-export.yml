@@ -60,13 +60,13 @@ jobs:
   export:
     # workflow_run is active only after this definition reaches the default
     # branch. A candidate can be reviewed with the explicit PR/head dispatch.
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.path == 'dynamic/github-code-scanning/codeql' && github.event.workflow_run.event == 'dynamic' && github.event.workflow_run.head_repository.full_name == github.repository && startsWith(github.event.workflow_run.head_branch, 'refs/pull/') && endsWith(github.event.workflow_run.head_branch, '/head'))
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event.repository.default_branch == 'main' && github.ref == 'refs/heads/main' && github.ref_protected == true && (github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.path == 'dynamic/github-code-scanning/codeql' && github.event.workflow_run.event == 'dynamic' && github.event.workflow_run.head_repository.full_name == github.repository && startsWith(github.event.workflow_run.head_branch, 'refs/pull/') && endsWith(github.event.workflow_run.head_branch, '/head')))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       PYTHONDONTWRITEBYTECODE: "1"
-      # Completion events execute only the immutable default-branch consumer.
-      # Never checkout workflow_run.head_sha or any PR artifact in this job.
+      # Both triggers run only the protected default-branch consumer.
+      # The event SHA is an expected identity, never a checkout input.
       EXPORTER_HEAD: ${{ github.sha }}
     steps:
       - name: Reserve a fresh evidence directory
@@ -79,13 +79,15 @@ jobs:
       - name: Checkout the immutable exporter source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ env.EXPORTER_HEAD }}
+          repository: TrillionniumFoundation/Trillionnium-Chain
+          ref: refs/heads/main
           fetch-depth: 0
           persist-credentials: false
       - name: Verify exporter source before reading existing analyses
         shell: bash
         run: |
           set -euo pipefail
+          test "$(git rev-parse --verify HEAD)" = "$EXPORTER_HEAD"
           python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPORTER_HEAD" --output "$OUT/exporter-source-before.json"
           bash scripts/project-preflight.sh --audit 2>&1 | tee "$OUT/preflight.log"
           python3 scripts/test_export_codeql_analysis.py 2>&1 | tee "$OUT/exporter-offline-tests.log"
@@ -96,12 +98,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          test "$(git rev-parse --verify HEAD)" = "$EXPORTER_HEAD"
           python3 scripts/export_codeql_analysis.py --out "$OUT/analysis" --wait-seconds 1200 --poll-seconds 30
       - name: Verify unchanged exporter source
         if: always()
         shell: bash
         run: |
           set -euo pipefail
+          test "$(git rev-parse --verify HEAD)" = "$EXPORTER_HEAD"
           python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPORTER_HEAD" --output "$OUT/exporter-source-after.json"
       - name: Hash all available evidence, including failures
         if: always()

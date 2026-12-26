@@ -140,16 +140,23 @@ class CodeqlRetentionTests(unittest.TestCase):
         self.assertNotIn("GITHUB_TOKEN", validation)
         self.assertNotIn("scripts/export_codeql_analysis.py", validation)
         self.assertEqual(re.findall(r"^    if: (.+)$", consumer, re.MULTILINE), [
-            "github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' "
+            "github.repository == 'TrillionniumFoundation/Trillionnium-Chain' "
+            "&& github.event.repository.default_branch == 'main' "
+            "&& github.ref == 'refs/heads/main' && github.ref_protected == true "
+            "&& (github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' "
             "&& github.event.workflow_run.path == 'dynamic/github-code-scanning/codeql' "
             "&& github.event.workflow_run.event == 'dynamic' "
             "&& github.event.workflow_run.head_repository.full_name == github.repository "
             "&& startsWith(github.event.workflow_run.head_branch, 'refs/pull/') "
-            "&& endsWith(github.event.workflow_run.head_branch, '/head'))"])
+            "&& endsWith(github.event.workflow_run.head_branch, '/head')))"])
         self.assertEqual(re.findall(r"^      EXPORTER_HEAD: (.+)$", consumer, re.MULTILINE),
                          ["${{ github.sha }}"])
         checkout = step(consumer, "Checkout the immutable exporter source")
-        self.assertEqual(field(checkout, "ref"), "${{ env.EXPORTER_HEAD }}")
+        self.assertEqual(re.findall(r"^          repository: (.+)$", checkout, re.MULTILINE),
+                         ["TrillionniumFoundation/Trillionnium-Chain"])
+        self.assertEqual(re.findall(r"^          ref: (.+)$", checkout, re.MULTILINE),
+                         ["refs/heads/main"])
+        self.assertEqual(field(checkout, "fetch-depth"), "0")
         self.assertEqual(field(checkout, "persist-credentials"), "false")
         self.assertNotIn("download-artifact", consumer)
         self.assertNotIn("actions/cache", consumer)
@@ -157,6 +164,14 @@ class CodeqlRetentionTests(unittest.TestCase):
         self.assertEqual(re.findall(r"^    timeout-minutes: (.+)$", consumer, re.MULTILINE), ["30"])
         export_step = step(consumer, "Export exact PR analyses with the existing read-only token")
         self.assertTrue(export_step.endswith('--wait-seconds 1200 --poll-seconds 30'))
+        self.assertNotRegex(export_step, r"(?m)^        if:")
+        head_check = '          test "$(git rev-parse --verify HEAD)" = "$EXPORTER_HEAD"\n'
+        for name in ("Verify exporter source before reading existing analyses",
+                     "Export exact PR analyses with the existing read-only token",
+                     "Verify unchanged exporter source"):
+            body = step(consumer, name).split("        run: |\n", 1)[1]
+            self.assertTrue(body.startswith("          set -euo pipefail\n" + head_check))
+            self.assertEqual(body.count(head_check), 1)
         self.assertEqual(consumer.count("GITHUB_TOKEN:"), 1)
         for name in ("Verify unchanged exporter source", "Hash all available evidence, including failures",
                      "Preserve metadata, API SARIF subsets and partial failures"):
@@ -202,6 +217,19 @@ class CodeqlRetentionTests(unittest.TestCase):
             ("--wait-seconds 1200 --poll-seconds 30", "--wait-seconds 1500 --poll-seconds 30"),
             ("&& github.event.workflow_run.head_repository.full_name == github.repository",
              "&& true"),
+            ("github.repository == 'TrillionniumFoundation/Trillionnium-Chain'", "true"),
+            ("github.event.repository.default_branch == 'main'", "true"),
+            ("github.ref == 'refs/heads/main'", "true"),
+            ("github.ref_protected == true", "true"),
+            ("          repository: TrillionniumFoundation/Trillionnium-Chain\n", ""),
+            ("          repository: TrillionniumFoundation/Trillionnium-Chain\n",
+             "          repository: ${{ github.repository }}\n"),
+            ("          ref: refs/heads/main\n", "          ref: ${{ env.EXPORTER_HEAD }}\n"),
+            ("          ref: refs/heads/main\n", "          ref: refs/heads/other\n"),
+            ("          ref: refs/heads/main\n",
+             "          ref: refs/heads/main\n          ref: refs/heads/main\n"),
+            ("      - name: Export exact PR analyses with the existing read-only token\n",
+             "      - name: Export exact PR analyses with the existing read-only token\n        if: always()\n"),
             ("        required: true\n        type: string\npermissions:",
              "        required: false\n        type: string\npermissions:"),
         ]
@@ -210,6 +238,16 @@ class CodeqlRetentionTests(unittest.TestCase):
                 self.assertIn(old, exporter)
                 with self.assertRaises(AssertionError):
                     self.require_export_completion_contract(exporter.replace(old, new, 1))
+        head_check = '          test "$(git rev-parse --verify HEAD)" = "$EXPORTER_HEAD"\n'
+        _, consumer = exporter.split("  export:\n", 1)
+        self.assertEqual(consumer.count(head_check), 3)
+        before = exporter[:len(exporter) - len(consumer)]
+        pieces = consumer.split(head_check)
+        for index in range(3):
+            with self.subTest(source_guard_missing=index):
+                modified = head_check.join(pieces[:index + 1]) + head_check.join(pieces[index + 1:])
+                with self.assertRaises(AssertionError):
+                    self.require_export_completion_contract(before + modified)
 
     def test_pr_trigger_and_source_mutations_are_refused(self):
         exporter = EXPORT_WORKFLOW.read_text(encoding="utf-8")
