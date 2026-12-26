@@ -73,3 +73,13 @@ python -B public_fit_overlap_inventory.py "$HEADS421" "$MANIFESTS" | cmp - publi
 python -B public_fit_aliases.py "$HEADS403" "$HEADS421" "$MANIFESTS" --through-421 | cmp - public_fit_421.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
 ~~~
+
+## Six more branches, unchanged independent coverage
+
+The 06:51 UTC [December 26 snapshot](public_fit_heads_427.json) covers 427 branches, 425 distinct commits, 423 root trees and 223 crate trees. The [new join](public_fit_427.json) spans 294,033 distinct path and object pairs, 34 more than at 06:11. Six branches appeared and two moved. The set of 50 classified pairs and all three official inputs remain unchanged. The optimistic bound still covers at most 31 of the 60 required positions. None of the 427 heads supplies a classified pair with both a fresh path and fresh content relative to the full earlier snapshot. No file contents were judged as new independent observations.
+
+~~~sh
+python -B public_fit_overlap_inventory.py "$HEADS427" "$MANIFESTS" | cmp - public_fit_heads_427.json
+python -B public_fit_aliases.py "$HEADS421" "$HEADS427" "$MANIFESTS" --through-427 | cmp - public_fit_427.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+~~~
