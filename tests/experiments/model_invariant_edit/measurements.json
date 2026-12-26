@@ -1,0 +1,1548 @@
+{
+  "all_names": [
+    [
+      0,
+      0,
+      "aligned",
+      [
+        0,
+        0,
+        0
+      ],
+      -1,
+      [
+        507,
+        3,
+        2
+      ]
+    ],
+    [
+      0,
+      0,
+      "next",
+      [
+        0,
+        0,
+        0
+      ],
+      -1,
+      [
+        507,
+        3,
+        2
+      ]
+    ],
+    [
+      0,
+      0,
+      "previous",
+      [
+        0,
+        0,
+        0
+      ],
+      -1,
+      [
+        507,
+        3,
+        2
+      ]
+    ],
+    [
+      0,
+      0,
+      "absent",
+      [
+        0,
+        0,
+        0
+      ],
+      -1,
+      [
+        507,
+        3,
+        2
+      ]
+    ],
+    [
+      0,
+      1,
+      "aligned",
+      [
+        0,
+        3,
+        0
+      ],
+      2,
+      [
+        0,
+        512,
+        0
+      ]
+    ],
+    [
+      0,
+      1,
+      "next",
+      [
+        0,
+        3,
+        0
+      ],
+      2,
+      [
+        0,
+        512,
+        0
+      ]
+    ],
+    [
+      0,
+      1,
+      "previous",
+      [
+        0,
+        3,
+        0
+      ],
+      2,
+      [
+        0,
+        512,
+        0
+      ]
+    ],
+    [
+      0,
+      1,
+      "absent",
+      [
+        0,
+        3,
+        0
+      ],
+      2,
+      [
+        0,
+        512,
+        0
+      ]
+    ],
+    [
+      0,
+      2,
+      "aligned",
+      [
+        0,
+        0,
+        3
+      ],
+      2,
+      [
+        0,
+        0,
+        512
+      ]
+    ],
+    [
+      0,
+      2,
+      "next",
+      [
+        0,
+        0,
+        3
+      ],
+      2,
+      [
+        0,
+        0,
+        512
+      ]
+    ],
+    [
+      0,
+      2,
+      "previous",
+      [
+        0,
+        0,
+        3
+      ],
+      2,
+      [
+        0,
+        0,
+        512
+      ]
+    ],
+    [
+      0,
+      2,
+      "absent",
+      [
+        0,
+        0,
+        3
+      ],
+      2,
+      [
+        0,
+        0,
+        512
+      ]
+    ],
+    [
+      1,
+      0,
+      "aligned",
+      [
+        3,
+        0,
+        0
+      ],
+      2,
+      [
+        512,
+        0,
+        0
+      ]
+    ],
+    [
+      1,
+      0,
+      "next",
+      [
+        3,
+        0,
+        0
+      ],
+      2,
+      [
+        512,
+        0,
+        0
+      ]
+    ],
+    [
+      1,
+      0,
+      "previous",
+      [
+        3,
+        0,
+        0
+      ],
+      2,
+      [
+        512,
+        0,
+        0
+      ]
+    ],
+    [
+      1,
+      0,
+      "absent",
+      [
+        3,
+        0,
+        0
+      ],
+      2,
+      [
+        512,
+        0,
+        0
+      ]
+    ],
+    [
+      1,
+      1,
+      "aligned",
+      [
+        0,
+        3,
+        0
+      ],
+      2,
+      [
+        0,
+        512,
+        0
+      ]
+    ],
+    [
+      1,
+      1,
+      "next",
+      [
+        0,
+        3,
+        0
+      ],
+      2,
+      [
+        0,
+        512,
+        0
+      ]
+    ],
+    [
+      1,
+      1,
+      "previous",
+      [
+        0,
+        3,
+        0
+      ],
+      2,
+      [
+        0,
+        512,
+        0
+      ]
+    ],
+    [
+      1,
+      1,
+      "absent",
+      [
+        0,
+        3,
+        0
+      ],
+      2,
+      [
+        0,
+        512,
+        0
+      ]
+    ],
+    [
+      1,
+      2,
+      "aligned",
+      [
+        0,
+        0,
+        3
+      ],
+      2,
+      [
+        0,
+        0,
+        512
+      ]
+    ],
+    [
+      1,
+      2,
+      "next",
+      [
+        0,
+        0,
+        3
+      ],
+      2,
+      [
+        0,
+        0,
+        512
+      ]
+    ],
+    [
+      1,
+      2,
+      "previous",
+      [
+        0,
+        0,
+        3
+      ],
+      2,
+      [
+        0,
+        0,
+        512
+      ]
+    ],
+    [
+      1,
+      2,
+      "absent",
+      [
+        0,
+        0,
+        3
+      ],
+      2,
+      [
+        0,
+        0,
+        512
+      ]
+    ]
+  ],
+  "all_names_correct": false,
+  "feature_overlap_between_panels": 332,
+  "first": {
+    "all_counts_digest": "33150b599a05624d22eaabcc8a95d9133f5dad8506394052f0e73d9f3fedad89",
+    "candidate": {
+      "A": {
+        "all": [
+          1152,
+          672,
+          0
+        ],
+        "any_comment_change": 0,
+        "shifts": {
+          "absent": {
+            "all": [
+              288,
+              96,
+              0
+            ],
+            "by_class": [
+              [
+                96,
+                96,
+                0
+              ],
+              [
+                96,
+                0,
+                0
+              ],
+              [
+                96,
+                0,
+                0
+              ]
+            ]
+          },
+          "aligned": {
+            "all": [
+              288,
+              0,
+              0
+            ],
+            "by_class": [
+              [
+                96,
+                0,
+                0
+              ],
+              [
+                96,
+                0,
+                0
+              ],
+              [
+                96,
+                0,
+                0
+              ]
+            ]
+          },
+          "next": {
+            "all": [
+              288,
+              288,
+              0
+            ],
+            "by_class": [
+              [
+                96,
+                96,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ]
+            ]
+          },
+          "previous": {
+            "all": [
+              288,
+              288,
+              0
+            ],
+            "by_class": [
+              [
+                96,
+                96,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ]
+            ]
+          }
+        }
+      },
+      "B": {
+        "all": [
+          1152,
+          766,
+          0
+        ],
+        "any_comment_change": 0,
+        "shifts": {
+          "absent": {
+            "all": [
+              288,
+              190,
+              0
+            ],
+            "by_class": [
+              [
+                96,
+                1,
+                0
+              ],
+              [
+                96,
+                94,
+                0
+              ],
+              [
+                96,
+                95,
+                0
+              ]
+            ]
+          },
+          "aligned": {
+            "all": [
+              288,
+              288,
+              0
+            ],
+            "by_class": [
+              [
+                96,
+                96,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ]
+            ]
+          },
+          "next": {
+            "all": [
+              288,
+              288,
+              0
+            ],
+            "by_class": [
+              [
+                96,
+                96,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ]
+            ]
+          },
+          "previous": {
+            "all": [
+              288,
+              0,
+              0
+            ],
+            "by_class": [
+              [
+                96,
+                0,
+                0
+              ],
+              [
+                96,
+                0,
+                0
+              ],
+              [
+                96,
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "continue": {
+        "B_beats_control_by": {
+          "absent": 0,
+          "aligned": 187,
+          "next": -1,
+          "previous": 188
+        },
+        "B_net": 382,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -862,
+        "regressions": [
+          [
+            "A",
+            "absent",
+            2,
+            96
+          ],
+          [
+            "B",
+            "absent",
+            1,
+            2
+          ],
+          [
+            "B",
+            "absent",
+            2,
+            1
+          ]
+        ]
+      },
+      "coordinate": {
+        "B_beats_control_by": {
+          "absent": 192,
+          "aligned": 187,
+          "next": 191,
+          "previous": 188
+        },
+        "B_net": 766,
+        "accuracy_conditions": true,
+        "beats_rule": false,
+        "difference_vs_rule": 0,
+        "regressions": []
+      },
+      "masked": {
+        "B_beats_control_by": {
+          "absent": 192,
+          "aligned": 187,
+          "next": 191,
+          "previous": 92
+        },
+        "B_net": 670,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -192,
+        "regressions": [
+          [
+            "A",
+            "aligned",
+            0,
+            96
+          ],
+          [
+            "B",
+            "previous",
+            0,
+            96
+          ]
+        ]
+      },
+      "new": {
+        "B_beats_control_by": {
+          "absent": 192,
+          "aligned": 187,
+          "next": -97,
+          "previous": -100
+        },
+        "B_net": 190,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -1437,
+        "regressions": [
+          [
+            "A",
+            "aligned",
+            0,
+            96
+          ],
+          [
+            "A",
+            "aligned",
+            1,
+            96
+          ],
+          [
+            "A",
+            "aligned",
+            2,
+            96
+          ],
+          [
+            "A",
+            "absent",
+            1,
+            94
+          ],
+          [
+            "A",
+            "absent",
+            2,
+            95
+          ],
+          [
+            "B",
+            "previous",
+            0,
+            96
+          ],
+          [
+            "B",
+            "previous",
+            1,
+            96
+          ],
+          [
+            "B",
+            "previous",
+            2,
+            96
+          ]
+        ]
+      },
+      "replay": {
+        "B_beats_control_by": {
+          "absent": 0,
+          "aligned": 187,
+          "next": -1,
+          "previous": 188
+        },
+        "B_net": 382,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -862,
+        "regressions": [
+          [
+            "A",
+            "absent",
+            2,
+            96
+          ],
+          [
+            "B",
+            "absent",
+            1,
+            2
+          ],
+          [
+            "B",
+            "absent",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    "fit_overlap": 24,
+    "names": 576,
+    "outputs": {
+      "best_single": "b4f5ef56a5a87d35de80c331c15140bd408b739fd0229684a43d87bedd9d01ca",
+      "constant": "cfc335996cfae29fdf14fd2db7ea853366d350a5d387aa3c322616e81dacd56b",
+      "continue": "28605f9befc093f27d2723c2ff40b3679b1646ed6b8e320feba22f483be673be",
+      "coordinate": "dcbd7018707e506cf4c02e2c897ca71bb439d5e177597c4cf1610edce11420e9",
+      "current": "8fbcebfd0e00af1507d24ff454da7f7ed733c0730fdec0dae15fdb62e96398a9",
+      "literal": "dcbd7018707e506cf4c02e2c897ca71bb439d5e177597c4cf1610edce11420e9",
+      "masked": "0ff460a499e59764b67b3b20f636c0e0006d30fd12b99e2e684bb8989273f767",
+      "mean_merge": "6dacdac889922f46c7da9286c07253ae800907d36587629b0383ccede6e48512",
+      "new": "e248fbe9eb9a5291e9cecbbf63ce402e0bb5a00bb7ff85ac341cbf2244c51e8f",
+      "parent": "a61e310b2fc95db0ca29d20d6a86a2c9b412d243ed620f1aac9411003ae504c5",
+      "pooled": "b5b627c6a5b9afd0860c7c358df45a658a1a8972ff32911363c7cf52729ea501",
+      "replay": "28605f9befc093f27d2723c2ff40b3679b1646ed6b8e320feba22f483be673be"
+    },
+    "panel_digest": "b6ee208e48aac70c0866227516c995e1317f171056edbbc3d631a750f0b4cb96",
+    "rows": 2304,
+    "seed": "58e4b1a6fe8882129a95f7d69c60c78a81c387b3",
+    "totals": {
+      "best_single": [
+        [
+          384,
+          192,
+          288,
+          0
+        ],
+        [
+          384,
+          287,
+          289,
+          0
+        ]
+      ],
+      "constant": [
+        [
+          384,
+          288,
+          384,
+          0
+        ],
+        [
+          384,
+          193,
+          195,
+          0
+        ]
+      ],
+      "continue": [
+        [
+          674,
+          290,
+          96,
+          287
+        ],
+        [
+          768,
+          385,
+          3,
+          192
+        ]
+      ],
+      "coordinate": [
+        [
+          1152,
+          672,
+          0,
+          0
+        ],
+        [
+          1152,
+          766,
+          0,
+          0
+        ]
+      ],
+      "current": [
+        [
+          412,
+          207,
+          275,
+          41
+        ],
+        [
+          389,
+          288,
+          285,
+          16
+        ]
+      ],
+      "literal": [
+        [
+          1152,
+          672,
+          0,
+          0
+        ],
+        [
+          1152,
+          766,
+          0,
+          0
+        ]
+      ],
+      "masked": [
+        [
+          1056,
+          672,
+          96,
+          96
+        ],
+        [
+          1056,
+          766,
+          96,
+          96
+        ]
+      ],
+      "mean_merge": [
+        [
+          384,
+          192,
+          288,
+          0
+        ],
+        [
+          389,
+          291,
+          288,
+          37
+        ]
+      ],
+      "new": [
+        [
+          291,
+          288,
+          477,
+          288
+        ],
+        [
+          576,
+          478,
+          288,
+          288
+        ]
+      ],
+      "parent": [
+        [
+          480,
+          0,
+          0,
+          288
+        ],
+        [
+          386,
+          0,
+          0,
+          288
+        ]
+      ],
+      "pooled": [
+        [
+          386,
+          193,
+          287,
+          1
+        ],
+        [
+          391,
+          293,
+          288,
+          74
+        ]
+      ],
+      "replay": [
+        [
+          674,
+          290,
+          96,
+          287
+        ],
+        [
+          768,
+          385,
+          3,
+          192
+        ]
+      ]
+    },
+    "unique_features": 2096
+  },
+  "name_overlap_between_panels": 0,
+  "native_replay_checked": false,
+  "production_activation": false,
+  "second": {
+    "all_counts_digest": "58b792eeb29c795cd7b3ac621f5ff4a84ea2faa1d4270dfeaee9ca64bc097291",
+    "candidate": {
+      "A": {
+        "all": [
+          1148,
+          669,
+          1
+        ],
+        "any_comment_change": 0,
+        "shifts": {
+          "absent": {
+            "all": [
+              287,
+              95,
+              0
+            ],
+            "by_class": [
+              [
+                95,
+                95,
+                0
+              ],
+              [
+                96,
+                0,
+                0
+              ],
+              [
+                96,
+                0,
+                0
+              ]
+            ]
+          },
+          "aligned": {
+            "all": [
+              287,
+              0,
+              1
+            ],
+            "by_class": [
+              [
+                95,
+                0,
+                1
+              ],
+              [
+                96,
+                0,
+                0
+              ],
+              [
+                96,
+                0,
+                0
+              ]
+            ]
+          },
+          "next": {
+            "all": [
+              287,
+              287,
+              0
+            ],
+            "by_class": [
+              [
+                95,
+                95,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ]
+            ]
+          },
+          "previous": {
+            "all": [
+              287,
+              287,
+              0
+            ],
+            "by_class": [
+              [
+                95,
+                95,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ]
+            ]
+          }
+        }
+      },
+      "B": {
+        "all": [
+          1152,
+          770,
+          0
+        ],
+        "any_comment_change": 0,
+        "shifts": {
+          "absent": {
+            "all": [
+              288,
+              194,
+              0
+            ],
+            "by_class": [
+              [
+                96,
+                3,
+                0
+              ],
+              [
+                96,
+                95,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ]
+            ]
+          },
+          "aligned": {
+            "all": [
+              288,
+              288,
+              0
+            ],
+            "by_class": [
+              [
+                96,
+                96,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ]
+            ]
+          },
+          "next": {
+            "all": [
+              288,
+              288,
+              0
+            ],
+            "by_class": [
+              [
+                96,
+                96,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ],
+              [
+                96,
+                96,
+                0
+              ]
+            ]
+          },
+          "previous": {
+            "all": [
+              288,
+              0,
+              0
+            ],
+            "by_class": [
+              [
+                96,
+                0,
+                0
+              ],
+              [
+                96,
+                0,
+                0
+              ],
+              [
+                96,
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "continue": {
+        "B_beats_control_by": {
+          "absent": -2,
+          "aligned": 191,
+          "next": -6,
+          "previous": 181
+        },
+        "B_net": 386,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -866,
+        "regressions": [
+          [
+            "A",
+            "absent",
+            1,
+            1
+          ],
+          [
+            "A",
+            "absent",
+            2,
+            96
+          ],
+          [
+            "B",
+            "absent",
+            1,
+            1
+          ]
+        ]
+      },
+      "coordinate": {
+        "B_beats_control_by": {
+          "absent": 190,
+          "aligned": 191,
+          "next": 186,
+          "previous": 181
+        },
+        "B_net": 770,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -4,
+        "regressions": [
+          [
+            "A",
+            "aligned",
+            0,
+            1
+          ]
+        ]
+      },
+      "masked": {
+        "B_beats_control_by": {
+          "absent": 190,
+          "aligned": 191,
+          "next": 185,
+          "previous": 85
+        },
+        "B_net": 673,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -193,
+        "regressions": [
+          [
+            "A",
+            "aligned",
+            0,
+            96
+          ],
+          [
+            "B",
+            "previous",
+            0,
+            96
+          ]
+        ]
+      },
+      "new": {
+        "B_beats_control_by": {
+          "absent": 190,
+          "aligned": 191,
+          "next": -102,
+          "previous": -107
+        },
+        "B_net": 194,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -1437,
+        "regressions": [
+          [
+            "A",
+            "aligned",
+            0,
+            96
+          ],
+          [
+            "A",
+            "aligned",
+            1,
+            96
+          ],
+          [
+            "A",
+            "aligned",
+            2,
+            96
+          ],
+          [
+            "A",
+            "absent",
+            1,
+            95
+          ],
+          [
+            "A",
+            "absent",
+            2,
+            94
+          ],
+          [
+            "B",
+            "previous",
+            0,
+            96
+          ],
+          [
+            "B",
+            "previous",
+            1,
+            96
+          ],
+          [
+            "B",
+            "previous",
+            2,
+            96
+          ]
+        ]
+      },
+      "replay": {
+        "B_beats_control_by": {
+          "absent": -2,
+          "aligned": 191,
+          "next": -6,
+          "previous": 181
+        },
+        "B_net": 386,
+        "accuracy_conditions": false,
+        "beats_rule": false,
+        "difference_vs_rule": -866,
+        "regressions": [
+          [
+            "A",
+            "absent",
+            1,
+            1
+          ],
+          [
+            "A",
+            "absent",
+            2,
+            96
+          ],
+          [
+            "B",
+            "absent",
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "fit_overlap": 18,
+    "names": 576,
+    "outputs": {
+      "best_single": "b4f5ef56a5a87d35de80c331c15140bd408b739fd0229684a43d87bedd9d01ca",
+      "constant": "cfc335996cfae29fdf14fd2db7ea853366d350a5d387aa3c322616e81dacd56b",
+      "continue": "14f5ac1037fe31d067b315bc2fc33e92e13dfcbc4ce6862ad831411313ae8b94",
+      "coordinate": "328c6f1a959aabb4f8fdd349418213c48ef3094e58db79c5567596afab41a4d5",
+      "current": "7334afb1c7e1d925ab533ce7c9c4eb17524b215fa6c3e8cd38ab3c4402a370fd",
+      "literal": "dcbd7018707e506cf4c02e2c897ca71bb439d5e177597c4cf1610edce11420e9",
+      "masked": "5792bfee7c8e036f16dc42ac66f35b5fbe0970009a0cfa387fd3ea0f306060bc",
+      "mean_merge": "2036da4e3fff0591d1f0de6d8e168a1db1e740a3632fd3f34adce4017f7d08b4",
+      "new": "44f42ee11813fc55e5367455af0f7083bf394f87d350b962a1f5e8a4f992c3e6",
+      "parent": "7e02885f4a573f470bb97ea2e10ce7be14e9a8d30b64da5c87dd08e3870d8cda",
+      "pooled": "4c307f816780a8cfff1f1a0d0e5b7c210e2d5c8e09fbc8f4ef1d0c5d493a2889",
+      "replay": "14f5ac1037fe31d067b315bc2fc33e92e13dfcbc4ce6862ad831411313ae8b94"
+    },
+    "panel_digest": "c55e3d6531a2a8ee3c4948f102a211d36581406cf81cdafe1f9655607c733277",
+    "rows": 2304,
+    "seed": "8b567706094c93ace44c95b227b3fb68553e4abc",
+    "totals": {
+      "best_single": [
+        [
+          384,
+          192,
+          288,
+          0
+        ],
+        [
+          384,
+          288,
+          286,
+          0
+        ]
+      ],
+      "constant": [
+        [
+          384,
+          288,
+          384,
+          0
+        ],
+        [
+          384,
+          195,
+          193,
+          0
+        ]
+      ],
+      "continue": [
+        [
+          670,
+          287,
+          97,
+          288
+        ],
+        [
+          768,
+          387,
+          1,
+          192
+        ]
+      ],
+      "coordinate": [
+        [
+          1148,
+          669,
+          1,
+          0
+        ],
+        [
+          1152,
+          770,
+          0,
+          0
+        ]
+      ],
+      "current": [
+        [
+          405,
+          206,
+          281,
+          40
+        ],
+        [
+          403,
+          294,
+          273,
+          29
+        ]
+      ],
+      "literal": [
+        [
+          1152,
+          672,
+          0,
+          0
+        ],
+        [
+          1152,
+          770,
+          0,
+          0
+        ]
+      ],
+      "masked": [
+        [
+          1056,
+          672,
+          96,
+          96
+        ],
+        [
+          1055,
+          769,
+          96,
+          97
+        ]
+      ],
+      "mean_merge": [
+        [
+          384,
+          192,
+          288,
+          0
+        ],
+        [
+          387,
+          289,
+          284,
+          33
+        ]
+      ],
+      "new": [
+        [
+          291,
+          288,
+          477,
+          288
+        ],
+        [
+          576,
+          482,
+          288,
+          288
+        ]
+      ],
+      "parent": [
+        [
+          480,
+          0,
+          0,
+          288
+        ],
+        [
+          382,
+          0,
+          0,
+          288
+        ]
+      ],
+      "pooled": [
+        [
+          384,
+          192,
+          288,
+          0
+        ],
+        [
+          391,
+          292,
+          283,
+          63
+        ]
+      ],
+      "replay": [
+        [
+          670,
+          287,
+          97,
+          288
+        ],
+        [
+          768,
+          387,
+          1,
+          192
+        ]
+      ]
+    },
+    "unique_features": 2096
+  }
+}

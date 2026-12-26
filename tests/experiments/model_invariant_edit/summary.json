@@ -1,0 +1,60 @@
+{
+  "all_names_correct": false,
+  "feature_cases": 12288,
+  "feature_misses": 20,
+  "independent_use": null,
+  "measurements": "7080a6c80b99480c967b7a3d6de93d8660c9389694dc4a14e545bebddc483160",
+  "native": {
+    "blocks": 380,
+    "bytes_per_history": 9412968,
+    "child": "3fa3bf9005691cda9dd26a16900038155dc8f08e65eae8806141bb8b9607de14",
+    "distinct_histories": 1,
+    "elapsed_ns": [
+      37760286770,
+      24923275131
+    ],
+    "observed": [
+      [
+        184,
+        "8efba3689268f556ecab7b5024d9d43bfbfd3f7fd8d95cad8034926f8caba71c",
+        184,
+        0,
+        0,
+        12,
+        false
+      ],
+      [
+        189,
+        "7f45a483687f5dee884151086bf645f994bf5394cdb0b8158c0a66a23ff19dc9",
+        189,
+        5,
+        10,
+        12,
+        false
+      ],
+      [
+        190,
+        "ed369a9336be53b9fc475c3a65e589434b71ad254b43301a0f7e28c9bf69ce7b",
+        190,
+        6,
+        12,
+        12,
+        true
+      ]
+    ],
+    "parent": "edfa256800e6d5567514baae12734423bc6bac413fbf36342ff9cac8166af987",
+    "reopened_pairs": 4,
+    "score": 666666,
+    "trials": 2
+  },
+  "panel_pass": [
+    true,
+    false
+  ],
+  "primary_second_panel": false,
+  "production_activation": false,
+  "strict_advantage_over_rule": [
+    false,
+    false
+  ]
+}
