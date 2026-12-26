@@ -1,0 +1,74 @@
+{
+  "current_local_preview_parent": "1be43bf71a9d3e3462af5eee90a03e43616261ef",
+  "current_numeric_source": "379cc0d5813cf9b47f4266ca24aec2491b85602a",
+  "external_native_circuit_qualified": false,
+  "full_disposition_sha256": "9f052489a1101091e663d71861181a784477ef5199aff93adec52289fb916848",
+  "heads": [
+    "2c90edce4b2afc9f269e1d693708a1ce8a5c4ac3",
+    "ce8fa71391c91eaaddaaaff2c5944003d4864e43"
+  ],
+  "ledger_sha256": "6dd72e3e18a8319e21ad6e0a366600b4af87cbd9366789ad84e486d74ebbca9a",
+  "per_original": [
+    {
+      "actual_active_deltas_count": 59,
+      "actual_active_deltas_sha256": "707ba9292b55a33fbd6eb98c5efadfe29fb33ca7b24aa4d06ffbdada0238cfa6",
+      "actual_merge_bases": [
+        "972c6e42f88bd978cbec5ac5714c3d3212b2053d"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "866fb34340d93359d3adad8e3c8780db23bc9a0d",
+      "disposition_counts": {
+        "BLOCKED_ORIGINAL_NATIVE_CIRCUIT_MATERIAL_NAMESPACE": 1,
+        "CURRENT_ORIGINAL_NUMERIC_TIMING_READBACK_SUCCESSOR_QUALIFIED_NEXT5": 2,
+        "HISTORICAL_EXACT_DARWIN_OWNER_VARIANT_CURRENT_FROZEN_OWNER_PRESERVED": 4,
+        "HISTORICAL_EXACT_PROCESS_OWNER_PIN_WORKFLOW_ONLY": 2,
+        "HISTORICAL_MIXED_SCOPE_PLAN_CONTENT_REVIEWED": 1,
+        "HISTORICAL_OLD_SOURCE_MAP_AND_CURRENT_FROZEN_FULL_GATE_RETAIN": 2,
+        "PRESERVE_CURRENT_ABSENCE_HISTORICAL_ANCESTRY_ONLY": 48,
+        "REUSE_OLD_DONOR_DISPOSITION_CURRENT_SOURCE_REBOUND": 5,
+        "REUSE_PRIOR_EXACT_SOURCE_DISPOSITION": 732
+      },
+      "local_preview_merge": "d4830404998b45aebd1ee833cafc23411bfd0afc",
+      "merge_log_sha256": "027c594c3ba7478b3411fca521c3779ca575f1b43cf34c1cb8caa4ecb130c693",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "2c90edce4b2afc9f269e1d693708a1ce8a5c4ac3",
+      "parent": "1be43bf71a9d3e3462af5eee90a03e43616261ef",
+      "resolved_tree": "0162710db5cf59cc5e2ab2255562bf841ec66254",
+      "reviewed_original_variants": 797,
+      "source_tree": "6546a099d74baa9bcd53b0b116c9b7c597d21bf5"
+    },
+    {
+      "actual_active_deltas_count": 10,
+      "actual_active_deltas_sha256": "760484185c1631c3631600d8d7bc0fea2536ab2ad9407fd55554c0b78280b360",
+      "actual_merge_bases": [
+        "74f36e5b7cfbce13dd73e98f25dd37bef06d7a94"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "4776633545555b70715b3f73750d4def1f30069d",
+      "disposition_counts": {
+        "BLOCKED_ORIGINAL_NATIVE_CIRCUIT_MATERIAL_NAMESPACE": 1,
+        "CURRENT_ORIGINAL_NUMERIC_TIMING_READBACK_SUCCESSOR_QUALIFIED_NEXT5": 2,
+        "HISTORICAL_EXACT_DARWIN_OWNER_VARIANT_CURRENT_FROZEN_OWNER_PRESERVED": 4,
+        "HISTORICAL_EXACT_PROCESS_OWNER_PIN_WORKFLOW_ONLY": 2,
+        "HISTORICAL_MIXED_SCOPE_PLAN_CONTENT_REVIEWED": 1,
+        "HISTORICAL_OLD_SOURCE_MAP_AND_CURRENT_FROZEN_FULL_GATE_RETAIN": 2,
+        "PRESERVE_CURRENT_ABSENCE_HISTORICAL_ANCESTRY_ONLY": 35,
+        "REUSE_OLD_DONOR_DISPOSITION_CURRENT_SOURCE_REBOUND": 5,
+        "REUSE_PRIOR_EXACT_SOURCE_DISPOSITION": 732
+      },
+      "local_preview_merge": "8b9fd0cffe57d0fe5b3067030bc3f012866ad549",
+      "merge_log_sha256": "057fe785f5d76be8288165678cebb2d90e8f127ac0d19ac342d1386c62f5ce04",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "ce8fa71391c91eaaddaaaff2c5944003d4864e43",
+      "parent": "d4830404998b45aebd1ee833cafc23411bfd0afc",
+      "resolved_tree": "0162710db5cf59cc5e2ab2255562bf841ec66254",
+      "reviewed_original_variants": 784,
+      "source_tree": "1cdd1f58523f4c27cdbf78423bb0cae42c7b51d0"
+    }
+  ],
+  "production_activation": false,
+  "published_current_parent": "aa24d6601492a2d0e0b35bfddaf0dfadbf66a3ff",
+  "raw_material_published": false,
+  "schema": "trnm-ordinary-timing-owner-two-original-ancestry-v1",
+  "scope": "Two ordinary historical sources; reviewed current numeric and owner controls retained. Old raw, HIA, stale owner maps, historical workflow/producers not activated. Exact current active tree unchanged."
+}
