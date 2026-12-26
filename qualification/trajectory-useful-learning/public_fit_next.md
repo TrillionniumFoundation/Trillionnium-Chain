@@ -135,3 +135,15 @@ python -B public_fit_overlap_inventory.py "$HEADS429B" "$MANIFESTS" | cmp - publ
 python -B public_fit_aliases.py "$HEADS429" "$HEADS429B" "$MANIFESTS" --through-429b | cmp - public_fit_429b.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
 ~~~
+
+## 26 December 10:47 UTC
+
+[431 branch tips](public_fit_heads_431.json) include two new branches and two updated tips. The main commit remains 660e56ddb933c9a30740599d86ea932d07dc6f5e. There are 429 commits, 427 root trees and 225 distinct crate trees. A new routing report at 43e334ae6c0b496b0ed9b8f181393a398e1dc893 adds nine records over main. The other new head, 6684db5d, differs from main on 84,757 additions, 1,785 deletions and 5,142 modifications. These are tree comparisons with main, independent of the branch point.
+
+The [set join](public_fit_431.json) adds a net 9,112 distinct path and object pairs across all branches, now 304,922. None of those additional pairs clear the predeclared classification and both historical exclusions. The three official evidence objects remain identical across all heads. The 51 candidate pairs still cover at most 31 of 60 places. This check does not grant authority, attribute work or prove consumption.
+
+~~~sh
+python -B public_fit_overlap_inventory.py "$HEADS431" "$MANIFESTS" | cmp - public_fit_heads_431.json
+python -B public_fit_aliases.py "$HEADS429B" "$HEADS431" "$MANIFESTS" --through-431 | cmp - public_fit_431.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+~~~
