@@ -379,12 +379,76 @@ fn fresh_owned_circuit_v3_fallback_discovery_refused_before_native_charge() {
     run_fresh_owned_circuit_v3(GuardPath::FallbackRefusal);
 }
 
+/// A distinct genuinely signed local reservation cannot change the admitted model.
+#[cfg(target_os = "linux")]
+#[test]
+#[ignore = "requires independently authored local Hepta materials and real offline Python"]
+fn funded_circuit_model_mismatch_refuses_before_owned_dispatch() {
+    run_fresh_owned_circuit_v3(GuardPath::WrongModel);
+}
+
+/// Compare a qualified, actually executed baseline before changing only retained
+/// untrusted observations. No costs or payment are ever recorded by these tests.
+#[cfg(target_os = "linux")]
+#[test]
+#[ignore = "requires strict original task-children host and fresh local Hepta materials"]
+fn funded_circuit_rehashed_cost_refuses_before_native_charge() {
+    run_fresh_owned_circuit_v3(GuardPath::CostOnly);
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+#[ignore = "requires strict original task-children host and fresh local Hepta materials"]
+fn funded_circuit_coordinated_cost_refuses_raw_timeval_before_native_charge() {
+    run_fresh_owned_circuit_v3(GuardPath::CoordinatedCost);
+}
+
+#[cfg(target_os = "linux")]
+fn replace_current_control_json(path: &Path, value: &Value) {
+    let mut raw = serde_json::to_vec(value).unwrap();
+    raw.push(b'\n');
+    fs::write(path, raw).unwrap();
+}
+
+/// Rewrite exactly one canonical numeric token. Do not re-serialize the
+/// original raw caller_wait4 object or any other measurement statement.
+#[cfg(target_os = "linux")]
+fn change_only_measurement_cpu(path: &Path, original: u64, changed: u64) {
+    let raw = fs::read(path).unwrap();
+    let token = format!("\"cpu_ns\":{original}");
+    let replacement = format!("\"cpu_ns\":{changed}");
+    let positions: Vec<_> = raw
+        .windows(token.len())
+        .enumerate()
+        .filter_map(|(index, bytes)| (bytes == token.as_bytes()).then_some(index))
+        .collect();
+    assert_eq!(positions.len(), 1, "measurement CPU token must be unique");
+    let index = positions[0];
+    let mut modified = Vec::new();
+    modified.extend_from_slice(&raw[..index]);
+    modified.extend_from_slice(replacement.as_bytes());
+    modified.extend_from_slice(&raw[index + token.len()..]);
+    let mut expected: Value = serde_json::from_slice(&raw).unwrap();
+    let original_wait4 = expected["caller_wait4"].clone();
+    expected["cpu_ns"] = json!(changed);
+    assert_eq!(
+        serde_json::from_slice::<Value>(&modified).unwrap(),
+        expected
+    );
+    fs::write(path, &modified).unwrap();
+    assert_eq!(fs::read(path).unwrap(), modified);
+    assert_eq!(read(path)["caller_wait4"], original_wait4);
+}
+
 #[cfg(target_os = "linux")]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 enum GuardPath {
     UnsettledLocalObservation,
     StrictOriginalFundedGuard,
     FallbackRefusal,
+    WrongModel,
+    CostOnly,
+    CoordinatedCost,
 }
 
 #[cfg(target_os = "linux")]
@@ -443,7 +507,7 @@ fn run_fresh_owned_circuit_v3(guard_path: GuardPath) {
     );
     let request = file_digest(&admission_path);
     let cfg = settings();
-    let terms = FundedServiceContractV1 {
+    let mut terms = FundedServiceContractV1 {
         request,
         model: digest(&admission["pins"]["candidate"]),
         input: digest(&admission["pins"]["request"]),
@@ -466,6 +530,10 @@ fn run_fresh_owned_circuit_v3(guard_path: GuardPath) {
         ),
         ..contract(1).0
     };
+    if guard_path == GuardPath::WrongModel {
+        terms.model = terms.input;
+        assert_ne!(terms.model, digest(&admission["pins"]["candidate"]));
+    }
     let task = terms.task_id(cfg.network(), cfg.parameters(), public(0), 1);
     let claim = hash(b"dev-circuit-owned-timeval-v1-claim", &[&task]);
     let operation = hash(
@@ -540,6 +608,57 @@ fn run_fresh_owned_circuit_v3(guard_path: GuardPath) {
         .contains("legacy Circuit execute requires v1 admission"));
     assert!(!job.join("EVALUATION_STARTED.json").exists());
     assert!(!job.join("evaluation").exists());
+    if guard_path == GuardPath::WrongModel {
+        let before = store.snapshot(claim).unwrap();
+        let native_before = node
+            .native_funding_observation(NativeFundingSourceV1::Task(task))
+            .unwrap();
+        let refused = Command::new(var("TRNM_DEV_HEPTA_PYTHON"))
+            .arg("-B")
+            .arg(&tool)
+            .arg("execute-owned-v3")
+            .arg(&job)
+            .arg(&materials)
+            .output()
+            .unwrap();
+        assert!(!refused.status.success());
+        assert!(String::from_utf8_lossy(&refused.stderr)
+            .contains("funded model, evaluation, source or request identity differs"));
+        for name in [
+            "EVALUATION_STARTED.json",
+            "owned-evaluation",
+            "evaluation",
+            "COST.json",
+            "DELIVERY.json",
+            "SIGNED_EFFECTS.json",
+            "CURRENT.json",
+        ] {
+            assert!(!job.join(name).exists(), "unexpected post-refusal {name}");
+        }
+        assert_eq!(store.snapshot(claim).unwrap(), before);
+        assert_eq!(store.checkpoint().unwrap(), checkpoint);
+        drop(store);
+        drop(node);
+        let node = open(&node_path, Backend::Authenticated).unwrap();
+        let store = NativeTaskOperationStoreV2::open(&journal, configuration(&cfg)).unwrap();
+        assert_eq!(store.snapshot(claim).unwrap(), before);
+        assert_eq!(store.checkpoint().unwrap(), checkpoint);
+        let native_after = node
+            .native_funding_observation(NativeFundingSourceV1::Task(task))
+            .unwrap();
+        assert_eq!(native_before.anchor, native_after.anchor);
+        assert_eq!(native_before.row, native_after.row);
+        assert!(
+            before.costs.is_none()
+                && before.completion.is_none()
+                && before.delivery.is_none()
+                && before.payment.is_none()
+        );
+        assert_eq!(before.reserved.remaining, AMOUNT);
+        assert!(before.reserved.output.is_none());
+        eprintln!("fresh owned model mismatch refused before dispatch; original native reservation retained");
+        return;
+    }
     let mut evaluator = Command::new(var("TRNM_DEV_HEPTA_PYTHON"))
         .arg("-B")
         .arg(&tool)
@@ -555,8 +674,97 @@ fn run_fresh_owned_circuit_v3(guard_path: GuardPath) {
     );
     // Independent Rust guard before any cost recording. The original evaluator
     // PID comes from the actual child process handle, not the claimed receipt.
+    if matches!(guard_path, GuardPath::CostOnly | GuardPath::CoordinatedCost) {
+        let before = store.snapshot(claim).unwrap();
+        let native_before = node
+            .native_funding_observation(NativeFundingSourceV1::Task(task))
+            .unwrap();
+        let baseline = funded_owned_cost::validate(&job, &admission, &terms, &bind, evaluator_pid)
+            .unwrap_or_else(|error| panic!("strict original unmodified COST baseline: {error}"));
+        assert_eq!(baseline.receipt["production_activation"], false);
+        assert_eq!(
+            baseline.receipt["guard_receipt_embedded_in_native_ledger"],
+            false
+        );
+        let cost_path = job.join("COST.json");
+        let original_cost_sha = file_digest(&cost_path);
+        let mut changed_cost = read(&cost_path);
+        let original_cpu = changed_cost["cpu_ns"].as_u64().unwrap();
+        assert_eq!(baseline.cpu_ns, original_cpu);
+        let coordinated = guard_path == GuardPath::CoordinatedCost;
+        let forged = original_cpu
+            .checked_add(if coordinated { 1_000 } else { 1 })
+            .unwrap();
+        assert!((1..=cpu_cap).contains(&forged));
+        changed_cost["cpu_ns"] = json!(forged);
+        if coordinated {
+            let measurement = job.join("owned-evaluation/MEASUREMENT_RESULT.json");
+            change_only_measurement_cpu(&measurement, original_cpu, forged);
+            let attempt_path = job.join("EVALUATION_ATTEMPT.json");
+            let mut attempt = read(&attempt_path);
+            attempt["cpu_ns"] = json!(forged);
+            attempt["measurement_result_sha256"] = json!(hex::encode(file_digest(&measurement)));
+            replace_current_control_json(&attempt_path, &attempt);
+            changed_cost["evaluation_attempt_sha256"] =
+                json!(hex::encode(file_digest(&attempt_path)));
+        }
+        replace_current_control_json(&cost_path, &changed_cost);
+        let delivery_path = job.join("DELIVERY.json");
+        let mut delivered = read(&delivery_path);
+        delivered["cost_sha256"] = json!(hex::encode(file_digest(&cost_path)));
+        replace_current_control_json(&delivery_path, &delivered);
+        assert_ne!(file_digest(&cost_path), original_cost_sha);
+        let reason =
+            match funded_owned_cost::validate(&job, &admission, &terms, &bind, evaluator_pid) {
+                Ok(_) => {
+                    panic!("rehashing an untrusted CPU statement must not authorize native costs")
+                }
+                Err(reason) => reason,
+            };
+        assert_eq!(
+            reason,
+            if coordinated {
+                "OWNED_COST_RAW_TIMEVAL_CPU"
+            } else {
+                "OWNED_COST_COUNTERS"
+            }
+        );
+        assert_eq!(store.snapshot(claim).unwrap(), before);
+        assert_eq!(store.checkpoint().unwrap(), checkpoint);
+        assert!(
+            before.costs.is_none()
+                && before.completion.is_none()
+                && before.delivery.is_none()
+                && before.payment.is_none()
+        );
+        assert_eq!(before.reserved.remaining, AMOUNT);
+        assert!(before.reserved.output.is_none());
+        drop(store);
+        drop(node);
+        let node = open(&node_path, Backend::Authenticated).unwrap();
+        let store = NativeTaskOperationStoreV2::open(&journal, configuration(&cfg)).unwrap();
+        assert_eq!(store.snapshot(claim).unwrap(), before);
+        assert_eq!(store.checkpoint().unwrap(), checkpoint);
+        let native_after = node
+            .native_funding_observation(NativeFundingSourceV1::Task(task))
+            .unwrap();
+        assert_eq!(native_before.anchor, native_after.anchor);
+        assert_eq!(native_before.row, native_after.row);
+        for name in [
+            "RUST_COST_VALIDATION.json",
+            "SIGNED_EFFECTS.json",
+            "CURRENT.json",
+        ] {
+            assert!(!job.join(name).exists());
+        }
+        eprintln!("fresh owned actual baseline accepted; changed statement refused {reason}; native cost/payment unchanged");
+        return;
+    }
     let guarded = match guard_path {
         GuardPath::UnsettledLocalObservation => None,
+        GuardPath::WrongModel | GuardPath::CostOnly | GuardPath::CoordinatedCost => {
+            unreachable!("negative controls returned before readout")
+        }
         GuardPath::StrictOriginalFundedGuard => Some(
             funded_owned_cost::validate(&job, &admission, &terms, &bind, evaluator_pid)
                 .unwrap_or_else(|error| panic!("independent funded COST guard: {error}")),
