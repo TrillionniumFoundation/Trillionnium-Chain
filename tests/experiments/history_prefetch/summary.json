@@ -1,0 +1,647 @@
+{
+  "256": {
+    "confirmed_per_run": 2560,
+    "encoded_per_complete_run": 1306688,
+    "hypothetical_transport": {
+      "100Mbps-100ms": {
+        "bytes_for_99pct_of_model_rate": [
+          1306688,
+          1108656,
+          1158164,
+          1108656,
+          1158164,
+          1158164
+        ],
+        "median_paired_ratio": {
+          "16": 9.45151,
+          "2": 2.03173,
+          "4": 4.10892
+        },
+        "median_time_ns": {
+          "1": 3467096189.5,
+          "16": 366839212.5,
+          "2": 1706783706.5,
+          "4": 843850327.5
+        },
+        "total_serialization_ns": 104535040,
+        "windows_for_99pct_of_model_rate": [
+          16,
+          14,
+          14,
+          14,
+          14,
+          14
+        ]
+      },
+      "100Mbps-20ms": {
+        "bytes_for_99pct_of_model_rate": [
+          403856,
+          403856,
+          403856,
+          403856,
+          403856,
+          403856
+        ],
+        "median_paired_ratio": {
+          "16": 3.4414,
+          "2": 1.94918,
+          "4": 3.27943
+        },
+        "median_time_ns": {
+          "1": 987096189.5,
+          "16": 286839212.5,
+          "2": 506783706.5,
+          "4": 301033584.0
+        },
+        "total_serialization_ns": 104535040,
+        "windows_for_99pct_of_model_rate": [
+          7,
+          6,
+          6,
+          6,
+          6,
+          5
+        ]
+      },
+      "10Mbps-20ms": {
+        "bytes_for_99pct_of_model_rate": [
+          201928,
+          201928,
+          201928,
+          201928,
+          201928,
+          201928
+        ],
+        "median_paired_ratio": {
+          "16": 1.79119,
+          "2": 1.71781,
+          "4": 1.79119
+        },
+        "median_time_ns": {
+          "1": 1927911549.5,
+          "16": 1076738428.0,
+          "2": 1121452463.0,
+          "4": 1076738428.0
+        },
+        "total_serialization_ns": 1045350400,
+        "windows_for_99pct_of_model_rate": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "1Mbps-20ms": {
+        "bytes_for_99pct_of_model_rate": [
+          201928,
+          201928,
+          201928,
+          201928,
+          201928,
+          201928
+        ],
+        "median_paired_ratio": {
+          "16": 1.08123,
+          "2": 1.08123,
+          "4": 1.08123
+        },
+        "median_time_ns": {
+          "1": 11336065149.5,
+          "16": 10484892028.0,
+          "2": 10484892028.0,
+          "4": 10484892028.0
+        },
+        "total_serialization_ns": 10453504000,
+        "windows_for_99pct_of_model_rate": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "no-link-cost": {
+        "bytes_for_99pct_of_model_rate": [
+          201928,
+          201928,
+          201928,
+          201928,
+          201928,
+          201928
+        ],
+        "median_paired_ratio": {
+          "16": 1.01512,
+          "2": 1.01512,
+          "4": 1.01512
+        },
+        "median_time_ns": {
+          "1": 262561149.5,
+          "16": 258762092.5,
+          "2": 258762092.5,
+          "4": 258762092.5
+        },
+        "total_serialization_ns": 0,
+        "windows_for_99pct_of_model_rate": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "measured": {
+      "1": {
+        "elapsed_ns": [
+          227566965,
+          266834330,
+          260093664,
+          266501278,
+          265418298,
+          261166816
+        ],
+        "faster_than_one": 0,
+        "median_across_trials": {
+          "activate_ns": 36471789.0,
+          "admit_ns": 196971185.5,
+          "check_ns": 24338186.5,
+          "consumer_ns": 258651697.5,
+          "consumer_share_ppm": 982050.5,
+          "decode_ns": 454196.0,
+          "encode_ns": 263338.0,
+          "max_ready_wait_ns": 22419.0,
+          "median_lifetime_ns": 17817944.5,
+          "median_ready_wait_ns": 9554.75,
+          "neither_ns": 709604.0,
+          "overlap_ns": 0.0,
+          "packet_ns": 3759965.5,
+          "peak_encoded_through_decode_bytes": 100964.0,
+          "peak_encoded_waiting_bytes": 100964.0,
+          "peak_outstanding_bytes": 100964.0,
+          "source_ns": 4023303.5,
+          "source_share_ppm": 15264.0,
+          "total_ns": 263292557.0
+        },
+        "median_confirmed_per_wall_second": 9723.66,
+        "median_paired_ratio": 1.0,
+        "observed_maximum_bytes": {
+          "peak_encoded_through_decode_bytes": 100964,
+          "peak_encoded_waiting_bytes": 100964,
+          "peak_outstanding_bytes": 100964
+        },
+        "paired_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "2": {
+        "elapsed_ns": [
+          225671403,
+          257615702,
+          250383984,
+          268142294,
+          255092668,
+          250194650
+        ],
+        "faster_than_one": 5,
+        "median_across_trials": {
+          "activate_ns": 36140041.0,
+          "admit_ns": 192631070.5,
+          "check_ns": 24162734.0,
+          "consumer_ns": 252497338.5,
+          "consumer_share_ppm": 999019.5,
+          "decode_ns": 493055.0,
+          "encode_ns": 251590.0,
+          "max_ready_wait_ns": 22473934.0,
+          "median_lifetime_ns": 35015439.25,
+          "median_ready_wait_ns": 17205022.25,
+          "neither_ns": 139697.0,
+          "overlap_ns": 3649633.5,
+          "packet_ns": 3505799.0,
+          "peak_encoded_through_decode_bytes": 100964.0,
+          "peak_encoded_waiting_bytes": 100964.0,
+          "peak_outstanding_bytes": 201928.0,
+          "source_ns": 3757389.0,
+          "source_share_ppm": 14883.5,
+          "total_ns": 252738326.0
+        },
+        "median_confirmed_per_wall_second": 10129.93,
+        "median_paired_ratio": 1.03728,
+        "observed_maximum_bytes": {
+          "peak_encoded_through_decode_bytes": 100964,
+          "peak_encoded_waiting_bytes": 100964,
+          "peak_outstanding_bytes": 201928
+        },
+        "paired_range": [
+          0.99388,
+          1.04385
+        ]
+      },
+      "4": {
+        "elapsed_ns": [
+          246420834,
+          251185769,
+          251528469,
+          259244582,
+          260120195,
+          261982095
+        ],
+        "faster_than_one": 4,
+        "median_across_trials": {
+          "activate_ns": 35466890.5,
+          "admit_ns": 194971151.5,
+          "check_ns": 23907674.0,
+          "consumer_ns": 255130485.0,
+          "consumer_share_ppm": 999053.5,
+          "decode_ns": 500795.0,
+          "encode_ns": 242039.0,
+          "max_ready_wait_ns": 64929735.0,
+          "median_lifetime_ns": 66698727.25,
+          "median_ready_wait_ns": 51677011.5,
+          "neither_ns": 132710.0,
+          "overlap_ns": 3586316.5,
+          "packet_ns": 3450636.5,
+          "peak_encoded_through_decode_bytes": 302892.0,
+          "peak_encoded_waiting_bytes": 302892.0,
+          "peak_outstanding_bytes": 403856.0,
+          "source_ns": 3695707.5,
+          "source_share_ppm": 14276.0,
+          "total_ns": 255386525.5
+        },
+        "median_confirmed_per_wall_second": 10026.31,
+        "median_paired_ratio": 1.02418,
+        "observed_maximum_bytes": {
+          "peak_encoded_through_decode_bytes": 302892,
+          "peak_encoded_waiting_bytes": 302892,
+          "peak_outstanding_bytes": 403856
+        },
+        "paired_range": [
+          0.92349,
+          1.0623
+        ]
+      }
+    },
+    "measured_stop": {
+      "1": {
+        "completed_encoding_by_cutoff": 0,
+        "discarded_packet_bytes": 0,
+        "discarded_packets": 0,
+        "discarded_source_ns": 0,
+        "segment_active_ns": [
+          138529656,
+          135264931
+        ],
+        "total_encoded_with_refetch_bytes": 1306688
+      },
+      "2": {
+        "completed_encoding_by_cutoff": 1,
+        "discarded_packet_bytes": 100964,
+        "discarded_packets": 1,
+        "discarded_source_ns": 275008,
+        "segment_active_ns": [
+          129754839,
+          133025674
+        ],
+        "total_encoded_with_refetch_bytes": 1407652
+      },
+      "4": {
+        "completed_encoding_by_cutoff": 3,
+        "discarded_packet_bytes": 302892,
+        "discarded_packets": 3,
+        "discarded_source_ns": 1358903,
+        "segment_active_ns": [
+          123098755,
+          119428308
+        ],
+        "total_encoded_with_refetch_bytes": 1609580
+      }
+    }
+  },
+  "64": {
+    "confirmed_per_run": 640,
+    "encoded_per_complete_run": 920768,
+    "hypothetical_transport": {
+      "100Mbps-100ms": {
+        "bytes_for_99pct_of_model_rate": [
+          920768,
+          920768,
+          920768,
+          920768,
+          920768,
+          920768
+        ],
+        "median_paired_ratio": {
+          "16": 13.95536,
+          "2": 2.0485,
+          "4": 4.23132
+        },
+        "median_time_ns": {
+          "1": 3307113473.0,
+          "16": 236981208.5,
+          "2": 1614579414.0,
+          "4": 781808255.5
+        },
+        "total_serialization_ns": 73661440,
+        "windows_for_99pct_of_model_rate": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      "100Mbps-20ms": {
+        "bytes_for_99pct_of_model_rate": [
+          436604,
+          436604,
+          436604,
+          374232,
+          436604,
+          436604
+        ],
+        "median_paired_ratio": {
+          "16": 5.269,
+          "2": 1.99611,
+          "4": 3.73655
+        },
+        "median_time_ns": {
+          "1": 827113473.0,
+          "16": 156981208.5,
+          "2": 414579414.0,
+          "4": 221808255.5
+        },
+        "total_serialization_ns": 73661440,
+        "windows_for_99pct_of_model_rate": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      "10Mbps-20ms": {
+        "bytes_for_99pct_of_model_rate": [
+          161388,
+          161388,
+          161388,
+          161388,
+          161388,
+          161388
+        ],
+        "median_paired_ratio": {
+          "16": 1.94351,
+          "2": 1.87643,
+          "4": 1.94351
+        },
+        "median_time_ns": {
+          "1": 1490066433.0,
+          "16": 765113826.5,
+          "2": 794451632.0,
+          "4": 765113826.5
+        },
+        "total_serialization_ns": 736614400,
+        "windows_for_99pct_of_model_rate": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "1Mbps-20ms": {
+        "bytes_for_99pct_of_model_rate": [
+          124744,
+          124744,
+          124744,
+          124744,
+          124744,
+          124744
+        ],
+        "median_paired_ratio": {
+          "16": 1.09776,
+          "2": 1.09776,
+          "4": 1.09776
+        },
+        "median_time_ns": {
+          "1": 8119596033.0,
+          "16": 7394643426.5,
+          "2": 7394643426.5,
+          "4": 7394643426.5
+        },
+        "total_serialization_ns": 7366144000,
+        "windows_for_99pct_of_model_rate": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "no-link-cost": {
+        "bytes_for_99pct_of_model_rate": [
+          99016,
+          62372,
+          99016,
+          99016,
+          99016,
+          111880
+        ],
+        "median_paired_ratio": {
+          "16": 1.01349,
+          "2": 1.01349,
+          "4": 1.01349
+        },
+        "median_time_ns": {
+          "1": 133452033.0,
+          "16": 131991448.5,
+          "2": 131991448.5,
+          "4": 131991448.5
+        },
+        "total_serialization_ns": 0,
+        "windows_for_99pct_of_model_rate": [
+          2,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "measured": {
+      "1": {
+        "elapsed_ns": [
+          129113370,
+          132170145,
+          139590687,
+          148900742,
+          127257081,
+          135470542
+        ],
+        "faster_than_one": 0,
+        "median_across_trials": {
+          "activate_ns": 29901965.5,
+          "admit_ns": 92843239.5,
+          "check_ns": 8712322.5,
+          "consumer_ns": 131924566.5,
+          "consumer_share_ppm": 983144.0,
+          "decode_ns": 102811.5,
+          "encode_ns": 69871.0,
+          "max_ready_wait_ns": 13500.0,
+          "median_lifetime_ns": 7841624.5,
+          "median_ready_wait_ns": 6614.5,
+          "neither_ns": 420986.5,
+          "overlap_ns": 0.0,
+          "packet_ns": 1770227.5,
+          "peak_encoded_through_decode_bytes": 62372.0,
+          "peak_encoded_waiting_bytes": 62372.0,
+          "peak_outstanding_bytes": 62372.0,
+          "source_ns": 1839548.5,
+          "source_share_ppm": 13711.5,
+          "total_ns": 133820343.5
+        },
+        "median_confirmed_per_wall_second": 4783.26,
+        "median_paired_ratio": 1.0,
+        "observed_maximum_bytes": {
+          "peak_encoded_through_decode_bytes": 62372,
+          "peak_encoded_waiting_bytes": 62372,
+          "peak_outstanding_bytes": 62372
+        },
+        "paired_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "2": {
+        "elapsed_ns": [
+          131587968,
+          128143513,
+          135465908,
+          134011711,
+          128113905,
+          124273854
+        ],
+        "faster_than_one": 4,
+        "median_across_trials": {
+          "activate_ns": 29801696.5,
+          "admit_ns": 92077300.0,
+          "check_ns": 8475380.0,
+          "consumer_ns": 129714168.0,
+          "consumer_share_ppm": 998930.5,
+          "decode_ns": 184914.0,
+          "encode_ns": 55838.5,
+          "max_ready_wait_ns": 10274078.0,
+          "median_lifetime_ns": 15696085.75,
+          "median_ready_wait_ns": 7611669.25,
+          "neither_ns": 74005.5,
+          "overlap_ns": 1517167.5,
+          "packet_ns": 1521212.0,
+          "peak_encoded_through_decode_bytes": 62372.0,
+          "peak_encoded_waiting_bytes": 62372.0,
+          "peak_outstanding_bytes": 124744.0,
+          "source_ns": 1582374.5,
+          "source_share_ppm": 11744.5,
+          "total_ns": 129865740.5
+        },
+        "median_confirmed_per_wall_second": 4929.03,
+        "median_paired_ratio": 1.03094,
+        "observed_maximum_bytes": {
+          "peak_encoded_through_decode_bytes": 124744,
+          "peak_encoded_waiting_bytes": 124744,
+          "peak_outstanding_bytes": 124744
+        },
+        "paired_range": [
+          0.98119,
+          1.1111
+        ]
+      },
+      "4": {
+        "elapsed_ns": [
+          126904603,
+          128922450,
+          143461587,
+          146808060,
+          130810763,
+          126162788
+        ],
+        "faster_than_one": 4,
+        "median_across_trials": {
+          "activate_ns": 30637992.0,
+          "admit_ns": 91418844.0,
+          "check_ns": 8097679.5,
+          "consumer_ns": 129728936.0,
+          "consumer_share_ppm": 998940.0,
+          "decode_ns": 189992.0,
+          "encode_ns": 67083.0,
+          "max_ready_wait_ns": 29049525.0,
+          "median_lifetime_ns": 31799853.0,
+          "median_ready_wait_ns": 23582989.0,
+          "neither_ns": 67333.5,
+          "overlap_ns": 1603697.5,
+          "packet_ns": 1600316.0,
+          "peak_encoded_through_decode_bytes": 187116.0,
+          "peak_encoded_waiting_bytes": 187116.0,
+          "peak_outstanding_bytes": 249488.0,
+          "source_ns": 1668579.5,
+          "source_share_ppm": 12167.5,
+          "total_ns": 129866606.5
+        },
+        "median_confirmed_per_wall_second": 4928.39,
+        "median_paired_ratio": 1.01583,
+        "observed_maximum_bytes": {
+          "peak_encoded_through_decode_bytes": 187116,
+          "peak_encoded_waiting_bytes": 187116,
+          "peak_outstanding_bytes": 249488
+        },
+        "paired_range": [
+          0.97283,
+          1.07378
+        ]
+      }
+    },
+    "measured_stop": {
+      "1": {
+        "completed_encoding_by_cutoff": 0,
+        "discarded_packet_bytes": 0,
+        "discarded_packets": 0,
+        "discarded_source_ns": 0,
+        "segment_active_ns": [
+          52309230,
+          75658452
+        ],
+        "total_encoded_with_refetch_bytes": 920768
+      },
+      "2": {
+        "completed_encoding_by_cutoff": 1,
+        "discarded_packet_bytes": 62372,
+        "discarded_packets": 1,
+        "discarded_source_ns": 165473,
+        "segment_active_ns": [
+          52765602,
+          75321486
+        ],
+        "total_encoded_with_refetch_bytes": 983140
+      },
+      "4": {
+        "completed_encoding_by_cutoff": 3,
+        "discarded_packet_bytes": 187116,
+        "discarded_packets": 3,
+        "discarded_source_ns": 553448,
+        "segment_active_ns": [
+          51713726,
+          78249235
+        ],
+        "total_encoded_with_refetch_bytes": 1107884
+      }
+    }
+  },
+  "constant_schedule_checks": 11520
+}
