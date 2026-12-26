@@ -246,3 +246,17 @@ python -B public_fit_overlap_inventory.py "$HEADS434" "$MANIFESTS" | cmp - publi
 python -B public_fit_aliases.py "$HEADS432C" "$HEADS434" "$MANIFESTS" --through-434 | cmp - public_fit_434.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
 ~~~
+
+## 26 December 15:20 UTC
+
+Of [434 branches](public_fit_heads_434b.json), four advanced. There were no additions
+or removals. The inventory has 430 root trees and 226 crate trees. The union now
+contains 325,962 path and object pairs, up by 199. The [adjacent comparison](public_fit_434b.json)
+finds the identical classified set. The source-relative maximum remains 31 of 60
+before independent qualification.
+
+~~~sh
+python -B public_fit_overlap_inventory.py "$HEADS434B" "$MANIFESTS" | cmp - public_fit_heads_434b.json
+python -B public_fit_aliases.py "$HEADS434" "$HEADS434B" "$MANIFESTS" --through-434b | cmp - public_fit_434b.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+~~~
