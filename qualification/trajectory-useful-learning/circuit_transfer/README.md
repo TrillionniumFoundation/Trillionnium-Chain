@@ -1,4 +1,18 @@
-# 公开工具轨迹的独立统计复算
+# 有用工作独立复算
+
+**这些公开基准暂不获得正式采用或结算资格。** 即便验证了全部模型调用，也仍需验证独立用户实际获益。下面的程序只在本地复算公开证据。分支起点为 [a274332](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/a274332bda924f0296b45383e1a2964884ecf5d7)，主线未改动。
+
+| 复核问题 | 证据 | 实际结论 |
+|---|---|---|
+| 选边后，整段动作更准吗 | [分组比较](report.json)及下文 | 三个主要比较均未通过 |
+| 加入者平均值和当前贡献同号吗 | [四来源外留实验](COALITIONS.md) | 全动作有 4/24 个正平均与负末次，工具子集是 11/24 |
+| 可否反复看结果直到通过 | [序贯审计](SEQUENTIAL.md) | 在协议假设下控制总体误报，旧面板不足以通过 |
+| 旧仓库够不够独立文件 | [427 分支匹配证明](SLOTS.md) | 60 个位置最多填 31 个，排除既有曝光后没有新位置 |
+| 换一个查询单价，能否使四来源学生最优 | [64 个标签的定价](PRICE.md) | 同样正确数的校准对照少 568 次模拟读取 |
+
+配套的[Hepta 研究索引](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/research/cell-circuit-utility-20261226-e175/research/cell_utility/circuit_transfer)保留了训练、校准、执行、撤回与局限。每次复算按对应章节指定的提交取原件，避免引用后续变化的分支作为固定输入。
+
+## 公开工具轨迹的独立统计复算
 
 [事前范围](PROTOCOL.md) · [计数验证](reconcile.py) · [实算](report.json) · [回归测试](test_reconcile.py)
 
