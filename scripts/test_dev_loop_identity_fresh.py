@@ -44,6 +44,44 @@ class LoopIdentityTests(unittest.TestCase):
         self.assertEqual(self.check(runtime=self.runtime), self.pin)
         self.assertFalse(self.identity["implementation"]["runtime_closure_complete"])
 
+    def test_rehashed_freeze_cannot_change_json_types_in_the_bound_loop(self):
+        # Preserve the original bound loop control: recomputing every local
+        # release and identity pin does not authorize different frozen fields.
+        for field in ("parent", "candidate", "timeout_seconds"):
+            with self.subTest(field=field):
+                frozen = copy.deepcopy(self.frozen)
+                if field == "timeout_seconds":
+                    frozen[field] = float(frozen[field])
+                else:
+                    frozen[field]["runtime"]["threads"] = True
+                release = dict(self.release, freeze_sha256=digest(frozen))
+                identity = dict(self.identity, release=release, release_sha256=digest(release))
+                with self.assertRaisesRegex(ValueError, "freeze or request differs"):
+                    loop.validate(identity, digest(identity), release, self.request, frozen)
+
+    def test_rehashed_retention_type_and_signed_zero_refuse_but_key_order_does_not(self):
+        from dev_circuit_evaluation import canonical
+
+        for original, changed in ((True, 1), (False, 0), (1, 1.0), (0.0, -0.0)):
+            with self.subTest(original=original, changed=changed):
+                request = copy.deepcopy(self.request)
+                request["retention"][0]["fixture"] = original
+                frozen = copy.deepcopy(self.frozen)
+                frozen["retention"] = copy.deepcopy(request["retention"])
+                frozen["retention"][0]["fixture"] = changed
+                self.assertEqual(frozen["retention"], request["retention"])
+                self.assertNotEqual(canonical(frozen["retention"]), canonical(request["retention"]))
+                release = dict(self.release, freeze_sha256=digest(frozen), request_sha256=digest(request))
+                identity = dict(self.identity, release=release, release_sha256=digest(release),
+                                evaluation_sha256=digest({key: request[key] for key in
+                                    ("future", "retention", "timeout_seconds")}))
+                with self.assertRaisesRegex(ValueError, "freeze or request differs"):
+                    loop.validate(identity, digest(identity), release, request, frozen)
+        reordered = copy.deepcopy(self.frozen)
+        reordered["candidate"] = dict(reversed(list(reordered["candidate"].items())))
+        self.assertEqual(loop.validate(self.identity, self.pin, self.release, self.request, reordered),
+                         self.pin)
+
     def test_retargeted_release_is_rejected_even_if_its_own_digest_is_recomputed(self):
         for key in ("study_sha256", "admission_sha256", "freeze_sha256", "candidate_sha256", "request_sha256"):
             with self.subTest(key=key):
