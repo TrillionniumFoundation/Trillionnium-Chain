@@ -23,7 +23,7 @@ FORMAL = "formal/pon-nakamoto-v1/"
 MANIFEST = "config/pon/current-fixed-probability-joint-source-continuation-20261226.json"
 CONTINUATION_SHA256 = "961d68a7e6bd02e28b563c7c5791554b61118b6595ce73474b91b393594b178c"
 SUPPORT_CONTINUATION = "config/pon/current-fixed-probability-joint-support-continuation-v2-20261226.json"
-SUPPORT_CONTINUATION_SHA256 = "ef74d90f3c8e4c33337fec5f30e76b17eb50e6f8639c1b8f144432c7c9cdd0f5"
+SUPPORT_CONTINUATION_SHA256 = "ac4a1e7e473b65000367a13e400ed63f64eac9927e00f1e00b156b60154bdb9a"
 SUPPORT_PATH = FORMAL + "bounded_process.py"
 CURRENT_SUPPORT_PATH = "scripts/ci/bounded_process_current.py"
 sys.path.insert(0, str(ROOT / FORMAL))
