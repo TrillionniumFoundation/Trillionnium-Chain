@@ -2,6 +2,8 @@
 //! The V2 owner admits a separately bounded release workload, then retains one
 //! accounting/cancellation/refusal owner across every member and retry.
 
+use std::net::SocketAddrV4;
+
 use super::*;
 use crate::cell::{
     fetch_cell_bep52_storage_v2, CellBep52StorageBindingV2, CellBep52StorageFetchReportV2,
@@ -253,6 +255,59 @@ impl<'a> CellBep52ReleaseSessionV2<'a> {
         self.session.check(self.limits.deadline)?;
         require(pin == self.commitment, "BEP52 release current plan pin")?;
         self.loader_inputs.verify_current(expected)
+    }
+
+    /// Read-only discovery for one current, independently pinned member.
+    /// UDP costs and transaction IDs remain in the same owner as later TCP
+    /// fetches. Returning hints does not select or dial any of those peers.
+    pub fn query_member_dht(
+        &mut self,
+        index: usize,
+        expected_plan: [u8; 64],
+        expected: &CellVersionLoaderContextV1<'_>,
+        bootstrap: SocketAddrV4,
+        node_id: [u8; 20],
+        transaction_id: [u8; 8],
+    ) -> CellResultV1<CellBep52DhtHintsV1> {
+        self.current(expected_plan, expected)?;
+        let binding = self
+            .plan
+            .bindings
+            .get(index)
+            .ok_or(CellErrorV1::Invalid("BEP52 release member index"))?;
+        query_cell_bep52_storage_dht_peers_v2(
+            binding,
+            bootstrap,
+            node_id,
+            transaction_id,
+            &mut self.session,
+        )
+    }
+
+    /// Follow policy-admitted DHT hints for one current member under the
+    /// original complete-release reservation. Discovery cannot replace its
+    /// TCV1, mapping or loader pins and cannot reset prior failures or costs.
+    pub fn lookup_member_dht(
+        &mut self,
+        index: usize,
+        expected_plan: [u8; 64],
+        expected: &CellVersionLoaderContextV1<'_>,
+        request: CellBep52DhtLookupRequestV1<'_>,
+    ) -> CellResultV1<CellBep52DhtLookupReportV1> {
+        self.current(expected_plan, expected)?;
+        let binding = self
+            .plan
+            .bindings
+            .get(index)
+            .ok_or(CellErrorV1::Invalid("BEP52 release member index"))?;
+        lookup_cell_bep52_storage_dht_peers_v2(
+            binding,
+            request.bootstraps,
+            request.node_id,
+            request.transaction_ids,
+            request.policy,
+            &mut self.session,
+        )
     }
 
     pub fn fetch_member(

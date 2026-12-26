@@ -2,6 +2,7 @@ use super::*;
 
 #[cfg(target_os = "linux")]
 mod complete_observation;
+mod dht;
 mod loader_inputs;
 mod parallel;
 use crate::cell::{

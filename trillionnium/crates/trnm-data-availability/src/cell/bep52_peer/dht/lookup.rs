@@ -108,6 +108,15 @@ pub struct CellBep52DhtLookupReportV1 {
     pub stop: CellBep52DhtLookupStopV1,
 }
 
+/// Caller-declared discovery scope for a member of a complete release.
+/// This borrowed request contains no session, budget or content authority.
+pub struct CellBep52DhtLookupRequestV1<'a> {
+    pub bootstraps: &'a [SocketAddrV4],
+    pub node_id: [u8; 20],
+    pub transaction_ids: &'a [[u8; 8]],
+    pub policy: &'a CellBep52DhtEndpointPolicyV1,
+}
+
 #[derive(Clone, Copy)]
 struct Candidate {
     endpoint: SocketAddrV4,
@@ -120,9 +129,12 @@ struct Candidate {
 /// policy before any socket is opened. Bootstrap queries precede discovered
 /// nodes; discovered nodes are ordered by XOR distance to the truncated hash.
 ///
-/// All UDP and TCP attempts share the session's original at-most-eight attempt
-/// limit, absolute deadline, cancellation latch and byte/message counters.
-/// There is no retry or replenishment. At most 8 bootstrap + 8*8 advertised
+/// All UDP and TCP attempts share the session's original attempt reservation,
+/// absolute deadline, cancellation latch and byte/message counters. The public
+/// V1 constructor admits at most eight combined attempts; a complete-release V2
+/// owner uses its declared shared reservation. Each lookup still makes at most
+/// eight queries without resetting prior costs. There is no replenishment.
+/// At most 8 bootstrap + 8*8 advertised
 /// node endpoints and 32 peer endpoints are retained. Node IDs and endpoints
 /// are deduplicated, and a queried advertisement must return the same node ID.
 /// That correlation is not authentication or resistance to Sybil/eclipse

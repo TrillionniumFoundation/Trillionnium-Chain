@@ -10,8 +10,13 @@ use crate::cell::CellBep52StorageBindingV2;
 mod lookup;
 pub use lookup::{
     lookup_cell_bep52_dht_peers, lookup_cell_bep52_storage_dht_peers_v2,
-    CellBep52DhtEndpointPolicyV1, CellBep52DhtLookupReportV1, CellBep52DhtLookupStopV1,
+    CellBep52DhtEndpointPolicyV1, CellBep52DhtLookupReportV1, CellBep52DhtLookupRequestV1,
+    CellBep52DhtLookupStopV1,
 };
+
+// Compatibility spellings for the same validated CBM2 storage V2 profile.
+pub use lookup::lookup_cell_bep52_storage_dht_peers_v2 as lookup_cell_bep52_storage_dht_peers;
+pub use query_cell_bep52_storage_dht_peers_v2 as query_cell_bep52_storage_dht_peers;
 
 // Only the two already-validated binding types can enter the shared query
 // engine. A discovered raw infohash never becomes an independently pinned
@@ -61,7 +66,8 @@ pub struct CellBep52DhtHintsV1 {
 /// not be reused within this session. The returned token is deliberately not
 /// exposed: this API cannot announce a provider or become a public DHT node.
 ///
-/// At most eight TCP connections plus UDP queries share the session's original
+/// TCP connections plus UDP queries share the session's original attempt bound
+/// (at most eight for the public V1 session constructor), along with its
 /// deadline and byte/message allowance. No automatic traversal or retry occurs.
 /// A lookup exposes the truncated content identifier to that queried endpoint.
 pub fn query_cell_bep52_dht_peers(
@@ -318,5 +324,7 @@ fn parse_response(
 #[cfg(test)]
 mod tests;
 
+#[cfg(test)]
+mod storage_legacy_controls;
 #[cfg(test)]
 mod storage_tests;

@@ -28,16 +28,23 @@ mod dht;
 mod nonblocking;
 mod release;
 pub use dht::{
-    lookup_cell_bep52_dht_peers, lookup_cell_bep52_storage_dht_peers_v2,
-    query_cell_bep52_dht_peers, query_cell_bep52_storage_dht_peers_v2,
+    lookup_cell_bep52_dht_peers, lookup_cell_bep52_storage_dht_peers,
+    lookup_cell_bep52_storage_dht_peers_v2, query_cell_bep52_dht_peers,
+    query_cell_bep52_storage_dht_peers, query_cell_bep52_storage_dht_peers_v2,
     CellBep52DhtEndpointPolicyV1, CellBep52DhtHintsV1, CellBep52DhtLookupReportV1,
-    CellBep52DhtLookupStopV1, CellBep52DhtNodeHintV1, MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1,
+    CellBep52DhtLookupRequestV1, CellBep52DhtLookupStopV1, CellBep52DhtNodeHintV1,
+    MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1,
 };
 #[cfg(unix)]
 pub(super) use nonblocking::read_available;
 pub(super) use nonblocking::{IncomingFrame, OutgoingFrame};
 #[cfg(target_os = "linux")]
 pub use release::VerifiedCellBep52ReleaseSealedContentV3;
+pub use release::{
+    CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1,
+    CellBep52ReleaseSourceSessionV1, CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1,
+    CELL_BEP52_RELEASE_SOURCE_PROFILE_V1,
+};
 pub use release::{
     CellBep52ReleaseContentLimitsV3, CellBep52ReleaseContentMemberUsageV3,
     CellBep52ReleaseContentPlanV3, CellBep52ReleaseContentReadbackV3,
@@ -49,10 +56,6 @@ pub use release::{
     MAX_CELL_BEP52_RELEASE_PAYLOAD_V2,
 };
 pub use release::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1};
-pub use release::{
-    CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1, CellBep52ReleaseSourceSessionV1,
-    CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1,
-};
 #[cfg(test)]
 mod tests;
 
