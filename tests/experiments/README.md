@@ -1,7 +1,9 @@
 # Reproducible Chain component experiments
 
-These independent development experiments target the public source at
-`660e56ddb933c9a30740599d86ea932d07dc6f5e`. They do not change the selected
+These development experiments use the main-based source at
+`660e56ddb933c9a30740599d86ea932d07dc6f5e` unless explicitly scoped to
+the V10b candidate `7f00287d4b0a1a6af9bc55d33b002afc1de5556c`.
+Each build keeps its own evidence. They do not change the selected
 consensus profile, existing acceptance checks, historical evidence, release
 authority, model installation or production state. Read each scope before
 comparing measurements. Time, logical height, content availability, confirmed
@@ -80,6 +82,14 @@ transactions and useful model outcomes have different denominators.
 | Does a progress checkpoint save total time? | [Bounded application reads](reader_checkpoint/README.md) | Rechecking fewer rows under added assumptions reduced scan time. Retaining full checks cost more time in four pairs. |
 | Which pieces survive an orderly transfer stop? | [Partial delivery](cell_bep52_resume/README.md) | 36 interrupted runs retained all verified pieces. Their usefulness depended on the next version. |
 | Can a transaction cache reduce block traffic? | [Native packet reconstruction](packet_relay_cost/README.md) | Reusing existing transactions saved post-production bytes. Sending them just to prime the cache increased total traffic. |
+| Which earlier experiments transfer to V10b? | [Replay inputs](v10b_replay_scope/README.md) | Source and test mappings identify changed dependencies. Rebuild and remeasure each implementation. |
+| Do more execution workers help? | [V10b worker scaling](v10b_executor_scaling/README.md) | Eight workers beat one in 199/200 rounds. At 256 senders the state root occupied more than half of all 120 eight-worker calls. |
+| Can two small P2P sources reconstruct a complete version? | [V10b native delivery](cell_v10b_three_modes/README.md) | 64 Base and 36 all-member loopback reads verified. Small files can dominate the remaining time. |
+| Did the revision improve the same executor workload? | [Matched release builds](m06_candidate_pairs/README.md) | Two runs of eight process pairs each. A small 64-sender gain reversed direction in the repeat. |
+| Which confirmed releases have matching use? | [Receipt accounting](confirmed_service_accounting/README.md) | Two local reads match two releases on one history. No independent adoption, net utility or model payment result follows. |
+| Does a complete Base suffice? | [V10b dependencies](cell_v10b_dependency_delivery/README.md) | Replicating only the Base left 0/4 versions usable after a known source omission. Two copies of every required object on three providers served 6/6. |
+| When do fewer bytes reduce latency? | [Frame timings](packet_relay_timing/README.md) | With 16 of 256 transactions missing, the ID relay won 4/6 matched-cache pairs at 1 ms and 0/6 at 8 ms of additional round-trip time. |
+| When is reusing a parent state cheaper? | [V10b root and snapshot costs](v10b_state_root_cost/README.md) | Charging the seed cost left 64/128 individual calls and 192/192 two-call subsets ahead of rebuilding. Subsets overlap. |
 
 ## Offline readback
 
@@ -216,6 +226,24 @@ python3 -B "$d"/reader_checkpoint/audit.py
 python3 -B "$d"/cell_bep52_resume/audit.py --brief
 python3 -B "$d"/packet_relay_cost/test_relay.py
 python3 -B "$d"/packet_relay_cost/verify.py
+python3 -B "$d"/v10b_replay_scope/test_scope.py
+python3 -B "$d"/v10b_replay_scope/packing.py
+python3 -B "$d"/v10b_executor_scaling/test_scaling.py
+python3 -B "$d"/v10b_executor_scaling/verify.py "$d"/v10b_executor_scaling/observations
+python3 -B "$d"/v10b_executor_scaling/floor.py
+python3 -B "$d"/cell_v10b_three_modes/audit.py
+python3 -B "$d"/cell_v10b_three_modes/check_whole.py
+python3 -B "$d"/m06_candidate_pairs/test_compare.py
+python3 -B "$d"/m06_candidate_pairs/compare.py
+python3 -B "$d"/confirmed_service_accounting/ledger.py
+python3 -B "$d"/confirmed_service_accounting/test_accounting.py
+python3 -B "$d"/confirmed_service_accounting/evidence.py
+python3 -B "$d"/cell_v10b_dependency_delivery/check.py
+python3 -B "$d"/packet_relay_timing/test_timing.py
+python3 -B "$d"/packet_relay_timing/verify.py
+python3 -B "$d"/v10b_state_root_cost/test_cost.py
+python3 -B "$d"/v10b_state_root_cost/verify.py
+python3 -B "$d"/v10b_state_root_cost/reuse.py
 python3 -B formal/throughput-v1/test_release_capacity.py
 python3 -B formal/throughput-v1/test_release_admission.py
 ```
@@ -225,3 +253,8 @@ A completed diagnostic prints JSON and exits 1 with HOLD_NO_GO by design.
 The V9 input revision is `800125f7ef772c33ad41270e190828332d40fea5`.
 Use a separate checkout and pass its path to the successor checker's
 `--root` argument. Consult that revision's original checks for qualification.
+
+For a source-level V10b recheck, use the candidate as a separate clean
+checkout. Give its absolute path to the replay scope checker and the
+three Cell readbacks via their `--candidate` argument. The commands above
+only reconstruct the retained observations and the finite controls.
