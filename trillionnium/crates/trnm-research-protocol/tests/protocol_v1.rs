@@ -1199,3 +1199,24 @@ fn strict_research_ed25519_envelopes_reject_noncanonical_signature_r() {
         ));
     }
 }
+
+#[test]
+fn ordinary_hepta_admission_parser_refuses_current_foreign_q24_packets() {
+    // Use the same independently authored current fixtures as the native
+    // Cell/TCV/TCM parser control. No historical packets or authority inputs
+    // are imported, and no dependency or wire format is added.
+    let foreign: &[&[u8]] = &[
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-parent.json"),
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-candidate.json"),
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-contract.json"),
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/signed-parent.json"),
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/signed-candidate.json"),
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/signed-contract.json"),
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unique-parent.json"),
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unique-candidate.json"),
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unique-contract.json"),
+    ];
+    for raw in foreign {
+        assert!(SignedHeptaAdmissionV1::from_canonical_bytes(raw).is_err());
+    }
+}
