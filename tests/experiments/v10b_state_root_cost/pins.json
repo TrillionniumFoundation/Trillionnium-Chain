@@ -1,0 +1,52 @@
+{
+  "inputs": {
+    "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+    "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+    "trillionnium/Cargo.lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+    "trillionnium/Cargo.toml": "6a01ce94d84bf6d139807397db2e18e2567a3740f344e5924478c7591c4ae09a",
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": "2a943d4159486f381a61ae7f8f360cd319bd609675145f2c3ce1006690051209",
+    "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": "8a6afb72e8bf7e6e2e4f5141480c0f3661acc6b080ade8f4c227215c8b2a338b",
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_commitment.rs": "624b2fb4bb9bd511999ff94883dc4e76891565d2c9beaf43a735b8ae1fea0fe6",
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_commitment/full_root_arithmetic_tests.rs": "323d2a530b0a14d3e2bdb81ff9458d7d825c6f46c2c03f93b1d3adb057c8d5db",
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs": "86365541647e8ded120c87c43959074578ad78c933baeab4e4b0b9387b2c5059",
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_executor/account_conflict_tests.rs": "1ce7211f8b3f7f595ff0e21e8925337bce8e5cd804bb87c4cfe3fd1a67bc6607",
+    "trillionnium/crates/trnm-mvcc-fee/src/repeated_sender_tests.rs": "603fa776762b406e81217350ea30cf4e5c4ab0706cb38fbc42a137b270dea584",
+    "trillionnium/crates/trnm-protocol/Cargo.toml": "13eac94e6a11e649c094cb7b6ce88241a1d4c321a9157f644519456fe8143f6d",
+    "trillionnium/crates/trnm-protocol/src/pon_state.rs": "96af0abf3ced5c462c16c1daceb657cc86eb8bf9e4e48b6af4cd666926dfa9bb",
+    "trillionnium/crates/trnm-protocol/src/pon_wire.rs": "ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b",
+    "trillionnium/crates/trnm-protocol/src/pon_wire/state_root_arithmetic.rs": "8b18f12347a32c4ad55dae7c8fd7400144e0505fdd26ee7407362beafee7f0bb"
+  },
+  "prior": [
+    {
+      "input": "d62726f5ca34bac50b940805baf4e5ff6849b6bcd246f2feb17d9adb378421c7",
+      "parent": "3f3c3de98ad787ec8b57c27f4921b58b315038928a18c08e8ceef59b46926568",
+      "receipts": "abc512d225b4a653e0fb5d3ea8908c65742b0f5c066b6c6dd5973677f4babafc",
+      "root": "3d3a62cd5d8a1d2d0d014ab81b99734e260582ab21c2e5a8961c80c0b2cf5208"
+    },
+    {
+      "input": "facfde22649c1fec114879ae35abafdf6fdda03f66318397220b14b3eb529b14",
+      "parent": "6bf12e8355cd7dd3ea1a94b78c57be000530edf9a56d2ca04d0b07945c9bfab3",
+      "receipts": "42b7dbf03c2de22e9b20a18694f3e4cf552dc2e24218ded141f395627abea669",
+      "root": "5d17b0aa66cc0d68548209cea21f2a995ea2af6bfd010fcc34a24d556240638e"
+    },
+    {
+      "input": "7e865a657f2d67498523fe2288925b7536e95fea9259fd0871472ddf2e23fa49",
+      "parent": "c2a1a161ad94493c5dcc3a558030f702b83f604fa08a7f2789a76de12393d28d",
+      "receipts": "ef6d8c3f0625c2834254c44dd5c36c55a05348e451529ef57f0b1860be6c7b28",
+      "root": "ba73a51cceb7ebc51b286c88fc8533ac9fa1c9caa1dd95136cd413b06165baf0"
+    },
+    {
+      "input": "7e865a657f2d67498523fe2288925b7536e95fea9259fd0871472ddf2e23fa49",
+      "parent": "2df8ee521653e4b4d6a9f9d8a34466d529dc91691b1559c96134c2997fa0578b",
+      "receipts": "ef6d8c3f0625c2834254c44dd5c36c55a05348e451529ef57f0b1860be6c7b28",
+      "root": "933ef863f881f9690cd11697e7468da689904dbababd40da4cd0924bf3e702c6"
+    },
+    {
+      "input": "7dcfda298b69822d1f7522b6bd6a1bd6b8a0e36bd898eb63a9f9da4c5ddcd3fa",
+      "parent": "2df8ee521653e4b4d6a9f9d8a34466d529dc91691b1559c96134c2997fa0578b",
+      "receipts": "fe798c19342f6241a5a0a03eee9db8f520dff24fa44fdcd984e8fe4da041c83e",
+      "root": "c34de98228f8a8b18059270f17a7f97486e6e0a9e8e7b19b518bd66a622d3ecc"
+    }
+  ],
+  "revision": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c"
+}
