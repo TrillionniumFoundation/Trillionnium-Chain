@@ -2,11 +2,14 @@
 use super::*;
 
 mod composition_positive;
+#[cfg(unix)]
+mod idle_wait_positive;
 mod parallel_controls;
 #[cfg(unix)]
 mod parallel_setup_controls;
 #[cfg(unix)]
 mod rarity_positive;
+mod scheduled_positive;
 mod service_quantum_positive;
 
 fn window(maximum: usize) -> CellBep52StorageRequestWindowV1 {

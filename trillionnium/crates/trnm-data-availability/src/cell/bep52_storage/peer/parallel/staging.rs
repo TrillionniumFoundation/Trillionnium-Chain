@@ -82,6 +82,15 @@ impl ChunkStaging {
         Ok(())
     }
 
+    /// Project only the already-existing request or staging deadline.
+    pub(super) fn existing_deadline(&self) -> Option<Instant> {
+        self.pending
+            .values()
+            .map(|request| request.deadline)
+            .min()
+            .or(self.choke_deadline)
+    }
+
     /// Every read/write is bounded by the earliest original outstanding
     /// deadline, including queued requests. Control traffic never renews it.
     pub(super) fn deadline(

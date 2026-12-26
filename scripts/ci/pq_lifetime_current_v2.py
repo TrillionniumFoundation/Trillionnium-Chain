@@ -23,8 +23,8 @@ DEFAULT_MAP = "config/pon/pq128-source-correspondence-current-v2.json"
 FROZEN_REVISION = "0f9b30549328e5be20f4d3e6e27bd132b42d90de"
 MANIFEST_SHA256 = "0315e07ca2988b3b209a6fd2980ca6d9aa22a5bb3aa98b5444a041852b2f0afd"
 SOURCE_LOCK_SHA256 = "094dcae805f3872ee621d6554ab26a7a3a34c498e21be669740949ada424ccb2"
-EXPECTED_MAP_SHA256 = "66a5bd38ac2e1fd57e500d852ec26f08b4e9632d4c19a32c3e2930f1d828bf63"
-EXPECTED_CURRENT_FILES_SHA256 = "682c819ff249a0e095259fb93301622932d1e884dccd1477ab93350813fe50f1"
+EXPECTED_MAP_SHA256 = "daf42e26735262332792ec31afedbd4c53b947ca2322d7bbfec0dff57b35027a"
+EXPECTED_CURRENT_FILES_SHA256 = "31a64c14e078f04938eb9dc94b53d855fba5c650a92932ba329e90b445fb9fb2"
 EXPECTED_PATHS = frozenset((
     "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
     "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs",
