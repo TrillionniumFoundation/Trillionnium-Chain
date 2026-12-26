@@ -960,7 +960,7 @@ root = Path(sys.argv[1])
 expected = (("cancellation-handoff", 22), ("coordinator-contract", 20),
             ("provider-contract", 11), ("generation-target", 13), ("owner-cancellation", 8),
             ("source-builder", 8),
-            ("owned-runtime-reader", 7), ("kaggle-worker-contract", 12), ("winner-identity", 4),
+            ("owned-runtime-reader", 7), ("kaggle-worker-contract", 13), ("winner-identity", 4),
             ("deployment-evidence-binding", 12), ("deployment-comparison-audit", 20),
             ("owned-process-collector", 16))
 for name, count in expected:
@@ -1320,13 +1320,68 @@ W1_POSTWIN_CRITICAL_STEPS = {
               raise SystemExit('all 32 retained staged-observer controls must execute without skips')
           PY
 ''',
+    "native": r'''      - name: Verify and build the independent native crate
+        if: always() && steps.source.outcome == 'success' && steps.toolchain.outcome == 'success'
+        id: native
+        shell: bash
+        run: |
+          set -euo pipefail
+          w1_stage="$RUNNER_TEMP/trnm-w1-native-cost-host-$SOURCE_KIND-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 scripts/ci/stage_w1_current_host.py --repo "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_SOURCE" --profile native-cost --destination "$w1_stage" --receipt "$W1_PROFILE_OUT/native-host-source-before.json" 2>&1 | tee "$W1_PROFILE_OUT/native-host-stage.log"
+          w1_manifest="$w1_stage/formal/pon-nakamoto-v1/w1_native_cost/Cargo.toml"
+          cargo +1.95.0 metadata --locked --manifest-path "$w1_manifest" --format-version 1 > "$W1_PROFILE_OUT/native-cargo-graph.json" 2> "$W1_PROFILE_OUT/native-metadata.stderr.log"
+          cargo +1.95.0 fmt --manifest-path "$w1_manifest" --all -- --check 2>&1 | tee "$W1_PROFILE_OUT/native-format.log"
+          cargo +1.95.0 test --locked --release --manifest-path "$w1_manifest" -- --test-threads=1 2>&1 | tee "$W1_PROFILE_OUT/native-tests.log"
+          python3 - "$W1_PROFILE_OUT/native-tests.log" <<'PY'
+          from pathlib import Path
+          import re, sys
+          rows = re.findall(r'^test result: ok\. ([0-9]+) passed; 0 failed; ([0-9]+) ignored;', Path(sys.argv[1]).read_text(), re.M)
+          if sum(int(passed) for passed, _ in rows) < 6 or any(int(ignored) for _, ignored in rows):
+              raise SystemExit('six retained native relation controls did not execute')
+          PY
+          cargo +1.95.0 clippy --locked --release --manifest-path "$w1_manifest" --all-targets -- -D warnings 2>&1 | tee "$W1_PROFILE_OUT/native-clippy.log"
+          cargo +1.95.0 build --locked --release --manifest-path "$w1_manifest" 2>&1 | tee "$W1_PROFILE_OUT/native-build.log"
+          cp "$CARGO_TARGET_DIR/release/w1-native-cost" "$W1_PROFILE_OUT/bin/w1-native-cost"
+          sha256sum "$W1_PROFILE_OUT/bin/w1-native-cost" > "$W1_PROFILE_OUT/native-binary.sha256"
+          python3 scripts/ci/stage_w1_current_host.py --repo "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_SOURCE" --profile native-cost --destination "$w1_stage" --verify --receipt "$W1_PROFILE_OUT/native-host-source-after.json" 2>&1 | tee "$W1_PROFILE_OUT/native-host-source-after.log"
+          cmp "$W1_PROFILE_OUT/native-host-source-before.json" "$W1_PROFILE_OUT/native-host-source-after.json"
+''',
     "verifier_v2": r'''      - name: Verify and build the independent v2 verifier without a guest build
         if: always() && steps.source.outcome == 'success' && steps.toolchain.outcome == 'success'
         id: verifier_v2
         shell: bash
         run: |
           set -euo pipefail
-          w1_manifest=formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.toml
+          python3 -m unittest discover -s scripts/ci -p test_stage_w1_current_host.py -v 2>&1 | tee "$W1_PROFILE_OUT/v2-host-stage-tests.log"
+          python3 - "$W1_PROFILE_OUT/v2-host-stage-tests.log" <<'PY'
+          from pathlib import Path
+          import re, sys
+          text = Path(sys.argv[1]).read_text()
+          expected = {
+              'test_committed_symlink_refused_without_extracting',
+              'test_exact_source_selected_lock_only_and_verify_after',
+              'test_existing_destination_and_source_subdirectory_refused',
+              'test_fixed_profiles_do_not_swap_historical_guest_or_proof_inputs',
+              'test_selected_blob_reader_never_opens_unselected_missing_object',
+              'test_selected_lock_sha_must_match_even_with_matching_git_blob',
+              'test_symlinked_destination_parent_refused',
+              'test_verify_rejects_extra_file_and_symlink',
+              'test_verify_rejects_hardlink_even_with_exact_bytes',
+              'test_verify_rejects_lock_or_source_mutation',
+              'test_wrong_original_or_alternate_lock_refused',
+              'test_wrong_source_head_refused_before_create',
+          }
+          rows = re.findall(r'^(test_\S+) \(([^)]+)\) \.\.\. (.*)$', text, re.M)
+          required = sorted((name, f'test_stage_w1_current_host.HostStageTests.{name}', 'ok')
+                            for name in expected)
+          if (sorted(rows) != required
+                  or re.findall(r'^Ran ([0-9]+) tests in ', text, re.M) != ['12']
+                  or re.findall(r'^OK(?: \(.*\))?$', text, re.M) != ['OK']):
+              raise SystemExit('all 12 exact current host source staging controls must execute without skips')
+          PY
+          w1_stage="$RUNNER_TEMP/trnm-w1-v2-host-$SOURCE_KIND-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 scripts/ci/stage_w1_current_host.py --repo "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_SOURCE" --profile v2-verifier --destination "$w1_stage" --receipt "$W1_PROFILE_OUT/v2-host-source-before.json" 2>&1 | tee "$W1_PROFILE_OUT/v2-host-stage.log"
+          w1_manifest="$w1_stage/formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.toml"
           cargo +1.95.0 metadata --locked --manifest-path "$w1_manifest" --format-version 1 > "$W1_PROFILE_OUT/v2-cargo-graph.json" 2> "$W1_PROFILE_OUT/v2-metadata.stderr.log"
           python3 - "$W1_PROFILE_OUT/v2-cargo-graph.json" <<'PY'
           from pathlib import Path
@@ -1362,6 +1417,8 @@ W1_POSTWIN_CRITICAL_STEPS = {
           cargo +1.95.0 build --locked --release --manifest-path "$w1_manifest" 2>&1 | tee "$W1_PROFILE_OUT/v2-build.log"
           cp "$CARGO_TARGET_DIR/release/w1-verify-v2" "$W1_PROFILE_OUT/bin/w1-verify-v2"
           sha256sum "$W1_PROFILE_OUT/bin/w1-verify-v2" > "$W1_PROFILE_OUT/v2-binary.sha256"
+          python3 scripts/ci/stage_w1_current_host.py --repo "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_SOURCE" --profile v2-verifier --destination "$w1_stage" --verify --receipt "$W1_PROFILE_OUT/v2-host-source-after.json" 2>&1 | tee "$W1_PROFILE_OUT/v2-host-source-after.log"
+          cmp "$W1_PROFILE_OUT/v2-host-source-before.json" "$W1_PROFILE_OUT/v2-host-source-after.json"
 ''',
     "real_receiver_controls": r'''      - name: Execute eleven actual full-v2 receiver and cancellation controls
         if: always() && steps.source.outcome == 'success' && steps.verifier_v2.outcome == 'success'

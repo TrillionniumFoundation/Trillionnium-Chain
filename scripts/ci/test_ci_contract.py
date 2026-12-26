@@ -2874,7 +2874,7 @@ class W1PostwinLaneTests(unittest.TestCase):
             ('("source-builder", 8)', '("source-builder", 0)'),
             ('("owned-runtime-reader", 7)', '("owned-runtime-reader", 0)'),
             ('("owned-runtime-reader", 7)', '("owned-runtime-reader", 5)'),
-            ('("kaggle-worker-contract", 12)', '("kaggle-worker-contract", 0)'),
+            ('("kaggle-worker-contract", 13)', '("kaggle-worker-contract", 0)'),
             ('("winner-identity", 4)', '("winner-identity", 0)'),
             ('("deployment-evidence-binding", 12)', '("deployment-evidence-binding", 0)'),
             ('("deployment-evidence-binding", 12)', '("deployment-evidence-binding", 9)'),
@@ -3060,6 +3060,32 @@ class W1PostwinLaneTests(unittest.TestCase):
         )
         for before, after in mutations:
             with self.subTest(before=before):
+                self.assertIn(before, block)
+                with self.assertRaises(ValueError):
+                    self.workflow_check(self.workflow.replace(block, block.replace(before, after, 1), 1))
+
+    def test_current_host_staging_is_exact_for_native_and_v2_required_builds(self):
+        for name, profile, prefix in (("native", "native-cost", "native"), ("verifier_v2", "v2-verifier", "v2")):
+            block = self.step(name)
+            for before, after in (
+                    ('--profile ' + profile, '--profile retained-host-v2'),
+                    ('--expected-head "$EXPECTED_SOURCE"', '--expected-head "$EXPECTED_HEAD"'),
+                    ('w1_manifest="$w1_stage/formal/', 'w1_manifest="formal/'),
+                    ('--destination "$w1_stage" --verify', '--destination "$w1_stage"'),
+                    ('cmp "$W1_PROFILE_OUT/' + prefix + '-host-source-before.json"',
+                     'true # cmp "$W1_PROFILE_OUT/' + prefix + '-host-source-before.json"'),
+                    ('cargo +1.95.0 metadata --locked', 'cargo +1.95.0 metadata'),
+                    ('-- -D warnings', '-- -A warnings')):
+                with self.subTest(step=name, before=before):
+                    self.assertIn(before, block)
+                    with self.assertRaises(ValueError):
+                        self.workflow_check(self.workflow.replace(block, block.replace(before, after, 1), 1))
+        block = self.step("verifier_v2")
+        for before, after in (
+                ('-p test_stage_w1_current_host.py -v', '-p no_tests.py -v'),
+                ("!= ['12']", "!= ['0']"),
+                ('test_wrong_original_or_alternate_lock_refused', 'test_unreviewed_lock')):
+            with self.subTest(control=before):
                 self.assertIn(before, block)
                 with self.assertRaises(ValueError):
                     self.workflow_check(self.workflow.replace(block, block.replace(before, after, 1), 1))
