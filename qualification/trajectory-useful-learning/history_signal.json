@@ -1,0 +1,417 @@
+{
+  "input_sha256": "674a03b3917bd1cc62fcb13db9f67268e722b64d7116223294955f25b7f316ec",
+  "payment": false,
+  "results": {
+    "1": {
+      "minima": [
+        10888,
+        11259
+      ],
+      "panel": {
+        "high": {
+          "compared": 380,
+          "costs": [
+            "150",
+            "150"
+          ],
+          "deterministic": "151",
+          "endpoint_risks": [
+            "30955/356",
+            "30955/356"
+          ],
+          "fee_cap": "6191/89",
+          "gaps": [
+            "205",
+            "151"
+          ],
+          "labels": [
+            "bp/bp",
+            "bp/softmax"
+          ],
+          "mix": {
+            "logged": "205/356",
+            "self": "151/356"
+          },
+          "no_observation": "30955/356",
+          "prior_logged": "151/356",
+          "quality": [
+            "9/10",
+            "9/10"
+          ],
+          "value": "30955/356",
+          "weighted_fee": "150"
+        },
+        "nine": {
+          "compared": 380,
+          "costs": [
+            "0",
+            "0"
+          ],
+          "deterministic": "151",
+          "endpoint_risks": [
+            "30955/1564",
+            "30955/1564"
+          ],
+          "fee_cap": "6191/89",
+          "gaps": [
+            "205",
+            "151"
+          ],
+          "labels": [
+            "bp/bp",
+            "bp/softmax"
+          ],
+          "mix": {
+            "buy": "755/782",
+            "logged": "27/782"
+          },
+          "no_observation": "30955/356",
+          "prior_logged": "1359/1564",
+          "quality": [
+            "9/10",
+            "9/10"
+          ],
+          "value": "30955/1564",
+          "weighted_fee": "0"
+        },
+        "none": {
+          "compared": 380,
+          "costs": [
+            "0",
+            "0"
+          ],
+          "deterministic": "151",
+          "endpoint_risks": [
+            "30955/356",
+            "30955/356"
+          ],
+          "fee_cap": "0",
+          "gaps": [
+            "205",
+            "151"
+          ],
+          "labels": [
+            "bp/bp",
+            "bp/softmax"
+          ],
+          "mix": {
+            "logged": "205/356",
+            "self": "151/356"
+          },
+          "no_observation": "30955/356",
+          "prior_logged": "151/356",
+          "quality": [
+            "1/2",
+            "1/2"
+          ],
+          "value": "30955/356",
+          "weighted_fee": "0"
+        },
+        "paid": {
+          "compared": 380,
+          "costs": [
+            "80",
+            "80"
+          ],
+          "deterministic": "151",
+          "endpoint_risks": [
+            "30955/356",
+            "30955/356"
+          ],
+          "fee_cap": "6191/89",
+          "gaps": [
+            "205",
+            "151"
+          ],
+          "labels": [
+            "bp/bp",
+            "bp/softmax"
+          ],
+          "mix": {
+            "logged": "205/356",
+            "self": "151/356"
+          },
+          "no_observation": "30955/356",
+          "prior_logged": "151/356",
+          "quality": [
+            "9/10",
+            "9/10"
+          ],
+          "value": "30955/356",
+          "weighted_fee": "80"
+        },
+        "perfect": {
+          "compared": 380,
+          "costs": [
+            "0",
+            "0"
+          ],
+          "deterministic": "151",
+          "endpoint_risks": [
+            "0",
+            "0"
+          ],
+          "fee_cap": "30955/356",
+          "gaps": [
+            "205",
+            "151"
+          ],
+          "labels": [
+            "bp/bp",
+            "bp/softmax"
+          ],
+          "mix": {
+            "buy": "1"
+          },
+          "no_observation": "30955/356",
+          "prior_logged": "0",
+          "quality": [
+            "1",
+            "1"
+          ],
+          "value": "0",
+          "weighted_fee": "0"
+        },
+        "unequal": {
+          "compared": 380,
+          "costs": [
+            "100",
+            "50"
+          ],
+          "deterministic": "151",
+          "endpoint_risks": [
+            "30955/356",
+            "30955/356"
+          ],
+          "fee_cap": "43337/712",
+          "gaps": [
+            "205",
+            "151"
+          ],
+          "labels": [
+            "bp/bp",
+            "bp/softmax"
+          ],
+          "mix": {
+            "logged": "205/356",
+            "self": "151/356"
+          },
+          "no_observation": "30955/356",
+          "prior_logged": "151/356",
+          "quality": [
+            "4/5",
+            "9/10"
+          ],
+          "value": "30955/356",
+          "weighted_fee": "12675/178"
+        }
+      }
+    },
+    "2": {
+      "minima": [
+        13398,
+        14082
+      ],
+      "panel": {
+        "high": {
+          "compared": 380,
+          "costs": [
+            "150",
+            "150"
+          ],
+          "deterministic": "352",
+          "endpoint_risks": [
+            "15840/89",
+            "15840/89"
+          ],
+          "fee_cap": "12672/89",
+          "gaps": [
+            "352",
+            "360"
+          ],
+          "labels": [
+            "bp/bp",
+            "bp/softmax"
+          ],
+          "mix": {
+            "logged": "44/89",
+            "self": "45/89"
+          },
+          "no_observation": "15840/89",
+          "prior_logged": "45/89",
+          "quality": [
+            "9/10",
+            "9/10"
+          ],
+          "value": "15840/89",
+          "weighted_fee": "150"
+        },
+        "nine": {
+          "compared": 380,
+          "costs": [
+            "0",
+            "0"
+          ],
+          "deterministic": "352",
+          "endpoint_risks": [
+            "1760/49",
+            "1760/49"
+          ],
+          "fee_cap": "12672/89",
+          "gaps": [
+            "352",
+            "360"
+          ],
+          "labels": [
+            "bp/bp",
+            "bp/softmax"
+          ],
+          "mix": {
+            "buy": "440/441",
+            "self": "1/441"
+          },
+          "no_observation": "15840/89",
+          "prior_logged": "5/49",
+          "quality": [
+            "9/10",
+            "9/10"
+          ],
+          "value": "1760/49",
+          "weighted_fee": "0"
+        },
+        "none": {
+          "compared": 380,
+          "costs": [
+            "0",
+            "0"
+          ],
+          "deterministic": "352",
+          "endpoint_risks": [
+            "15840/89",
+            "15840/89"
+          ],
+          "fee_cap": "0",
+          "gaps": [
+            "352",
+            "360"
+          ],
+          "labels": [
+            "bp/bp",
+            "bp/softmax"
+          ],
+          "mix": {
+            "logged": "44/89",
+            "self": "45/89"
+          },
+          "no_observation": "15840/89",
+          "prior_logged": "45/89",
+          "quality": [
+            "1/2",
+            "1/2"
+          ],
+          "value": "15840/89",
+          "weighted_fee": "0"
+        },
+        "paid": {
+          "compared": 380,
+          "costs": [
+            "80",
+            "80"
+          ],
+          "deterministic": "352",
+          "endpoint_risks": [
+            "51040/441",
+            "51040/441"
+          ],
+          "fee_cap": "12672/89",
+          "gaps": [
+            "352",
+            "360"
+          ],
+          "labels": [
+            "bp/bp",
+            "bp/softmax"
+          ],
+          "mix": {
+            "buy": "440/441",
+            "self": "1/441"
+          },
+          "no_observation": "15840/89",
+          "prior_logged": "145/441",
+          "quality": [
+            "9/10",
+            "9/10"
+          ],
+          "value": "51040/441",
+          "weighted_fee": "80"
+        },
+        "perfect": {
+          "compared": 380,
+          "costs": [
+            "0",
+            "0"
+          ],
+          "deterministic": "352",
+          "endpoint_risks": [
+            "0",
+            "0"
+          ],
+          "fee_cap": "15840/89",
+          "gaps": [
+            "352",
+            "360"
+          ],
+          "labels": [
+            "bp/bp",
+            "bp/softmax"
+          ],
+          "mix": {
+            "buy": "1"
+          },
+          "no_observation": "15840/89",
+          "prior_logged": "0",
+          "quality": [
+            "1",
+            "1"
+          ],
+          "value": "0",
+          "weighted_fee": "0"
+        },
+        "unequal": {
+          "compared": 380,
+          "costs": [
+            "100",
+            "50"
+          ],
+          "deterministic": "352",
+          "endpoint_risks": [
+            "153360/1111",
+            "153360/1111"
+          ],
+          "fee_cap": "11088/89",
+          "gaps": [
+            "352",
+            "360"
+          ],
+          "labels": [
+            "bp/bp",
+            "bp/softmax"
+          ],
+          "mix": {
+            "buy": "900/1111",
+            "logged": "211/1111"
+          },
+          "no_observation": "15840/89",
+          "prior_logged": "685/1111",
+          "quality": [
+            "4/5",
+            "9/10"
+          ],
+          "value": "153360/1111",
+          "weighted_fee": "6700/89"
+        }
+      }
+    }
+  },
+  "simulated_signal": true
+}
