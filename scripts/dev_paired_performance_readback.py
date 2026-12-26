@@ -1,4 +1,10 @@
 """Fresh development-only paired semantic readback; no settlement or execution."""
+import hashlib
+import math
+import re
+import sys
+from fractions import Fraction
+
 from dev_circuit_evaluation import canonical, sha, digest, read, require
 
 def semantic_sources(listing):
@@ -61,13 +67,138 @@ def score_receipt(task, prediction, outcome, sources):
     return success, True
 
 
+def _finite_nonnegative_seconds(value):
+    # Bound integers before math.isfinite so malformed JSON integers fail closed
+    # instead of raising OverflowError while converting them to binary64.
+    return (type(value) in (int, float) and 0 <= value <= sys.float_info.max
+            and math.isfinite(value))
+
+
+def circuit_generation_from_rows(output, model):
+    """Replay the original native-chat generation limit and termination rule.
+
+    EOS identity is retained metadata, not independently loaded tokenizer state.
+    This checks its exact type and the discrete relation to retained output IDs;
+    it does not prove decoding, model execution or successful task completion.
+    """
+    maximum = model["runtime"]["max_new_tokens"]
+    require(type(maximum) is int and 0 < maximum < 2**64
+            and type(output.get("max_new_tokens")) is int
+            and output["max_new_tokens"] == maximum
+            and len(output["output_ids"]) <= maximum,
+            "retained Circuit generation limit differs")
+    eos = output.get("eos_token_id")
+    require("eos_token_id" in output and (eos is None or type(eos) is int and eos >= 0),
+            "retained Circuit EOS identity differs")
+    seen = eos is not None and eos in output["output_ids"]
+    capped = len(output["output_ids"]) >= maximum and not seen
+    expected = dict(eos_seen=seen, hit_output_limit=capped,
+                    finish_reason="eos_token" if seen else "max_new_tokens" if capped else "other")
+    observed = {key: output.get(key) for key in expected}
+    require(canonical(observed) == canonical(expected),
+            "retained Circuit generation termination differs")
+
+
+def circuit_router_from_rows(route, router, prompt):
+    """Check the lexical ridge route without loading models or archived code.
+
+    Binary64 dot products can differ across BLAS reduction orders. Exact rational
+    references and a declared roundoff envelope admit those score differences;
+    a distinct-row winner must remain separated across the complete envelope.
+    Ambiguous near ties are refused, not labelled successful router replay.
+    This does not authenticate execution, training provenance or measured time.
+    """
+    graphs, weights = router.get("graphs"), router.get("weights")
+    plan = router.get("plan")
+    require(type(plan) is dict and type(plan.get("feature_dimensions")) is int,
+            "retained Circuit router numeric contract differs")
+    dimensions = plan["feature_dimensions"]
+    require(router.get("schema") == "hepta.prompt-graph-router.v4"
+            and router.get("feature_spec") == "signed SHA256 lexical hashes of original prompt; L2 normalize; bias=1"
+            and dimensions in (8, 16, 32, 64)
+            and type(graphs) is list and 1 <= len(graphs) <= 32
+            and all(type(row) is dict and type(row.get("graph_id")) is str
+                    and row["graph_id"] for row in graphs)
+            and len({row["graph_id"] for row in graphs}) == len(graphs)
+            and type(weights) is list and len(weights) == len(graphs)
+            and all(type(row) is list and len(row) == dimensions + 1 for row in weights)
+            and sys.float_info.radix == 2 and sys.float_info.mant_dig == 53
+            and sys.float_info.min_exp == -1021 and sys.float_info.max_exp == 1024,
+            "retained Circuit router numeric contract differs")
+    finite = lambda value: (type(value) in (int, float) and abs(value) <= sys.float_info.max
+                            and math.isfinite(value))
+    require(all(finite(value) for row in weights for value in row),
+            "retained Circuit router numeric contract differs")
+    require(type(prompt) is str and 0 < len(prompt.encode()) <= 65536,
+            "retained Circuit router numeric contract differs")
+    tokens = re.findall(r"[a-z_]+|\d+|[^\s]", prompt.lower())
+    counts = [0] * dimensions
+    for token in tokens:
+        hashed = hashlib.sha256(token.encode()).digest()
+        counts[int.from_bytes(hashed[:4], "big") % dimensions] += 1 if hashed[4] & 1 else -1
+    squared = sum(value * value for value in counts)
+    # The bounded integer norm reduction is exact in binary64; only sqrt and
+    # normalization round, as in the original NumPy feature implementation.
+    require(squared <= 2**53, "retained Circuit router numeric contract differs")
+    norm = math.sqrt(squared)
+    features = [value / norm if norm else 0.0 for value in counts] + [1.0]
+    require(route.get("features_digest") == digest(features), "retained Circuit router features differ")
+    require(route.get("reads") == "original visible task input only; no final outcome or reference",
+            "retained Circuit router input scope differs")
+    scores = route.get("scores")
+    require(type(scores) is list and len(scores) == len(graphs)
+            and all(type(value) is float and math.isfinite(value) for value in scores),
+            "retained Circuit router score differs")
+    intervals, products = [], []
+    unit = Fraction(1, 2**53)
+    subnormal = Fraction(1, 2**1074)
+    for row, observed in zip(weights, scores):
+        terms = [Fraction.from_float(float(weight)) * Fraction.from_float(feature)
+                 for weight, feature in zip(row, features)]
+        total, magnitude = sum(terms), sum(map(abs, terms))
+        require(magnitude <= Fraction.from_float(sys.float_info.max) / 2,
+                "retained Circuit router numeric contract differs")
+        if sum(term != 0 for term in terms) <= 1:
+            # Zero terms and addition of zero introduce no dot-reduction error.
+            rounded = Fraction.from_float(float(total))
+            lower = upper = rounded
+        else:
+            operations = 2 * len(terms)
+            denominator = 1 - operations * unit
+            error = (operations * unit * magnitude + operations * subnormal) / denominator
+            lower, upper = total - error, total + error
+        require(lower <= Fraction.from_float(observed) <= upper,
+                "retained Circuit router score differs")
+        intervals.append((lower, upper))
+        products.append(terms)
+    chosen = min(range(len(scores)), key=lambda index: (-scores[index], graphs[index]["graph_id"]))
+    require(route.get("graph_id") == graphs[chosen]["graph_id"],
+            "retained Circuit router selection differs")
+    low, high = intervals[chosen]
+    for index, (other_low, other_high) in enumerate(intervals):
+        if index == chosen:
+            continue
+        exact_tie = (scores[index] == scores[chosen]
+                     and (products[index] == products[chosen] or low == high == other_low == other_high))
+        require(exact_tie or low > other_high,
+                "retained Circuit router winner is numerically ambiguous")
+    expected_cost = dict(prompt_bytes=len(prompt.encode()), lexical_hashes=len(tokens),
+                         score_dot_mac=len(graphs) * len(features))
+    cost = route.get("cost")
+    require(type(cost) is dict and all(type(cost.get(key)) is int and cost[key] == value
+            for key, value in expected_cost.items()) and cost.get("full_operation_count_known") is False,
+            "retained Circuit router cost differs")
+    require(all(finite(cost.get(key)) and cost[key] >= 0 for key in ("wall_seconds", "cpu_seconds")),
+            "retained Circuit router timing differs")
+
+
 def circuit_dataflow_from_rows(prediction, bundle, graph, nodes):
     """Replay the frozen two-slot input/relay/final-output relation only.
 
     This is the retained local_last_answer_v1 contract. It neither executes
     archived evaluator code nor authenticates the recorded model generations.
-    Tokenizer execution and prompt-conditional router recomputation are outside
-    this structural readback.
+    Tokenizer execution remains outside this structural readback. The frozen
+    prompt router is independently checked after the dataflow relation.
     """
     require(len(nodes) == 2 and len(set(graph["path"])) == 2
             and graph.get("edges") in ([], ["answer"]),
@@ -110,6 +241,11 @@ def circuit_dataflow_from_rows(prediction, bundle, graph, nodes):
         "time_scope": "route and both local generations; excludes model load",
         "circuit_trace": prediction["circuit_trace"]}
     require(canonical(expected) == canonical(prediction), "retained Circuit final prediction differs")
+    route = prediction["circuit_trace"].get("route")
+    require(type(route) is dict and route.get("router_digest") == bundle["router_sha256"]
+            == digest(bundle["router"]) and route.get("graph_id") == graph["graph_id"],
+            "retained Circuit route identity differs")
+    circuit_router_from_rows(route, bundle["router"], initial["input"])
 
 
 def circuit_work_from_rows(prediction, bundle):
@@ -126,6 +262,7 @@ def circuit_work_from_rows(prediction, bundle):
             and graph in bundle["router"]["graphs"]
             and len(nodes) == len(graph["path"]), "retained Circuit node inventory differs")
     totals = dict(model_calls=len(nodes), input_tokens=0, output_tokens=0)
+    provider_times = []
     budget = bundle["budget"]
     require(type(budget["model_calls"]) is int and len(nodes) <= budget["model_calls"],
             "retained Circuit call budget differs")
@@ -150,9 +287,26 @@ def circuit_work_from_rows(prediction, bundle):
             totals[kind + "_tokens"] += len(tokens)
         require(digest(output["input_ids"]) == output.get("input_ids_sha256"),
                 "retained Circuit token identity differs")
+        circuit_generation_from_rows(output, bundle["models"][cell_id])
+        elapsed = output.get("elapsed_seconds")
+        require(_finite_nonnegative_seconds(elapsed), "retained Circuit node timing differs")
+        provider_times.append(elapsed)
     require(type(cost) is dict and all(type(cost.get(key)) is int
             and cost[key] == value and value < 2**64 for key, value in totals.items()),
             "retained Circuit row cost differs from node records")
+    # The frozen local_last_answer_v1 producer sums these serial generate/decode
+    # clocks in node order. They are nested observations, not independent CPU
+    # charges or authenticated physical cost, and must not be added to total time.
+    provider_seconds = sum(provider_times)
+    require(_finite_nonnegative_seconds(provider_seconds)
+            and _finite_nonnegative_seconds(cost.get("provider_seconds"))
+            and cost["provider_seconds"] == provider_seconds,
+            "retained Circuit provider timing differs")
+    require(type(cost.get("verifier_calls")) is int and cost["verifier_calls"] == 0,
+            "retained Circuit verifier count differs")
+    require(_finite_nonnegative_seconds(prediction.get("elapsed_seconds"))
+            and prediction["elapsed_seconds"] >= provider_seconds,
+            "retained Circuit elapsed timing differs")
     circuit_dataflow_from_rows(prediction, bundle, graph, nodes)
     return totals
 
