@@ -185,7 +185,7 @@ jobs:
       matrix:
         source: [head, prospective-merge]
     env:
-      W1_CLOSURE_ROSTER_SHA256: f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed
+      W1_CLOSURE_ROSTER_SHA256: 068b53882fa09e563037e9f03be1ba71355ebcae4ffccf9d7dd5b3820faa7d30
       SOURCE_KIND: ${{ matrix.source }}
       EXPECTED_SOURCE: ${{ matrix.source == 'head' && github.event.pull_request.head.sha || github.sha }}
       EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
