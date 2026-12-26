@@ -1,0 +1,255 @@
+{
+  "binary_sha256": "3798e55d88220f9883cc4d0b69f8f334aa3a059d6ab132b61ded1042faa87ae4",
+  "cargo": [
+    "cargo",
+    "build",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--locked",
+    "--offline",
+    "--profile",
+    "test",
+    "-p",
+    "trnm-pon-node",
+    "--lib",
+    "--message-format=json-render-diagnostics"
+  ],
+  "flags": [
+    "--edition",
+    "2021",
+    "-C",
+    "opt-level=2",
+    "-C",
+    "codegen-units=1",
+    "-C",
+    "debug-assertions=yes",
+    "-C",
+    "overflow-checks=yes",
+    "-C",
+    "debuginfo=0"
+  ],
+  "inputs": {
+    "build_helper": "9545927c737801c2735f391bfddf07f462854221ae4f2640774f35afa63a90eb",
+    "caller": "bc04cbb61f2a426a74973ff25a6c3b13d9a79bd4c5307359ebbb6cce33c8006f",
+    "driver": "bd6072ffab9558def12b0f111060d5d2e7c2b3a694a149b15c7febe1affc2e8c",
+    "pins": {
+      "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+      "tests/experiments/two_node_replay/replay.rs": "80acf0cb1c0716420e44887b4a94a6981039a77ff53c8c150a5a90dc7354d1f8",
+      "trillionnium/Cargo.lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+      "trillionnium/Cargo.toml": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+      "trillionnium/crates/trnm-pon-node/src/consensus.rs": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d",
+      "trillionnium/crates/trnm-pon-node/src/store.rs": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820"
+    }
+  },
+  "linked_sha256": {
+    "hex": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "rustix": "a86b96c5fa56d6022bd87e08249f6ba5425e42aada5123d0f8bd436e1aa72f33",
+    "tempfile": "05818ba60d4053a1d9b2fb659cf0533a0b32a669406307cab09ae2d2d20fb848",
+    "trnm_crypto_primitives": "1453fe74f58becc438af3426fdfa3a05aa698d45c9b4973d83de32f40f67f3a9",
+    "trnm_pon_node": "b6be5e493c097fbe480bcf253f5b98f11f75448f955085b79f54329951a3ecd8",
+    "trnm_protocol": "4a27f2b39b712ef19463408c9154dc1e4e6df05a565e70c3b65e0b6c45741a49"
+  },
+  "node_profile": {
+    "debug_assertions": true,
+    "debuginfo": 0,
+    "opt_level": "3",
+    "overflow_checks": true,
+    "test": false
+  },
+  "runs": [
+    {
+      "exit": 0,
+      "stdout": "3c17465b993537513521e7ca67bb53894ff9fda20d7195264324742ce349935d"
+    },
+    {
+      "exit": 0,
+      "stdout": "9be31617e255467a324c36cef6e34b21d9528bcc799821de913fd82f24d7f6b7"
+    },
+    {
+      "exit": 0,
+      "stdout": "a657db07ffedb8080c945cf5c41b565e1a87ac8162e457c2bee51bc6553cb18d"
+    },
+    {
+      "exit": 0,
+      "stdout": "5be199e784a53d915d727175fe6893fe4829e3c2356a1a12428fab6ed050ac3f"
+    },
+    {
+      "exit": 0,
+      "stdout": "daf5ed1f56d6eea72fe7c992deb2c7e5547614390812c75af52dc5a3883754d7"
+    },
+    {
+      "exit": 0,
+      "stdout": "1989bf6d478f9ebacb8423c43d87127a3149fe46c4cb923e6dd6e4e33bd1de6a"
+    },
+    {
+      "exit": 0,
+      "stdout": "63441c8b4d58461e13a86abe4991238f11df761a787684c8231d9de5baf9c21c"
+    },
+    {
+      "exit": 0,
+      "stdout": "21e0c76285220fa1e8734dd6952b90bba1bdcdd1cba9928ec16cf9532a259619"
+    },
+    {
+      "exit": 0,
+      "stdout": "6c6d08050dc5d09916f25e6f74c4bc2f47688a62c1dd0028f95dad01b62235fb"
+    },
+    {
+      "exit": 0,
+      "stdout": "1ac6c44647ee0fa08acb240460e7a99d7910ec85b9b74260186e8a29b8c34f96"
+    },
+    {
+      "exit": 0,
+      "stdout": "5984186e01deee77697715ad3b8b3b7d59fbeb5ca12a034c5c5dea5ec07d3fbb"
+    },
+    {
+      "exit": 0,
+      "stdout": "4061e4a18d756c12582adbfbd3f50793b1f778c8f304dd870ce41e51fc7645ec"
+    },
+    {
+      "exit": 0,
+      "stdout": "cd5a77d2d20194f60c6468e6a6fcb795ba452f0f75d5590ce0d8c879358f9def"
+    },
+    {
+      "exit": 0,
+      "stdout": "736774c06a70bf6dcd93da6cd67129f1b2661dad356b538ec68b2eb87219190f"
+    },
+    {
+      "exit": 0,
+      "stdout": "b18fba2d0f7929d94424e3b89c478085002e7f879fc119944e1604da5d3d3bd0"
+    },
+    {
+      "exit": 0,
+      "stdout": "de11340e578aea8931ba09573d2dacce1242309d6b897254ab38041973a4303f"
+    },
+    {
+      "exit": 0,
+      "stdout": "eed44b9256673e9e9386f87d6d760b124dc53c8a830c35f3662f4055e16e113f"
+    },
+    {
+      "exit": 0,
+      "stdout": "437759d0f0c08c9bca21e3a30c070d40be4357053afe278934c646067b697cf7"
+    },
+    {
+      "exit": 0,
+      "stdout": "d9bc105f663b62503cbbdeeee174d3b81ea9316c12348f21c3eaa15959ad3db3"
+    },
+    {
+      "exit": 0,
+      "stdout": "19d9c6473b52dccfcf07e978619aa85975d3e096612c6d6c39eac27f67b0149b"
+    },
+    {
+      "exit": 0,
+      "stdout": "79e44363f6611add656664cb288dec2ea7069ada9882d535879faf73a5a0cc8b"
+    },
+    {
+      "exit": 0,
+      "stdout": "a5eed7dc256c35aecc52878184bc64ee142e2852b49dc4809ed12a7a7bc07c12"
+    },
+    {
+      "exit": 0,
+      "stdout": "cf8f0af751e7da0f5cc5c58749345240f65a97bed56f690219e888a4791c369d"
+    },
+    {
+      "exit": 0,
+      "stdout": "02fa1ba37da39187478785bcc37fc47f11b44729da4e640140a6fc67cb6ffeca"
+    },
+    {
+      "exit": 0,
+      "stdout": "d3a1fa9d8781ee83fdc3abd55c31478abf36b6d0eb1b8db4b72a0d324bd25082"
+    },
+    {
+      "exit": 0,
+      "stdout": "a7cdae4ed3792977d685833a220999afff0c3650ba384cd1e4d505c8969c9ecd"
+    },
+    {
+      "exit": 0,
+      "stdout": "5bdb624b5540a31c0efb9f63293d5a1435d75bb52ed07be409880a6dbc474231"
+    },
+    {
+      "exit": 0,
+      "stdout": "05b1f82a76a79fea46696550afd2ef5e6e62be7ee0a43dbf3fb2e30445a0131b"
+    },
+    {
+      "exit": 0,
+      "stdout": "d5e3743f57789b111ba0529f347ac942ecc870c68f121d7f03ed6568b90fd913"
+    },
+    {
+      "exit": 0,
+      "stdout": "e8f76550790c28d08c4a5f804dda596bf83a4c77c0a6d582e63185e34002aa0b"
+    },
+    {
+      "exit": 0,
+      "stdout": "898f1028051c030f02949d5ae8bec30c70c077bd63483cf5fe90f0cd4a095ae9"
+    },
+    {
+      "exit": 0,
+      "stdout": "e8295d1be2c0ad5b29c6de098a06bf0f3627839dabfcf8d1b59926fa034347c4"
+    },
+    {
+      "exit": 0,
+      "stdout": "4c9a634aa0e09b3f9810f00fe5b2421e8a7547d318e0d7a4f5e439595857bce6"
+    },
+    {
+      "exit": 0,
+      "stdout": "7b9551a04c8bd5ab32ffa46591b06b2723b3f2c2f8311ddca7515ad75691c398"
+    },
+    {
+      "exit": 0,
+      "stdout": "f9ac76da343b033131061b8d15c904310b8f776f58dfb0f8637a86300c82ce68"
+    },
+    {
+      "exit": 0,
+      "stdout": "ab38a645892953af0d439ec7d572968442e24011f56482eb6f465fafb9abdb3c"
+    },
+    {
+      "exit": 0,
+      "stdout": "6151c7689205196886dfd4c228cd06c27faf24bc65f94f1a5cf461ebbc7baaa6"
+    },
+    {
+      "exit": 0,
+      "stdout": "7323e0c332f67f99ba527287fb87d4704e02f6e0563ca68bd4cdbbaf9694d2e5"
+    },
+    {
+      "exit": 0,
+      "stdout": "7f3c8110661dd16c8ba58a30c665e56244dd6eeca28e1446fbf4eedf99dae2b2"
+    },
+    {
+      "exit": 0,
+      "stdout": "5ed645093cd5bcee39f782afb8775d61a37a15286b35cc480ec47e3334eb5f05"
+    },
+    {
+      "exit": 0,
+      "stdout": "2ba89812461af2e968cd13582cb31da9d9c0e62ccdaf8868132546e99569c52b"
+    },
+    {
+      "exit": 0,
+      "stdout": "d12333b31a62fe1378fd37cd77495495e9df404be91a7521df468c16194c1464"
+    },
+    {
+      "exit": 0,
+      "stdout": "883867c60c44ba9edbf439032f38bbb9d4ac429e160b6b32981091f3c51448f4"
+    },
+    {
+      "exit": 0,
+      "stdout": "96568cb5982c3902e108d5cf29094b689e756df69f427087fdc78591d3cc9b66"
+    },
+    {
+      "exit": 0,
+      "stdout": "ca3415645ece5c5d9ac337475a926e089b75226e8479427dd1c1a666ebd03829"
+    },
+    {
+      "exit": 0,
+      "stdout": "e984931824f58522315283930c75f44bf65e1e76f37ed939172961494f2babbc"
+    },
+    {
+      "exit": 0,
+      "stdout": "e1120fb78d958d073885fdb628385eaf7ce99cd08f74352c28cec5dda2ae4241"
+    },
+    {
+      "exit": 0,
+      "stdout": "160144cc7943c11e0a0cd19ca87e5debcfa67e81607a372dd5ea78a301d00f4f"
+    }
+  ],
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "transfer_source_sha256": "f069fa706fce5350fa98e98894a0912f68b2f916f70e64e89f322c96d3b00d3b"
+}
