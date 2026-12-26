@@ -1,0 +1,71 @@
+// Process ticks cover all local threads. Read only the user and system tick counts.
+fn cpu_ticks() -> u64 {
+    let fields = std::fs::read_to_string("/proc/self/stat").unwrap();
+    let tail = fields.rsplit_once(')').unwrap().1;
+    let mut values = tail.split_whitespace().skip(11);
+    let user: u64 = values.next().unwrap().parse().unwrap();
+    let kernel: u64 = values.next().unwrap().parse().unwrap();
+    user + kernel
+}
+
+const LIMIT_NS: u64 = 6_000_000_000;
+const ITEM_NS: u64 = 300_000_000;
+const REOPEN_NS: u64 = 300_000_000;
+
+fn checkpoint(h: u64, base: u64, step: u64) -> bool {
+    h >= base + 7 && (h - base - 7) % step == 0
+}
+
+fn reserved(from: u64, to: u64, base: u64, step: u64) -> u64 {
+    (from..=to).map(|h| ITEM_NS + if checkpoint(h, base, step) { REOPEN_NS } else { 0 }).sum()
+}
+
+struct Credits {
+    acked: u64,
+    ack: Receiver<u64>,
+    base: u64,
+    step: u64,
+    gate: bool,
+}
+
+impl Credits {
+    fn record(&mut self,h: u64) {
+        assert_eq!(h,self.acked + 1);
+        self.acked = h;
+    }
+
+    fn reserve(&mut self,anchor: Instant,h: u64,due: u64) -> [u64; 6] {
+        let seen=ns(anchor);
+        while let Ok(height)=self.ack.try_recv(){ self.record(height); }
+        let initial=self.acked;
+        let mut pending=reserved(self.acked+1,h,self.base,self.step);
+        while self.gate && pending>LIMIT_NS {
+            let height=self.ack.recv().unwrap();
+            self.record(height);
+            pending=reserved(self.acked+1,h,self.base,self.step);
+        }
+        assert!(self.acked<h);
+        [due,seen,initial,self.acked,pending,ns(anchor)]
+    }
+}
+
+// Existing completed groups stay in the application. The seven groups spanning
+// the handover are detached, checked, persisted, reloaded and checked again.
+fn handover(peer: Node,cfg:&Settings,live:&mut Vec<Batch>,done:&mut BTreeSet<Hash>,
+            view:&View,answer:&[Vec<u8>],anchor:Instant,epoch:u64,version:u64) -> (Node,Value) {
+    let before=done.len();
+    let mut portion=live.split_off(live.len()-7);
+    let mut credited=BTreeSet::new();
+    for &(tx,_) in &portion[0].queries {
+        assert!(done.remove(&tx));
+        assert!(credited.insert(tx));
+    }
+    for batch in portion.iter().skip(1) {
+        for &(tx,_) in &batch.queries { assert!(!done.contains(&tx)); }
+    }
+    let (node,p)=replace_owner(peer,cfg,&mut portion,&mut credited,view,answer,anchor,epoch,version);
+    for tx in credited { assert!(done.insert(tx)); }
+    assert_eq!(done.len(),before);
+    live.append(&mut portion);
+    (node,p)
+}
