@@ -1,0 +1,1227 @@
+{
+  "model_gate": false,
+  "panels": {
+    "ordinary_128": {
+      "any_price_folds": 4,
+      "folds": {
+        "mms_issue_gpt": {
+          "loss": {
+            "ceiling": 5915,
+            "exact": 2021,
+            "lost_correct": 215,
+            "rejected_wrong": 121,
+            "uncorrectable": 925,
+            "unnecessary": 3679
+          },
+          "prices": {
+            "dominated_by": {
+              "a": "flat",
+              "b": "raw",
+              "delta": {
+                "calls": "-602",
+                "right": "32",
+                "unneeded": "-387",
+                "wrong": "-247"
+              },
+              "p": "0"
+            },
+            "win_all": null,
+            "win_flat": null,
+            "win_including_always_tool": null,
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "794/3679"
+            }
+          }
+        },
+        "mms_issue_o4": {
+          "loss": {
+            "ceiling": 5795,
+            "exact": 3846,
+            "lost_correct": 398,
+            "rejected_wrong": 995,
+            "uncorrectable": 1801,
+            "unnecessary": 1551
+          },
+          "prices": {
+            "dominated_by": {
+              "a": "flat",
+              "b": "local",
+              "delta": {
+                "calls": "-157",
+                "right": "61",
+                "unneeded": "-126",
+                "wrong": "-92"
+              },
+              "p": "0"
+            },
+            "win_all": null,
+            "win_flat": {
+              "allow_zero": false,
+              "lower": "100/141",
+              "upper": null
+            },
+            "win_including_always_tool": null,
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "449/517"
+            }
+          }
+        },
+        "mobile_data_issue_gpt": {
+          "loss": {
+            "ceiling": 4618,
+            "exact": 3054,
+            "lost_correct": 839,
+            "rejected_wrong": 394,
+            "uncorrectable": 564,
+            "unnecessary": 725
+          },
+          "prices": {
+            "dominated_by": null,
+            "win_all": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "71/188"
+            },
+            "win_flat": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "247/569"
+            },
+            "win_including_always_tool": null,
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "863/725"
+            }
+          }
+        },
+        "mobile_data_issue_o4": {
+          "loss": {
+            "ceiling": 4020,
+            "exact": 3126,
+            "lost_correct": 499,
+            "rejected_wrong": 975,
+            "uncorrectable": 1294,
+            "unnecessary": 395
+          },
+          "prices": {
+            "dominated_by": null,
+            "win_all": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "45/92"
+            },
+            "win_flat": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "45/92"
+            },
+            "win_including_always_tool": {
+              "allow_zero": false,
+              "lower": "499/2257",
+              "upper": "45/92"
+            },
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "11/5"
+            }
+          }
+        },
+        "service_issue_gpt": {
+          "loss": {
+            "ceiling": 2778,
+            "exact": 2151,
+            "lost_correct": 369,
+            "rejected_wrong": 448,
+            "uncorrectable": 770,
+            "unnecessary": 258
+          },
+          "prices": {
+            "dominated_by": null,
+            "win_all": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "77/75"
+            },
+            "win_flat": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "77/75"
+            },
+            "win_including_always_tool": {
+              "allow_zero": false,
+              "lower": "369/1496",
+              "upper": "77/75"
+            },
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "655/258"
+            }
+          }
+        },
+        "service_issue_o4": {
+          "loss": {
+            "ceiling": 2335,
+            "exact": 1756,
+            "lost_correct": 377,
+            "rejected_wrong": 565,
+            "uncorrectable": 895,
+            "unnecessary": 202
+          },
+          "prices": {
+            "dominated_by": null,
+            "win_all": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "27/22"
+            },
+            "win_flat": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "27/22"
+            },
+            "win_including_always_tool": {
+              "allow_zero": false,
+              "lower": "377/1132",
+              "upper": "27/22"
+            },
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "312/101"
+            }
+          }
+        }
+      },
+      "loss": {
+        "ceiling": 25461,
+        "exact": 15954,
+        "lost_correct": 2697,
+        "rejected_wrong": 3498,
+        "uncorrectable": 6249,
+        "unnecessary": 6810
+      },
+      "positions": 15855,
+      "prices": {
+        "dominated_by": {
+          "a": "flat",
+          "b": "tool",
+          "delta": {
+            "calls": "-6486/13",
+            "right": "4/13",
+            "unneeded": "-880/13",
+            "wrong": "-5610/13"
+          },
+          "p": "11/13"
+        },
+        "win_all": {
+          "allow_zero": true,
+          "lower": "0",
+          "upper": "35/146"
+        },
+        "win_flat": {
+          "allow_zero": true,
+          "lower": "0",
+          "upper": "35/146"
+        },
+        "win_including_always_tool": null,
+        "win_reply": {
+          "allow_zero": true,
+          "lower": "0",
+          "upper": "2576/3405"
+        }
+      },
+      "scored_predictions": 31710,
+      "totals": {
+        "flat": {
+          "calls": 11033,
+          "exact": 17508,
+          "missed": 7831,
+          "right": 4662,
+          "unneeded": 4766,
+          "wrong": 1605
+        },
+        "frozen": {
+          "calls": 18540,
+          "exact": 13834,
+          "missed": 4784,
+          "right": 5448,
+          "unneeded": 9226,
+          "wrong": 3866
+        },
+        "local": {
+          "calls": 12342,
+          "exact": 16358,
+          "missed": 7525,
+          "right": 4515,
+          "unneeded": 5769,
+          "wrong": 2058
+        },
+        "pooled": {
+          "calls": 18700,
+          "exact": 14173,
+          "missed": 4558,
+          "right": 5721,
+          "unneeded": 9160,
+          "wrong": 3819
+        },
+        "raw": {
+          "calls": 13883,
+          "exact": 16077,
+          "missed": 6694,
+          "right": 4944,
+          "unneeded": 6479,
+          "wrong": 2460
+        },
+        "reply": {
+          "calls": 0,
+          "exact": 17612,
+          "missed": 14098,
+          "right": 0,
+          "unneeded": 0,
+          "wrong": 0
+        },
+        "soft": {
+          "calls": 14713,
+          "exact": 15954,
+          "missed": 6195,
+          "right": 5152,
+          "unneeded": 6810,
+          "wrong": 2751
+        },
+        "tool": {
+          "calls": 31710,
+          "exact": 7849,
+          "missed": 0,
+          "right": 7849,
+          "unneeded": 17612,
+          "wrong": 6249
+        }
+      },
+      "wins": {
+        "flat": 2,
+        "joint": 1,
+        "local": 3,
+        "raw": 3,
+        "reply": 4,
+        "tools": 4
+      }
+    },
+    "ordinary_all": {
+      "any_price_folds": 2,
+      "folds": {
+        "mms_issue_gpt": {
+          "loss": {
+            "ceiling": 6146,
+            "exact": 4202,
+            "lost_correct": 632,
+            "rejected_wrong": 676,
+            "uncorrectable": 694,
+            "unnecessary": 1312
+          },
+          "prices": {
+            "dominated_by": null,
+            "win_all": null,
+            "win_flat": {
+              "allow_zero": false,
+              "lower": "66/361",
+              "upper": null
+            },
+            "win_including_always_tool": null,
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "19/41"
+            }
+          }
+        },
+        "mms_issue_o4": {
+          "loss": {
+            "ceiling": 5990,
+            "exact": 4542,
+            "lost_correct": 687,
+            "rejected_wrong": 1249,
+            "uncorrectable": 1606,
+            "unnecessary": 761
+          },
+          "prices": {
+            "dominated_by": {
+              "a": "flat",
+              "b": "reply",
+              "delta": {
+                "calls": "-61",
+                "right": "37/31",
+                "unneeded": "-611/31",
+                "wrong": "-1317/31"
+              },
+              "p": "30/31"
+            },
+            "win_all": null,
+            "win_flat": {
+              "allow_zero": false,
+              "lower": "43/5",
+              "upper": null
+            },
+            "win_including_always_tool": null,
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "1253/761"
+            }
+          }
+        },
+        "mobile_data_issue_gpt": {
+          "loss": {
+            "ceiling": 4270,
+            "exact": 3328,
+            "lost_correct": 423,
+            "rejected_wrong": 745,
+            "uncorrectable": 912,
+            "unnecessary": 519
+          },
+          "prices": {
+            "dominated_by": null,
+            "win_all": {
+              "allow_zero": false,
+              "lower": "21/43",
+              "upper": "95/74"
+            },
+            "win_flat": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "95/74"
+            },
+            "win_including_always_tool": {
+              "allow_zero": false,
+              "lower": "21/43",
+              "upper": "95/74"
+            },
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "931/519"
+            }
+          }
+        },
+        "mobile_data_issue_o4": {
+          "loss": {
+            "ceiling": 3936,
+            "exact": 3208,
+            "lost_correct": 262,
+            "rejected_wrong": 968,
+            "uncorrectable": 1378,
+            "unnecessary": 466
+          },
+          "prices": {
+            "dominated_by": {
+              "a": "local",
+              "b": "raw",
+              "delta": {
+                "calls": "-354/11",
+                "right": "4/11",
+                "unneeded": "-163/11",
+                "wrong": "-195/11"
+              },
+              "p": "10/11"
+            },
+            "win_all": null,
+            "win_flat": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "74/121"
+            },
+            "win_including_always_tool": null,
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "511/233"
+            }
+          }
+        },
+        "service_issue_gpt": {
+          "loss": {
+            "ceiling": 2641,
+            "exact": 2206,
+            "lost_correct": 145,
+            "rejected_wrong": 442,
+            "uncorrectable": 907,
+            "unnecessary": 290
+          },
+          "prices": {
+            "dominated_by": {
+              "a": "flat",
+              "b": "local",
+              "delta": {
+                "calls": "-159/2",
+                "right": "15/2",
+                "unneeded": "-26",
+                "wrong": "-61"
+              },
+              "p": "1/2"
+            },
+            "win_all": null,
+            "win_flat": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "5/82"
+            },
+            "win_including_always_tool": null,
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "371/145"
+            }
+          }
+        },
+        "service_issue_o4": {
+          "loss": {
+            "ceiling": 2234,
+            "exact": 1807,
+            "lost_correct": 195,
+            "rejected_wrong": 568,
+            "uncorrectable": 996,
+            "unnecessary": 232
+          },
+          "prices": {
+            "dominated_by": null,
+            "win_all": {
+              "allow_zero": false,
+              "lower": "2",
+              "upper": "705/232"
+            },
+            "win_flat": {
+              "allow_zero": false,
+              "lower": "2",
+              "upper": null
+            },
+            "win_including_always_tool": {
+              "allow_zero": false,
+              "lower": "2",
+              "upper": "705/232"
+            },
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "705/232"
+            }
+          }
+        }
+      },
+      "loss": {
+        "ceiling": 25217,
+        "exact": 19293,
+        "lost_correct": 2344,
+        "rejected_wrong": 4648,
+        "uncorrectable": 6493,
+        "unnecessary": 3580
+      },
+      "positions": 15855,
+      "prices": {
+        "dominated_by": null,
+        "win_all": {
+          "allow_zero": false,
+          "lower": "34/63",
+          "upper": "5261/3580"
+        },
+        "win_flat": {
+          "allow_zero": true,
+          "lower": "0",
+          "upper": null
+        },
+        "win_including_always_tool": {
+          "allow_zero": false,
+          "lower": "34/63",
+          "upper": "5261/3580"
+        },
+        "win_reply": {
+          "allow_zero": true,
+          "lower": "0",
+          "upper": "5261/3580"
+        }
+      },
+      "scored_predictions": 31710,
+      "totals": {
+        "flat": {
+          "calls": 10397,
+          "exact": 18897,
+          "missed": 7616,
+          "right": 5200,
+          "unneeded": 3915,
+          "wrong": 1282
+        },
+        "frozen": {
+          "calls": 18540,
+          "exact": 13795,
+          "missed": 4784,
+          "right": 5409,
+          "unneeded": 9226,
+          "wrong": 3905
+        },
+        "local": {
+          "calls": 11316,
+          "exact": 19148,
+          "missed": 6677,
+          "right": 5431,
+          "unneeded": 3895,
+          "wrong": 1990
+        },
+        "pooled": {
+          "calls": 13476,
+          "exact": 17425,
+          "missed": 6332,
+          "right": 5523,
+          "unneeded": 5710,
+          "wrong": 2243
+        },
+        "raw": {
+          "calls": 12330,
+          "exact": 18606,
+          "missed": 6342,
+          "right": 5568,
+          "unneeded": 4574,
+          "wrong": 2188
+        },
+        "reply": {
+          "calls": 0,
+          "exact": 17612,
+          "missed": 14098,
+          "right": 0,
+          "unneeded": 0,
+          "wrong": 0
+        },
+        "soft": {
+          "calls": 10686,
+          "exact": 19293,
+          "missed": 6992,
+          "right": 5261,
+          "unneeded": 3580,
+          "wrong": 1845
+        },
+        "tool": {
+          "calls": 31710,
+          "exact": 7605,
+          "missed": 0,
+          "right": 7605,
+          "unneeded": 17612,
+          "wrong": 6493
+        }
+      },
+      "wins": {
+        "flat": 3,
+        "joint": 1,
+        "local": 4,
+        "raw": 4,
+        "reply": 5,
+        "tools": 3
+      }
+    },
+    "workflow_128": {
+      "any_price_folds": 4,
+      "folds": {
+        "mms_issue_gpt": {
+          "loss": {
+            "ceiling": 6023,
+            "exact": 1945,
+            "lost_correct": 243,
+            "rejected_wrong": 156,
+            "uncorrectable": 741,
+            "unnecessary": 3835
+          },
+          "prices": {
+            "dominated_by": {
+              "a": "flat",
+              "b": "raw",
+              "delta": {
+                "calls": "-302",
+                "right": "85",
+                "unneeded": "-346",
+                "wrong": "-41"
+              },
+              "p": "0"
+            },
+            "win_all": null,
+            "win_flat": null,
+            "win_including_always_tool": null,
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "626/3835"
+            }
+          }
+        },
+        "mms_issue_o4": {
+          "loss": {
+            "ceiling": 5168,
+            "exact": 2111,
+            "lost_correct": 83,
+            "rejected_wrong": 85,
+            "uncorrectable": 462,
+            "unnecessary": 2974
+          },
+          "prices": {
+            "dominated_by": {
+              "a": "flat",
+              "b": "local",
+              "delta": {
+                "calls": "-326",
+                "right": "17",
+                "unneeded": "-239",
+                "wrong": "-104"
+              },
+              "p": "0"
+            },
+            "win_all": null,
+            "win_flat": null,
+            "win_including_always_tool": null,
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "945/2974"
+            }
+          }
+        },
+        "mobile_data_issue_gpt": {
+          "loss": {
+            "ceiling": 4707,
+            "exact": 2541,
+            "lost_correct": 1188,
+            "rejected_wrong": 661,
+            "uncorrectable": 873,
+            "unnecessary": 978
+          },
+          "prices": {
+            "dominated_by": {
+              "a": "flat",
+              "b": "tool",
+              "delta": {
+                "calls": "-1177/5",
+                "right": "336/5",
+                "unneeded": "-290",
+                "wrong": "-63/5"
+              },
+              "p": "4/5"
+            },
+            "win_all": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "139/685"
+            },
+            "win_flat": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "71/279"
+            },
+            "win_including_always_tool": null,
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "643/978"
+            }
+          }
+        },
+        "mobile_data_issue_o4": {
+          "loss": {
+            "ceiling": 3600,
+            "exact": 2410,
+            "lost_correct": 236,
+            "rejected_wrong": 353,
+            "uncorrectable": 524,
+            "unnecessary": 954
+          },
+          "prices": {
+            "dominated_by": null,
+            "win_all": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "94/609"
+            },
+            "win_flat": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "125/772"
+            },
+            "win_including_always_tool": {
+              "allow_zero": false,
+              "lower": "118/881",
+              "upper": "94/609"
+            },
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "36/53"
+            }
+          }
+        },
+        "service_issue_gpt": {
+          "loss": {
+            "ceiling": 2285,
+            "exact": 1236,
+            "lost_correct": 316,
+            "rejected_wrong": 400,
+            "uncorrectable": 609,
+            "unnecessary": 733
+          },
+          "prices": {
+            "dominated_by": {
+              "a": "flat",
+              "b": "tool",
+              "delta": {
+                "calls": "-919/4",
+                "right": "127/4",
+                "unneeded": "-441/2",
+                "wrong": "-41"
+              },
+              "p": "3/4"
+            },
+            "win_all": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "51/523"
+            },
+            "win_flat": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "63/599"
+            },
+            "win_including_always_tool": null,
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "321/733"
+            }
+          }
+        },
+        "service_issue_o4": {
+          "loss": {
+            "ceiling": 1873,
+            "exact": 1333,
+            "lost_correct": 105,
+            "rejected_wrong": 203,
+            "uncorrectable": 441,
+            "unnecessary": 435
+          },
+          "prices": {
+            "dominated_by": null,
+            "win_all": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "13/101"
+            },
+            "win_flat": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "13/101"
+            },
+            "win_including_always_tool": {
+              "allow_zero": false,
+              "lower": "105/851",
+              "upper": "13/101"
+            },
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "482/435"
+            }
+          }
+        }
+      },
+      "loss": {
+        "ceiling": 23656,
+        "exact": 11576,
+        "lost_correct": 2171,
+        "rejected_wrong": 1858,
+        "uncorrectable": 3650,
+        "unnecessary": 9909
+      },
+      "positions": 13653,
+      "prices": {
+        "dominated_by": {
+          "a": "flat",
+          "b": "tool",
+          "delta": {
+            "calls": "-650/3",
+            "right": "1451/3",
+            "unneeded": "-1895/3",
+            "wrong": "-206/3"
+          },
+          "p": "2/3"
+        },
+        "win_all": {
+          "allow_zero": true,
+          "lower": "0",
+          "upper": "360/4903"
+        },
+        "win_flat": {
+          "allow_zero": true,
+          "lower": "0",
+          "upper": "360/4903"
+        },
+        "win_including_always_tool": null,
+        "win_reply": {
+          "allow_zero": true,
+          "lower": "0",
+          "upper": "3665/9909"
+        }
+      },
+      "scored_predictions": 27306,
+      "totals": {
+        "flat": {
+          "calls": 9071,
+          "exact": 16119,
+          "missed": 5421,
+          "right": 3305,
+          "unneeded": 5006,
+          "wrong": 760
+        },
+        "frozen": {
+          "calls": 17960,
+          "exact": 10638,
+          "missed": 2778,
+          "right": 4070,
+          "unneeded": 11252,
+          "wrong": 2638
+        },
+        "local": {
+          "calls": 11927,
+          "exact": 13566,
+          "missed": 5016,
+          "right": 3203,
+          "unneeded": 7457,
+          "wrong": 1267
+        },
+        "pooled": {
+          "calls": 17958,
+          "exact": 10764,
+          "missed": 2742,
+          "right": 4158,
+          "unneeded": 11214,
+          "wrong": 2586
+        },
+        "raw": {
+          "calls": 12054,
+          "exact": 14096,
+          "missed": 4618,
+          "right": 3462,
+          "unneeded": 7186,
+          "wrong": 1406
+        },
+        "reply": {
+          "calls": 0,
+          "exact": 17820,
+          "missed": 9486,
+          "right": 0,
+          "unneeded": 0,
+          "wrong": 0
+        },
+        "soft": {
+          "calls": 15366,
+          "exact": 11576,
+          "missed": 4029,
+          "right": 3665,
+          "unneeded": 9909,
+          "wrong": 1792
+        },
+        "tool": {
+          "calls": 27306,
+          "exact": 5836,
+          "missed": 0,
+          "right": 5836,
+          "unneeded": 17820,
+          "wrong": 3650
+        }
+      },
+      "wins": {
+        "flat": 0,
+        "joint": 0,
+        "local": 0,
+        "raw": 0,
+        "reply": 1,
+        "tools": 4
+      }
+    },
+    "workflow_all": {
+      "any_price_folds": 1,
+      "folds": {
+        "mms_issue_gpt": {
+          "loss": {
+            "ceiling": 6148,
+            "exact": 4004,
+            "lost_correct": 541,
+            "rejected_wrong": 592,
+            "uncorrectable": 616,
+            "unnecessary": 1603
+          },
+          "prices": {
+            "dominated_by": null,
+            "win_all": null,
+            "win_flat": {
+              "allow_zero": false,
+              "lower": "36/163",
+              "upper": null
+            },
+            "win_including_always_tool": null,
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "453/1603"
+            }
+          }
+        },
+        "mms_issue_o4": {
+          "loss": {
+            "ceiling": 5285,
+            "exact": 3910,
+            "lost_correct": 224,
+            "rejected_wrong": 313,
+            "uncorrectable": 345,
+            "unnecessary": 1151
+          },
+          "prices": {
+            "dominated_by": null,
+            "win_all": null,
+            "win_flat": null,
+            "win_including_always_tool": null,
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "921/1151"
+            }
+          }
+        },
+        "mobile_data_issue_gpt": {
+          "loss": {
+            "ceiling": 4397,
+            "exact": 3114,
+            "lost_correct": 717,
+            "rejected_wrong": 921,
+            "uncorrectable": 1183,
+            "unnecessary": 566
+          },
+          "prices": {
+            "dominated_by": null,
+            "win_all": {
+              "allow_zero": false,
+              "lower": "27/32",
+              "upper": "402/283"
+            },
+            "win_flat": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": null
+            },
+            "win_including_always_tool": {
+              "allow_zero": false,
+              "lower": "27/32",
+              "upper": "402/283"
+            },
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "402/283"
+            }
+          }
+        },
+        "mobile_data_issue_o4": {
+          "loss": {
+            "ceiling": 3629,
+            "exact": 2799,
+            "lost_correct": 202,
+            "rejected_wrong": 383,
+            "uncorrectable": 495,
+            "unnecessary": 628
+          },
+          "prices": {
+            "dominated_by": {
+              "a": "flat",
+              "b": "local",
+              "delta": {
+                "calls": "-77",
+                "right": "5",
+                "unneeded": "-38",
+                "wrong": "-44"
+              },
+              "p": "1"
+            },
+            "win_all": null,
+            "win_flat": null,
+            "win_including_always_tool": null,
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "711/628"
+            }
+          }
+        },
+        "service_issue_gpt": {
+          "loss": {
+            "ceiling": 2220,
+            "exact": 1366,
+            "lost_correct": 187,
+            "rejected_wrong": 401,
+            "uncorrectable": 674,
+            "unnecessary": 667
+          },
+          "prices": {
+            "dominated_by": {
+              "a": "flat",
+              "b": "local",
+              "delta": {
+                "calls": "-223",
+                "right": "31",
+                "unneeded": "-93",
+                "wrong": "-161"
+              },
+              "p": "1"
+            },
+            "win_all": null,
+            "win_flat": null,
+            "win_including_always_tool": null,
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "385/667"
+            }
+          }
+        },
+        "service_issue_o4": {
+          "loss": {
+            "ceiling": 1849,
+            "exact": 1437,
+            "lost_correct": 27,
+            "rejected_wrong": 173,
+            "uncorrectable": 465,
+            "unnecessary": 385
+          },
+          "prices": {
+            "dominated_by": {
+              "a": "flat",
+              "b": "raw",
+              "delta": {
+                "calls": "-5",
+                "right": "15",
+                "unneeded": "-14",
+                "wrong": "-6"
+              },
+              "p": "0"
+            },
+            "win_all": null,
+            "win_flat": null,
+            "win_including_always_tool": null,
+            "win_reply": {
+              "allow_zero": true,
+              "lower": "0",
+              "upper": "536/385"
+            }
+          }
+        }
+      },
+      "loss": {
+        "ceiling": 23528,
+        "exact": 16630,
+        "lost_correct": 1898,
+        "rejected_wrong": 2783,
+        "uncorrectable": 3778,
+        "unnecessary": 5000
+      },
+      "positions": 13653,
+      "prices": {
+        "dominated_by": null,
+        "win_all": null,
+        "win_flat": {
+          "allow_zero": false,
+          "lower": "189/737",
+          "upper": null
+        },
+        "win_including_always_tool": null,
+        "win_reply": {
+          "allow_zero": true,
+          "lower": "0",
+          "upper": "381/500"
+        }
+      },
+      "scored_predictions": 27306,
+      "totals": {
+        "flat": {
+          "calls": 10417,
+          "exact": 16082,
+          "missed": 4806,
+          "right": 3999,
+          "unneeded": 5737,
+          "wrong": 681
+        },
+        "frozen": {
+          "calls": 17960,
+          "exact": 10744,
+          "missed": 2778,
+          "right": 4176,
+          "unneeded": 11252,
+          "wrong": 2532
+        },
+        "local": {
+          "calls": 9931,
+          "exact": 16666,
+          "missed": 4584,
+          "right": 3875,
+          "unneeded": 5029,
+          "wrong": 1027
+        },
+        "pooled": {
+          "calls": 13869,
+          "exact": 13144,
+          "missed": 4173,
+          "right": 3880,
+          "unneeded": 8556,
+          "wrong": 1433
+        },
+        "raw": {
+          "calls": 12332,
+          "exact": 15611,
+          "missed": 3684,
+          "right": 4321,
+          "unneeded": 6530,
+          "wrong": 1481
+        },
+        "reply": {
+          "calls": 0,
+          "exact": 17820,
+          "missed": 9486,
+          "right": 0,
+          "unneeded": 0,
+          "wrong": 0
+        },
+        "soft": {
+          "calls": 9805,
+          "exact": 16630,
+          "missed": 4681,
+          "right": 3810,
+          "unneeded": 5000,
+          "wrong": 995
+        },
+        "tool": {
+          "calls": 27306,
+          "exact": 5708,
+          "missed": 0,
+          "right": 5708,
+          "unneeded": 17820,
+          "wrong": 3778
+        }
+      },
+      "wins": {
+        "flat": 2,
+        "joint": 1,
+        "local": 3,
+        "raw": 3,
+        "reply": 3,
+        "tools": 1
+      }
+    }
+  },
+  "payment": false,
+  "score": "9bd197f40838d9f99d4a60b7966e772e8a0d72233107cd2ef1887dab8098a392"
+}
