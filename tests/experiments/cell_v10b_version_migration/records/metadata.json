@@ -1,0 +1,48 @@
+{
+  "binary": "106cd2d16d15f5fadd7608b83e592e72402f1a89736fc50a19e1c4335867124a",
+  "files": {
+    "round-0.txt": "22fa50aa8adc61ebca421769c984e1f2cd303434b3ee611058cd6a4787a4a4f0",
+    "round-1.txt": "5e8a557082b2df085a601a1906036ae1dcef7fa10b3ec94e9f8af97e08aefa1f",
+    "round-2.txt": "0c6e57f3c99d1fd686cb9ec1efa1b908cf7d8e534e75b877673dc49a9379a24c",
+    "round-3.txt": "5f90668619394a72189a621295b9664e14577f549ebce894a8fb2ae219161e48"
+  },
+  "flags": [
+    "--edition=2021",
+    "-Copt-level=2",
+    "-Ccodegen-units=1",
+    "-Coverflow-checks=yes"
+  ],
+  "helpers": {
+    "driver.rs": "c1b6f5419dd112b8328fdba2aca14e908d5b7d48fbda172b7b8a04c9079970d2",
+    "fixture.rs": "43861f864282d53566e9154ed035d5383061aea1d5f8d6e4a7e2734f3e1e06ae",
+    "foundation.rs": "81b5c796c336b5001f5e785e0f895da26417abf5ce8b5e03f09573ca55a83134",
+    "helpers.rs": "9b9506b10930f8fc4d6bcaef96c14881949c763f63c3dc4f1c042545ea4f83ab",
+    "migrate.rs": "b11e9a75886bb51d900e6811766b972ac6b1d4828d3b9bc1646d0c4184362275",
+    "restore.rs": "facf01608391389baadec8f0bc919a6ecac323b88a36dec72f479e258e390e4e",
+    "shared.rs": "6c411f3e9c130d1d7b628684b9dbff97da485e52933c0cc653651b397bd474c6"
+  },
+  "libs": {
+    "libhex-2fc7d26d85c71ab4.rlib": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "librustix-a1af3d27a12e026b.rlib": "a86b96c5fa56d6022bd87e08249f6ba5425e42aada5123d0f8bd436e1aa72f33",
+    "libserde_json-9733387d040083fa.rlib": "a602a1ec42d3302424563a86f85ea025fb7a728c9374b7a3db11c0b353427c17",
+    "libsha2-9f922834f7213f62.rlib": "0221958ab46b532ab9bec8ca65b9dbd6518f1e94f8a4d6a23832a576f59f4d0c",
+    "libtempfile-3eeabcd6c176d59d.rlib": "c0020252622d013dc29c609e35a8232590d335eb0e13c769a9df962fe137261a",
+    "libtrnm_data_availability-20820597bacddc51.rlib": "b860e562fdad6713ea98a45879ae3626bd6362e55be3b96157d2af6c7de567ad"
+  },
+  "nice": 10,
+  "python": "3.14.4",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "scripts": {
+    "cases.py": "d6a328808e59d3f00ad98a047ed44aba04160177c6fa9e2e6b78a321f87d61f5",
+    "migrate.rs": "b11e9a75886bb51d900e6811766b972ac6b1d4828d3b9bc1646d0c4184362275",
+    "study_cases.py": "c052af14439cafeb9cfcea9db6b2936d471608b0041b5848cb1f963deb8066e2"
+  },
+  "smoke": false,
+  "source": {
+    "files": 322,
+    "listing": "8bbc7a665ebeaa7d57ae0776fbbadb71d111b329b301e058a9a1e5641e19d0a1",
+    "lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+    "sha": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+    "tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51"
+  }
+}
