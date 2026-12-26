@@ -828,3 +828,317 @@ fn actual_inspection_owner_cold_reopen_preserves_metadata_and_selection() {
     assert_eq!(reopened, observed);
     assert_eq!(f.owner.snapshot().unwrap(), selected);
 }
+
+/// Build a new, independently authored manifest under the same inspection anchor.
+/// The real owner binds the selected payload; the caller cannot choose its pins.
+fn current_inspection_successor(f: &F, payload: &[u8]) -> CellVersionManifestV1 {
+    use trnm_data_availability::cell::{
+        CellCacheConfigV4, CellClosureFileV1, CellModelReleaseRootV1, CellReleaseClosureV1,
+        CellStoreV1,
+    };
+    let original = &f.version;
+    let path = f._temp.path().join("fresh-inspection-successor.json");
+    std::fs::write(&path, payload).unwrap();
+    let store = CellStoreV1::open(
+        &f._temp.path().join("fresh-inspection-content.sqlite"),
+        CellCacheConfigV4 {
+            max_database_bytes: 4 * 1024 * 1024,
+            max_logical_bytes: 1024 * 1024,
+            max_chunk_rows: 64,
+            max_manifest_rows: 16,
+        },
+    )
+    .unwrap();
+    let previous = original.model().closure();
+    let mut context = previous.release().context().clone();
+    context.parent = original.model().id();
+    let manifest = store.pack_file(&path, context.clone(), 16_384).unwrap();
+    let file = &previous.files()[0];
+    let closure = CellReleaseClosureV1::new(
+        context,
+        previous.selected_generation() + 1,
+        previous.loader_profile(),
+        previous.roots().to_vec(),
+        vec![CellClosureFileV1 {
+            path: file.path.clone(),
+            role: file.role,
+            manifest: manifest.id(),
+            payload_sha256: hash(payload),
+            payload_bytes: payload.len() as u64,
+            dependencies: file.dependencies.clone(),
+        }],
+    )
+    .unwrap();
+    let model = CellModelReleaseRootV1::new(closure, vec![original.model().id()]).unwrap();
+    let mut manifests: Vec<_> = original
+        .manifests()
+        .iter()
+        .filter(|m| original.environment().release().cells().contains(&m.id()))
+        .cloned()
+        .collect();
+    manifests.push(manifest);
+    manifests.sort_by_key(|m| m.id());
+    CellVersionManifestV1::new(model, original.environment().clone(), manifests).unwrap()
+}
+
+#[test]
+fn actual_inspection_owner_checks_empty_stale_and_changed_execution_before_parse() {
+    use i::PftSelectedInspectionErrorV1 as Error;
+    let mut f = setup("inspection");
+    let execution = exec();
+    let empty = f.owner.snapshot().unwrap();
+    assert!(matches!(
+        i::inspect_selected_pft(use_owner(&mut f, &empty, &execution), b"{"),
+        Err(Error::Owner(_))
+    ));
+    assert_eq!(f.owner.snapshot().unwrap(), empty);
+    let before = select(&mut f);
+    let mut changed = execution.clone();
+    changed.root_authority[0] ^= 1;
+    assert!(matches!(
+        i::inspect_selected_pft(use_owner(&mut f, &before, &changed), b"{"),
+        Err(Error::Owner(_))
+    ));
+    assert_eq!(f.owner.snapshot().unwrap(), before);
+    let next = current_inspection_successor(&f, &candidate());
+    f.owner
+        .observe_candidate(
+            &next,
+            Some(f.version.commitment()),
+            CellCandidateEvidenceV1::default(),
+        )
+        .unwrap();
+    let after = f
+        .owner
+        .decide(
+            [112; 32],
+            &before,
+            CellAdoptionActionV1::Adopt,
+            next.commitment(),
+            [172; 64],
+        )
+        .unwrap()
+        .after()
+        .clone();
+    assert!(matches!(
+        i::inspect_selected_pft(use_owner(&mut f, &before, &execution), b"{"),
+        Err(Error::Owner(_))
+    ));
+    let updated =
+        i::inspect_selected_pft(use_owner(&mut f, &after, &execution), &candidate()).unwrap();
+    assert_eq!(updated.version_commitment(), next.commitment());
+    assert_eq!(updated.selection_revision(), after.revision());
+    assert_eq!(
+        updated.model_generation(),
+        next.model().closure().selected_generation()
+    );
+    assert_eq!(updated.model_descriptor(), &expectation("first").model);
+    assert_eq!(f.owner.snapshot().unwrap(), after);
+}
+
+#[test]
+fn actual_inspection_owner_refuses_payload_length_and_wrong_profile() {
+    use i::{PftSelectedBindingErrorV1 as Binding, PftSelectedInspectionErrorV1 as Error};
+    let mut f = setup("inspection");
+    let selected = select(&mut f);
+    let execution = exec();
+    let mut appended = candidate();
+    appended.push(b' ');
+    assert!(matches!(
+        i::inspect_selected_pft(use_owner(&mut f, &selected, &execution), &appended),
+        Err(Error::Binding(Binding::Payload))
+    ));
+    assert!(matches!(
+        i::inspect_selected_pft(use_owner(&mut f, &selected, &execution), &[]),
+        Err(Error::Binding(Binding::Payload))
+    ));
+    let unchanged =
+        i::inspect_selected_pft(use_owner(&mut f, &selected, &execution), &candidate()).unwrap();
+    assert_eq!(unchanged.model_descriptor(), &expectation("first").model);
+    assert_eq!(f.owner.snapshot().unwrap(), selected);
+    let mut other = setup("readout");
+    let wrong = select(&mut other);
+    assert!(matches!(
+        i::inspect_selected_pft(use_owner(&mut other, &wrong, &execution), &candidate()),
+        Err(Error::Binding(Binding::Profile))
+    ));
+    assert_eq!(other.owner.snapshot().unwrap(), wrong);
+}
+
+#[test]
+fn actual_inspection_owner_refuses_selected_repinned_non_numeric_weight() {
+    use i::{PftSelectedBindingErrorV1 as Binding, PftSelectedInspectionErrorV1 as Error};
+    let mut f = setup("inspection");
+    let before = select(&mut f);
+    let execution = exec();
+    let mut malformed: Value = serde_json::from_slice(&candidate()).unwrap();
+    malformed["weight"][0][0] = serde_json::json!("not-a-number");
+    let bytes = serde_json::to_vec(&malformed).unwrap();
+    let next = current_inspection_successor(&f, &bytes);
+    assert_eq!(
+        next.model().closure().files()[0].payload_sha256,
+        hash(&bytes)
+    );
+    f.owner
+        .observe_candidate(
+            &next,
+            Some(f.version.commitment()),
+            CellCandidateEvidenceV1::default(),
+        )
+        .unwrap();
+    let after = f
+        .owner
+        .decide(
+            [112; 32],
+            &before,
+            CellAdoptionActionV1::Adopt,
+            next.commitment(),
+            [172; 64],
+        )
+        .unwrap()
+        .after()
+        .clone();
+    assert!(matches!(
+        i::inspect_selected_pft(use_owner(&mut f, &after, &execution), &bytes),
+        Err(Error::Binding(Binding::Candidate(
+            l::NativePftErrorV1::Numeric
+        )))
+    ));
+    assert_eq!(f.owner.snapshot().unwrap(), after);
+}
+
+#[test]
+fn actual_resident_cache_survives_owner_reopen_with_new_input_and_explicit_clear() {
+    let mut f = setup("readout");
+    let selected = select(&mut f);
+    let execution = exec();
+    let mut resident = r::PftResidentSelectedReadoutV1::new(32).unwrap();
+    let first = resident
+        .predict_selected(
+            use_owner(&mut f, &selected, &execution),
+            &candidate(),
+            &features("first"),
+            &expectation("first"),
+            || true,
+        )
+        .unwrap();
+    check(first.prediction(), "first");
+    assert_eq!(resident.retained_weight_bytes(), 32);
+    drop(f.owner);
+    f.owner = CellAdoptionOwnerV1::open(&f.path, &f.policy, &selected).unwrap();
+    let second = resident
+        .predict_selected(
+            use_owner(&mut f, &selected, &execution),
+            &candidate(),
+            &features("second"),
+            &expectation("second"),
+            || true,
+        )
+        .unwrap();
+    check(second.prediction(), "second");
+    assert_ne!(first.input_descriptor(), second.input_descriptor());
+    assert_eq!(second.input_descriptor(), &expectation("second").input);
+    assert_eq!(first.model_descriptor(), second.model_descriptor());
+    assert_eq!(second.version_commitment(), first.version_commitment());
+    assert_eq!(second.selection_revision(), first.selection_revision());
+    assert_eq!(second.model_generation(), first.model_generation());
+    assert_eq!(resident.retained_weight_bytes(), 32);
+    resident.clear();
+    assert_eq!(resident.retained_weight_bytes(), 0);
+    let reloaded = resident
+        .predict_selected(
+            use_owner(&mut f, &selected, &execution),
+            &candidate(),
+            &features("second"),
+            &expectation("second"),
+            || true,
+        )
+        .unwrap();
+    check(reloaded.prediction(), "second");
+    assert_eq!(resident.retained_weight_bytes(), 32);
+    assert_eq!(f.owner.snapshot().unwrap(), selected);
+}
+
+#[test]
+fn actual_warm_and_nonresident_readout_refuse_corrupt_bytes_and_substitution() {
+    use r::PftSelectedReadoutErrorV1 as Error;
+    let mut f = setup("readout");
+    let selected = select(&mut f);
+    let execution = exec();
+    let mut resident = r::PftResidentSelectedReadoutV1::new(32).unwrap();
+    let good_model = candidate();
+    let good_input = features("first");
+    let good_pins = expectation("first");
+    let mut corrupt_model = good_model.clone();
+    corrupt_model[0] ^= 1;
+    let mut corrupt_input = good_input.clone();
+    corrupt_input[0] ^= 1;
+    let mut repinned = good_pins.clone();
+    repinned.input.feature_packet_sha256 = hash(b"{");
+    let mut substituted = good_pins.clone();
+    substituted.model.contract_sha256[0] ^= 1;
+    let alternate_input = expectation("second");
+    for (model, input, pins, expected_error) in [
+        (
+            &corrupt_model[..],
+            &good_input[..],
+            &good_pins,
+            Some(l::NativePftErrorV1::Pin),
+        ),
+        (
+            &good_model[..],
+            &corrupt_input[..],
+            &good_pins,
+            Some(l::NativePftErrorV1::Pin),
+        ),
+        (
+            &good_model[..],
+            &b"{"[..],
+            &repinned,
+            Some(l::NativePftErrorV1::Json),
+        ),
+        (&good_model[..], &good_input[..], &substituted, None),
+        (
+            &good_model[..],
+            &good_input[..],
+            &alternate_input,
+            Some(l::NativePftErrorV1::Pin),
+        ),
+    ] {
+        let warm = resident
+            .predict_selected(
+                use_owner(&mut f, &selected, &execution),
+                &good_model,
+                &good_input,
+                &good_pins,
+                || true,
+            )
+            .unwrap();
+        check(warm.prediction(), "first");
+        assert_eq!(resident.retained_weight_bytes(), 32);
+        let cached = resident.predict_selected(
+            use_owner(&mut f, &selected, &execution),
+            model,
+            input,
+            pins,
+            || true,
+        );
+        assert_eq!(resident.retained_weight_bytes(), 0);
+        let cold = r::predict_selected_pft(
+            use_owner(&mut f, &selected, &execution),
+            model,
+            input,
+            pins,
+            || true,
+        );
+        for result in [cached, cold] {
+            match expected_error {
+                Some(expected) => {
+                    assert!(matches!(result, Err(Error::Loader(actual)) if actual == expected))
+                }
+                None => assert!(matches!(result, Err(Error::ModelIdentity))),
+            }
+        }
+        assert_eq!(f.owner.snapshot().unwrap(), selected);
+    }
+}
