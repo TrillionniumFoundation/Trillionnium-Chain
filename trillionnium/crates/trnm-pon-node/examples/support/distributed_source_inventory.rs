@@ -9129,6 +9129,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6/two_generations.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6/two_generations.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/tests/native_active_anchor.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
