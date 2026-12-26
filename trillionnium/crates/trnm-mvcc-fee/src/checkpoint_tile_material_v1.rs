@@ -233,79 +233,10 @@ fn sha_observed(raw: &[u8], phase: MaterialPhase, o: &Observed<'_>) -> MaterialR
     }
     Ok(h.finalize().into())
 }
-// serde_json's arbitrary_precision feature represents non-i64/u64 numbers as
-// a private map in deserialize_any. Inspect the original numeric token bytes
-// before the visitor can confuse that representation with a real JSON object.
-// The Serde parser still owns all JSON syntax and UTF-8 validation.
-#[derive(Default)]
-enum JsonLex {
-    #[default]
-    Plain,
-    String,
-    Escape,
-    Number {
-        negative: bool,
-        magnitude: u64,
-    },
-}
-impl JsonLex {
-    fn admit(&mut self, b: u8) -> io::Result<()> {
-        match self {
-            Self::String => {
-                match b {
-                    b'\\' => *self = Self::Escape,
-                    b'"' => *self = Self::Plain,
-                    _ => (),
-                }
-                return Ok(());
-            }
-            Self::Escape => {
-                *self = Self::String;
-                return Ok(());
-            }
-            Self::Number {
-                negative,
-                magnitude,
-            } => {
-                if b.is_ascii_digit() {
-                    let digit = u64::from(b - b'0');
-                    // -0 was a float in the non-arbitrary-precision visitor.
-                    if *negative && *magnitude == 0 && digit == 0 {
-                        return Err(io::Error::other("JSON_FLOAT"));
-                    }
-                    *magnitude = magnitude
-                        .checked_mul(10)
-                        .and_then(|v| v.checked_add(digit))
-                        .filter(|v| !*negative || *v <= (1u64 << 63))
-                        .ok_or_else(|| io::Error::other("JSON_FLOAT"))?;
-                    return Ok(());
-                }
-                if matches!(b, b'.' | b'e' | b'E') {
-                    return Err(io::Error::other("JSON_FLOAT"));
-                }
-                *self = Self::Plain;
-            }
-            Self::Plain => (),
-        }
-        match b {
-            b'"' => *self = Self::String,
-            b'-' => {
-                *self = Self::Number {
-                    negative: true,
-                    magnitude: 0,
-                };
-            }
-            b'0'..=b'9' => {
-                *self = Self::Number {
-                    negative: false,
-                    magnitude: u64::from(b - b'0'),
-                };
-            }
-            _ => (),
-        }
-        Ok(())
-    }
-}
+#[path = "strict_json_integer_lex.rs"]
+mod strict_json_integer_lex;
+use strict_json_integer_lex::JsonLex;
+
 // Reader checkpoints also cover a single long JSON string before Visitor entry.
 struct JsonReader<'a, 'b> {
     raw: &'a [u8],
@@ -1095,8 +1026,15 @@ mod tests {
     #[test]
     fn strict_numeric_tokens_reject_noninteger_and_overflow() {
         for raw in [
-            "1.5", "1.0", "1e0", "1E+5", "-0", "-0.0", "-0e0",
-            "18446744073709551616", "-9223372036854775809",
+            "1.5",
+            "1.0",
+            "1e0",
+            "1E+5",
+            "-0",
+            "-0.0",
+            "-0e0",
+            "18446744073709551616",
+            "-9223372036854775809",
             r#"{"outer":[{"value":1.5}]}"#,
             r#"{"__metadata__":1.5}"#,
         ] {
@@ -1110,7 +1048,10 @@ mod tests {
         let value = parse_fixture(raw).unwrap();
         assert_eq!(value["items"][2].as_u64(), Some(u64::MAX));
         assert_eq!(value["items"][3].as_i64(), Some(i64::MIN));
-        assert_eq!(value["text"].as_str(), Some(r#"1e98 escaped quote " backslash \ -0.0"#));
+        assert_eq!(
+            value["text"].as_str(),
+            Some(r#"1e98 escaped quote " backslash \ -0.0"#)
+        );
         assert_eq!(value["$serde_json::private::Number"].as_str(), Some("1.5"));
         assert_eq!(parse_fixture(br#"{"same":1,"same":2}"#), Err("STRICT_JSON"));
     }
@@ -1124,10 +1065,18 @@ mod tests {
             checkpoint_bytes_read: 0,
         }));
         let bytes = 576u64 * 576 * 2;
-        let valid = format!(r#"{{"__metadata__":{{"notes":"1.5"}},"{TENSOR}":{{"dtype":"BF16","shape":[576,576],"data_offsets":[0,{bytes}]}}}}"#);
-        assert_eq!(tensor_header(valid.as_bytes(), bytes, &o), Ok(([0, bytes], 1)));
+        let valid = format!(
+            r#"{{"__metadata__":{{"notes":"1.5"}},"{TENSOR}":{{"dtype":"BF16","shape":[576,576],"data_offsets":[0,{bytes}]}}}}"#
+        );
+        assert_eq!(
+            tensor_header(valid.as_bytes(), bytes, &o),
+            Ok(([0, bytes], 1))
+        );
         let invalid = valid.replace(r#"{"notes":"1.5"}"#, "1.5");
-        assert_eq!(tensor_header(invalid.as_bytes(), bytes, &o), Err("STRICT_JSON"));
+        assert_eq!(
+            tensor_header(invalid.as_bytes(), bytes, &o),
+            Err("STRICT_JSON")
+        );
     }
 
     #[test]
@@ -1135,7 +1084,10 @@ mod tests {
         let raw = format!("[{}1.5]", " ".repeat(65_534));
         assert_eq!(parse_fixture(raw.as_bytes()), Err("STRICT_JSON"));
         let good = format!("[{}18446744073709551615]", " ".repeat(65_534));
-        assert_eq!(parse_fixture(good.as_bytes()).unwrap()[0].as_u64(), Some(u64::MAX));
+        assert_eq!(
+            parse_fixture(good.as_bytes()).unwrap()[0].as_u64(),
+            Some(u64::MAX)
+        );
     }
 
     #[test]
@@ -1156,7 +1108,12 @@ mod tests {
             checkpoint_bytes_read: 0,
         }));
         assert_eq!(
-            parse_observed(raw.as_bytes(), MAX_HEADER_BYTES, MaterialPhase::HeaderJson, &o),
+            parse_observed(
+                raw.as_bytes(),
+                MAX_HEADER_BYTES,
+                MaterialPhase::HeaderJson,
+                &o
+            ),
             Err("CANCEL_ORIGINAL")
         );
         drop(o);
