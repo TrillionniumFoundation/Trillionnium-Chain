@@ -1,0 +1,110 @@
+{
+  "admission": false,
+  "coefficients": 16120,
+  "device_receipts": "cf7d6ca08900b9470879fe8477fef0779842600698ad67854f4ca758489696eb",
+  "fresh_utility_observations": 0,
+  "full_below_reduced": {
+    "all": 3,
+    "hits": 4,
+    "tool": 5
+  },
+  "gaps": {
+    "airline_0": {
+      "all": "58877575/1260040782",
+      "hits": 24,
+      "tool": "86707/727160"
+    },
+    "airline_1": {
+      "all": "-14950587/442927100",
+      "hits": -11,
+      "tool": "579583/31150350"
+    },
+    "airline_2": {
+      "all": "6199667/143358930",
+      "hits": 20,
+      "tool": "-1/117"
+    },
+    "airline_3": {
+      "all": "-2543/475020",
+      "hits": -1,
+      "tool": "-953/20286"
+    },
+    "retail_0": {
+      "all": "-484423663/20967408000",
+      "hits": -8,
+      "tool": "-3076973/61846425"
+    },
+    "retail_1": {
+      "all": "301047203253/6312046051520",
+      "hits": 22,
+      "tool": "257948281/1872108000"
+    },
+    "retail_2": {
+      "all": "16601963599/433173232800",
+      "hits": 23,
+      "tool": "-108998941/2153424000"
+    },
+    "retail_3": {
+      "all": "312419/3787984200",
+      "hits": -2,
+      "tool": "-3597793/191996640"
+    }
+  },
+  "hits": {
+    "full": 2361,
+    "removed": 2294
+  },
+  "hypothetical": {
+    "balanced_minimum": 12,
+    "counts": {
+      "2/12": 9,
+      "3/10": 12,
+      "3/11": 48,
+      "3/9": 12
+    },
+    "minimum": 9,
+    "total": 81
+  },
+  "job_totals": {
+    "leaf": {
+      "bytes": 20920,
+      "cpu_ns": 87701866,
+      "script_bytes": 75736
+    },
+    "root": {
+      "bytes": 129344,
+      "cpu_ns": 1777775980,
+      "script_bytes": 188320
+    }
+  },
+  "observed": {
+    "airline": {
+      "assignments": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cross_copies": 16,
+      "distinct_pairs": 12,
+      "peak": 2
+    },
+    "retail": {
+      "assignments": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "cross_copies": 16,
+      "distinct_pairs": 12,
+      "peak": 2
+    }
+  },
+  "payout": false,
+  "prior_positions": 3914,
+  "remote_deletion_proven": false,
+  "repeated_positions": 7828,
+  "score": "bb2259732c2e428e2b9d0aa85f0eca43b8c58fca4c473ff8e26fd0962718441b",
+  "signed_device_attestation": false
+}
