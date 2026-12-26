@@ -1,0 +1,151 @@
+{
+  "patch_sha256": "cc448c63edb751c189e7ddfdbb63c5dd601d2c4b95c7891b4e95f22ecfdb8b04",
+  "runner": {
+    "fix.py": "b30e63295a68fb6885a6cab0c04adcb7f0cc972cb7276f8a343d0129a8750fd2",
+    "replay.py": "bab49bcf7f6e98c6fead4e203f4eb38d0d33e41055a20ec7f8ca259c161011ec"
+  },
+  "runs": {
+    "main_source": {
+      "candidate": {
+        "cases": {
+          "test_account_hints_propagate_through_a_deferred_transfer": "ok",
+          "test_all_twelve_tags_match_for_1_2_4_8_workers": "ok",
+          "test_bad_signature_rejects_entire_block_without_parent_mutation": "ok",
+          "test_block_scoped_workers_and_no_duplicate_main_signature_on_conflict": "ok",
+          "test_capacity_prefix_commands_do_not_speculate_unbounded_snapshots": "ok",
+          "test_exact_artifact_copy_across_authors_does_not_gain_second_intake": "ok",
+          "test_funding_dependency_replays_state_not_main_signature": "ok",
+          "test_hot_recipient_conflict_reexecutes_once_in_canonical_order": "ok",
+          "test_hot_sender_degrades_to_serial_without_speculation": "ok",
+          "test_independent_senders_commit_without_false_conflicts": "ok",
+          "test_later_invalid_signature_does_not_change_canonical_error": "ok",
+          "test_missing_native_binary_is_not_reference_fallback": "ok",
+          "test_native_round_boundary_retires_history_and_rejects_old_signature": "ok",
+          "test_revision3_first_pair_is_order_sensitive_and_late_third_rejects": "ok",
+          "test_single_signature_context_cannot_be_reused_for_another_payload": "ok",
+          "test_spent_quota_retirement_preserves_consent_identity": "ok",
+          "test_terminal_task_retirement_cannot_reopen_same_resource_id": "ok",
+          "test_three_signed_release_generations_preserve_payout_and_retirement": "ok",
+          "test_unclaimed_release_budget_refunds_at_reserved_deadline": "ok",
+          "test_wrong_native_context_rejects_even_an_empty_block": "ok"
+        },
+        "exit": 0,
+        "log_sha256": "f0219269bb9d26775071b03befa50c887700ccef36b62c6911baefa7c8cc9eef",
+        "mismatch": [],
+        "source": "bd7d011afc978bdd24ed42c8708679b0d6c6f1e1cc8bfdd30992d97f89abd412"
+      },
+      "executor": "c08e9122c32e11baec6777e55e207db7fc4a7825ed0f859d52a2db520d7c2f81",
+      "original": {
+        "cases": {
+          "test_all_twelve_tags_match_for_1_2_4_8_workers": "ok",
+          "test_bad_signature_rejects_entire_block_without_parent_mutation": "ok",
+          "test_block_scoped_workers_and_no_duplicate_main_signature_on_conflict": "FAIL",
+          "test_capacity_prefix_commands_do_not_speculate_unbounded_snapshots": "ok",
+          "test_exact_artifact_copy_across_authors_does_not_gain_second_intake": "ok",
+          "test_funding_dependency_replays_state_not_main_signature": "FAIL",
+          "test_hot_recipient_conflict_reexecutes_once_in_canonical_order": "FAIL",
+          "test_hot_sender_degrades_to_serial_without_speculation": "ok",
+          "test_independent_senders_commit_without_false_conflicts": "ok",
+          "test_later_invalid_signature_does_not_change_canonical_error": "ok",
+          "test_missing_native_binary_is_not_reference_fallback": "ok",
+          "test_native_round_boundary_retires_history_and_rejects_old_signature": "ok",
+          "test_revision3_first_pair_is_order_sensitive_and_late_third_rejects": "ok",
+          "test_single_signature_context_cannot_be_reused_for_another_payload": "ok",
+          "test_spent_quota_retirement_preserves_consent_identity": "ok",
+          "test_terminal_task_retirement_cannot_reopen_same_resource_id": "ok",
+          "test_three_signed_release_generations_preserve_payout_and_retirement": "ok",
+          "test_unclaimed_release_budget_refunds_at_reserved_deadline": "ok",
+          "test_wrong_native_context_rejects_even_an_empty_block": "ok"
+        },
+        "exit": 1,
+        "log_sha256": "dd8f201b1ef5d027a383788387927ac1e97a464f35248233f9174c519d6c2207",
+        "mismatch": [
+          [
+            "0",
+            "31"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "15"
+          ]
+        ],
+        "source": "259f47785ff0f695979793a0e94f6a3bde63bc4b1dae3c002e863e789c11116d"
+      }
+    },
+    "v10b_source": {
+      "candidate": {
+        "cases": {
+          "test_account_hints_propagate_through_a_deferred_transfer": "ok",
+          "test_all_twelve_tags_match_for_1_2_4_8_workers": "ok",
+          "test_bad_signature_rejects_entire_block_without_parent_mutation": "ok",
+          "test_block_scoped_workers_and_no_duplicate_main_signature_on_conflict": "ok",
+          "test_capacity_prefix_commands_do_not_speculate_unbounded_snapshots": "ok",
+          "test_exact_artifact_copy_across_authors_does_not_gain_second_intake": "ok",
+          "test_funding_dependency_replays_state_not_main_signature": "ok",
+          "test_hot_recipient_conflict_reexecutes_once_in_canonical_order": "ok",
+          "test_hot_sender_degrades_to_serial_without_speculation": "ok",
+          "test_independent_senders_commit_without_false_conflicts": "ok",
+          "test_later_invalid_signature_does_not_change_canonical_error": "ok",
+          "test_missing_native_binary_is_not_reference_fallback": "ok",
+          "test_native_round_boundary_retires_history_and_rejects_old_signature": "ok",
+          "test_revision3_first_pair_is_order_sensitive_and_late_third_rejects": "ok",
+          "test_single_signature_context_cannot_be_reused_for_another_payload": "ok",
+          "test_spent_quota_retirement_preserves_consent_identity": "ok",
+          "test_terminal_task_retirement_cannot_reopen_same_resource_id": "ok",
+          "test_three_signed_release_generations_preserve_payout_and_retirement": "ok",
+          "test_unclaimed_release_budget_refunds_at_reserved_deadline": "ok",
+          "test_wrong_native_context_rejects_even_an_empty_block": "ok"
+        },
+        "exit": 0,
+        "log_sha256": "6e158b6a22c6dd58f0bdb48e5da0e959456c5a94913150b1e17d903fea9487f9",
+        "mismatch": [],
+        "source": "bd7d011afc978bdd24ed42c8708679b0d6c6f1e1cc8bfdd30992d97f89abd412"
+      },
+      "executor": "3f08b677cc23689c53f86c602804a602c55642ff80060cd33c713fa2deed1d6b",
+      "original": {
+        "cases": {
+          "test_all_twelve_tags_match_for_1_2_4_8_workers": "ok",
+          "test_bad_signature_rejects_entire_block_without_parent_mutation": "ok",
+          "test_block_scoped_workers_and_no_duplicate_main_signature_on_conflict": "FAIL",
+          "test_capacity_prefix_commands_do_not_speculate_unbounded_snapshots": "ok",
+          "test_exact_artifact_copy_across_authors_does_not_gain_second_intake": "ok",
+          "test_funding_dependency_replays_state_not_main_signature": "FAIL",
+          "test_hot_recipient_conflict_reexecutes_once_in_canonical_order": "FAIL",
+          "test_hot_sender_degrades_to_serial_without_speculation": "ok",
+          "test_independent_senders_commit_without_false_conflicts": "ok",
+          "test_later_invalid_signature_does_not_change_canonical_error": "ok",
+          "test_missing_native_binary_is_not_reference_fallback": "ok",
+          "test_native_round_boundary_retires_history_and_rejects_old_signature": "ok",
+          "test_revision3_first_pair_is_order_sensitive_and_late_third_rejects": "ok",
+          "test_single_signature_context_cannot_be_reused_for_another_payload": "ok",
+          "test_spent_quota_retirement_preserves_consent_identity": "ok",
+          "test_terminal_task_retirement_cannot_reopen_same_resource_id": "ok",
+          "test_three_signed_release_generations_preserve_payout_and_retirement": "ok",
+          "test_unclaimed_release_budget_refunds_at_reserved_deadline": "ok",
+          "test_wrong_native_context_rejects_even_an_empty_block": "ok"
+        },
+        "exit": 1,
+        "log_sha256": "449fd1a53bc4a487c26484da679800afa82a5f7d8b957455b4148547fb739cb6",
+        "mismatch": [
+          [
+            "0",
+            "31"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "15"
+          ]
+        ],
+        "source": "259f47785ff0f695979793a0e94f6a3bde63bc4b1dae3c002e863e789c11116d"
+      }
+    }
+  }
+}
