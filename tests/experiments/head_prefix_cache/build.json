@@ -1,0 +1,27 @@
+{
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "flags": [
+    "--edition",
+    "2021",
+    "-C",
+    "opt-level=1",
+    "-C",
+    "debug-assertions=yes",
+    "-C",
+    "overflow-checks=yes",
+    "-C",
+    "debuginfo=0",
+    "-C",
+    "codegen-units=1",
+    "-C",
+    "strip=symbols"
+  ],
+  "sha256": {
+    "librusqlite-ffa3d2dd9aa9c695.rlib": "6ab0539bbb4af3ebae61c3e9b937f0cef2d2337b02b50f83f28ed06f581b9785",
+    "libtempfile-b8d290d30d75a406.rlib": "03d4972a61a42c7d1335a351c3dda5ab43b6f5205175397e73f4c314b4f1c3fd",
+    "librustix-a1af3d27a12e026b.rlib": "b7e9613f65272c3fdd0f6190990eeccea106b9bf56de6819178471a3085a8b8d",
+    "experiment.rs": "074f4ad9e48af1bc1989affec4b51c9aed67526854c745597dd86d74a04b4d51",
+    "upstream.rs": "2724202ff9668ee000b1ce617a6e68ce41f2739059cd7249d0838140251c70c9"
+  },
+  "binary_sha256": "1ec8e058f5ef00b770a3fc1797b4f45a4df3b1d1a08d48003e4e656d32689707"
+}

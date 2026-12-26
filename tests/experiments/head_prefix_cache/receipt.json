@@ -1,0 +1,20 @@
+{
+  "source_commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "binary_sha256": "1ec8e058f5ef00b770a3fc1797b4f45a4df3b1d1a08d48003e4e656d32689707",
+  "fixture": "one fresh disposable SQLite file per row, WAL, synchronous FULL, TEMP store MEMORY",
+  "filesystem": "tmpfs",
+  "host": "Linux x86_64",
+  "arguments": [],
+  "series": [
+    {
+      "filename": "runs.csv",
+      "exit": 0,
+      "sha256": "cebb4cd1ff8a568836a4dffc005acdb466a0da0335e4c39243a617567b34289d"
+    },
+    {
+      "filename": "repeat.csv",
+      "exit": 0,
+      "sha256": "9fe34e46c5053fa88e6cf1d6e4848b42f6d81c592e77656b1d005c57c9b4ab46"
+    }
+  ]
+}
