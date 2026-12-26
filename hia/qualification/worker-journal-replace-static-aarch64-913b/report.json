@@ -1,0 +1,194 @@
+{
+  "actual_admission_runtime": {
+    "1a2b29338bb-d253-2fc17": {
+      "complete": true,
+      "durable": true,
+      "job_id": "1a2b29338bb-d253-2fc17",
+      "launch_nonce": "88586e8c6afcaf42e55713a87dfc6705",
+      "natural_exit_code": 0,
+      "subject": {
+        "identity": {
+          "bytes": 1627,
+          "sha256": "613db702d7e5ba1b12d0abe93a8a8a75e8d4681755849bba3597e138dc927e06"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-static-controls-b-r1/publication-artifact-input-binding-r1/result.json"
+      }
+    },
+    "1a2b2970304-d253-2fca2": {
+      "complete": true,
+      "durable": true,
+      "job_id": "1a2b2970304-d253-2fca2",
+      "launch_nonce": "b002e5e02a7615fa41a680aaf14be644",
+      "natural_exit_code": 0,
+      "subject": {
+        "identity": {
+          "bytes": 15991,
+          "sha256": "cc0f37b510d480b058f151c9a64aa1ffafcfc51569e1b0ddcf08cc628310f615"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-static-controls-b-r1/complete-current-static-artifact-admission-r1/result.json"
+      }
+    }
+  },
+  "actual_original_qualification_reports": {
+    "got_mapping_refusals": {
+      "identity": {
+        "bytes": 263486,
+        "sha256": "20160c57e50c77e931054cff7fbf6b95c1b7954221922c911161e3db6335070e"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-static-controls-b-r1/actual-c-runtime-got-refusals-r1/result.json"
+    },
+    "limited_static_elf_refusals": {
+      "identity": {
+        "bytes": 604370,
+        "sha256": "8326c6f69f3667a652c5156b6ac6f224569e149b075ebf4ce9eefdb385797a9e"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-static-controls-b-r1/actual-static-elf-refusals-r1/result.json"
+    },
+    "retained_native_parent_handoff": {
+      "identity": {
+        "bytes": 84737,
+        "sha256": "dd0977d81d8c5e06179b70faea7780930312ed5a674fa9e9ff7849ae4397c3cc"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-arm64-publication-b-r1/final-handoff-r1/handoff.json"
+    },
+    "semantics": {
+      "identity": {
+        "bytes": 815020,
+        "sha256": "e75428bc65750de2ecbb1e2b3e60ca02e269b11b51a9aed02b1b8caebdea3862"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-static-controls-b-r1/complete-static-original-semantics-r1/products/qualification/result.json"
+    },
+    "static_package": {
+      "identity": {
+        "bytes": 2673022,
+        "sha256": "94a6e1586fcb37e181c9f26749ba58c0124915a4d29ac47141db0b28374f3e30"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-static-product-b-r2/static-native-package-r5/products/qualification/result.json"
+    }
+  },
+  "all_original_files_reconstructed_equal": true,
+  "borrowed_entry_checks_close_preserved_prior_pending_field": false,
+  "branch": "feature/chain-hia-worker-journal-replace-static-arm64-913b",
+  "complete_current_original_artifact_closure": true,
+  "current_input_resolution_public_view": {
+    "all_original_bytes_independently_retained": true,
+    "complete_original_label": "publication-admission/complete-current-reference-closure.json",
+    "encoding": "identity",
+    "entries": 2768,
+    "original_identity": {
+      "bytes": 2144811,
+      "sha256": "400e1d57d9244272eb4d82534e8a032e28a9a17636079986eebda1bfd1df2c06"
+    },
+    "public_identity": {
+      "bytes": 2144811,
+      "sha256": "400e1d57d9244272eb4d82534e8a032e28a9a17636079986eebda1bfd1df2c06"
+    },
+    "schema": "trnm.worker-journal-replace.complete-original-json-public-view.v1"
+  },
+  "finite_elf_refusal_scope": "fixed ordinary and C11 static ELF; pure inspector only; finite nonexhaustive mutations",
+  "github_hosted_ci_pass_claimed": false,
+  "legacy_packages": 26,
+  "new_qualified_source_files": 9,
+  "open_gates": [
+    "system-io",
+    "persistent-node",
+    "cryptography",
+    "node-integration",
+    "service-budget",
+    "cross-target",
+    "model-loop",
+    "consensus-research",
+    "retirement"
+  ],
+  "original_native_semantic_pending_scope_preserved": true,
+  "original_plan_unchanged": true,
+  "parent": "6684db5db2f428fbbdbba74cd028b68d4d5900f0",
+  "parent_tree": "add0e97acbb8089a813494e2c01c0aa122d378e4",
+  "postqualification_code_changes": [],
+  "postqualification_metadata_changes": [
+    "config/hia-migration-additions-v2.json",
+    "config/pon/pq-cross-branch-corpus-v1.json"
+  ],
+  "product_changed_paths": 11,
+  "product_qualification_reexecuted": false,
+  "publication_actual_runtime_parts": [
+    {
+      "identity": {
+        "bytes": 18008,
+        "sha256": "32fdb32300ce3407f0f594fe640e5e7c76461e7d0a96888b126e2750df998b6c"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-static-controls-b-r1/post-current-artifact-admission-runtime-r1/result.json"
+    }
+  ],
+  "publication_core_source_count": 10950,
+  "publication_source_map_identity": {
+    "bytes": 2117321,
+    "sha256": "f03d087c06e6c17c395f789e59832977b6ab851a9f80688a354c7ab3676debd0"
+  },
+  "published_native_entry_guards_retained_without_new_entry_run": true,
+  "qualified_runtime_source_bytes_unchanged": true,
+  "qualified_source_count": 10950,
+  "qualified_source_map_identity": {
+    "bytes": 2117321,
+    "sha256": "13bdabb0cac9b7948eea9925ca13f77e75fbefeaf721ac5e7bc80a0ecf62a50f"
+  },
+  "qualified_source_root_unchanged": true,
+  "research_targets": [],
+  "retained_original_files": 4657,
+  "retained_unique_objects": 2567,
+  "retention_limits": {
+    "archive_members_retained_with_original_bytes_modes_types_and_hardlink_proofs": true,
+    "complete_original_qualified_index_and_refs_retained": true,
+    "finite_elf_mutations_are_not_exhaustive": true,
+    "historical_external_ancestor_reference_materialization_claimed": false,
+    "linux_temporary_paths_recreated_on_host": false,
+    "missing_client_api_originals_reconstructed": false,
+    "missing_prior_client_api_originals_disclosed_in_runtime_archives": true,
+    "ordinary_executable_variant_in_elf_mutant_peer": true,
+    "qualified_source_git_interval_unchanged": true,
+    "qualified_source_has_git": true
+  },
+  "retired_packages": 0,
+  "schema": "trnm.worker-journal-replace.static-published-qualification.v1",
+  "scope": {
+    "additional_got_mapping_refusals": 15,
+    "cargo_selected": false,
+    "complete_object_relocations": 504,
+    "complete_original_cas_semantics": true,
+    "composed_objects": 4,
+    "elf_refusal_scope": "fixed ordinary and C11 static ELF; pure inspector only; finite nonexhaustive mutations",
+    "got_mapping_positive_images": 2,
+    "inherited_native_entry_domain_refusals": 42,
+    "inherited_native_entry_guards_are_not_a_new_static_run": true,
+    "inherited_native_original_core_comparisons": 14,
+    "legacy_packages": 26,
+    "native_foundation_only": true,
+    "open_global_gates": 9,
+    "ordinary_cas_transactions": 3,
+    "original_absolute_constants": 15,
+    "original_c_cxx_calls": 20,
+    "original_observations": 59,
+    "original_rust_native_pairs": 48,
+    "original_semantic_commands": 118,
+    "original_test_methods": 5,
+    "private_global_symbols": 13,
+    "production_activation": false,
+    "real_elf_refusals": 726,
+    "retained_original_linux_execution_entries": 1159,
+    "retained_published_native_parent": true,
+    "retired_packages": 0,
+    "selected_c_cxx_calls": 20,
+    "self_hosted_arm_compiler": false,
+    "static_archive_qualified": true,
+    "static_c_cxx_consumers": 4,
+    "static_package_commands": 58,
+    "whole_chain_qualified": false,
+    "whole_worker_qualified": false,
+    "writer_composed": true
+  },
+  "status": "QUALIFIED_CAS_AARCH64_STATIC_FOUNDATION_WITH_COMPLETE_ORIGINAL_SEMANTICS",
+  "unchanged_new_qualified_code_files": 9,
+  "whole_source_map_byte_identical": false
+}

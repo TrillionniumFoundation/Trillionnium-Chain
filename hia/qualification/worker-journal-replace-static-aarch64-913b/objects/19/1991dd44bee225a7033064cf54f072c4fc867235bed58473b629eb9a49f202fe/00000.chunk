@@ -1,0 +1,12 @@
+{
+  "content": [
+    {
+      "text": "search page limit must be 1..32",
+      "type": "text"
+    }
+  ],
+  "isError": true,
+  "structuredContent": {
+    "error_code": "INVALID_ARGUMENT"
+  }
+}

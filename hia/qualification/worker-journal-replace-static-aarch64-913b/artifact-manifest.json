@@ -1,0 +1,284 @@
+{
+  "actual_consumed_cas_source_count": 129,
+  "admitted_file_count": 4616,
+  "all_deduplicated_originals_compared_byte_for_byte": true,
+  "all_original_files_reconstructed_equal": true,
+  "chunk_limit_bytes": 8388608,
+  "complete_current_finite_dependency_closure": true,
+  "complete_original_linux_execution_archive_entries": 1159,
+  "complete_original_qualification_and_failure_catalog": {
+    "identity": {
+      "bytes": 34297,
+      "sha256": "85124e97a93866bedc807e65a695f526d2e17873612c8bf99c86d2bf5ae8480f"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-static-controls-b-r1/complete-current-static-artifact-admission-r1/complete-result-and-failure-catalog.json",
+    "physical_mode": 384
+  },
+  "current_input_resolution_public_view": {
+    "all_original_bytes_independently_retained": true,
+    "complete_original_label": "publication-admission/complete-current-reference-closure.json",
+    "encoding": "identity",
+    "entries": 2768,
+    "original_identity": {
+      "bytes": 2144811,
+      "sha256": "400e1d57d9244272eb4d82534e8a032e28a9a17636079986eebda1bfd1df2c06"
+    },
+    "public_identity": {
+      "bytes": 2144811,
+      "sha256": "400e1d57d9244272eb4d82534e8a032e28a9a17636079986eebda1bfd1df2c06"
+    },
+    "schema": "trnm.worker-journal-replace.complete-original-json-public-view.v1"
+  },
+  "current_qualification_reference_count": 2768,
+  "current_qualifications": {
+    "got_mapping_refusals": {
+      "identity": {
+        "bytes": 263486,
+        "sha256": "20160c57e50c77e931054cff7fbf6b95c1b7954221922c911161e3db6335070e"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-static-controls-b-r1/actual-c-runtime-got-refusals-r1/result.json"
+    },
+    "limited_static_elf_refusals": {
+      "identity": {
+        "bytes": 604370,
+        "sha256": "8326c6f69f3667a652c5156b6ac6f224569e149b075ebf4ce9eefdb385797a9e"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-static-controls-b-r1/actual-static-elf-refusals-r1/result.json"
+    },
+    "retained_native_parent_handoff": {
+      "identity": {
+        "bytes": 84737,
+        "sha256": "dd0977d81d8c5e06179b70faea7780930312ed5a674fa9e9ff7849ae4397c3cc"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-arm64-publication-b-r1/final-handoff-r1/handoff.json"
+    },
+    "semantics": {
+      "identity": {
+        "bytes": 815020,
+        "sha256": "e75428bc65750de2ecbb1e2b3e60ca02e269b11b51a9aed02b1b8caebdea3862"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-static-controls-b-r1/complete-static-original-semantics-r1/products/qualification/result.json"
+    },
+    "static_package": {
+      "identity": {
+        "bytes": 2673022,
+        "sha256": "94a6e1586fcb37e181c9f26749ba58c0124915a4d29ac47141db0b28374f3e30"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-journal-replace-aarch64-static-product-b-r2/static-native-package-r5/products/qualification/result.json"
+    }
+  },
+  "encoded_unique_bytes": 173308088,
+  "excluded_duplicate_source_capsules": [],
+  "failure_original_labels": [
+    {
+      "error": "ValueError('actual original parent command failed: actual-local-github-identity')",
+      "label": "cas-originals/parent-failure-diagnostic/failed-preparation-output/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "label": "cas-originals/publication-source-gates-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual host command actual-private-static-cas-package",
+        "type": "ValueError"
+      },
+      "label": "cas-originals/static-package-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('static ordinary link diagnostics')",
+      "label": "cas-originals/static-package-r1/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual host command actual-private-static-cas-package",
+        "type": "ValueError"
+      },
+      "label": "cas-originals/static-package-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete owned section metadata: .wrcas_encode_text')",
+      "label": "cas-originals/static-package-r2/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual host command actual-private-static-cas-package",
+        "type": "ValueError"
+      },
+      "label": "cas-originals/static-package-r3/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('entire actual native link input trace')",
+      "label": "cas-originals/static-package-r3/products/qualification/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "actual host command actual-private-static-cas-package",
+        "type": "ValueError"
+      },
+      "label": "cas-originals/static-package-r4/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('entire original non-PLT runtime relocation graph')",
+      "label": "cas-originals/static-package-r4/products/qualification/result.json",
+      "status": "FAIL"
+    }
+  ],
+  "files_count": 4657,
+  "files_shards": [
+    {
+      "identity": {
+        "bytes": 204463,
+        "sha256": "c5db0effc3b0373b8ad1358b3f9544550966fa7580183df1af6df9a1cf76c0aa"
+      },
+      "path": "manifests/files-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 207910,
+        "sha256": "d88fba1a7001bcc7a049a990948024442a4d27695e63b7966139e222eea0d6b7"
+      },
+      "path": "manifests/files-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 209908,
+        "sha256": "e9d8abeeff72f1a4bb82c3513dc3073627420cebb0c38b05762154d2f8510ddd"
+      },
+      "path": "manifests/files-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 209957,
+        "sha256": "001559ad45f924b6dc3927f8afe1e6f703a20f69a735fc77f503c218968533fc"
+      },
+      "path": "manifests/files-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 206717,
+        "sha256": "26211aeccb7a1fcc5167672c4276812ed046e665c47665896c7e0a33168afb92"
+      },
+      "path": "manifests/files-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 204983,
+        "sha256": "455c1bfa2d6e2d4c9edeb614766290564cd03dcc58fe00a8ee4e374038fe5d47"
+      },
+      "path": "manifests/files-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 204665,
+        "sha256": "7ec3bd769f4edfacf4781d5a97e1bc4e5c4351ebfe4ba7b93c96f7dbc9a962ce"
+      },
+      "path": "manifests/files-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 209280,
+        "sha256": "4f7d31fd52017555f313f5e7f90fd6df77bf39e3e1ae51254d4ffe73f1ba8b67"
+      },
+      "path": "manifests/files-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 201658,
+        "sha256": "297a522cc403670c5da0551e073b5876befaf2a26e2c8fbe081df8386c7594ba"
+      },
+      "path": "manifests/files-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 61538,
+        "sha256": "4853a9f3d453827690619dd810694898bc9256d77b00f7a936e9a04e7288f345"
+      },
+      "path": "manifests/files-00009.json"
+    }
+  ],
+  "frozen_original_evidence_file_count": 2314,
+  "historical_external_ancestor_reference_materialization_claimed": false,
+  "new_git_file_limit_bytes": 16777216,
+  "objects_count": 2567,
+  "objects_shards": [
+    {
+      "identity": {
+        "bytes": 364402,
+        "sha256": "09d00a2f0fd99df6080fd33d9cf56a9c87b09e54b54492842307f1bb76f41fdd"
+      },
+      "path": "manifests/objects-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 363849,
+        "sha256": "c423a5629c91614193cbf3669f46b9c5f9662f0bbe244d3be8886a22b0275d09"
+      },
+      "path": "manifests/objects-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 364682,
+        "sha256": "b6211671d9b68fdf2bf22de25064e0c3f88f381a33b2ddcdad47ace9cadef379"
+      },
+      "path": "manifests/objects-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 365038,
+        "sha256": "49704dffeb2eafc5ce1eb2666ac2da893607110e020f86dd0c0c9cf99c2cb0e9"
+      },
+      "path": "manifests/objects-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 365005,
+        "sha256": "9850117959c5494cd484f5f84bf0da8034ba28248f96b01033e108fb306241b9"
+      },
+      "path": "manifests/objects-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 48844,
+        "sha256": "d82521af4221ffb6b8a0a9457e738279b397ff3bf774f7b9ad845418f2c7f43f"
+      },
+      "path": "manifests/objects-00005.json"
+    }
+  ],
+  "original_file_bytes": 2659458538,
+  "original_linux_and_host_mode_views_retained": true,
+  "publication_source_map_identity": {
+    "bytes": 2117321,
+    "sha256": "f03d087c06e6c17c395f789e59832977b6ab851a9f80688a354c7ab3676debd0"
+  },
+  "qualified_source_map_identity": {
+    "bytes": 2117321,
+    "sha256": "13bdabb0cac9b7948eea9925ca13f77e75fbefeaf721ac5e7bc80a0ecf62a50f"
+  },
+  "raw_unique_bytes": 1514978800,
+  "research_targets": [],
+  "retention_limits": {
+    "archive_members_retained_with_original_bytes_modes_types_and_hardlink_proofs": true,
+    "complete_original_qualified_index_and_refs_retained": true,
+    "finite_elf_mutations_are_not_exhaustive": true,
+    "historical_external_ancestor_reference_materialization_claimed": false,
+    "linux_temporary_paths_recreated_on_host": false,
+    "missing_client_api_originals_reconstructed": false,
+    "missing_prior_client_api_originals_disclosed_in_runtime_archives": true,
+    "ordinary_executable_variant_in_elf_mutant_peer": true,
+    "qualified_source_git_interval_unchanged": true,
+    "qualified_source_has_git": true
+  },
+  "schema": "trnm.worker-log.complete-original-artifacts.v1"
+}

@@ -1,0 +1,9 @@
+{
+  "owner_sections.ld": [
+    {
+      "after": ".wrcas_encode_text ALIGN(16)",
+      "before": ".wrcas_encode_text ALIGN(8)",
+      "count": 1
+    }
+  ]
+}
