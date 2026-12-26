@@ -67,6 +67,7 @@
       "ingress::history_import::tests::history_w1_host_change_at_selected_and_unselected_boundaries_refuses_and_retries",
       "ingress::history_import::tests::history_w1_original_deadline_precedes_resource_and_complete_work",
       "ingress::history_import::tests::observed_expired_history_keeps_failure_and_unentered_phases_null",
+      "ingress::history_import::tests::observed_history_exposes_four_admission_persistence_boundaries",
       "ingress::history_import::tests::observed_history_retains_complete_native_path_and_real_w1_cancellation",
       "ingress::history_import::tests::one_history_close_cannot_clear_another_imports_live_epoch",
       "ingress::history_import::tests::pinned_activation_failure_keeps_committed_packet_and_retry_does_not_repeat_w1",
