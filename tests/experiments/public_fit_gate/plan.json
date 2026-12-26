@@ -1,0 +1,24 @@
+{
+  "schema": "synthetic-paired-plan-v1",
+  "baseline": "synthetic-a",
+  "candidate": "synthetic-b",
+  "fixed_charge": [1, 8],
+  "strict_margin": [1, 8],
+  "call_price": [1, 4],
+  "outcomes": {
+    "gain":     [0, 1, 1, 1],
+    "level":    [1, 1, 1, 1],
+    "loss":     [1, 0, 1, 1],
+    "shortcut": [1, 0, 6, 1],
+    "restore":  [0, 1, 1, 7],
+    "saving":   [1, 1, 2, 1]
+  },
+  "slots": [
+    ["n1", "",    ["gain", "level", "loss", "saving"]],
+    ["a1", "old-a", ["shortcut", "level", "restore"]],
+    ["n2", "",    ["gain", "level", "loss", "saving"]],
+    ["b1", "old-b", ["shortcut", "level", "restore"]],
+    ["a2", "old-a", ["shortcut", "level", "restore"]],
+    ["b2", "old-b", ["shortcut", "level", "restore"]]
+  ]
+}

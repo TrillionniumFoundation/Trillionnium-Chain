@@ -1,0 +1,67 @@
+{
+  "calls_skipped": 18596,
+  "complete_traces": 1296,
+  "decision_mismatches": 0,
+  "examples": {
+    "accepted": {
+      "best_possible_final": "7/8",
+      "calls_full": 24,
+      "calls_read": 24,
+      "full_would_pass": true,
+      "net_prefix_less_fixed": "7/8",
+      "pairs_read": 6,
+      "status": "pass"
+    },
+    "cost_and_retention": {
+      "best_possible_final": "-1/8",
+      "calls_full": 24,
+      "calls_read": 12,
+      "full_would_pass": false,
+      "net_prefix_less_fixed": "3/8",
+      "pairs_read": 3,
+      "status": "reject_net"
+    },
+    "legacy_failure": {
+      "best_possible_final": null,
+      "calls_full": 17,
+      "calls_read": 15,
+      "full_would_pass": false,
+      "net_prefix_less_fixed": "17/8",
+      "pairs_read": 5,
+      "status": "reject_retention"
+    },
+    "net_shortfall": {
+      "best_possible_final": "-1/8",
+      "calls_full": 12,
+      "calls_read": 2,
+      "full_would_pass": false,
+      "net_prefix_less_fixed": "-9/8",
+      "pairs_read": 1,
+      "status": "reject_net"
+    },
+    "strict_tie": {
+      "best_possible_final": "1/8",
+      "calls_full": 13,
+      "calls_read": 7,
+      "full_would_pass": false,
+      "net_prefix_less_fixed": "1/8",
+      "pairs_read": 3,
+      "status": "reject_net"
+    }
+  },
+  "pairs_skipped": 3477,
+  "plan_sha256": "2635bd75ec56dc9b92966cb66c5c2d6ecfd697fb2315f67fdff23f6c1ce6462c",
+  "prefix_bound_mismatches": 0,
+  "prefixes_checked": 1937,
+  "scope": "All synthetic traces counted once. Call counts are simulated.",
+  "totals": {
+    "early_rejections": 1083,
+    "full_calls": 35208,
+    "full_pairs": 7776,
+    "pass": 104,
+    "read_calls": 16612,
+    "read_pairs": 4299,
+    "reject_net": 983,
+    "reject_retention": 209
+  }
+}
