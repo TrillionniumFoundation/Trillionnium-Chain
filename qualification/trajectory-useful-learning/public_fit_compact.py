@@ -1,134 +1,115 @@
-"""Two fixed public estimators from five distinct heads. No evaluation observations."""
-import zlib
+"""Three additive base-three arrays for an exact static priority on known public identifiers."""
+from collections import deque
+from struct import Struct
 
-import numpy as np
+from public_fit_dispatch import KEY,ROLES
+from public_fit_order import ahead
+from public_native_fit import require
 
-import public_fit_quality as q
-import public_fit_withdraw as w
-from public_native_fit import canonical,require
-from model_contract import load_model_bytes
-
-ORDER = ((0,1,2),(3,1,4))
-STATS = (w.F,w.WIDTH+w.TRI)
-FIVE = (w.F,5,3,w.N)
+HEADER = Struct(">cI3B")
+ENTRY = Struct(">32sB")
 
 
-def file_moments(files):
-    out = np.zeros((w.F,w.TRI),dtype=object)
-    for k,d,x,_ in files:
-        total = x.sum(axis=0)
-        out[k] += np.outer(total,total)[w.UP].astype(object)*(d*d)
-    return out
+def columns(key,width):
+    require(type(key) is bytes and len(key)==KEY and width>=1,"content id")
+    return tuple(i*width+int.from_bytes(key[8*i:8*i+8],"big")%width for i in ROLES)
 
 
-def exact(files):
-    return np.column_stack([w.first(files),file_moments(files)])
-
-
-def unpack_gram(a):
-    gram,h = w.equation(a[:w.WIDTH])
-    m = np.zeros_like(gram)
-    m[w.UP] = a[w.WIDTH:].astype(float)/float(64*w.L*w.L)
-    m[(w.UP[1],w.UP[0])] = m[w.UP]
-    return gram,h,m
-
-
-def banks(g,h,m):
-    heads = [w.solution(g,h,lam) for lam in q.LAMBDAS]
-    heads.extend([w.solution(m,h,1),w.solution(4*g-3*m,h,1)])
-    return np.asarray(heads)
-
-
-def from_integer(a):
-    require(a.shape==STATS,"joint integer shape")
-    total = a.sum(axis=0)
-    all_matrices = unpack_gram(total)
-    folds = np.stack([banks(*unpack_gram(total-row)) for row in a])
-    return folds,banks(*all_matrices),all_matrices[0]
-
-
-def compact_heads(models):
-    encoded = models.astype("<i2")
-    require(models.shape==FIVE and np.array_equal(encoded,models),"quantized bank")
-    return zlib.compress(encoded.tobytes(),level=3)
-
-
-def expanded_heads(packet):
-    return np.frombuffer(zlib.decompress(packet),dtype="<i2").reshape(FIVE).astype(np.int64)
-
-
-def targets(files,models):
-    require(models.shape==FIVE and np.abs(models).max()<=32767 and models.dtype==np.int64,"head input")
-    # Compute the five squared errors once. Bounds are checked before every narrower product.
-    side = 3*w.N*8*32767+2*w.S
-    require(18*side**2 < 2**63,"integer residual range")
-    out = np.zeros((2,w.N,2),dtype=object)
-    for k,d,x,y in files:
-        r = 3*(x@models[k].transpose(0,2,1))-w.S*y
-        costs = (r*r).sum(axis=2)
-        for i,ids in enumerate(ORDER):
-            loss = costs[list(ids)]
-            v = loss.sum(axis=0)-3*loss[:2]
-            if int(np.max(np.abs(v)))*8*len(x)<2**63:
-                product = (x.T@v.T).astype(object)
-            else:
-                product = x.T.astype(object)@v.T.astype(object)
-            out[i] += product*d
-    return out
-
-
-def restore(two):
-    require(two.shape==(2,w.N,2),"route columns")
-    return np.concatenate([two,-two.sum(axis=2,keepdims=True)],axis=2)
-
-
-def export(template,gram,heads,rhs):
-    require(rhs.shape==(2,w.N,3),"both routes")
-    routers = [w.solution(gram,route,1) for route in rhs]
-    result = []
-    for idx,ids in enumerate(ORDER):
-        delta = heads[list(ids)]-np.asarray(template["base"])
-        require(np.max(np.abs(delta))<=32767,"model range")
-        data = canonical(dict(template,router=routers[idx].tolist(),deltas=delta.tolist()))
-        load_model_bytes(data)
-        result.append(data)
-    return tuple(result)
-
-
-def fold_dense(files):
-    """Floating cache used only on the one-time row-upload variants, checked against the integer payload."""
-    out = np.zeros((w.F,w.N,2*w.N+3))
-    for k in range(w.F):
-        subset = [(x,y) for f,_,x,y in files if f==k]
-        if not subset:
+def peel(keys,width):
+    edges = [columns(key,width) for key in keys]
+    incident = [set() for _ in range(width*3)]
+    for j,edge in enumerate(edges):
+        for v in edge:
+            incident[v].add(j)
+    available = deque(i for i,a in enumerate(incident) if len(a)==1)
+    record = []
+    while available:
+        col = available.popleft()
+        if len(incident[col])!=1:
             continue
-        x = np.concatenate([x for x,_ in subset])/8
-        weights = np.concatenate([np.full(len(t),1/len(t)) for t,_ in subset])
-        labels = np.concatenate([np.tile(y,(len(t),1)) for t,y in subset])/3
-        means = np.stack([t.mean(axis=0) for t,_ in subset])/8
-        out[k,:,:w.N] = (x.T*weights)@x
-        out[k,:,w.N:w.N+3] = (x.T*weights)@labels
-        out[k,:,w.N+3:] = means.T@means
-    return out
+        j, = incident[col]
+        record.append((j,col))
+        for v in edges[j]:
+            incident[v].remove(j)
+            if len(incident[v])==1:
+                available.append(v)
+    if len(record)==len(edges):
+        return tuple((j,i,edges[j]) for j,i in reversed(record))
+    return None
 
 
-def local_fit(files,template,cache=None):
-    """Recompute held-out labels at every membership change. Use vectorized double precision locally."""
-    moments = fold_dense(files) if cache is None else cache
-    total = moments.sum(axis=0)
-    def solve(t):
-        return banks(t[:,:w.N],t[:,w.N:w.N+3],t[:,w.N+3:])
-    rhs = np.zeros((2,w.N,3))
-    for k in range(w.F):
-        experts = solve(total-moments[k])
-        subset = [(x,y) for f,_,x,y in files if f==k]
-        require(subset,"empty fold")
-        z = np.concatenate([x for x,_ in subset])/8
-        y = np.concatenate([np.tile(v,(len(x),1)) for x,v in subset])/3
-        weight = np.concatenate([np.full(len(x),1/len(x)) for x,_ in subset])
-        residual = (z@experts.transpose(0,2,1))/q.SCALE-y
-        costs = (residual**2).sum(axis=2)
-        for i,ids in enumerate(ORDER):
-            loss = costs[list(ids)]
-            rhs[i] += (z.T*weight)@(loss.mean(axis=0)-loss).T
-    return export(template,total[:,:w.N],solve(total),rhs)
+def layout(keys):
+    n = len(keys)
+    require(n and sorted(set(keys))==list(keys),"unique sorted keys")
+    start,stop = (126*n+299)//300,(2*n+2)//3
+    for width in range(start,stop+1):
+        steps = peel(keys,width)
+        if steps is not None:
+            return width,steps
+    raise ValueError("layout did not peel")
+
+
+def pack(cells):
+    require(all(x in ROLES for x in cells),"invalid trit")
+    return bytes(sum(x*3**i for i,x in enumerate(cells[j:j+5])) for j in range(0,len(cells),5))
+
+
+def unpack(payload,size):
+    require(len(payload)==(size+4)//5 and size>0,"wrong array size")
+    cells = [v//(3**i)%3 for v in payload for i in range(5)][:size]
+    require(pack(cells)==payload,"noncanonical array")
+    return cells
+
+
+def build(keys,owners,order):
+    require(tuple(sorted(order))==ROLES and len(keys)==len(owners),"build shape")
+    require(all(label in ROLES for label in owners),"label")
+    width,steps = layout(keys)
+    entries = [0]*(width*3)
+    for j,i,edge in steps:
+        require(entries[i]==0 and i in edge,"duplicate column")
+        entries[i] = (owners[j]-sum(entries[v] for v in edge))%3
+    return HEADER.pack(b"T",width,*order)+pack(entries)
+
+
+def load(packet):
+    require(len(packet)>=HEADER.size,"short table")
+    tag,width,*ranking = HEADER.unpack_from(packet)
+    require(tag==b"T" and tuple(sorted(ranking))==ROLES,"priority header")
+    entries = unpack(packet[HEADER.size:],3*width)
+    def decide(key,x):
+        return ahead(ranking,sum(entries[v] for v in columns(key,width))%3)
+    return decide
+
+
+def changes(keys,old,new):
+    require(sorted(set(keys))==list(keys) and len(keys)==len(old)==len(new),"changes shape")
+    require(all(y in ROLES for y in (*old,*new)),"owners")
+    return b"D"+b"".join(ENTRY.pack(k,b) for k,a,b in zip(keys,old,new) if a!=b)
+
+
+def update(decide,packet):
+    require(packet[:1]==b"D" and (len(packet)-1)%ENTRY.size==0,"short changes")
+    records = {}
+    prev = b""
+    for key,label in ENTRY.iter_unpack(packet[1:]):
+        require(prev<key and label in ROLES,"unsorted update")
+        records[key] = label
+        prev = key
+    def result(key,x):
+        if key not in records:
+            return decide(key,x)
+        original = decide(key,x)
+        return ahead(original,records[key])
+    return result
+
+
+def crossing(install_a,period_a,install_b,period_b):
+    """Exact positive integer cycles with A strictly cheaper, upper=None means unbounded."""
+    gap,rate = install_a-install_b,period_b-period_a
+    if rate>0:
+        return [max(1,gap//rate+1),None]
+    if rate==0:
+        return [1,None] if gap<0 else []
+    upper = (-gap-1)//(-rate)
+    return [1,upper] if upper>=1 else []
