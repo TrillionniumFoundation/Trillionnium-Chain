@@ -1,0 +1,50 @@
+{
+  "baseline": {
+    "files": 322,
+    "listing": "8bbc7a665ebeaa7d57ae0776fbbadb71d111b329b301e058a9a1e5641e19d0a1",
+    "lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+    "sha": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+    "tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51"
+  },
+  "binary": "341acdf9cc8a7d2c66530d3a634c121823650c989ca573f956ce9dc906a2a91f",
+  "deps": {
+    "libhex-2fc7d26d85c71ab4.rlib": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "libserde_json-710556fa38a6f71c.rlib": "a5ddeb0baf9f12d933f2ce1e6afb980f66de3d01c321b698aa1885baa95a8798",
+    "libtrnm_crypto_primitives-eb88830ec114a33e.rlib": "30cefd4ef4fe244f803d075f566a270eac8a874fc2f3d4b3a4d4108d9a4594e9",
+    "libtrnm_data_availability-e7dc58a320cdda6d.rlib": "93b6443a171c3c3565cff737bac3266f1cda43315b78ac48a44473d686f054f8",
+    "libtrnm_mvcc_fee-6cb92e9a91928398.rlib": "14d7b8eded21153535830164222b9c4b38346320bfb19dd573e2eebc1127f2b7",
+    "libtrnm_pon_node-0b7c15a1bb9daeb6.rlib": "9f29d42867c7c124433d00bf5cd06189fc58058fdba001206d2ae851581632a2",
+    "libtrnm_protocol-6014ab795cf7737a.rlib": "b622b5177ffd743723625f9b3b26f506f582c29894c769fa7fbbff22fbd8e81e",
+    "libtrnm_service_settlement-a4fd972b2dd07ee1.rlib": "38555754feb679478630839c95b28f4ec0c9b8ae6a0b0cc4c19708da40c7fae8"
+  },
+  "files": {
+    "term.py": "1cc4fba5251144b00c69e4efa5ef8fe85058491ed6ecce84087e4f890db9fcb2",
+    "term.rs": "4fa2a8e561840f61a81901bd5076e4f2c050ecadec3fee949f8ad4578b5321ff"
+  },
+  "fixture": "d8d9913245440fcbd86887d3bc27d0cd92444ca591ca96fd90b7a798b2e15a8c",
+  "helpers": {
+    "accounts.rs": "adf3df14bcc7b39750871810ebc1210a9938dfe7256d81f48d76f1fd3be5e9b7",
+    "development_fixture.rs": "3aa57eb43cbcd3e625ca540d2eb00064596df1abfe339efd62f06adec6f9de4e",
+    "term.rs": "4fa2a8e561840f61a81901bd5076e4f2c050ecadec3fee949f8ad4578b5321ff"
+  },
+  "owner_sources": {
+    "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+    "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+    "trillionnium/crates/trnm-data-availability/src/cell/retention.rs": "b6295308de834a6610cb133f4c810556c426d6da4fdcdc458a99838c5bb00904",
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs": "86365541647e8ded120c87c43959074578ad78c933baeab4e4b0b9387b2c5059",
+    "trillionnium/crates/trnm-pon-node/src/store/funding.rs": "d2a1fb9c474b4e95b1c5f295aa16a23325e7cbad386ad2cf8bf7769473bda9fc",
+    "trillionnium/crates/trnm-pon-node/src/store/storage_service/shard.rs": "6d5ed788928927bce0aaad7a6292ea0fc74d3740c8eee96c445fbbfe4553726d",
+    "trillionnium/crates/trnm-pon-node/src/store/storage_service/version_shard_plan_tests.rs": "d10e7a28a800344700ba21e936dc8421a16123c0ad7ad3809a03fae1b298670f",
+    "trillionnium/crates/trnm-service-settlement/src/native_budget.rs": "ca9cbdcf910d777d703793fcb0667426f3003c7c76b4c99feb750dc01815fe81"
+  },
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "smoke": false,
+  "trials": {
+    "lapse-final.txt": "fe239db67bf6f9233d2d1e0b0de5957a9171f54ff72c54278a694621708ee665",
+    "lapse-initial.txt": "78a0561e7ac5b87375b188c0165e23feaef3c229b781d6e28869840365a5036d",
+    "lapse-service.txt": "1a663825413c4fbc0ab46ab5cce9efbd1deb18416bfb35276c8b1057e42e232d",
+    "settle-final.txt": "9a7379d5644f8bad32ee9b68ebe2d915073692bef0625718ca728f4943c7c2af",
+    "settle-initial.txt": "876a8bdaf4c442d9000def7afba98c9930a91ae858b318a94a1b67a23217fafe",
+    "settle-service.txt": "398998e82a4e290d930d3f2ca2b3409bf8948d2ece28c61c514537750f268404"
+  }
+}
