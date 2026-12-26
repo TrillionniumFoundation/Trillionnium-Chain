@@ -1,0 +1,497 @@
+{
+  "accepted_for_payment": false,
+  "certified_thresholds": 56,
+  "methods": {
+    "adam_read": {
+      "beats_base_on_all_mixtures": false,
+      "by_law": {
+        "aligned": {
+          "gain_mid": 0.0060594414342503775,
+          "gain_over_stop_upper": "-18171651550227159463/368934881474191032320",
+          "j_mid": -0.05925436022101468,
+          "sign": 1
+        },
+        "neutral": {
+          "gain_mid": -0.005553547217902446,
+          "gain_over_stop_upper": "-52449658919926571301/230584300921369395200",
+          "j_mid": -0.2374641365884324,
+          "sign": -1
+        },
+        "own": {
+          "gain_mid": -0.0021822141019377404,
+          "gain_over_stop_upper": "-1156331021482800226239/7378697629483820646400",
+          "j_mid": -0.1667120757005043,
+          "sign": -1
+        },
+        "reversed": {
+          "gain_mid": -0.017082554313043515,
+          "gain_over_stop_upper": "-3137623219920883422839/7378697629483820646400",
+          "j_mid": -0.4352272389348982,
+          "sign": -1
+        }
+      },
+      "common_threshold": "170055921929509927/144115188075855872",
+      "mixture_advantage_upper": "-18171651550227159463/368934881474191032320",
+      "strictly_beats_base_each_law": false,
+      "strictly_below_stop_every_mixture": true,
+      "worst_gain_lower": "-126047003015182789589/7378697629483820646400",
+      "worst_gain_vertex_upper": "-126047003015182784781/7378697629483820646400"
+    },
+    "adam_terminal": {
+      "beats_base_on_all_mixtures": false,
+      "by_law": {
+        "aligned": {
+          "gain_mid": 0.02164539188280428,
+          "gain_over_stop_upper": "-248429015376546209613/7378697629483820646400",
+          "j_mid": -0.043668409772460774,
+          "sign": 1
+        },
+        "neutral": {
+          "gain_mid": 0.00033728148690455843,
+          "gain_over_stop_upper": "-81746122081889779599/368934881474191032320",
+          "j_mid": -0.2315733078836254,
+          "sign": 1
+        },
+        "own": {
+          "gain_mid": 0.004714175900009111,
+          "gain_over_stop_upper": "-276361161230859768557/1844674407370955161600",
+          "j_mid": -0.15981568569855747,
+          "sign": 1
+        },
+        "reversed": {
+          "gain_mid": -0.018955598325599808,
+          "gain_over_stop_upper": "-3151443845336251419877/7378697629483820646400",
+          "j_mid": -0.43710028294745445,
+          "sign": -1
+        }
+      },
+      "common_threshold": "41973548527093023/36028797018963968",
+      "mixture_advantage_upper": "-248429015376546209613/7378697629483820646400",
+      "strictly_beats_base_each_law": false,
+      "strictly_below_stop_every_mixture": true,
+      "worst_gain_lower": "-139867628430550786627/7378697629483820646400",
+      "worst_gain_vertex_upper": "-139867628430550781819/7378697629483820646400"
+    },
+    "adam_wait": {
+      "beats_base_on_all_mixtures": false,
+      "by_law": {
+        "aligned": {
+          "gain_mid": 0.009825111842492356,
+          "gain_over_stop_upper": "-167823643844915361479/3689348814741910323200",
+          "j_mid": -0.0554886898127727,
+          "sign": 1
+        },
+        "neutral": {
+          "gain_mid": -8.429991827096651e-05,
+          "gain_over_stop_upper": "-102377072709549918509/461168601842738790400",
+          "j_mid": -0.23199488928880094,
+          "sign": -1
+        },
+        "own": {
+          "gain_mid": 0.0034638756568604228,
+          "gain_over_stop_upper": "-1114670232363703343787/7378697629483820646400",
+          "j_mid": -0.16106598594170615,
+          "sign": 1
+        },
+        "reversed": {
+          "gain_mid": -0.011396491477876018,
+          "gain_over_stop_upper": "-386958435194742121919/922337203685477580800",
+          "j_mid": -0.4295411760997307,
+          "sign": -1
+        }
+      },
+      "common_threshold": "41973548527093023/36028797018963968",
+      "mixture_advantage_upper": "-167823643844915361479/3689348814741910323200",
+      "strictly_beats_base_each_law": false,
+      "strictly_below_stop_every_mixture": true,
+      "worst_gain_lower": "-42045632326118171051/3689348814741910323200",
+      "worst_gain_vertex_upper": "-42045632326118168647/3689348814741910323200"
+    },
+    "apg_read": {
+      "beats_base_on_all_mixtures": false,
+      "by_law": {
+        "aligned": {
+          "gain_mid": -0.000497560341042462,
+          "gain_over_stop_upper": "-411815164460417668203/7378697629483820646400",
+          "j_mid": -0.06581136199630752,
+          "sign": -1
+        },
+        "neutral": {
+          "gain_mid": -0.001277068604494399,
+          "gain_over_stop_upper": "-411708560707589517259/1844674407370955161600",
+          "j_mid": -0.23318765797502436,
+          "sign": -1
+        },
+        "own": {
+          "gain_mid": -0.000725896023298319,
+          "gain_over_stop_upper": "-1145585290728169096227/7378697629483820646400",
+          "j_mid": -0.1652557576218649,
+          "sign": -1
+        },
+        "reversed": {
+          "gain_mid": -0.0032769520209231084,
+          "gain_over_stop_upper": "-3035755855014418190743/7378697629483820646400",
+          "j_mid": -0.42142163664277776,
+          "sign": -1
+        }
+      },
+      "common_threshold": "334347236335985625/288230376151711744",
+      "mixture_advantage_upper": "-411815164460417668203/7378697629483820646400",
+      "strictly_beats_base_each_law": false,
+      "strictly_below_stop_every_mixture": true,
+      "worst_gain_lower": "-24179638108717557493/7378697629483820646400",
+      "worst_gain_vertex_upper": "-4835927621743510537/1475739525896764129280"
+    },
+    "apg_terminal": {
+      "beats_base_on_all_mixtures": false,
+      "by_law": {
+        "aligned": {
+          "gain_mid": 0.015338448971555046,
+          "gain_over_stop_upper": "-92176887526584603/2305843009213693952",
+          "j_mid": -0.049975352683710006,
+          "sign": 1
+        },
+        "neutral": {
+          "gain_mid": 0.000789397536133956,
+          "gain_over_stop_upper": "-1631586414017095046073/7378697629483820646400",
+          "j_mid": -0.23112119183439603,
+          "sign": 1
+        },
+        "own": {
+          "gain_mid": 0.004311372920949351,
+          "gain_over_stop_upper": "-1108416806310176352307/7378697629483820646400",
+          "j_mid": -0.16021848867761723,
+          "sign": 1
+        },
+        "reversed": {
+          "gain_mid": -0.009827877974556223,
+          "gain_over_stop_upper": "-3084093156819414889373/7378697629483820646400",
+          "j_mid": -0.42797256259641087,
+          "sign": -1
+        }
+      },
+      "common_threshold": "1331624337820908283/1152921504606846976",
+      "mixture_advantage_upper": "-92176887526584603/2305843009213693952",
+      "strictly_beats_base_each_law": false,
+      "strictly_below_stop_every_mixture": true,
+      "worst_gain_lower": "-72516939913714256123/7378697629483820646400",
+      "worst_gain_vertex_upper": "-14503387982742850263/1475739525896764129280"
+    },
+    "apg_wait": {
+      "beats_base_on_all_mixtures": true,
+      "by_law": {
+        "aligned": {
+          "gain_mid": 0.013270290895181724,
+          "gain_over_stop_upper": "-77556588295151094321/1844674407370955161600",
+          "j_mid": -0.05204351076008333,
+          "sign": 1
+        },
+        "neutral": {
+          "gain_mid": 0.009779020456131854,
+          "gain_over_stop_upper": "-782627352343676567801/3689348814741910323200",
+          "j_mid": -0.22213156891439811,
+          "sign": 1
+        },
+        "own": {
+          "gain_mid": 0.010645625113465637,
+          "gain_over_stop_upper": "-1061678274672703733409/7378697629483820646400",
+          "j_mid": -0.15388423648510094,
+          "sign": 1
+        },
+        "reversed": {
+          "gain_mid": 0.005440004712337189,
+          "gain_over_stop_upper": "-2971436067030397402747/7378697629483820646400",
+          "j_mid": -0.4127046799095175,
+          "sign": 1
+        }
+      },
+      "common_threshold": "1331624337820908283/1152921504606846976",
+      "mixture_advantage_upper": "-77556588295151094321/1844674407370955161600",
+      "strictly_beats_base_each_law": true,
+      "strictly_below_stop_every_mixture": true,
+      "worst_gain_lower": "40140149875303230503/7378697629483820646400",
+      "worst_gain_vertex_upper": "40140149875303235311/7378697629483820646400"
+    },
+    "direct_read": {
+      "beats_base_on_all_mixtures": false,
+      "by_law": {
+        "aligned": {
+          "gain_mid": -0.000497560341042462,
+          "gain_over_stop_upper": "-411815164460417668203/7378697629483820646400",
+          "j_mid": -0.06581136199630752,
+          "sign": -1
+        },
+        "neutral": {
+          "gain_mid": -0.001277068604494399,
+          "gain_over_stop_upper": "-411708560707589517259/1844674407370955161600",
+          "j_mid": -0.23318765797502436,
+          "sign": -1
+        },
+        "own": {
+          "gain_mid": -0.000725896023298319,
+          "gain_over_stop_upper": "-1145585290728169096227/7378697629483820646400",
+          "j_mid": -0.1652557576218649,
+          "sign": -1
+        },
+        "reversed": {
+          "gain_mid": -0.0032769520209231084,
+          "gain_over_stop_upper": "-3035755855014418190743/7378697629483820646400",
+          "j_mid": -0.42142163664277776,
+          "sign": -1
+        }
+      },
+      "common_threshold": "334347236335985625/288230376151711744",
+      "mixture_advantage_upper": "-411815164460417668203/7378697629483820646400",
+      "strictly_beats_base_each_law": false,
+      "strictly_below_stop_every_mixture": true,
+      "worst_gain_lower": "-24179638108717557493/7378697629483820646400",
+      "worst_gain_vertex_upper": "-4835927621743510537/1475739525896764129280"
+    },
+    "direct_terminal": {
+      "beats_base_on_all_mixtures": false,
+      "by_law": {
+        "aligned": {
+          "gain_mid": 0.010134704682753107,
+          "gain_over_stop_upper": "-41670361966661695023/922337203685477580800",
+          "j_mid": -0.05517909697251195,
+          "sign": 1
+        },
+        "neutral": {
+          "gain_mid": -0.01076239875944185,
+          "gain_over_stop_upper": "-214602953244942528963/922337203685477580800",
+          "j_mid": -0.24267298812997182,
+          "sign": -1
+        },
+        "own": {
+          "gain_mid": -0.006056481550879171,
+          "gain_over_stop_upper": "-1184918069524290689117/7378697629483820646400",
+          "j_mid": -0.17058634314944573,
+          "sign": -1
+        },
+        "reversed": {
+          "gain_mid": -0.029501020053737902,
+          "gain_over_stop_upper": "-3229255323643571143701/7378697629483820646400",
+          "j_mid": -0.44764570467559256,
+          "sign": -1
+        }
+      },
+      "common_threshold": "2669013283164850783/2305843009213693952",
+      "mixture_advantage_upper": "-41670361966661695023/922337203685477580800",
+      "strictly_beats_base_each_law": false,
+      "strictly_below_stop_every_mixture": true,
+      "worst_gain_lower": "-217679106737870510451/7378697629483820646400",
+      "worst_gain_vertex_upper": "-217679106737870505643/7378697629483820646400"
+    },
+    "direct_wait": {
+      "beats_base_on_all_mixtures": true,
+      "by_law": {
+        "aligned": {
+          "gain_mid": 0.013270290895181724,
+          "gain_over_stop_upper": "-77556588295151094321/1844674407370955161600",
+          "j_mid": -0.05204351076008333,
+          "sign": 1
+        },
+        "neutral": {
+          "gain_mid": 0.009779020456131854,
+          "gain_over_stop_upper": "-782627352343676567801/3689348814741910323200",
+          "j_mid": -0.22213156891439811,
+          "sign": 1
+        },
+        "own": {
+          "gain_mid": 0.010645625113465637,
+          "gain_over_stop_upper": "-1061678274672703733409/7378697629483820646400",
+          "j_mid": -0.15388423648510094,
+          "sign": 1
+        },
+        "reversed": {
+          "gain_mid": 0.005440004712337189,
+          "gain_over_stop_upper": "-2971436067030397402747/7378697629483820646400",
+          "j_mid": -0.4127046799095175,
+          "sign": 1
+        }
+      },
+      "common_threshold": "1331624337820908283/1152921504606846976",
+      "mixture_advantage_upper": "-77556588295151094321/1844674407370955161600",
+      "strictly_beats_base_each_law": true,
+      "strictly_below_stop_every_mixture": true,
+      "worst_gain_lower": "40140149875303230503/7378697629483820646400",
+      "worst_gain_vertex_upper": "40140149875303235311/7378697629483820646400"
+    },
+    "e6": {
+      "beats_base_on_all_mixtures": false,
+      "by_law": {
+        "aligned": {
+          "gain_mid": 0.0,
+          "gain_over_stop_upper": "-204071908575721246239/3689348814741910323200",
+          "j_mid": -0.06531380165526506,
+          "sign": 0
+        },
+        "neutral": {
+          "gain_mid": 0.0,
+          "gain_over_stop_upper": "-51169098117052719867/230584300921369395200",
+          "j_mid": -0.23191058937052997,
+          "sign": 0
+        },
+        "own": {
+          "gain_mid": 0.0,
+          "gain_over_stop_upper": "-71264320216362878629/461168601842738790400",
+          "j_mid": -0.16452986159856658,
+          "sign": 0
+        },
+        "reversed": {
+          "gain_mid": 0.0,
+          "gain_over_stop_upper": "-1505788108452850317827/3689348814741910323200",
+          "j_mid": -0.41814468462185467,
+          "sign": 0
+        }
+      },
+      "common_threshold": "335788388216744191/288230376151711744",
+      "mixture_advantage_upper": "-204071908575721246239/3689348814741910323200",
+      "strictly_beats_base_each_law": false,
+      "strictly_below_stop_every_mixture": true,
+      "worst_gain_lower": "-6917529027641087001/1844674407370955161600",
+      "worst_gain_vertex_upper": "601/1844674407370955161600"
+    },
+    "hard_read": {
+      "beats_base_on_all_mixtures": false,
+      "by_law": {
+        "aligned": {
+          "gain_mid": -0.000497560341042462,
+          "gain_over_stop_upper": "-411815164460417668203/7378697629483820646400",
+          "j_mid": -0.06581136199630752,
+          "sign": -1
+        },
+        "neutral": {
+          "gain_mid": -0.001277068604494399,
+          "gain_over_stop_upper": "-411708560707589517259/1844674407370955161600",
+          "j_mid": -0.23318765797502436,
+          "sign": -1
+        },
+        "own": {
+          "gain_mid": -0.000725896023298319,
+          "gain_over_stop_upper": "-1145585290728169096227/7378697629483820646400",
+          "j_mid": -0.1652557576218649,
+          "sign": -1
+        },
+        "reversed": {
+          "gain_mid": -0.0032769520209231084,
+          "gain_over_stop_upper": "-3035755855014418190743/7378697629483820646400",
+          "j_mid": -0.42142163664277776,
+          "sign": -1
+        }
+      },
+      "common_threshold": "334347236335985625/288230376151711744",
+      "mixture_advantage_upper": "-411815164460417668203/7378697629483820646400",
+      "strictly_beats_base_each_law": false,
+      "strictly_below_stop_every_mixture": true,
+      "worst_gain_lower": "-24179638108717557493/7378697629483820646400",
+      "worst_gain_vertex_upper": "-4835927621743510537/1475739525896764129280"
+    },
+    "hard_terminal": {
+      "beats_base_on_all_mixtures": false,
+      "by_law": {
+        "aligned": {
+          "gain_mid": 0.010134704682753107,
+          "gain_over_stop_upper": "-41670361966661695023/922337203685477580800",
+          "j_mid": -0.05517909697251195,
+          "sign": 1
+        },
+        "neutral": {
+          "gain_mid": -0.01076239875944185,
+          "gain_over_stop_upper": "-214602953244942528963/922337203685477580800",
+          "j_mid": -0.24267298812997182,
+          "sign": -1
+        },
+        "own": {
+          "gain_mid": -0.006056481550879171,
+          "gain_over_stop_upper": "-1184918069524290689117/7378697629483820646400",
+          "j_mid": -0.17058634314944573,
+          "sign": -1
+        },
+        "reversed": {
+          "gain_mid": -0.029501020053737902,
+          "gain_over_stop_upper": "-3229255323643571143701/7378697629483820646400",
+          "j_mid": -0.44764570467559256,
+          "sign": -1
+        }
+      },
+      "common_threshold": "2669013283164850783/2305843009213693952",
+      "mixture_advantage_upper": "-41670361966661695023/922337203685477580800",
+      "strictly_beats_base_each_law": false,
+      "strictly_below_stop_every_mixture": true,
+      "worst_gain_lower": "-217679106737870510451/7378697629483820646400",
+      "worst_gain_vertex_upper": "-217679106737870505643/7378697629483820646400"
+    },
+    "hard_wait": {
+      "beats_base_on_all_mixtures": true,
+      "by_law": {
+        "aligned": {
+          "gain_mid": 0.013270290895181724,
+          "gain_over_stop_upper": "-77556588295151094321/1844674407370955161600",
+          "j_mid": -0.05204351076008333,
+          "sign": 1
+        },
+        "neutral": {
+          "gain_mid": 0.009779020456131854,
+          "gain_over_stop_upper": "-782627352343676567801/3689348814741910323200",
+          "j_mid": -0.22213156891439811,
+          "sign": 1
+        },
+        "own": {
+          "gain_mid": 0.010645625113465637,
+          "gain_over_stop_upper": "-1061678274672703733409/7378697629483820646400",
+          "j_mid": -0.15388423648510094,
+          "sign": 1
+        },
+        "reversed": {
+          "gain_mid": 0.005440004712337189,
+          "gain_over_stop_upper": "-2971436067030397402747/7378697629483820646400",
+          "j_mid": -0.4127046799095175,
+          "sign": 1
+        }
+      },
+      "common_threshold": "1331624337820908283/1152921504606846976",
+      "mixture_advantage_upper": "-77556588295151094321/1844674407370955161600",
+      "strictly_beats_base_each_law": true,
+      "strictly_below_stop_every_mixture": true,
+      "worst_gain_lower": "40140149875303230503/7378697629483820646400",
+      "worst_gain_vertex_upper": "40140149875303235311/7378697629483820646400"
+    },
+    "zero147": {
+      "beats_base_on_all_mixtures": false,
+      "by_law": {
+        "aligned": {
+          "gain_mid": 0.0,
+          "gain_over_stop_upper": "-204071908575721246239/3689348814741910323200",
+          "j_mid": -0.06531380165526506,
+          "sign": 0
+        },
+        "neutral": {
+          "gain_mid": 0.0,
+          "gain_over_stop_upper": "-51169098117052719867/230584300921369395200",
+          "j_mid": -0.23191058937052997,
+          "sign": 0
+        },
+        "own": {
+          "gain_mid": 0.0,
+          "gain_over_stop_upper": "-71264320216362878629/461168601842738790400",
+          "j_mid": -0.16452986159856658,
+          "sign": 0
+        },
+        "reversed": {
+          "gain_mid": 0.0,
+          "gain_over_stop_upper": "-1505788108452850317827/3689348814741910323200",
+          "j_mid": -0.41814468462185467,
+          "sign": 0
+        }
+      },
+      "common_threshold": "335788388216744191/288230376151711744",
+      "mixture_advantage_upper": "-204071908575721246239/3689348814741910323200",
+      "strictly_beats_base_each_law": false,
+      "strictly_below_stop_every_mixture": true,
+      "worst_gain_lower": "-6917529027641087001/1844674407370955161600",
+      "worst_gain_vertex_upper": "601/1844674407370955161600"
+    }
+  },
+  "per_J_width_at_most": "601/1844674407370955161600"
+}
