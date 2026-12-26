@@ -46,3 +46,5 @@ python3 -B replay.py "$PUBLIC_PANEL" | cmp - replay.json
 [迭代训练与重试代价](ROUNDS.md)重新核算十份公开摘要和两类失败假设。复算需设置 PUBLIC_ROUNDS。
 
 [四机的可选合作与成本](FOUR_HOST.md)独立检查全部 2,401 个可选组合、三个合作者的全部到达顺序及验证误差与测试动作代价的差异。
+
+[原生编辑与共同价格](EDIT_GAME.md)给出一个严格降低三种期望错误的两策略组合。用有理数核对最多删除三个顺序时的统一保证。复算需设置 PUBLIC_NATIVE。
