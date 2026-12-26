@@ -240,6 +240,45 @@ fn chunked_lower_hex_matches_original_for_every_byte_and_vector_boundary() {
 }
 
 #[test]
+fn canonical_scalar_decode_keeps_every_byte_tail_and_unaligned_body() {
+    let corpus: Vec<u8> = (0..=u8::MAX).collect();
+    for length in (0..=259).chain([4095, 4096, 4097, MAX_PACKET - 1, MAX_PACKET]) {
+        let raw: Vec<u8> = corpus.iter().copied().cycle().take(length).collect();
+        let raw_body = body(&raw);
+        let witness = CanonicalPacketText::from_body(&raw_body).unwrap();
+        assert_eq!(witness.decode_bytes(), raw, "length {length}");
+        assert_eq!(witness.decode_bytes(), hex::decode(witness.text).unwrap());
+        if length <= 259 {
+            for offset in 0..8 {
+                let mut unaligned = vec![0; offset];
+                unaligned.extend_from_slice(&raw_body);
+                assert_eq!(
+                    CanonicalPacketText::from_body(&unaligned[offset..])
+                        .unwrap()
+                        .decode_bytes(),
+                    raw,
+                    "length {length}, alignment {offset}"
+                );
+            }
+        }
+    }
+    // Exhaust every adjacent output byte pair, including all possible nibble
+    // carries, in each position of a short complete byte sequence. The
+    // independent hex codec supplies the oracle; no current scalar arithmetic
+    // or transport witness implementation is reused to compute expectations.
+    for value in 0..=u16::MAX {
+        let pair = value.to_le_bytes();
+        for offset in 0..4 {
+            let mut raw = [0x10, 0xfe, 0x83, 0x59, 0xab];
+            raw[offset..offset + 2].copy_from_slice(&pair);
+            let raw_body = body(&raw);
+            let witness = CanonicalPacketText::from_body(&raw_body).unwrap();
+            assert_eq!(witness.decode_bytes(), hex::decode(witness.text).unwrap());
+        }
+    }
+}
+
+#[test]
 fn borrowed_complete_packet_codec_matches_owned_for_valid_and_malformed_boundaries() {
     let (_directory, settings, packet) = fixture();
     let raw = packet.encode().unwrap();
