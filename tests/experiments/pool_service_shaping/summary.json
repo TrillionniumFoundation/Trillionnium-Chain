@@ -1,0 +1,214 @@
+{
+  "blocks_in_all_runs": 100,
+  "finite": {
+    "feasible_sender_plans": 6300,
+    "feasible_service_plans": 62670,
+    "sender_cases": 1080,
+    "service_cases": 13122
+  },
+  "native": {
+    "carry": {
+      "fees": 2392,
+      "first_positive": [
+        7,
+        7,
+        8,
+        8,
+        8,
+        8,
+        9,
+        9
+      ],
+      "included_first_four": [
+        2,
+        4,
+        2,
+        0
+      ],
+      "last_first_positive": 9,
+      "last_inclusion": 3,
+      "packet_bytes": 496688,
+      "positive_h7_to_h10": [
+        2,
+        6,
+        8,
+        8
+      ],
+      "scheduled_query_rows_per_backend": 72,
+      "raw_bytes": 1592,
+      "sent_first_four": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "sum_first_positive_heights": 64,
+      "unmatured_rewards_at_10": 12392
+    },
+    "fill": {
+      "fees": 2392,
+      "first_positive": [
+        7,
+        7,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9
+      ],
+      "included_first_four": [
+        2,
+        3,
+        3,
+        0
+      ],
+      "last_first_positive": 9,
+      "last_inclusion": 3,
+      "packet_bytes": 496688,
+      "positive_h7_to_h10": [
+        2,
+        5,
+        8,
+        8
+      ],
+      "scheduled_query_rows_per_backend": 71,
+      "raw_bytes": 1592,
+      "sent_first_four": [
+        2,
+        3,
+        3,
+        0
+      ],
+      "sum_first_positive_heights": 65,
+      "unmatured_rewards_at_10": 12392
+    },
+    "flat": {
+      "fees": 2392,
+      "first_positive": [
+        7,
+        7,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9
+      ],
+      "included_first_four": [
+        2,
+        3,
+        3,
+        0
+      ],
+      "last_first_positive": 9,
+      "last_inclusion": 3,
+      "packet_bytes": 496688,
+      "positive_h7_to_h10": [
+        2,
+        5,
+        8,
+        8
+      ],
+      "scheduled_query_rows_per_backend": 71,
+      "raw_bytes": 1592,
+      "sent_first_four": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "sum_first_positive_heights": 65,
+      "unmatured_rewards_at_10": 12392
+    },
+    "hard": {
+      "fees": 2392,
+      "first_positive": [
+        7,
+        7,
+        9,
+        9,
+        9,
+        9,
+        10,
+        10
+      ],
+      "included_first_four": [
+        2,
+        0,
+        4,
+        2
+      ],
+      "last_first_positive": 10,
+      "last_inclusion": 4,
+      "packet_bytes": 496688,
+      "positive_h7_to_h10": [
+        2,
+        2,
+        6,
+        8
+      ],
+      "scheduled_query_rows_per_backend": 66,
+      "raw_bytes": 1592,
+      "sent_first_four": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "sum_first_positive_heights": 70,
+      "unmatured_rewards_at_10": 12392
+    },
+    "one": {
+      "fees": 2392,
+      "first_positive": [
+        7,
+        7,
+        8,
+        8,
+        8,
+        9,
+        10,
+        10
+      ],
+      "included_first_four": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "last_first_positive": 10,
+      "last_inclusion": 4,
+      "packet_bytes": 496688,
+      "positive_h7_to_h10": [
+        2,
+        5,
+        6,
+        8
+      ],
+      "scheduled_query_rows_per_backend": 69,
+      "raw_bytes": 1592,
+      "sent_first_four": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "sum_first_positive_heights": 67,
+      "unmatured_rewards_at_10": 12392
+    }
+  },
+  "partitions": {
+    "carry_finishes_earlier": 24,
+    "carry_strict": 32,
+    "flat_cannot_fit": 27,
+    "flat_dominates_strict": 24,
+    "flat_later_somewhere": 49,
+    "flat_ties": 8,
+    "sender_eligible": 81,
+    "sender_finishes_earlier": 72,
+    "sender_strict": 72,
+    "total": 108
+  },
+  "producer_orders_per_policy": 2
+}

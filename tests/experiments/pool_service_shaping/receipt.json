@@ -1,0 +1,40 @@
+{
+  "binary_sha256": "c69bec2a50b054d734436802bfaa1b8a2a88100acd699d1d083efd61a5f1696c",
+  "common_sha256": "19349d92ecc4460655e7b722bff1ccd5ca60287172cc78a8a0978dc0b51402be",
+  "exit": 0,
+  "flags": [
+    "--edition",
+    "2021",
+    "-C",
+    "opt-level=2",
+    "-C",
+    "codegen-units=1",
+    "-C",
+    "debug-assertions=yes",
+    "-C",
+    "overflow-checks=yes",
+    "-C",
+    "debuginfo=0"
+  ],
+  "linked_sha256": {
+    "hex": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "serde_json": "e67cf75317b67e914203364c9969cb6c439271416ad43a8164e3a4189a98e68e",
+    "tempfile": "05818ba60d4053a1d9b2fb659cf0533a0b32a669406307cab09ae2d2d20fb848",
+    "trnm_crypto_primitives": "1453fe74f58becc438af3426fdfa3a05aa698d45c9b4973d83de32f40f67f3a9",
+    "trnm_mvcc_fee": "aae0fe5f8314752f744e1fde5c2a134d50c813b7f31d0c0ad60f161fc8c19991",
+    "trnm_pon_node": "b6be5e493c097fbe480bcf253f5b98f11f75448f955085b79f54329951a3ecd8",
+    "trnm_protocol": "4a27f2b39b712ef19463408c9154dc1e4e6df05a565e70c3b65e0b6c45741a49"
+  },
+  "node_profile": {
+    "debug_assertions": true,
+    "debuginfo": 0,
+    "opt_level": "3",
+    "overflow_checks": true,
+    "test": false
+  },
+  "observer_sha256": "d554ff8b32371d3b9a24abef1ba433c02417fe0dc608f46a6231e0bb36c049da",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "stderr_bytes": 0,
+  "stdout_sha256": "b637ddafde1c0a49afd01591f57d66a0271b739833ba4324580b6af194406f46",
+  "transfers_sha256": "e48957ca57f7dbcca8aa13e8da7741cecf64817b444b065e3ce6619b9d91028f"
+}
