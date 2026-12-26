@@ -7,11 +7,13 @@ enum ReadyOrder {
         interested: SyncSender<()>,
         partial_ready: Receiver<()>,
         started: SyncSender<()>,
+        common_requested: Receiver<()>,
     },
     CommonOnly {
         complete_interested: Receiver<()>,
         ready: SyncSender<()>,
         complete_started: Receiver<()>,
+        common_requested: SyncSender<()>,
     },
 }
 
@@ -115,25 +117,69 @@ fn scheduled_source(
                 break;
             }
         }
-        // Both sources respond immediately to every permitted data request.
         // The common-only source unchokes after the complete source receives
-        // its first request. Both valid bitfields are known at that assignment;
-        // this is a deterministic scheduling check, not a latency benchmark.
+        // its first actual unique-piece request. The complete source withholds
+        // that first data reply until the common source parses a real request
+        // for piece zero. Otherwise a fast complete source can legally finish
+        // piece one and take piece zero before the other socket is serviced.
+        // The original owner is not changed or told to wait; only the test
+        // suppliers coordinate actual frames under their original allowances.
+        // This is a deterministic scheduling check, not a latency benchmark.
         let mut requested = BTreeSet::new();
         while let Some(body) = owner.read_frame(&mut stream, reservation.deadline, true)? {
             if body == [3] {
                 break;
             }
-            let (index, _, _) = parse_block_request(&body)?;
+            require(
+                body.first() == Some(&6),
+                "rarity fixture actual request frame",
+            )?;
+            let (index, begin, length) = parse_block_request(&body)?;
             require(
                 index < 2 && (!common_only || index == 0),
                 "rarity fixture offered piece",
             )?;
+            require(
+                length > 0
+                    && length <= 16_384
+                    && begin
+                        .checked_add(length)
+                        .is_some_and(|end| end <= binding.manifest().chunks()[index as usize].size),
+                "rarity fixture valid original block bounds",
+            )?;
             if requested.is_empty() {
-                if let ReadyOrder::Complete { started, .. } = &order {
-                    started.send(()).map_err(|_| {
-                        CellErrorV1::Invalid("rarity fixture first request receiver")
-                    })?;
+                match &order {
+                    ReadyOrder::Complete {
+                        started,
+                        common_requested,
+                        ..
+                    } => {
+                        require(
+                            index == 1,
+                            "rarity fixture first complete request must be unique",
+                        )?;
+                        started.send(()).map_err(|_| {
+                            CellErrorV1::Invalid("rarity fixture first request receiver")
+                        })?;
+                        let remaining = reservation
+                            .deadline
+                            .saturating_duration_since(Instant::now());
+                        common_requested
+                            .recv_timeout(reservation.request_timeout.min(remaining))
+                            .map_err(|_| {
+                                CellErrorV1::Invalid("rarity fixture actual common request missing")
+                            })?;
+                        owner.check(reservation.deadline)?;
+                    }
+                    ReadyOrder::CommonOnly {
+                        common_requested, ..
+                    } => {
+                        // This signal follows parsing an actual valid piece-zero
+                        // request, not merely sending an unchoke or a bitfield.
+                        common_requested.send(()).map_err(|_| {
+                            CellErrorV1::Invalid("rarity fixture actual common request receiver")
+                        })?;
+                    }
                 }
             }
             requested.insert(index);
@@ -153,6 +199,7 @@ fn parallel_native_known_partial_sources_keep_the_unique_piece_supplier_availabl
     let (first_interested, after_first_interested) = mpsc::sync_channel(1);
     let (second_ready, after_second_ready) = mpsc::sync_channel(1);
     let (complete_started, after_complete_started) = mpsc::sync_channel(1);
+    let (common_requested, after_common_requested) = mpsc::sync_channel(1);
     let (complete, complete_worker) = scheduled_source(
         &fixture,
         reservation,
@@ -160,6 +207,7 @@ fn parallel_native_known_partial_sources_keep_the_unique_piece_supplier_availabl
             interested: first_interested,
             partial_ready: after_second_ready,
             started: complete_started,
+            common_requested: after_common_requested,
         },
     );
     let (common, common_worker) = scheduled_source(
@@ -169,6 +217,7 @@ fn parallel_native_known_partial_sources_keep_the_unique_piece_supplier_availabl
             complete_interested: after_first_interested,
             ready: second_ready,
             complete_started: after_complete_started,
+            common_requested,
         },
     );
     let destination = CellStoreV1::open(
