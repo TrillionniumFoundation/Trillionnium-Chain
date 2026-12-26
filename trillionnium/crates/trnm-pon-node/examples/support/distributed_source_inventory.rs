@@ -36,6 +36,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/cell-learning-private-current-requalification-v1.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/cell-learning-private-current-requalification-v1.json"
+        )),
+    ),
+    (
         "config/pon/checkpoint-tile-task-v1.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
