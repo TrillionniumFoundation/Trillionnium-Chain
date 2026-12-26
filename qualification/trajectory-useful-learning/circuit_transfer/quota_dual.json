@@ -1,0 +1,106 @@
+{
+  "multilingual": {
+    "comparisons": {
+      "mean": true,
+      "stop": true,
+      "two": false
+    },
+    "rebuilt": {
+      "free": {
+        "covered": 450,
+        "max_load": 741,
+        "open_edges": 41,
+        "points": 40,
+        "selected": 73
+      },
+      "mean": {
+        "covered": 1,
+        "max_load": 263,
+        "open_edges": 44,
+        "points": 1,
+        "selected": 0
+      },
+      "risk": {
+        "covered": 450,
+        "max_load": 263,
+        "open_edges": 43,
+        "points": 47,
+        "selected": 69
+      },
+      "two": {
+        "covered": 450,
+        "max_load": 263,
+        "open_edges": 43,
+        "points": 42,
+        "selected": 60
+      },
+      "upper": {
+        "covered": 450,
+        "max_load": 263,
+        "open_edges": 43,
+        "points": 46,
+        "selected": 56
+      }
+    },
+    "utility": {
+      "free": "3863/42080",
+      "mean": "227707/5891200",
+      "risk": "1970651/41238400",
+      "stop": "-1/100",
+      "two": "319663/5260000",
+      "upper": "152331/1472800"
+    }
+  },
+  "verified": {
+    "comparisons": {
+      "mean": true,
+      "stop": false,
+      "two": false
+    },
+    "rebuilt": {
+      "free": {
+        "covered": 450,
+        "max_load": 1179,
+        "open_edges": 42,
+        "points": 43,
+        "selected": 60
+      },
+      "mean": {
+        "covered": 1,
+        "max_load": 364,
+        "open_edges": 44,
+        "points": 1,
+        "selected": 0
+      },
+      "risk": {
+        "covered": 450,
+        "max_load": 364,
+        "open_edges": 44,
+        "points": 49,
+        "selected": 57
+      },
+      "two": {
+        "covered": 450,
+        "max_load": 364,
+        "open_edges": 44,
+        "points": 37,
+        "selected": 46
+      },
+      "upper": {
+        "covered": 450,
+        "max_load": 364,
+        "open_edges": 44,
+        "points": 46,
+        "selected": 63
+      }
+    },
+    "utility": {
+      "free": "589/291200",
+      "mean": "-300631/6173440",
+      "risk": "-330847/24806600",
+      "stop": "-1/100",
+      "two": "-63213/38846080",
+      "upper": "4111141/144144000"
+    }
+  }
+}
