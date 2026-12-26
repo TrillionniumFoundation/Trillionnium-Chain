@@ -1,0 +1,69 @@
+{
+  "binaries": {
+    "main": "cff89cdf22cf38ae5a17657ee53fdc6c36b3b51fbbc58ecc6ebdd519326f17f3",
+    "v10b": "5f85dfa82d078244b8b963dfd032281d5a7982b0f537e1cdb9e1e2991cadf290"
+  },
+  "orders": [
+    [
+      "main",
+      "v10b"
+    ],
+    [
+      "v10b",
+      "main"
+    ],
+    [
+      "v10b",
+      "main"
+    ],
+    [
+      "main",
+      "v10b"
+    ],
+    [
+      "main",
+      "v10b"
+    ],
+    [
+      "v10b",
+      "main"
+    ],
+    [
+      "v10b",
+      "main"
+    ],
+    [
+      "main",
+      "v10b"
+    ]
+  ],
+  "profile": {
+    "debug_assertions": false,
+    "debuginfo": 0,
+    "opt_level": "3",
+    "overflow_checks": false,
+    "test": true
+  },
+  "stdout": {
+    "main": [
+      "a650702c86ebe265ee72f6878fcb9f7dd9bf03c213407ee3eb655c305cecdce3",
+      "b9e783e3af5deb29924a2b32b24f39c73c9e0a9d3b7ad8d0553318a03fea105f",
+      "390d6791ef19185c7c41a4ccebbbc9a279ec60a368075c76eac3d7884aec8e3e",
+      "02b8b1a2c66e056166e06cc133a9396dffbf32fad13d47a01ab8475eb3722a4e",
+      "930a5500aca1a9f2c6e4494e020abe18a3dd44603730a251c8c1fedae44691cf",
+      "6a575256d90e5e92d8e42efbe787b127d18846fd9f10395441bcb06ebe5a913c",
+      "1b70558407b05c25b42da1f7655cdc6febf007bee9ee9f42c4076fa8ca37e87d",
+      "4fc90e6dac1e54801512bb5972f0b022a7e27d38ec0bb9731bf22f83461fe980"
+    ],
+    "v10b": [
+      "b2db0f12b15217f42d0eac5532965e74f179f96519e799795a792faf130e343f",
+      "274b1783d595fbd6c6c81ccf8141c498840c2644494f1d706c0966b19fcc3d51",
+      "8bd2bee6102a8ee0780f92914d3c4f590b5e1f33c2a03a25142b053bc3221aa3",
+      "5d0701b38c681c894d4991ea26db6354c3906bfd6965eea08f361f72f5cf40a0",
+      "ec4d9ce2ead377106b17ab5b4ed49abe9bd025b88a4beebfcc063eb0307169dc",
+      "36ae986fd31f5287220b117fcc44a3b191c6a6f09c0eb50f31c85278d4eb409f",
+      "fc6181a70db9a811bbf8379cfd79b92d123a76c79ae61e4dbb4d50820c9d8ba7",
+      "206253611bead6c9cad346b13053a7010a0bccb8bdfb739c4b3d8557e58f7e92"
+    ]
+  }
+}
