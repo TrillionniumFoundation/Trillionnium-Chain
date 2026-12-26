@@ -163,12 +163,9 @@ impl PendingPeer {
                         Phase::SendHandshake => Phase::ReceiveHandshake,
                         Phase::SendExtension => Phase::ReceiveExtension,
                         Phase::SendMetadata => Phase::ReceiveMetadata,
-                        Phase::SendInterested => {
-                            // Preserve the old boundary: the initial-unchoke
-                            // request starts after the interested frame is sent.
-                            self.deadline = session.request_deadline()?;
-                            Phase::Ready
-                        }
+                        // Setup keeps its original phase deadline. Start the
+                        // first choke episode only when this peer is serviced.
+                        Phase::SendInterested => Phase::Ready,
                         _ => unreachable!(),
                     };
                 }
@@ -230,7 +227,7 @@ impl PendingPeer {
             incoming: self.incoming,
             outgoing: VecDeque::new(),
             chunk: None,
-            initial_unchoke_deadline: Some(self.deadline),
+            choke_deadline: None,
         }
     }
 }

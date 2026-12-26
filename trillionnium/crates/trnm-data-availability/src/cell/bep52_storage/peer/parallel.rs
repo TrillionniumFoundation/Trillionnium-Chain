@@ -10,6 +10,8 @@ use crate::cell::bep52_peer::{IncomingFrame, OutgoingFrame};
 #[cfg(unix)]
 mod setup;
 mod staging;
+#[cfg(test)]
+mod timing_tests;
 use staging::ChunkStaging;
 
 pub const MAX_CELL_BEP52_PARALLEL_PEERS_V1: usize = 8;
@@ -56,7 +58,7 @@ struct ActivePeer {
     incoming: IncomingFrame,
     outgoing: VecDeque<(u32, OutgoingFrame)>,
     chunk: Option<ChunkStaging>,
-    initial_unchoke_deadline: Option<Instant>,
+    choke_deadline: Option<Instant>,
 }
 
 impl ActivePeer {
@@ -93,27 +95,33 @@ impl ActivePeer {
         window: CellBep52StorageRequestWindowV1,
         session: &mut CellBep52PeerSessionV1,
     ) -> CellResultV1<bool> {
+        // Initial waiting starts on the first actual data-phase service. A
+        // later unchoked-to-choked transition fixes the next episode below.
+        // The same episode remains bounded while a chunk is still staged.
+        let choke_deadline = if self.state.choked {
+            Some(match self.choke_deadline {
+                Some(deadline) => deadline,
+                None => {
+                    let deadline = session.request_deadline()?;
+                    self.choke_deadline = Some(deadline);
+                    deadline
+                }
+            })
+        } else {
+            None
+        };
         let deadline = if let Some(chunk) = &mut self.chunk {
             while let Some((begin, body)) = chunk.next_request(&self.state, window, session)? {
                 self.outgoing
                     .push_back((begin, OutgoingFrame::new(&body, session)?));
             }
             chunk.deadline(session)?
-        } else if self.state.choked {
-            match self.initial_unchoke_deadline {
-                Some(deadline) => deadline,
-                None => {
-                    // The serial setup fallback must not start this phase
-                    // before it can actually be serviced,
-                    // always within the unchanged owner deadline.
-                    let deadline = session.request_deadline()?;
-                    self.initial_unchoke_deadline = Some(deadline);
-                    deadline
-                }
-            }
         } else {
             session.deadline()
         };
+        // Never replace an outstanding request's original deadline. If its
+        // chunk drains while still choked, retain the earlier episode bound.
+        let deadline = choke_deadline.map_or(deadline, |choke| deadline.min(choke));
         session.check(deadline)?;
         let mut progress = false;
         if let Some((begin, frame)) = self.outgoing.front_mut() {
@@ -133,11 +141,10 @@ impl ActivePeer {
             } else {
                 self.state.control(&body)?;
             }
-            if !was_choked && self.state.choked {
-                // This choke can be observed before the last outstanding
-                // piece completes. Preserve its own wait at the next chunk;
-                // existing chunk request deadlines are never changed here.
-                self.initial_unchoke_deadline = Some(session.request_deadline()?);
+            match (was_choked, self.state.choked) {
+                (false, true) => self.choke_deadline = Some(session.request_deadline()?),
+                (true, false) => self.choke_deadline = None,
+                _ => {}
             }
         }
         Ok(progress)
@@ -231,7 +238,7 @@ fn fetch_parallel_pinned(
                     incoming: IncomingFrame::default(),
                     outgoing: VecDeque::new(),
                     chunk: None,
-                    initial_unchoke_deadline: None,
+                    choke_deadline: None,
                 })
             })();
             match connection {

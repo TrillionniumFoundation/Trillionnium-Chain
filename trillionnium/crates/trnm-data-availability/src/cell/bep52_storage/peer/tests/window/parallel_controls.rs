@@ -554,10 +554,15 @@ fn parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared() {
                 check_deadline(server.deadline())?;
                 std::thread::sleep(Duration::from_millis(1));
             }
-            if request(stream, server).is_ok() {
-                triggered.fetch_add(1, Ordering::SeqCst);
-                cancel.store(true, Ordering::Release);
+            // Both real requests must arrive before either peer triggers the
+            // shared cancellation. Setup readiness alone is insufficient.
+            request(stream, server)?;
+            triggered.fetch_add(1, Ordering::SeqCst);
+            while triggered.load(Ordering::SeqCst) != 2 {
+                check_deadline(server.deadline())?;
+                std::thread::sleep(Duration::from_millis(1));
             }
+            cancel.store(true, Ordering::Release);
             drain_closed(stream, server);
             Ok(())
         });
@@ -577,7 +582,7 @@ fn parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared() {
         worker.join().unwrap().unwrap();
     }
     assert_eq!(ready.load(Ordering::SeqCst), 2);
-    assert!(triggered.load(Ordering::SeqCst) > 0);
+    assert_eq!(triggered.load(Ordering::SeqCst), 2);
     assert!(cancel.load(Ordering::Acquire));
     assert_eq!(destination.cache_usage().unwrap().chunk_rows, 0);
     assert_eq!(session.usage().completed_fetches, 0);
