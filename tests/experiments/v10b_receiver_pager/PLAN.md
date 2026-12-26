@@ -1,0 +1,11 @@
+# Paired receiver experiment plan
+
+Run on the original V10b checkout copied into a separate directory. Apply only the two development helpers in this directory. Use one newly linked library and the same observer for every trial. All native history checks, arithmetic pool limits, SQL queries, transaction scopes and confirmation policies stay unchanged.
+
+1. Smoke with both settings. Compare all packet, active-state, reply, recovery and retained arithmetic identities against the previous workload. Confirm WAL, full synchronization, foreign keys, exact cache targets and RSS below 2 GiB.
+2. Run fresh stores with the default cache then a 48 MiB target at 160 ms requested spacing. Use no producer backpressure. Compare the same workload with the reverse treatment order at 268,867,925 ns. Each process uses 128 historical plus 320 new blocks. Preserve every planned request and every missed six or eight second deadline under both clocks. Each clean reopen reapplies the chosen connection-local setting. Other connections, including the independent Legacy producer, retain defaults.
+3. Record actual pager bytes, cache hit, miss, write and spill deltas and process memory. Read all 72 native admission and activation fields, compare all 52 non-time fields and all three bounded arithmetic pools at every step. Keep separate per-height approval, history traversal and commit counts. Comparisons are invalid if the input history, observed decisions or completed work diverge.
+4. Report per-process admission plus activation time, CPU, maximum memory, both full and on-time confirmation rates and the waiting tail. Include measured negative and mixed results. Distinguish a delay moving before release from an improvement in the original schedule. No wall-clock value is a correctness assertion.
+5. If results support a reduction, repeat a marked holdout in reversed order at the previously measured 160 ms spacing or identify any resource constraint preventing it. This is engineering evidence from one machine with shared resources. It cannot establish production qualification or a new protocol rule.
+
+The local plan is pinned before running the smoke and full observer. Its digest is an integrity reference with no independent timestamp.

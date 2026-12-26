@@ -1,0 +1,27 @@
+/// Read existing SQLite connection accounting, without resetting any counter.
+#[doc(hidden)]
+pub fn dev_pager_observation(db: &rusqlite::Connection) -> Option<[i64; 5]> {
+    use libsqlite3_sys as ffi;
+    let mut values = [0i64; 5];
+    for (slot, op) in values.iter_mut().zip([
+        ffi::SQLITE_DBSTATUS_CACHE_USED,
+        ffi::SQLITE_DBSTATUS_CACHE_HIT,
+        ffi::SQLITE_DBSTATUS_CACHE_MISS,
+        ffi::SQLITE_DBSTATUS_CACHE_WRITE,
+        ffi::SQLITE_DBSTATUS_CACHE_SPILL,
+    ]) {
+        let mut current = 0;
+        let mut high = 0;
+        // SAFETY: the caller owns a live connection on this thread. Both
+        // output locations are distinct, valid and live for this single
+        // synchronous call. No pointer escapes. The final argument is zero.
+        let code = unsafe {
+            ffi::sqlite3_db_status(db.handle(), op, &mut current, &mut high, 0)
+        };
+        if code != ffi::SQLITE_OK || current < 0 {
+            return None;
+        }
+        *slot = i64::from(current);
+    }
+    Some(values)
+}

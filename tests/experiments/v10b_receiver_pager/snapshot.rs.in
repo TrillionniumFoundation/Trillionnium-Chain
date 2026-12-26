@@ -1,0 +1,25 @@
+fn large_pager() -> bool {
+    match std::env::args().nth(10).as_deref() {
+        Some("0") => false,
+        Some("1") => true,
+        _ => panic!("missing cache selection"),
+    }
+}
+
+fn pager(node:&Node) -> [i64;12] {
+    let a=node.dev_read_main_pager().unwrap();
+    assert_eq!(a[0], if large_pager() {-49_152} else {-2_000});
+    assert_eq!((a[3],a[4]),(2,1));
+    let status=std::fs::read_to_string("/proc/self/status").unwrap();
+    let kib = |field:&str| -> i64 {
+        let rest=status.lines().find_map(|line|line.strip_prefix(field)).unwrap();
+        let mut parts=rest.split_whitespace();
+        let count=parts.next().unwrap().parse().unwrap();
+        assert_eq!(parts.next().unwrap(),"kB");
+        count
+    };
+    let rss=kib("VmRSS:");
+    let peak=kib("VmHWM:");
+    assert!(rss>0 && peak>=rss && peak<2*1024*1024);
+    [a[0],a[1],a[2],a[3],a[4],a[5],a[6],a[7],a[8],a[9],rss,peak]
+}

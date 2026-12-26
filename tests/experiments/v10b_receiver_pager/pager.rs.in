@@ -1,0 +1,29 @@
+// Isolated development experiment. These additions are called solely from
+// the external measurement driver and do not replace any existing method.
+impl Node {
+    #[doc(hidden)]
+    pub fn dev_reserve_main_pager(&self, large: bool) -> Result<()> {
+        ensure(self.db.is_autocommit(), "DEV_PAGER_OUTSIDE_OPERATION")?;
+        if large {
+            self.db.pragma_update(None, "cache_size", -49_152i64)?;
+        }
+        Ok(())
+    }
+
+    #[doc(hidden)]
+    pub fn dev_read_main_pager(&self) -> Result<[i64; 10]> {
+        ensure(self.db.is_autocommit(), "DEV_PAGER_OUTSIDE_OPERATION")?;
+        let pragma = |field| self.db.pragma_query_value(None, field, |row| row.get::<_, i64>(0));
+        let page_size = pragma("page_size")?;
+        let target = pragma("cache_size")?;
+        let count = pragma("page_count")?;
+        let mode: String = self.db.pragma_query_value(None, "journal_mode", |row| row.get(0))?;
+        ensure(mode.eq_ignore_ascii_case("wal"), "DEV_PAGER_JOURNAL")?;
+        let sync = pragma("synchronous")?;
+        let keys = pragma("foreign_keys")?;
+        let counters = trnm_sqlite_io_boundary::dev_pager_observation(&self.db)
+            .ok_or("DEV_PAGER_STATUS")?;
+        Ok([target, page_size, count, sync, keys, counters[0], counters[1],
+            counters[2], counters[3], counters[4]])
+    }
+}
