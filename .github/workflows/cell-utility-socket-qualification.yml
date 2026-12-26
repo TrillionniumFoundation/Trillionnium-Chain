@@ -39,7 +39,7 @@ jobs:
           set -euo pipefail
           export TRNM_CHECKPOINT_BIN="$PWD/trillionnium/target/debug/trnm-external-node-checkpoint-v2"
           cd qualification/trajectory-useful-learning
-          python3 -B -m unittest -v test_checkpoint_completion test_checkpoint_owner \
+          python3 -B -m unittest -v test_checkpoint_transport test_checkpoint_completion test_checkpoint_owner \
             test_checkpoint_shared_history test_hepta_g4_trial_native_owner
       - name: Test both native packages even if a Python assertion failed
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
