@@ -1,0 +1,29 @@
+{
+  "bias_coefficient": 1,
+  "changed_from_coordinate": 8,
+  "changed_from_parent": 22,
+  "child": {
+    "artifact": "1c6ec9199f07df02921f57775c9127ea4bf2bea3eac01a4984732b67eeb51398",
+    "correct": [
+      5,
+      18,
+      18
+    ],
+    "current": 18,
+    "model_bytes": 7758,
+    "model_sha256": "2c834d1fcd53dfab4113cf6042b6e27e837f173d4d8a57f724f38088f5e4eaef",
+    "operations_bytes": 1042,
+    "previous": 0,
+    "score": 666666,
+    "strongest": 6
+  },
+  "design": "47b3cf2cee85cc1d551c7d169759e9b40e09c615c6f5c94c10f23686c0082c85",
+  "manifest": "f60bc579d92389331dc2ff1375524b9f04e195cfcf6072313b0fb467012a9791",
+  "parent": "4660f1c2a2ad9d736e6a29e117b835478b9ebeffc443ed353f71fc930ce36053",
+  "prior": "32ddd0070c3c13b1bfa2c255b85a1360a6acd34b13306dedd117ee2486f5e695",
+  "production_activation": false,
+  "scale": 5,
+  "schema": "paired-margin-v1",
+  "source": "0919a50f88301f4c8b96318b73f7adb0beb57da7856e20162bdc9f5ddde8d569",
+  "third_panel_generated": false
+}
