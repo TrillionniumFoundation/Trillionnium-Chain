@@ -12,7 +12,8 @@ class TestSuccessor(unittest.TestCase):
         self.evidence="evidence/raw"
         self.old={"schema":"trnm-pq-cross-branch-corpus-v1","status":"research-only-hold-no-go",
                   "pinned_blobs":{self.path:"1"*40,self.evidence:"2"*40},
-                  "required_paths":[self.path,self.evidence],"assertions":{"production":False}}
+                  "required_paths":[self.path,self.evidence],"assertions":{"production":False},
+                  "native_network_owner_slice_v2":{"canonical_provider":s.PROVIDER_PROFILE["historical_provider"],"production":False}}
         self.review={"schema":s.REVIEW_SCHEMA,"reviewed_source_commit":"3"*40,
                      "reviewed_source_tree":"4"*40,"rows":{},"receipt_index":{}}
         self.m={"schema":s.SCHEMA,"status":"research-only-hold-no-go",
@@ -21,6 +22,7 @@ class TestSuccessor(unittest.TestCase):
                 "predecessor_corpus_blob":s.REVIEWED_PREDECESSOR_BLOB,
                 "reviewed_source_commit":"3"*40,"reviewed_source_tree":"4"*40,
                 "source_advancements":{},"new_coverage_paths":{},"review_ledger_sha256":"5"*64,
+                "provider_contract":deepcopy(s.PROVIDER_PROFILE),
                 "qualification":{"historical_corpus_qualified":False,"whole_chain_pq_qualified":False,
                                  "cryptographic_acceptance":False,"production_activation":False,
                                  "public_projection_substitutes_original":False}}
@@ -103,6 +105,24 @@ class TestSuccessor(unittest.TestCase):
 
     def test_path_traversal(self):
         self.add("scripts/ci/../../escape",None,"b"*40,"new_coverage_paths")
+        self.refuse()
+
+    def test_explicit_provider_source_only_preserves_historical_profile(self):
+        effective=self.checked()
+        self.assertEqual(effective["native_network_owner_slice_v2"]["canonical_provider"],s.PROVIDER_PROFILE["current_provider"])
+        self.assertEqual(self.old["native_network_owner_slice_v2"]["canonical_provider"],s.PROVIDER_PROFILE["historical_provider"])
+        self.assertIs(effective["native_network_owner_slice_v2"]["production"],False)
+
+    def test_unreviewed_provider_version_refused(self):
+        self.m["provider_contract"]["current_version"]="=0.1.2"
+        self.refuse()
+
+    def test_historical_provider_version_cannot_be_relabeled(self):
+        self.old["native_network_owner_slice_v2"]["canonical_provider"]=s.PROVIDER_PROFILE["current_provider"]
+        self.refuse()
+
+    def test_provider_feature_or_fallback_change_refused(self):
+        self.m["provider_contract"]["default_features"]=True
         self.refuse()
 
     def test_bound_receipt_contents_mutation_rejected(self):

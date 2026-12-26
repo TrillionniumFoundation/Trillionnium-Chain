@@ -953,8 +953,10 @@ impl ActualCpuLimit {
 #[test]
 #[cfg(target_os = "linux")]
 fn actual_thread_cpu_stops_large_repair_before_completion_and_never_redispatches_its_id() {
+    use std::os::unix::fs::FileExt;
+
     let dir = tempfile::tempdir().unwrap();
-    let (cache, manifest, _) = material(dir.path(), 8 * 1024 * 1024);
+    let (cache, manifest, bytes) = material(dir.path(), 8 * 1024 * 1024);
     let path = dir.path().join("retention");
     let cfg = config(1, manifest.size());
     let mut store = CellRetentionStoreV1::create(&path, cfg.clone()).unwrap();
@@ -972,23 +974,63 @@ fn actual_thread_cpu_stops_large_repair_before_completion_and_never_redispatches
     assert!(error.to_string().contains("CPU exhausted"));
     assert!(tiny.observed > tiny.limit);
     assert!(store.repair_row([100; 32]).unwrap().is_none());
-    // Measure the real complete operation once, then use one quarter of that
-    // CPU allowance on the same bytes. This is independent of scheduler wall
-    // stalls and proves checks interrupt work before the completion journal.
+    // Measure a real complete operation. It is a host observation, not a
+    // deterministic lower bound on a subsequent warmed copy's CPU time.
     let mut full = ActualCpuLimit::new(5_000_000_000);
     store
         .repair_controlled([1; 32], [101; 32], &cache, deadline(), &mut || full.check())
         .unwrap();
     assert!(full.observed > 0 && full.checks > manifest.chunks().len() as u64 * 4);
     damage(&mut store);
-    let mut limited = ActualCpuLimit::new((full.observed / 4).max(1));
+    // Damage the final chunk too, so a real first-chunk repair is visibly
+    // partial. The earlier 1/4 measured-time assumption was not a safety
+    // property: a faster warm repair can legitimately finish within it.
+    let tail = manifest.size() - 1;
+    assert_ne!(bytes[0], 0xff);
+    assert_ne!(*bytes.last().unwrap(), 0xff);
+    store.arena.seek(SeekFrom::Start(tail)).unwrap();
+    store.arena.write_all(&[0xff]).unwrap();
+    store.arena.sync_all().unwrap();
+    let observed_arena = File::open(path.join("payload.arena")).unwrap();
+    // The fixed original owner allowance is generous enough to reach a real
+    // data checkpoint. At that checkpoint the fixture deliberately consumes
+    // additional *actual thread CPU* (never a fake counter or renewed limit).
+    // This tests the cooperative interrupt and durable intent independently of
+    // host/cache speed; it is not a copy-performance measurement.
+    let mut limited = ActualCpuLimit::new(
+        full.observed
+            .saturating_mul(8)
+            .clamp(100_000_000, 5_000_000_000),
+    );
+    let end = deadline();
+    let mut observed_partial_copy = false;
     let error = store
-        .repair_controlled([1; 32], [102; 32], &cache, deadline(), &mut || {
-            limited.check()
+        .repair_controlled([1; 32], [102; 32], &cache, end, &mut || {
+            limited.check()?;
+            let mut first = [0];
+            observed_arena.read_exact_at(&mut first, 0)?;
+            if first[0] == bytes[0] {
+                let mut last = [0];
+                observed_arena.read_exact_at(&mut last, tail)?;
+                require(
+                    last == [0xff],
+                    "retention test did not reach a checkpoint during a partial copy",
+                )?;
+                observed_partial_copy = true;
+                loop {
+                    require(Instant::now() < end, "retention test CPU fixture deadline")?;
+                    std::hint::spin_loop();
+                    limited.check()?;
+                }
+            }
+            Ok(())
         })
         .unwrap_err();
     assert!(error.to_string().contains("CPU exhausted"));
-    assert!(limited.observed > limited.limit);
+    assert!(observed_partial_copy && limited.observed > limited.limit);
+    let mut last = [0];
+    observed_arena.read_exact_at(&mut last, tail).unwrap();
+    assert_eq!(last, [0xff]);
     assert_eq!(
         store.repair_row([102; 32]).unwrap(),
         Some(([1; 32], manifest.size(), false))
@@ -998,7 +1040,7 @@ fn actual_thread_cpu_stops_large_repair_before_completion_and_never_redispatches
         manifest.size() * 2
     );
     eprintln!(
-        "actual retention repair CPU: complete={}ns limited={}ns observed={}ns checks={}",
+        "actual retention repair CPU: complete_observation={}ns original_fixture_limit={}ns observed={}ns checks={}; partial_copy_observed=true",
         full.observed, limited.limit, limited.observed, limited.checks
     );
     // Force a target mismatch after the unknown attempt: a retry may verify

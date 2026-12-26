@@ -428,3 +428,403 @@ fn actual_owner_inspection_is_distinct_from_readout() {
     ));
     assert_eq!(f.owner.snapshot().unwrap(), selected);
 }
+
+#[test]
+fn actual_writer_fence_spans_arithmetic_and_stale_owner_refuses_before_guard() {
+    let mut f = setup("readout");
+    let selected = select(&mut f);
+    let next = version("successor");
+    f.owner
+        .observe_candidate(
+            &next,
+            Some(f.version.commitment()),
+            CellCandidateEvidenceV1::default(),
+        )
+        .unwrap();
+    let mut other = CellAdoptionOwnerV1::open(&f.path, &f.policy, &selected).unwrap();
+    let ex = exec();
+    let mut checks = 0;
+    let output = r::predict_selected_pft(
+        use_owner(&mut f, &selected, &ex),
+        &candidate(),
+        &features("first"),
+        &expectation("first"),
+        || {
+            checks += 1;
+            assert!(other
+                .decide(
+                    [112; 32],
+                    &selected,
+                    CellAdoptionActionV1::Adopt,
+                    next.commitment(),
+                    [172; 64]
+                )
+                .is_err());
+            true
+        },
+    )
+    .unwrap();
+    assert!(checks >= 6);
+    check(output.prediction(), "first");
+    assert_eq!(output.version_commitment(), f.version.commitment());
+    let after = other
+        .decide(
+            [112; 32],
+            &selected,
+            CellAdoptionActionV1::Adopt,
+            next.commitment(),
+            [172; 64],
+        )
+        .unwrap()
+        .after()
+        .clone();
+    assert!(matches!(
+        r::predict_selected_pft(
+            use_owner(&mut f, &selected, &ex),
+            b"{",
+            b"{",
+            &expectation("first"),
+            || panic!("stale selection ran caller guard")
+        ),
+        Err(r::PftSelectedReadoutErrorV1::Owner(_))
+    ));
+    assert_eq!(f.owner.snapshot().unwrap(), after);
+}
+
+#[test]
+fn actual_mid_and_final_arithmetic_refusal_releases_writer_fence() {
+    for refusal in [6, 10] {
+        let mut f = setup("readout");
+        let selected = select(&mut f);
+        let next = version("successor");
+        f.owner
+            .observe_candidate(
+                &next,
+                Some(f.version.commitment()),
+                CellCandidateEvidenceV1::default(),
+            )
+            .unwrap();
+        let ex = exec();
+        let mut checks = 0;
+        assert!(matches!(
+            r::predict_selected_pft(
+                use_owner(&mut f, &selected, &ex),
+                &candidate(),
+                &features("first"),
+                &expectation("first"),
+                || {
+                    checks += 1;
+                    checks < refusal
+                }
+            ),
+            Err(r::PftSelectedReadoutErrorV1::Numeric(
+                c::PftErrorV1::ResourceBoundary
+            ))
+        ));
+        assert_eq!(checks, refusal);
+        assert_eq!(f.owner.snapshot().unwrap(), selected);
+        let mut other = CellAdoptionOwnerV1::open(&f.path, &f.policy, &selected).unwrap();
+        assert!(other
+            .decide(
+                [112; 32],
+                &selected,
+                CellAdoptionActionV1::Adopt,
+                next.commitment(),
+                [172; 64]
+            )
+            .is_ok());
+    }
+}
+
+#[test]
+fn actual_resident_cache_refuses_every_guard_and_descriptor_mutation() {
+    let mut f = setup("readout");
+    let selected = select(&mut f);
+    let ex = exec();
+    let mut cache = r::PftResidentSelectedReadoutV1::new(32).unwrap();
+    for refusal in 1..=10 {
+        cache
+            .predict_selected(
+                use_owner(&mut f, &selected, &ex),
+                &candidate(),
+                &features("first"),
+                &expectation("first"),
+                || true,
+            )
+            .unwrap();
+        let mut checks = 0;
+        assert!(matches!(
+            cache.predict_selected(
+                use_owner(&mut f, &selected, &ex),
+                &candidate(),
+                &features("first"),
+                &expectation("first"),
+                || {
+                    checks += 1;
+                    checks < refusal
+                }
+            ),
+            Err(r::PftSelectedReadoutErrorV1::Numeric(
+                c::PftErrorV1::ResourceBoundary
+            ))
+        ));
+        assert_eq!(checks, refusal);
+        assert_eq!(cache.retained_weight_bytes(), 0);
+        assert_eq!(f.owner.snapshot().unwrap(), selected);
+    }
+    for index in 0..32 {
+        cache
+            .predict_selected(
+                use_owner(&mut f, &selected, &ex),
+                &candidate(),
+                &features("first"),
+                &expectation("first"),
+                || true,
+            )
+            .unwrap();
+        let mut pins = expectation("first");
+        match index {
+            0 => pins.model.candidate_sha256 = [91; 32],
+            1 => pins.model.contract_sha256 = [91; 32],
+            2 => pins.model.head = [91; 32],
+            3 => pins.model.weight_sha256 = [91; 32],
+            4 => pins.model.feature_program_sha256 = [91; 32],
+            5 => pins.model.normalization_sha256 = [91; 32],
+            6 => pins.model.time_semantics_sha256 = [91; 32],
+            7 => pins.input.candidate_sha256 = [91; 32],
+            8 => pins.input.weight_sha256 = [91; 32],
+            9 => pins.input.contract_sha256 = [91; 32],
+            10 => pins.input.feature_program_sha256 = [91; 32],
+            11 => pins.input.normalization_sha256 = [91; 32],
+            12 => pins.input.time_semantics_sha256 = [91; 32],
+            13 => pins.input.request_id = [91; 32],
+            14 => pins.input.source_sha256 = [91; 32],
+            15 => pins.input.row_ids_sha256 = [91; 32],
+            16 => pins.input.feature_packet_sha256 = [91; 32],
+            17 => pins.parent_model_sha256 = [91; 32],
+            18 => pins.objective_sha256 = [91; 32],
+            19 => pins.feature_binary_sha256 = [91; 32],
+            20 => pins.model.schema.push('x'),
+            21 => pins.model.family.push('x'),
+            22 => pins.model.numeric_profile.push('x'),
+            23 => pins.model.dimension += 1,
+            24 => pins.model.outputs += 1,
+            25 => pins.input.schema.push('x'),
+            26 => pins.input.rows += 1,
+            27 => pins.input.dimension += 1,
+            28 => pins.profile.push('x'),
+            29 => pins.feature_binary_sha256 = [0; 32],
+            30 => pins.objective_sha256 = [0; 32],
+            _ => pins.parent_model_sha256 = [0; 32],
+        }
+        assert!(
+            cache
+                .predict_selected(
+                    use_owner(&mut f, &selected, &ex),
+                    &candidate(),
+                    &features("first"),
+                    &pins,
+                    || true
+                )
+                .is_err(),
+            "descriptor mutation {index}"
+        );
+        assert_eq!(
+            cache.retained_weight_bytes(),
+            0,
+            "descriptor mutation {index}"
+        );
+        assert_eq!(f.owner.snapshot().unwrap(), selected);
+    }
+}
+
+#[test]
+fn actual_resident_concurrent_switch_distinct_payload_and_rollback() {
+    use trnm_data_availability::cell::{
+        CellCacheConfigV4, CellClosureFileV1, CellModelReleaseRootV1, CellReleaseClosureV1,
+        CellStoreV1,
+    };
+    let mut f = setup("readout");
+    let selected = select(&mut f);
+    let ex = exec();
+    let original = f.version.clone();
+    let mut resident = r::PftResidentSelectedReadoutV1::new(32).unwrap();
+    let initial = resident
+        .predict_selected(
+            use_owner(&mut f, &selected, &ex),
+            &candidate(),
+            &features("first"),
+            &expectation("first"),
+            || true,
+        )
+        .unwrap();
+    check(initial.prediction(), "first");
+    let original_bytes = initial.prediction().to_le_bytes();
+    let mut document: Value = serde_json::from_slice(&candidate()).unwrap();
+    document["weight"][0][0] = serde_json::json!(4);
+    let weights: Vec<_> = [4.0_f64, -3.0, 5.0, 7.0]
+        .into_iter()
+        .flat_map(f64::to_le_bytes)
+        .collect();
+    let weight_pin = hash(&weights);
+    document["weight_sha256"] = hex::encode(weight_pin).into();
+    let changed = serde_json::to_vec(&document).unwrap();
+    let changed_pin = hash(&changed);
+    let path = f._temp.path().join("distinct-candidate.json");
+    std::fs::write(&path, &changed).unwrap();
+    let store = CellStoreV1::open(
+        &f._temp.path().join("distinct-content.sqlite"),
+        CellCacheConfigV4 {
+            max_database_bytes: 4 * 1024 * 1024,
+            max_logical_bytes: 1024 * 1024,
+            max_chunk_rows: 64,
+            max_manifest_rows: 16,
+        },
+    )
+    .unwrap();
+    let mut context = original.model().closure().release().context().clone();
+    context.parent = original.model().id();
+    let manifest = store.pack_file(&path, context.clone(), 16_384).unwrap();
+    let closure = CellReleaseClosureV1::new(
+        context,
+        original.model().closure().selected_generation() + 1,
+        original.model().closure().loader_profile(),
+        original.model().closure().roots().to_vec(),
+        vec![CellClosureFileV1 {
+            path: original.model().closure().files()[0].path.clone(),
+            role: original.model().closure().files()[0].role,
+            manifest: manifest.id(),
+            payload_sha256: changed_pin,
+            payload_bytes: changed.len() as u64,
+            dependencies: original.model().closure().files()[0].dependencies.clone(),
+        }],
+    )
+    .unwrap();
+    let model = CellModelReleaseRootV1::new(closure, vec![original.model().id()]).unwrap();
+    let mut manifests: Vec<_> = original
+        .manifests()
+        .iter()
+        .filter(|m| original.environment().release().cells().contains(&m.id()))
+        .cloned()
+        .collect();
+    manifests.push(manifest);
+    manifests.sort_by_key(|m| m.id());
+    let successor =
+        CellVersionManifestV1::new(model, original.environment().clone(), manifests).unwrap();
+    let mut pins = expectation("first");
+    pins.model.candidate_sha256 = changed_pin;
+    pins.model.weight_sha256 = weight_pin;
+    pins.input.candidate_sha256 = changed_pin;
+    pins.input.weight_sha256 = weight_pin;
+    f.owner
+        .observe_candidate(
+            &successor,
+            Some(original.commitment()),
+            CellCandidateEvidenceV1::default(),
+        )
+        .unwrap();
+    let mut other = CellAdoptionOwnerV1::open(&f.path, &f.policy, &selected).unwrap();
+    let mut checks = 0;
+    resident
+        .predict_selected(
+            use_owner(&mut f, &selected, &ex),
+            &candidate(),
+            &features("first"),
+            &expectation("first"),
+            || {
+                checks += 1;
+                assert!(other
+                    .decide(
+                        [112; 32],
+                        &selected,
+                        CellAdoptionActionV1::Adopt,
+                        successor.commitment(),
+                        [172; 64]
+                    )
+                    .is_err());
+                true
+            },
+        )
+        .unwrap();
+    assert_eq!(checks, 10);
+    let after = other
+        .decide(
+            [112; 32],
+            &selected,
+            CellAdoptionActionV1::Adopt,
+            successor.commitment(),
+            [172; 64],
+        )
+        .unwrap()
+        .after()
+        .clone();
+    assert!(matches!(
+        resident.predict_selected(
+            use_owner(&mut f, &selected, &ex),
+            &candidate(),
+            &features("first"),
+            &expectation("first"),
+            || panic!("stale cache cannot run caller")
+        ),
+        Err(r::PftSelectedReadoutErrorV1::Owner(_))
+    ));
+    assert_eq!(resident.retained_weight_bytes(), 0);
+    let next = resident
+        .predict_selected(
+            use_owner(&mut f, &after, &ex),
+            &changed,
+            &features("first"),
+            &pins,
+            || true,
+        )
+        .unwrap();
+    assert_eq!(next.prediction().values(), &[109.0, 58.0, 27.0, 184.0]);
+    assert_eq!(next.selection_revision(), 2);
+    assert_eq!(resident.retained_weight_bytes(), 32);
+    let restored = f
+        .owner
+        .decide(
+            [113; 32],
+            &after,
+            CellAdoptionActionV1::Rollback,
+            original.commitment(),
+            [173; 64],
+        )
+        .unwrap()
+        .after()
+        .clone();
+    let result = resident
+        .predict_selected(
+            use_owner(&mut f, &restored, &ex),
+            &candidate(),
+            &features("first"),
+            &expectation("first"),
+            || true,
+        )
+        .unwrap();
+    assert_eq!(result.prediction().to_le_bytes(), original_bytes);
+    assert_eq!(result.selection_revision(), 3);
+    assert_eq!(resident.retained_weight_bytes(), 32);
+}
+
+#[test]
+fn actual_inspection_owner_cold_reopen_preserves_metadata_and_selection() {
+    let mut f = setup("inspection");
+    let selected = select(&mut f);
+    let execution = exec();
+    let observed =
+        i::inspect_selected_pft(use_owner(&mut f, &selected, &execution), &candidate()).unwrap();
+    assert_eq!(observed.selection_revision(), selected.revision());
+    assert_eq!(
+        observed.model_generation(),
+        f.version.model().closure().selected_generation()
+    );
+    assert_eq!(observed.model_descriptor(), &expectation("first").model);
+    assert_eq!(f.owner.snapshot().unwrap(), selected);
+    drop(f.owner);
+    f.owner = CellAdoptionOwnerV1::open(&f.path, &f.policy, &selected).unwrap();
+    let reopened =
+        i::inspect_selected_pft(use_owner(&mut f, &selected, &execution), &candidate()).unwrap();
+    assert_eq!(reopened, observed);
+    assert_eq!(f.owner.snapshot().unwrap(), selected);
+}

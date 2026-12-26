@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 import subprocess
+import tomllib
 from pathlib import Path
 import re
 import sys
@@ -37,6 +38,20 @@ PROJECTION_SUMMARY_BLOB = "39a96ca509420cb2c7dd1ed040d38b2d566ba441"
 PROJECTION_SOURCE = "821b87f24c26478a6a29614a90dbbebe47647d22"
 EXPECTED_OVERLAY_PATH_COUNT = 208
 MAX_GIT_METADATA = 32 * 1024 * 1024
+PROVIDER_PROFILE = {
+    "historical_version": "=0.1.1",
+    "historical_provider": "RustCrypto/ml-dsa-0.1.1",
+    "current_version": "=0.1.3",
+    "current_provider": "RustCrypto/ml-dsa-0.1.3",
+    "registry_source": "registry+https://github.com/rust-lang/crates.io-index",
+    "registry_archive_sha256": "38e28827319205698f363692c269e81a627ed8a4817b0e2e94e26a062c39614f",
+    "features": ["alloc", "zeroize"],
+    "default_features": False,
+    "optional": False,
+    "independent_openssl": "pq-native-openssl-differential-only-no-fallback",
+    "historical_provider_evidence_requalified": False,
+    "qualification_scope": "current-provider-source-and-lock-correspondence-only",
+}
 
 
 class SuccessorError(ValueError):
@@ -96,7 +111,7 @@ def validate_successor(predecessor, manifest, review):
                             "historical_corpus_blob","predecessor_corpus_blob",
                             "reviewed_source_commit","reviewed_source_tree",
                             "source_advancements","new_coverage_paths",
-                            "review_ledger_sha256","qualification"), "successor")
+                            "review_ledger_sha256","provider_contract","qualification"), "successor")
     require(manifest["schema"]==SCHEMA and manifest["status"]=="research-only-hold-no-go",
             "unsupported current successor status")
     require(manifest["historical_corpus_commit"]==HISTORICAL_CORPUS_COMMIT
@@ -105,6 +120,8 @@ def validate_successor(predecessor, manifest, review):
             "historical/predecessor identity changed")
     for key in ("reviewed_source_commit","reviewed_source_tree"):
         digest(manifest[key],HEX40,key)
+    require(canonical(manifest["provider_contract"])==canonical(PROVIDER_PROFILE),
+            "unreviewed current canonical provider profile")
     q={"historical_corpus_qualified":False,"whole_chain_pq_qualified":False,
        "cryptographic_acceptance":False,"production_activation":False,
        "public_projection_substitutes_original":False}
@@ -187,8 +204,18 @@ def validate_successor(predecessor, manifest, review):
     result=dict(predecessor)
     result["pinned_blobs"]=merged
     result["required_paths"]=required+sorted(new)
-    require(all(result[k]==predecessor[k] for k in predecessor if k not in ("pinned_blobs","required_paths")),
+    historic=predecessor.get("native_network_owner_slice_v2")
+    require(type(historic) is dict and
+            historic.get("canonical_provider")==PROVIDER_PROFILE["historical_provider"],
+            "historical provider contract identity differs")
+    candidate=dict(historic)
+    candidate["canonical_provider"]=PROVIDER_PROFILE["current_provider"]
+    result["native_network_owner_slice_v2"]=candidate
+    require(all(result[k]==predecessor[k] for k in predecessor if k not in
+                ("pinned_blobs","required_paths","native_network_owner_slice_v2")),
             "predecessor semantic declaration changed")
+    require({k for k in historic if historic[k]!=candidate[k]}=={"canonical_provider"},
+            "non-provider historical contract field changed")
     require(all(merged[p]==oid for p,oid in pins.items() if p.startswith(("evidence/","formal/","qualification/"))),
             "historical pin substituted")
     return result
@@ -288,6 +315,37 @@ def overlay_scope(root, expected_head, expected_tree, manifest, effective):
     return selected
 
 
+def current_provider_lock(root):
+    """Read real exact current dependency declarations and both resolved locks."""
+    def read(path):
+        try:
+            return tomllib.loads(original._safe_regular(root,path).decode("utf-8"))
+        except (UnicodeError,tomllib.TOMLDecodeError) as exc:
+            raise SuccessorError("current provider dependency metadata invalid") from exc
+    for path in ("trillionnium/Cargo.lock","tests/fuzz/Cargo.lock"):
+        matches=[x for x in read(path).get("package",[]) if x.get("name")=="ml-dsa"]
+        require(len(matches)==1 and matches[0].get("version")=="0.1.3" and
+                matches[0].get("source")==PROVIDER_PROFILE["registry_source"] and
+                matches[0].get("checksum")==PROVIDER_PROFILE["registry_archive_sha256"],
+                "current provider resolved lock differs: "+path)
+    for crate,table in (("trnm-crypto-primitives","dependencies"),
+                        ("trnm-data-availability","dev-dependencies")):
+        m=read("trillionnium/crates/"+crate+"/Cargo.toml")
+        v=m.get(table,{}).get("ml-dsa")
+        require(type(v) is dict and v.get("version")==PROVIDER_PROFILE["current_version"]
+                and v.get("default-features") is False
+                and v.get("optional",False) is False
+                and type(v.get("features")) is list
+                and sorted(v["features"])==PROVIDER_PROFILE["features"],
+                "current exact provider feature/selector differs: "+crate)
+    m=read("trillionnium/crates/trnm-mvcc-fee/Cargo.toml")
+    require(m.get("dev-dependencies",{}).get("ml-dsa")==PROVIDER_PROFILE["current_version"],
+            "current MVCC dev-provider selector differs")
+    return {"resolved_workspace_and_fuzz_graphs":True,
+            "current_provider_registry_archive_sha256":PROVIDER_PROFILE["registry_archive_sha256"],
+            "historical_provider_evidence_requalified":False}
+
+
 def inspect(root, expected_head, expected_tree, expected_manifest_sha256, expected_review_sha256):
     """Caller must obtain the expected identities from independent trusted review,
     never by recomputing them from the candidate it is about to qualify."""
@@ -309,7 +367,8 @@ def inspect(root, expected_head, expected_tree, expected_manifest_sha256, expect
     # Execute the entire original contract: every retained original pin
     # bytes, all current source bytes, all original coverage traversal,
     # native-provider, network, account, domain and HOLD constraints.
-    observed=original._check_manifest(root,effective)
+    provider=current_provider_lock(root)
+    observed=original._check_manifest(root,effective,expected_provider_version=PROVIDER_PROFILE["current_version"])
     require(observed["status"]=="HOLD_NO_GO" and observed["cryptographic_acceptance"] is False,
             "original complete validator did not retain HOLD")
     require(original._safe_regular(root,original.REL_MANIFEST)==predecessor_raw
@@ -328,6 +387,7 @@ def inspect(root, expected_head, expected_tree, expected_manifest_sha256, expect
             "new_source_coverage_paths":len(manifest["new_coverage_paths"]),
             "original_corpus_unchanged":True,
             "original_complete_validator":observed,
+            "explicit_current_provider":provider,
             "historical_semantics_qualified":False,
             "independent_review_identity_supplied_externally":True,
             "review_owner_authenticated_here":False,

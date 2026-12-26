@@ -1,5 +1,5 @@
 use super::*;
-use serde_json::{Value, json};
+use serde_json::{json, Value};
 
 // Reuse the separately authored, committed current-source fixture and its oracle.
 const CANDIDATE: &[u8] =
