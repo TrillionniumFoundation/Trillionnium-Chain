@@ -40,11 +40,17 @@ fn open(path: &Path, backend: Backend) -> trnm_pon_node::Result<Node> {
         Backend::Authenticated => Node::open_with_authenticated_state(path, settings(), 1),
     }
 }
-fn signed(settings: &Settings, sender: u64, nonce: u64, tag: u8, payload: Vec<u8>) -> Vec<u8> {
+fn signed(
+    settings: &Settings,
+    sender: u64,
+    account_sequence: u64,
+    tag: u8,
+    payload: Vec<u8>,
+) -> Vec<u8> {
     let mut transaction = Envelope {
         network: settings.network(),
         sender: public(sender),
-        nonce,
+        nonce: account_sequence,
         expiry: 2_000,
         fee_limit: 1_000_000,
         tag,
@@ -71,10 +77,13 @@ fn mine(node: &mut Node, parent: Hash, transactions: Vec<Vec<u8>>) -> Hash {
     node.activate(id).unwrap();
     id
 }
-fn contract(nonce: u64) -> (FundedServiceContractV1, Hash, Hash) {
+fn contract(reservation_sequence: u64) -> (FundedServiceContractV1, Hash, Hash) {
     let cfg = settings();
     let contract = FundedServiceContractV1 {
-        request: hash(b"unknown-output-request-v2", &[&nonce.to_le_bytes()]),
+        request: hash(
+            b"unknown-output-request-v2",
+            &[&reservation_sequence.to_le_bytes()],
+        ),
         provider: public(1),
         model: [81; 32],
         input: [82; 32],
@@ -88,7 +97,12 @@ fn contract(nonce: u64) -> (FundedServiceContractV1, Hash, Hash) {
         delivery_deadline: 12,
         dispute_deadline: 24,
     };
-    let task = contract.task_id(cfg.network(), cfg.parameters(), public(0), nonce);
+    let task = contract.task_id(
+        cfg.network(),
+        cfg.parameters(),
+        public(0),
+        reservation_sequence,
+    );
     let digest = contract.digest(cfg.network(), cfg.parameters(), public(0));
     (contract, task, digest)
 }

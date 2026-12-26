@@ -182,12 +182,40 @@ def verify(job):
             r["reserved_units"] == r["terms"]["budget"] == payment["beneficiary_credit"] == payment["gross_escrow_debit"]
             and n["actual_consumer_use_verified"] is False and n["learning_improvement_bonus"] is False and
             n["chainwork_awarded"] == 0, "native development fee or scope mismatch")
-    return dict(task=n["task"], output=output, result=evidence, measurement_receipt=charge,
-                payment_operation=payment["operation"], development_units=payment["beneficiary_credit"],
-                checked_evaluation_files=len(files))
+    return verification_projection(task=n["task"], output=output, result=evidence,
+                                   measurement_receipt=charge, payment_operation=payment["operation"],
+                                   development_units=payment["beneficiary_credit"],
+                                   checked_evaluation_files=len(files))
 
 
-# Explicit new epoch: the v1 prepare/execute/verify API remains compatible.
+def verification_projection(**receipt):
+    """Keep external values in their public protocol domain, never arbitrary text."""
+    require(set(receipt) == {"task", "output", "result", "measurement_receipt", "payment_operation",
+                             "development_units", "checked_evaluation_files"}, "invalid verification receipt")
+    for field in ("task", "output", "result", "measurement_receipt", "payment_operation"):
+        value = receipt[field]
+        require(isinstance(value, str) and len(value) == 64 and
+                all(character in "0123456789abcdef" for character in value),
+                "invalid verification receipt digest")
+    for field in ("development_units", "checked_evaluation_files"):
+        value = receipt[field]
+        require(type(value) is int and 0 <= value < (1 << 64), "invalid verification receipt count")
+    return receipt
+
+
+def verify_cli(job, private_receipt=None):
+    """Do not log local capture commitments or payment metadata to ambient stdout."""
+    receipt = verify(job)
+    if private_receipt is not None:
+        # Explicit output only: do not follow or overwrite an existing file.
+        fd = os.open(private_receipt, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(canonical(receipt) + b"\n")
+    print('{"status":"CONSISTENT_DEVELOPMENT_CAPTURE"}')
+
+
+# Explicit new epoch: v1 prepare/execute/verify remain available.
+# The verify CLI no longer prints full receipts; choose an explicit private file.
 OWNED_CIRCUIT_ADMISSION = "trnm-isolated-circuit-evaluation-request-v3"
 OWNED_CIRCUIT_DELIVERY = "trnm-isolated-circuit-evaluation-delivery-v3"
 OWNED_CIRCUIT_COST = "trnm-isolated-circuit-evaluation-cost-v5"
@@ -388,8 +416,11 @@ if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "verify-owned-v3":
         print(json.dumps(verify_owned_circuit_v3(Path(sys.argv[2])), sort_keys=True))
         sys.exit(0)
-    if len(sys.argv) == 3 and sys.argv[1] == "verify":
-        print(json.dumps(verify(Path(sys.argv[2]).resolve(strict=True)), sort_keys=True))
+    if len(sys.argv) >= 2 and sys.argv[1] == "verify":
+        if len(sys.argv) not in (3, 5) or (len(sys.argv) == 5 and sys.argv[3] != "--private-receipt"):
+            raise ValueError("expected verify JOB [--private-receipt NEW_FILE]")
+        verify_cli(Path(sys.argv[2]).resolve(strict=True),
+                   Path(sys.argv[4]) if len(sys.argv) == 5 else None)
         sys.exit(0)
     mode, job_path, material_path, *extra = sys.argv[1:]
     job, materials = Path(job_path).resolve(strict=True), Path(material_path).resolve(strict=True)
