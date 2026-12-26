@@ -71,6 +71,21 @@ pub(super) struct PendingPeer {
 }
 
 impl PendingPeer {
+    pub(super) fn wait_target(&self) -> Option<(&TcpStream, PollFlags, Instant)> {
+        let interest = match self.phase {
+            Phase::Connecting => PollFlags::IN | PollFlags::OUT,
+            Phase::SendHandshake
+            | Phase::SendExtension
+            | Phase::SendMetadata
+            | Phase::SendInterested => PollFlags::OUT,
+            Phase::ReceiveHandshake | Phase::ReceiveExtension | Phase::ReceiveMetadata => {
+                PollFlags::IN
+            }
+            Phase::Ready => return None,
+        };
+        Some((&self.stream, interest, self.deadline))
+    }
+
     fn start(
         binding: &CellBep52StorageBindingV2,
         address: SocketAddr,

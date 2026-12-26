@@ -7,9 +7,22 @@ use std::collections::VecDeque;
 use super::*;
 use crate::cell::bep52_peer::{IncomingFrame, OutgoingFrame};
 
+mod round_robin;
 #[cfg(unix)]
 mod setup;
 mod staging;
+pub use round_robin::{
+    CellBep52StorageReadyLatencyV1, CellBep52StorageReadyScheduledFetchReportV1,
+    CellBep52StorageScheduleReportV1, CellBep52StorageServiceScheduleV1,
+    CELL_BEP52_READY_LATENCY_BOUNDS_NS_V1,
+};
+#[cfg(unix)]
+mod idle_wait;
+#[cfg(unix)]
+pub use idle_wait::{
+    CellBep52StorageWaitKindV1, CellBep52StorageWaitReportV1, CellBep52StorageWaitV1,
+    CELL_BEP52_IDLE_WAIT_COUNT_NAMES_V1,
+};
 #[cfg(test)]
 mod timing_tests;
 use staging::ChunkStaging;
@@ -132,6 +145,7 @@ struct ActivePeer {
 fn assign_rarest_chunk(
     active: &mut [ActivePeer],
     position: usize,
+    excluded: &[bool; MAX_CELL_BEP52_PARALLEL_PEERS_V1],
     binding: &CellBep52StorageBindingV2,
     missing: &BTreeSet<CellDigestV1>,
     assigned: &mut BTreeSet<CellDigestV1>,
@@ -152,7 +166,8 @@ fn assign_rarest_chunk(
             {
                 let suppliers = active
                     .iter()
-                    .filter(|peer| !peer.state.known_absent(index))
+                    .enumerate()
+                    .filter(|(slot, peer)| !excluded[*slot] && !peer.state.known_absent(index))
                     .count();
                 // Strict improvement preserves manifest order for equal rarity.
                 if suppliers < rarest {
@@ -371,6 +386,140 @@ pub fn fetch_cell_bep52_storage_parallel_ready_quantum_v1(
     }
 }
 
+/// Explicit scheduling experiment with the same observation for both choices.
+/// Legacy APIs keep their original defaults and take no new timestamps.
+/// Round robin changes only the bounded order of original data-step attempts:
+/// one call per eligible peer per sweep, at most Q sweeps, ending immediately
+/// after a sweep without network progress. It never waits to enlarge a batch.
+/// Ready peers cannot acquire another chunk before the original store succeeds.
+/// Errors and unrefunded caller-owned budgets retain ready-batch semantics.
+pub fn fetch_cell_bep52_storage_parallel_ready_scheduled_v1(
+    store: &CellStoreV1,
+    binding: &CellBep52StorageBindingV2,
+    peers: &[SocketAddr],
+    local_peer_id: [u8; 20],
+    policy: CellBep52StorageParallelismV1,
+    schedule: CellBep52StorageServiceScheduleV1,
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<CellBep52StorageReadyScheduledFetchReportV1> {
+    use CellBep52StorageServiceQuantumV1::{SingleStep, UpTo64Steps};
+    use CellBep52StorageServiceScheduleV1::{PerPeerBurst, RoundRobin};
+    match schedule {
+        PerPeerBurst(SingleStep) => {
+            fetch_parallel_scheduled_pinned::<true, 1, true, false, true, false>(
+                store,
+                (binding, None),
+                peers,
+                local_peer_id,
+                policy,
+                session,
+                #[cfg(unix)]
+                None,
+            )
+        }
+        PerPeerBurst(UpTo64Steps) => {
+            fetch_parallel_scheduled_pinned::<true, 64, true, false, true, false>(
+                store,
+                (binding, None),
+                peers,
+                local_peer_id,
+                policy,
+                session,
+                #[cfg(unix)]
+                None,
+            )
+        }
+        RoundRobin(SingleStep) => {
+            fetch_parallel_scheduled_pinned::<true, 1, true, true, true, false>(
+                store,
+                (binding, None),
+                peers,
+                local_peer_id,
+                policy,
+                session,
+                #[cfg(unix)]
+                None,
+            )
+        }
+        RoundRobin(UpTo64Steps) => {
+            fetch_parallel_scheduled_pinned::<true, 64, true, true, true, false>(
+                store,
+                (binding, None),
+                peers,
+                local_peer_id,
+                policy,
+                session,
+                #[cfg(unix)]
+                None,
+            )
+        }
+    }
+}
+
+/// Explicit Unix idle-wait experiment over the original scheduled transfer.
+/// The caller retains `wait.report()` on both success and error. Readiness is
+/// only a wake hint; it grants no bytes, validation or publication completion.
+/// All older APIs retain their original sleep and take no new timestamps.
+#[cfg(unix)]
+pub fn fetch_cell_bep52_storage_parallel_ready_wait_v1(
+    store: &CellStoreV1,
+    binding: &CellBep52StorageBindingV2,
+    peers: &[SocketAddr],
+    local_peer_id: [u8; 20],
+    policy: CellBep52StorageParallelismV1,
+    wait: &mut CellBep52StorageWaitV1,
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<CellBep52StorageReadyScheduledFetchReportV1> {
+    use CellBep52StorageServiceQuantumV1::{SingleStep, UpTo64Steps};
+    use CellBep52StorageServiceScheduleV1::{PerPeerBurst, RoundRobin};
+    match wait.schedule() {
+        PerPeerBurst(SingleStep) => {
+            fetch_parallel_scheduled_pinned::<true, 1, true, false, true, true>(
+                store,
+                (binding, None),
+                peers,
+                local_peer_id,
+                policy,
+                session,
+                Some(wait),
+            )
+        }
+        PerPeerBurst(UpTo64Steps) => {
+            fetch_parallel_scheduled_pinned::<true, 64, true, false, true, true>(
+                store,
+                (binding, None),
+                peers,
+                local_peer_id,
+                policy,
+                session,
+                Some(wait),
+            )
+        }
+        RoundRobin(SingleStep) => {
+            fetch_parallel_scheduled_pinned::<true, 1, true, true, true, true>(
+                store,
+                (binding, None),
+                peers,
+                local_peer_id,
+                policy,
+                session,
+                Some(wait),
+            )
+        }
+        RoundRobin(UpTo64Steps) => {
+            fetch_parallel_scheduled_pinned::<true, 64, true, true, true, true>(
+                store,
+                (binding, None),
+                peers,
+                local_peer_id,
+                policy,
+                session,
+                Some(wait),
+            )
+        }
+    }
+}
+
 fn fetch_parallel_pinned<const READY_BATCH: bool, const STEPS: usize, const COUNT_SERVICE: bool>(
     store: &CellStoreV1,
     binding: &CellBep52StorageBindingV2,
@@ -380,6 +529,39 @@ fn fetch_parallel_pinned<const READY_BATCH: bool, const STEPS: usize, const COUN
     policy: CellBep52StorageParallelismV1,
     session: &mut CellBep52PeerSessionV1,
 ) -> CellResultV1<CellBep52StorageReadyQuantumFetchReportV1> {
+    fetch_parallel_scheduled_pinned::<READY_BATCH, STEPS, COUNT_SERVICE, false, false, false>(
+        store,
+        (binding, content),
+        peers,
+        local_peer_id,
+        policy,
+        session,
+        #[cfg(unix)]
+        None,
+    )
+    .map(|report| report.ready_quantum)
+}
+
+fn fetch_parallel_scheduled_pinned<
+    const READY_BATCH: bool,
+    const STEPS: usize,
+    const COUNT_SERVICE: bool,
+    const ROUND_ROBIN: bool,
+    const COUNT_SCHEDULE: bool,
+    const OBSERVE_WAIT: bool,
+>(
+    store: &CellStoreV1,
+    pin: (
+        &CellBep52StorageBindingV2,
+        Option<&PinnedCellVersionContentV2<'_>>,
+    ),
+    peers: &[SocketAddr],
+    local_peer_id: [u8; 20],
+    policy: CellBep52StorageParallelismV1,
+    session: &mut CellBep52PeerSessionV1,
+    #[cfg(unix)] mut wait: Option<&mut CellBep52StorageWaitV1>,
+) -> CellResultV1<CellBep52StorageReadyScheduledFetchReportV1> {
+    let (binding, content) = pin;
     require(
         peers.len() <= policy.maximum_peers,
         "BEP52 parallel endpoint reservation",
@@ -432,6 +614,16 @@ fn fetch_parallel_pinned<const READY_BATCH: bool, const STEPS: usize, const COUN
     let mut published_chunks = 0;
     let mut largest_publication_batch = 0;
     let mut service = CellBep52StorageServiceReportV1::new(STEPS);
+    let quantum = if STEPS == 1 {
+        CellBep52StorageServiceQuantumV1::SingleStep
+    } else {
+        CellBep52StorageServiceQuantumV1::UpTo64Steps
+    };
+    let mut scheduling = CellBep52StorageScheduleReportV1::new(if ROUND_ROBIN {
+        CellBep52StorageServiceScheduleV1::RoundRobin(quantum)
+    } else {
+        CellBep52StorageServiceScheduleV1::PerPeerBurst(quantum)
+    });
     while !missing.is_empty() {
         session.check(session.deadline())?;
         let mut progress = false;
@@ -448,87 +640,124 @@ fn fetch_parallel_pinned<const READY_BATCH: bool, const STEPS: usize, const COUN
         }
         // Bounded digest tags for verified complete chunks; no additional payload buffer.
         let mut ready = [None; MAX_CELL_BEP52_PARALLEL_PEERS_V1];
-        let mut position = 0;
-        while position < active.len() {
-            let already_staged: usize = active
-                .iter()
-                .filter_map(|peer| peer.chunk.as_ref())
-                .map(|chunk| chunk.bytes.len())
-                .sum();
-            let result = (|| {
-                if assign_rarest_chunk(
-                    &mut active,
-                    position,
-                    binding,
-                    &missing,
-                    &mut assigned,
-                    session,
-                )? {
-                    progress = true;
-                    let staged =
-                        already_staged + active[position].chunk.as_ref().unwrap().bytes.len();
-                    require(
-                        staged <= policy.maximum_staged_payload_bytes(),
-                        "BEP52 parallel staging reservation",
-                    )?;
-                    peak_staged_payload_bytes = peak_staged_payload_bytes.max(staged);
-                }
-                let peer = &mut active[position];
-                if COUNT_SERVICE {
-                    for call in 1..=STEPS {
-                        service.record_step(call);
-                        let made_progress = peer.step(policy.window, session)?;
-                        progress |= made_progress;
-                        if !made_progress || peer.chunk.as_ref().is_some_and(ChunkStaging::complete)
-                        {
-                            break;
+        let mut ready_at = [None; MAX_CELL_BEP52_PARALLEL_PEERS_V1];
+        let mut network_progress = false;
+        let mut round_step_calls = 0;
+        if ROUND_ROBIN {
+            let outcome = round_robin::Round {
+                binding,
+                content,
+                missing: &missing,
+                assigned: &mut assigned,
+                policy,
+                session,
+                service: &mut service,
+                scheduling: &mut scheduling,
+                peak_staged_payload_bytes: &mut peak_staged_payload_bytes,
+                ready: &mut ready,
+                ready_at: &mut ready_at,
+            }
+            .run::<STEPS>(&mut active)?;
+            progress |= outcome.progress;
+            network_progress |= outcome.network_progress;
+            round_step_calls = outcome.step_calls;
+        } else {
+            let mut position = 0;
+            while position < active.len() {
+                let already_staged: usize = active
+                    .iter()
+                    .filter_map(|peer| peer.chunk.as_ref())
+                    .map(|chunk| chunk.bytes.len())
+                    .sum();
+                let result = (|| {
+                    if assign_rarest_chunk(
+                        &mut active,
+                        position,
+                        &[false; MAX_CELL_BEP52_PARALLEL_PEERS_V1],
+                        binding,
+                        &missing,
+                        &mut assigned,
+                        session,
+                    )? {
+                        progress = true;
+                        let staged =
+                            already_staged + active[position].chunk.as_ref().unwrap().bytes.len();
+                        require(
+                            staged <= policy.maximum_staged_payload_bytes(),
+                            "BEP52 parallel staging reservation",
+                        )?;
+                        peak_staged_payload_bytes = peak_staged_payload_bytes.max(staged);
+                    }
+                    let peer = &mut active[position];
+                    if COUNT_SERVICE {
+                        for call in 1..=STEPS {
+                            service.record_step(call);
+                            if COUNT_SCHEDULE {
+                                round_step_calls += 1;
+                            }
+                            let made_progress = peer.step(policy.window, session)?;
+                            progress |= made_progress;
+                            if COUNT_SCHEDULE {
+                                network_progress |= made_progress;
+                            }
+                            if !made_progress
+                                || peer.chunk.as_ref().is_some_and(ChunkStaging::complete)
+                            {
+                                break;
+                            }
+                        }
+                    } else {
+                        progress |= peer.step(policy.window, session)?;
+                    }
+                    if peer.chunk.as_ref().is_some_and(ChunkStaging::complete) {
+                        let chunk = peer.chunk.as_ref().unwrap();
+                        verify_pinned_storage_chunk(
+                            binding,
+                            content,
+                            chunk.index as usize,
+                            &chunk.bytes,
+                            session.deadline(),
+                        )?;
+                        session.check(session.deadline())?;
+                        if READY_BATCH {
+                            ready[position] = Some(chunk.digest);
+                            if COUNT_SCHEDULE {
+                                ready_at[position] = Some(Instant::now());
+                            }
+                        } else {
+                            store.put_chunk_with_deadline(
+                                &binding.manifest().chunks()[chunk.index as usize],
+                                &chunk.bytes,
+                                Some(session.deadline()),
+                            )?;
+                            missing.remove(&chunk.digest);
+                            assigned.remove(&chunk.digest);
+                            report.downloaded_chunks += 1;
+                            report.downloaded_bytes += chunk.bytes.len() as u64;
+                            report.supplying_peers.insert(peer.address);
+                            peer.chunk = None;
+                            progress = true;
                         }
                     }
-                } else {
-                    progress |= peer.step(policy.window, session)?;
-                }
-                if peer.chunk.as_ref().is_some_and(ChunkStaging::complete) {
-                    let chunk = peer.chunk.as_ref().unwrap();
-                    verify_pinned_storage_chunk(
-                        binding,
-                        content,
-                        chunk.index as usize,
-                        &chunk.bytes,
-                        session.deadline(),
-                    )?;
-                    session.check(session.deadline())?;
-                    if READY_BATCH {
-                        ready[position] = Some(chunk.digest);
-                    } else {
-                        store.put_chunk_with_deadline(
-                            &binding.manifest().chunks()[chunk.index as usize],
-                            &chunk.bytes,
-                            Some(session.deadline()),
-                        )?;
-                        missing.remove(&chunk.digest);
+                    Ok(())
+                })();
+                if let Err(error) = result {
+                    let peer = &mut active[position];
+                    session.record_peer_refusal(peer.address, &error);
+                    if let Some(chunk) = &peer.chunk {
                         assigned.remove(&chunk.digest);
-                        report.downloaded_chunks += 1;
-                        report.downloaded_bytes += chunk.bytes.len() as u64;
-                        report.supplying_peers.insert(peer.address);
-                        peer.chunk = None;
-                        progress = true;
                     }
+                    active.remove(position);
+                } else {
+                    position += 1;
                 }
-                Ok(())
-            })();
-            if let Err(error) = result {
-                let peer = &mut active[position];
-                session.record_peer_refusal(peer.address, &error);
-                if let Some(chunk) = &peer.chunk {
-                    assigned.remove(&chunk.digest);
+                if missing.is_empty() {
+                    break;
                 }
-                active.remove(position);
-            } else {
-                position += 1;
             }
-            if missing.is_empty() {
-                break;
-            }
+        }
+        if COUNT_SCHEDULE {
+            scheduling.record_round(round_step_calls, network_progress);
         }
         if READY_BATCH && ready.iter().any(Option::is_some) {
             session.check(session.deadline())?;
@@ -546,7 +775,14 @@ fn fetch_parallel_pinned<const READY_BATCH: bool, const STEPS: usize, const COUN
                     .collect();
                 // The store revalidates every member, retains its existing
                 // eight-chunk bound, and runs the unchanged writer transaction.
+                let store_started = COUNT_SCHEDULE.then(Instant::now);
                 store.put_chunk_batch_with_deadline(&chunks, Some(session.deadline()))?;
+                if let Some(start) = store_started {
+                    let end = Instant::now();
+                    for at in ready_at.iter().flatten() {
+                        scheduling.record_ready(*at, start, end);
+                    }
+                }
                 chunks.len()
             };
             for peer in &mut active {
@@ -585,6 +821,18 @@ fn fetch_parallel_pinned<const READY_BATCH: bool, const STEPS: usize, const COUN
         {
             break;
         }
+        #[cfg(unix)]
+        if OBSERVE_WAIT {
+            let wait = wait.as_deref_mut().ok_or(CellErrorV1::Invalid(
+                "BEP52 explicit idle wait observation absent",
+            ))?;
+            if progress {
+                wait.original_progress();
+            } else {
+                wait.wait(&active, &pending, session)?;
+            }
+            continue;
+        }
         if !progress {
             // Fixed, short local polling granularity; remote control frames do
             // not alter any outstanding request deadline or owner reservation.
@@ -604,18 +852,21 @@ fn fetch_parallel_pinned<const READY_BATCH: bool, const STEPS: usize, const COUN
     )?;
     verify_complete_pinned(store, binding, content, session)?;
     session.record_completed_fetch()?;
-    Ok(CellBep52StorageReadyQuantumFetchReportV1 {
-        ready_batch: CellBep52StorageReadyBatchFetchReportV1 {
-            parallel: CellBep52StorageParallelFetchReportV1 {
-                fetch: report,
-                peak_active_peers,
-                peak_staged_payload_bytes,
+    Ok(CellBep52StorageReadyScheduledFetchReportV1 {
+        ready_quantum: CellBep52StorageReadyQuantumFetchReportV1 {
+            ready_batch: CellBep52StorageReadyBatchFetchReportV1 {
+                parallel: CellBep52StorageParallelFetchReportV1 {
+                    fetch: report,
+                    peak_active_peers,
+                    peak_staged_payload_bytes,
+                },
+                successful_publication_batches,
+                published_chunks,
+                largest_publication_batch,
             },
-            successful_publication_batches,
-            published_chunks,
-            largest_publication_batch,
+            service,
         },
-        service,
+        scheduling,
     })
 }
 

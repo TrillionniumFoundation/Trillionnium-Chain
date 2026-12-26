@@ -14,7 +14,7 @@ from pq_source_reader import SourceReadError, read_regular
 
 SCHEMA = "trnm-cell-custody-repair-resource-domain-current-result-v1"
 DEFAULT_MANIFEST = "config/pon/hash-use-cell-custody-repair-resources-current-v1.json"
-REVIEWED_DECLARATION_SHA256 = "1bde7a61d0a8420d34abcb294bb04c6c302542e04f651b08c2c669252ef9486f"
+REVIEWED_DECLARATION_SHA256 = "6e6c4b7a81c259e699732856073742cac7eb94a7aefdba945559bbba8761aa63"
 ORIGINAL_SEMANTICS_SHA256 = "29189f8e96a255472577479d46204b2b403a1f8e27806da6aa616e417ced0b5b"
 DOMAIN = b"trnm.cell-custody-repair-resources.v1\0"
 VECTOR_SHA256 = "0adedc54aad39613451c818b710807595032f068d9a7a6ec2efd647a45969dc0"
