@@ -54,6 +54,8 @@ transactions and useful model outcomes have different denominators.
 | Can a published V5 update reach confirmation on a continuous chain? | [Native two-ledger history](model_chain_replay/README.md) | Four repetitions of one 318-block path confirmed two distinct releases. A neutral candidate retained the second model. |
 | Does the next confirmed score preserve previous performance? | [Separate task windows](model_window_retention/README.md) | Three confirmed successors scored equally on new rows but got 0, 6 and 6 out of 6 on the previous rows. |
 | Can peers deliver the actual released model bytes? | [History to M09](cell_v5_materialization/README.md) | Twelve local transfers and 20 offline process reads matched both ILM3 artifacts. The adapter supplies the mapping and development authorization. |
+| How much of the same history can ordinary payments share? | [Mixed load](model_mixed_load/README.md) | With eight transfers per previously empty block, 1,408 of 1,456 transfers confirmed by height 190 and both model confirmations stayed at 62 and 190. |
+| Can one store hold alternative successors without confusing the selected version? | [Local selection and rollback](cell_window_selection/README.md) | The selected consumer reopened the correct model 28 times, including six explicit returns to the parent. Authority remained local. |
 
 ## Offline readback
 
@@ -147,6 +149,9 @@ python3 -B "$d"/model_chain_replay/test_history.py
 python3 -B "$d"/model_window_retention/verify.py
 python3 -B "$d"/model_window_retention/test_retention.py
 python3 -B "$d"/cell_v5_materialization/verify.py
+python3 -B "$d"/model_mixed_load/verify.py
+python3 -B "$d"/model_mixed_load/test_mixed.py
+python3 -B "$d"/cell_window_selection/verify.py
 python3 -B formal/throughput-v1/test_release_capacity.py
 python3 -B formal/throughput-v1/test_release_admission.py
 ```
