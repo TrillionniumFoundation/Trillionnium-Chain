@@ -15,7 +15,7 @@ class CurrentProbabilityJointTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         _, d, _, _ = current.inputs(current.ROOT)
         self.data = d
-        paths = set(d["current_joint_source_sha256"]) | set(d["historical_support_sha256"]) | {current.MANIFEST, current.SUPPORT_CONTINUATION}
+        paths = set(d["current_joint_source_sha256"]) | set(d["historical_support_sha256"]) | {current.MANIFEST, current.SUPPORT_CONTINUATION, current.CURRENT_SUPPORT_PATH}
         for p in paths:
             path = self.root / p
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -83,7 +83,7 @@ class CurrentProbabilityJointTests(unittest.TestCase):
                 current.historical_root(current.ROOT, Path(output))
 
     def test_support_continuation_refuses_current_mutation_or_historical_replacement(self):
-        p = self.root / current.SUPPORT_PATH
+        p = self.root / current.CURRENT_SUPPORT_PATH
         fresh = p.read_bytes()
         old = subprocess.check_output(["git", "-C", str(current.ROOT), "cat-file", "blob",
             "b8579d1ea76e8c84214570f3f08d84595bfc77b6"])
@@ -94,7 +94,18 @@ class CurrentProbabilityJointTests(unittest.TestCase):
                 current.current_check(self.root)
         p.write_bytes(fresh)
         self.assertEqual(current.current_check(self.root)["current_support_source_sha256"],
-                         {current.SUPPORT_PATH: current.sha(fresh)})
+                         {current.CURRENT_SUPPORT_PATH: current.sha(fresh)})
+
+    def test_frozen_active_historical_support_cannot_be_replaced_by_current(self):
+        p = self.root / current.SUPPORT_PATH
+        historical = p.read_bytes()
+        current_raw = (self.root / current.CURRENT_SUPPORT_PATH).read_bytes()
+        self.assertNotEqual(historical, current_raw)
+        p.write_bytes(current_raw)
+        with self.assertRaisesRegex(ValueError, "HISTORICAL_SUPPORT_DIGEST"):
+            current.current_check(self.root)
+        p.write_bytes(historical)
+        self.assertEqual(current.current_check(self.root)["qualification"], "HOLD_NO_GO")
 
     def test_support_continuation_cannot_be_rebound(self):
         p = self.root / current.SUPPORT_CONTINUATION
@@ -108,14 +119,17 @@ class CurrentProbabilityJointTests(unittest.TestCase):
 
     def test_original_support_is_restored_from_exact_historical_git_blob(self):
         before = (current.ROOT / current.SUPPORT_PATH).read_bytes()
+        current_raw = (current.ROOT / current.CURRENT_SUPPORT_PATH).read_bytes()
         with tempfile.TemporaryDirectory() as output:
             out = Path(output)
             pins = current.historical_root(current.ROOT, out)
             restored = (out / current.SUPPORT_PATH).read_bytes()
             self.assertEqual(current.git_blob(restored), "b8579d1ea76e8c84214570f3f08d84595bfc77b6")
             self.assertEqual(current.sha(restored), pins[current.SUPPORT_PATH])
-            self.assertNotEqual(restored, before)
+            self.assertEqual(restored, before)
+            self.assertNotEqual(restored, current_raw)
         self.assertEqual((current.ROOT / current.SUPPORT_PATH).read_bytes(), before)
+        self.assertEqual((current.ROOT / current.CURRENT_SUPPORT_PATH).read_bytes(), current_raw)
 
     def test_original_support_wrong_or_missing_git_blob_refuses(self):
         check = subprocess.check_output

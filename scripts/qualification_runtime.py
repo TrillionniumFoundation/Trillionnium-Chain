@@ -18,8 +18,7 @@ import sys
 
 
 # Reuse the owner that bounds output, elapsed time and process-group cleanup.
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'formal/pon-nakamoto-v1'))
-from bounded_process import run_bounded
+from ci.bounded_process_current import run_bounded
 from ci.read_native_cache_observation import read_bounded, strict_json
 
 GNU_TIME_EXECUTABLE_LIMIT = 16 * 1024 * 1024

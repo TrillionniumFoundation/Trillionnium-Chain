@@ -14,8 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts/ci'))
 from check_public_readiness_evidence import git, sha, source_inventory
 from check_public_v3_service_campaign import TEST, FLAGS, validate_bundle
-sys.path.insert(0,str(ROOT/'formal/pon-nakamoto-v1'))
-from bounded_process import ProcessFailure, run_bounded
+from ci.bounded_process_current import ProcessFailure, run_bounded
 
 # Match the existing bundle's 16 MiB per-file limit. Keep the original stage
 # deadlines and source-selected environment; no command, gate or retry changes.
