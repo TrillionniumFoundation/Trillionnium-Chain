@@ -39,6 +39,11 @@ pub(super) use nonblocking::{IncomingFrame, OutgoingFrame};
 #[cfg(target_os = "linux")]
 pub use release::VerifiedCellBep52ReleaseSealedContentV3;
 pub use release::{
+    CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1,
+    CellBep52ReleaseSourceSessionV1, CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1,
+    CELL_BEP52_RELEASE_SOURCE_PROFILE_V1,
+};
+pub use release::{
     CellBep52ReleaseContentLimitsV3, CellBep52ReleaseContentMemberUsageV3,
     CellBep52ReleaseContentPlanV3, CellBep52ReleaseContentReadbackV3,
     CellBep52ReleaseContentSessionV3, CELL_BEP52_RELEASE_CONTENT_PROFILE_V3,
@@ -49,10 +54,6 @@ pub use release::{
     MAX_CELL_BEP52_RELEASE_PAYLOAD_V2,
 };
 pub use release::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1};
-pub use release::{
-    CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1, CellBep52ReleaseSourceSessionV1,
-    CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1,
-};
 #[cfg(test)]
 mod tests;
 

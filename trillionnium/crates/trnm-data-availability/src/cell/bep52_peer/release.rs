@@ -21,8 +21,9 @@ pub use parallel::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_
 
 mod source;
 pub use source::{
-    CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1, CellBep52ReleaseSourceSessionV1,
-    CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1,
+    CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1,
+    CellBep52ReleaseSourceSessionV1, CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1,
+    CELL_BEP52_RELEASE_SOURCE_PROFILE_V1,
 };
 
 mod content_v3;
