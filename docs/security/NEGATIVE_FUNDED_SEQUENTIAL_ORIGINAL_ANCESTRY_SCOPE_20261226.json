@@ -1,0 +1,164 @@
+{
+  "already_published_first_two": [
+    "e63fc1b993566336864f42f1491351b0cd048535",
+    "8423ac4e13f3e1d8504695e844367d1fb38294f2"
+  ],
+  "current_legacy_tail_gate_repair": "6f2fc49fd6de63480d21a95199206096288c6c97",
+  "current_ordinary_dataflow_source": "168798398b9cd6cc3e1de57249fcc3a63b255d95",
+  "current_original_offline_diagnostic_source": "938dd9dac7c39b9cfc722f0b4892b78a7a796c13",
+  "external_circuit_qualified": false,
+  "independent_review_ledger_sha256": "613671607db267d30fe86d489ecb6fbf52373c39c349fba728aeb70c8ce8e013",
+  "original_current_parent": "017da37ed1a727b8fb55350d9d591dc81ebfc829",
+  "original_heads": [
+    "c5988fd2567c12869680d64c0f57b229af34c4eb",
+    "c31597ff587c356568753db3e0e98a25f8e368cd",
+    "a97ae11fc11e9b2820f4e54544d58aad1d42dddd",
+    "8c5187b132a7fad664268ed963d2bb4747680055"
+  ],
+  "per_original": [
+    {
+      "actual_active_deltas_count": 389,
+      "actual_active_deltas_sha256": "d2ee912ec751a491cc4f43f2faef847a4897011bf3f2b097e64d824dc53148bd",
+      "actual_merge_bases": [
+        "331a848afdb03b7907889bb17565a848b401a8c2"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "a567e66f3b8a4e2656c0eee6b876ff4a7c397112",
+      "disposition_counts": {
+        "BLOCKED_ORIGINAL_NATIVE_CIRCUIT_MATERIAL_NAMESPACE": 1,
+        "HISTORICAL_EXACT_BRANCH_QUALIFICATION_WORKFLOW_ONLY": 1,
+        "HISTORICAL_MIXED_SCOPE_PLAN_REVIEWED_RETAIN_CURRENT": 1,
+        "HISTORICAL_OLD_MAP_RETAIN_CURRENT_FROZEN_FULL_GATE": 2,
+        "PRESERVE_CURRENT_ABSENCE_AND_EXACT_ORIGINAL_HISTORICAL_IDENTITY": 14,
+        "RETAIN_NEW_CURRENT_PAYMENT_NAMESPACE_ROSTER": 1,
+        "RETAIN_STRICT_CURRENT_FRESH_OLDER_EVALUATION_VARIANT_HISTORICAL": 2,
+        "REUSE_OLD_DONOR_DISPOSITION_CURRENT_SOURCE_REBOUND": 8,
+        "REUSE_PRIOR_EXACT_SOURCE_DISPOSITION": 367
+      },
+      "local_preview_merge": "3d03b20b449842c37d2c85d081910a4502c66e5a",
+      "merge_log_sha256": "294ddb6d262a1033cf9e6c7e01ffb1c8c6766fef303adf861cfb975a9d4279ad",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "c5988fd2567c12869680d64c0f57b229af34c4eb",
+      "parent": "017da37ed1a727b8fb55350d9d591dc81ebfc829",
+      "rename_resolutions": [],
+      "resolved_tree": "e57deda73bd13b9e6b7134837a898da4d3dbbb0f",
+      "reviewed_original_variants": 397,
+      "source_tree": "e3d6874a049aae386f7a7ec576f4ae09a754244e"
+    },
+    {
+      "actual_active_deltas_count": 149,
+      "actual_active_deltas_sha256": "757e7ce32cc03a4680fc786d8c8c2ff88dc6bf569db914a36c3ae0ace9d84ccb",
+      "actual_merge_bases": [
+        "9c1d9e310caf7ce859b374965f4debcd83d78938"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "cdc3989a5c6418e46b0ca9a719b022012f13404e",
+      "disposition_counts": {
+        "ACTUAL_CURRENT_REQUIRED_GUARD_FAILURE_ISOLATED_EXACT_SOURCE_SUCCESSOR": 1,
+        "BLOCKED_ORIGINAL_NATIVE_CIRCUIT_MATERIAL_NAMESPACE": 1,
+        "CURRENT_ACTUAL_PLATFORM_TEST_SCOPE_SUCCESSOR_RETAIN": 1,
+        "CURRENT_ACTUAL_READ_EPOCH_FENCE_AND_PLATFORM_SUCCESSOR_RETAIN": 1,
+        "HISTORICAL_EXACT_BRANCH_QUALIFICATION_WORKFLOW_ONLY": 1,
+        "HISTORICAL_MIXED_SCOPE_PLAN_REVIEWED_RETAIN_CURRENT": 1,
+        "HISTORICAL_OLD_MAP_RETAIN_CURRENT_FROZEN_FULL_GATE": 2,
+        "ORIGINAL_EXACT_OFFLINE_DIAGNOSTIC_RETAINED_INDEPENDENT_SOURCE_PATHS": 2,
+        "PRESERVE_CURRENT_ABSENCE_AND_EXACT_ORIGINAL_HISTORICAL_IDENTITY": 67,
+        "REGENERATED_CURRENT_SOURCE_INVENTORY_RETAIN": 1,
+        "RETAIN_NEW_CURRENT_PAYMENT_NAMESPACE_ROSTER": 1,
+        "RETAIN_REVIEWED_CURRENT_SOURCE_MAP_AND_STRICT_HOLD": 14,
+        "RETAIN_STRICT_CURRENT_FRESH_OLDER_EVALUATION_VARIANT_HISTORICAL": 2,
+        "REUSE_OLD_DONOR_DISPOSITION_CURRENT_SOURCE_REBOUND": 1,
+        "REUSE_PRIOR_EXACT_SOURCE_DISPOSITION": 409
+      },
+      "local_preview_merge": "953ca5e26e086bc37c40cdbc5b5e4dd38c4afc4e",
+      "merge_log_sha256": "9aee839c5ca100026bc8766328ca487861b03685f74442a139b1fe96dfb598c5",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "c31597ff587c356568753db3e0e98a25f8e368cd",
+      "parent": "3d03b20b449842c37d2c85d081910a4502c66e5a",
+      "rename_resolutions": [
+        {
+          "actual_proposed_blob": "3e4b7aa14a3b69c324121ae9829ce0474ed7368c",
+          "current_blob": "817d95bd691f8fd6edfd227dbfa9fe874afb2521",
+          "current_mode": "100644",
+          "current_scope": "Keep reviewed current active source or absence; original exact source remains true Git ancestry.",
+          "disposition": "KEEP_EXACT_CURRENT_TEST_RENAME_MAPPED_ORIGINAL_ANCESTRY_ONLY",
+          "original_donor": null,
+          "path": "scripts/test_dev_attempt_original_controls.py",
+          "prior_disposition": "Actual rename detection from old scripts/test_dev_evaluation_attempt.py; current independently qualified 30 tests and strict unique command retained. Root explicitly approved exact 817d95 current control."
+        }
+      ],
+      "resolved_tree": "e57deda73bd13b9e6b7134837a898da4d3dbbb0f",
+      "reviewed_original_variants": 505,
+      "source_tree": "0adfb138512507903763008a67e225a3bc9ffed6"
+    },
+    {
+      "actual_active_deltas_count": 335,
+      "actual_active_deltas_sha256": "919eef196711b59175f9bdf621699bc0c9a2ff6ed64ca6edb031460f0ad12e5b",
+      "actual_merge_bases": [
+        "fac333f1ba9c0c376a0987f65bb2a8181a437130"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "fa462388e35893db0085fa38fc0569216edda481",
+      "disposition_counts": {
+        "BLOCKED_ORIGINAL_NATIVE_CIRCUIT_MATERIAL_NAMESPACE": 1,
+        "HISTORICAL_EXACT_BRANCH_QUALIFICATION_WORKFLOW_ONLY": 1,
+        "HISTORICAL_OLD_MAP_RETAIN_CURRENT_FROZEN_FULL_GATE": 2,
+        "ORIGINAL_CIRCUIT_DATAFLOW_EXACT_HELPER_RESTORED_CURRENT_TRUE_ANCESTOR": 2,
+        "PRESERVE_CURRENT_ABSENCE_AND_EXACT_ORIGINAL_HISTORICAL_IDENTITY": 11,
+        "REUSE_OLD_DONOR_DISPOSITION_CURRENT_SOURCE_REBOUND": 4,
+        "REUSE_PRIOR_EXACT_SOURCE_DISPOSITION": 732
+      },
+      "local_preview_merge": "affabde14f8d0d5353c6a3614a790e3b74fe1da5",
+      "merge_log_sha256": "0080fc3d353338f962ef021175ef5a05737671967910a394b9faf01c6c1cbe25",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "a97ae11fc11e9b2820f4e54544d58aad1d42dddd",
+      "parent": "953ca5e26e086bc37c40cdbc5b5e4dd38c4afc4e",
+      "rename_resolutions": [
+        {
+          "actual_proposed_blob": "7d41e017ef9d77e2ecb3562ade26079686de1c7c",
+          "current_blob": "8de2259e3e5f9846e3d97baa19777dd769008fe6",
+          "current_mode": "100644",
+          "current_scope": "Keep reviewed current active source or absence; original exact source remains true Git ancestry.",
+          "disposition": "KEEP_EXACT_CURRENT_FRESH_BOUND_NAMESPACE_RENAME_ORIGINAL_ANCESTRY_ONLY",
+          "original_donor": null,
+          "path": "scripts/test_dev_loop_identity_fresh.py",
+          "prior_disposition": "Original old paid consumer join_refusal actual 8/8 SHA83240f7fdc5943e8190a384e4763320c126f7dfea4d68dd64a7c72515823606c; current exact 9/9 and independent namespace exclusion b897e4189f93d9b6f4016c1942bf8f31d874fcd6f91c120358ef186d74fca1c4. Old join_readback/check_terms/archive verification API deliberately not active. Root explicitly approved exact current 8de2259."
+        }
+      ],
+      "resolved_tree": "e57deda73bd13b9e6b7134837a898da4d3dbbb0f",
+      "reviewed_original_variants": 753,
+      "source_tree": "5be11ba372cce4110266590aa7e3e12d063e6d3b"
+    },
+    {
+      "actual_active_deltas_count": 11,
+      "actual_active_deltas_sha256": "1447fe04030f492a82480eb7aac29356a86765bf9ed8169431cfa3283f362dfc",
+      "actual_merge_bases": [
+        "98a5b3d09ce9c55619c05ae6e72670803c33e16e"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "7755f77edcbb8ef687218b4785b422c36b5a165a",
+      "disposition_counts": {
+        "BLOCKED_ORIGINAL_NATIVE_CIRCUIT_MATERIAL_NAMESPACE": 1,
+        "HISTORICAL_OLD_MAP_RETAIN_CURRENT_FROZEN_FULL_GATE": 2,
+        "PRESERVE_CURRENT_ABSENCE_AND_EXACT_ORIGINAL_HISTORICAL_IDENTITY": 11,
+        "REUSE_OLD_DONOR_DISPOSITION_CURRENT_SOURCE_REBOUND": 4,
+        "REUSE_PRIOR_EXACT_SOURCE_DISPOSITION": 735
+      },
+      "local_preview_merge": "3dfc4c2f8e105200b6067b8286e294c58fa2a5da",
+      "merge_log_sha256": "108fafe5d76a03823378ff186df38a71377095c6343babaa2fb9ef90c08d8e5a",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "8c5187b132a7fad664268ed963d2bb4747680055",
+      "parent": "affabde14f8d0d5353c6a3614a790e3b74fe1da5",
+      "rename_resolutions": [],
+      "resolved_tree": "e57deda73bd13b9e6b7134837a898da4d3dbbb0f",
+      "reviewed_original_variants": 753,
+      "source_tree": "f94fd4a56a0e221f98f1df5bd7c52234c106c207"
+    }
+  ],
+  "production_activation": false,
+  "qualified_original_native_runtime": false,
+  "raw_material_published": false,
+  "schema": "trnm-negative-funded-sequential-four-original-ancestry-disposition-v1",
+  "scope": "Original negative PFT/funded/sequential historical source, exact ordinary source/control successors and explicit external fresh Circuit HOLD. Old negative source, raw/results, HIA/workflow/lock/map and claims not activated. Original external material/namespace/runtime unavailable remains genuinely unqualified. Active current source and HIA tree unchanged.",
+  "scope_ledger_sha256": "88282d79f86b02b14c820426afdbd87b9340cdd0b3fd484d9886678acf6fbb26"
+}
