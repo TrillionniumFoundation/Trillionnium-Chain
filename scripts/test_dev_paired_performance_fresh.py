@@ -1,5 +1,9 @@
 """Deterministic fresh readback controls, not execution or payment receipts."""
 import copy
+import hashlib
+import math
+import re
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -15,20 +19,27 @@ class FreshPairedReadback(unittest.TestCase):
         self.job = Path(self.tmp.name)
         self.bundles = {arm: {
             "schema": "hepta.frozen-circuit-bundle.v1",
-            "router": {"graphs": [
-                {"graph_id": "relay", "path": ["first", "last"], "edges": ["answer"]},
+            "router": {"schema": "hepta.prompt-graph-router.v4",
+                       "feature_spec": "signed SHA256 lexical hashes of original prompt; L2 normalize; bias=1",
+                       "plan": {"feature_dimensions": 16},
+                       "weights": [[0.0] * 17, [0.0] * 17],
+                       "graphs": [
+                {"graph_id": "connected", "path": ["first", "last"], "edges": ["answer"]},
                 {"graph_id": "disconnected", "path": ["first", "last"], "edges": []},
             ]},
-            "models": {cell: {"synthetic": arm + ":" + cell} for cell in ("first", "last")},
+            "models": {cell: {"synthetic": arm + ":" + cell, "runtime": {"max_new_tokens": 1}}
+                       for cell in ("first", "last")},
             "budget": {"model_calls": 2, "max_input_tokens_per_call": 8,
                        "max_output_tokens_per_call": 8, "max_relay_bytes": 16},
         } for arm in ("parent", "candidate")}
+        for bundle in self.bundles.values():
+            bundle["router_sha256"] = digest(bundle["router"])
         self.models = {arm: digest(bundle) for arm, bundle in self.bundles.items()}
         self.source = {"data.py": "3"*64, "runner.py": "4"*64}
         self.tasks = []
         for panel in ("future", "retention"):
             t = {"task_id": panel, "record_id": "record-"+panel,
-                 "task": {"input": "local fixture "+panel, "verifier": {"name":"json_artifact", "version":"1", "parameters":{"expected":{"value":1}}}}}
+                 "task": {"input": "alpha" if panel == "future" else "bravo", "verifier": {"name":"json_artifact", "version":"1", "parameters":{"expected":{"value":1}}}}}
             self.tasks.append(t)
         self.request = {**self.bundles, "future":[self.tasks[0]],"retention":[self.tasks[1]]}
         self.admission = {"parent":self.models["parent"],"pins":{"candidate":self.models["candidate"],"request":digest(self.request)},"evaluated_examples":4}
@@ -46,7 +57,7 @@ class FreshPairedReadback(unittest.TestCase):
                 nodes = []
                 for slot, cell in enumerate(("first", "last")):
                     rendered = "render:" + prompt + (":relay" if slot else "")
-                    ids = [i+1, 99] if slot else [i+1]
+                    ids = [i+1, 99, 100, 101, 102] if slot else [i+1]
                     output = {"answer": answer if slot else "relay", "pid": pid,
                               "loaded_model_digest": digest(bundle["models"][cell]),
                               "external_effect_executed": False,
@@ -55,20 +66,39 @@ class FreshPairedReadback(unittest.TestCase):
                               "rendered_input": rendered, "rendered_input_sha256": sha(rendered.encode()),
                               "input_ids": ids, "input_ids_sha256": digest(ids), "input_tokens": len(ids),
                               "output_ids": [43 if slot else 42], "output_tokens": 1,
-                              "finish_reason": "max_tokens", "eos_seen": False, "max_new_tokens": 1}
+                              "finish_reason": "max_new_tokens", "eos_seen": False, "max_new_tokens": 1,
+                              "eos_token_id": 2, "hit_output_limit": True,
+                              "elapsed_seconds": 0.125 if slot == 0 else 0.25}
                     request = {"input": prompt, "messages": copy.deepcopy(messages)}
                     if slot:
                         request["messages"].append({"role": "tool", "content": "relay"})
                     nodes.append({"slot": slot, "cell_id": cell, "request": request, "output": output})
                 first, last = nodes[0]["output"], nodes[-1]["output"]
+                # Independent synthetic lexical features. The fixture's two
+                # zero weight rows tie exactly; the lexical graph ID wins.
+                tokens = re.findall(r"[a-z_]+|\d+|[^\s]", prompt.lower())
+                counts = [0] * 16
+                for token in tokens:
+                    h = hashlib.sha256(token.encode()).digest()
+                    counts[int.from_bytes(h[:4], "big") % 16] += 1 if h[4] & 1 else -1
+                norm = math.sqrt(sum(v*v for v in counts))
+                features = [v/norm if norm else 0.0 for v in counts] + [1.0]
+                route = {"router_digest": bundle["router_sha256"], "graph_id": "connected",
+                         "features_digest": digest(features),
+                         "reads": "original visible task input only; no final outcome or reference",
+                         "scores": [0.0, 0.0], "cost": {"prompt_bytes": len(prompt.encode()),
+                             "lexical_hashes": len(tokens), "score_dot_mac": 34,
+                             "wall_seconds": 0.015625, "cpu_seconds": 0.015625,
+                             "full_operation_count_known": False}}
                 p = {**last, **{key: copy.deepcopy(first[key]) for key in (
                     "input_sha256", "rendered_input_sha256", "input_tokens",
                     "input_ids", "input_ids_sha256", "rendered_input")},
-                    "loaded_model_digest": self.models[arm], "elapsed_seconds": 0.0,
+                    "loaded_model_digest": self.models[arm], "elapsed_seconds": 0.5,
                     "time_scope": "route and both local generations; excludes model load",
                     "circuit_trace": {"profile": "local_last_answer_v1", "graph": copy.deepcopy(bundle["router"]["graphs"][0]),
-                                      "route": {"graph_id": "relay"}, "nodes": nodes,
-                                      "cost": {"model_calls": 2, "input_tokens": 3, "output_tokens": 2}}}
+                                      "route": route, "nodes": nodes,
+                                      "cost": {"model_calls": 2, "input_tokens": 6, "output_tokens": 2,
+                                               "provider_seconds": 0.375, "verifier_calls": 0}}}
                 o = {"schema":"hepta.cell-experiments.semantic-receipt.v1","record_id":task["record_id"],
                      "input_sha256":p["input_sha256"],"answer_sha256":sha(answer.encode()),"verifier":["json_artifact","1"],
                      "verifier_source_sha256":self.source["data.py"],"parameters_sha256":digest(task["task"]["verifier"]["parameters"]),
@@ -84,9 +114,12 @@ class FreshPairedReadback(unittest.TestCase):
                        "request_sha256":self.admission["pins"]["request"],"counts":{"future":{"neither":0,"parent_only":0,"candidate_only":1,"both":0},
                        "retention":{"neither":0,"parent_only":0,"candidate_only":0,"both":1}},
                        "future_success_count_delta":1,"old_parent_successes_preserved":True,
-                       "measured_circuit_work":{arm:{"model_calls":4,"input_tokens":6,"output_tokens":4}
+                        "measured_circuit_work":{arm:{"model_calls":4,"input_tokens":12,"output_tokens":4}
                                                 for arm in ("parent","candidate")}}
         self.publish_fixture()
+        self.original = copy.deepcopy(self.rows["parent"][0]["prediction"])
+        self.prediction = copy.deepcopy(self.original)
+        self.bundle = copy.deepcopy(self.request["parent"])
 
     def publish_fixture(self):
         self.result["cold_receipts"] = []
@@ -206,18 +239,25 @@ class FreshPairedReadback(unittest.TestCase):
             self.circuit_work(prediction, self.request["parent"])
 
     def test_consistent_disconnected_control_has_no_answer_message(self):
-        # Structural control only: this edits a synthetic record, not a model.
-        prediction = copy.deepcopy(self.rows["parent"][0]["prediction"])
+        # Structural control only: the independent router check now requires
+        # the declared disconnected path to win under this synthetic bundle.
+        bundle = copy.deepcopy(self.request["parent"])
+        bundle["router"]["weights"][1][-1] = 1.0
+        bundle["router_sha256"] = digest(bundle["router"])
+        prediction = copy.deepcopy(self.original)
+        prediction["loaded_model_digest"] = digest(bundle)
         trace = prediction["circuit_trace"]
-        trace["graph"] = self.request["parent"]["router"]["graphs"][1]
+        trace["graph"] = bundle["router"]["graphs"][1]
         trace["route"]["graph_id"] = trace["graph"]["graph_id"]
+        trace["route"]["router_digest"] = bundle["router_sha256"]
+        trace["route"]["scores"] = [0.0, 1.0]
         first, last = trace["nodes"][0], trace["nodes"][1]
         last["request"] = copy.deepcopy(first["request"])
         for key in ("input_ids", "input_ids_sha256", "input_tokens", "input_sha256",
                     "rendered_input", "rendered_input_sha256"):
             last["output"][key] = copy.deepcopy(first["output"][key])
         trace["cost"]["input_tokens"] = 2 * first["output"]["input_tokens"]
-        work = self.circuit_work(prediction, self.request["parent"])
+        work = self.circuit_work(prediction, bundle)
         self.assertEqual(work, {"model_calls": 2, "input_tokens": 2, "output_tokens": 2})
 
     def test_relay_must_obey_the_frozen_byte_cap(self):
@@ -319,6 +359,213 @@ class FreshPairedReadback(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "Circuit token count differs"):
                         self.circuit_work(prediction, self.request["parent"])
 
+
+
+    def change_node_output(self, prediction, slot, changes):
+        """Keep the outer last-slot summary coherent when forging a cold node."""
+        prediction["circuit_trace"]["nodes"][slot]["output"].update(changes)
+        if slot == 1:
+            prediction.update(changes)
+
+    def test_each_cell_uses_its_frozen_generation_limit(self):
+        for slot in (0, 1):
+            for limit in (2, True, 1.0):
+                with self.subTest(slot=slot, limit=limit):
+                    prediction = copy.deepcopy(self.original)
+                    self.change_node_output(prediction, slot, {"max_new_tokens": limit})
+                    with self.assertRaisesRegex(ValueError, "Circuit generation limit differs"):
+                        self.circuit_work(prediction, self.request["parent"])
+
+    def test_each_cell_termination_is_derived_from_retained_output_tokens(self):
+        changes = ({"finish_reason": "eos_token"}, {"eos_seen": True},
+                   {"hit_output_limit": False}, {"eos_seen": 0},
+                   {"hit_output_limit": 1}, {"output_ids": [2]})
+        for slot in (0, 1):
+            for change in changes:
+                with self.subTest(slot=slot, change=change):
+                    prediction = copy.deepcopy(self.original)
+                    self.change_node_output(prediction, slot, change)
+                    with self.assertRaisesRegex(ValueError, "Circuit generation termination differs"):
+                        self.circuit_work(prediction, self.request["parent"])
+
+    def test_eos_at_the_generation_limit_retains_eos_termination(self):
+        # Token/termination consistency only; no tokenizer decoding is asserted.
+        prediction = copy.deepcopy(self.original)
+        self.change_node_output(prediction, 1, {"output_ids": [2], "finish_reason": "eos_token",
+            "eos_seen": True, "hit_output_limit": False})
+        self.assertEqual(self.circuit_work(prediction, self.request["parent"]),
+                         {"model_calls": 2, "input_tokens": 6, "output_tokens": 2})
+
+    def test_retained_eos_identifier_has_an_exact_integer_type(self):
+        for value in (True, 2.0, -1, "2"):
+            with self.subTest(value=value):
+                prediction = copy.deepcopy(self.original)
+                self.change_node_output(prediction, 0, {"eos_token_id": value})
+                with self.assertRaisesRegex(ValueError, "Circuit EOS identity differs"):
+                    self.circuit_work(prediction, self.request["parent"])
+
+    def test_route_receipt_binds_its_frozen_router_and_executed_graph(self):
+        for field, value in (("router_digest", "0" * 64), ("graph_id", "disconnected")):
+            with self.subTest(field=field):
+                prediction = copy.deepcopy(self.original)
+                prediction["circuit_trace"]["route"][field] = value
+                with self.assertRaisesRegex(ValueError, "Circuit route identity differs"):
+                    self.circuit_work(prediction, self.request["parent"])
+
+    def test_each_node_refuses_invalid_declared_duration(self):
+        for slot in (0, 1):
+            for value in (-1.0, True, "0", None, float("inf"), float("nan"), 10**400):
+                with self.subTest(slot=slot, value=str(value)):
+                    prediction = copy.deepcopy(self.prediction)
+                    prediction["circuit_trace"]["nodes"][slot]["output"]["elapsed_seconds"] = value
+                    with self.assertRaisesRegex(ValueError, "Circuit node timing differs"):
+                        self.circuit_work(prediction, self.bundle)
+
+    def test_provider_sum_cannot_be_replaced_while_token_costs_match(self):
+        for value in (-1.0, 0.0, 999.0, True, "0", None, float("inf"), float("nan"), 10**400):
+            with self.subTest(value=str(value)):
+                prediction = copy.deepcopy(self.prediction)
+                prediction["circuit_trace"]["cost"]["provider_seconds"] = value
+                with self.assertRaisesRegex(ValueError, "Circuit provider timing differs"):
+                    self.circuit_work(prediction, self.bundle)
+
+    def test_outer_clock_must_cover_the_serial_generations(self):
+        seconds = self.prediction["circuit_trace"]["cost"]["provider_seconds"]
+        for value in (-1.0, 0.0, seconds / 2, True, "0", None, float("inf"), float("nan"), 10**400):
+            with self.subTest(value=str(value)):
+                prediction = copy.deepcopy(self.prediction)
+                prediction["elapsed_seconds"] = value
+                with self.assertRaisesRegex(ValueError, "Circuit elapsed timing differs"):
+                    self.circuit_work(prediction, self.bundle)
+
+    def test_final_slot_profile_does_not_claim_internal_verifier_calls(self):
+        for value in (1, -1, False, 0.0, "0", None):
+            with self.subTest(value=value):
+                prediction = copy.deepcopy(self.prediction)
+                prediction["circuit_trace"]["cost"]["verifier_calls"] = value
+                with self.assertRaisesRegex(ValueError, "Circuit verifier count differs"):
+                    self.circuit_work(prediction, self.bundle)
+
+    def test_finite_individual_clocks_cannot_overflow_the_provider_sum(self):
+        prediction = copy.deepcopy(self.prediction)
+        for node in prediction["circuit_trace"]["nodes"]:
+            node["output"]["elapsed_seconds"] = sys.float_info.max
+        prediction["circuit_trace"]["cost"]["provider_seconds"] = sys.float_info.max
+        prediction["elapsed_seconds"] = sys.float_info.max
+        with self.assertRaisesRegex(ValueError, "Circuit provider timing differs"):
+            self.circuit_work(prediction, self.bundle)
+
+    def rebind_router(self):
+        self.bundle["router_sha256"] = digest(self.bundle["router"])
+        self.prediction["loaded_model_digest"] = digest(self.bundle)
+        self.prediction["circuit_trace"]["route"]["router_digest"] = self.bundle["router_sha256"]
+
+    def disconnect(self):
+        trace = self.prediction["circuit_trace"]
+        trace["graph"] = self.bundle["router"]["graphs"][1]
+        trace["route"]["graph_id"] = trace["graph"]["graph_id"]
+        first, last = trace["nodes"]
+        last["request"] = copy.deepcopy(first["request"])
+        for key in ("input_ids", "input_ids_sha256", "input_tokens", "input_sha256",
+                    "rendered_input", "rendered_input_sha256"):
+            last["output"][key] = copy.deepcopy(first["output"][key])
+        trace["cost"]["input_tokens"] = 2 * first["output"]["input_tokens"]
+
+    def test_retained_features_must_come_from_the_original_prompt(self):
+        self.prediction["circuit_trace"]["route"]["features_digest"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "Circuit router features differ"):
+            self.circuit_work(self.prediction, self.bundle)
+
+    def test_fabricated_scores_cannot_name_a_valid_graph(self):
+        self.prediction["circuit_trace"]["route"]["scores"] = [0.125, 0.0]
+        with self.assertRaisesRegex(ValueError, "Circuit router score differs"):
+            self.circuit_work(self.prediction, self.bundle)
+
+    def test_graph_membership_does_not_override_the_router_tie_break(self):
+        self.disconnect()
+        with self.assertRaisesRegex(ValueError, "Circuit router selection differs"):
+            self.circuit_work(self.prediction, self.bundle)
+
+    def test_cost_counters_and_scope_are_recomputed(self):
+        original = copy.deepcopy(self.prediction)
+        for key, value in (("prompt_bytes", 6), ("lexical_hashes", 2), ("score_dot_mac", 33),
+                           ("prompt_bytes", 5.0), ("lexical_hashes", True),
+                           ("full_operation_count_known", True)):
+            with self.subTest(key=key, value=value):
+                self.prediction = copy.deepcopy(original)
+                self.prediction["circuit_trace"]["route"]["cost"][key] = value
+                with self.assertRaisesRegex(ValueError, "Circuit router cost differs"):
+                    self.circuit_work(self.prediction, self.bundle)
+
+    def test_router_cannot_declare_reference_or_outcome_access(self):
+        self.prediction["circuit_trace"]["route"]["reads"] = "reference answer"
+        with self.assertRaisesRegex(ValueError, "Circuit router input scope differs"):
+            self.circuit_work(self.prediction, self.bundle)
+
+    def test_routing_times_are_finite_nonnegative_numbers(self):
+        original = copy.deepcopy(self.prediction)
+        for key in ("wall_seconds", "cpu_seconds"):
+            for value in (-1.0, True, "0"):
+                with self.subTest(key=key, value=value):
+                    self.prediction = copy.deepcopy(original)
+                    self.prediction["circuit_trace"]["route"]["cost"][key] = value
+                    with self.assertRaisesRegex(ValueError, "Circuit router timing differs"):
+                        self.circuit_work(self.prediction, self.bundle)
+
+    def test_refrozen_invalid_numeric_router_is_not_accepted(self):
+        original = copy.deepcopy(self.bundle)
+        cases = (("width", True), ("width", 17), ("weights", [[0.0] * 17]),
+                 ("weights", [[False] * 17, [0.0] * 17]),
+                 ("weights", [["0.0"] * 17, [0.0] * 17]))
+        for field, value in cases:
+            with self.subTest(field=field, value=value):
+                self.bundle = copy.deepcopy(original)
+                if field == "width":
+                    self.bundle["router"]["plan"]["feature_dimensions"] = value
+                else:
+                    self.bundle["router"]["weights"] = value
+                self.rebind_router()
+                with self.assertRaisesRegex(ValueError, "Circuit router numeric contract differs"):
+                    self.circuit_work(self.prediction, self.bundle)
+
+    def test_close_distinct_scores_cannot_claim_a_numerically_stable_route(self):
+        # The visible one-token prompt has one +/-1 feature. Make that term
+        # +1 and add a unit bias; the two distinct exact sums round to 2.0.
+        import hashlib
+        token = self.prediction["circuit_trace"]["nodes"][0]["request"]["input"]
+        hashed = hashlib.sha256(token.encode()).digest()
+        column, sign = int.from_bytes(hashed[:4], "big") % 16, 1 if hashed[4] & 1 else -1
+        for row in self.bundle["router"]["weights"]:
+            row[column], row[-1] = float(sign), 1.0
+        self.bundle["router"]["weights"][1][-1] += 2**-52
+        self.rebind_router()
+        self.prediction["circuit_trace"]["route"]["scores"] = [2.0, 2.0]
+        with self.assertRaisesRegex(ValueError, "Circuit router winner is numerically ambiguous"):
+            self.circuit_work(self.prediction, self.bundle)
+
+    def test_clearly_separated_disconnected_router_is_a_valid_control(self):
+        self.bundle["router"]["weights"][1][-1] = 1.0
+        self.rebind_router()
+        self.disconnect()
+        self.prediction["circuit_trace"]["route"]["scores"] = [0.0, 1.0]
+        self.assertEqual(self.circuit_work(self.prediction, self.bundle),
+                         {"model_calls": 2, "input_tokens": 2, "output_tokens": 2})
+
+    def test_synthetic_four_rows_retain_original_provider_cost_and_elapsed_bound(self):
+        for arm in ("parent", "candidate"):
+            for row in self.rows[arm]:
+                prediction = row["prediction"]
+                trace = prediction["circuit_trace"]
+                seconds = sum(node["output"]["elapsed_seconds"] for node in trace["nodes"])
+                self.assertEqual(trace["cost"]["provider_seconds"], seconds)
+                self.assertGreaterEqual(prediction["elapsed_seconds"], seconds)
+                self.assertEqual(self.circuit_work(prediction, self.request[arm])["model_calls"], 2)
+
+
+    def test_synthetic_original_route_contract_replays_without_model_calls(self):
+        for arm in ("parent", "candidate"):
+            for row in self.rows[arm]:
+                self.assertEqual(self.circuit_work(row["prediction"], self.request[arm])["model_calls"], 2)
 
 
 if __name__ == "__main__":
