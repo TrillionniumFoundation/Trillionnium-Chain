@@ -45,7 +45,7 @@ INPUTS = {
     },
 }
 FROZEN_COMPOSITION = {'path': 'config/pon/pq128-lifetime-composition-v2.json', 'sha256': '5b527fbd56885bf7a7cba7516a45f0f911479b0d2867d03ff5361ee3e7a8b052'}
-CURRENT_CORRESPONDENCE = {'path': 'config/pon/pq128-source-correspondence-current-v2.json', 'sha256': 'f4ebf463def4a9aaba9cfd480a32819ed3d7001ad866318ab5e84f3e8186bd0b', 'source_snapshot_sha256': 'd91f9374a05e831e7df6bbb21e19132692bb306b0b52aadc3c4de4cc8f31ad9b'}
+CURRENT_CORRESPONDENCE = {'path': 'config/pon/pq128-source-correspondence-current-v2.json', 'sha256': '57faa7ccfdfc5fe43e3ece5bcaaa96ee4a51172b71bc72170d9469ff9235b5b2', 'source_snapshot_sha256': '2459167411d5eb501fff13e74fdbdac261bc9b820c6300a553adb0b28c8d5240'}
 PRIMITIVES = {
     "sha256": "FIPS180-4/SHA-256", "sha512": "FIPS180-4/SHA-512",
     "shake128": "FIPS202/SHAKE128", "shake256": "FIPS202/SHAKE256",
