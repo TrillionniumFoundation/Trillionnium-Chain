@@ -1,0 +1,274 @@
+{
+  "bills": {
+    "filter": {
+      "calibration_labels": 253959,
+      "eval_new": 277644,
+      "eval_old": 738192,
+      "new_hit_delta": -2023,
+      "observed": 7680,
+      "retain": 4144,
+      "returned_to_frozen": 16,
+      "train_saved": 0
+    },
+    "fixed": {
+      "calibration_labels": 0,
+      "eval_new": 0,
+      "eval_old": 0,
+      "new_hit_delta": 0,
+      "observed": 7680,
+      "retain": 7680,
+      "returned_to_frozen": 0,
+      "train_saved": 0
+    },
+    "frozen": {
+      "calibration_labels": 0,
+      "eval_new": 0,
+      "eval_old": 0,
+      "new_hit_delta": -8201,
+      "observed": 0,
+      "retain": 0,
+      "returned_to_frozen": 60,
+      "train_saved": 7680
+    },
+    "long_filter": {
+      "calibration_labels": 253959,
+      "eval_new": 416466,
+      "eval_old": 1107288,
+      "new_hit_delta": 1103,
+      "observed": 100494,
+      "retain": 26762,
+      "returned_to_frozen": 14,
+      "train_saved": -92814
+    },
+    "long_rollback": {
+      "calibration_labels": 253959,
+      "eval_new": 247646,
+      "eval_old": 638763,
+      "new_hit_delta": -3372,
+      "observed": 23913,
+      "retain": 13611,
+      "returned_to_frozen": 33,
+      "train_saved": -16233
+    },
+    "new_only": {
+      "calibration_labels": 253959,
+      "eval_new": 277644,
+      "eval_old": 738192,
+      "new_hit_delta": 359,
+      "observed": 7680,
+      "retain": 6160,
+      "returned_to_frozen": 1,
+      "train_saved": 0
+    },
+    "rollback": {
+      "calibration_labels": 253959,
+      "eval_new": 209633,
+      "eval_old": 548714,
+      "new_hit_delta": -4107,
+      "observed": 3600,
+      "retain": 1920,
+      "returned_to_frozen": 33,
+      "train_saved": 4080
+    }
+  },
+  "inputs": {
+    "bridge_lock.json": "c991210b4ce4bcabeca0023290034392f5b46bb91d643245abe2372520110113",
+    "bridge_score.json": "ef10d049d8dba292a7d7935352a4bf781cd28fd0b648c02d4eab0895ffbfca50",
+    "scout_lock.json": "8136435c015c77a774411eab8fceee31919b4d6408257cdc740bbdb08b1346a3",
+    "scout_score.json": "c93d339154bb91cbd69ec29fed38e191a085319c486fcccf66bd36d0c092b574"
+  },
+  "new_only_error": {
+    "0": 10,
+    "1": 0,
+    "1/10": 10,
+    "1/100": 10,
+    "1/2": 6
+  },
+  "nonzero_old_admissible": 8,
+  "payment": false,
+  "per_fold": {
+    "airline_0": {
+      "guaranteed_old_loss_mass": "80233856054437086246738518597771894854560606293093/20226178227388664278279798958046992691969388768694400",
+      "new_upper_exclusive": "1",
+      "old_requires_zero": true,
+      "worst_old_loss_mass": "186809938719192026360734860251487461629084746966031723003211/520047323206613470902761765770525225110869368387607860262400"
+    },
+    "airline_1": {
+      "guaranteed_old_loss_mass": "0",
+      "new_upper_exclusive": "1961484417/6279971279",
+      "old_requires_zero": false,
+      "worst_old_loss_mass": "486743418818230504863096998185141797182186597371457262447733/1516804692685955956799721816830698573240035657797189592432000"
+    },
+    "airline_2": {
+      "guaranteed_old_loss_mass": "0",
+      "new_upper_exclusive": "0",
+      "old_requires_zero": false,
+      "worst_old_loss_mass": "2323400373982677204530314760328321221023098622151/7051187903003227056930720214155423206786662464000"
+    },
+    "airline_3": {
+      "guaranteed_old_loss_mass": "0",
+      "new_upper_exclusive": "0",
+      "old_requires_zero": false,
+      "worst_old_loss_mass": "4685527136949428363123672215367715831422789161819730216677847/15139695437276644503384139255842860525423907313340172754368000"
+    },
+    "mms_issue_0": {
+      "guaranteed_old_loss_mass": "79141771205269736403989873/13093786122175215194987208960",
+      "new_upper_exclusive": "0",
+      "old_requires_zero": true,
+      "worst_old_loss_mass": "92506435016133673050130091/320926130445470960661451200"
+    },
+    "mms_issue_1": {
+      "guaranteed_old_loss_mass": "7757536202735181684301/8410126814441694390048000",
+      "new_upper_exclusive": "0",
+      "old_requires_zero": true,
+      "worst_old_loss_mass": "19592509554577613913593911/65851292957078467074075840"
+    },
+    "mms_issue_2": {
+      "guaranteed_old_loss_mass": "4588283679798130027/2039653390855405248000",
+      "new_upper_exclusive": "0",
+      "old_requires_zero": true,
+      "worst_old_loss_mass": "14630005738325770431396587/50049366569187667665984000"
+    },
+    "mms_issue_3": {
+      "guaranteed_old_loss_mass": "0",
+      "new_upper_exclusive": "0",
+      "old_requires_zero": false,
+      "worst_old_loss_mass": "26315783112936823601239035431/91834246558242459512353728000"
+    },
+    "mobile_data_issue_0": {
+      "guaranteed_old_loss_mass": "618825381051953027165677577/65468930610876075974936044800",
+      "new_upper_exclusive": "174891080455242216660765096855/1692488692547865404035591874542",
+      "old_requires_zero": true,
+      "worst_old_loss_mass": "2386803658539609205921533347/8183616326359509496867005600"
+    },
+    "mobile_data_issue_1": {
+      "guaranteed_old_loss_mass": "0",
+      "new_upper_exclusive": "0",
+      "old_requires_zero": false,
+      "worst_old_loss_mass": "155015617814106182053990469/526810343656627736592606720"
+    },
+    "mobile_data_issue_2": {
+      "guaranteed_old_loss_mass": "0",
+      "new_upper_exclusive": "10707824006303856227261322773289/17039339345801323033302168490165",
+      "old_requires_zero": false,
+      "worst_old_loss_mass": "2534423531869466236749341/8850192868941721721424000"
+    },
+    "mobile_data_issue_3": {
+      "guaranteed_old_loss_mass": "2321049631902006499802750899/349920146368475578486727136000",
+      "new_upper_exclusive": "15447689686910985800618/36409514179546539122771",
+      "old_requires_zero": true,
+      "worst_old_loss_mass": "57403967908014554385383054719/195147773936265226463751672000"
+    },
+    "retail_0": {
+      "guaranteed_old_loss_mass": "918612753247799740952674167090819608202136457832578893217/46644037195179987384454445734960727792120877700184235091200",
+      "new_upper_exclusive": "1",
+      "old_requires_zero": true,
+      "worst_old_loss_mass": "18067166755324631366960322754214011685511067299915645438708661/53998247059620032062070096679172869207345269417579949490579200"
+    },
+    "retail_1": {
+      "guaranteed_old_loss_mass": "1750541316838219245173520842867822020596770185009/374654712478056293215391519559651304997832992484480",
+      "new_upper_exclusive": "1",
+      "old_requires_zero": true,
+      "worst_old_loss_mass": "375126065552929353849081962448719238480380157067343777414531/1213443754148764765439777453464558858592028526237751673945600"
+    },
+    "retail_2": {
+      "guaranteed_old_loss_mass": "162639318284891742639731001908433237358087229/6652064059437006657481811522788135100742134400",
+      "new_upper_exclusive": "0",
+      "old_requires_zero": true,
+      "worst_old_loss_mass": "874419318723477702475786308426418419475662163/2660825623774802662992724609115254040296853760"
+    },
+    "retail_3": {
+      "guaranteed_old_loss_mass": "548367621754891451939524198621112410601504153206965106687/18924619296595805629230174069803575656779884141675215942960",
+      "new_upper_exclusive": "0",
+      "old_requires_zero": true,
+      "worst_old_loss_mass": "1025104164406601717545478102510250847663896122835514269885851/3027939087455328900676827851168572105084781462668034550873600"
+    },
+    "service_issue_0": {
+      "guaranteed_old_loss_mass": "618825381051953027165677577/65468930610876075974936044800",
+      "new_upper_exclusive": "24035128209051813450999/72157200465933036803204",
+      "old_requires_zero": true,
+      "worst_old_loss_mass": "2386803658539609205921533347/8183616326359509496867005600"
+    },
+    "service_issue_1": {
+      "guaranteed_old_loss_mass": "0",
+      "new_upper_exclusive": "1867766506170814293/2907179492956385387",
+      "old_requires_zero": false,
+      "worst_old_loss_mass": "155015617814106182053990469/526810343656627736592606720"
+    },
+    "service_issue_2": {
+      "guaranteed_old_loss_mass": "0",
+      "new_upper_exclusive": "1",
+      "old_requires_zero": false,
+      "worst_old_loss_mass": "2534423531869466236749341/8850192868941721721424000"
+    },
+    "service_issue_3": {
+      "guaranteed_old_loss_mass": "2321049631902006499802750899/349920146368475578486727136000",
+      "new_upper_exclusive": "0",
+      "old_requires_zero": true,
+      "worst_old_loss_mass": "57403967908014554385383054719/195147773936265226463751672000"
+    }
+  },
+  "wins": {
+    "filter": {
+      "joint": 6,
+      "new": 8,
+      "old": 12
+    },
+    "fixed": {
+      "joint": 4,
+      "new": 10,
+      "old": 8
+    },
+    "frozen": {
+      "joint": 0,
+      "new": 0,
+      "old": 20
+    },
+    "long_filter": {
+      "joint": 4,
+      "new": 11,
+      "old": 6
+    },
+    "long_rollback": {
+      "joint": 4,
+      "new": 7,
+      "old": 9
+    },
+    "new_only": {
+      "joint": 5,
+      "new": 11,
+      "old": 7
+    },
+    "rollback": {
+      "joint": 4,
+      "new": 5,
+      "old": 14
+    },
+    "route_0": {
+      "joint": 10,
+      "new": 10,
+      "old": 20
+    },
+    "route_1": {
+      "joint": 0,
+      "new": 0,
+      "old": 8
+    },
+    "route_1/10": {
+      "joint": 4,
+      "new": 10,
+      "old": 8
+    },
+    "route_1/100": {
+      "joint": 4,
+      "new": 10,
+      "old": 8
+    },
+    "route_1/2": {
+      "joint": 3,
+      "new": 6,
+      "old": 8
+    }
+  },
+  "zero_old_certified_worst_case": 0
+}

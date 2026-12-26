@@ -15,6 +15,7 @@
 | 轮换复算设备能否保护来源 | [四端设备回执](FLEET.md) | 平衡安排会使每端都见到其余三方的统计 |
 | 反馈和连接各值多少 | [电信读出代价](TELE.md) | 更新系数合计多命中 1,226.5 次，同样更新的随机分组也多 1,224.65 次 |
 | 能否按整体蒸馏收益奖励每位教师 | [逐同伴记账](DISTILL.md) | 全动作平均贡献为正的 84 项中，26 项在最后加入时使成绩下降 |
+| 路由错误能否共用一个容忍度 | [保持和回退](RETENTION.md) | 新任务误用旧头 10% 仍可通过 10 折，旧任务也误用新头 1% 时只剩 4 折 |
 
 配套的[Hepta 研究索引](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/research/cell-circuit-utility-20261226-e175/research/cell_utility/circuit_transfer)保留了训练、校准、执行、撤回与局限。每次复算按对应章节指定的提交取原件，避免引用后续变化的分支作为固定输入。
 
