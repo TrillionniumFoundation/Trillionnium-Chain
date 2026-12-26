@@ -1,0 +1,28 @@
+    let available=ns(started);
+    let mut skipped=0usize;
+    for (idx,(id,bytes)) in archive.iter().take(first as usize).enumerate() {
+        let h=idx as u64+1;
+        let packet=node.packet(*id).unwrap();
+        assert_eq!(packet.encode().unwrap(),*bytes);
+        assert_eq!(packet.id().unwrap(),*id);
+        assert_eq!(packet.header.height,h);
+        assert_eq!(packet.header.timestamp,cfg.genesis_time()+10*h);
+        assert_eq!(packet.header.parent,tip);
+        work+=number(&consensus::required_work(packet.header.target).unwrap().bytes());
+        tip=*id;
+        for depth in [5,6] {
+            if h>depth && (h-depth-1)%16<10 {
+                skipped+=1;
+            }
+        }
+    }
+    if first>0 {
+        assert_eq!(node.read_active().unwrap(),states[first as usize-1]);
+        let stats=node.stats().unwrap();
+        assert_eq!(stats["production_activation"],false);
+        assert_eq!(stats["tip"],hex::encode(tip));
+        assert_eq!(stats["height"],first);
+        assert_eq!(number(&hex::decode(stats["chainwork_hex"].as_str().unwrap()).unwrap()),work);
+        ledger(&states[first as usize-1].2,first,size,&archive[..first as usize-1],cfg.genesis());
+    }
+    let expected=&expected[skipped..];

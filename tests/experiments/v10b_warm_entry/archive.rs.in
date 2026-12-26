@@ -1,0 +1,67 @@
+// The unmodified producer and peer produce a local fixture for fresh processes.
+type SavedBatch = (u64, Vec<(Hash, Hash)>, u64, u64);
+type StateAt = (Hash,u64,State);
+
+fn put(writer:&mut impl std::io::Write, data:&[u8]) {
+    writer.write_all(&u64::try_from(data.len()).unwrap().to_le_bytes()).unwrap();
+    writer.write_all(data).unwrap();
+}
+
+fn get(reader:&mut impl std::io::Read) -> Vec<u8> {
+    let mut size=[0;8];
+    reader.read_exact(&mut size).unwrap();
+    let n=usize::try_from(u64::from_le_bytes(size)).unwrap();
+    assert!(n>0 && n<=64*1024*1024);
+    let mut data=vec![0;n];
+    reader.read_exact(&mut data).unwrap();
+    data
+}
+
+fn write_fixture(archive:&[(Hash,Vec<u8>)], batches:&[Batch], states:&[StateAt],
+                 answers:&[Vec<u8>]) -> Value {
+    use std::io::Write;
+    let mut out=std::io::BufWriter::new(std::fs::File::create_new("fixture.bin").unwrap());
+    assert_eq!(archive.len(),states.len());
+    for ((id,bytes),state) in archive.iter().zip(states) {
+        assert_eq!(*id,state.0);
+        put(&mut out,bytes);
+        put(&mut out,&serde_json::to_vec(state).unwrap());
+    }
+    for b in batches {
+        put(&mut out,&serde_json::to_vec(&(b.height,&b.queries,b.including_work,b.unit)).unwrap());
+    }
+    for answer in answers { put(&mut out,answer); }
+    out.flush().unwrap();
+    json!([archive.len(),batches.len(),answers.len()])
+}
+
+fn from_fixture(args:&[String]) {
+    use std::io::Read;
+    let started=Instant::now();
+    let (size,n,first,end):(u64,u64,u64,u64)=(args[2].parse().unwrap(),args[3].parse().unwrap(),
+                                             args[4].parse().unwrap(),args[5].parse().unwrap());
+    assert!([16,128].contains(&n) && [64,256].contains(&size));
+    assert!(first<end && end<=n && (first==0 || end==n));
+    let cfg=Settings::development(None).unwrap();
+    let mut input=std::io::BufReader::new(std::fs::File::open(&args[6]).unwrap());
+    let mut history=Vec::new();
+    let mut states=Vec::new();
+    for _ in 0..n {
+        let bytes=get(&mut input);
+        let state:StateAt=serde_json::from_slice(&get(&mut input)).unwrap();
+        history.push((state.0,bytes));
+        states.push(state);
+    }
+    let mut batches=Vec::new();
+    for _ in 0..loaded(n) {
+        let (height,queries,including_work,unit):SavedBatch=serde_json::from_slice(&get(&mut input)).unwrap();
+        batches.push(Batch{height,queries,including_work,unit});
+    }
+    let answers=(0..3*loaded(n)).map(|_|get(&mut input)).collect::<Vec<_>>();
+    assert_eq!(input.read(&mut [0]).unwrap(),0);
+    drop(input);
+    let loaded_ns=ns(started);
+    let result=catchup(&cfg,8,size,&history,&batches,&states,&answers,first,end);
+    let full_ns=ns(started);
+    println!("{}",json!({"input_ns":loaded_ns,"full_ns":full_ns,"result":result}));
+}
