@@ -1,0 +1,190 @@
+{
+  "schema": "trnm-rust-original-r21-ancestry-disposition-v1",
+  "scope": "Historical evidence retained in real ancestors only; no active R21 qualification. Current signed R20, current source gates, current HIA path state unchanged. Original failed retrievals and no-go retained.",
+  "first_original": {
+    "donor": "31bab0859421aa2666a51d295a190e32b91d32b6",
+    "actual_merge_tree": "3d692fed3ec88d47f8d15f16288d74ece3b54f32",
+    "conflicts": 73,
+    "changed_paths": 2591,
+    "reconciled_merge": "4cc3826f18c292332ec87219e093a81388a67dfc"
+  },
+  "second_original": {
+    "donor": "0f152b34ae7b4c406cbd9adf84ab23a8bb638586",
+    "actual_merge_base": "27d6a4b19ff58de78f3f5804e44ccae41857c794",
+    "actual_merge_tree": "b011a60ca6224b8c3379eb64dc22db79fc617e4e",
+    "conflicts": 0,
+    "historical_only_paths": [
+      {
+        "path": "docs/development/evidence/chain-original-records-20261118/r20-119c/119c-ARCHIVE.json",
+        "oid": "5a9233f5410e134dcb8d4ebdf8c05fa3b9d1ebe4",
+        "bytes": 850,
+        "sha256": "e535df0bd544d8d8f97c1b49665d11d0a314f6192a961ec4e31f8dc66cb56e91",
+        "refs": [
+          "0f152b"
+        ]
+      },
+      {
+        "path": "docs/development/evidence/chain-original-records-20261118/r20-119c/119c-MEMBERS.json",
+        "oid": "633a2a9491a7cf53a8c38fb09acfb7a9b755bce5",
+        "bytes": 90582,
+        "sha256": "ecee94f4d491f3edd4b1dd09aa6a5e862bd7b2dff4751b1e61496c8ee710fbf8",
+        "refs": [
+          "0f152b"
+        ]
+      },
+      {
+        "path": "docs/development/evidence/chain-original-records-20261118/r20-119c/119c-full-records.tar.xz",
+        "oid": "f6d000006f165e3439fa64623383d6e249929434",
+        "bytes": 3158036,
+        "sha256": "09b6df095c95d8cf86d149fcc0a8d898028ac9af109a0beb79c7239d761ff10e",
+        "refs": [
+          "0f152b"
+        ],
+        "archive_regular_files": 313,
+        "expanded_bytes": 126720987
+      },
+      {
+        "path": "docs/development/evidence/chain-original-records-20261118/r20-119c/README.md",
+        "oid": "e563b9cb61fd9fca3c9ff0f24f2f43711781b0d5",
+        "bytes": 1467,
+        "sha256": "8f2a9d08c7a90542523ef8795e408fa824542674acc1c491ae25e5ff1a7bc2e7",
+        "refs": [
+          "0f152b"
+        ]
+      },
+      {
+        "path": "docs/development/evidence/chain-original-records-20261118/r21-27d6/27d6-ARCHIVE.json",
+        "oid": "2c20e87c53b668ce21e9b53d7ea47849387b7bb2",
+        "bytes": 452,
+        "sha256": "d0e8187a26781375e3d7e13d6c36ec25126745a7ea45303c629c655a1207d2d6",
+        "refs": [
+          "0f152b"
+        ]
+      },
+      {
+        "path": "docs/development/evidence/chain-original-records-20261118/r21-27d6/27d6-MEMBERS.json",
+        "oid": "e425ab4a60c716adbb0a5f0aa674762334a953c7",
+        "bytes": 90268,
+        "sha256": "b9e39efbb067c0958e26a3b60ecdf7ecba02fc2bddc0f2c8ed9e60a0045f0a09",
+        "refs": [
+          "0f152b"
+        ]
+      },
+      {
+        "path": "docs/development/evidence/chain-original-records-20261118/r21-27d6/27d6-full-records.tar.xz",
+        "oid": "21455097150e21c26f9747ccc7f2918af519e93e",
+        "bytes": 2020984,
+        "sha256": "532b1302e7297c14da65f0c5b1c0f7361604087b905aa5a34868799b542f3dfc",
+        "refs": [
+          "0f152b"
+        ],
+        "archive_regular_files": 313,
+        "expanded_bytes": 83423431
+      },
+      {
+        "path": "docs/development/evidence/chain-original-records-20261118/r21-27d6/ARCHIVE_VERIFIED.json",
+        "oid": "7c37eaaf1c40d4f3090346f7a1c62988c71ebf39",
+        "bytes": 1468,
+        "sha256": "77a89249026ede752b497fd5a960c0b5827ae1eba68b62163b0e099eede81b49",
+        "refs": [
+          "0f152b"
+        ]
+      },
+      {
+        "path": "docs/development/evidence/chain-original-records-20261118/r21-27d6/CI_STATUS_OBSERVED.json",
+        "oid": "fee6676e5a8625c5a5345e8ad92ae8e5f571a7f7",
+        "bytes": 47443,
+        "sha256": "eed196a80b551d5ca09e68b4dc27809d42309b550889f0e00a5fa506a1bebcb0",
+        "refs": [
+          "0f152b"
+        ]
+      },
+      {
+        "path": "docs/development/evidence/chain-original-records-20261118/r21-27d6/INDEPENDENT_WAIT4_REVIEW.json",
+        "oid": "e67c9fb19201fcaf54fe5acd8679d75030b1889a",
+        "bytes": 33320,
+        "sha256": "7a3b0242cc1b16e1220f9c26f4f904d3274cace22e646d9339b7b2397ffe5193",
+        "refs": [
+          "0f152b"
+        ]
+      },
+      {
+        "path": "docs/development/evidence/chain-original-records-20261118/r21-27d6/R21_READBACK.json",
+        "oid": "6b7deae4080ea902a5901df1af64dde9d3da5e9b",
+        "bytes": 26814,
+        "sha256": "31417b1d634b2c0915e021871a02cd026a3fe1a7ebb292bad6459f3ce752f880",
+        "refs": [
+          "0f152b"
+        ]
+      },
+      {
+        "path": "docs/development/evidence/chain-original-records-20261118/r21-27d6/README.md",
+        "oid": "d1843524d7987601f9118902315b77bda6363b93",
+        "bytes": 7644,
+        "sha256": "e98f3f8d5a1c01cffa3e3bf24b22d23bfbaee6abea05685ee6bf46b4dbe69e9f",
+        "refs": [
+          "0f152b"
+        ]
+      },
+      {
+        "path": "docs/development/evidence/chain-original-records-20261118/r21-27d6/SUMMARY.json",
+        "oid": "d2afd55f3aa8872af46dab2dbbc576b727e4c998",
+        "bytes": 94320,
+        "sha256": "181e7696fe7874437a9d3f4c17a75485f44c931d0d6a776d3145b596f80da906",
+        "refs": [
+          "0f152b"
+        ]
+      },
+      {
+        "path": "docs/development/evidence/chain-original-records-20261118/r21-publication/artifact-download-closure.json",
+        "oid": "958a1ffe874a580543aca83a012c42d3d83674c3",
+        "bytes": 1282,
+        "sha256": "441ddd56ad7103a3edbb2564adb1986573182298f291b8e2a9fb930e1cd1a1b0",
+        "refs": [
+          "0f152b"
+        ]
+      },
+      {
+        "path": "docs/development/evidence/chain-original-records-20261118/r21-publication/r21-publication-attempts.tar.xz",
+        "oid": "4acaac2b491aeb97d5440379286b8a8a1347834b",
+        "bytes": 860924,
+        "sha256": "d1159e57302e7bf4c0884c819695316ab0d0324003f1ec746e26cc91e621c7bd",
+        "refs": [
+          "0f152b"
+        ],
+        "archive_regular_files": 182,
+        "expanded_bytes": 4465472
+      }
+    ]
+  },
+  "all_original_history_audit": {
+    "files": 117,
+    "archives": 25,
+    "members": 3086,
+    "index_checks": [
+      {
+        "origin": "ci-01a1 original 9 ZIP exact SHA + member SHA",
+        "members": 692
+      },
+      {
+        "origin": "e305 original exact manifest including incomplete retrieval bytes",
+        "files": 59
+      },
+      {
+        "origin": "e305 original provider ZIP SHA and member CRC",
+        "members": 670
+      },
+      {
+        "origin": "r20-119c original tar index SHA",
+        "members": 312
+      },
+      {
+        "origin": "r21-27d6 original tar index SHA",
+        "members": 312
+      }
+    ],
+    "audit_sha256": "d4997b133b09db94183b3cd6ee95332fc2dfb2afb612a0600922291f7c9aecef",
+    "path_disposition_sha256": "bb8af224b8c504fc67a117ee55c4fe40ac140b8daabdeaa2ed85dc2fda8b82a7"
+  },
+  "production_authority": false
+}
