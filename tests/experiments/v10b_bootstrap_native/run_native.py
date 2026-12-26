@@ -1,0 +1,70 @@
+"""Run full replays and offline arrivals against an offline V10b Cargo artifact stream."""
+import argparse
+from pathlib import Path
+import json
+import resource
+import subprocess
+import sys
+import tempfile
+import time
+
+import native_observer as c
+
+
+def run(args):
+    c.check(sys.platform=="linux","native Linux replay")
+    obs=c.BASE/"observations"
+    original=c.previous.packed(obs/"receipt.json")["build"]
+    helper=c.previous.CALLER
+    root=args.root.resolve()
+    stream=args.cargo_json.resolve()
+    out=args.out.resolve()
+    prior=helper.sources()["candidate"]
+    source=c.generate()
+    c.check(c.digest(source)==c.PIN,"generated source")
+    helper.preflight(root,prior)
+    out.mkdir(parents=True,exist_ok=False)
+    with tempfile.TemporaryDirectory(dir=out) as w:
+        work=Path(w)
+        (work/"transfers.rs").write_bytes((c.scaling.BASE/"transfers.rs").read_bytes())
+        (work/"observer.rs").write_bytes(source)
+        helper.HERE=work
+        exe,build,libs=helper.build(root,stream,work/"build",prior)
+        fields=("revision","rustc","profiles","linked")
+        c.check(all(build[k]==original[k] for k in fields),"use matching original library bytes")
+        receipt={"test":c.PIN,"flags":helper.FLAGS,"smoke":args.smoke,"build":build,"runs":[]}
+        for j,(batch,n) in enumerate(c.plans(args.smoke)):
+            c.check(helper.sha(exe)==build["binary"],"same executable")
+            print("begin",j,batch,n,flush=True)
+            with tempfile.TemporaryDirectory(dir=work) as db:
+                t=resource.getrusage(resource.RUSAGE_CHILDREN)
+                tick=time.perf_counter_ns()
+                cmd=[exe,str(batch),"8","legacy","1",str(n)]
+                p=subprocess.run(cmd,cwd=db,timeout=600,capture_output=True,stdin=subprocess.DEVNULL,
+                                 env={"LANG":"C","TMPDIR":db,"RAYON_NUM_THREADS":"2"})
+                wall=time.perf_counter_ns()-tick
+                u=resource.getrusage(resource.RUSAGE_CHILDREN)
+            cpu=round(1e9*(u.ru_utime+u.ru_stime-t.ru_utime-t.ru_stime))
+            if p.stderr:
+                sys.stderr.buffer.write(p.stderr)
+            c.check(p.returncode==0 and not p.stderr,"native job")
+            obj=json.loads(p.stdout)
+            c.check(helper.compact(obj)==p.stdout,"original output")
+            baseline=c.previous.packed(obs/f"history-{batch}.json") if n==128 else json.loads(
+                (c.scaling.BASE/f"observations/history-{batch}.json").read_bytes())
+            c.check(obj["history"]==baseline and len(obj["joining"]["responses"])==30*(n//16),"original full responses")
+            (out/f"job-{j}.json").write_bytes(p.stdout)
+            receipt["runs"].append(dict(batch=batch,n=n,
+                stdout=c.digest(p.stdout),wall_ns=wall,cpu_ns=cpu,exit=p.returncode,stderr_bytes=len(p.stderr)))
+            print("ok",j,wall,flush=True)
+        c.check(all(helper.sha(p)==build["linked"][k] for k,p in libs.items()),"same libraries")
+    (out/"receipt.json").write_bytes(helper.compact(receipt))
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root",required=True,type=Path)
+    p.add_argument("--cargo-json",required=True,type=Path)
+    p.add_argument("--out",required=True,type=Path)
+    p.add_argument("--smoke",action="store_true")
+    run(p.parse_args())

@@ -1,0 +1,107 @@
+// Use the actual producer API at the steady development clock of the joining reader.
+fn retain_expected(node:&Node, item:&Batch, now:u64, dst:&mut Vec<Vec<u8>>) {
+    let answer=node.confirmations(&item.queries,now).unwrap();
+    dst.push(serde_json::to_vec(&answer).unwrap());
+}
+
+fn check_response(node:&Node,batch:&Batch,view:&View,expected:&[Vec<u8>],
+                  records:&mut Vec<Value>,cfg:&Settings) {
+    let x=node.confirmations(&batch.queries,view.now).unwrap();
+    let encoded=serde_json::to_vec(&x).unwrap();
+    assert_eq!(encoded.as_slice(),expected[records.len()].as_slice());
+    // FULL_RESPONSE_CHECK
+    records.push(json!([batch.height,view.height,view.now,confirmed,
+                        x.observations.len(),encoded.len(),digest(&encoded)]));
+}
+
+fn catchup(cfg:&Settings,workers:usize,size:u64,archive:&[(Hash,Vec<u8>)],
+           batches:&[Batch],states:&[(Hash,u64,State)],expected:&[Vec<u8>]) -> Value {
+    let n=archive.len() as u64;
+    let lag=n-1;
+    let mut rows=Vec::new();
+    let mut probes=Vec::new();
+    let mut responses=Vec::new();
+    let mut observed=BTreeSet::new();
+    let mut work=0u64;
+    let mut tip=cfg.genesis();
+    let mut release=0u64;
+    let started=Instant::now();
+    let mut node=open("joining",cfg,true,workers);
+    let initial=counters(&node);
+    let opened=ns(started);
+    for (idx,(id,bytes)) in archive.iter().enumerate() {
+        let h=idx as u64+1;
+        if h==n {
+            // The only future release is the final successor. Wait only for
+            // the portion of the fixture spacing that the backlog did not use.
+            let target=std::time::Duration::from_secs(10);
+            if let Some(wait)=target.checked_sub(started.elapsed()) {
+                std::thread::sleep(wait);
+            }
+            release=ns(started);
+            assert!(release>=10_000_000_000);
+        }
+        let now=cfg.genesis_time()+10*h.max(lag);
+        let start=ns(started);
+        let target=node.expected_target(tip).unwrap();
+        let packet=Packet::decode(bytes).unwrap();
+        assert_eq!(packet.encode().unwrap(),*bytes);
+        assert_eq!(packet.id().unwrap(),*id);
+        assert_eq!(packet.header.target,target);
+        assert_eq!(packet.header.height,h);
+        assert_eq!(packet.header.timestamp,cfg.genesis_time()+10*h);
+        work+=number(&consensus::required_work(target).unwrap().bytes());
+        let before=snapshot(&node,true);
+        let admit=ns(started);
+        assert_eq!(node.admit(&packet,now).unwrap(),*id);
+        let admitted=ns(started);
+        let mid=snapshot(&node,true);
+        let activate=ns(started);
+        tip=node.activate_observed(*id,now).unwrap();
+        assert_eq!(tip,*id);
+        let active=ns(started);
+        let after=snapshot(&node,true);
+        let pool=[&before,&mid,&after].map(|v|v[72..].to_vec());
+        probes.push((step(&before[..72],&mid[..72]),step(&mid[..72],&after[..72]),pool));
+        let current=node.read_active().unwrap();
+        assert_eq!(current,states[idx]);
+        assert_eq!(current.0,tip);
+        assert_eq!(root(&current.2).unwrap(),packet.header.state);
+        ledger(&current.2,h,size,&archive[..idx],cfg.genesis());
+        let view=View{height:h,tip,now,generation:current.1,work};
+        let verified=ns(started);
+        for depth in [5,6] {
+            if h>depth && (h-depth-1)%16<10 {
+                let item=&batches[loaded(h-depth-1) as usize];
+                check_response(&node,item,&view,expected,&mut responses,cfg);
+                if depth==6 {
+                    for &(tx,_) in &item.queries { assert!(observed.insert(tx)); }
+                }
+            }
+        }
+        rows.push([h,now,start,admit,admitted,activate,active,verified,ns(started)]);
+    }
+    let bindings=counters(&node);
+    let bindings:[u64;5]=std::array::from_fn(|i|bindings[i].checked_sub(initial[i]).unwrap());
+    assert_eq!(bindings,[n,0,n,0,0]);
+    assert_eq!(observed.len() as u64,size*loaded(n));
+    drop(node);
+    let closed=ns(started);
+    let node=open("joining",cfg,true,workers);
+    let reopened=ns(started);
+    assert_eq!(node.read_active().unwrap(),states[states.len()-1]);
+    let stats=node.stats().unwrap();
+    assert_eq!(stats["production_activation"],false);
+    assert_eq!(stats["tip"],hex::encode(tip));
+    assert_eq!(stats["height"],n);
+    assert_eq!(number(&hex::decode(stats["chainwork_hex"].as_str().unwrap()).unwrap()),work);
+    for (id,bytes) in archive { assert_eq!(node.packet(*id).unwrap().encode().unwrap(),*bytes); }
+    let recovered=ns(started);
+    let view=View{height:n,tip,now:cfg.genesis_time()+10*n,generation:states[states.len()-1].1,work};
+    for item in batches { check_response(&node,item,&view,expected,&mut responses,cfg); }
+    assert_eq!(responses.len(),expected.len());
+    let checked=ns(started);
+    json!({"opened":opened,"release":release,"rows":rows,"probes":probes,
+           "bindings":bindings,"closed":closed,"reopened":reopened,"recovered":recovered,
+           "checked":checked,"responses":responses,"distinct":observed.len()})
+}
