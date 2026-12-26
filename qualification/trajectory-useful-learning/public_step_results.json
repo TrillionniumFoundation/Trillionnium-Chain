@@ -1,0 +1,83 @@
+{
+  "exits": {
+    "0-before-cas": {
+      "final": 1,
+      "initial": 0,
+      "response": "applied"
+    },
+    "0-unacknowledged": {
+      "final": 1,
+      "initial": 1,
+      "response": "duplicate"
+    },
+    "1-before-cas": {
+      "final": 2,
+      "initial": 1,
+      "response": "applied"
+    },
+    "1-unacknowledged": {
+      "final": 2,
+      "initial": 2,
+      "response": "duplicate"
+    }
+  },
+  "races": {
+    "0-different": [
+      [
+        "applied",
+        1
+      ],
+      [
+        "stale",
+        null
+      ]
+    ],
+    "0-same": [
+      [
+        "applied",
+        1
+      ],
+      [
+        "duplicate",
+        1
+      ]
+    ],
+    "1-different": [
+      [
+        "applied",
+        2
+      ],
+      [
+        "stale",
+        null
+      ]
+    ],
+    "1-same": [
+      [
+        "applied",
+        2
+      ],
+      [
+        "duplicate",
+        2
+      ]
+    ]
+  },
+  "status": {
+    "invalid_unchanged": true,
+    "stale_pin_refused": true,
+    "terminal": {
+      "activation": false,
+      "consensus": false,
+      "disclosure": false,
+      "episode": "408dc698ee81a01989aa9a597512d2a52aeb4d62905003e667e92763252f60b3",
+      "execution_authenticated": false,
+      "independent_benefit": false,
+      "model": "82f46c98286ca149343f4d6faef89459fac8368bc0b3e42a321b8e7dc5f1c788",
+      "reward": false,
+      "schema": "research.ordered-model-evidence.v1",
+      "steps": 2
+    }
+  },
+  "synthetic": true
+}
