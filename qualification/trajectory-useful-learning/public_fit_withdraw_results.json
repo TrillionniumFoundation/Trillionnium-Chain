@@ -1,0 +1,310 @@
+{
+  "denominator": 2395400112705600,
+  "exits": [
+    {
+      "bytes_model": 13467,
+      "cell": 0,
+      "fold_changes": 9932,
+      "fresh_equal": true,
+      "refreshed_cells": 6,
+      "reinstatement": {
+        "bytes": 225835,
+        "command": 7,
+        "pipe_headers": 56,
+        "reply_clock": 56,
+        "request": 161910,
+        "response": 63806
+      },
+      "rejoined": true,
+      "remaining": 1462,
+      "remaining_files": 161,
+      "removal": {
+        "bytes": 193778,
+        "command": 6,
+        "pipe_headers": 48,
+        "reply_clock": 48,
+        "request": 138780,
+        "response": 54896
+      },
+      "stale": {
+        "coordinates": 754,
+        "linf": 174,
+        "predictions": 37,
+        "routes": 228
+      }
+    },
+    {
+      "bytes_model": 13555,
+      "cell": 1,
+      "fold_changes": 9864,
+      "fresh_equal": true,
+      "refreshed_cells": 6,
+      "reinstatement": {
+        "bytes": 225835,
+        "command": 7,
+        "pipe_headers": 56,
+        "reply_clock": 56,
+        "request": 161910,
+        "response": 63806
+      },
+      "rejoined": true,
+      "remaining": 1402,
+      "remaining_files": 161,
+      "removal": {
+        "bytes": 193592,
+        "command": 6,
+        "pipe_headers": 48,
+        "reply_clock": 48,
+        "request": 138780,
+        "response": 54710
+      },
+      "stale": {
+        "coordinates": 765,
+        "linf": 201,
+        "predictions": 38,
+        "routes": 274
+      }
+    },
+    {
+      "bytes_model": 13488,
+      "cell": 2,
+      "fold_changes": 9592,
+      "fresh_equal": true,
+      "refreshed_cells": 6,
+      "reinstatement": {
+        "bytes": 225835,
+        "command": 7,
+        "pipe_headers": 56,
+        "reply_clock": 56,
+        "request": 161910,
+        "response": 63806
+      },
+      "rejoined": true,
+      "remaining": 1483,
+      "remaining_files": 163,
+      "removal": {
+        "bytes": 193577,
+        "command": 6,
+        "pipe_headers": 48,
+        "reply_clock": 48,
+        "request": 138780,
+        "response": 54695
+      },
+      "stale": {
+        "coordinates": 767,
+        "linf": 297,
+        "predictions": 49,
+        "routes": 311
+      }
+    },
+    {
+      "bytes_model": 13575,
+      "cell": 3,
+      "fold_changes": 9813,
+      "fresh_equal": true,
+      "refreshed_cells": 6,
+      "reinstatement": {
+        "bytes": 225835,
+        "command": 7,
+        "pipe_headers": 56,
+        "reply_clock": 56,
+        "request": 161910,
+        "response": 63806
+      },
+      "rejoined": true,
+      "remaining": 1327,
+      "remaining_files": 159,
+      "removal": {
+        "bytes": 193697,
+        "command": 6,
+        "pipe_headers": 48,
+        "reply_clock": 48,
+        "request": 138780,
+        "response": 54815
+      },
+      "stale": {
+        "coordinates": 765,
+        "linf": 269,
+        "predictions": 42,
+        "routes": 275
+      }
+    },
+    {
+      "bytes_model": 13385,
+      "cell": 4,
+      "fold_changes": 9912,
+      "fresh_equal": true,
+      "refreshed_cells": 6,
+      "reinstatement": {
+        "bytes": 225835,
+        "command": 7,
+        "pipe_headers": 56,
+        "reply_clock": 56,
+        "request": 161910,
+        "response": 63806
+      },
+      "rejoined": true,
+      "remaining": 1320,
+      "remaining_files": 160,
+      "removal": {
+        "bytes": 193500,
+        "command": 6,
+        "pipe_headers": 48,
+        "reply_clock": 48,
+        "request": 138780,
+        "response": 54618
+      },
+      "stale": {
+        "coordinates": 766,
+        "linf": 219,
+        "predictions": 21,
+        "routes": 258
+      }
+    },
+    {
+      "bytes_model": 13520,
+      "cell": 5,
+      "fold_changes": 9765,
+      "fresh_equal": true,
+      "refreshed_cells": 6,
+      "reinstatement": {
+        "bytes": 225835,
+        "command": 7,
+        "pipe_headers": 56,
+        "reply_clock": 56,
+        "request": 161910,
+        "response": 63806
+      },
+      "rejoined": true,
+      "remaining": 1376,
+      "remaining_files": 163,
+      "removal": {
+        "bytes": 193720,
+        "command": 6,
+        "pipe_headers": 48,
+        "reply_clock": 48,
+        "request": 138780,
+        "response": 54838
+      },
+      "stale": {
+        "coordinates": 760,
+        "linf": 196,
+        "predictions": 54,
+        "routes": 277
+      }
+    },
+    {
+      "bytes_model": 13526,
+      "cell": 6,
+      "fold_changes": 9863,
+      "fresh_equal": true,
+      "refreshed_cells": 6,
+      "reinstatement": {
+        "bytes": 225835,
+        "command": 7,
+        "pipe_headers": 56,
+        "reply_clock": 56,
+        "request": 161910,
+        "response": 63806
+      },
+      "rejoined": true,
+      "remaining": 1236,
+      "remaining_files": 167,
+      "removal": {
+        "bytes": 193619,
+        "command": 6,
+        "pipe_headers": 48,
+        "reply_clock": 48,
+        "request": 138780,
+        "response": 54737
+      },
+      "stale": {
+        "coordinates": 760,
+        "linf": 184,
+        "predictions": 31,
+        "routes": 258
+      }
+    }
+  ],
+  "files": [
+    28,
+    28,
+    26,
+    30,
+    29,
+    26,
+    22
+  ],
+  "full_bytes": 13480,
+  "full_equal": true,
+  "live": false,
+  "new_files": 0,
+  "payment": false,
+  "prior": "b062a2a4e9fa49c6adf6cceacb1af4a2022fddb7cd1e36be786160ddf762476d",
+  "receipt": {
+    "first": {
+      "bytes": 1593640,
+      "command": 7,
+      "pipe_headers": 56,
+      "reply_clock": 56,
+      "request": 0,
+      "response": 1593521
+    },
+    "init": {
+      "bytes": 412143,
+      "command": 7,
+      "pipe_headers": 56,
+      "reply_clock": 56,
+      "request": 412024,
+      "response": 0
+    },
+    "raw_by_cell": [
+      35807,
+      51227,
+      30404,
+      70508,
+      72304,
+      57903,
+      93871
+    ],
+    "second": {
+      "bytes": 225835,
+      "command": 7,
+      "pipe_headers": 56,
+      "reply_clock": 56,
+      "request": 161910,
+      "response": 63806
+    },
+    "uncompressed": {
+      "heads": 161910,
+      "moments": 18997440,
+      "route": 86352
+    },
+    "zlib_by_cell": [
+      6100,
+      9630,
+      5434,
+      11840,
+      11731,
+      9273,
+      15975
+    ]
+  },
+  "rows": [
+    139,
+    199,
+    118,
+    274,
+    281,
+    225,
+    365
+  ],
+  "sources": {
+    "public_fit_withdraw.py": "709bdf6b4003929217960ca40dc896c89506f9276ff581bf6a8cf785357aca6c",
+    "public_fit_withdraw_cells.py": "6bcaae6e5934c62006159a15aaa01005a2882e84ce304342dfac6834f9789475",
+    "public_fit_withdraw_protocol.md": "a90b98ffe2f29f9f4c20666582bcf310548ecbd22664cce2c93e92efb0ab1f62",
+    "public_fit_withdraw_run.py": "28cf6c7ba384445454ad51105e68063e168cd80ee01ad028aa0b6a0c45678d4f",
+    "test_public_fit_withdraw.py": "21d9966cbe4f6526c18a72021c1ed340e27e4207f4a442720c84acf473997c31"
+  },
+  "stop_bytes": 35
+}

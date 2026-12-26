@@ -1,0 +1,114 @@
+{
+  "bootstrap": {
+    "parent_cpu_ns": 110477724,
+    "wall_ns": 765591097,
+    "worker_compute_ns": 10368975
+  },
+  "exits": [
+    {
+      "baseline": {
+        "parent_cpu_ns": 490876890,
+        "wall_ns": 490890497,
+        "worker_compute_ns": 0
+      },
+      "rejoin_workers_ns": 108261473,
+      "withdrawal": {
+        "parent_cpu_ns": 224993465,
+        "wall_ns": 253285230,
+        "worker_compute_ns": 89452129
+      }
+    },
+    {
+      "baseline": {
+        "parent_cpu_ns": 315986543,
+        "wall_ns": 316030816,
+        "worker_compute_ns": 0
+      },
+      "rejoin_workers_ns": 66976880,
+      "withdrawal": {
+        "parent_cpu_ns": 385224754,
+        "wall_ns": 399451416,
+        "worker_compute_ns": 68129907
+      }
+    },
+    {
+      "baseline": {
+        "parent_cpu_ns": 351642189,
+        "wall_ns": 351650900,
+        "worker_compute_ns": 0
+      },
+      "rejoin_workers_ns": 124733886,
+      "withdrawal": {
+        "parent_cpu_ns": 234174017,
+        "wall_ns": 268077229,
+        "worker_compute_ns": 107121698
+      }
+    },
+    {
+      "baseline": {
+        "parent_cpu_ns": 264544693,
+        "wall_ns": 264565601,
+        "worker_compute_ns": 0
+      },
+      "rejoin_workers_ns": 78658842,
+      "withdrawal": {
+        "parent_cpu_ns": 179162755,
+        "wall_ns": 198203837,
+        "worker_compute_ns": 79579662
+      }
+    },
+    {
+      "baseline": {
+        "parent_cpu_ns": 288274590,
+        "wall_ns": 288282068,
+        "worker_compute_ns": 0
+      },
+      "rejoin_workers_ns": 68535518,
+      "withdrawal": {
+        "parent_cpu_ns": 218846608,
+        "wall_ns": 243735205,
+        "worker_compute_ns": 53338955
+      }
+    },
+    {
+      "baseline": {
+        "parent_cpu_ns": 287585827,
+        "wall_ns": 287594247,
+        "worker_compute_ns": 0
+      },
+      "rejoin_workers_ns": 112647628,
+      "withdrawal": {
+        "parent_cpu_ns": 205088124,
+        "wall_ns": 237494439,
+        "worker_compute_ns": 113028104
+      }
+    },
+    {
+      "baseline": {
+        "parent_cpu_ns": 277486130,
+        "wall_ns": 277503760,
+        "worker_compute_ns": 0
+      },
+      "rejoin_workers_ns": 109511553,
+      "withdrawal": {
+        "parent_cpu_ns": 200887591,
+        "wall_ns": 238870229,
+        "worker_compute_ns": 139968091
+      }
+    }
+  ],
+  "fit": {
+    "parent_cpu_ns": 682584448,
+    "wall_ns": 1309857151,
+    "worker_compute_ns": 3697094152
+  },
+  "original": {
+    "cpu_ns": 575384689,
+    "wall_ns": 575434560
+  },
+  "total": {
+    "parent_cpu_ns": 6036932062,
+    "wall_ns": 7887014823,
+    "worker_compute_ns": 5027407453
+  }
+}
