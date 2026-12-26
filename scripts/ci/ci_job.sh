@@ -178,12 +178,38 @@ expected = (("cancellation-handoff", 22), ("coordinator-contract", 20),
             ("source-builder", 8),
             ("owned-runtime-reader", 7), ("kaggle-worker-contract", 13), ("winner-identity", 4),
             ("deployment-evidence-binding", 12), ("deployment-comparison-audit", 20),
-            ("owned-process-collector", 16))
+            ("owned-process-collector", 18))
 for name, count in expected:
     text = (root / (name + ".log")).read_text()
     if (re.findall(r"^Ran ([0-9]+) tests in ", text, re.M) != [str(count)]
             or not re.search(r"^OK$", text, re.M) or "skipped=" in text):
         raise SystemExit(f"{name}: all {count} controls must execute without skips")
+collector_expected = (
+    "ClosedExecGateSignalControls.test_closed_unreleased_gate_defers_term_without_extending_original_kill_threshold",
+    "ClosedExecGateSignalControls.test_released_root_or_unconfirmed_gate_keeps_original_term_cleanup",
+    "CollectorControls.test_actual_cancel_after_original_deadline_keeps_original_terminal_priority",
+    "CollectorControls.test_actual_cancel_before_deadline_keeps_priority_when_cleanup_crosses_it",
+    "CollectorControls.test_actual_cancel_reaps_detached_ignoring_descendant",
+    "CollectorControls.test_actual_collector_sigkill_is_unknown_even_after_guard_reaps_orphan",
+    "CollectorControls.test_actual_double_fork_new_session_root_exits_before_descendants",
+    "CollectorControls.test_actual_exec_closes_inherited_fd_and_rejects_direct_shebang",
+    "CollectorControls.test_actual_generation_dispatch_worker_exec_chain_is_wrapped_without_status_theft",
+    "CollectorControls.test_actual_internal_popen_status_and_external_sibling_are_preserved",
+    "CollectorControls.test_actual_original_timeout_reaps_after_root_has_exited",
+    "CollectorControls.test_actual_output_limit_is_bounded_and_fails_without_losing_root_status",
+    "CollectorControls.test_actual_owner_lost_is_cleaned_without_treating_successful_root_as_success",
+    "CollectorControls.test_actual_post_fork_identity_failure_reaps_gated_root_without_exec",
+    "CollectorControls.test_actual_root_signal_is_not_translated_to_success",
+    "CollectorControls.test_original_clock_gate_and_nonlinux_never_execute_payload",
+    "CollectorControls.test_reader_strict_types_identity_clock_and_actual_terminal_binding",
+    "CollectorControls.test_real_pidfd_rejects_wrong_birth_and_fifo_reads_do_not_block",
+)
+collector_text = (root / "owned-process-collector.log").read_text()
+collector_observed = sorted(cls + "." + name for name, cls in re.findall(
+    r"^(test_[A-Za-z0-9_]+) \(__main__\.([A-Za-z0-9_]+)\.\1\) \.\.\. ok$",
+    collector_text, re.M))
+if collector_observed != list(collector_expected):
+    raise SystemExit("owned-process-collector: exact 18 named original/current controls required")
 PY
     )
     python3 scripts/ci/test_pon_w1_preparation_strategy_reader_v4.py
