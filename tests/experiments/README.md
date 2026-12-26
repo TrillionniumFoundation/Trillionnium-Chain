@@ -24,6 +24,16 @@ transactions and useful model outcomes have different denominators.
 | How does a version change affect pending work? | [Finite queue model](cell_demand_bounds/README.md) | Deterministic model and 12,288 short schedules. Late invalidation can leave paid transfers undelivered. |
 | Can two versions share a protected environment? | [Durable catalog](cell_durable_versions/README.md) | Seven processes. The last duty preserves the shared object until explicit retirement. |
 | What happens after a process exits during release acknowledgment? | [Recovery boundaries](cell_reconcile_exit/README.md) | 72 interrupted calls, 108 full byte checks. The external accounting ledger and physical power loss are outside the experiment. |
+| Can two large state histories be reconstructed? | [65,536 keys](large_key_continuity/README.md) | Two original cases passed serially after four previous timeouts. Two methods independently checked 50 distinct block states. Node optimization level zero. |
+| Can pinned discovery recover two releases? | [Two-hop retrieval](cell_dht_pinned_retrieval/README.md) | Each of two local series has six rounds and 24 full online or offline version reads. The UDP discovery peers are fixtures. |
+| Does cached content still need authorization? | [CPV4 policy](cell_dht_cpv4_authorization/README.md) | 24 allowed scans, 24 lifetime refusals, 12 withdrawals. Trusted time and the current statement come from a local owner. |
+| Can a funded release recover after a process exits? | [Journal and target](cell_budget_recovery/README.md) | Of 50 exits, 34 recovered normally. Sixteen needed separate repair funding before all 50 could be read offline. |
+| Which funding batches fit before expiry? | [Repair deadline](cell_budget_window/README.md) | Across 48 paired schedules both policies served 28. A slot check reduced funding transactions from 102 to 62. Four more cases cover expiry after copying. |
+| Does a current repair last through funding confirmation? | [Native confirmation observations](cell_repair_confirmations/README.md) | 24 pairs had equal funding histories. Only six covered one more block when all new transactions met the local confirmation rule. |
+| How much storage survives an update? | [Shared funding](cell_shared_funding/README.md) | Changing only a 200-byte runtime required 651 new custody bytes in this fixture. All 16 shared references survived expiry until explicit release. |
+| Can two generations of typed readers coexist? | [Concurrent snapshots](cell_snapshot_readers/README.md) | 48 handles and 96 reads. A local external lock excludes simultaneous selection changes. Historical handles are reopened after a change. |
+| Can retrieved weights take part in a small local training loop? | [Typed inference](cell_typed_inference/README.md) | Each eight-trial series had four switches and four retained versions. Synthetic external scoring and one gradient step, without production execution authority. |
+| Can a fixed evaluation reject early? | [Additive score](public_fit_gate/README.md), [pooled tail loss](public_tail_gate/README.md) | Independent finite references cover 1,296 and 729 synthetic traces. Neither calculator accepts early or establishes a real model gain. |
 
 ## Offline readback
 
@@ -55,6 +65,25 @@ python3 -B "$d"/cell_durable_versions/run.py --verify
 python3 -B "$d"/cell_durable_versions/test_versions.py
 python3 -B "$d"/cell_reconcile_exit/replay.py --verify
 python3 -B "$d"/cell_reconcile_exit/test_replay.py
+python3 -B "$d"/large_key_continuity/identify.py .
+python3 -B "$d"/large_key_continuity/test_replay.py
+python3 -B "$d"/large_key_continuity/verify.py
+python3 -B "$d"/cell_dht_pinned_retrieval/verify.py
+python3 -B "$d"/cell_dht_pinned_retrieval/verify.py "$d"/cell_dht_pinned_retrieval/repeat.json
+python3 -B "$d"/cell_dht_cpv4_authorization/verify.py
+python3 -B "$d"/cell_budget_recovery/verify.py
+python3 -B "$d"/cell_budget_recovery/test_budget.py
+python3 -B "$d"/cell_budget_window/check.py
+python3 -B "$d"/cell_budget_window/test_window.py
+python3 -B "$d"/cell_repair_confirmations/check.py
+python3 -B "$d"/cell_repair_confirmations/test_confirmations.py
+python3 -B "$d"/cell_shared_funding/check.py
+python3 -B "$d"/cell_shared_funding/test_shared.py
+python3 -B "$d"/cell_snapshot_readers/verify.py
+python3 -B "$d"/cell_typed_inference/verify.py
+python3 -B "$d"/cell_typed_inference/verify.py "$d"/cell_typed_inference/series2
+python3 -B "$d"/public_fit_gate/test_gate.py
+python3 -B "$d"/public_tail_gate/test_tail_gate.py
 python3 -B formal/throughput-v1/test_release_capacity.py
 python3 -B formal/throughput-v1/test_release_admission.py
 ```
