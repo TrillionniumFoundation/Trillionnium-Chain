@@ -811,6 +811,7 @@ mod init_marker_tests {
     fn replace_marker(marker: &Path, retained: &Path, kind: &str) {
         fs::rename(marker, retained).unwrap();
         match kind {
+            #[cfg(not(target_vendor = "apple"))]
             "fifo" => rustix::fs::mknodat(
                 File::open(marker.parent().unwrap()).unwrap(),
                 marker.file_name().unwrap(),
@@ -819,6 +820,8 @@ mod init_marker_tests {
                 0,
             )
             .unwrap(),
+            #[cfg(target_vendor = "apple")]
+            "fifo" => crate::apple_test_fifo(marker).unwrap(),
             "directory" => fs::create_dir(marker).unwrap(),
             "hardlink" => fs::hard_link(retained, marker).unwrap(),
             "symlink" => std::os::unix::fs::symlink(retained, marker).unwrap(),

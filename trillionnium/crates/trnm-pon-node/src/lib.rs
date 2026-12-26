@@ -824,8 +824,37 @@ pub use store::{
     NATIVE_CELL_SHARD_PARENT_GROUP_WIDTH_V3,
 };
 
-#[cfg(all(test, target_os = "linux"))]
+#[cfg(test)]
 mod operator_continuous_test_support;
+
+// Darwin's rustix filesystem API does not expose mkfifoat/mknodat. These
+// are test-owned paths, not production I/O: preserve the original Linux
+// descriptor-bound fixture, and create a real 0600 FIFO on Apple with its
+// native utility. Verify the actual inode type and permissions before testing.
+#[cfg(all(test, target_vendor = "apple"))]
+pub(crate) fn apple_test_fifo(path: &std::path::Path) -> std::io::Result<()> {
+    use std::os::unix::fs::{FileTypeExt, PermissionsExt};
+    if !path.is_absolute() {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            "Apple FIFO fixture requires an absolute test-owned path",
+        ));
+    }
+    let status = std::process::Command::new("/usr/bin/mkfifo")
+        .args(["-m", "600"])
+        .arg(path)
+        .status()?;
+    if !status.success() {
+        return Err(std::io::Error::other("Apple FIFO fixture creation failed"));
+    }
+    let metadata = std::fs::symlink_metadata(path)?;
+    if !metadata.file_type().is_fifo() || metadata.permissions().mode() & 0o7777 != 0o600 {
+        return Err(std::io::Error::other(
+            "Apple FIFO fixture inode/mode mismatch",
+        ));
+    }
+    Ok(())
+}
 
 #[cfg(test)]
 pub(crate) mod packet_encoding_tests {
