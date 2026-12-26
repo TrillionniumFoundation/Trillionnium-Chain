@@ -1,0 +1,807 @@
+{
+  "controlled": {
+    "0": {
+      "counts": {
+        "passed_third_345": 12
+      },
+      "groups": {
+        "passed_third_345": {
+          "index": 1,
+          "observation": {
+            "candidates": 0,
+            "dials": {
+              "a": 0,
+              "b": 0,
+              "c": 0
+            },
+            "third_bytes": 345,
+            "third_stage": "complete",
+            "total_received": 2070,
+            "verified": 6
+          },
+          "third_elapsed_ns": {
+            "count": 12,
+            "max": 16480179,
+            "min": 1741733,
+            "p95": 16480179,
+            "upper_median": 5514516
+          },
+          "timeline": {
+            "caller_client_query_write_begin": 44900448,
+            "caller_client_query_write_ok": 44908731,
+            "caller_client_reply_body_begin": 50164847,
+            "caller_client_reply_body_ok": 50170896,
+            "caller_client_reply_header_begin": 44908881,
+            "caller_client_reply_header_ok": 50159689,
+            "caller_deadline": 244690971,
+            "caller_request_deadline_fixed": 44691392,
+            "server_deadline": 297543224,
+            "server_directory_clock_cas_begin": 48089259,
+            "server_directory_clock_cas_ok": 48159826,
+            "server_directory_readback_begin_begin": 48625279,
+            "server_directory_readback_begin_ok": 48630707,
+            "server_directory_readback_rows_begin": 49672151,
+            "server_directory_readback_rows_ok": 49776399,
+            "server_directory_write_commit_begin": 48472168,
+            "server_directory_write_commit_ok": 48616375,
+            "server_pause_end_observed": 48166316,
+            "server_pause_start_observed": 48166065,
+            "server_server_directory_records_begin": 47704437,
+            "server_server_directory_records_ok": 49797671,
+            "server_server_final_write_begin": 49909360,
+            "server_server_final_write_ok": 49976572,
+            "server_server_frame_ready_observed": 49909210
+          }
+        }
+      }
+    },
+    "150": {
+      "counts": {
+        "failed_third_9": 1,
+        "passed_third_345": 11
+      },
+      "groups": {
+        "failed_third_9": {
+          "index": 7,
+          "observation": {
+            "candidates": 1,
+            "dials": {
+              "a": 0,
+              "b": 0,
+              "c": 1
+            },
+            "third_bytes": 9,
+            "third_stage": "reply_body",
+            "total_received": 699,
+            "verified": 2
+          },
+          "third_elapsed_ns": {
+            "count": 1,
+            "max": 216550244,
+            "min": 216550244,
+            "p95": 216550244,
+            "upper_median": 216550244
+          },
+          "timeline": {
+            "caller_client_query_write_begin": 385986759,
+            "caller_client_query_write_ok": 385994661,
+            "caller_client_reply_body_begin": 592536532,
+            "caller_client_reply_body_io": 600061730,
+            "caller_client_reply_header_begin": 385994981,
+            "caller_client_reply_header_ok": 586892448,
+            "caller_deadline": 585925086,
+            "caller_request_deadline_fixed": 385925867,
+            "server_deadline": 640843516,
+            "server_directory_clock_cas_begin": 399003531,
+            "server_directory_clock_cas_ok": 399333049,
+            "server_directory_readback_begin_begin": 576570130,
+            "server_directory_readback_begin_ok": 576575278,
+            "server_directory_readback_rows_begin": 578775074,
+            "server_directory_readback_rows_ok": 582141414,
+            "server_directory_write_commit_begin": 575938495,
+            "server_directory_write_commit_ok": 576564481,
+            "server_pause_end_observed": 553479256,
+            "server_pause_start_observed": 399477878,
+            "server_server_directory_records_begin": 390872710,
+            "server_server_directory_records_ok": 582189366,
+            "server_server_final_write_begin": 584792132,
+            "server_server_final_write_ok": 586530210,
+            "server_server_frame_ready_observed": 584791962
+          }
+        },
+        "passed_third_345": {
+          "index": 1,
+          "observation": {
+            "candidates": 0,
+            "dials": {
+              "a": 0,
+              "b": 0,
+              "c": 0
+            },
+            "third_bytes": 345,
+            "third_stage": "complete",
+            "total_received": 2070,
+            "verified": 6
+          },
+          "third_elapsed_ns": {
+            "count": 11,
+            "max": 200112146,
+            "min": 154617298,
+            "p95": 200112146,
+            "upper_median": 157110880
+          },
+          "timeline": {
+            "caller_client_query_write_begin": 58183694,
+            "caller_client_query_write_ok": 58191546,
+            "caller_client_reply_body_begin": 220723212,
+            "caller_client_reply_body_ok": 220728870,
+            "caller_client_reply_header_begin": 58191706,
+            "caller_client_reply_header_ok": 220718515,
+            "caller_deadline": 258116543,
+            "caller_request_deadline_fixed": 58117274,
+            "server_deadline": 312014160,
+            "server_directory_clock_cas_begin": 64995437,
+            "server_directory_clock_cas_ok": 67567255,
+            "server_directory_readback_begin_begin": 219875691,
+            "server_directory_readback_begin_ok": 219883332,
+            "server_directory_readback_rows_begin": 220200572,
+            "server_directory_readback_rows_ok": 220332231,
+            "server_directory_write_commit_begin": 218694620,
+            "server_directory_write_commit_ok": 219858985,
+            "server_pause_end_observed": 218209256,
+            "server_pause_start_observed": 67579583,
+            "server_server_directory_records_begin": 62081342,
+            "server_server_directory_records_ok": 220351430,
+            "server_server_final_write_begin": 220467315,
+            "server_server_final_write_ok": 220656110,
+            "server_server_frame_ready_observed": 220467185
+          }
+        }
+      }
+    },
+    "225": {
+      "counts": {
+        "failed_third_0": 12
+      },
+      "groups": {
+        "failed_third_0": {
+          "index": 1,
+          "observation": {
+            "candidates": 1,
+            "dials": {
+              "a": 0,
+              "b": 0,
+              "c": 1
+            },
+            "third_bytes": 0,
+            "third_stage": "reply_header",
+            "total_received": 690,
+            "verified": 2
+          },
+          "third_elapsed_ns": {
+            "count": 12,
+            "max": 206305101,
+            "min": 200366441,
+            "p95": 206305101,
+            "upper_median": 203536039
+          },
+          "timeline": {
+            "caller_client_query_write_begin": 63119260,
+            "caller_client_query_write_ok": 63126552,
+            "caller_client_reply_header_begin": 63126712,
+            "caller_client_reply_header_io": 265026051,
+            "caller_deadline": 263062925,
+            "caller_request_deadline_fixed": 63063536,
+            "server_deadline": 315554862,
+            "server_directory_clock_cas_begin": 65961938,
+            "server_directory_clock_cas_ok": 66032505,
+            "server_directory_readback_begin_begin": 292441471,
+            "server_directory_readback_begin_ok": 292445067,
+            "server_directory_readback_rows_begin": 292638599,
+            "server_directory_readback_rows_ok": 292849788,
+            "server_directory_write_commit_begin": 292338235,
+            "server_directory_write_commit_ok": 292436624,
+            "server_pause_end_observed": 291958481,
+            "server_pause_start_observed": 66038814,
+            "server_server_directory_records_begin": 65587171,
+            "server_server_directory_records_ok": 292881196,
+            "server_server_final_write_begin": 293038964,
+            "server_server_final_write_ok": 293119566,
+            "server_server_frame_ready_observed": 293038794
+          }
+        }
+      }
+    }
+  },
+  "observed": {
+    "passed": 24,
+    "stages": {
+      "directory_begin_immediate": {
+        "count": 144,
+        "max": 7510683,
+        "min": 17777,
+        "p95": 581930,
+        "upper_median": 35023
+      },
+      "directory_clock_cas": {
+        "count": 144,
+        "max": 13955164,
+        "min": 54342,
+        "p95": 1048575,
+        "upper_median": 101594
+      },
+      "directory_owner_lock": {
+        "count": 144,
+        "max": 612165,
+        "min": 631,
+        "p95": 3446,
+        "upper_median": 2374
+      },
+      "directory_readback_begin": {
+        "count": 144,
+        "max": 151749,
+        "min": 1642,
+        "p95": 6490,
+        "upper_median": 2774
+      },
+      "directory_readback_commit": {
+        "count": 144,
+        "max": 3198325,
+        "min": 4296,
+        "p95": 44988,
+        "upper_median": 9244
+      },
+      "directory_readback_rows": {
+        "count": 144,
+        "max": 118027701,
+        "min": 58999,
+        "p95": 1253254,
+        "upper_median": 97157
+      },
+      "directory_rows": {
+        "count": 144,
+        "max": 14878970,
+        "min": 75935,
+        "p95": 1079832,
+        "upper_median": 176397
+      },
+      "directory_write_commit": {
+        "count": 144,
+        "max": 9018332,
+        "min": 31037,
+        "p95": 381247,
+        "upper_median": 52469
+      },
+      "lookup_check_identity": {
+        "count": 144,
+        "max": 4114829,
+        "min": 3415,
+        "p95": 174164,
+        "upper_median": 9584
+      },
+      "lookup_check_metadata": {
+        "count": 144,
+        "max": 3486920,
+        "min": 14282,
+        "p95": 110097,
+        "upper_median": 22213
+      },
+      "lookup_check_schema": {
+        "count": 144,
+        "max": 9171814,
+        "min": 57778,
+        "p95": 693188,
+        "upper_median": 100692
+      },
+      "lookup_check_sql_limit": {
+        "count": 144,
+        "max": 419103,
+        "min": 1412,
+        "p95": 5949,
+        "upper_median": 2153
+      },
+      "lookup_pre_read_identity": {
+        "count": 144,
+        "max": 23365,
+        "min": 1142,
+        "p95": 4547,
+        "upper_median": 1953
+      },
+      "lookup_pre_read_limit": {
+        "count": 144,
+        "max": 7722,
+        "min": 521,
+        "p95": 2093,
+        "upper_median": 872
+      },
+      "lookup_read_limit": {
+        "count": 144,
+        "max": 2684,
+        "min": 421,
+        "p95": 821,
+        "upper_median": 621
+      },
+      "lookup_read_metadata": {
+        "count": 144,
+        "max": 1140314,
+        "min": 12378,
+        "p95": 84418,
+        "upper_median": 20130
+      },
+      "lookup_read_schema": {
+        "count": 144,
+        "max": 2968738,
+        "min": 53020,
+        "p95": 644364,
+        "upper_median": 94462
+      },
+      "server_body_read": {
+        "count": 144,
+        "max": 114163,
+        "min": 1162,
+        "p95": 4667,
+        "upper_median": 2193
+      },
+      "server_directory_records": {
+        "count": 144,
+        "max": 126099581,
+        "min": 641350,
+        "p95": 11464509,
+        "upper_median": 1495570
+      },
+      "server_final_write": {
+        "count": 144,
+        "max": 5099428,
+        "min": 32859,
+        "p95": 956155,
+        "upper_median": 75314
+      },
+      "server_lookup_signature": {
+        "count": 144,
+        "max": 12938618,
+        "min": 87593,
+        "p95": 1003426,
+        "upper_median": 128505
+      },
+      "server_response_deadline": {
+        "count": 144,
+        "max": 6120,
+        "min": 150,
+        "p95": 611,
+        "upper_median": 270
+      }
+    },
+    "total": 24
+  },
+  "original_failure": {
+    "candidates": 1,
+    "dials": null,
+    "third_bytes": 0,
+    "third_elapsed_ns": 223999762,
+    "third_stage": "reply_header",
+    "timeline": {
+      "caller_client_query_write_begin": 465689156,
+      "caller_client_query_write_ok": 465718600,
+      "caller_client_reply_header_begin": 465718971,
+      "caller_client_reply_header_io": 684779103,
+      "caller_deadline": 665576776,
+      "caller_request_deadline_fixed": 465577517,
+      "server_deadline": 716418068,
+      "server_directory_clock_cas_begin": 466819686,
+      "server_directory_clock_cas_ok": 466979617,
+      "server_directory_readback_begin_begin": 660370807,
+      "server_directory_readback_begin_ok": 660390958,
+      "server_directory_readback_rows_begin": 697096882,
+      "server_directory_readback_rows_ok": 709541743,
+      "server_directory_write_commit_begin": 635435686,
+      "server_directory_write_commit_ok": 660334262,
+      "server_server_directory_records_begin": 466444158,
+      "server_server_directory_records_ok": 714607654,
+      "server_server_final_write_begin": 716205431,
+      "server_server_final_write_ok": 721776376,
+      "server_server_frame_ready_observed": 716205251
+    },
+    "total_received": 690,
+    "verified": 2
+  },
+  "time_unit": "nanoseconds",
+  "withheld": {
+    "first_failure": {
+      "elapsed_ns": 2080192240,
+      "queries": 4,
+      "received": 0
+    },
+    "repeats": [
+      {
+        "elapsed_ns": 1829573540,
+        "passed": true,
+        "queries": 4,
+        "received": 0,
+        "spans_ns": [
+          [
+            1998986007,
+            666330789,
+            188825,
+            687459312
+          ],
+          [
+            1294999936,
+            648590140,
+            5338530,
+            656176149
+          ],
+          [
+            631444972,
+            210487620,
+            1894304,
+            221861727
+          ],
+          [
+            409443213,
+            204724315,
+            172471,
+            211917615
+          ]
+        ]
+      },
+      {
+        "elapsed_ns": 1824862754,
+        "passed": true,
+        "queries": 4,
+        "received": 0,
+        "spans_ns": [
+          [
+            1999184727,
+            666396655,
+            119651,
+            706438153
+          ],
+          [
+            1253864716,
+            629147577,
+            20000647,
+            662849911
+          ],
+          [
+            576848449,
+            192288985,
+            5456719,
+            200179906
+          ],
+          [
+            376558787,
+            188282178,
+            111078,
+            195630817
+          ]
+        ]
+      },
+      {
+        "elapsed_ns": 1804399302,
+        "passed": true,
+        "queries": 4,
+        "received": 0,
+        "spans_ns": [
+          [
+            1997262381,
+            665755873,
+            582691,
+            690666795
+          ],
+          [
+            1289894757,
+            644958906,
+            13885823,
+            655885782
+          ],
+          [
+            624998322,
+            208338512,
+            716202,
+            210399324
+          ],
+          [
+            414465145,
+            207235051,
+            99280,
+            211240858
+          ]
+        ]
+      },
+      {
+        "elapsed_ns": 1801242689,
+        "passed": true,
+        "queries": 4,
+        "received": 0,
+        "spans_ns": [
+          [
+            1983773492,
+            661260118,
+            1063978,
+            680011343
+          ],
+          [
+            1303468866,
+            651737403,
+            159501,
+            670957656
+          ],
+          [
+            632312129,
+            210772479,
+            366815,
+            215810868
+          ],
+          [
+            416385506,
+            208195592,
+            115825,
+            215860452
+          ]
+        ]
+      },
+      {
+        "elapsed_ns": 1808572261,
+        "passed": true,
+        "queries": 4,
+        "received": 0,
+        "spans_ns": [
+          [
+            1995270740,
+            665092613,
+            452984,
+            696774505
+          ],
+          [
+            1293124013,
+            646569247,
+            1947394,
+            664925770
+          ],
+          [
+            627961605,
+            209322561,
+            121654,
+            215708131
+          ],
+          [
+            412131530,
+            206069070,
+            159081,
+            215863974
+          ]
+        ]
+      },
+      {
+        "elapsed_ns": 1804832374,
+        "passed": true,
+        "queries": 4,
+        "received": 0,
+        "spans_ns": [
+          [
+            1998293219,
+            666099752,
+            156206,
+            683571234
+          ],
+          [
+            1314590216,
+            657298578,
+            157408,
+            674467054
+          ],
+          [
+            639994447,
+            213333305,
+            93150,
+            219924161
+          ],
+          [
+            419944175,
+            209974986,
+            99671,
+            217010689
+          ]
+        ]
+      },
+      {
+        "elapsed_ns": 1876622268,
+        "passed": true,
+        "queries": 4,
+        "received": 0,
+        "spans_ns": [
+          [
+            1996857438,
+            665621329,
+            147232,
+            687130896
+          ],
+          [
+            1309587903,
+            654797026,
+            149026,
+            667926498
+          ],
+          [
+            641402503,
+            213803238,
+            187122,
+            220293181
+          ],
+          [
+            420023370,
+            210016081,
+            592455,
+            221861481
+          ]
+        ]
+      },
+      {
+        "elapsed_ns": 1833531504,
+        "passed": true,
+        "queries": 4,
+        "received": 0,
+        "spans_ns": [
+          [
+            1999095733,
+            666367044,
+            181324,
+            670535719
+          ],
+          [
+            1328440733,
+            664223255,
+            159290,
+            672361387
+          ],
+          [
+            649292787,
+            216434825,
+            448338,
+            218969125
+          ],
+          [
+            420143362,
+            210078726,
+            2861836,
+            222301989
+          ]
+        ]
+      },
+      {
+        "elapsed_ns": 1815899427,
+        "passed": true,
+        "queries": 4,
+        "received": 0,
+        "spans_ns": [
+          [
+            1997942770,
+            665983233,
+            134243,
+            689859124
+          ],
+          [
+            1307965567,
+            653985247,
+            194614,
+            676828970
+          ],
+          [
+            623082069,
+            207768949,
+            1878300,
+            214916507
+          ],
+          [
+            407908153,
+            203956856,
+            94644,
+            211864422
+          ]
+        ]
+      },
+      {
+        "elapsed_ns": 1806330308,
+        "passed": true,
+        "queries": 4,
+        "received": 0,
+        "spans_ns": [
+          [
+            1997816138,
+            665940980,
+            149987,
+            679292521
+          ],
+          [
+            1313886256,
+            656956974,
+            722312,
+            674535946
+          ],
+          [
+            627672022,
+            209230413,
+            2262951,
+            213389606
+          ],
+          [
+            414176816,
+            207090646,
+            98949,
+            210609018
+          ]
+        ]
+      },
+      {
+        "elapsed_ns": 1793031743,
+        "passed": true,
+        "queries": 4,
+        "received": 0,
+        "spans_ns": [
+          [
+            1998459030,
+            666154649,
+            151750,
+            683264554
+          ],
+          [
+            1306963942,
+            653557325,
+            2463555,
+            657402519
+          ],
+          [
+            647191750,
+            215734613,
+            354146,
+            217314808
+          ],
+          [
+            429764472,
+            214884995,
+            93581,
+            219805072
+          ]
+        ]
+      },
+      {
+        "elapsed_ns": 1804481157,
+        "passed": true,
+        "queries": 4,
+        "received": 0,
+        "spans_ns": [
+          [
+            1998776038,
+            666260304,
+            113641,
+            692971491
+          ],
+          [
+            1299422134,
+            649720000,
+            1237892,
+            662612801
+          ],
+          [
+            636559175,
+            212189243,
+            123076,
+            219339928
+          ],
+          [
+            417098294,
+            208551711,
+            96316,
+            220200135
+          ]
+        ]
+      }
+    ],
+    "span_fields": [
+      "overall_left_ns",
+      "request_ns",
+      "sent_ns",
+      "finished_ns"
+    ]
+  }
+}
