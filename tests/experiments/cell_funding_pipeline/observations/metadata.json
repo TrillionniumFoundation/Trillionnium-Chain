@@ -1,0 +1,308 @@
+{
+  "base": {
+    "inputs": {
+      "trillionnium/Cargo.lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+      "trillionnium/crates/trnm-pon-node/src/store/storage_service/tests.rs": "e0231abbe51a622e5dd6090acdcaa6f0fdcfe0d77643c89488a69b6631df2ec0",
+      "trillionnium/crates/trnm-pon-node/src/store/storage_service/version.rs": "3c39464b2754e3ea5fac754694abf96a89725372d7c1e1c6c3266578b62e33c9",
+      "trillionnium/crates/trnm-pon-node/src/store/storage_service/version_tests.rs": "21179b4f545c03b11db983714a57a912094a00797651e318eaf9f8778137da34"
+    },
+    "instrumented": "d218dd3901e8cb8262baaf117864776d3ed50d4ecccc596785c580191eebf603",
+    "probe": "b69ac85e8a3adfc9076b3a97a2ef897e1eba41fd4931ed8c393375889584ee51",
+    "scripts": {
+      "build.py": "e2321c11dbead441e0212f2de9a89aaddfeb1b5905ed26705776041258cef7bb",
+      "checkpoint.rs": "983931b70fd0928520e2ae38304d542628a7b1e271ce2b0d7524ab7461d9f472",
+      "driver.rs": "94b6560695c6b68e44b824469f1968261f285f6bc63d32361806386b5b12a2e1",
+      "journal.py": "a90b179790ee1d81a673cb584558523056345b117a2c896c0362e7d0034e2c15",
+      "run.py": "4133aa25302120dbe3cf51721b27d10d84d6f5dfa81f104457495a3643adab69",
+      "verify.py": "4ae147b3fd6956e0930ae954d0f2754828d437afee623038ef16652a884d82f3"
+    }
+  },
+  "binaries": {
+    "funding-pipeline": "af47731371fbc5889fdfb05c5cdb30fc32050e4a25401a15b38143321ce95b93",
+    "lease-instrumented": "482d9eeaa4b2fb73f585affd3383e38b7a64e8911d8a4578e4b9cdbdec7be9f6"
+  },
+  "code": "61de500eef6d121496b0f890f4983ee9dafa26bf05209e3c341d2c56d5171420",
+  "files": {
+    "authenticated-1-0.jsonl": "8ce9d03d7f1c0101cc556bd21ff48ca2f8b2e4135db8ca4839fc0e73e9757eed",
+    "authenticated-1-1.jsonl": "4c5c7be09e02d8f1822a8add70a99c4b1185d8df1c753d1162b49fe5498ba805",
+    "authenticated-1-2.jsonl": "92a57f2afe38860456f24de4c4f994b8dfca60fde7e1bb69146f4e2db7ecb4d8",
+    "authenticated-1-3.jsonl": "947f30f94b462b7b1721888ec062cb1ef64181db0d628b470647bb61c3c3c014",
+    "authenticated-2-0.jsonl": "b868861a00f495a8a9883aa78688307424cb5e2d8b438b681246a3af665a0021",
+    "authenticated-2-1.jsonl": "da33ba02f9dec220cb5838def5972ea2bdc1d0e91fa26354b4dfc4f1bf56b34d",
+    "authenticated-2-2.jsonl": "62bd4d3e3dd74e9880f0c26a7e284daa9788f06bbc81a29f5b3e0a6e6acc0a6a",
+    "authenticated-2-3.jsonl": "d7c7211b072193448737c8e7c05f1f9246e8c6554cc4f442d520b2ae69fae57a",
+    "authenticated-3-0.jsonl": "86e052e21beb9692c46ba5d0d909e9423f30d0a8b3a4dce1d81fa9ec27f047e0",
+    "authenticated-3-1.jsonl": "aea474f273f48190e7295755e2b73a3cc69733d42a0e625c363b3c89ba974670",
+    "authenticated-3-2.jsonl": "1643c2ec99a13d370a0d4a1ca5d612ca0ecd14438143c8ab9ae7169b1e03129f",
+    "authenticated-3-3.jsonl": "a3b82ff284b4b88d34ce9788bcf5dfbfb5e006cfd918381ebbf7bc1ea07d0456",
+    "authenticated-4-0.jsonl": "472641c714daa8d733ecb9213c10cf53ad073df914e1428f2ee03fd69bbcc6af",
+    "authenticated-4-1.jsonl": "0c74cf522cb08c0a1160c0c5e308c7c66cb6fe16a96a2332ad35cd61df6a588d",
+    "authenticated-4-2.jsonl": "1719e84097022f67fbd918d0601b8eedcfcc1fd34696ec4a9bfd9dda3ad4e522",
+    "authenticated-4-3.jsonl": "89364ab15706149da9574d90218c2113a6cc53c7f914341d345e246f01290431",
+    "growth-1-0.jsonl": "2575c44885dcb69fefb519580718043c062847bae1cbd0fd4876f3ca80784580",
+    "growth-1-1.jsonl": "c9c075cfaad36dba1aab567dcf298729d0b7c703366ef34753179ddf5c219ae2",
+    "growth-1-2.jsonl": "e525959039c6fab1018423b801a3d235b50842b91d73d4bd8b50f75d44dae954",
+    "growth-1-3.jsonl": "40f380319ff6d1dd87f3c01ec6109369a210e1ff35b6f4b1885ae3a1e0aa59be",
+    "growth-2-0.jsonl": "de34b30cde350c1af8867b10c5ab4df527fe5ff1ce28e6c2319baf3888f212a0",
+    "growth-2-1.jsonl": "23226fc1e36badded06ac49b5deca7fb239c95ff839e6706533eb2f4da517a4c",
+    "growth-2-2.jsonl": "be6a68465cca49bd26f3d1f6b949a052b74e01e9de742dd3254226a1c5398888",
+    "growth-2-3.jsonl": "fef1e73d0e48c75678b74b68d4d1f4a32da8dbe139670e568dfb088c1a03c97d",
+    "growth-3-0.jsonl": "2827d1c9b27360136c483063ab98838c9fc01f8365a882227407bff5d604cc4b",
+    "growth-3-1.jsonl": "23433344a8ea1ac6416cf6ede20325c50196cfa8eeb72f4f5c06aa221cac4d3e",
+    "growth-3-2.jsonl": "cd55ea89f79ca4263f8964d6794580bada278662e526becf7fe4ca69d3366c52",
+    "growth-3-3.jsonl": "97b4b0cc0aedaca9d50cde988ec734da2df0e0e66e534a648f751bc400b3eb26",
+    "growth-4-0.jsonl": "55c7f2c0cd8e0f49af782c70ccea7f000dc0992f11a059183f8fd6e45ce77220",
+    "growth-4-1.jsonl": "4f69d83d56f7318eba5030810ac1a6238fd73e8250f7bf7672e0e5e856c13d78",
+    "growth-4-2.jsonl": "881ee1f1cdeddb5303f4bda3ee4be2b79529232105c910371c06b9b4d19281e6",
+    "growth-4-3.jsonl": "650330fea08b48bba5dfbd85ce0abbd7040d5a7e0ea27be58c7d0509173547f1"
+  },
+  "libraries": {
+    "control": {
+      "hex": {
+        "features": [
+          "alloc",
+          "default",
+          "std"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "25daa9bc395ba15cf52f9e55340f02d9795433593923854d678aa197e1b21451"
+      },
+      "serde_json": {
+        "features": [
+          "default",
+          "std"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "b062a4ad86de57594129266f43c12cf0a428047dd7e437f01c7b7e31dcb77f62"
+      },
+      "tempfile": {
+        "features": [
+          "default",
+          "getrandom"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "03d4972a61a42c7d1335a351c3dda5ab43b6f5205175397e73f4c314b4f1c3fd"
+      },
+      "trnm_crypto_primitives": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "3",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "6bac39e4d724d00f16dfc4f49fc99a05488b6aec4076f336c474b832b47d8ada"
+      },
+      "trnm_data_availability": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "208fa96f0e89da5735157c145bfb21e334a3bfccf6686a6f1b2368f398662fa5"
+      },
+      "trnm_mvcc_fee": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "1",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "a4a6f341bbac98aa4d671997587f8c19b1de0e1fdff0c8ebb1ba69217340f4c7"
+      },
+      "trnm_pon_node": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "99cdf019fc3bc5048aa630eef893a712f5a941180fa2f6ad6e9d34daebb62d21"
+      },
+      "trnm_protocol": {
+        "features": [],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "3",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "5d25029d02f50f9da8dd95216d67e0b7a5d6d857524faeffa384c442930ad129"
+      },
+      "trnm_service_settlement": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "49aff4dad4f0cdcf488779acb40aeef81f1842ed09463ff44a1db3fb1e2bba20"
+      }
+    },
+    "instrumented": {
+      "hex": {
+        "features": [
+          "alloc",
+          "default",
+          "std"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "25daa9bc395ba15cf52f9e55340f02d9795433593923854d678aa197e1b21451"
+      },
+      "serde_json": {
+        "features": [
+          "default",
+          "std"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "b062a4ad86de57594129266f43c12cf0a428047dd7e437f01c7b7e31dcb77f62"
+      },
+      "tempfile": {
+        "features": [
+          "default",
+          "getrandom"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "03d4972a61a42c7d1335a351c3dda5ab43b6f5205175397e73f4c314b4f1c3fd"
+      },
+      "trnm_crypto_primitives": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "3",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "6bac39e4d724d00f16dfc4f49fc99a05488b6aec4076f336c474b832b47d8ada"
+      },
+      "trnm_data_availability": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "208fa96f0e89da5735157c145bfb21e334a3bfccf6686a6f1b2368f398662fa5"
+      },
+      "trnm_mvcc_fee": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "1",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "a4a6f341bbac98aa4d671997587f8c19b1de0e1fdff0c8ebb1ba69217340f4c7"
+      },
+      "trnm_pon_node": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "5e3a3b92f38cac2481095343407b2278cf5b0cbc3f1b1de092a1c8e4c9ba79f3"
+      },
+      "trnm_protocol": {
+        "features": [],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "3",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "5d25029d02f50f9da8dd95216d67e0b7a5d6d857524faeffa384c442930ad129"
+      },
+      "trnm_service_settlement": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "49aff4dad4f0cdcf488779acb40aeef81f1842ed09463ff44a1db3fb1e2bba20"
+      }
+    }
+  },
+  "marker": "fc019051caa49616daafabffa8daa6c1271a37ef192ebdb8062534d18900cdcb",
+  "production": false,
+  "profile": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+  "schema": 1,
+  "script": "95c3114406e4a17d57f23d8daac01b76987a2f53321618381f5d62a413fb96d9"
+}
