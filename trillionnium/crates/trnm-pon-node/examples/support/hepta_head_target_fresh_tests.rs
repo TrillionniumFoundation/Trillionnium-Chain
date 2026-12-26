@@ -290,12 +290,16 @@ fn public(i: u64) -> Hash {
 fn open_node(path: &Path) -> Node {
     Node::open_with_authenticated_state(path, settings(), 1).unwrap()
 }
-fn signed_reserve(terms: &FundedServiceContractV1, task: Hash, nonce: u64) -> Vec<u8> {
+fn signed_reserve(
+    terms: &FundedServiceContractV1,
+    task: Hash,
+    reservation_sequence: u64,
+) -> Vec<u8> {
     let s = settings();
     let mut tx = Envelope {
         network: s.network(),
         sender: public(0),
-        nonce,
+        nonce: reservation_sequence,
         expiry: 2000,
         fee_limit: 1_000_000,
         tag: 2,
@@ -336,7 +340,7 @@ fn reserve_chain(
     node: &mut Node,
     target: &HeadTarget,
     input: &Inputs,
-    nonce: u64,
+    reservation_sequence: u64,
     operation: Hash,
     claim: Hash,
     parent: Hash,
@@ -344,7 +348,7 @@ fn reserve_chain(
     let mut terms = terms();
     target.bind_contract(&input.borrowed(), &mut terms).unwrap();
     let s = settings();
-    let task = terms.task_id(s.network(), s.parameters(), public(0), nonce);
+    let task = terms.task_id(s.network(), s.parameters(), public(0), reservation_sequence);
     let b = NativeTaskOperationBindingV2 {
         claim,
         task,
@@ -361,7 +365,7 @@ fn reserve_chain(
     let packet = node
         .make_consensus_maintenance(
             parent,
-            vec![signed_reserve(&terms, task, nonce)],
+            vec![signed_reserve(&terms, task, reservation_sequence)],
             public(3),
             timestamp,
             4096,

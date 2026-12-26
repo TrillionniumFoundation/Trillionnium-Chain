@@ -32,12 +32,13 @@ fn limits() -> CellBep52PeerLimitsV1 {
     }
 }
 
-fn fixture(salt: u8) -> Fixture {
+// This offset varies public synthetic file contents, not a cryptographic salt.
+fn fixture(pattern_offset: u8) -> Fixture {
     let directory = tempfile::tempdir().unwrap();
     let cache = directory.path().join("source.sqlite");
     let input = directory.path().join("source.bin");
     let bytes: Vec<_> = (0..65_787)
-        .map(|i| ((i * 17 + i / 16_384 + usize::from(salt)) % 251) as u8)
+        .map(|i| ((i * 17 + i / 16_384 + usize::from(pattern_offset)) % 251) as u8)
         .collect();
     fs::write(&input, &bytes).unwrap();
     let store = CellStoreV1::open(&cache, config()).unwrap();

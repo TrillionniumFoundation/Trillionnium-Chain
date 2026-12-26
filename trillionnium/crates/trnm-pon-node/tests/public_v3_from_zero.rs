@@ -168,7 +168,12 @@ fn search_from_zero(header: Header, a: &[u32], b: &[u32], budget: u64) -> Search
     }
 }
 
-fn genesis_header(settings: &Settings, target: Hash, nonce: u64, task: Hash) -> Header {
+fn genesis_header(
+    settings: &Settings,
+    target: Hash,
+    work_candidate_counter: u64,
+    task: Hash,
+) -> Header {
     Header {
         network: settings.network(),
         parameters: settings.parameters(),
@@ -183,7 +188,7 @@ fn genesis_header(settings: &Settings, target: Hash, nonce: u64, task: Hash) -> 
         state: [0; 32],
         receipts: [0; 32],
         work_task: task,
-        nonce,
+        nonce: work_candidate_counter,
     }
 }
 
