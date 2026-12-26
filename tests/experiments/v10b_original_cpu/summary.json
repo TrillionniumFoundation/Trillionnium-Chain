@@ -1,0 +1,65 @@
+{
+  "dispatches": {
+    "release": [
+      {
+        "authenticated": false,
+        "dispatch_ns": 128374235,
+        "left_ns": 1903735254,
+        "paid_ns": 128277736,
+        "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+        "refill_ns": 32012990,
+        "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+      },
+      {
+        "authenticated": true,
+        "dispatch_ns": 183691385,
+        "left_ns": 1862291891,
+        "paid_ns": 183569698,
+        "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+        "refill_ns": 45861589,
+        "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+      },
+      {
+        "authenticated": true,
+        "dispatch_ns": 193249974,
+        "left_ns": 1855068083,
+        "paid_ns": 193168625,
+        "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+        "refill_ns": 48236708,
+        "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+      }
+    ],
+    "test": [
+      {
+        "authenticated": false,
+        "dispatch_ns": 432435657,
+        "left_ns": 1676257766,
+        "paid_ns": 431686385,
+        "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+        "refill_ns": 107944151,
+        "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+      },
+      {
+        "authenticated": true,
+        "dispatch_ns": 461565242,
+        "left_ns": 1654408369,
+        "paid_ns": 460836676,
+        "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+        "refill_ns": 115245045,
+        "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+      },
+      {
+        "authenticated": true,
+        "dispatch_ns": 467971823,
+        "left_ns": 1649933701,
+        "paid_ns": 466890945,
+        "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+        "refill_ns": 116824646,
+        "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+      }
+    ]
+  },
+  "hosted": false,
+  "named_cases": 8,
+  "production": false
+}
