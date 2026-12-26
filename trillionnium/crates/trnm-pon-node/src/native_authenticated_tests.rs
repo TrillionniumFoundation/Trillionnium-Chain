@@ -776,6 +776,47 @@ fn native_successor_material_avoids_cold_readback_but_checks_all_actual_state() 
     assert_eq!(node.read_active().unwrap(), active);
 }
 
+// This is test output only. Keep the original observation requirement on
+// success. A failed page must reach its original result assertion even when
+// closing the epoch has already fenced further access to the CPU domain.
+fn page_diagnostic<T>(page: &Result<Hash>, observation: Result<T>) -> Option<T> {
+    match observation {
+        Ok(value) => Some(value),
+        Err(error) if page.is_err() => {
+            eprintln!("HISTORY_DIAGNOSTIC_UNAVAILABLE {error}");
+            None
+        }
+        Err(error) => panic!("successful page missing required diagnostic: {error}"),
+    }
+}
+
+#[test]
+fn page_failure_keeps_original_error_when_observation_is_unavailable() {
+    let failed: Result<Hash> = Err("PUBLIC_MUTATION_CPU_UNAVAILABLE".into());
+    let missing: Result<u64> = Err("OWNER_PUBLIC_SERVICE_UNCLEAN_EPOCH".into());
+    assert_eq!(page_diagnostic(&failed, missing), None);
+    assert!(matches!(
+        &failed,
+        Err(error) if error.to_string() == "PUBLIC_MUTATION_CPU_UNAVAILABLE"
+    ));
+    assert_eq!(page_diagnostic(&Ok([0; 32]), Ok(42u64)), Some(42));
+}
+
+#[test]
+fn a_successful_page_still_requires_its_observation() {
+    let failure = std::panic::catch_unwind(|| {
+        let missing: Result<u64> = Err("OWNER_PUBLIC_SERVICE_UNCLEAN_EPOCH".into());
+        let _ = page_diagnostic(&Ok([0; 32]), missing);
+    })
+    .expect_err("successful page without its required observation must panic");
+    let message = failure
+        .downcast_ref::<String>()
+        .map(String::as_str)
+        .or_else(|| failure.downcast_ref::<&str>().copied())
+        .expect("original diagnostic panic message");
+    assert!(message.contains("successful page missing required diagnostic"));
+}
+
 #[test]
 fn native_inactive_page_parents_use_checked_material_without_early_activation() {
     let directory = tempfile::tempdir().unwrap();
@@ -844,8 +885,11 @@ fn native_inactive_page_parents_use_checked_material_without_early_activation() 
                 "original_page_budget_seconds": 30,
                 "elapsed_ns": started.elapsed().as_nanos(),
                 "result": result.as_ref().map(hex::encode).map_err(ToString::to_string),
-                "cpu_flow": client.remote_history_cpu_domain().unwrap().observe_actual_flow().unwrap(),
-                "active_tip": hex::encode(client.active().unwrap().0),
+                "cpu_flow": page_diagnostic(
+                    &result,
+                    client.remote_history_cpu_domain().and_then(|domain| domain.observe_actual_flow())
+                ).flatten(),
+                "active_tip": page_diagnostic(&result, client.active()).map(|active| hex::encode(active.0)),
             })
         );
         after = result.unwrap();
