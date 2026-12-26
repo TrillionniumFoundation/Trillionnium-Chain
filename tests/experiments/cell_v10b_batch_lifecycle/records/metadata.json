@@ -1,0 +1,51 @@
+{
+  "binary": "a290ba074b0c5eff60021fcf0cbbdad5721fdd1e5cba93512d72db8d32d76074",
+  "candidate": {
+    "files": 322,
+    "listing": "8bbc7a665ebeaa7d57ae0776fbbadb71d111b329b301e058a9a1e5641e19d0a1",
+    "lock": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+    "sha": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+    "tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51"
+  },
+  "driver_flags": [
+    "--edition=2021",
+    "-Copt-level=2",
+    "-Ccodegen-units=1",
+    "-Coverflow-checks=yes"
+  ],
+  "files": {
+    "cycles-0.txt": "e6ad467fd5713c22426bb1e77d7e224e9c959ac0ca58917123e33a6e5cc0bc71",
+    "cycles-1.txt": "2ad0135367cf114ef3429aa989621637455fcc37bd17d9f7351e9a46863658b8",
+    "cycles-2.txt": "e6c12b0f2c38e059a4b306e038d42cfb28a8db665fb2f55a89939d96d74d1476",
+    "cycles-3.txt": "41c5e2d823aa9d0644347c1a3b0dfdf6406141a5d863e375ff593659e1bf4026"
+  },
+  "linked": {
+    "libhex-2fc7d26d85c71ab4.rlib": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "librustix-a1af3d27a12e026b.rlib": "a86b96c5fa56d6022bd87e08249f6ba5425e42aada5123d0f8bd436e1aa72f33",
+    "libserde_json-9733387d040083fa.rlib": "a602a1ec42d3302424563a86f85ea025fb7a728c9374b7a3db11c0b353427c17",
+    "libsha2-9f922834f7213f62.rlib": "0221958ab46b532ab9bec8ca65b9dbd6518f1e94f8a4d6a23832a576f59f4d0c",
+    "libtempfile-3eeabcd6c176d59d.rlib": "c0020252622d013dc29c609e35a8232590d335eb0e13c769a9df962fe137261a",
+    "libtrnm_data_availability.rlib": "79029b4075e2d640216f53715eae826aabaacb31b671fd6d32454f2d205c6ded"
+  },
+  "nice": 10,
+  "owner_patch": "aa30a2a1abd9d2ca6b9b4c3020d18aa4dc61c77c5bb4b4f19c38156e74a37b0f",
+  "python": "3.14.4",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "scripts": {
+    "exercise.py": "f5edf6b947da7027de3bf1023f6739232ed21a3c775e40103e075c1192cb093c",
+    "lifecycle.rs": "4919e634a1afe81f9e33a9542d32ed57d640b7240de17c807ada9b132f926e7c"
+  },
+  "smoke": false,
+  "sources": {
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3.rs": "4a4091ec984b45130188dea06c033b100b347e13097288e4e67b025081c5c931",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/members.rs": "56485cc6383452848abceca7fa8f3b7be0d405881a6203a768ff1033e061f2f0",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/members.rs": "9e228407af6745c3b244de9a505a3a89e28cb58ce39381e7ceb3437a0491d932"
+  },
+  "support": {
+    "driver.rs": "c1b6f5419dd112b8328fdba2aca14e908d5b7d48fbda172b7b8a04c9079970d2",
+    "fixture.rs": "9c235f2a6d47f078a2aa3e5851948db551a050fb7362962193b7a9b7265976a6",
+    "foundation.rs": "81b5c796c336b5001f5e785e0f895da26417abf5ce8b5e03f09573ca55a83134",
+    "helpers.rs": "52b35ed6e5dee374774afa10864fb9507efa96e1c2bc2badc5c0669380ce9816",
+    "shared.rs": "9b30278cd402235abc502e4a0bc800b46e0f3ee3e318750e87fb251e886778d5"
+  }
+}
