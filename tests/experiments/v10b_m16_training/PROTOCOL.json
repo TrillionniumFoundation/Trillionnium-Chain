@@ -1,0 +1,12 @@
+{
+  "purpose":"Offline functional replay of M16.TrainCompatibleCandidate on existing public retrospective inputs. No production use, external credentials, independent holdout, proof of training or adoption.",
+  "source":"7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "known_prior":"Public V5 edit, release, replay and retained campaigns already existed. This local design predates this run's scoring. Treat every partition as exposed.",
+  "program":"formal/pon-nakamoto-v1/experiments/model_loop.py",
+  "full_runs":[17,71],
+  "stage_order":["Generate official partitions from the pinned Git source, with no network.","Reproduce seed and three worker deltas from train alone plus router from train and calibration alone in an independent Python process. Recompute the pooled and best-expert controls.","Compare the frozen artifact and all control identities, then score all three exposed evaluation partitions. Confirm cross-process deterministic payloads excluding only measured wall durations."],
+  "trace":"Check training source call sites and rerun observed workers. Compare independent explicit class-balanced softmax via unoptimized einsum at 119, 120, and 121 steps for each delta, router, and pooled control. Seed has 8 steps. Keep every outcome. Do not pick a new step count.",
+  "isolation":"Check pairwise disjoint task IDs, normalized content IDs and source paths. Record identical encoded-feature intersections separately. Refit using no evaluation inputs. Check that original bundle creation refuses a repeated source partition.",
+  "metrics":"Count integer coordinate mismatches, artifact and bundle byte equality, route assignments and selected references, per-split paired gains/losses against the selected control, distinct paired source groups and original value flags. No new economic valuation.",
+  "execution":"Independent fresh child processes. BLAS and OMP threads each one. No network or changes to the repository."
+}

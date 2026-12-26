@@ -1,0 +1,10 @@
+{
+  "absolute_mismatches": 698,
+  "first_comparator_sha256": "93747fea45aa5e97f9ea3ceb0199b5967cdc1413c7ff0332c59453e6dd0b3cb0",
+  "issue": "Independent comparator encoded the pooled control as a delta instead of the required full base.",
+  "recovered_by_adding_initial_base": true,
+  "second_comparator_sha256": "86ee77ec38414f939e131f0849b50d55f4657b75d4119c0527c08d202cac246c",
+  "second_issue": "An intermediate comparator edit also subtracted an absent base for the router and stopped with TypeError. No original model call was made by that failed process.",
+  "unchanged_evaluation_bundle": "41dcaa8251018d8a032098f79f99e6a7bba1768781a17b271adfcdc1bd96d8aa",
+  "unchanged_original_model": "218cbdeb3a47df249fd04191399b3867647939934af143329bc5f953de2ecebc"
+}
