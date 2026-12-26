@@ -28,8 +28,11 @@ fn signature(index: u64, message: &[u8]) -> Vec<u8> {
     .unwrap()
 }
 fn material() -> (grouped::Model, Vec<grouped::Request>) {
-    let matrix = |salt: usize| {
-        std::array::from_fn(|r| std::array::from_fn(|k| ((r * 13 + k * 7 + salt) % 9) as i32 - 4))
+    // Deterministic numerical fixture offset, not cryptographic salt.
+    let matrix = |fixture_offset: usize| {
+        std::array::from_fn(|r| {
+            std::array::from_fn(|k| ((r * 13 + k * 7 + fixture_offset) % 9) as i32 - 4)
+        })
     };
     let model = grouped::Model {
         version: [18; 32],
@@ -140,8 +143,14 @@ fn fixture_at(path: &Path, limit: u64, per_candidate: u64) -> Fixture {
         policy,
     }
 }
-fn submission(f: &Fixture, receiver: u64, id: u64, nonce: u64, action: Action) -> Submission {
-    let candidate = f.relation.candidate_for_nonce(nonce).unwrap();
+fn submission(
+    f: &Fixture,
+    receiver: u64,
+    id: u64,
+    candidate_ordinal: u64,
+    action: Action,
+) -> Submission {
+    let candidate = f.relation.candidate_for_nonce(candidate_ordinal).unwrap();
     let claim = f.relation.canonical_claim(candidate).unwrap();
     let proof = seal::prove(
         f.relation.challenge(candidate).unwrap(),

@@ -123,7 +123,7 @@ impl SignedResearchCommandV1 {
         command_id: ExternalKey,
         signer_did: String,
         signer_role: AuthorityRole,
-        nonce: u64,
+        signer_sequence: u64,
         command: ResearchCommandV1,
         signing_key: &SigningKey,
     ) -> Result<Self, SignedResearchCommandValidationError> {
@@ -132,7 +132,8 @@ impl SignedResearchCommandV1 {
             command_id,
             signer_did,
             signer_role,
-            nonce,
+            // Public monotonic signer sequence; retain the legacy canonical field.
+            nonce: signer_sequence,
             public_key: signing_key.verifying_key().to_bytes(),
             command,
             signature: Vec::new(),

@@ -516,6 +516,9 @@ fn authenticate_request(
     settings: &Settings,
     server: &AuthenticatedServer,
 ) -> Result<VerifiedAuthenticatedRequest> {
+    // Refuse out-of-contract frames at the decoder itself, independent of
+    // the current transport caller and before allocating parsed values.
+    ensure((1..=MAX_FRAME).contains(&bytes.len()), "FRAME_LIMIT")?;
     let envelope: AuthenticatedRequest = serde_json::from_slice(bytes)?;
     ensure(serde_json::to_vec(&envelope)? == bytes, "AUTH_NONCANONICAL")?;
     ensure(envelope.schema == AUTH_REQUEST_SCHEMA, "AUTH_SCHEMA")?;
@@ -5221,6 +5224,14 @@ mod tests {
     fn test_authenticated_bytes_bind_session_signature_and_canonical_request() {
         let settings = Settings::development(Some(now().unwrap() - 100)).unwrap();
         let (server, client) = authentication_fixture(&settings);
+        for invalid in [&[][..], &vec![b' '; MAX_FRAME + 1][..]] {
+            assert_eq!(
+                authenticate_request(invalid, &settings, &server)
+                    .unwrap_err()
+                    .to_string(),
+                "FRAME_LIMIT"
+            );
+        }
         let bytes = authenticated_request_bytes(&settings, &client, 1, Request::Head).unwrap();
         let verified = authenticate_request(&bytes, &settings, &server).unwrap();
         assert_eq!(verified.frame.replay_nonce(), 1);

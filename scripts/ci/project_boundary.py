@@ -108,6 +108,34 @@ PQ_V7_EXACT_SOURCE_BLOBS = {
     "scripts/ci/test_codeql_retention.py": "06d604c2f0484b4594137c20aea364dffd038feb"
 }
 
+PQ_V8_SUCCESSOR = 'config/pon/pq-current-source-successor-v8.json'
+PQ_V8_REVIEW = 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V8.json'
+PQ_V8_CHECK = 'scripts/ci/check_pq_current_source_successor_v8.py'
+PQ_V8_TEST = 'scripts/ci/test_pq_current_source_successor_v8.py'
+PQ_V8_PATHS = (PQ_V8_SUCCESSOR, PQ_V8_REVIEW, PQ_V8_CHECK, PQ_V8_TEST)
+PQ_V8_PREVIOUS = {
+    "commit": "85e6cfd547bc92c9f7c3d91d0bedadd24a277232",
+    "current_delta_sha256": "cb4d537513fcd87aaae4ca712931babc572603dda9cccdb5f4405a1ee4e3b247",
+    "exact_entry_count": 611,
+    "manifest_blob": "2d424d5ccfc360979862dadbff13f57e67180297",
+    "manifest_sha256": "2de5cf385c3e8626d49a334dcf6f282af8bd77ec7dff6a41d84083ee8734bb7c",
+    "review_blob": "b129314b10cc2d7b85d5de092f2f13a328830911",
+    "review_sha256": "70cdbb20c301611f7927fed067c24b2072cc5a4046eff481f490dc59dca4de44",
+    "tree": "301db19dc1b62bb56531bb2e52df1f09596d5d0b"
+}
+PQ_V8_ENTRY_COUNT = 616
+PQ_V8_DELTA_PATHS_SHA256 = '54e41c7b7ca7b4531be719244c3f59a99724b492fcb4c8347c7d6b3c90126249'
+PQ_V8_EXACT_SOURCE_BLOBS = {
+    "trillionnium/crates/trnm-pon-node/src/grouped_fresh_admission_v0.rs": "8176e5ffe8d35671d62bacf347903bccc879f4ec",
+    "trillionnium/crates/trnm-pon-node/src/grouped_verification_authority_v0.rs": "dffc996160172e73923ae0f8a61f0a511917bc1c",
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs": "84868c9c31a02d1420597a37b4f7328754e857f7",
+    "trillionnium/crates/trnm-pon-node/tests/grouped_verification_authority_v0.rs": "efdb012f036ac5613f2423a2a567ae4873c10b67",
+    "trillionnium/crates/trnm-research-protocol/src/command.rs": "e2d285ec474624bdf1e753dc64fa789e55bf932d",
+    "trillionnium/crates/trnm-types/src/relay.rs": "46138c76dcf084ad38d54760407c7101972c95ac",
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": "a5f53d2756af6ed0f87354f4d74d949901775726",
+    "trillionnium/crates/trnm-worker-agent/src/workflow_ops.rs": "b17653d42c821ce63223f53c51d1dc2b47ab2448"
+}
+
 PQ_V3_PREVIOUS = {
     'commit': 'f75653064f39ad954fff69477589c82ded9c86db',
     'tree': '0480ff44b29cea352cc5c528435a3a62d224a89b',
@@ -210,6 +238,12 @@ def require_pq_source_pins(mode, head):
     projected = {}
     # Any v3 publication marker selects the strict v3 route; no old-v2
     # fallback can excuse a partial or missing v3 manifest/review.
+    current_v8 = any(path.encode() in entries for path in PQ_V8_PATHS)
+    if current_v8:
+        fail_unless(all(path.encode() in entries for path in PQ_V8_PATHS),
+                    'incomplete explicit v8 publication paths')
+        fail_unless(all(path.encode() in entries for path in PQ_V7_PATHS),
+                    'v8 previous v7 publication paths absent')
     current_v7 = any(path.encode() in entries for path in PQ_V7_PATHS)
     if current_v7:
         fail_unless(all(path.encode() in entries for path in PQ_V7_PATHS),
@@ -297,6 +331,18 @@ def require_pq_source_pins(mode, head):
         prior=json.loads(old_v6_manifest_raw,object_pairs_hook=unique)
         prior_review=json.loads(old_v6_review_raw,object_pairs_hook=unique)
         version,successor_path,review_path='v7',PQ_V7_SUCCESSOR,PQ_V7_REVIEW
+    if current_v8:
+        fail_unless(regular_oid(PQ_V7_SUCCESSOR)==PQ_V8_PREVIOUS['manifest_blob'] and
+                    regular_oid(PQ_V7_REVIEW)==PQ_V8_PREVIOUS['review_blob'],
+                    'v8 frozen previous v7 manifest/review differs')
+        old_v7_manifest_raw=git_bytes('cat-file','blob',regular_oid(PQ_V7_SUCCESSOR))
+        old_v7_review_raw=git_bytes('cat-file','blob',regular_oid(PQ_V7_REVIEW))
+        fail_unless(hashlib.sha256(old_v7_manifest_raw).hexdigest()==PQ_V8_PREVIOUS['manifest_sha256'] and
+                    hashlib.sha256(old_v7_review_raw).hexdigest()==PQ_V8_PREVIOUS['review_sha256'],
+                    'v8 frozen previous v7 raw identity differs')
+        prior=json.loads(old_v7_manifest_raw,object_pairs_hook=unique)
+        prior_review=json.loads(old_v7_review_raw,object_pairs_hook=unique)
+        version,successor_path,review_path='v8',PQ_V8_SUCCESSOR,PQ_V8_REVIEW
     if current_v3 or regular_oid(PQ_CORPUS) == PQ_PREDECESSOR or PQ_SUCCESSOR.encode() in entries:
         successor = read_json(successor_path)
         fail_unless(successor.get('schema') == 'trnm-pq-current-source-successor-'+version and
@@ -317,7 +363,37 @@ def require_pq_source_pins(mode, head):
         fail_unless(type(changes) is dict and type(new) is dict and type(rows) is dict and
                     set(changes) <= set(pins) and not set(new) & set(pins) and
                     set(rows) == set(changes) | set(new), 'invalid successor coverage')
-        if current_v7:
+        if current_v8:
+            fail_unless(successor.get('previous_v2')==PQ_V3_PREVIOUS and
+                        successor.get('previous_v3')==PQ_V4_PREVIOUS and
+                        successor.get('previous_v4')==PQ_V5_PREVIOUS and
+                        successor.get('previous_v5')==PQ_V6_PREVIOUS and
+                        successor.get('previous_v6')==PQ_V7_PREVIOUS and
+                        successor.get('previous_v7')==PQ_V8_PREVIOUS,
+                        'v8 previous frozen envelope identity differs')
+            fail_unless(len(changes)+len(new)==PQ_V8_ENTRY_COUNT and not set(changes)&set(new),
+                        'v8 exact current entry count differs')
+            old_map={p:r['new_blob'] for p,r in
+                     {**prior['source_advancements'],**prior['new_coverage_paths']}.items()}
+            new_map={p:r['new_blob'] for p,r in {**changes,**new}.items()}
+            fail_unless(len(old_map)==PQ_V8_PREVIOUS['exact_entry_count'] and set(old_map)<=set(new_map),
+                        'v8 previous reviewed path omitted')
+            delta={p:{'previous_blob':old_map.get(p),'current_blob':blob}
+                   for p,blob in new_map.items() if old_map.get(p)!=blob}
+            canonical_json=lambda v:json.dumps(v,sort_keys=True,separators=(',',':'),
+                                               ensure_ascii=False,allow_nan=False).encode('utf-8')
+            fail_unless(hashlib.sha256(canonical_json(sorted(delta))).hexdigest()==PQ_V8_DELTA_PATHS_SHA256,
+                        'v8 exact current delta path roster differs')
+            fail_unless(hashlib.sha256(canonical_json(delta)).hexdigest()==successor.get('current_delta_sha256'),
+                        'v8 exact current delta identities differ')
+            fail_unless(not any(p.startswith(('formal/','qualification/','evidence/')) for p in delta),
+                        'v8 no historical/formal/qualification advancement allowed')
+            fail_unless(all(delta.get(p,{}).get('current_blob')==blob
+                            for p,blob in PQ_V8_EXACT_SOURCE_BLOBS.items()),
+                        'v8 exact reviewed ordinary source blob differs')
+            fail_unless(all(rows[p]==row for p,row in prior_review['rows'].items() if p not in delta),
+                        'v8 unchanged previous review row differs')
+        elif current_v7:
             fail_unless(successor.get('previous_v2')==PQ_V3_PREVIOUS and
                         successor.get('previous_v3')==PQ_V4_PREVIOUS and
                         successor.get('previous_v4')==PQ_V5_PREVIOUS and

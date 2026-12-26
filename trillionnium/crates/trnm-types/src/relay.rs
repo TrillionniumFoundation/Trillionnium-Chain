@@ -769,7 +769,14 @@ mod tests {
         assert_eq!(back, env);
     }
 
-    fn sample_env(seq: u64, nonce: &str, now_ms: u128, key: &str) -> RelayAuthEnvelope {
+    // Public fixture labels deliberately repeat to exercise replay controls.
+    // Production signature/key handling is not derived from these test labels.
+    fn sample_env(
+        seq: u64,
+        fixture_replay_label: &str,
+        now_ms: u128,
+        key: &str,
+    ) -> RelayAuthEnvelope {
         let payload = br#"{"hello":"world"}"#.to_vec();
         let payload_hash = RelayAuthEnvelope::payload_hash_hex(&payload);
         let mut env = RelayAuthEnvelope {
@@ -782,7 +789,7 @@ mod tests {
             msg_type: "INPUT_CHUNK".to_string(),
             from: "trnm1from".to_string(),
             to: "trnm1to".to_string(),
-            nonce: nonce.to_string(),
+            nonce: fixture_replay_label.to_string(),
             payload,
             payload_hash,
             sig: String::new(),
