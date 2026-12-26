@@ -170,7 +170,7 @@ root = Path(sys.argv[1])
 expected = (("cancellation-handoff", 22), ("coordinator-contract", 20),
             ("provider-contract", 11), ("generation-target", 13), ("owner-cancellation", 8),
             ("source-builder", 8),
-            ("owned-runtime-reader", 7), ("kaggle-worker-contract", 12), ("winner-identity", 4),
+            ("owned-runtime-reader", 7), ("kaggle-worker-contract", 13), ("winner-identity", 4),
             ("deployment-evidence-binding", 12), ("deployment-comparison-audit", 20),
             ("owned-process-collector", 16))
 for name, count in expected:
