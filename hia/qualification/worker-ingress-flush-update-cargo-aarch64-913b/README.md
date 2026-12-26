@@ -1,0 +1,15 @@
+# Qualified Flush mutation Cargo integration
+
+This directory preserves the original qualification and publication evidence for the Linux AArch64 Flush mutation owner and the retained Linux x86-64 path.
+
+The qualified source contains 10,882 files. The original complete AArch64 matrix ran nine suites with 1,377 tests and three strict three-crate Clippy runs. The retained x86-64 matrix ran six suites with 948 tests and two strict Clippy runs. The selected native image checks bind 45 unique objects, including the single Flush object and six shared Ack objects. The 149 actual build-script controls comprise 23 positive invocations and 126 expected refusals. Earlier unsuccessful attempts and their original command streams remain separate evidence.
+
+Publication changes 36 product paths, including six new files, against the actual native Flush parent 15c84f8210f9e55fb0a1c215c7fc62c82cd1cb00. All qualified executable source and generated runtime instructions remain unchanged. Two registration files have explicit complete before/after inverses: the migration caller roster adds the Cargo packager, and the corpus current source entry records that migration file's actual Git blob. The development plan and historical registration entries remain unchanged. The complete qualified and publication source maps therefore differ at those two metadata paths.
+
+The finite current evidence admission binds 22,236 complete originals, 13,420 distinct byte objects, and 7,252 direct current references, with zero unresolved references. Assembly additionally preserves the admission outputs, its actual runtime, and the assembly definition. Final counts are recorded in artifact-manifest.json. Files are encoded losslessly as identity or gzip objects with bounded chunks. Every reconstructed original is compared in full, and the independent reconstruct_originals.py verifies all objects without executing qualification.
+
+Four historical Clock Cargo target paths no longer existed during the exact original capture. Their complete references are resolved to the already preserved immutable ELF images with identical bytes and modes. The absence of the historical target paths remains explicit. Original declared Linux modes and actual retained host modes are recorded separately where they differ. This does not recreate missing path history.
+
+Run `python3 -B reconstruct_originals.py` to verify all retained originals. The optional `--output` argument requires a new directory and restores regular originals with their recorded physical modes. Deliberately malformed link fixtures remain within their original topology archives.
+
+The current finite dependency closure is complete. Complete materialization of every external ancestor referenced by historical reports is not claimed. Whole Flush, whole Worker, whole chain, production activation, and GitHub-hosted CI qualification are not claimed. Task lock, Log, and snapshot owners in this particular qualified source remain on their original Rust paths. Snapshot load/save and ordinary stdio integration require their own qualification.

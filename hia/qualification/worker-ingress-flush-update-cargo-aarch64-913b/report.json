@@ -1,0 +1,331 @@
+{
+  "actual_admission_runtime": {
+    "1a2afd947d6-d253-2ad8f": {
+      "complete": true,
+      "durable": true,
+      "job_id": "1a2afd947d6-d253-2ad8f",
+      "launch_nonce": "4fbfe9cd2eac3011a2a022a3ee43e7a8",
+      "natural_exit_code": 0,
+      "subject": {
+        "identity": {
+          "bytes": 17184,
+          "sha256": "974d07e4e1eaf828deb2f4d80a86045cd5aa7c36d5295f436ac69ebd4c22442d"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/complete-current-artifact-admission-r3/result.json"
+      }
+    },
+    "1a2afde3ff8-d253-2ae9a": {
+      "complete": true,
+      "durable": true,
+      "job_id": "1a2afde3ff8-d253-2ae9a",
+      "launch_nonce": "ff32e43b1572f5d4fa4912af3e4cb58a",
+      "natural_exit_code": 0,
+      "subject": {
+        "identity": {
+          "bytes": 4241,
+          "sha256": "9c973006f193fbddeef653e05d9490aa1dcb8d63e16db72952eedeb5968a5690"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/assembly-controls-r1/definition.json"
+      }
+    }
+  },
+  "actual_original_qualification_reports": {
+    "arm": {
+      "identity": {
+        "bytes": 17841,
+        "sha256": "fb4132bc3ceee953e09d43775de217e58748d5218de537dfd4d23f37a1a07137"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/native-worker-qualification-r2/result.json"
+    },
+    "compiled_build_script_controls": {
+      "identity": {
+        "bytes": 10932,
+        "sha256": "80c0b3b9269a670cb1fae5b02a77e736a98bb426f865bd6d9c064e275ce430ac"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/actual-build-script-controls-r2/result.json"
+    },
+    "x64": {
+      "identity": {
+        "bytes": 736033,
+        "sha256": "d2df8deb3359a49ff94e20945060809b11a989f7fd8cfb89c23ba20210a8c8e9"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r2/objects/0600/d2df8deb3359a49ff94e20945060809b11a989f7fd8cfb89c23ba20210a8c8e9",
+      "physical_mode": 384
+    },
+    "x64_originals": {
+      "identity": {
+        "bytes": 20617,
+        "sha256": "686542609b2513b94929348c0593afc7be90028d9015677b8210534b33e7e05a"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r2/result.json"
+    },
+    "x64_tools_and_capture_runtimes": {
+      "identity": {
+        "bytes": 4911,
+        "sha256": "8b34623e33407d3b133c6193b1103dd768eb1e3d675d04795c46d9cd38beeac6"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-tool-and-runtime-reconstruction-r1/result.json"
+    }
+  },
+  "actual_original_runtime_parts": [
+    {
+      "identity": {
+        "bytes": 5716,
+        "sha256": "9694a016e2d367ae1e0df2c9dd891dcc70c1129344c15a3d718d938a1450a5ed"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/runtime-originals-r1/part-3/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 5300,
+        "sha256": "2e834a9eceb4098a9dc4c178feb38c977c8c2c42b3338f3aef87ae0bb8d05bf1"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/runtime-originals-r1/part-4/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1078,
+        "sha256": "33c5957560cd3213bebf180b11465a96fe2c6eeeb80c569658978e17d8b9b450"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/runtime-originals-r1/part-5/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 4292,
+        "sha256": "d8aeea6ed54a46552857d6584ea78395d89d675b27794da4656ee109dc4c2d8a"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/runtime-originals-r1/part-2/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 5386,
+        "sha256": "bd58c1dad627f0dc1d8441de0557cc258a3f243544a1d4f2eb629f3a8d2d71d9"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/runtime-originals-r1/part-9/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 2788,
+        "sha256": "7b43c656ff187e223e134df9ce7e1cc367dea55e465777de06e000819dd05d95"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/runtime-originals-r1/part-7/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 3471,
+        "sha256": "edfc725d5ce739bace2091c6543b746ffb4bf608eb3034598e45da589511bbd5"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/runtime-originals-r1/part-1/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1103,
+        "sha256": "d5a15f64c77505ed47a9dc0c1c7ecd65e6fa9b1fc43a0182dc602a6396f0300c"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/runtime-originals-r1/part-6/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 7830,
+        "sha256": "b5db707aeaa31e0d9503a321d6d5632426a46fffbdf164b36cd6d3ad83ffdac7"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/runtime-originals-r1/part-8/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 1956,
+        "sha256": "d4d99b2a8d110b7f871ceca4e18e95a87f89daed0510bbbd003b47352ff16fb8"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/runtime-originals-r1/part-10/result.json"
+    },
+    {
+      "identity": {
+        "bytes": 7444,
+        "sha256": "ba6192fb5e1c6018d82407a30b392ed77208f46823ed2a7a431eb38a06479168"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r2/objects/0600/ba6192fb5e1c6018d82407a30b392ed77208f46823ed2a7a431eb38a06479168"
+    },
+    {
+      "identity": {
+        "bytes": 2793,
+        "sha256": "daa04faac19a8bc77a5ca588c202415d20ff7488ac1fb7d89ecf620edade22c9"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r2/objects/0600/daa04faac19a8bc77a5ca588c202415d20ff7488ac1fb7d89ecf620edade22c9"
+    },
+    {
+      "identity": {
+        "bytes": 3540,
+        "sha256": "d5e9541a4fb6faa3c74675de063da76ec38e986c07b04c5e5acba2a18b8fab37"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r2/objects/0600/d5e9541a4fb6faa3c74675de063da76ec38e986c07b04c5e5acba2a18b8fab37"
+    },
+    {
+      "identity": {
+        "bytes": 1989,
+        "sha256": "a59355e8922ab5712ed6f74fcceb94e389bb563cde16ab9752c37a18c3fbbb83"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r2/objects/0600/a59355e8922ab5712ed6f74fcceb94e389bb563cde16ab9752c37a18c3fbbb83"
+    },
+    {
+      "identity": {
+        "bytes": 4363,
+        "sha256": "97b3efd5aee3c87bb498c08436314351d7649f2837d122e05d5a16e770e6face"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-tool-and-runtime-reconstruction-r1/objects/0600/97b3efd5aee3c87bb498c08436314351d7649f2837d122e05d5a16e770e6face"
+    },
+    {
+      "identity": {
+        "bytes": 2827,
+        "sha256": "30845eb74d0342256861d29adf89c3b9d2a3463ed950fc35eeb5a4e4fac9cd97"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-capture-runtime-reception-r1/objects/0600/30845eb74d0342256861d29adf89c3b9d2a3463ed950fc35eeb5a4e4fac9cd97"
+    }
+  ],
+  "all_original_files_reconstructed_equal": true,
+  "all_qualified_source_files_except_two_metadata_byte_and_mode_identical": true,
+  "arm_and_x64_whole_source_identity_equal": true,
+  "branch": "feature/chain-hia-worker-ingress-flush-update-cargo-arm64-913b",
+  "complete_current_original_artifact_closure": true,
+  "github_hosted_ci_pass_claimed": false,
+  "historical_external_ancestor_reference_materialization_claimed": false,
+  "legacy_packages": 26,
+  "new_qualified_source_files": 6,
+  "open_gates": [
+    "system-io",
+    "persistent-node",
+    "cryptography",
+    "node-integration",
+    "service-budget",
+    "cross-target",
+    "model-loop",
+    "consensus-research",
+    "retirement"
+  ],
+  "original_plan_unchanged": true,
+  "parent": "15c84f8210f9e55fb0a1c215c7fc62c82cd1cb00",
+  "parent_tree": "d795bc9c2a52deaf6c9d2f5645c83206a6984255",
+  "postqualification_code_changes": [],
+  "postqualification_metadata_changes": {
+    "config/hia-migration-additions-v2.json": {
+      "after": {
+        "identity": {
+          "bytes": 302494,
+          "sha256": "0c4b5981ce2e331c8c7dad9934b95c8295c13eaa75d73ae0d6bd1d9a4a5c1718"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/source-overlay-definition-r2/metadata-inverse/after/config/hia-migration-additions-v2.json"
+      },
+      "after_span_hex": "202020202020226869612f706c6174666f726d2f776f726b65725f696e67726573735f666c7573685f7570646174655f616172636836345f76312f656c665f62696e64696e672e7079222c0a202020202020226869612f706c6174666f726d2f776f726b65725f696e67726573735f666c7573685f7570646174655f616172636836345f76312f636172676f2e7079220a202020205d",
+      "before": {
+        "identity": {
+          "bytes": 302424,
+          "sha256": "17b7129e9df5540bc768fc17916049631f2cdc74803962d21414b4fd6faed593"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/source-overlay-definition-r2/metadata-inverse/before/config/hia-migration-additions-v2.json"
+      },
+      "before_span_hex": "202020202020226869612f706c6174666f726d2f776f726b65725f696e67726573735f666c7573685f7570646174655f616172636836345f76312f656c665f62696e64696e672e7079220a202020205d",
+      "complete_inverse_verified": true,
+      "new_git_blob": "7dd1a8d8ef4cd49646c5bc1cfcad9555b3fdb408",
+      "old_git_blob": "02e251b301142d3c1819238dec0d2993d2323020",
+      "qualified_before": {
+        "identity": {
+          "bytes": 302424,
+          "sha256": "17b7129e9df5540bc768fc17916049631f2cdc74803962d21414b4fd6faed593"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/repository/config/hia-migration-additions-v2.json"
+      },
+      "start_byte": 12821
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "after": {
+        "identity": {
+          "bytes": 881928,
+          "sha256": "9acf1651f14612d691b3f8730822a3e78d8beb9a1748379fa49faffd82af743c"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/source-overlay-definition-r2/metadata-inverse/after/config/pon/pq-cross-branch-corpus-v1.json"
+      },
+      "after_span_hex": "22636f6e6669672f6869612d6d6967726174696f6e2d6164646974696f6e732d76322e6a736f6e223a20223764643161386438656634636434393634366335626331636663616439353535623366646234303822",
+      "before": {
+        "identity": {
+          "bytes": 881928,
+          "sha256": "9d690c688a39d67ad04d90a9f58a9d116a67d21cb018ec281a077b43aaa0b7e7"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/source-overlay-definition-r2/metadata-inverse/before/config/pon/pq-cross-branch-corpus-v1.json"
+      },
+      "before_span_hex": "22636f6e6669672f6869612d6d6967726174696f6e2d6164646974696f6e732d76322e6a736f6e223a20223032653235316233303131343264336331383139323338646563306432393933643233323330323022",
+      "complete_inverse_verified": true,
+      "new_git_blob": "7e700c0b2348a67b112185714e60b43ea4a3bd1c",
+      "old_git_blob": "04867f5ab8b7cbd763218cbe5cc34651f37b95ac",
+      "qualified_before": {
+        "identity": {
+          "bytes": 881928,
+          "sha256": "9d690c688a39d67ad04d90a9f58a9d116a67d21cb018ec281a077b43aaa0b7e7"
+        },
+        "mode": 420,
+        "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/repository/config/pon/pq-cross-branch-corpus-v1.json"
+      },
+      "start_byte": 116080
+    }
+  },
+  "product_changed_paths": 36,
+  "product_qualification_reexecuted": false,
+  "publication_actual_runtime_parts": [
+    {
+      "identity": {
+        "bytes": 1952,
+        "sha256": "e291eceea3cb66a70be904bb686e6bb6939031f830be92d4dbeb1cc6a8cdcffb"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/runtime-originals-r1/part-11/result.json"
+    }
+  ],
+  "publication_core_source_count": 10882,
+  "publication_source_map_identity": {
+    "bytes": 2103938,
+    "sha256": "ee7bbfa28946ea64c70441812035eb76eb2c5d75f5653333a7a992f3341ce354"
+  },
+  "qualified_runtime_instructions_unchanged": true,
+  "qualified_source_count": 10882,
+  "qualified_source_map_identity": {
+    "bytes": 2103938,
+    "sha256": "e5a88bf4ab263e75e3413eabbf8f8216677da5c28307c231f083e2028d677ff9"
+  },
+  "qualified_source_root_unchanged": true,
+  "research_targets": [],
+  "retained_original_files": 22305,
+  "retained_unique_objects": 13471,
+  "retired_packages": 0,
+  "schema": "trnm.worker-ingress-flush-update.cargo-published-qualification.v1",
+  "scope": {
+    "actual_build_script_invocations": 149,
+    "arm_complete_worker_suites": 9,
+    "arm_rust_tests": 1377,
+    "arm_strict_three_crate_clippy_runs": 3,
+    "expected_build_script_refusals": 126,
+    "flush_own_objects": 1,
+    "legacy_packages": 26,
+    "native_foundation_only": false,
+    "native_selected_unique_objects": 45,
+    "open_global_gates": 9,
+    "ordinary_worker_cargo_selected_flush": true,
+    "original_ack_tests": 9,
+    "original_flush_tests": 6,
+    "positive_build_script_invocations": 23,
+    "production_activation": false,
+    "retired_packages": 0,
+    "shared_ack_objects": 6,
+    "task_lock_log_ingress_snapshot_owners_remain_original_rust": true,
+    "whole_chain_qualified": false,
+    "whole_flush_qualified": false,
+    "whole_worker_qualified": false,
+    "x64_complete_worker_suites": 6,
+    "x64_rust_tests": 948,
+    "x64_strict_three_crate_clippy_runs": 2
+  },
+  "status": "QUALIFIED_FLUSH_CARGO_AARCH64_WITH_RETAINED_X64_COMPATIBILITY",
+  "unchanged_new_qualified_code_files": 6,
+  "whole_source_map_byte_identical": false
+}

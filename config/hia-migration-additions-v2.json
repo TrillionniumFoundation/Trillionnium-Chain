@@ -207,7 +207,8 @@
       "hia/platform/worker_ingress_flush_update_aarch64_v1/borrowed_operations.py",
       "hia/platform/worker_ingress_flush_update_aarch64_v1/build.py",
       "hia/platform/worker_ingress_flush_update_aarch64_v1/contract.py",
-      "hia/platform/worker_ingress_flush_update_aarch64_v1/elf_binding.py"
+      "hia/platform/worker_ingress_flush_update_aarch64_v1/elf_binding.py",
+      "hia/platform/worker_ingress_flush_update_aarch64_v1/cargo.py"
     ],
     "platform/worker-journal-ack-append": [
       "hia/platform/worker_journal_ack_append_v2/authoring/generate_emitter.py",

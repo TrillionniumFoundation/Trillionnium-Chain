@@ -1,0 +1,6 @@
+
+thread 'main' (44) panicked at crates/trnm-worker-task-state-boundary/decisions_direct_build.rs:96:9:
+assertion `left == right` failed: decisions source mode differs
+  left: 384
+ right: 420
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

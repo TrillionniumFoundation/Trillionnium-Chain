@@ -1,0 +1,6 @@
+
+thread 'main' (86) panicked at crates/trnm-worker-task-state-boundary/ack_append_aarch64_build.rs:100:9:
+assertion `left == right` failed: Ack source mode differs
+  left: 384
+ right: 420
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

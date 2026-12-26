@@ -1,0 +1,895 @@
+{
+  "additional_capture_runtime_originals": 36,
+  "additional_declared_x64_originals": 117,
+  "additional_declared_x64_reference_identities": 121,
+  "additional_qualified_tool_originals": 3,
+  "admitted_file_count": 22236,
+  "all_deduplicated_originals_compared_byte_for_byte": true,
+  "all_original_files_reconstructed_equal": true,
+  "chunk_limit_bytes": 8388608,
+  "complete_current_finite_dependency_closure": true,
+  "complete_original_qualification_and_failure_catalog": {
+    "identity": {
+      "bytes": 1508906,
+      "sha256": "4a1c4decbbdf4d135a1079b982933ac30a22a716aff0d871714b9eab9f3eadda"
+    },
+    "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/complete-current-artifact-admission-r3/complete-result-and-controller-catalog.json",
+    "physical_mode": 384
+  },
+  "current_native_reference_count": 12,
+  "current_qualification_reference_count": 7252,
+  "current_qualifications": {
+    "arm": {
+      "identity": {
+        "bytes": 17841,
+        "sha256": "fb4132bc3ceee953e09d43775de217e58748d5218de537dfd4d23f37a1a07137"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/native-worker-qualification-r2/result.json"
+    },
+    "compiled_build_script_controls": {
+      "identity": {
+        "bytes": 10932,
+        "sha256": "80c0b3b9269a670cb1fae5b02a77e736a98bb426f865bd6d9c064e275ce430ac"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/actual-build-script-controls-r2/result.json"
+    },
+    "x64": {
+      "identity": {
+        "bytes": 736033,
+        "sha256": "d2df8deb3359a49ff94e20945060809b11a989f7fd8cfb89c23ba20210a8c8e9"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r2/objects/0600/d2df8deb3359a49ff94e20945060809b11a989f7fd8cfb89c23ba20210a8c8e9",
+      "physical_mode": 384
+    },
+    "x64_originals": {
+      "identity": {
+        "bytes": 20617,
+        "sha256": "686542609b2513b94929348c0593afc7be90028d9015677b8210534b33e7e05a"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r2/result.json"
+    },
+    "x64_tools_and_capture_runtimes": {
+      "identity": {
+        "bytes": 4911,
+        "sha256": "8b34623e33407d3b133c6193b1103dd768eb1e3d675d04795c46d9cd38beeac6"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-tool-and-runtime-reconstruction-r1/result.json"
+    }
+  },
+  "encoded_unique_bytes": 1278847825,
+  "excluded_duplicate_or_build_cache_directories": [
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/native-worker-qualification-r1/products/proof/boundary-feature-unselected-target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/native-worker-qualification-r1/products/proof/boundary-selected-target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/native-worker-qualification-r1/products/proof/default/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/native-worker-qualification-r1/products/proof/feature-unselected/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/native-worker-qualification-r1/products/proof/selected/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/native-worker-qualification-r2/products/proof/boundary-feature-unselected-target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/native-worker-qualification-r2/products/proof/boundary-selected-target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/native-worker-qualification-r2/products/proof/default/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/native-worker-qualification-r2/products/proof/feature-unselected/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/native-worker-qualification-r2/products/proof/selected/target",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/repository",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/complete-current-artifact-admission-r3",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-capture-runtime-reception-r1/objects",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-declared-reference-reconstruction-r1/objects",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-qualified-evidence-reconstruction-r2/objects",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/x64-tool-and-runtime-reconstruction-r1/objects",
+      "reason": "complete frozen source handled by its full source map; build caches excluded from directory sweep and every declared current reference resolved independently; current collector outputs retained after sealing"
+    }
+  ],
+  "explicit_original_owner_and_test_source_files": 10882,
+  "failure_original_labels": [
+    {
+      "error": "ValueError('actual build-script control command failed')",
+      "label": "qualified-originals/actual-build-script-controls-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "'exit_code'",
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/build-script-control-definition-r1/validate-current-flush-build-scripts.py\", line 109, in <module>\n    need(flush_package[\"native_package\"]==flush_input[\"native_package\"] and len(flush_native[\"commands\"])==8 and all(row[\"exit_code\"]==0 and not row[\"timed_out\"] for row in flush_native[\"commands\"]) and flush_native[\"archive\"]==flush_input[\"archive\"] and flush_native[\"member\"]==flush_input[\"member\"],\"all eight original native Flush package operations\")\n                                                                                                                 ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/build-script-control-definition-r1/validate-current-flush-build-scripts.py\", line 109, in <genexpr>\n    need(flush_package[\"native_package\"]==flush_input[\"native_package\"] and len(flush_native[\"commands\"])==8 and all(row[\"exit_code\"]==0 and not row[\"timed_out\"] for row in flush_native[\"commands\"]) and flush_native[\"archive\"]==flush_input[\"archive\"] and flush_native[\"member\"]==flush_input[\"member\"],\"all eight original native Flush package operations\")\n                                                                                                                     ~~~^^^^^^^^^^^^^\nKeyError: 'exit_code'\n",
+        "type": "KeyError"
+      },
+      "label": "qualified-originals/actual-build-script-controls-r1/products/proof/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual command failed: native-three-profile-full-worker')",
+      "label": "qualified-originals/native-worker-qualification-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "canonical short archive member",
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/worker-cargo-qualification-controls-r1/qualify-three-profile-worker-flush-native.py\", line 254, in <module>\n    flush_members=archive_support.archive_members(flush_archive)\n  File \"/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/repository/hia/platform/worker_clock_aarch64_v1/static_build.py\", line 131, in archive_members\n    need(name.endswith(\"/\") and name not in (\"//\",) and name[:-1] not in members,\"canonical short archive member\")\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-aarch64-cargo-product-c-r1/repository/hia/platform/worker_clock_aarch64_v1/static_build.py\", line 43, in need\n    if not value:raise ValueError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: canonical short archive member\n",
+        "type": "ValueError"
+      },
+      "label": "qualified-originals/native-worker-qualification-r1/products/proof/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('original project gate original-preflight-before')",
+      "label": "qualified-originals/x64-metadata-import-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('original project preflight')",
+      "label": "qualified-originals/fresh-actual-slice-emission-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": null,
+      "label": "external-controls/complete-current-artifact-admission-r1/result.json",
+      "status": "CURRENT_FLUSH_ARTIFACT_REFERENCES_INCOMPLETE"
+    },
+    {
+      "error": "ValueError('actual complete Cargo metadata installation')",
+      "label": "external-controls/runtime-originals-r1/part-3/source-chain-r2/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('original project gate original-preflight-before')",
+      "label": "external-controls/runtime-originals-r1/part-4/metadata-import-r1-preflight-failure/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual command failed: native-three-profile-full-worker')",
+      "label": "external-controls/runtime-originals-r1/part-4/native-matrix-r1-archive-observation-failure/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": null,
+      "label": "external-controls/runtime-originals-r1/part-9/current-artifact-admission-missing-122/subject.json",
+      "status": "CURRENT_FLUSH_ARTIFACT_REFERENCES_INCOMPLETE"
+    },
+    {
+      "error": "ValueError('original project preflight')",
+      "label": "external-controls/runtime-originals-r1/part-1/fresh-emission-r1/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual format command failed: 00-canonical-format')",
+      "label": "external-controls/runtime-originals-r1/part-1/source-definition-r1/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual build-script control command failed')",
+      "label": "external-controls/runtime-originals-r1/part-6/flush-build-script-controls-r1-interface-failure/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('entire actual manifest source identity PROJECT_BOUNDARY.json')",
+      "label": "external-controls/runtime-originals-r1/part-8/manifest-interface-definition-failure/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('ordinary exact original POSIX mode')",
+      "label": "external-controls/runtime-originals-r1/part-8/original-mode-interface-refusal/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "TypeError(\"'NoneType' object is not subscriptable\")",
+      "label": "external-controls/runtime-originals-r1/part-10/inventory-controller-local-name-collision/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual complete Cargo metadata installation')",
+      "label": "external-controls/complete-pre-x64-source-chain-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('entire actual manifest source identity PROJECT_BOUNDARY.json')",
+      "label": "external-controls/source-overlay-definition-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('actual format command failed: 00-canonical-format')",
+      "label": "external-controls/source-definition-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": null,
+      "label": "external-controls/x64-declared-reference-scp-r1/incoming/capture-result.json",
+      "status": "FIXED_DESKTOP_REFERENCE_CAPTURE_INCOMPLETE"
+    },
+    {
+      "error": "TypeError(\"'NoneType' object is not subscriptable\")",
+      "label": "external-controls/complete-current-artifact-admission-r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('ordinary exact original POSIX mode')",
+      "label": "external-controls/x64-qualified-evidence-reconstruction-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "command returned nonzero: default-ordinary-build",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_directory_sync_v1/qualify_node.py\", line 145, in main\n    report[\"modes\"][mode] = futures[mode].result()\n                            ~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 450, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 395, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 86, in run\n    result = ctx.run(self.task)\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 73, in run\n    return fn(*args, **kwargs)\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/qualify.py\", line 178, in execute_mode\n    raw = commands.run(mode + \"-\" + actions[role], cargo_argv(root, settings[\"rust_bin\"], mode, actions[role]), build_env)\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/qualification_common.py\", line 708, in run\n    require(returncode == 0, \"command returned nonzero: \" + label)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/node_init_elf.py\", line 32, in require\n    raise ValueError(diagnostic)\nValueError: command returned nonzero: default-ordinary-build\n",
+        "type": "ValueError"
+      },
+      "label": "qualified-complete-source/hia/qualification/node-directory-sync-20261223-c9ac/ordinary-r1-failure.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "selected build native archive path is missing or duplicated",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_directory_sync_v1/qualify_node.py\", line 145, in main\n    report[\"modes\"][mode] = futures[mode].result()\n                            ~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 443, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/concurrent/futures/_base.py\", line 395, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 86, in run\n    result = ctx.run(self.task)\n  File \"/usr/lib/python3.14/concurrent/futures/thread.py\", line 73, in run\n    return fn(*args, **kwargs)\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/qualify.py\", line 188, in execute_mode\n    bindings.append(build_binding(rows, metadata, mode, Path(build_env[\"CARGO_TARGET_DIR\"]), archive, role_evidence))\n                    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/qualify.py\", line 95, in build_binding\n    require(len(candidates) == 1, \"selected build native archive path is missing or duplicated\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/chain-hia-c9ac-20261223/hia/platform/node_init_cleanup_v1/node_init_elf.py\", line 32, in require\n    raise ValueError(diagnostic)\nValueError: selected build native archive path is missing or duplicated\n",
+        "type": "ValueError"
+      },
+      "label": "qualified-complete-source/hia/qualification/node-directory-sync-20261223-c9ac/ordinary-r2-failure.json",
+      "status": "FAIL"
+    },
+    {
+      "error": null,
+      "label": "qualified-complete-source/hia/qualification/worker-audit-format-20261223-c9ac/failures/r2/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "'exit_code'",
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/build-script-control-definition-r1/validate-current-flush-build-scripts.py\", line 109, in <module>\n    need(flush_package[\"native_package\"]==flush_input[\"native_package\"] and len(flush_native[\"commands\"])==8 and all(row[\"exit_code\"]==0 and not row[\"timed_out\"] for row in flush_native[\"commands\"]) and flush_native[\"archive\"]==flush_input[\"archive\"] and flush_native[\"member\"]==flush_input[\"member\"],\"all eight original native Flush package operations\")\n                                                                                                                 ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/qianqi/chain-hia-913b-worker-ingress-flush-update-cargo-controls-c-r1/build-script-control-definition-r1/validate-current-flush-build-scripts.py\", line 109, in <genexpr>\n    need(flush_package[\"native_package\"]==flush_input[\"native_package\"] and len(flush_native[\"commands\"])==8 and all(row[\"exit_code\"]==0 and not row[\"timed_out\"] for row in flush_native[\"commands\"]) and flush_native[\"archive\"]==flush_input[\"archive\"] and flush_native[\"member\"]==flush_input[\"member\"],\"all eight original native Flush package operations\")\n                                                                                                                     ~~~^^^^^^^^^^^^^\nKeyError: 'exit_code'\n",
+        "type": "KeyError"
+      },
+      "label": "limited-peer-00/observed-sources/native-controls-r1-failure.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('entire original command record')",
+      "label": "retained-x64/02525/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete original expected command result')",
+      "label": "retained-x64/02530/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('canonical independent input: /data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/retained-x64-qualification-r1/boundary-feature-unselected-target/debug/build/generic-array-c61903c61fac97ae/build-script-build')",
+      "label": "retained-x64/02536/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('Ingress update source or complete authoring provenance differs')",
+      "label": "retained-x64/02644/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('full exact source .gitattributes')",
+      "label": "retained-x64/03269/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('Ingress update source or complete authoring provenance differs')",
+      "label": "retained-x64/03299/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "label": "retained-x64/03424/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('full exact source .gitattributes')",
+      "label": "retained-x64/03447/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": {
+        "message": "'source_root'",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-913b-worker-ack-aarch64-cargo-x64-r1/retained-x64-qualification-controls-r1/qualify-retained-x64-seven.py\", line 138, in <module>\n    need(admission[\"status\"]==\"CURRENT_ARM_ACK_SOURCE_10833_ADMITTED_FOR_ORIGINAL_X64_PRODUCERS\" and admission[\"source_root\"]==str(ROOT) and admission[\"source_count\"]==10833 and admission[\"base\"]==\"cec8cf560a2c4e4f3b90593f84a82670e425f4ab\" and admission[\"tree\"]==\"6385ce7b74ead3a4086bce7e4a48552ab2c5cf0f\" and admission[\"all_sources_equal_to_actual_mac_snapshot\"] and admission[\"original_index_unchanged\"],\"complete actual current source and original CEC parent\")\n                                                                                                     ~~~~~~~~~^^^^^^^^^^^^^^^\nKeyError: 'source_root'\n",
+        "type": "KeyError"
+      },
+      "label": "retained-x64/03514/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('canonical independent input: /data/chain-hia-913b-worker-ingress-flush-update-cargo-x64-c-r1/retained-x64-qualification-r1/boundary-feature-unselected-target/debug/build/generic-array-c61903c61fac97ae/build-script-build')",
+      "label": "retained-x64-supplement/00031/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('entire original command record')",
+      "label": "retained-x64-supplement/00046/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete original expected command result')",
+      "label": "retained-x64-supplement/00061/subject.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('whole original v5 manifest except source table unchanged')",
+      "label": "retained-x64-declared/00052/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('only four actual linker output coordinates differ across full original proofs')",
+      "label": "retained-x64-declared/00053/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": null,
+      "label": "retained-x64-capture-runtimes/00014/subject.json",
+      "status": "FIXED_DESKTOP_REFERENCE_CAPTURE_INCOMPLETE"
+    }
+  ],
+  "files_count": 22305,
+  "files_shards": [
+    {
+      "identity": {
+        "bytes": 189189,
+        "sha256": "e9b67a8cd580c3a80f4e5aac76ba6e3bd66f0c449a89a2456d91be209547b869"
+      },
+      "path": "manifests/files-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 215729,
+        "sha256": "6003bdab3bfa1ec34782a8c54a52ee9b640d74d5815323d7a40a1e2ad307f759"
+      },
+      "path": "manifests/files-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 208474,
+        "sha256": "879f62a78c4bb4fb80b3d2ce48c22f9048b61285a38ba5918c19f2571a952aff"
+      },
+      "path": "manifests/files-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 201944,
+        "sha256": "fc5868d900073fa9ee6adefac8c15f2a0f1449f6fc398ba62d3a8a51ba5aeafc"
+      },
+      "path": "manifests/files-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 202482,
+        "sha256": "18a7ddd4cd661913e2de3133c1dc5c9dc9cee6decc2f7e576c5e3c0ab21b52e4"
+      },
+      "path": "manifests/files-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 205068,
+        "sha256": "ef3cddb127b3621b4d8b3223386bbfa08db98540dc30e341651c8879cd2168a0"
+      },
+      "path": "manifests/files-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 205456,
+        "sha256": "463ccdcc6b74025033bfa3315f62fa59bf2851a643d821e595a72f6871d7e585"
+      },
+      "path": "manifests/files-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 202503,
+        "sha256": "8d4a07beccf4f57c116fb23db1f58167b8cd522e5cc3c74ac0d94fa4918789b0"
+      },
+      "path": "manifests/files-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 205390,
+        "sha256": "dcc80e976d38d697b0c9684bde9d0c8dbc71d2d556e05a57f5781c5eab7698fd"
+      },
+      "path": "manifests/files-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 200147,
+        "sha256": "2e869fd9148661e84d3e9f6e76ea8ad3cd9235ae5b2e7cf8f26e23bb97800a1e"
+      },
+      "path": "manifests/files-00009.json"
+    },
+    {
+      "identity": {
+        "bytes": 199662,
+        "sha256": "d33ee23521ebb049e660dd3fe3bd1d42dd0a18434ba9b5fe9735ea8c32db94cd"
+      },
+      "path": "manifests/files-00010.json"
+    },
+    {
+      "identity": {
+        "bytes": 202557,
+        "sha256": "92912a77eee1355f6cc8c1fe128126579776a08af311514b6d7233a2b235df39"
+      },
+      "path": "manifests/files-00011.json"
+    },
+    {
+      "identity": {
+        "bytes": 205806,
+        "sha256": "31fbeef4cda59180f94727a71cd4ab558d4ab53350fbb7e046f05ba94dee0615"
+      },
+      "path": "manifests/files-00012.json"
+    },
+    {
+      "identity": {
+        "bytes": 220750,
+        "sha256": "b836246b0b32c0c35d2ba79cc37ab86e81c875a7117dcf08237524f4ff3dd576"
+      },
+      "path": "manifests/files-00013.json"
+    },
+    {
+      "identity": {
+        "bytes": 213917,
+        "sha256": "5872b2452485099a1f3d1ccf4d277e579ed937ec5a2c1305771097ca26864cdb"
+      },
+      "path": "manifests/files-00014.json"
+    },
+    {
+      "identity": {
+        "bytes": 218294,
+        "sha256": "2ecfa8c6c80aea5d73b9203085166f5841707d2c470446f465d68146dc8c0fcb"
+      },
+      "path": "manifests/files-00015.json"
+    },
+    {
+      "identity": {
+        "bytes": 205677,
+        "sha256": "93e34a8db3944921a5d9adc6a859116896ba0cf8ab96273d23b19d2f8ce92bd6"
+      },
+      "path": "manifests/files-00016.json"
+    },
+    {
+      "identity": {
+        "bytes": 197762,
+        "sha256": "3e1501d98edab0145b6d1a77c7b09092ff0e40e2e7f56b598bcbd7aa968800b3"
+      },
+      "path": "manifests/files-00017.json"
+    },
+    {
+      "identity": {
+        "bytes": 197657,
+        "sha256": "566ad6263cf0a5991286f7997bd4bdbb4b2d71c73f437db0092490476410471f"
+      },
+      "path": "manifests/files-00018.json"
+    },
+    {
+      "identity": {
+        "bytes": 197888,
+        "sha256": "04f8c9b852b5fa1210c2ad034a963be9bb446f08e7d13f423fa86157b87b64c0"
+      },
+      "path": "manifests/files-00019.json"
+    },
+    {
+      "identity": {
+        "bytes": 197429,
+        "sha256": "0cd4a6ab323b4d514b5156a8fde9fef51ee6ef632323e7c2265742aa3520c926"
+      },
+      "path": "manifests/files-00020.json"
+    },
+    {
+      "identity": {
+        "bytes": 198100,
+        "sha256": "962f12f0cd0fe65b8962b4d491a8edf75fb3eed0304e77828fa2a374b3f3e5e2"
+      },
+      "path": "manifests/files-00021.json"
+    },
+    {
+      "identity": {
+        "bytes": 213030,
+        "sha256": "80592e5bbc3f55135e246aeb4fc28eb18ffed62002af4ce98fcc9ad34df57f68"
+      },
+      "path": "manifests/files-00022.json"
+    },
+    {
+      "identity": {
+        "bytes": 210463,
+        "sha256": "e923d6a76feed0222a968d4f52db2612a8ae4f01202672c9947668601cc9abc1"
+      },
+      "path": "manifests/files-00023.json"
+    },
+    {
+      "identity": {
+        "bytes": 209691,
+        "sha256": "20b1b53ecf5f4d638c4bf8f5bcd3c0885344be627d3a4de16588b1c8a302ac2c"
+      },
+      "path": "manifests/files-00024.json"
+    },
+    {
+      "identity": {
+        "bytes": 216082,
+        "sha256": "5f0a01c754c66c45a43dfea5a4a870dbe3cc6be614cfa6367979d8e5099f25ff"
+      },
+      "path": "manifests/files-00025.json"
+    },
+    {
+      "identity": {
+        "bytes": 222426,
+        "sha256": "b2f8d7ae2e285b10d34f33e5d20d55f53ec1d41feb2751476190856ec48ee73c"
+      },
+      "path": "manifests/files-00026.json"
+    },
+    {
+      "identity": {
+        "bytes": 225941,
+        "sha256": "afe1ff79d0cc673035957d76ba6c5b1302dee5ff08e6e493c47a8c0c160dd2e9"
+      },
+      "path": "manifests/files-00027.json"
+    },
+    {
+      "identity": {
+        "bytes": 229988,
+        "sha256": "a980b8010975cde3430439d183c1ad29795d2c01affdf0e403fa0d9ddb3710ee"
+      },
+      "path": "manifests/files-00028.json"
+    },
+    {
+      "identity": {
+        "bytes": 215409,
+        "sha256": "0447ed398ce90e9d675f6d1c824cd137a1017d68c1524e54f2614b61734bbe8a"
+      },
+      "path": "manifests/files-00029.json"
+    },
+    {
+      "identity": {
+        "bytes": 219761,
+        "sha256": "34eed90fa8d3b7d52f42d31a0c7d3b31cb290cf45c007930191e35c515b94a04"
+      },
+      "path": "manifests/files-00030.json"
+    },
+    {
+      "identity": {
+        "bytes": 215942,
+        "sha256": "edd78be6798acfdb897fe4e2e022bd88692ab817b5f06e67b5c3668a2b7b6205"
+      },
+      "path": "manifests/files-00031.json"
+    },
+    {
+      "identity": {
+        "bytes": 221160,
+        "sha256": "47868ec664d9a447da4585530453197d04fad57b98c10cb6113e3f29fbf13580"
+      },
+      "path": "manifests/files-00032.json"
+    },
+    {
+      "identity": {
+        "bytes": 221110,
+        "sha256": "571a42308be27f2cc0284ba06ca2f8505be55aab33fadd93fcae47f75f506870"
+      },
+      "path": "manifests/files-00033.json"
+    },
+    {
+      "identity": {
+        "bytes": 220559,
+        "sha256": "7463641e3bad3599b4c4ea4d3a40b3e27bbcf776fcee462226fc9e08ac44825a"
+      },
+      "path": "manifests/files-00034.json"
+    },
+    {
+      "identity": {
+        "bytes": 221133,
+        "sha256": "8e89bb5cf4a58ee62c2c9dda3cb44140ec5425365d8c33394bbf5ffe31d7b4a3"
+      },
+      "path": "manifests/files-00035.json"
+    },
+    {
+      "identity": {
+        "bytes": 221154,
+        "sha256": "1a499bd0c4e593eaceee5a6a166ee72408fdeab9793f8b08a612ecc52a4f1ecb"
+      },
+      "path": "manifests/files-00036.json"
+    },
+    {
+      "identity": {
+        "bytes": 185198,
+        "sha256": "b92cbe805dbcd6dada204369f17589d57d94d66f9004ef9b6e67a111f993b93d"
+      },
+      "path": "manifests/files-00037.json"
+    },
+    {
+      "identity": {
+        "bytes": 177648,
+        "sha256": "94ac1cedea614d5c9727f71acddf9a7a87b2150e6421f91a56baac52863fde76"
+      },
+      "path": "manifests/files-00038.json"
+    },
+    {
+      "identity": {
+        "bytes": 178462,
+        "sha256": "603ab183f213f3e5162d5263426829b19f7e67baf92e8f053b1454887ab95b99"
+      },
+      "path": "manifests/files-00039.json"
+    },
+    {
+      "identity": {
+        "bytes": 179960,
+        "sha256": "b79ba4a5a0fb818d2f2e9f0b275b415d0d59220664caee06fcd8a46d53548171"
+      },
+      "path": "manifests/files-00040.json"
+    },
+    {
+      "identity": {
+        "bytes": 187716,
+        "sha256": "20897db836789580b8d0fe79857ddb583b4a0950133aad306c9d8084f95c3c77"
+      },
+      "path": "manifests/files-00041.json"
+    },
+    {
+      "identity": {
+        "bytes": 184285,
+        "sha256": "9b21e03c9003623066b5efa989f323a4c865ee755b5e950ff9595ad97865210b"
+      },
+      "path": "manifests/files-00042.json"
+    },
+    {
+      "identity": {
+        "bytes": 177546,
+        "sha256": "01e61790789d98de4f4eb69e50bfd8d6b316118e2e8f66ea307090fd00e47114"
+      },
+      "path": "manifests/files-00043.json"
+    },
+    {
+      "identity": {
+        "bytes": 108733,
+        "sha256": "a61f535ce097d5effca13c550feb6f65ed2a401fa3b5a14e450ccd93647d900d"
+      },
+      "path": "manifests/files-00044.json"
+    }
+  ],
+  "frozen_original_evidence_file_count": 5501,
+  "historical_external_ancestor_reference_materialization_claimed": false,
+  "missing_historical_original_paths_resolved_by_exact_immutable_elf": 4,
+  "new_git_file_limit_bytes": 16777216,
+  "objects_count": 13471,
+  "objects_shards": [
+    {
+      "identity": {
+        "bytes": 364294,
+        "sha256": "857bf7f76cdc741c87a3fafad046b6cc3bd7bc4c3662b631d152faae1d20c7bd"
+      },
+      "path": "manifests/objects-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 363590,
+        "sha256": "b0af580ae8f13a56d5b8f00117752260569132309a71b36473123e3a759c2694"
+      },
+      "path": "manifests/objects-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 364302,
+        "sha256": "703db8fff104d2cd2facd6c674e542272a3f275ea30d2d94c7cf965b0fd5a47c"
+      },
+      "path": "manifests/objects-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 363646,
+        "sha256": "698718a6f2fbe7a92c29d6b7d7d6d8d1c0bfb1339758a0292c22e6a01e7fe6b9"
+      },
+      "path": "manifests/objects-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 364228,
+        "sha256": "c7b86475355f05c1eee01c39383d7f216595a92c11546aaff0406a670d1c9b47"
+      },
+      "path": "manifests/objects-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 363668,
+        "sha256": "756d8ec54246e2a4e2552cd1fa158d03aea19d2f00a75722b2e1132e515a9597"
+      },
+      "path": "manifests/objects-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 364863,
+        "sha256": "89fb31dba453b23448ab4d3d6d478c66e3133ab4d8706c5e8afbe6f1d4377b76"
+      },
+      "path": "manifests/objects-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 375332,
+        "sha256": "f4f95527c7528bf32253385f32c87904237e2cfac1add95c78d90f66c1eebd5b"
+      },
+      "path": "manifests/objects-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 363588,
+        "sha256": "76be00ac3d5b62df6ca5d83f18804227cfdd360753660f9da017f1d5d59c0269"
+      },
+      "path": "manifests/objects-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 364569,
+        "sha256": "1fdc2fd0727e21f8f8a66fc944d393ed0503441b7e581e3884b6f63aa0de57b4"
+      },
+      "path": "manifests/objects-00009.json"
+    },
+    {
+      "identity": {
+        "bytes": 369659,
+        "sha256": "47ef4f7406c37d42878a0adaa5a2a0a610d0cd882f43b665776a9f5d7314af20"
+      },
+      "path": "manifests/objects-00010.json"
+    },
+    {
+      "identity": {
+        "bytes": 364030,
+        "sha256": "e744f0c5c9db829f41c75e2f766c0821045719de143c7882d6ed8aeb1d07bb19"
+      },
+      "path": "manifests/objects-00011.json"
+    },
+    {
+      "identity": {
+        "bytes": 365535,
+        "sha256": "f593bbe40407c85d699a57b160e54ef5f0d5f6cf13c5499cce2b6a69013baa62"
+      },
+      "path": "manifests/objects-00012.json"
+    },
+    {
+      "identity": {
+        "bytes": 363886,
+        "sha256": "f75bae3e23f569460cdc6d0776a9814de8366a307922bbc0ee4e0640a29921ae"
+      },
+      "path": "manifests/objects-00013.json"
+    },
+    {
+      "identity": {
+        "bytes": 364610,
+        "sha256": "e1a03aba7b701eda3807a29239ebb395dab2f857549f2508e3b7a976a3f9dcba"
+      },
+      "path": "manifests/objects-00014.json"
+    },
+    {
+      "identity": {
+        "bytes": 366837,
+        "sha256": "1c4dd2f2c33171b5a6d1edbb784bade4bd54a94d176719592f044af89b1d1e94"
+      },
+      "path": "manifests/objects-00015.json"
+    },
+    {
+      "identity": {
+        "bytes": 363584,
+        "sha256": "13d34ddc0d248d593865b5d82401be2e382c31ee13d14c289fd89286a177f4b0"
+      },
+      "path": "manifests/objects-00016.json"
+    },
+    {
+      "identity": {
+        "bytes": 365771,
+        "sha256": "95f64f51717a288bb13e48f95afd40484ffe5bea23fa4d32811b64bc53f3fc53"
+      },
+      "path": "manifests/objects-00017.json"
+    },
+    {
+      "identity": {
+        "bytes": 363625,
+        "sha256": "a1cef8d1aef897a6f869d205ad83338beb35853a9f4f1b4b49a9ba920c202756"
+      },
+      "path": "manifests/objects-00018.json"
+    },
+    {
+      "identity": {
+        "bytes": 363633,
+        "sha256": "109da961dcdf34835e21b85f137d10fa0a6a7994ccb09054747e65e39346e898"
+      },
+      "path": "manifests/objects-00019.json"
+    },
+    {
+      "identity": {
+        "bytes": 363929,
+        "sha256": "25d4c07c7b5433dfa429b72bd0cb49266895f47fe56263198f1a54b40d19d426"
+      },
+      "path": "manifests/objects-00020.json"
+    },
+    {
+      "identity": {
+        "bytes": 364299,
+        "sha256": "82c4c144e7777c5dd3c0feb7333c606700a7863a3954906a5b8a12aede84e664"
+      },
+      "path": "manifests/objects-00021.json"
+    },
+    {
+      "identity": {
+        "bytes": 363546,
+        "sha256": "c61d348c2527306adf277b4522b3dde30dda20acf2164e39d000f4a315df6a49"
+      },
+      "path": "manifests/objects-00022.json"
+    },
+    {
+      "identity": {
+        "bytes": 364227,
+        "sha256": "dfd6a4935b1dee23376b8e0b8e434820e00570ca61edd95a3806d54a2355c4fc"
+      },
+      "path": "manifests/objects-00023.json"
+    },
+    {
+      "identity": {
+        "bytes": 363978,
+        "sha256": "0a6d15d2c48c40255acf0f4ff23030052421ca1f99d2218c426480765b524fae"
+      },
+      "path": "manifests/objects-00024.json"
+    },
+    {
+      "identity": {
+        "bytes": 363921,
+        "sha256": "0db7acef2413bdb252e2c185d9f2cc7a6aa9294d88534949d2f6e819e6a75f70"
+      },
+      "path": "manifests/objects-00025.json"
+    },
+    {
+      "identity": {
+        "bytes": 342544,
+        "sha256": "21dd0269e5e4d7e7115f63d31aee0f8a2df24c52183c6b2998a871d7b4379462"
+      },
+      "path": "manifests/objects-00026.json"
+    }
+  ],
+  "original_deb_archives_preserve_package_symlink_topology": true,
+  "original_file_bytes": 4967708629,
+  "original_linux_and_host_mode_views_retained": true,
+  "publication_source_map_identity": {
+    "bytes": 2103938,
+    "sha256": "ee7bbfa28946ea64c70441812035eb76eb2c5d75f5653333a7a992f3341ce354"
+  },
+  "qualified_source_map_identity": {
+    "bytes": 2103938,
+    "sha256": "e5a88bf4ab263e75e3413eabbf8f8216677da5c28307c231f083e2028d677ff9"
+  },
+  "raw_unique_bytes": 2774319707,
+  "research_targets": [],
+  "retained_native_input_originals": 7,
+  "schema": "trnm.worker-ingress-flush-update.complete-original-artifacts.v1",
+  "supplemental_qualified_tool_originals": 6,
+  "x64_original_file_count": 3516,
+  "x64_supplement_file_count": 72
+}

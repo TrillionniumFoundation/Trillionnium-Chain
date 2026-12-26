@@ -1,0 +1,6 @@
+
+thread 'main' (2732650) panicked at crates/trnm-worker-task-state-boundary/clock_build.rs:135:5:
+assertion `left == right` failed: unsupported Worker decisions profile
+  left: "unsupported"
+ right: "selfhost"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
