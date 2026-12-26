@@ -1,0 +1,35 @@
+{
+  "revision": "dfb969467ffb9bef9aa21f84b6130dc950de2489",
+  "native_tree": "a60131473c1c9e2780703eec8b4c58e192b174ce",
+  "executables": [
+    {
+      "target": "local_mempool",
+      "file": "release/deps/local_mempool-762123227f35b295",
+      "sha256": "e100f21813618833da35a9b8d806bbf574d942a6a9207383d57b14b54056532b",
+      "exact": "cache_gc_supports_4500_actual_signed_raws_beyond_v1_lifetime_with_bounded_retained_pool",
+      "output": "LOCAL_POOL_V2_EVIDENCE_DIR",
+      "dir": "pool"
+    },
+    {
+      "target": "evaluation_round_observation",
+      "file": "release/deps/evaluation_round_observation-337e97d0cb3144ce",
+      "sha256": "97ce65ad8ee0152154226618e38d384d664c67cd07fe50be6fe6fc7d3c7d286c",
+      "exact": "actual_long_chain_round_close_archive_restart_fork_and_cli",
+      "output": "EVALUATION_ROUND_OBSERVATION_EVIDENCE_DIR",
+      "dir": "eval"
+    },
+    {
+      "target": "task_lifecycle_v4",
+      "file": "release/deps/task_lifecycle_v4-bc10bfe92a33ab87",
+      "sha256": "68253bf4efaaeb401165aafe76526ee1c08d3deedcfcf2292585797ab9b94ef6",
+      "exact": "actual_900_preview_905_delayed_inclusion_999_reorg_preserves_certificate_and_local_prune",
+      "output": "TRNM_V4_OVERLAP_RECEIPTS",
+      "dir": "renew"
+    },
+    {
+      "target": "trnm-pon-node",
+      "file": "release/trnm-pon-node",
+      "sha256": "18c27ad621cc3d147e86abb5e5525a091ad7a721a3994efeaad9b8835c27c7d3"
+    }
+  ]
+}
