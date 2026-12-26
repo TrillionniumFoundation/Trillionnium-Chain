@@ -1,0 +1,85 @@
+--- a/scripts/ci/w1_native_controls.py
++++ b/scripts/ci/w1_native_controls.py
+@@ -76,4 +76,6 @@
+                       'ignored': {}},
+  'history-import-tests': {'passed': ['ingress::history_import::tests::actual_detached_m06_cannot_continue_after_original_cpu_account_is_fenced',
++                                     'ingress::history_import::tests::admission_attribution_controls::actual_admission_observation_keeps_callback_sequence_and_cancellation_rollback',
++                                     'ingress::history_import::tests::admission_attribution_controls::actual_admission_unwind_remains_rollback_and_never_reports_commit_success',
+                                      'ingress::history_import::tests::committed_history_keeps_original_deadline_inside_native_activation',
+                                      'ingress::history_import::tests::concurrent_false_product_wrong_root_and_honest_history_share_one_account',
+--- a/scripts/ci/w1_native_rosters_v1.json
++++ b/scripts/ci/w1_native_rosters_v1.json
+@@ -37,4 +37,6 @@
+     "names": [
+       "ingress::history_import::tests::actual_detached_m06_cannot_continue_after_original_cpu_account_is_fenced",
++      "ingress::history_import::tests::admission_attribution_controls::actual_admission_observation_keeps_callback_sequence_and_cancellation_rollback",
++      "ingress::history_import::tests::admission_attribution_controls::actual_admission_unwind_remains_rollback_and_never_reports_commit_success",
+       "ingress::history_import::tests::committed_history_keeps_original_deadline_inside_native_activation",
+       "ingress::history_import::tests::concurrent_false_product_wrong_root_and_honest_history_share_one_account",
+--- a/scripts/ci/test_w1_factorial_native_gate.py
++++ b/scripts/ci/test_w1_factorial_native_gate.py
+@@ -23,7 +23,9 @@
+     "factorial-kernel-tests": (19, 0), "factorial-example-tests": (11, 0),
+     "header-binding-tests": (1, 0), "history-w1-tests": (5, 0),
+-    "history-import-tests": (42, 1), "cpu-completion-tests": (11, 0),
++    "history-import-tests": (44, 1), "cpu-completion-tests": (11, 0),
+ }
+ HISTORY = [
++    "admission_attribution_controls::actual_admission_observation_keeps_callback_sequence_and_cancellation_rollback",
++    "admission_attribution_controls::actual_admission_unwind_remains_rollback_and_never_reports_commit_success",
+     "deadline_controls::final_resource_completion_preserves_error_priority_and_original_deadline",
+     "deadline_controls::final_resource_expiry_keeps_committed_history_and_settled_cpu",
+@@ -125,9 +127,10 @@
+             ignored = len(roster['ignored'])
+             self.assertEqual(COUNTS[suite], (len(roster['names']) - ignored, ignored))
+-        # Integrated source registration: 43 cases, one original child.
++        # Integrated source registration: 45 cases, one original child.
+         history_root = ROOT / 'trillionnium/crates/trnm-pon-node/src/ingress'
+         actual = []
+         for filename, module in (
+                 ('history_import_tests.rs', ''),
++                ('history_admission_attribution_tests.rs', 'admission_attribution_controls::'),
+                 ('history_import_deadline_tests.rs', 'deadline_controls::'),
+                 ('history_import_detached_budget_tests.rs', 'detached_budget_controls::')):
+@@ -135,8 +138,8 @@
+                        re.findall(r'#\[test\]\s+(?:#\[[^\]]+\]\s+)*fn (\w+)',
+                                   (history_root / filename).read_text())]
+-        self.assertEqual(len(actual), 43)
++        self.assertEqual(len(actual), 45)
+         self.assertCountEqual(actual, ROSTERS['history-import']['names'])
+         history = ROSTERS['history-import']
+-        self.assertEqual(len(history['names']), 43)
++        self.assertEqual(len(history['names']), 45)
+         self.assertEqual(history['ignored'], [
+             'ingress::history_import::tests::history_kill_cut_child'])
+@@ -208,4 +211,6 @@
+         detached = source_names(NODE + "src/ingress/history_import_detached_budget_tests.rs",
+                                 "ingress::history_import::tests::detached_budget_controls::")
++        admission = source_names(NODE + "src/ingress/history_admission_attribution_tests.rs",
++                                 "ingress::history_import::tests::admission_attribution_controls::")
+         expected = {
+             "legal-native-controls": shared | source_names(
+@@ -219,5 +224,5 @@
+             "header-binding-tests": source_names(NODE + "tests/work_header_binding.rs", ""),
+             "history-w1-tests": {name for name in history if name.split("::")[-1].startswith("history_w1_")},
+-            "history-import-tests": history | deadline | detached,
++            "history-import-tests": history | deadline | detached | admission,
+             "cpu-completion-tests": source_names(
+                 NODE + "src/ingress/public_v3/scalar_cpu_completion_tests.rs",
+@@ -304,9 +309,11 @@
+         for suite, old, current in (("legal-native-controls", 8, 13),
+                                     ("factorial-example-tests", 6, 11),
+-                                    ("history-import-tests", 28, 42),
+-                                    ("history-import-tests", 33, 42),
+-                                    ("history-import-tests", 38, 42),
+-                                    ("history-import-tests", 40, 42),
+-                                    ("history-import-tests", 41, 42),
++                                    ("history-import-tests", 28, 44),
++                                    ("history-import-tests", 33, 44),
++                                    ("history-import-tests", 38, 44),
++                                    ("history-import-tests", 40, 44),
++                                    ("history-import-tests", 41, 44),
++                                    ("history-import-tests", 42, 44),
++                                    ("history-import-tests", 43, 44),
+                                     ("factorial-kernel-tests", 14, 19)):
+             self.rejects(suite, self.logs[suite].replace(f"{current} passed;", f"{old} passed;"))
