@@ -1,0 +1,111 @@
+{
+  "binary_sha256": "583a2a0d79e7ed11ff290205d0e491441444f53dbec05a2ebd25f6f50768b5dc",
+  "cargo": [
+    "cargo",
+    "build",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--locked",
+    "--offline",
+    "--profile",
+    "test",
+    "-p",
+    "trnm-pon-node",
+    "--lib",
+    "--message-format=json-render-diagnostics"
+  ],
+  "flags": [
+    "--edition",
+    "2021",
+    "-C",
+    "opt-level=2",
+    "-C",
+    "codegen-units=1",
+    "-C",
+    "debug-assertions=yes",
+    "-C",
+    "overflow-checks=yes",
+    "-C",
+    "debuginfo=0"
+  ],
+  "inputs": {
+    "build_helper": "9545927c737801c2735f391bfddf07f462854221ae4f2640774f35afa63a90eb",
+    "caller": "3f6465e836d8a02b3dd3080502649c5d2527fd9b934524f02f464a3e1584a31c",
+    "driver": "76d27dafc1236fbb96004685c802c2e34d1b2f344585d84f1447825916525115",
+    "pins": {
+      "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+      "tests/experiments/two_node_replay/replay.rs": "80acf0cb1c0716420e44887b4a94a6981039a77ff53c8c150a5a90dc7354d1f8",
+      "trillionnium/Cargo.lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+      "trillionnium/Cargo.toml": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+      "trillionnium/crates/trnm-pon-node/src/consensus.rs": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d",
+      "trillionnium/crates/trnm-pon-node/src/store.rs": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820"
+    }
+  },
+  "linked_sha256": {
+    "hex": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "rustix": "a86b96c5fa56d6022bd87e08249f6ba5425e42aada5123d0f8bd436e1aa72f33",
+    "tempfile": "05818ba60d4053a1d9b2fb659cf0533a0b32a669406307cab09ae2d2d20fb848",
+    "trnm_crypto_primitives": "1453fe74f58becc438af3426fdfa3a05aa698d45c9b4973d83de32f40f67f3a9",
+    "trnm_pon_node": "b6be5e493c097fbe480bcf253f5b98f11f75448f955085b79f54329951a3ecd8",
+    "trnm_protocol": "4a27f2b39b712ef19463408c9154dc1e4e6df05a565e70c3b65e0b6c45741a49"
+  },
+  "node_profile": {
+    "debug_assertions": true,
+    "debuginfo": 0,
+    "opt_level": "3",
+    "overflow_checks": true,
+    "test": false
+  },
+  "runs": [
+    {
+      "exit": 0,
+      "stdout": "d4736ae5eae17730119f15952bbf646d7a3ddfed911733986991792da7d87204"
+    },
+    {
+      "exit": 0,
+      "stdout": "2a75b0f102943023bc47e63d8cfa4a7ab2b0fb89d669d98715806a0a6713f36d"
+    },
+    {
+      "exit": 0,
+      "stdout": "306ea9b0e0bccebc1244af6c31bbaf348971458a2898149ff7557018a49734ec"
+    },
+    {
+      "exit": 0,
+      "stdout": "559d28b57c3f5b03c0f5b40103abd4b694f3a94f3fee6477ca3ec55f096128b4"
+    },
+    {
+      "exit": 0,
+      "stdout": "e7175e79d6ac2c1dde5a2f38d2d5b1aea76b1d76bd1ad4670f185fbe29405916"
+    },
+    {
+      "exit": 0,
+      "stdout": "0c94204fd5e3711197b9f834ee0b7f27e276b0b1c13417c116daaf858b97d104"
+    },
+    {
+      "exit": 0,
+      "stdout": "b016d37324899a79f22597a6b4bc248e71c02e80abf1f3abfaa03adfa89d8bba"
+    },
+    {
+      "exit": 0,
+      "stdout": "0b39d6ea24df1d49c9609bca51a7cacc0a7be63dd9d2f502e2c67d7d3b2cf53c"
+    },
+    {
+      "exit": 0,
+      "stdout": "99a2feca4473dcd4a303f2a4a21e8269f7978c3ce96487b567ffd8e3add6f34a"
+    },
+    {
+      "exit": 0,
+      "stdout": "1e72ef5cb2468bcfc156b03c86c7dc6acc017724f5478f2f39e2414e25bea49f"
+    },
+    {
+      "exit": 0,
+      "stdout": "dc23bceb80c58680ced0697814825c56640fc849bfc08d2afd2eb03bf818c731"
+    },
+    {
+      "exit": 0,
+      "stdout": "057efa9e6103ca502ecb5d6b42edcae2b4af41d2fa4b2966b83f217b96b7811c"
+    }
+  ],
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "transfer_source_sha256": "f069fa706fce5350fa98e98894a0912f68b2f916f70e64e89f322c96d3b00d3b"
+}
