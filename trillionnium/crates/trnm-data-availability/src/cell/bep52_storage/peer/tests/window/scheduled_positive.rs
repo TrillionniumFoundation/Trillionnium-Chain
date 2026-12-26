@@ -128,6 +128,33 @@ fn scheduled_waiting_peer_stops_empty_sweeps_and_commits_before_next_chunk() {
     }
 }
 
+// Gate only actual healthy data replies until the closing peer has parsed
+// its original request. All peers complete the ordinary native wire admission,
+// and the reader must still reject exactly the deliberately closed data peer.
+// This test-only choreography prevents an unneeded redundant peer from being
+// dropped before the intended fault is exercised. No owner deadline is renewed.
+fn gated_healthy_peer(
+    f: &Fixture,
+    reservation: CellBep52PeerLimitsV1,
+    reached: std::sync::Arc<std::sync::atomic::AtomicBool>,
+) -> (SocketAddr, thread::JoinHandle<CellResultV1<()>>) {
+    scripted_peer(f, reservation, move |stream, server, binding, payload| {
+        while let Some(request) = server.read_frame(stream, server.deadline(), true)? {
+            require(
+                request.first() == Some(&6),
+                "scheduled healthy data request",
+            )?;
+            let original = server.request_deadline()?;
+            while !reached.load(Ordering::Acquire) {
+                server.check(original)?;
+                thread::sleep(Duration::from_millis(1));
+            }
+            send(stream, server, &piece(&request, binding, payload))?;
+        }
+        Ok(())
+    })
+}
+
 #[test]
 fn scheduled_partial_cache_and_normal_peer_close_preserve_ready_identity() {
     let f = fixture(5 * 16_384, 16_384);
@@ -141,12 +168,16 @@ fn scheduled_partial_cache_and_normal_peer_close_preserve_ready_identity() {
         destination
             .put_chunk(&f.binding.manifest().chunks()[0], &f.bytes[..16_384])
             .unwrap();
-        let (first, first_worker) = start_seed(&f.cache, &f.binding, reservation);
-        let (closing, closing_worker) = scripted_peer(&f, reservation, |stream, server, _, _| {
-            let _ = request(stream, server)?;
-            Ok(()) // Ordinary connection closure, no forged response.
-        });
-        let (last, last_worker) = start_seed(&f.cache, &f.binding, reservation);
+        let reached = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let (first, first_worker) = gated_healthy_peer(&f, reservation, reached.clone());
+        let closing_reached = reached.clone();
+        let (closing, closing_worker) =
+            scripted_peer(&f, reservation, move |stream, server, _, _| {
+                let _ = request(stream, server)?;
+                closing_reached.store(true, Ordering::Release);
+                Ok(()) // Ordinary connection closure, no forged response.
+            });
+        let (last, last_worker) = gated_healthy_peer(&f, reservation, reached.clone());
         let mut session = CellBep52PeerSessionV1::new([232; 32], reservation).unwrap();
         let result = fetch_cell_bep52_storage_parallel_ready_scheduled_v1(
             &destination,
@@ -160,6 +191,10 @@ fn scheduled_partial_cache_and_normal_peer_close_preserve_ready_identity() {
         first_worker.join().unwrap().unwrap();
         closing_worker.join().unwrap().unwrap();
         last_worker.join().unwrap().unwrap();
+        assert!(
+            reached.load(Ordering::Acquire),
+            "closing peer must have parsed an actual request"
+        );
         let report = result.unwrap();
         assert_counts(&report, schedule.quantum(), 3, 4);
         assert_eq!(

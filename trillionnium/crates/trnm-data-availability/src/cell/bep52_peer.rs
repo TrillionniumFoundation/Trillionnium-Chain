@@ -55,6 +55,12 @@ pub use release::{
     CellBep52ReleaseSessionV2, CELL_BEP52_RELEASE_PROFILE_V2, MAX_CELL_BEP52_RELEASE_CHUNKS_V2,
     MAX_CELL_BEP52_RELEASE_PAYLOAD_V2,
 };
+#[cfg(unix)]
+pub use release::{
+    CellBep52ReleaseMemberScheduleV1, CellBep52ReleaseScheduleReportV1,
+    CellBep52ReleaseScheduledMemberReportV1, CellBep52ReleaseScheduledMemberV1,
+    CELL_BEP52_RELEASE_MEMBER_SCHEDULE_PROFILE_V1,
+};
 pub use release::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1};
 #[cfg(test)]
 mod tests;

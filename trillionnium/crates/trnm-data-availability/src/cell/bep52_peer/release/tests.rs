@@ -4,6 +4,10 @@ use super::*;
 mod complete_observation;
 mod dht;
 mod loader_inputs;
+#[cfg(target_os = "linux")]
+mod member_schedule_positive;
+#[cfg(unix)]
+mod member_schedule_preflight;
 mod parallel;
 use crate::cell::{
     release_snapshot::tests::{expected as owner_expected, fixture, owners},
