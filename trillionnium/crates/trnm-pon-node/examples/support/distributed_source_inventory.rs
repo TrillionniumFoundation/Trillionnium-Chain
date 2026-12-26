@@ -57,6 +57,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/current-fixed-probability-joint-source-continuation-20261226.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/current-fixed-probability-joint-source-continuation-20261226.json"
+        )),
+    ),
+    (
         "config/pon/decentralization-audit-v1.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),

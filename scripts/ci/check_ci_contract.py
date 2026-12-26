@@ -165,11 +165,12 @@ NATIVE_OWNER_JOURNAL = ('    cargo test --offline --locked --manifest-path trill
                         + '    python3 formal/pon-nakamoto-v1/certificate_composition_evidence.py --native-run "${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/native-owner-journal/run.json" --output-dir "${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/certificate-composition"\n')
 NATIVE_RISK_LEDGER = '    cargo test --offline --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test native_risk_ledger\n    "$(realpath -e "${CARGO_TARGET_DIR:-trillionnium/target}/release/examples/native_risk_ledger_v1")" "${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/native-risk-ledger"\n    NATIVE_RISK_LEDGER_RUN="${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/native-risk-ledger/run.json" python3 -m unittest discover -s formal/pon-nakamoto-v1 -p \'test_native_risk_ledger.py\' -v\n    python3 formal/pon-nakamoto-v1/native_risk_ledger.py --run "${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/native-risk-ledger/run.json" --output "${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/native-risk-ledger/checked.json"\n'
 WORK_NATIVE_MODEL_COMMANDS = (
-    "python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_fixed_probability_contract.py' -v",
+    "python3 scripts/ci/check_current_probability_joint.py fixed-tests",
+    "python3 scripts/ci/test_current_probability_joint.py",
     "python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_credit_feasibility.py' -v",
     "python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_amortized_cost_potential.py' -v",
     "python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_amortized_cost_potential_independent.py' -v",
-    'python3 formal/pon-nakamoto-v1/fixed_probability_contract.py',
+    'python3 scripts/ci/check_current_probability_joint.py fixed-check',
     'python3 formal/pon-nakamoto-v1/fixed_probability_reuse_probe.py --check',
     'python3 formal/pon-nakamoto-v1/stateful_tail.py',
     'python3 formal/pon-nakamoto-v1/test_stateful_tail_snapshot.py -v',
@@ -187,8 +188,8 @@ WORK_NATIVE_MODEL_COMMANDS = (
 # Qualification checks retain unknown native security premises. Their successful
 # execution must not be confused with CP, CG, CQ or a confirmation-risk proof.
 JOINT_CONSENSUS_QUALIFICATION_COMMANDS = (
-    'python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --check',
-    'python3 formal/pon-nakamoto-v1/test_joint_consensus_qualification.py',
+    'python3 scripts/ci/check_current_probability_joint.py joint-check',
+    'python3 scripts/ci/check_current_probability_joint.py joint-tests',
     'python3 formal/pon-nakamoto-v1/test_dynamic_participation_v1.py',
     'python3 formal/pon-nakamoto-v1/test_joint_production_tail_v1.py',
 )
@@ -860,11 +861,12 @@ REPOSITORY_TRUTH_BLOCK = r'''    bash scripts/project-preflight.sh --audit
 
     # Conditional resource/event models retain unknown W1 hardware and protocol gates.
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_work_scale_contract.py' -v
-    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_fixed_probability_contract.py' -v
+    python3 scripts/ci/check_current_probability_joint.py fixed-tests
+    python3 scripts/ci/test_current_probability_joint.py
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_credit_feasibility.py' -v
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_amortized_cost_potential.py' -v
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_amortized_cost_potential_independent.py' -v
-    python3 formal/pon-nakamoto-v1/fixed_probability_contract.py
+    python3 scripts/ci/check_current_probability_joint.py fixed-check
     python3 formal/pon-nakamoto-v1/fixed_probability_reuse_probe.py --check
     python3 formal/pon-nakamoto-v1/stateful_tail.py
     python3 formal/pon-nakamoto-v1/test_stateful_tail_snapshot.py -v
@@ -876,8 +878,8 @@ REPOSITORY_TRUTH_BLOCK = r'''    bash scripts/project-preflight.sh --audit
     python3 formal/pon-nakamoto-v1/lifecycle_query_tests.py -v
     python3 formal/pon-nakamoto-v1/finite_joint_state_tests.py -v
     python3 formal/pon-nakamoto-v1/test_joint_consensus_boundaries.py -v
-    python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --check
-    python3 formal/pon-nakamoto-v1/test_joint_consensus_qualification.py
+    python3 scripts/ci/check_current_probability_joint.py joint-check
+    python3 scripts/ci/check_current_probability_joint.py joint-tests
     python3 formal/pon-nakamoto-v1/test_dynamic_participation_v1.py
     python3 formal/pon-nakamoto-v1/test_joint_production_tail_v1.py
     python3 formal/pon-nakamoto-v1/certificate_event_coverage_tests.py -v
