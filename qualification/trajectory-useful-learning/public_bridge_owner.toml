@@ -1,0 +1,20 @@
+[package]
+name = "codex-hepta-learning-artifacts"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[lib]
+name = "codex_hepta_learning_artifacts"
+path = "../hepta-private-ci/codex-rs/hepta-learning-artifacts/src/lib.rs"
+doctest = false
+
+[dependencies]
+codex-hepta-types = { path = "../hepta-private-ci/codex-rs/hepta-types" }
+ed25519-dalek = { version = "=3.0.0", features = ["alloc", "pkcs8"] }
+
+[dev-dependencies]
+pretty_assertions = "=1.4.1"
+tempfile = "=3.27.0"
