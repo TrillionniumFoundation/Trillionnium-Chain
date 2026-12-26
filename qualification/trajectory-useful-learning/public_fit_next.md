@@ -167,3 +167,13 @@ python -B public_fit_overlap_inventory.py "$HEADS431C" "$MANIFESTS" | cmp - publ
 python -B public_fit_aliases.py "$HEADS431B" "$HEADS431C" "$MANIFESTS" --through-431c | cmp - public_fit_431c.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
 ~~~
+
+## 26 December 12:11 UTC
+
+Four of the [431 references](public_fit_heads_431d.json) moved in place. Their 429 commits, 427 distinct roots and 225 crate trees preserve the same unique official data objects across all heads. The [new comparison](public_fit_431d.json) counts 304,988 distinct path and object pairs with zero changes to the classified pairs. Even the optimistic 31-position match still leaves a deficit of 29. Changing error prices and matching supplier reports leave the historical sample requirement unchanged.
+
+~~~sh
+python -B public_fit_overlap_inventory.py "$HEADS431D" "$MANIFESTS" | cmp - public_fit_heads_431d.json
+python -B public_fit_aliases.py "$HEADS431C" "$HEADS431D" "$MANIFESTS" --through-431d | cmp - public_fit_431d.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+~~~
