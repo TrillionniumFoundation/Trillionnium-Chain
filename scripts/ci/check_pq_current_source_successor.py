@@ -50,6 +50,31 @@ NEW_RETAINED_HOST_SOURCE_PATHS = frozenset((
     "formal/pon-nakamoto-v1/w1_zkvm/Cargo.current-retained-host.lock",
     "formal/pon-nakamoto-v1/w1_zkvm/HOST_LOCK_RECONCILIATION.md",
 ))
+# Exact complete new-only source groups, independently qualified.
+# Neither group can alias an original frozen pin or a different blob.
+NEW_CURRENT_HOST_LOCK_BLOBS = {
+    "formal/pon-nakamoto-v1/W1_CURRENT_HOST_LOCKS_RESEARCH.md": "6b24b684b13ec331966964b45b4da749ed8cb9fb",
+    "formal/pon-nakamoto-v1/w1_native_cost/Cargo.current-host.lock": "054753f10b1f1547d6cb40d8c175e949bcd79bd9",
+    "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.current-host.lock": "852092ffa28e0fafa3c88bde4eeb457b2af4fe3e",
+}
+NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS = {
+    "qualification/trajectory-useful-learning/README.md": "52071089bfa54e41b3d44f9009e7e0d9fa8b6641",
+    "qualification/trajectory-useful-learning/checkpoint_history_codec.py": "68c752a1ecfc815875585abfe6c9024f74ad6cb2",
+    "qualification/trajectory-useful-learning/checkpoint_history_objects.py": "44c05783384b3127ce2ec7afd7aac00d34198444",
+    "qualification/trajectory-useful-learning/checkpoint_owner.py": "fecbe5044ac49899a3914b2292e5879739e99bba",
+    "qualification/trajectory-useful-learning/checkpoint_transport.py": "3a57510fff22a09b2a0b2af02e2155ad529255a6",
+    "qualification/trajectory-useful-learning/durable_owner_evidence/run_002/checkpoint_transport.py.source": "d5ebfb90bfab70ac8a34a4003d585f0f1f0b1337",
+    "qualification/trajectory-useful-learning/hepta_g4_trial_bridge.py": "fe86c9f91d6e444c69b3707b55787c7be0a745a9",
+    "qualification/trajectory-useful-learning/hepta_g4_trial_record.py": "1b7f3ec9389537053573391cef184cbdf596ca9b",
+    "qualification/trajectory-useful-learning/test_checkpoint_completion.py": "42fd68f29f370147027d48d85910528ab5f2505b",
+    "qualification/trajectory-useful-learning/test_checkpoint_owner.py": "6c751480b0a61a2806da9a196f4b36cc093c66a0",
+    "qualification/trajectory-useful-learning/test_checkpoint_shared_history.py": "4161fe81caea7bac32bdbe353959b490de287965",
+    "qualification/trajectory-useful-learning/test_checkpoint_transport.py": "cb1e824ddd46f52ce59da44b2483458a6a5b6a9c",
+    "qualification/trajectory-useful-learning/test_hepta_g4_trial_bridge.py": "1903899580775dc1ecdb083c54d2eedb64494dc9",
+    "qualification/trajectory-useful-learning/test_hepta_g4_trial_native_owner.py": "bbac6401f4e56032c874dc6f3eb9df424ba23517",
+    "qualification/trajectory-useful-learning/test_useful_learning_gate.py": "a2b4ca5f985bead53fcdc92d8ad817275043d9b2",
+    "qualification/trajectory-useful-learning/useful_learning_gate.py": "874493d788e764ee424b13b06ae39f28b0d3598a",
+}
 MAX_ADVANCEMENTS = 512
 PROJECTION_SUMMARY = "docs/security/public-evidence-redaction-20261224-r004.json"
 PROJECTION_SUMMARY_BLOB = "39a96ca509420cb2c7dd1ed040d38b2d566ba441"
@@ -165,6 +190,13 @@ def validate_successor(predecessor, manifest, review):
     selected_retained_host = set(new) & NEW_RETAINED_HOST_SOURCE_PATHS
     require(not selected_retained_host or selected_retained_host == NEW_RETAINED_HOST_SOURCE_PATHS,
             "incomplete distinct retained-host source coverage")
+    for group in (NEW_CURRENT_HOST_LOCK_BLOBS, NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS):
+        selected = set(new) & set(group)
+        require(not selected or selected == set(group),
+                "incomplete exact new-only reviewed source group")
+        for path in selected:
+            require(type(new[path]) is dict and new[path].get("new_blob") == group[path],
+                    "exact new-only reviewed source blob differs")
     digest(manifest["review_ledger_sha256"],HEX64,"review ledger identity")
     exact_fields(review,("schema","reviewed_source_commit","reviewed_source_tree","rows","receipt_index"),"review")
     require(review["schema"]==REVIEW_SCHEMA and
@@ -198,7 +230,8 @@ def validate_successor(predecessor, manifest, review):
     merged=dict(pins)
     for path,pin in sorted({**diff,**new}.items()):
         require(safe_source(path) or (path in new and path in
-                (NEW_FORMAL_SOURCE_PATHS | NEW_RETAINED_HOST_SOURCE_PATHS)),
+                (NEW_FORMAL_SOURCE_PATHS | NEW_RETAINED_HOST_SOURCE_PATHS
+                 | set(NEW_CURRENT_HOST_LOCK_BLOBS) | set(NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS))),
                 "non-current-source/evidence advancement refused")
         exact_fields(pin,("old_blob","new_blob","review_row_sha256"),"path binding")
         digest(pin["new_blob"],HEX40,"new Git blob")

@@ -142,6 +142,72 @@ class TestSuccessor(unittest.TestCase):
         self.add(historical,"c"*40,"d"*40,"source_advancements")
         self.refuse()
 
+    def add_exact_new_group(self, group):
+        for path, blob in sorted(group.items()):
+            self.add(path, None, blob, "new_coverage_paths")
+
+    def test_exact_current_host_group_new_only(self):
+        self.add_exact_new_group(s.NEW_CURRENT_HOST_LOCK_BLOBS)
+        effective = self.checked()
+        self.assertEqual({p: effective["pinned_blobs"][p] for p in s.NEW_CURRENT_HOST_LOCK_BLOBS},
+                         s.NEW_CURRENT_HOST_LOCK_BLOBS)
+        self.assertFalse(effective["assertions"]["production"])
+
+    def test_exact_utility_group_new_only(self):
+        self.add_exact_new_group(s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS)
+        effective = self.checked()
+        self.assertEqual({p: effective["pinned_blobs"][p] for p in s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS},
+                         s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS)
+        self.assertFalse(effective["assertions"]["production"])
+
+    def test_partial_current_host_group_refused(self):
+        p, b = next(iter(s.NEW_CURRENT_HOST_LOCK_BLOBS.items()))
+        self.add(p, None, b, "new_coverage_paths")
+        self.refuse()
+
+    def test_partial_utility_group_refused(self):
+        p, b = next(iter(s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS.items()))
+        self.add(p, None, b, "new_coverage_paths")
+        self.refuse()
+
+    def test_extra_current_host_path_refused(self):
+        self.add_exact_new_group(s.NEW_CURRENT_HOST_LOCK_BLOBS)
+        self.add("formal/pon-nakamoto-v1/w1_native_cost/other.lock", None, "c"*40,
+                 "new_coverage_paths")
+        self.refuse()
+
+    def test_extra_utility_path_refused(self):
+        self.add_exact_new_group(s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS)
+        self.add("qualification/trajectory-useful-learning/extra.py", None, "c"*40,
+                 "new_coverage_paths")
+        self.refuse()
+
+    def test_current_host_blob_even_with_review_rebound_refused(self):
+        self.add_exact_new_group(s.NEW_CURRENT_HOST_LOCK_BLOBS)
+        p = next(iter(s.NEW_CURRENT_HOST_LOCK_BLOBS))
+        self.add(p, None, "c"*40, "new_coverage_paths")
+        self.refuse()
+
+    def test_utility_blob_even_with_review_rebound_refused(self):
+        self.add_exact_new_group(s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS)
+        p = next(iter(s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS))
+        self.add(p, None, "c"*40, "new_coverage_paths")
+        self.refuse()
+
+    def test_current_host_historical_pin_never_advances(self):
+        p, b = next(iter(s.NEW_CURRENT_HOST_LOCK_BLOBS.items()))
+        self.old["pinned_blobs"][p] = "c"*40
+        self.old["required_paths"].append(p)
+        self.add(p, "c"*40, b, "source_advancements")
+        self.refuse()
+
+    def test_utility_historical_pin_never_advances(self):
+        p, b = next(iter(s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS.items()))
+        self.old["pinned_blobs"][p] = "c"*40
+        self.old["required_paths"].append(p)
+        self.add(p, "c"*40, b, "source_advancements")
+        self.refuse()
+
     def test_retained_host_new_lock_tamper_refused(self):
         self.add_retained_host_scope()
         path=next(iter(s.NEW_RETAINED_HOST_SOURCE_PATHS))
