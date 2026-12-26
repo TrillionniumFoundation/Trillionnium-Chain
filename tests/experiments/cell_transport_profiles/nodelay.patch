@@ -1,0 +1,16 @@
+--- a/trillionnium/crates/trnm-data-availability/src/cell/network/persistent.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/network/persistent.rs
+@@ -662,6 +662,13 @@
+                     let store = readers[index].take().unwrap();
+                     let connection_deadline =
+                         deadline.min(Instant::now() + limits.serving.request_timeout);
++                    // Reply headers and bodies use separate budgeted writes.
++                    // A persistent client waits for the body before its next
++                    // request. Avoid holding small writes for a delayed ACK.
++                    if let Err(error) = stream.set_nodelay(true) {
++                        failure = Some(error.into());
++                        break;
++                    }
+                     let responses = &responses;
+                     let requests_left = &requests_left;
+                     match thread::Builder::new()
