@@ -1,0 +1,71 @@
+    for auth in [false, true] {
+        for workers in [1, 2] {
+            let mut evidence = Vec::new();
+            for _ in 0..3 {
+                let target = tempfile::tempdir().unwrap();
+                let open = || {
+                    if auth {
+                        Node::open_with_authenticated_state(target.path(), cfg.clone(), workers).unwrap()
+                    } else {
+                        Node::open(target.path(), cfg.clone(), workers).unwrap()
+                    }
+                };
+                let mut node = open();
+                if !auth {
+                    assert!(node.enable_native_legacy_reorg_observation());
+                }
+                let old = observe(&node, auth);
+                let result = trial(&mut node, &cfg, &frames, 1);
+                let new = observe(&node, auth);
+                assert_eq!(result["confirmed"], batch*10);
+                let mut totals = [0u64; 12];
+                for row in result["rows"].as_array().unwrap() {
+                    for (i, total) in totals.iter_mut().enumerate() {
+                        *total += row[i].as_u64().unwrap();
+                    }
+                }
+                drop(node);
+                let again = open();
+                assert_eq!(again.read_active().unwrap(), expected);
+                evidence.push(json!([old, new, totals, result["confirmed"]]));
+            }
+            println!("{}", json!({"batch":batch, "auth":auth, "workers":workers,
+                            "ids":ids,"sizes":sizes, "samples":evidence}));
+        }
+    }
+}
+
+fn observe(node: &Node, auth: bool) -> Value {
+    let data = node.native_history_arithmetic_observation();
+    assert_eq!(data["stage_observation_failed"], false);
+    let sql = &data["sql_commit"];
+    assert_eq!(sql["observation_failed"], false);
+    assert_eq!(sql["has_consensus_authority"], false);
+    let mut commits = serde_json::Map::new();
+    for item in sql["sites"].as_array().unwrap() {
+        let t = &item["totals"];
+        let calls = t["calls_started"].as_u64().unwrap();
+        assert_eq!(item["calls_in_flight"], 0);
+        assert_eq!(t["calls_returned"], calls);
+        assert_eq!(t["calls_succeeded"], calls);
+        assert_eq!(t["calls_failed"], 0);
+        assert_eq!(t["calls_abandoned"], 0);
+        assert_eq!(t["calls_unwinding"], 0);
+        assert_eq!(t["wall_unknown_calls"], 0);
+        let wall = if calls==0 { 0 } else { t["wall_ns"].as_u64().unwrap() };
+        commits.insert(item["site"].as_str().unwrap().to_owned(), json!([calls,wall]));
+    }
+    let (name, key) = if auth { ("stages", "stage") } else { ("roles","role") };
+    let mut stages = serde_json::Map::new();
+    for item in data[name].as_array().unwrap() {
+        let t = &item["totals"];
+        assert_eq!(t["unwinding_calls"], 0);
+        stages.insert(item[key].as_str().unwrap().to_owned(), json!([t["calls"],t["wall_ns"]]));
+    }
+    json!({"stages":stages, "commit":commits})
+}
+
+fn main() {
+    run(64);
+    run(256);
+}

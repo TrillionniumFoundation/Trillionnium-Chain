@@ -1,0 +1,874 @@
+{
+  "diagnostic": {
+    "256-auth-1": [
+      {
+        "activation_commit_ns": 383827480,
+        "admission_commit_ns": 685352516,
+        "commit_calls": 32,
+        "commit_fraction": 0.660491,
+        "commit_ns": 1069179996,
+        "execute_nested_ns": 147933085,
+        "path_ns": 1618765436
+      },
+      {
+        "activation_commit_ns": 786181864,
+        "admission_commit_ns": 329904110,
+        "commit_calls": 32,
+        "commit_fraction": 0.703468,
+        "commit_ns": 1116085974,
+        "execute_nested_ns": 144129668,
+        "path_ns": 1586549203
+      },
+      {
+        "activation_commit_ns": 387578983,
+        "admission_commit_ns": 389678383,
+        "commit_calls": 32,
+        "commit_fraction": 0.632332,
+        "commit_ns": 777257366,
+        "execute_nested_ns": 143444285,
+        "path_ns": 1229191229
+      }
+    ],
+    "256-auth-2": [
+      {
+        "activation_commit_ns": 304252372,
+        "admission_commit_ns": 613268964,
+        "commit_calls": 32,
+        "commit_fraction": 0.703462,
+        "commit_ns": 917521336,
+        "execute_nested_ns": 92976102,
+        "path_ns": 1304294815
+      },
+      {
+        "activation_commit_ns": 96789190,
+        "admission_commit_ns": 86985473,
+        "commit_calls": 32,
+        "commit_fraction": 0.328594,
+        "commit_ns": 183774663,
+        "execute_nested_ns": 87147296,
+        "path_ns": 559275500
+      },
+      {
+        "activation_commit_ns": 93358996,
+        "admission_commit_ns": 165556203,
+        "commit_calls": 32,
+        "commit_fraction": 0.401528,
+        "commit_ns": 258915199,
+        "execute_nested_ns": 86359376,
+        "path_ns": 644824746
+      }
+    ],
+    "256-legacy-1": [
+      {
+        "commit_fraction": null,
+        "path_ns": 1486403364
+      },
+      {
+        "commit_fraction": null,
+        "path_ns": 1262788391
+      },
+      {
+        "commit_fraction": null,
+        "path_ns": 3248240433
+      }
+    ],
+    "256-legacy-2": [
+      {
+        "commit_fraction": null,
+        "path_ns": 1216609120
+      },
+      {
+        "commit_fraction": null,
+        "path_ns": 3550351575
+      },
+      {
+        "commit_fraction": null,
+        "path_ns": 2682919908
+      }
+    ],
+    "64-auth-1": [
+      {
+        "activation_commit_ns": 900476249,
+        "admission_commit_ns": 591926128,
+        "commit_calls": 32,
+        "commit_fraction": 0.813523,
+        "commit_ns": 1492402377,
+        "execute_nested_ns": 44044214,
+        "path_ns": 1834492427
+      },
+      {
+        "activation_commit_ns": 301493605,
+        "admission_commit_ns": 757735664,
+        "commit_calls": 32,
+        "commit_fraction": 0.747161,
+        "commit_ns": 1059229269,
+        "execute_nested_ns": 41494849,
+        "path_ns": 1417672484
+      },
+      {
+        "activation_commit_ns": 379512273,
+        "admission_commit_ns": 585897369,
+        "commit_calls": 32,
+        "commit_fraction": 0.749142,
+        "commit_ns": 965409642,
+        "execute_nested_ns": 38063695,
+        "path_ns": 1288686955
+      }
+    ],
+    "64-auth-2": [
+      {
+        "activation_commit_ns": 165514653,
+        "admission_commit_ns": 343887313,
+        "commit_calls": 32,
+        "commit_fraction": 0.600691,
+        "commit_ns": 509401966,
+        "execute_nested_ns": 28956414,
+        "path_ns": 848026242
+      },
+      {
+        "activation_commit_ns": 265294684,
+        "admission_commit_ns": 289893239,
+        "commit_calls": 32,
+        "commit_fraction": 0.637903,
+        "commit_ns": 555187923,
+        "execute_nested_ns": 30695588,
+        "path_ns": 870333462
+      },
+      {
+        "activation_commit_ns": 362400853,
+        "admission_commit_ns": 443962194,
+        "commit_calls": 32,
+        "commit_fraction": 0.708083,
+        "commit_ns": 806363047,
+        "execute_nested_ns": 29394434,
+        "path_ns": 1138797316
+      }
+    ],
+    "64-legacy-1": [
+      {
+        "commit_fraction": null,
+        "path_ns": 1068272406
+      },
+      {
+        "commit_fraction": null,
+        "path_ns": 537124380
+      },
+      {
+        "commit_fraction": null,
+        "path_ns": 885030883
+      }
+    ],
+    "64-legacy-2": [
+      {
+        "commit_fraction": null,
+        "path_ns": 262370760
+      },
+      {
+        "commit_fraction": null,
+        "path_ns": 426988502
+      },
+      {
+        "commit_fraction": null,
+        "path_ns": 583416138
+      }
+    ]
+  },
+  "matched": {
+    "256": {
+      "matched_ratios": {
+        "w1q1_to_w2q1": {
+          "admit_cpu": {
+            "faster": 1,
+            "lower": 0.90776,
+            "median": 0.93818,
+            "upper": 1.18085
+          },
+          "admit_wall": {
+            "faster": 6,
+            "lower": 0.82429,
+            "median": 1.33299,
+            "upper": 4.62276
+          },
+          "empty_admit_wall": {
+            "faster": 3,
+            "lower": 0.47331,
+            "median": 0.87707,
+            "upper": 11.93652
+          },
+          "path_cpu": {
+            "faster": 1,
+            "lower": 0.93036,
+            "median": 0.94651,
+            "upper": 1.25172
+          },
+          "path_wall": {
+            "faster": 6,
+            "lower": 0.71221,
+            "median": 1.30995,
+            "upper": 4.35443
+          },
+          "populated_admit_wall": {
+            "faster": 6,
+            "lower": 0.79364,
+            "median": 1.38659,
+            "upper": 3.19243
+          },
+          "with_oracle_cpu": {
+            "faster": 1,
+            "lower": 0.93195,
+            "median": 0.94625,
+            "upper": 1.25376
+          },
+          "with_oracle_wall": {
+            "faster": 6,
+            "lower": 0.713,
+            "median": 1.30854,
+            "upper": 4.3379
+          }
+        },
+        "w1q8_to_w1q1": {
+          "path_cpu": {
+            "faster": 8,
+            "lower": 1.10967,
+            "median": 1.15738,
+            "upper": 1.53333
+          },
+          "path_wall": {
+            "faster": 6,
+            "lower": 0.87589,
+            "median": 1.24032,
+            "upper": 2.29505
+          },
+          "query_cpu": {
+            "faster": 8,
+            "lower": 2.73762,
+            "median": 3.04182,
+            "upper": 4.55499
+          },
+          "query_wall": {
+            "faster": 8,
+            "lower": 2.7378,
+            "median": 3.03848,
+            "upper": 4.55014
+          },
+          "with_oracle_cpu": {
+            "faster": 8,
+            "lower": 1.10934,
+            "median": 1.15522,
+            "upper": 1.5364
+          },
+          "with_oracle_wall": {
+            "faster": 6,
+            "lower": 0.87619,
+            "median": 1.24009,
+            "upper": 2.29013
+          }
+        },
+        "w1q8_to_w2q1": {
+          "admit_cpu": {
+            "faster": 3,
+            "lower": 0.88442,
+            "median": 0.94331,
+            "upper": 1.18698
+          },
+          "admit_wall": {
+            "faster": 8,
+            "lower": 1.06482,
+            "median": 1.52746,
+            "upper": 4.17355
+          },
+          "empty_admit_wall": {
+            "faster": 8,
+            "lower": 1.6098,
+            "median": 2.57993,
+            "upper": 13.0668
+          },
+          "path_cpu": {
+            "faster": 8,
+            "lower": 1.0476,
+            "median": 1.1533,
+            "upper": 1.45386
+          },
+          "path_wall": {
+            "faster": 8,
+            "lower": 1.22667,
+            "median": 1.70423,
+            "upper": 3.81401
+          },
+          "populated_admit_wall": {
+            "faster": 7,
+            "lower": 0.91159,
+            "median": 1.3153,
+            "upper": 2.5829
+          },
+          "query_cpu": {
+            "faster": 8,
+            "lower": 2.58974,
+            "median": 3.16611,
+            "upper": 4.38078
+          },
+          "query_wall": {
+            "faster": 8,
+            "lower": 2.62922,
+            "median": 3.16663,
+            "upper": 4.37837
+          },
+          "with_oracle_cpu": {
+            "faster": 8,
+            "lower": 1.04719,
+            "median": 1.15257,
+            "upper": 1.45651
+          },
+          "with_oracle_wall": {
+            "faster": 8,
+            "lower": 1.22593,
+            "median": 1.70174,
+            "upper": 3.80081
+          }
+        },
+        "w1q8_to_w2q8": {
+          "admit_cpu": {
+            "faster": 4,
+            "lower": 0.914,
+            "median": 0.99403,
+            "upper": 1.14591
+          },
+          "admit_wall": {
+            "faster": 6,
+            "lower": 0.70809,
+            "median": 1.38561,
+            "upper": 2.83929
+          },
+          "empty_admit_wall": {
+            "faster": 6,
+            "lower": 0.56603,
+            "median": 1.36789,
+            "upper": 3.19005
+          },
+          "path_cpu": {
+            "faster": 4,
+            "lower": 0.90417,
+            "median": 1.02275,
+            "upper": 1.16594
+          },
+          "path_wall": {
+            "faster": 7,
+            "lower": 0.84661,
+            "median": 1.359,
+            "upper": 2.00584
+          },
+          "populated_admit_wall": {
+            "faster": 6,
+            "lower": 0.71168,
+            "median": 1.42708,
+            "upper": 2.54548
+          },
+          "with_oracle_cpu": {
+            "faster": 4,
+            "lower": 0.90397,
+            "median": 1.02321,
+            "upper": 1.16738
+          },
+          "with_oracle_wall": {
+            "faster": 7,
+            "lower": 0.84784,
+            "median": 1.35842,
+            "upper": 2.00308
+          }
+        },
+        "w2q8_to_w2q1": {
+          "path_cpu": {
+            "faster": 8,
+            "lower": 1.10026,
+            "median": 1.15666,
+            "upper": 1.32644
+          },
+          "path_wall": {
+            "faster": 6,
+            "lower": 0.8348,
+            "median": 1.32217,
+            "upper": 3.02722
+          },
+          "query_cpu": {
+            "faster": 8,
+            "lower": 2.92527,
+            "median": 3.07394,
+            "upper": 3.72138
+          },
+          "query_wall": {
+            "faster": 8,
+            "lower": 2.92464,
+            "median": 3.0719,
+            "upper": 3.87704
+          },
+          "with_oracle_cpu": {
+            "faster": 8,
+            "lower": 1.09831,
+            "median": 1.15563,
+            "upper": 1.32554
+          },
+          "with_oracle_wall": {
+            "faster": 6,
+            "lower": 0.83558,
+            "median": 1.32082,
+            "upper": 3.01748
+          }
+        }
+      },
+      "median_ns_or_counts": {
+        "w1q1": {
+          "activate_cpu": 31578150.5,
+          "activate_wall": 284402209.0,
+          "admit_cpu": 188009322.0,
+          "admit_wall": 434294669.0,
+          "check_cpu": 5210829.5,
+          "check_wall": 5224750.5,
+          "decode_cpu": 558690.0,
+          "decode_wall": 559169.0,
+          "empty_admit_cpu": 28456025.5,
+          "empty_admit_wall": 36223816.0,
+          "link_queries": 56.0,
+          "oracle_cpu": 2213239.5,
+          "oracle_wall": 2212971.5,
+          "path_cpu": 250771077.5,
+          "path_wall": 761430348.0,
+          "populated_admit_cpu": 158581672.0,
+          "populated_admit_wall": 395002595.0,
+          "projected_bytes": 171850.0,
+          "query_ancestry": 115.0,
+          "query_bodies": 10.0,
+          "query_cpu": 20616189.5,
+          "query_wall": 20637166.0,
+          "with_oracle_cpu": 253063557.0,
+          "with_oracle_wall": 763401615.0
+        },
+        "w1q8": {
+          "activate_cpu": 35871110.5,
+          "activate_wall": 406417545.0,
+          "admit_cpu": 192314465.0,
+          "admit_wall": 493363271.5,
+          "check_cpu": 5576222.5,
+          "check_wall": 5590317.5,
+          "decode_cpu": 540075.0,
+          "decode_wall": 540059.5,
+          "empty_admit_cpu": 29303350.0,
+          "empty_admit_wall": 145449729.5,
+          "link_queries": 126.0,
+          "oracle_cpu": 2677468.5,
+          "oracle_wall": 2881552.5,
+          "path_cpu": 301781131.5,
+          "path_wall": 990235939.5,
+          "populated_admit_cpu": 163011115.0,
+          "populated_admit_wall": 358333149.0,
+          "projected_bytes": 453600.0,
+          "query_ancestry": 920.0,
+          "query_bodies": 80.0,
+          "query_cpu": 66269487.5,
+          "query_wall": 66555617.5,
+          "with_oracle_cpu": 304322966.0,
+          "with_oracle_wall": 992921054.0
+        },
+        "w2q1": {
+          "activate_cpu": 29664989.0,
+          "activate_wall": 263552376.5,
+          "admit_cpu": 202224876.5,
+          "admit_wall": 324300488.0,
+          "check_cpu": 5373047.5,
+          "check_wall": 5405337.5,
+          "decode_cpu": 544260.0,
+          "decode_wall": 544749.5,
+          "empty_admit_cpu": 29033345.5,
+          "empty_admit_wall": 35997582.5,
+          "link_queries": 56.0,
+          "oracle_cpu": 2369539.5,
+          "oracle_wall": 2369662.5,
+          "path_cpu": 258666662.0,
+          "path_wall": 632240847.5,
+          "populated_admit_cpu": 171102132.5,
+          "populated_admit_wall": 289369647.5,
+          "projected_bytes": 171850.0,
+          "query_ancestry": 115.0,
+          "query_bodies": 10.0,
+          "query_cpu": 20745467.0,
+          "query_wall": 20765530.0,
+          "with_oracle_cpu": 260820162.0,
+          "with_oracle_wall": 634610510.0
+        },
+        "w2q8": {
+          "activate_cpu": 32196404.5,
+          "activate_wall": 262128604.5,
+          "admit_cpu": 195618099.5,
+          "admit_wall": 350793894.5,
+          "check_cpu": 5834047.5,
+          "check_wall": 5857591.0,
+          "decode_cpu": 458270.0,
+          "decode_wall": 459873.0,
+          "empty_admit_cpu": 29533230.0,
+          "empty_admit_wall": 116417728.0,
+          "link_queries": 126.0,
+          "oracle_cpu": 2460260.0,
+          "oracle_wall": 2460103.5,
+          "path_cpu": 302735164.0,
+          "path_wall": 725948874.5,
+          "populated_admit_cpu": 165676523.5,
+          "populated_admit_wall": 261188993.5,
+          "projected_bytes": 453600.0,
+          "query_ancestry": 920.0,
+          "query_bodies": 80.0,
+          "query_cpu": 68339375.0,
+          "query_wall": 69419811.5,
+          "with_oracle_cpu": 305244033.5,
+          "with_oracle_wall": 728158687.5
+        }
+      }
+    },
+    "64": {
+      "matched_ratios": {
+        "w1q1_to_w2q1": {
+          "admit_cpu": {
+            "faster": 4,
+            "lower": 0.84615,
+            "median": 1.01244,
+            "upper": 1.08321
+          },
+          "admit_wall": {
+            "faster": 5,
+            "lower": 0.39254,
+            "median": 1.27254,
+            "upper": 4.36573
+          },
+          "empty_admit_wall": {
+            "faster": 4,
+            "lower": 0.34016,
+            "median": 1.374,
+            "upper": 5.03021
+          },
+          "path_cpu": {
+            "faster": 5,
+            "lower": 0.80993,
+            "median": 1.03252,
+            "upper": 1.13804
+          },
+          "path_wall": {
+            "faster": 6,
+            "lower": 0.3161,
+            "median": 1.29517,
+            "upper": 4.0305
+          },
+          "populated_admit_wall": {
+            "faster": 5,
+            "lower": 0.38193,
+            "median": 1.24287,
+            "upper": 3.81659
+          },
+          "with_oracle_cpu": {
+            "faster": 5,
+            "lower": 0.80928,
+            "median": 1.0325,
+            "upper": 1.13833
+          },
+          "with_oracle_wall": {
+            "faster": 6,
+            "lower": 0.31668,
+            "median": 1.29485,
+            "upper": 4.02524
+          }
+        },
+        "w1q8_to_w1q1": {
+          "path_cpu": {
+            "faster": 8,
+            "lower": 1.08333,
+            "median": 1.19177,
+            "upper": 1.41707
+          },
+          "path_wall": {
+            "faster": 4,
+            "lower": 0.34689,
+            "median": 0.94681,
+            "upper": 6.35832
+          },
+          "query_cpu": {
+            "faster": 8,
+            "lower": 3.23126,
+            "median": 3.57157,
+            "upper": 5.66374
+          },
+          "query_wall": {
+            "faster": 8,
+            "lower": 3.22596,
+            "median": 3.56738,
+            "upper": 5.6562
+          },
+          "with_oracle_cpu": {
+            "faster": 8,
+            "lower": 1.08282,
+            "median": 1.19181,
+            "upper": 1.41653
+          },
+          "with_oracle_wall": {
+            "faster": 4,
+            "lower": 0.34725,
+            "median": 0.94705,
+            "upper": 6.34103
+          }
+        },
+        "w1q8_to_w2q1": {
+          "admit_cpu": {
+            "faster": 1,
+            "lower": 0.91665,
+            "median": 0.95694,
+            "upper": 1.04181
+          },
+          "admit_wall": {
+            "faster": 5,
+            "lower": 0.83045,
+            "median": 1.10608,
+            "upper": 2.09108
+          },
+          "empty_admit_wall": {
+            "faster": 3,
+            "lower": 0.13027,
+            "median": 0.74241,
+            "upper": 2.74983
+          },
+          "path_cpu": {
+            "faster": 8,
+            "lower": 1.10931,
+            "median": 1.21059,
+            "upper": 1.31497
+          },
+          "path_wall": {
+            "faster": 6,
+            "lower": 0.93663,
+            "median": 1.16536,
+            "upper": 2.00989
+          },
+          "populated_admit_wall": {
+            "faster": 7,
+            "lower": 0.46141,
+            "median": 1.52651,
+            "upper": 3.60337
+          },
+          "query_cpu": {
+            "faster": 8,
+            "lower": 3.10934,
+            "median": 4.24212,
+            "upper": 4.82877
+          },
+          "query_wall": {
+            "faster": 8,
+            "lower": 3.10782,
+            "median": 4.24036,
+            "upper": 4.67311
+          },
+          "with_oracle_cpu": {
+            "faster": 8,
+            "lower": 1.10852,
+            "median": 1.20976,
+            "upper": 1.31442
+          },
+          "with_oracle_wall": {
+            "faster": 6,
+            "lower": 0.93682,
+            "median": 1.16539,
+            "upper": 2.00809
+          }
+        },
+        "w1q8_to_w2q8": {
+          "admit_cpu": {
+            "faster": 1,
+            "lower": 0.84941,
+            "median": 0.9352,
+            "upper": 1.04247
+          },
+          "admit_wall": {
+            "faster": 6,
+            "lower": 0.40794,
+            "median": 1.23064,
+            "upper": 1.88177
+          },
+          "empty_admit_wall": {
+            "faster": 3,
+            "lower": 0.18276,
+            "median": 0.85588,
+            "upper": 2.56715
+          },
+          "path_cpu": {
+            "faster": 3,
+            "lower": 0.83669,
+            "median": 0.95787,
+            "upper": 1.0364
+          },
+          "path_wall": {
+            "faster": 4,
+            "lower": 0.40624,
+            "median": 1.15832,
+            "upper": 1.66497
+          },
+          "populated_admit_wall": {
+            "faster": 5,
+            "lower": 0.46845,
+            "median": 1.49689,
+            "upper": 2.28094
+          },
+          "with_oracle_cpu": {
+            "faster": 3,
+            "lower": 0.83692,
+            "median": 0.95808,
+            "upper": 1.03713
+          },
+          "with_oracle_wall": {
+            "faster": 4,
+            "lower": 0.40668,
+            "median": 1.15816,
+            "upper": 1.66411
+          }
+        },
+        "w2q8_to_w2q1": {
+          "path_cpu": {
+            "faster": 8,
+            "lower": 1.18144,
+            "median": 1.27341,
+            "upper": 1.41065
+          },
+          "path_wall": {
+            "faster": 6,
+            "lower": 0.65117,
+            "median": 1.12168,
+            "upper": 2.84754
+          },
+          "query_cpu": {
+            "faster": 8,
+            "lower": 3.27588,
+            "median": 4.45958,
+            "upper": 5.03486
+          },
+          "query_wall": {
+            "faster": 8,
+            "lower": 3.273,
+            "median": 4.38371,
+            "upper": 5.03208
+          },
+          "with_oracle_cpu": {
+            "faster": 8,
+            "lower": 1.18013,
+            "median": 1.27299,
+            "upper": 1.4096
+          },
+          "with_oracle_wall": {
+            "faster": 6,
+            "lower": 0.65148,
+            "median": 1.12162,
+            "upper": 2.84406
+          }
+        }
+      },
+      "median_ns_or_counts": {
+        "w1q1": {
+          "activate_cpu": 29212985.5,
+          "activate_wall": 300182937.0,
+          "admit_cpu": 94339492.5,
+          "admit_wall": 318469246.5,
+          "check_cpu": 1352485.0,
+          "check_wall": 1362458.5,
+          "decode_cpu": 189565.0,
+          "decode_wall": 199024.5,
+          "empty_admit_cpu": 28998669.5,
+          "empty_admit_wall": 114509013.5,
+          "link_queries": 56.0,
+          "oracle_cpu": 622804.5,
+          "oracle_wall": 623361.0,
+          "path_cpu": 136778289.5,
+          "path_wall": 636553574.5,
+          "populated_admit_cpu": 65526142.0,
+          "populated_admit_wall": 203733171.5,
+          "projected_bytes": 171850.0,
+          "query_ancestry": 115.0,
+          "query_bodies": 10.0,
+          "query_cpu": 11477292.0,
+          "query_wall": 11496334.5,
+          "with_oracle_cpu": 137390894.0,
+          "with_oracle_wall": 637126020.0
+        },
+        "w1q8": {
+          "activate_cpu": 28721130.5,
+          "activate_wall": 267774141.5,
+          "admit_cpu": 94606113.5,
+          "admit_wall": 323553175.0,
+          "check_cpu": 1377489.5,
+          "check_wall": 1390158.0,
+          "decode_cpu": 198820.0,
+          "decode_wall": 196663.5,
+          "empty_admit_cpu": 29343445.0,
+          "empty_admit_wall": 45536353.5,
+          "link_queries": 126.0,
+          "oracle_cpu": 664734.5,
+          "oracle_wall": 665618.5,
+          "path_cpu": 168055842.0,
+          "path_wall": 644364769.0,
+          "populated_admit_cpu": 64533071.0,
+          "populated_admit_wall": 283142589.0,
+          "projected_bytes": 453600.0,
+          "query_ancestry": 920.0,
+          "query_bodies": 80.0,
+          "query_cpu": 41170566.5,
+          "query_wall": 41185897.0,
+          "with_oracle_cpu": 168726772.0,
+          "with_oracle_wall": 645112109.5
+        },
+        "w2q1": {
+          "activate_cpu": 28962926.0,
+          "activate_wall": 218058036.0,
+          "admit_cpu": 97530866.0,
+          "admit_wall": 281198205.0,
+          "check_cpu": 1388814.5,
+          "check_wall": 1397362.5,
+          "decode_cpu": 169504.5,
+          "decode_wall": 170992.0,
+          "empty_admit_cpu": 28696806.0,
+          "empty_admit_wall": 70795131.5,
+          "link_queries": 56.0,
+          "oracle_cpu": 633609.0,
+          "oracle_wall": 633756.5,
+          "path_cpu": 140106578.5,
+          "path_wall": 526584593.5,
+          "populated_admit_cpu": 69000314.5,
+          "populated_admit_wall": 143782756.5,
+          "projected_bytes": 171850.0,
+          "query_ancestry": 115.0,
+          "query_bodies": 10.0,
+          "query_cpu": 10215555.5,
+          "query_wall": 10239328.0,
+          "with_oracle_cpu": 140797483.0,
+          "with_oracle_wall": 527236409.5
+        },
+        "w2q8": {
+          "activate_cpu": 30962748.5,
+          "activate_wall": 256654984.5,
+          "admit_cpu": 100361125.0,
+          "admit_wall": 300853530.5,
+          "check_cpu": 1397244.5,
+          "check_wall": 1408972.5,
+          "decode_cpu": 183635.0,
+          "decode_wall": 184624.0,
+          "empty_admit_cpu": 29195080.5,
+          "empty_admit_wall": 87603137.5,
+          "link_queries": 126.0,
+          "oracle_cpu": 687855.0,
+          "oracle_wall": 688139.5,
+          "path_cpu": 176628138.0,
+          "path_wall": 614954627.0,
+          "populated_admit_cpu": 70899934.5,
+          "populated_admit_wall": 160444155.5,
+          "projected_bytes": 453600.0,
+          "query_ancestry": 920.0,
+          "query_bodies": 80.0,
+          "query_cpu": 43695774.5,
+          "query_wall": 43746439.0,
+          "with_oracle_cpu": 177293377.5,
+          "with_oracle_wall": 615755572.5
+        }
+      }
+    }
+  }
+}
