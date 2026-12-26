@@ -1,0 +1,906 @@
+{
+  "base": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "by_extension": {
+    ".gz": 5,
+    ".json": 101,
+    ".md": 374,
+    ".raw": 3,
+    ".toml": 3,
+    ".tsv": 1,
+    ".txt": 1,
+    ".xz": 1,
+    ".zip": 1
+  },
+  "bytes_by_extension": {
+    ".gz": 50937,
+    ".json": 17847968,
+    ".md": 5968388,
+    ".raw": 422,
+    ".toml": 2624,
+    ".tsv": 10402,
+    ".txt": 2708,
+    ".xz": 448020,
+    ".zip": 152665
+  },
+  "candidate_tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51",
+  "changed_markdown": 49,
+  "changes": {
+    "added": 89,
+    "modified": 14
+  },
+  "delta": [
+    [
+      "docs/architecture/CURRENT_IMPLEMENTATION.md",
+      "modified",
+      9604,
+      "ff3175e6554fd1ac64c6a90320469502a4de440a"
+    ],
+    [
+      "docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md",
+      "modified",
+      60327,
+      "b372fcfec1c508e0a6246086f0f772e1fe3126ca"
+    ],
+    [
+      "docs/development/CELL_LEARNING_BUSINESS_READBACK_V1.md",
+      "modified",
+      15417,
+      "84ab93f031b78fabec9c40fa4bba0a17188446e6"
+    ],
+    [
+      "docs/development/CELL_RESIDENCY_FRESH_CURRENT.md",
+      "added",
+      1180,
+      "6989144a8c5ceab8547ecb357876e9f4d9fd009c"
+    ],
+    [
+      "docs/development/CLUSTERED_NET_USEFULNESS_V1.md",
+      "added",
+      10966,
+      "b332162479e23c0bc0873adc0e8624b2165dbd5f"
+    ],
+    [
+      "docs/development/CLUSTERED_NET_USEFULNESS_V2.md",
+      "added",
+      11450,
+      "2a35991999ff8e00d2daf7752c4b299723244ccf"
+    ],
+    [
+      "docs/development/FRESH_LEGACY_ATTEMPT_READBACK.md",
+      "added",
+      865,
+      "84c5d705dd50242477fb16826b34fa86769a6114"
+    ],
+    [
+      "docs/development/FRESH_LOOP_IDENTITY_READER.md",
+      "added",
+      742,
+      "ad16278b706a13900b3854effec5527f06b6213e"
+    ],
+    [
+      "docs/development/FRESH_PAIRED_PERFORMANCE_READBACK.md",
+      "added",
+      791,
+      "64ba93281be88b7d695a7f9564fe38eaee4517ad"
+    ],
+    [
+      "docs/development/HEPTA_CELL_HEAD_FRESH_CURRENT.md",
+      "added",
+      1479,
+      "ff4636f499680a4b5cfe78d512ae442e546b4bbd"
+    ],
+    [
+      "docs/development/HEPTA_HEAD_GRADING_FRESH_CURRENT.md",
+      "added",
+      1666,
+      "1c7d95dbfc1aa3c311b3c816ff05f6723d699c1c"
+    ],
+    [
+      "docs/development/HEPTA_RETAINED_PANEL_CLUSTER_JOIN_V1.md",
+      "added",
+      8582,
+      "176e21670488ded7ff6c74fc74c0ba4b8ae545f5"
+    ],
+    [
+      "docs/development/HEPTA_RETAINED_PANEL_CLUSTER_JOIN_V2.md",
+      "added",
+      10178,
+      "5d1eb2756eae9950c1910f2a531485608e8e428e"
+    ],
+    [
+      "docs/development/LLM_RUNTIME_527_ISOLATED_RESEARCH_V3.md",
+      "added",
+      6240,
+      "9464a5bb5f9597f18e4f732d434575f120597a9e"
+    ],
+    [
+      "docs/development/MODEL_RUNTIME_CURRENT_CPU_V2.md",
+      "added",
+      3396,
+      "c8f172ec16b6060c2f36ce02ee2c052b397e16e5"
+    ],
+    [
+      "docs/development/MODEL_RUNTIME_SMOLLM_CURRENT_CPU_V3.md",
+      "added",
+      5699,
+      "de788025b9d50940c1eecba23ca7d5f1fb673deb"
+    ],
+    [
+      "docs/development/PARALLEL_THROUGHPUT_FRESH_CURRENT.md",
+      "added",
+      1222,
+      "06863abf3bb582d6dabd4441ea668037c3b58ca4"
+    ],
+    [
+      "docs/development/PFT_FRESH_CURRENT_RESEARCH.md",
+      "added",
+      1336,
+      "9c34ad4baf336632a9d974ef751c42dcf5a13b7f"
+    ],
+    [
+      "docs/development/PFT_SYNTHETIC_READERS_RESEARCH_SCOPE_20261226.md",
+      "added",
+      1555,
+      "b992312b2747f05fd81cc21ccb8d86f9f49af84b"
+    ],
+    [
+      "docs/development/PRIVATE_ORIGINAL_EVIDENCE_RECOVERY.md",
+      "added",
+      1819,
+      "35810ed0d0b83e9ed9c7e5daf0dc65955043b483"
+    ],
+    [
+      "docs/development/QUANTIZED_SELECTED_MEMO_FRESH_CURRENT.md",
+      "added",
+      1636,
+      "c3d2a3591cfb4a45d1f95315aeae17ecfd3e444f"
+    ],
+    [
+      "docs/development/RUST_SOURCE_NO_ROLLBACK_REVIEW_20261225.tsv",
+      "added",
+      10402,
+      "e0a4324e1e390abb52a49246279778be0487f718"
+    ],
+    [
+      "docs/development/RUST_SOURCE_VARIANT_AUDIT_20261225.json",
+      "added",
+      175901,
+      "af7fbcb583badc70a88e427380331febb7acbde6"
+    ],
+    [
+      "docs/development/RUST_SOURCE_VARIANT_AUDIT_20261225.md",
+      "added",
+      2028,
+      "3d40ba7da9510a88136214a4c026892a05ca0876"
+    ],
+    [
+      "docs/development/STORAGE_R8_BOUNDED_SCHEDULING_V1.md",
+      "added",
+      9790,
+      "5a2b8985062f28cb988ee04b1d3495054b29247f"
+    ],
+    [
+      "docs/development/STORAGE_R9_BOUNDED_READINESS_WAIT_V1.md",
+      "added",
+      10151,
+      "cd639bb7edb82698aaa2bc49643e4393fb333760"
+    ],
+    [
+      "docs/development/STORAGE_R9_IDLE_WAIT_OBSERVER_EXPERIMENT_V1.md",
+      "added",
+      16997,
+      "777e2f4dd303cab5ef6627b1ef4f2237f15d77df"
+    ],
+    [
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "modified",
+      1190279,
+      "ab882d3a9c9aee2274152113fd9efba0c8b77679"
+    ],
+    [
+      "docs/development/evidence/chain-exact-body-delay-20261118/README.md",
+      "added",
+      9834,
+      "add95bd99bb6c3f3144f155aea55b671339051a3"
+    ],
+    [
+      "docs/development/evidence/chain-exact-body-delay-20261118/ci-prospective-external-974049d.txt.gz",
+      "added",
+      11003,
+      "c52e4c2d994750103da5bad5d796aae16e9efc3f"
+    ],
+    [
+      "docs/development/evidence/chain-exact-body-delay-20261118/ci-prospective-fuzz-974049d.txt.gz",
+      "added",
+      12587,
+      "adcc4e20121584ee97c03ffd5e1d1cd36a0899c9"
+    ],
+    [
+      "docs/development/evidence/chain-exact-body-delay-20261118/ci-repository-truth-974049d.txt.gz",
+      "added",
+      19418,
+      "5ccc426d3e3add515746de746bf7568a8583d98f"
+    ],
+    [
+      "docs/development/evidence/chain-exact-body-delay-20261118/followup-source-checks.txt",
+      "added",
+      2708,
+      "3678330174e9fc743759ad783deb257366458adb"
+    ],
+    [
+      "docs/development/evidence/chain-exact-body-delay-20261118/multiprocess-policy-v2.txt.gz",
+      "added",
+      344,
+      "72efe3ba1aa2da37ab7a5001f001a191c8fa8c47"
+    ],
+    [
+      "docs/development/evidence/chain-exact-body-delay-20261118/native-evidence-v2.tar.xz",
+      "added",
+      448020,
+      "9152ded54cf53b7c6a6e8991d2987cc22eedac13"
+    ],
+    [
+      "docs/development/evidence/chain-exact-body-delay-20261118/prototype-source.patch.gz",
+      "added",
+      7585,
+      "b4d11d17b66f4984998dfbb01501504e3fe06557"
+    ],
+    [
+      "docs/development/evidence/chain-exact-body-delay-20261118/validation.json",
+      "added",
+      11721,
+      "e38f6c3df68e6b0a41a4a1a14c05a3c40870cc0f"
+    ],
+    [
+      "docs/development/evidence/chain-original-window-cost-20261118/evidence.json",
+      "added",
+      6005,
+      "0b37a705511c14bc09d1000a218892dfd4a6e0ff"
+    ],
+    [
+      "docs/development/specs/pon/BUDGET_COUNTERFACTUAL_GENERATIONS.md",
+      "added",
+      4857,
+      "75fe12d310ffcfdefafed021fa491c6b72b77faf"
+    ],
+    [
+      "docs/development/specs/pon/CELL_BEP52_MEMBER_SCHEDULE_V1.md",
+      "added",
+      13895,
+      "5f1b0755b155f7033263c59267cd40e20061b099"
+    ],
+    [
+      "docs/development/specs/pon/CELL_BEP52_PARTIAL_SOURCE_V1.md",
+      "added",
+      11186,
+      "7a322115178aa24a508232c03e2ee3d8ea643fa6"
+    ],
+    [
+      "docs/development/specs/pon/CELL_BEP52_PEER_V1.md",
+      "modified",
+      42723,
+      "f9fc3bb9cb15989ccb6c24cc02c05bea5a778a25"
+    ],
+    [
+      "docs/development/specs/pon/CELL_CUSTODY_REPAIR_RESOURCE_ENVELOPE_V1.md",
+      "added",
+      9232,
+      "c32dcb4ac4113a0edb77708f40b2f8e553840b1d"
+    ],
+    [
+      "docs/development/specs/pon/CELL_ORDINARY_HOST_HANDOFF_V2.md",
+      "modified",
+      20301,
+      "9cc6968ce1d57337a939f097f22e4ab4e2b6c1bc"
+    ],
+    [
+      "docs/development/specs/pon/CELL_READY_BATCH_OBSERVATION_V1.md",
+      "added",
+      4655,
+      "df2563987f400c4bc724b15fc3f45f708efe5277"
+    ],
+    [
+      "docs/development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md",
+      "modified",
+      10162,
+      "d6adcff29a3ad33f6d855617af7ef371c9fa20c5"
+    ],
+    [
+      "docs/development/specs/pon/NATIVE_CELL_TASK_COMPUTATION_DEV_V1.md",
+      "added",
+      11680,
+      "be744a19530918edd08552fb3244b2108d9da0ef"
+    ],
+    [
+      "docs/development/specs/pon/STORE_PACK_BATCH16K_FRESH_DEVELOPMENT.md",
+      "added",
+      1786,
+      "49cbddea92fa44e012a2ab013d8b82c4fc5f33d1"
+    ],
+    [
+      "docs/development/specs/pon/USEFUL_CELL_NATIVE_V1.md",
+      "modified",
+      7082,
+      "6ccd9ca3700caff93af1131f8e6e2eab0f1d39c7"
+    ],
+    [
+      "docs/modules/M09_DATA_AVAILABILITY_TECHNICAL_SPEC_V1.md",
+      "modified",
+      11442,
+      "19cc966b137c3108cafb8de5f153923937db7e6d"
+    ],
+    [
+      "docs/modules/M12_SETTLEMENT_TECHNICAL_SPEC_V1.md",
+      "modified",
+      10250,
+      "6e8cb881e0d38f493cfe28c84c31f56377f594c5"
+    ],
+    [
+      "docs/protocol/pon-nakamoto-v1/ECONOMICS.md",
+      "modified",
+      17438,
+      "4c88d6b2f186deb0267e361d85fba10222666f29"
+    ],
+    [
+      "docs/protocol/pon-nakamoto-v1/details/CELL_P2P_V1.md",
+      "modified",
+      53869,
+      "fa1f48364be7aede308b2f0a566d1373faf18a00"
+    ],
+    [
+      "docs/protocol/pon-nakamoto-v1/details/CREDIT_CALIBRATION_DISTORTION_V1.md",
+      "modified",
+      19035,
+      "95198b8a14b7545019354a8651f5b5241258d0b3"
+    ],
+    [
+      "docs/protocol/pon-nakamoto-v1/details/CREDIT_COMPONENT_USAGE_V1.md",
+      "added",
+      1365,
+      "684beb564163caa41c0131d4b9ae48fa95f38028"
+    ],
+    [
+      "docs/protocol/pon-nakamoto-v1/details/JOINT_LIFETIME_SERVICE_V1.md",
+      "added",
+      9955,
+      "e0a03036964d6f862dba4b56310ad16d46640a6b"
+    ],
+    [
+      "docs/research/PON_W1_EXECUTION_RECEIPT_BRIDGE_V1.md",
+      "added",
+      3686,
+      "a23b7d0b4daf87359e1cc723f0718721d5d94727"
+    ],
+    [
+      "docs/security/BEFORE_V4_THREE_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      10523,
+      "1e41d5d2d8112d49b159916170a70f4cf94af2ea"
+    ],
+    [
+      "docs/security/BUDGET_OWNER_TWO_UTILITY_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      5772,
+      "df44abe0ec6e33c79181588c564873a4b4ebb678"
+    ],
+    [
+      "docs/security/CLEANUP_TWO_PQ_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      5620,
+      "2f81fe1c1280f0a2fdfed8fb5244d1892ce2ebac"
+    ],
+    [
+      "docs/security/CURRENT_AUTHENTICATED_ROSTER_SOURCE_REVIEW_20261226.json",
+      "added",
+      4245,
+      "e2de481822afa44e9f967429b7dd5a150327060e"
+    ],
+    [
+      "docs/security/CURRENT_FIXED_PROBABILITY_JOINT_REVIEW_20261226.json",
+      "added",
+      1670,
+      "89d296e49971d1d2de2ded94d2998afb846de88d"
+    ],
+    [
+      "docs/security/CURRENT_PQ_LIFETIME_COMPOSITION_SOURCE_REVIEW_20261226.json",
+      "added",
+      1231,
+      "12a76f05fe5d777020180cb6e432f3396bbbb48b"
+    ],
+    [
+      "docs/security/CURRENT_PQ_LIFETIME_COMPOSITION_SOURCE_REVIEW_MEMBER_20261226.json",
+      "added",
+      1176,
+      "b304e30a3a85b4a70aa97949fa248f646066a3aa"
+    ],
+    [
+      "docs/security/CURRENT_PQ_LIFETIME_COMPOSITION_SOURCE_REVIEW_NEXT2_20261226.json",
+      "added",
+      1127,
+      "58345ad5ace32f9baba3b292723c97c9314eeb00"
+    ],
+    [
+      "docs/security/CURRENT_V4_PRIOR_PUBLIC_PAYLOAD_METADATA_SCOPE_20261226.json",
+      "added",
+      13804,
+      "99a4df5e07f6480de176260419fbadfdf4ffb4f3"
+    ],
+    [
+      "docs/security/DE5_ORIGINAL_ANCESTRY_CURRENT_SCOPE_20261226.json",
+      "added",
+      2093,
+      "d3acb3690ebe26b91329e77fd5f06fd0cec50ef5"
+    ],
+    [
+      "docs/security/DIRECT_PINNED_FAULT_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      9116,
+      "1d8887fba827fda0e969f33e22ba5a4ce18cfc27"
+    ],
+    [
+      "docs/security/FINAL_TWO_ORDINARY_HEPTA_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      9886,
+      "5dc44eb30b07c3d4b9dd376e2a26cd6cd383690b"
+    ],
+    [
+      "docs/security/FIVE_ACTION_TWO_RESEARCH_ONE_UTILITY_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      9472,
+      "ac2a7e8a872aa05f221eedf3dae187ee874d3227"
+    ],
+    [
+      "docs/security/FIVE_ORIGINAL_ORDINARY_DA_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      7778,
+      "c518e6a16fc6119143dff3b7185992f08f8971bd"
+    ],
+    [
+      "docs/security/NEGATIVE_FUNDED_SEQUENTIAL_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      9554,
+      "ea69c5e55da8c1da6a01fad6f3dc17689f41fdba"
+    ],
+    [
+      "docs/security/OLD_RELEASE_FAMILY_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      1859,
+      "d699b4d2007f56cc5c72a37c757231656992bb53"
+    ],
+    [
+      "docs/security/ORIGINAL_4922_7631_F793_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      5224,
+      "7d5dfc33592c2cebfa4f1a3b0b95b4105216ee8c"
+    ],
+    [
+      "docs/security/ORIGINAL_981_EXPERIMENT_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      3912,
+      "e7f2537a9c9f33f95aab1c07f88e61174bc79c37"
+    ],
+    [
+      "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md",
+      "modified",
+      44599,
+      "9c00ac5ff457a9ab6784dbcb40bc42a320860755"
+    ],
+    [
+      "docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V10.json",
+      "added",
+      1865077,
+      "3b2de9648d86b9ce966d2bd73735c4e525093a36"
+    ],
+    [
+      "docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V2.json",
+      "added",
+      1355248,
+      "ce6accddbe111d43accd85ace3027b35bfdfe284"
+    ],
+    [
+      "docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V3.json",
+      "added",
+      1561288,
+      "baf88a8fddab2c6000846951bf90faf102316c54"
+    ],
+    [
+      "docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V4.json",
+      "added",
+      1755562,
+      "4c8a3555a219dfa1b14318b015373f920d41f799"
+    ],
+    [
+      "docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V5.json",
+      "added",
+      1773363,
+      "01c7b5f0518e0444a57bb25a131a24e94c1f06df"
+    ],
+    [
+      "docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V6.json",
+      "added",
+      1770676,
+      "5fa98bdd373969b55804dca0a58a447642997807"
+    ],
+    [
+      "docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V7.json",
+      "added",
+      1775980,
+      "b129314b10cc2d7b85d5de092f2f13a328830911"
+    ],
+    [
+      "docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V8.json",
+      "added",
+      1783262,
+      "706a2a345908876fd15153bf2a05ecae9e175b63"
+    ],
+    [
+      "docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V9.json",
+      "added",
+      1801148,
+      "8806de73c592b661c6e3fc172d014e5eedcb9b80"
+    ],
+    [
+      "docs/security/PQ_ROOT_CURRENT_DEPENDENCY_SOURCE_REVIEW_20261226.json",
+      "added",
+      7932,
+      "c23f7bef1c66ce7630c42bf8b76329fceea28afb"
+    ],
+    [
+      "docs/security/R21_ORIGINAL_ANCESTRY_CURRENT_SCOPE_20261226.json",
+      "added",
+      7030,
+      "a0c44de95e14a32e9b67e60b6829326086575558"
+    ],
+    [
+      "docs/security/RECOVERY_DISTRIBUTED_RECEIPT_TWO_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      4730,
+      "ef7f0c6a6e2b24bd563570f704d0ba25a8c9a1fc"
+    ],
+    [
+      "docs/security/RETAINED_PANEL_E88_572_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      2928,
+      "31cc74df783fff22ce65c21c93ee56a756c057bd"
+    ],
+    [
+      "docs/security/RISC0_MIGRATION_CURRENT_V3_20261218.md",
+      "added",
+      13593,
+      "44578db0cdccb716173e7b44afd8695b3ca0cef4"
+    ],
+    [
+      "docs/security/RUST_CURRENT_MAP_MAC_CUSTODY_COMPOSITION_REVIEW_20261226.json",
+      "added",
+      3732,
+      "14f9c55b46e108dc13df9d6134346e46381a4c5e"
+    ],
+    [
+      "docs/security/RUST_CURRENT_MAP_NODE_EPOCH_COMPOSITION_REVIEW_20261226.json",
+      "added",
+      1556,
+      "4380e8b51101b8091c690f08143fabc2b9d97a55"
+    ],
+    [
+      "docs/security/RUST_CURRENT_MAP_PARTIAL_COMPOSITION_REVIEW_20261226.json",
+      "added",
+      3526,
+      "86dde838bf457ffd65ecb0c4092199cef8da1fa7"
+    ],
+    [
+      "docs/security/RUST_CURRENT_MAP_ROSTER_COMPOSITION_REVIEW_20261226.json",
+      "added",
+      3245,
+      "e2046d05f83a0edea1a4a625d15f0d972c00e542"
+    ],
+    [
+      "docs/security/RUST_CURRENT_PQ_SOURCE_REVIEW_20261226.json",
+      "added",
+      32345,
+      "a3dceb57ae6e056d8ac3331ab2976841c74c7268"
+    ],
+    [
+      "docs/security/RUST_CURRENT_PQ_SOURCE_REVIEW_20261226.md",
+      "added",
+      5945,
+      "5290af40e0024cb37fc35efb81b5b14179c5299e"
+    ],
+    [
+      "docs/security/THREE_DOCS_TWO_UTILITY_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      6462,
+      "1e47f3d902172f5b06c049f620ed0fa1392e4cdf"
+    ],
+    [
+      "docs/security/TIMING_OWNER_TWO_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      4055,
+      "c0387d7a8e9b834f8d70d1530ef87da3919d1d36"
+    ],
+    [
+      "docs/security/UTILITY_CAPACITY_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      6035,
+      "21e6e9505398dc6e248ec7d58af185eca9945b98"
+    ],
+    [
+      "docs/security/UTILITY_WITHDRAW_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "added",
+      3985,
+      "6e4bb7055bf587d4ae59ec9bc3a800c9a679d9f2"
+    ],
+    [
+      "docs/security/W1_CURRENT_DOWNSTREAM_PROFILE_CONTINUATION_REVIEW_20261226.json",
+      "added",
+      1497,
+      "cfa6705432a229da32a8edbbbe3517e73f15a88e"
+    ],
+    [
+      "docs/security/W1_LIFETIME_CURRENT_SOURCE_CONTINUATION_REVIEW_20261226.json",
+      "added",
+      3105,
+      "f666ce221de37c37114985da54ad775444ad1539"
+    ],
+    [
+      "docs/security/W1_QROM_CURRENT_SOURCE_CONTINUATION_REVIEW_20261226.json",
+      "added",
+      4411,
+      "caf89d6b2893b5afaa788540d864334f84f12e4a"
+    ]
+  ],
+  "direct_inputs": 697,
+  "docs": 490,
+  "files": 42511,
+  "inline_links": {
+    "local": 2420,
+    "resolved": 2420
+  },
+  "missing_targets": [],
+  "plan": {
+    "lines": 15973,
+    "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "sha256": "0ac4f1e57b689739d7f97e2914ddfea1dca69d255f5632ae9a539362d2866545"
+  },
+  "prior_docs": 401,
+  "registry": {
+    "delivery": {
+      "candidate_identity": "derive-from-git-at-verification",
+      "hosted_head_status": "not-established-by-this-registry",
+      "production_activation": false,
+      "prospective_merge_status": "not-established-by-this-registry"
+    },
+    "fields": [
+      "algorithm",
+      "commit",
+      "errors",
+      "id",
+      "inputs",
+      "limits",
+      "output"
+    ],
+    "kinds": {
+      "controlled-experiment": 3,
+      "native-component-with-reference-caller": 7,
+      "native-development-owner": 23,
+      "pure-component": 5,
+      "reference-owner": 1
+    },
+    "languages": {
+      ".py": 365,
+      ".rs": 273
+    },
+    "modules": {
+      "M00": {
+        "accepted": false,
+        "document": "docs/modules/M00_FOUNDATION_PROTOCOL_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "pure-component": 2
+        },
+        "procedures": 2,
+        "product_entrypoints": 0
+      },
+      "M01": {
+        "accepted": false,
+        "document": "docs/modules/M01_CRYPTO_IDENTITY_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "native-component-with-reference-caller": 1,
+          "native-development-owner": 1
+        },
+        "procedures": 2,
+        "product_entrypoints": 0
+      },
+      "M02": {
+        "accepted": false,
+        "document": "docs/modules/M02_CONSENSUS_CORE_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "native-development-owner": 2
+        },
+        "procedures": 2,
+        "product_entrypoints": 0
+      },
+      "M03": {
+        "accepted": false,
+        "document": "docs/modules/M03_SAFETY_SIGNER_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "native-development-owner": 1,
+          "reference-owner": 1
+        },
+        "procedures": 2,
+        "product_entrypoints": 0
+      },
+      "M04": {
+        "accepted": false,
+        "document": "docs/modules/M04_P2P_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "native-development-owner": 3
+        },
+        "procedures": 3,
+        "product_entrypoints": 0
+      },
+      "M05": {
+        "accepted": false,
+        "document": "docs/modules/M05_TX_LIFECYCLE_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "native-component-with-reference-caller": 1,
+          "native-development-owner": 1
+        },
+        "procedures": 2,
+        "product_entrypoints": 0
+      },
+      "M06": {
+        "accepted": false,
+        "document": "docs/modules/M06_EXECUTION_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "native-development-owner": 2
+        },
+        "procedures": 2,
+        "product_entrypoints": 0
+      },
+      "M07": {
+        "accepted": false,
+        "document": "docs/modules/M07_STATE_STORAGE_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "native-development-owner": 2
+        },
+        "procedures": 2,
+        "product_entrypoints": 0
+      },
+      "M08": {
+        "accepted": false,
+        "document": "docs/modules/M08_FINALITY_RECOVERY_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "native-development-owner": 2
+        },
+        "procedures": 2,
+        "product_entrypoints": 0
+      },
+      "M09": {
+        "accepted": false,
+        "document": "docs/modules/M09_DATA_AVAILABILITY_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "native-development-owner": 2
+        },
+        "procedures": 2,
+        "product_entrypoints": 0
+      },
+      "M10": {
+        "accepted": false,
+        "document": "docs/modules/M10_AGENT_MARKET_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "native-component-with-reference-caller": 2,
+          "native-development-owner": 1
+        },
+        "procedures": 3,
+        "product_entrypoints": 0
+      },
+      "M11": {
+        "accepted": false,
+        "document": "docs/modules/M11_VERIFICATION_CHALLENGE_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "native-component-with-reference-caller": 1,
+          "native-development-owner": 1
+        },
+        "procedures": 2,
+        "product_entrypoints": 0
+      },
+      "M12": {
+        "accepted": false,
+        "document": "docs/modules/M12_SETTLEMENT_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "native-component-with-reference-caller": 2
+        },
+        "procedures": 2,
+        "product_entrypoints": 0
+      },
+      "M13": {
+        "accepted": false,
+        "document": "docs/modules/M13_STATE_SYNC_MIGRATION_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "native-development-owner": 2
+        },
+        "procedures": 2,
+        "product_entrypoints": 0
+      },
+      "M14": {
+        "accepted": false,
+        "document": "docs/modules/M14_CLIENT_PLATFORM_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "native-development-owner": 1,
+          "pure-component": 1
+        },
+        "procedures": 2,
+        "product_entrypoints": 0
+      },
+      "M15": {
+        "accepted": false,
+        "document": "docs/modules/M15_NODE_RELEASE_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "controlled-experiment": 1,
+          "native-development-owner": 2
+        },
+        "procedures": 3,
+        "product_entrypoints": 0
+      },
+      "M16": {
+        "accepted": false,
+        "document": "docs/modules/M16_CONTROL_PLANE_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "controlled-experiment": 2
+        },
+        "procedures": 2,
+        "product_entrypoints": 0
+      },
+      "M17": {
+        "accepted": false,
+        "document": "docs/modules/M17_EVIDENCE_SECURITY_TECHNICAL_SPEC_V1.md",
+        "integrated": false,
+        "kinds": {
+          "pure-component": 2
+        },
+        "procedures": 2,
+        "product_entrypoints": 0
+      }
+    },
+    "overlap": {
+      "both": 251,
+      "procedure_only": 323,
+      "profile_only": 64
+    },
+    "profiles": {
+      "source-binding": 25
+    },
+    "selector_files": 110,
+    "selectors": 638
+  },
+  "removed": [],
+  "revision": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "sections": {
+    "README.md": 1,
+    "architecture": 3,
+    "audit": 18,
+    "development": 135,
+    "finality-profile-v1.md": 1,
+    "modules": 19,
+    "protocol": 113,
+    "research": 8,
+    "security": 192
+  },
+  "sorted_input_manifest_sha256": "13e4775ccc1bfae68905b88b5471d58e6fda11d30b5c39c986a4f00c75f364d6"
+}
