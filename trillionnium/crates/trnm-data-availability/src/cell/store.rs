@@ -801,3 +801,14 @@ impl CellStoreV1 {
         self.put_manifest_with_deadline(manifest.id(), &manifest.encode(), Some(deadline))
     }
 }
+
+// Separate opt-in general chunk-size compatibility path. The qualified 16-KiB
+// implementation above and all original writer/publication code remain unchanged.
+#[path = "pack_file_batch.rs"]
+mod pack_file_batch;
+#[cfg(test)]
+#[path = "pack_file_batch_owner_tests.rs"]
+mod pack_file_batch_owner_tests;
+#[cfg(test)]
+#[path = "pack_file_batch_tests.rs"]
+mod pack_file_batch_tests;
