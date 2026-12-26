@@ -1,0 +1,147 @@
+{
+  "binary": {
+    "head_contract_merge": "1f5098568cffbb3c0de96063686229b9d1fd921517a3d015c1584b7f943e84fe",
+    "replay": "08938b55fdc4cd150ac7282fdc2bee10c6bd20c74a0484af0afcdd3072855b35"
+  },
+  "calibration": {
+    "buckets": {
+      "bytes": 26494,
+      "choices": [
+        56,
+        6,
+        0
+      ],
+      "correct": 52
+    },
+    "bzip9": {
+      "bytes": 28047,
+      "choices": [
+        0,
+        62,
+        0
+      ],
+      "correct": 10
+    },
+    "learned": {
+      "bytes": 26364,
+      "choices": [
+        50,
+        12,
+        0
+      ],
+      "correct": 54
+    },
+    "xz0": {
+      "bytes": 34944,
+      "choices": [
+        0,
+        0,
+        62
+      ],
+      "correct": 0
+    },
+    "zlib9": {
+      "bytes": 26456,
+      "choices": [
+        62,
+        0,
+        0
+      ],
+      "correct": 52
+    }
+  },
+  "commitments": {
+    "codec": "450c125760397831ae837f986dba7104dbdf7f5840a0dfe1f460c23c5b7b67be",
+    "visibility": "e13fed47e135a2c32f5fa8d9263affabb39a7e104b1b11a75a9b61573ed0adc9"
+  },
+  "dataset": {
+    "rayon": "599425d4a4c64714632817f48496dbc53f656a90",
+    "regex": "fde4946d4a3cb367338a21493ec91ec7106a12b4",
+    "syn": "7774c5a926eb6902dd4f56dab2a92d8ca53ffe68",
+    "tokio": "1aa0232aa3d476e65c2de473a59912fdce2a6b83"
+  },
+  "external_panels_scored": 0,
+  "head": "28c521d6696be9002230d3e534cc5705685f49d520ea5ca8f44b94d386cbd8e8",
+  "hia": {
+    "build": {
+      "artifact_bytes": 29544,
+      "artifact_sha256": "8e56334c91bfc7d5ae16d144c2186611d19cd841b11c9b3c93dea993a10d5763",
+      "backend": "pinned-native-selfhost",
+      "compiler_wire_sha256": "13e68526c76a9d1a60aa2680ff3a1a3432cc05b6df77064648cae7cf6c7afc53",
+      "core_sha256": "7e181ff757f8e8499fb245ee59f1c98f462b912b8e7a7c4fb628326104a53220",
+      "fallback_used": false,
+      "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+      "object_sha256": "badffb6aa6fbfdacf063aa9aa4e133f1770cd489d03358d6d0157a06dd8c2ee7",
+      "python_emitter_used": false
+    },
+    "compiler": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "kernel": "396db997536ab629f1def8faa6f788df72bcf55c0146180f6bb28e0e6a4e28f1",
+    "results": {
+      "altered-codec": {
+        "coordinates": 0,
+        "frame": "3a6f846b173fba7d2025b66dca2b9409e4777dafc160eeb38ed6e9760dde1833",
+        "status": 103,
+        "vector": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "codec": {
+        "coordinates": 195,
+        "frame": "3a1c52f325abd4291d8b9ea23df9a90b4aa3352a4e55d703e7509809bce2c838",
+        "status": 0,
+        "vector": "e704a1bbef8849cf6f6f7894435206674a5d4d7020e7910f102b77af740812e4"
+      }
+    }
+  },
+  "inventory": {
+    "calibration": {
+      "candidates": 73,
+      "exclusions": {
+        "empty": 7,
+        "feature_duplicate": 11,
+        "path_excluded": 4,
+        "snippet_duplicate": 70
+      },
+      "files": 62,
+      "inventory": "52e76d5be3cfa2ee101896c2b1c3185e1b29e3e2a2bd886f3994ac39cde68585",
+      "matrices": "cdb448ce7d6b7ee34a57b2aa390c0b2c6960093268f6239d7277975e865fc544",
+      "matrix_duplicates": 0,
+      "retained_rows": 664,
+      "rows": 664,
+      "transported": 62
+    },
+    "train": {
+      "candidates": 311,
+      "exclusions": {
+        "empty": 37,
+        "feature_duplicate": 35,
+        "generated_or_notice": 2,
+        "path_excluded": 33,
+        "snippet_duplicate": 109
+      },
+      "files": 239,
+      "inventory": "9a3dba6e40b00c9d304fdf45dc32875df2cd5f02cd3976ef409db7b7fad1de0f",
+      "matrices": "540bb0b22c71741e631d3d398066cd298971d7fae7b6bc063157dc0ac675fe8d",
+      "matrix_duplicates": 0,
+      "retained_rows": 2534,
+      "rows": 2534,
+      "transported": 239
+    }
+  },
+  "logits": "074cde4829e534d7f78cdc4a3a473b31f01934f4cf8b163c98c23c58298062f8",
+  "parameters": 195,
+  "plan": "e1bb9ce6662926bafe9497d671bc98c01e2d19612279050f8c88202fc8db1996",
+  "references": {
+    "accuracy": "zlib9",
+    "bytes": "zlib9"
+  },
+  "rule_digest": "1b8f41d5d86d0111968ebe391dddf43ee383fcbc094884ca57e97d746b8abee1",
+  "schema": "trnm.public.cell-transport.v1/fit",
+  "sources": {
+    "hia_full_residual_probe.py": "0fc2a4392dee254cc04303696f0c9ff34976a75884be677a89eb35e767351a12",
+    "hia_residual_probe.py": "000d1d9a6a5fccbd6d52677bc4f57b0cc8fdaec4822b303e8e4a970409c5ce27",
+    "public_transfer_math.py": "d53bea63daee939825918596e21de1b2e49858d20e31a5d1d53d1420de8a90c5",
+    "public_transport_fit.py": "2ed372178b9516f3621dc1431b33652b76d5f1335ab432d1c086f8215af27921",
+    "public_transport_native.py": "3d799c2921f7bded0e7bf75e485cad667e0ab287a4d5870af53035e877ad070a",
+    "public_transport_source.py": "69a9dcfdf436f5c8c28dd9bdfc7c80d86f82b156599a6cbf490ba518fb6deb21"
+  }
+}

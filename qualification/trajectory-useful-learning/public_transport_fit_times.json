@@ -1,0 +1,41 @@
+{
+  "calibration": {
+    "child_cpu_ns": 15990000,
+    "cpu_ns": 36657366,
+    "self_cpu_ns": 20667366,
+    "wall_ns": 34787072
+  },
+  "fit": {
+    "child_cpu_ns": 5460000,
+    "cpu_ns": 225267971,
+    "self_cpu_ns": 219807971,
+    "wall_ns": 224773334
+  },
+  "hia_native_call_ns": 11400719,
+  "lengths": {
+    "child_cpu_ns": 0,
+    "cpu_ns": 288936899,
+    "self_cpu_ns": 288936899,
+    "wall_ns": 288970032
+  },
+  "train": {
+    "moments": {
+      "child_cpu_ns": 1172019000,
+      "cpu_ns": 3259861718,
+      "self_cpu_ns": 2087842718,
+      "wall_ns": 3118755501
+    },
+    "projection": {
+      "child_cpu_ns": 1168152000,
+      "cpu_ns": 2185740147,
+      "self_cpu_ns": 1017588147,
+      "wall_ns": 2055214284
+    }
+  },
+  "verification": {
+    "child_cpu_ns": 385647000,
+    "cpu_ns": 835939142,
+    "self_cpu_ns": 450292142,
+    "wall_ns": 830649873
+  }
+}
