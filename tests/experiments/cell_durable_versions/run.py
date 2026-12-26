@@ -1,5 +1,6 @@
 """Check the seven owner phases, or run each phase as a separate process."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -64,19 +65,23 @@ def build(offline, source=None, driver=execute):
                      "config/pon/work-profile-v1.json"):
             (work / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, work / name)
-        example = work / "trillionnium/crates/trnm-data-availability/examples/durable_versions.rs"
+        probe = (HERE / "versions.rs").read_bytes() if source is None else source
+        # Concurrent observers can share Cargo's artifact cache. Ensure that a
+        # different probe cannot resolve to a prior example's executable.
+        name = "durable_versions_" + hashlib.sha256(probe).hexdigest()[:24]
+        example = work / "trillionnium/crates/trnm-data-availability/examples" / (name + ".rs")
         example.parent.mkdir(exist_ok=True)
         with example.open("xb") as f:
-            f.write((HERE / "versions.rs").read_bytes() if source is None else source)
+            f.write(probe)
         command = ["cargo", "build", "--locked", "--release", "-p", "trnm-data-availability",
-                   "--example", "durable_versions", "--message-format=json-render-diagnostics"]
+                   "--example", name, "--message-format=json-render-diagnostics"]
         if offline:
             command.append("--offline")
         result = subprocess.run(command, cwd=work / "trillionnium", check=True,
                                 text=True, stdout=subprocess.PIPE)
         events = [json.loads(line) for line in result.stdout.splitlines()]
         binaries = [e["executable"] for e in events if e["reason"] == "compiler-artifact"
-                    and e["target"]["name"] == "durable_versions" and e.get("executable")]
+                    and e["target"]["name"] == name and e.get("executable")]
         if len(binaries) != 1:
             raise RuntimeError("missing unique example binary")
         driver(Path(binaries[0]).resolve(strict=True))
