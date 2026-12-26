@@ -864,3 +864,7 @@ impl Drop for OwnedBridge {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "hepta_head_process_owner_current_security_tests.rs"]
+mod current_security_tests;

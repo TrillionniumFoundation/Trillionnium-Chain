@@ -610,3 +610,7 @@ pub mod process_entry;
 pub(crate) mod process_owner;
 #[cfg(target_os = "linux")]
 pub use process_owner::{ProcessLimits, ProcessObservation};
+
+#[cfg(test)]
+#[path = "hepta_head_current_security_tests.rs"]
+mod current_security_tests;
