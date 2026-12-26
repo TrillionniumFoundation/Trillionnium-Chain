@@ -56,6 +56,16 @@ transactions and useful model outcomes have different denominators.
 | Can peers deliver the actual released model bytes? | [History to M09](cell_v5_materialization/README.md) | Twelve local transfers and 20 offline process reads matched both ILM3 artifacts. The adapter supplies the mapping and development authorization. |
 | How much of the same history can ordinary payments share? | [Mixed load](model_mixed_load/README.md) | With eight transfers per previously empty block, 1,408 of 1,456 transfers confirmed by height 190 and both model confirmations stayed at 62 and 190. |
 | Can one store hold alternative successors without confusing the selected version? | [Local selection and rollback](cell_window_selection/README.md) | The selected consumer reopened the correct model 28 times, including six explicit returns to the parent. Authority remained local. |
+| How much service is enough for a queued group? | [Business liveness](business_liveness/README.md) | In a controlled eight-transfer fixture the last inclusion moves from height two to four and the last confirmation from eight to ten. The time bound is conditional. |
+| Can an earlier sender reduce the same tail? | [Ordered submissions](pool_service_shaping/README.md) | With a second permitted submission the last positive observation moves from ten to nine. Hard per-height limits remain in force. |
+| Is the history reader limited by fetching packets? | [Bounded prefetch](history_prefetch/README.md) | A serial receiver occupied over 98% of median local time. The four-block window had no consistent advantage over two. |
+| Does selection imply permission to read? | [Renewal timing](cell_window_authority/README.md) | Earlier renewal completed 60 of 69 scheduled reads against 48 with later renewal despite the same three choices. |
+| Does sparse updating always save traffic? | [16 MiB placement](cell_piece_scale/README.md) | One layout transferred 128 payload bytes on a matching edit and 16 MiB after moving the changed positions. |
+| Can outstanding requests overlap inside a piece? | [BEP52 window](cell_bep52_window/README.md) | At a 1 ms acceptance floor four outstanding requests improved cold logical throughput 2.55 times. With no added delay there was no stable advantage. |
+| Does publication predict performance under changed comments? | [Controlled transfer](model_transfer_panel/README.md) | Four procedures obtained confirmation in both orders. All missed at least one prespecified retention requirement. |
+| Do paired features remove the problem? | [Direct update](model_invariant_edit/README.md) | An initially perfect panel became four errors under new identifiers. Twenty single-token feature cases were incorrect. |
+| How far does a strict classification margin transfer? | [Margin correction](model_margin_edit/README.md) | All 12,288 formal possibilities were correct. The separate historical panel lost three net answers. |
+| Can the same base update represent both finite panels? | [Joint constraints](model_joint_constraints/README.md) | The fitted model satisfies the historical and template constraints. All 25 historical rows were used for fitting. |
 
 ## Offline readback
 
@@ -152,6 +162,23 @@ python3 -B "$d"/cell_v5_materialization/verify.py
 python3 -B "$d"/model_mixed_load/verify.py
 python3 -B "$d"/model_mixed_load/test_mixed.py
 python3 -B "$d"/cell_window_selection/verify.py
+python3 -B "$d"/business_liveness/test_bounds.py
+python3 -B "$d"/business_liveness/verify.py
+python3 -B "$d"/pool_service_shaping/test_shaping.py
+python3 -B "$d"/pool_service_shaping/verify.py
+python3 -B "$d"/history_prefetch/test_schedule.py
+python3 -B "$d"/history_prefetch/verify.py
+python3 -B "$d"/cell_window_authority/verify.py
+python3 -B "$d"/cell_piece_scale/verify.py
+python3 -B "$d"/cell_bep52_window/verify.py
+python3 -B "$d"/model_transfer_panel/test_panel.py
+python3 -B "$d"/model_transfer_panel/verify.py
+python3 -B "$d"/model_invariant_edit/test_edit.py
+python3 -B "$d"/model_invariant_edit/check.py
+python3 -B "$d"/model_margin_edit/test_margin.py
+python3 -B "$d"/model_margin_edit/review.py
+python3 -B "$d"/model_joint_constraints/test_joint.py
+python3 -B "$d"/model_joint_constraints/confirm.py
 python3 -B formal/throughput-v1/test_release_capacity.py
 python3 -B formal/throughput-v1/test_release_admission.py
 ```
