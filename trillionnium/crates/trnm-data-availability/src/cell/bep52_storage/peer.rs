@@ -39,6 +39,10 @@ pub use parallel::{
 
 mod window;
 pub use window::{CellBep52StorageRequestWindowV1, MAX_CELL_BEP52_REQUEST_WINDOW_V1};
+mod bounded_source;
+pub use bounded_source::{
+    CellBep52StorageRosterSourceSessionV1, CELL_BEP52_STORAGE_ROSTER_SOURCE_PROFILE_V1,
+};
 mod partial;
 pub(in crate::cell) use partial::CellBep52StoragePartialSeedV1;
 mod source;

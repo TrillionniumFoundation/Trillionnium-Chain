@@ -17,7 +17,6 @@ use super::{
 
 mod peer;
 pub(super) use checked_bytes::CheckedStorageBytes;
-pub(in crate::cell) use peer::{CellBep52StoragePartialSeedV1, SourceWorkBudget};
 pub use peer::{
     fetch_cell_bep52_storage_parallel_v1, fetch_cell_bep52_storage_parallel_with_content_v2,
     CellBep52StorageParallelFetchReportV1, CellBep52StorageParallelismV1,
@@ -31,6 +30,10 @@ pub use peer::{
 pub use peer::{
     CellBep52SourceWorkLimitsV1, CellBep52SourceWorkUsageV1, CellBep52StorageSourceSessionV1,
     CELL_BEP52_STORAGE_SOURCE_PROFILE_V1,
+};
+pub(in crate::cell) use peer::{CellBep52StoragePartialSeedV1, SourceWorkBudget};
+pub use peer::{
+    CellBep52StorageRosterSourceSessionV1, CELL_BEP52_STORAGE_ROSTER_SOURCE_PROFILE_V1,
 };
 
 pub const CELL_BEP52_STORAGE_PROFILE_V2: &str = "cell-bep52-storage-binding-v2";

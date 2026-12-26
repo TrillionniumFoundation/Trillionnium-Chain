@@ -511,6 +511,8 @@ fn seed_detects_changed_source_before_caching_a_served_piece() {
 }
 
 #[cfg(target_os = "linux")]
+mod bounded_source;
+#[cfg(target_os = "linux")]
 mod source;
 #[cfg(target_os = "linux")]
 mod source_owner;
