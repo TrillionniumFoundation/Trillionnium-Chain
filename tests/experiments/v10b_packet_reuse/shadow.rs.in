@@ -1,0 +1,22 @@
+                // The raw owner is a freshly read Vec. All views expire
+                // before the unmodified parent check, digest and retention.
+                let shadow = PACKET_MODE.get() == 2;
+                if shadow {
+                    let owned = Packet::decode(&raw)?;
+                    ensure(
+                        packet.header.encode() == owned.header.encode()
+                            && packet.proof == owned.proof.as_slice()
+                            && packet.transactions.iter().copied().eq(
+                                owned.transactions.iter().map(Vec::as_slice))
+                            && packet_id == owned.id()?
+                            && transactions == sequence_root("transactions", &owned.transactions),
+                        "DEV_BORROWED_PACKET",
+                    )?;
+                }
+                observe_packet([
+                    1,
+                    packet.transactions.len() as u64,
+                    packet.transactions.iter().map(|v|v.len() as u64).sum(),
+                    packet.proof.len() as u64,
+                    u64::from(shadow),
+                ]);

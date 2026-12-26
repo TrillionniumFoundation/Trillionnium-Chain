@@ -1,0 +1,22 @@
+// Exclusive experimental worker and telemetry. No row or verdict is retained.
+std::thread_local! {
+    static PACKET_MODE: std::cell::Cell<u8> = const { std::cell::Cell::new(0) };
+    static PACKET_COUNTS: std::cell::Cell<[u64; 5]> = const { std::cell::Cell::new([0; 5]) };
+}
+
+impl super::Node {
+    #[doc(hidden)]
+    pub fn dev_borrow_packet(&self, mode: u8) -> [u64; 5] {
+        assert!(mode <= 2);
+        PACKET_MODE.set(mode);
+        PACKET_COUNTS.replace([0; 5])
+    }
+}
+
+fn observe_packet(fields: [u64; 5]) {
+    let mut counts = PACKET_COUNTS.get();
+    for (a,b) in counts.iter_mut().zip(fields) {
+        *a = a.checked_add(b).unwrap();
+    }
+    PACKET_COUNTS.set(counts);
+}
