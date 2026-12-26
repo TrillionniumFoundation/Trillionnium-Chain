@@ -179,10 +179,10 @@ jobs:
             cargo +1.95.0 test --release --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib "$suite" -- "${options[@]}" --show-output --test-threads=1 2>&1 | tee "$OUT/$name.log"
             grep -E '^test result: ok\. [1-9][0-9]* passed; 0 failed;' "$OUT/$name.log"
             if test "$suite" = store::native_authenticated::; then
-              grep -E '^test result: ok\. 103 passed; 0 failed; 0 ignored;' "$OUT/$name.log"
+              grep -E '^test result: ok\. 112 passed; 0 failed; 0 ignored;' "$OUT/$name.log"
               # Inspect this invocation once; retain all existing executions.
               python3 - "$OUT/$name.log" <<'PYLOG'
-          import re, sys
+          import gzip, hashlib, os, re, sys
           from pathlib import Path
           lines = Path(sys.argv[1]).read_text().splitlines()
           names = [m[1] for line in lines if (m := re.fullmatch(r'test (store::native_authenticated::[A-Za-z0-9_:]+) \.\.\. ok', line))]
@@ -205,11 +205,31 @@ jobs:
               'store::native_authenticated::history_arithmetic::legacy_activation_tail::tests::unavailable_accounting_does_not_replace_native_results',
           }
           observed_tail = {name for name in names if name.startswith('store::native_authenticated::history_arithmetic::legacy_activation_tail::tests::')}
-          if (len(names) != 103 or len(set(names)) != 103 or len(post_write) != 25
+          reference = Path(os.environ.get('GITHUB_WORKSPACE', '.')) / 'evidence/authenticated-suite-count-20261106/127701926958.txt.gz'
+          raw = gzip.decompress(reference.read_bytes())
+          if hashlib.sha256(raw).hexdigest() != '244f253489f52e62e8985323ca2041de293039981b1c2bd86f1ddab6a5f0e692':
+              raise SystemExit('retained original 97-name native log identity differs')
+          historical_names = [m[1] for line in raw.decode().splitlines() if
+                              (m := re.fullmatch(r'test (store::native_authenticated::[A-Za-z0-9_:]+) \.\.\. ok', line))]
+          metadata_insert = {
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_keeps_current_graph_and_original_independent_reader',
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_extra_sql_never_reenables_a_write_scope',
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_graph_damage_on_both_sides_of_capture_is_rechecked',
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_last_parent_callback_cannot_certify_damaged_graph',
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_rejects_triggers_even_with_a_matching_expected_catalog',
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_keeps_original_connection_and_transaction_owners',
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_current_state_final_callback_and_cancellation_remain_required',
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_extra_indexes_with_matching_catalog_use_full_reader',
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_unrelated_table_index_keeps_the_original_pk_path',
+           }
+          expected_names = set(historical_names) | legacy_tail | metadata_insert
+          if (len(names) != 112 or len(set(names)) != 112 or len(post_write) != 34
+                  or len(historical_names) != 97 or len(set(historical_names)) != 97
+                  or len(expected_names) != 112 or set(names) != expected_names
                   or observed_current != current_accounts
                   or observed_tail != legacy_tail
-                  or len(summaries) != 1 or not summaries[0].startswith('test result: ok. 103 passed; 0 failed; 0 ignored;')):
-              raise SystemExit('current authenticated module requires all 103 executions (the original 97 plus six exact legacy-tail controls), including 25 post-write and all five current-account controls, in one log')
+                  or len(summaries) != 1 or not summaries[0].startswith('test result: ok. 112 passed; 0 failed; 0 ignored;')):
+              raise SystemExit('current authenticated module requires all 112 exact executions (original 97 plus six exact legacy-tail and nine exact metadata-insert controls), including 34 post-write and all five current-account controls, in one log')
           PYLOG
             fi
           done

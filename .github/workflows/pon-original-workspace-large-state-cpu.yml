@@ -306,7 +306,7 @@ jobs:
         done
         set +e
         python3 - > "$controls/registry-check.json" 2> "$controls/registry-check.stderr" <<'PYREGISTRY'
-        import json, os, re
+        import gzip, hashlib, json, os, re
         from pathlib import Path
         root = Path(os.environ["TRNM_CI_RECEIPT_DIR"]) / "semantic-controls"
         registries = {}
@@ -370,7 +370,27 @@ jobs:
             "store::historical_commitment_tests::legacy_prepared_history_reads_reprepare_after_schema_and_authorizer_changes",
             "store::historical_commitment_tests::actual_foreign_snapshot_delta_and_root_damage_preserve_original_failures",
         ])
-        prefix("node", "postwrite-readback", "store::native_authenticated::post_write_readback::tests::", 25)
+        postwrite_prefix = "store::native_authenticated::post_write_readback::tests::"
+        historical_registry = Path(os.environ.get("GITHUB_WORKSPACE", ".")) / "evidence/workspace-semantic-registry-20261106/node-registry.log.gz"
+        raw_registry = gzip.decompress(historical_registry.read_bytes())
+        assert hashlib.sha256(raw_registry).hexdigest() == "357025f7f34769299392d01f26e33047f4b81d8e25594ef5158a474f47175865", "retained original registry identity changed"
+        old_postwrite = {m[1] for line in raw_registry.decode().splitlines()
+                         if (m := re.fullmatch(r"([A-Za-z_][A-Za-z0-9_:]*): test", line)) and m[1].startswith(postwrite_prefix)}
+        metadata_insert = {
+            'store::native_authenticated::post_write_readback::tests::native_metadata_insert_keeps_current_graph_and_original_independent_reader',
+            'store::native_authenticated::post_write_readback::tests::native_metadata_insert_extra_sql_never_reenables_a_write_scope',
+            'store::native_authenticated::post_write_readback::tests::native_metadata_insert_graph_damage_on_both_sides_of_capture_is_rechecked',
+            'store::native_authenticated::post_write_readback::tests::native_metadata_insert_last_parent_callback_cannot_certify_damaged_graph',
+            'store::native_authenticated::post_write_readback::tests::native_metadata_insert_rejects_triggers_even_with_a_matching_expected_catalog',
+            'store::native_authenticated::post_write_readback::tests::native_metadata_insert_keeps_original_connection_and_transaction_owners',
+            'store::native_authenticated::post_write_readback::tests::native_metadata_insert_current_state_final_callback_and_cancellation_remain_required',
+            'store::native_authenticated::post_write_readback::tests::native_metadata_insert_extra_indexes_with_matching_catalog_use_full_reader',
+            'store::native_authenticated::post_write_readback::tests::native_metadata_insert_unrelated_table_index_keeps_the_original_pk_path',
+         }
+        expected_postwrite = old_postwrite | metadata_insert
+        actual_postwrite = {name for name in registries["node"] if name.startswith(postwrite_prefix)}
+        assert len(old_postwrite) == 25 and len(expected_postwrite) == 34 and actual_postwrite == expected_postwrite, "postwrite-readback exact current roster differs"
+        prefix("node", "postwrite-readback", postwrite_prefix, 34)
         assert len({(crate, test) for crate, group, test in selected}) == len(selected)
         (root / "selected-tests.tsv").write_text("".join(f"{crate}\t{group}\t{test}\n" for crate, group, test in selected))
         print(json.dumps({"result": "PASS", "scope": "exact libtest registry selection only; no execution verdict and not the complete runtime suite",

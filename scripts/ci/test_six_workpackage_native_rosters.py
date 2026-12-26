@@ -17,6 +17,8 @@ import tempfile
 import unittest
 import zipfile
 
+from authenticated_suite_historical_guards import METADATA_INSERT_CONTROLS, PREVIOUS_WORKSPACE_INLINE
+
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT / 'evidence/pon-six-workpackages-20261106/ci'
 WORKSPACE = ROOT / '.github/workflows/pon-original-workspace-large-state-cpu.yml'
@@ -62,7 +64,7 @@ class NativeRosterTests(unittest.TestCase):
             for name, value in (('node', node), ('m06', m06)):
                 (controls / f'{name}-registry.log').write_text(
                     self.registries[name] if value is None else value)
-            env = dict(os.environ, TRNM_CI_RECEIPT_DIR=directory)
+            env = dict(os.environ, TRNM_CI_RECEIPT_DIR=directory, GITHUB_WORKSPACE=str(ROOT))
             result = subprocess.run([sys.executable, '-c', script or workspace_script()],
                                     env=env, text=True, capture_output=True, timeout=10)
             selected = controls / 'selected-tests.tsv'
@@ -87,16 +89,16 @@ class NativeRosterTests(unittest.TestCase):
 
     def test_original_workspace_failure_remains_reproducible(self):
         self.assertIn('expected 23 actual registered controls, got 25', self.original_failure)
-        old = workspace_script().replace('post_write_readback::tests::", 25)',
+        old = PREVIOUS_WORKSPACE_INLINE.replace('post_write_readback::tests::", 25)',
                                          'post_write_readback::tests::", 23)')
-        self.assertNotEqual(old, workspace_script())
+        self.assertNotEqual(old, PREVIOUS_WORKSPACE_INLINE)
         result, selected = self.run_workspace(script=old)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('expected 23 actual registered controls, got 25', result.stderr)
         self.assertIsNone(selected)
 
     def test_all_original_workspace_groups_execute_selection(self):
-        result, selected = self.run_workspace()
+        result, selected = self.run_workspace(script=PREVIOUS_WORKSPACE_INLINE)
         self.assertEqual(result.returncode, 0, result.stderr)
         report = json.loads(result.stdout)
         group = next(row for row in report['groups'] if row['group'] == 'postwrite-readback')
@@ -117,9 +119,29 @@ class NativeRosterTests(unittest.TestCase):
         for value in (node.replace(one, '', 1), node + one,
                       node + PREFIX + 'unreviewed_additional_control: test\n', ''):
             with self.subTest(value=value[-100:]):
-                result, selected = self.run_workspace(node=value)
+                result, selected = self.run_workspace(script=PREVIOUS_WORKSPACE_INLINE, node=value)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIsNone(selected)
+
+    def test_current_workspace_additive_exact_roster_selection_is_synthetic(self):
+        older, omitted = self.run_workspace()
+        self.assertNotEqual(older.returncode, 0)
+        self.assertIsNone(omitted)
+        node = self.registries['node'] + '\nSYNTHETIC CURRENT REGISTRY CONTROL ONLY\n' + ''.join(
+            f'{name}: test\n' for name in sorted(METADATA_INSERT_CONTROLS))
+        current, selected = self.run_workspace(node=node)
+        self.assertEqual(current.returncode, 0, current.stderr)
+        report = json.loads(current.stdout)
+        group = next(row for row in report['groups'] if row['group'] == 'postwrite-readback')
+        self.assertEqual(group['expected_count'], 34)
+        self.assertEqual(report['selected_count'], 69)
+        self.assertTrue(METADATA_INSERT_CONTROLS <= set(group['tests']))
+        self.assertEqual(len(selected.splitlines()), 69)
+        for name in METADATA_INSERT_CONTROLS:
+            changed = node.replace(name + ': test\n', PREFIX + 'unexpected: test\n', 1)
+            failed, unused = self.run_workspace(node=changed)
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertIsNone(unused)
 
     def test_original_pq_failure_and_repaired_52_names(self):
         self.assertEqual(self.required['expected_meaningful_controls'], 52)
