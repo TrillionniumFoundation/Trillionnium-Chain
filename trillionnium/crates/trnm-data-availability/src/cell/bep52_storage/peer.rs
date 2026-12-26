@@ -52,6 +52,10 @@ pub use parallel::{
     CellBep52StorageParallelFetchReportV1, CellBep52StorageParallelismV1,
     MAX_CELL_BEP52_PARALLEL_PEERS_V1,
 };
+#[cfg(unix)]
+pub(in crate::cell) use parallel::{
+    fetch_storage_members_scheduled, MemberScheduleLimits, ScheduledMemberInput,
+};
 
 mod window;
 pub use window::{CellBep52StorageRequestWindowV1, MAX_CELL_BEP52_REQUEST_WINDOW_V1};

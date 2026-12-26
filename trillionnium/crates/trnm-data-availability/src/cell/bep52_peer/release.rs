@@ -18,7 +18,15 @@ const MAX_CONNECTIONS: u64 = 1024;
 const MAX_MESSAGES: u64 = 8_500_000;
 const MAX_WIRE_BYTES: u64 = 2 * MAX_CELL_BEP52_RELEASE_PAYLOAD_V2 + 64 * 1024 * 1024;
 
+#[cfg(unix)]
+mod members;
 mod parallel;
+#[cfg(unix)]
+pub use members::{
+    CellBep52ReleaseMemberScheduleV1, CellBep52ReleaseScheduleReportV1,
+    CellBep52ReleaseScheduledMemberReportV1, CellBep52ReleaseScheduledMemberV1,
+    CELL_BEP52_RELEASE_MEMBER_SCHEDULE_PROFILE_V1,
+};
 pub use parallel::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1};
 
 mod loader_inputs;

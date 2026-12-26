@@ -7,7 +7,13 @@ use std::collections::VecDeque;
 use super::*;
 use crate::cell::bep52_peer::{IncomingFrame, OutgoingFrame};
 
+#[cfg(unix)]
+mod members;
 mod round_robin;
+#[cfg(unix)]
+pub(in crate::cell) use members::{
+    fetch_storage_members_scheduled, MemberScheduleLimits, ScheduledMemberInput,
+};
 #[cfg(unix)]
 mod setup;
 mod staging;
@@ -142,17 +148,17 @@ struct ActivePeer {
 // Availability is only a scheduling hint. Unknown bitfields remain possible
 // suppliers, and each selected chunk still passes the original pinned checks.
 // Count admitted peers only: never delay a usable peer for pending admission.
-fn assign_rarest_chunk(
-    active: &mut [ActivePeer],
+fn select_rarest_chunk<'a>(
+    active: &[ActivePeer],
     position: usize,
     excluded: &[bool; MAX_CELL_BEP52_PARALLEL_PEERS_V1],
-    binding: &CellBep52StorageBindingV2,
+    binding: &'a CellBep52StorageBindingV2,
     missing: &BTreeSet<CellDigestV1>,
-    assigned: &mut BTreeSet<CellDigestV1>,
+    assigned: &BTreeSet<CellDigestV1>,
     session: &mut CellBep52PeerSessionV1,
-) -> CellResultV1<bool> {
+) -> CellResultV1<Option<(usize, &'a crate::cell::CellChunkV1)>> {
     if active[position].chunk.is_some() || active[position].state.choked {
-        Ok(false)
+        Ok(None)
     } else {
         let mut selected = None;
         let mut rarest = usize::MAX;
@@ -179,18 +185,33 @@ fn assign_rarest_chunk(
                 }
             }
         }
-        let Some((index, chunk)) = selected else {
-            return Ok(false);
-        };
-        active[position].chunk = Some(ChunkStaging::new(
-            index as u32,
-            chunk.sha256,
-            chunk.size,
-            session,
-        )?);
-        assigned.insert(chunk.sha256);
-        Ok(true)
+        Ok(selected)
     }
+}
+
+fn assign_rarest_chunk(
+    active: &mut [ActivePeer],
+    position: usize,
+    excluded: &[bool; MAX_CELL_BEP52_PARALLEL_PEERS_V1],
+    binding: &CellBep52StorageBindingV2,
+    missing: &BTreeSet<CellDigestV1>,
+    assigned: &mut BTreeSet<CellDigestV1>,
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<bool> {
+    let Some((index, chunk)) = select_rarest_chunk(
+        active, position, excluded, binding, missing, assigned, session,
+    )?
+    else {
+        return Ok(false);
+    };
+    active[position].chunk = Some(ChunkStaging::new(
+        index as u32,
+        chunk.sha256,
+        chunk.size,
+        session,
+    )?);
+    assigned.insert(chunk.sha256);
+    Ok(true)
 }
 
 impl ActivePeer {

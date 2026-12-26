@@ -43,6 +43,10 @@ pub use peer::{
     CellBep52StorageFetchReportV2, CellBep52StorageRequestWindowV1, CellBep52StorageSeedV2,
     CELL_BEP52_STORAGE_PEER_PROFILE_V2, MAX_CELL_BEP52_REQUEST_WINDOW_V1,
 };
+#[cfg(unix)]
+pub(in crate::cell) use peer::{
+    fetch_storage_members_scheduled, MemberScheduleLimits, ScheduledMemberInput,
+};
 pub use peer::{
     CellBep52SourceWorkLimitsV1, CellBep52SourceWorkUsageV1, CellBep52StorageSourceSessionV1,
     CELL_BEP52_STORAGE_SOURCE_PROFILE_V1,
