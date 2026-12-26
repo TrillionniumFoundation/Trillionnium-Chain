@@ -1,0 +1,57 @@
+{
+  "matched": [
+    "constant",
+    "ends",
+    "dense",
+    "capacity",
+    "sparse9",
+    "sparse255",
+    "sparse256",
+    "sparse1023",
+    "short_output",
+    "short",
+    "empty",
+    "truncated",
+    "trailer",
+    "missing",
+    "magic",
+    "no_rows",
+    "too_many",
+    "no_features",
+    "no_constant",
+    "duplicate",
+    "target",
+    "reversed",
+    "high",
+    "width"
+  ],
+  "meta": {
+    "build": {
+      "artifact_bytes": 21352,
+      "artifact_sha256": "e69eafb339723887319f700279c067cbd35a16720b4abbe051393b5777ca12ba",
+      "backend": "pinned-native-selfhost",
+      "compiler_wire_sha256": "167cdffc3a024688f61b6cf25a06051521b79f827305531d759728586dfa5b9b",
+      "core_sha256": "3e87af810fe07b1e44a25f4a6d608c27a95858324ed29e1d482898fc1abc539d",
+      "fallback_used": false,
+      "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+      "object_sha256": "5d2fd8667dc73bb085959c62fdd54682bed2581c8fc0e16ca110b7aa4ee8408d",
+      "python_emitter_used": false
+    },
+    "provenance": {
+      "candidate_revision": "f11f84e83efb62e46dd8e1b23fc58fb041af00ec",
+      "compiler_binding_scope": "original candidate binding; not rerun full compiler qualification",
+      "compiler_binding_sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "source_git_blob": "24b06341ac255eba900059876580e3827e7fa537",
+      "source_path": "hia/src/verification/q24_ridge_residual.hepta",
+      "source_sha256": "119ad27b202b264a6ff0cc2c236219e77bed7246e11b3db910f7c3d080837fba",
+      "toolchain_lock_sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+      "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+      "toolchain_tracked_clean": true
+    },
+    "source": "7a143a06c0573c92433a5275fea0d4f8e483460369ce4c05504fb85e43f5deec"
+  },
+  "payment": false,
+  "production": false
+}
