@@ -14,6 +14,7 @@ import llm_cell_release as release
 import llm_inherited_runtime as inherited
 import llm_initial_trainable_setup_v2 as setup
 import llm_neural_read_worker as neural
+import llm_python_runtime_contract as python_runtime
 import llm_runtime_candidate_observation_v1 as candidate
 import llm_runtime_parent_step as step
 import llm_runtime_parent_step_v2 as v2
@@ -21,6 +22,7 @@ import llm_runtime_pilot as runtime
 import test_llm_inherited_runtime as inherited_fixture
 import test_llm_runtime_parent_step as parent_fixture
 import test_llm_runtime_parent_step_v2 as parent_v2_fixture
+import test_llm_python_runtime_contract as runtime_fixture
 
 
 HELPER = 'llm_base_material.py'
@@ -91,25 +93,44 @@ class BaseMaterialSourceClosureTests(unittest.TestCase):
             self.assertFalse(Path(fixture.value['output']).parent.exists())
 
     def test_neural_worker_checks_helper_before_runtime_or_material_access(self):
-        plan = dict(schema=neural.SCHEMA, runtime={'source-gate-fixture': True}, parent=None,
-                    inherited_sources=inherited.source_pins(), worker_source=runtime.file_sha(neural.__file__),
-                    actions=[])
-        args = SimpleNamespace(plan='/not-read/source-fixture', plan_sha256='a' * 64)
-        with patch.object(inherited, 'checked_json', return_value=plan), \
-                patch.object(runtime, 'validate_plan', side_effect=_SourceGatePassed) as gate:
-            with self.assertRaises(_SourceGatePassed):
-                neural.worker(args)
-            gate.assert_called_once_with(plan['runtime'])
-        for change in ('missing', 'wrong-hash'):
-            value = copy.deepcopy(plan)
-            if change == 'missing':
-                value['inherited_sources'].pop(HELPER)
-            else:
-                value['inherited_sources'][HELPER] = 'f' * 64
-            with self.subTest(change=change), patch.object(inherited, 'checked_json', return_value=value), \
+        # Exercise the current source gate after explicit test-only dependency
+        # setup. The isolated production bootstrap remains unchanged. Reuse the
+        # real file-snapshot fixture and reader; never stub verify_files as PASS.
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(neural, 'python_runtime', python_runtime, create=True), \
+                patch.object(neural, 'inherited', inherited, create=True), \
+                patch.object(neural, 'runtime', runtime, create=True):
+            snapshot, _, module = runtime_fixture.RuntimeAdmissionTests().fixture(Path(directory).resolve())
+            snapshot_sha = runtime_fixture.checksum(snapshot)
+            contract = python_runtime.load_snapshot(snapshot, snapshot_sha)
+            plan = dict(schema=neural.SCHEMA, runtime={'source-gate-fixture': True}, parent=None,
+                        inherited_sources=neural.worker_sources(), worker_source=runtime.file_sha(neural.__file__),
+                        actions=[], runtime_snapshot_sha256=snapshot_sha)
+            args = SimpleNamespace(plan='/not-read/source-fixture', plan_sha256='a' * 64,
+                                   runtime_contract=contract, runtime_snapshot_sha256=snapshot_sha)
+            with patch.object(inherited, 'checked_json', return_value=plan), \
+                    patch.object(runtime, 'validate_plan', side_effect=_SourceGatePassed) as gate:
+                with self.assertRaises(_SourceGatePassed):
+                    neural.worker(args)
+                gate.assert_called_once_with(plan['runtime'])
+            for change in ('missing', 'wrong-hash'):
+                value = copy.deepcopy(plan)
+                if change == 'missing':
+                    value['inherited_sources'].pop(HELPER)
+                else:
+                    value['inherited_sources'][HELPER] = 'f' * 64
+                with self.subTest(change=change), patch.object(inherited, 'checked_json', return_value=value), \
+                        patch.object(runtime, 'validate_plan') as gate, \
+                        self.assertRaisesRegex(ValueError, '^NEURAL_READ_SOURCE_CHANGED$'):
+                    neural.worker(args)
+                gate.assert_not_called()
+            # The real snapshot gate must still run before even reading a plan.
+            module.write_bytes(module.read_bytes() + b'\n# changed snapshot fixture\n')
+            with patch.object(inherited, 'checked_json') as read, \
                     patch.object(runtime, 'validate_plan') as gate, \
-                    self.assertRaisesRegex(ValueError, '^NEURAL_READ_SOURCE_CHANGED$'):
+                    self.assertRaisesRegex(ValueError, 'BYTE_DRIFT'):
                 neural.worker(args)
+            read.assert_not_called()
             gate.assert_not_called()
 
     def test_candidate_observer_inherits_helper_check_before_producer(self):
@@ -194,12 +215,15 @@ class BaseMaterialSourceClosureTests(unittest.TestCase):
 
     def test_host_rejects_missing_wrong_and_changed_helper_before_export(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary); chain = self.checkout(root)
-            args = SimpleNamespace(chain=chain, python=Path(sys.executable), output=root / 'absent-output')
+            root = Path(temporary).resolve(); chain = self.checkout(root)
+            snapshot, _, _ = runtime_fixture.RuntimeAdmissionTests().fixture(root / 'runtime')
+            snapshot_sha = runtime_fixture.checksum(snapshot)
+            args = SimpleNamespace(chain=chain, python=Path(sys.executable), output=root / 'absent-output',
+                                   runtime_snapshot=snapshot, runtime_snapshot_sha256=snapshot_sha)
             pins = {str(chain / relative): handoff.checksum((chain / relative).read_bytes())
                     for relative in handoff.SOURCES.values()}
             worker = dict(source_pins=pins, script=str(chain / handoff.SOURCES['llm_neural_read_worker.py']),
-                          python=str(args.python))
+                          python=str(args.python), runtime_snapshot=dict(path=str(snapshot), sha256=snapshot_sha))
             plan = SimpleNamespace(host=dict(owner=dict(worker=worker)), value=dict(context={}, generation=1))
             parent = dict(generation=1, directory=str(root / 'parent'))
             members = [dict(name=name) for name in handoff.NAMES]
@@ -214,6 +238,10 @@ class BaseMaterialSourceClosureTests(unittest.TestCase):
                     patch.object(handoff.subprocess, 'run') as export:
                 with self.assertRaises(_SourceGatePassed):
                     prepare(plan)
+                changed_snapshot = copy.deepcopy(plan)
+                changed_snapshot.host['owner']['worker']['runtime_snapshot']['sha256'] = 'f' * 64
+                with self.assertRaisesRegex(ValueError, 'runtime snapshot pin differs'):
+                    prepare(changed_snapshot)
                 helper = chain / handoff.SOURCES[HELPER]
                 for change in ('missing', 'wrong-hash'):
                     altered = copy.deepcopy(plan)
