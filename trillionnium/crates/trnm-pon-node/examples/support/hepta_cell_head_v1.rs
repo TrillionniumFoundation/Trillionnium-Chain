@@ -483,3 +483,9 @@ pub fn replay_pair(
 
 // Historical producer fixture-bound donor tests remain on the original branch.
 // Current authored controls are in tests/hepta_cell_head_fresh_current.rs.
+
+// Recovered ordinary codec/shape/binding controls use only authored current
+// inputs, not the retired historical producer fixtures.
+#[cfg(test)]
+#[path = "hepta_cell_head_current_security_tests.rs"]
+mod current_security_tests;
