@@ -1,0 +1,296 @@
+{
+  "binaries": {
+    "confirmation": "f5f0a8d1570f4ed2560ece0cb85b6f6c0d9809611981fd3a05ed65a93d355cff",
+    "control": "0c8c7b5c33833e866a5b0b429c1ab29ec7e923ad12825f1d07ea2469f9ed3811",
+    "instrumented": "482d9eeaa4b2fb73f585affd3383e38b7a64e8911d8a4578e4b9cdbdec7be9f6"
+  },
+  "code": {
+    "confirmation": "5fab5570d7a0463ae68b62a55da973e5edf59ac4acfeeabffaab27fd21cfb7dc",
+    "control": "fc019051caa49616daafabffa8daa6c1271a37ef192ebdb8062534d18900cdcb",
+    "instrumented": "fc019051caa49616daafabffa8daa6c1271a37ef192ebdb8062534d18900cdcb"
+  },
+  "files": {
+    "runs-00.jsonl": "dce6239814158197fd3f4604332faeca61c442983cc7d8384f935e72faed97da",
+    "runs-01.jsonl": "a2553341fa43e80d421c3b74dd2f5e1de98339071eb2c8ca9bb58732fd47c282",
+    "runs-02.jsonl": "dcc8c94b5a47d503e4c261fc21c1333f84c476f5346e89dff61316a5fef493ea",
+    "runs-03.jsonl": "750349544bef95b91f9a7dca40b1558ec9cc0367046521cb0ac5556bbc1f4ce9",
+    "runs-04.jsonl": "fc62997121ce747fb339a43ad7491acfb0b01095c1dc5bae1e55283b000915be",
+    "runs-05.jsonl": "cc8d47feafc771c207861a4738746cbee7e8fd85a91154e177fff4ea55dcbbbc",
+    "runs-06.jsonl": "65a056b63007b81635cd745ed0ebe79d706bb4c5afa1286dceb9073cbc48d150",
+    "runs-07.jsonl": "e8523174aaa204d88920c7560a9f9b049b6b2caeb83f31ce2605de7c29ca6cbd",
+    "runs-08.jsonl": "0d4d6499c1f393da95445fe207bb8d2441c34138df2d37c596383df94cf13413",
+    "runs-09.jsonl": "388db06c3f0db35a3bec513581588c17c849c233c2769db2b666324646ce0ed9",
+    "runs-10.jsonl": "53b268eb6b2cc6d74ac05f7609c9a1053322af1194bfb000dda3067639dba4db",
+    "runs-11.jsonl": "aea004b0a8eb7d6bf39a81a1d64a616e053f678f51f4cc9bab00febb8b61d2b7"
+  },
+  "inputs": {
+    "inputs": {
+      "trillionnium/Cargo.lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+      "trillionnium/crates/trnm-pon-node/src/store/storage_service/tests.rs": "e0231abbe51a622e5dd6090acdcaa6f0fdcfe0d77643c89488a69b6631df2ec0",
+      "trillionnium/crates/trnm-pon-node/src/store/storage_service/version.rs": "3c39464b2754e3ea5fac754694abf96a89725372d7c1e1c6c3266578b62e33c9",
+      "trillionnium/crates/trnm-pon-node/src/store/storage_service/version_tests.rs": "21179b4f545c03b11db983714a57a912094a00797651e318eaf9f8778137da34"
+    },
+    "instrumented": "d218dd3901e8cb8262baaf117864776d3ed50d4ecccc596785c580191eebf603",
+    "probe": "b69ac85e8a3adfc9076b3a97a2ef897e1eba41fd4931ed8c393375889584ee51",
+    "scripts": {
+      "build.py": "e2321c11dbead441e0212f2de9a89aaddfeb1b5905ed26705776041258cef7bb",
+      "checkpoint.rs": "983931b70fd0928520e2ae38304d542628a7b1e271ce2b0d7524ab7461d9f472",
+      "driver.rs": "94b6560695c6b68e44b824469f1968261f285f6bc63d32361806386b5b12a2e1",
+      "journal.py": "a90b179790ee1d81a673cb584558523056345b117a2c896c0362e7d0034e2c15",
+      "run.py": "4133aa25302120dbe3cf51721b27d10d84d6f5dfa81f104457495a3643adab69",
+      "verify.py": "4ae147b3fd6956e0930ae954d0f2754828d437afee623038ef16652a884d82f3"
+    }
+  },
+  "libraries": {
+    "control": {
+      "hex": {
+        "features": [
+          "alloc",
+          "default",
+          "std"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "25daa9bc395ba15cf52f9e55340f02d9795433593923854d678aa197e1b21451"
+      },
+      "serde_json": {
+        "features": [
+          "default",
+          "std"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "b062a4ad86de57594129266f43c12cf0a428047dd7e437f01c7b7e31dcb77f62"
+      },
+      "tempfile": {
+        "features": [
+          "default",
+          "getrandom"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "03d4972a61a42c7d1335a351c3dda5ab43b6f5205175397e73f4c314b4f1c3fd"
+      },
+      "trnm_crypto_primitives": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "3",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "6bac39e4d724d00f16dfc4f49fc99a05488b6aec4076f336c474b832b47d8ada"
+      },
+      "trnm_data_availability": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "208fa96f0e89da5735157c145bfb21e334a3bfccf6686a6f1b2368f398662fa5"
+      },
+      "trnm_mvcc_fee": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "1",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "a4a6f341bbac98aa4d671997587f8c19b1de0e1fdff0c8ebb1ba69217340f4c7"
+      },
+      "trnm_pon_node": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "99cdf019fc3bc5048aa630eef893a712f5a941180fa2f6ad6e9d34daebb62d21"
+      },
+      "trnm_protocol": {
+        "features": [],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "3",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "5d25029d02f50f9da8dd95216d67e0b7a5d6d857524faeffa384c442930ad129"
+      },
+      "trnm_service_settlement": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "49aff4dad4f0cdcf488779acb40aeef81f1842ed09463ff44a1db3fb1e2bba20"
+      }
+    },
+    "instrumented": {
+      "hex": {
+        "features": [
+          "alloc",
+          "default",
+          "std"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "25daa9bc395ba15cf52f9e55340f02d9795433593923854d678aa197e1b21451"
+      },
+      "serde_json": {
+        "features": [
+          "default",
+          "std"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "b062a4ad86de57594129266f43c12cf0a428047dd7e437f01c7b7e31dcb77f62"
+      },
+      "tempfile": {
+        "features": [
+          "default",
+          "getrandom"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "03d4972a61a42c7d1335a351c3dda5ab43b6f5205175397e73f4c314b4f1c3fd"
+      },
+      "trnm_crypto_primitives": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "3",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "6bac39e4d724d00f16dfc4f49fc99a05488b6aec4076f336c474b832b47d8ada"
+      },
+      "trnm_data_availability": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "208fa96f0e89da5735157c145bfb21e334a3bfccf6686a6f1b2368f398662fa5"
+      },
+      "trnm_mvcc_fee": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "1",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "a4a6f341bbac98aa4d671997587f8c19b1de0e1fdff0c8ebb1ba69217340f4c7"
+      },
+      "trnm_pon_node": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "5e3a3b92f38cac2481095343407b2278cf5b0cbc3f1b1de092a1c8e4c9ba79f3"
+      },
+      "trnm_protocol": {
+        "features": [],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "3",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "5d25029d02f50f9da8dd95216d67e0b7a5d6d857524faeffa384c442930ad129"
+      },
+      "trnm_service_settlement": {
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 0,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "sha256": "49aff4dad4f0cdcf488779acb40aeef81f1842ed09463ff44a1db3fb1e2bba20"
+      }
+    }
+  },
+  "production": false,
+  "profile": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+  "schema": 1,
+  "scripts": {
+    "plan.py": "fd2aeaa6222316990cee160ac56b4d8428ec0bbb0731339507ad398d02a958f8",
+    "trial.py": "e8d9ec068283f447e57fb3cfa61788751e561b4a041670617bed4b83166e1845"
+  },
+  "sender": "bc688b7450555522aa3aaa9100804a5b33720819abaa382b1fc4f2f3ea3e17c6"
+}
