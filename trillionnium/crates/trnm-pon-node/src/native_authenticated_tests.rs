@@ -803,6 +803,23 @@ fn native_inactive_page_parents_use_checked_material_without_early_activation() 
         packets.push(packet);
     }
     let before = client.native_history_arithmetic_observation();
+    // These seven pages belong to one live listener, not seven independent
+    // process shutdowns. Keep the original cold account and crash-fence
+    // reference; each paid page still opens/closes its own nested reference.
+    // A page that finishes with known negative credit must not pretend to be
+    // the last listener and fence the subsequent honest page.
+    let domain = client.remote_history_cpu_domain().unwrap();
+    assert!(client.begin_ordinary_public_service_epoch().unwrap());
+    let active_markers = |node: &Node| {
+        node.db
+            .query_row(
+                "SELECT COUNT(*) FROM metadata WHERE key=?1",
+                ["ordinary-public-v3-epoch-v1"],
+                |row| row.get::<_, i64>(0),
+            )
+            .unwrap()
+    };
+    assert_eq!(active_markers(&client), 1);
     let mut after = seed;
     for (index, packet) in packets.iter().enumerate() {
         let next = packet.id().unwrap();
@@ -837,6 +854,16 @@ fn native_inactive_page_parents_use_checked_material_without_early_activation() 
             client.active().unwrap().0,
             if index == 6 { tip } else { seed }
         );
+        assert!(client
+            .public_service_cpu_domain()
+            .unwrap()
+            .shares_domain_with(&domain));
+        assert_eq!(
+            active_markers(&client),
+            1,
+            "a nested page cannot close the listener epoch"
+        );
+        assert_eq!(domain.observe().unwrap().in_flight, 0);
     }
     let observed = client.native_history_arithmetic_observation();
     let count = |value: &serde_json::Value, key: &str| value["counters"][key].as_u64().unwrap();
@@ -872,9 +899,53 @@ fn native_inactive_page_parents_use_checked_material_without_early_activation() 
     // intentionally differs from the producer's seven individual activations.
     assert_eq!(expected.1, 2);
     assert_eq!(reference.1, 8);
+    // Close the one outer listener using the production shutdown predicate.
+    // No credit is added or forgiven; if the last stored balance is negative,
+    // the durable marker survives and a reopened owner must refuse new credit.
+    let cpu = domain.observe().unwrap();
+    let balanced = domain.observe_actual_flow().unwrap().is_some();
+    let authentication_available = domain.public_authentication_accounting_available();
+    assert_eq!(cpu.in_flight, 0);
+    assert!(!cpu.accounting_unavailable && balanced && authentication_available);
+    let clean = cpu.in_flight == 0
+        && !cpu.accounting_unavailable
+        && cpu.stored_credit_ns >= 0
+        && balanced
+        && authentication_available;
+    client.finish_ordinary_public_service_epoch(clean).unwrap();
+    assert_eq!(active_markers(&client), i64::from(!clean));
+    println!(
+        "{}",
+        serde_json::json!({
+            "schema": "history-original-honest-listener-close-v1",
+            "stored_credit_ns": cpu.stored_credit_ns,
+            "clean": clean,
+            "active_markers": active_markers(&client),
+        })
+    );
     drop(client);
-    let client = open(&client_path, StateBackend::AuthenticatedV1);
+    let mut client = open(&client_path, StateBackend::AuthenticatedV1);
     assert_eq!(client.read_active().unwrap(), expected);
+    if clean {
+        assert_eq!(
+            client
+                .remote_history_cpu_domain()
+                .unwrap()
+                .observe()
+                .unwrap()
+                .stored_credit_ns,
+            0
+        );
+    } else {
+        assert_eq!(
+            client
+                .remote_history_cpu_domain()
+                .err()
+                .unwrap()
+                .to_string(),
+            "OWNER_PUBLIC_SERVICE_UNCLEAN_EPOCH"
+        );
+    }
 }
 
 #[test]
