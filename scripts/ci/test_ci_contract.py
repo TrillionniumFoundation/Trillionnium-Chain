@@ -3453,6 +3453,86 @@ class MergedQualificationLaneTests(unittest.TestCase):
 
 
 
+class DistributedRoleReceiptControls(unittest.TestCase):
+    """Actual shell expansion only; no Cargo, native role or upload execution."""
+
+    COMMAND = 'TRNM_DISTRIBUTED_TEST_BINARY="${CARGO_TARGET_DIR:-trillionnium/target}/release/examples/distributed_pipeline" TRNM_DISTRIBUTED_TEST_OUTPUT="${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/distributed-conformance-$$" cargo test --offline --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test distributed_roles -- --ignored --test-threads=1'
+    RECEIPT_EXPORT = 'printf \'TRNM_CI_RECEIPT_DIR=%s/ci-observations\\n\' "$RUNNER_TEMP" >> "$GITHUB_ENV"'
+    REQUIRED = {'repository-truth', 'protocol-contract', 'fuzz-smoke',
+                'rust-baseline', 'external-evidence-contract'}
+
+    def setUp(self):
+        self.script = (ROOT / 'scripts/ci/ci_job.sh').read_text()
+        check_independent_conformance(self.script, self.REQUIRED)
+        lines = [line.strip() for line in self.script.splitlines()
+                 if line.strip().startswith('TRNM_DISTRIBUTED_TEST_BINARY=')]
+        self.assertEqual(lines, [self.COMMAND])
+
+    def test_head_and_merge_receipts_expand_inside_already_uploaded_root(self):
+        workflow = (ROOT / '.github/workflows/trnm-required-baseline.yml').read_text()
+        head = workflow.split('  protocol-contract:\n', 1)[1].split('  fuzz-smoke:\n', 1)[0]
+        merge = workflow.split('  prospective-merge:\n', 1)[1]
+        for block in (head, merge):
+            self.assertIn(self.RECEIPT_EXPORT, block)
+            self.assertIn('path: ${{ runner.temp }}/ci-observations/', block)
+            self.assertIn('if: always()\n        uses: actions/upload-artifact@', block)
+        with tempfile.TemporaryDirectory(prefix='distributed receipt fixture ') as temporary:
+            root = Path(temporary)
+            target = root / 'target with spaces'
+            receipts = root / 'ci-observations'
+            env = {'PATH': '/usr/bin:/bin', 'RUNNER_TEMP': temporary,
+                   'TRNM_CI_RECEIPT_DIR': str(receipts), 'CARGO_TARGET_DIR': str(target)}
+            # Shell expands the actual command and injects its real environment
+            # into a local function, not Cargo. Nothing writes a real receipt.
+            stub = 'cargo() { printf "%s\\n" "$TRNM_DISTRIBUTED_TEST_BINARY" "$TRNM_DISTRIBUTED_TEST_OUTPUT" "$@"; }\n'
+            def expand(command, child_env):
+                result = subprocess.run(['bash', '-eu', '-c', stub + command],
+                                        env=child_env, text=True, capture_output=True, timeout=5)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stderr, '')
+                return result.stdout.splitlines()
+            actual = expand(self.COMMAND, env)
+            self.assertEqual(actual[0], str(target / 'release/examples/distributed_pipeline'))
+            self.assertTrue(Path(actual[1]).is_relative_to(receipts))
+            self.assertEqual(actual[2:], ['test', '--offline', '--locked', '--manifest-path',
+                'trillionnium/Cargo.toml', '-p', 'trnm-pon-node', '--test', 'distributed_roles',
+                '--', '--ignored', '--test-threads=1'])
+            previous = self.COMMAND.replace(
+                '${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/distributed-conformance-$$',
+                '${RUNNER_TEMP:-/tmp}/trnm-distributed-conformance-$$')
+            self.assertNotEqual(previous, self.COMMAND)
+            lost = expand(previous, env)
+            self.assertFalse(Path(lost[1]).is_relative_to(receipts))
+            self.assertEqual(lost[2:], actual[2:])
+            fallback = expand(self.COMMAND, {key: value for key, value in env.items()
+                                             if key != 'TRNM_CI_RECEIPT_DIR'})
+            self.assertTrue(Path(fallback[1]).is_relative_to(root))
+            self.assertRegex(Path(fallback[1]).parent.name, r'^trnm-ci-\d+$')
+            self.assertRegex(Path(fallback[1]).name, r'^distributed-conformance-\d+$')
+            self.assertEqual(fallback[2:], actual[2:])
+
+    def test_distributed_receipt_command_cannot_be_omitted_moved_or_relaxed(self):
+        command = '    ' + self.COMMAND + '\n'
+        original = self.script
+        mutations = (
+            original.replace(command, '', 1),
+            original.replace(command, command * 2, 1),
+            original.replace(command, '    # ' + self.COMMAND + '\n', 1),
+            original.replace(command, '    if false; then\n' + command + '    fi\n', 1),
+            original.replace(command, command.rstrip() + ' || true\n', 1),
+            original.replace(command, command.replace('--ignored ', ''), 1),
+            original.replace(command, command.replace(
+                '${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/distributed-conformance-$$',
+                '${RUNNER_TEMP:-/tmp}/trnm-distributed-conformance-$$'), 1),
+            original.replace(command, '', 1).replace('  fuzz-smoke)\n', '  fuzz-smoke)\n' + command, 1),
+            original.replace('  fuzz-smoke)\n', '  fuzz-smoke)\n' + command, 1),
+        )
+        for changed in mutations:
+            self.assertNotEqual(changed, original)
+            with self.subTest(mutation=changed[:50]), self.assertRaises(ValueError):
+                check_independent_conformance(changed, self.REQUIRED)
+
+
 class CellCurrentApiReadbackTests(unittest.TestCase):
     """Keep synthetic historical placement distinct from untouched CI artifacts."""
 
