@@ -1,0 +1,206 @@
+{
+  "gain_times_thirty": [
+    8,
+    38,
+    81
+  ],
+  "hepta": "84f10ddb44c1ab4666bca255f4630ca85f3dd761",
+  "mean1_to_mean3": [
+    [
+      8,
+      5,
+      0
+    ],
+    [
+      4,
+      2,
+      1
+    ],
+    [
+      3,
+      8,
+      4
+    ],
+    [
+      4,
+      9,
+      6
+    ]
+  ],
+  "metrics": {
+    "balanced": {
+      "aligned": [
+        "289/1804",
+        "1157/10824",
+        "785/5412",
+        "353/3608",
+        "373/5412",
+        "647/10824"
+      ],
+      "average_gain": "6913/64944",
+      "contributions": {
+        "ordered_shapley": [
+          "7189/194832",
+          "-6667/389664",
+          "13393/389664",
+          "10187/194832"
+        ],
+        "prefix": [
+          "1097/32472",
+          "-2395/64944",
+          "2731/64944",
+          "487/7216"
+        ],
+        "withdraw": [
+          "233/32472",
+          "-379/8118",
+          "1181/64944",
+          "1495/32472"
+        ]
+      },
+      "different": 48,
+      "negative": {
+        "ordered_shapley": 18,
+        "prefix": 29,
+        "withdraw": 31
+      },
+      "opposite": 14,
+      "over": 5,
+      "under": 19,
+      "withdrawal_sum": "535/21648"
+    },
+    "matched": {
+      "aligned": [
+        "8",
+        "-8",
+        "6",
+        "-8",
+        "-16",
+        "-19"
+      ],
+      "average_gain": "-37/6",
+      "contributions": {
+        "ordered_shapley": [
+          "-133/36",
+          "-88/9",
+          "4/3",
+          "215/36"
+        ],
+        "prefix": [
+          "-11/2",
+          "-40/3",
+          "5/3",
+          "11"
+        ],
+        "withdraw": [
+          "-23/6",
+          "-40/3",
+          "5/2",
+          "26/3"
+        ]
+      },
+      "different": 47,
+      "negative": {
+        "ordered_shapley": 40,
+        "prefix": 38,
+        "withdraw": 33
+      },
+      "opposite": 13,
+      "over": 10,
+      "under": 11,
+      "withdrawal_sum": "-6"
+    },
+    "perfect": {
+      "aligned": [
+        "-5",
+        "-14",
+        "-5",
+        "-11",
+        "-16",
+        "-20"
+      ],
+      "average_gain": "-71/6",
+      "contributions": {
+        "ordered_shapley": [
+          "-35/6",
+          "-53/9",
+          "-59/36",
+          "55/36"
+        ],
+        "prefix": [
+          "-41/6",
+          "-23/3",
+          "-3/2",
+          "25/6"
+        ],
+        "withdraw": [
+          "-7/2",
+          "-20/3",
+          "-1/6",
+          "7/3"
+        ]
+      },
+      "different": 39,
+      "negative": {
+        "ordered_shapley": 53,
+        "prefix": 46,
+        "withdraw": 37
+      },
+      "opposite": 11,
+      "over": 12,
+      "under": 8,
+      "withdrawal_sum": "-8"
+    }
+  },
+  "pooled": {
+    "empty": [
+      66,
+      0,
+      46
+    ],
+    "last": [
+      56,
+      4,
+      46
+    ],
+    "majority1": [
+      56,
+      7,
+      43
+    ],
+    "majority2": [
+      47,
+      10,
+      45
+    ],
+    "majority3": [
+      38,
+      22,
+      39
+    ],
+    "mean1": [
+      56,
+      4,
+      46
+    ],
+    "mean2": [
+      42,
+      14,
+      44
+    ],
+    "mean3": [
+      37,
+      28,
+      35
+    ]
+  },
+  "sources": {
+    "route_receipts": "cbe26a7e10b0c103c1c9dcb38f0e20503b373c3b37467d3e98397734d878e3fe",
+    "route_results": "9cbf8c5b903d3cbd5110902a30cb31535000f49ee024b99c3c6bf90d91418768"
+  },
+  "tried_39_of_40": [
+    -2,
+    98,
+    121
+  ]
+}
