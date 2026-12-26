@@ -1,0 +1,59 @@
+{
+  "activation": false,
+  "caller": "9de0d242b4f5d2896a4fbf82bb127581bb910b0b4a511eaec6400c6064627d78",
+  "candidate": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "cargo": "c1433fe11c7ae3ea5f9d9e94e0223995e845f4f63ecded6fbe045548cbbe92b2",
+  "compiler": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "libraries": {
+    "hex": "fb3b9085613d77a74731a71f79e687a17f8b9773d19547a97be9e46b33d45e8d",
+    "serde_json": "a5ddeb0baf9f12d933f2ce1e6afb980f66de3d01c321b698aa1885baa95a8798",
+    "trnm_crypto_primitives": "30cefd4ef4fe244f803d075f566a270eac8a874fc2f3d4b3a4d4108d9a4594e9",
+    "trnm_mvcc_fee": "14d7b8eded21153535830164222b9c4b38346320bfb19dd573e2eebc1127f2b7",
+    "trnm_pon_node": "9f29d42867c7c124433d00bf5cd06189fc58058fdba001206d2ae851581632a2",
+    "trnm_protocol": "b622b5177ffd743723625f9b3b26f506f582c29894c769fa7fbbff22fbd8e81e"
+  },
+  "profiles": {
+    "hex": {
+      "debug_assertions": true,
+      "debuginfo": 0,
+      "opt_level": "0",
+      "overflow_checks": true,
+      "test": false
+    },
+    "serde_json": {
+      "debug_assertions": true,
+      "debuginfo": 0,
+      "opt_level": "0",
+      "overflow_checks": true,
+      "test": false
+    },
+    "trnm_crypto_primitives": {
+      "debug_assertions": true,
+      "debuginfo": 0,
+      "opt_level": "3",
+      "overflow_checks": true,
+      "test": false
+    },
+    "trnm_mvcc_fee": {
+      "debug_assertions": true,
+      "debuginfo": 0,
+      "opt_level": "1",
+      "overflow_checks": true,
+      "test": false
+    },
+    "trnm_pon_node": {
+      "debug_assertions": true,
+      "debuginfo": 0,
+      "opt_level": "3",
+      "overflow_checks": true,
+      "test": false
+    },
+    "trnm_protocol": {
+      "debug_assertions": true,
+      "debuginfo": 0,
+      "opt_level": "3",
+      "overflow_checks": true,
+      "test": false
+    }
+  }
+}

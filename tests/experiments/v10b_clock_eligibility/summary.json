@@ -1,0 +1,79 @@
+{
+  "clock": {
+    "calls": 150,
+    "conditional_pairwise_separation_ns": 11117566646,
+    "installed_skew_bound": null,
+    "nodes": {
+      "1": {
+        "attempts": 9,
+        "children_within_parent": 9,
+        "conditional_offset_ns": [
+          -1685120984,
+          1110442634
+        ],
+        "largest_local_span_ns": 4039,
+        "observed_rounds": 4
+      },
+      "2": {
+        "attempts": 9,
+        "children_within_parent": 9,
+        "conditional_offset_ns": [
+          -1465553746,
+          3801440004
+        ],
+        "largest_local_span_ns": 1412,
+        "observed_rounds": 4
+      },
+      "3": {
+        "attempts": 9,
+        "children_within_parent": 0,
+        "conditional_offset_ns": [
+          -2319833000,
+          8121747000
+        ],
+        "largest_local_span_ns": 625,
+        "observed_rounds": 4
+      },
+      "4": {
+        "attempts": 9,
+        "children_within_parent": 9,
+        "conditional_offset_ns": [
+          -2995819646,
+          1220963434
+        ],
+        "largest_local_span_ns": 2956,
+        "observed_rounds": 3
+      }
+    },
+    "processes": 15
+  },
+  "native": {
+    "authority": false,
+    "blocks": 48,
+    "branches": 6,
+    "deferred_pairs": 192,
+    "observed_query_pairs": 480,
+    "peak_prefix_eligibility": [
+      10,
+      20,
+      70,
+      70,
+      70,
+      70,
+      70,
+      80
+    ],
+    "reopens": 48,
+    "tip_only_early_seconds": [
+      0,
+      0,
+      0,
+      40,
+      30,
+      20,
+      10,
+      0
+    ]
+  },
+  "qualification": "HOLD_NO_GO"
+}
