@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:trnm:research:revocation:state:v1",
+  "title": "Research reference state only",
+  "$comment": "Grammar only. The Python implementation verifies canonical ordering, actual hashes, unknown parents, acyclicity, exact index completeness, frontier prefix, independently supplied inventory/floor and derived closure. This schema confers no production authority.",
+  "$ref": "#/$defs/state",
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "trnm.research.revocation.manifest.v1"
+        },
+        "payload_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "source_digests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/digest"
+          },
+          "uniqueItems": true,
+          "maxItems": 64
+        },
+        "parent_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/digest"
+          },
+          "uniqueItems": true,
+          "maxItems": 64
+        },
+        "manifest_id": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "schema",
+        "payload_digest",
+        "source_digests",
+        "parent_ids",
+        "manifest_id"
+      ],
+      "additionalProperties": false
+    },
+    "index": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "trnm.research.revocation.index.v1"
+        },
+        "graph_root": {
+          "$ref": "#/$defs/digest"
+        },
+        "source_to_manifests": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/digest"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/digest"
+            },
+            "uniqueItems": true,
+            "maxItems": 20000
+          },
+          "maxProperties": 1280000
+        },
+        "parent_to_children": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/digest"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/digest"
+            },
+            "uniqueItems": true,
+            "maxItems": 20000
+          },
+          "maxProperties": 20000
+        }
+      },
+      "required": [
+        "schema",
+        "graph_root",
+        "source_to_manifests",
+        "parent_to_children"
+      ],
+      "additionalProperties": false
+    },
+    "notice": {
+      "type": "object",
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "dataset_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "evidence_digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "operation_id",
+        "dataset_digest",
+        "evidence_digest"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20000
+        },
+        "predecessor_head": {
+          "$ref": "#/$defs/digest"
+        },
+        "notice": {
+          "$ref": "#/$defs/notice"
+        },
+        "head": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "sequence",
+        "predecessor_head",
+        "notice",
+        "head"
+      ],
+      "additionalProperties": false
+    },
+    "frontier": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "trnm.research.revocation.frontier.v1"
+        },
+        "scope_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          },
+          "maxItems": 20000
+        },
+        "head": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "schema",
+        "scope_digest",
+        "events",
+        "head"
+      ],
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "trnm.research.revocation.state.v1"
+        },
+        "manifests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/manifest"
+          },
+          "maxItems": 20000
+        },
+        "index": {
+          "$ref": "#/$defs/index"
+        },
+        "frontier": {
+          "$ref": "#/$defs/frontier"
+        },
+        "visible_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/digest"
+          },
+          "uniqueItems": true,
+          "maxItems": 20000
+        },
+        "revoked_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/digest"
+          },
+          "uniqueItems": true,
+          "maxItems": 20000
+        },
+        "state_digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "schema",
+        "manifests",
+        "index",
+        "frontier",
+        "visible_ids",
+        "revoked_ids",
+        "state_digest"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
