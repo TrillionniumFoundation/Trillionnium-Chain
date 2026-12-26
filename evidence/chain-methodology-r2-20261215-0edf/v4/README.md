@@ -1,0 +1,13 @@
+# Public scalar HIA reference and exact normal results
+
+This additive research package preserves 13 explicitly reviewed public files. Its self-authored HIA module implements ten scalar functions: BE16/32/64 composition and byte extraction, a fixed-header numeric check, root-parameter bounds, and exact guarded budget debit/remaining arithmetic. The actual direct x86-64 build and the single completed native evaluation are recorded as an existing research observation; publication does not compile or execute them again.
+
+The same immutable ELF was deliberately used as both baseline and candidate. Each native arm returned all 506 workload records with zero mismatches and confirmed normal termination. Those are the same 410 distinct (function, arguments) inputs, with 96 repeated provenance records per arm. The combined 1,012 calls are not independent statistical samples or evidence of a performance improvement. The public result JSON is an exact-integer derived view, not a raw runtime receipt.
+
+The complete Chinese report and every public record are inside the [evidence archive](evidence-v4.zip). The [artifact manifest](artifact-manifest.json) binds all 13 inputs. Frozen source, workload and precise values above 2^53 are retained. The earlier ten-group mathematical study and 17-message/six-trace wire study are not rerun or counted as native message-codec passes.
+
+A separate symbolic size calculation covers all 17 proposed message kinds and both ForeignRef digest widths. The largest complete legal generic shape is the 4,096-entry cohort frame: 975,086 bytes, leaving 73,490 bytes within a one-MiB range. This resolves the size question; it does not make an unexposed borrowed-byte ABI available. The ten-function module is a scalar reference, without a full body codec, persistent ledger or real authority.
+
+Core admission means acceptance by the identified checker; encoding_check means same-implementation rederivation, not independent all-input machine correctness. The conditional algebraic proofs retain this boundary. Complete native rows and generated binary identities were recovered, but a later read of the large measurements artifact's VM tail remains UNKNOWN. The public package does not claim that the whole measurements artifact was recovered or its full hash locally recomputed.
+
+No private source or source pins, operator paths/accounts, raw SDK, global cost ledger, raw ELF/object or runtime logs are published. No production adopt, C1, global risk owner, signer, reward, whole-system quantum-security or FinalUse authority is established. Native project code, lockfiles, prior evidence and qualification flags remain unchanged.
