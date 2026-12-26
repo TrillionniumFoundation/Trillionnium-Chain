@@ -117,5 +117,6 @@ pub(super) fn inspect(
     })
 }
 
-// Historical donor fixture-bound tests remain on the original branch.
-// Current authored-input tests are in pft_fresh_current_tests.
+#[cfg(test)]
+#[path = "binding_tests.rs"]
+mod tests;
