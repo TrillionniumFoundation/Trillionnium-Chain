@@ -1,0 +1,62 @@
+{
+  "child": {
+    "artifact": "a36e6f082d081dfa28d186c8cb0fe6a5c5104723e38ac08cd25157c6ed797eae",
+    "correct": [
+      10,
+      18,
+      18
+    ],
+    "current": 18,
+    "model_bytes": 7758,
+    "model_sha256": "7d61281a623d228a989aec09ddec898da5b716e639d535132e15d22dcb2e6df3",
+    "operations_bytes": 1042,
+    "previous": 0,
+    "score": 666666,
+    "strongest": 6
+  },
+  "delta_words": 20,
+  "design": "8be5b0114b056c53666d199a3036528907158538a4858198b187f19bff6c1a15",
+  "feature_rows": 72,
+  "fit_weights": [
+    [
+      [
+        213,
+        1
+      ]
+    ],
+    [
+      [
+        28,
+        -1
+      ],
+      [
+        130,
+        -1
+      ]
+    ],
+    [
+      [
+        81,
+        1
+      ],
+      [
+        245,
+        1
+      ]
+    ]
+  ],
+  "labeled_rows": 36,
+  "manifest": "f60bc579d92389331dc2ff1375524b9f04e195cfcf6072313b0fb467012a9791",
+  "parent": "4660f1c2a2ad9d736e6a29e117b835478b9ebeffc443ed353f71fc930ce36053",
+  "primary": "coordinate",
+  "production_activation": false,
+  "removed": [
+    12,
+    157,
+    223
+  ],
+  "schema": "paired-coordinate-v1",
+  "second_panel_generated": false,
+  "source": "7b68f966ead6cee9e1ca69ebb9d93e54bf5c964e25427ee88d880cc922d80768",
+  "training": "4cb248d1b46824aaebd9a74610759971b2e712a6facd6632c7e88c5cf6ac315d"
+}
