@@ -1,0 +1,321 @@
+{
+  "commit": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "cpu": [
+    {
+      "authenticated": false,
+      "dispatch_ns": 451625982,
+      "left_ns": 1661958868,
+      "paid_ns": 450766390,
+      "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+      "refill_ns": 112725258,
+      "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+    },
+    {
+      "authenticated": true,
+      "dispatch_ns": 471160787,
+      "left_ns": 1646944260,
+      "paid_ns": 470702913,
+      "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+      "refill_ns": 117647173,
+      "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+    },
+    {
+      "authenticated": true,
+      "dispatch_ns": 473945048,
+      "left_ns": 1645138914,
+      "paid_ns": 473181511,
+      "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+      "refill_ns": 118320425,
+      "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+    }
+  ],
+  "growth_ns": [
+    {
+      "accounts": 64,
+      "activation": [
+        1006378,
+        1043676
+      ],
+      "admission": [
+        4365157,
+        4496741
+      ],
+      "admission_plus_activation": [
+        5350706,
+        5540417
+      ],
+      "cancellation": 5413613,
+      "cold_reopen": 29898605,
+      "history": 0,
+      "persistence_readback": [
+        1355833,
+        1396262
+      ],
+      "pre_persistence": [
+        2915738,
+        2982444
+      ],
+      "tail": [
+        122335,
+        124045
+      ]
+    },
+    {
+      "accounts": 64,
+      "activation": [
+        1913920,
+        1921709
+      ],
+      "admission": [
+        7394880,
+        7490545
+      ],
+      "admission_plus_activation": [
+        9308800,
+        9421364
+      ],
+      "cancellation": 7568243,
+      "cold_reopen": 92709628,
+      "history": 16,
+      "persistence_readback": [
+        2376150,
+        2455177
+      ],
+      "pre_persistence": [
+        4883345,
+        4905984
+      ],
+      "tail": [
+        129384,
+        130284
+      ]
+    },
+    {
+      "accounts": 64,
+      "activation": [
+        1922869,
+        1924709
+      ],
+      "admission": [
+        7579782,
+        7589111
+      ],
+      "admission_plus_activation": [
+        9502651,
+        9513820
+      ],
+      "cancellation": 7986355,
+      "cold_reopen": 630049253,
+      "history": 128,
+      "persistence_readback": [
+        2488476,
+        2488865
+      ],
+      "pre_persistence": [
+        4956542,
+        4958112
+      ],
+      "tail": [
+        141404,
+        142134
+      ]
+    },
+    {
+      "accounts": 1024,
+      "activation": [
+        1015257,
+        1062276
+      ],
+      "admission": [
+        4838467,
+        4973162
+      ],
+      "admission_plus_activation": [
+        5900743,
+        6075415
+      ],
+      "cancellation": 5642763,
+      "cold_reopen": 81089798,
+      "history": 0,
+      "persistence_readback": [
+        1572314,
+        1611193
+      ],
+      "pre_persistence": [
+        3100040,
+        3154178
+      ],
+      "tail": [
+        167243,
+        168033
+      ]
+    },
+    {
+      "accounts": 1024,
+      "activation": [
+        1965328,
+        2053384
+      ],
+      "admission": [
+        8329211,
+        8460765
+      ],
+      "admission_plus_activation": [
+        10204853,
+        10514149
+      ],
+      "cancellation": 8143819,
+      "cold_reopen": 153087420,
+      "history": 16,
+      "persistence_readback": [
+        2685747,
+        2832762
+      ],
+      "pre_persistence": [
+        5321976,
+        5332656
+      ],
+      "tail": [
+        298607,
+        306027
+      ]
+    },
+    {
+      "accounts": 1024,
+      "activation": [
+        1923170,
+        1925029
+      ],
+      "admission": [
+        7923959,
+        7968086
+      ],
+      "admission_plus_activation": [
+        9847129,
+        9888685
+      ],
+      "cancellation": 8278873,
+      "cold_reopen": 669742439,
+      "history": 128,
+      "persistence_readback": [
+        2640399,
+        2667738
+      ],
+      "pre_persistence": [
+        5120706,
+        5128995
+      ],
+      "tail": [
+        174603,
+        174742
+      ]
+    },
+    {
+      "accounts": 16384,
+      "activation": [
+        992938,
+        1061645
+      ],
+      "admission": [
+        4639686,
+        4938753
+      ],
+      "admission_plus_activation": [
+        5632624,
+        6000398
+      ],
+      "cancellation": 6012449,
+      "cold_reopen": 896212235,
+      "history": 0,
+      "persistence_readback": [
+        1575034,
+        1675890
+      ],
+      "pre_persistence": [
+        2889769,
+        3073451
+      ],
+      "tail": [
+        189412,
+        189672
+      ]
+    },
+    {
+      "accounts": 16384,
+      "activation": [
+        2041515,
+        2144350
+      ],
+      "admission": [
+        8674688,
+        9172228
+      ],
+      "admission_plus_activation": [
+        10716203,
+        11350058
+      ],
+      "cancellation": 9139340,
+      "cold_reopen": 998187446,
+      "history": 16,
+      "persistence_readback": [
+        2850661,
+        3173378
+      ],
+      "pre_persistence": [
+        5502701,
+        5518270
+      ],
+      "tail": [
+        300847,
+        305757
+      ]
+    },
+    {
+      "accounts": 16384,
+      "activation": [
+        2081785,
+        2132583
+      ],
+      "admission": [
+        9132936,
+        9226432
+      ],
+      "admission_plus_activation": [
+        11296068,
+        11316326
+      ],
+      "cancellation": 8933164,
+      "cold_reopen": 1538637206,
+      "history": 128,
+      "persistence_readback": [
+        3093383,
+        3127932
+      ],
+      "pre_persistence": [
+        5617100,
+        5681388
+      ],
+      "tail": [
+        304747,
+        323786
+      ]
+    }
+  ],
+  "hosted": false,
+  "named_invocations": 74,
+  "p99_ns": null,
+  "production": false,
+  "semantic": {
+    "account-root-digest": 3,
+    "canonical-ascii": 7,
+    "current-sql-root": 1,
+    "direct-append-readback": 2,
+    "full-root-arithmetic": 5,
+    "growth-return-observations": 2,
+    "postwrite-readback": 34,
+    "prepared-current-history": 3,
+    "reorg-tail": 6,
+    "unchanged-canonical-map": 6
+  },
+  "throughput_qualified": false
+}
