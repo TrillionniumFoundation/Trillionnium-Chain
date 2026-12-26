@@ -1,13 +1,5 @@
 {
   "receipt_index": {
-    "00226300a97f9937ec3cf8df0b0b1d6638f1ef2d2d6c556e080d4d966f9c1f47": {
-      "kind": "actual-test-log-digest",
-      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
-      "log_sha256": "d3f3c99583291c218abe9d7974d28aad87143de5807b36196c685f138f38f0df",
-      "observation": "Actual prior f0 group union TypeError triggered18 errors; not passing result.",
-      "scope": "Original broader source guard failure18",
-      "tested_source_commit": "467f820b8317de1974ffc6d6ec099a9c5ed1ca72"
-    },
     "008f46f77f228f37399febf9b5be6964f69986a87006618ad6fbd262414b365e": {
       "kind": "manual-static-delta-review",
       "limitations": "Exact reviewed bounded source or previous scoped actual observation only; does not prove aggregate native, historical proof identity, hosted CI, PQ or production admission.",
@@ -88,6 +80,14 @@
       "scope": "Exact current source delta review: trillionnium/crates/trnm-data-availability/examples/bep52_interop_observer.rs",
       "tested_source_commit": null
     },
+    "042517f5d04db62056f3f235bb86ec6e02b563f6afaf61e9904a4d10d126cc9d": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> 7c34d20d914391e4a1a8dbbfad1696e5c7021f75; deterministic UTF-8 unified diff SHA256 5f79d5800d9e295753bfa59da64bba922cc341d8f3b631dfe509b9bd005855ac; Exact original bounded public synthetic PFT readers and four tests/scope documentation, nine exact separately retained public synthetic fixture files. Original pure structural 50 actual with FIFO and same-size rewrite refusals. No private original bundle, native PFT or model/production qualification. Exact final Git object 7c34d20d914391e4a1a8dbbfad1696e5c7021f75.",
+      "scope": "Exact current source delta review: scripts/test_pft_candidate_readback.py",
+      "tested_source_commit": null
+    },
     "0429d8dd5289f884f984977deec7933de463d3e4d9949975b43e692fc74237fb": {
       "kind": "manual-static-delta-review",
       "limitations": "Bounded exact source or prior source-scope observation only; not whole-tree native, production, hosted or owner qualification.",
@@ -95,14 +95,6 @@
       "observation": "Old None -> 14f9c55b46e108dc13df9d6134346e46381a4c5e; source diff SHA256 a8dbb92dc58940494792c073c4b04026a386886ebe0611a7f14004dedd81eaf5; Additive exact reviewed source delta record: two current Mac source SHA changes, original custody current pin unchanged, actual original map/claim/authority/domain controls and initial true refusals hash-bound; no historical raw evidence.",
       "scope": "Exact source delta review: docs/security/RUST_CURRENT_MAP_MAC_CUSTODY_COMPOSITION_REVIEW_20261226.json",
       "tested_source_commit": null
-    },
-    "048ec1ad6bb8235e40f52c9b74b71433dd0ec03d4c35281801bfeb76f78e5c9c": {
-      "kind": "actual-test-log-digest",
-      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
-      "log_sha256": "219ff5940da7fcb4365e23c478ebc915d0e92a3ce7b35c02a3b75ce6bb92213d",
-      "observation": "Actual original 227 current tests pass on final source checkpoint.",
-      "scope": "Final current original CI contract227",
-      "tested_source_commit": "467f820b8317de1974ffc6d6ec099a9c5ed1ca72"
     },
     "04f1d10261c2295b88645e252bba5d72ecfdb233f0f9f96f3edabf0da140a498": {
       "kind": "actual-test-log-digest",
@@ -159,6 +151,14 @@
       "observation": "Actual original exact CLI and separate current source23 observed/HOLD.",
       "scope": "Original joint consensus historical exact CLI",
       "tested_source_commit": "830e4636f91612a97951a0e4c071d361817710f8"
+    },
+    "0621961be6dfb7db19c2217bc761a9064419de4ff4181217220a11697aafa108": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old 5867dfea3f3fc61145902c3a09783926aff1c3bf -> 5588a4729bb47ee5881137dbe0248d58170a99bd; deterministic UTF-8 unified diff SHA256 8c9dc228abd389b603a3f875c79f8fa22aad646d0032b2b57428e32d210efcc5; Exact unique current source test commands original dataflow and paired-loop after attempt/artifact group before unchanged original CI check; actual literal adjacency and 11 mutation failures each strict, no existing original command or failure policy removed. Exact final Git object 5588a4729bb47ee5881137dbe0248d58170a99bd.",
+      "scope": "Exact current source delta review: scripts/ci/ci_job.sh",
+      "tested_source_commit": null
     },
     "06bec1df35b7f6bc522a7544fe4ca7324f00d3287f8bb6ae3059dbcf0b1e1d77": {
       "kind": "manual-static-delta-review",
@@ -303,6 +303,14 @@
       "observation": "Old None -> d7ebfa3b46c64e21e0f7886f4569afa55fe4f14a; deterministic UTF-8 unified diff SHA256 8b916dd39c486c6485a2538fe4f8a1fa9fb24f1eee6d82da5f59c7b840e06495; Exact historical experiment native_batch_v1 original Git source/blob d7ebfa3b46c64e21e0f7886f4569afa55fe4f14a; deterministic archived replays and original 40 unit tests qualified only in declared local scope. Original archived native failures and online primary3/18 failure/T4 pending preserved; no current native, hosted or production pass.",
       "scope": "Exact current source delta review: scripts/experiments/native_batch_v1/groups.jsonl",
       "tested_source_commit": null
+    },
+    "0a270ba894ede256aafd8b70ddba1c1311d8d4cc22f729c4f7245f350b9cff84": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "157ddd08c9707c61d6a311fb7fa422559170a33c2b2de0a09410123b3dbb4517",
+      "observation": "Actual before 8 pass 1 fail, not a passing result.",
+      "scope": "Actual previous current legacy tail failure",
+      "tested_source_commit": "6f2fc49fd6de63480d21a95199206096288c6c97"
     },
     "0a77741cbae1adafd80688bae01fbbf55d8d87486253c544c8aed5b5ea1ef3aa": {
       "kind": "manual-static-delta-review",
@@ -544,6 +552,14 @@
       "scope": "Actual libtorrent observer strict Clippy",
       "tested_source_commit": "b13e4522fa727f42541c69fe6077c9af2697afd8"
     },
+    "16fed8afdc108eabedf8c649b24412b6b1a144799aa021eab86d223291540a70": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "b9e3681a237cd20f757d2c950f15ab3b872dc19b88b644a9f4a5cd8faabf9b4c",
+      "observation": "Actual11/11 current paged controls with synthetic fixture, no raw restoration.",
+      "scope": "Current original paged parser11",
+      "tested_source_commit": "8c49c5f23e1421f75137a986254eafd1a62b16d7"
+    },
     "1708a56effbe5c4977db09d579e60c3a2f2a14a448026c7af2a6213479231ed9": {
       "kind": "manual-static-delta-review",
       "limitations": "Exact reviewed bounded source or previous scoped actual observation only; does not prove aggregate native, historical proof identity, hosted CI, PQ or production admission.",
@@ -720,6 +736,14 @@
       "scope": "Exact current source delta review: trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/funded_owned_cost.rs",
       "tested_source_commit": null
     },
+    "1dc23b5337aaefbdc5811534671deb8e4dc3816ac7ba8c4270cdaf8d3b0517fe": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> 1d96e38c8f418ac69df4fb89d347c0f61e1f2005; deterministic UTF-8 unified diff SHA256 bb8cae1b0a35ef8db685da077d69230fb9503f8196695b2ed66f4daa4827d046; Restore exact original two-node structural dataflow, token/work complete row and current output identity negatives, preserve current native authority/profile and all existing limits. No actual native/model/performance qualification. Exact final Git object 1d96e38c8f418ac69df4fb89d347c0f61e1f2005.",
+      "scope": "Exact current source delta review: scripts/dev_paired_performance_readback.py",
+      "tested_source_commit": null
+    },
     "1e3f151f614f2eec8cbcd56a4dfb6c8bb932e25ea5426f8dd167f44aa1aa426e": {
       "kind": "manual-static-delta-review",
       "limitations": "Exact reviewed bounded source or previous scoped actual observation only; does not prove aggregate native, historical proof identity, hosted CI, PQ or production admission.",
@@ -766,6 +790,14 @@
       "log_sha256": null,
       "observation": "Old None -> efa9be47d51916fb18a97217aed296d8420bbf45; deterministic UTF-8 unified diff SHA256 ed8ef39d437286f864317e0bc9933964c7f74cdf0642c80f5ea74df38fdcd193; Exact historical experiment native_lifecycle_v1 original Git source/blob efa9be47d51916fb18a97217aed296d8420bbf45; deterministic archived replays and original 40 unit tests qualified only in declared local scope. Original archived native failures and online primary3/18 failure/T4 pending preserved; no current native, hosted or production pass.",
       "scope": "Exact current source delta review: scripts/experiments/native_lifecycle_v1/run.sh",
+      "tested_source_commit": null
+    },
+    "2024a23cb9e40bc0ac0b91c73a52b8997c0a3601a5f9d6ed44e735ccbaf061e4": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> 58bcee571414939aad985546c6b4ee9d8092e134; deterministic UTF-8 unified diff SHA256 3d159293f198947e43f539c53276a929fd48808eff2b2a912a82545a37582cfc; Explicit standalone current-only private Cell actor/readback requalification checker and immutable public receipt profile, actual fresh separately owned private actor5 and current original reader13, exact current seven source hashes independently readback. Original historical raw hash preserved and original historical source refusal actual; no public raw, no workflow replacement/no private fallback, missing/metadata-only rejected and all scope false. Exact final Git object 58bcee571414939aad985546c6b4ee9d8092e134.",
+      "scope": "Exact current source delta review: scripts/ci/cell_learning_private_current_requalification.py",
       "tested_source_commit": null
     },
     "20eb4f2343ad4c52e51e43f02710203f190e0a9fd808466d940570ca06b9bfd0": {
@@ -839,6 +871,14 @@
       "observation": "Actual positive NoUpdate preserves DENY_ALL strict1/1.",
       "scope": "Actual named positive NoUpdate",
       "tested_source_commit": "a14407a8156c9d289355ff3dcf85609211bf44b4"
+    },
+    "2479b88b7a5f6be728124a837bed749b1618d21fcc514b3b642e3123357cfab7": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old 94a921086fd5136ae12e3308b7017d6bfc226a40 -> 0baf280ed2fb885d41775907ca106de161450acc; deterministic UTF-8 unified diff SHA256 725d8e854f7366d4b0732346ab97717b20b5b49061249edead2b050395f8c226; Keep both additive prior literal exact historical ingress raw refusal and root restored historical revision and two-digest current refusal test; exact current source map44/7 unchanged, original historical d0b9 44 Git pins verified and seven actual differing current paths independently counted. Current production authority HOLD. Exact final Git object 0baf280ed2fb885d41775907ca106de161450acc.",
+      "scope": "Exact current source delta review: docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md",
+      "tested_source_commit": null
     },
     "24ae661a45d43ea2cefb8bf1eb41329420eadc906bba132701e0a4ab03a57bb7": {
       "kind": "actual-test-log-digest",
@@ -952,13 +992,13 @@
       "scope": "Final composed source cell_custody_repair_resource_domain_v1-tests.log",
       "tested_source_commit": "8e8b4a0f77cbfb3bebfa95a32bc2cd8578d09142"
     },
-    "2922754d66dffb5921e462f01242976d2b3ac5b5dcf40f51d05133d4cecdc9c0": {
-      "kind": "manual-static-delta-review",
+    "29182de7a0f09dcb8f3af83b055f2f6da13baabd4925ab8d45b07a19d204949d": {
+      "kind": "actual-test-log-digest",
       "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
-      "log_sha256": null,
-      "observation": "Old 5867dfea3f3fc61145902c3a09783926aff1c3bf -> ddb2578c5b4a190c8714aaf4fea6a9cc3bdd6ebc; deterministic UTF-8 unified diff SHA256 c179d392743b904fa6f3f930a9d2ab72f25315715a7db4b0472fe77bbd4389c4; Original root joint/receipt formal commands registered current-only; explicit original dev attempt30 and descriptor2 commands exactly once between original applicability and CI checks. Preserve original prefix/order and 11 each omission/move/duplicate/hidden/failure controls; no required command weakened. Exact final Git object ddb2578c5b4a190c8714aaf4fea6a9cc3bdd6ebc.",
-      "scope": "Exact current source delta review: scripts/ci/ci_job.sh",
-      "tested_source_commit": null
+      "log_sha256": "79b7bd216cc312e8db4985fb65cf7db092c6bf3146e73c90449acd2d1daf01af",
+      "observation": "Original actual14 controls.",
+      "scope": "Original withdrawal14",
+      "tested_source_commit": "a274332bda924f0296b45383e1a2964884ecf5d7"
     },
     "296483e726859a89e3b4d1fa778b5abf1351b80097e4f4179acd5898f329deff": {
       "kind": "manual-static-delta-review",
@@ -975,6 +1015,14 @@
       "observation": "Actual independently recovered native original scope logs, four named1/1 and full rejection5/5, no old delay scheduler activation.",
       "scope": "Actual original profile and cache refusal control log 3",
       "tested_source_commit": "7474fb2de8cb2a6d7382ad4a9fd49f8f652cc21f"
+    },
+    "2a33bc1d9d8e170f53c2baf633a9446eaf48f5415f5bb0de0fc4e3f3d1a46d8f": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "31fee74ca91764ff428912a09870cbe01b998b86899b47ff32b2bbbf7fdc0d92",
+      "observation": "9/9 actual current structural original controls.",
+      "scope": "Current paired loop9",
+      "tested_source_commit": "cb1ae7963ae1f8c56dba3c4f7c9bf959b959a283"
     },
     "2a59d015def8c174bed4c46bc714c594409ddfd3d17635a7270f8dae94cabfd1": {
       "kind": "manual-static-delta-review",
@@ -1152,6 +1200,14 @@
       "scope": "Exact current source delta review: docs/protocol/pon-nakamoto-v1/ECONOMICS.md",
       "tested_source_commit": null
     },
+    "33ace7d3e5c4b3fc74c6522c1d45e9c263a88223f2aebf6fa7ceba231b3bf084": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> 0e39bd257713f4ee5d10e9abd8684b3f78c774aa; deterministic UTF-8 unified diff SHA256 50a23a3c3ad7bb96fc7a32e5be6ad4e986bb4851d4be540bd0c7e8c50dcc6080; Exact original bounded public synthetic PFT readers and four tests/scope documentation, nine exact separately retained public synthetic fixture files. Original pure structural 50 actual with FIFO and same-size rewrite refusals. No private original bundle, native PFT or model/production qualification. Exact final Git object 0e39bd257713f4ee5d10e9abd8684b3f78c774aa.",
+      "scope": "Exact current source delta review: scripts/pft_normal_equation_readback.py",
+      "tested_source_commit": null
+    },
     "3428aeda79e6e161954c93ee458a9b4bd1491714992ee573683d70ebea8360a2": {
       "kind": "manual-static-delta-review",
       "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
@@ -1224,6 +1280,14 @@
       "scope": "Actual historical isolated experiment manifest_fanout_v1-test_certify",
       "tested_source_commit": "96a407145885dfae254200c403410840cf205002"
     },
+    "36e1e1e44431e4929cdbc52d79d405c4dc7c456d10e4d483f4844cd3c78ef53b": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "627813eff65a0de7f340bb50b63a03c7a8de5ed1b649980fdd66b8c45e737581",
+      "observation": "Original exact 12/12 deterministic reader tests actual.",
+      "scope": "Original offline admission reader12",
+      "tested_source_commit": "938dd9dac7c39b9cfc722f0b4892b78a7a796c13"
+    },
     "378634db971d6352776da41ae6cae4d03bf39ea05d23ce7dd61da53eb390e7c9": {
       "kind": "actual-test-log-digest",
       "limitations": "Exact declared bounded source scope only, no historical requalification, current whole-tree native, hosted or production acceptance. Current source composition checked separately.",
@@ -1271,6 +1335,14 @@
       "observation": "Actual13/13 W1 current/historical source tests.",
       "scope": "Actual W1 current CI controls13",
       "tested_source_commit": "b4fbabec23c872696143b544b46ddd1ee60a2166"
+    },
+    "38a4fb8c5d273ee81f5caf61650bd39f54753b907bf96a028ef1ae933a434b84": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a",
+      "observation": "Actual original inventory --check pass.",
+      "scope": "Current inventory check",
+      "tested_source_commit": "a769a4cab9d7e426b78d2ce596ff5493ec8e87b7"
     },
     "38d5364c47f2f063d2a08132c26ef3dc81fd5678911a656f6b36237a58f5830b": {
       "kind": "manual-static-delta-review",
@@ -1376,6 +1448,14 @@
       "scope": "Exact source delta review: scripts/experiments/manifest_packing_v1/robust.py",
       "tested_source_commit": null
     },
+    "3d52af2487617cd15efb114834b5be3a350716cb0db713612818498535a5c9c6": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "b79040e2dd453856c54d2b8c432105bad738cc6275df131bff3a5e200b121632",
+      "observation": "Actual original repository checker refused nonempty owner-cleared README on b011; not a source pass.",
+      "scope": "Original actual owner policy refusal",
+      "tested_source_commit": "fba8c1e48a43390b0b529655e3cc33b4a8f11651"
+    },
     "3e820d710992f7d87fbcccb64190169547136381e3810e60341c9c0c0df39cf2": {
       "kind": "actual-test-log-digest",
       "limitations": "Exact reviewed bounded source or previous scoped actual observation only; does not prove aggregate native, historical proof identity, hosted CI, PQ or production admission.",
@@ -1383,6 +1463,14 @@
       "observation": "Actual42/42, exact old historical descriptor and current distinct descriptor, original current-use refusal.",
       "scope": "Actual current proof profile binding controls42",
       "tested_source_commit": "b4fbabec23c872696143b544b46ddd1ee60a2166"
+    },
+    "3ea731b6effd8c4ae48e2b22305a88b9fbdcdeeafa58c4ab31642e8c6b798642": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "80666c7f11da1d0e5f8dc25767a2c0d08b1df5b2d462ba9e43109589526403b2",
+      "observation": "Actual current 26/14/17/32 all pass on exact source.",
+      "scope": "Current Linux actual89",
+      "tested_source_commit": "858a52bbec696c0a5cef333f6ee4b57113c36cfc"
     },
     "3f3eb01347f05959b4be557035ec2bbf22a541586438b876988ed455918dacf8": {
       "kind": "manual-static-delta-review",
@@ -1423,6 +1511,14 @@
       "observation": "11/11 actual native CLI.",
       "scope": "Original CLI11",
       "tested_source_commit": "2a18c82f5008b4ed9dd9860fa13f004650d18942"
+    },
+    "40cae33ee2516f11bcd069ca39eb28a87d07e8c70378f5e230efb250d99e0f3b": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old 153472d17cfbf978a418771f0796778072606c8a -> 3ffaf8d24ce61d1dac9451dceb29192d82e582f0; deterministic UTF-8 unified diff SHA256 c8cf6318ce2bb399f459a1c873b53c8854ea15cd360f4519f7e25ac26e493e39; Keep both additive prior literal exact historical ingress raw refusal and root restored historical revision and two-digest current refusal test; exact current source map44/7 unchanged, original historical d0b9 44 Git pins verified and seven actual differing current paths independently counted. Current production authority HOLD. Exact final Git object 3ffaf8d24ce61d1dac9451dceb29192d82e582f0.",
+      "scope": "Exact current source delta review: scripts/ci/test_pq_authority_effect_register.py",
+      "tested_source_commit": null
     },
     "4175c4b9366f098c2ddde4082a38383197542ee65f0062f23eac7aaab58363a5": {
       "kind": "manual-static-delta-review",
@@ -1471,6 +1567,14 @@
       "observation": "Old None -> 638def65704613892057eb378170d67d13b96b9b; source diff SHA256 e71870bb7a406dc625180477003de0bd99e8f8104bfc0b701eb1613d89bee35b; Current signed command verification reuses exact existing strict Chain canonical Ed25519 key and signature decoders, preserving original wire/domain and signature-length refusal order; no new command authority.",
       "scope": "Exact source delta review: trillionnium/crates/trnm-research-protocol/src/command.rs",
       "tested_source_commit": null
+    },
+    "434ef04f9f1df6eec2300cc82db8a1845ce3706f15b881eac751d2f7dafbc004": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "20994779c10f3266f312071967054b4b164f4c3635c23c65833f3b8a47e40310",
+      "observation": "20/20 actual current original and additive historical refusals.",
+      "scope": "Current combined authority20",
+      "tested_source_commit": "8ad62208dc62b314423d339889b06dc9b2d3c856"
     },
     "4367ee0fb89624f35e3f7ff0b8f75e81e80c1759f2616d96747be5a3bb193b0f": {
       "kind": "manual-static-delta-review",
@@ -1535,6 +1639,14 @@
       "observation": "Old None -> 4d69c301f9f453086c7225c12778ebb05f2c9cd0; source diff SHA256 8a3592462cbb676530a9b478ea0ab29bfda2818a5c459cfbd51ca93901170617; Adds exactly test-only registration of fixed local process-owner current security controls; original drop/cleanup logic unchanged.",
       "scope": "Exact source delta review: trillionnium/crates/trnm-pon-node/examples/support/hepta_head_process_owner.rs",
       "tested_source_commit": null
+    },
+    "46be44d17f4d511a6a176c1205233938a8bcfe708f4154e75b8310e51e2fd6f2": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "e4f44f955f9bd46cd01dd24bf287d63f23a3b5c547665eee409d95c82197f68e",
+      "observation": "Original actual18 bounded controls, historical external metadata exact unavailable.",
+      "scope": "Original alias and capacity18",
+      "tested_source_commit": "a274332bda924f0296b45383e1a2964884ecf5d7"
     },
     "46f43fb53de5eac8788a32252f8ee78ff47bb574bcdcbee07914d3def546ba84": {
       "kind": "manual-static-delta-review",
@@ -1632,6 +1744,14 @@
       "scope": "Exact source delta review: trillionnium/crates/trnm-data-availability/src/cell/version_content.rs",
       "tested_source_commit": null
     },
+    "49cbeff0d00a8e32e91e34755fbdd3d8aed6513a221d220f665ad82654068451": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observation": "Actual whole workspace formatter check pass.",
+      "scope": "Current whole pinned fmt",
+      "tested_source_commit": "a769a4cab9d7e426b78d2ce596ff5493ec8e87b7"
+    },
     "4ab159b1005789d9225403d89f1356d67522d62cf8e9b77a2b80631727363689": {
       "kind": "actual-test-log-digest",
       "limitations": "Bounded exact source or prior source-scope observation only; not whole-tree native, production, hosted or owner qualification.",
@@ -1704,6 +1824,14 @@
       "scope": "Exact current source delta review: trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs",
       "tested_source_commit": null
     },
+    "4dc579cf23a0dfd1f21d10c047bff1b700f4db46e59159a983030986682b6fbf": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "8bfe52c976b74f65cbca057fef2f506297e6aca08f579f17aa2ab7c05c7bb5d0",
+      "observation": "23/23 actual independent exact current source.",
+      "scope": "Actual original19 plus four current strict23",
+      "tested_source_commit": "6f2fc49fd6de63480d21a95199206096288c6c97"
+    },
     "4e60d82f6be2d17ea24e347cf06f55178cf9307e5041a073f59791541d65643b": {
       "kind": "actual-test-log-digest",
       "limitations": "Exact reviewed bounded source or previous scoped actual observation only; does not prove aggregate native, historical proof identity, hosted CI, PQ or production admission.",
@@ -1752,6 +1880,22 @@
       "scope": "Actual original W1 current mapping continuation19",
       "tested_source_commit": "0ec82f59af6a96230e015441ea85c90ef780e213"
     },
+    "501c1db40052f501c711d6ce01f5646a19f568aa903cd17024552f3d6e084201": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old d8fe8fca29a33e0c67c5450a00d5d9fefb4d10d2 -> b679b79240e9e9451b69f2f20721a50df2c92e0e; deterministic UTF-8 unified diff SHA256 6962978aac4f114615f7827a9262cb84364873f04e64b1048a1bd41be09b4726; Exact unique current source test commands original dataflow and paired-loop after attempt/artifact group before unchanged original CI check; actual literal adjacency and 11 mutation failures each strict, no existing original command or failure policy removed. Exact final Git object b679b79240e9e9451b69f2f20721a50df2c92e0e.",
+      "scope": "Exact current source delta review: scripts/ci/check_ci_contract.py",
+      "tested_source_commit": null
+    },
+    "504846c803861cfa7ec7ca87b241cbed4d78e9217e562438fbfd04e987f312cf": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> b992312b2747f05fd81cc21ccb8d86f9f49af84b; deterministic UTF-8 unified diff SHA256 44f131ea585de9b583c41a97e6427ff40dd07dd6fce29fe75469069aba840753; Exact original bounded public synthetic PFT readers and four tests/scope documentation, nine exact separately retained public synthetic fixture files. Original pure structural 50 actual with FIFO and same-size rewrite refusals. No private original bundle, native PFT or model/production qualification. Exact final Git object b992312b2747f05fd81cc21ccb8d86f9f49af84b.",
+      "scope": "Exact current source delta review: docs/development/PFT_SYNTHETIC_READERS_RESEARCH_SCOPE_20261226.md",
+      "tested_source_commit": null
+    },
     "50ca7c5b1d57ae5380cb1ed06be25cfbb03ebc3bdb59709e8220e4e6111ada17": {
       "kind": "manual-static-delta-review",
       "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
@@ -1791,6 +1935,14 @@
       "observation": "Actual original check exit0.",
       "scope": "Final current source formal-fmt.log",
       "tested_source_commit": "22a3b9592921d3fd8707043a08c7c68ad6b7c2fc"
+    },
+    "52e11bc4f7341d19613dd5fb62095fb30418d008fe94d675bc2d6127937b7a7c": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> 21e6e9505398dc6e248ec7d58af185eca9945b98; deterministic UTF-8 unified diff SHA256 6dfc15185b3fbc6af5844edc6c7642308732389d4e0a14a90cffccceea8d210c; True latest original a274 actual merge 3 modify/delete conflicts and seven additions all ten old-dependent dormant paths stay absent. Compact reviewed source/blob dispositions and two original actual local process receipts; historical external367/387 snapshot metadata missing remains HOLD, no remote deletion/current gain/authority. Exact final Git object 21e6e9505398dc6e248ec7d58af185eca9945b98.",
+      "scope": "Exact current source delta review: docs/security/UTILITY_CAPACITY_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "tested_source_commit": null
     },
     "52f970d46475cef8e353ebc7ce753d22da84ce8a3da314069fe28cf687fe0c46": {
       "kind": "manual-static-delta-review",
@@ -1839,6 +1991,14 @@
       "observation": "Actual five timing controls PASS.",
       "scope": "DA actual timing five",
       "tested_source_commit": "e48975a219ffc71266e3fb70cd9fe1176409bf97"
+    },
+    "54552e1c7a15b55db8b3933d75b6d952bc4c62a307890e958d90f2b06942b920": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "3eea8421b1c8d7bc359df96b4b987081e48f8d6c2c5c1ceb7648e8925eb263cb",
+      "observation": "Original exact independent actor five selectors actual; private raw remains restricted.",
+      "scope": "Actual independent new private actor raw hash",
+      "tested_source_commit": "793a036f03148ec81eb78e9a084d38983b1502e7"
     },
     "549d287889b7e76f0ebe1e87b6a1832f50251a2203e95a4a4a78a1c057bc757e": {
       "kind": "manual-static-delta-review",
@@ -1944,21 +2104,13 @@
       "scope": "Exact current source delta review: qualification/trajectory-useful-learning/checkpoint_owner.py",
       "tested_source_commit": null
     },
-    "5afc73618e9c4c7839a2bb8db689f1bbce4781b875ffb8a7e4ead2b0ec17031f": {
+    "5b6550bf427c37283c017ff485ce8f0979a86777f248b254bb2b6622b0df2055": {
       "kind": "manual-static-delta-review",
       "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
       "log_sha256": null,
-      "observation": "Old 153472d17cfbf978a418771f0796778072606c8a -> 5e24afd3646c745390788653e491722ac469cc0b; deterministic UTF-8 unified diff SHA256 466e10ab2f55bf42f38f4e1e87a0ed5e0cfba35010c9bf7212241f3c77c37cc9; Reviewed only actual current composed storage writer row (diagnostic exact full33654 bytes plus original independently qualified pack exact381-byte suffix), other map/authority rows and original literal pre-HIA refusal unchanged. Canonical source map and authority lock digests updated only, all HOLD flags retained. Exact final Git object 5e24afd3646c745390788653e491722ac469cc0b.",
-      "scope": "Exact current source delta review: scripts/ci/test_pq_authority_effect_register.py",
+      "observation": "Old None -> 8e2a11020772a333b427368de30cb401b1d291f8; deterministic UTF-8 unified diff SHA256 fccbf36bbb25a9b928bd16c9b126f082e57dd897a74f0e5bb955fdfe20b95573; Explicit standalone current-only private Cell actor/readback requalification checker and immutable public receipt profile, actual fresh separately owned private actor5 and current original reader13, exact current seven source hashes independently readback. Original historical raw hash preserved and original historical source refusal actual; no public raw, no workflow replacement/no private fallback, missing/metadata-only rejected and all scope false. Exact final Git object 8e2a11020772a333b427368de30cb401b1d291f8.",
+      "scope": "Exact current source delta review: scripts/ci/test_cell_learning_private_current_requalification.py",
       "tested_source_commit": null
-    },
-    "5b0924e0e111f584045e7fa50550d5cd7b204e28ecac1337980ebdd009211bc6": {
-      "kind": "actual-test-log-digest",
-      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
-      "log_sha256": "cc751d3cbc7ad87641a328b76db5f8fcfd733c1c3b5c027bcc9b15a80337ce90",
-      "observation": "Actual root candidate full226 after exact original fixtures, current aggregate all gates separately.",
-      "scope": "Original prior root CI226",
-      "tested_source_commit": "467f820b8317de1974ffc6d6ec099a9c5ed1ca72"
     },
     "5b6f513166873e56bf82af14fefc54bd747b53f338d3eefd2799877fe428f377": {
       "kind": "manual-static-delta-review",
@@ -1982,6 +2134,14 @@
       "log_sha256": null,
       "observation": "Prior independently reported exact source composition:14 handoff controls pass/13 native skips;3 installed controls pass/5 skips;18 independent offline experimental suites83 tests pass. No raw log digest retained in this scope.",
       "scope": "Actual bounded native handoff and installed-host tests",
+      "tested_source_commit": null
+    },
+    "5cd6454af3239920da181cbd6aacfb6f309779c06b70597543a43a5a0542204c": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> 19793222e409fa3134c284bce06233c2af4e8993; deterministic UTF-8 unified diff SHA256 78ea1e484c63565a026def87ca803b6a01d70a8cb5b4401ab2ed0d58db4b65e5; Exact original source-only bounded offline historical admission-span diagnostic relocated to separate current directory, original reader/tests bytes retained, source identity caller label only, no live gate/native/authority/old raw activation. Exact final Git object 19793222e409fa3134c284bce06233c2af4e8993.",
+      "scope": "Exact current source delta review: scripts/ci/admission_span_readback_v1/README.md",
       "tested_source_commit": null
     },
     "5d5a646a361d1e93a00ac288ebef305d7ee332290200897c6b63f9d8e98df796": {
@@ -2014,6 +2174,14 @@
       "log_sha256": null,
       "observation": "Old c8587cf09dc20b7b5b463bbbcade44957d707415 -> af28dffd1c4ffaa5ca4eab5d2ce62e07cd503072; deterministic UTF-8 unified diff SHA256 324637e56a837b48443efe29d07216312fcdc62fa22d5c341e5c2009a2ac50cd; Opt-in normal diagnostics source and merged actual schedule/member/pack current wrappers only, original feature-off writer/checks/content/deadline unchanged. Exact merged store diagnostic33654+pack381 suffix, original current member/rarest/CPU controls retained. Independent actual feature1108/default1091 and 7 CLI21 plus Pocket4 physical resource three publications; initial cloud cgroup refusal preserved. No production, WAN or external authority. Exact final Git object af28dffd1c4ffaa5ca4eab5d2ce62e07cd503072.",
       "scope": "Exact current source delta review: trillionnium/crates/trnm-data-availability/Cargo.toml",
+      "tested_source_commit": null
+    },
+    "5e704f0f4421a068e58b677f65074e4c436a99573f202d84dd063685628f6b58": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> 98064125d05feda3147ffa0315ea46cd58c12ec1; deterministic UTF-8 unified diff SHA256 4b67927209c3c9cd9b025095d3236943382499b126419a3b9ce7daefaa6154f4; Original repository check b011 explicitly owner-cleared root README refusal. Restore exact empty owner-cleared file, historical nonempty root stays real ancestor and current docs links unchanged. Remove optional exact root entry allowance and reject all root new/advancement attempts; all other original frozen/evidence/formal groups unchanged. Exact final Git object 98064125d05feda3147ffa0315ea46cd58c12ec1.",
+      "scope": "Exact current source delta review: scripts/ci/test_pq_current_source_successor.py",
       "tested_source_commit": null
     },
     "5fd4de100a209a5cf3f02ab964a5105c2e300dfcf0e21443da83f850ba2389f8": {
@@ -2112,6 +2280,22 @@
       "scope": "Exact current source delta review: trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/idle_wait.rs",
       "tested_source_commit": null
     },
+    "648254247586bec8308ad52b21f781e04a74bb24b574037969fccf77b416de82": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "3bb316b29623d851c63288e332fa3be0187bb8b1d6f281b2056f683e53505825",
+      "observation": "Actual no-root exit2; not hosted positive.",
+      "scope": "No private root rejection",
+      "tested_source_commit": "793a036f03148ec81eb78e9a084d38983b1502e7"
+    },
+    "64ab56beb5fd751ea1e68ad54a8d11361e57c06f9ebafc8dcbbfa0d7db11bc41": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old d183d7656d1febaaa6c4da17abd7e1a384378df2 -> 615a3daa2fe8e91bef12306b6b94aee5e33955d6; deterministic UTF-8 unified diff SHA256 687f0cc14aa20cac572aa8b5ca1693027c5eaa5364715b0a9ad33e605fe50d8c; Exact unique current source test commands original dataflow and paired-loop after attempt/artifact group before unchanged original CI check; actual literal adjacency and 11 mutation failures each strict, no existing original command or failure policy removed. Exact final Git object 615a3daa2fe8e91bef12306b6b94aee5e33955d6.",
+      "scope": "Exact current source delta review: scripts/ci/test_ci_contract.py",
+      "tested_source_commit": null
+    },
     "64b14edaecfa9efff84909733092e93b58894e5ad80d9714040f2a9a04149c07": {
       "kind": "actual-test-log-digest",
       "limitations": "Exact reviewed bounded source or previous scoped actual observation only; does not prove aggregate native, historical proof identity, hosted CI, PQ or production admission.",
@@ -2190,6 +2374,14 @@
       "log_sha256": null,
       "observation": "Old None -> e4b6fbabbec3f2f979c2f13d38faecae8797999b; deterministic UTF-8 unified diff SHA256 30caabcb5dd97bba8ade6f0fd02be2b367e19e86423549115e592faab81291e8; Exact historical experiment native_roster_v1 original Git source/blob e4b6fbabbec3f2f979c2f13d38faecae8797999b; deterministic archived replays and original 40 unit tests qualified only in declared local scope. Original archived native failures and online primary3/18 failure/T4 pending preserved; no current native, hosted or production pass.",
       "scope": "Exact current source delta review: scripts/experiments/native_roster_v1/reduce.py",
+      "tested_source_commit": null
+    },
+    "69aa804aee6a5abc1b74ca8d696305c0f8a1da34ec6bcbd00f00e6e55c8db50b": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> 2f09ff6860b0de3cea5ecadd074f181f549f2e51; deterministic UTF-8 unified diff SHA256 b66531f85d7efdc587560b62dbf015a1de2fd3d548702d8bd68014a39347ecc6; Exact original bounded public synthetic PFT readers and four tests/scope documentation, nine exact separately retained public synthetic fixture files. Original pure structural 50 actual with FIFO and same-size rewrite refusals. No private original bundle, native PFT or model/production qualification. Exact final Git object 2f09ff6860b0de3cea5ecadd074f181f549f2e51.",
+      "scope": "Exact current source delta review: scripts/pft_candidate_readback.py",
       "tested_source_commit": null
     },
     "6b0c812e5144dc7187b619cf9e29d350b55e8a0f01a28288c41d1a898c412b66": {
@@ -2366,6 +2558,14 @@
       "log_sha256": null,
       "observation": "Old None -> e88c4da1dc750328d4a9fa30b202ea0fdb807d10; deterministic UTF-8 unified diff SHA256 f01b1fb82d90fdd25c8f23ab9565a22cc08b72b3c65485cef9a0f0558e75d75a; Exact isolated formal-v3 source-only addition (SOURCE_RECONCILIATION.md) in the reviewed seven-path package. Original historical lock frozen separately, current independent lock compatibility and 14 native controls tested; existing retained v2 guest and ImageID unchanged, no fresh proof or current/PQ/consensus authorization.",
       "scope": "Exact current source delta review: formal/pon-nakamoto-v1/w1_current_v3/SOURCE_RECONCILIATION.md",
+      "tested_source_commit": null
+    },
+    "6f10aeb713487e30120cd82edf3df37d2e1f36f954786131d8345277eab826dd": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> 29f8e55e4f98d3f76e1f41a1dcf9c8c844780288; deterministic UTF-8 unified diff SHA256 3d371506212e36f385dc66e1b45a65c35d8d4903de4cb02c7b98012f0570160b; Current-only cleanup test observer handles actual vanished /proc ESRCH as stopped with independent permission failure non-success control. Original workflow selects pinned CPython3.14.3 on macOS, requires actual waitid/killpg nonreaping capability, exact roster26+14+17+32. Frozen historical formal source/test unchanged; no runtime production authority. Exact final Git object 29f8e55e4f98d3f76e1f41a1dcf9c8c844780288.",
+      "scope": "Exact current source delta review: scripts/ci/test_bounded_process_cleanup_current.py",
       "tested_source_commit": null
     },
     "6f1aa039ed196833d800e55b2ffe5508bd94de23a30a52772b1cd8b0e88d7d5b": {
@@ -2744,6 +2944,14 @@
       "scope": "Exact current source delta review: config/pon/w1-qrom-implementation-current-v2-source-continuation-20261226.json",
       "tested_source_commit": null
     },
+    "7e7d80aab46dcba2e408c43005ada271fa0b7512d6f61985cd97feecd5c67eec": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "4c25e7147b88f74b2bdb73acf4306eefc883f4ce142a37c5c398be62414536c3",
+      "observation": "18 original historical exact source-register tests actual.",
+      "scope": "Original historical authority18",
+      "tested_source_commit": "8ad62208dc62b314423d339889b06dc9b2d3c856"
+    },
     "7e8eb9501d27aaca5bd5831ccc10150aa2b6306d5fb002199b3c81e4d7804c2f": {
       "kind": "manual-static-delta-review",
       "limitations": "Exact reviewed bounded source or previous scoped actual observation only; does not prove aggregate native, historical proof identity, hosted CI, PQ or production admission.",
@@ -2791,14 +2999,6 @@
       "observation": "Original grouped19 actual PASS.",
       "scope": "Actual foreign Q24 grouped authority controls",
       "tested_source_commit": "7460633e24b6110235f60e9a891366f7b46f132c"
-    },
-    "7fef93393147c9d37e61703fde7fd4186e770af623e6d3f0fa03ed5381ceaf86": {
-      "kind": "manual-static-delta-review",
-      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
-      "log_sha256": null,
-      "observation": "Old 8621d54d02e8b29eb0cde6757bafe2e5baf5968b -> e41834cf71daea8b44607aa15de43eed3dfb1856; deterministic UTF-8 unified diff SHA256 252d242ede16edfc871298913434432b094066a87ee1ea6f9ceb153bfa83fb33; Original generated exact current native inventory from actual combined source and two new research config paths; original generator and --check pass, no host/private inputs. Exact final Git object e41834cf71daea8b44607aa15de43eed3dfb1856.",
-      "scope": "Exact current source delta review: trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
-      "tested_source_commit": null
     },
     "802fd3c5a5bc2bb6fa2947ffcc916545f0a77f948e28b2514d1fbf0e99cecb7d": {
       "kind": "manual-static-delta-review",
@@ -2912,6 +3112,14 @@
       "scope": "Exact source delta review: trillionnium/crates/trnm-pon-node/src/store/growth_reservation_io.rs",
       "tested_source_commit": null
     },
+    "832cbd573cf345a7aec680faa117de28497289404e87ae1f11d8437487465ae3": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "0527ef57c53ff806401811419726d71549b0f5631e2a4ca8dbb61a0c453ad011",
+      "observation": "Two original local seven-process outputs exactly match saved aggregate, not production.",
+      "scope": "Original utility capacity aggregate2",
+      "tested_source_commit": "a274332bda924f0296b45383e1a2964884ecf5d7"
+    },
     "833a73aa4f506b2974a7c53d13f254ba2c90c7924e451130290909ddae9744df": {
       "kind": "manual-static-delta-review",
       "limitations": "Bounded exact source or prior source-scope observation only; not whole-tree native, production, hosted or owner qualification.",
@@ -2935,6 +3143,14 @@
       "observation": "Old None -> a9c6e2758635a075ee088121160f6df9092687a1; deterministic UTF-8 unified diff SHA256 9f58e4cd08b2c36ec0ce4c3795c73b15d1c36299213e40eb9be56ad84daa58b7; Original native current source observation driver extension: existing actual Rust phase receipt source and prior kernel gates intact; add finite phase-cost parser and current replay attribution, source scope only, no production/performance qualification. Exact final Git object a9c6e2758635a075ee088121160f6df9092687a1.",
       "scope": "Exact current source delta review: scripts/ci/test_from_zero_phase_cost.py",
       "tested_source_commit": null
+    },
+    "8405d81ab7372e99eafdf362c93318054e8b5f1237f9110bd9bea331017bf0bb": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "dbd7380d3934f6c2ac043221f146ceedb499291b004828b3ac493ef4aa4053b9",
+      "observation": "Two actual original seven-process aggregates equal byte-for-byte, original4 tests. No current active execution scope.",
+      "scope": "Original utility withdrawal two runs",
+      "tested_source_commit": "18454ff0d871c0f5b2e7e881dc913a549a329b1f"
     },
     "84957f8e184e05b9dfda581a7824399a5e4445f339068562085a4dbf3a25d920": {
       "kind": "manual-static-delta-review",
@@ -3048,14 +3264,6 @@
       "scope": "Independently verified format-only map controls",
       "tested_source_commit": "7b52a49637b931be67f3238222e9071991451a15"
     },
-    "898623bd33bc9500e3b2ec9d9a062470fbd60ca4a12b9a9c6b6b90ebfdfa4554": {
-      "kind": "manual-static-delta-review",
-      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
-      "log_sha256": null,
-      "observation": "Old d8fe8fca29a33e0c67c5450a00d5d9fefb4d10d2 -> ae19dab7ac128b0cb6226553431ae45bcea9a9cb; deterministic UTF-8 unified diff SHA256 156e5fc9b59dd29e0cda774a90ecdac3338a46e0a9f50b1119ceea98bc0203a8; Original root joint/receipt formal commands registered current-only; explicit original dev attempt30 and descriptor2 commands exactly once between original applicability and CI checks. Preserve original prefix/order and 11 each omission/move/duplicate/hidden/failure controls; no required command weakened. Exact final Git object ae19dab7ac128b0cb6226553431ae45bcea9a9cb.",
-      "scope": "Exact current source delta review: scripts/ci/check_ci_contract.py",
-      "tested_source_commit": null
-    },
     "89a332d6b5a45d11b7f41d95aa5c4203362df6f1cbd459ca5ad117397816d1bf": {
       "kind": "manual-static-delta-review",
       "limitations": "Bounded exact source or prior source-scope observation only; not whole-tree native, production, hosted or owner qualification.",
@@ -3095,6 +3303,14 @@
       "observation": "Old None -> 5ae94744137dab623d3f8827cdc7d597db473d1b; deterministic UTF-8 unified diff SHA256 be2850b9f39ecf16676101dc55a12e90bc91431b4e2d834fe4437677f29f03ad; Exact original positive optional current ready-batch tests and retained ordinary path; actual original2 and full final. Exact independently qualified final DA donor 1b448700c5e159be3161353f99643afb5e44fb52 blob 5ae94744137dab623d3f8827cdc7d597db473d1b.",
       "scope": "Exact current source delta review: trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/ready_batch_positive.rs",
       "tested_source_commit": null
+    },
+    "8b591f7a31cf3ae51cc9e4c825ae52bf1635a86cedde933c177a76e88f07800d": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "93fcd802555cd35328de96c3b513abf44965514f8003adbae7b809823cd72956",
+      "observation": "14/14 synthetic missing/tamper/wrong source/profile controls.",
+      "scope": "Current checker strict14",
+      "tested_source_commit": "793a036f03148ec81eb78e9a084d38983b1502e7"
     },
     "8b648c42444292c4f45d24d4163a7b423de5882d074be75cff37e7262aac426a": {
       "kind": "actual-test-log-digest",
@@ -3240,6 +3456,14 @@
       "scope": "Exact source delta review: trillionnium/crates/trnm-data-availability/src/cell/version_content/tests.rs",
       "tested_source_commit": null
     },
+    "947533c52c6d4fdd30c6dfdeedd6df2fe01a517f0a82c24473238f250dcc9894": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> 6e4bb7055bf587d4ae59ec9bc3a800c9a679d9f2; deterministic UTF-8 unified diff SHA256 21c920a18da6559b9c01a6c10f764ebccbab9eadbe1512505c163bd0dda51865; True original utility ancestry exact ordinary actual normal merge tree with five dormant old-dependent paths deliberately absent current; compact reviewed source disposition and two exact original same-machine seven-process results, no old source activation/public raw/authority/remote deletion. Exact final Git object 6e4bb7055bf587d4ae59ec9bc3a800c9a679d9f2.",
+      "scope": "Exact current source delta review: docs/security/UTILITY_WITHDRAW_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "tested_source_commit": null
+    },
     "9492061d7543749d47e76aa9b41932239ca4fd1446f43a213db724bef024f7b6": {
       "kind": "manual-static-delta-review",
       "limitations": "Bounded exact source or prior source-scope observation only; not whole-tree native, production, hosted or owner qualification.",
@@ -3336,6 +3560,14 @@
       "scope": "Exact current source delta review: scripts/ci/pq_lifetime_current_v2.py",
       "tested_source_commit": null
     },
+    "9869197adf5fb91c7840cfdf4a3c4e00aecb40116ae3a26655926e5ae6fca4c1": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "4c61f0e27d881a3b7739e47874904ea61b555e240cc368654fea965303b0f448",
+      "observation": "Current all44 exact source paths seven reviewed routes actual HOLD.",
+      "scope": "Current44/7 actual CLI",
+      "tested_source_commit": "8ad62208dc62b314423d339889b06dc9b2d3c856"
+    },
     "986c236dfba2a8f6ae56c6d985c00c3cf8d02987d63b4e55b732b58f2452d7cd": {
       "kind": "manual-static-delta-review",
       "limitations": "Exact reviewed bounded source or previous scoped actual observation only; does not prove aggregate native, historical proof identity, hosted CI, PQ or production admission.",
@@ -3367,6 +3599,14 @@
       "observation": "Old None -> 69bdf2cf5c90b0ec09c9c7d6a66e82632cdbf073; deterministic UTF-8 unified diff SHA256 822f5dfb393c14aa0f81247317d81a65aa759317237067b264822bad390e9ec5; Exact historical experiment manifest_online_v1 original Git source/blob 69bdf2cf5c90b0ec09c9c7d6a66e82632cdbf073; deterministic archived replays and original 40 unit tests qualified only in declared local scope. Original archived native failures and online primary3/18 failure/T4 pending preserved; no current native, hosted or production pass.",
       "scope": "Exact current source delta review: scripts/experiments/manifest_online_v1/design.md",
       "tested_source_commit": null
+    },
+    "997941ec627a31a84dfdfa3560e2b05408153ee86f9551bd4de4552611e629b8": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "7a31757b8fec5d02c9c343abb0d0f177bf436191356b6d5881bd8f8df507d538",
+      "observation": "26/26 actual original/current pure structural controls.",
+      "scope": "Current dataflow26",
+      "tested_source_commit": "168798398b9cd6cc3e1de57249fcc3a63b255d95"
     },
     "9a60651ca8bf79ca761b0cd71bbd9dba21832cc01bc0721491ae101fd68b7ec2": {
       "kind": "manual-static-delta-review",
@@ -3432,12 +3672,28 @@
       "scope": "Exact current source delta review: scripts/test_llm_base_source_closure.py",
       "tested_source_commit": null
     },
+    "9e9178c25d007accc5e46c940e37b09d67a998b6970039fbda84307c22d9c90c": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "30a4364733f82740f50bae32d8be6a9a9da1426729793423a9d9e3876a9ce892",
+      "observation": "Mac original current exact89 actual with CPython3.14.3 and verified GNU Time1.10; original environment failures retained.",
+      "scope": "Current Mac actual89",
+      "tested_source_commit": "858a52bbec696c0a5cef333f6ee4b57113c36cfc"
+    },
     "9eff9bca492035812631277283b484fac31c30febc02052086c38f3369741411": {
       "kind": "manual-static-delta-review",
       "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
       "log_sha256": null,
       "observation": "Old None -> c8f172ec16b6060c2f36ce02ee2c052b397e16e5; deterministic UTF-8 unified diff SHA256 25f9c42a549d127ba66f68490ed20812f282039f4c7af926e6ccabacb0b424b0; Exact tiny untrained bounded CPU V2 opt-in research source/config/doc and requirements; independently real pinned wheel setup, no pretraining/runtime authority or current product proof. Exact final Git object c8f172ec16b6060c2f36ce02ee2c052b397e16e5.",
       "scope": "Exact current source delta review: docs/development/MODEL_RUNTIME_CURRENT_CPU_V2.md",
+      "tested_source_commit": null
+    },
+    "9f78be2d711df400431d967b408c744d4fd7e21ac3f5957146c761bed89300af": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> fe4be49aebe69dac2528d54a78fc0b7d5c3c555c; deterministic UTF-8 unified diff SHA256 5580d3d9612354d7734b34577a67088704c8ed2fd6dede553f00fb3245865238; Restore exact original two-node structural dataflow, token/work complete row and current output identity negatives, preserve current native authority/profile and all existing limits. No actual native/model/performance qualification. Exact final Git object fe4be49aebe69dac2528d54a78fc0b7d5c3c555c.",
+      "scope": "Exact current source delta review: scripts/test_dev_paired_performance_fresh.py",
       "tested_source_commit": null
     },
     "9ff0ad6f7f33e8a78d64a72c34e499676b8e5ccf6b207b53b01402c3c7edc3ac": {
@@ -3552,14 +3808,6 @@
       "scope": "Physical original diagnostics resource3",
       "tested_source_commit": "010729aa09534ed8c0ba8842e1b6e7e24a6e5da0"
     },
-    "a6cc21b105899411e8869f5bfbdb89b606fa805a0c4eee63ebe71b1729c42409": {
-      "kind": "manual-static-delta-review",
-      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
-      "log_sha256": null,
-      "observation": "Old None -> cd20f558cc6e6b1800e08821435ff1c9073d97bb; deterministic UTF-8 unified diff SHA256 091f65c8a4c841c29cd25d8d4d0468f1406552e4abdf8047f3cbf44df2662820; Finite explicitly enumerated exact new-only original joint/receipt groups, original root entry and native credit2 allowlists, all-or-none and old frozen source refusal controls. Correct actual set-union TypeError only by closing prior set expression; original old source and current SHA constraints preserved, no broad formal/evidence exception. Exact final Git object cd20f558cc6e6b1800e08821435ff1c9073d97bb.",
-      "scope": "Exact current source delta review: scripts/ci/test_pq_current_source_successor.py",
-      "tested_source_commit": null
-    },
     "a79a3f9ec344e21fdde23afd02f21202011248d7678937e8f084d700686071f6": {
       "kind": "manual-static-delta-review",
       "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
@@ -3583,14 +3831,6 @@
       "observation": "Old None -> c7871c8e6e510df7fa9dc0d6fdcb0a33563558b8; deterministic UTF-8 unified diff SHA256 906da3388bdf324a105ba7b702a90e54b2c865d191536ca189142d5f8ccb43ec; Opt-in normal diagnostics source and merged actual schedule/member/pack current wrappers only, original feature-off writer/checks/content/deadline unchanged. Exact merged store diagnostic33654+pack381 suffix, original current member/rarest/CPU controls retained. Independent actual feature1108/default1091 and 7 CLI21 plus Pocket4 physical resource three publications; initial cloud cgroup refusal preserved. No production, WAN or external authority. Exact final Git object c7871c8e6e510df7fa9dc0d6fdcb0a33563558b8.",
       "scope": "Exact current source delta review: trillionnium/crates/trnm-data-availability/src/normal_phase_observer/publication_trace.rs",
       "tested_source_commit": null
-    },
-    "a902a03c7751fe72d3d4a0a6f1304ebb74b62b07eb9d4435c22f243dbc933cbd": {
-      "kind": "actual-test-log-digest",
-      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
-      "log_sha256": "b9ebce8fff7b0a7fcbe2a5029bbb8dc7513b0d27b967fdd1b14434e378a863d7",
-      "observation": "74/74 actual current source graph, native source, strict exact allowance and refusal controls.",
-      "scope": "Actual corrected graph/PQ74",
-      "tested_source_commit": "467f820b8317de1974ffc6d6ec099a9c5ed1ca72"
     },
     "a909c096c61f96de3a0277e0888fc0e27ea97dc5c26acfa73c0e6cef9bba7c51": {
       "kind": "manual-static-delta-review",
@@ -3632,6 +3872,14 @@
       "scope": "Exact source delta review: trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs",
       "tested_source_commit": null
     },
+    "aa30ad01b2409d4deceb7e023deff5834392bd89bb9c1f16c6341e668d92b478": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old 6ef0ccba392e7eeb5065b6c8859ec9b834881b9f -> 5aaed5d038c660031cb546d624fda03f550c7b7b; deterministic UTF-8 unified diff SHA256 940da77db2ac22192f96b2139ea3446264f2d097ef4be75b91e14439490fc539; Close reproduced original current legacy tail source blocker without changing historical frozen BASE/PRE/ADMISSION; retain original19 historical tests and add four strict current source projection controls: exact current source digest and three unique hunks (readback epoch after integrity/before publication), old exact import cfg projection and explicit source mutation refusals. Current runtime/CI command unchanged. Exact final Git object 5aaed5d038c660031cb546d624fda03f550c7b7b.",
+      "scope": "Exact current source delta review: scripts/ci/test_legacy_activation_tail_diagnostic.py",
+      "tested_source_commit": null
+    },
     "aadd94f04296fff354d7ac2b63f1fdff152bbb355f421ce18cef7ada20b229c6": {
       "kind": "manual-static-delta-review",
       "limitations": "Bounded exact source or prior source-scope observation only; not whole-tree native, production, hosted or owner qualification.",
@@ -3639,6 +3887,14 @@
       "observation": "Old 5209bf9aa11a27d6d9e5412cf2f70c6a4fc32ebe -> c01f9e5a3af4dd83c4b5a5344b84cfca602cbe58; source diff SHA256 b72076966dfbc363fbae1209fcea0a3b810d188051ec353ea41c99a236796ef8; Adds source-only NativeCellTaskComputationObservationV1 reexport; original reservation/completion/payment routes remain.",
       "scope": "Exact source delta review: trillionnium/crates/trnm-pon-node/src/store/task_operation_v2.rs",
       "tested_source_commit": null
+    },
+    "ab44e460b7d490799164d930d957a549744bb5a1b6036d693aa0d95d4c9c3dea": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "7d58c89732af823cf651e615a1229819195821bbec490397f946bd1626c70e56",
+      "observation": "Actual metadata-only exit2, no raw fallback.",
+      "scope": "Metadata-only rejection",
+      "tested_source_commit": "793a036f03148ec81eb78e9a084d38983b1502e7"
     },
     "ab7b33c52715145539ec18b7b45c8dfa93ce38d1bb769d754c7424cb73a8ae86": {
       "kind": "actual-test-log-digest",
@@ -3735,14 +3991,6 @@
       "observation": "Old b41f4d33552e93432334bb6818c5b5766edb7c2f -> 8517dc90edb7c15217063a0455496a926a14c42b; source diff SHA256 f924ade4a86c69a6fa7dd477b7f68cb181db14ae1e057c8c89af680c28e7610b; Adds exact transaction attempted-write observation controls retaining sticky failure and original no-write scope refusal after any write; actual14 original controls on reviewed source pass.",
       "scope": "Exact source delta review: trillionnium/crates/trnm-sqlite-io-boundary/src/transaction_scope_tests.rs",
       "tested_source_commit": null
-    },
-    "af0be8add60d51b8c4857c40d573c34823af1f13e696798ce27edd1ec8d00906": {
-      "kind": "actual-test-log-digest",
-      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
-      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "observation": "Actual whole workspace Rust1.95 fmt --check pass.",
-      "scope": "Current pinned whole fmt",
-      "tested_source_commit": "9611874db490db098d74f49247560dfc32807279"
     },
     "af851483c0e7b492cd5021340a22ef4daa66a9c1e2485d2e04cb42062740c877": {
       "kind": "actual-test-log-digest",
@@ -3895,6 +4143,14 @@
       "observation": "Actual10/10 existing preserved ZIP original tests/history plus explicit synthetic current registry controls.",
       "scope": "Actual corrected historical and current workspace registry controls",
       "tested_source_commit": "4aac3f034802faace880ec982feb119d1a613656"
+    },
+    "b4b6197fe084dc6d886348570eb6ddc4b1136f89ae2a9c01fa8976911c17505b": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> 6e0b01a14d883e2a1621838213ca286206b65cd6; deterministic UTF-8 unified diff SHA256 8f233ba5104b50836959dd0729a16c124a337fc73354ae173d16a56e95951c9f; Exact original bounded public synthetic PFT readers and four tests/scope documentation, nine exact separately retained public synthetic fixture files. Original pure structural 50 actual with FIFO and same-size rewrite refusals. No private original bundle, native PFT or model/production qualification. Exact final Git object 6e0b01a14d883e2a1621838213ca286206b65cd6.",
+      "scope": "Exact current source delta review: scripts/test_pft_reference_consumption.py",
+      "tested_source_commit": null
     },
     "b4ecc71bda41419bccebeffac33a7678c0cacec2dfc8d2062649a345e71958ab": {
       "kind": "actual-test-log-digest",
@@ -4056,14 +4312,6 @@
       "scope": "Final current original driver+phase194",
       "tested_source_commit": "467f820b8317de1974ffc6d6ec099a9c5ed1ca72"
     },
-    "bbab7f580a335d5cc2426beb8299c5fe2a020d3d6cd31a58626131d407850a35": {
-      "kind": "manual-static-delta-review",
-      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
-      "log_sha256": null,
-      "observation": "Old d183d7656d1febaaa6c4da17abd7e1a384378df2 -> 4def4cf3d2b8b3dd2ab15c5acfca8a525d196541; deterministic UTF-8 unified diff SHA256 2a323ad7ba15d7ac93777a762d2500508b432d2dd12a6eb34bb45d3d91bbaf71; Original root joint/receipt formal commands registered current-only; explicit original dev attempt30 and descriptor2 commands exactly once between original applicability and CI checks. Preserve original prefix/order and 11 each omission/move/duplicate/hidden/failure controls; no required command weakened. Exact final Git object 4def4cf3d2b8b3dd2ab15c5acfca8a525d196541.",
-      "scope": "Exact current source delta review: scripts/ci/test_ci_contract.py",
-      "tested_source_commit": null
-    },
     "bbcbbedf7f49ba417c561a40b9d0ce0a7f3c507708ee869b376b7f33792b455b": {
       "kind": "actual-test-log-digest",
       "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
@@ -4080,13 +4328,21 @@
       "scope": "Exact current source delta review: config/pon/model-runtime-smollm-current-cpu-v3.json",
       "tested_source_commit": null
     },
-    "bd4863ac2aa2f7b87b209f5de72db51e3e6faed04bafcde2eccccdcb768618be": {
-      "kind": "manual-static-delta-review",
+    "bc49e530dddee292fca2a06fc7e70e572759b622bc56dbd6374d0e89306bfb39": {
+      "kind": "actual-test-log-digest",
       "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
-      "log_sha256": null,
-      "observation": "Old None -> 1022ee00f68f2dc4f4164e1381f9b1b4681f2666; deterministic UTF-8 unified diff SHA256 d34fe8fc86b6c726ba8c5ca1d21ec5edabd47ed6fe0885cfcb666b43642cc5e3; Restore original current repository source entry and bounded research navigation links in root docs, exact new-only root entry guard; preserve frozen original formal README and existing HIA tree; no acceptance claim. Exact final Git object 1022ee00f68f2dc4f4164e1381f9b1b4681f2666.",
-      "scope": "Exact current source delta review: README.md",
-      "tested_source_commit": null
+      "log_sha256": "bf621ed16c266d13501b2f7fe74bdb96579b1b6a31d78488eaed6cc71485bab2",
+      "observation": "75/75 actual original graph/source strict controls after exact original sparse fixture hydration.",
+      "scope": "Current fixed source graph75",
+      "tested_source_commit": "fba8c1e48a43390b0b529655e3cc33b4a8f11651"
+    },
+    "bc4b12500c9158f6fe54affc465bbc39970a840c06c5420b5ad3ffc30af5b086": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "aecbafbef68d96ba3390c49849e7043cf5f4133614a3128b127992b5c6788f96",
+      "observation": "Strict current checker reran original13 actual privately.",
+      "scope": "Actual current original reader13",
+      "tested_source_commit": "793a036f03148ec81eb78e9a084d38983b1502e7"
     },
     "bdc71ee07e694598751f59ce584f1966926c542b28b2e17c08a2c38ba019f6c5": {
       "kind": "actual-test-log-digest",
@@ -4168,12 +4424,12 @@
       "scope": "Exact current source delta review: scripts/ci/test_pq_proof_profile_binding.py",
       "tested_source_commit": null
     },
-    "c0b9c51c41aab06a290944d30acb8151462f382e007e26fa8269bef25ca8a674": {
+    "c189395e4785c53dc50afbf26bc51c6f2db1cd9ea17a929f221a7692f60951d3": {
       "kind": "manual-static-delta-review",
-      "limitations": "Exact reviewed bounded source or previous scoped actual observation only; does not prove aggregate native, historical proof identity, hosted CI, PQ or production admission.",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
       "log_sha256": null,
-      "observation": "Old None -> bd09f31c36b4005176f422c645cf756d10589428; deterministic UTF-8 unified diff SHA256 f88b4c669cabd9ccf0812ae0283b27de31cd7a07f9ef38771046e8c2c835a7fb; Explicit current-only Darwin owner cleanup relocated to separately named scripts module and tests; original formal historical helper b857 and historical test ca592 restored exact. Current runtime callers and workflow use designated modules only; old frozen support separately validated and exact historical Git bytes restored in temp, no fallback or permission expansion. Exact final Git object bd09f31c36b4005176f422c645cf756d10589428.",
-      "scope": "Exact current source delta review: .github/workflows/pon-owned-process-cleanup.yml",
+      "observation": "Old None -> 8de2259e3e5f9846e3d97baa19777dd769008fe6; deterministic UTF-8 unified diff SHA256 f89ace5ee8d504e94ef2338388cd4efecea552df1a470dcc9358fe3dae204600; Add original exact one-file public test-only bidirectional request/delivery namespace binding, current dependency bytes unchanged, original8/current9 actual and delivery mutation refused; no private fixture or authority. Exact final Git object 8de2259e3e5f9846e3d97baa19777dd769008fe6.",
+      "scope": "Exact current source delta review: scripts/test_dev_loop_identity_fresh.py",
       "tested_source_commit": null
     },
     "c1c0f7f3dae0967394e987212c8e523410938df5a3436a23d276dbdda79332bc": {
@@ -4256,6 +4512,14 @@
       "scope": "Exact current source delta review: trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/service_quantum_positive.rs",
       "tested_source_commit": null
     },
+    "c56bf56087a20ad8c36f5536db99fc289f9ab69e281d849b3f30f1e659c196db": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> 32336efe7be2a453eabb165af3d3d2d72dce3231; deterministic UTF-8 unified diff SHA256 7e06bb652398ccc028c6721627b59e4895c033d0022c444c2346b8e702f9d5b3; Exact original source-only bounded offline historical admission-span diagnostic relocated to separate current directory, original reader/tests bytes retained, source identity caller label only, no live gate/native/authority/old raw activation. Exact final Git object 32336efe7be2a453eabb165af3d3d2d72dce3231.",
+      "scope": "Exact current source delta review: scripts/ci/admission_span_readback_v1/audit_admission_spans.py",
+      "tested_source_commit": null
+    },
     "c5ceee8bcc3bbe1e8bd8442f8460434f66740be415202b7daf3245e54430d82a": {
       "kind": "manual-static-delta-review",
       "limitations": "Exact reviewed bounded source or previous scoped actual observation only; does not prove aggregate native, historical proof identity, hosted CI, PQ or production admission.",
@@ -4278,6 +4542,14 @@
       "log_sha256": null,
       "observation": "Old None -> 1777bb9b0ee49335fe0cfeef4b6b68f20f61055c; deterministic UTF-8 unified diff SHA256 d248a82e881883ead005e95ecef71fc0e50e3e80d9183127298294b7490fef21; Exact original tail confidence research source, doc and independent synthetic HOLD control; workflow add original test command only, no measurement or production authority, original execution report unchanged. Exact final Git object 1777bb9b0ee49335fe0cfeef4b6b68f20f61055c.",
       "scope": "Exact current source delta review: formal/throughput-v1/TAIL_CONFIDENCE_V1.md",
+      "tested_source_commit": null
+    },
+    "c68f26f8792f3996e4a86e92c6eddc70948450cbf85ad5a7b9a9aa181d77af03": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> cacb7b1aa11b0b9a81e15aa892f0de64598a1ba7; deterministic UTF-8 unified diff SHA256 41701c38202a8e5f249e1d0feb11dd3a9c77d4bbf13f30f815d2fa9aa0a1794e; Exact original bounded public synthetic PFT readers and four tests/scope documentation, nine exact separately retained public synthetic fixture files. Original pure structural 50 actual with FIFO and same-size rewrite refusals. No private original bundle, native PFT or model/production qualification. Exact final Git object cacb7b1aa11b0b9a81e15aa892f0de64598a1ba7.",
+      "scope": "Exact current source delta review: scripts/test_pft_normal_equation_readback.py",
       "tested_source_commit": null
     },
     "c75835a01a1d698369ffa7ea428309d63d4f106604af1f73a97a7278e200a033": {
@@ -4408,6 +4680,14 @@
       "scope": "Exact source delta review: trillionnium/crates/trnm-pon-node/src/store/funding.rs",
       "tested_source_commit": null
     },
+    "cb95884137c7616278c72eecc7dc2ae0475bb51002678563074b63f7e37e5559": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> fad606c919e0cf55b3b1331d02a39c72793bd6c6; deterministic UTF-8 unified diff SHA256 5b7730e6234df4d1543f7d837d11b7cb995cae59d9ad48938d4c84e1c1649a69; Explicit standalone current-only private Cell actor/readback requalification checker and immutable public receipt profile, actual fresh separately owned private actor5 and current original reader13, exact current seven source hashes independently readback. Original historical raw hash preserved and original historical source refusal actual; no public raw, no workflow replacement/no private fallback, missing/metadata-only rejected and all scope false. Exact final Git object fad606c919e0cf55b3b1331d02a39c72793bd6c6.",
+      "scope": "Exact current source delta review: config/pon/cell-learning-private-current-requalification-v1.json",
+      "tested_source_commit": null
+    },
     "cb971788ae294a6deea775c42a6ea9689a07f3ea71a6e5dc1114962842acb190": {
       "kind": "manual-static-delta-review",
       "limitations": "Bounded exact source or prior source-scope observation only; not whole-tree native, production, hosted or owner qualification.",
@@ -4472,13 +4752,21 @@
       "scope": "Exact source delta review: trillionnium/crates/trnm-data-availability/src/cell/retention/tests.rs",
       "tested_source_commit": null
     },
-    "cd4aaa91ff2707e4de898e78e998204ac1e5cf0c9808c3281d2861fbfc80eb54": {
+    "cd4b13ab8c08db53b953ef21ea259995abe9009d146781a3d44a5f65b2c066da": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> ec019f252ed99b3751ae168b28bead3ebb065aee; deterministic UTF-8 unified diff SHA256 f38dc94b983b84a7070acc34a8fe245840956f1a2a3c6a1845b89465bab8986a; Original repository check b011 explicitly owner-cleared root README refusal. Restore exact empty owner-cleared file, historical nonempty root stays real ancestor and current docs links unchanged. Remove optional exact root entry allowance and reject all root new/advancement attempts; all other original frozen/evidence/formal groups unchanged. Exact final Git object ec019f252ed99b3751ae168b28bead3ebb065aee.",
+      "scope": "Exact current source delta review: scripts/ci/check_pq_current_source_successor.py",
+      "tested_source_commit": null
+    },
+    "ceae1cf035c8c8df8097ca51dd641e0eb9f53d31bf0ca3d7bc5a768f5ae340d6": {
       "kind": "actual-test-log-digest",
       "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
-      "log_sha256": "15820f50c1ad5597cca1f346b8a7922b68959a2571b890fa204e3cb14a4aa91b",
-      "observation": "22/22 actual additive current lane controls per source.",
-      "scope": "Original merged-lane current guard22",
-      "tested_source_commit": "467f820b8317de1974ffc6d6ec099a9c5ed1ca72"
+      "log_sha256": "ecb5b392adc0c531309bede227908ac2b94b5743bd251d02da8f00b92bd09867",
+      "observation": "Actual11/11 current v2 parser controls.",
+      "scope": "Current original v2 parser11",
+      "tested_source_commit": "8c49c5f23e1421f75137a986254eafd1a62b16d7"
     },
     "cec97d793aea6bf7c5a2f2382eedf3a4b9dfed7a7c472699ee1bd6716a42389f": {
       "kind": "manual-static-delta-review",
@@ -4552,6 +4840,14 @@
       "scope": "Schedule deterministic close30",
       "tested_source_commit": "1ba1bcb90c946a24649f5a123ff49bcfe310ab09"
     },
+    "d1d92506b29b0c5d50462946396575129e3a3478fb62aa7061617e28d06976fb": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> 06e6f2fcd881e56dd341cab048ce9e3e12d03f82; deterministic UTF-8 unified diff SHA256 f227c9439e235cbbb63c8ff916aa1f217f16791edaf783be70de2a764fe2f95d; Exact original source-only bounded offline historical admission-span diagnostic relocated to separate current directory, original reader/tests bytes retained, source identity caller label only, no live gate/native/authority/old raw activation. Exact final Git object 06e6f2fcd881e56dd341cab048ce9e3e12d03f82.",
+      "scope": "Exact current source delta review: scripts/ci/admission_span_readback_v1/test_audit_admission_spans.py",
+      "tested_source_commit": null
+    },
     "d215742a7222c2e6e82bfee289b32ce556d2ac1005db800c73d5f38f2ecc3416": {
       "kind": "actual-test-log-digest",
       "limitations": "Exact reviewed bounded source or previous scoped actual observation only; does not prove aggregate native, historical proof identity, hosted CI, PQ or production admission.",
@@ -4575,6 +4871,14 @@
       "observation": "Actual invariant true, finite false report bytes; never performance claim.",
       "scope": "Actual original signed pressure diagnostic report",
       "tested_source_commit": "659538eb0384a6c49cc08019bb1feef77eba440e"
+    },
+    "d2f2f3eb807b7f9bee6dbc610056ddd237cdc7a26524347158d8f89b7a655c41": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "4ee4818d07b1e10ab79b5dfea7184934d9e50933bdd677c50950fab434ab364d",
+      "observation": "Actual 24 original merged-lane controls incl new explicit two commands and strict negative mutations.",
+      "scope": "Current merged lane guard24",
+      "tested_source_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404"
     },
     "d4f0dd87670eb25e5ea9c2748dea0f519b91d35057e322d0f44e163f1b16346b": {
       "kind": "manual-static-delta-review",
@@ -4632,6 +4936,14 @@
       "scope": "Exact current source delta review: formal/pon-nakamoto-v1/W1_CURRENT_HOST_LOCKS_RESEARCH.md",
       "tested_source_commit": null
     },
+    "d76c3d18ac39eea378131da10749a2f3a347c20d470e0c55807dede895199e17": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> 2a1d0803ffddd95d2f5408f787501d759375527b; deterministic UTF-8 unified diff SHA256 64aa4cf8f1fa1731320373c0bca6a122948b7317c1c83b98c4021a2fc3481069; Current-only cleanup test observer handles actual vanished /proc ESRCH as stopped with independent permission failure non-success control. Original workflow selects pinned CPython3.14.3 on macOS, requires actual waitid/killpg nonreaping capability, exact roster26+14+17+32. Frozen historical formal source/test unchanged; no runtime production authority. Exact final Git object 2a1d0803ffddd95d2f5408f787501d759375527b.",
+      "scope": "Exact current source delta review: .github/workflows/pon-owned-process-cleanup.yml",
+      "tested_source_commit": null
+    },
     "d795c6b8cc382e3bcd6dabf6f2aa46aca55dd9dc9ca75bc7566ed45b66476054": {
       "kind": "manual-static-delta-review",
       "limitations": "Bounded exact source or prior source-scope observation only; not whole-tree native, production, hosted or owner qualification.",
@@ -4655,6 +4967,14 @@
       "observation": "Old None -> c6b0c6a0a05052be76d3f7bf44f367d96b413117; deterministic UTF-8 unified diff SHA256 b5d90a6cc231cabedc872aaf69dbacdbaa53d1415f39bb76e7f492f43b54757e; Exact independent opt-in original repack observer source, runner, reader and bounded public synthetic structured trace/README. Original reader4 and prior historical native 54+54 bodies independently verified (not current workspace), no production/performance or native authority. No private raw source activated. Exact final Git object c6b0c6a0a05052be76d3f7bf44f367d96b413117.",
       "scope": "Exact current source delta review: scripts/experiments/repack_release_v1/repack.rs",
       "tested_source_commit": null
+    },
+    "da106fe8e966d5944bf494b6f3104246f438d581d0809366bbb4fd6a302cbab8": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "ff36cbe80228e2eb7132d8970fa2c2bfbdebfb9c45b06be6a52adc57d54df1f4",
+      "observation": "Actual historical current sanitized reader refusal retained.",
+      "scope": "Original historical source refusal",
+      "tested_source_commit": "793a036f03148ec81eb78e9a084d38983b1502e7"
     },
     "da17a02833241454f977d3feeb5fb3c86c65884e670f9a6d7a4a2782842675db": {
       "kind": "actual-test-log-digest",
@@ -4872,6 +5192,14 @@
       "scope": "Exact current source delta review: trillionnium/crates/trnm-pon-node/tests/cell_native_v1.rs",
       "tested_source_commit": null
     },
+    "e2f1c67ad57c2a7032f7d463f057a8e8c27d63b14ab2a1ff71d5b362019d9981": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old 8621d54d02e8b29eb0cde6757bafe2e5baf5968b -> 47c77db9bf7e353af15555a44cd2ece6e5a475b9; deterministic UTF-8 unified diff SHA256 2c50125cf73ae5cd32421a900a96d9b60c7c7bb981b2309396bbd361acab301c; Original generated exact inventory current standalone private source config one added row, original --check actual pass and whole pinned workspace fmt actual pass. No host/private source inventory. Exact final Git object 47c77db9bf7e353af15555a44cd2ece6e5a475b9.",
+      "scope": "Exact current source delta review: trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "tested_source_commit": null
+    },
     "e3172d76a8095cd453fb20e41037c8daa15e4455e861aeb4422c428c9347c2b8": {
       "kind": "manual-static-delta-review",
       "limitations": "Exact declared bounded source scope only, no historical requalification, current whole-tree native, hosted or production acceptance. Current source composition checked separately.",
@@ -4928,14 +5256,6 @@
       "scope": "Original locked workspace dependency-policy before later package maintenance",
       "tested_source_commit": "0f3ce34ea1b12915a7ac7bffc5d267d19a59bf95"
     },
-    "e49a78ce373f830cfc5e81778bcd81b80531e94ded5dbfca08c7a2a4a8ef729e": {
-      "kind": "actual-test-log-digest",
-      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
-      "log_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a",
-      "observation": "Actual original inventory --check pass.",
-      "scope": "Current generated inventory check",
-      "tested_source_commit": "9611874db490db098d74f49247560dfc32807279"
-    },
     "e4aeb350ff122b93dd5c887572c36c6db4483288f2bbeb441f287dc97c63f790": {
       "kind": "manual-static-delta-review",
       "limitations": "Exact reviewed bounded source or previous scoped actual observation only; does not prove aggregate native, historical proof identity, hosted CI, PQ or production admission.",
@@ -4959,6 +5279,14 @@
       "observation": "Old None -> b570f6049250472fb0bc178818cfd27f3b9c4eaf; deterministic UTF-8 unified diff SHA256 d35aaac9769b153d65e1db892862dd7d9682f6ee72690811cb4887846020fba1; Exact historical experiment native_batch_v1 original Git source/blob b570f6049250472fb0bc178818cfd27f3b9c4eaf; deterministic archived replays and original 40 unit tests qualified only in declared local scope. Original archived native failures and online primary3/18 failure/T4 pending preserved; no current native, hosted or production pass.",
       "scope": "Exact current source delta review: scripts/experiments/native_batch_v1/README.md",
       "tested_source_commit": null
+    },
+    "e538d01cb3289d0e97f992882a0c281dc4554fb31a7cb0843e94e417c3b164df": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "1f1c70c60a37c12c5b92929002f657fbae5daf821083555512d3970bfde6c49a",
+      "observation": "Original actual expected single delivery mutation refusal.",
+      "scope": "Original actual delivery mutation refusal",
+      "tested_source_commit": "cb1ae7963ae1f8c56dba3c4f7c9bf959b959a283"
     },
     "e5a2ed2c3807b29dbcfc28b7f087630c9e14c60e340fe6ba8419260cf96f5865": {
       "kind": "manual-static-delta-review",
@@ -4998,6 +5326,14 @@
       "log_sha256": null,
       "observation": "Old None -> a8619ed6b8fc5a93234f7a496e80a4f13376bfa9; deterministic UTF-8 unified diff SHA256 2631a270774a15aa2b6ed1b3bc6d4df971aa560cba33adea15afeec77e557815; Eleven exact original ordinary DA examples/child source fixtures for two-host snapshot and artifact transport, actual independent loopback/synthetic 7+7 tests and strict format/Clippy; no external host, real model or authority. Exact reviewed donor 13893fbde012063ae0b3ce2b6828f390a531d6e0 blob a8619ed6b8fc5a93234f7a496e80a4f13376bfa9.",
       "scope": "Exact current source delta review: trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1/tests.rs",
+      "tested_source_commit": null
+    },
+    "e78b73c23e5b63c05315c6d3eda335af541a5ec8901bcd029375867f9b1fa897": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> ad74f7ebb4113e66b4b33f1cd14098eb5d4def65; deterministic UTF-8 unified diff SHA256 5c8439f02853871f0ea072f5ee8982b834938445a34439d18a6069d2e8e037b2; Exact original bounded public synthetic PFT readers and four tests/scope documentation, nine exact separately retained public synthetic fixture files. Original pure structural 50 actual with FIFO and same-size rewrite refusals. No private original bundle, native PFT or model/production qualification. Exact final Git object ad74f7ebb4113e66b4b33f1cd14098eb5d4def65.",
+      "scope": "Exact current source delta review: scripts/test_pft_file_inputs.py",
       "tested_source_commit": null
     },
     "e7be2ae7ed10b8548f9b170778d24cea8f4ce8279c95d7b469555363fd3bbece": {
@@ -5192,14 +5528,6 @@
       "scope": "Actual current lifetime composition62 tests",
       "tested_source_commit": "9ca62ecee29d89b8fde0afe5ce15f7c393d6ddd3"
     },
-    "f0188320261fe11bb95c19b4c8b536f9b1a4571f91757536f82bec1f8c75c54e": {
-      "kind": "manual-static-delta-review",
-      "limitations": "Exact reviewed bounded source or previous scoped actual observation only; does not prove aggregate native, historical proof identity, hosted CI, PQ or production admission.",
-      "log_sha256": null,
-      "observation": "Old None -> 69bdfbed3db71876d1c72be7ed6c25e3a5b561c6; deterministic UTF-8 unified diff SHA256 50151bb1f685e15e5377f5cd79e0e7bc9a841ed36ad9e2dc3bdcfcb744973fcf; Explicit current-only Darwin owner cleanup relocated to separately named scripts module and tests; original formal historical helper b857 and historical test ca592 restored exact. Current runtime callers and workflow use designated modules only; old frozen support separately validated and exact historical Git bytes restored in temp, no fallback or permission expansion. Exact final Git object 69bdfbed3db71876d1c72be7ed6c25e3a5b561c6.",
-      "scope": "Exact current source delta review: scripts/ci/test_bounded_process_cleanup_current.py",
-      "tested_source_commit": null
-    },
     "f02211657d4418cd1280b2365e0a0bd3f6d22acba64fd5c451c01533c63eea2a": {
       "kind": "actual-test-log-digest",
       "limitations": "Exact reviewed bounded source or previous scoped actual observation only; does not prove aggregate native, historical proof identity, hosted CI, PQ or production admission.",
@@ -5278,14 +5606,6 @@
       "log_sha256": null,
       "observation": "Old None -> e9a105dee1804b592125963c412cd7cd8b1fdf7b; deterministic UTF-8 unified diff SHA256 da9815dd411e02efef27f3f2ae55976d4355fb777af1d6b1561e8ecebdb3f261; Opt-in normal diagnostics source and merged actual schedule/member/pack current wrappers only, original feature-off writer/checks/content/deadline unchanged. Exact merged store diagnostic33654+pack381 suffix, original current member/rarest/CPU controls retained. Independent actual feature1108/default1091 and 7 CLI21 plus Pocket4 physical resource three publications; initial cloud cgroup refusal preserved. No production, WAN or external authority. Exact final Git object e9a105dee1804b592125963c412cd7cd8b1fdf7b.",
       "scope": "Exact current source delta review: trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs",
-      "tested_source_commit": null
-    },
-    "f408a58fcbb843c3c7ca4242d37a3cf560d8ded0eabeb0c243b57c3735187581": {
-      "kind": "manual-static-delta-review",
-      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
-      "log_sha256": null,
-      "observation": "Old None -> 4cc092d415f305fae82c7abcd57dccda05e7d684; deterministic UTF-8 unified diff SHA256 120904e4cc8ceeadfd370efe2289ed0cdbe819bab9490c46ea4c8ac2572c082d; Finite explicitly enumerated exact new-only original joint/receipt groups, original root entry and native credit2 allowlists, all-or-none and old frozen source refusal controls. Correct actual set-union TypeError only by closing prior set expression; original old source and current SHA constraints preserved, no broad formal/evidence exception. Exact final Git object 4cc092d415f305fae82c7abcd57dccda05e7d684.",
-      "scope": "Exact current source delta review: scripts/ci/check_pq_current_source_successor.py",
       "tested_source_commit": null
     },
     "f4341b9b737fa7014e0c66deae49de4f887acc90cd88e8b0557871bc96fb1ba4": {
@@ -5376,6 +5696,14 @@
       "scope": "Exact current source delta review: qualification/trajectory-useful-learning/test_useful_learning_gate.py",
       "tested_source_commit": null
     },
+    "f96a8b2aa81c797c7f8fbcd31bfb3704bc1c34d8d81159f64932792553a7faa9": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old None -> fb5339dd43eccd6099129d3fc7fc7eea0b1d1683; deterministic UTF-8 unified diff SHA256 9a900e4835f126b2fbf9f5b29b2946e5604aeb8fc2183b1e5717fcd1a7da7f5f; Exact original bounded public synthetic PFT readers and four tests/scope documentation, nine exact separately retained public synthetic fixture files. Original pure structural 50 actual with FIFO and same-size rewrite refusals. No private original bundle, native PFT or model/production qualification. Exact final Git object fb5339dd43eccd6099129d3fc7fc7eea0b1d1683.",
+      "scope": "Exact current source delta review: scripts/pft_reference_consumption.py",
+      "tested_source_commit": null
+    },
     "f97349e28c476a1716a5809dc4a3e754c36e237f24a9691ed6c345d0dd2547cd": {
       "kind": "actual-test-log-digest",
       "limitations": "Exact reviewed bounded source or previous scoped actual observation only; does not prove aggregate native, historical proof identity, hosted CI, PQ or production admission.",
@@ -5383,6 +5711,14 @@
       "observation": "Actual19/19 parser and source registration controls, old raw fixtures unchanged; current synthetic parser not native execution.",
       "scope": "Actual corrected current and historical authenticated parser controls",
       "tested_source_commit": "4aac3f034802faace880ec982feb119d1a613656"
+    },
+    "f9fa7c08e548f42e625b3d56ec70f7455b1c7c21d007ce0eaeda85ce25ea1c7d": {
+      "kind": "actual-test-log-digest",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": "6cb22508bec24714466db165044373b353ad14a16b02fb41d2a85569af3e4cc3",
+      "observation": "50/50 actual original synthetic source controls.",
+      "scope": "Actual original PFT synthetic reader50",
+      "tested_source_commit": "841897485cc217b5fd2948e1ca76d2fdd0c3d81d"
     },
     "fa23d285ece64abb4268a4be8322b9ada13e22698130a5db5333ee530064c113": {
       "kind": "actual-test-log-digest",
@@ -5415,6 +5751,14 @@
       "observation": "Original actual cargo Rust1.95 fmt --all -- --check exit0 on current full checked-out source after restoring tracked fuzz support.",
       "scope": "Current whole workspace pinned rustfmt check",
       "tested_source_commit": "7ed7968f4e2e594fee33c9e8b389751ade6bd144"
+    },
+    "fc3c06f1ea761e6b3fa25081085c76cb4c1206897284ae757e133811c855aa14": {
+      "kind": "manual-static-delta-review",
+      "limitations": "Exact reviewed bounded source or scoped actual observation only; no aggregate native, hosted required check, historical proof identity, cryptographic/production or independent authority claim.",
+      "log_sha256": null,
+      "observation": "Old 9c97bfd0335d5aa6c5c0854ad9c917681fb0ebe6 -> 23292815dbda2e7a0f5475b537e2f7866a7f240a; deterministic UTF-8 unified diff SHA256 cba18cb6988420f3b582d58a4d649cb9868d7e1161eceea0097f697deb2049c3; Test-only original paged parser fixture changed to independently source-bounded public synthetic model recipe; old historical held raw never restored, same six original negative names/bodies and additional current positive source network/snapshot check. No production verifier/code changed; prior real missing source fixture failure preserved. Exact final Git object 23292815dbda2e7a0f5475b537e2f7866a7f240a.",
+      "scope": "Exact current source delta review: trillionnium/crates/trnm-data-availability/examples/cell_sealed_research_v2/paged/tests.rs",
+      "tested_source_commit": null
     },
     "fc6d8121574b6c19deed6fbcfd627c66594b112149a5c168cd2222f3efd94363": {
       "kind": "actual-test-log-digest",
@@ -5481,8 +5825,8 @@
       "tested_source_commit": null
     }
   },
-  "reviewed_source_commit": "467f820b8317de1974ffc6d6ec099a9c5ed1ca72",
-  "reviewed_source_tree": "fdaa85b4d0676c5f3f67b4dffee72c0a1d44d473",
+  "reviewed_source_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+  "reviewed_source_tree": "a2e900183904c7be644e76bd6a983a89546696b9",
   "rows": {
     ".github/workflows/chain-hepta-closure-candidate.yml": {
       "new_blob": "b3fda146b7810cb6a3bdda0af43ab937a968b7ee",
@@ -5554,37 +5898,25 @@
       ]
     },
     ".github/workflows/pon-owned-process-cleanup.yml": {
-      "new_blob": "bd09f31c36b4005176f422c645cf756d10589428",
+      "new_blob": "2a1d0803ffddd95d2f5408f787501d759375527b",
       "old_blob": null,
-      "origin_commit": "22a3b9592921d3fd8707043a08c7c68ad6b7c2fc",
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
       "path": ".github/workflows/pon-owned-process-cleanup.yml",
-      "review_notes": "Explicit current-only Darwin owner cleanup relocated to separately named scripts module and tests; original formal historical helper b857 and historical test ca592 restored exact. Current runtime callers and workflow use designated modules only; old frozen support separately validated and exact historical Git bytes restored in temp, no fallback or permission expansion. Exact final Git object bd09f31c36b4005176f422c645cf756d10589428.",
+      "review_notes": "Current-only cleanup test observer handles actual vanished /proc ESRCH as stopped with independent permission failure non-success control. Original workflow selects pinned CPython3.14.3 on macOS, requires actual waitid/killpg nonreaping capability, exact roster26+14+17+32. Frozen historical formal source/test unchanged; no runtime production authority. Exact final Git object 2a1d0803ffddd95d2f5408f787501d759375527b.",
       "review_scope": "current-source-identity-and-bounded-review",
-      "source_diff_sha256": "f88b4c669cabd9ccf0812ae0283b27de31cd7a07f9ef38771046e8c2c835a7fb",
+      "source_diff_sha256": "64aa4cf8f1fa1731320373c0bca6a122948b7317c1c83b98c4021a2fc3481069",
       "validation_receipts": [
         {
           "scope": "Exact current source delta review: .github/workflows/pon-owned-process-cleanup.yml",
-          "sha256": "c0b9c51c41aab06a290944d30acb8151462f382e007e26fa8269bef25ca8a674"
+          "sha256": "d76c3d18ac39eea378131da10749a2f3a347c20d470e0c55807dede895199e17"
         },
         {
-          "scope": "Darwin current actual Mac87",
-          "sha256": "5886413aea656af52145499daf8a359a8d6a7f981ee2b0272e39902cbc34ef22"
+          "scope": "Current Linux actual89",
+          "sha256": "3ea731b6effd8c4ae48e2b22305a88b9fbdcdeeafa58c4ab31642e8c6b798642"
         },
         {
-          "scope": "Darwin current actual Linux87",
-          "sha256": "d215742a7222c2e6e82bfee289b32ce556d2ac1005db800c73d5f38f2ecc3416"
-        },
-        {
-          "scope": "Historical fixed16",
-          "sha256": "6fa25495d21ffb1703d65f455aa08602354f95d96013c70888013c78e1aa8121"
-        },
-        {
-          "scope": "Historical joint35",
-          "sha256": "62c721115326a60c17955cb58b62aeee3b1cb5a8858ef7a716bbdde48e2c9254"
-        },
-        {
-          "scope": "Current support12",
-          "sha256": "2bdda3e38e853008cdd3dda8b2063e63d2a8d6e1996207c6c0d698e212d5e2db"
+          "scope": "Current Mac actual89",
+          "sha256": "9e9178c25d007accc5e46c940e37b09d67a998b6970039fbda84307c22d9c90c"
         }
       ]
     },
@@ -5689,21 +6021,6 @@
         }
       ]
     },
-    "README.md": {
-      "new_blob": "1022ee00f68f2dc4f4164e1381f9b1b4681f2666",
-      "old_blob": null,
-      "origin_commit": "467f820b8317de1974ffc6d6ec099a9c5ed1ca72",
-      "path": "README.md",
-      "review_notes": "Restore original current repository source entry and bounded research navigation links in root docs, exact new-only root entry guard; preserve frozen original formal README and existing HIA tree; no acceptance claim. Exact final Git object 1022ee00f68f2dc4f4164e1381f9b1b4681f2666.",
-      "review_scope": "current-source-identity-and-bounded-review",
-      "source_diff_sha256": "d34fe8fc86b6c726ba8c5ca1d21ec5edabd47ed6fe0885cfcb666b43642cc5e3",
-      "validation_receipts": [
-        {
-          "scope": "Exact current source delta review: README.md",
-          "sha256": "bd4863ac2aa2f7b87b209f5de72db51e3e6faed04bafcde2eccccdcb768618be"
-        }
-      ]
-    },
     "config/pon/applicability-v1.json": {
       "new_blob": "11d4af4233fce82e9962bf98fe29aef0395b903d",
       "old_blob": "3a4eab9a7693c9e0553d7d43463772005ee061f3",
@@ -5724,6 +6041,45 @@
         {
           "scope": "Current PQ claim guard controls",
           "sha256": "f4449fe19ed52cf245380229a4ea831580f82b23690c773e8829373d3e896dba"
+        }
+      ]
+    },
+    "config/pon/cell-learning-private-current-requalification-v1.json": {
+      "new_blob": "fad606c919e0cf55b3b1331d02a39c72793bd6c6",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "config/pon/cell-learning-private-current-requalification-v1.json",
+      "review_notes": "Explicit standalone current-only private Cell actor/readback requalification checker and immutable public receipt profile, actual fresh separately owned private actor5 and current original reader13, exact current seven source hashes independently readback. Original historical raw hash preserved and original historical source refusal actual; no public raw, no workflow replacement/no private fallback, missing/metadata-only rejected and all scope false. Exact final Git object fad606c919e0cf55b3b1331d02a39c72793bd6c6.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "5b7730e6234df4d1543f7d837d11b7cb995cae59d9ad48938d4c84e1c1649a69",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: config/pon/cell-learning-private-current-requalification-v1.json",
+          "sha256": "cb95884137c7616278c72eecc7dc2ae0475bb51002678563074b63f7e37e5559"
+        },
+        {
+          "scope": "Actual independent new private actor raw hash",
+          "sha256": "54552e1c7a15b55db8b3933d75b6d952bc4c62a307890e958d90f2b06942b920"
+        },
+        {
+          "scope": "Actual current original reader13",
+          "sha256": "bc4b12500c9158f6fe54affc465bbc39970a840c06c5420b5ad3ffc30af5b086"
+        },
+        {
+          "scope": "Current checker strict14",
+          "sha256": "8b591f7a31cf3ae51cc9e4c825ae52bf1635a86cedde933c177a76e88f07800d"
+        },
+        {
+          "scope": "Original historical source refusal",
+          "sha256": "da106fe8e966d5944bf494b6f3104246f438d581d0809366bbb4fd6a302cbab8"
+        },
+        {
+          "scope": "No private root rejection",
+          "sha256": "648254247586bec8308ad52b21f781e04a74bb24b574037969fccf77b416de82"
+        },
+        {
+          "scope": "Metadata-only rejection",
+          "sha256": "ab44e460b7d490799164d930d957a549744bb5a1b6036d693aa0d95d4c9c3dea"
         }
       ]
     },
@@ -6140,6 +6496,25 @@
         }
       ]
     },
+    "docs/development/PFT_SYNTHETIC_READERS_RESEARCH_SCOPE_20261226.md": {
+      "new_blob": "b992312b2747f05fd81cc21ccb8d86f9f49af84b",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "docs/development/PFT_SYNTHETIC_READERS_RESEARCH_SCOPE_20261226.md",
+      "review_notes": "Exact original bounded public synthetic PFT readers and four tests/scope documentation, nine exact separately retained public synthetic fixture files. Original pure structural 50 actual with FIFO and same-size rewrite refusals. No private original bundle, native PFT or model/production qualification. Exact final Git object b992312b2747f05fd81cc21ccb8d86f9f49af84b.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "44f131ea585de9b583c41a97e6427ff40dd07dd6fce29fe75469069aba840753",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: docs/development/PFT_SYNTHETIC_READERS_RESEARCH_SCOPE_20261226.md",
+          "sha256": "504846c803861cfa7ec7ca87b241cbed4d78e9217e562438fbfd04e987f312cf"
+        },
+        {
+          "scope": "Actual original PFT synthetic reader50",
+          "sha256": "f9fa7c08e548f42e625b3d56ec70f7455b1c7c21d007ce0eaeda85ce25ea1c7d"
+        }
+      ]
+    },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
       "new_blob": "ab882d3a9c9aee2274152113fd9efba0c8b77679",
       "old_blob": "ce1812fca6d21d1e94fe749252c08893fcde770a",
@@ -6477,6 +6852,33 @@
         }
       ]
     },
+    "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md": {
+      "new_blob": "0baf280ed2fb885d41775907ca106de161450acc",
+      "old_blob": "94a921086fd5136ae12e3308b7017d6bfc226a40",
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md",
+      "review_notes": "Keep both additive prior literal exact historical ingress raw refusal and root restored historical revision and two-digest current refusal test; exact current source map44/7 unchanged, original historical d0b9 44 Git pins verified and seven actual differing current paths independently counted. Current production authority HOLD. Exact final Git object 0baf280ed2fb885d41775907ca106de161450acc.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "725d8e854f7366d4b0732346ab97717b20b5b49061249edead2b050395f8c226",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md",
+          "sha256": "2479b88b7a5f6be728124a837bed749b1618d21fcc514b3b642e3123357cfab7"
+        },
+        {
+          "scope": "Original historical authority18",
+          "sha256": "7e7d80aab46dcba2e408c43005ada271fa0b7512d6f61985cd97feecd5c67eec"
+        },
+        {
+          "scope": "Current combined authority20",
+          "sha256": "434ef04f9f1df6eec2300cc82db8a1845ce3706f15b881eac751d2f7dafbc004"
+        },
+        {
+          "scope": "Current44/7 actual CLI",
+          "sha256": "9869197adf5fb91c7840cfdf4a3c4e00aecb40116ae3a26655926e5ae6fca4c1"
+        }
+      ]
+    },
     "docs/security/PQ_ROOT_CURRENT_DEPENDENCY_SOURCE_REVIEW_20261226.json": {
       "new_blob": "c23f7bef1c66ce7630c42bf8b76329fceea28afb",
       "old_blob": null,
@@ -6603,6 +7005,52 @@
         {
           "scope": "Exact current source delta review: docs/security/RUST_CURRENT_MAP_ROSTER_COMPOSITION_REVIEW_20261226.json",
           "sha256": "cd1a53e9a3043cea898a77f8c227ba5709690cf598262aeca18ef37f770c0b8c"
+        }
+      ]
+    },
+    "docs/security/UTILITY_CAPACITY_ORIGINAL_ANCESTRY_SCOPE_20261226.json": {
+      "new_blob": "21e6e9505398dc6e248ec7d58af185eca9945b98",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "docs/security/UTILITY_CAPACITY_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "review_notes": "True latest original a274 actual merge 3 modify/delete conflicts and seven additions all ten old-dependent dormant paths stay absent. Compact reviewed source/blob dispositions and two original actual local process receipts; historical external367/387 snapshot metadata missing remains HOLD, no remote deletion/current gain/authority. Exact final Git object 21e6e9505398dc6e248ec7d58af185eca9945b98.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "6dfc15185b3fbc6af5844edc6c7642308732389d4e0a14a90cffccceea8d210c",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: docs/security/UTILITY_CAPACITY_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+          "sha256": "52e11bc4f7341d19613dd5fb62095fb30418d008fe94d675bc2d6127937b7a7c"
+        },
+        {
+          "scope": "Original utility capacity aggregate2",
+          "sha256": "832cbd573cf345a7aec680faa117de28497289404e87ae1f11d8437487465ae3"
+        },
+        {
+          "scope": "Original withdrawal14",
+          "sha256": "29182de7a0f09dcb8f3af83b055f2f6da13baabd4925ab8d45b07a19d204949d"
+        },
+        {
+          "scope": "Original alias and capacity18",
+          "sha256": "46be44d17f4d511a6a176c1205233938a8bcfe708f4154e75b8310e51e2fd6f2"
+        }
+      ]
+    },
+    "docs/security/UTILITY_WITHDRAW_ORIGINAL_ANCESTRY_SCOPE_20261226.json": {
+      "new_blob": "6e4bb7055bf587d4ae59ec9bc3a800c9a679d9f2",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "docs/security/UTILITY_WITHDRAW_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+      "review_notes": "True original utility ancestry exact ordinary actual normal merge tree with five dormant old-dependent paths deliberately absent current; compact reviewed source disposition and two exact original same-machine seven-process results, no old source activation/public raw/authority/remote deletion. Exact final Git object 6e4bb7055bf587d4ae59ec9bc3a800c9a679d9f2.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "21c920a18da6559b9c01a6c10f764ebccbab9eadbe1512505c163bd0dda51865",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: docs/security/UTILITY_WITHDRAW_ORIGINAL_ANCESTRY_SCOPE_20261226.json",
+          "sha256": "947533c52c6d4fdd30c6dfdeedd6df2fe01a517f0a82c24473238f250dcc9894"
+        },
+        {
+          "scope": "Original utility withdrawal two runs",
+          "sha256": "8405d81ab7372e99eafdf362c93318054e8b5f1237f9110bd9bea331017bf0bb"
         }
       ]
     },
@@ -7683,6 +8131,63 @@
         }
       ]
     },
+    "scripts/ci/admission_span_readback_v1/README.md": {
+      "new_blob": "19793222e409fa3134c284bce06233c2af4e8993",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/ci/admission_span_readback_v1/README.md",
+      "review_notes": "Exact original source-only bounded offline historical admission-span diagnostic relocated to separate current directory, original reader/tests bytes retained, source identity caller label only, no live gate/native/authority/old raw activation. Exact final Git object 19793222e409fa3134c284bce06233c2af4e8993.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "78ea1e484c63565a026def87ca803b6a01d70a8cb5b4401ab2ed0d58db4b65e5",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: scripts/ci/admission_span_readback_v1/README.md",
+          "sha256": "5cd6454af3239920da181cbd6aacfb6f309779c06b70597543a43a5a0542204c"
+        },
+        {
+          "scope": "Original offline admission reader12",
+          "sha256": "36e1e1e44431e4929cdbc52d79d405c4dc7c456d10e4d483f4844cd3c78ef53b"
+        }
+      ]
+    },
+    "scripts/ci/admission_span_readback_v1/audit_admission_spans.py": {
+      "new_blob": "32336efe7be2a453eabb165af3d3d2d72dce3231",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/ci/admission_span_readback_v1/audit_admission_spans.py",
+      "review_notes": "Exact original source-only bounded offline historical admission-span diagnostic relocated to separate current directory, original reader/tests bytes retained, source identity caller label only, no live gate/native/authority/old raw activation. Exact final Git object 32336efe7be2a453eabb165af3d3d2d72dce3231.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "7e06bb652398ccc028c6721627b59e4895c033d0022c444c2346b8e702f9d5b3",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: scripts/ci/admission_span_readback_v1/audit_admission_spans.py",
+          "sha256": "c56bf56087a20ad8c36f5536db99fc289f9ab69e281d849b3f30f1e659c196db"
+        },
+        {
+          "scope": "Original offline admission reader12",
+          "sha256": "36e1e1e44431e4929cdbc52d79d405c4dc7c456d10e4d483f4844cd3c78ef53b"
+        }
+      ]
+    },
+    "scripts/ci/admission_span_readback_v1/test_audit_admission_spans.py": {
+      "new_blob": "06e6f2fcd881e56dd341cab048ce9e3e12d03f82",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/ci/admission_span_readback_v1/test_audit_admission_spans.py",
+      "review_notes": "Exact original source-only bounded offline historical admission-span diagnostic relocated to separate current directory, original reader/tests bytes retained, source identity caller label only, no live gate/native/authority/old raw activation. Exact final Git object 06e6f2fcd881e56dd341cab048ce9e3e12d03f82.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "f227c9439e235cbbb63c8ff916aa1f217f16791edaf783be70de2a764fe2f95d",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: scripts/ci/admission_span_readback_v1/test_audit_admission_spans.py",
+          "sha256": "d1d92506b29b0c5d50462946396575129e3a3478fb62aa7061617e28d06976fb"
+        },
+        {
+          "scope": "Original offline admission reader12",
+          "sha256": "36e1e1e44431e4929cdbc52d79d405c4dc7c456d10e4d483f4844cd3c78ef53b"
+        }
+      ]
+    },
     "scripts/ci/authenticated_suite_historical_guards.py": {
       "new_blob": "2b6ee594a5ab5c88412a7cd036f755398b7a4772",
       "old_blob": null,
@@ -7768,30 +8273,61 @@
         }
       ]
     },
-    "scripts/ci/check_ci_contract.py": {
-      "new_blob": "ae19dab7ac128b0cb6226553431ae45bcea9a9cb",
-      "old_blob": "d8fe8fca29a33e0c67c5450a00d5d9fefb4d10d2",
-      "origin_commit": "467f820b8317de1974ffc6d6ec099a9c5ed1ca72",
-      "path": "scripts/ci/check_ci_contract.py",
-      "review_notes": "Original root joint/receipt formal commands registered current-only; explicit original dev attempt30 and descriptor2 commands exactly once between original applicability and CI checks. Preserve original prefix/order and 11 each omission/move/duplicate/hidden/failure controls; no required command weakened. Exact final Git object ae19dab7ac128b0cb6226553431ae45bcea9a9cb.",
+    "scripts/ci/cell_learning_private_current_requalification.py": {
+      "new_blob": "58bcee571414939aad985546c6b4ee9d8092e134",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/ci/cell_learning_private_current_requalification.py",
+      "review_notes": "Explicit standalone current-only private Cell actor/readback requalification checker and immutable public receipt profile, actual fresh separately owned private actor5 and current original reader13, exact current seven source hashes independently readback. Original historical raw hash preserved and original historical source refusal actual; no public raw, no workflow replacement/no private fallback, missing/metadata-only rejected and all scope false. Exact final Git object 58bcee571414939aad985546c6b4ee9d8092e134.",
       "review_scope": "current-source-identity-and-bounded-review",
-      "source_diff_sha256": "156e5fc9b59dd29e0cda774a90ecdac3338a46e0a9f50b1119ceea98bc0203a8",
+      "source_diff_sha256": "3d159293f198947e43f539c53276a929fd48808eff2b2a912a82545a37582cfc",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: scripts/ci/cell_learning_private_current_requalification.py",
+          "sha256": "2024a23cb9e40bc0ac0b91c73a52b8997c0a3601a5f9d6ed44e735ccbaf061e4"
+        },
+        {
+          "scope": "Actual independent new private actor raw hash",
+          "sha256": "54552e1c7a15b55db8b3933d75b6d952bc4c62a307890e958d90f2b06942b920"
+        },
+        {
+          "scope": "Actual current original reader13",
+          "sha256": "bc4b12500c9158f6fe54affc465bbc39970a840c06c5420b5ad3ffc30af5b086"
+        },
+        {
+          "scope": "Current checker strict14",
+          "sha256": "8b591f7a31cf3ae51cc9e4c825ae52bf1635a86cedde933c177a76e88f07800d"
+        },
+        {
+          "scope": "Original historical source refusal",
+          "sha256": "da106fe8e966d5944bf494b6f3104246f438d581d0809366bbb4fd6a302cbab8"
+        },
+        {
+          "scope": "No private root rejection",
+          "sha256": "648254247586bec8308ad52b21f781e04a74bb24b574037969fccf77b416de82"
+        },
+        {
+          "scope": "Metadata-only rejection",
+          "sha256": "ab44e460b7d490799164d930d957a549744bb5a1b6036d693aa0d95d4c9c3dea"
+        }
+      ]
+    },
+    "scripts/ci/check_ci_contract.py": {
+      "new_blob": "b679b79240e9e9451b69f2f20721a50df2c92e0e",
+      "old_blob": "d8fe8fca29a33e0c67c5450a00d5d9fefb4d10d2",
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/ci/check_ci_contract.py",
+      "review_notes": "Exact unique current source test commands original dataflow and paired-loop after attempt/artifact group before unchanged original CI check; actual literal adjacency and 11 mutation failures each strict, no existing original command or failure policy removed. Exact final Git object b679b79240e9e9451b69f2f20721a50df2c92e0e.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "6962978aac4f114615f7827a9262cb84364873f04e64b1048a1bd41be09b4726",
       "validation_receipts": [
         {
           "scope": "Exact current source delta review: scripts/ci/check_ci_contract.py",
-          "sha256": "898623bd33bc9500e3b2ec9d9a062470fbd60ca4a12b9a9c6b6b90ebfdfa4554"
+          "sha256": "501c1db40052f501c711d6ce01f5646a19f568aa903cd17024552f3d6e084201"
         },
         {
-          "scope": "Original prior root CI226",
-          "sha256": "5b0924e0e111f584045e7fa50550d5cd7b204e28ecac1337980ebdd009211bc6"
-        },
-        {
-          "scope": "Original merged-lane current guard22",
-          "sha256": "cd4aaa91ff2707e4de898e78e998204ac1e5cf0c9808c3281d2861fbfc80eb54"
-        },
-        {
-          "scope": "Final current original CI contract227",
-          "sha256": "048ec1ad6bb8235e40f52c9b74b71433dd0ec03d4c35281801bfeb76f78e5c9c"
+          "scope": "Current merged lane guard24",
+          "sha256": "d2f2f3eb807b7f9bee6dbc610056ddd237cdc7a26524347158d8f89b7a655c41"
         }
       ]
     },
@@ -7901,25 +8437,25 @@
       ]
     },
     "scripts/ci/check_pq_current_source_successor.py": {
-      "new_blob": "4cc092d415f305fae82c7abcd57dccda05e7d684",
+      "new_blob": "ec019f252ed99b3751ae168b28bead3ebb065aee",
       "old_blob": null,
-      "origin_commit": "467f820b8317de1974ffc6d6ec099a9c5ed1ca72",
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
       "path": "scripts/ci/check_pq_current_source_successor.py",
-      "review_notes": "Finite explicitly enumerated exact new-only original joint/receipt groups, original root entry and native credit2 allowlists, all-or-none and old frozen source refusal controls. Correct actual set-union TypeError only by closing prior set expression; original old source and current SHA constraints preserved, no broad formal/evidence exception. Exact final Git object 4cc092d415f305fae82c7abcd57dccda05e7d684.",
+      "review_notes": "Original repository check b011 explicitly owner-cleared root README refusal. Restore exact empty owner-cleared file, historical nonempty root stays real ancestor and current docs links unchanged. Remove optional exact root entry allowance and reject all root new/advancement attempts; all other original frozen/evidence/formal groups unchanged. Exact final Git object ec019f252ed99b3751ae168b28bead3ebb065aee.",
       "review_scope": "current-source-identity-and-bounded-review",
-      "source_diff_sha256": "120904e4cc8ceeadfd370efe2289ed0cdbe819bab9490c46ea4c8ac2572c082d",
+      "source_diff_sha256": "f38dc94b983b84a7070acc34a8fe245840956f1a2a3c6a1845b89465bab8986a",
       "validation_receipts": [
         {
           "scope": "Exact current source delta review: scripts/ci/check_pq_current_source_successor.py",
-          "sha256": "f408a58fcbb843c3c7ca4242d37a3cf560d8ded0eabeb0c243b57c3735187581"
+          "sha256": "cd4b13ab8c08db53b953ef21ea259995abe9009d146781a3d44a5f65b2c066da"
         },
         {
-          "scope": "Original broader source guard failure18",
-          "sha256": "00226300a97f9937ec3cf8df0b0b1d6638f1ef2d2d6c556e080d4d966f9c1f47"
+          "scope": "Original actual owner policy refusal",
+          "sha256": "3d52af2487617cd15efb114834b5be3a350716cb0db713612818498535a5c9c6"
         },
         {
-          "scope": "Actual corrected graph/PQ74",
-          "sha256": "a902a03c7751fe72d3d4a0a6f1304ebb74b62b07eb9d4435c22f243dbc933cbd"
+          "scope": "Current fixed source graph75",
+          "sha256": "bc49e530dddee292fca2a06fc7e70e572759b622bc56dbd6374d0e89306bfb39"
         }
       ]
     },
@@ -7959,29 +8495,21 @@
       ]
     },
     "scripts/ci/ci_job.sh": {
-      "new_blob": "ddb2578c5b4a190c8714aaf4fea6a9cc3bdd6ebc",
+      "new_blob": "5588a4729bb47ee5881137dbe0248d58170a99bd",
       "old_blob": "5867dfea3f3fc61145902c3a09783926aff1c3bf",
-      "origin_commit": "467f820b8317de1974ffc6d6ec099a9c5ed1ca72",
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
       "path": "scripts/ci/ci_job.sh",
-      "review_notes": "Original root joint/receipt formal commands registered current-only; explicit original dev attempt30 and descriptor2 commands exactly once between original applicability and CI checks. Preserve original prefix/order and 11 each omission/move/duplicate/hidden/failure controls; no required command weakened. Exact final Git object ddb2578c5b4a190c8714aaf4fea6a9cc3bdd6ebc.",
+      "review_notes": "Exact unique current source test commands original dataflow and paired-loop after attempt/artifact group before unchanged original CI check; actual literal adjacency and 11 mutation failures each strict, no existing original command or failure policy removed. Exact final Git object 5588a4729bb47ee5881137dbe0248d58170a99bd.",
       "review_scope": "current-source-identity-and-bounded-review",
-      "source_diff_sha256": "c179d392743b904fa6f3f930a9d2ab72f25315715a7db4b0472fe77bbd4389c4",
+      "source_diff_sha256": "8c9dc228abd389b603a3f875c79f8fa22aad646d0032b2b57428e32d210efcc5",
       "validation_receipts": [
         {
           "scope": "Exact current source delta review: scripts/ci/ci_job.sh",
-          "sha256": "2922754d66dffb5921e462f01242976d2b3ac5b5dcf40f51d05133d4cecdc9c0"
+          "sha256": "0621961be6dfb7db19c2217bc761a9064419de4ff4181217220a11697aafa108"
         },
         {
-          "scope": "Original prior root CI226",
-          "sha256": "5b0924e0e111f584045e7fa50550d5cd7b204e28ecac1337980ebdd009211bc6"
-        },
-        {
-          "scope": "Original merged-lane current guard22",
-          "sha256": "cd4aaa91ff2707e4de898e78e998204ac1e5cf0c9808c3281d2861fbfc80eb54"
-        },
-        {
-          "scope": "Final current original CI contract227",
-          "sha256": "048ec1ad6bb8235e40f52c9b74b71433dd0ec03d4c35281801bfeb76f78e5c9c"
+          "scope": "Current merged lane guard24",
+          "sha256": "d2f2f3eb807b7f9bee6dbc610056ddd237cdc7a26524347158d8f89b7a655c41"
         }
       ]
     },
@@ -8324,37 +8852,25 @@
       ]
     },
     "scripts/ci/test_bounded_process_cleanup_current.py": {
-      "new_blob": "69bdfbed3db71876d1c72be7ed6c25e3a5b561c6",
+      "new_blob": "29f8e55e4f98d3f76e1f41a1dcf9c8c844780288",
       "old_blob": null,
-      "origin_commit": "22a3b9592921d3fd8707043a08c7c68ad6b7c2fc",
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
       "path": "scripts/ci/test_bounded_process_cleanup_current.py",
-      "review_notes": "Explicit current-only Darwin owner cleanup relocated to separately named scripts module and tests; original formal historical helper b857 and historical test ca592 restored exact. Current runtime callers and workflow use designated modules only; old frozen support separately validated and exact historical Git bytes restored in temp, no fallback or permission expansion. Exact final Git object 69bdfbed3db71876d1c72be7ed6c25e3a5b561c6.",
+      "review_notes": "Current-only cleanup test observer handles actual vanished /proc ESRCH as stopped with independent permission failure non-success control. Original workflow selects pinned CPython3.14.3 on macOS, requires actual waitid/killpg nonreaping capability, exact roster26+14+17+32. Frozen historical formal source/test unchanged; no runtime production authority. Exact final Git object 29f8e55e4f98d3f76e1f41a1dcf9c8c844780288.",
       "review_scope": "current-source-identity-and-bounded-review",
-      "source_diff_sha256": "50151bb1f685e15e5377f5cd79e0e7bc9a841ed36ad9e2dc3bdcfcb744973fcf",
+      "source_diff_sha256": "3d371506212e36f385dc66e1b45a65c35d8d4903de4cb02c7b98012f0570160b",
       "validation_receipts": [
         {
           "scope": "Exact current source delta review: scripts/ci/test_bounded_process_cleanup_current.py",
-          "sha256": "f0188320261fe11bb95c19b4c8b536f9b1a4571f91757536f82bec1f8c75c54e"
+          "sha256": "6f10aeb713487e30120cd82edf3df37d2e1f36f954786131d8345277eab826dd"
         },
         {
-          "scope": "Darwin current actual Mac87",
-          "sha256": "5886413aea656af52145499daf8a359a8d6a7f981ee2b0272e39902cbc34ef22"
+          "scope": "Current Linux actual89",
+          "sha256": "3ea731b6effd8c4ae48e2b22305a88b9fbdcdeeafa58c4ab31642e8c6b798642"
         },
         {
-          "scope": "Darwin current actual Linux87",
-          "sha256": "d215742a7222c2e6e82bfee289b32ce556d2ac1005db800c73d5f38f2ecc3416"
-        },
-        {
-          "scope": "Historical fixed16",
-          "sha256": "6fa25495d21ffb1703d65f455aa08602354f95d96013c70888013c78e1aa8121"
-        },
-        {
-          "scope": "Historical joint35",
-          "sha256": "62c721115326a60c17955cb58b62aeee3b1cb5a8858ef7a716bbdde48e2c9254"
-        },
-        {
-          "scope": "Current support12",
-          "sha256": "2bdda3e38e853008cdd3dda8b2063e63d2a8d6e1996207c6c0d698e212d5e2db"
+          "scope": "Current Mac actual89",
+          "sha256": "9e9178c25d007accc5e46c940e37b09d67a998b6970039fbda84307c22d9c90c"
         }
       ]
     },
@@ -8443,30 +8959,61 @@
         }
       ]
     },
-    "scripts/ci/test_ci_contract.py": {
-      "new_blob": "4def4cf3d2b8b3dd2ab15c5acfca8a525d196541",
-      "old_blob": "d183d7656d1febaaa6c4da17abd7e1a384378df2",
-      "origin_commit": "467f820b8317de1974ffc6d6ec099a9c5ed1ca72",
-      "path": "scripts/ci/test_ci_contract.py",
-      "review_notes": "Original root joint/receipt formal commands registered current-only; explicit original dev attempt30 and descriptor2 commands exactly once between original applicability and CI checks. Preserve original prefix/order and 11 each omission/move/duplicate/hidden/failure controls; no required command weakened. Exact final Git object 4def4cf3d2b8b3dd2ab15c5acfca8a525d196541.",
+    "scripts/ci/test_cell_learning_private_current_requalification.py": {
+      "new_blob": "8e2a11020772a333b427368de30cb401b1d291f8",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/ci/test_cell_learning_private_current_requalification.py",
+      "review_notes": "Explicit standalone current-only private Cell actor/readback requalification checker and immutable public receipt profile, actual fresh separately owned private actor5 and current original reader13, exact current seven source hashes independently readback. Original historical raw hash preserved and original historical source refusal actual; no public raw, no workflow replacement/no private fallback, missing/metadata-only rejected and all scope false. Exact final Git object 8e2a11020772a333b427368de30cb401b1d291f8.",
       "review_scope": "current-source-identity-and-bounded-review",
-      "source_diff_sha256": "2a323ad7ba15d7ac93777a762d2500508b432d2dd12a6eb34bb45d3d91bbaf71",
+      "source_diff_sha256": "fccbf36bbb25a9b928bd16c9b126f082e57dd897a74f0e5bb955fdfe20b95573",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: scripts/ci/test_cell_learning_private_current_requalification.py",
+          "sha256": "5b6550bf427c37283c017ff485ce8f0979a86777f248b254bb2b6622b0df2055"
+        },
+        {
+          "scope": "Actual independent new private actor raw hash",
+          "sha256": "54552e1c7a15b55db8b3933d75b6d952bc4c62a307890e958d90f2b06942b920"
+        },
+        {
+          "scope": "Actual current original reader13",
+          "sha256": "bc4b12500c9158f6fe54affc465bbc39970a840c06c5420b5ad3ffc30af5b086"
+        },
+        {
+          "scope": "Current checker strict14",
+          "sha256": "8b591f7a31cf3ae51cc9e4c825ae52bf1635a86cedde933c177a76e88f07800d"
+        },
+        {
+          "scope": "Original historical source refusal",
+          "sha256": "da106fe8e966d5944bf494b6f3104246f438d581d0809366bbb4fd6a302cbab8"
+        },
+        {
+          "scope": "No private root rejection",
+          "sha256": "648254247586bec8308ad52b21f781e04a74bb24b574037969fccf77b416de82"
+        },
+        {
+          "scope": "Metadata-only rejection",
+          "sha256": "ab44e460b7d490799164d930d957a549744bb5a1b6036d693aa0d95d4c9c3dea"
+        }
+      ]
+    },
+    "scripts/ci/test_ci_contract.py": {
+      "new_blob": "615a3daa2fe8e91bef12306b6b94aee5e33955d6",
+      "old_blob": "d183d7656d1febaaa6c4da17abd7e1a384378df2",
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/ci/test_ci_contract.py",
+      "review_notes": "Exact unique current source test commands original dataflow and paired-loop after attempt/artifact group before unchanged original CI check; actual literal adjacency and 11 mutation failures each strict, no existing original command or failure policy removed. Exact final Git object 615a3daa2fe8e91bef12306b6b94aee5e33955d6.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "687f0cc14aa20cac572aa8b5ca1693027c5eaa5364715b0a9ad33e605fe50d8c",
       "validation_receipts": [
         {
           "scope": "Exact current source delta review: scripts/ci/test_ci_contract.py",
-          "sha256": "bbab7f580a335d5cc2426beb8299c5fe2a020d3d6cd31a58626131d407850a35"
+          "sha256": "64ab56beb5fd751ea1e68ad54a8d11361e57c06f9ebafc8dcbbfa0d7db11bc41"
         },
         {
-          "scope": "Original prior root CI226",
-          "sha256": "5b0924e0e111f584045e7fa50550d5cd7b204e28ecac1337980ebdd009211bc6"
-        },
-        {
-          "scope": "Original merged-lane current guard22",
-          "sha256": "cd4aaa91ff2707e4de898e78e998204ac1e5cf0c9808c3281d2861fbfc80eb54"
-        },
-        {
-          "scope": "Final current original CI contract227",
-          "sha256": "048ec1ad6bb8235e40f52c9b74b71433dd0ec03d4c35281801bfeb76f78e5c9c"
+          "scope": "Current merged lane guard24",
+          "sha256": "d2f2f3eb807b7f9bee6dbc610056ddd237cdc7a26524347158d8f89b7a655c41"
         }
       ]
     },
@@ -8594,6 +9141,29 @@
         }
       ]
     },
+    "scripts/ci/test_legacy_activation_tail_diagnostic.py": {
+      "new_blob": "5aaed5d038c660031cb546d624fda03f550c7b7b",
+      "old_blob": "6ef0ccba392e7eeb5065b6c8859ec9b834881b9f",
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/ci/test_legacy_activation_tail_diagnostic.py",
+      "review_notes": "Close reproduced original current legacy tail source blocker without changing historical frozen BASE/PRE/ADMISSION; retain original19 historical tests and add four strict current source projection controls: exact current source digest and three unique hunks (readback epoch after integrity/before publication), old exact import cfg projection and explicit source mutation refusals. Current runtime/CI command unchanged. Exact final Git object 5aaed5d038c660031cb546d624fda03f550c7b7b.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "940da77db2ac22192f96b2139ea3446264f2d097ef4be75b91e14439490fc539",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: scripts/ci/test_legacy_activation_tail_diagnostic.py",
+          "sha256": "aa30ad01b2409d4deceb7e023deff5834392bd89bb9c1f16c6341e668d92b478"
+        },
+        {
+          "scope": "Actual previous current legacy tail failure",
+          "sha256": "0a270ba894ede256aafd8b70ddba1c1311d8d4cc22f729c4f7245f350b9cff84"
+        },
+        {
+          "scope": "Actual original19 plus four current strict23",
+          "sha256": "4dc579cf23a0dfd1f21d10c047bff1b700f4db46e59159a983030986682b6fbf"
+        }
+      ]
+    },
     "scripts/ci/test_llm_cell_host_handoff.py": {
       "new_blob": "31283a30157fd662c7e6b2da5ab270cb26ef9a29",
       "old_blob": "c11c27571496843887f31f500aae69d90ac18da1",
@@ -8675,44 +9245,52 @@
       ]
     },
     "scripts/ci/test_pq_authority_effect_register.py": {
-      "new_blob": "5e24afd3646c745390788653e491722ac469cc0b",
+      "new_blob": "3ffaf8d24ce61d1dac9451dceb29192d82e582f0",
       "old_blob": "153472d17cfbf978a418771f0796778072606c8a",
-      "origin_commit": "467f820b8317de1974ffc6d6ec099a9c5ed1ca72",
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
       "path": "scripts/ci/test_pq_authority_effect_register.py",
-      "review_notes": "Reviewed only actual current composed storage writer row (diagnostic exact full33654 bytes plus original independently qualified pack exact381-byte suffix), other map/authority rows and original literal pre-HIA refusal unchanged. Canonical source map and authority lock digests updated only, all HOLD flags retained. Exact final Git object 5e24afd3646c745390788653e491722ac469cc0b.",
+      "review_notes": "Keep both additive prior literal exact historical ingress raw refusal and root restored historical revision and two-digest current refusal test; exact current source map44/7 unchanged, original historical d0b9 44 Git pins verified and seven actual differing current paths independently counted. Current production authority HOLD. Exact final Git object 3ffaf8d24ce61d1dac9451dceb29192d82e582f0.",
       "review_scope": "current-source-identity-and-bounded-review",
-      "source_diff_sha256": "466e10ab2f55bf42f38f4e1e87a0ed5e0cfba35010c9bf7212241f3c77c37cc9",
+      "source_diff_sha256": "c8cf6318ce2bb399f459a1c873b53c8854ea15cd360f4519f7e25ac26e493e39",
       "validation_receipts": [
         {
           "scope": "Exact current source delta review: scripts/ci/test_pq_authority_effect_register.py",
-          "sha256": "5afc73618e9c4c7839a2bb8db689f1bbce4781b875ffb8a7e4ead2b0ec17031f"
+          "sha256": "40cae33ee2516f11bcd069ca39eb28a87d07e8c70378f5e230efb250d99e0f3b"
         },
         {
-          "scope": "Actual current hash+authority+dependency105",
-          "sha256": "86e3c667eea023a806bf0ec948048a4a1cc97140debf3d7c165af4459ffb7822"
+          "scope": "Original historical authority18",
+          "sha256": "7e7d80aab46dcba2e408c43005ada271fa0b7512d6f61985cd97feecd5c67eec"
+        },
+        {
+          "scope": "Current combined authority20",
+          "sha256": "434ef04f9f1df6eec2300cc82db8a1845ce3706f15b881eac751d2f7dafbc004"
+        },
+        {
+          "scope": "Current44/7 actual CLI",
+          "sha256": "9869197adf5fb91c7840cfdf4a3c4e00aecb40116ae3a26655926e5ae6fca4c1"
         }
       ]
     },
     "scripts/ci/test_pq_current_source_successor.py": {
-      "new_blob": "cd20f558cc6e6b1800e08821435ff1c9073d97bb",
+      "new_blob": "98064125d05feda3147ffa0315ea46cd58c12ec1",
       "old_blob": null,
-      "origin_commit": "467f820b8317de1974ffc6d6ec099a9c5ed1ca72",
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
       "path": "scripts/ci/test_pq_current_source_successor.py",
-      "review_notes": "Finite explicitly enumerated exact new-only original joint/receipt groups, original root entry and native credit2 allowlists, all-or-none and old frozen source refusal controls. Correct actual set-union TypeError only by closing prior set expression; original old source and current SHA constraints preserved, no broad formal/evidence exception. Exact final Git object cd20f558cc6e6b1800e08821435ff1c9073d97bb.",
+      "review_notes": "Original repository check b011 explicitly owner-cleared root README refusal. Restore exact empty owner-cleared file, historical nonempty root stays real ancestor and current docs links unchanged. Remove optional exact root entry allowance and reject all root new/advancement attempts; all other original frozen/evidence/formal groups unchanged. Exact final Git object 98064125d05feda3147ffa0315ea46cd58c12ec1.",
       "review_scope": "current-source-identity-and-bounded-review",
-      "source_diff_sha256": "091f65c8a4c841c29cd25d8d4d0468f1406552e4abdf8047f3cbf44df2662820",
+      "source_diff_sha256": "4b67927209c3c9cd9b025095d3236943382499b126419a3b9ce7daefaa6154f4",
       "validation_receipts": [
         {
           "scope": "Exact current source delta review: scripts/ci/test_pq_current_source_successor.py",
-          "sha256": "a6cc21b105899411e8869f5bfbdb89b606fa805a0c4eee63ebe71b1729c42409"
+          "sha256": "5e704f0f4421a068e58b677f65074e4c436a99573f202d84dd063685628f6b58"
         },
         {
-          "scope": "Original broader source guard failure18",
-          "sha256": "00226300a97f9937ec3cf8df0b0b1d6638f1ef2d2d6c556e080d4d966f9c1f47"
+          "scope": "Original actual owner policy refusal",
+          "sha256": "3d52af2487617cd15efb114834b5be3a350716cb0db713612818498535a5c9c6"
         },
         {
-          "scope": "Actual corrected graph/PQ74",
-          "sha256": "a902a03c7751fe72d3d4a0a6f1304ebb74b62b07eb9d4435c22f243dbc933cbd"
+          "scope": "Current fixed source graph75",
+          "sha256": "bc49e530dddee292fca2a06fc7e70e572759b622bc56dbd6374d0e89306bfb39"
         }
       ]
     },
@@ -9174,6 +9752,25 @@
         {
           "scope": "Actual Hepta integration on exact fa757",
           "sha256": "07952e4cd9d27a6321fdfb9be0b5d7a8b3855760ebbff2a3324f223ff7f772f8"
+        }
+      ]
+    },
+    "scripts/dev_paired_performance_readback.py": {
+      "new_blob": "1d96e38c8f418ac69df4fb89d347c0f61e1f2005",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/dev_paired_performance_readback.py",
+      "review_notes": "Restore exact original two-node structural dataflow, token/work complete row and current output identity negatives, preserve current native authority/profile and all existing limits. No actual native/model/performance qualification. Exact final Git object 1d96e38c8f418ac69df4fb89d347c0f61e1f2005.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "bb8cae1b0a35ef8db685da077d69230fb9503f8196695b2ed66f4daa4827d046",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: scripts/dev_paired_performance_readback.py",
+          "sha256": "1dc23b5337aaefbdc5811534671deb8e4dc3816ac7ba8c4270cdaf8d3b0517fe"
+        },
+        {
+          "scope": "Current dataflow26",
+          "sha256": "997941ec627a31a84dfdfa3560e2b05408153ee86f9551bd4de4552611e629b8"
         }
       ]
     },
@@ -11520,6 +12117,63 @@
         }
       ]
     },
+    "scripts/pft_candidate_readback.py": {
+      "new_blob": "2f09ff6860b0de3cea5ecadd074f181f549f2e51",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/pft_candidate_readback.py",
+      "review_notes": "Exact original bounded public synthetic PFT readers and four tests/scope documentation, nine exact separately retained public synthetic fixture files. Original pure structural 50 actual with FIFO and same-size rewrite refusals. No private original bundle, native PFT or model/production qualification. Exact final Git object 2f09ff6860b0de3cea5ecadd074f181f549f2e51.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "b66531f85d7efdc587560b62dbf015a1de2fd3d548702d8bd68014a39347ecc6",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: scripts/pft_candidate_readback.py",
+          "sha256": "69aa804aee6a5abc1b74ca8d696305c0f8a1da34ec6bcbd00f00e6e55c8db50b"
+        },
+        {
+          "scope": "Actual original PFT synthetic reader50",
+          "sha256": "f9fa7c08e548f42e625b3d56ec70f7455b1c7c21d007ce0eaeda85ce25ea1c7d"
+        }
+      ]
+    },
+    "scripts/pft_normal_equation_readback.py": {
+      "new_blob": "0e39bd257713f4ee5d10e9abd8684b3f78c774aa",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/pft_normal_equation_readback.py",
+      "review_notes": "Exact original bounded public synthetic PFT readers and four tests/scope documentation, nine exact separately retained public synthetic fixture files. Original pure structural 50 actual with FIFO and same-size rewrite refusals. No private original bundle, native PFT or model/production qualification. Exact final Git object 0e39bd257713f4ee5d10e9abd8684b3f78c774aa.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "50a23a3c3ad7bb96fc7a32e5be6ad4e986bb4851d4be540bd0c7e8c50dcc6080",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: scripts/pft_normal_equation_readback.py",
+          "sha256": "33ace7d3e5c4b3fc74c6522c1d45e9c263a88223f2aebf6fa7ceba231b3bf084"
+        },
+        {
+          "scope": "Actual original PFT synthetic reader50",
+          "sha256": "f9fa7c08e548f42e625b3d56ec70f7455b1c7c21d007ce0eaeda85ce25ea1c7d"
+        }
+      ]
+    },
+    "scripts/pft_reference_consumption.py": {
+      "new_blob": "fb5339dd43eccd6099129d3fc7fc7eea0b1d1683",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/pft_reference_consumption.py",
+      "review_notes": "Exact original bounded public synthetic PFT readers and four tests/scope documentation, nine exact separately retained public synthetic fixture files. Original pure structural 50 actual with FIFO and same-size rewrite refusals. No private original bundle, native PFT or model/production qualification. Exact final Git object fb5339dd43eccd6099129d3fc7fc7eea0b1d1683.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "9a900e4835f126b2fbf9f5b29b2946e5604aeb8fc2183b1e5717fcd1a7da7f5f",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: scripts/pft_reference_consumption.py",
+          "sha256": "f96a8b2aa81c797c7f8fbcd31bfb3704bc1c34d8d81159f64932792553a7faa9"
+        },
+        {
+          "scope": "Actual original PFT synthetic reader50",
+          "sha256": "f9fa7c08e548f42e625b3d56ec70f7455b1c7c21d007ce0eaeda85ce25ea1c7d"
+        }
+      ]
+    },
     "scripts/pon_public_v3_phase_read.py": {
       "new_blob": "df3675b862e0b335a11d3fe8d768e76cf63990f5",
       "old_blob": "4bb2f24c599f4a4fc64248f24fc2066753ddb966",
@@ -11705,6 +12359,48 @@
         }
       ]
     },
+    "scripts/test_dev_loop_identity_fresh.py": {
+      "new_blob": "8de2259e3e5f9846e3d97baa19777dd769008fe6",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/test_dev_loop_identity_fresh.py",
+      "review_notes": "Add original exact one-file public test-only bidirectional request/delivery namespace binding, current dependency bytes unchanged, original8/current9 actual and delivery mutation refused; no private fixture or authority. Exact final Git object 8de2259e3e5f9846e3d97baa19777dd769008fe6.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "f89ace5ee8d504e94ef2338388cd4efecea552df1a470dcc9358fe3dae204600",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: scripts/test_dev_loop_identity_fresh.py",
+          "sha256": "c189395e4785c53dc50afbf26bc51c6f2db1cd9ea17a929f221a7692f60951d3"
+        },
+        {
+          "scope": "Current paired loop9",
+          "sha256": "2a33bc1d9d8e170f53c2baf633a9446eaf48f5415f5bb0de0fc4e3f3d1a46d8f"
+        },
+        {
+          "scope": "Original actual delivery mutation refusal",
+          "sha256": "e538d01cb3289d0e97f992882a0c281dc4554fb31a7cb0843e94e417c3b164df"
+        }
+      ]
+    },
+    "scripts/test_dev_paired_performance_fresh.py": {
+      "new_blob": "fe4be49aebe69dac2528d54a78fc0b7d5c3c555c",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/test_dev_paired_performance_fresh.py",
+      "review_notes": "Restore exact original two-node structural dataflow, token/work complete row and current output identity negatives, preserve current native authority/profile and all existing limits. No actual native/model/performance qualification. Exact final Git object fe4be49aebe69dac2528d54a78fc0b7d5c3c555c.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "5580d3d9612354d7734b34577a67088704c8ed2fd6dede553f00fb3245865238",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: scripts/test_dev_paired_performance_fresh.py",
+          "sha256": "9f78be2d711df400431d967b408c744d4fd7e21ac3f5957146c761bed89300af"
+        },
+        {
+          "scope": "Current dataflow26",
+          "sha256": "997941ec627a31a84dfdfa3560e2b05408153ee86f9551bd4de4552611e629b8"
+        }
+      ]
+    },
     "scripts/test_dev_runtime_artifact_original_races.py": {
       "new_blob": "817914329c98c7a8de5592208f0cd14051350c6a",
       "old_blob": null,
@@ -11813,6 +12509,82 @@
         {
           "scope": "Actual V3 original4",
           "sha256": "9699cd8fc9477ad4d3369fd8b1f726cf6bdec30ab93eb2733629930c0a41890d"
+        }
+      ]
+    },
+    "scripts/test_pft_candidate_readback.py": {
+      "new_blob": "7c34d20d914391e4a1a8dbbfad1696e5c7021f75",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/test_pft_candidate_readback.py",
+      "review_notes": "Exact original bounded public synthetic PFT readers and four tests/scope documentation, nine exact separately retained public synthetic fixture files. Original pure structural 50 actual with FIFO and same-size rewrite refusals. No private original bundle, native PFT or model/production qualification. Exact final Git object 7c34d20d914391e4a1a8dbbfad1696e5c7021f75.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "5f79d5800d9e295753bfa59da64bba922cc341d8f3b631dfe509b9bd005855ac",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: scripts/test_pft_candidate_readback.py",
+          "sha256": "042517f5d04db62056f3f235bb86ec6e02b563f6afaf61e9904a4d10d126cc9d"
+        },
+        {
+          "scope": "Actual original PFT synthetic reader50",
+          "sha256": "f9fa7c08e548f42e625b3d56ec70f7455b1c7c21d007ce0eaeda85ce25ea1c7d"
+        }
+      ]
+    },
+    "scripts/test_pft_file_inputs.py": {
+      "new_blob": "ad74f7ebb4113e66b4b33f1cd14098eb5d4def65",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/test_pft_file_inputs.py",
+      "review_notes": "Exact original bounded public synthetic PFT readers and four tests/scope documentation, nine exact separately retained public synthetic fixture files. Original pure structural 50 actual with FIFO and same-size rewrite refusals. No private original bundle, native PFT or model/production qualification. Exact final Git object ad74f7ebb4113e66b4b33f1cd14098eb5d4def65.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "5c8439f02853871f0ea072f5ee8982b834938445a34439d18a6069d2e8e037b2",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: scripts/test_pft_file_inputs.py",
+          "sha256": "e78b73c23e5b63c05315c6d3eda335af541a5ec8901bcd029375867f9b1fa897"
+        },
+        {
+          "scope": "Actual original PFT synthetic reader50",
+          "sha256": "f9fa7c08e548f42e625b3d56ec70f7455b1c7c21d007ce0eaeda85ce25ea1c7d"
+        }
+      ]
+    },
+    "scripts/test_pft_normal_equation_readback.py": {
+      "new_blob": "cacb7b1aa11b0b9a81e15aa892f0de64598a1ba7",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/test_pft_normal_equation_readback.py",
+      "review_notes": "Exact original bounded public synthetic PFT readers and four tests/scope documentation, nine exact separately retained public synthetic fixture files. Original pure structural 50 actual with FIFO and same-size rewrite refusals. No private original bundle, native PFT or model/production qualification. Exact final Git object cacb7b1aa11b0b9a81e15aa892f0de64598a1ba7.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "41701c38202a8e5f249e1d0feb11dd3a9c77d4bbf13f30f815d2fa9aa0a1794e",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: scripts/test_pft_normal_equation_readback.py",
+          "sha256": "c68f26f8792f3996e4a86e92c6eddc70948450cbf85ad5a7b9a9aa181d77af03"
+        },
+        {
+          "scope": "Actual original PFT synthetic reader50",
+          "sha256": "f9fa7c08e548f42e625b3d56ec70f7455b1c7c21d007ce0eaeda85ce25ea1c7d"
+        }
+      ]
+    },
+    "scripts/test_pft_reference_consumption.py": {
+      "new_blob": "6e0b01a14d883e2a1621838213ca286206b65cd6",
+      "old_blob": null,
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "scripts/test_pft_reference_consumption.py",
+      "review_notes": "Exact original bounded public synthetic PFT readers and four tests/scope documentation, nine exact separately retained public synthetic fixture files. Original pure structural 50 actual with FIFO and same-size rewrite refusals. No private original bundle, native PFT or model/production qualification. Exact final Git object 6e0b01a14d883e2a1621838213ca286206b65cd6.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "8f233ba5104b50836959dd0729a16c124a337fc73354ae173d16a56e95951c9f",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: scripts/test_pft_reference_consumption.py",
+          "sha256": "b4b6197fe084dc6d886348570eb6ddc4b1136f89ae2a9c01fa8976911c17505b"
+        },
+        {
+          "scope": "Actual original PFT synthetic reader50",
+          "sha256": "f9fa7c08e548f42e625b3d56ec70f7455b1c7c21d007ce0eaeda85ce25ea1c7d"
         }
       ]
     },
@@ -12366,6 +13138,29 @@
         {
           "scope": "Actual ordinary Cell artifact transport fixture seven",
           "sha256": "a883039caa52d3b4c9fbc61899ab82f4f012e5fd5bafdd1a6a80622ba1361a75"
+        }
+      ]
+    },
+    "trillionnium/crates/trnm-data-availability/examples/cell_sealed_research_v2/paged/tests.rs": {
+      "new_blob": "23292815dbda2e7a0f5475b537e2f7866a7f240a",
+      "old_blob": "9c97bfd0335d5aa6c5c0854ad9c917681fb0ebe6",
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
+      "path": "trillionnium/crates/trnm-data-availability/examples/cell_sealed_research_v2/paged/tests.rs",
+      "review_notes": "Test-only original paged parser fixture changed to independently source-bounded public synthetic model recipe; old historical held raw never restored, same six original negative names/bodies and additional current positive source network/snapshot check. No production verifier/code changed; prior real missing source fixture failure preserved. Exact final Git object 23292815dbda2e7a0f5475b537e2f7866a7f240a.",
+      "review_scope": "current-source-identity-and-bounded-review",
+      "source_diff_sha256": "cba18cb6988420f3b582d58a4d649cb9868d7e1161eceea0097f697deb2049c3",
+      "validation_receipts": [
+        {
+          "scope": "Exact current source delta review: trillionnium/crates/trnm-data-availability/examples/cell_sealed_research_v2/paged/tests.rs",
+          "sha256": "fc3c06f1ea761e6b3fa25081085c76cb4c1206897284ae757e133811c855aa14"
+        },
+        {
+          "scope": "Current original v2 parser11",
+          "sha256": "ceae1cf035c8c8df8097ca51dd641e0eb9f53d31bf0ca3d7bc5a768f5ae340d6"
+        },
+        {
+          "scope": "Current original paged parser11",
+          "sha256": "16fed8afdc108eabedf8c649b24412b6b1a144799aa021eab86d223291540a70"
         }
       ]
     },
@@ -15561,25 +16356,25 @@
       ]
     },
     "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
-      "new_blob": "e41834cf71daea8b44607aa15de43eed3dfb1856",
+      "new_blob": "47c77db9bf7e353af15555a44cd2ece6e5a475b9",
       "old_blob": "8621d54d02e8b29eb0cde6757bafe2e5baf5968b",
-      "origin_commit": "467f820b8317de1974ffc6d6ec099a9c5ed1ca72",
+      "origin_commit": "abeabc374fdb00bdee76f59a79b9f9089d690404",
       "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
-      "review_notes": "Original generated exact current native inventory from actual combined source and two new research config paths; original generator and --check pass, no host/private inputs. Exact final Git object e41834cf71daea8b44607aa15de43eed3dfb1856.",
+      "review_notes": "Original generated exact inventory current standalone private source config one added row, original --check actual pass and whole pinned workspace fmt actual pass. No host/private source inventory. Exact final Git object 47c77db9bf7e353af15555a44cd2ece6e5a475b9.",
       "review_scope": "current-source-identity-and-bounded-review",
-      "source_diff_sha256": "252d242ede16edfc871298913434432b094066a87ee1ea6f9ceb153bfa83fb33",
+      "source_diff_sha256": "2c50125cf73ae5cd32421a900a96d9b60c7c7bb981b2309396bbd361acab301c",
       "validation_receipts": [
         {
           "scope": "Exact current source delta review: trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
-          "sha256": "7fef93393147c9d37e61703fde7fd4186e770af623e6d3f0fa03ed5381ceaf86"
+          "sha256": "e2f1c67ad57c2a7032f7d463f057a8e8c27d63b14ab2a1ff71d5b362019d9981"
         },
         {
-          "scope": "Current generated inventory check",
-          "sha256": "e49a78ce373f830cfc5e81778bcd81b80531e94ded5dbfca08c7a2a4a8ef729e"
+          "scope": "Current inventory check",
+          "sha256": "38a4fb8c5d273ee81f5caf61650bd39f54753b907bf96a028ef1ae933a434b84"
         },
         {
-          "scope": "Current pinned whole fmt",
-          "sha256": "af0be8add60d51b8c4857c40d573c34823af1f13e696798ce27edd1ec8d00906"
+          "scope": "Current whole pinned fmt",
+          "sha256": "49cbeff0d00a8e32e91e34755fbdd3d8aed6513a221d220f665ad82654068451"
         }
       ]
     },
