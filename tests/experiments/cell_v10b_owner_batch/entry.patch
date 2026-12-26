@@ -1,0 +1,192 @@
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3.rs
+@@ -225,31 +225,35 @@
+         self.plan.content.version().verify_for_loader(expected)
+     }
+ 
+-    fn reserve_member(&mut self, index: usize) -> CellResultV1<()> {
+-        let binding = self
+-            .plan
+-            .transport
+-            .bindings
+-            .get(index)
+-            .ok_or(CellErrorV1::Invalid("BEP52 content member index"))?;
+-        let bytes = binding
+-            .manifest()
+-            .size()
+-            .checked_mul(2)
+-            .ok_or(CellErrorV1::Invalid("BEP52 content member byte overflow"))?;
+-        let chunks = (binding.manifest().chunks().len() as u64)
+-            .checked_mul(2)
+-            .ok_or(CellErrorV1::Invalid("BEP52 content member chunk overflow"))?;
+-        require(
+-            self.members.attempts < self.limits.max_member_attempts
+-                && bytes <= self.limits.max_member_scan_bytes - self.members.reserved_scan_bytes
+-                && chunks <= self.limits.max_member_scan_chunks - self.members.reserved_scan_chunks,
+-            "BEP52 content remaining member-work budget",
+-        )?;
+-        // All admission checks precede mutation and the first cache/socket I/O.
+-        self.members.attempts += 1;
+-        self.members.reserved_scan_bytes += bytes;
+-        self.members.reserved_scan_chunks += chunks;
++    fn reserve_members(&mut self, indices: impl IntoIterator<Item = usize>) -> CellResultV1<()> {
++        let mut debit = self.members;
++        for index in indices {
++            let binding = self
++                .plan
++                .transport
++                .bindings
++                .get(index)
++                .ok_or(CellErrorV1::Invalid("BEP52 content member index"))?;
++            let bytes = binding
++                .manifest()
++                .size()
++                .checked_mul(2)
++                .ok_or(CellErrorV1::Invalid("BEP52 content member byte overflow"))?;
++            let chunks = (binding.manifest().chunks().len() as u64)
++                .checked_mul(2)
++                .ok_or(CellErrorV1::Invalid("BEP52 content member chunk overflow"))?;
++            require(
++                debit.attempts < self.limits.max_member_attempts
++                    && bytes <= self.limits.max_member_scan_bytes - debit.reserved_scan_bytes
++                    && chunks <= self.limits.max_member_scan_chunks - debit.reserved_scan_chunks,
++                "BEP52 content remaining member-work budget",
++            )?;
++            // All admission checks precede mutation and the first cache/socket I/O.
++            debit.attempts += 1;
++            debit.reserved_scan_bytes += bytes;
++            debit.reserved_scan_chunks += chunks;
++        }
++        self.members = debit;
+         Ok(())
+     }
+ 
+@@ -262,7 +266,7 @@
+         peers: CellBep52ReleaseParallelPeersV1<'_>,
+     ) -> CellResultV1<CellBep52StorageParallelFetchReportV1> {
+         self.current(expected_plan, expected)?;
+-        self.reserve_member(index)?;
++        self.reserve_members([index])?;
+         let result = fetch_cell_bep52_storage_parallel_with_content_v2(
+             store,
+             &self.plan.transport.bindings[index],
+@@ -276,6 +280,42 @@
+         let report = result?;
+         self.members.completed += 1;
+         Ok(report)
++    }
++
++    /// Experimental local batch. Reserve all declared member scans together
++    /// before cache or socket I/O. Once admitted, keep every debit on failure.
++    /// Completed per-member checks remain counted even if a later member fails.
++    /// A separate verify_complete call is still required for the full version.
++    #[cfg(unix)]
++    pub fn fetch_members_scheduled(
++        &mut self,
++        store: &CellStoreV1,
++        expected_plan: [u8; 64],
++        expected: &CellVersionLoaderContextV1<'_>,
++        members: &[CellBep52ReleaseScheduledMemberV1<'_>],
++        schedule: CellBep52ReleaseMemberScheduleV1,
++    ) -> CellResultV1<CellBep52ReleaseScheduleReportV1> {
++        self.current(expected_plan, expected)?;
++        require(
++            members.len() <= self.plan.transport.bindings.len()
++                && members.windows(2).all(|pair| pair[0].index < pair[1].index),
++            "BEP52 content canonical member selection",
++        )?;
++        self.reserve_members(members.iter().map(|m| m.index))?;
++        let before = self.usage().completed_fetches;
++        let result = self.transport.fetch_members_pinned(
++            store,
++            self.plan.transport.commitment(),
++            expected,
++            members,
++            schedule,
++            Some(&self.pinned),
++        );
++        self.current(expected_plan, expected)?;
++        // This one transport is exclusively borrowed for the batch. Its counter
++        // only advances after full pinned verification of a member.
++        self.members.completed += self.usage().completed_fetches - before;
++        result
+     }
+ 
+     /// Always re-read the entire canonical model/environment union. Actual
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/members.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/members.rs
+@@ -81,6 +81,18 @@
+         members: &[CellBep52ReleaseScheduledMemberV1<'_>],
+         schedule: CellBep52ReleaseMemberScheduleV1,
+     ) -> CellResultV1<CellBep52ReleaseScheduleReportV1> {
++        self.fetch_members_pinned(store, expected_plan, expected, members, schedule, None)
++    }
++
++    pub(super) fn fetch_members_pinned(
++        &mut self,
++        store: &CellStoreV1,
++        expected_plan: [u8; 64],
++        expected: &CellVersionLoaderContextV1<'_>,
++        members: &[CellBep52ReleaseScheduledMemberV1<'_>],
++        schedule: CellBep52ReleaseMemberScheduleV1,
++        content: Option<&PinnedCellVersionContentV2<'_>>,
++    ) -> CellResultV1<CellBep52ReleaseScheduleReportV1> {
+         self.current(expected_plan, expected)?;
+         require(
+             members.len() <= self.plan.bindings.len()
+@@ -97,6 +109,7 @@
+                     .ok_or(CellErrorV1::Invalid("BEP52 release member index"))?;
+                 Ok(ScheduledMemberInput {
+                     binding,
++                    content,
+                     endpoints: member.peers.endpoints,
+                     local_peer_id: member.peers.local_peer_id,
+                     policy: member.peers.policy,
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/members.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/members.rs
+@@ -10,9 +10,10 @@
+ 
+ use super::*;
+ 
+-#[derive(Clone, Copy, Debug)]
++#[derive(Clone, Copy)]
+ pub(in crate::cell) struct ScheduledMemberInput<'a> {
+     pub binding: &'a CellBep52StorageBindingV2,
++    pub content: Option<&'a PinnedCellVersionContentV2<'a>>,
+     pub endpoints: &'a [SocketAddr],
+     pub local_peer_id: [u8; 20],
+     pub policy: CellBep52StorageParallelismV1,
+@@ -80,8 +81,13 @@
+         session: &mut CellBep52PeerSessionV1,
+     ) -> CellResultV1<Self> {
+         let began = Instant::now();
+-        let (missing, report) =
+-            prepare_fetch_pinned(store, input.binding, None, input.endpoints, session)?;
++        let (missing, report) = prepare_fetch_pinned(
++            store,
++            input.binding,
++            input.content,
++            input.endpoints,
++            session,
++        )?;
+         let pending = if missing.is_empty() {
+             Vec::new()
+         } else {
+@@ -180,7 +186,7 @@
+                     let chunk = peer.chunk.as_ref().unwrap();
+                     verify_pinned_storage_chunk(
+                         binding,
+-                        None,
++                        self.input.content,
+                         chunk.index as usize,
+                         &chunk.bytes,
+                         session.deadline(),
+@@ -254,7 +260,7 @@
+         }
+         // Original per-member complete-byte check. The release's separately
+         // metered full-version readback remains unchanged and required.
+-        verify_complete_pinned(store, self.input.binding, None, session)?;
++        verify_complete_pinned(store, self.input.binding, self.input.content, session)?;
+         session.record_completed_fetch()?;
+         Ok(ScheduledMemberResult {
+             position: self.position,

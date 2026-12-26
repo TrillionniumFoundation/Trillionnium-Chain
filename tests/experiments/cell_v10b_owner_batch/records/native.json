@@ -1,0 +1,50 @@
+{
+  "clippy": "clippy 0.1.95 (59807616e1 2026-04-14)",
+  "fixtures": {
+    "formal/pon-nakamoto-v1/vectors/cell-complete-version-v1.json": "12be018a805506efc4f8dc9ba47186f7c95a67565e29d1f611429d6b199e0bc1",
+    "formal/pon-nakamoto-v1/vectors/cell-dependency-closure-v1.json": "249a5070ae5361cceb995505bab14aed3e00b3953be7203b55d614c79f4bb4e3",
+    "formal/pon-nakamoto-v1/vectors/cell-discovery-epoch-v3.json": "b563eb566cd1aafaab05eaeb77fd805b2bfca087771dfa04119ce8b26b5d3d55",
+    "formal/pon-nakamoto-v1/vectors/cell-model-root-v1.json": "2ebfd36fb7e75f1f63fb42f676eacbe2e097ee87c2108aafc85ea30ed913873d",
+    "formal/pon-nakamoto-v1/vectors/cell-storage-owner-vectors-v1.json": "1c705da485adafc4dc218193a9a7c24a2bba6b7723b0ae5353d48dcb8bbbf2a9",
+    "formal/pon-nakamoto-v1/vectors/cell-version-content-v2.json": "919bdc2354f3d60a85b0f804eaf0700c0dd7ea06c4b7cc1f62c449e039fe0f56",
+    "formal/pon-nakamoto-v1/vectors/cell-version-retention-v3.json": "6bbae88790796cc5f4953fcd368fc13ea4614f8f38f50159e9b73758ae5f9c96",
+    "tests/fixtures/cell-content-graph-v3/vectors.json": "ca92c1c1436a340794e5e8b339cae04d47771dc3ef408d2008c3db6cad3945b8"
+  },
+  "lint_exit": 0,
+  "log": [
+    "test cell::bep52_peer::release::content_v3::tests::complete_strong_nine_real_tcp_members_keep_one_owner_and_full_readback ... ok",
+    "test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_all_cached_members_still_exhaust_finite_attempts_without_network ... ok",
+    "test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_cached_byte_allowance_is_shared_across_members_and_failures ... ok",
+    "test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_cancellation_after_actual_checked_bytes_is_latched_across_retry ... ok",
+    "test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_missing_environment_failed_retry_keeps_full_charge_then_refuses_before_io ... ok",
+    "test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_original_deadline_expires_after_actual_progress_without_renewal ... ok",
+    "test cell::bep52_peer::release::content_v3::tests::controls::complete_strong_readback_byte_refusal_preserves_pre_io_attempt_semantics ... ok",
+    "test cell::bep52_peer::release::tests::member_schedule_positive::cache_complete_and_empty_batches_finish_once_without_new_transport ... ok",
+    "test cell::bep52_peer::release::tests::member_schedule_positive::shared_chunk_members_reuse_verified_bytes_after_prior_completion ... ok",
+    "test cell::bep52_peer::release::tests::member_schedule_positive::shared_endpoint_serializes_and_idle_work_reaches_permanent_completion ... ok",
+    "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 1105 filtered out; finished in 2.80s"
+  ],
+  "ml_dsa": "0f049263ffe91a4c1834dc6ef747a4f3c9bbf98be58bd04df5658d2b5ff99ca1",
+  "rust_files": 255,
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "script": "a0e6a0550599fd0dc314397520263afcbf4bb8dfd4506327d5635d7fea8776a1",
+  "selected": [
+    "cell::bep52_peer::release::content_v3::tests::complete_strong_nine_real_tcp_members_keep_one_owner_and_full_readback",
+    "cell::bep52_peer::release::content_v3::tests::controls::complete_strong_all_cached_members_still_exhaust_finite_attempts_without_network",
+    "cell::bep52_peer::release::content_v3::tests::controls::complete_strong_cached_byte_allowance_is_shared_across_members_and_failures",
+    "cell::bep52_peer::release::content_v3::tests::controls::complete_strong_cancellation_after_actual_checked_bytes_is_latched_across_retry",
+    "cell::bep52_peer::release::content_v3::tests::controls::complete_strong_missing_environment_failed_retry_keeps_full_charge_then_refuses_before_io",
+    "cell::bep52_peer::release::content_v3::tests::controls::complete_strong_original_deadline_expires_after_actual_progress_without_renewal",
+    "cell::bep52_peer::release::content_v3::tests::controls::complete_strong_readback_byte_refusal_preserves_pre_io_attempt_semantics",
+    "cell::bep52_peer::release::tests::member_schedule_positive::cache_complete_and_empty_batches_finish_once_without_new_transport",
+    "cell::bep52_peer::release::tests::member_schedule_positive::shared_chunk_members_reuse_verified_bytes_after_prior_completion",
+    "cell::bep52_peer::release::tests::member_schedule_positive::shared_endpoint_serializes_and_idle_work_reaches_permanent_completion"
+  ],
+  "sources": {
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3.rs": "4a4091ec984b45130188dea06c033b100b347e13097288e4e67b025081c5c931",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/members.rs": "56485cc6383452848abceca7fa8f3b7be0d405881a6203a768ff1033e061f2f0",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/members.rs": "9e228407af6745c3b244de9a505a3a89e28cb58ce39381e7ceb3437a0491d932"
+  },
+  "test_exit": 0,
+  "unit_binary": "07b88744c4be5d1fcecd54a17e2f2a7500f7bfe49f055e1c5cefe3158ed2a3e3"
+}
