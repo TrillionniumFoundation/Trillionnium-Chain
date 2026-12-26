@@ -1,0 +1,243 @@
+{
+  "controls": {
+    "best_single": [
+      19,
+      2,
+      2
+    ],
+    "current": [
+      18,
+      2,
+      0
+    ],
+    "historical_first": [
+      24,
+      2,
+      2
+    ],
+    "historical_neutral": [
+      25,
+      2,
+      2
+    ],
+    "historical_second": [
+      25,
+      2,
+      2
+    ],
+    "mean_merge": [
+      19,
+      2,
+      2
+    ],
+    "pooled": [
+      19,
+      2,
+      2
+    ]
+  },
+  "final_use": null,
+  "historical_remaining_limits": [
+    6,
+    1,
+    0
+  ],
+  "histories": 3,
+  "independent_gain": null,
+  "models": {
+    "all185": {
+      "artifact": "79417e01c542861827208c9a1ffe0865af803d38e86e8535aba194b3cbc58fdb",
+      "correct": [
+        25,
+        6,
+        6
+      ],
+      "corrections": 41,
+      "visits": 185
+    },
+    "all72": {
+      "artifact": "ab77a44d64bcdcf011ff20c207fddb4b6ff4db11171a7b01f2e564fcd1d4ec58",
+      "correct": [
+        24,
+        2,
+        2
+      ],
+      "corrections": 28,
+      "visits": 72
+    },
+    "both72": {
+      "artifact": "807bfce6462ada9b5a42097a9dad132a1f80de5c8d5d88238884bea6f9c29b83",
+      "correct": [
+        7,
+        6,
+        6
+      ],
+      "corrections": 32,
+      "visits": 72
+    },
+    "new72": {
+      "artifact": "0185e1916f8690cae10a1b508344cf4543ac4bb2b4af4f6484a77d8044692a49",
+      "correct": [
+        6,
+        0,
+        6
+      ],
+      "corrections": 5,
+      "visits": 72
+    },
+    "old72": {
+      "artifact": "1b87e927c1d0e5c4fc6718fdea53a511744abfc19a1607c3a264d58d6747a95e",
+      "correct": [
+        6,
+        6,
+        0
+      ],
+      "corrections": 6,
+      "visits": 72
+    }
+  },
+  "packet_bytes_per_history": 9412968,
+  "packets_per_history": 190,
+  "permutations": {
+    "all_pairs": {
+      "alternate": {
+        "both_perfect": 326168,
+        "new_perfect": 400564,
+        "orders": 518400,
+        "positive": 484244
+      },
+      "concatenate": {
+        "both_perfect": 410584,
+        "new_perfect": 464236,
+        "orders": 518400,
+        "positive": 480360
+      }
+    },
+    "diagonal": {
+      "alternate": {
+        "corrections": [
+          14,
+          31
+        ],
+        "dense_checks": 17,
+        "orders": 720,
+        "perfect_both": 720,
+        "perfect_new": 720,
+        "points": [
+          [
+            6,
+            6,
+            720
+          ]
+        ],
+        "positive": 720
+      },
+      "concatenate": {
+        "corrections": [
+          12,
+          47
+        ],
+        "dense_checks": 17,
+        "orders": 720,
+        "perfect_both": 538,
+        "perfect_new": 630,
+        "points": [
+          [
+            2,
+            2,
+            42
+          ],
+          [
+            2,
+            3,
+            6
+          ],
+          [
+            3,
+            2,
+            26
+          ],
+          [
+            3,
+            6,
+            4
+          ],
+          [
+            4,
+            2,
+            4
+          ],
+          [
+            4,
+            5,
+            2
+          ],
+          [
+            4,
+            6,
+            16
+          ],
+          [
+            5,
+            5,
+            8
+          ],
+          [
+            5,
+            6,
+            72
+          ],
+          [
+            6,
+            5,
+            2
+          ],
+          [
+            6,
+            6,
+            538
+          ]
+        ],
+        "positive": 648
+      },
+      "new": {
+        "corrections": [
+          3,
+          7
+        ],
+        "dense_checks": 17,
+        "orders": 720,
+        "perfect_both": 0,
+        "perfect_new": 720,
+        "points": [
+          [
+            0,
+            6,
+            720
+          ]
+        ],
+        "positive": 720
+      }
+    },
+    "gram_input": "cd4e222264d5f8cfd2c119073efda5d8ac02d717a11be040f8bbe5f578e5ee73",
+    "retained": "ac5b2975c08195239b539a6890c8858fbc546010f774df218696f265ed8d249a",
+    "source": "0d6a505720a71a499ab539db23f085e5367261993700a57ceaa80caf184fd9e6"
+  },
+  "production_activation": false,
+  "runs": 6,
+  "score_graphs": 12528,
+  "second_releases": {
+    "all185": "d2de918c336939abecb8682164e36806917759498791a340152c4511707ab3c7",
+    "both72": "6e89033d968a907af1cfc2a8f0146c1d2078732238b7116bbbc4d9a05fe28862",
+    "new72": "18fb2e831f2a809cc6476a3d33ba53eecb097a111c5bf3b0f6e25d21c2b512ab"
+  },
+  "shared_first_release": "fbdca77d361ac9a5975f3dd3813e2836f276cba4153d9e5c68559eea04a22925",
+  "wall_ns": [
+    29132879982,
+    30585524332,
+    41564067316,
+    49654666281,
+    52743905094,
+    27952270203
+  ]
+}
