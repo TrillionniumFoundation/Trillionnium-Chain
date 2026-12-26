@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "<binary>",
+    "--exact",
+    "--test-threads=1",
+    "store::continuity_tests::actual_capacity_reclaimed_after_refund_admits_new_account_and_reorganizes"
+  ],
+  "binary_sha256": "a91e6c568a24d842ea755d9415519349961bd2b90aebe41b0636045ea42ad4b9",
+  "commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "native_exit": 0,
+  "observed_state_transitions_including_initial": 62,
+  "reader_exit": 0,
+  "samples_sha256": "a5e478e978411a6cb38b6f2851e629ae3436a3a7c31bd45c461a46d0d77056e9",
+  "selector": "store::continuity_tests::actual_capacity_reclaimed_after_refund_admits_new_account_and_reorganizes",
+  "stop_reason": null,
+  "test_log_sha256": "3fcb714b401bd0be51e25fbbea5d8633551a59f7d7a3200b50655d22f23fa3fe",
+  "test_passed": true,
+  "wall_seconds": 1104.671
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "case": 1,
+    "direct_capacity_report_heights_if_original_reaches_final_assertions": [
+      0,
+      20,
+      20,
+      21,
+      21
+    ],
+    "direct_capacity_report_internal_hashes_excluding_forks": 78677503,
+    "direct_straight_extensions": 21,
+    "full_root_ordinary_node_hashes_max": 15736458,
+    "full_root_ordinary_node_hashes_min": 15731677,
+    "genesis_and_main_key_value_bytes_max": 6230614,
+    "genesis_and_main_key_value_bytes_min": 6227114,
+    "historical_material_payload_limit": 2097152,
+    "minimum_immutable_bytes": 6223070,
+    "postwrite_child_delta_rows": 465,
+    "postwrite_child_history_iterations": 231,
+    "scope": "Logical work on the straight chain only. Counts derive from the Legacy pre-128-block child readback and explicit reference roots in the original capacity_report calls. No CPU samples, cycle count, network rate or cache-hit assumption."
+  },
+  {
+    "case": 2,
+    "direct_capacity_report_heights_if_original_reaches_final_assertions": [
+      22,
+      23
+    ],
+    "direct_capacity_report_internal_hashes_excluding_forks": 31472930,
+    "direct_straight_extensions": 23,
+    "full_root_ordinary_node_hashes_max": 15736470,
+    "full_root_ordinary_node_hashes_min": 15731443,
+    "genesis_and_main_key_value_bytes_max": 6230881,
+    "genesis_and_main_key_value_bytes_min": 6227019,
+    "historical_material_payload_limit": 2097152,
+    "minimum_immutable_bytes": 6223070,
+    "postwrite_child_delta_rows": 614,
+    "postwrite_child_history_iterations": 276,
+    "scope": "Logical work on the straight chain only. Counts derive from the Legacy pre-128-block child readback and explicit reference roots in the original capacity_report calls. No CPU samples, cycle count, network rate or cache-hit assumption."
+  }
+]

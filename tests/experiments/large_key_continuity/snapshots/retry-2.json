@@ -1,0 +1,512 @@
+{
+  "active": {
+    "generation": 22,
+    "height": 22,
+    "keys": 65536,
+    "row_digest": "5c2a797d16fc4783a484655edb3b26545a6aa351222a45d6a75fe2f2161b0c86",
+    "slot": 0,
+    "tip": "bcd74f74613a9d87e309be145b5afed8e2a66bae10c00e28e4dfc597aaaa8a15"
+  },
+  "blocks": [
+    {
+      "deltas": [],
+      "height": 0,
+      "id": "6ff41c21242600680f9f11e79f7c268609eaa65959858cb2c6f02d6fb6bc2fcb",
+      "parent": null,
+      "root": "d4ba7e4e96d3f54e6458fc02fa2a6b2bc7d23b15f67b7d857a886f55d64f5a41"
+    },
+    {
+      "deltas": [
+        [
+          "account:79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9",
+          "{\"balance\":10000000,\"nonce\":0}",
+          "{\"balance\":9998545,\"nonce\":1}"
+        ],
+        [
+          "meta:issued",
+          "40000000",
+          "40001000"
+        ],
+        [
+          "quota:634e2b06d57204961a7ec7509c10af553aea9a65718dc667b9b3ab72f9fadf73",
+          null,
+          "{\"consumer\":\"9149a2c9e8a11696f5aefd686c851c27d3311e685640a66f2c1ff1cc13f1a7dc\",\"deadline\":22,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\",\"provider\":\"79ff17be1447f408a50b56fa5816a80d8db8377ae7188f89efc0225303f1ef21\",\"remaining\":1024,\"status\":\"reserved\",\"units\":1}"
+        ],
+        [
+          "reward:6090dd71e3811d1e38efc5669a67cff48102059f677f5d2fa79f2b4bb8789059",
+          null,
+          "{\"amount\":1431,\"maturity\":21,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 1,
+      "id": "9c98630d51d1305cfb3c0639eefdf5b8b88401799e01a0676a32a6f5bb348163",
+      "parent": "6ff41c21242600680f9f11e79f7c268609eaa65959858cb2c6f02d6fb6bc2fcb",
+      "root": "50676f2e26a83b1046d7ce36fa6a500defcde37087b0cd2221940e2b784ca3a2"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40001000",
+          "40002000"
+        ],
+        [
+          "reward:0c0675496f29e698709d456a40ec0042362c63c5f64f8ff25a74118163b0e169",
+          null,
+          "{\"amount\":1000,\"maturity\":22,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 2,
+      "id": "fb93c09c669ae6e71f69ad7ecacf25e369d05a84698bed71a213431cdce4f886",
+      "parent": "9c98630d51d1305cfb3c0639eefdf5b8b88401799e01a0676a32a6f5bb348163",
+      "root": "0720d614e3ecf6edf83478f6b220b90daa1ecab5a1fc9a03f779ceab394e45a1"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40002000",
+          "40003000"
+        ],
+        [
+          "reward:615653c4937781d7d97965bc9142fd4ca4976223fee1884369d3dcf4d838f317",
+          null,
+          "{\"amount\":1000,\"maturity\":23,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 3,
+      "id": "dc4b76e0f00c68171a08517dc0520aa33dbac63525223e275c30f07e9882f930",
+      "parent": "fb93c09c669ae6e71f69ad7ecacf25e369d05a84698bed71a213431cdce4f886",
+      "root": "187a18712794b66434cad318539b7070b2940c01e6dd8880596b0ec357e97181"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40003000",
+          "40004000"
+        ],
+        [
+          "reward:8b0b51d726cdf874c7c34360d19dcb7377494049737431adaa41d1a00619b950",
+          null,
+          "{\"amount\":1000,\"maturity\":24,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 4,
+      "id": "1677e01a868b9afe3dc8854a08212c242534d13857916cdc35734f6c4d075598",
+      "parent": "dc4b76e0f00c68171a08517dc0520aa33dbac63525223e275c30f07e9882f930",
+      "root": "6597ce4823151fe2df6976afbdbe10ceb4204e1fa3b7185400fd103f1d3fd012"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40004000",
+          "40005000"
+        ],
+        [
+          "reward:0d06fb29aee25f5b084d7168243c18c9f7b6352b7704c1e3cbef1f455d6d13ff",
+          null,
+          "{\"amount\":1000,\"maturity\":25,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 5,
+      "id": "dc650166680f11f8c546461b484f4a57eabefb93c04df4a006839939cf4ecbf5",
+      "parent": "1677e01a868b9afe3dc8854a08212c242534d13857916cdc35734f6c4d075598",
+      "root": "1930a47098ce165972193c7b237557216fb9c91e3da741a7af608e987441973f"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40005000",
+          "40006000"
+        ],
+        [
+          "reward:1f51ac8abe3f3d7bf1b7aeb0d6cff91af3b81e91869dc3db37a0b96120e23856",
+          null,
+          "{\"amount\":1000,\"maturity\":26,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 6,
+      "id": "3b30e3b41b3c11dc774540d425ba4da2d1bb129b10afd6d9828a29e506fe0d82",
+      "parent": "dc650166680f11f8c546461b484f4a57eabefb93c04df4a006839939cf4ecbf5",
+      "root": "87d5d6175648e751b41ef82f0aa6a50af166a1b7e67cdf1b6edae6858aadc33d"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40006000",
+          "40007000"
+        ],
+        [
+          "reward:4d74165b9bb65931879dcfdcd84490cd01a8533b2e6476358d29a72e39ab1c43",
+          null,
+          "{\"amount\":1000,\"maturity\":27,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 7,
+      "id": "328fa2650acdfbc07edb0edf2b9f8fda1cb0d6bb38ce04e18efdca6fcb077c90",
+      "parent": "3b30e3b41b3c11dc774540d425ba4da2d1bb129b10afd6d9828a29e506fe0d82",
+      "root": "a5915cd69f5475113e94ca18c302f925686970422fd1f5c49f9c8b7c5143d6c5"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40007000",
+          "40008000"
+        ],
+        [
+          "reward:59744620ebaea7524282d6b249b7dc5d1e63cdb290cb10c447e535fee8a34028",
+          null,
+          "{\"amount\":1000,\"maturity\":28,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 8,
+      "id": "303acaccf139f1b6352cba971c553b38a48938ddc09a15b1498c26d4478d3653",
+      "parent": "328fa2650acdfbc07edb0edf2b9f8fda1cb0d6bb38ce04e18efdca6fcb077c90",
+      "root": "65f82e226c60f1eae3ab4502aec91e2b9e47a64b65ac44889fd7f137f412cbd6"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40008000",
+          "40009000"
+        ],
+        [
+          "reward:e4180ceadb8a28adf39c96da2ab46186a667fe96dc225d1f4aedd0f5fc47f274",
+          null,
+          "{\"amount\":1000,\"maturity\":29,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 9,
+      "id": "d1174a603851c0b3f875817d8463b35b0e280ecb66c45a0357f14ea86bf34be6",
+      "parent": "303acaccf139f1b6352cba971c553b38a48938ddc09a15b1498c26d4478d3653",
+      "root": "e7b53ee134a2bdbadc9c04e7d0168a74d95952a9e019f1492af2dba187f3461b"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40009000",
+          "40010000"
+        ],
+        [
+          "reward:918691458baf38acc52c8e7ff67c8ea6f720a69d0a7c6a6252c5cd155306798e",
+          null,
+          "{\"amount\":1000,\"maturity\":30,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 10,
+      "id": "2d1239f10203fd2b59ec800627fc307bd913332308c62a70113d9c03b2e75254",
+      "parent": "d1174a603851c0b3f875817d8463b35b0e280ecb66c45a0357f14ea86bf34be6",
+      "root": "27858a262af91ffb6470a4a9616223508dca631aa0a4f4cf851ca9d44d2c99e2"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40010000",
+          "40011000"
+        ],
+        [
+          "reward:0ef2279118093c52f44a9400c574989371175f28adec3627ad9c17ce1ef1151a",
+          null,
+          "{\"amount\":1000,\"maturity\":31,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 11,
+      "id": "009e3e6a8d630e14a06358a21d6dd9047b4145cec4785c6f8fd7636dfa1f3016",
+      "parent": "2d1239f10203fd2b59ec800627fc307bd913332308c62a70113d9c03b2e75254",
+      "root": "7207953eace6e5d3f891008197d47ec1ac57dcda21281d103a9f2c914be146ae"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40011000",
+          "40012000"
+        ],
+        [
+          "reward:74e6e6334c7620cc87a793ae34c46f8889cb318e349f7a4dc64790c31a88a997",
+          null,
+          "{\"amount\":1000,\"maturity\":32,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 12,
+      "id": "7471b88844e63f401e53933b5e2526ed179be087b1c13c505deffea9aacdd1c6",
+      "parent": "009e3e6a8d630e14a06358a21d6dd9047b4145cec4785c6f8fd7636dfa1f3016",
+      "root": "89ba2e45e45707a1540f93dd28f3bd6b8c70d1630f55565453f102a1ae49fbfa"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40012000",
+          "40013000"
+        ],
+        [
+          "reward:a43401ae5514adf6d1b2ac3d8e56b16bf45d19eb470732e1ad2a13a511dedfc8",
+          null,
+          "{\"amount\":1000,\"maturity\":33,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 13,
+      "id": "ecb0583e1c23272dd41ed087b86393ff137f5b97cf0f867c76a42943e0910f80",
+      "parent": "7471b88844e63f401e53933b5e2526ed179be087b1c13c505deffea9aacdd1c6",
+      "root": "8402ef544da99f4712cb9c3a32337d509583c76e1bdcaa31380548dc290fc021"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40013000",
+          "40014000"
+        ],
+        [
+          "reward:63e413dfc71099ea7d28a4008708b6540b7aa681883592e99451758c2c901d31",
+          null,
+          "{\"amount\":1000,\"maturity\":34,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 14,
+      "id": "1487962fe6d390f96ee3a18da126d61f3899264b7fa4862ce052e3d8d50028c1",
+      "parent": "ecb0583e1c23272dd41ed087b86393ff137f5b97cf0f867c76a42943e0910f80",
+      "root": "6fef9a35a20715b2b5f9d639d6f5b6991a2485676f6aa0f60ee0259ce9667838"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40014000",
+          "40015000"
+        ],
+        [
+          "reward:85bb053bb1886d7246bedf471e01f3bf113c0469587ea630860b0156cb05b844",
+          null,
+          "{\"amount\":1000,\"maturity\":35,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 15,
+      "id": "dec3803ab2beb9e1d5d18aad405baaedb38ed9f12c733c015200b77054fe83c8",
+      "parent": "1487962fe6d390f96ee3a18da126d61f3899264b7fa4862ce052e3d8d50028c1",
+      "root": "f39552389bf5d504f99bb7c70b24078cf1491847ccf5f05c670ed3c91b51358f"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40015000",
+          "40016000"
+        ],
+        [
+          "reward:0ad4bd9f70b4f474fe2a26e0d5c3262b5e5265cdba8595ea30bd11cf5ae066cc",
+          null,
+          "{\"amount\":1000,\"maturity\":36,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 16,
+      "id": "073578bc25f6787ff239f1cc1cd15b0a31aae080e249a7998c3762b107877bb0",
+      "parent": "dec3803ab2beb9e1d5d18aad405baaedb38ed9f12c733c015200b77054fe83c8",
+      "root": "0d91ea4301a7bfe48198f2122485776088cfb371a2c7d91d558d8e3b2f3f2034"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40016000",
+          "40017000"
+        ],
+        [
+          "reward:10ca23804c79f7bb637fb797f0410ad768ace59efbda87afb31b8db7c066cbc5",
+          null,
+          "{\"amount\":1000,\"maturity\":37,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 17,
+      "id": "9392d768c927b53b85ccadb9c13f2832e974367acef96070d4e5c99fed1fd3c1",
+      "parent": "073578bc25f6787ff239f1cc1cd15b0a31aae080e249a7998c3762b107877bb0",
+      "root": "b235b876e679eb4ece43fbe9288ce28d5606115c6467617c6ee526bbeeebde62"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40017000",
+          "40018000"
+        ],
+        [
+          "reward:bb0d8d0a2d8eb32da3c8ecbfb897e353e18d7fa04961ebda2e606ccc913653fd",
+          null,
+          "{\"amount\":1000,\"maturity\":38,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 18,
+      "id": "2472e6ebe6ef00a5dad0c3f5a401d3ae34ec95662055815acb3ffd37b6a691b9",
+      "parent": "9392d768c927b53b85ccadb9c13f2832e974367acef96070d4e5c99fed1fd3c1",
+      "root": "9b2b1834feb517f32cf3244f66a2122d95540531bcbdfa6362509e344f08ffcf"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40018000",
+          "40019000"
+        ],
+        [
+          "reward:568948243bece75d118d1ea0d65e86d84f7387ba88f0b895a454f7cf6df797e2",
+          null,
+          "{\"amount\":1000,\"maturity\":39,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 19,
+      "id": "4dfa8ec8e5a4f7d22169af4b1b44930aa8916e57bf44e38222ac1dc165038f7f",
+      "parent": "2472e6ebe6ef00a5dad0c3f5a401d3ae34ec95662055815acb3ffd37b6a691b9",
+      "root": "033a05d1ba752204e3d9e42f5f5d93c51515660f009c30cbab27e047aaa44555"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40019000",
+          "40020000"
+        ],
+        [
+          "reward:f576939b54756502201d51a1695cb881ffa7e4213ab7cac5326e841572fcce27",
+          null,
+          "{\"amount\":1000,\"maturity\":40,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 20,
+      "id": "3856f16694c94f14f3af2ca2fca3fdf4a65c7483f9f8c45f8afc8ef61078d08e",
+      "parent": "4dfa8ec8e5a4f7d22169af4b1b44930aa8916e57bf44e38222ac1dc165038f7f",
+      "root": "c60a10efbf1ca033543b489feeed5cac50fe8d0e4d8cbc2e0f741773a6f13849"
+    },
+    {
+      "deltas": [
+        [
+          "account:79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9",
+          "{\"balance\":9998545,\"nonce\":1}",
+          "{\"balance\":9999976,\"nonce\":1}"
+        ],
+        [
+          "meta:issued",
+          "40020000",
+          "40021000"
+        ],
+        [
+          "reward:6090dd71e3811d1e38efc5669a67cff48102059f677f5d2fa79f2b4bb8789059",
+          "{\"amount\":1431,\"maturity\":21,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}",
+          null
+        ],
+        [
+          "reward:6554f5f79e73cc2e96809f6a756ecbbfdf0166f4d21f7fe0770510f5988635ca",
+          null,
+          "{\"amount\":1000,\"maturity\":41,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 21,
+      "id": "1fa88f2224c789f884b41534c59dd32148d357573201873e66e54e1c6c0e8a34",
+      "parent": "3856f16694c94f14f3af2ca2fca3fdf4a65c7483f9f8c45f8afc8ef61078d08e",
+      "root": "2dc452392cc7f0740cec0ec374eb11a48f824f3bb6ceb19cd017e00780b49356"
+    },
+    {
+      "deltas": [
+        [
+          "account:79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9",
+          "{\"balance\":9999976,\"nonce\":1}",
+          "{\"balance\":10002000,\"nonce\":1}"
+        ],
+        [
+          "meta:issued",
+          "40021000",
+          "40022000"
+        ],
+        [
+          "quota:634e2b06d57204961a7ec7509c10af553aea9a65718dc667b9b3ab72f9fadf73",
+          "{\"consumer\":\"9149a2c9e8a11696f5aefd686c851c27d3311e685640a66f2c1ff1cc13f1a7dc\",\"deadline\":22,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\",\"provider\":\"79ff17be1447f408a50b56fa5816a80d8db8377ae7188f89efc0225303f1ef21\",\"remaining\":1024,\"status\":\"reserved\",\"units\":1}",
+          "{\"consumer\":\"9149a2c9e8a11696f5aefd686c851c27d3311e685640a66f2c1ff1cc13f1a7dc\",\"deadline\":22,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\",\"provider\":\"79ff17be1447f408a50b56fa5816a80d8db8377ae7188f89efc0225303f1ef21\",\"remaining\":0,\"status\":\"expired\",\"units\":1}"
+        ],
+        [
+          "reward:0c0675496f29e698709d456a40ec0042362c63c5f64f8ff25a74118163b0e169",
+          "{\"amount\":1000,\"maturity\":22,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}",
+          null
+        ],
+        [
+          "reward:6d0f4e57b57d04ae39f670e454722ced2b13e5bf29d4883825d5dee5e1004e4a",
+          null,
+          "{\"amount\":1000,\"maturity\":42,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 22,
+      "id": "bcd74f74613a9d87e309be145b5afed8e2a66bae10c00e28e4dfc597aaaa8a15",
+      "parent": "1fa88f2224c789f884b41534c59dd32148d357573201873e66e54e1c6c0e8a34",
+      "root": "3194c6ec3dc76bab0e0c678bdc7af92474e88cc9a173d13c6e7e7faac4d5304f"
+    }
+  ],
+  "canonical_snapshot_sha256": "ea310da54fcbb905f9fadfb8227773a925495d025ae495e383e9dadd560f58b9",
+  "case": 2,
+  "commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "dormant_keys": 65506,
+  "genesis_seed": {
+    "account:79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9": {
+      "balance": 10000000,
+      "nonce": 0
+    },
+    "account:79ff17be1447f408a50b56fa5816a80d8db8377ae7188f89efc0225303f1ef21": {
+      "balance": 10000000,
+      "nonce": 0
+    },
+    "account:9149a2c9e8a11696f5aefd686c851c27d3311e685640a66f2c1ff1cc13f1a7dc": {
+      "balance": 10000000,
+      "nonce": 0
+    },
+    "account:bcf78c3e466a88caea8cf400afcf0dbe72054b679a4c78d49f293c08912afbf8": {
+      "balance": 10000000,
+      "nonce": 0
+    },
+    "consensus-maintenance-v1": {
+      "hardness_accepted": false,
+      "input": "9d51fe80a7d1cb71c735598e5a03fff8951e16a7132469b1ea5fcd45464dd824",
+      "matrix_task": "c982eea0545c228d0bf48d6d06e623020b4031f2ba79da56cc6bdccde2c63496",
+      "model": "5506bf91861cf3181a3e031eecab5640d2002bb1de361b02e8666b19f7544d98",
+      "network": "c2038f60bc15110ba112f1336b764a562c871553a1a36f313f5a14b4d9f53c47",
+      "parameters": "30263270f2bcaf5344a6533c102f33260f6bcd9eb14b32838534ce3f464460af",
+      "policy": "8f06dcff4f18bd96915039eef7d708028f25cc79674f66d46400724b740a6567",
+      "purpose": "ledger-continuity-maintenance",
+      "schema": "genesis-consensus-maintenance-v1",
+      "source": "genesis-public-deterministic-maintenance-v1",
+      "useful_model_work_accepted": false,
+      "useful_output_credit": 0
+    },
+    "meta:issued": 40000000,
+    "model:current": "0000000000000000000000000000000000000000000000000000000000000000",
+    "qualified-demand-generation-v2": 1,
+    "qualified-demand-slot-v2:00": {
+      "bound_input": "2e33e5ef5bd2200ec38396e0bad7c49007f807fa258cf98b93f11cf602ff371b",
+      "bound_meter": "c9b47ac63ec7e079e48b1124bbea0385e79167e8093d93703361fd53a4f814de",
+      "bound_model": "37f426571994dc77eec8026c88913bc662ea044dd616f1dce82a92148e8b05bd",
+      "bound_task": "56dac087e1241f23d72e47421fee9b439d9c8e4ad7eab89598ed46f8c6e61f34",
+      "lease": "51444c3202000001c2038f60bc15110ba112f1336b764a562c871553a1a36f313f5a14b4d9f53c4730263270f2bcaf5344a6533c102f33260f6bcd9eb14b32838534ce3f464460affc274f5ce7ff3b51f81e147be76d154aba1a2dcfd431dc32f2a1bc4123900e7a9149a2c9e8a11696f5aefd686c851c27d3311e685640a66f2c1ff1cc13f1a7dc79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9e5f2451e61a5b77782bf8fa6a5f57d8cc247890f8cf315a5ba77d2e871b48c831b09b874dc37d90554fb28d9297c875bb71e9aff4d2356c26bf5bf5fc8efc85023c47981340fc5e564529c821fc53625f1a3732f11a960639e4974c03ef38f5e44add9edfaccd68c44d98bea8b9038935561c5ccf5d978bc94a1d71fa3666bcf010000000000000001000000000000000000000000000000e8030000000000004c040000000000000100000000000000",
+      "opened_height": 0,
+      "output_count": 0,
+      "output_height": null,
+      "output_product": null,
+      "registered_height": 0,
+      "schema": "qualified-demand-slot-record-v2",
+      "source_sequence": 1,
+      "statement": "515741327b522ab1990fb978ca585fab80287a5ca61d9651d3a042222d597e5277da06a2515754310100010101000100c2038f60bc15110ba112f1336b764a562c871553a1a36f313f5a14b4d9f53c4730263270f2bcaf5344a6533c102f33260f6bcd9eb14b32838534ce3f464460af720e2ffe5831daac4df7ac8735600fd2cf048dc06899a021ee21c03163575d0c79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9fc274f5ce7ff3b51f81e147be76d154aba1a2dcfd431dc32f2a1bc4123900e7ac4e56ff652d0734b0c03c234c57647a7d271d10a713d9e9de2ce2a6715a6aa1a37f426571994dc77eec8026c88913bc662ea044dd616f1dce82a92148e8b05bd18709e321b213064fbaeca4825e7f220f635c283053017b619a19fbd28f8e7a82e33e5ef5bd2200ec38396e0bad7c49007f807fa258cf98b93f11cf602ff371b586f875e0dbee53d2abfcdff165155e9abd5971f49bd42c48e0a7a40d91dac7d56dac087e1241f23d72e47421fee9b439d9c8e4ad7eab89598ed46f8c6e61f3423c47981340fc5e564529c821fc53625f1a3732f11a960639e4974c03ef38f5e44add9edfaccd68c44d98bea8b9038935561c5ccf5d978bc94a1d71fa3666bcf1b09b874dc37d90554fb28d9297c875bb71e9aff4d2356c26bf5bf5fc8efc850237e58250453e42a16b4db3a7f2e020932a48feb441b9e47bdc5b104fb1cf0ddc9b47ac63ec7e079e48b1124bbea0385e79167e8093d93703361fd53a4f814de400040004000000001000000000000000000000000000000e8030000000000004c040000000000000000040000000000004000000040000000000000a966135cf3ecf1fab480c7909f36e861ac239d453b40efdfa225fadd8904ff954b88ae9c8f65a4b96da14ca017acaa462247156f1a306328cf097238d429bc00",
+      "statement_id": "63aa41b93a17571bd9f977af13930afe2a086e637cdbc0bce935ae309961576f",
+      "status": "active"
+    }
+  },
+  "phase": "retry",
+  "selector": "store::continuity_tests::actual_capacity_reclaimed_after_refund_admits_new_account_and_reorganizes",
+  "source_sha256": {
+    "native.sqlite": "df8f49e2049d8436077afb7b6e79061232ee33bd51f08f353523e6d37a5c1d98",
+    "native.sqlite-wal": "5cffa160d95e8ccc081e77cd29628a9646770c4b8cb70681126835174d7e0d2c"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "<binary>",
+    "--exact",
+    "--test-threads=1",
+    "store::continuity_tests::actual_65536_key_native_chain_rejects_growth_keeps_nonce_and_reopens"
+  ],
+  "binary_sha256": "a91e6c568a24d842ea755d9415519349961bd2b90aebe41b0636045ea42ad4b9",
+  "commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "native_exit": 0,
+  "observed_state_transitions_including_initial": 43,
+  "reader_exit": 0,
+  "samples_sha256": "a824f7e891f0f282cfc55124708f2e7da9d427adead4cc4bc04394a1c24e6ab0",
+  "selector": "store::continuity_tests::actual_65536_key_native_chain_rejects_growth_keeps_nonce_and_reopens",
+  "stop_reason": null,
+  "test_log_sha256": "dce4268b9eb8ebb0357c9f90470384daa0bda56a87934d06b0259161949684a9",
+  "test_passed": true,
+  "wall_seconds": 624.844
+}

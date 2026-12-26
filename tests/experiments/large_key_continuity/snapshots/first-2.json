@@ -1,0 +1,145 @@
+{
+  "active": {
+    "generation": 3,
+    "height": 3,
+    "keys": 65519,
+    "row_digest": "c4d94a55c979fefce6326b928d3ac07d91f4a5954f39050921fcdba3f3ec5945",
+    "slot": 0,
+    "tip": "dc4b76e0f00c68171a08517dc0520aa33dbac63525223e275c30f07e9882f930"
+  },
+  "blocks": [
+    {
+      "deltas": [],
+      "height": 0,
+      "id": "6ff41c21242600680f9f11e79f7c268609eaa65959858cb2c6f02d6fb6bc2fcb",
+      "parent": null,
+      "root": "d4ba7e4e96d3f54e6458fc02fa2a6b2bc7d23b15f67b7d857a886f55d64f5a41"
+    },
+    {
+      "deltas": [
+        [
+          "account:79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9",
+          "{\"balance\":10000000,\"nonce\":0}",
+          "{\"balance\":9998545,\"nonce\":1}"
+        ],
+        [
+          "meta:issued",
+          "40000000",
+          "40001000"
+        ],
+        [
+          "quota:634e2b06d57204961a7ec7509c10af553aea9a65718dc667b9b3ab72f9fadf73",
+          null,
+          "{\"consumer\":\"9149a2c9e8a11696f5aefd686c851c27d3311e685640a66f2c1ff1cc13f1a7dc\",\"deadline\":22,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\",\"provider\":\"79ff17be1447f408a50b56fa5816a80d8db8377ae7188f89efc0225303f1ef21\",\"remaining\":1024,\"status\":\"reserved\",\"units\":1}"
+        ],
+        [
+          "reward:6090dd71e3811d1e38efc5669a67cff48102059f677f5d2fa79f2b4bb8789059",
+          null,
+          "{\"amount\":1431,\"maturity\":21,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 1,
+      "id": "9c98630d51d1305cfb3c0639eefdf5b8b88401799e01a0676a32a6f5bb348163",
+      "parent": "6ff41c21242600680f9f11e79f7c268609eaa65959858cb2c6f02d6fb6bc2fcb",
+      "root": "50676f2e26a83b1046d7ce36fa6a500defcde37087b0cd2221940e2b784ca3a2"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40001000",
+          "40002000"
+        ],
+        [
+          "reward:0c0675496f29e698709d456a40ec0042362c63c5f64f8ff25a74118163b0e169",
+          null,
+          "{\"amount\":1000,\"maturity\":22,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 2,
+      "id": "fb93c09c669ae6e71f69ad7ecacf25e369d05a84698bed71a213431cdce4f886",
+      "parent": "9c98630d51d1305cfb3c0639eefdf5b8b88401799e01a0676a32a6f5bb348163",
+      "root": "0720d614e3ecf6edf83478f6b220b90daa1ecab5a1fc9a03f779ceab394e45a1"
+    },
+    {
+      "deltas": [
+        [
+          "meta:issued",
+          "40002000",
+          "40003000"
+        ],
+        [
+          "reward:615653c4937781d7d97965bc9142fd4ca4976223fee1884369d3dcf4d838f317",
+          null,
+          "{\"amount\":1000,\"maturity\":23,\"owner\":\"79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9\"}"
+        ]
+      ],
+      "height": 3,
+      "id": "dc4b76e0f00c68171a08517dc0520aa33dbac63525223e275c30f07e9882f930",
+      "parent": "fb93c09c669ae6e71f69ad7ecacf25e369d05a84698bed71a213431cdce4f886",
+      "root": "187a18712794b66434cad318539b7070b2940c01e6dd8880596b0ec357e97181"
+    }
+  ],
+  "canonical_snapshot_sha256": "ea310da54fcbb905f9fadfb8227773a925495d025ae495e383e9dadd560f58b9",
+  "case": 2,
+  "commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "dormant_keys": 65506,
+  "genesis_seed": {
+    "account:79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9": {
+      "balance": 10000000,
+      "nonce": 0
+    },
+    "account:79ff17be1447f408a50b56fa5816a80d8db8377ae7188f89efc0225303f1ef21": {
+      "balance": 10000000,
+      "nonce": 0
+    },
+    "account:9149a2c9e8a11696f5aefd686c851c27d3311e685640a66f2c1ff1cc13f1a7dc": {
+      "balance": 10000000,
+      "nonce": 0
+    },
+    "account:bcf78c3e466a88caea8cf400afcf0dbe72054b679a4c78d49f293c08912afbf8": {
+      "balance": 10000000,
+      "nonce": 0
+    },
+    "consensus-maintenance-v1": {
+      "hardness_accepted": false,
+      "input": "9d51fe80a7d1cb71c735598e5a03fff8951e16a7132469b1ea5fcd45464dd824",
+      "matrix_task": "c982eea0545c228d0bf48d6d06e623020b4031f2ba79da56cc6bdccde2c63496",
+      "model": "5506bf91861cf3181a3e031eecab5640d2002bb1de361b02e8666b19f7544d98",
+      "network": "c2038f60bc15110ba112f1336b764a562c871553a1a36f313f5a14b4d9f53c47",
+      "parameters": "30263270f2bcaf5344a6533c102f33260f6bcd9eb14b32838534ce3f464460af",
+      "policy": "8f06dcff4f18bd96915039eef7d708028f25cc79674f66d46400724b740a6567",
+      "purpose": "ledger-continuity-maintenance",
+      "schema": "genesis-consensus-maintenance-v1",
+      "source": "genesis-public-deterministic-maintenance-v1",
+      "useful_model_work_accepted": false,
+      "useful_output_credit": 0
+    },
+    "meta:issued": 40000000,
+    "model:current": "0000000000000000000000000000000000000000000000000000000000000000",
+    "qualified-demand-generation-v2": 1,
+    "qualified-demand-slot-v2:00": {
+      "bound_input": "2e33e5ef5bd2200ec38396e0bad7c49007f807fa258cf98b93f11cf602ff371b",
+      "bound_meter": "c9b47ac63ec7e079e48b1124bbea0385e79167e8093d93703361fd53a4f814de",
+      "bound_model": "37f426571994dc77eec8026c88913bc662ea044dd616f1dce82a92148e8b05bd",
+      "bound_task": "56dac087e1241f23d72e47421fee9b439d9c8e4ad7eab89598ed46f8c6e61f34",
+      "lease": "51444c3202000001c2038f60bc15110ba112f1336b764a562c871553a1a36f313f5a14b4d9f53c4730263270f2bcaf5344a6533c102f33260f6bcd9eb14b32838534ce3f464460affc274f5ce7ff3b51f81e147be76d154aba1a2dcfd431dc32f2a1bc4123900e7a9149a2c9e8a11696f5aefd686c851c27d3311e685640a66f2c1ff1cc13f1a7dc79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9e5f2451e61a5b77782bf8fa6a5f57d8cc247890f8cf315a5ba77d2e871b48c831b09b874dc37d90554fb28d9297c875bb71e9aff4d2356c26bf5bf5fc8efc85023c47981340fc5e564529c821fc53625f1a3732f11a960639e4974c03ef38f5e44add9edfaccd68c44d98bea8b9038935561c5ccf5d978bc94a1d71fa3666bcf010000000000000001000000000000000000000000000000e8030000000000004c040000000000000100000000000000",
+      "opened_height": 0,
+      "output_count": 0,
+      "output_height": null,
+      "output_product": null,
+      "registered_height": 0,
+      "schema": "qualified-demand-slot-record-v2",
+      "source_sequence": 1,
+      "statement": "515741327b522ab1990fb978ca585fab80287a5ca61d9651d3a042222d597e5277da06a2515754310100010101000100c2038f60bc15110ba112f1336b764a562c871553a1a36f313f5a14b4d9f53c4730263270f2bcaf5344a6533c102f33260f6bcd9eb14b32838534ce3f464460af720e2ffe5831daac4df7ac8735600fd2cf048dc06899a021ee21c03163575d0c79d3023128759656479a24a9743351ec40ee968259f1ca85f3baf7d2d6b012e9fc274f5ce7ff3b51f81e147be76d154aba1a2dcfd431dc32f2a1bc4123900e7ac4e56ff652d0734b0c03c234c57647a7d271d10a713d9e9de2ce2a6715a6aa1a37f426571994dc77eec8026c88913bc662ea044dd616f1dce82a92148e8b05bd18709e321b213064fbaeca4825e7f220f635c283053017b619a19fbd28f8e7a82e33e5ef5bd2200ec38396e0bad7c49007f807fa258cf98b93f11cf602ff371b586f875e0dbee53d2abfcdff165155e9abd5971f49bd42c48e0a7a40d91dac7d56dac087e1241f23d72e47421fee9b439d9c8e4ad7eab89598ed46f8c6e61f3423c47981340fc5e564529c821fc53625f1a3732f11a960639e4974c03ef38f5e44add9edfaccd68c44d98bea8b9038935561c5ccf5d978bc94a1d71fa3666bcf1b09b874dc37d90554fb28d9297c875bb71e9aff4d2356c26bf5bf5fc8efc850237e58250453e42a16b4db3a7f2e020932a48feb441b9e47bdc5b104fb1cf0ddc9b47ac63ec7e079e48b1124bbea0385e79167e8093d93703361fd53a4f814de400040004000000001000000000000000000000000000000e8030000000000004c040000000000000000040000000000004000000040000000000000a966135cf3ecf1fab480c7909f36e861ac239d453b40efdfa225fadd8904ff954b88ae9c8f65a4b96da14ca017acaa462247156f1a306328cf097238d429bc00",
+      "statement_id": "63aa41b93a17571bd9f977af13930afe2a086e637cdbc0bce935ae309961576f",
+      "status": "active"
+    }
+  },
+  "phase": "first",
+  "selector": "store::continuity_tests::actual_capacity_reclaimed_after_refund_admits_new_account_and_reorganizes",
+  "source_sha256": {
+    "native.sqlite": "df8f49e2049d8436077afb7b6e79061232ee33bd51f08f353523e6d37a5c1d98",
+    "native.sqlite-wal": "1329248c18d925feb24f220bc5c00ecaa1b497fb3d1b5637848a9321f95205dd"
+  }
+}

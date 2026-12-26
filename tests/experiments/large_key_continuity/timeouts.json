@@ -1,0 +1,48 @@
+{
+  "initial_seconds_limit": 120,
+  "node_test_binary_sha256": "a91e6c568a24d842ea755d9415519349961bd2b90aebe41b0636045ea42ad4b9",
+  "original_sha256": {
+    "prior/observations.json": "756cdd48e9069f8f83bbd195fc61c3dc1b1b8a4cee4b9916c81f7e9c04fa7180",
+    "result/cases.jsonl": "bcdf26b95a544f626b7a7172e68719d95b51ad0d11cb2eb4b8d4e6ec7a86b312",
+    "retries/large-1.jsonl": "536d7379d7c5d217cb78957684c4b8f039d6ace617f2e04db1110b7956cf9116",
+    "retries/large-2.jsonl": "c245a201aa3148ad52c216fbd505882bf3ebd670d40ff3dae2a33646f7fde04b"
+  },
+  "primary": [
+    {
+      "case": "store::continuity_tests::actual_65536_key_native_chain_rejects_growth_keeps_nonce_and_reopens",
+      "exit": null,
+      "group": "continuity",
+      "output": "\nrunning 1 test\ntest store::continuity_tests::actual_65536_key_native_chain_rejects_growth_keeps_nonce_and_reopens ... ",
+      "seconds": 120.154,
+      "status": "timeout"
+    },
+    {
+      "case": "store::continuity_tests::actual_capacity_reclaimed_after_refund_admits_new_account_and_reorganizes",
+      "exit": null,
+      "group": "continuity",
+      "output": "\nrunning 1 test\ntest store::continuity_tests::actual_capacity_reclaimed_after_refund_admits_new_account_and_reorganizes ... ",
+      "seconds": 120.15,
+      "status": "timeout"
+    }
+  ],
+  "retry": [
+    {
+      "binary_sha256": "a91e6c568a24d842ea755d9415519349961bd2b90aebe41b0636045ea42ad4b9",
+      "case": "store::continuity_tests::actual_65536_key_native_chain_rejects_growth_keeps_nonce_and_reopens",
+      "exit": null,
+      "limit_seconds": 600,
+      "output": "\nrunning 1 test\ntest store::continuity_tests::actual_65536_key_native_chain_rejects_growth_keeps_nonce_and_reopens ... ",
+      "seconds": 600.18,
+      "status": "timeout"
+    },
+    {
+      "binary_sha256": "a91e6c568a24d842ea755d9415519349961bd2b90aebe41b0636045ea42ad4b9",
+      "case": "store::continuity_tests::actual_capacity_reclaimed_after_refund_admits_new_account_and_reorganizes",
+      "exit": null,
+      "limit_seconds": 600,
+      "output": "\nrunning 1 test\ntest store::continuity_tests::actual_capacity_reclaimed_after_refund_admits_new_account_and_reorganizes ... ",
+      "seconds": 600.156,
+      "status": "timeout"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+[
+  {
+    "source": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+    "selector": "continuity_v1::capacity_range_tests::ordinary_capacity_keeps_full_key_limit_and_profile_error_precedence",
+    "argv": [
+      "<binary>",
+      "continuity_v1::capacity_range_tests::ordinary_capacity_keeps_full_key_limit_and_profile_error_precedence",
+      "--exact",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "binary_sha256": "b48ecbf3923bcff529727d2a67e4cc89c07262c9e8c94dba9d127d3556f36aa6",
+    "native_exit": 0,
+    "reader_exit": 0,
+    "log_sha256": "f983ac6368bd3ca56b2f23b582329caa580194d6eda0ea7ca3bfb92ed6d576b5",
+    "wall_seconds": 0.066281,
+    "default_ignored": false
+  },
+  {
+    "source": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+    "selector": "continuity_v1::capacity_range_tests::ordinary_capacity_range_work_does_not_visit_unrelated_state_rows",
+    "argv": [
+      "<binary>",
+      "continuity_v1::capacity_range_tests::ordinary_capacity_range_work_does_not_visit_unrelated_state_rows",
+      "--exact",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "binary_sha256": "b48ecbf3923bcff529727d2a67e4cc89c07262c9e8c94dba9d127d3556f36aa6",
+    "native_exit": 0,
+    "reader_exit": 0,
+    "log_sha256": "9c73d78afde8669aac8ca5e7e7cb377c4b584073fcc027f330b192c389ee8106",
+    "wall_seconds": 0.450108,
+    "default_ignored": false
+  },
+  {
+    "source": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+    "selector": "continuity_v1::capacity_range_tests::capacity_range_full_return_abba_observation",
+    "argv": [
+      "<binary>",
+      "continuity_v1::capacity_range_tests::capacity_range_full_return_abba_observation",
+      "--exact",
+      "--nocapture",
+      "--test-threads=1",
+      "--ignored"
+    ],
+    "binary_sha256": "b48ecbf3923bcff529727d2a67e4cc89c07262c9e8c94dba9d127d3556f36aa6",
+    "native_exit": 0,
+    "reader_exit": 0,
+    "log_sha256": "8a7598e9e90d7475a4238f4a7262da543d1f63a0943943195b382f54e868607b",
+    "wall_seconds": 0.329719,
+    "default_ignored": true,
+    "abba": [
+      {
+        "unrelated_accounts": 0,
+        "keys": 11,
+        "wall_ns_per_call_median_full": 1221.21875,
+        "wall_ns_per_call_median_range": 1625.90625,
+        "calls": 768
+      },
+      {
+        "unrelated_accounts": 64,
+        "keys": 75,
+        "wall_ns_per_call_median_full": 2149.78125,
+        "wall_ns_per_call_median_range": 2209.3125,
+        "calls": 768
+      },
+      {
+        "unrelated_accounts": 1024,
+        "keys": 1035,
+        "wall_ns_per_call_median_full": 10356.59375,
+        "wall_ns_per_call_median_range": 3260.90625,
+        "calls": 768
+      },
+      {
+        "unrelated_accounts": 16384,
+        "keys": 16395,
+        "wall_ns_per_call_median_full": 209422.0,
+        "wall_ns_per_call_median_range": 3496.84375,
+        "calls": 768
+      }
+    ]
+  }
+]

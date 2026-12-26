@@ -1,0 +1,122 @@
+[
+  {
+    "case": 1,
+    "direct_chain_length": 21,
+    "options": [
+      {
+        "interval_blocks": 128,
+        "current_interval": true,
+        "extra_snapshots_excluding_genesis": 0,
+        "snapshot_payload_bytes_written_excluding_genesis": 0,
+        "logical_child_snapshot_payload_bytes_read": 136272759,
+        "child_history_steps": 231,
+        "child_delta_rows": 465
+      },
+      {
+        "interval_blocks": 16,
+        "current_interval": false,
+        "extra_snapshots_excluding_genesis": 1,
+        "snapshot_payload_bytes_written_excluding_genesis": 6492043,
+        "logical_child_snapshot_payload_bytes_read": 136289943,
+        "child_history_steps": 135,
+        "child_delta_rows": 273
+      },
+      {
+        "interval_blocks": 8,
+        "current_interval": false,
+        "extra_snapshots_excluding_genesis": 2,
+        "snapshot_payload_bytes_written_excluding_genesis": 12982654,
+        "logical_child_snapshot_payload_bytes_read": 136301399,
+        "child_history_steps": 71,
+        "child_delta_rows": 145
+      },
+      {
+        "interval_blocks": 4,
+        "current_interval": false,
+        "extra_snapshots_excluding_genesis": 5,
+        "snapshot_payload_bytes_written_excluding_genesis": 32456635,
+        "logical_child_snapshot_payload_bytes_read": 136308559,
+        "child_history_steps": 31,
+        "child_delta_rows": 65
+      },
+      {
+        "interval_blocks": 2,
+        "current_interval": false,
+        "extra_snapshots_excluding_genesis": 10,
+        "snapshot_payload_bytes_written_excluding_genesis": 64911480,
+        "logical_child_snapshot_payload_bytes_read": 136312139,
+        "child_history_steps": 11,
+        "child_delta_rows": 25
+      },
+      {
+        "interval_blocks": 1,
+        "current_interval": false,
+        "extra_snapshots_excluding_genesis": 21,
+        "snapshot_payload_bytes_written_excluding_genesis": 136313929,
+        "logical_child_snapshot_payload_bytes_read": 136313929,
+        "child_history_steps": 0,
+        "child_delta_rows": 0
+      }
+    ]
+  },
+  {
+    "case": 2,
+    "direct_chain_length": 23,
+    "options": [
+      {
+        "interval_blocks": 128,
+        "current_interval": true,
+        "extra_snapshots_excluding_genesis": 0,
+        "snapshot_payload_bytes_written_excluding_genesis": 0,
+        "logical_child_snapshot_payload_bytes_read": 149248840,
+        "child_history_steps": 276,
+        "child_delta_rows": 614
+      },
+      {
+        "interval_blocks": 16,
+        "current_interval": false,
+        "extra_snapshots_excluding_genesis": 1,
+        "snapshot_payload_bytes_written_excluding_genesis": 6492310,
+        "logical_child_snapshot_payload_bytes_read": 149274680,
+        "child_history_steps": 148,
+        "child_delta_rows": 342
+      },
+      {
+        "interval_blocks": 8,
+        "current_interval": false,
+        "extra_snapshots_excluding_genesis": 2,
+        "snapshot_payload_bytes_written_excluding_genesis": 12983188,
+        "logical_child_snapshot_payload_bytes_read": 149289064,
+        "child_history_steps": 84,
+        "child_delta_rows": 198
+      },
+      {
+        "interval_blocks": 4,
+        "current_interval": false,
+        "extra_snapshots_excluding_genesis": 5,
+        "snapshot_payload_bytes_written_excluding_genesis": 32457970,
+        "logical_child_snapshot_payload_bytes_read": 149299120,
+        "child_history_steps": 36,
+        "child_delta_rows": 94
+      },
+      {
+        "interval_blocks": 2,
+        "current_interval": false,
+        "extra_snapshots_excluding_genesis": 11,
+        "snapshot_payload_bytes_written_excluding_genesis": 71407173,
+        "logical_child_snapshot_payload_bytes_read": 149303426,
+        "child_history_steps": 12,
+        "child_delta_rows": 32
+      },
+      {
+        "interval_blocks": 1,
+        "current_interval": false,
+        "extra_snapshots_excluding_genesis": 23,
+        "snapshot_payload_bytes_written_excluding_genesis": 149305318,
+        "logical_child_snapshot_payload_bytes_read": 149305318,
+        "child_history_steps": 0,
+        "child_delta_rows": 0
+      }
+    ]
+  }
+]

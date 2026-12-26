@@ -1,0 +1,234 @@
+{
+  "case": 2,
+  "initial_internal_hashes": 15731443,
+  "initial_keys": 65515,
+  "initial_root": "d4ba7e4e96d3f54e6458fc02fa2a6b2bc7d23b15f67b7d857a886f55d64f5a41",
+  "internal_hashes_after_initial": 40089,
+  "roots_including_genesis": 28,
+  "totals": {
+    "changed": 74,
+    "deleted": 9,
+    "inserted": 29,
+    "parent_current_union_visits": 1769289,
+    "updated": 36
+  },
+  "updates": [
+    {
+      "changes": 4,
+      "height": 1,
+      "internal_hashes_including_prior_root_check": 1983,
+      "keys_visited": 65517,
+      "root": "50676f2e26a83b1046d7ce36fa6a500defcde37087b0cd2221940e2b784ca3a2",
+      "tip": "9c98630d51d1305cfb3c0639eefdf5b8b88401799e01a0676a32a6f5bb348163"
+    },
+    {
+      "changes": 2,
+      "height": 2,
+      "internal_hashes_including_prior_root_check": 1234,
+      "keys_visited": 65518,
+      "root": "0720d614e3ecf6edf83478f6b220b90daa1ecab5a1fc9a03f779ceab394e45a1",
+      "tip": "fb93c09c669ae6e71f69ad7ecacf25e369d05a84698bed71a213431cdce4f886"
+    },
+    {
+      "changes": 2,
+      "height": 3,
+      "internal_hashes_including_prior_root_check": 994,
+      "keys_visited": 65519,
+      "root": "187a18712794b66434cad318539b7070b2940c01e6dd8880596b0ec357e97181",
+      "tip": "dc4b76e0f00c68171a08517dc0520aa33dbac63525223e275c30f07e9882f930"
+    },
+    {
+      "changes": 2,
+      "height": 4,
+      "internal_hashes_including_prior_root_check": 1469,
+      "keys_visited": 65520,
+      "root": "6597ce4823151fe2df6976afbdbe10ceb4204e1fa3b7185400fd103f1d3fd012",
+      "tip": "1677e01a868b9afe3dc8854a08212c242534d13857916cdc35734f6c4d075598"
+    },
+    {
+      "changes": 2,
+      "height": 5,
+      "internal_hashes_including_prior_root_check": 995,
+      "keys_visited": 65521,
+      "root": "1930a47098ce165972193c7b237557216fb9c91e3da741a7af608e987441973f",
+      "tip": "dc650166680f11f8c546461b484f4a57eabefb93c04df4a006839939cf4ecbf5"
+    },
+    {
+      "changes": 2,
+      "height": 6,
+      "internal_hashes_including_prior_root_check": 996,
+      "keys_visited": 65522,
+      "root": "87d5d6175648e751b41ef82f0aa6a50af166a1b7e67cdf1b6edae6858aadc33d",
+      "tip": "3b30e3b41b3c11dc774540d425ba4da2d1bb129b10afd6d9828a29e506fe0d82"
+    },
+    {
+      "changes": 2,
+      "height": 7,
+      "internal_hashes_including_prior_root_check": 1474,
+      "keys_visited": 65523,
+      "root": "a5915cd69f5475113e94ca18c302f925686970422fd1f5c49f9c8b7c5143d6c5",
+      "tip": "328fa2650acdfbc07edb0edf2b9f8fda1cb0d6bb38ce04e18efdca6fcb077c90"
+    },
+    {
+      "changes": 2,
+      "height": 8,
+      "internal_hashes_including_prior_root_check": 1237,
+      "keys_visited": 65524,
+      "root": "65f82e226c60f1eae3ab4502aec91e2b9e47a64b65ac44889fd7f137f412cbd6",
+      "tip": "303acaccf139f1b6352cba971c553b38a48938ddc09a15b1498c26d4478d3653"
+    },
+    {
+      "changes": 2,
+      "height": 9,
+      "internal_hashes_including_prior_root_check": 1228,
+      "keys_visited": 65525,
+      "root": "e7b53ee134a2bdbadc9c04e7d0168a74d95952a9e019f1492af2dba187f3461b",
+      "tip": "d1174a603851c0b3f875817d8463b35b0e280ecb66c45a0357f14ea86bf34be6"
+    },
+    {
+      "changes": 2,
+      "height": 10,
+      "internal_hashes_including_prior_root_check": 995,
+      "keys_visited": 65526,
+      "root": "27858a262af91ffb6470a4a9616223508dca631aa0a4f4cf851ca9d44d2c99e2",
+      "tip": "2d1239f10203fd2b59ec800627fc307bd913332308c62a70113d9c03b2e75254"
+    },
+    {
+      "changes": 2,
+      "height": 11,
+      "internal_hashes_including_prior_root_check": 759,
+      "keys_visited": 65527,
+      "root": "7207953eace6e5d3f891008197d47ec1ac57dcda21281d103a9f2c914be146ae",
+      "tip": "009e3e6a8d630e14a06358a21d6dd9047b4145cec4785c6f8fd7636dfa1f3016"
+    },
+    {
+      "changes": 2,
+      "height": 12,
+      "internal_hashes_including_prior_root_check": 1232,
+      "keys_visited": 65528,
+      "root": "89ba2e45e45707a1540f93dd28f3bd6b8c70d1630f55565453f102a1ae49fbfa",
+      "tip": "7471b88844e63f401e53933b5e2526ed179be087b1c13c505deffea9aacdd1c6"
+    },
+    {
+      "changes": 2,
+      "height": 13,
+      "internal_hashes_including_prior_root_check": 1474,
+      "keys_visited": 65529,
+      "root": "8402ef544da99f4712cb9c3a32337d509583c76e1bdcaa31380548dc290fc021",
+      "tip": "ecb0583e1c23272dd41ed087b86393ff137f5b97cf0f867c76a42943e0910f80"
+    },
+    {
+      "changes": 2,
+      "height": 14,
+      "internal_hashes_including_prior_root_check": 997,
+      "keys_visited": 65530,
+      "root": "6fef9a35a20715b2b5f9d639d6f5b6991a2485676f6aa0f60ee0259ce9667838",
+      "tip": "1487962fe6d390f96ee3a18da126d61f3899264b7fa4862ce052e3d8d50028c1"
+    },
+    {
+      "changes": 2,
+      "height": 15,
+      "internal_hashes_including_prior_root_check": 755,
+      "keys_visited": 65531,
+      "root": "f39552389bf5d504f99bb7c70b24078cf1491847ccf5f05c670ed3c91b51358f",
+      "tip": "dec3803ab2beb9e1d5d18aad405baaedb38ed9f12c733c015200b77054fe83c8"
+    },
+    {
+      "changes": 2,
+      "height": 16,
+      "internal_hashes_including_prior_root_check": 754,
+      "keys_visited": 65532,
+      "root": "0d91ea4301a7bfe48198f2122485776088cfb371a2c7d91d558d8e3b2f3f2034",
+      "tip": "073578bc25f6787ff239f1cc1cd15b0a31aae080e249a7998c3762b107877bb0"
+    },
+    {
+      "changes": 2,
+      "height": 17,
+      "internal_hashes_including_prior_root_check": 755,
+      "keys_visited": 65533,
+      "root": "b235b876e679eb4ece43fbe9288ce28d5606115c6467617c6ee526bbeeebde62",
+      "tip": "9392d768c927b53b85ccadb9c13f2832e974367acef96070d4e5c99fed1fd3c1"
+    },
+    {
+      "changes": 2,
+      "height": 18,
+      "internal_hashes_including_prior_root_check": 993,
+      "keys_visited": 65534,
+      "root": "9b2b1834feb517f32cf3244f66a2122d95540531bcbdfa6362509e344f08ffcf",
+      "tip": "2472e6ebe6ef00a5dad0c3f5a401d3ae34ec95662055815acb3ffd37b6a691b9"
+    },
+    {
+      "changes": 2,
+      "height": 19,
+      "internal_hashes_including_prior_root_check": 1232,
+      "keys_visited": 65535,
+      "root": "033a05d1ba752204e3d9e42f5f5d93c51515660f009c30cbab27e047aaa44555",
+      "tip": "4dfa8ec8e5a4f7d22169af4b1b44930aa8916e57bf44e38222ac1dc165038f7f"
+    },
+    {
+      "changes": 2,
+      "height": 20,
+      "internal_hashes_including_prior_root_check": 754,
+      "keys_visited": 65536,
+      "root": "c60a10efbf1ca033543b489feeed5cac50fe8d0e4d8cbc2e0f741773a6f13849",
+      "tip": "3856f16694c94f14f3af2ca2fca3fdf4a65c7483f9f8c45f8afc8ef61078d08e"
+    },
+    {
+      "changes": 4,
+      "height": 21,
+      "internal_hashes_including_prior_root_check": 2223,
+      "keys_visited": 65537,
+      "root": "2dc452392cc7f0740cec0ec374eb11a48f824f3bb6ceb19cd017e00780b49356",
+      "tip": "1fa88f2224c789f884b41534c59dd32148d357573201873e66e54e1c6c0e8a34"
+    },
+    {
+      "changes": 5,
+      "height": 22,
+      "internal_hashes_including_prior_root_check": 2476,
+      "keys_visited": 65537,
+      "root": "3194c6ec3dc76bab0e0c678bdc7af92474e88cc9a173d13c6e7e7faac4d5304f",
+      "tip": "bcd74f74613a9d87e309be145b5afed8e2a66bae10c00e28e4dfc597aaaa8a15"
+    },
+    {
+      "changes": 6,
+      "height": 23,
+      "internal_hashes_including_prior_root_check": 2498,
+      "keys_visited": 65538,
+      "root": "8bf67ec9b2b323247dd3e2a7afaae5ef358b233857b0104408616e73f5376597",
+      "tip": "a513a3dd48f4abb458fc842c1a1fb67c874403f06ceb6e319e6c24a4887ff103"
+    },
+    {
+      "changes": 5,
+      "height": 23,
+      "internal_hashes_including_prior_root_check": 2241,
+      "keys_visited": 65537,
+      "root": "d22cc98173ffe782fd9654e378798bf345af6cf0645ec70280d48a02176faaed",
+      "tip": "c9cd13f7536cdcc4facfbbc8b9e553c7ceccb96a4c0688b55db2faa1c545bc36"
+    },
+    {
+      "changes": 4,
+      "height": 24,
+      "internal_hashes_including_prior_root_check": 3174,
+      "keys_visited": 65536,
+      "root": "28539d59f17cdc2ae0d9284b3f5c8b26091679641068e5d014456b680bb77288",
+      "tip": "2a3f2ea15d4b86ebeb11cd3c1a5101eb0c6fce1348bbaf88901e4fc36e9ab007"
+    },
+    {
+      "changes": 4,
+      "height": 24,
+      "internal_hashes_including_prior_root_check": 2701,
+      "keys_visited": 65537,
+      "root": "27f593340ab5270738c3375b0d37cc411df6bd6e92fb170ca9fc36be1419281c",
+      "tip": "de57902a72d8ff9916f7a80ad9ca6757bb9ba38deb7106161940d88d373029a9"
+    },
+    {
+      "changes": 4,
+      "height": 25,
+      "internal_hashes_including_prior_root_check": 2466,
+      "keys_visited": 65537,
+      "root": "20666555118326a4413e7bb58ae7b23c622e07ab59ec403f9b097b5a3f0f74b3",
+      "tip": "2da49f5a93b5bc142ad04b51913c863d894d325644952671b6fa448e3f311ea1"
+    }
+  ],
+  "versions_outside_longest_branch": 2
+}

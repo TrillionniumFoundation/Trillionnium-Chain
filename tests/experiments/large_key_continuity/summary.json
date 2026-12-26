@@ -1,0 +1,172 @@
+[
+  {
+    "case": 1,
+    "native_exit": 0,
+    "upstream_reader_exit": 0,
+    "elapsed_seconds": 624.844,
+    "last_sampled_cpu_seconds": 590.45,
+    "maximum_sampled_rss_kib": 503988,
+    "maximum_sample_gap_seconds": 5.868,
+    "observed_distinct_active_heights": 22,
+    "observed_transitions_including_initial": 43,
+    "first_observed_active_seconds": {
+      "0": 15.095,
+      "1": 50.403,
+      "2": 75.957,
+      "3": 101.358,
+      "4": 126.757,
+      "5": 157.497,
+      "6": 183.258,
+      "7": 203.426,
+      "8": 228.595,
+      "9": 248.716,
+      "10": 274.037,
+      "11": 304.373,
+      "12": 329.652,
+      "13": 359.996,
+      "14": 385.988,
+      "15": 406.335,
+      "16": 426.826,
+      "17": 452.112,
+      "18": 487.886,
+      "19": 518.2,
+      "20": 538.432,
+      "21": 594.322
+    },
+    "sampling_windows": {
+      "window_heights": [
+        2,
+        20
+      ],
+      "consecutive_height_gaps": 19,
+      "median_observed_active_gap_s": 25.399,
+      "staged_before_activation_distinct_samples": 19,
+      "seconds_after_last_active_observation": 30.522
+    },
+    "observed_block_records": 22,
+    "last_observed_tip": "dec3220ab259af17a0a8f4debdfef00f76badfbf5e45e792fb5331ca1cb4bc2c"
+  },
+  {
+    "case": 2,
+    "native_exit": 0,
+    "upstream_reader_exit": 0,
+    "elapsed_seconds": 1104.671,
+    "last_sampled_cpu_seconds": 1073.73,
+    "maximum_sampled_rss_kib": 649080,
+    "maximum_sample_gap_seconds": 6.092,
+    "observed_distinct_active_heights": 26,
+    "observed_transitions_including_initial": 62,
+    "first_observed_active_seconds": {
+      "0": 20.172,
+      "1": 65.607,
+      "2": 85.779,
+      "3": 106.009,
+      "4": 131.233,
+      "5": 151.78,
+      "6": 177.391,
+      "7": 207.913,
+      "8": 228.861,
+      "9": 254.229,
+      "10": 274.408,
+      "11": 299.685,
+      "12": 325.688,
+      "13": 351.309,
+      "14": 381.65,
+      "15": 417.215,
+      "16": 442.649,
+      "17": 473.491,
+      "18": 503.658,
+      "19": 523.916,
+      "20": 549.184,
+      "21": 579.62,
+      "22": 609.823,
+      "23": 650.235,
+      "24": 848.333,
+      "25": 1081.189
+    },
+    "sampling_windows": {
+      "window_heights": [
+        2,
+        20
+      ],
+      "consecutive_height_gaps": 19,
+      "median_observed_active_gap_s": 25.368,
+      "staged_before_activation_distinct_samples": 18,
+      "seconds_after_last_active_observation": 23.482,
+      "reorganizations": [
+        {
+          "generation": 24,
+          "observed_reorg_steps": [
+            {
+              "at_s": 801.046,
+              "cursor": 0,
+              "done": 0
+            },
+            {
+              "at_s": 816.211,
+              "cursor": 1,
+              "done": 0
+            },
+            {
+              "at_s": 827.327,
+              "cursor": 2,
+              "done": 0
+            },
+            {
+              "at_s": 843.265,
+              "cursor": 3,
+              "done": 0
+            },
+            {
+              "at_s": 848.333,
+              "cursor": 3,
+              "done": 1
+            }
+          ]
+        },
+        {
+          "generation": 25,
+          "observed_reorg_steps": [
+            {
+              "at_s": 1024.253,
+              "cursor": 0,
+              "done": 0
+            },
+            {
+              "at_s": 1029.818,
+              "cursor": 1,
+              "done": 0
+            },
+            {
+              "at_s": 1040.016,
+              "cursor": 2,
+              "done": 0
+            },
+            {
+              "at_s": 1045.112,
+              "cursor": 3,
+              "done": 0
+            },
+            {
+              "at_s": 1055.195,
+              "cursor": 4,
+              "done": 0
+            },
+            {
+              "at_s": 1065.557,
+              "cursor": 5,
+              "done": 0
+            },
+            {
+              "at_s": 1081.189,
+              "cursor": 5,
+              "done": 1
+            }
+          ]
+        }
+      ]
+    },
+    "observed_block_records": 28,
+    "last_observed_tip": "2da49f5a93b5bc142ad04b51913c863d894d325644952671b6fa448e3f311ea1"
+  }
+]

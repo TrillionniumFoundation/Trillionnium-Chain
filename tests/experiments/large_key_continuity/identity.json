@@ -1,0 +1,24 @@
+{
+  "blobs": {
+    "scripts/ci/check_required_native_test.py": "277137b9e6ced74e9ec81061040ebfbb3949ffaf",
+    "trillionnium/Cargo.lock": "19530b3bce6b679ae87cb5b92b0578faf781c0b3",
+    "trillionnium/Cargo.toml": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+    "trillionnium/crates/trnm-mvcc-fee/src/continuity_v1.rs": "d42cd0bfc2dce23a81d33ff77967a609c1f42fa9",
+    "trillionnium/crates/trnm-mvcc-fee/src/continuity_v1/capacity_range_tests.rs": "06a662ce91bcc85d8172738b1fbe0f6029356df5",
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_commitment.rs": "09000b3db14c5f07be33cfa438ee792dc27c3936",
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs": "612e56d7412c82c8d2538d7da31effef7740def0",
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": "140b9af87ebf85d3e05e525c638dc9c65b965a5e",
+    "trillionnium/crates/trnm-pon-node/src/continuity_tests.rs": "65d4756f93448dd0375d50d08cc387561fb3a032",
+    "trillionnium/crates/trnm-pon-node/src/store.rs": "7942a89b4395834183741df95a43872fa4db002c",
+    "trillionnium/crates/trnm-pon-node/src/store/capacity_observation.rs": "7c7d2f32451527a73701b2a23eae3ad3b8ec14e9",
+    "trillionnium/crates/trnm-pon-node/src/store/historical_commitment.rs": "dfd95d2618b5e8f3066d904ff632cd26f9925c5c",
+    "trillionnium/crates/trnm-protocol/src/pon_state.rs": "f75e258f55cb1cfe042b6fbe9dc10014c842017d",
+    "trillionnium/crates/trnm-protocol/src/pon_wire.rs": "a92d02b7e1edd316aba52cb1b2ff8b546e65c03d"
+  },
+  "commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "node_test_binary_sha256": "a91e6c568a24d842ea755d9415519349961bd2b90aebe41b0636045ea42ad4b9",
+  "selectors": [
+    "store::continuity_tests::actual_65536_key_native_chain_rejects_growth_keeps_nonce_and_reopens",
+    "store::continuity_tests::actual_capacity_reclaimed_after_refund_admits_new_account_and_reorganizes"
+  ]
+}
