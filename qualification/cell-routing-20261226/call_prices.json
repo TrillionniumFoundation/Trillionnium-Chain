@@ -1,0 +1,371 @@
+{
+  "arms": 18,
+  "commit": "96d87a6927c0818514d38b317d91b5b4e2568f5a",
+  "comparisons": {
+    "all": {
+      "best_single": [
+        "482/3223",
+        "wide"
+      ],
+      "best_single_regret": [
+        "482/3223",
+        "wide"
+      ],
+      "prices": {
+        "any_service_mix": {
+          "always_call": [
+            "0",
+            "40/1001"
+          ],
+          "always_skip": [
+            "333/64",
+            null
+          ],
+          "wide": [
+            "1446/19519",
+            "8223/2893"
+          ]
+        },
+        "observed": {
+          "always_call": [
+            "0",
+            "1686/25525"
+          ],
+          "always_skip": [
+            "11553/3533",
+            null
+          ],
+          "wide": [
+            "1686/25525",
+            "11553/3533"
+          ]
+        },
+        "seen": {
+          "always_call": [
+            "0",
+            "40/1001"
+          ],
+          "always_skip": [
+            "333/64",
+            null
+          ],
+          "wide": [
+            "40/1001",
+            "333/64"
+          ]
+        },
+        "unseen": {
+          "always_call": [
+            "0",
+            "1446/19519"
+          ],
+          "always_skip": [
+            "8223/2893",
+            null
+          ],
+          "wide": [
+            "1446/19519",
+            "8223/2893"
+          ]
+        }
+      },
+      "worst_rate": {
+        "adversary": {
+          "2": "10802584/73712321",
+          "3": "62909737/73712321"
+        },
+        "mixture": {
+          "always_call": "1478445/73712321",
+          "wide": "72233876/73712321"
+        },
+        "risk": [
+          "28027713055/244946042683",
+          "577871008/8771766199",
+          "10802584/73712321",
+          "10802584/73712321"
+        ],
+        "value": "10802584/73712321"
+      },
+      "worst_regret": {
+        "adversary": {
+          "2": "10802584/73712321",
+          "3": "62909737/73712321"
+        },
+        "mixture": {
+          "always_call": "1478445/73712321",
+          "wide": "72233876/73712321"
+        },
+        "risk": [
+          "28027713055/244946042683",
+          "577871008/8771766199",
+          "10802584/73712321",
+          "10802584/73712321"
+        ],
+        "value": "10802584/73712321"
+      }
+    },
+    "six_heads": {
+      "best_single": [
+        "1192/5603",
+        "direct"
+      ],
+      "best_single_regret": [
+        "125/9669",
+        "bp"
+      ],
+      "prices": {
+        "any_service_mix": {
+          "direct": [
+            "77/17",
+            null
+          ],
+          "weights": [
+            "0",
+            "0"
+          ]
+        },
+        "observed": {
+          "bp": [
+            "125/306",
+            "65/137"
+          ],
+          "coefficients": [
+            "65/137",
+            "65/94"
+          ],
+          "direct": [
+            "65/94",
+            null
+          ],
+          "weights": [
+            "0",
+            "125/306"
+          ]
+        },
+        "seen": {
+          "bp": [
+            "0",
+            "77/17"
+          ],
+          "direct": [
+            "77/17",
+            null
+          ],
+          "weights": [
+            "0",
+            "0"
+          ]
+        },
+        "unseen": {
+          "coefficients": [
+            "117/347",
+            "61/85"
+          ],
+          "direct": [
+            "61/85",
+            null
+          ],
+          "weights": [
+            "0",
+            "117/347"
+          ]
+        }
+      },
+      "worst_rate": {
+        "adversary": {
+          "2": "1"
+        },
+        "mixture": {
+          "direct": "1"
+        },
+        "risk": [
+          "1029/6646",
+          "49/255",
+          "1192/5603",
+          "555/3223"
+        ],
+        "value": "1192/5603"
+      },
+      "worst_regret": {
+        "adversary": {
+          "1": "31896165/211087148",
+          "2": "51127375/105543574",
+          "3": "76936233/211087148"
+        },
+        "mixture": {
+          "bp": "15559938/52771787",
+          "coefficients": "24097500/52771787",
+          "weights": "13114349/52771787"
+        },
+        "risk": [
+          "1858403091/350721296402",
+          "492750/52771787",
+          "492750/52771787",
+          "492750/52771787"
+        ],
+        "value": "492750/52771787"
+      }
+    },
+    "square": {
+      "best_single": [
+        "1192/5603",
+        "direct"
+      ],
+      "best_single_regret": [
+        "108/5603",
+        "weights"
+      ],
+      "prices": {
+        "any_service_mix": {
+          "direct": [
+            "11/15",
+            null
+          ],
+          "weights": [
+            "0",
+            "117/347"
+          ]
+        },
+        "observed": {
+          "coefficients": [
+            "190/443",
+            "65/94"
+          ],
+          "direct": [
+            "65/94",
+            null
+          ],
+          "weights": [
+            "0",
+            "190/443"
+          ]
+        },
+        "seen": {
+          "direct": [
+            "11/15",
+            null
+          ],
+          "weights": [
+            "0",
+            "11/15"
+          ]
+        },
+        "unseen": {
+          "coefficients": [
+            "117/347",
+            "61/85"
+          ],
+          "direct": [
+            "61/85",
+            null
+          ],
+          "weights": [
+            "0",
+            "117/347"
+          ]
+        }
+      },
+      "worst_rate": {
+        "adversary": {
+          "2": "1"
+        },
+        "mixture": {
+          "direct": "1"
+        },
+        "risk": [
+          "1029/6646",
+          "49/255",
+          "1192/5603",
+          "555/3223"
+        ],
+        "value": "1192/5603"
+      },
+      "worst_regret": {
+        "adversary": {
+          "1": "55080/116713",
+          "2": "61633/116713"
+        },
+        "mixture": {
+          "direct": "55080/116713",
+          "weights": "61633/116713"
+        },
+        "risk": [
+          "6471465/775674598",
+          "1188/116713",
+          "1188/116713",
+          "3268080/376165999"
+        ],
+        "value": "1188/116713"
+      }
+    }
+  },
+  "dialogue_perfect": {
+    "always_call": 0,
+    "always_skip": 0,
+    "average": 405,
+    "bp": 690,
+    "coefficients": 677,
+    "construct": 578,
+    "direct": 676,
+    "gate": 302,
+    "joint": 385,
+    "links": 361,
+    "prior_airline": 128,
+    "prior_merged": 127,
+    "prior_retail": 24,
+    "route_pooled": 366,
+    "shared": 374,
+    "structure": 232,
+    "weights": 667,
+    "wide": 1310
+  },
+  "direct_vs_matched": {
+    "all": {
+      "delta_false": -94,
+      "delta_miss": 65,
+      "interval": [
+        "65/94",
+        null
+      ]
+    },
+    "seen": {
+      "delta_false": -9,
+      "delta_miss": 4,
+      "interval": [
+        "4/9",
+        null
+      ]
+    },
+    "unseen": {
+      "delta_false": -85,
+      "delta_miss": 61,
+      "interval": [
+        "61/85",
+        null
+      ]
+    }
+  },
+  "direct_vs_matched_all_mixes": [
+    "61/85",
+    null
+  ],
+  "groups": {
+    "all": [
+      42297,
+      13239
+    ],
+    "seen": [
+      10216,
+      3570
+    ],
+    "unseen": [
+      32081,
+      9669
+    ]
+  },
+  "hashes": {
+    "dialogue_results": "c8e0fc25264f07f7499a4140921e33f1c008380be2a14303f809d9d5e748c71b",
+    "quadratic_results": "3bbacbea18f5c6d4b1b0be1b1b8e62ccbc3dbe8c9e3674a4fbc720247941ec23"
+  },
+  "scope": "Published timing counts only. No task rewards, unseen challenges or adoption."
+}

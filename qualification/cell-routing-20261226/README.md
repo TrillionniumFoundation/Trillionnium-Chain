@@ -40,3 +40,5 @@ python3 -B replay.py "$PUBLIC_PANEL" | cmp - replay.json
 [观察分辨率与两个服务目标](OBSERVATION.md)复核 144 个教师与受试位置上的共同上界、11 种分配的固定损失和查全临界权重。复算需设置 PUBLIC_OBSERVATION。
 
 [有限缓存与离线撤回](RETENTION.md)独立核对七份上游摘要、25 种存储方案及任意相关的可用性下界。复算需设置 PUBLIC_RETENTION。
+
+[调用价格和服务比例](CALL_PRICES.md)检查 18 个方案、三种可选集合与最坏条件错误率。复算需设置 PUBLIC_CALLS。
