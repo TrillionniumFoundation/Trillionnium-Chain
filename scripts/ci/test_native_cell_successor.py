@@ -3,6 +3,7 @@ import copy
 import json
 from pathlib import Path
 import tempfile
+import tomllib
 import unittest
 from unittest import mock
 
@@ -28,6 +29,24 @@ class SuccessorTests(unittest.TestCase):
             for variant in variants:
                 with self.assertRaises(ValueError):
                     replay.graph_counts(label, variant)
+
+    def test_counts_do_not_substitute_for_package_identity(self):
+        for label in replay.GRAPH:
+            packages = tomllib.loads((replay.ROOT / label / "Cargo.lock").read_text())["package"]
+            default = [r for r in packages if label != "trillionnium" or
+                       (r["name"], r["version"]) not in replay.OPTIONAL_NATIVE]
+            raw = json.dumps({"packages": default})
+            self.assertEqual(replay.check_locked_graph(label, raw), replay.GRAPH[label][1])
+            for field in ("name", "version", "source"):
+                edited = [dict(p) for p in default]
+                edited[0][field] = "different"
+                with self.assertRaisesRegex(ValueError, "resolved lock identities"):
+                    replay.check_locked_graph(label, json.dumps({"packages": edited}))
+            if label == "trillionnium":
+                with self.assertRaisesRegex(ValueError, "resolved lock identities"):
+                    replay.check_locked_graph(label, raw, all_features=True)
+                complete = "warning\n" + json.dumps({"packages": packages})
+                self.assertEqual(replay.check_locked_graph(label, complete, all_features=True), 187)
 
     def test_epoch_is_distinct_from_historical_runner(self):
         self.assertNotEqual(replay.BASE, replay.historical.SOURCE)
