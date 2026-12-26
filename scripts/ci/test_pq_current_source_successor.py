@@ -155,6 +155,7 @@ class TestSuccessor(unittest.TestCase):
 
     def test_exact_utility_group_new_only(self):
         self.add_exact_new_group(s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS)
+        self.add_exact_new_group(s.NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS)
         effective = self.checked()
         self.assertEqual({p: effective["pinned_blobs"][p] for p in s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS},
                          s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS)
@@ -178,6 +179,7 @@ class TestSuccessor(unittest.TestCase):
 
     def test_extra_utility_path_refused(self):
         self.add_exact_new_group(s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS)
+        self.add_exact_new_group(s.NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS)
         self.add("qualification/trajectory-useful-learning/extra.py", None, "c"*40,
                  "new_coverage_paths")
         self.refuse()
@@ -190,6 +192,7 @@ class TestSuccessor(unittest.TestCase):
 
     def test_utility_blob_even_with_review_rebound_refused(self):
         self.add_exact_new_group(s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS)
+        self.add_exact_new_group(s.NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS)
         p = next(iter(s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS))
         self.add(p, None, "c"*40, "new_coverage_paths")
         self.refuse()
@@ -203,6 +206,65 @@ class TestSuccessor(unittest.TestCase):
 
     def test_utility_historical_pin_never_advances(self):
         p, b = next(iter(s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS.items()))
+        self.old["pinned_blobs"][p] = "c"*40
+        self.old["required_paths"].append(p)
+        self.add(p, "c"*40, b, "source_advancements")
+        self.refuse()
+
+    def test_utility_and_attribution_groups_cannot_separate(self):
+        self.add_exact_new_group(s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS)
+        self.refuse()
+
+    def test_attribution_group_without_utility_refused(self):
+        self.add_exact_new_group(s.NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS)
+        self.refuse()
+
+    def test_previous_utility_current_blobs_cannot_be_rebound(self):
+        self.add_exact_new_group(s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS)
+        self.add_exact_new_group(s.NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS)
+        p = "qualification/trajectory-useful-learning/useful_learning_gate.py"
+        self.add(p, None, s.PREVIOUS_ORDINARY_UTILITY_QUALIFICATION_BLOBS[p], "new_coverage_paths")
+        self.refuse()
+
+    def test_extra_attribution_formal_path_refused(self):
+        self.add_exact_new_group(s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS)
+        self.add_exact_new_group(s.NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS)
+        self.add("formal/pon-nakamoto-v1/adopted_attribution_extra.py", None, "c"*40,
+                 "new_coverage_paths")
+        self.refuse()
+
+    def test_attribution_wrong_blob_even_with_review_rebound_refused(self):
+        self.add_exact_new_group(s.NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS)
+        self.add_exact_new_group(s.NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS)
+        p = next(iter(s.NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS))
+        self.add(p, None, "c"*40, "new_coverage_paths")
+        self.refuse()
+
+    def test_exact_tail_confidence_new_group(self):
+        self.add_exact_new_group(s.NEW_TAIL_CONFIDENCE_FORMAL_BLOBS)
+        effective = self.checked()
+        self.assertEqual({p: effective["pinned_blobs"][p] for p in s.NEW_TAIL_CONFIDENCE_FORMAL_BLOBS},
+                         s.NEW_TAIL_CONFIDENCE_FORMAL_BLOBS)
+        self.assertFalse(effective["assertions"]["production"])
+
+    def test_partial_tail_confidence_refused(self):
+        p, b = next(iter(s.NEW_TAIL_CONFIDENCE_FORMAL_BLOBS.items()))
+        self.add(p, None, b, "new_coverage_paths")
+        self.refuse()
+
+    def test_extra_tail_confidence_formal_path_refused(self):
+        self.add_exact_new_group(s.NEW_TAIL_CONFIDENCE_FORMAL_BLOBS)
+        self.add("formal/throughput-v1/extra_tail.py", None, "c"*40, "new_coverage_paths")
+        self.refuse()
+
+    def test_tail_confidence_wrong_blob_even_with_review_rebound_refused(self):
+        self.add_exact_new_group(s.NEW_TAIL_CONFIDENCE_FORMAL_BLOBS)
+        p = next(iter(s.NEW_TAIL_CONFIDENCE_FORMAL_BLOBS))
+        self.add(p, None, "c"*40, "new_coverage_paths")
+        self.refuse()
+
+    def test_tail_confidence_old_pin_remains_frozen(self):
+        p, b = next(iter(s.NEW_TAIL_CONFIDENCE_FORMAL_BLOBS.items()))
         self.old["pinned_blobs"][p] = "c"*40
         self.old["required_paths"].append(p)
         self.add(p, "c"*40, b, "source_advancements")

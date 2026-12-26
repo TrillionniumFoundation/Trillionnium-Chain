@@ -346,6 +346,17 @@ class InventoryContractTests(ContractCase):
                 with self.assertRaises(composition.CompositionError):
                     composition.validate_manifest(data)
 
+    def test_previous_aggregate_current_map_and_snapshot_remain_refused(self):
+        for field, old in (
+            ("sha256", "4ed220fb1f7a83ef90ea939d240d6117ac1694b2afbdbbcb9c2c9f36ef63d27d"),
+            ("source_snapshot_sha256", "d7f7ef96e164ae8c6304032837d494e554d8d2bc8cb0bb9fa551188e23138cb3"),
+        ):
+            with self.subTest(field=field):
+                data = load(MANIFEST)
+                data["current_lifetime_correspondence"][field] = old
+                with self.assertRaises(composition.CompositionError):
+                    composition.validate_manifest(data)
+
     def test_pre_client_timing_legacy_identity_remains_refused(self):
         for field, value in (
             ("sha256", "3ed0e9d451ff885fb27a4a6f7449ca9050eb44707d801a3a40d675fcf5ceaed4"),

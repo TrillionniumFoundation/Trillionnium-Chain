@@ -57,7 +57,7 @@ NEW_CURRENT_HOST_LOCK_BLOBS = {
     "formal/pon-nakamoto-v1/w1_native_cost/Cargo.current-host.lock": "054753f10b1f1547d6cb40d8c175e949bcd79bd9",
     "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.current-host.lock": "852092ffa28e0fafa3c88bde4eeb457b2af4fe3e",
 }
-NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS = {
+PREVIOUS_ORDINARY_UTILITY_QUALIFICATION_BLOBS = {
     "qualification/trajectory-useful-learning/README.md": "52071089bfa54e41b3d44f9009e7e0d9fa8b6641",
     "qualification/trajectory-useful-learning/checkpoint_history_codec.py": "68c752a1ecfc815875585abfe6c9024f74ad6cb2",
     "qualification/trajectory-useful-learning/checkpoint_history_objects.py": "44c05783384b3127ce2ec7afd7aac00d34198444",
@@ -74,6 +74,24 @@ NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS = {
     "qualification/trajectory-useful-learning/test_hepta_g4_trial_native_owner.py": "bbac6401f4e56032c874dc6f3eb9df424ba23517",
     "qualification/trajectory-useful-learning/test_useful_learning_gate.py": "a2b4ca5f985bead53fcdc92d8ad817275043d9b2",
     "qualification/trajectory-useful-learning/useful_learning_gate.py": "874493d788e764ee424b13b06ae39f28b0d3598a",
+}
+# Latest reviewed utility ancestry only advances two newly admitted current
+# paths, not the original frozen corpus. The prior 4f2 identity is retained
+# explicitly above; it is not eligible as today's current source.
+NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS = {
+    **PREVIOUS_ORDINARY_UTILITY_QUALIFICATION_BLOBS,
+    "qualification/trajectory-useful-learning/README.md": "181b1608279f75e33b54d28cf3233f3ba146c0c4",
+    "qualification/trajectory-useful-learning/useful_learning_gate.py": "ebce7b5e4cd81be01aae27430dae160630812974",
+}
+NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS = {
+    "formal/pon-nakamoto-v1/ADOPTED_ATTRIBUTION.md": "edc5822847c2595dd3ed9b7ef7994c83943d881f",
+    "formal/pon-nakamoto-v1/adopted_attribution.py": "3057081ae0c11f9ac654012139a5c272079ac1ae",
+    "formal/pon-nakamoto-v1/test_adopted_attribution.py": "9e20754cbbe85a050873e598b40e105fb7f1388b",
+}
+NEW_TAIL_CONFIDENCE_FORMAL_BLOBS = {
+    "formal/throughput-v1/TAIL_CONFIDENCE_V1.md": "1777bb9b0ee49335fe0cfeef4b6b68f20f61055c",
+    "formal/throughput-v1/tail_confidence.py": "27e1264ccfa6f83581e2d18c649f0741f72a6810",
+    "formal/throughput-v1/test_tail_confidence.py": "1d651fcc89c5c6046d5b53980cd6fbb704934bf7",
 }
 MAX_ADVANCEMENTS = 512
 PROJECTION_SUMMARY = "docs/security/public-evidence-redaction-20261224-r004.json"
@@ -190,13 +208,17 @@ def validate_successor(predecessor, manifest, review):
     selected_retained_host = set(new) & NEW_RETAINED_HOST_SOURCE_PATHS
     require(not selected_retained_host or selected_retained_host == NEW_RETAINED_HOST_SOURCE_PATHS,
             "incomplete distinct retained-host source coverage")
-    for group in (NEW_CURRENT_HOST_LOCK_BLOBS, NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS):
+    for group in (NEW_CURRENT_HOST_LOCK_BLOBS, NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS,
+                  NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS, NEW_TAIL_CONFIDENCE_FORMAL_BLOBS):
         selected = set(new) & set(group)
         require(not selected or selected == set(group),
                 "incomplete exact new-only reviewed source group")
         for path in selected:
             require(type(new[path]) is dict and new[path].get("new_blob") == group[path],
                     "exact new-only reviewed source blob differs")
+    require(bool(set(new) & set(NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS))
+            == bool(set(new) & set(NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS)),
+            "current utility and attribution scopes must be reviewed together")
     digest(manifest["review_ledger_sha256"],HEX64,"review ledger identity")
     exact_fields(review,("schema","reviewed_source_commit","reviewed_source_tree","rows","receipt_index"),"review")
     require(review["schema"]==REVIEW_SCHEMA and
@@ -231,7 +253,8 @@ def validate_successor(predecessor, manifest, review):
     for path,pin in sorted({**diff,**new}.items()):
         require(safe_source(path) or (path in new and path in
                 (NEW_FORMAL_SOURCE_PATHS | NEW_RETAINED_HOST_SOURCE_PATHS
-                 | set(NEW_CURRENT_HOST_LOCK_BLOBS) | set(NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS))),
+                 | set(NEW_CURRENT_HOST_LOCK_BLOBS) | set(NEW_ORDINARY_UTILITY_QUALIFICATION_BLOBS)
+                 | set(NEW_UTILITY_ATTRIBUTION_FORMAL_BLOBS) | set(NEW_TAIL_CONFIDENCE_FORMAL_BLOBS))),
                 "non-current-source/evidence advancement refused")
         exact_fields(pin,("old_blob","new_blob","review_row_sha256"),"path binding")
         digest(pin["new_blob"],HEX40,"new Git blob")
