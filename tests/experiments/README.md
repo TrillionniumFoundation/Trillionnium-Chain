@@ -66,6 +66,14 @@ transactions and useful model outcomes have different denominators.
 | Do paired features remove the problem? | [Direct update](model_invariant_edit/README.md) | An initially perfect panel became four errors under new identifiers. Twenty single-token feature cases were incorrect. |
 | How far does a strict classification margin transfer? | [Margin correction](model_margin_edit/README.md) | All 12,288 formal possibilities were correct. The separate historical panel lost three net answers. |
 | Can the same base update represent both finite panels? | [Joint constraints](model_joint_constraints/README.md) | The fitted model satisfies the historical and template constraints. All 25 historical rows were used for fitting. |
+| Can one caller combine same-tip reads? | [Receiver costs](receiver_costs/README.md) | Single-batch query CPU was lower in all 32 pairs. End-to-end elapsed time improved in 22. |
+| Can local selection use a confirmed equal-score candidate? | [Selected delivery](cell_joint_admission/README.md) | One of six distinct histories met the fitted gate. Two native deliveries reproduced it through reopen and withdrawal. |
+| Do six successors suffice across work changes? | [Observed eligibility](confirmation_work_windows/README.md) | In one history 12 of 64 transfers needed further work, up to depth twelve. |
+| Can direct commit times be added to existing stage costs? | [Legacy commit timers](legacy_commit_observation/README.md) | No. The intervals are nested. Reopening between two distinct commits also recovered a new tip. |
+| Is waiting for enough additional work cheaper than polling? | [Four native clients](confirmation_work_cost/README.md) | All 32 changing-work pairs saved CPU with known increments. Reading complete stats each height cost more in all 48 pairs. |
+| How do credit and block-count floors differ? | [Conditional interval bounds](credit_count_windows/README.md) | An assumed two-thirds share on one vector gives counts 43, 54 or 60 depending on interval coverage. No share was established. |
+| Can two required replay owners process at once? | [Paired receiver barrier](paired_receiver_barrier/README.md) | Parallel per-height replay reduced elapsed time in 16 pairs. Both owners performed their full checks. |
+| How often did simultaneous consumers obtain whole versions? | [Concurrent BEP52 clients](cell_bep52_fanout/README.md) | With three local sources, 99/120 concurrent fresh opens delivered complete versions. Two alternative source policies each reached 120/120. |
 
 ## Offline readback
 
@@ -179,6 +187,20 @@ python3 -B "$d"/model_margin_edit/test_margin.py
 python3 -B "$d"/model_margin_edit/review.py
 python3 -B "$d"/model_joint_constraints/test_joint.py
 python3 -B "$d"/model_joint_constraints/confirm.py
+python3 -B "$d"/receiver_costs/test_costs.py
+python3 -B "$d"/receiver_costs/verify.py
+python3 -B "$d"/cell_joint_admission/audit.py --compare "$d"/cell_joint_admission/repeat
+python3 -B "$d"/confirmation_work_windows/test_work.py
+python3 -B "$d"/confirmation_work_windows/verify.py
+python3 -B "$d"/legacy_commit_observation/test_observation.py
+python3 -B "$d"/legacy_commit_observation/verify.py
+python3 -B "$d"/confirmation_work_cost/test_paired.py
+python3 -B "$d"/confirmation_work_cost/verify.py
+python3 -B "$d"/credit_count_windows/test_bounds.py
+python3 -B "$d"/credit_count_windows/evaluate.py
+python3 -B "$d"/paired_receiver_barrier/test_pairs.py
+python3 -B "$d"/paired_receiver_barrier/verify.py
+python3 -B "$d"/cell_bep52_fanout/audit.py --brief
 python3 -B formal/throughput-v1/test_release_capacity.py
 python3 -B formal/throughput-v1/test_release_admission.py
 ```
