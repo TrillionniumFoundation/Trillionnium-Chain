@@ -1,0 +1,14 @@
+{
+  "source": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "binary_sha256": "f6bf3a4c1a288c2ce872bf6ec4751aa9964e84322395feaa7816f5ffc2beb503",
+  "exit": 0,
+  "files": {
+    "events.jsonl": "94870216343b5ee4cfd16151960b0a8ba72abdc66abee4eff59f477b7e407bec",
+    "calls.csv": "9ffa72facca1ac87d57e6582d77255b85a1853701d2cba4a21928d591c636c26"
+  },
+  "system": "Linux x86_64",
+  "filesystem": "tmpfs",
+  "environment": {
+    "RAYON_NUM_THREADS": "1"
+  }
+}

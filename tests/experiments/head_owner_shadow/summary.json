@@ -1,0 +1,204 @@
+{
+  "owners": [
+    {
+      "owner": "legacy",
+      "timing": {
+        "calls": 256,
+        "upper_median_ns": 13072311,
+        "p95_ns": 88348022,
+        "max_ns": 697437839,
+        "inside_call_ns": 7335207326,
+        "elapsed_ns": 52620788401,
+        "gaps_ns": 45285581075,
+        "minimum_gap_ns": 160792862
+      },
+      "signed_pending": 256,
+      "direct_sql_pending": 212,
+      "missed_sql_pending": 44,
+      "terminal_reads": 256,
+      "dual_comparisons": 726,
+      "completed_count_steps": 650957,
+      "pending_count_steps": 474024,
+      "temp_read_steps": 6534,
+      "temp_update_steps": 10296,
+      "partial_setup_steps": 8564,
+      "windows": [
+        {
+          "first": 1,
+          "last": 16,
+          "in_call": {
+            "calls": 16,
+            "upper_median_ns": 6474279,
+            "p95_ns": 205622193,
+            "max_ns": 205622193,
+            "inside_call_ns": 482344725
+          },
+          "first_to_last_ns": 3065318436,
+          "sql_pending_seen": 13,
+          "sql_pending_unseen": 3,
+          "signed_pending": 16,
+          "terminal_reads": 16,
+          "pre_reads_with_session": 15,
+          "initial_snapshot_with_session": 0,
+          "comparisons": 44,
+          "original_count_pair_steps": 5118,
+          "shadow_reads_and_updates_steps": 1034,
+          "partial_setup_steps": 53,
+          "polls": 109
+        },
+        {
+          "first": 17,
+          "last": 64,
+          "in_call": {
+            "calls": 48,
+            "upper_median_ns": 9705006,
+            "p95_ns": 87359983,
+            "max_ns": 151510580,
+            "inside_call_ns": 1001954223
+          },
+          "first_to_last_ns": 9021124152,
+          "sql_pending_seen": 39,
+          "sql_pending_unseen": 9,
+          "signed_pending": 48,
+          "terminal_reads": 48,
+          "pre_reads_with_session": 48,
+          "initial_snapshot_with_session": 1,
+          "comparisons": 136,
+          "original_count_pair_steps": 66565,
+          "shadow_reads_and_updates_steps": 3138,
+          "partial_setup_steps": 437,
+          "polls": 273
+        },
+        {
+          "first": 65,
+          "last": 256,
+          "in_call": {
+            "calls": 192,
+            "upper_median_ns": 14369717,
+            "p95_ns": 88348022,
+            "max_ns": 697437839,
+            "inside_call_ns": 5850908378
+          },
+          "first_to_last_ns": 40125020433,
+          "sql_pending_seen": 160,
+          "sql_pending_unseen": 32,
+          "signed_pending": 192,
+          "terminal_reads": 192,
+          "pre_reads_with_session": 192,
+          "initial_snapshot_with_session": 1,
+          "comparisons": 545,
+          "original_count_pair_steps": 1050213,
+          "shadow_reads_and_updates_steps": 12649,
+          "partial_setup_steps": 1637,
+          "polls": 1431
+        }
+      ]
+    },
+    {
+      "owner": "authenticated_v1",
+      "timing": {
+        "calls": 256,
+        "upper_median_ns": 10957182,
+        "p95_ns": 179180663,
+        "max_ns": 610776474,
+        "inside_call_ns": 8662860441,
+        "elapsed_ns": 55438767678,
+        "gaps_ns": 46775907237,
+        "minimum_gap_ns": 161169973
+      },
+      "signed_pending": 256,
+      "direct_sql_pending": 222,
+      "missed_sql_pending": 34,
+      "terminal_reads": 256,
+      "dual_comparisons": 736,
+      "completed_count_steps": 661145,
+      "pending_count_steps": 481494,
+      "temp_read_steps": 6624,
+      "temp_update_steps": 10516,
+      "partial_setup_steps": 8564,
+      "windows": [
+        {
+          "first": 1,
+          "last": 16,
+          "in_call": {
+            "calls": 16,
+            "upper_median_ns": 21204793,
+            "p95_ns": 68472384,
+            "max_ns": 68472384,
+            "inside_call_ns": 365065640
+          },
+          "first_to_last_ns": 3148555830,
+          "sql_pending_seen": 11,
+          "sql_pending_unseen": 5,
+          "signed_pending": 16,
+          "terminal_reads": 16,
+          "pre_reads_with_session": 15,
+          "initial_snapshot_with_session": 0,
+          "comparisons": 42,
+          "original_count_pair_steps": 5112,
+          "shadow_reads_and_updates_steps": 972,
+          "partial_setup_steps": 53,
+          "polls": 92
+        },
+        {
+          "first": 17,
+          "last": 64,
+          "in_call": {
+            "calls": 48,
+            "upper_median_ns": 13241321,
+            "p95_ns": 63424794,
+            "max_ns": 96394313,
+            "inside_call_ns": 993397991
+          },
+          "first_to_last_ns": 10512508700,
+          "sql_pending_seen": 43,
+          "sql_pending_unseen": 5,
+          "signed_pending": 48,
+          "terminal_reads": 48,
+          "pre_reads_with_session": 48,
+          "initial_snapshot_with_session": 1,
+          "comparisons": 140,
+          "original_count_pair_steps": 69321,
+          "shadow_reads_and_updates_steps": 3262,
+          "partial_setup_steps": 437,
+          "polls": 245
+        },
+        {
+          "first": 65,
+          "last": 256,
+          "in_call": {
+            "calls": 192,
+            "upper_median_ns": 10454552,
+            "p95_ns": 206158198,
+            "max_ns": 610776474,
+            "inside_call_ns": 7304396810
+          },
+          "first_to_last_ns": 41250649859,
+          "sql_pending_seen": 168,
+          "sql_pending_unseen": 24,
+          "signed_pending": 192,
+          "terminal_reads": 192,
+          "pre_reads_with_session": 192,
+          "initial_snapshot_with_session": 1,
+          "comparisons": 553,
+          "original_count_pair_steps": 1065121,
+          "shadow_reads_and_updates_steps": 12897,
+          "partial_setup_steps": 1637,
+          "polls": 1487
+        }
+      ]
+    }
+  ],
+  "pooled": {
+    "calls": 512,
+    "upper_median_ns": 11592075,
+    "p95_ns": 114890962,
+    "max_ns": 697437839,
+    "inside_call_ns": 15998067767
+  },
+  "signed_pending": 512,
+  "direct_sql_pending": 434,
+  "missed_sql_pending": 78,
+  "terminal_reads": 512,
+  "dual_comparisons": 1462
+}
