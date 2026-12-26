@@ -1,0 +1,311 @@
+[
+  {
+    "events": [
+      "  push:",
+      "  pull_request:"
+    ],
+    "oid": "df1868da3fddd27335e8230be106a2e00b15620b",
+    "path": ".github/workflows/cell-learning-business-readback.yml",
+    "push": "  push:\n    branches: [fix/chain-learning-business-closure-20261109-1a404f66]"
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "a75e1609ff0a07e8dea5b83990e22d08035f0769",
+    "path": ".github/workflows/cell-learning-local-decision-readback.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "6c4bf041a0aa20182caba8ce00490be4a845e3f3",
+    "path": ".github/workflows/chain-hepta-closure-candidate.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  push:"
+    ],
+    "oid": "7d1a974dfe9ae7d36608df90b21cef51f8debf6a",
+    "path": ".github/workflows/chain-native-cell-task-computation-dev.yml",
+    "push": "  push:\n    branches: [fix/chain-cell-task-computation-ci-20261201-fadf]"
+  },
+  {
+    "events": [
+      "  pull_request:",
+      "  workflow_dispatch:"
+    ],
+    "oid": "6ff6dcc7adcb9005d1570e1dcf4064f2e1e05edc",
+    "path": ".github/workflows/codeql-analysis-export.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  push:",
+      "  pull_request:"
+    ],
+    "oid": "9cea88c15ec764ed5627c70dcab73416e96d6b6d",
+    "path": ".github/workflows/codeql-real-exact-source.yml",
+    "push": "  push:\n    branches:\n      - main\n      - fix/chain-six-axis-performance-20261103\n      - fix/chain-native-codeql-source-scan-20261106-gpt6"
+  },
+  {
+    "events": [
+      "  push:",
+      "  pull_request:"
+    ],
+    "oid": "d942705a245ed392e1dcb186bd2c1899f04b9d4f",
+    "path": ".github/workflows/cpq1-full-content.yml",
+    "push": "  push:\n    branches: [feature/chain-cpq1-content-commitments-20261108]"
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "c758f5d0e10be8972e9b9fcc250e07d3a852877d",
+    "path": ".github/workflows/pon-baseline-diagnostic-readback.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "45b9594701a408974303c0e4d135e1c7231f51d6",
+    "path": ".github/workflows/pon-branch-encoding-acceptance.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request:",
+      "  workflow_dispatch:"
+    ],
+    "oid": "d9e7e2141ef26833deba030cb8b70d80c22274b6",
+    "path": ".github/workflows/pon-budget-controls.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request:",
+      "  workflow_dispatch:"
+    ],
+    "oid": "36d0cdef797a21aca7e6884082ffb2a8d861b8a6",
+    "path": ".github/workflows/pon-cloud-build-inputs.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "a54e2492abbef92685af3ea9c654bb6720511e95",
+    "path": ".github/workflows/pon-credit-envelope.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  workflow_dispatch:"
+    ],
+    "oid": "19979c73dea632842eb8edf5c7098703e4387e8a",
+    "path": ".github/workflows/pon-fixed-host-root-f0.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  push:"
+    ],
+    "oid": "88b0ed45d65aff17d5cf5e0e14f7516efee24746",
+    "path": ".github/workflows/pon-history-stage-diagnostic.yml",
+    "push": "  push:\n    branches: [fix/chain-six-axis-performance-20261103]\n    paths:\n      - .github/workflows/pon-history-stage-diagnostic.yml\n      - scripts/ci/run_history_diagnostic.py\n      - scripts/ci/test_history_stage_diagnostic.py\n      - trillionnium/crates/trnm-pon-node/tests/history_stage_diagnostic.rs\n      # Relevant replay/Host changes need stage evidence too. This is not a\n      # complete dependency graph or an additional qualification gate.\n      - trillionnium/crates/trnm-pon-node/src/store.rs\n      - trillionnium/crates/trnm-pon-node/src/store/**\n      - trillionnium/crates/trnm-pon-node/src/ingress.rs\n      - trillionnium/crates/trnm-pon-node/src/ingress/**\n      - trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs\n      - trillionnium/crates/trnm-mvcc-fee/src/pon_commitment.rs\n      - trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs\n      - trillionnium/crates/trnm-protocol/src/pon_state.rs\n      - trillionnium/crates/trnm-protocol/src/pon_wire.rs\n      - trillionnium/crates/trnm-protocol/src/pon_wire/state_root_arithmetic.rs\n      - trillionnium/crates/trnm-pon-node/tests/ancestry_long_sync.rs\n      - scripts/ci/run_from_zero_host.py\n      - scripts/ci/public_host_ci_observation.py\n      - scripts/ci/public_fixture_host_lease.py\n      - config/systemd/trnmponpublic.slice"
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "6a183a6add41884730b202a402a934c9dbbcca65",
+    "path": ".github/workflows/pon-learning-outcome-composition.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  push:"
+    ],
+    "oid": "c58bf49b7be97e747314e2814fa5c4cc9295e891",
+    "path": ".github/workflows/pon-legacy-reorg-cost-20261104.yml",
+    "push": "  push:\n    branches:\n      - fix/chain-legacy-reorg-cost-20261104"
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "9305c93f54dfee7d8ad6fd88df6df5e881ca7d0c",
+    "path": ".github/workflows/pon-model-parent-acceptance.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  workflow_dispatch:"
+    ],
+    "oid": "a11dbcd8476d149fa89aeac7979c5ddefad9108c",
+    "path": ".github/workflows/pon-native-campaign-qualification.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request:",
+      "  workflow_dispatch:"
+    ],
+    "oid": "f6791e25103f95067d9fe3de46018c41460dd668",
+    "path": ".github/workflows/pon-native-fullpath.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "a2c1d0fc734b10b50fd3a71b0644e24898f35c06",
+    "path": ".github/workflows/pon-next-architecture-security.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  \"pull_request\": {}"
+    ],
+    "oid": "b304444ad20e6341fae8f977fac8536da78c7eca",
+    "path": ".github/workflows/pon-original-large-state-cpu.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request:",
+      "  workflow_dispatch:"
+    ],
+    "oid": "3167d5b6a04a72bc7b5b0b8b9bc2e07ccbf55567",
+    "path": ".github/workflows/pon-original-quarter-core-feasibility.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request: {}"
+    ],
+    "oid": "5092acc212fd3429d607276a53f0b7d7097e774e",
+    "path": ".github/workflows/pon-original-workspace-large-state-cpu.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "3ed5bff6e3ec2a9451cd3834289a5d83b59eb4f5",
+    "path": ".github/workflows/pon-owned-process-cleanup.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "75a8f1a913f7e9e3ffb2445bed11451d6cb6de1e",
+    "path": ".github/workflows/pon-pq-system-continuation.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  push:",
+      "  pull_request:"
+    ],
+    "oid": "d44a2288c0ee0a20778df24cd69e9cc300fd8a75",
+    "path": ".github/workflows/pon-priority-acceptance.yml",
+    "push": "  push:\n    branches:\n      - fix/chain-six-axis-performance-20261103"
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "217249fb98ba5169984414e06f4c8d7658a35faf",
+    "path": ".github/workflows/pon-recent-batch-acceptance.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  push:"
+    ],
+    "oid": "15638b7be5eb2448f56a434fd99fe944febb71aa",
+    "path": ".github/workflows/pon-smollm-hosted-once.yml",
+    "push": "  push:\n    branches:\n      - fix/chain-model-owner-hosted-once-20261105\n    paths:\n      - config/pon/hosted-model-intents-v1/*.json"
+  },
+  {
+    "events": [
+      "  pull_request:",
+      "  workflow_dispatch:"
+    ],
+    "oid": "069392f0ab0d7607fc72da1d3689ccbe47813274",
+    "path": ".github/workflows/pon-throughput-evidence.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "fe0a830ee9b120bdc1928f044bfe8384243b2f38",
+    "path": ".github/workflows/pon-w1-qrom-closure.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "eca8b1d4733f452a685894e8e942461f64f74a1e",
+    "path": ".github/workflows/pon-w1-qrom-implementation.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "11db1f8c113d24d711531b4340972af79da0f186",
+    "path": ".github/workflows/pon-w1-qrom-proof-chain.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "6b0ea0fcceb61c245cb516ba4a8bb2e9c0570ad8",
+    "path": ".github/workflows/pon-w1-transparent-profile.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  push:",
+      "  pull_request:"
+    ],
+    "oid": "ce94e0a5423d91840849d91579ec541081117274",
+    "path": ".github/workflows/pon-w1-work-security.yml",
+    "push": "  push:\n    branches:\n      - fix/chain-six-axis-performance-20261103"
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "edf52aa66d2b46cd8795420ef7c508ea0a3357e9",
+    "path": ".github/workflows/pon-work-time-contract-v1.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request:"
+    ],
+    "oid": "53be8e4d1ee721831662e64d483a1a958d5de041",
+    "path": ".github/workflows/release-finality-reference.yml",
+    "push": null
+  },
+  {
+    "events": [
+      "  pull_request:",
+      "  push:",
+      "  workflow_dispatch:"
+    ],
+    "oid": "7837ff18f48b3cb9b0d38f161fc8f27a9fdbf919",
+    "path": ".github/workflows/trnm-required-baseline.yml",
+    "push": "  push:\n    branches: [main]"
+  }
+]
