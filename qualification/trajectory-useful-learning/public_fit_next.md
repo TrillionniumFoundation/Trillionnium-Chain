@@ -63,3 +63,13 @@ python -B public_fit_overlap_inventory.py "$HEADS403" "$MANIFESTS" | cmp - publi
 python -B public_fit_aliases.py "$HEADS387" "$HEADS403" "$MANIFESTS" --through-403 | cmp - public_fit_403.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_capacity
 ~~~
+
+## Follow-up across 421 heads
+
+At 06:11 UTC on December 26, [421 branches](public_fit_heads_421.json) covered 419 commits, 417 root trees and 222 crate trees. Compared with the 403-head snapshot, eighteen heads appeared, two changed and none disappeared. The three official inputs and the main revision remain identical. The [full path and object join](public_fit_421.json) grew by 97 distinct pairs, to 293,999. All 50 candidate pairs were already present. The optimistic matching bound remains 31 under the fixed source exclusion, leaving at least 29 of the 60 requested positions without eligible material. Counting a branch as an additional independent example has no support in this snapshot. No candidate text, permission, deployment or payment was inferred.
+
+~~~sh
+python -B public_fit_overlap_inventory.py "$HEADS421" "$MANIFESTS" | cmp - public_fit_heads_421.json
+python -B public_fit_aliases.py "$HEADS403" "$HEADS421" "$MANIFESTS" --through-421 | cmp - public_fit_421.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+~~~
