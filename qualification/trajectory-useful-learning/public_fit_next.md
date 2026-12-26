@@ -11,3 +11,13 @@ python -B public_fit_overlap_inventory.py "$HEADS331" "$MANIFESTS" | cmp - publi
 python -B public_fit_aliases.py "$HEADS311" "$HEADS331" "$MANIFESTS" --through-331 | cmp - public_fit_next.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next
 ```
+
+## Third follow-up across 345 heads
+
+The [next inventory](public_fit_heads_345.json) and [cross-snapshot join](public_fit_345.json) find an additional version of an existing candidate path. Among the 14 new heads and two updated heads, no additional eligible path is available. All 345 heads (343 root trees, 200 crate trees) still carry the same three official evidence object identities. The union now has 50 pairs but only 35 paths. The optimistic path and content matching bound remains 31. This is a second observation with no increase in that bound. Extra versions are useful for a separate same-file comparison, but counting them as independent files would change the sampling unit.
+
+```sh
+python -B public_fit_overlap_inventory.py "$HEADS345" "$MANIFESTS" | cmp - public_fit_heads_345.json
+python -B public_fit_aliases.py "$HEADS331" "$HEADS345" "$MANIFESTS" --through-345 | cmp - public_fit_345.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+```

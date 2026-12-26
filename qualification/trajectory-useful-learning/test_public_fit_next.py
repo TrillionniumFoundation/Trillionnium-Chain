@@ -25,3 +25,24 @@ class NextTests(unittest.TestCase):
     def test_forbid_reversed_window(self):
         with self.assertRaises(ValueError):
             graph.run(None, None, None, counts=(331, 311))
+
+    def test_one_more_version_of_an_existing_path(self):
+        def read(name):
+            return json.loads((graph.HERE / ("public_fit_" + name + ".json")).read_bytes())
+        a, b, r = read("heads_331"), read("heads_345"), read("345")
+        self.assertEqual((a["heads_digest"], b["heads_digest"]), (r["older"], r["newer"]))
+        self.assertEqual(r["branches_added"]-r["branches_removed"], b["refs"]-a["refs"])
+        self.assertEqual(r["branch_matching_distribution"], {"0":345})
+        self.assertEqual(r["classified_added"], 1)
+        self.assertEqual(r["classified_removed"], 0)
+        self.assertEqual(a["union"]["new_paths"], b["union"]["new_paths"])
+        self.assertEqual(r["against_source_and_331"]["new_blobs"], 1)
+        self.assertEqual(r["against_source_and_331"]["new_paths"], 0)
+        self.assertEqual(r["against_source_and_331"]["matching"], 0)
+        self.assertEqual(r["against_source"]["matching"], 31)
+        self.assertEqual(b["union"]["new_path_blob_distinct_upper"], 31)
+        for key, field in b["official"].items():
+            self.assertEqual(set(field["object_counts"]), set(a["official"][key]["object_counts"]))
+            self.assertEqual(list(field["object_counts"].values()), [345])
+        self.assertFalse(any(r[k] for k in ("payment", "authority", "opened_candidate_bodies",
+                                             "verified_independent_files")))

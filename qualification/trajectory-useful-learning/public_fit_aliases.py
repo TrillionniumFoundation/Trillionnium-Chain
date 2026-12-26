@@ -172,7 +172,7 @@ def measure(proposals, blocked, all_pairs):
 
 
 def run(previous, current, manifests, *, counts=(293, 311)):
-    require(counts in ((293, 311), (311, 331)), "snapshot pair")
+    require(counts in ((293, 311), (311, 331), (331, 345)), "snapshot pair")
     old = refs.snapshot(*refs.trees(SOURCE))
     base = set()
     for row in refs.read("ls-tree", "-rz", SOURCE).split(b"\0")[:-1]:
@@ -214,7 +214,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("previous", "current", "manifests"):
         parser.add_argument(key, type=Path)
-    parser.add_argument("--through-331", action="store_true")
+    window = parser.add_mutually_exclusive_group()
+    window.add_argument("--through-331", action="store_true")
+    window.add_argument("--through-345", action="store_true")
     args = parser.parse_args()
     print(json.dumps(run(args.previous, args.current, args.manifests,
-                         counts=(311, 331) if args.through_331 else (293, 311)), indent=2, sort_keys=True))
+                         counts=(331, 345) if args.through_345 else (311, 331) if args.through_331 else (293, 311)), indent=2, sort_keys=True))
