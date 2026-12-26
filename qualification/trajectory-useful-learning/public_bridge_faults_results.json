@@ -1,0 +1,16 @@
+{
+  "claims_production": false,
+  "fixture_variants": {
+    "one_trigger_with_positive_count": {
+      "passed": 20
+    },
+    "one_trigger_with_strict_count": {
+      "failed_count_1_expected_2": 20
+    },
+    "parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared": {
+      "passed": 20
+    }
+  },
+  "measured": 60,
+  "patch_sha256": "943850de605ebfd322c03110526fa0c02b302432638aeb093a716c86d3111c9c"
+}

@@ -1,0 +1,92 @@
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs
+@@ -97,4 +97,13 @@
+     binding: &CellBep52StorageBindingV2,
+     limits: CellBep52PeerLimitsV1,
++) -> (SocketAddr, thread::JoinHandle<CellResultV1<()>>) {
++    start_seed_after(path, binding, limits, None)
++}
++
++fn start_seed_after(
++    path: &Path,
++    binding: &CellBep52StorageBindingV2,
++    limits: CellBep52PeerLimitsV1,
++    release: Option<mpsc::Receiver<()>>,
+ ) -> (SocketAddr, thread::JoinHandle<CellResultV1<()>>) {
+     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+@@ -122,4 +131,12 @@
+             }
+         };
++        if let Some(release) = release {
++            require(
++                release
++                    .recv_timeout(limits.deadline.saturating_duration_since(Instant::now()))
++                    .is_ok(),
++                "missing partial-frame prerequisite",
++            )?;
++        }
+         let mut session = CellBep52PeerSessionV1::new([91; 32], limits)?;
+         seed.serve_connection(stream, *b"-CV2001-seed-peer001", &mut session)
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs
+@@ -331,15 +331,21 @@
+     let f = fixture(131_072, 65_536);
+     let reservation = limits();
+-    let (bad, bad_worker) = scripted_peer(&f, reservation, |stream, session, binding, payload| {
+-        let first = request(stream, session)?;
+-        let reply = piece(&first, binding, payload);
+-        let deadline = session.deadline();
+-        session.write_all(stream, &(reply.len() as u32).to_be_bytes(), deadline)?;
+-        session.write_all(stream, &reply[..10], deadline)?;
+-        thread::sleep(Duration::from_millis(250));
+-        drain_closed(stream, session);
+-        Ok(())
+-    });
+-    let (good, good_worker) = start_seed(&f.cache, &f.binding, reservation);
++    let (partial_tx, partial_rx) = mpsc::channel();
++    let (bad, bad_worker) =
++        scripted_peer(&f, reservation, move |stream, session, binding, payload| {
++            let first = request(stream, session)?;
++            let reply = piece(&first, binding, payload);
++            let deadline = session.deadline();
++            session.write_all(stream, &(reply.len() as u32).to_be_bytes(), deadline)?;
++            session.write_all(stream, &reply[..10], deadline)?;
++            require(
++                partial_tx.send(()).is_ok(),
++                "seed dropped before partial frame",
++            )?;
++            thread::sleep(Duration::from_millis(250));
++            drain_closed(stream, session);
++            Ok(())
++        });
++    let (good, good_worker) = start_seed_after(&f.cache, &f.binding, reservation, Some(partial_rx));
+     let destination =
+         CellStoreV1::open(&f.directory.path().join("partial-peer.sqlite"), config()).unwrap();
+@@ -501,9 +507,18 @@
+     let mut peers = Vec::new();
+     let mut workers = Vec::new();
+-    for _ in 0..2 {
++    let (left_tx, left_rx) = mpsc::channel();
++    let (right_tx, right_rx) = mpsc::channel();
++    for (arrived, other) in [(left_tx, right_rx), (right_tx, left_rx)] {
+         let cancel = cancel.clone();
+         let triggered = triggered.clone();
+         let (peer, worker) = scripted_peer(&f, reservation, move |stream, server, _, _| {
+             if request(stream, server).is_ok() {
++                require(arrived.send(()).is_ok(), "other script dropped")?;
++                require(
++                    other
++                        .recv_timeout(server.deadline().saturating_duration_since(Instant::now()))
++                        .is_ok(),
++                    "both requests must arrive before cancellation",
++                )?;
+                 triggered.fetch_add(1, Ordering::SeqCst);
+                 cancel.store(true, Ordering::Release);
+@@ -528,4 +543,5 @@
+     }
+     assert!(triggered.load(Ordering::SeqCst) > 0);
++    assert_eq!(triggered.load(Ordering::SeqCst), 2);
+     assert_eq!(destination.cache_usage().unwrap().chunk_rows, 0);
+     assert_eq!(session.usage().completed_fetches, 0);
