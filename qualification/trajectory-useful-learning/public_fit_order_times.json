@@ -1,0 +1,253 @@
+{
+  "active": {
+    "parent_cpu_ns": 6809577222,
+    "wall_ns": 11686221107
+  },
+  "reverse": false,
+  "service": {
+    "consumer": {
+      "original": {
+        "candidate": {
+          "parent_cpu_ns": 101086261,
+          "wall_ns": 127053854
+        },
+        "frequency": {
+          "parent_cpu_ns": 33909668,
+          "wall_ns": 146507130
+        },
+        "full_index": {
+          "parent_cpu_ns": 32503274,
+          "wall_ns": 48552555
+        },
+        "hybrid": {
+          "parent_cpu_ns": 84046159,
+          "wall_ns": 97790838
+        },
+        "last": {
+          "parent_cpu_ns": 13326517,
+          "wall_ns": 23731739
+        },
+        "single": {
+          "parent_cpu_ns": 194564399,
+          "wall_ns": 258616952
+        }
+      },
+      "reverse": {
+        "candidate": {
+          "parent_cpu_ns": 125313673,
+          "wall_ns": 212410604
+        },
+        "frequency": {
+          "parent_cpu_ns": 116943052,
+          "wall_ns": 208110378
+        },
+        "full_index": {
+          "parent_cpu_ns": 148393137,
+          "wall_ns": 175728981
+        },
+        "hybrid": {
+          "parent_cpu_ns": 82615172,
+          "wall_ns": 122265340
+        },
+        "last": {
+          "parent_cpu_ns": 64465351,
+          "wall_ns": 113619277
+        },
+        "single": {
+          "parent_cpu_ns": 239542116,
+          "wall_ns": 378221338
+        }
+      },
+      "shuffle": {
+        "candidate": {
+          "parent_cpu_ns": 386071678,
+          "wall_ns": 679247924
+        },
+        "frequency": {
+          "parent_cpu_ns": 62716777,
+          "wall_ns": 194178459
+        },
+        "full_index": {
+          "parent_cpu_ns": 15324850,
+          "wall_ns": 38315364
+        },
+        "hybrid": {
+          "parent_cpu_ns": 132795936,
+          "wall_ns": 203175360
+        },
+        "last": {
+          "parent_cpu_ns": 58455003,
+          "wall_ns": 177840276
+        },
+        "single": {
+          "parent_cpu_ns": 85029433,
+          "wall_ns": 114431625
+        }
+      }
+    },
+    "evaluation_a": {
+      "original": {
+        "candidate": {
+          "parent_cpu_ns": 352570039,
+          "wall_ns": 604591301
+        },
+        "frequency": {
+          "parent_cpu_ns": 161384307,
+          "wall_ns": 271121590
+        },
+        "full_index": {
+          "parent_cpu_ns": 11602716,
+          "wall_ns": 17579107
+        },
+        "hybrid": {
+          "parent_cpu_ns": 90737627,
+          "wall_ns": 116552737
+        },
+        "last": {
+          "parent_cpu_ns": 20775385,
+          "wall_ns": 68201589
+        },
+        "single": {
+          "parent_cpu_ns": 104860358,
+          "wall_ns": 113687354
+        }
+      },
+      "reverse": {
+        "candidate": {
+          "parent_cpu_ns": 76688122,
+          "wall_ns": 86025432
+        },
+        "frequency": {
+          "parent_cpu_ns": 13559115,
+          "wall_ns": 22944190
+        },
+        "full_index": {
+          "parent_cpu_ns": 8914720,
+          "wall_ns": 13564879
+        },
+        "hybrid": {
+          "parent_cpu_ns": 69848137,
+          "wall_ns": 74977319
+        },
+        "last": {
+          "parent_cpu_ns": 6137481,
+          "wall_ns": 9811764
+        },
+        "single": {
+          "parent_cpu_ns": 72182786,
+          "wall_ns": 81148539
+        }
+      },
+      "shuffle": {
+        "candidate": {
+          "parent_cpu_ns": 86154462,
+          "wall_ns": 96380078
+        },
+        "frequency": {
+          "parent_cpu_ns": 10309071,
+          "wall_ns": 18330304
+        },
+        "full_index": {
+          "parent_cpu_ns": 13136931,
+          "wall_ns": 18838652
+        },
+        "hybrid": {
+          "parent_cpu_ns": 130350961,
+          "wall_ns": 152893341
+        },
+        "last": {
+          "parent_cpu_ns": 11038958,
+          "wall_ns": 18843650
+        },
+        "single": {
+          "parent_cpu_ns": 244909978,
+          "wall_ns": 306488653
+        }
+      }
+    },
+    "evaluation_b": {
+      "original": {
+        "candidate": {
+          "parent_cpu_ns": 108668298,
+          "wall_ns": 123397406
+        },
+        "frequency": {
+          "parent_cpu_ns": 54649405,
+          "wall_ns": 77216028
+        },
+        "full_index": {
+          "parent_cpu_ns": 102288291,
+          "wall_ns": 208788605
+        },
+        "hybrid": {
+          "parent_cpu_ns": 58589589,
+          "wall_ns": 64034804
+        },
+        "last": {
+          "parent_cpu_ns": 16198847,
+          "wall_ns": 22156759
+        },
+        "single": {
+          "parent_cpu_ns": 58410782,
+          "wall_ns": 65697799
+        }
+      },
+      "reverse": {
+        "candidate": {
+          "parent_cpu_ns": 363391966,
+          "wall_ns": 463507976
+        },
+        "frequency": {
+          "parent_cpu_ns": 21472438,
+          "wall_ns": 39096691
+        },
+        "full_index": {
+          "parent_cpu_ns": 130682500,
+          "wall_ns": 249397415
+        },
+        "hybrid": {
+          "parent_cpu_ns": 351214977,
+          "wall_ns": 464707535
+        },
+        "last": {
+          "parent_cpu_ns": 23193954,
+          "wall_ns": 30973178
+        },
+        "single": {
+          "parent_cpu_ns": 549981835,
+          "wall_ns": 784280244
+        }
+      },
+      "shuffle": {
+        "candidate": {
+          "parent_cpu_ns": 93138763,
+          "wall_ns": 184892856
+        },
+        "frequency": {
+          "parent_cpu_ns": 103779243,
+          "wall_ns": 169667421
+        },
+        "full_index": {
+          "parent_cpu_ns": 133105828,
+          "wall_ns": 433693679
+        },
+        "hybrid": {
+          "parent_cpu_ns": 206617912,
+          "wall_ns": 585125987
+        },
+        "last": {
+          "parent_cpu_ns": 15048986,
+          "wall_ns": 22778669
+        },
+        "single": {
+          "parent_cpu_ns": 62877458,
+          "wall_ns": 99578057
+        }
+      }
+    }
+  },
+  "setup": {
+    "parent_cpu_ns": 7531305431,
+    "wall_ns": 23121293916
+  }
+}
