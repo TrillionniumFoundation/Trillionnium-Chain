@@ -30,3 +30,5 @@ python3 -B replay.py "$PUBLIC_PANEL" | cmp - replay.json
 [增量复核](MARGINAL.md)比较按任务计分的六种加入顺序、终局后在线更新和两次端点交换。六项最后加入的平均收益均为正，六项都有子群退化。
 
 [学生反馈的净收益](RECOVERY.md)给出二元与三元生成环境的分开判断，计入执行和探索动作。全目录测试还需设置 PUBLIC_CIRCUIT，详见该页。
+
+[顺序检验复算](STOPPING.md)独立重建全部 384 个首次决定时点。全目录测试另需 PUBLIC_STOP。
