@@ -1348,7 +1348,35 @@ fn active_cost_guard_has_no_historical_namespace_fallback() {
     ] {
         assert!(schemas(&json!({"schema":schema})).is_err());
     }
-    assert!(schemas(&json!({"schema":"trnm-isolated-circuit-evaluation-request-v3"})).is_ok());
+    // Each still-active request family selects exactly its own delivery and
+    // cost namespaces; no old bound-paired namespace can be aliased into these.
+    for (request, delivery, cost) in [
+        (
+            "trnm-isolated-circuit-evaluation-request-v3",
+            "trnm-isolated-circuit-evaluation-delivery-v3",
+            "trnm-isolated-circuit-evaluation-cost-v5",
+        ),
+        (
+            "trnm-isolated-plain-paired-evaluation-request-v3",
+            "trnm-isolated-plain-paired-evaluation-delivery-v3",
+            "trnm-isolated-plain-paired-evaluation-cost-v5",
+        ),
+        (
+            "trnm-isolated-bound-paired-evaluation-request-v6",
+            "trnm-isolated-bound-paired-evaluation-delivery-v6",
+            "trnm-isolated-plain-paired-evaluation-cost-v5",
+        ),
+        (
+            "trnm-isolated-bound-paired-evaluation-request-v7",
+            "trnm-isolated-bound-paired-evaluation-delivery-v7",
+            "trnm-isolated-plain-paired-evaluation-cost-v5",
+        ),
+    ] {
+        assert_eq!(
+            schemas(&json!({"schema":request})).unwrap(),
+            (delivery, cost)
+        );
+    }
 }
 
 #[test]
