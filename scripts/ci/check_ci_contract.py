@@ -24,8 +24,8 @@ WORKFLOW = '.github/workflows/trnm-required-baseline.yml'
 # Allow the complete serial protocol lane to finish; per-command limits stay fixed.
 PROTOCOL_JOB_TIMEOUT_MINUTES = 240
 CHECKOUT = 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262'
-UPLOAD = 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'
-DOWNLOAD = 'actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0'
+UPLOAD = 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
+DOWNLOAD = 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333'
 RUNTIME_RELEASE_REQUIREMENT = r'''packaging==26.3 \
     --hash=sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c'''
 RUNTIME_RELEASE_COMMAND = '    "${TRNM_RUNTIME_RELEASE_PYTHON:-python3}" scripts/test_llm_runtime_release.py\n'
@@ -141,7 +141,7 @@ W1_REUSE_V3_JOB = r'''  cross-arch-w1-reuse-v3:
           python3 scripts/ci/verify_ci_source.py "${args[@]}" --output "$RUNNER_TEMP/ci-observations/source-after.json"
       - name: Retain V3 costs including all failed observations
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: w1-reuse-v3-${{ matrix.source }}-${{ matrix.arch }}-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/ci-observations/
