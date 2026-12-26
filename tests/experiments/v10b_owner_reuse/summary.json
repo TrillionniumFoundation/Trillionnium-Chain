@@ -1,0 +1,1572 @@
+{
+ "identical_build_inputs": {
+  "cargo_json": true,
+  "linked": true
+ },
+ "workloads": {
+  "256": {
+   "arms": {
+    "restart": {
+     "bindings": [
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ]
+     ],
+     "median_ms": {
+      "cpu": 1364.595,
+      "observation": 0.03277,
+      "online": 918.13087,
+      "receiver": 284.74965,
+      "restarts": 130.99442,
+      "service": 415.54715,
+      "wall": 1014.87518
+     }
+    },
+    "restart_probes": {
+     "bindings": [
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ]
+     ],
+     "details": {
+      "activation": {
+       "commit_share": 0.01246,
+       "loaded_and_tail": {
+        "empty_tail": {
+         "actual_changed_keys": 0,
+         "complete_computations": 0,
+         "decode_original_decodes": 0,
+         "delta_leaf_computations": 0,
+         "execution_parent_checked_apply": 0,
+         "packet_computations": 0,
+         "record_computations": 0
+        },
+        "loaded_after_first": {
+         "actual_changed_keys": 0,
+         "complete_computations": 0,
+         "decode_original_decodes": 0,
+         "delta_leaf_computations": 0,
+         "execution_parent_checked_apply": 0,
+         "packet_computations": 0,
+         "record_computations": 0
+        }
+       },
+       "median_ms": {
+        "account_graph": 3.10843,
+        "activation": 64.78933,
+        "admission": 0.0,
+        "admission_persistence": 0.0,
+        "atomic": 0.81774,
+        "complete_commitment": 0.12897,
+        "complete_state_root": 0.0,
+        "delta": 8.94721,
+        "execute": 0.0,
+        "execution_parent_binding": 0.0,
+        "packet": 5.03617,
+        "persisted_state_root": 0.28784,
+        "publish": 0.0,
+        "read_active": 0.0,
+        "record": 1.50978,
+        "reorg_step": 0.0,
+        "reorg_termination": 0.0,
+        "state_at": 0.0,
+        "verify_history": 18.01892,
+        "verify_state": 12.79333
+       },
+       "totals_over_four": {
+        "account_graph_calls": 128,
+        "activation_calls": 64,
+        "actual_changed_keys": 0,
+        "admission_calls": 0,
+        "admission_persistence_calls": 0,
+        "atomic_calls": 64,
+        "calculations": 0,
+        "cold_roots": 0,
+        "complete_commitment_calls": 128,
+        "complete_computations": 0,
+        "complete_hits": 128,
+        "complete_state_root_calls": 0,
+        "decode_calls": 896,
+        "decode_exact_hits": 896,
+        "decode_original_decodes": 0,
+        "delta_calls": 736,
+        "delta_leaf_computations": 0,
+        "delta_leaf_hits": 3216,
+        "delta_payload_bytes_observed": 390516,
+        "delta_rows_observed": 3216,
+        "derived_checked_apply": 0,
+        "derived_full_root": 0,
+        "derived_rebuilt_tree": 0,
+        "exact_root_hits": 0,
+        "execute_calls": 0,
+        "execution_parent_active_candidates": 0,
+        "execution_parent_binding_calls": 0,
+        "execution_parent_checked_apply": 0,
+        "execution_parent_full_root": 0,
+        "execution_parent_historical_candidates": 0,
+        "execution_parent_rebuilt_tree": 0,
+        "material_uses": 0,
+        "original_error_fallbacks": 0,
+        "packet_bytes_observed": 55828864,
+        "packet_calls": 736,
+        "packet_computations": 0,
+        "packet_hits": 608,
+        "partition_inputs_observed": 0,
+        "partition_roots_computed": 0,
+        "partition_roots_reused": 0,
+        "persisted_state_root_calls": 192,
+        "publish_calls": 0,
+        "read_active_calls": 0,
+        "record_bytes_observed": 2923016,
+        "record_calls": 1344,
+        "record_computations": 0,
+        "record_hits": 1344,
+        "reorg_step_calls": 0,
+        "reorg_termination_calls": 0,
+        "state_at_calls": 0,
+        "verify_history_calls": 64,
+        "verify_state_calls": 128
+       },
+       "varying_counts": []
+      },
+      "admission": {
+       "commit_share": 0.01055,
+       "loaded_and_tail": {
+        "empty_tail": {
+         "actual_changed_keys": 0,
+         "complete_computations": 24,
+         "decode_original_decodes": 0,
+         "delta_leaf_computations": 48,
+         "execution_parent_checked_apply": 24,
+         "packet_computations": 24,
+         "record_computations": 24
+        },
+        "loaded_after_first": {
+         "actual_changed_keys": 0,
+         "complete_computations": 36,
+         "decode_original_decodes": 252,
+         "delta_leaf_computations": 216,
+         "execution_parent_checked_apply": 36,
+         "packet_computations": 36,
+         "record_computations": 36
+        }
+       },
+       "median_ms": {
+        "account_graph": 6.20653,
+        "activation": 0.0,
+        "admission": 202.81249,
+        "admission_persistence": 2.27868,
+        "atomic": 0.0,
+        "complete_commitment": 8.36189,
+        "complete_state_root": 0.70322,
+        "delta": 21.81154,
+        "execute": 49.71967,
+        "execution_parent_binding": 0.48459,
+        "packet": 15.15474,
+        "persisted_state_root": 0.35948,
+        "publish": 74.35511,
+        "read_active": 19.95182,
+        "record": 4.4427,
+        "reorg_step": 0.0,
+        "reorg_termination": 0.0,
+        "state_at": 26.39739,
+        "verify_history": 32.67339,
+        "verify_state": 44.2324
+       },
+       "totals_over_four": {
+        "account_graph_calls": 332,
+        "activation_calls": 0,
+        "actual_changed_keys": 0,
+        "admission_calls": 64,
+        "admission_persistence_calls": 64,
+        "atomic_calls": 0,
+        "calculations": 64,
+        "cold_roots": 0,
+        "complete_commitment_calls": 640,
+        "complete_computations": 64,
+        "complete_hits": 576,
+        "complete_state_root_calls": 64,
+        "decode_calls": 2324,
+        "decode_exact_hits": 2044,
+        "decode_original_decodes": 280,
+        "delta_calls": 1728,
+        "delta_leaf_computations": 288,
+        "delta_leaf_hits": 7256,
+        "delta_payload_bytes_observed": 914432,
+        "delta_rows_observed": 7544,
+        "derived_checked_apply": 64,
+        "derived_full_root": 0,
+        "derived_rebuilt_tree": 0,
+        "exact_root_hits": 0,
+        "execute_calls": 64,
+        "execution_parent_active_candidates": 64,
+        "execution_parent_binding_calls": 64,
+        "execution_parent_checked_apply": 64,
+        "execution_parent_full_root": 0,
+        "execution_parent_historical_candidates": 0,
+        "execution_parent_rebuilt_tree": 0,
+        "material_uses": 64,
+        "original_error_fallbacks": 0,
+        "packet_bytes_observed": 136801328,
+        "packet_calls": 1792,
+        "packet_computations": 64,
+        "packet_hits": 1452,
+        "partition_inputs_observed": 0,
+        "partition_roots_computed": 0,
+        "partition_roots_reused": 0,
+        "persisted_state_root_calls": 340,
+        "publish_calls": 64,
+        "read_active_calls": 192,
+        "record_bytes_observed": 7068356,
+        "record_calls": 3244,
+        "record_computations": 64,
+        "record_hits": 3180,
+        "reorg_step_calls": 0,
+        "reorg_termination_calls": 0,
+        "state_at_calls": 256,
+        "verify_history_calls": 128,
+        "verify_state_calls": 576
+       },
+       "varying_counts": []
+      }
+     },
+     "median_ms": {
+      "cpu": 1403.577,
+      "observation": 5.88215,
+      "online": 948.62828,
+      "receiver": 286.62392,
+      "restarts": 135.23651,
+      "service": 421.86043,
+      "wall": 1049.1734
+     }
+    },
+    "steady": {
+     "bindings": [
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ]
+     ],
+     "median_ms": {
+      "cpu": 1410.7595,
+      "observation": 0.03258,
+      "online": 933.73588,
+      "receiver": 339.98261,
+      "restarts": 0.0,
+      "service": 339.98261,
+      "wall": 1050.89474
+     }
+    },
+    "steady_probes": {
+     "bindings": [
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ]
+     ],
+     "details": {
+      "activation": {
+       "commit_share": 0.0131,
+       "loaded_and_tail": {
+        "empty_tail": {
+         "actual_changed_keys": 0,
+         "complete_computations": 0,
+         "decode_original_decodes": 0,
+         "delta_leaf_computations": 0,
+         "execution_parent_checked_apply": 0,
+         "packet_computations": 0,
+         "record_computations": 0
+        },
+        "loaded_after_first": {
+         "actual_changed_keys": 0,
+         "complete_computations": 0,
+         "decode_original_decodes": 0,
+         "delta_leaf_computations": 0,
+         "execution_parent_checked_apply": 0,
+         "packet_computations": 0,
+         "record_computations": 0
+        }
+       },
+       "median_ms": {
+        "account_graph": 2.99857,
+        "activation": 62.77258,
+        "admission": 0.0,
+        "admission_persistence": 0.0,
+        "atomic": 0.82123,
+        "complete_commitment": 0.12867,
+        "complete_state_root": 0.0,
+        "delta": 8.66639,
+        "execute": 0.0,
+        "execution_parent_binding": 0.0,
+        "packet": 4.80525,
+        "persisted_state_root": 0.27253,
+        "publish": 0.0,
+        "read_active": 0.0,
+        "record": 1.46123,
+        "reorg_step": 0.0,
+        "reorg_termination": 0.0,
+        "state_at": 0.0,
+        "verify_history": 17.35327,
+        "verify_state": 12.28257
+       },
+       "totals_over_four": {
+        "account_graph_calls": 128,
+        "activation_calls": 64,
+        "actual_changed_keys": 0,
+        "admission_calls": 0,
+        "admission_persistence_calls": 0,
+        "atomic_calls": 64,
+        "calculations": 0,
+        "cold_roots": 0,
+        "complete_commitment_calls": 128,
+        "complete_computations": 0,
+        "complete_hits": 128,
+        "complete_state_root_calls": 0,
+        "decode_calls": 896,
+        "decode_exact_hits": 896,
+        "decode_original_decodes": 0,
+        "delta_calls": 736,
+        "delta_leaf_computations": 0,
+        "delta_leaf_hits": 3216,
+        "delta_payload_bytes_observed": 390516,
+        "delta_rows_observed": 3216,
+        "derived_checked_apply": 0,
+        "derived_full_root": 0,
+        "derived_rebuilt_tree": 0,
+        "exact_root_hits": 0,
+        "execute_calls": 0,
+        "execution_parent_active_candidates": 0,
+        "execution_parent_binding_calls": 0,
+        "execution_parent_checked_apply": 0,
+        "execution_parent_full_root": 0,
+        "execution_parent_historical_candidates": 0,
+        "execution_parent_rebuilt_tree": 0,
+        "material_uses": 0,
+        "original_error_fallbacks": 0,
+        "packet_bytes_observed": 55828864,
+        "packet_calls": 736,
+        "packet_computations": 0,
+        "packet_hits": 608,
+        "partition_inputs_observed": 0,
+        "partition_roots_computed": 0,
+        "partition_roots_reused": 0,
+        "persisted_state_root_calls": 192,
+        "publish_calls": 0,
+        "read_active_calls": 0,
+        "record_bytes_observed": 2923016,
+        "record_calls": 1344,
+        "record_computations": 0,
+        "record_hits": 1344,
+        "reorg_step_calls": 0,
+        "reorg_termination_calls": 0,
+        "state_at_calls": 0,
+        "verify_history_calls": 64,
+        "verify_state_calls": 128
+       },
+       "varying_counts": []
+      },
+      "admission": {
+       "commit_share": 0.00978,
+       "loaded_and_tail": {
+        "empty_tail": {
+         "actual_changed_keys": 0,
+         "complete_computations": 32,
+         "decode_original_decodes": 0,
+         "delta_leaf_computations": 48,
+         "execution_parent_checked_apply": 24,
+         "packet_computations": 24,
+         "record_computations": 24
+        },
+        "loaded_after_first": {
+         "actual_changed_keys": 0,
+         "complete_computations": 48,
+         "decode_original_decodes": 252,
+         "delta_leaf_computations": 216,
+         "execution_parent_checked_apply": 36,
+         "packet_computations": 36,
+         "record_computations": 36
+        }
+       },
+       "median_ms": {
+        "account_graph": 5.85547,
+        "activation": 0.0,
+        "admission": 196.75662,
+        "admission_persistence": 1.97128,
+        "atomic": 0.0,
+        "complete_commitment": 8.63444,
+        "complete_state_root": 0.66834,
+        "delta": 21.20981,
+        "execute": 47.67105,
+        "execution_parent_binding": 0.44378,
+        "packet": 14.31537,
+        "persisted_state_root": 0.35665,
+        "publish": 73.66466,
+        "read_active": 19.27147,
+        "record": 4.35455,
+        "reorg_step": 0.0,
+        "reorg_termination": 0.0,
+        "state_at": 25.60549,
+        "verify_history": 31.95559,
+        "verify_state": 43.28803
+       },
+       "totals_over_four": {
+        "account_graph_calls": 332,
+        "activation_calls": 0,
+        "actual_changed_keys": 0,
+        "admission_calls": 64,
+        "admission_persistence_calls": 64,
+        "atomic_calls": 0,
+        "calculations": 64,
+        "cold_roots": 0,
+        "complete_commitment_calls": 640,
+        "complete_computations": 84,
+        "complete_hits": 556,
+        "complete_state_root_calls": 84,
+        "decode_calls": 2324,
+        "decode_exact_hits": 2044,
+        "decode_original_decodes": 280,
+        "delta_calls": 1728,
+        "delta_leaf_computations": 288,
+        "delta_leaf_hits": 7256,
+        "delta_payload_bytes_observed": 914432,
+        "delta_rows_observed": 7544,
+        "derived_checked_apply": 64,
+        "derived_full_root": 0,
+        "derived_rebuilt_tree": 0,
+        "exact_root_hits": 20,
+        "execute_calls": 64,
+        "execution_parent_active_candidates": 64,
+        "execution_parent_binding_calls": 64,
+        "execution_parent_checked_apply": 64,
+        "execution_parent_full_root": 0,
+        "execution_parent_historical_candidates": 0,
+        "execution_parent_rebuilt_tree": 0,
+        "material_uses": 64,
+        "original_error_fallbacks": 0,
+        "packet_bytes_observed": 136801328,
+        "packet_calls": 1792,
+        "packet_computations": 64,
+        "packet_hits": 1452,
+        "partition_inputs_observed": 0,
+        "partition_roots_computed": 0,
+        "partition_roots_reused": 0,
+        "persisted_state_root_calls": 340,
+        "publish_calls": 64,
+        "read_active_calls": 192,
+        "record_bytes_observed": 7068356,
+        "record_calls": 3244,
+        "record_computations": 64,
+        "record_hits": 3180,
+        "reorg_step_calls": 0,
+        "reorg_termination_calls": 0,
+        "state_at_calls": 256,
+        "verify_history_calls": 128,
+        "verify_state_calls": 576
+       },
+       "varying_counts": []
+      }
+     },
+     "median_ms": {
+      "cpu": 1228.0745,
+      "observation": 6.20729,
+      "online": 782.66277,
+      "receiver": 278.38936,
+      "restarts": 0.0,
+      "service": 278.38936,
+      "wall": 876.52701
+     }
+    }
+   },
+   "paired": {
+    "restart_over_steady": {
+     "cpu": {
+      "denominator_faster": 2,
+      "median": 0.97868,
+      "ratios": [
+       1.09701,
+       1.13963,
+       0.86036,
+       0.80968
+      ]
+     },
+     "online": {
+      "denominator_faster": 2,
+      "median": 1.00124,
+      "ratios": [
+       1.14392,
+       1.2078,
+       0.85855,
+       0.78689
+      ]
+     },
+     "receiver": {
+      "denominator_faster": 1,
+      "median": 0.85255,
+      "ratios": [
+       0.98878,
+       1.04544,
+       0.71632,
+       0.65814
+      ]
+     },
+     "service": {
+      "denominator_faster": 3,
+      "median": 1.24582,
+      "ratios": [
+       1.43977,
+       1.52582,
+       1.05188,
+       0.9667
+      ]
+     },
+     "wall": {
+      "denominator_faster": 2,
+      "median": 0.98098,
+      "ratios": [
+       1.12508,
+       1.19735,
+       0.83688,
+       0.767
+      ]
+     }
+    },
+    "restart_probes_over_restart": {
+     "cpu": {
+      "denominator_faster": 4,
+      "median": 1.0305,
+      "ratios": [
+       1.02321,
+       1.0072,
+       1.0378,
+       1.08019
+      ]
+     },
+     "online": {
+      "denominator_faster": 4,
+      "median": 1.03342,
+      "ratios": [
+       1.0214,
+       1.01393,
+       1.04545,
+       1.123
+      ]
+     },
+     "receiver": {
+      "denominator_faster": 2,
+      "median": 1.01334,
+      "ratios": [
+       0.99519,
+       0.99875,
+       1.02793,
+       1.14774
+      ]
+     },
+     "service": {
+      "denominator_faster": 4,
+      "median": 1.01806,
+      "ratios": [
+       1.00907,
+       1.00622,
+       1.02704,
+       1.11432
+      ]
+     },
+     "wall": {
+      "denominator_faster": 4,
+      "median": 1.0381,
+      "ratios": [
+       1.02636,
+       1.00218,
+       1.04984,
+       1.11056
+      ]
+     }
+    },
+    "restart_probes_over_steady_probes": {
+     "cpu": {
+      "denominator_faster": 4,
+      "median": 1.1528,
+      "ratios": [
+       1.16743,
+       1.13816,
+       1.11926,
+       1.18107
+      ]
+     },
+     "online": {
+      "denominator_faster": 4,
+      "median": 1.22991,
+      "ratios": [
+       1.25066,
+       1.20917,
+       1.17538,
+       1.3111
+      ]
+     },
+     "receiver": {
+      "denominator_faster": 3,
+      "median": 1.06218,
+      "ratios": [
+       1.07989,
+       1.04447,
+       0.97319,
+       1.14951
+      ]
+     },
+     "service": {
+      "denominator_faster": 4,
+      "median": 1.56509,
+      "ratios": [
+       1.59437,
+       1.5358,
+       1.42784,
+       1.63929
+      ]
+     },
+     "wall": {
+      "denominator_faster": 4,
+      "median": 1.21329,
+      "ratios": [
+       1.23509,
+       1.19149,
+       1.16089,
+       1.27156
+      ]
+     }
+    },
+    "steady_probes_over_steady": {
+     "cpu": {
+      "denominator_faster": 1,
+      "median": 0.87961,
+      "ratios": [
+       0.96148,
+       1.0085,
+       0.79774,
+       0.74052
+      ]
+     },
+     "online": {
+      "denominator_faster": 1,
+      "median": 0.84894,
+      "ratios": [
+       0.93423,
+       1.01278,
+       0.76364,
+       0.674
+      ]
+     },
+     "receiver": {
+      "denominator_faster": 0,
+      "median": 0.83392,
+      "ratios": [
+       0.91122,
+       0.99968,
+       0.75661,
+       0.65713
+      ]
+     },
+     "service": {
+      "denominator_faster": 0,
+      "median": 0.83392,
+      "ratios": [
+       0.91122,
+       0.99968,
+       0.75661,
+       0.65713
+      ]
+     },
+     "wall": {
+      "denominator_faster": 1,
+      "median": 0.84588,
+      "ratios": [
+       0.93494,
+       1.00711,
+       0.75682,
+       0.66989
+      ]
+     }
+    }
+   }
+  },
+  "64": {
+   "arms": {
+    "restart": {
+     "bindings": [
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ]
+     ],
+     "median_ms": {
+      "cpu": 818.8445,
+      "observation": 0.0304,
+      "online": 643.46963,
+      "receiver": 254.33826,
+      "restarts": 117.66798,
+      "service": 372.00624,
+      "wall": 703.65852
+     }
+    },
+    "restart_probes": {
+     "bindings": [
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ]
+     ],
+     "details": {
+      "activation": {
+       "commit_share": 0.01255,
+       "loaded_and_tail": {
+        "empty_tail": {
+         "actual_changed_keys": 0,
+         "complete_computations": 0,
+         "decode_original_decodes": 0,
+         "delta_leaf_computations": 0,
+         "execution_parent_checked_apply": 0,
+         "packet_computations": 0,
+         "record_computations": 0
+        },
+        "loaded_after_first": {
+         "actual_changed_keys": 0,
+         "complete_computations": 0,
+         "decode_original_decodes": 0,
+         "delta_leaf_computations": 0,
+         "execution_parent_checked_apply": 0,
+         "packet_computations": 0,
+         "record_computations": 0
+        }
+       },
+       "median_ms": {
+        "account_graph": 2.97339,
+        "activation": 60.35612,
+        "admission": 0.0,
+        "admission_persistence": 0.0,
+        "atomic": 0.75412,
+        "complete_commitment": 0.11687,
+        "complete_state_root": 0.0,
+        "delta": 8.42698,
+        "execute": 0.0,
+        "execution_parent_binding": 0.0,
+        "packet": 4.10357,
+        "persisted_state_root": 0.25547,
+        "publish": 0.0,
+        "read_active": 0.0,
+        "record": 1.40188,
+        "reorg_step": 0.0,
+        "reorg_termination": 0.0,
+        "state_at": 0.0,
+        "verify_history": 16.21002,
+        "verify_state": 12.00867
+       },
+       "totals_over_four": {
+        "account_graph_calls": 128,
+        "activation_calls": 64,
+        "actual_changed_keys": 0,
+        "admission_calls": 0,
+        "admission_persistence_calls": 0,
+        "atomic_calls": 64,
+        "calculations": 0,
+        "cold_roots": 0,
+        "complete_commitment_calls": 128,
+        "complete_computations": 0,
+        "complete_hits": 128,
+        "complete_state_root_calls": 0,
+        "decode_calls": 896,
+        "decode_exact_hits": 896,
+        "decode_original_decodes": 0,
+        "delta_calls": 736,
+        "delta_leaf_computations": 0,
+        "delta_leaf_hits": 3216,
+        "delta_payload_bytes_observed": 388356,
+        "delta_rows_observed": 3216,
+        "derived_checked_apply": 0,
+        "derived_full_root": 0,
+        "derived_rebuilt_tree": 0,
+        "exact_root_hits": 0,
+        "execute_calls": 0,
+        "execution_parent_active_candidates": 0,
+        "execution_parent_binding_calls": 0,
+        "execution_parent_checked_apply": 0,
+        "execution_parent_full_root": 0,
+        "execution_parent_historical_candidates": 0,
+        "execution_parent_rebuilt_tree": 0,
+        "material_uses": 0,
+        "original_error_fallbacks": 0,
+        "packet_bytes_observed": 36532864,
+        "packet_calls": 736,
+        "packet_computations": 0,
+        "packet_hits": 608,
+        "partition_inputs_observed": 0,
+        "partition_roots_computed": 0,
+        "partition_roots_reused": 0,
+        "persisted_state_root_calls": 192,
+        "publish_calls": 0,
+        "read_active_calls": 0,
+        "record_bytes_observed": 2924848,
+        "record_calls": 1344,
+        "record_computations": 0,
+        "record_hits": 1344,
+        "reorg_step_calls": 0,
+        "reorg_termination_calls": 0,
+        "state_at_calls": 0,
+        "verify_history_calls": 64,
+        "verify_state_calls": 128
+       },
+       "varying_counts": []
+      },
+      "admission": {
+       "commit_share": 0.01256,
+       "loaded_and_tail": {
+        "empty_tail": {
+         "actual_changed_keys": 0,
+         "complete_computations": 24,
+         "decode_original_decodes": 0,
+         "delta_leaf_computations": 48,
+         "execution_parent_checked_apply": 24,
+         "packet_computations": 24,
+         "record_computations": 24
+        },
+        "loaded_after_first": {
+         "actual_changed_keys": 0,
+         "complete_computations": 36,
+         "decode_original_decodes": 252,
+         "delta_leaf_computations": 216,
+         "execution_parent_checked_apply": 36,
+         "packet_computations": 36,
+         "record_computations": 36
+        }
+       },
+       "median_ms": {
+        "account_graph": 5.8317,
+        "activation": 0.0,
+        "admission": 160.70272,
+        "admission_persistence": 2.0132,
+        "atomic": 0.0,
+        "complete_commitment": 8.192,
+        "complete_state_root": 0.65764,
+        "delta": 21.19781,
+        "execute": 18.40597,
+        "execution_parent_binding": 0.45882,
+        "packet": 12.26396,
+        "persisted_state_root": 0.34878,
+        "publish": 72.14746,
+        "read_active": 18.81478,
+        "record": 4.34691,
+        "reorg_step": 0.0,
+        "reorg_termination": 0.0,
+        "state_at": 25.08656,
+        "verify_history": 30.4655,
+        "verify_state": 42.73867
+       },
+       "totals_over_four": {
+        "account_graph_calls": 332,
+        "activation_calls": 0,
+        "actual_changed_keys": 0,
+        "admission_calls": 64,
+        "admission_persistence_calls": 64,
+        "atomic_calls": 0,
+        "calculations": 64,
+        "cold_roots": 0,
+        "complete_commitment_calls": 640,
+        "complete_computations": 64,
+        "complete_hits": 576,
+        "complete_state_root_calls": 64,
+        "decode_calls": 2324,
+        "decode_exact_hits": 2044,
+        "decode_original_decodes": 280,
+        "delta_calls": 1728,
+        "delta_leaf_computations": 288,
+        "delta_leaf_hits": 7256,
+        "delta_payload_bytes_observed": 909472,
+        "delta_rows_observed": 7544,
+        "derived_checked_apply": 64,
+        "derived_full_root": 0,
+        "derived_rebuilt_tree": 0,
+        "exact_root_hits": 0,
+        "execute_calls": 64,
+        "execution_parent_active_candidates": 64,
+        "execution_parent_binding_calls": 64,
+        "execution_parent_checked_apply": 64,
+        "execution_parent_full_root": 0,
+        "execution_parent_historical_candidates": 0,
+        "execution_parent_rebuilt_tree": 0,
+        "material_uses": 64,
+        "original_error_fallbacks": 0,
+        "packet_bytes_observed": 90490928,
+        "packet_calls": 1792,
+        "packet_computations": 64,
+        "packet_hits": 1452,
+        "partition_inputs_observed": 0,
+        "partition_roots_computed": 0,
+        "partition_roots_reused": 0,
+        "persisted_state_root_calls": 340,
+        "publish_calls": 64,
+        "read_active_calls": 192,
+        "record_bytes_observed": 7073488,
+        "record_calls": 3244,
+        "record_computations": 64,
+        "record_hits": 3180,
+        "reorg_step_calls": 0,
+        "reorg_termination_calls": 0,
+        "state_at_calls": 256,
+        "verify_history_calls": 128,
+        "verify_state_calls": 576
+       },
+       "varying_counts": []
+      }
+     },
+     "median_ms": {
+      "cpu": 778.2745,
+      "observation": 5.44174,
+      "online": 612.44319,
+      "receiver": 238.72541,
+      "restarts": 115.96528,
+      "service": 352.96556,
+      "wall": 669.52935
+     }
+    },
+    "steady": {
+     "bindings": [
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ]
+     ],
+     "median_ms": {
+      "cpu": 735.911,
+      "observation": 0.03026,
+      "online": 558.00696,
+      "receiver": 277.37879,
+      "restarts": 0.0,
+      "service": 277.37879,
+      "wall": 628.88753
+     }
+    },
+    "steady_probes": {
+     "bindings": [
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ],
+      [
+       16,
+       0,
+       16,
+       0,
+       0
+      ]
+     ],
+     "details": {
+      "activation": {
+       "commit_share": 0.01326,
+       "loaded_and_tail": {
+        "empty_tail": {
+         "actual_changed_keys": 0,
+         "complete_computations": 0,
+         "decode_original_decodes": 0,
+         "delta_leaf_computations": 0,
+         "execution_parent_checked_apply": 0,
+         "packet_computations": 0,
+         "record_computations": 0
+        },
+        "loaded_after_first": {
+         "actual_changed_keys": 0,
+         "complete_computations": 0,
+         "decode_original_decodes": 0,
+         "delta_leaf_computations": 0,
+         "execution_parent_checked_apply": 0,
+         "packet_computations": 0,
+         "record_computations": 0
+        }
+       },
+       "median_ms": {
+        "account_graph": 2.97883,
+        "activation": 59.92819,
+        "admission": 0.0,
+        "admission_persistence": 0.0,
+        "atomic": 0.80309,
+        "complete_commitment": 0.11893,
+        "complete_state_root": 0.0,
+        "delta": 8.45575,
+        "execute": 0.0,
+        "execution_parent_binding": 0.0,
+        "packet": 4.01821,
+        "persisted_state_root": 0.26778,
+        "publish": 0.0,
+        "read_active": 0.0,
+        "record": 1.40831,
+        "reorg_step": 0.0,
+        "reorg_termination": 0.0,
+        "state_at": 0.0,
+        "verify_history": 16.25278,
+        "verify_state": 12.04261
+       },
+       "totals_over_four": {
+        "account_graph_calls": 128,
+        "activation_calls": 64,
+        "actual_changed_keys": 0,
+        "admission_calls": 0,
+        "admission_persistence_calls": 0,
+        "atomic_calls": 64,
+        "calculations": 0,
+        "cold_roots": 0,
+        "complete_commitment_calls": 128,
+        "complete_computations": 0,
+        "complete_hits": 128,
+        "complete_state_root_calls": 0,
+        "decode_calls": 896,
+        "decode_exact_hits": 896,
+        "decode_original_decodes": 0,
+        "delta_calls": 736,
+        "delta_leaf_computations": 0,
+        "delta_leaf_hits": 3216,
+        "delta_payload_bytes_observed": 388356,
+        "delta_rows_observed": 3216,
+        "derived_checked_apply": 0,
+        "derived_full_root": 0,
+        "derived_rebuilt_tree": 0,
+        "exact_root_hits": 0,
+        "execute_calls": 0,
+        "execution_parent_active_candidates": 0,
+        "execution_parent_binding_calls": 0,
+        "execution_parent_checked_apply": 0,
+        "execution_parent_full_root": 0,
+        "execution_parent_historical_candidates": 0,
+        "execution_parent_rebuilt_tree": 0,
+        "material_uses": 0,
+        "original_error_fallbacks": 0,
+        "packet_bytes_observed": 36532864,
+        "packet_calls": 736,
+        "packet_computations": 0,
+        "packet_hits": 608,
+        "partition_inputs_observed": 0,
+        "partition_roots_computed": 0,
+        "partition_roots_reused": 0,
+        "persisted_state_root_calls": 192,
+        "publish_calls": 0,
+        "read_active_calls": 0,
+        "record_bytes_observed": 2924848,
+        "record_calls": 1344,
+        "record_computations": 0,
+        "record_hits": 1344,
+        "reorg_step_calls": 0,
+        "reorg_termination_calls": 0,
+        "state_at_calls": 0,
+        "verify_history_calls": 64,
+        "verify_state_calls": 128
+       },
+       "varying_counts": []
+      },
+      "admission": {
+       "commit_share": 0.01225,
+       "loaded_and_tail": {
+        "empty_tail": {
+         "actual_changed_keys": 0,
+         "complete_computations": 32,
+         "decode_original_decodes": 0,
+         "delta_leaf_computations": 48,
+         "execution_parent_checked_apply": 24,
+         "packet_computations": 24,
+         "record_computations": 24
+        },
+        "loaded_after_first": {
+         "actual_changed_keys": 0,
+         "complete_computations": 48,
+         "decode_original_decodes": 252,
+         "delta_leaf_computations": 216,
+         "execution_parent_checked_apply": 36,
+         "packet_computations": 36,
+         "record_computations": 36
+        }
+       },
+       "median_ms": {
+        "account_graph": 5.74482,
+        "activation": 0.0,
+        "admission": 157.08169,
+        "admission_persistence": 1.90272,
+        "atomic": 0.0,
+        "complete_commitment": 8.59016,
+        "complete_state_root": 0.62069,
+        "delta": 20.81651,
+        "execute": 17.1068,
+        "execution_parent_binding": 0.45521,
+        "packet": 11.60267,
+        "persisted_state_root": 0.35498,
+        "publish": 70.66408,
+        "read_active": 18.93869,
+        "record": 4.2735,
+        "reorg_step": 0.0,
+        "reorg_termination": 0.0,
+        "state_at": 25.12644,
+        "verify_history": 30.31939,
+        "verify_state": 42.26173
+       },
+       "totals_over_four": {
+        "account_graph_calls": 332,
+        "activation_calls": 0,
+        "actual_changed_keys": 0,
+        "admission_calls": 64,
+        "admission_persistence_calls": 64,
+        "atomic_calls": 0,
+        "calculations": 64,
+        "cold_roots": 0,
+        "complete_commitment_calls": 640,
+        "complete_computations": 84,
+        "complete_hits": 556,
+        "complete_state_root_calls": 84,
+        "decode_calls": 2324,
+        "decode_exact_hits": 2044,
+        "decode_original_decodes": 280,
+        "delta_calls": 1728,
+        "delta_leaf_computations": 288,
+        "delta_leaf_hits": 7256,
+        "delta_payload_bytes_observed": 909472,
+        "delta_rows_observed": 7544,
+        "derived_checked_apply": 64,
+        "derived_full_root": 0,
+        "derived_rebuilt_tree": 0,
+        "exact_root_hits": 20,
+        "execute_calls": 64,
+        "execution_parent_active_candidates": 64,
+        "execution_parent_binding_calls": 64,
+        "execution_parent_checked_apply": 64,
+        "execution_parent_full_root": 0,
+        "execution_parent_historical_candidates": 0,
+        "execution_parent_rebuilt_tree": 0,
+        "material_uses": 64,
+        "original_error_fallbacks": 0,
+        "packet_bytes_observed": 90490928,
+        "packet_calls": 1792,
+        "packet_computations": 64,
+        "packet_hits": 1452,
+        "partition_inputs_observed": 0,
+        "partition_roots_computed": 0,
+        "partition_roots_reused": 0,
+        "persisted_state_root_calls": 340,
+        "publish_calls": 64,
+        "read_active_calls": 192,
+        "record_bytes_observed": 7073488,
+        "record_calls": 3244,
+        "record_computations": 64,
+        "record_hits": 3180,
+        "reorg_step_calls": 0,
+        "reorg_termination_calls": 0,
+        "state_at_calls": 256,
+        "verify_history_calls": 128,
+        "verify_state_calls": 576
+       },
+       "varying_counts": []
+      }
+     },
+     "median_ms": {
+      "cpu": 646.4965,
+      "observation": 5.62236,
+      "online": 484.01518,
+      "receiver": 234.85676,
+      "restarts": 0.0,
+      "service": 234.85676,
+      "wall": 543.17638
+     }
+    }
+   },
+   "paired": {
+    "restart_over_steady": {
+     "cpu": {
+      "denominator_faster": 4,
+      "median": 1.15596,
+      "ratios": [
+       1.27103,
+       1.03416,
+       1.11713,
+       1.1948
+      ]
+     },
+     "online": {
+      "denominator_faster": 4,
+      "median": 1.20491,
+      "ratios": [
+       1.40936,
+       1.05256,
+       1.17704,
+       1.23279
+      ]
+     },
+     "receiver": {
+      "denominator_faster": 1,
+      "median": 0.95971,
+      "ratios": [
+       1.13386,
+       0.84409,
+       0.93363,
+       0.98578
+      ]
+     },
+     "service": {
+      "denominator_faster": 4,
+      "median": 1.41889,
+      "ratios": [
+       1.66424,
+       1.22341,
+       1.38167,
+       1.45611
+      ]
+     },
+     "wall": {
+      "denominator_faster": 4,
+      "median": 1.17759,
+      "ratios": [
+       1.32991,
+       1.01162,
+       1.13793,
+       1.21724
+      ]
+     }
+    },
+    "restart_probes_over_restart": {
+     "cpu": {
+      "denominator_faster": 2,
+      "median": 0.98773,
+      "ratios": [
+       0.72323,
+       0.96575,
+       1.03132,
+       1.0097
+      ]
+     },
+     "online": {
+      "denominator_faster": 2,
+      "median": 0.9925,
+      "ratios": [
+       0.68199,
+       0.96661,
+       1.02782,
+       1.01838
+      ]
+     },
+     "receiver": {
+      "denominator_faster": 2,
+      "median": 0.98859,
+      "ratios": [
+       0.6679,
+       0.97328,
+       1.01537,
+       1.00391
+      ]
+     },
+     "service": {
+      "denominator_faster": 2,
+      "median": 0.99488,
+      "ratios": [
+       0.67107,
+       0.98317,
+       1.02785,
+       1.00659
+      ]
+     },
+     "wall": {
+      "denominator_faster": 2,
+      "median": 0.99315,
+      "ratios": [
+       0.70019,
+       0.96883,
+       1.01755,
+       1.01747
+      ]
+     }
+    },
+    "restart_probes_over_steady_probes": {
+     "cpu": {
+      "denominator_faster": 4,
+      "median": 1.20502,
+      "ratios": [
+       1.19966,
+       1.21038,
+       1.13426,
+       1.29128
+      ]
+     },
+     "online": {
+      "denominator_faster": 4,
+      "median": 1.27036,
+      "ratios": [
+       1.26625,
+       1.27447,
+       1.19436,
+       1.38086
+      ]
+     },
+     "receiver": {
+      "denominator_faster": 3,
+      "median": 1.04095,
+      "ratios": [
+       1.02766,
+       1.05423,
+       0.9467,
+       1.10657
+      ]
+     },
+     "service": {
+      "denominator_faster": 4,
+      "median": 1.52952,
+      "ratios": [
+       1.51551,
+       1.54352,
+       1.41821,
+       1.63889
+      ]
+     },
+     "wall": {
+      "denominator_faster": 4,
+      "median": 1.24144,
+      "ratios": [
+       1.23505,
+       1.24783,
+       1.15866,
+       1.34884
+      ]
+     }
+    },
+    "steady_probes_over_steady": {
+     "cpu": {
+      "denominator_faster": 1,
+      "median": 0.8797,
+      "ratios": [
+       0.76625,
+       0.82515,
+       1.01575,
+       0.93426
+      ]
+     },
+     "online": {
+      "denominator_faster": 1,
+      "median": 0.85374,
+      "ratios": [
+       0.75907,
+       0.7983,
+       1.01292,
+       0.90917
+      ]
+     },
+     "receiver": {
+      "denominator_faster": 1,
+      "median": 0.8368,
+      "ratios": [
+       0.73692,
+       0.77928,
+       1.00136,
+       0.89433
+      ]
+     },
+     "service": {
+      "denominator_faster": 1,
+      "median": 0.8368,
+      "ratios": [
+       0.73692,
+       0.77928,
+       1.00136,
+       0.89433
+      ]
+     },
+     "wall": {
+      "denominator_faster": 0,
+      "median": 0.85182,
+      "ratios": [
+       0.75397,
+       0.78543,
+       0.99935,
+       0.9182
+      ]
+     }
+    }
+   }
+  }
+ }
+}

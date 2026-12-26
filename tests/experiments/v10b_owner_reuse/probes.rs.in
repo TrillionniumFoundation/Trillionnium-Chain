@@ -1,0 +1,49 @@
+// Cumulative counters only. Every subtraction stays within one live owner.
+fn snapshot(owner: &Node, enabled: bool) -> Vec<u64> {
+    if !enabled {
+        return Vec::new();
+    }
+    let v=owner.native_history_arithmetic_observation();
+    assert_eq!(v["stage_observation_failed"],false);
+    assert_eq!(v["has_consensus_authority"],false);
+    assert_eq!(v["sql_commit"]["observation_failed"],false);
+    let mut values=Vec::new();
+    let groups=[(&v["counters"],HISTORY),
+                (&v["complete_root_arithmetic"]["counters"],ROOTS),
+                (&v["account_node_decode_arithmetic"]["counters"],DECODE)];
+    for (group,keys) in groups {
+        for key in keys {
+            values.push(group[*key].as_u64().unwrap());
+        }
+    }
+    let stages=v["stages"].as_array().unwrap();
+    assert_eq!(stages.len(),STAGES.len());
+    for (item,key) in stages.iter().zip(STAGES) {
+        assert_eq!(item["stage"].as_str().unwrap(),*key);
+        let t=&item["totals"];
+        assert_eq!(t["unwinding_calls"],0);
+        values.extend([t["calls"].as_u64().unwrap(),t["wall_ns"].as_u64().unwrap()]);
+    }
+    let sites=v["sql_commit"]["sites"].as_array().unwrap();
+    assert_eq!(sites.len(),SITES.len());
+    for (row,name) in sites.iter().zip(SITES) {
+        assert_eq!(row["site"].as_str().unwrap(),*name);
+        assert_eq!(row["calls_in_flight"],0);
+        let t=&row["totals"];
+        let calls=t["calls_started"].as_u64().unwrap();
+        assert_eq!(t["calls_succeeded"],calls);
+        assert_eq!(t["calls_returned"],calls);
+        for field in ["calls_abandoned","calls_unwinding","wall_unknown_calls","calls_failed"] {
+            assert_eq!(t[field],0);
+        }
+        let wall=if calls==0 {0} else {t["wall_ns"].as_u64().unwrap()};
+        values.extend([calls,wall]);
+    }
+    assert!(!values.contains(&u64::MAX));
+    values
+}
+
+fn step(a: &[u64], b: &[u64]) -> Vec<u64> {
+    assert_eq!(a.len(),b.len());
+    a.iter().zip(b).map(|(x,y)| y.checked_sub(*x).unwrap()).collect()
+}
