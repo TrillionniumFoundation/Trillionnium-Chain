@@ -1,0 +1,1534 @@
+{
+ "blobs": {
+  "trillionnium/Cargo.lock": [
+   "19530b3bce6b679ae87cb5b92b0578faf781c0b3",
+   "9667aa9eb8b35cab0a810675b18e46efaef24028"
+  ],
+  "trillionnium/Cargo.toml": [
+   "44df8f8d5eec880d10da42c12a903c03658cfc65",
+   "f9ea9ca126b41aa4d6c3944d6cf3b2d0ed29243f"
+  ],
+  "trillionnium/crates/trnm-data-availability/Cargo.toml": [
+   "c8587cf09dc20b7b5b463bbbcade44957d707415",
+   "af28dffd1c4ffaa5ca4eab5d2ce62e07cd503072"
+  ],
+  "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs": [
+   "755a932e31c51a4a4c0f52c465341ee88dccc7b8",
+   "57c71777e4434aa5c97665577f6bb97ff37746ef"
+  ],
+  "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs": [
+   "8d72f106ad0dbcbeeedefb7d75fa98aad7c83a83",
+   "a8dcfca2e369d34a5e473e1a75692d19f7b1198c"
+  ],
+  "trillionnium/crates/trnm-data-availability/src/cell/pq/content.rs": [
+   "afff6ca3205053d1777434c777ceaf84b3e4aeda",
+   "afff6ca3205053d1777434c777ceaf84b3e4aeda"
+  ],
+  "trillionnium/crates/trnm-data-availability/src/cell/release_snapshot.rs": [
+   "3fedcf5049516335be08145e9676551f8c5edf17",
+   "3fedcf5049516335be08145e9676551f8c5edf17"
+  ],
+  "trillionnium/crates/trnm-data-availability/src/cell/store.rs": [
+   "eb18bccfc79019c6fe2a8231c7ad92f90991bfcd",
+   "dfd060a964768b284cc8ba27ad8c5c6a21479dc1"
+  ],
+  "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs": [
+   "880cae5f3ee7c9bcc1e8444d4193cd884acddf93",
+   "8e401ef0a10c16fcf25bc8867546dfa5ecc5d95a"
+  ],
+  "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": [
+   "303c9cf5670099d7b544a4aa1a9507f9545f87ca",
+   "0c11de8c1b85cc4a25194eee22d57bc721bbf023"
+  ],
+  "trillionnium/crates/trnm-mvcc-fee/src/checkpoint_tile_material_v1.rs": [
+   "a6a85234ead46189ef32993d5af530afbd69b9b2",
+   "729c4f0c89c8eff0d36ac78d39dd87d9e02c1a5a"
+  ],
+  "trillionnium/crates/trnm-mvcc-fee/src/deterministic_parallel_v1.rs": [
+   "e80f9662ad4ab1d3f089698e5f8620c932351150",
+   "e80f9662ad4ab1d3f089698e5f8620c932351150"
+  ],
+  "trillionnium/crates/trnm-mvcc-fee/src/model_evolution_v5.rs": [
+   "7bebea6cb8890313168832c66129b8286908a546",
+   "7bebea6cb8890313168832c66129b8286908a546"
+  ],
+  "trillionnium/crates/trnm-mvcc-fee/src/pon_commitment.rs": [
+   "09000b3db14c5f07be33cfa438ee792dc27c3936",
+   "09000b3db14c5f07be33cfa438ee792dc27c3936"
+  ],
+  "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs": [
+   "612e56d7412c82c8d2538d7da31effef7740def0",
+   "612e56d7412c82c8d2538d7da31effef7740def0"
+  ],
+  "trillionnium/crates/trnm-mvcc-fee/src/repeated_sender_tests.rs": [
+   "403730efad406a142fef19f9242caf2dd8b867af",
+   "403730efad406a142fef19f9242caf2dd8b867af"
+  ],
+  "trillionnium/crates/trnm-mvcc-fee/tests/model_evolution_v5.rs": [
+   "22719085b330485200ea95a725335792e4f9a146",
+   "22719085b330485200ea95a725335792e4f9a146"
+  ],
+  "trillionnium/crates/trnm-pon-node/Cargo.toml": [
+   "140b9af87ebf85d3e05e525c638dc9c65b965a5e",
+   "140b9af87ebf85d3e05e525c638dc9c65b965a5e"
+  ],
+  "trillionnium/crates/trnm-pon-node/src/cell_native_v1.rs": [
+   "8b11e42cc07f31cf98846696119a7f62792b89f5",
+   "10747ad0d9f8df362deecc471836d3cb5d421d2c"
+  ],
+  "trillionnium/crates/trnm-pon-node/src/consensus.rs": [
+   "2213a39b14c03d9476c35b80a30fcb8414d459f0",
+   "2213a39b14c03d9476c35b80a30fcb8414d459f0"
+  ],
+  "trillionnium/crates/trnm-pon-node/src/mining.rs": [
+   "744db0310ee04160b292e4a63c15dc364486316d",
+   "744db0310ee04160b292e4a63c15dc364486316d"
+  ],
+  "trillionnium/crates/trnm-pon-node/src/store.rs": [
+   "7942a89b4395834183741df95a43872fa4db002c",
+   "612177a24a61002a0d74426344811c5c8ac4824a"
+  ],
+  "trillionnium/crates/trnm-pon-node/src/store/funding.rs": [
+   "80aa1ec11fa31cda61da655623fb4f46aefd3dd7",
+   "f5495d673a925d9081c05024abb6b6d1e002d618"
+  ],
+  "trillionnium/crates/trnm-pon-node/src/store/funding/tests.rs": [
+   "b5893ab2524e0d8701c01693be8ce26fe4b0c71d",
+   "b5893ab2524e0d8701c01693be8ce26fe4b0c71d"
+  ],
+  "trillionnium/crates/trnm-pon-node/src/store/mempool.rs": [
+   "f22aeb08d99c75aad3043c3db5e23fdc8b15c4a1",
+   "f22aeb08d99c75aad3043c3db5e23fdc8b15c4a1"
+  ],
+  "trillionnium/crates/trnm-pon-node/src/store/native_authenticated.rs": [
+   "babaade9c1b7d7e8fceac68655f99efc8bd78cc4",
+   "4a17366fee9591e3229b44617064e2d13af2df33"
+  ],
+  "trillionnium/crates/trnm-pon-node/src/store/native_authenticated/post_write_readback.rs": [
+   "07d6e1befd669b0c34cccc09bbe36a0c83fb9263",
+   "49c35e856238d4ab6324c5d484f67d3284443ac6"
+  ],
+  "trillionnium/crates/trnm-pon-node/src/store/storage_service/tests.rs": [
+   "352a26136211120b82bebcc0c7184947d68ad560",
+   "352a26136211120b82bebcc0c7184947d68ad560"
+  ],
+  "trillionnium/crates/trnm-pon-node/src/store/storage_service/version.rs": [
+   "a85074266f3c91cac1aaed60fba4ff88d1dfda69",
+   "a85074266f3c91cac1aaed60fba4ff88d1dfda69"
+  ],
+  "trillionnium/crates/trnm-pon-node/src/store/storage_service/version_tests.rs": [
+   "36d24e71a716bbaeea6888aa1a4892fc8a7a47fc",
+   "36d24e71a716bbaeea6888aa1a4892fc8a7a47fc"
+  ],
+  "trillionnium/crates/trnm-pon-node/tests/native_demand_evidence.rs": [
+   "61ad67e3b20080b4d2fdaa7386ebbac4c5f57f0c",
+   "61ad67e3b20080b4d2fdaa7386ebbac4c5f57f0c"
+  ],
+  "trillionnium/crates/trnm-pon-node/tests/release_finality_v2.rs": [
+   "cc031945a0a0de401220a14c8b56958fa5f7b6ac",
+   "cc031945a0a0de401220a14c8b56958fa5f7b6ac"
+  ]
+ },
+ "build": {
+  "departed": [
+   "cc@1.2.59",
+   "clap@4.6.7",
+   "clap_derive@4.6.7",
+   "ctutils@0.4.6",
+   "curve25519-dalek@5.0.0",
+   "find-msvc-tools@0.1.9",
+   "ml-dsa@0.1.1",
+   "module-lattice@0.2.3",
+   "proc-macro2@1.0.106",
+   "quote@1.0.45",
+   "serde@1.0.229",
+   "serde_core@1.0.229",
+   "serde_derive@1.0.229",
+   "serde_json@1.0.149",
+   "syn@3.0.9",
+   "thiserror-impl@1.0.69",
+   "thiserror@1.0.69"
+  ],
+  "entered": [
+   "cc@1.11.2",
+   "clap@4.6.8",
+   "clap_derive@4.6.8",
+   "ctutils@0.4.9",
+   "curve25519-dalek@5.1.0",
+   "find-msvc-tools@0.1.15",
+   "ml-dsa@0.1.3",
+   "module-lattice@0.2.6",
+   "proc-macro2@1.0.107",
+   "quote@1.0.47",
+   "serde@1.0.230",
+   "serde_core@1.0.230",
+   "serde_derive@1.0.230",
+   "serde_json@1.0.157",
+   "shlex@2.0.1",
+   "syn@3.0.10"
+  ],
+  "features": {
+   "trnm-data-availability": {
+    "added": [
+     "normal-phase-observer"
+    ],
+    "defaults": [],
+    "same_defaults": true
+   },
+   "trnm-mvcc-fee": {
+    "added": [],
+    "defaults": [],
+    "same_defaults": true
+   },
+   "trnm-pon-node": {
+    "added": [],
+    "defaults": [],
+    "same_defaults": true
+   }
+  },
+  "metadata_edits": [
+   "block-buffer@0.12.1",
+   "borsh-derive@1.8.1",
+   "digest@0.11.3",
+   "rsqlite-vfs@0.1.1",
+   "sponge-cursor@0.1.0",
+   "thiserror-impl@2.0.21",
+   "thiserror@2.0.21",
+   "trnm-oracle@0.1.0",
+   "trnm-protocol@0.1.0",
+   "trnm-research-protocol@0.1.0",
+   "trnm-worker-agent@0.1.0",
+   "wasm-bindgen-macro-support@0.2.129"
+  ],
+  "packages": [
+   188,
+   187
+  ],
+  "test_profiles": {
+   "keccak:0.2.2": {
+    "debug-assertions": true,
+    "opt-level": 3,
+    "overflow-checks": true
+   },
+   "ml-dsa:0.1.3": {
+    "debug-assertions": true,
+    "opt-level": 3,
+    "overflow-checks": true
+   },
+   "module-lattice:0.2.6": {
+    "debug-assertions": true,
+    "opt-level": 3,
+    "overflow-checks": true
+   },
+   "shake:0.1.0": {
+    "debug-assertions": true,
+    "opt-level": 3,
+    "overflow-checks": true
+   }
+  }
+ },
+ "by_area": {
+  "config": [
+   76,
+   8,
+   21,
+   0
+  ],
+  "evidence": [
+   1,
+   0,
+   0,
+   0
+  ],
+  "formal": [
+   5,
+   0,
+   0,
+   0
+  ],
+  "rust-toolchain.toml": [
+   1,
+   0,
+   0,
+   0
+  ],
+  "trillionnium": [
+   0,
+   2,
+   0,
+   0
+  ],
+  "trnm-audit-events": [
+   3,
+   0,
+   0,
+   0
+  ],
+  "trnm-bench": [
+   3,
+   0,
+   0,
+   0
+  ],
+  "trnm-checkpoint-store": [
+   6,
+   7,
+   0,
+   0
+  ],
+  "trnm-checkpoint-types": [
+   4,
+   0,
+   0,
+   0
+  ],
+  "trnm-control-plane": [
+   3,
+   0,
+   0,
+   0
+  ],
+  "trnm-crypto-primitives": [
+   89,
+   2,
+   1,
+   0
+  ],
+  "trnm-data-availability": [
+   191,
+   28,
+   101,
+   0
+  ],
+  "trnm-escrow-vault": [
+   3,
+   0,
+   0,
+   0
+  ],
+  "trnm-executor": [
+   3,
+   1,
+   0,
+   14
+  ],
+  "trnm-governance-guard": [
+   3,
+   0,
+   0,
+   0
+  ],
+  "trnm-mempool": [
+   169,
+   1,
+   1,
+   36
+  ],
+  "trnm-mvcc-fee": [
+   87,
+   3,
+   1,
+   0
+  ],
+  "trnm-oracle": [
+   1,
+   2,
+   0,
+   10
+  ],
+  "trnm-peer-lease": [
+   20,
+   7,
+   0,
+   0
+  ],
+  "trnm-pon-node": [
+   519,
+   49,
+   102,
+   0
+  ],
+  "trnm-protocol": [
+   37,
+   2,
+   0,
+   0
+  ],
+  "trnm-release-bundle": [
+   17,
+   0,
+   0,
+   0
+  ],
+  "trnm-research-protocol": [
+   9,
+   5,
+   0,
+   0
+  ],
+  "trnm-service-settlement": [
+   20,
+   0,
+   0,
+   0
+  ],
+  "trnm-sqlite-io-boundary": [
+   13,
+   4,
+   0,
+   0
+  ],
+  "trnm-state-import": [
+   3,
+   0,
+   0,
+   0
+  ],
+  "trnm-task-kernel": [
+   16,
+   0,
+   0,
+   0
+  ],
+  "trnm-transport": [
+   5,
+   0,
+   0,
+   0
+  ],
+  "trnm-types": [
+   41,
+   1,
+   0,
+   44
+  ],
+  "trnm-verification-profiles": [
+   8,
+   0,
+   0,
+   0
+  ],
+  "trnm-worker-agent": [
+   27,
+   6,
+   2,
+   176
+  ]
+ },
+ "callers": {
+  "cell_snapshot": {
+   "experiment_helpers": 1,
+   "files": 1781,
+   "id": "984ab6ad177ad2cdf275f7890b427a0ae957b1a1",
+   "original": "c39b3e1a9c07107e3ec21b8c06a3468e6dc93fea82458ef2269b60a2b63c4bf0",
+   "project_inputs": [
+    1372,
+    128,
+    0,
+    280
+   ]
+  },
+  "files": {
+   "tests/experiments/cell_bep52_processes/launcher.py": "052e3d2e89bc959bb5dd65d8b99a90578e00b581",
+   "tests/experiments/cell_bep52_window/run_window.py": "dd06a8a6a163461a22311754b25832041b4a6710",
+   "tests/experiments/cell_budget_recovery/build.py": "2fd134ebdace19d7ac927276a230f274914b659b",
+   "tests/experiments/cell_piece_scale/records/receipt.json": "b275bdf7add5627fc23a9486657e964f3d076ec9",
+   "tests/experiments/cell_piece_scale/scale.rs": "ff45da9d26da535ce5c763373ce5b2a716ce4edc",
+   "tests/experiments/cell_piece_scale/verify.py": "fb1d9eb5d18d58c8c5c424c8f312d9d606f6d453",
+   "tests/experiments/cell_renewal_native/renewal.py": "f59404b31b0cc35ec0907fee566250dcc6c62f24",
+   "tests/experiments/cell_service_payment/settle.py": "04abab40fa3e67de0a2e48c1e1950774fe41d8a5",
+   "tests/experiments/cell_v5_materialization/run.py": "3896a460d05e486d11f798cbf64f1d06a0e2a5f0",
+   "tests/experiments/confirmation_native_schedule/run.py": "1c29c6a7856a6f194e1c70d0e082ce4ec39e279d",
+   "tests/experiments/confirmation_work_cost/native.py": "802a395b920ab66b1b2b5df0bb9f9918a56c86f0",
+   "tests/experiments/confirmation_work_windows/native.py": "6625bbdcde58f7ac342b9ad06aa10d8ed3d51535",
+   "tests/experiments/m06_paired/paired_m06.py": "a9c37d0386c031286eaed92d8101518c436e88bc",
+   "tests/experiments/model_chain_replay/run.py": "7f6ba3c8ecc99fa30a028c79e676868d77ff7302",
+   "tests/experiments/paired_reader_recovery/owner.rs": "244d231a319dd8f464e6e4e6c5b4e7df90134289",
+   "tests/experiments/paired_receiver_barrier/observer.rs": "24583ab7ed37b94efe81f1e4d6d95ce33d9c5145",
+   "tests/experiments/two_node_replay/replay.rs": "7084f29ce8eef6da0abb47d825c38aae4289919b",
+   "tests/experiments/two_node_replay/run.py": "2bc5b6b17ed6c6b8f2c051dc10df56891c8266c3"
+  },
+  "id": "833581a2587cfe68cb418fd1cd5ae4d35623fc95",
+  "selected_pin_changes": {
+   "cell_budget_recovery/build.py": [
+    "trillionnium/Cargo.lock"
+   ],
+   "cell_service_payment/settle.py": [],
+   "confirmation_native_schedule/run.py": [
+    "trillionnium/Cargo.toml",
+    "trillionnium/Cargo.lock",
+    "trillionnium/crates/trnm-pon-node/src/store.rs"
+   ],
+   "model_chain_replay/run.py": [
+    "trillionnium/Cargo.toml",
+    "trillionnium/Cargo.lock",
+    "trillionnium/crates/trnm-pon-node/src/store.rs"
+   ]
+  }
+ },
+ "function_counts": {
+  "added": 15,
+  "body": 10,
+  "same": 31
+ },
+ "functions": {
+  "trillionnium/crates/trnm-data-availability/src/cell/adoption/store.rs": {
+   "with_selected_commitment_guard": [
+    "body",
+    [
+     374,
+     401
+    ],
+    [
+     374,
+     382
+    ]
+   ],
+   "with_selected_manifest_guard": [
+    "added",
+    null,
+    [
+     394,
+     421
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs": {
+   "fetch_member": [
+    "same",
+    [
+     234,
+     250
+    ],
+    [
+     321,
+     337
+    ]
+   ],
+   "serve_member": [
+    "same",
+    [
+     255,
+     288
+    ],
+    [
+     342,
+     375
+    ]
+   ],
+   "verify_complete": [
+    "same",
+    [
+     293,
+     343
+    ],
+    [
+     380,
+     430
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/members.rs": {
+   "fetch_members_scheduled": [
+    "added",
+    null,
+    [
+     76,
+     130
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs": {
+   "fetch_member_parallel": [
+    "added",
+    null,
+    [
+     23,
+     45
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs": {
+   "fetch_cell_bep52_storage_v2": [
+    "body",
+    [
+     55,
+     130
+    ],
+    [
+     103,
+     111
+    ]
+   ],
+   "fetch_cell_bep52_storage_windowed_v2": [
+    "added",
+    null,
+    [
+     117,
+     126
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs": {
+   "fetch_cell_bep52_storage_parallel_ready_batch_v1": [
+    "added",
+    null,
+    [
+     348,
+     366
+    ]
+   ],
+   "fetch_cell_bep52_storage_parallel_ready_quantum_v1": [
+    "added",
+    null,
+    [
+     379,
+     408
+    ]
+   ],
+   "fetch_cell_bep52_storage_parallel_ready_scheduled_v1": [
+    "added",
+    null,
+    [
+     417,
+     478
+    ]
+   ],
+   "fetch_cell_bep52_storage_parallel_ready_wait_v1": [
+    "added",
+    null,
+    [
+     485,
+     542
+    ]
+   ],
+   "fetch_cell_bep52_storage_parallel_v1": [
+    "added",
+    null,
+    [
+     281,
+     299
+    ]
+   ],
+   "fetch_cell_bep52_storage_parallel_with_content_v2": [
+    "added",
+    null,
+    [
+     311,
+     330
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-data-availability/src/cell/pack_file_batch.rs": {
+   "pack_file_batched_with_deadline": [
+    "added",
+    null,
+    [
+     32,
+     100
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-data-availability/src/cell/pq/content.rs": {
+   "verify_cached_at_with_pins": [
+    "same",
+    [
+     159,
+     168
+    ],
+    [
+     159,
+     168
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-data-availability/src/cell/release_snapshot.rs": {
+   "verify_for_loader": [
+    "same",
+    [
+     105,
+     116
+    ],
+    [
+     105,
+     116
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-data-availability/src/cell/store.rs": {
+   "pack_file": [
+    "same",
+    [
+     462,
+     503
+    ],
+    [
+     481,
+     522
+    ]
+   ],
+   "pack_file_batched_16k_until": [
+    "added",
+    null,
+    [
+     743,
+     821
+    ]
+   ],
+   "put_chunk_batch_with_deadline": [
+    "body",
+    [
+     275,
+     306
+    ],
+    [
+     292,
+     325
+    ]
+   ],
+   "verify_complete": [
+    "same",
+    [
+     505,
+     507
+    ],
+    [
+     524,
+     526
+    ]
+   ],
+   "write_with_deadline": [
+    "body",
+    [
+     129,
+     166
+    ],
+    [
+     129,
+     180
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-mvcc-fee/src/deterministic_parallel_v1.rs": {
+   "execute_parallel_block_v1": [
+    "same",
+    [
+     243,
+     314
+    ],
+    [
+     243,
+     314
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs": {
+   "account_conflict_hints": [
+    "same",
+    [
+     3137,
+     3162
+    ],
+    [
+     3137,
+     3162
+    ]
+   ],
+   "execute_with_state_inputs": [
+    "same",
+    [
+     3164,
+     3430
+    ],
+    [
+     3164,
+     3430
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-pon-node/src/cell_native_v1.rs": {
+   "cell_expected_from_owner": [
+    "body",
+    [
+     505,
+     534
+    ],
+    [
+     508,
+     538
+    ]
+   ],
+   "prove_reference": [
+    "body",
+    [
+     604,
+     625
+    ],
+    [
+     608,
+     629
+    ]
+   ],
+   "verify_cell_live": [
+    "same",
+    [
+     540,
+     571
+    ],
+    [
+     544,
+     575
+    ]
+   ],
+   "verify_historical": [
+    "body",
+    [
+     630,
+     668
+    ],
+    [
+     634,
+     672
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-pon-node/src/store.rs": {
+   "activate_observed": [
+    "same",
+    [
+     6858,
+     6860
+    ],
+    [
+     6894,
+     6896
+    ]
+   ],
+   "active": [
+    "same",
+    [
+     3155,
+     3161
+    ],
+    [
+     3158,
+     3164
+    ]
+   ],
+   "admit": [
+    "same",
+    [
+     4473,
+     4480
+    ],
+    [
+     4480,
+     4487
+    ]
+   ],
+   "confirmation": [
+    "same",
+    [
+     6891,
+     6902
+    ],
+    [
+     6927,
+     6938
+    ]
+   ],
+   "confirmations": [
+    "same",
+    [
+     6903,
+     6912
+    ],
+    [
+     6939,
+     6948
+    ]
+   ],
+   "confirmations_with_progress": [
+    "same",
+    [
+     6914,
+     7056
+    ],
+    [
+     6950,
+     7092
+    ]
+   ],
+   "legacy_persisted_root_arithmetic": [
+    "same",
+    [
+     3041,
+     3046
+    ],
+    [
+     3044,
+     3049
+    ]
+   ],
+   "make": [
+    "same",
+    [
+     5430,
+     5444
+    ],
+    [
+     5466,
+     5480
+    ]
+   ],
+   "open": [
+    "same",
+    [
+     1622,
+     1624
+    ],
+    [
+     1625,
+     1627
+    ]
+   ],
+   "open_with_authenticated_state": [
+    "same",
+    [
+     1638,
+     1644
+    ],
+    [
+     1641,
+     1647
+    ]
+   ],
+   "packet": [
+    "same",
+    [
+     3693,
+     3716
+    ],
+    [
+     3700,
+     3723
+    ]
+   ],
+   "persist_admission_execution": [
+    "body",
+    [
+     5155,
+     5429
+    ],
+    [
+     5162,
+     5465
+    ]
+   ],
+   "read_active": [
+    "same",
+    [
+     3609,
+     3615
+    ],
+    [
+     3612,
+     3618
+    ]
+   ],
+   "read_active_with_readback": [
+    "body",
+    [
+     3624,
+     3680
+    ],
+    [
+     3627,
+     3687
+    ]
+   ],
+   "recover": [
+    "same",
+    [
+     6814,
+     6833
+    ],
+    [
+     6850,
+     6869
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-pon-node/src/store/funding.rs": {
+   "native_funding_observation": [
+    "same",
+    [
+     76,
+     125
+    ],
+    [
+     79,
+     128
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-pon-node/src/store/growth/confirmation.rs": {
+   "growth_confirmations_with_progress": [
+    "same",
+    [
+     122,
+     226
+    ],
+    [
+     122,
+     226
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-pon-node/src/store/mempool.rs": {
+   "pool_mining_batch": [
+    "same",
+    [
+     1387,
+     1401
+    ],
+    [
+     1387,
+     1401
+    ]
+   ],
+   "pool_validate_batch": [
+    "same",
+    [
+     1459,
+     1461
+    ],
+    [
+     1459,
+     1461
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-pon-node/src/store/native_authenticated.rs": {
+   "publish_with_readback": [
+    "body",
+    [
+     923,
+     993
+    ],
+    [
+     923,
+     1012
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-pon-node/src/store/native_authenticated/post_write_readback.rs": {
+   "save_publication_record": [
+    "added",
+    null,
+    [
+     126,
+     203
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-pon-node/src/store/storage_service/version.rs": {
+   "repair_native_cell_version_member": [
+    "same",
+    [
+     337,
+     466
+    ],
+    [
+     337,
+     466
+    ]
+   ],
+   "retain_native_cell_version": [
+    "same",
+    [
+     207,
+     332
+    ],
+    [
+     207,
+     332
+    ]
+   ],
+   "retire_native_cell_version_member": [
+    "same",
+    [
+     540,
+     566
+    ],
+    [
+     540,
+     566
+    ]
+   ]
+  },
+  "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation.rs": {
+   "native_cell_task_expected_dev_v1": [
+    "added",
+    null,
+    [
+     181,
+     190
+    ]
+   ],
+   "observe_native_cell_task_computation_dev_v1": [
+    "added",
+    null,
+    [
+     200,
+     247
+    ]
+   ]
+  }
+ },
+ "identical": {
+  "config/pon-nakamoto-v1.json": "841b086448f20a7f06457b9d9c311597b22534c5",
+  "config/pon/continuity-v1.json": "1f96cd754b3d86e31e4367e887786453a9eee1d7",
+  "config/pon/devnet-v1.json": "a60f403b2f0e7343aed61170ca2aef875a787790",
+  "config/pon/grouped-security-work-metering-v1.json": "af172d5055591bba6ef4cf5e6fc07b9097094986",
+  "config/pon/ledger-v1.json": "f7d8dba05cd0267b716834d76774a7ce94a1276b",
+  "config/pon/local-resource-owner-v1.json": "e8abd03d071cb6b6a82bf23974e19a08ae470de9",
+  "config/pon/model-evolution-v5.json": "8809e1174ff0c5337f7cd9469e3ba7b3e67bcf84",
+  "config/pon/performance-six-axis-v1.json": "a4a75e7a0dd5350522ce825a49643dad7f57aac7",
+  "config/pon/qualified-task-lifecycle-v4.json": "337867795ca9ae9e57f0a8765f81347e1d20bf40",
+  "config/pon/work-profile-v1.json": "54e43139d3691b62f76f9e8976e1d2a974e8524b",
+  "evidence/pon-native-fullpath-20261108-a1a69c624/processes/candidate.pnp2": "e02ec039bc5b3105fea1bd02da294894e1f63d48",
+  "formal/pon-nakamoto-v1/contract_wire.py": "37f62b2f0913e372bc1c75fed2cd3a3e1267870b",
+  "formal/pon-nakamoto-v1/model_evolution_oracle.py": "1e0abb2f5a405f1f1ba647032808b449a52ba5ad",
+  "formal/pon-nakamoto-v1/vectors/model-evolution-v5.json": "0903107d5ff92f32eaefe58f3aaf7c2de0ab044f",
+  "formal/throughput-v1/run_component_observations.py": "f8b7514247fca3bba25bd3259cf8b29ed3b8b2cd",
+  "formal/throughput-v1/whole_block_cost_metrics.py": "a2e61de834c182d3e331e751049b69477e9a48eb",
+  "rust-toolchain.toml": "8770b1d875864c5356dc4abad904b69ec484817f"
+ },
+ "limits": [
+  [
+   "trillionnium/crates/trnm-pon-node/src/store.rs",
+   6957,
+   "ensure((1..=256).contains(&queries.len()), \"CONFIRMATION_LIMIT\")"
+  ],
+  [
+   "trillionnium/crates/trnm-pon-node/src/store.rs",
+   7059,
+   "let threshold = consensus::required_work(*target)?.mul_small(multiplier)?"
+  ],
+  [
+   "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs",
+   3197,
+   "require([1, 2, 4, 8].contains(&workers), \"WORKERS\")"
+  ],
+  [
+   "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs",
+   3277,
+   "metrics.workers_spawned = count"
+  ],
+  [
+   "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs",
+   3351,
+   "for (index, result) in predicted.into_iter().enumerate()"
+  ],
+  [
+   "trillionnium/crates/trnm-data-availability/src/cell/store.rs",
+   29,
+   "const MAX_CHUNK_COMMIT_BATCH: usize = 8;"
+  ],
+  [
+   "trillionnium/crates/trnm-data-availability/src/cell/manifest.rs",
+   7,
+   "const MAX_CHUNK_BYTES: u32 = 4 * 1024 * 1024;"
+  ],
+  [
+   "trillionnium/crates/trnm-data-availability/src/cell/pack_file_batch.rs",
+   68,
+   "while batch.len() < MAX_CHUNK_COMMIT_BATCH && total < metadata.len()"
+  ],
+  [
+   "trillionnium/crates/trnm-data-availability/src/cell/pack_file_batch.rs",
+   87,
+   "self.put_chunk_batch_with_deadline(&received, Some(deadline))?"
+  ],
+  [
+   "trillionnium/crates/trnm-data-availability/src/cell/pack_file_batch.rs",
+   97,
+   "self.put_manifest_with_deadline(manifest.id(), &manifest.encode(), Some(deadline))?"
+  ],
+  [
+   "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+   36,
+   "const MAX_CELL_BEP52_PARALLEL_PEERS_V1: usize = 8;"
+  ],
+  [
+   "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/window.rs",
+   6,
+   "const MAX_CELL_BEP52_REQUEST_WINDOW_V1: usize = 64;"
+  ],
+  [
+   "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation.rs",
+   231,
+   "\"final_use_granted\":false,\"atomic_external_final_use\":false,"
+  ],
+  [
+   "trillionnium/crates/trnm-pon-node/src/store.rs",
+   5097,
+   "let (executed, rejection_scope) = self.execute_derived_core_with_rejection("
+  ],
+  [
+   "trillionnium/crates/trnm-pon-node/src/store.rs",
+   3568,
+   "let result = bound.execute_with_control(request()"
+  ],
+  [
+   "trillionnium/crates/trnm-mvcc-fee/src/pon_commitment.rs",
+   1149,
+   "let output = pon_executor::execute_with_commitment_and_control("
+  ]
+ ],
+ "manifest_sha256": [
+  "7e2072f49b5c1a13cd78ec0015e8a81581e5d2f1b53c23c3d85154f108aa58b5",
+  "b53bfda1257521e3ee159e40a05a7bdda56ad1c3703dc802aec102285dbc0601"
+ ],
+ "parameters": {
+  "confirmation_depth": 6,
+  "confirmation_work_multiplier": 6,
+  "max_block_bytes": 1048576,
+  "max_transactions": 256,
+  "retarget_factor": 4,
+  "retarget_interval": 16,
+  "schema": "pon-devnet-2",
+  "target_spacing_seconds": 10
+ },
+ "paths": [
+  1383,
+  128,
+  229,
+  280
+ ],
+ "source": [
+  "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "7f00287d4b0a1a6af9bc55d33b002afc1de5556c"
+ ],
+ "tests": {
+  "confirmation": {
+   "edited": {},
+   "files": {
+    "trillionnium/crates/trnm-pon-node/src/store/confirmation_chainwork_tests.rs": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "trillionnium/crates/trnm-pon-node/src/store/growth/tests/confirmation.rs": [
+     8,
+     0,
+     0,
+     0
+    ],
+    "trillionnium/crates/trnm-pon-node/tests/native_demand_evidence.rs": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "trillionnium/crates/trnm-pon-node/tests/release_finality_v2.rs": [
+     4,
+     0,
+     0,
+     0
+    ]
+   },
+   "total": [
+    18,
+    0,
+    0,
+    0
+   ]
+  },
+  "delivery": {
+   "edited": {},
+   "files": {
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/fresh_current_tests.rs": [
+     0,
+     0,
+     2,
+     0
+    ],
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/member_schedule_positive.rs": [
+     0,
+     0,
+     3,
+     0
+    ],
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/parallel.rs": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/ready_batch_positive.rs": [
+     0,
+     0,
+     2,
+     0
+    ],
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs": [
+     0,
+     0,
+     8,
+     0
+    ],
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/scheduled_positive.rs": [
+     0,
+     0,
+     6,
+     0
+    ],
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/service_quantum_positive.rs": [
+     0,
+     0,
+     5,
+     0
+    ]
+   },
+   "total": [
+    0,
+    0,
+    27,
+    0
+   ]
+  },
+  "execution": {
+   "edited": {},
+   "files": {
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_executor/account_conflict_tests.rs": [
+     5,
+     0,
+     0,
+     0
+    ],
+    "trillionnium/crates/trnm-mvcc-fee/src/repeated_sender_tests.rs": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "total": [
+    10,
+    0,
+    0,
+    0
+   ]
+  },
+  "funding": {
+   "edited": {},
+   "files": {
+    "trillionnium/crates/trnm-pon-node/src/store/funding/tests.rs": [
+     12,
+     0,
+     0,
+     0
+    ],
+    "trillionnium/crates/trnm-pon-node/src/store/storage_service/version_tests.rs": [
+     5,
+     0,
+     0,
+     0
+    ]
+   },
+   "total": [
+    17,
+    0,
+    0,
+    0
+   ]
+  },
+  "loader": {
+   "edited": {},
+   "files": {
+    "trillionnium/crates/trnm-data-availability/src/cell/adoption/tests/selected_manifest.rs": [
+     0,
+     0,
+     2,
+     0
+    ],
+    "trillionnium/crates/trnm-data-availability/src/cell/version_content/tests.rs": [
+     9,
+     0,
+     3,
+     0
+    ]
+   },
+   "total": [
+    9,
+    0,
+    5,
+    0
+   ]
+  },
+  "model": {
+   "edited": {},
+   "files": {
+    "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6/two_generations.rs": [
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "total": [
+    6,
+    0,
+    1,
+    0
+   ]
+  },
+  "packing": {
+   "edited": {},
+   "files": {
+    "trillionnium/crates/trnm-data-availability/src/cell/pack_file_batch_owner_tests.rs": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "trillionnium/crates/trnm-data-availability/src/cell/pack_file_batch_tests.rs": [
+     0,
+     0,
+     7,
+     0
+    ],
+    "trillionnium/crates/trnm-data-availability/tests/store_pack_batched_16k_fresh.rs": [
+     0,
+     0,
+     3,
+     0
+    ]
+   },
+   "total": [
+    0,
+    0,
+    11,
+    0
+   ]
+  },
+  "parser": {
+   "edited": {},
+   "files": {
+    "trillionnium/crates/trnm-mvcc-fee/src/checkpoint_tile_material_v1.rs": [
+     2,
+     0,
+     5,
+     0
+    ]
+   },
+   "total": [
+    2,
+    0,
+    5,
+    0
+   ]
+  },
+  "persistence": {
+   "edited": {
+    "trillionnium/crates/trnm-pon-node/src/native_authenticated_tests.rs": [
+     "native_inactive_page_parents_use_checked_material_without_early_activation"
+    ]
+   },
+   "files": {
+    "trillionnium/crates/trnm-pon-node/src/ingress/history_admission_attribution_tests.rs": [
+     0,
+     0,
+     2,
+     0
+    ],
+    "trillionnium/crates/trnm-pon-node/src/ingress/history_import/attribution/admission/tests.rs": [
+     0,
+     0,
+     6,
+     0
+    ],
+    "trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs": [
+     11,
+     0,
+     4,
+     0
+    ],
+    "trillionnium/crates/trnm-pon-node/src/native_authenticated_tests.rs": [
+     20,
+     1,
+     2,
+     0
+    ],
+    "trillionnium/crates/trnm-pon-node/src/store/native_authenticated/post_write_readback/tests.rs": [
+     17,
+     0,
+     9,
+     0
+    ],
+    "trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero/phase_cost.rs": [
+     0,
+     0,
+     3,
+     0
+    ]
+   },
+   "total": [
+    48,
+    1,
+    26,
+    0
+   ]
+  },
+  "task": {
+   "edited": {},
+   "files": {
+    "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation/tests.rs": [
+     0,
+     0,
+     10,
+     0
+    ],
+    "trillionnium/crates/trnm-pon-node/tests/cell_native_v1.rs": [
+     12,
+     0,
+     1,
+     0
+    ],
+    "trillionnium/crates/trnm-pon-node/tests/hepta_cell_head_fresh_current.rs": [
+     0,
+     0,
+     12,
+     0
+    ],
+    "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/learning_contract.rs": [
+     0,
+     0,
+     6,
+     0
+    ]
+   },
+   "total": [
+    16,
+    0,
+    29,
+    0
+   ]
+  }
+ }
+}
