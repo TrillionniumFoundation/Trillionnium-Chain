@@ -448,6 +448,64 @@ impl CellBep52StorageBindingV2 {
         require(hash == self.pieces_root(), "BEP52 storage leaf root")
     }
 
+    /// Publish one bounded batch of complete, independently mapped TCM1 chunks.
+    ///
+    /// This entry point accepts one to eight strictly increasing storage indices
+    /// from this binding. It does not accept partial transport leaves or grant
+    /// whole-file, version, availability, execution, or release authority.
+    /// Callers still retain their original full-file/TCV2 verification duties.
+    ///
+    /// Exact lengths and the complete index roster are checked before allocating
+    /// private payload copies. Each private copy must pass the original TCM1
+    /// digest and BEP52 subtree check before the existing bounded FULL cache
+    /// transaction can publish any member. Equal digests at distinct valid
+    /// indices are allowed; only duplicate or out-of-order indices are rejected.
+    ///
+    /// The same absolute deadline covers copying, verification, writer admission
+    /// and publication. Hashing and filesystem/SQLite calls remain cooperative.
+    /// Additional private payload storage is at most the existing eight-chunk
+    /// cache batch limit (32 MiB); callers retain their own input allocation.
+    pub fn store_complete_storage_chunks_v1(
+        &self,
+        chunks: &[(u32, &[u8])],
+        deadline: Instant,
+        store: &CellStoreV1,
+    ) -> CellResultV1<()> {
+        check_deadline(deadline)?;
+        require(
+            !chunks.is_empty() && chunks.len() <= super::store::MAX_CHUNK_COMMIT_BATCH,
+            "BEP52 storage complete batch bound",
+        )?;
+        let mut previous = None;
+        for (index, bytes) in chunks {
+            check_deadline(deadline)?;
+            require(
+                previous.is_none_or(|previous| previous < *index),
+                "BEP52 storage complete batch order",
+            )?;
+            let expected = self
+                .manifest
+                .chunks()
+                .get(*index as usize)
+                .ok_or(CellErrorV1::Invalid("BEP52 storage chunk index"))?;
+            super::store::verify_chunk_length(expected, bytes)?;
+            previous = Some(*index);
+        }
+        let mut private_chunks = Vec::with_capacity(chunks.len());
+        for (index, bytes) in chunks {
+            check_deadline(deadline)?;
+            let private_bytes = bytes.to_vec();
+            self.verify_storage_chunk_until(*index, &private_bytes, Some(deadline))?;
+            private_chunks.push((*index, private_bytes));
+        }
+        check_deadline(deadline)?;
+        let entries: Vec<_> = private_chunks
+            .iter()
+            .map(|(index, bytes)| (&self.manifest.chunks()[*index as usize], bytes.as_slice()))
+            .collect();
+        store.put_chunk_batch_with_deadline(&entries, Some(deadline))
+    }
+
     pub fn begin_storage_chunk(
         &self,
         index: u32,
