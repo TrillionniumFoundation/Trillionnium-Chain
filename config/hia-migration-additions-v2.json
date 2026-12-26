@@ -3760,6 +3760,58 @@
         "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_aarch64_v1/log_append_direct.hex",
         "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_aarch64_v1/log_append_source.json"
       ]
+    },
+    {
+      "id": "platform/worker-journal-lock-aarch64-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Linux AArch64 callable JournalLock foundation. The actual HIA constructor emits a bounded 20,480-byte image with four callable entries and an unchanged embedded File image. Nine actual constructor cases, original C11/C++17 callers, and all 66 retained original Rust/native JournalLock scenarios passed in 132 observer processes, including two independent-owner scenarios, raw Unix paths, directory modes and umask, original constructor error ordering, kernel metadata and flock refusals, and the original 0.5-second lock deadline. All seven original Rust operation bodies, exact locked dependency inputs, and five original Rust standard-library source files are retained; the standard library was not recompiled. The complete 129,020-byte constructor text and 690 CALL26 bindings were checked. Literal ISA bytes belong to the platform constructor and are not counted as rewritten business HIA. This callable qualification does not accept ordinary stdin transport, TaskLock composition, complete Worker/Node/chain integration, a self-hosted ARM compiler, production activation or retirement. The frozen qualification source root and executed artifacts remain unchanged. Nine published JournalLock source files remain byte-identical; verification.py differs only by one removed final LF byte, with a complete byte inverse and the same Python AST including all source locations. Publication inherits the separately recorded File EOF projection and adds this ownership row with only the corresponding existing source-identity registration.",
+      "sources": [
+        "hia/platform/worker_journal_lock_aarch64_v1/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_lock/observe.py",
+        "hia/platform/worker_journal_lock/verification.py",
+        "hia/platform/worker_journal_lock_aarch64_v1/README.md",
+        "hia/platform/worker_journal_lock_aarch64_v1/abi.json",
+        "hia/platform/worker_journal_lock_aarch64_v1/abi_check.c",
+        "hia/platform/worker_journal_lock_aarch64_v1/adapter_linux_aarch64.S",
+        "hia/platform/worker_journal_lock_aarch64_v1/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_lock_aarch64_v1/contract.py",
+        "hia/platform/worker_journal_lock_aarch64_v1/observe.py",
+        "hia/platform/worker_journal_lock_aarch64_v1/verification.py",
+        "hia/platform/worker_journal_lock_aarch64_v1/worker_journal_lock.h"
+      ]
+    },
+    {
+      "id": "platform/worker-task-lock-aarch64-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Linux AArch64 callable TaskExecutionLock foundation on a 4096-byte kernel page. The actual HIA constructor emits the 23,496-byte platform object. Nine real constructor cases, complete 616-byte platform text with five intersection branches, and the genuine 31,668-byte HIA task-path text with 36 CALL26 bindings passed. The ordinary shared ELF exposes acquire, release and snapshot with no dynamic runtime imports or needed libraries, one shared File statx cache, RELRO and no writable executable LOAD. All 9,086 original path values, seven path refusals, 38 original Rust/native filesystem pairs in 76 processes, C11/C++17 at O0/O2 with 32 repeated owners per process, and an actual fork lifetime pair passed. All nine original Rust declarations including Drop, exact original compilers and dependency inputs, 14 real ELF mutations and seven original report mutations are retained. Constructor text is 45,540 bytes with 301 bindings; literal platform instructions are not counted as business HIA. This callable foundation does not qualify whole Worker/Node/chain integration, ordinary service protocol, a self-hosted AArch64 compiler, allocator panic/unwind equivalence, a 64 KiB kernel-page target, production activation or retirement. All twelve published Task product files are byte-identical to the frozen qualified sources. Publication inherits the separately recorded File and Journal one-LF projections, appends this ownership row, and updates only its existing current-source identity registration. The independently selected static successor consumes each actual caller-provided slice extent through borrowed_extents.py. wide_path_binding.py binds complete current and bounded receipts, unchanged Core and every nonentry instruction and relocation. The retained bounded foundation keeps its original qualification scope; successor runtime and Cargo reports identify the additional behavior actually executed.",
+      "sources": [
+        "hia/platform/worker_task_lock_aarch64_v1/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_task_lock/cases.py",
+        "hia/platform/worker_task_lock/observe.py",
+        "hia/platform/worker_task_lock/original.py",
+        "hia/platform/worker_task_lock/qualification/reuse_client.c",
+        "hia/platform/worker_task_lock/qualify.py",
+        "hia/platform/worker_task_lock/value_qualification.py",
+        "hia/platform/worker_task_lock_aarch64_v1/README.md",
+        "hia/platform/worker_task_lock_aarch64_v1/abi.json",
+        "hia/platform/worker_task_lock_aarch64_v1/abi_check.c",
+        "hia/platform/worker_task_lock_aarch64_v1/adapter_linux_aarch64.S",
+        "hia/platform/worker_task_lock_aarch64_v1/authoring/generate_emitter.py",
+        "hia/platform/worker_task_lock_aarch64_v1/contract.py",
+        "hia/platform/worker_task_lock_aarch64_v1/elf_binding.py",
+        "hia/platform/worker_task_lock_aarch64_v1/observe.py",
+        "hia/platform/worker_task_lock_aarch64_v1/owned.map",
+        "hia/platform/worker_task_lock_aarch64_v1/owner_sections.ld",
+        "hia/platform/worker_task_lock_aarch64_v1/worker_task_lock.h",
+        "hia/platform/worker_task_lock_aarch64_v1/borrowed_extents.py",
+        "hia/platform/worker_task_lock_aarch64_v1/wide_path_binding.py"
+      ]
     }
   ],
   "production_activation": false,

@@ -1,0 +1,4 @@
+
+thread 'main' (152) panicked at crates/trnm-worker-task-state-boundary/log_append_aarch64_build.rs:60:5:
+Worker Log input is missing, aliased, or has another extent
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

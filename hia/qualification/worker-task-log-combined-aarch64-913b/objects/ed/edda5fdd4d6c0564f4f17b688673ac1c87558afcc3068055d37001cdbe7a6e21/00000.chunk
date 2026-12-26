@@ -1,0 +1,4 @@
+
+thread 'main' (30) panicked at crates/trnm-worker-agent/build.rs:75:5:
+direct Worker decisions require both existing decisions and clock features
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

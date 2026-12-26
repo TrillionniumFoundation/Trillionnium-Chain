@@ -1,0 +1,6 @@
+
+thread 'main' (122) panicked at crates/trnm-worker-agent/build.rs:478:13:
+assertion `left == right` failed: native Worker Log append requires the shared Ack selfhost owner
+  left: Some("aarch64-direct")
+ right: Some("selfhost")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

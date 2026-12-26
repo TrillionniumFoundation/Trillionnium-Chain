@@ -1,0 +1,4 @@
+
+thread 'main' (137) panicked at crates/trnm-worker-agent/build_worker_ack_aarch64.rs:27:10:
+verified ARM Ack linker script metadata is missing: NotPresent
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

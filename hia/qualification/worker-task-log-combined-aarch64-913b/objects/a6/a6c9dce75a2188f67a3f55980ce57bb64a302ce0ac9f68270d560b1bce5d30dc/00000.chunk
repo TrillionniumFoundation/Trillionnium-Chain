@@ -1,0 +1,6 @@
+
+thread 'main' (131) panicked at crates/trnm-worker-agent/build_worker_log_aarch64.rs:32:9:
+assertion `left == right` failed: verified ARM Log and shared Ack metadata is missing: DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_LOG_APPEND_REQUIRES_ACK
+  left: Err(NotPresent)
+ right: Ok("aarch64-direct")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

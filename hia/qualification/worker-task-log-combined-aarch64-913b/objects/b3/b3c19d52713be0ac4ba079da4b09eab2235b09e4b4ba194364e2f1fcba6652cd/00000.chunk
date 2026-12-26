@@ -1,0 +1,4 @@
+
+thread 'main' (38) panicked at crates/trnm-worker-agent/build.rs:55:5:
+native direct clock requires aarch64-unknown-linux-gnu host and target
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

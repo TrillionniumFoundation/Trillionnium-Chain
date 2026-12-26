@@ -1,0 +1,6 @@
+
+thread 'main' (114) panicked at crates/trnm-worker-task-state-boundary/log_append_current_build.rs:186:5:
+assertion `left == right` failed: unsupported Worker Log append profile
+  left: "unknown"
+ right: "selfhost"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

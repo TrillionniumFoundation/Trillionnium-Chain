@@ -1,0 +1,6 @@
+
+thread 'main' (116) panicked at crates/trnm-worker-task-state-boundary/log_append_aarch64_build.rs:195:5:
+assertion `left == right` failed: ARM Log requires the explicit shared ARM Ack profile
+  left: Some("selfhost")
+ right: Some("aarch64-direct")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,4 @@
+
+thread 'main' (112) panicked at crates/trnm-worker-task-state-boundary/log_append_aarch64_build.rs:154:5:
+native ARM Log requires a little-endian 64-bit Linux AArch64 host and target
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

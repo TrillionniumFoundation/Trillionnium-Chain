@@ -1,0 +1,449 @@
+{
+  "admitted_file_count": 13313,
+  "all_deduplicated_originals_compared_byte_for_byte": true,
+  "all_original_files_reconstructed_equal": true,
+  "chunk_limit_bytes": 8388608,
+  "complete_current_finite_dependency_closure": true,
+  "complete_original_qualification_and_failure_catalog": {
+    "identity": {
+      "bytes": 329639,
+      "sha256": "b5c16c294c91e3bca558d9e7910d682bf5b53073313e900f010a2a770abf7a22"
+    },
+    "mode": 384,
+    "path": "/Users/qianqi/chain-hia-913b-worker-task-log-combined-arm64-publication-controls-b-r1/qualified-cargo-handoff-r1/complete-result-and-controller-catalog.json"
+  },
+  "current_input_resolution_public_view": {
+    "all_original_bytes_independently_retained": true,
+    "complete_original_label": "publication-admission/complete-current-reference-closure.json",
+    "encoding": "compact_json_with_complete_original_retained",
+    "entries": 12569,
+    "original_identity": {
+      "bytes": 16914013,
+      "sha256": "0d873c3a97df77471058ab0b62871db9b3f62073be22d93f610f4488703b0530"
+    },
+    "public_identity": {
+      "bytes": 14854119,
+      "sha256": "17607a21ce8915d5079275506161b94574b3f7277cc18f9d3bbba5515698258b"
+    },
+    "schema": "trnm.worker-task-log.complete-original-json-public-view.v1"
+  },
+  "current_native_reference_count": 10,
+  "current_qualification_reference_count": 12569,
+  "current_qualifications": {
+    "arm": {
+      "identity": {
+        "bytes": 16211,
+        "sha256": "cac40df99a042673321c1cd9f91c0965b3953277a3437f8bbe0e9cad328fa503"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-aarch64-combined-product-b-r1/native-worker-qualification-r1/result.json"
+    },
+    "compiled_build_script_controls": {
+      "identity": {
+        "bytes": 10899,
+        "sha256": "37cd438a00dffffc74f605595d2c725687e027f605f991169c5812763bacc9a6"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-aarch64-combined-product-b-r1/actual-build-script-controls-r1/result.json"
+    },
+    "original_task_configuration_controls": {
+      "identity": {
+        "bytes": 12069,
+        "sha256": "6b8dc29e68465138465d99da262ff611eb6c31c74deb0d88f88081fc9d761e84"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-aarch64-combined-product-b-r1/actual-task-configuration-controls-r1/result.json"
+    },
+    "x64": {
+      "identity": {
+        "bytes": 954828,
+        "sha256": "2fa85264ee90f556b4eb58a421532311ffb05c29f0fed45177bc3acef259a527"
+      },
+      "mode": 384,
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-aarch64-combined-product-b-r1/complete-x64-originals-admission-r1/originals/evidence/retained-nine-component-x64-qualification-r1/products/result.json"
+    },
+    "x64_capture_runtime": {
+      "identity": {
+        "bytes": 2571,
+        "sha256": "77cb4fa2ef7898a615cb57fa1932f5a326022ceb3542198e5267b34af5d2aa53"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-aarch64-combined-product-b-r1/complete-x64-capture-runtime-reception-r1/result.json"
+    },
+    "x64_originals": {
+      "identity": {
+        "bytes": 5766,
+        "sha256": "db70221be1805f903ffadb71d81627ca09d67f6a843f6b24b548573e2c1e7e91"
+      },
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-aarch64-combined-product-b-r1/complete-x64-originals-admission-r1/result.json"
+    }
+  },
+  "encoded_unique_bytes": 2113445037,
+  "excluded_duplicate_or_build_cache_directories": [
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-aarch64-combined-product-b-r1/actual-task-configuration-controls-r1/products/proof/refuse-missing-feature-target",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-aarch64-combined-product-b-r1/actual-task-configuration-controls-r1/products/proof/refuse-unknown-profile-target",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-aarch64-combined-product-b-r1/complete-x64-originals-admission-r1/extracted",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-aarch64-combined-product-b-r1/complete-x64-originals-admission-r1/originals",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-aarch64-combined-product-b-r1/native-worker-qualification-r1/products/proof/boundary-feature-unselected-target",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-aarch64-combined-product-b-r1/native-worker-qualification-r1/products/proof/boundary-selected-target",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-aarch64-combined-product-b-r1/native-worker-qualification-r1/products/proof/default/target",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-aarch64-combined-product-b-r1/native-worker-qualification-r1/products/proof/feature-unselected/target",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-aarch64-combined-product-b-r1/native-worker-qualification-r1/products/proof/selected/target",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-aarch64-combined-product-b-r1/workroot-r1/repository",
+      "reason": "complete source retained by exact map; referenced cache inputs resolved individually; duplicate x64 original copies imported from the separately verified complete original plan"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-combined-arm64-publication-controls-b-r1/complete-artifact-collection-admission-r2",
+      "reason": "current admission files appended by assembly after this finite plan is sealed"
+    },
+    {
+      "path": "/Users/qianqi/chain-hia-913b-worker-task-log-combined-arm64-publication-b-r1/repository",
+      "reason": "complete core source is retained by the real published parent and explicit source delta/inverse; every directly referenced source original is separately retained"
+    }
+  ],
+  "explicit_original_owner_and_test_source_files": 51,
+  "failure_original_labels": [
+    {
+      "error": "KeyError('expected_exit_code')",
+      "label": "qualified-originals/actual-native-matrix-interface-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('complete source/index/ref final interval')",
+      "label": "qualified-originals/combined-current-arm-carriers-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "ValueError('source reference included in the complete exact capsule /data/chain-hia-913b-worker-task-log-aarch64-combined-x64-b-r1/qualified-original-x64-metadata-installation-r1/source-after.json')",
+      "label": "qualified-originals/qualified-x64-metadata-admission-r1/result.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "RuntimeError('actual command: original-project-preflight-before-edits')",
+      "label": "qualified-originals/source-integration-r1/failure.json",
+      "status": "FAIL"
+    },
+    {
+      "error": "RuntimeError('original canonical registry encoding')",
+      "label": "qualified-originals/source-integration-r2/failure.json",
+      "status": "FAIL"
+    }
+  ],
+  "files_count": 13365,
+  "files_shards": [
+    {
+      "identity": {
+        "bytes": 183856,
+        "sha256": "91d16e981c3bd6ef91271189a41fca079390b15d31eb0868ce98db30abd39733"
+      },
+      "path": "manifests/files-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 183911,
+        "sha256": "4b8b448172e9093533f86c9db30ac3d887f3d69b8dff041c05a6918c20df98e8"
+      },
+      "path": "manifests/files-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 187154,
+        "sha256": "bde47662c8de74e502891d32f9e50fa634cef365d17987b04543340ae95069d6"
+      },
+      "path": "manifests/files-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 196638,
+        "sha256": "143c81c338db7a24ae6a3dccea9b5402c9850668cc76fe1055e68000bb1836c3"
+      },
+      "path": "manifests/files-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 221515,
+        "sha256": "79b2cbb26d68f6e98bf3b68ce461bece8a49e2738be9c41ec54eeeb714910c2a"
+      },
+      "path": "manifests/files-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 226113,
+        "sha256": "1b79864eb9f624e14186a99e74d714defef350374377b7a9d5a4bdf40746c36f"
+      },
+      "path": "manifests/files-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 234563,
+        "sha256": "57d8d1142d7099f1fa2e5d56210c8dec6137a4e57266b609b4ffd143dc27cff5"
+      },
+      "path": "manifests/files-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 213448,
+        "sha256": "72b3bcf3841153906035dddb059ae6db4a634b16cbff9829293508c2413adfc3"
+      },
+      "path": "manifests/files-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 218080,
+        "sha256": "9403582ab9388e946e3812142760c08904b49cc123a975758fc937f8c0c9c398"
+      },
+      "path": "manifests/files-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 222082,
+        "sha256": "f3eb49803c7561919a51e8cf640399a11e88b7b3d15b67d8db5a4083d040a760"
+      },
+      "path": "manifests/files-00009.json"
+    },
+    {
+      "identity": {
+        "bytes": 229110,
+        "sha256": "39ea6bc342e13cff539748503b35bde682fe9b5234dd8b2683d1e6207a95ce38"
+      },
+      "path": "manifests/files-00010.json"
+    },
+    {
+      "identity": {
+        "bytes": 206353,
+        "sha256": "ac0ad32b98426792e05d9bcc6ec3577c6ad39a7af57344423572ee8c709c9f36"
+      },
+      "path": "manifests/files-00011.json"
+    },
+    {
+      "identity": {
+        "bytes": 207813,
+        "sha256": "b1ec774ac46966a33acc093bc80518c1cef238faa07ea06960cc88ab2b47067c"
+      },
+      "path": "manifests/files-00012.json"
+    },
+    {
+      "identity": {
+        "bytes": 197455,
+        "sha256": "fcd161a8d62d397652481e54081cd2dcc64c4b144d908ada35cd5f813f0e376a"
+      },
+      "path": "manifests/files-00013.json"
+    },
+    {
+      "identity": {
+        "bytes": 215852,
+        "sha256": "69d4a1cc9ff97e64bb455f6d66429ea5006b07d29d564b267bd61b6146d13aa6"
+      },
+      "path": "manifests/files-00014.json"
+    },
+    {
+      "identity": {
+        "bytes": 223843,
+        "sha256": "ca39648b3fe13d36c1a49413720355fcbdfc6684b426257a6e119542508b4938"
+      },
+      "path": "manifests/files-00015.json"
+    },
+    {
+      "identity": {
+        "bytes": 226799,
+        "sha256": "61c7bf561ff5cd3c4cb22c9695c980de7357b16616375a8ed2e1fb30964f0e13"
+      },
+      "path": "manifests/files-00016.json"
+    },
+    {
+      "identity": {
+        "bytes": 223107,
+        "sha256": "d709a70f441245d907d163a08f066d2c005ea6d7fbca3d3bd1ea123bd1f05b0b"
+      },
+      "path": "manifests/files-00017.json"
+    },
+    {
+      "identity": {
+        "bytes": 224254,
+        "sha256": "2167280308fdfa32312fa56eeda43df598be826bbc2305ea979d2c11dd79fa2e"
+      },
+      "path": "manifests/files-00018.json"
+    },
+    {
+      "identity": {
+        "bytes": 227396,
+        "sha256": "94c3d19ef28efa6892df61c2743f0bb3dd013eb6457fdc4e97c99087b45b5842"
+      },
+      "path": "manifests/files-00019.json"
+    },
+    {
+      "identity": {
+        "bytes": 216945,
+        "sha256": "f51e4ee7e4b85356487823780c221b7af16263a8210aec9fe0bfe3a722698c78"
+      },
+      "path": "manifests/files-00020.json"
+    },
+    {
+      "identity": {
+        "bytes": 231243,
+        "sha256": "9e332f6bd5305572f3f4566c357691b556eb2812834029289657dba3eb9a2d30"
+      },
+      "path": "manifests/files-00021.json"
+    },
+    {
+      "identity": {
+        "bytes": 253531,
+        "sha256": "826bc341982b92d3bb7e3fd0ea6894ae773b6977c220dab4581ec924a3946a31"
+      },
+      "path": "manifests/files-00022.json"
+    },
+    {
+      "identity": {
+        "bytes": 256265,
+        "sha256": "fffbc0f8d126075c0bc8a3885ff072a2930deb502c316ef813ea9160a66a2b3e"
+      },
+      "path": "manifests/files-00023.json"
+    },
+    {
+      "identity": {
+        "bytes": 254284,
+        "sha256": "ce6a668ec521880b2af5fceb73f64308bbba04094e3fd93bfe3c7c0dab3e0f6e"
+      },
+      "path": "manifests/files-00024.json"
+    },
+    {
+      "identity": {
+        "bytes": 227225,
+        "sha256": "f031d1de6cf3e32786272ab2f2eca806635c777c2410e746f4fbd50f0d1046a0"
+      },
+      "path": "manifests/files-00025.json"
+    },
+    {
+      "identity": {
+        "bytes": 155150,
+        "sha256": "18120b50c2cd5a0d46baa19210a1bf5bfa84e1d6d4090fd8cdb27954b7983873"
+      },
+      "path": "manifests/files-00026.json"
+    }
+  ],
+  "frozen_original_evidence_file_count": 4217,
+  "historical_external_ancestor_reference_materialization_claimed": false,
+  "new_git_file_limit_bytes": 16777216,
+  "objects_count": 5448,
+  "objects_shards": [
+    {
+      "identity": {
+        "bytes": 364516,
+        "sha256": "85df02a7162bd5beb836ed50684427bca834e5fa72a4085ecf2673c73cb09c46"
+      },
+      "path": "manifests/objects-00000.json"
+    },
+    {
+      "identity": {
+        "bytes": 363488,
+        "sha256": "e42102c055296d356fbd75566d0f2dbd0f07942abea030abb78900e861c10fbe"
+      },
+      "path": "manifests/objects-00001.json"
+    },
+    {
+      "identity": {
+        "bytes": 364881,
+        "sha256": "2196fa8c5e069e954c9fc0039878aec75a05d6cbbdd02c9e040a31823c95438d"
+      },
+      "path": "manifests/objects-00002.json"
+    },
+    {
+      "identity": {
+        "bytes": 396384,
+        "sha256": "0c4e7e27768347ae995f524090c900810869be324ee6fdebfa193dbbce78ef67"
+      },
+      "path": "manifests/objects-00003.json"
+    },
+    {
+      "identity": {
+        "bytes": 363556,
+        "sha256": "93535e6bbc1de75f3bdd531ca8d74a8b871819e6164dded05c623304b09264f9"
+      },
+      "path": "manifests/objects-00004.json"
+    },
+    {
+      "identity": {
+        "bytes": 364467,
+        "sha256": "6122a0f591bc8c3c49b07227295a099755006d570c1d8a498ffe918ddce4c1b7"
+      },
+      "path": "manifests/objects-00005.json"
+    },
+    {
+      "identity": {
+        "bytes": 388894,
+        "sha256": "dec5cb89a09e0a619d6d18fd4b4218757c387a94897c6a263023e40133e7f31d"
+      },
+      "path": "manifests/objects-00006.json"
+    },
+    {
+      "identity": {
+        "bytes": 365458,
+        "sha256": "d92615dedbf20e9580ed4ef820eb4777f5418864cc72fe97503c25f9506ad8e7"
+      },
+      "path": "manifests/objects-00007.json"
+    },
+    {
+      "identity": {
+        "bytes": 365074,
+        "sha256": "a069e3f404c074e6007f7a133cd90e8f8aae6a068db3853be85ebed2ee36c864"
+      },
+      "path": "manifests/objects-00008.json"
+    },
+    {
+      "identity": {
+        "bytes": 363511,
+        "sha256": "056903d89a41f91f46ac1da34f00db2d2072ba4dceca7e0a6c4056fe6060a3be"
+      },
+      "path": "manifests/objects-00009.json"
+    },
+    {
+      "identity": {
+        "bytes": 326383,
+        "sha256": "ff241675abcad462b131c8ea42b67802508a17e02e269e910f46243b40292ab1"
+      },
+      "path": "manifests/objects-00010.json"
+    }
+  ],
+  "original_deb_archives_preserve_package_symlink_topology": true,
+  "original_file_bytes": 6263476586,
+  "original_linux_and_host_mode_views_retained": true,
+  "publication_source_map_identity": {
+    "bytes": 2103931,
+    "sha256": "1200d31bd7af096d3cd17998a4bc899c3774486e6e8366abd776b5f9dd5f89f0"
+  },
+  "qualified_source_map_identity": {
+    "bytes": 2103931,
+    "sha256": "1200d31bd7af096d3cd17998a4bc899c3774486e6e8366abd776b5f9dd5f89f0"
+  },
+  "raw_unique_bytes": 3391339195,
+  "research_targets": [],
+  "retained_native_input_originals": 36,
+  "schema": "trnm.worker-log.complete-original-artifacts.v1",
+  "supplemental_qualified_tool_originals": 5,
+  "x64_current_reference_count": 1884,
+  "x64_original_file_count": 7011
+}
