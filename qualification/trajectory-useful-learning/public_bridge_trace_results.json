@@ -1,0 +1,428 @@
+{
+  "event_columns": [
+    "elapsed_ns",
+    "peer_ordinal",
+    "event",
+    "received_bytes",
+    "sent_bytes"
+  ],
+  "observed_original": {
+    "changed": {
+      "crates/trnm-data-availability/src/cell.rs": "ff651916b74c8457325a84c4ad01a01affaa36a5f7b199ecea684e23045a15dd",
+      "crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs": "c31adc5fe7bab37ac056223ca65190092d561482d94be75345dd7abbf11892e2",
+      "crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs": "7de5e2ab087cf2f0ae01015daaa9c8038dfe4c615856955ed10a02bf0d6ff82e",
+      "crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs": "b66e75ec0ff7f187d71320b0047ef79edf34482f6afee84db1be1e2c4d2392d3",
+      "crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs": "aca915e617a326d1ad14b4e925f5281b112decf71a0085985147e9fdfe345df5",
+      "crates/trnm-data-availability/src/cell/bridge_trace.rs": "2f042644a5a382a9dc13cd53c07e9e51d67dfde9d75b46b03e43a658f06750a7"
+    },
+    "paired": {
+      "parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared": {
+        "client_return_before_some_handshake": 24,
+        "fail_both_setup": 0,
+        "fail_one_cancel": 27,
+        "fail_with_two_stored": 0,
+        "failure_types": {
+          "BrokenPipe": 24,
+          "ConnectionReset": 1,
+          "UnexpectedEof": 2
+        },
+        "fixture_completed": 3,
+        "pass_without_all_fault_events": 6,
+        "passed": 9,
+        "passed_by_order": {
+          "first_late": 0,
+          "natural": 9,
+          "second_late": 0
+        },
+        "tests": 36
+      },
+      "parallel_partial_body_peer_times_out_without_losing_other_verified_chunks": {
+        "client_return_before_some_handshake": 12,
+        "fail_both_setup": 0,
+        "fail_no_partial": 15,
+        "fail_with_two_stored": 15,
+        "failure_types": {
+          "BrokenPipe": 12,
+          "UnexpectedEof": 3
+        },
+        "fixture_completed": 21,
+        "pass_without_all_fault_events": 0,
+        "passed": 21,
+        "passed_by_order": {
+          "first_late": 0,
+          "natural": 11,
+          "second_late": 10
+        },
+        "tests": 36
+      }
+    },
+    "probe": {
+      "first_late_1": [
+        [
+          581419,
+          0,
+          "accepted",
+          0,
+          0
+        ],
+        [
+          2903310,
+          2,
+          "ready",
+          326,
+          202
+        ],
+        [
+          6459487,
+          2,
+          "stored",
+          65919,
+          270
+        ],
+        [
+          8655327,
+          2,
+          "stored",
+          131507,
+          338
+        ],
+        [
+          9930225,
+          0,
+          "client_return",
+          131507,
+          338
+        ],
+        [
+          30758156,
+          0,
+          "before_handshake",
+          0,
+          0
+        ]
+      ],
+      "parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared": {
+        "client_return_before_some_handshake": 24,
+        "fail_both_setup": 0,
+        "fail_one_cancel": 29,
+        "fail_with_two_stored": 0,
+        "failure_types": {
+          "BrokenPipe": 27,
+          "ConnectionReset": 1,
+          "UnexpectedEof": 1
+        },
+        "fixture_completed": 5,
+        "pass_without_all_fault_events": 2,
+        "passed": 7,
+        "passed_by_order": {
+          "first_late": 0,
+          "natural": 7,
+          "second_late": 0
+        },
+        "tests": 36
+      },
+      "parallel_partial_body_peer_times_out_without_losing_other_verified_chunks": {
+        "client_return_before_some_handshake": 9,
+        "fail_both_setup": 1,
+        "fail_no_partial": 17,
+        "fail_with_two_stored": 16,
+        "failure_types": {
+          "BrokenPipe": 11,
+          "ConnectionReset": 1,
+          "UnexpectedEof": 5
+        },
+        "fixture_completed": 19,
+        "pass_without_all_fault_events": 0,
+        "passed": 19,
+        "passed_by_order": {
+          "first_late": 1,
+          "natural": 8,
+          "second_late": 10
+        },
+        "tests": 36
+      },
+      "second_late_1": [
+        [
+          854276,
+          0,
+          "accepted",
+          0,
+          0
+        ],
+        [
+          876139,
+          0,
+          "before_handshake",
+          0,
+          0
+        ],
+        [
+          5879936,
+          1,
+          "accepted",
+          0,
+          0
+        ],
+        [
+          7886039,
+          0,
+          "ready",
+          326,
+          202
+        ],
+        [
+          9535482,
+          0,
+          "server_cancels",
+          151,
+          331
+        ],
+        [
+          10656007,
+          0,
+          "client_return",
+          331,
+          270
+        ],
+        [
+          36994229,
+          1,
+          "before_handshake",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "observed_sync": {
+    "changed": {
+      "crates/trnm-data-availability/src/cell.rs": "ff651916b74c8457325a84c4ad01a01affaa36a5f7b199ecea684e23045a15dd",
+      "crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs": "c31adc5fe7bab37ac056223ca65190092d561482d94be75345dd7abbf11892e2",
+      "crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs": "7de5e2ab087cf2f0ae01015daaa9c8038dfe4c615856955ed10a02bf0d6ff82e",
+      "crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs": "a8e2a02f04e6f00969ced47afbafdebc2a8c78e842b7eaf4a66cdb863a642d64",
+      "crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs": "b66e75ec0ff7f187d71320b0047ef79edf34482f6afee84db1be1e2c4d2392d3",
+      "crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs": "68ace0388391f01b04fbd620e619cc374e8ebca5e8e3bc73d4ced07da6529d2d",
+      "crates/trnm-data-availability/src/cell/bridge_trace.rs": "2f042644a5a382a9dc13cd53c07e9e51d67dfde9d75b46b03e43a658f06750a7"
+    },
+    "paired": {
+      "parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared": {
+        "client_return_before_some_handshake": 0,
+        "failure_types": {},
+        "fixture_completed": 36,
+        "pass_without_all_fault_events": 0,
+        "passed": 36,
+        "passed_by_order": {
+          "first_late": 12,
+          "natural": 12,
+          "second_late": 12
+        },
+        "tests": 36
+      },
+      "parallel_partial_body_peer_times_out_without_losing_other_verified_chunks": {
+        "client_return_before_some_handshake": 0,
+        "fail_both_setup": 1,
+        "fail_no_partial": 1,
+        "fail_with_two_stored": 0,
+        "failure_types": {
+          "ConnectionReset": 1
+        },
+        "fixture_completed": 35,
+        "pass_without_all_fault_events": 0,
+        "passed": 35,
+        "passed_by_order": {
+          "first_late": 11,
+          "natural": 12,
+          "second_late": 12
+        },
+        "tests": 36
+      }
+    },
+    "probe": {
+      "first_late_1": [
+        [
+          435218,
+          0,
+          "accepted",
+          0,
+          0
+        ],
+        [
+          33263403,
+          0,
+          "before_handshake",
+          0,
+          0
+        ],
+        [
+          35286652,
+          0,
+          "ready",
+          326,
+          202
+        ],
+        [
+          35635154,
+          0,
+          "server_partial_sent",
+          151,
+          345
+        ],
+        [
+          38133692,
+          2,
+          "ready",
+          671,
+          336
+        ],
+        [
+          42518107,
+          2,
+          "stored",
+          66264,
+          404
+        ],
+        [
+          115670389,
+          0,
+          "active_failure",
+          66264,
+          404
+        ],
+        [
+          118359346,
+          2,
+          "stored",
+          131852,
+          472
+        ],
+        [
+          118945612,
+          0,
+          "client_return",
+          131852,
+          472
+        ]
+      ],
+      "parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared": {
+        "client_return_before_some_handshake": 0,
+        "failure_types": {},
+        "fixture_completed": 36,
+        "pass_without_all_fault_events": 0,
+        "passed": 36,
+        "passed_by_order": {
+          "first_late": 12,
+          "natural": 12,
+          "second_late": 12
+        },
+        "tests": 36
+      },
+      "parallel_partial_body_peer_times_out_without_losing_other_verified_chunks": {
+        "client_return_before_some_handshake": 0,
+        "failure_types": {},
+        "fixture_completed": 36,
+        "pass_without_all_fault_events": 0,
+        "passed": 36,
+        "passed_by_order": {
+          "first_late": 12,
+          "natural": 12,
+          "second_late": 12
+        },
+        "tests": 36
+      },
+      "second_late_1": [
+        [
+          1601837,
+          1,
+          "accepted",
+          0,
+          0
+        ],
+        [
+          2927857,
+          0,
+          "accepted",
+          0,
+          0
+        ],
+        [
+          2948068,
+          0,
+          "before_handshake",
+          0,
+          0
+        ],
+        [
+          7940408,
+          0,
+          "ready",
+          326,
+          202
+        ],
+        [
+          31884888,
+          1,
+          "before_handshake",
+          0,
+          0
+        ],
+        [
+          34035956,
+          1,
+          "ready",
+          657,
+          336
+        ],
+        [
+          36737365,
+          1,
+          "server_cancels",
+          151,
+          331
+        ],
+        [
+          36750200,
+          1,
+          "active_failure",
+          662,
+          404
+        ],
+        [
+          36772333,
+          0,
+          "server_cancels",
+          151,
+          331
+        ],
+        [
+          39102547,
+          0,
+          "client_return",
+          662,
+          404
+        ]
+      ]
+    }
+  },
+  "unobserved_sync": {
+    "changed": {
+      "crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs": "c97d81f33579bc35575da0190b54aadbac16d048ecfe787c21cbf4df9432202b",
+      "crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs": "936eb89069a3b195e2e212ec78eed40ffb01792ca1e57db05f369d01e1cababc"
+    },
+    "suites": {
+      "hardlink": {
+        "failed": [],
+        "passed": 1024,
+        "test_names": "95a9e1b2e8a2cd10d3f71d6de6af6d3b7ee0d2b9ac29ed0af8b1fd7bafc6f0bc"
+      },
+      "sync": {
+        "failed": [
+          "cell::discovery::pq::auth::tests::time_fairness::authenticated_v3_all_withholding_sources_refuse_with_original_deadline_and_counters",
+          "cell::retention::tests::real_process_death_after_payload_sync_recovers_ack_without_origin_or_new_capacity",
+          "cell::store::wal_tests::killed_supported_writer_keeps_committed_prefix_and_retries_original_batch_after_recovery"
+        ],
+        "passed": 1021,
+        "test_names": "95a9e1b2e8a2cd10d3f71d6de6af6d3b7ee0d2b9ac29ed0af8b1fd7bafc6f0bc"
+      }
+    }
+  }
+}
