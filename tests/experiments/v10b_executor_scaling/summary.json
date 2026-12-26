@@ -1,0 +1,312 @@
+{
+  "all_shared": {
+    "1": {
+      "cpu_ms": null,
+      "faster_pairs": 0,
+      "paired_speedup": 1.0,
+      "process_medians": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "root_ms": 5.7443,
+      "transition_ms": 8.8999,
+      "wall_ms": 14.7197
+    },
+    "2": {
+      "cpu_ms": null,
+      "faster_pairs": 40,
+      "paired_speedup": 1.2962,
+      "process_medians": [
+        1.2618,
+        1.3073,
+        1.2472,
+        1.5298,
+        1.2908
+      ],
+      "root_ms": 5.7537,
+      "transition_ms": 5.7379,
+      "wall_ms": 11.5424
+    },
+    "4": {
+      "cpu_ms": null,
+      "faster_pairs": 40,
+      "paired_speedup": 1.5522,
+      "process_medians": [
+        1.5299,
+        1.6029,
+        1.5338,
+        1.8216,
+        1.5077
+      ],
+      "root_ms": 5.8344,
+      "transition_ms": 3.7075,
+      "wall_ms": 9.5427
+    },
+    "8": {
+      "cpu_ms": null,
+      "faster_pairs": 40,
+      "paired_speedup": 1.7396,
+      "process_medians": [
+        1.7184,
+        1.7935,
+        1.7081,
+        2.006,
+        1.6869
+      ],
+      "root_ms": 5.7885,
+      "transition_ms": 2.7707,
+      "wall_ms": 8.5625
+    }
+  },
+  "matched_distinct": {
+    "1": {
+      "cpu_ms": null,
+      "faster_pairs": 0,
+      "paired_speedup": 1.0,
+      "process_medians": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "root_ms": 11.3432,
+      "transition_ms": 9.0245,
+      "wall_ms": 20.5821
+    },
+    "2": {
+      "cpu_ms": null,
+      "faster_pairs": 40,
+      "paired_speedup": 1.2247,
+      "process_medians": [
+        1.1882,
+        1.2421,
+        1.2339,
+        1.363,
+        1.1511
+      ],
+      "root_ms": 11.5365,
+      "transition_ms": 5.763,
+      "wall_ms": 17.2275
+    },
+    "4": {
+      "cpu_ms": null,
+      "faster_pairs": 40,
+      "paired_speedup": 1.4037,
+      "process_medians": [
+        1.389,
+        1.4069,
+        1.4269,
+        1.5335,
+        1.2981
+      ],
+      "root_ms": 11.4471,
+      "transition_ms": 3.5883,
+      "wall_ms": 15.0899
+    },
+    "8": {
+      "cpu_ms": null,
+      "faster_pairs": 39,
+      "paired_speedup": 1.441,
+      "process_medians": [
+        1.4121,
+        1.4472,
+        1.4442,
+        1.6078,
+        1.3509
+      ],
+      "root_ms": 11.3566,
+      "transition_ms": 3.0751,
+      "wall_ms": 14.5524
+    }
+  },
+  "matched_shared": {
+    "1": {
+      "cpu_ms": null,
+      "faster_pairs": 0,
+      "paired_speedup": 1.0,
+      "process_medians": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "root_ms": 11.3715,
+      "transition_ms": 9.0347,
+      "wall_ms": 20.4913
+    },
+    "2": {
+      "cpu_ms": null,
+      "faster_pairs": 40,
+      "paired_speedup": 1.2151,
+      "process_medians": [
+        1.2101,
+        1.1878,
+        1.1574,
+        1.387,
+        1.3403
+      ],
+      "root_ms": 11.3751,
+      "transition_ms": 5.6276,
+      "wall_ms": 17.3278
+    },
+    "4": {
+      "cpu_ms": null,
+      "faster_pairs": 40,
+      "paired_speedup": 1.3774,
+      "process_medians": [
+        1.3563,
+        1.3764,
+        1.3304,
+        1.5272,
+        1.5128
+      ],
+      "root_ms": 11.4637,
+      "transition_ms": 3.6484,
+      "wall_ms": 15.2982
+    },
+    "8": {
+      "cpu_ms": null,
+      "faster_pairs": 40,
+      "paired_speedup": 1.4618,
+      "process_medians": [
+        1.4207,
+        1.4705,
+        1.3941,
+        1.6255,
+        1.5517
+      ],
+      "root_ms": 11.3891,
+      "transition_ms": 2.8337,
+      "wall_ms": 14.3361
+    }
+  },
+  "sixty_four": {
+    "1": {
+      "cpu_ms": null,
+      "faster_pairs": 0,
+      "paired_speedup": 1.0,
+      "process_medians": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "root_ms": 1.5291,
+      "transition_ms": 8.8294,
+      "wall_ms": 10.3658
+    },
+    "2": {
+      "cpu_ms": null,
+      "faster_pairs": 40,
+      "paired_speedup": 1.5405,
+      "process_medians": [
+        1.5405,
+        1.4436,
+        1.4386,
+        2.0275,
+        1.55
+      ],
+      "root_ms": 1.5368,
+      "transition_ms": 5.5193,
+      "wall_ms": 7.0668
+    },
+    "4": {
+      "cpu_ms": null,
+      "faster_pairs": 40,
+      "paired_speedup": 2.2314,
+      "process_medians": [
+        2.2148,
+        2.175,
+        2.0818,
+        2.6903,
+        2.1811
+      ],
+      "root_ms": 1.5462,
+      "transition_ms": 3.4071,
+      "wall_ms": 5.0048
+    },
+    "8": {
+      "cpu_ms": null,
+      "faster_pairs": 40,
+      "paired_speedup": 2.7159,
+      "process_medians": [
+        2.7016,
+        2.6587,
+        2.5108,
+        3.1338,
+        2.6906
+      ],
+      "root_ms": 1.5281,
+      "transition_ms": 2.5602,
+      "wall_ms": 4.1071
+    }
+  },
+  "two": {
+    "1": {
+      "cpu_ms": null,
+      "faster_pairs": 0,
+      "paired_speedup": 1.0,
+      "process_medians": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "root_ms": 0.1371,
+      "transition_ms": 8.8102,
+      "wall_ms": 8.9482
+    },
+    "2": {
+      "cpu_ms": null,
+      "faster_pairs": 40,
+      "paired_speedup": 1.7942,
+      "process_medians": [
+        1.6608,
+        1.8637,
+        1.545,
+        2.3002,
+        1.8522
+      ],
+      "root_ms": 0.1477,
+      "transition_ms": 5.2957,
+      "wall_ms": 5.4963
+    },
+    "4": {
+      "cpu_ms": null,
+      "faster_pairs": 40,
+      "paired_speedup": 2.9073,
+      "process_medians": [
+        2.6825,
+        3.2124,
+        2.4221,
+        3.1851,
+        2.9041
+      ],
+      "root_ms": 0.1464,
+      "transition_ms": 3.3496,
+      "wall_ms": 3.5237
+    },
+    "8": {
+      "cpu_ms": null,
+      "faster_pairs": 40,
+      "paired_speedup": 3.8253,
+      "process_medians": [
+        3.79,
+        4.0671,
+        3.2613,
+        4.1042,
+        3.8253
+      ],
+      "root_ms": 0.1431,
+      "transition_ms": 2.4981,
+      "wall_ms": 2.7125
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "binary": "a4ed9f95d1c3865426976308187769b6c4cab1342ea925c7af7566822766dbb5",
+  "cargo_json": "7cd98aa8769130fc14155b7522237df4db0d3d40a5e2374aa71f2cc3fdc33d35",
+  "flags": [
+    "--edition=2021",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "codegen-units=1",
+    "-C",
+    "overflow-checks=yes",
+    "-C",
+    "debug-assertions=yes",
+    "-C",
+    "debuginfo=0"
+  ],
+  "helpers": "3899c4c4cfb145a3c6b8ef078929a7e8d53f55915d5308388e14dbe773ec6594",
+  "linked": {
+    "hex": "deea1132ba3eb5d0b5fa4a2e76bf51471380bdcb5da55b3434de62b581536895",
+    "serde_json": "3c1dcd2adbe00cb704075ba934b7b4d15d013cdc440ad14aadb2a5759fe27174",
+    "trnm_crypto_primitives": "c8ff4a8fb977c42153578531aad35081f0bf98a50e28cc48f406de6c8c9acb99",
+    "trnm_mvcc_fee": "f19c351e86f713a385b12a2c9f76f7acf05eb687de05c770263d7a2024d569f0",
+    "trnm_protocol": "78ac1a04a12c19af003c1de31a72df72c97244f1c86fdb9550c396d4a6625cf3"
+  },
+  "profile": {
+    "debug_assertions": false,
+    "debuginfo": 0,
+    "opt_level": "3",
+    "overflow_checks": false,
+    "test": false
+  },
+  "revision": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "runs": [
+    {
+      "exit": 0,
+      "process": 0,
+      "process_cpu_ns": 3194477000,
+      "stderr_bytes": 0,
+      "stdout": "758f0943f2dcc805fc2021e840cd45fc21aef40ac29b21c995fa94eaf8905248",
+      "wall_ns": 2226782629
+    },
+    {
+      "exit": 0,
+      "process": 1,
+      "process_cpu_ns": 3127612000,
+      "stderr_bytes": 0,
+      "stdout": "8d8a7178d55258d0f15085ef451302884889122fc5263a7aec46bb7eb2feb859",
+      "wall_ns": 2197484649
+    },
+    {
+      "exit": 0,
+      "process": 2,
+      "process_cpu_ns": 3272186000,
+      "stderr_bytes": 0,
+      "stdout": "1f103fca7b369e9f4a19e216b209dbb36ec330d43d3b34e6c8fe4a9066755eaf",
+      "wall_ns": 2277784009
+    },
+    {
+      "exit": 0,
+      "process": 3,
+      "process_cpu_ns": 3535531000,
+      "stderr_bytes": 0,
+      "stdout": "e2d27d52306edd399f0f22e23c1566c86807b319cbad97c84b09d9e9b64e8e4b",
+      "wall_ns": 2573853141
+    },
+    {
+      "exit": 0,
+      "process": 4,
+      "process_cpu_ns": 3436903000,
+      "stderr_bytes": 0,
+      "stdout": "278156ac480a4e1230d683dca845682a120db8f16df6f496f078c41bb64ce53f",
+      "wall_ns": 2397380203
+    }
+  ],
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "scripts": {
+    "observer.rs": "a39f3026f2d1c243003b92efb254db5625144d17d9fbb84d72013c3209e00940",
+    "pins.json": "0298c5a2d3b9da7636dae3cfcae6dd1adeb7970868dea6cb728c4e0cac87ca5a",
+    "run.py": "5a088040d949a7a4cc93e25ff078b8013b6256e6849de8cde2d70efd650cee5e",
+    "verify.py": "76868c7399043b5925cbb922a95fe7c8aa8aa977e26d768447d5c5ab8dcc366e"
+  }
+}
