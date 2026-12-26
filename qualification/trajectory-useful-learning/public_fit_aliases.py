@@ -171,7 +171,8 @@ def measure(proposals, blocked, all_pairs):
                 components_touching_prior=blocked_groups, components_clear=independent)
 
 
-def run(previous, current, manifests):
+def run(previous, current, manifests, *, counts=(293, 311)):
+    require(counts in ((293, 311), (311, 331)), "snapshot pair")
     old = refs.snapshot(*refs.trees(SOURCE))
     base = set()
     for row in refs.read("ls-tree", "-rz", SOURCE).split(b"\0")[:-1]:
@@ -179,8 +180,8 @@ def run(previous, current, manifests):
         _, kind, oid = meta.split()
         if kind == b"blob":
             base.add((path, oid.decode()))
-    earlier, history, before, prior = load(previous, manifests, 293)
-    later, latest, after, recorded = load(current, manifests, 311)
+    earlier, history, before, prior = load(previous, manifests, counts[0])
+    later, latest, after, recorded = load(current, manifests, counts[1])
     require(earlier["main"] == later["main"], "main moved")
     proposals = {(p.encode(), oid) for files in after.values() for p, (oid, _) in files.items()
                  if p not in old}
@@ -203,7 +204,7 @@ def run(previous, current, manifests):
                 branches_changed=sum(earlier[b] != later[b] for b in earlier.keys() & later.keys()),
                 classified_added=len(proposals-old_pairs), classified_removed=len(old_pairs-proposals),
                 against_source=measure(proposals, base, base | latest),
-                against_source_and_293=measure(proposals, base | history, base | history | latest),
+                **{f"against_source_and_{counts[0]}": measure(proposals, base | history, base | history | latest)},
                 counts_by_class={k: len({p for p, _ in fresh if labels[p] == k}) for k in CLASSES},
                 branch_matching_distribution=dict(per_head), opened_candidate_bodies=False,
                 verified_independent_files=0, authority=False, payment=False)
@@ -213,5 +214,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("previous", "current", "manifests"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--through-331", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(run(args.previous, args.current, args.manifests), indent=2, sort_keys=True))
+    print(json.dumps(run(args.previous, args.current, args.manifests,
+                         counts=(311, 331) if args.through_331 else (293, 311)), indent=2, sort_keys=True))
