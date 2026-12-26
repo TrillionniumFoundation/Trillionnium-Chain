@@ -51,17 +51,21 @@ def source_files(root):
     return entries
 
 
-def check_inputs(materials, pins):
-    frozen = read(materials / "FROZEN.json")
-    request = read(materials / "paired.json")
+def check_inputs(materials, pins, *, request_path=None, frozen_path=None):
+    frozen = read(frozen_path or materials / "FROZEN.json")
+    request = read(request_path or materials / "paired.json")
     require(frozen["schema"] == "hepta.paired-cold.freeze.v1" and
             request["schema"] == "hepta.paired-cold.request.v1", "incorrect evaluation schema")
     for key in ("candidate", "parent", "retention", "timeout_seconds"):
-        require(frozen[key] == request[key], "frozen evaluation fields changed")
+        # Canonical JSON preserves semantic types and signed zero while sorting object keys.
+        require(canonical(frozen[key]) == canonical(request[key]), "frozen evaluation fields changed")
     actual = dict(freeze=digest(frozen), request=digest(request), candidate=digest(request["candidate"]))
     require(actual == pins, "evaluation admission pins differ")
-    require(request["candidate"]["schema"] == "hepta.frozen-circuit-bundle.v1" and
-            len(request["future"]) > 0 and len(request["retention"]) > 0, "non-Circuit or empty evaluation")
+    require(all(request[arm]["schema"] == "hepta.frozen-circuit-bundle.v1"
+                for arm in ("parent", "candidate")) and
+            isinstance(request["future"], list) and request["future"] and
+            isinstance(request["retention"], list) and request["retention"],
+            "non-Circuit or empty evaluation")
     return request
 
 
@@ -157,7 +161,9 @@ def verify(job):
     require(sha((job / "SOURCE.json").read_bytes()) == a["source_listing_sha256"], "source pin mismatch")
     require(sha((job / "FROZEN.json").read_bytes()) == a["freeze_file_sha256"] and
             digest(read(job / "FROZEN.json")) == a["pins"]["freeze"], "freeze pin mismatch")
-    submitted = read(job / "evaluation/REQUEST.json")
+    # Separate self-consistent hashes do not establish the frozen relation.
+    submitted = check_inputs(job, a["pins"], request_path=job / "evaluation/REQUEST.json",
+                             frozen_path=job / "FROZEN.json")
     require(digest(submitted) == a["pins"]["request"] and digest(submitted["candidate"]) == a["pins"]["candidate"]
             and digest(submitted["parent"]) == a["parent"], "paired input mismatch")
     require(r["terms"] == n["original_full_contract"]["terms"] and
@@ -228,7 +234,8 @@ def check_owned_circuit_inputs(job, pins, *, request_path, frozen_path):
     require(frozen["schema"] == "hepta.paired-cold.freeze.v1" and
             request["schema"] == "hepta.paired-cold.request.v1", "incorrect evaluation schema")
     for key in ("candidate", "parent", "retention", "timeout_seconds"):
-        require(frozen[key] == request[key], "frozen evaluation fields changed")
+        # Canonical JSON preserves semantic types and signed zero while sorting object keys.
+        require(canonical(frozen[key]) == canonical(request[key]), "frozen evaluation fields changed")
     require(dict(freeze=digest(frozen), request=digest(request),
                  candidate=digest(request["candidate"])) == pins, "evaluation admission pins differ")
     require(all(request[arm]["schema"] == "hepta.frozen-circuit-bundle.v1"
@@ -393,7 +400,7 @@ def verify_owned_circuit_v3(job):
     result = read(output / "RESULT.json")
     retained = check_owned_circuit_inputs(job, terms["pins"],
         request_path=job / "PAIRED_INPUT.json", frozen_path=job / "FROZEN.json")
-    require(read(output / "REQUEST.json") == retained, "evaluation request differs")
+    require(canonical(read(output / "REQUEST.json")) == canonical(retained), "evaluation request differs")
     require(cost["evaluated_examples"] == owned_circuit_result(terms, result) and
             cost["circuit_work"] == result["measured_circuit_work"], "evaluation cost or work differs")
     files = owned_evaluation_files(output)

@@ -18,7 +18,7 @@ class PrivateReceiptTests(unittest.TestCase):
                     measurement_receipt="04" * 32, payment_operation="05" * 32,
                     development_units=2000, checked_evaluation_files=5)
 
-    def write_capture(self, root, task):
+    def write_capture(self, root, task, *, changed_reference=None):
         # Deliberately synthetic local capture with all original byte bindings;
         # it does NOT authenticate a native ledger or payment.
         from cell_learning_business_economics import _native_hash
@@ -27,9 +27,17 @@ class PrivateReceiptTests(unittest.TestCase):
         sha = evaluation.sha
         (root / "evaluation").mkdir()
         source = record(root / "SOURCE.json", [])
-        freeze = {"schema": "fixture"}
+        model_schema = "hepta.frozen-circuit-bundle.v1"
+        freeze = dict(schema="hepta.paired-cold.freeze.v1",
+                      parent={"schema": model_schema, "fixture": "parent"},
+                      candidate={"schema": model_schema, "fixture": "candidate"},
+                      retention=[{"task": {"verifier": {"parameters": {"expected": True}}}}],
+                      timeout_seconds=12)
         freeze_file = record(root / "FROZEN.json", freeze)
-        submitted = {"parent": {"fixture": "parent"}, "candidate": {"fixture": "candidate"}}
+        submitted = dict(json.loads(evaluation.canonical(freeze)),
+                         schema="hepta.paired-cold.request.v1", future=[{"fixture": "unseen"}])
+        if changed_reference is not None:
+            submitted["retention"][0]["task"]["verifier"]["parameters"]["expected"] = changed_reference
         record(root / "evaluation/REQUEST.json", submitted)
         result_file = record(root / "evaluation/RESULT.json", {"fixture": True})
         pins = dict(request=digest(submitted), candidate=digest(submitted["candidate"]), freeze=digest(freeze))
@@ -69,6 +77,18 @@ class PrivateReceiptTests(unittest.TestCase):
                     with contextlib.redirect_stdout(io.StringIO()) as stdout, self.assertRaises(ValueError):
                         evaluation.verify_cli(root)
                     self.assertEqual(stdout.getvalue(), "")
+
+    def test_rehashed_legacy_capture_must_replay_frozen_relation(self):
+        # Every request, reservation, delivery, raw-file and native-shaped
+        # commitment is recomputed; none authorizes different frozen semantics.
+        for changed in (1, "different answer"):
+            with self.subTest(changed=changed), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                self.write_capture(root, "01" * 32, changed_reference=changed)
+                with contextlib.redirect_stdout(io.StringIO()) as stdout, self.assertRaisesRegex(
+                        ValueError, "frozen evaluation fields changed"):
+                    evaluation.verify_cli(root)
+                self.assertEqual(stdout.getvalue(), "")
 
     def test_public_protocol_projection(self):
         receipt = self.receipt()
