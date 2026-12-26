@@ -498,12 +498,23 @@ fn parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared() {
     let mut session = CellBep52PeerSessionV1::new([175; 32], reservation).unwrap();
     let cancel = session.cancellation_handle();
     let triggered = Arc::new(AtomicUsize::new(0));
+    let ready = Arc::new(AtomicUsize::new(0));
     let mut peers = Vec::new();
     let mut workers = Vec::new();
     for _ in 0..2 {
         let cancel = cancel.clone();
         let triggered = triggered.clone();
+        let ready = ready.clone();
         let (peer, worker) = scripted_peer(&f, reservation, move |stream, server, _, _| {
+            // Scope this control to two admitted data peers. Without a bounded
+            // rendezvous, the first data request could cancel while the other
+            // fixture was still writing its handshake, producing a legitimate
+            // TCP reset before its script started rather than a latch failure.
+            ready.fetch_add(1, Ordering::SeqCst);
+            while ready.load(Ordering::SeqCst) != 2 {
+                check_deadline(server.deadline())?;
+                std::thread::sleep(Duration::from_millis(1));
+            }
             if request(stream, server).is_ok() {
                 triggered.fetch_add(1, Ordering::SeqCst);
                 cancel.store(true, Ordering::Release);
@@ -526,20 +537,24 @@ fn parallel_midflight_cancellation_stays_latched_after_the_flag_is_cleared() {
     for worker in workers {
         worker.join().unwrap().unwrap();
     }
+    assert_eq!(ready.load(Ordering::SeqCst), 2);
     assert!(triggered.load(Ordering::SeqCst) > 0);
+    assert!(cancel.load(Ordering::Acquire));
     assert_eq!(destination.cache_usage().unwrap().chunk_rows, 0);
     assert_eq!(session.usage().completed_fetches, 0);
     let before = session.usage().clone();
     cancel.store(false, Ordering::Release);
-    assert!(fetch_cell_bep52_storage_parallel_v1(
-        &destination,
-        &f.binding,
-        &[],
-        *b"-CV2001-read-peer001",
-        policy(2, 8),
-        &mut session,
-    )
-    .is_err());
+    assert!(matches!(
+        fetch_cell_bep52_storage_parallel_v1(
+            &destination,
+            &f.binding,
+            &peers,
+            *b"-CV2001-read-peer001",
+            policy(2, 8),
+            &mut session,
+        ),
+        Err(CellErrorV1::Invalid("BEP52 operation cancelled"))
+    ));
     assert_eq!(*session.usage(), before);
 }
 

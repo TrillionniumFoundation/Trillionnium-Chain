@@ -355,6 +355,83 @@ fn parallel_setup_cancellation_latches_before_peer_metadata_and_cannot_resume() 
 }
 
 #[test]
+fn parallel_data_cancellation_closes_pending_handshake_and_keeps_owner_latched() {
+    use std::sync::atomic::AtomicBool;
+
+    let f = fixture(131_072, 65_536);
+    let mut session = CellBep52PeerSessionV1::new([189; 32], limits()).unwrap();
+    let cancel = session.cancellation_handle();
+    let observed = std::sync::Arc::new(AtomicBool::new(false));
+    let pending_observed = observed.clone();
+    let pending_cancel = cancel.clone();
+    let (pending, pending_worker) = raw_peer(&f, move |stream, _, _| {
+        // Never answer the handshake: this socket must remain setup-pending
+        // when an admitted peer triggers mid-data cancellation.
+        stream.read_exact(&mut [0; 68])?;
+        pending_observed.store(true, Ordering::Release);
+        let mut trailing = Vec::new();
+        match stream.read_to_end(&mut trailing) {
+            Ok(_) => {}
+            Err(error)
+                if error.kind() == std::io::ErrorKind::ConnectionReset
+                    && pending_cancel.load(Ordering::Acquire) => {}
+            Err(error) => return Err(error.into()),
+        }
+        require(
+            trailing.is_empty() && pending_cancel.load(Ordering::Acquire),
+            "pending setup closed only after actual data cancellation, with no further writes",
+        )
+    });
+    let trigger = cancel.clone();
+    let ready = observed.clone();
+    let (active, active_worker) = scripted_peer(&f, limits(), move |stream, server, _, _| {
+        while !ready.load(Ordering::Acquire) {
+            check_deadline(server.deadline())?;
+            std::thread::sleep(Duration::from_millis(1));
+        }
+        request(stream, server)?;
+        trigger.store(true, Ordering::Release);
+        drain_closed(stream, server);
+        Ok(())
+    });
+    let destination = CellStoreV1::open(
+        &f.directory.path().join("mixed-phase-cancel.sqlite"),
+        config(),
+    )
+    .unwrap();
+    let peers = [pending, active];
+    assert!(fetch_cell_bep52_storage_parallel_v1(
+        &destination,
+        &f.binding,
+        &peers,
+        *b"-CV2001-read-peer001",
+        parallelism(),
+        &mut session,
+    )
+    .is_err());
+    active_worker.join().unwrap().unwrap();
+    pending_worker.join().unwrap().unwrap();
+    assert!(observed.load(Ordering::Acquire) && cancel.load(Ordering::Acquire));
+    assert_eq!(session.usage().connection_attempts, 2);
+    assert_eq!(session.usage().completed_fetches, 0);
+    assert_eq!(destination.cache_usage().unwrap().chunk_rows, 0);
+    let before = session.usage().clone();
+    cancel.store(false, Ordering::Release);
+    assert!(matches!(
+        fetch_cell_bep52_storage_parallel_v1(
+            &destination,
+            &f.binding,
+            &peers,
+            *b"-CV2001-read-peer001",
+            parallelism(),
+            &mut session,
+        ),
+        Err(CellErrorV1::Invalid("BEP52 operation cancelled"))
+    ));
+    assert_eq!(*session.usage(), before);
+}
+
+#[test]
 fn parallel_connect_readiness_does_not_treat_refused_socket_as_authenticated_peer() {
     let f = fixture(65_536, 65_536);
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
