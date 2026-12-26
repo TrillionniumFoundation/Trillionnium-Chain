@@ -1,0 +1,112 @@
+use super::{verify_history, verify_history_with_cache, ArithmeticCache};
+use super::super::cpu_ns;
+use rusqlite::TransactionBehavior;
+
+fn pools(cache: &ArithmeticCache) -> [u64; 6] {
+    let h = &cache.history;
+    [
+        h.records.entries.borrow().len() as u64,
+        h.records.charge.get() as u64,
+        h.packets.entries.borrow().len() as u64,
+        h.packets.charge.get() as u64,
+        h.deltas.entries.borrow().len() as u64,
+        h.deltas.charge.get() as u64,
+    ]
+}
+
+fn fields(cache: &ArithmeticCache) -> Vec<u64> {
+    let obs = cache.history.observation();
+    assert_eq!(obs["has_consensus_authority"], false);
+    assert_eq!(obs["stage_observation_failed"], false);
+    let mut row = Vec::new();
+    for name in &HISTORY[..10] {
+        row.push(obs["counters"][*name].as_u64().unwrap());
+    }
+    for name in ["verify_history", "record", "packet", "delta"] {
+        let stage = obs["stages"].as_array().unwrap().iter()
+            .find(|v| v["stage"] == name).unwrap();
+        let t = &stage["totals"];
+        assert_eq!(t["cpu_known_calls"], t["calls"]);
+        assert_eq!(t["unwinding_calls"], 0);
+        for k in ["calls", "wall_ns", "cpu_ns"] {
+            row.push(t[k].as_u64().unwrap());
+        }
+    }
+    row
+}
+
+fn factorial(mut node: Node, archive: &[(Hash, Vec<u8>)]) -> Value {
+    let db = &node.db;
+    let cfg = &node.settings;
+    let cache = &mut node.authenticated_arithmetic;
+    db.execute_batch("PRAGMA query_only=ON").unwrap();
+    let tx = rusqlite::Transaction::new_unchecked(db, TransactionBehavior::Deferred).unwrap();
+    let anchors = || {
+        let tip: Vec<u8> = tx.query_row("SELECT tip FROM active WHERE singleton=1", [], |r| r.get(0)).unwrap();
+        let blocks: u64 = tx.query_row("SELECT COUNT(*) FROM blocks", [], |r| r.get(0)).unwrap();
+        let version: u64 = tx.query_row("PRAGMA data_version", [], |r| r.get(0)).unwrap();
+        let changes: u64 = tx.query_row("SELECT total_changes()", [], |r| r.get(0)).unwrap();
+        let ro: bool = tx.query_row("PRAGMA query_only", [], |r| r.get(0)).unwrap();
+        assert!(ro && !tx.is_autocommit());
+        assert_eq!(blocks, archive.len() as u64 + 1);
+        assert_eq!(tip.as_slice(), archive.last().unwrap().0.as_slice());
+        (tip, blocks, version, changes)
+    };
+    let initial = anchors();
+    let scope = trnm_sqlite_io_boundary::TransactionScope::capture(&tx).unwrap();
+    let rounds = if archive.len() == 16 { 1 } else { 8 };
+    let heights = if rounds == 1 { vec![16usize] } else { vec![16, 48, 64, 128] };
+    let mut observations = Vec::new();
+    for round in 0..rounds {
+        for j in 0..heights.len() {
+            let h = heights[(round+j)%heights.len()];
+            let tip = archive[h-1].0;
+            let mut reference_cuts = 0u64;
+            verify_history(&tx, cfg, tip, &mut || {
+                reference_cuts += 1;
+                Ok(())
+            }).unwrap();
+            for (slot, code) in [0usize,7,1,6,2,5,3,4].into_iter().enumerate() {
+                let mask = (round+code)%8;
+                *cache = ArithmeticCache::default();
+                assert_eq!(pools(cache), [0;6]);
+                let mut warm_cuts = 0u64;
+                verify_history_with_cache(&tx, cfg, tip, &mut || {
+                    warm_cuts += 1;
+                    Ok(())
+                }, Some(cache)).unwrap();
+                assert_eq!(warm_cuts, reference_cuts);
+                let warm = pools(cache);
+                if mask & 1 != 0 { cache.history.records.clear(); }
+                if mask & 2 != 0 { cache.history.packets.clear(); }
+                if mask & 4 != 0 { cache.history.deltas.clear(); }
+                let start = pools(cache);
+                let before = fields(cache);
+                let mut cuts = 0u64;
+                let cpu = cpu_ns().unwrap();
+                let tick = Instant::now();
+                verify_history_with_cache(&tx, cfg, tip, &mut || {
+                    cuts += 1;
+                    Ok(())
+                }, Some(cache)).unwrap();
+                let wall = ns(tick);
+                let thread = cpu_ns().unwrap().checked_sub(cpu).unwrap();
+                assert_eq!(cuts, reference_cuts);
+                let delta = step(&before, &fields(cache));
+                let end = pools(cache);
+                assert_eq!(end, warm);
+                assert_eq!(delta[10], 1);
+                assert!(wall >= delta[11] && thread >= delta[12]);
+                assert_eq!(initial, anchors());
+                scope.unchanged().unwrap();
+                observations.push(json!([h,round,slot,mask,wall,thread,reference_cuts,warm,start,end,delta]));
+            }
+        }
+    }
+    assert_eq!(initial, anchors());
+    scope.unchanged().unwrap();
+    drop(scope);
+    tx.rollback().unwrap();
+    assert!(db.is_autocommit());
+    json!({"blocks":archive.len(),"rounds":rounds,"rows":observations})
+}

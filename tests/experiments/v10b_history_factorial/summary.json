@@ -1,0 +1,1507 @@
+{
+ "loads": {
+  "256": {
+   "128": {
+    "additional_computations": [
+     64,
+     51,
+     416
+    ],
+    "callbacks": 528,
+    "logical_bytes": [
+     573491,
+     10453504,
+     102341
+    ],
+    "retained_pool_state": [
+     64,
+     262309,
+     51,
+     4148964,
+     64,
+     172382
+    ],
+    "thread": {
+     "all_cleared_ms": 31.711069,
+     "all_retained_ms": 23.805132,
+     "cleared_higher": 8,
+     "cleared_over_retained": 1.338646,
+     "contrasts": {
+      "both_packets_deltas": {
+       "median_ms": -0.241704,
+       "positive": 2
+      },
+      "both_records_deltas": {
+       "median_ms": -0.206701,
+       "positive": 3
+      },
+      "both_records_packets": {
+       "median_ms": -0.050361,
+       "positive": 4
+      },
+      "deltas": {
+       "median_ms": 0.719397,
+       "own_stage_median_ms": 0.837902,
+       "positive": 6,
+       "round_ms": [
+        0.635115,
+        2.127944,
+        -0.600484,
+        0.264957,
+        0.803679,
+        -0.21923,
+        1.335883,
+        1.094675
+       ]
+      },
+      "packets": {
+       "median_ms": 5.262074,
+       "own_stage_median_ms": 4.967648,
+       "positive": 8,
+       "round_ms": [
+        5.296183,
+        6.560083,
+        3.579624,
+        5.597166,
+        5.106188,
+        5.523898,
+        5.227966,
+        4.854729
+       ]
+      },
+      "records": {
+       "median_ms": 2.209904,
+       "own_stage_median_ms": 1.937868,
+       "positive": 8,
+       "round_ms": [
+        2.153434,
+        1.198905,
+        3.843579,
+        1.678392,
+        2.266374,
+        2.856079,
+        1.871552,
+        2.295979
+       ]
+      },
+      "three_way": {
+       "median_ms": -0.160699,
+       "positive": 3
+      }
+     },
+     "retained_stages": {
+      "deltas": {
+       "median_ms": 7.445826,
+       "median_share": 0.3159474
+      },
+      "packets": {
+       "median_ms": 11.090067,
+       "median_share": 0.4644298
+      },
+      "records": {
+       "median_ms": 5.070354,
+       "median_share": 0.2124564
+      }
+     }
+    },
+    "wall": {
+     "all_cleared_ms": 31.713289,
+     "all_retained_ms": 23.804087,
+     "cleared_higher": 8,
+     "cleared_over_retained": 1.338803,
+     "contrasts": {
+      "both_packets_deltas": {
+       "median_ms": -0.246371,
+       "positive": 2
+      },
+      "both_records_deltas": {
+       "median_ms": -0.207868,
+       "positive": 3
+      },
+      "both_records_packets": {
+       "median_ms": -0.049838,
+       "positive": 4
+      },
+      "deltas": {
+       "median_ms": 0.718031,
+       "own_stage_median_ms": 0.838141,
+       "positive": 6,
+       "round_ms": [
+        0.63261,
+        2.033838,
+        -0.601618,
+        0.259743,
+        0.803451,
+        -0.219272,
+        1.335689,
+        1.09861
+       ]
+      },
+      "packets": {
+       "median_ms": 5.262995,
+       "own_stage_median_ms": 4.971135,
+       "positive": 8,
+       "round_ms": [
+        5.298299,
+        6.653755,
+        3.578219,
+        5.586939,
+        5.105774,
+        5.530153,
+        5.227692,
+        4.850353
+       ]
+      },
+      "records": {
+       "median_ms": 2.213003,
+       "own_stage_median_ms": 1.940048,
+       "positive": 8,
+       "round_ms": [
+        2.155834,
+        1.104842,
+        3.844609,
+        1.660272,
+        2.270172,
+        2.85607,
+        1.871375,
+        2.291832
+       ]
+      },
+      "three_way": {
+       "median_ms": -0.145445,
+       "positive": 3
+      }
+     },
+     "retained_stages": {
+      "deltas": {
+       "median_ms": 7.466022,
+       "median_share": 0.316762
+      },
+      "packets": {
+       "median_ms": 11.109703,
+       "median_share": 0.4652718
+      },
+      "records": {
+       "median_ms": 5.110639,
+       "median_share": 0.2139988
+      }
+     }
+    }
+   },
+   "16": {
+    "additional_computations": [
+     17,
+     16,
+     72
+    ],
+    "callbacks": 80,
+    "logical_bytes": [
+     74529,
+     1306688,
+     8590
+    ],
+    "retained_pool_state": [
+     17,
+     69205,
+     16,
+     1331904,
+     17,
+     35934
+    ],
+    "thread": {
+     "all_cleared_ms": 3.774399,
+     "all_retained_ms": 1.404454,
+     "cleared_higher": 8,
+     "cleared_over_retained": 2.658086,
+     "contrasts": {
+      "both_packets_deltas": {
+       "median_ms": 0.023151,
+       "positive": 6
+      },
+      "both_records_deltas": {
+       "median_ms": -0.00515,
+       "positive": 4
+      },
+      "both_records_packets": {
+       "median_ms": 0.046578,
+       "positive": 5
+      },
+      "deltas": {
+       "median_ms": 0.176598,
+       "own_stage_median_ms": 0.184869,
+       "positive": 8,
+       "round_ms": [
+        0.157275,
+        0.19656,
+        0.12264,
+        0.148925,
+        0.195922,
+        0.379732,
+        0.356708,
+        0.143268
+       ]
+      },
+      "packets": {
+       "median_ms": 1.621182,
+       "own_stage_median_ms": 1.589633,
+       "positive": 8,
+       "round_ms": [
+        1.584349,
+        1.580125,
+        1.658925,
+        1.65896,
+        1.559322,
+        1.741617,
+        1.604982,
+        1.637382
+       ]
+      },
+      "records": {
+       "median_ms": 0.541399,
+       "own_stage_median_ms": 0.515375,
+       "positive": 8,
+       "round_ms": [
+        0.531064,
+        0.538269,
+        0.544529,
+        0.5105,
+        0.605582,
+        0.748577,
+        0.410092,
+        0.654542
+       ]
+      },
+      "three_way": {
+       "median_ms": -0.021383,
+       "positive": 2
+      }
+     },
+     "retained_stages": {
+      "deltas": {
+       "median_ms": 0.78626,
+       "median_share": 0.5668243
+      },
+      "packets": {
+       "median_ms": 0.403905,
+       "median_share": 0.2824553
+      },
+      "records": {
+       "median_ms": 0.13206,
+       "median_share": 0.0950467
+      }
+     }
+    },
+    "wall": {
+     "all_cleared_ms": 3.774107,
+     "all_retained_ms": 1.404234,
+     "cleared_higher": 8,
+     "cleared_over_retained": 2.658343,
+     "contrasts": {
+      "both_packets_deltas": {
+       "median_ms": 0.023131,
+       "positive": 6
+      },
+      "both_records_deltas": {
+       "median_ms": -0.005159,
+       "positive": 4
+      },
+      "both_records_packets": {
+       "median_ms": 0.046568,
+       "positive": 5
+      },
+      "deltas": {
+       "median_ms": 0.176629,
+       "own_stage_median_ms": 0.184868,
+       "positive": 8,
+       "round_ms": [
+        0.157279,
+        0.196573,
+        0.122646,
+        0.148927,
+        0.195978,
+        0.379683,
+        0.356729,
+        0.14133
+       ]
+      },
+      "packets": {
+       "median_ms": 1.620187,
+       "own_stage_median_ms": 1.589952,
+       "positive": 8,
+       "round_ms": [
+        1.584288,
+        1.580078,
+        1.658859,
+        1.658882,
+        1.559308,
+        1.741519,
+        1.604939,
+        1.635435
+       ]
+      },
+      "records": {
+       "median_ms": 0.541388,
+       "own_stage_median_ms": 0.516208,
+       "positive": 8,
+       "round_ms": [
+        0.531061,
+        0.53825,
+        0.544525,
+        0.510479,
+        0.605568,
+        0.748575,
+        0.410048,
+        0.656451
+       ]
+      },
+      "three_way": {
+       "median_ms": -0.021371,
+       "positive": 2
+      }
+     },
+     "retained_stages": {
+      "deltas": {
+       "median_ms": 0.788695,
+       "median_share": 0.5687086
+      },
+      "packets": {
+       "median_ms": 0.406942,
+       "median_share": 0.2842723
+      },
+      "records": {
+       "median_ms": 0.136575,
+       "median_share": 0.0983647
+      }
+     }
+    }
+   },
+   "48": {
+    "additional_computations": [
+     49,
+     48,
+     272
+    ],
+    "callbacks": 208,
+    "logical_bytes": [
+     216900,
+     3920064,
+     34403
+    ],
+    "retained_pool_state": [
+     49,
+     200199,
+     48,
+     3995712,
+     49,
+     119923
+    ],
+    "thread": {
+     "all_cleared_ms": 11.576201,
+     "all_retained_ms": 4.253198,
+     "cleared_higher": 8,
+     "cleared_over_retained": 2.795981,
+     "contrasts": {
+      "both_packets_deltas": {
+       "median_ms": 0.068446,
+       "positive": 6
+      },
+      "both_records_deltas": {
+       "median_ms": -0.085017,
+       "positive": 3
+      },
+      "both_records_packets": {
+       "median_ms": 0.222844,
+       "positive": 5
+      },
+      "deltas": {
+       "median_ms": 0.781377,
+       "own_stage_median_ms": 0.725517,
+       "positive": 8,
+       "round_ms": [
+        0.665705,
+        0.778605,
+        0.794872,
+        0.211175,
+        1.729622,
+        0.722218,
+        0.886756,
+        0.78415
+       ]
+      },
+      "packets": {
+       "median_ms": 4.997111,
+       "own_stage_median_ms": 4.840296,
+       "positive": 8,
+       "round_ms": [
+        4.920548,
+        4.824358,
+        5.218321,
+        5.750298,
+        5.505436,
+        4.768311,
+        4.722086,
+        5.073673
+       ]
+      },
+      "records": {
+       "median_ms": 1.62229,
+       "own_stage_median_ms": 1.522711,
+       "positive": 8,
+       "round_ms": [
+        1.564359,
+        1.27465,
+        1.640957,
+        2.513144,
+        2.642867,
+        1.702237,
+        1.603622,
+        1.403604
+       ]
+      },
+      "three_way": {
+       "median_ms": 0.066404,
+       "positive": 5
+      }
+     },
+     "retained_stages": {
+      "deltas": {
+       "median_ms": 2.397753,
+       "median_share": 0.5855628
+      },
+      "packets": {
+       "median_ms": 1.269119,
+       "median_share": 0.2978089
+      },
+      "records": {
+       "median_ms": 0.39045,
+       "median_share": 0.0927406
+      }
+     }
+    },
+    "wall": {
+     "all_cleared_ms": 11.575622,
+     "all_retained_ms": 4.257049,
+     "cleared_higher": 8,
+     "cleared_over_retained": 2.796092,
+     "contrasts": {
+      "both_packets_deltas": {
+       "median_ms": 0.069483,
+       "positive": 6
+      },
+      "both_records_deltas": {
+       "median_ms": -0.085017,
+       "positive": 3
+      },
+      "both_records_packets": {
+       "median_ms": 0.223899,
+       "positive": 5
+      },
+      "deltas": {
+       "median_ms": 0.779846,
+       "own_stage_median_ms": 0.725623,
+       "positive": 8,
+       "round_ms": [
+        0.665646,
+        0.775639,
+        0.792756,
+        0.211317,
+        1.729557,
+        0.722166,
+        0.88538,
+        0.784052
+       ]
+      },
+      "packets": {
+       "median_ms": 4.996923,
+       "own_stage_median_ms": 4.841131,
+       "positive": 8,
+       "round_ms": [
+        4.920385,
+        4.827127,
+        5.21603,
+        5.750055,
+        5.50524,
+        4.768149,
+        4.720535,
+        5.07346
+       ]
+      },
+      "records": {
+       "median_ms": 1.620515,
+       "own_stage_median_ms": 1.523148,
+       "positive": 8,
+       "round_ms": [
+        1.564253,
+        1.271701,
+        1.638801,
+        2.512988,
+        2.642718,
+        1.702216,
+        1.602229,
+        1.403559
+       ]
+      },
+      "three_way": {
+       "median_ms": 0.067888,
+       "positive": 5
+      }
+     },
+     "retained_stages": {
+      "deltas": {
+       "median_ms": 2.404675,
+       "median_share": 0.5876907
+      },
+      "packets": {
+       "median_ms": 1.276396,
+       "median_share": 0.2993415
+      },
+      "records": {
+       "median_ms": 0.404073,
+       "median_share": 0.0958533
+      }
+     }
+    }
+   },
+   "64": {
+    "additional_computations": [
+     64,
+     51,
+     376
+    ],
+    "callbacks": 272,
+    "logical_bytes": [
+     288092,
+     5226752,
+     47975
+    ],
+    "retained_pool_state": [
+     64,
+     261959,
+     51,
+     4148964,
+     64,
+     161831
+    ],
+    "thread": {
+     "all_cleared_ms": 15.255365,
+     "all_retained_ms": 7.111068,
+     "cleared_higher": 8,
+     "cleared_over_retained": 2.147185,
+     "contrasts": {
+      "both_packets_deltas": {
+       "median_ms": 0.179005,
+       "positive": 6
+      },
+      "both_records_deltas": {
+       "median_ms": -0.121305,
+       "positive": 3
+      },
+      "both_records_packets": {
+       "median_ms": 0.065541,
+       "positive": 5
+      },
+      "deltas": {
+       "median_ms": 1.038564,
+       "own_stage_median_ms": 0.972159,
+       "positive": 8,
+       "round_ms": [
+        1.058647,
+        1.107267,
+        1.377462,
+        1.560049,
+        0.633265,
+        0.853547,
+        0.795722,
+        1.01848
+       ]
+      },
+      "packets": {
+       "median_ms": 4.925687,
+       "own_stage_median_ms": 4.791197,
+       "positive": 8,
+       "round_ms": [
+        5.237051,
+        5.079745,
+        5.223111,
+        4.875584,
+        4.387488,
+        4.898006,
+        4.737356,
+        4.953368
+       ]
+      },
+      "records": {
+       "median_ms": 2.117538,
+       "own_stage_median_ms": 1.976325,
+       "positive": 8,
+       "round_ms": [
+        2.225686,
+        2.116061,
+        2.172671,
+        2.119015,
+        1.860555,
+        1.546806,
+        2.526937,
+        1.918454
+       ]
+      },
+      "three_way": {
+       "median_ms": 0.094193,
+       "positive": 5
+      }
+     },
+     "retained_stages": {
+      "deltas": {
+       "median_ms": 3.214279,
+       "median_share": 0.4561075
+      },
+      "packets": {
+       "median_ms": 3.136069,
+       "median_share": 0.4422178
+      },
+      "records": {
+       "median_ms": 0.59951,
+       "median_share": 0.0842833
+      }
+     }
+    },
+    "wall": {
+     "all_cleared_ms": 15.254629,
+     "all_retained_ms": 7.110626,
+     "cleared_higher": 8,
+     "cleared_over_retained": 2.147206,
+     "contrasts": {
+      "both_packets_deltas": {
+       "median_ms": 0.177544,
+       "positive": 6
+      },
+      "both_records_deltas": {
+       "median_ms": -0.121306,
+       "positive": 3
+      },
+      "both_records_packets": {
+       "median_ms": 0.06549,
+       "positive": 5
+      },
+      "deltas": {
+       "median_ms": 1.038447,
+       "own_stage_median_ms": 0.973522,
+       "positive": 8,
+       "round_ms": [
+        1.058561,
+        1.109865,
+        1.377365,
+        1.559926,
+        0.633236,
+        0.853334,
+        0.795686,
+        1.018333
+       ]
+      },
+      "packets": {
+       "median_ms": 4.925558,
+       "own_stage_median_ms": 4.791421,
+       "positive": 8,
+       "round_ms": [
+        5.236829,
+        5.076734,
+        5.222885,
+        4.875394,
+        4.387334,
+        4.897986,
+        4.737172,
+        4.953129
+       ]
+      },
+      "records": {
+       "median_ms": 2.116147,
+       "own_stage_median_ms": 1.976449,
+       "positive": 8,
+       "round_ms": [
+        2.225634,
+        2.113313,
+        2.172541,
+        2.11898,
+        1.860552,
+        1.546584,
+        2.526878,
+        1.918445
+       ]
+      },
+      "three_way": {
+       "median_ms": 0.094189,
+       "positive": 5
+      }
+     },
+     "retained_stages": {
+      "deltas": {
+       "median_ms": 3.223519,
+       "median_share": 0.4574752
+      },
+      "packets": {
+       "median_ms": 3.145602,
+       "median_share": 0.4436368
+      },
+      "records": {
+       "median_ms": 0.617613,
+       "median_share": 0.0867435
+      }
+     }
+    }
+   }
+  },
+  "64": {
+   "128": {
+    "additional_computations": [
+     64,
+     64,
+     416
+    ],
+    "callbacks": 528,
+    "logical_bytes": [
+     573316,
+     7366144,
+     101811
+    ],
+    "retained_pool_state": [
+     64,
+     262171,
+     64,
+     3783936,
+     64,
+     172145
+    ],
+    "thread": {
+     "all_cleared_ms": 22.836297,
+     "all_retained_ms": 17.453669,
+     "cleared_higher": 8,
+     "cleared_over_retained": 1.33921,
+     "contrasts": {
+      "both_packets_deltas": {
+       "median_ms": 0.033645,
+       "positive": 4
+      },
+      "both_records_deltas": {
+       "median_ms": -0.076936,
+       "positive": 3
+      },
+      "both_records_packets": {
+       "median_ms": 0.23669,
+       "positive": 5
+      },
+      "deltas": {
+       "median_ms": 1.024916,
+       "own_stage_median_ms": 0.910545,
+       "positive": 7,
+       "round_ms": [
+        0.685145,
+        1.278835,
+        0.471239,
+        0.770997,
+        2.857451,
+        -0.756762,
+        1.50948,
+        1.308747
+       ]
+      },
+      "packets": {
+       "median_ms": 2.731113,
+       "own_stage_median_ms": 2.662464,
+       "positive": 8,
+       "round_ms": [
+        2.897449,
+        2.546574,
+        2.475269,
+        2.864616,
+        0.550582,
+        3.709666,
+        2.597609,
+        2.963252
+       ]
+      },
+      "records": {
+       "median_ms": 2.060985,
+       "own_stage_median_ms": 1.942661,
+       "positive": 7,
+       "round_ms": [
+        2.170024,
+        2.128404,
+        2.065399,
+        2.056571,
+        -1.709842,
+        0.601547,
+        2.22149,
+        2.044672
+       ]
+      },
+      "three_way": {
+       "median_ms": 0.119302,
+       "positive": 6
+      }
+     },
+     "retained_stages": {
+      "deltas": {
+       "median_ms": 7.003059,
+       "median_share": 0.3993331
+      },
+      "packets": {
+       "median_ms": 5.325894,
+       "median_share": 0.3042918
+      },
+      "records": {
+       "median_ms": 4.942158,
+       "median_share": 0.28448
+      }
+     }
+    },
+    "wall": {
+     "all_cleared_ms": 22.835307,
+     "all_retained_ms": 17.452849,
+     "cleared_higher": 8,
+     "cleared_over_retained": 1.339211,
+     "contrasts": {
+      "both_packets_deltas": {
+       "median_ms": 0.032229,
+       "positive": 4
+      },
+      "both_records_deltas": {
+       "median_ms": -0.076927,
+       "positive": 3
+      },
+      "both_records_packets": {
+       "median_ms": 0.236714,
+       "positive": 5
+      },
+      "deltas": {
+       "median_ms": 1.024855,
+       "own_stage_median_ms": 0.910255,
+       "positive": 7,
+       "round_ms": [
+        0.685072,
+        1.278736,
+        0.47121,
+        0.770974,
+        2.856321,
+        -0.777567,
+        1.511988,
+        1.304427
+       ]
+      },
+      "packets": {
+       "median_ms": 2.729675,
+       "own_stage_median_ms": 2.661391,
+       "positive": 8,
+       "round_ms": [
+        2.897292,
+        2.54655,
+        2.475162,
+        2.864538,
+        0.55158,
+        3.725564,
+        2.594813,
+        2.966127
+       ]
+      },
+      "records": {
+       "median_ms": 2.060865,
+       "own_stage_median_ms": 1.94091,
+       "positive": 7,
+       "round_ms": [
+        2.169988,
+        2.12832,
+        2.065307,
+        2.056423,
+        -1.712353,
+        0.580629,
+        2.218821,
+        2.040331
+       ]
+      },
+      "three_way": {
+       "median_ms": 0.120663,
+       "positive": 6
+      }
+     },
+     "retained_stages": {
+      "deltas": {
+       "median_ms": 7.022121,
+       "median_share": 0.4004285
+      },
+      "packets": {
+       "median_ms": 5.344848,
+       "median_share": 0.3054413
+      },
+      "records": {
+       "median_ms": 4.980909,
+       "median_share": 0.2867864
+      }
+     }
+    }
+   },
+   "16": {
+    "additional_computations": [
+     17,
+     16,
+     72
+    ],
+    "callbacks": 80,
+    "logical_bytes": [
+     74660,
+     920768,
+     8550
+    ],
+    "retained_pool_state": [
+     17,
+     69278,
+     16,
+     945984,
+     17,
+     35894
+    ],
+    "thread": {
+     "all_cleared_ms": 2.614085,
+     "all_retained_ms": 1.276085,
+     "cleared_higher": 8,
+     "cleared_over_retained": 2.042587,
+     "contrasts": {
+      "both_packets_deltas": {
+       "median_ms": -0.009798,
+       "positive": 3
+      },
+      "both_records_deltas": {
+       "median_ms": 0.008449,
+       "positive": 4
+      },
+      "both_records_packets": {
+       "median_ms": 0.00974,
+       "positive": 5
+      },
+      "deltas": {
+       "median_ms": 0.13845,
+       "own_stage_median_ms": 0.136954,
+       "positive": 6,
+       "round_ms": [
+        0.115127,
+        0.13288,
+        -0.268652,
+        0.23897,
+        0.14402,
+        0.17229,
+        -0.138788,
+        0.175232
+       ]
+      },
+      "packets": {
+       "median_ms": 0.672439,
+       "own_stage_median_ms": 0.649915,
+       "positive": 8,
+       "round_ms": [
+        0.686113,
+        0.666635,
+        0.688837,
+        0.58729,
+        0.6756,
+        0.649595,
+        0.698297,
+        0.669277
+       ]
+      },
+      "records": {
+       "median_ms": 0.550054,
+       "own_stage_median_ms": 0.51351,
+       "positive": 8,
+       "round_ms": [
+        0.560562,
+        0.54501,
+        0.668708,
+        0.55791,
+        0.545164,
+        0.553085,
+        0.523702,
+        0.547022
+       ]
+      },
+      "three_way": {
+       "median_ms": -0.009377,
+       "positive": 4
+      }
+     },
+     "retained_stages": {
+      "deltas": {
+       "median_ms": 0.75094,
+       "median_share": 0.5943402
+      },
+      "packets": {
+       "median_ms": 0.335695,
+       "median_share": 0.2641032
+      },
+      "records": {
+       "median_ms": 0.12322,
+       "median_share": 0.0964974
+      }
+     }
+    },
+    "wall": {
+     "all_cleared_ms": 2.613835,
+     "all_retained_ms": 1.275863,
+     "cleared_higher": 8,
+     "cleared_over_retained": 2.042726,
+     "contrasts": {
+      "both_packets_deltas": {
+       "median_ms": -0.009781,
+       "positive": 3
+      },
+      "both_records_deltas": {
+       "median_ms": 0.008419,
+       "positive": 4
+      },
+      "both_records_packets": {
+       "median_ms": 0.009731,
+       "positive": 5
+      },
+      "deltas": {
+       "median_ms": 0.138441,
+       "own_stage_median_ms": 0.136996,
+       "positive": 6,
+       "round_ms": [
+        0.115131,
+        0.132918,
+        -0.275348,
+        0.239001,
+        0.143965,
+        0.172291,
+        -0.138792,
+        0.175219
+       ]
+      },
+      "packets": {
+       "median_ms": 0.672426,
+       "own_stage_median_ms": 0.650042,
+       "positive": 8,
+       "round_ms": [
+        0.686085,
+        0.666568,
+        0.682057,
+        0.587288,
+        0.675601,
+        0.649569,
+        0.698212,
+        0.66925
+       ]
+      },
+      "records": {
+       "median_ms": 0.550032,
+       "own_stage_median_ms": 0.513664,
+       "positive": 8,
+       "round_ms": [
+        0.560524,
+        0.544942,
+        0.661908,
+        0.557875,
+        0.54511,
+        0.553062,
+        0.523668,
+        0.547001
+       ]
+      },
+      "three_way": {
+       "median_ms": -0.00939,
+       "positive": 4
+      }
+     },
+     "retained_stages": {
+      "deltas": {
+       "median_ms": 0.753483,
+       "median_share": 0.5989556
+      },
+      "packets": {
+       "median_ms": 0.338178,
+       "median_share": 0.2644417
+      },
+      "records": {
+       "median_ms": 0.12805,
+       "median_share": 0.099614
+      }
+     }
+    }
+   },
+   "48": {
+    "additional_computations": [
+     49,
+     48,
+     272
+    ],
+    "callbacks": 208,
+    "logical_bytes": [
+     217037,
+     2762304,
+     34222
+    ],
+    "retained_pool_state": [
+     49,
+     200272,
+     48,
+     2837952,
+     49,
+     119742
+    ],
+    "thread": {
+     "all_cleared_ms": 8.057782,
+     "all_retained_ms": 3.843324,
+     "cleared_higher": 8,
+     "cleared_over_retained": 2.109655,
+     "contrasts": {
+      "both_packets_deltas": {
+       "median_ms": -0.003577,
+       "positive": 4
+      },
+      "both_records_deltas": {
+       "median_ms": 0.027234,
+       "positive": 5
+      },
+      "both_records_packets": {
+       "median_ms": 0.028958,
+       "positive": 4
+      },
+      "deltas": {
+       "median_ms": 0.594998,
+       "own_stage_median_ms": 0.554359,
+       "positive": 7,
+       "round_ms": [
+        0.504782,
+        0.599405,
+        0.70865,
+        0.72201,
+        0.565292,
+        0.590592,
+        -0.98105,
+        0.655075
+       ]
+      },
+      "packets": {
+       "median_ms": 2.047729,
+       "own_stage_median_ms": 1.982596,
+       "positive": 8,
+       "round_ms": [
+        2.091221,
+        2.38812,
+        1.979599,
+        1.211235,
+        1.984846,
+        2.004237,
+        2.409904,
+        2.103819
+       ]
+      },
+      "records": {
+       "median_ms": 1.631846,
+       "own_stage_median_ms": 1.50247,
+       "positive": 8,
+       "round_ms": [
+        1.551452,
+        1.496355,
+        1.746244,
+        2.27284,
+        1.601002,
+        1.637898,
+        1.976699,
+        1.625794
+       ]
+      },
+      "three_way": {
+       "median_ms": 0.013535,
+       "positive": 4
+      }
+     },
+     "retained_stages": {
+      "deltas": {
+       "median_ms": 2.33701,
+       "median_share": 0.6059338
+      },
+      "packets": {
+       "median_ms": 1.033845,
+       "median_share": 0.2727882
+      },
+      "records": {
+       "median_ms": 0.371115,
+       "median_share": 0.0951448
+      }
+     }
+    },
+    "wall": {
+     "all_cleared_ms": 8.057316,
+     "all_retained_ms": 3.843025,
+     "cleared_higher": 8,
+     "cleared_over_retained": 2.10969,
+     "contrasts": {
+      "both_packets_deltas": {
+       "median_ms": -0.004436,
+       "positive": 4
+      },
+      "both_records_deltas": {
+       "median_ms": 0.027321,
+       "positive": 5
+      },
+      "both_records_packets": {
+       "median_ms": 0.028948,
+       "positive": 4
+      },
+      "deltas": {
+       "median_ms": 0.594918,
+       "own_stage_median_ms": 0.554569,
+       "positive": 7,
+       "round_ms": [
+        0.50303,
+        0.599283,
+        0.708581,
+        0.726673,
+        0.565239,
+        0.590554,
+        -0.987041,
+        0.655049
+       ]
+      },
+      "packets": {
+       "median_ms": 2.048479,
+       "own_stage_median_ms": 1.983079,
+       "positive": 8,
+       "round_ms": [
+        2.092801,
+        2.388013,
+        1.97952,
+        1.20653,
+        1.984808,
+        2.004157,
+        2.415909,
+        2.103721
+       ]
+      },
+      "records": {
+       "median_ms": 1.631754,
+       "own_stage_median_ms": 1.502207,
+       "positive": 8,
+       "round_ms": [
+        1.549731,
+        1.496415,
+        1.746164,
+        2.277462,
+        1.600977,
+        1.63781,
+        1.982765,
+        1.625698
+       ]
+      },
+      "three_way": {
+       "median_ms": 0.014391,
+       "positive": 4
+      }
+     },
+     "retained_stages": {
+      "deltas": {
+       "median_ms": 2.344495,
+       "median_share": 0.6078629
+      },
+      "packets": {
+       "median_ms": 1.04161,
+       "median_share": 0.2748093
+      },
+      "records": {
+       "median_ms": 0.384929,
+       "median_share": 0.0987798
+      }
+     }
+    }
+   },
+   "64": {
+    "additional_computations": [
+     64,
+     64,
+     376
+    ],
+    "callbacks": 272,
+    "logical_bytes": [
+     288194,
+     3683072,
+     47682
+    ],
+    "retained_pool_state": [
+     64,
+     262008,
+     64,
+     3783936,
+     64,
+     161538
+    ],
+    "thread": {
+     "all_cleared_ms": 10.754397,
+     "all_retained_ms": 5.198813,
+     "cleared_higher": 8,
+     "cleared_over_retained": 2.072088,
+     "contrasts": {
+      "both_packets_deltas": {
+       "median_ms": 0.000158,
+       "positive": 4
+      },
+      "both_records_deltas": {
+       "median_ms": 0.002486,
+       "positive": 4
+      },
+      "both_records_packets": {
+       "median_ms": -0.019848,
+       "positive": 2
+      },
+      "deltas": {
+       "median_ms": 0.814306,
+       "own_stage_median_ms": 0.800368,
+       "positive": 8,
+       "round_ms": [
+        0.81353,
+        0.88925,
+        0.894445,
+        2.267384,
+        0.815082,
+        0.804982,
+        0.68121,
+        0.78425
+       ]
+      },
+      "packets": {
+       "median_ms": 2.695138,
+       "own_stage_median_ms": 2.688652,
+       "positive": 8,
+       "round_ms": [
+        2.75552,
+        2.5605,
+        2.712744,
+        3.071694,
+        2.677532,
+        2.480497,
+        2.883644,
+        2.6674
+       ]
+      },
+      "records": {
+       "median_ms": 1.965873,
+       "own_stage_median_ms": 1.934548,
+       "positive": 7,
+       "round_ms": [
+        1.960939,
+        1.885629,
+        2.056894,
+        -0.485469,
+        1.975092,
+        1.970807,
+        2.150649,
+        1.909989
+       ]
+      },
+      "three_way": {
+       "median_ms": 0.053277,
+       "positive": 6
+      }
+     },
+     "retained_stages": {
+      "deltas": {
+       "median_ms": 3.109933,
+       "median_share": 0.6015862
+      },
+      "packets": {
+       "median_ms": 1.321095,
+       "median_share": 0.2561867
+      },
+      "records": {
+       "median_ms": 0.624325,
+       "median_share": 0.120365
+      }
+     }
+    },
+    "wall": {
+     "all_cleared_ms": 10.753818,
+     "all_retained_ms": 5.198446,
+     "cleared_higher": 8,
+     "cleared_over_retained": 2.072128,
+     "contrasts": {
+      "both_packets_deltas": {
+       "median_ms": -0.00112,
+       "positive": 4
+      },
+      "both_records_deltas": {
+       "median_ms": 0.002894,
+       "positive": 4
+      },
+      "both_records_packets": {
+       "median_ms": -0.019811,
+       "positive": 2
+      },
+      "deltas": {
+       "median_ms": 0.81337,
+       "own_stage_median_ms": 0.800581,
+       "positive": 8,
+       "round_ms": [
+        0.813443,
+        0.88922,
+        0.894367,
+        2.271932,
+        0.813298,
+        0.803238,
+        0.683715,
+        0.784214
+       ]
+      },
+      "packets": {
+       "median_ms": 2.694243,
+       "own_stage_median_ms": 2.689921,
+       "positive": 8,
+       "round_ms": [
+        2.755467,
+        2.560429,
+        2.712786,
+        3.066858,
+        2.675699,
+        2.482177,
+        2.880955,
+        2.66733
+       ]
+      },
+      "records": {
+       "median_ms": 1.964941,
+       "own_stage_median_ms": 1.935579,
+       "positive": 7,
+       "round_ms": [
+        1.960835,
+        1.885544,
+        2.056835,
+        -0.490001,
+        1.97667,
+        1.969046,
+        2.153046,
+        1.909913
+       ]
+      },
+      "three_way": {
+       "median_ms": 0.052072,
+       "positive": 6
+      }
+     },
+     "retained_stages": {
+      "deltas": {
+       "median_ms": 3.119508,
+       "median_share": 0.603468
+      },
+      "packets": {
+       "median_ms": 1.330586,
+       "median_share": 0.2579603
+      },
+      "records": {
+       "median_ms": 0.642581,
+       "median_share": 0.1237991
+      }
+     }
+    }
+   }
+  }
+ },
+ "replicates_per_cell": 8,
+ "smoke_walks": 8,
+ "timed_walks": 512
+}
