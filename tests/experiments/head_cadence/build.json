@@ -1,0 +1,26 @@
+{
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "rustc_flags": [
+    "--edition",
+    "2021",
+    "-C",
+    "opt-level=0",
+    "-C",
+    "debuginfo=0",
+    "-C",
+    "codegen-units=1",
+    "-C",
+    "strip=symbols"
+  ],
+  "native_node_cargo_fingerprint_sha256": "4bb62553eb916a03e105c108f888e0c5fcfa7df7d48f298370545e9fc88cd05d",
+  "library_sha256": {
+    "libtrnm_pon_node-2a9125b770d0471a.rlib": "d1df3525d6f96b7c57e580a0580d8d9258400c97f177d15fad70b5137f98b20a",
+    "libserde_json-84bdf67e8a4f8ab2.rlib": "5c6bce212eda1b04211a0a0abb581d57353dd09ec65428d441a22d39fa477c03",
+    "libtempfile-b8d290d30d75a406.rlib": "03d4972a61a42c7d1335a351c3dda5ab43b6f5205175397e73f4c314b4f1c3fd",
+    "librusqlite-ffa3d2dd9aa9c695.rlib": "6ab0539bbb4af3ebae61c3e9b937f0cef2d2337b02b50f83f28ed06f581b9785",
+    "libzeroize-22e78dcb89288127.rlib": "3f1790d1a237899a4b31aa24e6482f492b4ec87e4cd4ca63b23481e5c9e5a02d",
+    "libhex-2fc7d26d85c71ab4.rlib": "25daa9bc395ba15cf52f9e55340f02d9795433593923854d678aa197e1b21451"
+  },
+  "source_sha256": "93886e61157fa891f7684aac04450f8b34f4c20ed8a51157043aa5432c3f7674",
+  "binary_sha256": "2e46b51e71c417547983449c30e8fb92b7f7cf179edc86adc7212171abd360c3"
+}

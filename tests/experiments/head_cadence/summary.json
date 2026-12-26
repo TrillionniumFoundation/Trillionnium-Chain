@@ -1,0 +1,315 @@
+{
+  "source_commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "unpaced": {
+    "runs": 10,
+    "full_runs": [
+      7,
+      9
+    ],
+    "busy_aborts": 8,
+    "process_ms_rounded_sum": 7439,
+    "aborted_process_ms_rounded_sum": 4469,
+    "conservative_log_only": {
+      "planned_slots": 2560,
+      "successful_calls_range": [
+        816,
+        1736
+      ],
+      "issued_calls_range": [
+        824,
+        1744
+      ],
+      "never_issued_slots_range": [
+        816,
+        1736
+      ],
+      "busy_fraction_pct_range": [
+        0.458716,
+        0.970874
+      ],
+      "all_busy_wall_ns_loose_ceiling": 3575332091,
+      "busy_rpc_ns_directly_measured": null
+    },
+    "checkpoints": [
+      {
+        "prefix": 16,
+        "eligible_runs": 9,
+        "fully_complete_runs": 2,
+        "median_of_upper_medians_ns": 5145820,
+        "complete_only_median_of_upper_medians_ns": 4148612.5,
+        "largest_call_ns_at_checkpoint": 20899658
+      },
+      {
+        "prefix": 64,
+        "eligible_runs": 6,
+        "fully_complete_runs": 2,
+        "median_of_upper_medians_ns": 4565873.0,
+        "complete_only_median_of_upper_medians_ns": 4411700.0,
+        "largest_call_ns_at_checkpoint": 108707955
+      },
+      {
+        "prefix": 256,
+        "eligible_runs": 2,
+        "fully_complete_runs": 2,
+        "median_of_upper_medians_ns": 4952312.0,
+        "complete_only_median_of_upper_medians_ns": 4952312.0,
+        "largest_call_ns_at_checkpoint": 24487412
+      }
+    ],
+    "intervals": [
+      {
+        "attempt": 1,
+        "last_checkpoint": 0,
+        "process_ms_rounded": 115,
+        "success_min": 0,
+        "success_max": 15,
+        "busy": 1,
+        "known_success_floor_ns": 0,
+        "residual_ceiling_ns": 116000000
+      },
+      {
+        "attempt": 2,
+        "last_checkpoint": 16,
+        "process_ms_rounded": 239,
+        "success_min": 16,
+        "success_max": 63,
+        "busy": 1,
+        "known_success_floor_ns": 59449188,
+        "residual_ceiling_ns": 180550812
+      },
+      {
+        "attempt": 3,
+        "last_checkpoint": 16,
+        "process_ms_rounded": 158,
+        "success_min": 16,
+        "success_max": 63,
+        "busy": 1,
+        "known_success_floor_ns": 46909977,
+        "residual_ceiling_ns": 112090023
+      },
+      {
+        "attempt": 4,
+        "last_checkpoint": 64,
+        "process_ms_rounded": 743,
+        "success_min": 64,
+        "success_max": 255,
+        "busy": 1,
+        "known_success_floor_ns": 161264429,
+        "residual_ceiling_ns": 582735571
+      },
+      {
+        "attempt": 5,
+        "last_checkpoint": 64,
+        "process_ms_rounded": 1337,
+        "success_min": 64,
+        "success_max": 255,
+        "busy": 1,
+        "known_success_floor_ns": 281701192,
+        "residual_ceiling_ns": 1056298808
+      },
+      {
+        "attempt": 6,
+        "last_checkpoint": 64,
+        "process_ms_rounded": 360,
+        "success_min": 64,
+        "success_max": 255,
+        "busy": 1,
+        "known_success_floor_ns": 151166824,
+        "residual_ceiling_ns": 209833176
+      },
+      {
+        "attempt": 7,
+        "last_checkpoint": 256,
+        "process_ms_rounded": 1507,
+        "success_min": 256,
+        "success_max": 256,
+        "busy": 0
+      },
+      {
+        "attempt": 8,
+        "last_checkpoint": 64,
+        "process_ms_rounded": 955,
+        "success_min": 64,
+        "success_max": 255,
+        "busy": 1,
+        "known_success_floor_ns": 121047002,
+        "residual_ceiling_ns": 834952998
+      },
+      {
+        "attempt": 9,
+        "last_checkpoint": 256,
+        "process_ms_rounded": 1463,
+        "success_min": 256,
+        "success_max": 256,
+        "busy": 0
+      },
+      {
+        "attempt": 10,
+        "last_checkpoint": 16,
+        "process_ms_rounded": 562,
+        "success_min": 16,
+        "success_max": 63,
+        "busy": 1,
+        "known_success_floor_ns": 80129297,
+        "residual_ceiling_ns": 482870703
+      }
+    ]
+  },
+  "paced": {
+    "runs": [
+      {
+        "run": 1,
+        "elapsed_loop_ns": 51419903810,
+        "start_to_last_reply_ns": 51417570115,
+        "sum_call_ns": 10172901528,
+        "total_gap_ns": 41244668587,
+        "min_gap_ns": 160066007,
+        "process_wall_ns": 51536042806,
+        "process_cpu_us": 12807030,
+        "directory_bytes_at_prefixes": [
+          605456,
+          2088656,
+          4599384
+        ],
+        "call_latency": {
+          "count": 256,
+          "upper_median_ns": 13132115,
+          "p95_nearest_rank_ns": 202274832,
+          "p99_nearest_rank_ns": 555698301,
+          "max_ns": 746721771
+        },
+        "disjoint_call_windows": [
+          {
+            "count": 16,
+            "upper_median_ns": 11161882,
+            "p95_nearest_rank_ns": 210836126,
+            "p99_nearest_rank_ns": 210836126,
+            "max_ns": 210836126
+          },
+          {
+            "count": 48,
+            "upper_median_ns": 8710122,
+            "p95_nearest_rank_ns": 31837714,
+            "p99_nearest_rank_ns": 302088184,
+            "max_ns": 302088184
+          },
+          {
+            "count": 192,
+            "upper_median_ns": 15759284,
+            "p95_nearest_rank_ns": 215905423,
+            "p99_nearest_rank_ns": 564457526,
+            "max_ns": 746721771
+          }
+        ]
+      },
+      {
+        "run": 2,
+        "elapsed_loop_ns": 49195274849,
+        "start_to_last_reply_ns": 49187406037,
+        "sum_call_ns": 7920139329,
+        "total_gap_ns": 41267266708,
+        "min_gap_ns": 160070307,
+        "process_wall_ns": 49277869263,
+        "process_cpu_us": 9647666,
+        "directory_bytes_at_prefixes": [
+          605456,
+          2088656,
+          4599384
+        ],
+        "call_latency": {
+          "count": 256,
+          "upper_median_ns": 10716392,
+          "p95_nearest_rank_ns": 196118990,
+          "p99_nearest_rank_ns": 330397650,
+          "max_ns": 421074667
+        },
+        "disjoint_call_windows": [
+          {
+            "count": 16,
+            "upper_median_ns": 6964957,
+            "p95_nearest_rank_ns": 330397650,
+            "p99_nearest_rank_ns": 330397650,
+            "max_ns": 330397650
+          },
+          {
+            "count": 48,
+            "upper_median_ns": 13179248,
+            "p95_nearest_rank_ns": 119701862,
+            "p99_nearest_rank_ns": 240093177,
+            "max_ns": 240093177
+          },
+          {
+            "count": 192,
+            "upper_median_ns": 10541738,
+            "p95_nearest_rank_ns": 198134953,
+            "p99_nearest_rank_ns": 355043337,
+            "max_ns": 421074667
+          }
+        ]
+      },
+      {
+        "run": 3,
+        "elapsed_loop_ns": 52521465736,
+        "start_to_last_reply_ns": 52520487088,
+        "sum_call_ns": 11273440813,
+        "total_gap_ns": 41247046275,
+        "min_gap_ns": 160100027,
+        "process_wall_ns": 52630015397,
+        "process_cpu_us": 17129675,
+        "directory_bytes_at_prefixes": [
+          605456,
+          2088656,
+          4599384
+        ],
+        "call_latency": {
+          "count": 256,
+          "upper_median_ns": 7146907,
+          "p95_nearest_rank_ns": 134447523,
+          "p99_nearest_rank_ns": 481871907,
+          "max_ns": 4285269440
+        },
+        "disjoint_call_windows": [
+          {
+            "count": 16,
+            "upper_median_ns": 6319851,
+            "p95_nearest_rank_ns": 47854761,
+            "p99_nearest_rank_ns": 47854761,
+            "max_ns": 47854761
+          },
+          {
+            "count": 48,
+            "upper_median_ns": 4855180,
+            "p95_nearest_rank_ns": 129872338,
+            "p99_nearest_rank_ns": 258002742,
+            "max_ns": 258002742
+          },
+          {
+            "count": 192,
+            "upper_median_ns": 7763018,
+            "p95_nearest_rank_ns": 164838458,
+            "p99_nearest_rank_ns": 509643527,
+            "max_ns": 4285269440
+          }
+        ]
+      }
+    ],
+    "configured_gap_ms": 160,
+    "client_calls": 768,
+    "authenticated": 768,
+    "completed": 768,
+    "busy": 0,
+    "replayed_responses": 0,
+    "work_verifications": 0,
+    "pooled_latency": {
+      "count": 768,
+      "upper_median_ns": 9757879,
+      "p95_nearest_rank_ns": 191780672,
+      "p99_nearest_rank_ns": 460048394,
+      "max_ns": 4285269440
+    },
+    "total_first_to_last_ns": 153125463240,
+    "scheduled_observed_calls_per_s": 5.0155,
+    "gap_sum_ns": 123758981570,
+    "call_sum_ns": 29366481670
+  }
+}

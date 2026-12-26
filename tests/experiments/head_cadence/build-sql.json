@@ -1,0 +1,21 @@
+{
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "rustc_flags": [
+    "--edition",
+    "2021",
+    "-C",
+    "opt-level=0",
+    "-C",
+    "debuginfo=0",
+    "-C",
+    "codegen-units=1",
+    "-C",
+    "strip=symbols"
+  ],
+  "native_node_cargo_fingerprint_sha256": "4bb62553eb916a03e105c108f888e0c5fcfa7df7d48f298370545e9fc88cd05d",
+  "library_sha256": {
+    "librusqlite-ffa3d2dd9aa9c695.rlib": "6ab0539bbb4af3ebae61c3e9b937f0cef2d2337b02b50f83f28ed06f581b9785"
+  },
+  "source_sha256": "d9ed7ec9223266590d468c6e43e5b8a67f953c78e064e482e4ea9d034346e52e",
+  "binary_sha256": "4ddba2c2338860881b4902cfd157c11a642702b2f4a340906995a8d6186b742c"
+}
