@@ -1,0 +1,87 @@
+{
+  "capacity": {
+    "first_twenty_optimistic_speedup_if_admission_free": 3.5504,
+    "first_twenty_seconds": 1241.93809,
+    "phases_seconds": {
+      "first_cold_reopen_recovery_and_proof": 103.343874,
+      "genesis_and_both_nodes_open": 41.586926,
+      "h20_full_state_and_capacity_checks": 4.829784,
+      "h21_growth_rejection_and_rollback_checks": 14.570738,
+      "h21_refund_and_state_checks": 67.70109,
+      "h22_reentry_state_and_membership_proof": 81.7808,
+      "producer_activate": 31.940535,
+      "producer_admit": 74.753064,
+      "producer_make": 3.396471,
+      "reorganization_fault_and_old_state_check": 36.919392,
+      "second_cold_reopen_final_state_check": 23.373825,
+      "side_branch_construction_and_admission": 126.308255,
+      "validator_activate": 239.711874,
+      "validator_admit": 892.136151
+    },
+    "total_seconds": 1742.442247124,
+    "unassigned_seconds": 0.08947,
+    "validator_admission_fraction": 0.718342
+  },
+  "digest": [
+    {
+      "accounts": 1024,
+      "p50_ratio": 2.53279,
+      "warm_nearest_rank_p50_ns": [
+        911897,
+        360037
+      ]
+    },
+    {
+      "accounts": 9216,
+      "p50_ratio": 1.04674,
+      "warm_nearest_rank_p50_ns": [
+        111961302,
+        106961904
+      ]
+    }
+  ],
+  "verification": [
+    {
+      "accounts": 4,
+      "case": 0,
+      "current_faster": 8,
+      "current_median_ns": 104846.5,
+      "original_median_ns": 139220.0
+    },
+    {
+      "accounts": 68,
+      "case": 1,
+      "current_faster": 8,
+      "current_median_ns": 1604607.0,
+      "original_median_ns": 1815284.0
+    },
+    {
+      "accounts": 132,
+      "case": 2,
+      "current_faster": 8,
+      "current_median_ns": 3152730.0,
+      "original_median_ns": 3546101.5
+    },
+    {
+      "accounts": 196,
+      "case": 3,
+      "current_faster": 8,
+      "current_median_ns": 4977509.0,
+      "original_median_ns": 5625561.0
+    },
+    {
+      "accounts": 260,
+      "case": 4,
+      "current_faster": 8,
+      "current_median_ns": 6288241.5,
+      "original_median_ns": 7046614.0
+    },
+    {
+      "accounts": 4,
+      "case": 5,
+      "current_faster": 8,
+      "current_median_ns": 102726.0,
+      "original_median_ns": 136055.0
+    }
+  ]
+}

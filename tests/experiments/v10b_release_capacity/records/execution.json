@@ -1,0 +1,48 @@
+{
+  "454": {
+    "binary_sha256": "189d5ba70f8dd19a593bb52800e69719ba1a72a9698f322b47875b6d28eabe44",
+    "bytes": 596,
+    "name": "account_archive_prototype::native_primitive_tests::native_complete_account_verification_cost",
+    "result": "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 1.03s",
+    "target": "trnm_pon_node-14c8be264b67c89b",
+    "transcript_sha256": "d9be769cf494208af8ef65b1b20c897b6f0ab7a68bee26ef53b6ca07885c2903"
+  },
+  "459": {
+    "binary_sha256": "189d5ba70f8dd19a593bb52800e69719ba1a72a9698f322b47875b6d28eabe44",
+    "bytes": 463,
+    "name": "account_archive_prototype::native_root_digest::tests::native_root_digest_paired_complete_root_cost_observation",
+    "result": "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 23.41s",
+    "target": "trnm_pon_node-14c8be264b67c89b",
+    "transcript_sha256": "b107b01dc7a3c9f9e891e3603f54fbc0da2475eec032c0d966a1f58117bafddf"
+  },
+  "463": {
+    "binary_sha256": "189d5ba70f8dd19a593bb52800e69719ba1a72a9698f322b47875b6d28eabe44",
+    "bytes": 25300,
+    "name": "account_archive_prototype::native_store::batch_tests::native_authenticated_full_capacity_refund_entry_and_pending_reorganization_recover",
+    "result": "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 1742.67s",
+    "target": "trnm_pon_node-14c8be264b67c89b",
+    "transcript_sha256": "cba6893b88fd92b686b967e3bd1e23f5aa870378fa4c96d254e2aa2c54c14d63"
+  },
+  "checker": {
+    "executed_tests": 1,
+    "result": "PASS",
+    "scope": "named-libtest-execution-only",
+    "test": "account_archive_prototype::native_store::batch_tests::native_authenticated_full_capacity_refund_entry_and_pending_reorganization_recover"
+  },
+  "final": "accepted_native_packets=24, signed_transactions=2, rejected_growth=1, full_keys=65536, quota_refund=1, recipient_reentry=1, reorg_cut=detach:0, cold_reopens=2, synthetic_preallocated_genesis=true, elapsed 1742.442247124s",
+  "genesis": "real 65515-key test genesis in 41.587056446s",
+  "records": {
+    "capacity": {
+      "bytes": 18102,
+      "sha256": "8a420f2ddf1e73f26350697a79bd3541133a9174b796a6bac6c62d41182b21f6"
+    },
+    "roots": {
+      "bytes": 97343,
+      "sha256": "89c2ae777b1e13f8fb4aed1f085ca637b2476153336b18712008889170093166"
+    },
+    "verify": {
+      "bytes": 31933,
+      "sha256": "85719c1b4272a6bbfa9f81d1d8adf7d288c2cbd408c369bea074360fe05fdf24"
+    }
+  }
+}
