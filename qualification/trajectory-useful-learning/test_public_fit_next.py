@@ -412,19 +412,19 @@ class NextTests(unittest.TestCase):
         self.assertFalse(any(r[k] for k in ("payment", "authority", "opened_candidate_bodies",
                                              "verified_independent_files")))
 
-    def test_followup_434b(self):
+    def check_434_update(self, older, newer, advanced, sizes):
         def read(name):
             return json.loads((graph.HERE / ("public_fit_" + name + ".json")).read_bytes())
 
-        a, b, r = read("heads_434"), read("heads_434b"), read("434b")
+        a, b, r = read("heads_"+older), read("heads_"+newer), read(newer)
         self.assertEqual((a["heads_digest"], b["heads_digest"]), (r["older"], r["newer"]))
         self.assertEqual((b["refs"], b["commits"], b["trees"], b["crate_trees"]), (434, 432, 430, 226))
-        self.assertEqual((r["branches_added"], r["branches_changed"], r["branches_removed"]), (0, 4, 0))
-        self.assertEqual(r["pairs_by_snapshot"][1:], [325763, 325962])
+        self.assertEqual((r["branches_added"], r["branches_changed"], r["branches_removed"]), (0, advanced, 0))
+        self.assertEqual(r["pairs_by_snapshot"][1:], sizes)
         self.assertEqual((r["classified_added"], r["classified_removed"]), (0, 0))
         self.assertEqual(r["branch_matching_distribution"], {"0": b["refs"]})
         self.assertEqual((r["against_source"]["matching"], r["against_source"]["eligible_pairs"]), (31, 48))
-        delta = r["against_source_and_434"]
+        delta = r["against_source_and_"+older]
         self.assertEqual((delta["matching"], delta["new_paths"], delta["new_blobs"]), (0, 0, 0))
         self.assertEqual((b["union"]["new_pairs"], b["union"]["new_paths"]), (52, 35))
         self.assertEqual(set(a["official"]), set(b["official"]))
@@ -433,3 +433,9 @@ class NextTests(unittest.TestCase):
             self.assertEqual(list(counts["object_counts"].values()), [434])
         self.assertFalse(any(r[k] for k in ("payment", "authority", "opened_candidate_bodies",
                                              "verified_independent_files")))
+
+    def test_followup_434b(self):
+        self.check_434_update("434", "434b", 4, [325763, 325962])
+
+    def test_followup_434c(self):
+        self.check_434_update("434b", "434c", 3, [325962, 326107])
