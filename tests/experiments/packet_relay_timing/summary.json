@@ -1,0 +1,671 @@
+{
+  "artificial_link": true,
+  "confirmed_per_run": 2560,
+  "data_Bps": 10000000,
+  "finality": false,
+  "histories": 1,
+  "processes": 12,
+  "production": false,
+  "qualified_throughput": null,
+  "receives": 72,
+  "rtt_ms": {
+    "1": {
+      "arms": [
+        {
+          "compact": false,
+          "known": 0,
+          "medians": {
+            "after_cpu_ns": 270670595.0,
+            "after_ns": 446011773.0,
+            "both": 1307408.0,
+            "frames": 32.0,
+            "measured_ns": 148952848.0,
+            "post": 1307408.0,
+            "pre": 0.0,
+            "requested_ns": 146740800.0,
+            "residual_ns": 296571618.0,
+            "total_cpu_ns": 270671450.0,
+            "total_ns": 446025207.5
+          },
+          "mode": 0
+        },
+        {
+          "compact": true,
+          "known": 0,
+          "medians": {
+            "after_cpu_ns": 289102644.5,
+            "after_ns": 483240913.0,
+            "both": 1394518.0,
+            "frames": 52.0,
+            "measured_ns": 168923400.5,
+            "post": 1394518.0,
+            "pre": 0.0,
+            "requested_ns": 165451800.0,
+            "residual_ns": 313921601.0,
+            "total_cpu_ns": 289104244.5,
+            "total_ns": 483244083.0
+          },
+          "mode": 1
+        },
+        {
+          "compact": false,
+          "known": 240,
+          "medians": {
+            "after_cpu_ns": 261950394.0,
+            "after_ns": 437362635.5,
+            "both": 1789820.0,
+            "frames": 32.0,
+            "measured_ns": 148918322.5,
+            "post": 1307408.0,
+            "pre": 482412.0,
+            "requested_ns": 146740800.0,
+            "residual_ns": 288441510.0,
+            "total_cpu_ns": 264819457.5,
+            "total_ns": 488639654.0
+          },
+          "mode": 2
+        },
+        {
+          "compact": true,
+          "known": 240,
+          "medians": {
+            "after_cpu_ns": 294357506.0,
+            "after_ns": 444768251.5,
+            "both": 1389730.0,
+            "frames": 52.0,
+            "measured_ns": 119974297.5,
+            "post": 907318.0,
+            "pre": 482412.0,
+            "requested_ns": 116731800.0,
+            "residual_ns": 324837398.5,
+            "total_cpu_ns": 295752700.0,
+            "total_ns": 495444680.5
+          },
+          "mode": 3
+        },
+        {
+          "compact": false,
+          "known": 256,
+          "medians": {
+            "after_cpu_ns": 302994021.5,
+            "after_ns": 476931871.0,
+            "both": 1821980.0,
+            "frames": 32.0,
+            "measured_ns": 148848209.0,
+            "post": 1307408.0,
+            "pre": 514572.0,
+            "requested_ns": 146740800.0,
+            "residual_ns": 328123175.5,
+            "total_cpu_ns": 304773315.5,
+            "total_ns": 531256265.0
+          },
+          "mode": 4
+        },
+        {
+          "compact": true,
+          "known": 256,
+          "medians": {
+            "after_cpu_ns": 276091743.5,
+            "after_ns": 406387279.5,
+            "both": 1389340.0,
+            "frames": 32.0,
+            "measured_ns": 105668370.5,
+            "post": 874768.0,
+            "pre": 514572.0,
+            "requested_ns": 103476800.0,
+            "residual_ns": 300111410.5,
+            "total_cpu_ns": 278039083.0,
+            "total_ns": 460782360.0
+          },
+          "mode": 5
+        }
+      ],
+      "differences": {
+        "1-0": {
+          "after_cpu_ns": {
+            "high": 75241502,
+            "low": -23202739,
+            "lower": 2,
+            "median": 8706554.0
+          },
+          "after_ns": {
+            "high": 93867634,
+            "low": -5275520,
+            "lower": 1,
+            "median": 31263143.5
+          },
+          "both": 87110,
+          "frames": 20,
+          "measured_ns": {
+            "high": 20265127,
+            "low": 19383735,
+            "lower": 0,
+            "median": 19821141.0
+          },
+          "post": 87110,
+          "pre": 0,
+          "requested_ns": 18711000,
+          "residual_ns": {
+            "high": 73602507,
+            "low": -24761671,
+            "lower": 2,
+            "median": 11442002.5
+          },
+          "total_cpu_ns": {
+            "high": 75242302,
+            "low": -23202549,
+            "lower": 2,
+            "median": 8707094.0
+          },
+          "total_ns": {
+            "high": 93894083,
+            "low": -5275260,
+            "lower": 1,
+            "median": 31263804.0
+          }
+        },
+        "3-0": {
+          "after_cpu_ns": {
+            "high": 81546099,
+            "low": -19892909,
+            "lower": 2,
+            "median": 24139763.0
+          },
+          "after_ns": {
+            "high": 51708333,
+            "low": -51659865,
+            "lower": 4,
+            "median": -4739038.5
+          },
+          "both": 82322,
+          "frames": 20,
+          "measured_ns": {
+            "high": -28746966,
+            "low": -30184749,
+            "lower": 6,
+            "median": -29009635.0
+          },
+          "post": -400090,
+          "pre": 482412,
+          "requested_ns": -30009000,
+          "residual_ns": {
+            "high": 81893082,
+            "low": -22912899,
+            "lower": 1,
+            "median": 24455110.5
+          },
+          "total_cpu_ns": {
+            "high": 83559348,
+            "low": -18500370,
+            "lower": 2,
+            "median": 25724737.0
+          },
+          "total_ns": {
+            "high": 103097497,
+            "low": -1023998,
+            "lower": 1,
+            "median": 46079887.0
+          }
+        },
+        "3-2": {
+          "after_cpu_ns": {
+            "high": 53803074,
+            "low": -20431562,
+            "lower": 2,
+            "median": 18885509.5
+          },
+          "after_ns": {
+            "high": 25992070,
+            "low": -72645790,
+            "lower": 4,
+            "median": -12002792.0
+          },
+          "both": -400090,
+          "frames": 20,
+          "measured_ns": {
+            "high": -28837974,
+            "low": -31615718,
+            "lower": 6,
+            "median": -28991230.5
+          },
+          "post": -400090,
+          "pre": 0,
+          "requested_ns": -30009000,
+          "residual_ns": {
+            "high": 55074468,
+            "low": -41030072,
+            "lower": 1,
+            "median": 16883075.5
+          },
+          "total_cpu_ns": {
+            "high": 54309653,
+            "low": -19733903,
+            "lower": 2,
+            "median": 17306810.0
+          },
+          "total_ns": {
+            "high": 26124784,
+            "low": -72441070,
+            "lower": 4,
+            "median": -13401781.0
+          }
+        },
+        "5-0": {
+          "after_cpu_ns": {
+            "high": 58767567,
+            "low": -54510268,
+            "lower": 3,
+            "median": 15209408.0
+          },
+          "after_ns": {
+            "high": 32922128,
+            "low": -101479321,
+            "lower": 3,
+            "median": -25145413.0
+          },
+          "both": 81932,
+          "frames": 0,
+          "measured_ns": {
+            "high": -42277844,
+            "low": -43435514,
+            "lower": 6,
+            "median": -43200994.5
+          },
+          "post": -432640,
+          "pre": 514572,
+          "requested_ns": -43264000,
+          "residual_ns": {
+            "high": 75199972,
+            "low": -58747703,
+            "lower": 3,
+            "median": 18230054.5
+          },
+          "total_cpu_ns": {
+            "high": 60368107,
+            "low": -51792049,
+            "lower": 3,
+            "median": 16594243.0
+          },
+          "total_ns": {
+            "high": 87262985,
+            "low": -46353722,
+            "lower": 3,
+            "median": 28738980.5
+          }
+        },
+        "5-4": {
+          "after_cpu_ns": {
+            "high": 47991951,
+            "low": -69139518,
+            "lower": 4,
+            "median": -2727477.0
+          },
+          "after_ns": {
+            "high": 6982017,
+            "low": -124297860,
+            "lower": 5,
+            "median": -39259789.5
+          },
+          "both": -432640,
+          "frames": 0,
+          "measured_ns": {
+            "high": -41682855,
+            "low": -43363799,
+            "lower": 6,
+            "median": -43173321.5
+          },
+          "post": -432640,
+          "pre": 0,
+          "requested_ns": -43264000,
+          "residual_ns": {
+            "high": 50149173,
+            "low": -82333821,
+            "lower": 3,
+            "median": 3263537.5
+          },
+          "total_cpu_ns": {
+            "high": 47514551,
+            "low": -68209038,
+            "lower": 4,
+            "median": -2546562.0
+          },
+          "total_ns": {
+            "high": 6505749,
+            "low": -123453637,
+            "lower": 5,
+            "median": -38962887.0
+          }
+        }
+      }
+    },
+    "8": {
+      "arms": [
+        {
+          "compact": false,
+          "known": 0,
+          "medians": {
+            "after_cpu_ns": 275489188.0,
+            "after_ns": 564410409.5,
+            "both": 1307408.0,
+            "frames": 32.0,
+            "measured_ns": 261371990.5,
+            "post": 1307408.0,
+            "pre": 0.0,
+            "requested_ns": 258740800.0,
+            "residual_ns": 302303532.5,
+            "total_cpu_ns": 275490673.0,
+            "total_ns": 564413659.0
+          },
+          "mode": 0
+        },
+        {
+          "compact": true,
+          "known": 0,
+          "medians": {
+            "after_cpu_ns": 302147794.5,
+            "after_ns": 676359539.0,
+            "both": 1394518.0,
+            "frames": 52.0,
+            "measured_ns": 351391366.5,
+            "post": 1394518.0,
+            "pre": 0.0,
+            "requested_ns": 347451800.0,
+            "residual_ns": 324763463.0,
+            "total_cpu_ns": 302149514.5,
+            "total_ns": 676363238.5
+          },
+          "mode": 1
+        },
+        {
+          "compact": false,
+          "known": 240,
+          "medians": {
+            "after_cpu_ns": 251870551.5,
+            "after_ns": 533984829.0,
+            "both": 1789820.0,
+            "frames": 32.0,
+            "measured_ns": 260856234.5,
+            "post": 1307408.0,
+            "pre": 482412.0,
+            "requested_ns": 258740800.0,
+            "residual_ns": 273128594.5,
+            "total_cpu_ns": 253991485.5,
+            "total_ns": 592300884.5
+          },
+          "mode": 2
+        },
+        {
+          "compact": true,
+          "known": 240,
+          "medians": {
+            "after_cpu_ns": 312697235.5,
+            "after_ns": 643108708.0,
+            "both": 1389730.0,
+            "frames": 52.0,
+            "measured_ns": 302693986.0,
+            "post": 907318.0,
+            "pre": 482412.0,
+            "requested_ns": 298731800.0,
+            "residual_ns": 340389654.5,
+            "total_cpu_ns": 314260384.5,
+            "total_ns": 700958086.0
+          },
+          "mode": 3
+        },
+        {
+          "compact": false,
+          "known": 256,
+          "medians": {
+            "after_cpu_ns": 275587501.0,
+            "after_ns": 565159760.0,
+            "both": 1821980.0,
+            "frames": 32.0,
+            "measured_ns": 261086172.0,
+            "post": 1307408.0,
+            "pre": 514572.0,
+            "requested_ns": 258740800.0,
+            "residual_ns": 304132469.0,
+            "total_cpu_ns": 277151380.5,
+            "total_ns": 626173473.5
+          },
+          "mode": 4
+        },
+        {
+          "compact": true,
+          "known": 256,
+          "medians": {
+            "after_cpu_ns": 265682900.0,
+            "after_ns": 509921595.5,
+            "both": 1389340.0,
+            "frames": 32.0,
+            "measured_ns": 218059656.0,
+            "post": 874768.0,
+            "pre": 514572.0,
+            "requested_ns": 215476800.0,
+            "residual_ns": 290467731.5,
+            "total_cpu_ns": 267222469.5,
+            "total_ns": 571113947.5
+          },
+          "mode": 5
+        }
+      ],
+      "differences": {
+        "1-0": {
+          "after_cpu_ns": {
+            "high": 91601618,
+            "low": -13283025,
+            "lower": 2,
+            "median": 13497753.5
+          },
+          "after_ns": {
+            "high": 179036669,
+            "low": 77508704,
+            "lower": 0,
+            "median": 110848084.0
+          },
+          "both": 87110,
+          "frames": 20,
+          "measured_ns": {
+            "high": 91388678,
+            "low": 89030144,
+            "lower": 0,
+            "median": 90234682.5
+          },
+          "post": 87110,
+          "pre": 0,
+          "requested_ns": 88711000,
+          "residual_ns": {
+            "high": 87647991,
+            "low": -11521440,
+            "lower": 2,
+            "median": 20276214.0
+          },
+          "total_cpu_ns": {
+            "high": 91601938,
+            "low": -13282415,
+            "lower": 2,
+            "median": 13496968.5
+          },
+          "total_ns": {
+            "high": 179037410,
+            "low": 77543953,
+            "lower": 0,
+            "median": 110847024.0
+          }
+        },
+        "3-0": {
+          "after_cpu_ns": {
+            "high": 69666307,
+            "low": -71104727,
+            "lower": 2,
+            "median": 20442689.0
+          },
+          "after_ns": {
+            "high": 112972018,
+            "low": -23553294,
+            "lower": 1,
+            "median": 69325736.0
+          },
+          "both": 82322,
+          "frames": 20,
+          "measured_ns": {
+            "high": 44277679,
+            "low": 40455431,
+            "lower": 0,
+            "median": 40966413.0
+          },
+          "post": -400090,
+          "pre": 482412,
+          "requested_ns": 39991000,
+          "residual_ns": {
+            "high": 71233367,
+            "low": -64586446,
+            "lower": 1,
+            "median": 26959181.0
+          },
+          "total_cpu_ns": {
+            "high": 71352466,
+            "low": -69128708,
+            "lower": 2,
+            "median": 21863863.0
+          },
+          "total_ns": {
+            "high": 170885574,
+            "low": 34693128,
+            "lower": 0,
+            "median": 127002902.0
+          }
+        },
+        "3-2": {
+          "after_cpu_ns": {
+            "high": 87130146,
+            "low": -21500225,
+            "lower": 1,
+            "median": 22749537.5
+          },
+          "after_ns": {
+            "high": 132666109,
+            "low": 29267677,
+            "lower": 0,
+            "median": 64979308.5
+          },
+          "both": -400090,
+          "frames": 20,
+          "measured_ns": {
+            "high": 44321564,
+            "low": 38644183,
+            "lower": 0,
+            "median": 41546645.0
+          },
+          "post": -400090,
+          "pre": 0,
+          "requested_ns": 39991000,
+          "residual_ns": {
+            "high": 90764702,
+            "low": -9376506,
+            "lower": 2,
+            "median": 23722589.0
+          },
+          "total_cpu_ns": {
+            "high": 87117197,
+            "low": -22292624,
+            "lower": 1,
+            "median": 22944812.0
+          },
+          "total_ns": {
+            "high": 132692239,
+            "low": 28010682,
+            "lower": 0,
+            "median": 65153400.5
+          }
+        },
+        "5-0": {
+          "after_cpu_ns": {
+            "high": 56238909,
+            "low": -51679341,
+            "lower": 3,
+            "median": -1886386.0
+          },
+          "after_ns": {
+            "high": 18168038,
+            "low": -87119308,
+            "lower": 4,
+            "median": -40019077.0
+          },
+          "both": 81932,
+          "frames": 0,
+          "measured_ns": {
+            "high": -41079597,
+            "low": -43965505,
+            "lower": 6,
+            "median": -43326266.0
+          },
+          "post": -432640,
+          "pre": 514572,
+          "requested_ns": -43264000,
+          "residual_ns": {
+            "high": 62133543,
+            "low": -43665056,
+            "lower": 2,
+            "median": 2886312.0
+          },
+          "total_cpu_ns": {
+            "high": 58099318,
+            "low": -50264651,
+            "lower": 3,
+            "median": -302261.5
+          },
+          "total_ns": {
+            "high": 79481280,
+            "low": -26193601,
+            "lower": 1,
+            "median": 21024118.5
+          }
+        },
+        "5-4": {
+          "after_cpu_ns": {
+            "high": 80397080,
+            "low": -57565345,
+            "lower": 2,
+            "median": 11048269.0
+          },
+          "after_ns": {
+            "high": 33721458,
+            "low": -94466093,
+            "lower": 4,
+            "median": -31696502.5
+          },
+          "both": -432640,
+          "frames": 0,
+          "measured_ns": {
+            "high": -39941802,
+            "low": -43531615,
+            "lower": 6,
+            "median": -42943579.5
+          },
+          "post": -432640,
+          "pre": 0,
+          "requested_ns": -43264000,
+          "residual_ns": {
+            "high": 76639204,
+            "low": -51989934,
+            "lower": 2,
+            "median": 11449611.0
+          },
+          "total_cpu_ns": {
+            "high": 80827960,
+            "low": -57597234,
+            "lower": 2,
+            "median": 11089258.5
+          },
+          "total_ns": {
+            "high": 34067992,
+            "low": -94518890,
+            "lower": 4,
+            "median": -31699668.0
+          }
+        }
+      }
+    }
+  }
+}
