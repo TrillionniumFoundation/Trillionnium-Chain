@@ -43,11 +43,14 @@ transactions and useful model outcomes have different denominators.
 | Can several file sources supply one larger release? | [Direct and staged downloads](cell_multisource_delivery/README.md) | 84 releases from single-file providers. Reusing a prior release reduced payload from 1,573,202 to 524,318 bytes. Parallel staging did not win consistently. |
 | When is it safe to skip evaluations? | [Paired strata](public_stratified_eval/README.md) | Conditional sampling and known bounds reduce synthetic costs. Incorrect assumptions about the skipped stratum can overturn the decision. |
 | Can both funding stages wait for confirmation? | [Reservation calendar](cell_funding_pipeline/README.md) | 128 fresh cases. The width-dependent rule covered 32/32 selected cases with 12 fewer tasks than the universal reserve. It gave up 36 blocks of aggregate coverage. |
+| Can a client save work by waiting? | [Schedule proof](confirmation_schedule/README.md), [native comparison](confirmation_native_schedule/README.md) | In twelve mixed cases a three-block allowance cut query CPU but raised logical p95 from 60 to 90 seconds. At 256 items per block, both schedules issued identical requests. |
+| Does a single shared cache finish sooner? | [Four policies and restart](cell_shared_store/README.md), [ext4 and tmpfs pairs](cell_store_disk/README.md) | Shared first passes finished 6/16. All ten retries needed new grants. Direct writes won all eight ext4 pairs on the second host. |
 
 ## Offline readback
 
 Use Python 3.11+, standard project dependencies, Git and a full checkout
-including the referenced public evidence. Run from the repository root.
+including the referenced public evidence and Git object history for
+`984ab6ad177ad2cdf275f7890b427a0ae957b1a1`. Run from the repository root.
 These commands inspect retained data and run regression cases. They do not
 measure the hardware or rerun the native probes.
 
@@ -115,6 +118,11 @@ python3 -B "$d"/cell_multisource_delivery/combined.py
 python3 -B "$d"/public_stratified_eval/test_paired_cost.py
 python3 -B "$d"/cell_funding_pipeline/account.py
 python3 -B "$d"/cell_funding_pipeline/test_reservation.py
+python3 -B "$d"/confirmation_schedule/test_schedule.py
+python3 -B "$d"/confirmation_native_schedule/verify.py
+python3 -B "$d"/confirmation_native_schedule/test_verify.py
+python3 -B "$d"/cell_shared_store/verify.py
+python3 -B "$d"/cell_store_disk/verify.py
 python3 -B formal/throughput-v1/test_release_capacity.py
 python3 -B formal/throughput-v1/test_release_admission.py
 ```
