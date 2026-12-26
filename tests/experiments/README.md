@@ -109,6 +109,22 @@ transactions and useful model outcomes have different denominators.
 | How large is the metadata bill? | [Manifest transport](cell_v10b_control_projection/README.md) | Reusing fields and compression saved a further 3,144 bytes over plain compression on one fixture. |
 | Can the unregistered training step be replayed? | [Original controlled M16 training](v10b_m16_training/README.md) | 3,855 candidate and 771 pooled coordinates matched independent arithmetic. Zero eligible held-out partitions. |
 | Does eliminating duplicate pooled training pay off? | [Pooled training reuse](v10b_pooled_reuse/README.md) | 126,840 fewer sample steps saved a median 1.96% process CPU in eight pairs. Four finished sooner. |
+| Does a schema layout change reliably improve the receiver? | [Delta layout](v10b_delta_layout/README.md) | Fewer pages, slower admission and activation in three of four pairs. |
+| Do current expectations match the native tests? | [Snapshot observation](v10b_snapshot_signal/README.md), [history roster](v10b_history_roster/README.md) | Two isolated candidate corrections preserve the original control results. |
+| What limits a new model comparison? | [Development panels](v10b_m16_panels/README.md) | Capacity conditions and baseline denominators for paired observations. |
+| Can the archive cross the previous account threshold? | [Release controls](v10b_release_capacity/README.md), [signed growth](v10b_growth_cold/README.md) | Separate preallocation and signed-growth experiments. |
+| Are the large-state controls reproducible? | [Original tests](v10b_original_cpu/README.md), [workspace](v10b_workspace_cpu/README.md), [cgroup receipts](v10b_cpu_quota/README.md) | Explicit CPU limits on four selected tests. Earlier campaign outcomes remain unchanged. |
+| Which source was checked in full? | [Full candidate and temporary merge](v10b_full_checkout/README.md) | Two Git commits, identical trees, 42,511 tracked paths. |
+| Which time qualifies a prefix? | [Three backends](v10b_clock_eligibility/README.md) | Prefix timestamp maxima, local eligibility and clock measurement conditions. |
+| Can a receiver catch a moving branch? | [Entry condition](v10b_bootstrap_service/README.md), [native backlog](v10b_bootstrap_native/README.md), [continuous releases](v10b_rolling_catchup/README.md) | Entry deadlines and later arrival deadlines remain separate. |
+| Will a reservation hold over longer runs? | [Service](v10b_reserved_service/README.md), [long horizon](v10b_reserved_horizon/README.md), [margin](v10b_reservation_margin/README.md) | More work can finish than completes on time. |
+| Where does the time go? | [Two receivers](v10b_confirmation_overlap/README.md), [page cache](v10b_receiver_pager/README.md) | A faster elapsed run can take more CPU. The page-cache comparison preserved the history read count. |
+| What do the seven categories cover? | [Source contracts](v10b_pq_contracts/README.md), [integration programs](v10b_provider_interop/README.md), [named controls](v10b_named_authority/README.md) | Source identity, program execution and acceptance remain distinct. |
+| Can an interop report identify its Cargo dependency? | [Profile readback](v10b_mldsa_identity/README.md) | Both builds disagree with the original literal version label. |
+| What is billed and retained? | [Shard accounts](cell_v10b_shard_accounts/README.md), [retention](cell_v10b_shard_term/README.md) | Storage proof, payment and refund have distinct conditions. |
+| Can a reader follow another generation? | [Slot handoff](cell_v10b_joint_handoff/README.md), [catalog handoff](cell_v10b_catalog_handoff/README.md) | Development transactions, cold reads and six-slot replay. |
+| Can records survive process handoff? | [Passive replica](cell_v10b_passive_replica/README.md), [writer reopen](cell_v10b_writer_reopen/README.md) | Same-operator experiments, including finite missing-piece recovery. |
+| What if durable effects arrive in different orders? | [In-flight](cell_v10b_inflight_accounting/README.md), [pre-copy](cell_v10b_pre_copy/README.md), [repair close](cell_v10b_repair_close/README.md) | Physical completion, journal observation, payment and expiration can occur in different processes. |
 
 ## Offline readback
 
@@ -293,6 +309,67 @@ python3 -B "$d"/v10b_m16_training/verify.py
 python3 -B "$d"/v10b_pooled_reuse/verify.py
 python3 -B formal/throughput-v1/test_release_capacity.py
 python3 -B formal/throughput-v1/test_release_admission.py
+python3 -B "$d"/v10b_delta_layout/test_layout.py
+python3 -B "$d"/v10b_delta_layout/verify_layout.py "$d"/v10b_delta_layout/observations
+python3 -B "$d"/v10b_snapshot_signal/check.py
+python3 -B "$d"/v10b_snapshot_signal/test_signal.py
+python3 -B "$d"/cell_v10b_shard_accounts/verify_costs.py
+python3 -B "$d"/v10b_m16_panels/verify.py
+python3 -B "$d"/v10b_release_capacity/verify.py
+python3 -B "$d"/v10b_release_capacity/test_controls.py
+python3 -B "$d"/v10b_confirmation_overlap/verify_pairs.py "$d"/v10b_confirmation_overlap/observations
+python3 -B "$d"/v10b_confirmation_overlap/test_overlap.py
+python3 -B "$d"/cell_v10b_shard_term/check_term.py
+python3 -B "$d"/v10b_clock_eligibility/test_clock.py
+python3 -B "$d"/v10b_clock_eligibility/verify.py
+python3 -B "$d"/cell_v10b_passive_replica/check_replica.py
+python3 -B "$d"/v10b_original_cpu/test_cpu.py
+python3 -B "$d"/v10b_original_cpu/verify.py
+python3 -B "$d"/v10b_rolling_catchup/verify_stream.py "$d"/v10b_rolling_catchup/observations
+python3 -B "$d"/v10b_rolling_catchup/service.py
+python3 -B "$d"/v10b_rolling_catchup/test_stream.py
+python3 -B "$d"/v10b_pq_contracts/test_scopes.py
+python3 -B "$d"/v10b_pq_contracts/scopes.py
+python3 -B "$d"/v10b_reserved_service/verify_reserved.py "$d"/v10b_reserved_service/observations
+python3 -B "$d"/v10b_reserved_service/budget.py
+python3 -B "$d"/v10b_reserved_service/test_reserved.py
+python3 -B "$d"/v10b_workspace_cpu/test_workspace.py
+python3 -B "$d"/v10b_workspace_cpu/replay.py
+python3 -B "$d"/v10b_reserved_horizon/verify_horizon.py "$d"/v10b_reserved_horizon/observations
+python3 -B "$d"/v10b_reserved_horizon/windows.py
+python3 -B "$d"/v10b_reserved_horizon/test_horizon.py
+python3 -B "$d"/v10b_reservation_margin/verify_margin.py "$d"/v10b_reservation_margin/observations
+python3 -B "$d"/v10b_reservation_margin/sensitivity.py
+python3 -B "$d"/v10b_reservation_margin/test_margin.py
+python3 -B "$d"/cell_v10b_writer_reopen/audit.py
+python3 -B "$d"/cell_v10b_writer_reopen/cost.py
+python3 -B "$d"/cell_v10b_writer_reopen/wan_floor.py --illustrative-deadline-ms 110000
+python3 -B "$d"/v10b_full_checkout/verify_checkout.py
+python3 -B "$d"/v10b_cpu_quota/verify_limits.py
+python3 -B "$d"/v10b_cpu_quota/test_limits.py
+python3 -B "$d"/cell_v10b_inflight_accounting/verify.py
+python3 -B "$d"/v10b_provider_interop/check_harnesses.py
+python3 -B "$d"/v10b_provider_interop/test_harnesses.py
+python3 -B "$d"/cell_v10b_catalog_handoff/check_catalog.py
+python3 -B "$d"/cell_v10b_joint_handoff/check_joint.py
+python3 -B "$d"/v10b_bootstrap_native/verify_native.py "$d"/v10b_bootstrap_native/observations
+python3 -B "$d"/v10b_bootstrap_native/timing.py
+python3 -B "$d"/v10b_bootstrap_native/test_native.py
+python3 -B "$d"/v10b_bootstrap_service/bootstrap.py
+python3 -B "$d"/v10b_bootstrap_service/test_bootstrap.py
+python3 -B "$d"/v10b_growth_cold/verify.py
+python3 -B "$d"/v10b_growth_cold/test_growth.py
+python3 -B "$d"/v10b_history_roster/verify.py
+python3 -B "$d"/v10b_receiver_pager/verify_pager.py "$d"/v10b_receiver_pager/observations
+python3 -B "$d"/v10b_receiver_pager/analysis.py
+python3 -B "$d"/v10b_receiver_pager/analysis.py --periods
+python3 -B "$d"/v10b_receiver_pager/test_pager.py
+python3 -B "$d"/cell_v10b_pre_copy/verify.py
+python3 -B "$d"/cell_v10b_repair_close/verify.py
+python3 -B "$d"/v10b_mldsa_identity/annotate.py
+python3 -B "$d"/v10b_mldsa_identity/test_bind.py
+python3 -B "$d"/v10b_named_authority/compare.py
+python3 -B "$d"/v10b_named_authority/test_compare.py
 ```
 
 Separately, run `python3 -B tests/experiments/public_pq_records/observe.py`.
