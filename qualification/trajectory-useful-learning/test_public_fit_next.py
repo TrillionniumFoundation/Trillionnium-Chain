@@ -283,3 +283,23 @@ class NextTests(unittest.TestCase):
             self.assertEqual(list(counts["object_counts"].values()), [431])
         self.assertFalse(any(r[k] for k in ("payment", "authority", "opened_candidate_bodies",
                                              "verified_independent_files")))
+
+    def test_followup_431c(self):
+        def read(name):
+            return json.loads((graph.HERE / ("public_fit_" + name + ".json")).read_bytes())
+        a, b, r = read("heads_431b"), read("heads_431c"), read("431c")
+        self.assertEqual((a["heads_digest"], b["heads_digest"]), (r["older"], r["newer"]))
+        self.assertEqual((b["refs"], b["commits"], b["trees"], b["crate_trees"]), (431, 429, 427, 225))
+        self.assertEqual((r["branches_added"], r["branches_changed"], r["branches_removed"]), (0, 3, 0))
+        self.assertEqual(r["pairs_by_snapshot"][1:], [304940, 304960])
+        self.assertEqual((r["classified_added"], r["classified_removed"]), (0, 0))
+        self.assertEqual(r["branch_matching_distribution"], {"0": b["refs"]})
+        self.assertEqual(r["against_source"]["matching"], 31)
+        delta = r["against_source_and_431b"]
+        self.assertEqual((delta["matching"], delta["new_paths"], delta["new_blobs"]), (0, 0, 0))
+        self.assertEqual((b["union"]["new_pairs"], b["union"]["new_paths"]), (51, 35))
+        for key, counts in b["official"].items():
+            self.assertEqual(set(counts["object_counts"]), set(a["official"][key]["object_counts"]))
+            self.assertEqual(list(counts["object_counts"].values()), [431])
+        self.assertFalse(any(r[k] for k in ("payment", "authority", "opened_candidate_bodies",
+                                             "verified_independent_files")))
