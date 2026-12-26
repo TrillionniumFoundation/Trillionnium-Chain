@@ -120,6 +120,8 @@ case "${1:?required job}" in
     python3 scripts/ci/test_applicability.py
     python3 scripts/test_dev_attempt_original_controls.py
     python3 scripts/test_dev_runtime_artifact_original_races.py
+    python3 scripts/test_dev_paired_performance_fresh.py
+    python3 scripts/test_dev_loop_identity_fresh.py
     python3 scripts/ci/test_ci_contract.py
     python3 scripts/ci/test_ci_execution.py
     python3 scripts/ci/test_capture_chain_hepta_identity.py

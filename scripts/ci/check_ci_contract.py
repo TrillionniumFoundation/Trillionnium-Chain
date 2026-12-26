@@ -911,6 +911,8 @@ REPOSITORY_TRUTH_BLOCK = r'''    bash scripts/project-preflight.sh --audit
     python3 scripts/ci/test_applicability.py
     python3 scripts/test_dev_attempt_original_controls.py
     python3 scripts/test_dev_runtime_artifact_original_races.py
+    python3 scripts/test_dev_paired_performance_fresh.py
+    python3 scripts/test_dev_loop_identity_fresh.py
     python3 scripts/ci/test_ci_contract.py
     python3 scripts/ci/test_ci_execution.py
     python3 scripts/ci/test_capture_chain_hepta_identity.py
@@ -1641,6 +1643,14 @@ def check_independent_conformance(script: str, required: set[str]) -> None:
         require(code_lines(lanes['repository-truth']).count(command) == 1
                 and code_lines(script).count(command) == 1,
                 'original attempt and runtime artifact refusal controls must execute exactly once in repository-truth')
+    command = 'python3 scripts/test_dev_paired_performance_fresh.py'
+    require(code_lines(lanes['repository-truth']).count(command) == 1
+            and code_lines(script).count(command) == 1,
+            'original paired Circuit structural readback must execute exactly once in repository-truth')
+    command = 'python3 scripts/test_dev_loop_identity_fresh.py'
+    require(code_lines(lanes['repository-truth']).count(command) == 1
+            and code_lines(script).count(command) == 1,
+            'original paired loop identity controls must execute exactly once in repository-truth')
     for command in CURRENT_READER_COMMANDS:
         require(code_lines(lanes['repository-truth']).count(command) == 1
                 and code_lines(script).count(command) == 1,

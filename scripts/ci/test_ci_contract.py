@@ -3198,7 +3198,15 @@ class MergedQualificationLaneTests(unittest.TestCase):
             'repository-truth', '    python3 scripts/ci/test_applicability.py\n', (
                 '    python3 scripts/test_dev_attempt_original_controls.py\n',
                 '    python3 scripts/test_dev_runtime_artifact_original_races.py\n',
-            ), '    python3 scripts/ci/test_ci_contract.py\n'),
+            ), '    python3 scripts/test_dev_paired_performance_fresh.py\n'),
+        'circuit_paired_structural_readback': (
+            'repository-truth', '    python3 scripts/test_dev_runtime_artifact_original_races.py\n',
+            ('    python3 scripts/test_dev_paired_performance_fresh.py\n',),
+            '    python3 scripts/test_dev_loop_identity_fresh.py\n'),
+        'original_paired_loop_identity': (
+            'repository-truth', '    python3 scripts/test_dev_paired_performance_fresh.py\n',
+            ('    python3 scripts/test_dev_loop_identity_fresh.py\n',),
+            '    python3 scripts/ci/test_ci_contract.py\n'),
         'pq_effect_root': ('repository-truth', '    python3 scripts/ci/pq_lifetime_current_v2.py\n', (
             '    python3 scripts/ci/test_pq_authority_effect_register.py\n',
             '    python3 scripts/ci/pq_authority_effect_register.py\n',
@@ -3355,6 +3363,12 @@ class MergedQualificationLaneTests(unittest.TestCase):
 
     def test_original_attempt_and_artifact_races_cannot_skip_duplicate_move_or_swallow_failure(self):
         self.reject_command_mutations('original_attempt_and_artifact_races')
+
+    def test_original_circuit_dataflow_readback_cannot_skip_duplicate_move_or_swallow_failure(self):
+        self.reject_command_mutations('circuit_paired_structural_readback')
+
+    def test_original_paired_loop_identity_cannot_skip_duplicate_move_or_swallow_failure(self):
+        self.reject_command_mutations('original_paired_loop_identity')
 
     def test_credit_commands_cannot_change_position_multiplicity_or_failure_policy(self):
         self.reject_command_mutations('credit')
