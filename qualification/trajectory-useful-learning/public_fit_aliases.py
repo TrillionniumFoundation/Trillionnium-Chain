@@ -85,7 +85,9 @@ def load(folder, manifests, count):
     branches = {name: (commit, key) for name, commit, key in
                 (line.split() for line in head_list.decode().splitlines())}
     roots = {key for _, key in branches.values()}
-    require(len(roots) == expected["trees"] and len(branches) == count, "scope")
+    # A repeated branch count can describe different observed sets.
+    refs_count = int(str(count).rstrip("abcdefghijklmnopqrstuvwxyz"))
+    require(len(roots) == expected["trees"] and len(branches) == expected["refs"] == refs_count, "scope")
     trees = tree_index(folder, roots)
     # These include non-Rust names, test files and symlinks. No blob is read.
     all_pairs = {(path, oid) for path, oid, mode in walk(trees, roots)}
@@ -171,7 +173,7 @@ def measure(proposals, blocked, all_pairs):
                 components_touching_prior=blocked_groups, components_clear=independent)
 
 
-SNAPSHOTS = (293, 311, 331, 345, 354, 367, 387, 403, 421, 427)
+SNAPSHOTS = (293, 311, 331, 345, 354, 367, 387, 403, 421, 427, '427b')
 WINDOWS = tuple(zip(SNAPSHOTS, SNAPSHOTS[1:]))
 
 

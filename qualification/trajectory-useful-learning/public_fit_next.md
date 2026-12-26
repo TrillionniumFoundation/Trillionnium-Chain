@@ -83,3 +83,13 @@ python -B public_fit_overlap_inventory.py "$HEADS427" "$MANIFESTS" | cmp - publi
 python -B public_fit_aliases.py "$HEADS421" "$HEADS427" "$MANIFESTS" --through-427 | cmp - public_fit_427.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
 ~~~
+
+## Same count with a different set of tips at 07:37 UTC
+
+[The second 427-head snapshot](public_fit_heads_427b.json) has three changed tips, one more distinct crate tree (224), and the same 425 commits and 423 distinct roots. The [path and content join](public_fit_427b.json) finds 294,066 distinct pairs instead of 294,033. All 33 net additions together leave the eligible classes unchanged. Relative to the earlier 427 heads, zero files qualify as independent. Relative to the original source, the upper bound is still 31 of 60 before examining any new labels. A count alone can no longer select this snapshot. The program requires both the recorded digest and the correct count.
+
+~~~sh
+python -B public_fit_overlap_inventory.py "$HEADS427B" "$MANIFESTS" | cmp - public_fit_heads_427b.json
+python -B public_fit_aliases.py "$HEADS427" "$HEADS427B" "$MANIFESTS" --through-427b | cmp - public_fit_427b.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+~~~
