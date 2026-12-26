@@ -1,0 +1,27 @@
+    let start = Instant::now();
+    let requests=batch.queries.clone();
+    let now=view.now;
+    let read_left=|| {
+        let a=ns(start);
+        let x=nodes.0.confirmations(&batch.queries,view.now).unwrap();
+        let b=ns(start);
+        (x,a,b)
+    };
+    let read_right=move |peer:&mut Node| {
+        let a=ns(start);
+        let y=peer.confirmations(&requests,now).unwrap();
+        let b=ns(start);
+        (y,a,b)
+    };
+    let ((x,ls,le),(y,rs,re))=if nodes.1.parallel {
+        let pending=nodes.1.submit(read_right);
+        let first=read_left();
+        (first,pending.recv().unwrap())
+    } else {
+        let first=read_left();
+        (first,nodes.1.call(read_right))
+    };
+    let done=ns(start);
+    let left=le.checked_sub(ls).unwrap();
+    let right=re.checked_sub(rs).unwrap();
+    timers.push([phase,batch.height,view.height,ls,le,rs,re,done]);

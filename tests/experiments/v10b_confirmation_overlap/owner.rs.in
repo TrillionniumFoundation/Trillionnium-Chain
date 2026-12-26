@@ -1,0 +1,56 @@
+// Own one independent development store. Only jobs and owned results cross the channel.
+type Job = Box<dyn FnOnce(&mut Node) + Send>;
+
+struct Peer {
+    local: Option<std::cell::RefCell<Node>>,
+    remote: Option<(std::sync::mpsc::SyncSender<Job>,std::thread::JoinHandle<()>)>,
+    parallel: bool,
+}
+
+impl Peer {
+    fn new(cfg:&Settings,auth:bool,workers:usize,mode:&str) -> Self {
+        assert!(auth);
+        if mode=="direct" {
+            return Self {
+                local: Some(std::cell::RefCell::new(open("peer",cfg,auth,workers))),
+                remote: None,parallel:false,
+            };
+        }
+        assert!(matches!(mode,"queued"|"paired"));
+        let (tx,rx)=std::sync::mpsc::sync_channel::<Job>(1);
+        let (ready,wait)=std::sync::mpsc::sync_channel(0);
+        let settings=cfg.clone();
+        let handle=std::thread::spawn(move || {
+            let mut node=open("peer",&settings,auth,workers);
+            ready.send(()).unwrap();
+            for job in rx { job(&mut node); }
+        });
+        wait.recv().unwrap();
+        Self {local:None,remote:Some((tx,handle)),parallel:mode=="paired"}
+    }
+    fn submit<T: Send+'static>(&self, job:impl FnOnce(&mut Node)->T+Send+'static)
+        -> std::sync::mpsc::Receiver<T>
+    {
+        let (reply,result)=std::sync::mpsc::sync_channel(1);
+        self.remote.as_ref().unwrap().0.send(Box::new(move |node| {
+            let response=job(node);
+            reply.send(response).unwrap();
+        })).expect("owner online");
+        result
+    }
+    fn call<T: Send+'static>(&self, job:impl FnOnce(&mut Node)->T+Send+'static) -> T {
+        match &self.local {
+            Some(n) => job(&mut n.borrow_mut()),
+            None => self.submit(job).recv().unwrap(),
+        }
+    }
+}
+
+impl Drop for Peer {
+    fn drop(&mut self) {
+        if let Some((sender,thread))=self.remote.take() {
+            drop(sender);
+            thread.join().unwrap();
+        }
+    }
+}
