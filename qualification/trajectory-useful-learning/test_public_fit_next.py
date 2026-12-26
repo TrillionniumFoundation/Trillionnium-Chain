@@ -46,3 +46,23 @@ class NextTests(unittest.TestCase):
             self.assertEqual(list(field["object_counts"].values()), [345])
         self.assertFalse(any(r[k] for k in ("payment", "authority", "opened_candidate_bodies",
                                              "verified_independent_files")))
+
+    def test_unchanged_candidate_set_despite_added_trees(self):
+        def read(name):
+            return json.loads((graph.HERE / ("public_fit_" + name + ".json")).read_bytes())
+        a, b, r = read("heads_345"), read("heads_354"), read("354")
+        self.assertEqual((a["heads_digest"], b["heads_digest"]), (r["older"], r["newer"]))
+        self.assertEqual(r["branches_added"]-r["branches_removed"], b["refs"]-a["refs"])
+        self.assertEqual(r["branch_matching_distribution"], {"0":354})
+        self.assertEqual(r["classified_added"]+r["classified_removed"], 0)
+        self.assertEqual(r["against_source_and_345"]["new_blobs"], 0)
+        self.assertEqual(r["against_source_and_345"]["new_paths"], 0)
+        self.assertEqual(r["against_source_and_345"]["matching"], 0)
+        self.assertEqual(r["against_source"]["matching"], 31)
+        self.assertGreater(b["crate_trees"], a["crate_trees"])
+        self.assertEqual(a["union"], b["union"])
+        for key, field in b["official"].items():
+            self.assertEqual(set(field["object_counts"]), set(a["official"][key]["object_counts"]))
+            self.assertEqual(list(field["object_counts"].values()), [354])
+        self.assertFalse(any(r[k] for k in ("payment", "authority", "opened_candidate_bodies",
+                                             "verified_independent_files")))

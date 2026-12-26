@@ -21,3 +21,15 @@ python -B public_fit_overlap_inventory.py "$HEADS345" "$MANIFESTS" | cmp - publi
 python -B public_fit_aliases.py "$HEADS331" "$HEADS345" "$MANIFESTS" --through-345 | cmp - public_fit_345.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
 ```
+
+## Fourth follow-up across 354 heads
+
+At 03:29 UTC on December 26 the [354 visible heads](public_fit_heads_354.json) held 352 distinct roots and 206 crate trees. Main remained at 660e56dd. The [location graph](public_fit_354.json) expanded from 277,580 to 277,632 distinct path and blob pairs. Nine added and three changed heads produced no additional classified pairs, even counting new versions at the same path. Each official evidence object remained identical across the 354 heads.
+
+The original 60-file panel therefore still lacks at least 29 positions before considering labels. Repeated branch growth alone has supplied no evidence for reducing that deficit. A separately scored same-file or cross-domain study must keep a distinct denominator. This join reads directory metadata and its frozen manifests only.
+
+```sh
+python -B public_fit_overlap_inventory.py "$HEADS354" "$MANIFESTS" | cmp - public_fit_heads_354.json
+python -B public_fit_aliases.py "$HEADS345" "$HEADS354" "$MANIFESTS" --through-354 | cmp - public_fit_354.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+```
