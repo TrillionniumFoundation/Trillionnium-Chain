@@ -241,6 +241,25 @@ class AuthorityEffectTests(unittest.TestCase):
         ] = 'e01a83b518933310f16f19b4dae63f00813e4244975e4a4805a918bc87145554'
         self.refused('fixed reviewed lock')
 
+    def test_actual_retained_pre_hia_ingress_cannot_repin_current_authority(self):
+        relative = 'trillionnium/crates/trnm-pon-node/src/ingress.rs'
+        # Read the exact retained non-HIA source from the original review anchor.
+        # A historical implementation remains a refused input, not fresh authority.
+        oid = 'a9aef9689af378bd115a54c25a076941ef2cbb96'
+        old = subprocess.check_output(
+            ['git', '--no-replace-objects', '-C', str(REPO), 'cat-file', 'blob', oid],
+            env=dict(os.environ, GIT_NO_LAZY_FETCH='1'))
+        self.assertEqual(hashlib.sha1(f'blob {len(old)}\0'.encode() + old).hexdigest(), oid)
+        digest = hashlib.sha256(old).hexdigest()
+        self.assertEqual(digest, 'b04d1c8a2812fb17f8fd7b58c42cd3c430c42babd6889ac89f5d558cd7d07f2f')
+        self.assertEqual(hashlib.sha256(self.sources[relative]).hexdigest(),
+                         self.original['source_files_sha256'][relative])
+        self.assertNotEqual(old, self.sources[relative])
+        self.put(relative, old)
+        self.refused('source lock hash mismatch: ' + relative)
+        self.data['source_files_sha256'][relative] = digest
+        self.refused('fixed reviewed lock')
+
     def test_unreviewed_files_do_not_make_the_partial_register_complete(self):
         self.put('unreviewed/authority.rs', b'// An unreviewed additional entrypoint.\n')
         result = register.inspect(self.root)

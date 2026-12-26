@@ -7,6 +7,7 @@ of unqualified roles, query budgets, epochs and whole-chain domains.
 from copy import deepcopy
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -632,6 +633,36 @@ class ReviewedSourceTests(ContractCase):
         path.write_bytes(raw.replace(current, previous, 1))
         self.inspect_refuses("source hash mismatch: trillionnium/Cargo.lock")
         self.data["source_files_sha256"][relative] = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.write()
+        self.inspect_refuses("frozen reviewed snapshot")
+
+    def test_reverted_curve_dependency_cannot_repin_its_own_review(self):
+        relative = "trillionnium/Cargo.lock"
+        path = self.root / relative
+        raw = path.read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), self.data["source_files_sha256"][relative])
+        current = (b'name = "curve25519-dalek"\nversion = "5.1.0"\n'
+                   b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+                   b'checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"')
+        previous = (b'name = "curve25519-dalek"\nversion = "5.0.0"\n'
+                    b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+                    b'checksum = "b5eed333089e2e1c1ac8c6c0398e5e2497b4c9926ca6d0365ed1e099afa5bc23"')
+        oid = "19530b3bce6b679ae87cb5b92b0578faf781c0b3"
+        historical = subprocess.check_output(
+            ["git", "--no-replace-objects", "-C", str(ROOT), "cat-file", "blob", oid],
+            env=dict(os.environ, GIT_NO_LAZY_FETCH="1"))
+        self.assertEqual(hashlib.sha1(f"blob {len(historical)}\0".encode() + historical).hexdigest(), oid)
+        self.assertEqual(hashlib.sha256(historical).hexdigest(),
+                         "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e")
+        self.assertEqual(historical.count(previous), 1)
+        self.assertEqual(raw.count(current), 1)
+        # Change precisely one actual dependency record in the current lock.
+        # Do not borrow the mutation hash of a different historical Cargo graph.
+        path.write_bytes(raw.replace(current, previous, 1))
+        changed = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.assertNotEqual(changed, self.data["source_files_sha256"][relative])
+        self.inspect_refuses("source hash mismatch: trillionnium/Cargo.lock")
+        self.data["source_files_sha256"][relative] = changed
         self.write()
         self.inspect_refuses("frozen reviewed snapshot")
 
