@@ -1,0 +1,80 @@
+{
+  "authenticated_execution": false,
+  "comparisons": [
+    {
+      "control": "bp",
+      "losses": 14,
+      "mean": "-81/800",
+      "separate_four_test_gate": false,
+      "signal": false,
+      "ties": 24,
+      "upper_sign": "65519/65536",
+      "wins": 2
+    },
+    {
+      "control": "local",
+      "losses": 4,
+      "mean": "-1/480",
+      "separate_four_test_gate": false,
+      "signal": false,
+      "ties": 31,
+      "upper_sign": "1/2",
+      "wins": 5
+    },
+    {
+      "control": "rewired",
+      "losses": 3,
+      "mean": "19/600",
+      "separate_four_test_gate": false,
+      "signal": false,
+      "ties": 30,
+      "upper_sign": "11/64",
+      "wins": 7
+    }
+  ],
+  "consensus_admission": false,
+  "exploratory_signal": false,
+  "frozen_reference": "bp",
+  "installation": false,
+  "macro": {
+    "adam": "187/480",
+    "bp": "28/75",
+    "dense": "99/400",
+    "graph": "653/2400",
+    "local": "329/1200",
+    "nearest": "6/25",
+    "rewired": "577/2400",
+    "ridge": "79/200"
+  },
+  "paid": false,
+  "per_turn": {
+    "adam": "31/71",
+    "bp": "29/71",
+    "dense": "19/71",
+    "graph": "43/142",
+    "local": "21/71",
+    "nearest": "19/71",
+    "rewired": "19/71",
+    "ridge": "63/142"
+  },
+  "pins": {
+    "freeze.json": "47b300a254e39d8cd56a522f604de695892689b7798c7142cdfafda526d9b4a9",
+    "panel.json": "39a1e422bfc9406c0a590ad7c7f88900fedee33e36cc630d187f9c74c5cc7258",
+    "repeat_times.json": "d5723ca38e7bf4b692d247c72d6fb600bb7bc64502a97a99523534750426ff92",
+    "times.json": "38a7f65e5eebb4baac9b49e07703f03f5a71b67d90d06a91023e99fdedf89101"
+  },
+  "raw_predictions_replayed": false,
+  "schema": "chain.bfcl.public-replay.v1",
+  "total_times": [
+    {
+      "cpu_ns": 6264206627,
+      "wall_ns": 6273694840
+    },
+    {
+      "cpu_ns": 7200351706,
+      "wall_ns": 7333264766
+    }
+  ],
+  "upstream": "b454845e9fe4f1263f4f304e6e2e31a00a6dbc87",
+  "verified_new_user_groups": 0
+}
