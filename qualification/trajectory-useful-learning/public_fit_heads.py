@@ -7,6 +7,7 @@ RECORDS = {
     243:("public_fit_overlap_inventory.json","65b4d9bda0bd9402933aff57c521cebfa5133cf32ac3af73743c7f2478c3d8eb"),
     289:("public_fit_heads_289.json","339d0915d003f9a3ac4e031c9745f003be2aab4b3955293ab1e2b5074e7d768b"),
     293:("public_fit_heads_293.json","b6aec6a4333901282e5b776a2899151caaee9a43ed64a7fb578ce8d7d857c987"),
+    311:("public_fit_heads_311.json","38a31339f384e583369b451606e5d6dc0fc1339ea52f886279cdf37cffd814b0"),
 }
 
 
