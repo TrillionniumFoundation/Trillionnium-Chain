@@ -1,0 +1,16 @@
+--- a/scan.rs
++++ b/scan.rs
+@@ -108,12 +108,7 @@
+             let sender = if env.tag == 4 { who(k) } else { 0 };
+             assert_eq!(env.sender, public(sender));
+             let op = hash(b"tx-id", &[&raw]);
+-            let fee = match env.tag {
+-                3 => 100,
+-                4 | 5 => 120,
+-                _ => return Err("unknown fee class".into()),
+-            };
+-            let charge = fee + raw.len() as u64;
++            let charge = 120 + raw.len() as u64;
+             let payer = if env.tag == 4 { k + 1 } else { 0 };
+             balances[payer] = balances[payer].checked_sub(charge).ok_or("fee")?;
+             fees += charge;
