@@ -1,0 +1,1457 @@
+[
+  {
+    "count": 128,
+    "data": {
+      "constant": {
+        "bound": {
+          "audits": 11864520,
+          "bad": 0,
+          "change": 1,
+          "disagreement": 128,
+          "less": 17,
+          "more": 110,
+          "price": 1273967920,
+          "proxy": 67665920,
+          "rounds": 794
+        },
+        "dense": {
+          "audits": 11988280,
+          "bad": 1,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1232545680,
+          "proxy": 10567680,
+          "rounds": 926
+        },
+        "middle": {
+          "audits": 11823560,
+          "bad": 1,
+          "change": 2,
+          "disagreement": 128,
+          "less": 16,
+          "more": 111,
+          "price": 1249039240,
+          "proxy": 46858240,
+          "rounds": 793
+        }
+      },
+      "fair": {
+        "bound": {
+          "audits": 81920,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 11392000,
+          "proxy": 0,
+          "rounds": 128
+        },
+        "dense": {
+          "audits": 81920,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 11392000,
+          "proxy": 0,
+          "rounds": 128
+        },
+        "middle": {
+          "audits": 81920,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 11392000,
+          "proxy": 0,
+          "rounds": 128
+        }
+      },
+      "inflated": {
+        "bound": {
+          "audits": 1150313,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 29,
+          "more": 99,
+          "price": 193118540,
+          "proxy": 68362240,
+          "rounds": 389
+        },
+        "dense": {
+          "audits": 841128,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 165541360,
+          "proxy": 48578560,
+          "rounds": 1314
+        },
+        "middle": {
+          "audits": 973654,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 61,
+          "more": 67,
+          "price": 165622680,
+          "proxy": 57057280,
+          "rounds": 448
+        }
+      },
+      "opposite": {
+        "bound": {
+          "audits": 12070200,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1232212880,
+          "proxy": 5242880,
+          "rounds": 798
+        },
+        "dense": {
+          "audits": 12070200,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1232212880,
+          "proxy": 5242880,
+          "rounds": 798
+        },
+        "middle": {
+          "audits": 12070200,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1232212880,
+          "proxy": 5242880,
+          "rounds": 798
+        }
+      },
+      "positive": {
+        "bound": {
+          "audits": 1153346,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 38,
+          "more": 90,
+          "price": 193751640,
+          "proxy": 68567040,
+          "rounds": 394
+        },
+        "dense": {
+          "audits": 861301,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 169735340,
+          "proxy": 49930240,
+          "rounds": 1347
+        },
+        "middle": {
+          "audits": 963392,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 77,
+          "more": 51,
+          "price": 163982080,
+          "proxy": 56442880,
+          "rounds": 448
+        }
+      },
+      "reversed": {
+        "bound": {
+          "audits": 1160882,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 39,
+          "more": 89,
+          "price": 195296760,
+          "proxy": 69058560,
+          "rounds": 406
+        },
+        "dense": {
+          "audits": 876998,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 172822120,
+          "proxy": 50872320,
+          "rounds": 1370
+        },
+        "middle": {
+          "audits": 982007,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 81,
+          "more": 47,
+          "price": 167390460,
+          "proxy": 57589760,
+          "rounds": 464
+        }
+      },
+      "shift": {
+        "bound": {
+          "audits": 11895020,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 26,
+          "more": 102,
+          "price": 1277534440,
+          "proxy": 68157440,
+          "rounds": 795
+        },
+        "dense": {
+          "audits": 12645400,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1323804400,
+          "proxy": 26214400,
+          "rounds": 1322
+        },
+        "middle": {
+          "audits": 11895020,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 29,
+          "more": 99,
+          "price": 1256562920,
+          "proxy": 47185920,
+          "rounds": 795
+        }
+      },
+      "untrusted": {
+        "bound": {
+          "audits": 1146821,
+          "bad": 128,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 128,
+          "price": 192439540,
+          "proxy": 68157440,
+          "rounds": 384
+        },
+        "dense": {
+          "audits": 482786,
+          "bad": 128,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 92835520,
+          "proxy": 25681920,
+          "rounds": 755
+        },
+        "middle": {
+          "audits": 819371,
+          "bad": 128,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 128,
+          "price": 138723020,
+          "proxy": 47185920,
+          "rounds": 384
+        }
+      }
+    },
+    "shard": 0,
+    "version": [
+      3,
+      14,
+      4
+    ]
+  },
+  {
+    "count": 128,
+    "data": {
+      "constant": {
+        "bound": {
+          "audits": 12142540,
+          "bad": 0,
+          "change": 1,
+          "disagreement": 128,
+          "less": 19,
+          "more": 108,
+          "price": 1301894920,
+          "proxy": 67665920,
+          "rounds": 799
+        },
+        "dense": {
+          "audits": 12265420,
+          "bad": 1,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1260343720,
+          "proxy": 10526720,
+          "rounds": 931
+        },
+        "middle": {
+          "audits": 11782600,
+          "bad": 2,
+          "change": 3,
+          "disagreement": 128,
+          "less": 23,
+          "more": 104,
+          "price": 1244918240,
+          "proxy": 46858240,
+          "rounds": 792
+        }
+      },
+      "fair": {
+        "bound": {
+          "audits": 81920,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 11392000,
+          "proxy": 0,
+          "rounds": 128
+        },
+        "dense": {
+          "audits": 81920,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 11392000,
+          "proxy": 0,
+          "rounds": 128
+        },
+        "middle": {
+          "audits": 81920,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 11392000,
+          "proxy": 0,
+          "rounds": 128
+        }
+      },
+      "inflated": {
+        "bound": {
+          "audits": 1150438,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 22,
+          "more": 106,
+          "price": 192933160,
+          "proxy": 68239360,
+          "rounds": 386
+        },
+        "dense": {
+          "audits": 804175,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 157888460,
+          "proxy": 46120960,
+          "rounds": 1254
+        },
+        "middle": {
+          "audits": 929838,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 63,
+          "more": 65,
+          "price": 157832920,
+          "proxy": 54149120,
+          "rounds": 428
+        }
+      },
+      "opposite": {
+        "bound": {
+          "audits": 11494120,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1174329880,
+          "proxy": 5242880,
+          "rounds": 787
+        },
+        "dense": {
+          "audits": 11494120,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1174329880,
+          "proxy": 5242880,
+          "rounds": 787
+        },
+        "middle": {
+          "audits": 11494120,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1174329880,
+          "proxy": 5242880,
+          "rounds": 787
+        }
+      },
+      "positive": {
+        "bound": {
+          "audits": 1154291,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 41,
+          "more": 87,
+          "price": 193912100,
+          "proxy": 68608000,
+          "rounds": 395
+        },
+        "dense": {
+          "audits": 883352,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 174051160,
+          "proxy": 51240960,
+          "rounds": 1379
+        },
+        "middle": {
+          "audits": 993723,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 76,
+          "more": 52,
+          "price": 169158380,
+          "proxy": 58286080,
+          "rounds": 460
+        }
+      },
+      "reversed": {
+        "bound": {
+          "audits": 1150677,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 39,
+          "more": 89,
+          "price": 193154940,
+          "proxy": 68362240,
+          "rounds": 389
+        },
+        "dense": {
+          "audits": 876313,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 172687660,
+          "proxy": 50831360,
+          "rounds": 1369
+        },
+        "middle": {
+          "audits": 991631,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 68,
+          "more": 60,
+          "price": 168742260,
+          "proxy": 58204160,
+          "rounds": 455
+        }
+      },
+      "shift": {
+        "bound": {
+          "audits": 12542560,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 12,
+          "more": 116,
+          "price": 1342613440,
+          "proxy": 68157440,
+          "rounds": 808
+        },
+        "dense": {
+          "audits": 11987400,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1257679400,
+          "proxy": 26214400,
+          "rounds": 1309
+        },
+        "middle": {
+          "audits": 12593980,
+          "bad": 1,
+          "change": 1,
+          "disagreement": 128,
+          "less": 10,
+          "more": 118,
+          "price": 1326808920,
+          "proxy": 47185920,
+          "rounds": 809
+        }
+      },
+      "untrusted": {
+        "bound": {
+          "audits": 1145973,
+          "bad": 128,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 128,
+          "price": 192354740,
+          "proxy": 68157440,
+          "rounds": 384
+        },
+        "dense": {
+          "audits": 484571,
+          "bad": 128,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 93079980,
+          "proxy": 25722880,
+          "rounds": 756
+        },
+        "middle": {
+          "audits": 819694,
+          "bad": 128,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 128,
+          "price": 138755320,
+          "proxy": 47185920,
+          "rounds": 384
+        }
+      }
+    },
+    "shard": 1,
+    "version": [
+      3,
+      12,
+      3
+    ]
+  },
+  {
+    "count": 128,
+    "data": {
+      "constant": {
+        "bound": {
+          "audits": 11895020,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 18,
+          "more": 110,
+          "price": 1277534440,
+          "proxy": 68157440,
+          "rounds": 795
+        },
+        "dense": {
+          "audits": 12008320,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1234574680,
+          "proxy": 10567680,
+          "rounds": 927
+        },
+        "middle": {
+          "audits": 11854060,
+          "bad": 1,
+          "change": 1,
+          "disagreement": 128,
+          "less": 18,
+          "more": 110,
+          "price": 1252441920,
+          "proxy": 47185920,
+          "rounds": 794
+        }
+      },
+      "fair": {
+        "bound": {
+          "audits": 81920,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 11392000,
+          "proxy": 0,
+          "rounds": 128
+        },
+        "dense": {
+          "audits": 81920,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 11392000,
+          "proxy": 0,
+          "rounds": 128
+        },
+        "middle": {
+          "audits": 81920,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 11392000,
+          "proxy": 0,
+          "rounds": 128
+        }
+      },
+      "inflated": {
+        "bound": {
+          "audits": 1146685,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 29,
+          "more": 99,
+          "price": 192425940,
+          "proxy": 68157440,
+          "rounds": 384
+        },
+        "dense": {
+          "audits": 813687,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 159895020,
+          "proxy": 46776320,
+          "rounds": 1270
+        },
+        "middle": {
+          "audits": 934672,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 63,
+          "more": 65,
+          "price": 158750920,
+          "proxy": 54558720,
+          "rounds": 429
+        }
+      },
+      "opposite": {
+        "bound": {
+          "audits": 11751220,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1200164880,
+          "proxy": 5242880,
+          "rounds": 792
+        },
+        "dense": {
+          "audits": 11751220,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1200164880,
+          "proxy": 5242880,
+          "rounds": 792
+        },
+        "middle": {
+          "audits": 11751220,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1200164880,
+          "proxy": 5242880,
+          "rounds": 792
+        }
+      },
+      "positive": {
+        "bound": {
+          "audits": 1155824,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 30,
+          "more": 98,
+          "price": 194329240,
+          "proxy": 68771840,
+          "rounds": 399
+        },
+        "dense": {
+          "audits": 846105,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 166632700,
+          "proxy": 48947200,
+          "rounds": 1323
+        },
+        "middle": {
+          "audits": 953715,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 79,
+          "more": 49,
+          "price": 162399980,
+          "proxy": 55828480,
+          "rounds": 448
+        }
+      },
+      "reversed": {
+        "bound": {
+          "audits": 1161716,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 46,
+          "more": 82,
+          "price": 195380160,
+          "proxy": 69058560,
+          "rounds": 406
+        },
+        "dense": {
+          "audits": 890237,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 175399260,
+          "proxy": 51650560,
+          "rounds": 1389
+        },
+        "middle": {
+          "audits": 1008049,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 71,
+          "more": 57,
+          "price": 171883060,
+          "proxy": 59228160,
+          "rounds": 474
+        }
+      },
+      "shift": {
+        "bound": {
+          "audits": 11926400,
+          "bad": 1,
+          "change": 2,
+          "disagreement": 128,
+          "less": 18,
+          "more": 110,
+          "price": 1280672440,
+          "proxy": 68157440,
+          "rounds": 795
+        },
+        "dense": {
+          "audits": 11925520,
+          "bad": 1,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1251466400,
+          "proxy": 26214400,
+          "rounds": 1308
+        },
+        "middle": {
+          "audits": 11915940,
+          "bad": 1,
+          "change": 2,
+          "disagreement": 128,
+          "less": 18,
+          "more": 110,
+          "price": 1258654920,
+          "proxy": 47185920,
+          "rounds": 795
+        }
+      },
+      "untrusted": {
+        "bound": {
+          "audits": 1146409,
+          "bad": 128,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 128,
+          "price": 192398340,
+          "proxy": 68157440,
+          "rounds": 384
+        },
+        "dense": {
+          "audits": 485362,
+          "bad": 128,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 93356960,
+          "proxy": 25845760,
+          "rounds": 759
+        },
+        "middle": {
+          "audits": 819010,
+          "bad": 128,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 128,
+          "price": 138686920,
+          "proxy": 47185920,
+          "rounds": 384
+        }
+      }
+    },
+    "shard": 2,
+    "version": [
+      3,
+      14,
+      4
+    ]
+  },
+  {
+    "count": 128,
+    "data": {
+      "constant": {
+        "bound": {
+          "audits": 11617880,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 17,
+          "more": 110,
+          "price": 1249178920,
+          "proxy": 67665920,
+          "rounds": 789
+        },
+        "dense": {
+          "audits": 11782600,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1212075560,
+          "proxy": 10690560,
+          "rounds": 925
+        },
+        "middle": {
+          "audits": 11699800,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 15,
+          "more": 112,
+          "price": 1236613240,
+          "proxy": 46858240,
+          "rounds": 791
+        }
+      },
+      "fair": {
+        "bound": {
+          "audits": 81920,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 11392000,
+          "proxy": 0,
+          "rounds": 128
+        },
+        "dense": {
+          "audits": 81920,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 11392000,
+          "proxy": 0,
+          "rounds": 128
+        },
+        "middle": {
+          "audits": 81920,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 11392000,
+          "proxy": 0,
+          "rounds": 128
+        }
+      },
+      "inflated": {
+        "bound": {
+          "audits": 1149786,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 25,
+          "more": 103,
+          "price": 193065840,
+          "proxy": 68362240,
+          "rounds": 389
+        },
+        "dense": {
+          "audits": 827844,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 162893760,
+          "proxy": 47759360,
+          "rounds": 1294
+        },
+        "middle": {
+          "audits": 960203,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 57,
+          "more": 71,
+          "price": 163333380,
+          "proxy": 56238080,
+          "rounds": 443
+        }
+      },
+      "opposite": {
+        "bound": {
+          "audits": 11740760,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1199118880,
+          "proxy": 5242880,
+          "rounds": 792
+        },
+        "dense": {
+          "audits": 11740760,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1199118880,
+          "proxy": 5242880,
+          "rounds": 792
+        },
+        "middle": {
+          "audits": 11740760,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1199118880,
+          "proxy": 5242880,
+          "rounds": 792
+        }
+      },
+      "positive": {
+        "bound": {
+          "audits": 1161384,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 29,
+          "more": 99,
+          "price": 195346960,
+          "proxy": 69058560,
+          "rounds": 406
+        },
+        "dense": {
+          "audits": 861872,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 169792440,
+          "proxy": 49930240,
+          "rounds": 1347
+        },
+        "middle": {
+          "audits": 965690,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 80,
+          "more": 48,
+          "price": 164559760,
+          "proxy": 56565760,
+          "rounds": 457
+        }
+      },
+      "reversed": {
+        "bound": {
+          "audits": 1154616,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 48,
+          "more": 80,
+          "price": 194010560,
+          "proxy": 68648960,
+          "rounds": 396
+        },
+        "dense": {
+          "audits": 903561,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 178248740,
+          "proxy": 52592640,
+          "rounds": 1412
+        },
+        "middle": {
+          "audits": 1008454,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 79,
+          "more": 49,
+          "price": 171830480,
+          "proxy": 59310080,
+          "rounds": 467
+        }
+      },
+      "shift": {
+        "bound": {
+          "audits": 11740760,
+          "bad": 2,
+          "change": 1,
+          "disagreement": 128,
+          "less": 14,
+          "more": 114,
+          "price": 1262033440,
+          "proxy": 68157440,
+          "rounds": 792
+        },
+        "dense": {
+          "audits": 12038820,
+          "bad": 1,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1262846400,
+          "proxy": 26214400,
+          "rounds": 1310
+        },
+        "middle": {
+          "audits": 11678880,
+          "bad": 2,
+          "change": 1,
+          "disagreement": 128,
+          "less": 15,
+          "more": 113,
+          "price": 1234848920,
+          "proxy": 47185920,
+          "rounds": 791
+        }
+      },
+      "untrusted": {
+        "bound": {
+          "audits": 1145392,
+          "bad": 128,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 128,
+          "price": 192296640,
+          "proxy": 68157440,
+          "rounds": 384
+        },
+        "dense": {
+          "audits": 487063,
+          "bad": 128,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 93724940,
+          "proxy": 25968640,
+          "rounds": 762
+        },
+        "middle": {
+          "audits": 818572,
+          "bad": 128,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 128,
+          "price": 138643120,
+          "proxy": 47185920,
+          "rounds": 384
+        }
+      }
+    },
+    "shard": 3,
+    "version": [
+      3,
+      14,
+      4
+    ]
+  },
+  {
+    "count": 128,
+    "data": {
+      "constant": {
+        "bound": {
+          "audits": 11669300,
+          "bad": 1,
+          "change": 1,
+          "disagreement": 128,
+          "less": 19,
+          "more": 109,
+          "price": 1254837440,
+          "proxy": 68157440,
+          "rounds": 790
+        },
+        "dense": {
+          "audits": 11730300,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1206713640,
+          "proxy": 10608640,
+          "rounds": 923
+        },
+        "middle": {
+          "audits": 11813100,
+          "bad": 1,
+          "change": 1,
+          "disagreement": 128,
+          "less": 18,
+          "more": 110,
+          "price": 1248320920,
+          "proxy": 47185920,
+          "rounds": 793
+        }
+      },
+      "fair": {
+        "bound": {
+          "audits": 81920,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 11392000,
+          "proxy": 0,
+          "rounds": 128
+        },
+        "dense": {
+          "audits": 81920,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 11392000,
+          "proxy": 0,
+          "rounds": 128
+        },
+        "middle": {
+          "audits": 81920,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 11392000,
+          "proxy": 0,
+          "rounds": 128
+        }
+      },
+      "inflated": {
+        "bound": {
+          "audits": 1147056,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 18,
+          "more": 110,
+          "price": 192463040,
+          "proxy": 68157440,
+          "rounds": 384
+        },
+        "dense": {
+          "audits": 807062,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 158638880,
+          "proxy": 46407680,
+          "rounds": 1261
+        },
+        "middle": {
+          "audits": 934922,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 62,
+          "more": 66,
+          "price": 158775920,
+          "proxy": 54558720,
+          "rounds": 429
+        }
+      },
+      "opposite": {
+        "bound": {
+          "audits": 12049280,
+          "bad": 2,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1230120880,
+          "proxy": 5242880,
+          "rounds": 798
+        },
+        "dense": {
+          "audits": 12049280,
+          "bad": 2,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1230120880,
+          "proxy": 5242880,
+          "rounds": 798
+        },
+        "middle": {
+          "audits": 12049280,
+          "bad": 2,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1230120880,
+          "proxy": 5242880,
+          "rounds": 798
+        }
+      },
+      "positive": {
+        "bound": {
+          "audits": 1151987,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 42,
+          "more": 86,
+          "price": 193549780,
+          "proxy": 68526080,
+          "rounds": 393
+        },
+        "dense": {
+          "audits": 894240,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 176393200,
+          "proxy": 52019200,
+          "rounds": 1398
+        },
+        "middle": {
+          "audits": 1003660,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 77,
+          "more": 51,
+          "price": 170964360,
+          "proxy": 59023360,
+          "rounds": 463
+        }
+      },
+      "reversed": {
+        "bound": {
+          "audits": 1154783,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 43,
+          "more": 85,
+          "price": 193961300,
+          "proxy": 68608000,
+          "rounds": 395
+        },
+        "dense": {
+          "audits": 879590,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 173279200,
+          "proxy": 50995200,
+          "rounds": 1373
+        },
+        "middle": {
+          "audits": 985299,
+          "bad": 0,
+          "change": 0,
+          "disagreement": 0,
+          "less": 76,
+          "more": 52,
+          "price": 167683500,
+          "proxy": 57753600,
+          "rounds": 456
+        }
+      },
+      "shift": {
+        "bound": {
+          "audits": 11617880,
+          "bad": 1,
+          "change": 0,
+          "disagreement": 128,
+          "less": 19,
+          "more": 109,
+          "price": 1249670440,
+          "proxy": 68157440,
+          "rounds": 789
+        },
+        "dense": {
+          "audits": 11854060,
+          "bad": 1,
+          "change": 0,
+          "disagreement": 128,
+          "less": 0,
+          "more": 0,
+          "price": 1244270400,
+          "proxy": 26214400,
+          "rounds": 1306
+        },
+        "middle": {
+          "audits": 11545540,
+          "bad": 1,
+          "change": 0,
+          "disagreement": 128,
+          "less": 19,
+          "more": 109,
+          "price": 1221439920,
+          "proxy": 47185920,
+          "rounds": 788
+        }
+      },
+      "untrusted": {
+        "bound": {
+          "audits": 1146978,
+          "bad": 128,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 128,
+          "price": 192455240,
+          "proxy": 68157440,
+          "rounds": 384
+        },
+        "dense": {
+          "audits": 485889,
+          "bad": 128,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 0,
+          "price": 93409660,
+          "proxy": 25845760,
+          "rounds": 759
+        },
+        "middle": {
+          "audits": 819762,
+          "bad": 128,
+          "change": 0,
+          "disagreement": 0,
+          "less": 0,
+          "more": 128,
+          "price": 138762120,
+          "proxy": 47185920,
+          "rounds": 384
+        }
+      }
+    },
+    "shard": 4,
+    "version": [
+      3,
+      12,
+      3
+    ]
+  }
+]

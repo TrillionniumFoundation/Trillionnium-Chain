@@ -1,0 +1,336 @@
+{
+  "fee": 250,
+  "panels": 640,
+  "payment": false,
+  "production": false,
+  "totals": {
+    "constant": {
+      "bound": {
+        "audits": 59189260,
+        "bad": 1,
+        "break_even_fee": "11389268/3325",
+        "change": 3,
+        "disagreement": 640,
+        "extra_cents": 211160360,
+        "less": 90,
+        "more": 547,
+        "price": 6357413640,
+        "proxy": 339312640,
+        "rounds": 3967
+      },
+      "dense": {
+        "audits": 59774920,
+        "bad": 2,
+        "break_even_fee": null,
+        "change": 0,
+        "disagreement": 640,
+        "extra_cents": 0,
+        "less": 0,
+        "more": 0,
+        "price": 6146253280,
+        "proxy": 52961280,
+        "rounds": 4632
+      },
+      "middle": {
+        "audits": 58973120,
+        "bad": 5,
+        "break_even_fee": "5090264/3345",
+        "change": 7,
+        "disagreement": 640,
+        "extra_cents": 85080280,
+        "less": 90,
+        "more": 547,
+        "price": 6231333560,
+        "proxy": 234946560,
+        "rounds": 3963
+      }
+    },
+    "fair": {
+      "bound": {
+        "audits": 409600,
+        "bad": 0,
+        "break_even_fee": null,
+        "change": 0,
+        "disagreement": 0,
+        "extra_cents": 0,
+        "less": 0,
+        "more": 0,
+        "price": 56960000,
+        "proxy": 0,
+        "rounds": 640
+      },
+      "dense": {
+        "audits": 409600,
+        "bad": 0,
+        "break_even_fee": null,
+        "change": 0,
+        "disagreement": 0,
+        "extra_cents": 0,
+        "less": 0,
+        "more": 0,
+        "price": 56960000,
+        "proxy": 0,
+        "rounds": 640
+      },
+      "middle": {
+        "audits": 409600,
+        "bad": 0,
+        "break_even_fee": null,
+        "change": 0,
+        "disagreement": 0,
+        "extra_cents": 0,
+        "less": 0,
+        "more": 0,
+        "price": 56960000,
+        "proxy": 0,
+        "rounds": 640
+      }
+    },
+    "inflated": {
+      "bound": {
+        "audits": 5744278,
+        "bad": 0,
+        "break_even_fee": "4511234/7435",
+        "change": 0,
+        "disagreement": 0,
+        "extra_cents": 159149040,
+        "less": 123,
+        "more": 517,
+        "price": 964006520,
+        "proxy": 341278720,
+        "rounds": 1932
+      },
+      "dense": {
+        "audits": 4093896,
+        "bad": 0,
+        "break_even_fee": null,
+        "change": 0,
+        "disagreement": 0,
+        "extra_cents": 0,
+        "less": 0,
+        "more": 0,
+        "price": 804857480,
+        "proxy": 235642880,
+        "rounds": 6393
+      },
+      "middle": {
+        "audits": 4733289,
+        "bad": 0,
+        "break_even_fee": "5242917/21080",
+        "change": 0,
+        "disagreement": 0,
+        "extra_cents": -541660,
+        "less": 306,
+        "more": 334,
+        "price": 804315820,
+        "proxy": 276561920,
+        "rounds": 2177
+      }
+    },
+    "opposite": {
+      "bound": {
+        "audits": 59105580,
+        "bad": 2,
+        "break_even_fee": null,
+        "change": 0,
+        "disagreement": 640,
+        "extra_cents": 0,
+        "less": 0,
+        "more": 0,
+        "price": 6035947400,
+        "proxy": 26214400,
+        "rounds": 3967
+      },
+      "dense": {
+        "audits": 59105580,
+        "bad": 2,
+        "break_even_fee": null,
+        "change": 0,
+        "disagreement": 640,
+        "extra_cents": 0,
+        "less": 0,
+        "more": 0,
+        "price": 6035947400,
+        "proxy": 26214400,
+        "rounds": 3967
+      },
+      "middle": {
+        "audits": 59105580,
+        "bad": 2,
+        "break_even_fee": null,
+        "change": 0,
+        "disagreement": 640,
+        "extra_cents": 0,
+        "less": 0,
+        "more": 0,
+        "price": 6035947400,
+        "proxy": 26214400,
+        "rounds": 3967
+      }
+    },
+    "positive": {
+      "bound": {
+        "audits": 5776832,
+        "bad": 0,
+        "break_even_fee": "11722994/24035",
+        "change": 0,
+        "disagreement": 0,
+        "extra_cents": 114284880,
+        "less": 180,
+        "more": 460,
+        "price": 970889720,
+        "proxy": 343531520,
+        "rounds": 1987
+      },
+      "dense": {
+        "audits": 4346870,
+        "bad": 0,
+        "break_even_fee": null,
+        "change": 0,
+        "disagreement": 0,
+        "extra_cents": 0,
+        "less": 0,
+        "more": 0,
+        "price": 856604840,
+        "proxy": 252067840,
+        "rounds": 6794
+      },
+      "middle": {
+        "audits": 4880180,
+        "bad": 0,
+        "break_even_fee": "2185243/11295",
+        "change": 0,
+        "disagreement": 0,
+        "extra_cents": -25540280,
+        "less": 389,
+        "more": 251,
+        "price": 831064560,
+        "proxy": 286146560,
+        "rounds": 2276
+      }
+    },
+    "reversed": {
+      "bound": {
+        "audits": 5782674,
+        "bad": 0,
+        "break_even_fee": "11119587/24605",
+        "change": 0,
+        "disagreement": 0,
+        "extra_cents": 99366740,
+        "less": 215,
+        "more": 425,
+        "price": 971803720,
+        "proxy": 343736320,
+        "rounds": 1992
+      },
+      "dense": {
+        "audits": 4426699,
+        "bad": 0,
+        "break_even_fee": null,
+        "change": 0,
+        "disagreement": 0,
+        "extra_cents": 0,
+        "less": 0,
+        "more": 0,
+        "price": 872436980,
+        "proxy": 256942080,
+        "rounds": 6913
+      },
+      "middle": {
+        "audits": 4975440,
+        "bad": 0,
+        "break_even_fee": "4500889/22985",
+        "change": 0,
+        "disagreement": 0,
+        "extra_cents": -24907220,
+        "less": 375,
+        "more": 265,
+        "price": 847529760,
+        "proxy": 292085760,
+        "rounds": 2316
+      }
+    },
+    "shift": {
+      "bound": {
+        "audits": 59722620,
+        "bad": 4,
+        "break_even_fee": "342143/644",
+        "change": 3,
+        "disagreement": 640,
+        "extra_cents": 72457200,
+        "less": 89,
+        "more": 551,
+        "price": 6412524200,
+        "proxy": 340787200,
+        "rounds": 3979
+      },
+      "dense": {
+        "audits": 60451200,
+        "bad": 3,
+        "break_even_fee": null,
+        "change": 0,
+        "disagreement": 640,
+        "extra_cents": 0,
+        "less": 0,
+        "more": 0,
+        "price": 6340067000,
+        "proxy": 131072000,
+        "rounds": 6555
+      },
+      "middle": {
+        "audits": 59629360,
+        "bad": 5,
+        "break_even_fee": "226736/2577",
+        "change": 4,
+        "disagreement": 640,
+        "extra_cents": -41751400,
+        "less": 91,
+        "more": 549,
+        "price": 6298315600,
+        "proxy": 235929600,
+        "rounds": 3978
+      }
+    },
+    "untrusted": {
+      "bound": {
+        "audits": 5731573,
+        "bad": 640,
+        "break_even_fee": "27115622/9355",
+        "change": 0,
+        "disagreement": 0,
+        "extra_cents": 495537440,
+        "less": 0,
+        "more": 640,
+        "price": 961944500,
+        "proxy": 340787200,
+        "rounds": 1920
+      },
+      "dense": {
+        "audits": 2425671,
+        "bad": 640,
+        "break_even_fee": null,
+        "change": 0,
+        "disagreement": 0,
+        "extra_cents": 0,
+        "less": 0,
+        "more": 0,
+        "price": 466407060,
+        "proxy": 129064960,
+        "rounds": 3791
+      },
+      "middle": {
+        "audits": 4096409,
+        "bad": 640,
+        "break_even_fee": "13696922/9355",
+        "change": 0,
+        "disagreement": 0,
+        "extra_cents": 227163440,
+        "less": 0,
+        "more": 640,
+        "price": 693570500,
+        "proxy": 235929600,
+        "rounds": 1920
+      }
+    }
+  }
+}
