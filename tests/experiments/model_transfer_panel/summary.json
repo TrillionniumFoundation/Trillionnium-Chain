@@ -1,0 +1,108 @@
+{
+  "decisions": {
+    "continue": {
+      "accuracy_conditions": false,
+      "both_confirmed": true,
+      "improvement_over_rule": false,
+      "pass_panel": false
+    },
+    "masked": {
+      "accuracy_conditions": false,
+      "both_confirmed": true,
+      "improvement_over_rule": false,
+      "pass_panel": false
+    },
+    "new": {
+      "accuracy_conditions": false,
+      "both_confirmed": true,
+      "improvement_over_rule": false,
+      "pass_panel": false
+    },
+    "replay": {
+      "accuracy_conditions": false,
+      "both_confirmed": true,
+      "improvement_over_rule": false,
+      "pass_panel": false
+    }
+  },
+  "detail_digest": "3815974295a608226bc0551bf25a612d24b185271729b392759985e58d86c351",
+  "final_use": null,
+  "independent_gain": null,
+  "native": {
+    "blocks": 1520,
+    "bytes_per_trial": 9412968,
+    "distinct_histories": 3,
+    "elapsed_ns": [
+      38079187695,
+      39680833763,
+      46062529710,
+      41565100548,
+      38189394092,
+      38537790982,
+      36514959393,
+      39837874168
+    ],
+    "first_release": "edfa256800e6d5567514baae12734423bc6bac413fbf36342ff9cac8166af987",
+    "genesis": "b42ffa8163be3adc8a6b550ddf62acb38bd20d1e3593cf3352f1089e8e5e1701",
+    "independent_histories": null,
+    "network": "d7794bf0acb396b060c589281cc9243477892c8f36834ba65fc7a35098eead2e",
+    "reopened_pairs": 16,
+    "schedules": [
+      [
+        "legacy",
+        "new"
+      ],
+      [
+        "legacy",
+        "replay"
+      ],
+      [
+        "legacy",
+        "continue"
+      ],
+      [
+        "legacy",
+        "masked"
+      ],
+      [
+        "authenticated_v1",
+        "masked"
+      ],
+      [
+        "authenticated_v1",
+        "continue"
+      ],
+      [
+        "authenticated_v1",
+        "replay"
+      ],
+      [
+        "authenticated_v1",
+        "new"
+      ]
+    ],
+    "successor_releases": {
+      "continue": "7b16949e927690b841ec6b1e4e4f2ab4c44dcba7e8b4f060add0cbcd856821c5",
+      "masked": "87969bf45faaaad799cedcd385f966a4643976daaac7172782ade64593a70e1a",
+      "new": "edb823e045acdc100ff94352144df2fae256a59d5cd2778dcb99c3cf6b3ea045",
+      "replay": "7b16949e927690b841ec6b1e4e4f2ab4c44dcba7e8b4f060add0cbcd856821c5"
+    },
+    "trials": 8
+  },
+  "panel": {
+    "also_fit": 24,
+    "also_fit_distinct": 18,
+    "base_names": 576,
+    "equal_feature_pairs": 212,
+    "extra_repetitions": 208,
+    "fit_unique_features": 72,
+    "name_overlap": 0,
+    "rows": 2304,
+    "sha256": "b6ee208e48aac70c0866227516c995e1317f171056edbbc3d631a750f0b4cb96",
+    "source_overlap": 0,
+    "unique_features": 2096
+  },
+  "primary": "masked",
+  "production_activation": false,
+  "verified_training_earning": null
+}
