@@ -3,9 +3,12 @@
 This directory retains the **ordinary source and test slice** of original Chain
 `feature/chain-trace-useful-learning-20261214` commit
 `f1c354e86cd016b27ef607189ad21142ce8a0ef1`. The merge keeps that original source
-in its ancestry. The fourteen Python source/test files and one legacy transport
-source fixture are byte-exact to that original tree. This is a reproducible
-research component, **not** an active Chain learner or an owner-authority grant.
+in its ancestry. At the original ancestry merge, the fourteen Python
+source/test files and one legacy transport source fixture were byte-exact to
+that original tree. The separately qualified successor below changes only
+the exposure-set computation in `useful_learning_gate.py`; all other selected
+original source/fixture bytes are unchanged. This is a reproducible research
+component, **not** an active Chain learner or an owner-authority grant.
 
 The reference implements bounded paired-episode statistical transitions and an
 optional immutable object representation using the existing native checkpoint
@@ -47,6 +50,40 @@ file is source-only, fixed SHA-256
 `54f79e2cf54d424b914dacc81fc08dcd02dc0235930a3fb24ee1d14701bdeb02`;
 the original tests execute its pure V1 transport definitions to establish
 refusal by the V2 profile. No V1 ledger is migrated or reinitialized.
+
+## Reviewed ordinary research successor
+
+Original Cell-utility branch tip `81e71b4ab99606a5aff45c1aeb971f53c381f94d`
+is preserved by a separate normal ancestry merge. The one active learning
+source change hoists the unchanged union of exposed, training and calibration
+roots outside the challenge group loop:
+`useful_learning_gate.py` original Git blob
+`874493d788e764ee424b13b06ae39f28b0d3598a` →
+`ebce7b5e4cd81be01aae27430dae160630812974`.
+No exposure identity, set membership, budget, refusal or authority rule changes.
+
+- Latest exact pure exposure/budget gate 22/22, 0 failed/skipped:
+  SHA-256 `2eb87003a21dcfc61735b90351166df82417293bc6eaa87e96adf7530b862212`.
+- Whole original 90 research tests rerun with **only** that source change and
+  the same exact current native checkpoint executable above: **90/90**,
+  0 failed/skipped, 18.615 seconds, Pocket4 durable job
+  `1a2b060941d-d253-2bb55` exit 0 (one CPU quota, 1 GiB memory, no swap).
+  SHA-256 `06ec034944eec5c357a8cf6de6bfdb4927fdba3f26f9abd1f8ba7377150dd87d`.
+
+The same successor retains the original source/test/doc of the independent
+[selected-coalition attribution research](../../formal/pon-nakamoto-v1/ADOPTED_ATTRIBUTION.md).
+Its current exact formal source/schema dependencies match the donor and all
+94 original selected attribution, model attribution, service settlement and
+reward-budget **synthetic research** controls passed independently
+(SHA-256 `51385ed3b9586c6dc6360f07a4b124e7fbf6fcb179fa2d95bebed82cec6f3e5b`).
+The signed marginal values and dimensionless diagnostics do not establish actual
+adoption, authority, payment or production qualification. The historical
+panel descriptions and unqualified source inputs referenced by the original
+research note remain in their original ancestry; they are not active data here.
+
+No additional historical proof/model artifacts, research result packages,
+branch-specific hosted workflow, private raw data or HIA material are activated
+by this successor.
 
 ## Reproduce in a disposable checkout
 
