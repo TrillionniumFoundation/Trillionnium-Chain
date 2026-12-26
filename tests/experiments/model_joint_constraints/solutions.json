@@ -1,0 +1,354 @@
+{
+  "arms": {
+    "grammar": {
+      "checks": [
+        [
+          1,
+          {
+            "contrast_limits": [
+              2,
+              2,
+              2
+            ],
+            "grammar": -2,
+            "history": -10
+          }
+        ],
+        [
+          2,
+          {
+            "contrast_limits": [
+              4,
+              4,
+              4
+            ],
+            "grammar": 0,
+            "history": -16
+          }
+        ],
+        [
+          4,
+          {
+            "contrast_limits": [
+              8,
+              8,
+              8
+            ],
+            "grammar": 0,
+            "history": -24
+          }
+        ],
+        [
+          8,
+          {
+            "contrast_limits": [
+              16,
+              16,
+              16
+            ],
+            "grammar": 8,
+            "history": -64
+          }
+        ]
+      ],
+      "constraints": 1584,
+      "rows": [
+        [],
+        [
+          [
+            28,
+            -16
+          ],
+          [
+            130,
+            -16
+          ],
+          [
+            256,
+            -3
+          ]
+        ],
+        [
+          [
+            81,
+            16
+          ],
+          [
+            245,
+            16
+          ],
+          [
+            256,
+            -3
+          ]
+        ]
+      ],
+      "scipy_status": 0,
+      "selected_scale": 8,
+      "status": "found",
+      "variables": 1031
+    },
+    "history": {
+      "checks": [
+        [
+          1,
+          {
+            "contrast_limits": [
+              0,
+              0,
+              0
+            ],
+            "grammar": 0,
+            "history": 0
+          }
+        ],
+        [
+          2,
+          {
+            "contrast_limits": [
+              0,
+              0,
+              0
+            ],
+            "grammar": 0,
+            "history": 0
+          }
+        ],
+        [
+          4,
+          {
+            "contrast_limits": [
+              0,
+              1,
+              1
+            ],
+            "grammar": -9,
+            "history": -8
+          }
+        ],
+        [
+          8,
+          {
+            "contrast_limits": [
+              1,
+              1,
+              1
+            ],
+            "grammar": -15,
+            "history": 2
+          }
+        ]
+      ],
+      "constraints": 1586,
+      "rows": [
+        [],
+        [
+          [
+            35,
+            1
+          ],
+          [
+            56,
+            -1
+          ],
+          [
+            64,
+            -1
+          ],
+          [
+            73,
+            1
+          ],
+          [
+            147,
+            1
+          ],
+          [
+            157,
+            -1
+          ],
+          [
+            220,
+            -1
+          ]
+        ],
+        [
+          [
+            73,
+            1
+          ],
+          [
+            132,
+            -1
+          ],
+          [
+            147,
+            1
+          ],
+          [
+            166,
+            1
+          ],
+          [
+            217,
+            -1
+          ],
+          [
+            222,
+            -1
+          ],
+          [
+            256,
+            1
+          ]
+        ]
+      ],
+      "scipy_status": 0,
+      "selected_scale": 8,
+      "status": "found",
+      "variables": 1031
+    },
+    "joint": {
+      "checks": [
+        [
+          1,
+          {
+            "contrast_limits": [
+              2,
+              2,
+              2
+            ],
+            "grammar": -2,
+            "history": -2
+          }
+        ],
+        [
+          2,
+          {
+            "contrast_limits": [
+              4,
+              4,
+              4
+            ],
+            "grammar": 0,
+            "history": -3
+          }
+        ],
+        [
+          4,
+          {
+            "contrast_limits": [
+              8,
+              8,
+              8
+            ],
+            "grammar": 0,
+            "history": -3
+          }
+        ],
+        [
+          8,
+          {
+            "contrast_limits": [
+              16,
+              16,
+              16
+            ],
+            "grammar": 8,
+            "history": 6
+          }
+        ]
+      ],
+      "constraints": 1634,
+      "rows": [
+        [],
+        [
+          [
+            28,
+            -16
+          ],
+          [
+            86,
+            -1
+          ],
+          [
+            130,
+            -16
+          ],
+          [
+            220,
+            -4
+          ],
+          [
+            256,
+            -3
+          ]
+        ],
+        [
+          [
+            7,
+            -3
+          ],
+          [
+            81,
+            16
+          ],
+          [
+            86,
+            -1
+          ],
+          [
+            104,
+            -7
+          ],
+          [
+            147,
+            7
+          ],
+          [
+            159,
+            -16
+          ],
+          [
+            161,
+            5
+          ],
+          [
+            166,
+            4
+          ],
+          [
+            178,
+            -7
+          ],
+          [
+            205,
+            -3
+          ],
+          [
+            217,
+            -8
+          ],
+          [
+            245,
+            16
+          ],
+          [
+            256,
+            -3
+          ]
+        ]
+      ],
+      "scipy_status": 0,
+      "selected_scale": 8,
+      "status": "found",
+      "variables": 1031
+    }
+  },
+  "design": "80926148fe08d86ebe0a9041093856919c8d18daa63df8fbb35afec72d42ebf9",
+  "design_commit": "df2f684216c4a3d2b2d05c65b80fb453d034b7cd",
+  "maps": "851637d4a682b19fd1128e5c08e87f495f78b0ee46eff9c7a3fa0c91942a21fa",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "source": "0e32977cb86f5c90d9432accb2ebe987ffbb1041262f7aeb373e05a0519727a7"
+}

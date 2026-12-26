@@ -1,0 +1,54 @@
+{
+  "arithmetic": "e8223eaf99025099217a214037b0dd5937ab60afdf4c000165856912ae1d5bdf",
+  "exposed_feature_cases": 12288,
+  "exposed_history": 25,
+  "grammar_margin": 8,
+  "historical_margin": 6,
+  "independent_tasks": 0,
+  "native": {
+    "blocks": 380,
+    "bytes_per_history": 9412968,
+    "child": "5701879447cb5701d10698b2da352ad46f775d85d229a5c3fb267b2d02d273e5",
+    "distinct_histories": 1,
+    "elapsed_ns": [
+      52533160183,
+      42329740208
+    ],
+    "observed": [
+      [
+        184,
+        "aa196299a7283de6f5e57ac337a4dcddd7d598b0d21d0d72614ad010caa75234",
+        184,
+        0,
+        0,
+        12,
+        false
+      ],
+      [
+        189,
+        "a8f82d02d909a027efcf6a226b109318277cfaaae5010051d7aef84f9c36f3cd",
+        189,
+        5,
+        10,
+        12,
+        false
+      ],
+      [
+        190,
+        "79c3d27f0cb8c91552923e13a2acb6e5487fe2d850e0266b98a5a434ca85247a",
+        190,
+        6,
+        12,
+        12,
+        true
+      ]
+    ],
+    "parent": "edfa256800e6d5567514baae12734423bc6bac413fbf36342ff9cac8166af987",
+    "reopened_pairs": 4,
+    "score": 666666,
+    "trials": 2
+  },
+  "production_activation": false,
+  "real_generalization": null,
+  "training_performance_gain": null
+}
