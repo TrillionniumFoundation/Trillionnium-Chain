@@ -105,7 +105,9 @@ def run():
     start = clock()
     with running() as cells:
         report,timing = study(groups["train"],frozen["candidate"],cells)
-    timing.update(total=elapsed(start),original=old)
+    workers = timing["bootstrap"]["worker_compute_ns"]+timing["fit"]["worker_compute_ns"]
+    workers += sum(t["withdrawal"]["worker_compute_ns"]+t["rejoin_workers_ns"] for t in timing["exits"])
+    timing.update(total=elapsed(start,workers),original=old)
     return report,timing
 
 
