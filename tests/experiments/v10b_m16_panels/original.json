@@ -1,0 +1,519 @@
+{
+  "actual_new_independent_observations": 0,
+  "comparison": {
+    "all_control_tie": "current",
+    "cutoff_boundary_checks": 828,
+    "nineteen_unanimous_pass": false,
+    "tiny_gain": {
+      "248": {
+        "gate": true,
+        "mean": "1/620000",
+        "score": 1
+      },
+      "249": {
+        "gate": true,
+        "mean": "1/1245000",
+        "score": 0
+      },
+      "250": {
+        "gate": false,
+        "mean": "0",
+        "score": 0
+      },
+      "251": {
+        "gate": false,
+        "mean": "-1/1255000",
+        "score": 0
+      }
+    },
+    "triangle_cases": 231,
+    "triangle_passes": 40
+  },
+  "source": {
+    "exposed_paths": [
+      35,
+      21,
+      46
+    ],
+    "inputs": {
+      "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+      "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+      "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+      "config/portability-inventory-v1.json": "e766e17c0b85a79066f09ba609beca4439e91bc66b3039fa7b10f3b00fa0b390",
+      "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+      "formal/pon-nakamoto-v1/evaluation.py": "64abdc175b20a446421371380e244f401f658662a55e925f4bfb76c956f87842",
+      "formal/pon-nakamoto-v1/evaluation_bundle.py": "69468989c22369f812a866fde48ed4c8dd16f15306620a222527d4e645f5699f",
+      "formal/pon-nakamoto-v1/experiments/model_loop.py": "aba522de7344ca3440f94ff5c2a06f28586e74516abb17b3a24addfecb1e4dcb",
+      "formal/pon-nakamoto-v1/experiments/settle_model.py": "f2d19f53db4545e2cf841fcac2d85a30e4ead38ca0b64b15f01b172028af9621",
+      "formal/pon-nakamoto-v1/ledger.py": "129e64be6e26a97f0bfbbc698fee573c6d5b8fea2ef361e9e7ab2fe0ddd0333e",
+      "formal/pon-nakamoto-v1/model_contract.py": "e09bc14470c4115803fbb831700078f9b050d5c36d3b19693565e5047d5531bd",
+      "formal/pon-nakamoto-v1/strict_signature.py": "73bc57699d1104d568130d565a090a555bfb13e9c70748cc77a84f3594e2a49e",
+      "formal/pon-nakamoto-v1/work_backend.py": "cdda8a8ee3cc6fa280dbb7bce2e7527527f26602ea7056173d7e7e31ec4d1e27"
+    },
+    "revision": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c"
+  },
+  "synthetic": {
+    "all_singletons": {
+      "all_twelve_positive": true,
+      "authorized": false,
+      "common_positive_marginals_AB": [
+        0,
+        1,
+        2
+      ],
+      "controls": {
+        "best_single": [
+          "2",
+          "5"
+        ],
+        "current": [
+          "0",
+          "1"
+        ],
+        "mean_merge": [
+          "1",
+          "1"
+        ],
+        "pooled": [
+          "0",
+          "1"
+        ]
+      },
+      "evaluation_model_rows": 744,
+      "files": {
+        "calibration": 20,
+        "consumer": 21,
+        "evaluation_a": 21,
+        "evaluation_b": 21,
+        "train": 108
+      },
+      "rows": {
+        "calibration": 20,
+        "consumer": 21,
+        "evaluation_a": 21,
+        "evaluation_b": 21,
+        "train": 108
+      },
+      "selected": "mean_merge",
+      "sizes": [
+        64,
+        44,
+        83
+      ],
+      "synthetic_bundle_sha256": "dc17dda1b5bdbdce5d5d3c7eac6bbfe65d395da795a36fa41896cbd722d3300f",
+      "wins_losses_scores": {
+        "consumer": [
+          [
+            21,
+            0,
+            1000000
+          ],
+          [
+            7,
+            0,
+            333333
+          ],
+          [
+            7,
+            0,
+            333333
+          ],
+          [
+            7,
+            0,
+            333333
+          ]
+        ],
+        "evaluation_a": [
+          [
+            21,
+            0,
+            1000000
+          ],
+          [
+            7,
+            0,
+            333333
+          ],
+          [
+            7,
+            0,
+            333333
+          ],
+          [
+            7,
+            0,
+            333333
+          ]
+        ],
+        "evaluation_b": [
+          [
+            21,
+            0,
+            1000000
+          ],
+          [
+            7,
+            0,
+            333333
+          ],
+          [
+            7,
+            0,
+            333333
+          ],
+          [
+            7,
+            0,
+            333333
+          ]
+        ]
+      }
+    },
+    "disjoint": {
+      "all_twelve_positive": false,
+      "authorized": false,
+      "common_positive_marginals_AB": [],
+      "controls": {
+        "best_single": [
+          "2",
+          "5"
+        ],
+        "current": [
+          "0",
+          "1"
+        ],
+        "mean_merge": [
+          "1",
+          "1"
+        ],
+        "pooled": [
+          "0",
+          "1"
+        ]
+      },
+      "evaluation_model_rows": 720,
+      "files": {
+        "calibration": 20,
+        "consumer": 20,
+        "evaluation_a": 20,
+        "evaluation_b": 20,
+        "train": 102
+      },
+      "rows": {
+        "calibration": 20,
+        "consumer": 20,
+        "evaluation_a": 20,
+        "evaluation_b": 20,
+        "train": 102
+      },
+      "selected": "mean_merge",
+      "sizes": [
+        64,
+        44,
+        74
+      ],
+      "synthetic_bundle_sha256": "ca5b4d7fa5d99ecdec284c5ce676982228edf5395a835aa9bd49052785a10ef3",
+      "wins_losses_scores": {
+        "consumer": [
+          [
+            20,
+            0,
+            1000000
+          ],
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            400000
+          ]
+        ],
+        "evaluation_a": [
+          [
+            20,
+            0,
+            1000000
+          ],
+          [
+            8,
+            0,
+            400000
+          ],
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0
+          ]
+        ],
+        "evaluation_b": [
+          [
+            20,
+            0,
+            1000000
+          ],
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            400000
+          ],
+          [
+            6,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "doubleton": {
+      "all_twelve_positive": true,
+      "authorized": false,
+      "common_positive_marginals_AB": [
+        0,
+        1,
+        2
+      ],
+      "controls": {
+        "best_single": [
+          "7",
+          "17"
+        ],
+        "current": [
+          "0",
+          "1"
+        ],
+        "mean_merge": [
+          "1",
+          "1"
+        ],
+        "pooled": [
+          "0",
+          "1"
+        ]
+      },
+      "evaluation_model_rows": 744,
+      "files": {
+        "calibration": 17,
+        "consumer": 20,
+        "evaluation_a": 20,
+        "evaluation_b": 20,
+        "train": 102
+      },
+      "rows": {
+        "calibration": 20,
+        "consumer": 21,
+        "evaluation_a": 21,
+        "evaluation_b": 21,
+        "train": 102
+      },
+      "selected": "mean_merge",
+      "sizes": [
+        63,
+        43,
+        73
+      ],
+      "synthetic_bundle_sha256": "e3c3d3aa0823fda1a40e3785e5f911d07e3df872803d6a39224a8da16be85dad",
+      "wins_losses_scores": {
+        "consumer": [
+          [
+            20,
+            0,
+            1000000
+          ],
+          [
+            7,
+            0,
+            325000
+          ],
+          [
+            7,
+            0,
+            325000
+          ],
+          [
+            7,
+            0,
+            350000
+          ]
+        ],
+        "evaluation_a": [
+          [
+            20,
+            0,
+            1000000
+          ],
+          [
+            7,
+            0,
+            325000
+          ],
+          [
+            7,
+            0,
+            325000
+          ],
+          [
+            7,
+            0,
+            350000
+          ]
+        ],
+        "evaluation_b": [
+          [
+            20,
+            0,
+            1000000
+          ],
+          [
+            7,
+            0,
+            325000
+          ],
+          [
+            7,
+            0,
+            325000
+          ],
+          [
+            7,
+            0,
+            350000
+          ]
+        ]
+      }
+    },
+    "shared": {
+      "all_twelve_positive": false,
+      "authorized": false,
+      "common_positive_marginals_AB": [
+        0
+      ],
+      "controls": {
+        "best_single": [
+          "2",
+          "5"
+        ],
+        "current": [
+          "0",
+          "1"
+        ],
+        "mean_merge": [
+          "1",
+          "1"
+        ],
+        "pooled": [
+          "0",
+          "1"
+        ]
+      },
+      "evaluation_model_rows": 720,
+      "files": {
+        "calibration": 20,
+        "consumer": 20,
+        "evaluation_a": 20,
+        "evaluation_b": 20,
+        "train": 102
+      },
+      "rows": {
+        "calibration": 20,
+        "consumer": 20,
+        "evaluation_a": 20,
+        "evaluation_b": 20,
+        "train": 102
+      },
+      "selected": "mean_merge",
+      "sizes": [
+        64,
+        44,
+        74
+      ],
+      "synthetic_bundle_sha256": "7eea21f01bb10ee54089fd2c11339c903b7e6578ac14fc9d8a1dcd4b8e02326e",
+      "wins_losses_scores": {
+        "consumer": [
+          [
+            20,
+            0,
+            1000000
+          ],
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            400000
+          ]
+        ],
+        "evaluation_a": [
+          [
+            20,
+            0,
+            1000000
+          ],
+          [
+            8,
+            0,
+            400000
+          ],
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0
+          ]
+        ],
+        "evaluation_b": [
+          [
+            20,
+            0,
+            1000000
+          ],
+          [
+            8,
+            0,
+            400000
+          ],
+          [
+            6,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}

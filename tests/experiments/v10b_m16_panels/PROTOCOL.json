@@ -1,0 +1,12 @@
+{
+  "schema": "synthetic-public-file-panel-design-v1",
+  "revision": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "scope": "Arithmetic, original integer evaluation and simulated planning only. No source-owner, training, deployment or future-window claim.",
+  "inputs": "Only illustrative integers and generated feature vectors. The original checkout supplies evaluator code, constants, split rule and exposed path counts. Never use past outcomes as new labels.",
+  "baseline": "Three classes with at least 35, 21, 46 raw paths. Derive optimum capacity for the three designated evaluation panels and a calibration partition of at least 20 rows. Examine one eligible row per file, multiple rows per file and old-path exclusion.",
+  "assess": "Validate all nonnegative win/loss pairs with at most 20 decisive groups at 20 groups. Compare original sign criterion against a dynamic recurrence. Check exact score truncation and lack of source authority.",
+  "witness": "Construct disjoint synthetic matrices using class and route indicators. Calibration uniquely chooses mean_merge. Test 20 groups with a doubleton per evaluation file panel, 20 singletons with alternating positive components, 20 with the same positive component and 21 singletons with all components positive.",
+  "power": "No ties. A single decisive row per source. Independent equiprobable route in 0,1,2. Conditional improvement probability among all decisive sources is 0.7, 0.8, 0.9 or 1. The chosen control and base agree, so one marginal and the primary share the sign. Compute exact probabilities for all 3 primary and 9 marginal gates, first common equal panel size reaching 0.8 and 0.9, search 20 through 420. Include a common-shock sensitivity and a dependence-safe sufficient panel count by a union bound over three panels when each panel marginal law remains fixed.",
+  "cost": "Report exact path, task and inference-row counts. Separate hypothetical requirements from currently available authorized samples.",
+  "limits": "No independent occupants can be inferred from paths. No authority changes. No reranking on evaluation outcomes."
+}
