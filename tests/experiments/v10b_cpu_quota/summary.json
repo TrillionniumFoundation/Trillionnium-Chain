@@ -1,0 +1,888 @@
+{
+  "controlled_services": 12,
+  "hosted": false,
+  "named_executions": 52,
+  "native_dispatches": 39,
+  "original_public_service_campaign": false,
+  "production": false,
+  "profiles": {
+    "release": [
+      {
+        "cpu_percent": 25,
+        "pilot": false,
+        "selectors": [
+          {
+            "dispatches": [
+              {
+                "authenticated": false,
+                "dispatch_ns": 518479807,
+                "left_ns": 1944672050,
+                "paid_ns": 142029973,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 86702023,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              },
+              {
+                "authenticated": true,
+                "dispatch_ns": 791572285,
+                "left_ns": 1979647906,
+                "paid_ns": 191953806,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 171601712,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 137,
+            "service_cpu_us": 3405848,
+            "service_peak_bytes_so_far": 233558016,
+            "throttled_periods": 137,
+            "wall_ns": 13713653025
+          },
+          {
+            "dispatches": [
+              {
+                "authenticated": true,
+                "dispatch_ns": 808033969,
+                "left_ns": 1980320448,
+                "paid_ns": 205678631,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 185999079,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 92,
+            "service_cpu_us": 2300597,
+            "service_peak_bytes_so_far": 233811968,
+            "throttled_periods": 92,
+            "wall_ns": 9200958113
+          },
+          {
+            "dispatches": [],
+            "periods": 1,
+            "service_cpu_us": 8834,
+            "service_peak_bytes_so_far": 233811968,
+            "throttled_periods": 1,
+            "wall_ns": 63780719
+          },
+          {
+            "dispatches": [],
+            "periods": 0,
+            "service_cpu_us": 8136,
+            "service_peak_bytes_so_far": 233811968,
+            "throttled_periods": 0,
+            "wall_ns": 15747021
+          }
+        ]
+      },
+      {
+        "cpu_percent": 100,
+        "pilot": false,
+        "selectors": [
+          {
+            "dispatches": [
+              {
+                "authenticated": false,
+                "dispatch_ns": 136010830,
+                "left_ns": 1898047822,
+                "paid_ns": 135873225,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 33921047,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              },
+              {
+                "authenticated": true,
+                "dispatch_ns": 206567805,
+                "left_ns": 1846601532,
+                "paid_ns": 204983151,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 51584683,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 34,
+            "service_cpu_us": 3351623,
+            "service_peak_bytes_so_far": 233627648,
+            "throttled_periods": 11,
+            "wall_ns": 3369192122
+          },
+          {
+            "dispatches": [
+              {
+                "authenticated": true,
+                "dispatch_ns": 193236418,
+                "left_ns": 1855397856,
+                "paid_ns": 192841836,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 48239692,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 23,
+            "service_cpu_us": 2269052,
+            "service_peak_bytes_so_far": 234147840,
+            "throttled_periods": 8,
+            "wall_ns": 2317736228
+          },
+          {
+            "dispatches": [],
+            "periods": 1,
+            "service_cpu_us": 7330,
+            "service_peak_bytes_so_far": 234147840,
+            "throttled_periods": 0,
+            "wall_ns": 31696455
+          },
+          {
+            "dispatches": [],
+            "periods": 0,
+            "service_cpu_us": 7292,
+            "service_peak_bytes_so_far": 234147840,
+            "throttled_periods": 0,
+            "wall_ns": 15484450
+          }
+        ]
+      },
+      {
+        "cpu_percent": 100,
+        "pilot": false,
+        "selectors": [
+          {
+            "dispatches": [
+              {
+                "authenticated": false,
+                "dispatch_ns": 127407840,
+                "left_ns": 1905112307,
+                "paid_ns": 126661618,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 31773925,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              },
+              {
+                "authenticated": true,
+                "dispatch_ns": 179041850,
+                "left_ns": 1865731585,
+                "paid_ns": 178971750,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 44703335,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 32,
+            "service_cpu_us": 3189547,
+            "service_peak_bytes_so_far": 233644032,
+            "throttled_periods": 17,
+            "wall_ns": 3219704173
+          },
+          {
+            "dispatches": [
+              {
+                "authenticated": true,
+                "dispatch_ns": 229896517,
+                "left_ns": 1827611797,
+                "paid_ns": 229782664,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 57394461,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 22,
+            "service_cpu_us": 2190349,
+            "service_peak_bytes_so_far": 233644032,
+            "throttled_periods": 4,
+            "wall_ns": 2217632308
+          },
+          {
+            "dispatches": [],
+            "periods": 0,
+            "service_cpu_us": 7201,
+            "service_peak_bytes_so_far": 233644032,
+            "throttled_periods": 0,
+            "wall_ns": 31744233
+          },
+          {
+            "dispatches": [],
+            "periods": 0,
+            "service_cpu_us": 6693,
+            "service_peak_bytes_so_far": 233644032,
+            "throttled_periods": 0,
+            "wall_ns": 15611815
+          }
+        ]
+      },
+      {
+        "cpu_percent": 25,
+        "pilot": false,
+        "selectors": [
+          {
+            "dispatches": [
+              {
+                "authenticated": false,
+                "dispatch_ns": 517381649,
+                "left_ns": 1947300638,
+                "paid_ns": 137779616,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 85080254,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              },
+              {
+                "authenticated": true,
+                "dispatch_ns": 787545635,
+                "left_ns": 1987363164,
+                "paid_ns": 185757586,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 173120750,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 134,
+            "service_cpu_us": 3338894,
+            "service_peak_bytes_so_far": 233598976,
+            "throttled_periods": 134,
+            "wall_ns": 13441225448
+          },
+          {
+            "dispatches": [
+              {
+                "authenticated": true,
+                "dispatch_ns": 896462392,
+                "left_ns": 1978861766,
+                "paid_ns": 221870056,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 200731822,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 91,
+            "service_cpu_us": 2272249,
+            "service_peak_bytes_so_far": 233598976,
+            "throttled_periods": 91,
+            "wall_ns": 9094503903
+          },
+          {
+            "dispatches": [],
+            "periods": 1,
+            "service_cpu_us": 7654,
+            "service_peak_bytes_so_far": 233598976,
+            "throttled_periods": 1,
+            "wall_ns": 75427107
+          },
+          {
+            "dispatches": [],
+            "periods": 0,
+            "service_cpu_us": 6216,
+            "service_peak_bytes_so_far": 233598976,
+            "throttled_periods": 0,
+            "wall_ns": 15524886
+          }
+        ]
+      }
+    ],
+    "test": [
+      {
+        "cpu_percent": 100,
+        "pilot": false,
+        "selectors": [
+          {
+            "dispatches": [
+              {
+                "authenticated": false,
+                "dispatch_ns": 475854421,
+                "left_ns": 1646039881,
+                "paid_ns": 472687651,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 118727532,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              },
+              {
+                "authenticated": true,
+                "dispatch_ns": 504523658,
+                "left_ns": 1621926563,
+                "paid_ns": 504058072,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 125984635,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 89,
+            "service_cpu_us": 8860745,
+            "service_peak_bytes_so_far": 234749952,
+            "throttled_periods": 29,
+            "wall_ns": 8928549963
+          },
+          {
+            "dispatches": [
+              {
+                "authenticated": true,
+                "dispatch_ns": 500667344,
+                "left_ns": 1626039018,
+                "paid_ns": 498954654,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 124993672,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 58,
+            "service_cpu_us": 5784231,
+            "service_peak_bytes_so_far": 234749952,
+            "throttled_periods": 12,
+            "wall_ns": 5823889804
+          },
+          {
+            "dispatches": [],
+            "periods": 1,
+            "service_cpu_us": 10733,
+            "service_peak_bytes_so_far": 234749952,
+            "throttled_periods": 0,
+            "wall_ns": 63793302
+          },
+          {
+            "dispatches": [],
+            "periods": 0,
+            "service_cpu_us": 12193,
+            "service_peak_bytes_so_far": 234749952,
+            "throttled_periods": 0,
+            "wall_ns": 31834768
+          }
+        ]
+      },
+      {
+        "cpu_percent": 25,
+        "pilot": false,
+        "selectors": [
+          {
+            "dispatches": [
+              {
+                "authenticated": false,
+                "dispatch_ns": 2010475339,
+                "left_ns": 1829319696,
+                "paid_ns": 504500343,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 333820039,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              },
+              {
+                "authenticated": true,
+                "dispatch_ns": 2012416196,
+                "left_ns": 1947917859,
+                "paid_ns": 509758138,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 457675997,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 389,
+            "service_cpu_us": 9709443,
+            "service_peak_bytes_so_far": 234070016,
+            "throttled_periods": 389,
+            "wall_ns": 38909610990
+          },
+          {
+            "dispatches": [
+              {
+                "authenticated": true,
+                "dispatch_ns": 2211917377,
+                "left_ns": 1932127940,
+                "paid_ns": 557803534,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 489931474,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 241,
+            "service_cpu_us": 6011833,
+            "service_peak_bytes_so_far": 234070016,
+            "throttled_periods": 241,
+            "wall_ns": 24086273050
+          },
+          {
+            "dispatches": [],
+            "periods": 1,
+            "service_cpu_us": 10635,
+            "service_peak_bytes_so_far": 234070016,
+            "throttled_periods": 1,
+            "wall_ns": 63696427
+          },
+          {
+            "dispatches": [],
+            "periods": 0,
+            "service_cpu_us": 9607,
+            "service_peak_bytes_so_far": 234070016,
+            "throttled_periods": 0,
+            "wall_ns": 15516849
+          }
+        ]
+      },
+      {
+        "cpu_percent": 25,
+        "pilot": false,
+        "selectors": [
+          {
+            "dispatches": [
+              {
+                "authenticated": false,
+                "dispatch_ns": 1916604127,
+                "left_ns": 1819693409,
+                "paid_ns": 485859255,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 305552664,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              },
+              {
+                "authenticated": true,
+                "dispatch_ns": 2192746247,
+                "left_ns": 1940470222,
+                "paid_ns": 540143231,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 480613453,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 384,
+            "service_cpu_us": 9586470,
+            "service_peak_bytes_so_far": 233828352,
+            "throttled_periods": 384,
+            "wall_ns": 38405428502
+          },
+          {
+            "dispatches": [
+              {
+                "authenticated": true,
+                "dispatch_ns": 2004529028,
+                "left_ns": 1932188170,
+                "paid_ns": 504042132,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 436230302,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 242,
+            "service_cpu_us": 6028116,
+            "service_peak_bytes_so_far": 234508288,
+            "throttled_periods": 242,
+            "wall_ns": 24125856363
+          },
+          {
+            "dispatches": [],
+            "periods": 0,
+            "service_cpu_us": 11829,
+            "service_peak_bytes_so_far": 234508288,
+            "throttled_periods": 0,
+            "wall_ns": 64049927
+          },
+          {
+            "dispatches": [],
+            "periods": 1,
+            "service_cpu_us": 13148,
+            "service_peak_bytes_so_far": 234508288,
+            "throttled_periods": 1,
+            "wall_ns": 63949471
+          }
+        ]
+      },
+      {
+        "cpu_percent": 100,
+        "pilot": false,
+        "selectors": [
+          {
+            "dispatches": [
+              {
+                "authenticated": false,
+                "dispatch_ns": 449793695,
+                "left_ns": 1663391843,
+                "paid_ns": 448888621,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 112280464,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              },
+              {
+                "authenticated": true,
+                "dispatch_ns": 533123982,
+                "left_ns": 1602078451,
+                "paid_ns": 531058593,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 133137044,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 90,
+            "service_cpu_us": 8981155,
+            "service_peak_bytes_so_far": 234545152,
+            "throttled_periods": 20,
+            "wall_ns": 9029759334
+          },
+          {
+            "dispatches": [
+              {
+                "authenticated": true,
+                "dispatch_ns": 491479567,
+                "left_ns": 1632606443,
+                "paid_ns": 490094696,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 122701139,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 56,
+            "service_cpu_us": 5536394,
+            "service_peak_bytes_so_far": 234545152,
+            "throttled_periods": 7,
+            "wall_ns": 5572941240
+          },
+          {
+            "dispatches": [],
+            "periods": 1,
+            "service_cpu_us": 11447,
+            "service_peak_bytes_so_far": 234545152,
+            "throttled_periods": 0,
+            "wall_ns": 63883140
+          },
+          {
+            "dispatches": [],
+            "periods": 0,
+            "service_cpu_us": 10170,
+            "service_peak_bytes_so_far": 234545152,
+            "throttled_periods": 0,
+            "wall_ns": 31877237
+          }
+        ]
+      }
+    ],
+    "workspace": [
+      {
+        "cpu_percent": 25,
+        "pilot": true,
+        "selectors": [
+          {
+            "dispatches": [
+              {
+                "authenticated": false,
+                "dispatch_ns": 1991795305,
+                "left_ns": 1830766764,
+                "paid_ns": 489297627,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 320064391,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              },
+              {
+                "authenticated": true,
+                "dispatch_ns": 2014452935,
+                "left_ns": 1940338361,
+                "paid_ns": 511616340,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 451954701,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 388,
+            "service_cpu_us": 9677903,
+            "service_peak_bytes_so_far": 234962944,
+            "throttled_periods": 388,
+            "wall_ns": 38791008586
+          },
+          {
+            "dispatches": [
+              {
+                "authenticated": true,
+                "dispatch_ns": 2297192730,
+                "left_ns": 1944939706,
+                "paid_ns": 568862622,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 513802328,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 256,
+            "service_cpu_us": 6404738,
+            "service_peak_bytes_so_far": 234962944,
+            "throttled_periods": 256,
+            "wall_ns": 25591798379
+          },
+          {
+            "dispatches": [],
+            "periods": 1,
+            "service_cpu_us": 10972,
+            "service_peak_bytes_so_far": 234962944,
+            "throttled_periods": 1,
+            "wall_ns": 113772820
+          },
+          {
+            "dispatches": [],
+            "periods": 0,
+            "service_cpu_us": 9835,
+            "service_peak_bytes_so_far": 234962944,
+            "throttled_periods": 0,
+            "wall_ns": 15558296
+          }
+        ]
+      },
+      {
+        "cpu_percent": 100,
+        "pilot": false,
+        "selectors": [
+          {
+            "dispatches": [
+              {
+                "authenticated": false,
+                "dispatch_ns": 472022216,
+                "left_ns": 1647348649,
+                "paid_ns": 470442883,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 117791532,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              },
+              {
+                "authenticated": true,
+                "dispatch_ns": 514004625,
+                "left_ns": 1615068085,
+                "paid_ns": 513106708,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 128174793,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 91,
+            "service_cpu_us": 9156850,
+            "service_peak_bytes_so_far": 235626496,
+            "throttled_periods": 29,
+            "wall_ns": 9182171823
+          },
+          {
+            "dispatches": [
+              {
+                "authenticated": true,
+                "dispatch_ns": 485248618,
+                "left_ns": 1636722638,
+                "paid_ns": 484430059,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 121152697,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 58,
+            "service_cpu_us": 5720464,
+            "service_peak_bytes_so_far": 235626496,
+            "throttled_periods": 11,
+            "wall_ns": 5773498746
+          },
+          {
+            "dispatches": [],
+            "periods": 1,
+            "service_cpu_us": 10194,
+            "service_peak_bytes_so_far": 235626496,
+            "throttled_periods": 0,
+            "wall_ns": 63857431
+          },
+          {
+            "dispatches": [],
+            "periods": 0,
+            "service_cpu_us": 9911,
+            "service_peak_bytes_so_far": 235626496,
+            "throttled_periods": 0,
+            "wall_ns": 31583607
+          }
+        ]
+      },
+      {
+        "cpu_percent": 25,
+        "pilot": false,
+        "selectors": [
+          {
+            "dispatches": [
+              {
+                "authenticated": false,
+                "dispatch_ns": 2113259682,
+                "left_ns": 1810287243,
+                "paid_ns": 530859981,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 341147224,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              },
+              {
+                "authenticated": true,
+                "dispatch_ns": 2200958962,
+                "left_ns": 1940828769,
+                "paid_ns": 547405701,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 488234470,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 394,
+            "service_cpu_us": 9833041,
+            "service_peak_bytes_so_far": 234541056,
+            "throttled_periods": 394,
+            "wall_ns": 39411435258
+          },
+          {
+            "dispatches": [
+              {
+                "authenticated": true,
+                "dispatch_ns": 2304556483,
+                "left_ns": 1910197980,
+                "paid_ns": 575113409,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 485311389,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 257,
+            "service_cpu_us": 6438328,
+            "service_peak_bytes_so_far": 234823680,
+            "throttled_periods": 257,
+            "wall_ns": 25731405574
+          },
+          {
+            "dispatches": [],
+            "periods": 1,
+            "service_cpu_us": 12239,
+            "service_peak_bytes_so_far": 234823680,
+            "throttled_periods": 1,
+            "wall_ns": 114008823
+          },
+          {
+            "dispatches": [],
+            "periods": 0,
+            "service_cpu_us": 11532,
+            "service_peak_bytes_so_far": 234823680,
+            "throttled_periods": 0,
+            "wall_ns": 31785749
+          }
+        ]
+      },
+      {
+        "cpu_percent": 25,
+        "pilot": false,
+        "selectors": [
+          {
+            "dispatches": [
+              {
+                "authenticated": false,
+                "dispatch_ns": 2100818591,
+                "left_ns": 1817223886,
+                "paid_ns": 518233199,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 335457085,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              },
+              {
+                "authenticated": true,
+                "dispatch_ns": 2194288770,
+                "left_ns": 1932568711,
+                "paid_ns": 540652587,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 473221298,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 424,
+            "service_cpu_us": 10576362,
+            "service_peak_bytes_so_far": 234651648,
+            "throttled_periods": 424,
+            "wall_ns": 42414851547
+          },
+          {
+            "dispatches": [
+              {
+                "authenticated": true,
+                "dispatch_ns": 2095500181,
+                "left_ns": 1941609918,
+                "paid_ns": 522136555,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 463746473,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 258,
+            "service_cpu_us": 6445613,
+            "service_peak_bytes_so_far": 234962944,
+            "throttled_periods": 258,
+            "wall_ns": 25763659140
+          },
+          {
+            "dispatches": [],
+            "periods": 0,
+            "service_cpu_us": 11590,
+            "service_peak_bytes_so_far": 234962944,
+            "throttled_periods": 0,
+            "wall_ns": 63772723
+          },
+          {
+            "dispatches": [],
+            "periods": 1,
+            "service_cpu_us": 11378,
+            "service_peak_bytes_so_far": 234962944,
+            "throttled_periods": 1,
+            "wall_ns": 45849336
+          }
+        ]
+      },
+      {
+        "cpu_percent": 100,
+        "pilot": false,
+        "selectors": [
+          {
+            "dispatches": [
+              {
+                "authenticated": false,
+                "dispatch_ns": 518457172,
+                "left_ns": 1613238437,
+                "paid_ns": 516080859,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 129319296,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              },
+              {
+                "authenticated": true,
+                "dispatch_ns": 613467073,
+                "left_ns": 1536638936,
+                "paid_ns": 613014624,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 149653560,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 99,
+            "service_cpu_us": 9823195,
+            "service_peak_bytes_so_far": 235286528,
+            "throttled_periods": 27,
+            "wall_ns": 9882149090
+          },
+          {
+            "dispatches": [
+              {
+                "authenticated": true,
+                "dispatch_ns": 566889865,
+                "left_ns": 1582527916,
+                "paid_ns": 559025993,
+                "parent": "0d8bc316c037050a8ae9a58ba53c84970c48792f8bf471999ee5644672b1c6a2",
+                "refill_ns": 141553909,
+                "state": "afd8ca7ce215c51c620ca9d5823e9d7b3e4ccc47231ada4ef102366c15e66159"
+              }
+            ],
+            "periods": 64,
+            "service_cpu_us": 6430239,
+            "service_peak_bytes_so_far": 235470848,
+            "throttled_periods": 7,
+            "wall_ns": 6475193488
+          },
+          {
+            "dispatches": [],
+            "periods": 1,
+            "service_cpu_us": 12815,
+            "service_peak_bytes_so_far": 235470848,
+            "throttled_periods": 0,
+            "wall_ns": 64054776
+          },
+          {
+            "dispatches": [],
+            "periods": 0,
+            "service_cpu_us": 12666,
+            "service_peak_bytes_so_far": 235470848,
+            "throttled_periods": 0,
+            "wall_ns": 31959771
+          }
+        ]
+      }
+    ]
+  },
+  "raw_services": 13
+}
