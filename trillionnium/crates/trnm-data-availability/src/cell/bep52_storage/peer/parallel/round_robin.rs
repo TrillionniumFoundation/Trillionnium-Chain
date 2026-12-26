@@ -236,12 +236,15 @@ impl Round<'_> {
                     sweep_progress |= made_progress;
                     if peer.chunk.as_ref().is_some_and(ChunkStaging::complete) {
                         let chunk = peer.chunk.as_ref().unwrap();
-                        verify_pinned_storage_chunk(
-                            self.binding,
-                            self.content,
-                            chunk.index as usize,
-                            &chunk.bytes,
-                            self.session.deadline(),
+                        normal_phase_measure!(
+                            ReceiverChunkCheck,
+                            verify_pinned_storage_chunk(
+                                self.binding,
+                                self.content,
+                                chunk.index as usize,
+                                &chunk.bytes,
+                                self.session.deadline()
+                            )
                         )?;
                         self.session.check(self.session.deadline())?;
                         self.ready[position] = Some(chunk.digest);

@@ -15,6 +15,70 @@ fn controller(kind: CellBep52StorageWaitKindV1) -> CellBep52StorageWaitV1 {
     )
 }
 
+// A test-only selection over the real fully prepared local CAS source. No
+// production partial-source admission or metered owner is bypassed by an API.
+// Each positive test source offers complementary original pieces; completion
+// now requires both actual workers rather than assuming an unused redundant
+// socket returns a clean server result when its consumer has already finished.
+fn start_selected_seed(
+    f: &Fixture,
+    pieces: Vec<u32>,
+    limits: CellBep52PeerLimitsV1,
+    gate: Option<mpsc::Receiver<()>>,
+) -> (SocketAddr, thread::JoinHandle<CellResultV1<()>>) {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    listener.set_nonblocking(true).unwrap();
+    let address = listener.local_addr().unwrap();
+    let path = f.cache.clone();
+    let binding = f.binding.clone();
+    let (ready, receive_ready) = mpsc::channel();
+    let worker = thread::spawn(move || {
+        let store = CellStoreV1::open_read_only(&path)?;
+        let seed = CellBep52StorageSeedV2::prepare(
+            &store,
+            &binding,
+            read_limits(&binding, limits.deadline),
+        )?;
+        ready.send(()).unwrap();
+        let stream = loop {
+            match listener.accept() {
+                Ok((stream, _)) => break stream,
+                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
+                    check_deadline(limits.deadline)?;
+                    thread::sleep(Duration::from_millis(1));
+                }
+                Err(error) => return Err(error.into()),
+            }
+        };
+        if let Some(gate) = gate {
+            gate.recv_timeout(
+                limits
+                    .deadline
+                    .saturating_duration_since(Instant::now())
+                    .min(limits.request_timeout),
+            )
+            .map_err(|_| CellErrorV1::Invalid("idle pending fixture actual metadata gate"))?;
+        }
+        let mut session = CellBep52PeerSessionV1::new([91; 32], limits)?;
+        session.connection()?;
+        StorageSourceView {
+            store: seed.store,
+            binding: seed.binding,
+            pieces: Some(&pieces),
+        }
+        .serve_admitted_connection_with_work(
+            stream,
+            *b"-CV2001-seed-peer001",
+            &mut session,
+            None,
+        )
+    });
+    receive_ready
+        .recv_timeout(limits.deadline.saturating_duration_since(Instant::now()))
+        .unwrap();
+    (address, worker)
+}
+
 #[test]
 fn idle_wait_valid_bytes_reopen_and_cache_reentry_preserve_all_schedules() {
     let f = fixture(2 * 32_768 + 251, 32_768);
@@ -33,8 +97,8 @@ fn idle_wait_valid_bytes_reopen_and_cache_reentry_preserve_all_schedules() {
     for (schedule_index, schedule) in schedules.into_iter().enumerate() {
         for (mode_index, kind) in MODES.into_iter().enumerate() {
             let reservation = limits();
-            let (first, first_worker) = start_seed(&f.cache, &f.binding, reservation);
-            let (second, second_worker) = start_seed(&f.cache, &f.binding, reservation);
+            let (first, first_worker) = start_selected_seed(&f, vec![0, 2], reservation, None);
+            let (second, second_worker) = start_selected_seed(&f, vec![1], reservation, None);
             let path = f
                 .directory
                 .path()
@@ -43,6 +107,8 @@ fn idle_wait_valid_bytes_reopen_and_cache_reentry_preserve_all_schedules() {
             let mut session = CellBep52PeerSessionV1::new([236; 32], reservation).unwrap();
             let mut wait = CellBep52StorageWaitV1::new(schedule, kind);
             let policy = CellBep52StorageParallelismV1::new(2, window(64)).unwrap();
+            #[cfg(all(feature = "normal-phase-observer", target_os = "linux"))]
+            let collector = crate::normal_phase_observer::Collector::begin().unwrap();
             let result = fetch_cell_bep52_storage_parallel_ready_wait_v1(
                 &destination,
                 &f.binding,
@@ -52,6 +118,8 @@ fn idle_wait_valid_bytes_reopen_and_cache_reentry_preserve_all_schedules() {
                 &mut wait,
                 &mut session,
             );
+            #[cfg(all(feature = "normal-phase-observer", target_os = "linux"))]
+            let snapshot = collector.finish();
             first_worker.join().unwrap().unwrap();
             second_worker.join().unwrap().unwrap();
             let report = result.unwrap();
@@ -73,6 +141,19 @@ fn idle_wait_valid_bytes_reopen_and_cache_reentry_preserve_all_schedules() {
                     .downloaded_chunks,
                 3
             );
+            assert_eq!(
+                report
+                    .ready_quantum
+                    .ready_batch
+                    .parallel
+                    .fetch
+                    .supplying_peers,
+                BTreeSet::from([first, second])
+            );
+            assert_eq!(session.usage().connection_attempts, 2);
+            assert_eq!(session.usage().completed_fetches, 1);
+            assert_eq!(session.usage().refused_connections, 0);
+            assert!(session.refusals().is_empty());
             assert_eq!(report.scheduling.schedule, schedule);
             assert!(report.scheduling.complete());
             assert!(wait.report().complete());
@@ -88,9 +169,19 @@ fn idle_wait_valid_bytes_reopen_and_cache_reentry_preserve_all_schedules() {
                     observation["counts"]["guard_sleep_calls"]
                 );
             }
+            #[cfg(all(feature = "normal-phase-observer", target_os = "linux"))]
+            {
+                assert!(snapshot.complete());
+                // The new wait is reported by its explicit new schema.
+                assert_eq!(
+                    snapshot.json()["phases"]["consumer_no_progress_sleep"]["calls"],
+                    0
+                );
+            }
             destination.verify_complete(f.binding.manifest()).unwrap();
             drop(destination);
             let reopened = CellStoreV1::open(&path, config()).unwrap();
+            reopened.verify_complete(f.binding.manifest()).unwrap();
             let mut offset = 0;
             for chunk in f.binding.manifest().chunks() {
                 let end = offset + chunk.size as usize;
@@ -137,6 +228,131 @@ fn idle_wait_valid_bytes_reopen_and_cache_reentry_preserve_all_schedules() {
             );
         }
     }
+}
+
+#[test]
+fn idle_wait_complete_readback_closes_an_actual_unused_pending_metadata_request_without_refusal() {
+    let f = fixture(2 * 32_768 + 251, 32_768);
+    let reservation = limits();
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    listener.set_nonblocking(true).unwrap();
+    let unused = listener.local_addr().unwrap();
+    let binding = f.binding.clone();
+    let (requested, gate) = mpsc::sync_channel(1);
+    let unused_worker = thread::spawn(move || -> CellResultV1<()> {
+        let mut stream = loop {
+            match listener.accept() {
+                Ok((stream, _)) => break stream,
+                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
+                    check_deadline(reservation.deadline)?;
+                    thread::sleep(Duration::from_millis(1));
+                }
+                Err(error) => return Err(error.into()),
+            }
+        };
+        stream.set_nodelay(true)?;
+        let mut server = CellBep52PeerSessionV1::new([217; 32], reservation)?;
+        server.connection()?;
+        let original = server.request_deadline()?;
+        receive_handshake(&mut stream, &binding, &mut server, original)?;
+        server.write_all(
+            &mut stream,
+            &handshake(&binding, *b"-CV2001-seed-peer001"),
+            original,
+        )?;
+        server.send_frame(
+            &mut stream,
+            &extension_handshake(Some(binding.info_bytes().len())),
+            original,
+        )?;
+        server.send_frame(&mut stream, &[5, 0xe0], original)?;
+        let extension = server.read_frame(&mut stream, original, false)?.unwrap();
+        require(extension.starts_with(&[20, 0]), "idle pending extension")?;
+        parse_extension_handshake(&extension[2..])?;
+        let body = server.read_frame(&mut stream, original, false)?.unwrap();
+        require(
+            body.starts_with(&[20, OUR_METADATA_ID]),
+            "idle pending metadata request",
+        )?;
+        let (kind, piece, size, bytes) = parse_metadata_body(&body[2..])?;
+        require(
+            kind == 0 && piece == 0 && size.is_none() && bytes.is_empty(),
+            "idle pending actual metadata request",
+        )?;
+        requested
+            .send(())
+            .map_err(|_| CellErrorV1::Invalid("idle pending fixture receiver"))?;
+        // Intentionally withhold metadata. No data authority can be admitted.
+        drain_closed(&mut stream, &mut server);
+        Ok(())
+    });
+    let (good, good_worker) = start_selected_seed(&f, vec![0, 1, 2], reservation, Some(gate));
+    let destination = CellStoreV1::open(
+        &f.directory.path().join("wait-unused-pending.sqlite"),
+        config(),
+    )
+    .unwrap();
+    let mut session = CellBep52PeerSessionV1::new([238; 32], reservation).unwrap();
+    let mut wait = controller(CellBep52StorageWaitKindV1::SocketReadiness1ms);
+    let policy = CellBep52StorageParallelismV1::new(2, window(64)).unwrap();
+    #[cfg(all(feature = "normal-phase-observer", target_os = "linux"))]
+    let collector = crate::normal_phase_observer::Collector::begin().unwrap();
+    let report = fetch_cell_bep52_storage_parallel_ready_wait_v1(
+        &destination,
+        &f.binding,
+        &[unused, good],
+        *b"-CV2001-read-peer001",
+        policy,
+        &mut wait,
+        &mut session,
+    )
+    .unwrap();
+    #[cfg(all(feature = "normal-phase-observer", target_os = "linux"))]
+    {
+        let snapshot = collector.finish();
+        assert!(snapshot.complete());
+        assert_eq!(
+            snapshot.json()["phases"]["consumer_no_progress_sleep"]["calls"],
+            0
+        );
+    }
+    unused_worker.join().unwrap().unwrap();
+    good_worker.join().unwrap().unwrap();
+    destination.verify_complete(f.binding.manifest()).unwrap();
+    assert_eq!(
+        report
+            .ready_quantum
+            .ready_batch
+            .parallel
+            .fetch
+            .supplying_peers,
+        BTreeSet::from([good])
+    );
+    assert_eq!(
+        report
+            .ready_quantum
+            .ready_batch
+            .parallel
+            .fetch
+            .downloaded_bytes,
+        f.bytes.len() as u64
+    );
+    assert_eq!(
+        report
+            .ready_quantum
+            .ready_batch
+            .parallel
+            .fetch
+            .downloaded_chunks,
+        3
+    );
+    assert!(wait.report().complete() && report.scheduling.complete());
+    assert_eq!(session.usage().connection_attempts, 2);
+    assert_eq!(session.usage().completed_fetches, 1);
+    assert_eq!(session.usage().refused_connections, 0);
+    assert!(session.refusals().is_empty());
+    assert_eq!(session.deadline(), reservation.deadline);
+    assert_eq!(session.operation_id(), [238; 32]);
 }
 
 #[test]

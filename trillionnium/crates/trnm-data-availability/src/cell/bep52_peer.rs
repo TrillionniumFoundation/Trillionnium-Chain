@@ -265,7 +265,10 @@ impl CellBep52PeerSessionV1 {
                     .min(deadline.saturating_duration_since(Instant::now()))
                     .max(Duration::from_micros(1)),
             ))?;
-            match stream.read(&mut bytes[filled..filled + allowance]) {
+            match normal_phase_io!(
+                SocketRead,
+                stream.read(&mut bytes[filled..filled + allowance])
+            ) {
                 Ok(0) if filled == 0 && eof => return Ok(false),
                 Ok(0) => {
                     return Err(
@@ -310,7 +313,10 @@ impl CellBep52PeerSessionV1 {
                     .min(deadline.saturating_duration_since(Instant::now()))
                     .max(Duration::from_micros(1)),
             ))?;
-            match stream.write(&bytes[written..written + allowance]) {
+            match normal_phase_io!(
+                SocketWrite,
+                stream.write(&bytes[written..written + allowance])
+            ) {
                 Ok(0) => {
                     return Err(
                         io::Error::new(io::ErrorKind::WriteZero, "BEP52 write stopped").into(),

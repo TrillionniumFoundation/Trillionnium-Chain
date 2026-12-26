@@ -711,12 +711,15 @@ fn fetch_parallel_scheduled_pinned<
                     }
                     if peer.chunk.as_ref().is_some_and(ChunkStaging::complete) {
                         let chunk = peer.chunk.as_ref().unwrap();
-                        verify_pinned_storage_chunk(
-                            binding,
-                            content,
-                            chunk.index as usize,
-                            &chunk.bytes,
-                            session.deadline(),
+                        normal_phase_measure!(
+                            ReceiverChunkCheck,
+                            verify_pinned_storage_chunk(
+                                binding,
+                                content,
+                                chunk.index as usize,
+                                &chunk.bytes,
+                                session.deadline()
+                            )
                         )?;
                         session.check(session.deadline())?;
                         if READY_BATCH {
@@ -725,10 +728,13 @@ fn fetch_parallel_scheduled_pinned<
                                 ready_at[position] = Some(Instant::now());
                             }
                         } else {
-                            store.put_chunk_with_deadline(
-                                &binding.manifest().chunks()[chunk.index as usize],
-                                &chunk.bytes,
-                                Some(session.deadline()),
+                            normal_phase_measure!(
+                                ReceiverChunkPublish,
+                                store.put_chunk_with_deadline(
+                                    &binding.manifest().chunks()[chunk.index as usize],
+                                    &chunk.bytes,
+                                    Some(session.deadline())
+                                )
                             )?;
                             missing.remove(&chunk.digest);
                             assigned.remove(&chunk.digest);
@@ -776,7 +782,15 @@ fn fetch_parallel_scheduled_pinned<
                 // The store revalidates every member, retains its existing
                 // eight-chunk bound, and runs the unchanged writer transaction.
                 let store_started = COUNT_SCHEDULE.then(Instant::now);
-                store.put_chunk_batch_with_deadline(&chunks, Some(session.deadline()))?;
+                ready_batch_measure!(
+                    session.operation_id(),
+                    binding.manifest_id(),
+                    &chunks,
+                    normal_batch_publication_measure!(
+                        chunks.len(),
+                        store.put_chunk_batch_with_deadline(&chunks, Some(session.deadline()))
+                    )
+                )?;
                 if let Some(start) = store_started {
                     let end = Instant::now();
                     for at in ready_at.iter().flatten() {
@@ -836,7 +850,10 @@ fn fetch_parallel_scheduled_pinned<
         if !progress {
             // Fixed, short local polling granularity; remote control frames do
             // not alter any outstanding request deadline or owner reservation.
-            std::thread::sleep(Duration::from_millis(1));
+            normal_phase_measure!(
+                NoProgressSleep,
+                std::thread::sleep(Duration::from_millis(1))
+            );
         }
     }
     // Unneeded setup sockets are dropped with their already-spent costs.
