@@ -1,0 +1,41 @@
+{
+  "all_tests_executed": false,
+  "cli_previously_seen": 12,
+  "counts": {
+    "cell": 22,
+    "endpoints": 8,
+    "release": 55,
+    "supplement": 11,
+    "system": 52,
+    "tls": 16,
+    "tls_cli": 4,
+    "tls_endpoint_cli": 3,
+    "tls_witness_cli": 5
+  },
+  "discovery_only_cell_roster": 22,
+  "earlier_build_exits": [
+    101,
+    101
+  ],
+  "elapsed_ns": {
+    "cell": 343379908,
+    "endpoints": 667207167,
+    "release": 1938029138,
+    "supplement": 309355916,
+    "system": 14965051183,
+    "tls": 917384612,
+    "tls_cli": 5321758330,
+    "tls_endpoint_cli": 20378119835,
+    "tls_witness_cli": 8348652468
+  },
+  "exact_from_manifests": 155,
+  "exact_total": 177,
+  "feature_off_exact": 1,
+  "hosted": false,
+  "independent_wan": false,
+  "owner_group_passes": 6,
+  "production": false,
+  "scope": "named libtest observations on one host",
+  "whole_chain_pq_qualified": false,
+  "workspace_exact": 176
+}
