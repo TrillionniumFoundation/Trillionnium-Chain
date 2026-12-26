@@ -1,0 +1,239 @@
+{
+  "diversity": {
+    "multilingual": {
+      "at_least": 324,
+      "best_same": [
+        451,
+        46067,
+        [
+          5,
+          5,
+          3,
+          5,
+          3,
+          3,
+          1,
+          3,
+          1,
+          1,
+          3
+        ]
+      ],
+      "cheapest_holding_count": [
+        438,
+        45708,
+        [
+          5,
+          5,
+          3,
+          5,
+          1,
+          3,
+          1,
+          1,
+          3,
+          3,
+          3
+        ]
+      ],
+      "dominates": 39,
+      "graphs": 2856,
+      "observed": [
+        438,
+        45997
+      ],
+      "optimal_price_interval": null,
+      "per_source_best": 462,
+      "per_task_best": 805,
+      "popular": [
+        388,
+        41817
+      ],
+      "strict_both": 28,
+      "strictly_more": 262,
+      "winner_price_vs_popular": [
+        "0",
+        "5/418"
+      ]
+    },
+    "verified": {
+      "at_least": 1133,
+      "best_same": [
+        855,
+        104168,
+        [
+          5,
+          7,
+          3,
+          7,
+          3,
+          3,
+          5,
+          3,
+          3,
+          3,
+          5
+        ]
+      ],
+      "cheapest_holding_count": [
+        840,
+        92201,
+        [
+          3,
+          5,
+          5,
+          7,
+          3,
+          7,
+          3,
+          5,
+          3,
+          3,
+          3
+        ]
+      ],
+      "dominates": 1042,
+      "graphs": 1344,
+      "observed": [
+        835,
+        110582
+      ],
+      "optimal_price_interval": null,
+      "per_source_best": 875,
+      "per_task_best": 1274,
+      "popular": [
+        839,
+        114891
+      ],
+      "strict_both": 1010,
+      "strictly_more": 1089,
+      "winner_price_vs_popular": [
+        "4/4309",
+        null
+      ]
+    }
+  },
+  "sensitivity_only": {
+    "assuming_positives": 348,
+    "attainable": [
+      -25,
+      32
+    ],
+    "coefficient_counts": {
+      "-1": 21,
+      "0": 443,
+      "1": 36
+    },
+    "raw": -4
+  },
+  "verified": {
+    "multilingual": {
+      "at_least": 157,
+      "best_same": [
+        425,
+        42765,
+        [
+          5,
+          5,
+          3,
+          5,
+          3,
+          3,
+          3,
+          1,
+          1,
+          3
+        ]
+      ],
+      "cheapest_holding_count": [
+        412,
+        42406,
+        [
+          5,
+          5,
+          3,
+          5,
+          1,
+          3,
+          1,
+          3,
+          3,
+          3
+        ]
+      ],
+      "dominates": 30,
+      "graphs": 763,
+      "observed": [
+        412,
+        42695
+      ],
+      "optimal_price_interval": null,
+      "per_source_best": 431,
+      "per_task_best": 732,
+      "popular": [
+        362,
+        38515
+      ],
+      "strict_both": 22,
+      "strictly_more": 131,
+      "winner_price_vs_popular": [
+        "0",
+        "5/418"
+      ]
+    },
+    "verified": {
+      "at_least": 132,
+      "best_same": [
+        481,
+        72318,
+        [
+          5,
+          5,
+          3,
+          6,
+          3,
+          3,
+          3,
+          3,
+          3,
+          5
+        ]
+      ],
+      "cheapest_holding_count": [
+        473,
+        70967,
+        [
+          3,
+          5,
+          5,
+          5,
+          3,
+          6,
+          3,
+          3,
+          3,
+          3
+        ]
+      ],
+      "dominates": 46,
+      "graphs": 231,
+      "observed": [
+        471,
+        72494
+      ],
+      "optimal_price_interval": null,
+      "per_source_best": 491,
+      "per_task_best": 836,
+      "popular": [
+        460,
+        86828
+      ],
+      "strict_both": 42,
+      "strictly_more": 116,
+      "winner_price_vs_popular": [
+        "0",
+        null
+      ]
+    }
+  }
+}
