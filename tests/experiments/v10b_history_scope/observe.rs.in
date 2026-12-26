@@ -1,0 +1,140 @@
+// Test-only observer. No database method consults this log for an input,
+// cache entry or validity decision. It is dropped at each API boundary.
+#[derive(PartialEq)]
+enum ScopeEvent {
+    Step(Hash),
+    Callback(u8),
+    Record(Hash, Vec<u8>),
+    Block(Hash, StoredBlockRow),
+    Parent(Hash, u64, Vec<u8>),
+    Delta(Hash, Delta),
+    Genesis(Hash, Vec<u8>),
+}
+struct ScopeTrace {
+    phase: u64,
+    child: Hash,
+    parent: Hash,
+    walks: Vec<Vec<u64>>,
+    captured: Vec<ScopeEvent>,
+    cursor: usize,
+    gates: BTreeMap<u64,[u64;3]>,
+    inside: Option<std::time::Instant>,
+}
+std::thread_local! {
+    static SCOPE_LOG: std::cell::RefCell<Option<ScopeTrace>> = const { std::cell::RefCell::new(None) };
+    static SCOPE_SEQUENCE: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+fn experiment_serial() -> u64 {
+    let k=SCOPE_SEQUENCE.get().checked_add(1).unwrap();
+    SCOPE_SEQUENCE.set(k);
+    k
+}
+fn experiment_gate(serial:u64,same:bool,enabled:bool,consumed:bool) {
+    SCOPE_LOG.with_borrow_mut(|slot| {
+        if let Some(t)=slot {
+            let q=t.gates.entry(serial).or_default();
+            q[0]+=1;
+            q[1]+=u64::from(same && enabled);
+            q[2]+=u64::from(consumed);
+        }
+    });
+}
+fn experiment_open(block:Hash, scope:Option<&PostWriteReadback<'_>>) {
+    SCOPE_LOG.with_borrow_mut(|slot| {
+        if let Some(t)=slot {
+            assert!(t.inside.is_none());
+            let old=t.phase==1 && !t.walks.is_empty();
+            assert!(t.walks.len()<if t.phase==1 {2} else {1});
+            assert_eq!(block,if old {t.parent} else {t.child});
+            let (id,enabled,consumed,active)=scope.map(|x|x.experiment_stamp()).unwrap_or((0,false,false,None));
+            let role=match active {
+                None=>0,
+                Some(x) if x==t.child=>1,
+                Some(x) if x==t.parent=>2,
+                Some(_)=>3,
+            };
+            let mut q=vec![0u64;20];
+            q[0]=id;
+            q[1]=u64::from(enabled);
+            q[2]=u64::from(consumed);
+            q[3]=role;
+            q[4]=t.gates.get(&id).map_or(0,|m|m[0]);
+            t.walks.push(q);
+            t.inside=Some(std::time::Instant::now());
+        }
+    });
+}
+fn experiment_event(make:impl FnOnce()->ScopeEvent) {
+    SCOPE_LOG.with_borrow_mut(|slot|{
+        let Some(t)=slot else {return};
+        if t.inside.is_none() {return}
+        let event=make();
+        let first=t.walks.len()==1;
+        let q=t.walks.last_mut().unwrap();
+        match &event {
+            ScopeEvent::Step(_)=>q[5]+=1,
+            ScopeEvent::Callback(_)=>q[6]+=1,
+            ScopeEvent::Record(_,bytes)=>{q[7]+=1;q[12]+=bytes.len() as u64;}
+            ScopeEvent::Block(_,row)=>{
+                q[8]+=1;
+                q[13]+=row.3.as_ref().map_or(0,Vec::len) as u64;
+            }
+            ScopeEvent::Parent(_,_,_)=>q[9]+=1,
+            ScopeEvent::Delta(_,row)=>{
+                q[10]+=1;
+                q[14]+=(row.0.len()+row.1.as_ref().map_or(0,Vec::len)+row.2.as_ref().map_or(0,Vec::len)) as u64;
+            }
+            ScopeEvent::Genesis(_,_)=>q[11]+=1,
+        }
+        if t.phase==1 {
+            if first {
+                // Leave the child's own events out of the parent suffix.
+                if q[5]>1 {t.captured.push(event);}
+            } else {
+                assert!(t.captured.get(t.cursor)==Some(&event),"different paired typed input");
+                t.cursor+=1;
+            }
+        }
+    });
+}
+fn experiment_close(){
+    SCOPE_LOG.with_borrow_mut(|slot|{
+        if let Some(t)=slot {
+            let elapsed=t.inside.take().unwrap().elapsed().as_nanos() as u64;
+            let last=t.walks.len()==2;
+            let q=t.walks.last_mut().unwrap();
+            q[15]=elapsed;
+            q[16]=t.captured.len() as u64;
+            if last {
+                assert_eq!(t.cursor,t.captured.len());
+                t.captured=Vec::new();
+            }
+        }
+    });
+}
+impl super::Node {
+    #[doc(hidden)]
+    pub fn dev_history_open(&self,phase:u64,child:Hash,parent:Hash) {
+        if phase==0 {return;}
+        assert!(phase==1 || phase==2);
+        SCOPE_LOG.with_borrow_mut(|slot|{
+            assert!(slot.is_none());
+            *slot=Some(ScopeTrace {
+                phase,child,parent,walks:Vec::new(),captured:Vec::new(),cursor:0,
+                gates:BTreeMap::new(),inside:None,
+            });
+        });
+    }
+    #[doc(hidden)]
+    pub fn dev_history_done(&self)->Vec<Vec<u64>> {
+        SCOPE_LOG.with_borrow_mut(|slot|{
+            let Some(mut t)=slot.take() else {return Vec::new();};
+            assert!(t.inside.is_none() && t.captured.is_empty());
+            assert_eq!(t.walks.len(),if t.phase==1 {2} else {1});
+            for q in &mut t.walks {
+                if let Some(g)=t.gates.get(&q[0]) {q[17..20].copy_from_slice(g);}
+            }
+            t.walks
+        })
+    }
+}

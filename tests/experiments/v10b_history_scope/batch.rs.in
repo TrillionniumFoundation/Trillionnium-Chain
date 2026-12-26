@@ -1,0 +1,109 @@
+// This benchmark runs only after the native reopens, packet checks and
+// final confirmations. It never supplies input to those calls.
+#[derive(PartialEq)]
+enum Extracted {
+    Record(Vec<u8>),
+    Block(StoredBlockRow),
+    Parent(u64,Vec<u8>),
+    Delta(Delta,[Option<i64>;3]),
+}
+fn point(kind:usize)->&'static str {
+    match kind {
+        0=>"SELECT substr(data,1,?) FROM native_state_commitments WHERE block=?",
+        1=>NATIVE_BLOCK_SQL,
+        2=>NATIVE_PARENT_SQL,
+        3=>DELTA_ROWS_SQL,
+        _=>unreachable!(),
+    }
+}
+fn projection(kind:usize,width:usize)->String {
+    if width==1 {return point(kind).to_string();}
+    let positions=(0..width).map(|i|format!("({i},?)")).collect::<Vec<_>>().join(",");
+    let columns=point(kind).strip_prefix("SELECT").unwrap().split_once(" FROM ").unwrap().0;
+    let (table,key,more)=match kind {
+        0=>("native_state_commitments","block",""),
+        1|2=>("blocks","id",""),
+        3=>("deltas","block",",deltas.key"),
+        _=>unreachable!(),
+    };
+    format!("WITH wanted(pos,needle) AS (VALUES {positions}) SELECT wanted.pos,{columns} FROM wanted JOIN {table} ON {table}.{key}=wanted.needle ORDER BY wanted.pos{more}")
+}
+fn extract(db:&Connection,kind:usize,keys:&[Hash],width:usize)
+    ->(Vec<(usize,Extracted)>,u64,u64)
+{
+    let count=keys.len().div_ceil(width);
+    let full=projection(kind,width);
+    let rem=projection(kind,(keys.len()%width).max(1));
+    let cap=MAX_RECORD_BYTES+1;
+    let start=std::time::Instant::now();
+    let mut out=Vec::with_capacity(keys.len());
+    for (k,chunk) in keys.chunks(width).enumerate() {
+        let text=if chunk.len()==width {&full} else {&rem};
+        let mut statement=db.prepare_cached(text).unwrap();
+        let references:Vec<&[u8]>=chunk.iter().map(|x|x.as_slice()).collect();
+        let mut args:Vec<&dyn rusqlite::ToSql>=references.iter().map(|v|v as &dyn rusqlite::ToSql).collect();
+        if kind==0 {
+            if chunk.len()==1 {args.insert(0,&cap);}
+            else {args.push(&cap);}
+        }
+        let offset=usize::from(chunk.len()>1);
+        let mut rows=statement.query(args.as_slice()).unwrap();
+        while let Some(row)=rows.next().unwrap(){
+            let i=if offset==0 {0} else {row.get::<_,usize>(0).unwrap()};
+            assert!(i<chunk.len());
+            let j=offset;
+            let actual=match kind {
+                0=>Extracted::Record(row.get(j).unwrap()),
+                1=>Extracted::Block((row.get(j).unwrap(),row.get(j+1).unwrap(),row.get(j+2).unwrap(),
+                                     row.get(j+3).unwrap(),row.get(j+4).unwrap())),
+                2=>Extracted::Parent(row.get(j).unwrap(),row.get(j+1).unwrap()),
+                3=>Extracted::Delta((row.get(j).unwrap(),row.get(j+1).unwrap(),row.get(j+2).unwrap()),
+                                    [row.get(j+3).unwrap(),row.get(j+4).unwrap(),row.get(j+5).unwrap()]),
+                _=>unreachable!(),
+            };
+            out.push((k*width+i,actual));
+        }
+    }
+    let ns=start.elapsed().as_nanos() as u64;
+    (out,count as u64,ns)
+}
+impl super::Node {
+    #[doc(hidden)]
+    pub fn dev_history_extract(&self,tips:&[Hash])->Vec<[u64;8]>{
+        assert!(self.db.is_autocommit());
+        let before=self.active().unwrap();
+        assert_eq!(before.0,tips[0]);
+        let tx=self.db.unchecked_transaction().unwrap();
+        let mut samples=Vec::new();
+        let orders=[[1,8,32],[32,8,1],[8,32,1],[1,32,8],[32,1,8],[8,1,32]];
+        for kind in 0..4 {
+            let mut keys=Vec::new();
+            if kind==0 {
+                keys.push(tips[0]);
+                for &id in &tips[1..] {keys.push(id);keys.push(id);}
+            } else if kind==2 {keys.extend_from_slice(&tips[1..]);}
+            else {keys.extend_from_slice(tips);}
+            let (control,_,_)=extract(&tx,kind,&keys,1);
+            assert!(control.windows(2).all(|p|p[0].0<=p[1].0));
+            if kind!=3 {
+                assert_eq!(control.len(),keys.len());
+                assert!(control.iter().enumerate().all(|(i,e)|i==e.0));
+            }
+            for width in [8,32] {
+                assert!(control==extract(&tx,kind,&keys,width).0);
+            }
+            for (r,order) in orders.iter().enumerate() {
+                for (position,width) in order.iter().copied().enumerate() {
+                    let (values,calls,ns)=extract(&tx,kind,&keys,width);
+                    assert!(values==control,"different typed result");
+                    samples.push([kind as u64,r as u64,position as u64,width as u64,
+                                  keys.len() as u64,calls,values.len() as u64,ns]);
+                }
+            }
+        }
+        tx.commit().unwrap();
+        assert!(self.db.is_autocommit());
+        assert_eq!(self.active().unwrap(),before);
+        samples
+    }
+}
