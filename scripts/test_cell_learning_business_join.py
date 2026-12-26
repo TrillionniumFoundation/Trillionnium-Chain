@@ -62,17 +62,28 @@ def run_review(materials, bindings, *native_tasks):
         expected_bindings_sha256=native.sha(raw), native_task_raws=native_tasks)
 
 
-def synthetic_funded_mapping(materials, bindings):
+def synthetic_funded_mapping(materials, bindings, wrong_field=None):
     prior = run_review(materials, bindings)
     report, expected = fixtures.synthetic_fixture(prior["decision"])
     service = expected["service"]
-    service["terms"]["request"] = prior["funded_request_digest"]
+    snapshot, _ = iteration.decode_native_learning_checkpoint(materials["completed"])
+    request = snapshot["request"]
+    service["terms"].update(request=prior["funded_request_digest"],
+        model=iteration.bundle_digest(request["selected_bundle"]),
+        input=request["completed_task_receipt"],
+        evaluation_protocol=request["evaluation_profile"])
+    if wrong_field is not None:
+        assert wrong_field in ("model", "input", "evaluation_protocol")
+        previous = service["terms"][wrong_field]
+        service["terms"][wrong_field] = ("ab" if not previous.startswith("ab") else "cd") * 32
+        assert service["terms"][wrong_field] != previous
     service["output"] = prior["funded_result_digest"]
     service["contract_digest"], service["task"] = fixtures.identities(
         service["terms"], expected["context"], service["payer"], service["reservation_nonce"])
     record = report["original_full_contract"]
     record["contract_digest"] = list(bytes.fromhex(service["contract_digest"]))
-    record["terms"]["request"] = list(bytes.fromhex(service["terms"]["request"]))
+    for field in ("request", "model", "input", "evaluation_protocol"):
+        record["terms"][field] = list(bytes.fromhex(service["terms"][field]))
     record["delivered_output"] = list(bytes.fromhex(service["output"]))
     report["task"], report["output"] = service["task"], service["output"]
     for key in ("historical_payment", "current_payment"):
@@ -296,6 +307,29 @@ class BusinessJoinTests(unittest.TestCase):
         raw = attach(bindings, report, expected)
         with self.assertRaisesRegex(ValueError, "BUSINESS_FUNDED_REQUEST_RESULT"):
             run_review(materials, bindings, raw)
+
+    def assert_wrong_funded_contract_terms_are_refused(self, field):
+        for phase in ("adopt-v1", "no-update-v9"):
+            with self.subTest(phase=phase, field=field):
+                materials, bindings = original_case(phase)
+                report, expected = synthetic_funded_mapping(materials, bindings, wrong_field=field)
+                raw = attach(bindings, report, expected)
+                # The independent economic parser accepts the internally consistent
+                # changed contract, including its recomputed task and contract IDs.
+                economic = fixtures.economics.review_native_economics(
+                    raw, expected_sha256=native.sha(raw), expected=expected)
+                self.assertIs(economic["settlement_verified"], False)
+                with self.assertRaisesRegex(ValueError, "BUSINESS_FUNDED_CONTRACT_TERMS"):
+                    run_review(materials, bindings, raw)
+
+    def test_wrong_funded_model_cannot_borrow_learning_request_result(self):
+        self.assert_wrong_funded_contract_terms_are_refused("model")
+
+    def test_wrong_funded_input_cannot_borrow_learning_request_result(self):
+        self.assert_wrong_funded_contract_terms_are_refused("input")
+
+    def test_wrong_funded_evaluation_cannot_borrow_learning_request_result(self):
+        self.assert_wrong_funded_contract_terms_are_refused("evaluation_protocol")
 
     def test_mislabelled_financial_decision_is_refused(self):
         materials, bindings = original_case("no-update-v9")
