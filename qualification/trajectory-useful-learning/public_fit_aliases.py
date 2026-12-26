@@ -173,7 +173,7 @@ def measure(proposals, blocked, all_pairs):
                 components_touching_prior=blocked_groups, components_clear=independent)
 
 
-SNAPSHOTS = (293, 311, 331, 345, 354, 367, 387, 403, 421, 427, '427b', 428, '428b', 429, '429b', 431, '431b', '431c', '431d', 432, '432b')
+SNAPSHOTS = (293, 311, 331, 345, 354, 367, 387, 403, 421, 427, '427b', 428, '428b', 429, '429b', 431, '431b', '431c', '431d', 432, '432b', '432c')
 WINDOWS = tuple(zip(SNAPSHOTS, SNAPSHOTS[1:]))
 
 
