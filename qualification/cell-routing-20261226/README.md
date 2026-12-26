@@ -50,3 +50,5 @@ python3 -B replay.py "$PUBLIC_PANEL" | cmp - replay.json
 [原生编辑与共同价格](EDIT_GAME.md)给出一个严格降低三种期望错误的两策略组合。用有理数核对最多删除三个顺序时的统一保证。复算需设置 PUBLIC_NATIVE。
 
 [接力训练的收益归属](PATH_VALUE.md)比较 24 条有序接力的到达、撤回与 Shapley 值，给出同时减少三类错误的价格反例。复算需设置 PUBLIC_ROUTES。
+
+[服务选路的验收偏差](METHOD_VALUE.md)以 18 个策略和全跳过作对照，精确算出依赖示范历史选型的最大损失。复算需设置 PUBLIC_METHODS。

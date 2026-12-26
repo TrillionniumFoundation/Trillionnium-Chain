@@ -1,0 +1,739 @@
+{
+  "cases": {
+    "coupled": {
+      "logged": {
+        "cells": {
+          "bp/bp": {
+            "interior": [
+              930,
+              83,
+              5707
+            ],
+            "vertices": 5
+          },
+          "bp/direct": {
+            "interior": null,
+            "vertices": 0
+          },
+          "bp/lexical": {
+            "interior": null,
+            "vertices": 0
+          },
+          "bp/no_action": {
+            "interior": null,
+            "vertices": 0
+          },
+          "bp/no_overlap": {
+            "interior": null,
+            "vertices": 0
+          },
+          "bp/softmax": {
+            "interior": null,
+            "vertices": 0
+          },
+          "logistic512/bp": {
+            "interior": [
+              56,
+              251,
+              28
+            ],
+            "vertices": 3
+          },
+          "logistic512/direct": {
+            "interior": null,
+            "vertices": 0
+          },
+          "logistic512/lexical": {
+            "interior": null,
+            "vertices": 0
+          },
+          "logistic512/no_action": {
+            "interior": null,
+            "vertices": 0
+          },
+          "logistic512/no_overlap": {
+            "interior": null,
+            "vertices": 0
+          },
+          "logistic512/softmax": {
+            "interior": null,
+            "vertices": 0
+          },
+          "never": {
+            "interior": [
+              910,
+              41,
+              5699
+            ],
+            "vertices": 3
+          },
+          "scaled_spectral_relu_joint/bp": {
+            "interior": [
+              77,
+              292,
+              35
+            ],
+            "vertices": 4
+          },
+          "scaled_spectral_relu_joint/direct": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/lexical": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/no_action": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/no_overlap": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/softmax": {
+            "interior": null,
+            "vertices": 0
+          }
+        },
+        "strict_limit": {
+          "optimum": "never",
+          "price": [
+            64,
+            41,
+            0
+          ],
+          "selected": "bp/bp",
+          "supremum": "522"
+        },
+        "worst": {
+          "optimum": "never",
+          "price": [
+            64,
+            41,
+            0
+          ],
+          "selected": "bp/bp",
+          "supremum": "522"
+        }
+      },
+      "student": {
+        "cells": {
+          "bp/bp": {
+            "interior": [
+              663339,
+              187672,
+              3069758
+            ],
+            "vertices": 5
+          },
+          "bp/direct": {
+            "interior": null,
+            "vertices": 0
+          },
+          "bp/lexical": {
+            "interior": null,
+            "vertices": 0
+          },
+          "bp/no_action": {
+            "interior": null,
+            "vertices": 0
+          },
+          "bp/no_overlap": {
+            "interior": null,
+            "vertices": 0
+          },
+          "bp/softmax": {
+            "interior": [
+              665362,
+              189671,
+              3063313
+            ],
+            "vertices": 4
+          },
+          "logistic512/bp": {
+            "interior": null,
+            "vertices": 0
+          },
+          "logistic512/direct": {
+            "interior": null,
+            "vertices": 0
+          },
+          "logistic512/lexical": {
+            "interior": null,
+            "vertices": 0
+          },
+          "logistic512/no_action": {
+            "interior": null,
+            "vertices": 0
+          },
+          "logistic512/no_overlap": {
+            "interior": null,
+            "vertices": 0
+          },
+          "logistic512/softmax": {
+            "interior": [
+              1,
+              43,
+              33
+            ],
+            "vertices": 3
+          },
+          "never": {
+            "interior": [
+              666004,
+              186217,
+              3056576
+            ],
+            "vertices": 4
+          },
+          "scaled_spectral_relu_joint/bp": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/direct": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/lexical": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/no_action": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/no_overlap": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/softmax": {
+            "interior": [
+              205,
+              3556,
+              13214
+            ],
+            "vertices": 5
+          }
+        },
+        "strict_limit": {
+          "optimum": "logistic512/softmax",
+          "price": [
+            1,
+            8,
+            0
+          ],
+          "selected": "scaled_spectral_relu_joint/softmax",
+          "supremum": "0"
+        },
+        "worst": {
+          "optimum": "logistic512/softmax",
+          "price": [
+            1,
+            8,
+            0
+          ],
+          "selected": "scaled_spectral_relu_joint/softmax",
+          "supremum": "0"
+        }
+      }
+    },
+    "independent": {
+      "logged": {
+        "cells": {
+          "bp/bp": {
+            "interior": [
+              240476,
+              219657,
+              724431,
+              113003
+            ],
+            "vertices": 10
+          },
+          "bp/direct": {
+            "interior": null,
+            "vertices": 2
+          },
+          "bp/lexical": {
+            "interior": null,
+            "vertices": 2
+          },
+          "bp/no_action": {
+            "interior": null,
+            "vertices": 2
+          },
+          "bp/no_overlap": {
+            "interior": null,
+            "vertices": 2
+          },
+          "bp/softmax": {
+            "interior": null,
+            "vertices": 2
+          },
+          "logistic512/bp": {
+            "interior": [
+              257,
+              871,
+              680,
+              674
+            ],
+            "vertices": 6
+          },
+          "logistic512/direct": {
+            "interior": null,
+            "vertices": 2
+          },
+          "logistic512/lexical": {
+            "interior": null,
+            "vertices": 2
+          },
+          "logistic512/no_action": {
+            "interior": null,
+            "vertices": 2
+          },
+          "logistic512/no_overlap": {
+            "interior": null,
+            "vertices": 2
+          },
+          "logistic512/softmax": {
+            "interior": null,
+            "vertices": 2
+          },
+          "never": {
+            "interior": [
+              239963,
+              219188,
+              729677,
+              114104
+            ],
+            "vertices": 8
+          },
+          "scaled_spectral_relu_joint/bp": {
+            "interior": [
+              235697,
+              219575,
+              731039,
+              112272
+            ],
+            "vertices": 8
+          },
+          "scaled_spectral_relu_joint/direct": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/lexical": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/no_action": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/no_overlap": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/softmax": {
+            "interior": null,
+            "vertices": 0
+          }
+        },
+        "strict_limit": {
+          "optimum": "never",
+          "price": [
+            0,
+            1235,
+            5704,
+            0
+          ],
+          "selected": "scaled_spectral_relu_joint/bp",
+          "supremum": "3211352/6939"
+        },
+        "worst": {
+          "optimum": "never",
+          "price": [
+            0,
+            1235,
+            5704,
+            0
+          ],
+          "selected": "scaled_spectral_relu_joint/bp",
+          "supremum": "3211352/6939"
+        }
+      },
+      "student": {
+        "cells": {
+          "bp/bp": {
+            "interior": [
+              1621191,
+              965383,
+              40918146,
+              147463802
+            ],
+            "vertices": 10
+          },
+          "bp/direct": {
+            "interior": null,
+            "vertices": 2
+          },
+          "bp/lexical": {
+            "interior": null,
+            "vertices": 2
+          },
+          "bp/no_action": {
+            "interior": null,
+            "vertices": 2
+          },
+          "bp/no_overlap": {
+            "interior": null,
+            "vertices": 2
+          },
+          "bp/softmax": {
+            "interior": [
+              1648877,
+              1199022,
+              40967024,
+              146658291
+            ],
+            "vertices": 7
+          },
+          "logistic512/bp": {
+            "interior": [
+              35760,
+              735472,
+              563782,
+              1926761
+            ],
+            "vertices": 7
+          },
+          "logistic512/direct": {
+            "interior": null,
+            "vertices": 2
+          },
+          "logistic512/lexical": {
+            "interior": null,
+            "vertices": 2
+          },
+          "logistic512/no_action": {
+            "interior": null,
+            "vertices": 2
+          },
+          "logistic512/no_overlap": {
+            "interior": null,
+            "vertices": 2
+          },
+          "logistic512/softmax": {
+            "interior": [
+              9735,
+              176039,
+              117485,
+              289636
+            ],
+            "vertices": 6
+          },
+          "never": {
+            "interior": [
+              1617911,
+              465235,
+              40706949,
+              145829266
+            ],
+            "vertices": 9
+          },
+          "scaled_spectral_relu_joint/bp": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/direct": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/lexical": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/no_action": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/no_overlap": {
+            "interior": null,
+            "vertices": 0
+          },
+          "scaled_spectral_relu_joint/softmax": {
+            "interior": [
+              1649768,
+              1206368,
+              41278683,
+              147753048
+            ],
+            "vertices": 12
+          }
+        },
+        "strict_limit": {
+          "optimum": "never",
+          "price": [
+            0,
+            2811,
+            11408,
+            0
+          ],
+          "selected": "scaled_spectral_relu_joint/softmax",
+          "supremum": "0"
+        },
+        "worst": {
+          "optimum": "never",
+          "price": [
+            0,
+            2811,
+            11408,
+            0
+          ],
+          "selected": "scaled_spectral_relu_joint/softmax",
+          "supremum": "0"
+        }
+      }
+    }
+  },
+  "hepta": "9d9267b88d85a5db28fdd06f2970a32127df477a",
+  "losses": {
+    "logged": {
+      "bp/bp": [
+        3189,
+        1833,
+        2510,
+        3356
+      ],
+      "bp/direct": [
+        3189,
+        1833,
+        4645,
+        3664
+      ],
+      "bp/lexical": [
+        3189,
+        1833,
+        5367,
+        3798
+      ],
+      "bp/no_action": [
+        3189,
+        1833,
+        3470,
+        3575
+      ],
+      "bp/no_overlap": [
+        3189,
+        1833,
+        8758,
+        4192
+      ],
+      "bp/softmax": [
+        3189,
+        1833,
+        2657,
+        3414
+      ],
+      "logistic512/bp": [
+        3478,
+        1701,
+        2544,
+        3380
+      ],
+      "logistic512/direct": [
+        3478,
+        1701,
+        4681,
+        3681
+      ],
+      "logistic512/lexical": [
+        3478,
+        1701,
+        5452,
+        3804
+      ],
+      "logistic512/no_action": [
+        3478,
+        1701,
+        3546,
+        3604
+      ],
+      "logistic512/no_overlap": [
+        3478,
+        1701,
+        8871,
+        4189
+      ],
+      "logistic512/softmax": [
+        3478,
+        1701,
+        2726,
+        3450
+      ],
+      "never": [
+        0,
+        13239,
+        0,
+        4201
+      ],
+      "scaled_spectral_relu_joint/bp": [
+        3311,
+        1831,
+        2470,
+        3362
+      ],
+      "scaled_spectral_relu_joint/direct": [
+        3311,
+        1831,
+        4638,
+        3661
+      ],
+      "scaled_spectral_relu_joint/lexical": [
+        3311,
+        1831,
+        5360,
+        3799
+      ],
+      "scaled_spectral_relu_joint/no_action": [
+        3311,
+        1831,
+        3439,
+        3553
+      ],
+      "scaled_spectral_relu_joint/no_overlap": [
+        3311,
+        1831,
+        8766,
+        4190
+      ],
+      "scaled_spectral_relu_joint/softmax": [
+        3311,
+        1831,
+        2645,
+        3416
+      ]
+    },
+    "self": {
+      "bp/bp": [
+        3189,
+        1833,
+        3032,
+        3356
+      ],
+      "bp/direct": [
+        3189,
+        1833,
+        4811,
+        3664
+      ],
+      "bp/lexical": [
+        3189,
+        1833,
+        5367,
+        3798
+      ],
+      "bp/no_action": [
+        3189,
+        1833,
+        3470,
+        3575
+      ],
+      "bp/no_overlap": [
+        3189,
+        1833,
+        11264,
+        4192
+      ],
+      "bp/softmax": [
+        3189,
+        1833,
+        2823,
+        3414
+      ],
+      "logistic512/bp": [
+        3478,
+        1701,
+        3093,
+        3380
+      ],
+      "logistic512/direct": [
+        3478,
+        1701,
+        4874,
+        3681
+      ],
+      "logistic512/lexical": [
+        3478,
+        1701,
+        5452,
+        3804
+      ],
+      "logistic512/no_action": [
+        3478,
+        1701,
+        3546,
+        3604
+      ],
+      "logistic512/no_overlap": [
+        3478,
+        1701,
+        11401,
+        4189
+      ],
+      "logistic512/softmax": [
+        3478,
+        1701,
+        2908,
+        3450
+      ],
+      "never": [
+        0,
+        13239,
+        0,
+        4201
+      ],
+      "scaled_spectral_relu_joint/bp": [
+        3311,
+        1831,
+        3033,
+        3362
+      ],
+      "scaled_spectral_relu_joint/direct": [
+        3311,
+        1831,
+        4752,
+        3661
+      ],
+      "scaled_spectral_relu_joint/lexical": [
+        3311,
+        1831,
+        5360,
+        3799
+      ],
+      "scaled_spectral_relu_joint/no_action": [
+        3311,
+        1831,
+        3439,
+        3553
+      ],
+      "scaled_spectral_relu_joint/no_overlap": [
+        3311,
+        1831,
+        11272,
+        4190
+      ],
+      "scaled_spectral_relu_joint/softmax": [
+        3311,
+        1831,
+        2811,
+        3416
+      ]
+    }
+  },
+  "pins": {
+    "method_eval1": "02bfdb4dd2ab8cd33d8eda065f9d6eb58e2154ecc8b23ef926cdda21ecd9d3b3",
+    "method_eval2": "20eb9940a78d036b6334d6dbd4c2280ca83b88a04ce3b5a649610865bc25ab19",
+    "method_fit1": "efc3ce55477bd79df12463f246cfa78590616277d301de72d80c670d32cc9df8",
+    "method_fit2": "d16901bfc18fff3395a10bfe66b2c1aa34dbe7c81a98c0d180751e7d902772d7"
+  }
+}
