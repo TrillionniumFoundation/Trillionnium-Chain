@@ -33,3 +33,13 @@ python -B public_fit_overlap_inventory.py "$HEADS354" "$MANIFESTS" | cmp - publi
 python -B public_fit_aliases.py "$HEADS345" "$HEADS354" "$MANIFESTS" --through-354 | cmp - public_fit_354.json
 python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
 ```
+
+## Fifth observation at 04:07 UTC on 26 December
+
+The [367-head inventory](public_fit_heads_367.json) covers 365 distinct commits and roots, including 210 distinct crate trees. The [directory join](public_fit_367.json) records 13 added heads and three changes since the 354-head observation. The number of distinct path and content pairs across all files grew by 52. None of that growth changed the set for the frozen Rust task. All 367 heads still reference the same three official evidence objects. The maximum of 31 distinct assignments leaves at least 29 of 60 missing before semantic checks. Candidate bodies stayed closed. No model, deployment or credit state changed.
+
+~~~sh
+python -B public_fit_overlap_inventory.py "$HEADS367" "$MANIFESTS" | cmp - public_fit_heads_367.json
+python -B public_fit_aliases.py "$HEADS354" "$HEADS367" "$MANIFESTS" --through-367 | cmp - public_fit_367.json
+python -B -m unittest test_public_fit_aliases test_public_fit_next test_public_fit_heads test_public_fit_capacity
+~~~
