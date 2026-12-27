@@ -2,7 +2,8 @@
 
 These development experiments use the main-based source at
 `660e56ddb933c9a30740599d86ea932d07dc6f5e` unless explicitly scoped to
-the V10b candidate `7f00287d4b0a1a6af9bc55d33b002afc1de5556c`.
+a pinned candidate. V10b uses `7f00287d4b0a1a6af9bc55d33b002afc1de5556c`.
+V11 uses `66585be5b018df47fcc005ea9cb9ef544dd3e88d`.
 Each build keeps its own evidence. They do not change the selected
 consensus profile, existing acceptance checks, historical evidence, release
 authority, model installation or production state. Read each scope before
@@ -158,6 +159,12 @@ transactions and useful model outcomes have different denominators.
 * A [complete change](cell_matrix_switch/README.md), [control overhead](cell_matrix_controls/README.md), [three-site relay](cell_matrix_relay/README.md), [separate phases](cell_matrix_phased/README.md), [clock bounds](cell_matrix_clock_bounds/README.md), [two-source reconstruction](cell_matrix_two_of_three/README.md) and [standby cache](cell_v10b_standby_cache/README.md) measure distinct parts of distribution. Each remote campaign uses one operator.
 * [Shifted prefixes](v10b_prefix_shift/README.md) and an [exact pilot population](v10b_pilot_population/README.md) constrain what calibration can establish. [Version accounting](v10b_version_net/README.md), [migration cost](v10b_version_cost/README.md) and [reader reuse](v10b_version_reader/README.md) reconcile benefits and costs under observed workloads.
 * [Six matrix versions](cell_matrix_generations/README.md) compare retained byte counts with actual read coverage when one generation is incomplete. Local assembly and four-device file transfers are separate measurements.
+
+## Check the successor, live reads and device transfers
+
+* The V11 candidate is `66585be5b018df47fcc005ea9cb9ef544dd3e88d`. The [registered inputs](v11_qualification_reuse/README.md) stay fixed across the selected 148 paths. The [full source comparison](v11_source_checkout/README.md) and [request observation](v11_snapshot_observation/README.md) report separate checkout and compiler evidence. The [handover lemma](v11_joint_service_lemma/README.md) conditions on recorded serial service times and the V11 timing rules. It assigns none of the unknown environmental parameters.
+* The [bounded crossing](v10b_growth_bounded_io/README.md) starts at 65,520 accounts. Both media preserved two histories, including nonce 8 on the branch that grew to 65,552 accounts. The [interior batch series](v10b_continuous_batches/README.md) measured fresh positive responses for 74 of 80 scheduled blocks. [Client calendars](v10b_client_calendar/README.md) evaluate separate hypotheses about external arrivals.
+* The [generated releases](cell_matrix_weight_profiles/README.md), [site directories](cell_matrix_site_directory/README.md) and [loopback directory service](cell_directory_discovery/README.md) exercise known versions, provider lookup, checkpoint reuse and local content recovery. The [staged T4 comparison](cell_matrix_device_switch/README.md) distinguishes a ready change index from the cost of scanning both targets. [Projection coverage](cell_matrix_probe_coverage/README.md) explains why the full-array checks still matter. The [mapped T4 run](cell_matrix_mapped_device/README.md) includes actual range reads, two-lane reconstruction, host preparation and synchronized projection.
 
 ## Offline readback
 
@@ -492,6 +499,22 @@ python3 -B "$d"/v10b_wall_release/test_rate.py
 python3 -B "$d"/v10b_confirmation_clocks/test_clocks.py
 python3 -B "$d"/v10b_wall_confirmations/test_query.py
 python3 -B "$d"/cell_matrix_generations/check.py
+python3 -B "$d"/v11_qualification_reuse/test_reuse.py
+python3 -B "$d"/cell_matrix_weight_profiles/check.py
+python3 -B "$d"/v11_source_checkout/verify.py
+python3 -B "$d"/v11_snapshot_observation/test_snapshot.py
+python3 -B "$d"/cell_matrix_site_directory/check.py
+python3 -B "$d"/cell_matrix_device_switch/test_verify.py
+python3 -B "$d"/cell_matrix_probe_coverage/verify.py
+python3 -B "$d"/v10b_growth_bounded_io/test_bounded.py
+python3 -B "$d"/cell_directory_discovery/verify.py
+python3 -B "$d"/v11_joint_service_lemma/test_cover.py
+python3 -B "$d"/cell_matrix_mapped_device/validate.py
+python3 -B "$d"/cell_matrix_mapped_device/test_timing.py
+python3 -B "$d"/v10b_continuous_batches/test_routes.py
+python3 -B "$d"/v10b_client_calendar/test_calendar.py
+python3 -B "$d"/v10b_client_calendar/test_households.py
+python3 -B "$d"/v10b_client_calendar/fixture_check.py
 ```
 
 Separately, run `python3 -B tests/experiments/public_pq_records/observe.py`.
