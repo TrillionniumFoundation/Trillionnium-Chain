@@ -1,0 +1,1560 @@
+{
+  "1_final0_extra0": [
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        0
+      ],
+      "rank": 7,
+      "recipient": 0,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        1
+      ],
+      "rank": 7,
+      "recipient": 1,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        2
+      ],
+      "rank": 7,
+      "recipient": 2,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        3
+      ],
+      "rank": 7,
+      "recipient": 3,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        4
+      ],
+      "rank": 7,
+      "recipient": 4,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "known": [
+        5
+      ],
+      "rank": 7,
+      "recipient": 5,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "known": [
+        6
+      ],
+      "rank": 7,
+      "recipient": 6,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "known": [
+        7
+      ],
+      "rank": 7,
+      "recipient": 7,
+      "unknown": 7
+    }
+  ],
+  "1_final0_extra1": [
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        0,
+        1
+      ],
+      "rank": 6,
+      "recipient": 0,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        1,
+        2
+      ],
+      "rank": 6,
+      "recipient": 1,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        2,
+        3
+      ],
+      "rank": 6,
+      "recipient": 2,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        3,
+        4
+      ],
+      "rank": 6,
+      "recipient": 3,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7
+      ],
+      "known": [
+        4,
+        5
+      ],
+      "rank": 6,
+      "recipient": 4,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "known": [
+        5,
+        6
+      ],
+      "rank": 6,
+      "recipient": 5,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "known": [
+        6,
+        7
+      ],
+      "rank": 6,
+      "recipient": 6,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "known": [
+        7,
+        0
+      ],
+      "rank": 6,
+      "recipient": 7,
+      "unknown": 6
+    }
+  ],
+  "1_final1_extra0": [
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        0
+      ],
+      "rank": 7,
+      "recipient": 0,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        1
+      ],
+      "rank": 7,
+      "recipient": 1,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        2
+      ],
+      "rank": 7,
+      "recipient": 2,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        3
+      ],
+      "rank": 7,
+      "recipient": 3,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        4
+      ],
+      "rank": 7,
+      "recipient": 4,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "known": [
+        5
+      ],
+      "rank": 7,
+      "recipient": 5,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "known": [
+        6
+      ],
+      "rank": 7,
+      "recipient": 6,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "known": [
+        7
+      ],
+      "rank": 7,
+      "recipient": 7,
+      "unknown": 7
+    }
+  ],
+  "1_final1_extra1": [
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        0,
+        1
+      ],
+      "rank": 6,
+      "recipient": 0,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        1,
+        2
+      ],
+      "rank": 6,
+      "recipient": 1,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        2,
+        3
+      ],
+      "rank": 6,
+      "recipient": 2,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7
+      ],
+      "known": [
+        3,
+        4
+      ],
+      "rank": 6,
+      "recipient": 3,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7
+      ],
+      "known": [
+        4,
+        5
+      ],
+      "rank": 6,
+      "recipient": 4,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "known": [
+        5,
+        6
+      ],
+      "rank": 6,
+      "recipient": 5,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "known": [
+        6,
+        7
+      ],
+      "rank": 6,
+      "recipient": 6,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "known": [
+        7,
+        0
+      ],
+      "rank": 6,
+      "recipient": 7,
+      "unknown": 6
+    }
+  ],
+  "2_final0_extra0": [
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [],
+      "known": [
+        0
+      ],
+      "rank": 3,
+      "recipient": 0,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [],
+      "known": [
+        1
+      ],
+      "rank": 3,
+      "recipient": 1,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [],
+      "known": [
+        2
+      ],
+      "rank": 3,
+      "recipient": 2,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [],
+      "known": [
+        3
+      ],
+      "rank": 3,
+      "recipient": 3,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [],
+      "known": [
+        4
+      ],
+      "rank": 3,
+      "recipient": 4,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [],
+      "known": [
+        5
+      ],
+      "rank": 3,
+      "recipient": 5,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [],
+      "known": [
+        6
+      ],
+      "rank": 3,
+      "recipient": 6,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [],
+      "known": [
+        7
+      ],
+      "rank": 3,
+      "recipient": 7,
+      "unknown": 7
+    }
+  ],
+  "2_final0_extra1": [
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [],
+      "known": [
+        0,
+        1
+      ],
+      "rank": 3,
+      "recipient": 0,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        3
+      ],
+      "known": [
+        1,
+        2
+      ],
+      "rank": 3,
+      "recipient": 1,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [],
+      "known": [
+        2,
+        3
+      ],
+      "rank": 3,
+      "recipient": 2,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        5
+      ],
+      "known": [
+        3,
+        4
+      ],
+      "rank": 3,
+      "recipient": 3,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [],
+      "known": [
+        4,
+        5
+      ],
+      "rank": 3,
+      "recipient": 4,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        7
+      ],
+      "known": [
+        5,
+        6
+      ],
+      "rank": 3,
+      "recipient": 5,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [],
+      "known": [
+        6,
+        7
+      ],
+      "rank": 3,
+      "recipient": 6,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        1
+      ],
+      "known": [
+        7,
+        0
+      ],
+      "rank": 3,
+      "recipient": 7,
+      "unknown": 6
+    }
+  ],
+  "2_final1_extra0": [
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        1
+      ],
+      "known": [
+        0
+      ],
+      "rank": 4,
+      "recipient": 0,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0
+      ],
+      "known": [
+        1
+      ],
+      "rank": 4,
+      "recipient": 1,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        3
+      ],
+      "known": [
+        2
+      ],
+      "rank": 4,
+      "recipient": 2,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        2
+      ],
+      "known": [
+        3
+      ],
+      "rank": 4,
+      "recipient": 3,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        5
+      ],
+      "known": [
+        4
+      ],
+      "rank": 4,
+      "recipient": 4,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        4
+      ],
+      "known": [
+        5
+      ],
+      "rank": 4,
+      "recipient": 5,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        7
+      ],
+      "known": [
+        6
+      ],
+      "rank": 4,
+      "recipient": 6,
+      "unknown": 7
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        6
+      ],
+      "known": [
+        7
+      ],
+      "rank": 4,
+      "recipient": 7,
+      "unknown": 7
+    }
+  ],
+  "2_final1_extra1": [
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [],
+      "known": [
+        0,
+        1
+      ],
+      "rank": 3,
+      "recipient": 0,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        0,
+        3
+      ],
+      "known": [
+        1,
+        2
+      ],
+      "rank": 4,
+      "recipient": 1,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [],
+      "known": [
+        2,
+        3
+      ],
+      "rank": 3,
+      "recipient": 2,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        2,
+        5
+      ],
+      "known": [
+        3,
+        4
+      ],
+      "rank": 4,
+      "recipient": 3,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [],
+      "known": [
+        4,
+        5
+      ],
+      "rank": 3,
+      "recipient": 4,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        4,
+        7
+      ],
+      "known": [
+        5,
+        6
+      ],
+      "rank": 4,
+      "recipient": 5,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [],
+      "known": [
+        6,
+        7
+      ],
+      "rank": 3,
+      "recipient": 6,
+      "unknown": 6
+    },
+    {
+      "ambiguous": false,
+      "authorized": false,
+      "inner_training_possible": true,
+      "isolated": [
+        1,
+        6
+      ],
+      "known": [
+        7,
+        0
+      ],
+      "rank": 4,
+      "recipient": 7,
+      "unknown": 6
+    }
+  ],
+  "4_final0_extra0": [
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        0
+      ],
+      "rank": 1,
+      "recipient": 0,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        1
+      ],
+      "rank": 1,
+      "recipient": 1,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        2
+      ],
+      "rank": 1,
+      "recipient": 2,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        3
+      ],
+      "rank": 1,
+      "recipient": 3,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        4
+      ],
+      "rank": 1,
+      "recipient": 4,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        5
+      ],
+      "rank": 1,
+      "recipient": 5,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        6
+      ],
+      "rank": 1,
+      "recipient": 6,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        7
+      ],
+      "rank": 1,
+      "recipient": 7,
+      "unknown": 7
+    }
+  ],
+  "4_final0_extra1": [
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        0,
+        1
+      ],
+      "rank": 1,
+      "recipient": 0,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        1,
+        2
+      ],
+      "rank": 1,
+      "recipient": 1,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        2,
+        3
+      ],
+      "rank": 1,
+      "recipient": 2,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        3,
+        4
+      ],
+      "rank": 1,
+      "recipient": 3,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        4,
+        5
+      ],
+      "rank": 1,
+      "recipient": 4,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        5,
+        6
+      ],
+      "rank": 1,
+      "recipient": 5,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        6,
+        7
+      ],
+      "rank": 1,
+      "recipient": 6,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        7,
+        0
+      ],
+      "rank": 1,
+      "recipient": 7,
+      "unknown": 6
+    }
+  ],
+  "4_final1_extra0": [
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        0
+      ],
+      "rank": 2,
+      "recipient": 0,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        1
+      ],
+      "rank": 2,
+      "recipient": 1,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        2
+      ],
+      "rank": 2,
+      "recipient": 2,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        3
+      ],
+      "rank": 2,
+      "recipient": 3,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        4
+      ],
+      "rank": 2,
+      "recipient": 4,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        5
+      ],
+      "rank": 2,
+      "recipient": 5,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        6
+      ],
+      "rank": 2,
+      "recipient": 6,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        7
+      ],
+      "rank": 2,
+      "recipient": 7,
+      "unknown": 7
+    }
+  ],
+  "4_final1_extra1": [
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        0,
+        1
+      ],
+      "rank": 2,
+      "recipient": 0,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        1,
+        2
+      ],
+      "rank": 2,
+      "recipient": 1,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        2,
+        3
+      ],
+      "rank": 2,
+      "recipient": 2,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        3,
+        4
+      ],
+      "rank": 2,
+      "recipient": 3,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        4,
+        5
+      ],
+      "rank": 2,
+      "recipient": 4,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        5,
+        6
+      ],
+      "rank": 2,
+      "recipient": 5,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        6,
+        7
+      ],
+      "rank": 2,
+      "recipient": 6,
+      "unknown": 6
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "inner_training_possible": false,
+      "isolated": [],
+      "known": [
+        7,
+        0
+      ],
+      "rank": 2,
+      "recipient": 7,
+      "unknown": 6
+    }
+  ],
+  "single": [
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "isolated": [],
+      "rank": 1,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "isolated": [],
+      "rank": 1,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "isolated": [],
+      "rank": 1,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "isolated": [],
+      "rank": 1,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "isolated": [],
+      "rank": 1,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "isolated": [],
+      "rank": 1,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "isolated": [],
+      "rank": 1,
+      "unknown": 7
+    },
+    {
+      "ambiguous": true,
+      "authorized": false,
+      "isolated": [],
+      "rank": 1,
+      "unknown": 7
+    }
+  ]
+}
