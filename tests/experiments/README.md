@@ -137,6 +137,14 @@ transactions and useful model outcomes have different denominators.
 | How can a planned stop preserve eligibility and accounting? | [History equivalence](cell_v10b_recovery_equivalence/README.md), [active claims](cell_v10b_active_accounting/README.md), [exact intent](cell_v10b_intent_pin/README.md), [single preview](cell_v10b_serial_plan/README.md) | Reconcile old and new terms separately. The local recovery protocol depends on approved intent and a single writer. A projection cannot authorize an unknown earlier transition. |
 | Did the storage and dependency changes qualify? | [Wait accounting](v10b_live_leases_tmpfs/README.md), [six dependencies](v10b_dependency_profile/README.md), [SQLite build](v10b_sqlite_codegen/README.md) | Small timings, callback results and acceptance decisions remain separate. The two SQLite timing pairs failed the original sampled-memory condition. |
 
+## Receipt coverage, rolling readers and measured update decisions
+
+* [Paced identities](v10b_pacer_delivery/README.md) and [fixed receipt plans](v10b_fixed_receipt_plan/README.md) keep the declared score floor separate from a named block and the full release ledger. [Parent replay](v10b_parent_replay/README.md) reconstructs the omitted history on an authenticated native receiver. [Overlapping readers](v10b_reader_overlap/README.md) checks all five changes, old and new replies, finite participation and actual coverage. A qualified handle alone makes no response time guarantee.
+* [Campaign accounting](v10b_campaign_accounting/README.md) reconstructs phase completion separately from acknowledgements and history equality. A partial batch of valid receipts cannot qualify an unfinished campaign.
+* [Owner sessions](cell_v10b_owner_session/README.md), [split metadata](cell_v10b_split_metadata/README.md) and [warm successor](cell_v10b_warm_successor/README.md) test the actual costs of opening readers, recovering placement metadata and reusing a predecessor. [Cache capacity](cell_v10b_cache_capacity/README.md), [rolling capacity](cell_v10b_rolling_capacity/README.md) and [sustainable supply](cell_v10b_sustainable_supply/README.md) use explicit finite models. They distinguish feasible histories, cycles and strategies that can continue with late disclosure.
+* The [SDK](v10b_tap21_sdk/README.md) and [manifest lifecycle](cell_v10b_manifest_lifecycle/README.md) experiments are role and implementation checks for isolated development artifacts. Neither changes chain-wide qualification.
+* [Utility controls](v10b_utility_controls/README.md), [routed training](v10b_routed_training/README.md) and [file coverage](v10b_expert_coverage/README.md) compare actual fitted candidates and fixed evaluation results with retrospective ceilings. The latest candidate improves several macro averages but still earns zero in every primary context. Follow the individual source options to reproduce fitting and the original evaluation separately.
+
 ## Offline readback
 
 Use Python 3.11+, standard project dependencies, Git and a full checkout
@@ -416,6 +424,22 @@ python3 -B "$d"/v10b_repeated_switch/test_repeated.py
 python3 -B "$d"/v10b_sqlite_codegen/verify_refusals.py
 python3 -B "$d"/v10b_sqlite_codegen/test_engine.py
 python3 -B "$d"/cell_v10b_serial_plan/check_serial.py
+python3 -B "$d"/v10b_pacer_delivery/test_pacer.py
+python3 -B "$d"/cell_v10b_owner_session/check_session.py
+python3 -B "$d"/v10b_tap21_sdk/test_sdk.py
+python3 -B "$d"/cell_v10b_split_metadata/test_meta.py
+python3 -B "$d"/cell_v10b_warm_successor/verify.py
+python3 -B "$d"/v10b_parent_replay/test_walk.py
+python3 -B "$d"/v10b_fixed_receipt_plan/test_plan.py
+python3 -B "$d"/v10b_utility_controls/test_controls.py
+python3 -B "$d"/cell_v10b_cache_capacity/verify.py
+python3 -B "$d"/v10b_campaign_accounting/test_campaign.py
+python3 -B "$d"/cell_v10b_rolling_capacity/verify.py
+python3 -B "$d"/cell_v10b_manifest_lifecycle/test_lifecycle.py
+python3 -B "$d"/v10b_routed_training/test_routing.py
+python3 -B "$d"/v10b_reader_overlap/test_overlap.py
+python3 -B "$d"/cell_v10b_sustainable_supply/verify.py
+python3 -B "$d"/v10b_expert_coverage/test_coverage.py
 ```
 
 Separately, run `python3 -B tests/experiments/public_pq_records/observe.py`.
