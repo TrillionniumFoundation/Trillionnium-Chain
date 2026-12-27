@@ -151,6 +151,14 @@ transactions and useful model outcomes have different denominators.
 * [Recovery windows](cell_v10b_recovery_windows/README.md) and [shared I/O](cell_v10b_recovery_io/README.md) study joint request feasibility. [Dynamic loading](cell_v10b_dynamic_reads/README.md), [indexed slices](cell_v10b_indexed_slices/README.md) and [local handoffs](cell_v10b_pipe_handoff/README.md) exercise the public units through different reader paths. [Two contacts](cell_v10b_contact_budget/README.md) quantifies the extra first-round bytes needed when the last available source is unknown.
 * [Routing capacity](v10b_route_capacity/README.md) and [causal routing](v10b_causal_file_routing/README.md) compare decisions under different information budgets. [One cumulative model](v10b_cumulative_single/README.md) and [checkpoint costs](v10b_single_checkpoints/README.md) tie answer counts to actual process and restart work. The [calibration rule](v10b_transfer_guard/README.md) failed its transfer comparison. Keep these observed development data separate from a new, unseen evaluation.
 
+## Measure the load, time and transfer that reached the reader
+
+* The [identity ledger](v10b_identity_ledger/README.md) reconciles first observations, later requests and coinciding payloads across runs. [Confirmation clocks](v10b_confirmation_clocks/README.md) separate delivery of the block from observation of its sixth successor. [Two repeat requests](v10b_double_receipts/README.md) show how demand can wait across changes. [Receiver limits](v10b_receiver_path/README.md) and [ordering](v10b_reply_order/README.md) give conditional schedule bounds.
+* [Actual release](v10b_wall_release/README.md) measures the deadline cost of respecting elapsed time. [Elapsed confirmations](v10b_wall_confirmations/README.md) recheck the observation time after each owner change. [Demand during copy](v10b_change_demand/README.md) compares when a retiring reader can still answer.
+* A [complete change](cell_matrix_switch/README.md), [control overhead](cell_matrix_controls/README.md), [three-site relay](cell_matrix_relay/README.md), [separate phases](cell_matrix_phased/README.md), [clock bounds](cell_matrix_clock_bounds/README.md), [two-source reconstruction](cell_matrix_two_of_three/README.md) and [standby cache](cell_v10b_standby_cache/README.md) measure distinct parts of distribution. Each remote campaign uses one operator.
+* [Shifted prefixes](v10b_prefix_shift/README.md) and an [exact pilot population](v10b_pilot_population/README.md) constrain what calibration can establish. [Version accounting](v10b_version_net/README.md), [migration cost](v10b_version_cost/README.md) and [reader reuse](v10b_version_reader/README.md) reconcile benefits and costs under observed workloads.
+* [Six matrix versions](cell_matrix_generations/README.md) compare retained byte counts with actual read coverage when one generation is incomplete. Local assembly and four-device file transfers are separate measurements.
+
 ## Offline readback
 
 Use Python 3.11+, standard project dependencies, Git and a full checkout
@@ -463,6 +471,27 @@ python3 -B "$d"/v10b_receipt_bandwidth/test_link.py
 python3 -B "$d"/v10b_observer_clocks/test_fit.py
 python3 -B "$d"/cell_v10b_contact_budget/verify.py
 python3 -B "$d"/v10b_transfer_guard/test_guard.py
+python3 -B "$d"/v10b_prefix_shift/test_prefix.py
+python3 -B "$d"/cell_v10b_standby_cache/verify.py
+python3 -B "$d"/v10b_change_demand/test_outcome.py
+python3 -B "$d"/v10b_pilot_population/verify.py
+python3 -B "$d"/cell_matrix_switch/verify.py --native tests/experiments/cell_matrix_switch/run-v10b.json
+python3 -B "$d"/v10b_version_net/test_net.py
+python3 -B "$d"/cell_matrix_controls/check.py
+python3 -B "$d"/v10b_version_cost/test_cost.py
+python3 -B "$d"/cell_matrix_relay/check.py
+python3 -B "$d"/v10b_version_reader/test_reader.py
+python3 -B "$d"/cell_matrix_phased/check.py
+python3 -B "$d"/cell_matrix_clock_bounds/test_clocks.py
+python3 -B "$d"/v10b_double_receipts/test_backlog.py
+python3 -B "$d"/v10b_receiver_path/test_path.py
+python3 -B "$d"/v10b_identity_ledger/test_ledger.py
+python3 -B "$d"/v10b_reply_order/test_order.py
+python3 -B "$d"/cell_matrix_two_of_three/check.py
+python3 -B "$d"/v10b_wall_release/test_rate.py
+python3 -B "$d"/v10b_confirmation_clocks/test_clocks.py
+python3 -B "$d"/v10b_wall_confirmations/test_query.py
+python3 -B "$d"/cell_matrix_generations/check.py
 ```
 
 Separately, run `python3 -B tests/experiments/public_pq_records/observe.py`.
