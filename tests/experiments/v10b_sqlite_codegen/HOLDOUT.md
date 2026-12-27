@@ -1,0 +1,9 @@
+# Secondary holdout questions
+
+This accounting supplement leaves all gates unchanged. It is fixed before the first native timing pair with this Cargo treatment.
+
+Can the short fixture predict the savings in history time over the full live interval? Compare both an absolute saving per modeled core projection and a constant fractional saving. Compute the modeled core projection count as the sum of 15h + 4 over live heights. Expect 46,816 at heights 17 through 80 and 1,386,080 at heights 129 through 448. It is a derived count. The original walk, progress and meter counts remain individually observed. The absolute prediction scales the short difference by the ratio of modeled read counts. The fractional prediction scales full control history time by the short proportional change. Preserve signs, report both errors against measured history, and leave measured short and long outcomes separate.
+
+A second conditional replay asks how many confirmations would arrive within six or eight seconds of planned inclusion if each short cost ratio applied to every corresponding long control step. Partition service into history, owner time outside history, and all other live service. Compute the total optimized-to-control ratio for each partition over the short live steps. Scale the corresponding measured long control step by each ratio, rounding each term to the nearest integer nanosecond with positive ties upward. Keep the long control prefix completion and actual release clocks fixed. Test a history-only replacement as well as replacing all three. Compare both against measured long results. Distinct releases and service distributions can move either count.
+
+Both projections require long control data and are ex post conditional estimates. They cannot justify changing admission or extending the accepted windows. They neither determine the contribution of any one native method nor establish a service guarantee.
