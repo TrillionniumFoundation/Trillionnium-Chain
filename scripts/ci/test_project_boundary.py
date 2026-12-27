@@ -704,7 +704,7 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_latest_all_nonempty_partial_marker_subsets_refuse_staged_and_push(self):
         original_head = self.head
-        for version in (10, 11, 12):
+        for version in (10, 11, 12, 13):
             markers = self._publication_markers(version)
             # All 14 nonempty proper subsets, including missing either metadata file.
             for mask in range(1, 15):
@@ -724,7 +724,7 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_latest_complete_markers_require_previous_version_markers(self):
         original_head = self.head
-        for version in (10, 11, 12):
+        for version in (10, 11, 12, 13):
             with self.subTest(version=version):
                 markers = self._publication_markers(version)
                 for path in markers:
@@ -740,7 +740,7 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_latest_frozen_previous_raw_metadata_cannot_change_whitespace(self):
         original_head = self.head
-        for version in (10, 11, 12):
+        for version in (10, 11, 12, 13):
             for altered_slot in (0, 1):
                 with self.subTest(version=version, altered_slot=altered_slot):
                     for prior in range(2, version):
@@ -766,7 +766,7 @@ class ProjectBoundaryTests(unittest.TestCase):
                     self.head = original_head
 
     def test_latest_markers_do_not_relax_detached_or_protected_branch_rule(self):
-        marker = self._publication_markers(12)[2]
+        marker = self._publication_markers(13)[2]
         self.write(marker, '# Partial latest marker fixture\n')
         self.git('add', marker)
         self.git('checkout', '--detach', self.head)
@@ -783,7 +783,7 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_unknown_future_publication_markers_cannot_fallback(self):
         original_head = self.head
-        for marker in self._publication_markers(13):
+        for marker in self._publication_markers(14):
             with self.subTest(marker=marker):
                 self.write(marker, '{}\n')
                 self.git('add', marker)
@@ -842,6 +842,8 @@ class ProjectBoundaryTests(unittest.TestCase):
                 'scripts/ci/check_pq_current_source_successor_v12.py',
                 'scripts/ci/test_pq_current_source_successor_v12.py', inventory,
             })
+        if version == 13:
+            source_paths = frozenset(['docs/development/specs/pon/NATIVE_HEAD_EVALUATION_V1.md', 'docs/development/specs/pon/examples/native_head_admission_v1.json', 'docs/development/specs/pon/examples/native_head_request_v1.json', 'scripts/ci/check_pq_current_source_successor_v13.py', 'scripts/ci/project_boundary.py', 'scripts/ci/test_pq_current_source_successor_v13.py', 'scripts/ci/test_project_boundary.py', 'scripts/dev_native_head_evaluation.py', 'scripts/test_dev_native_head_evaluation.py', 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs'])
         metadata_paths = frozenset(self._publication_markers(version)[:2])
         self.assertEqual(source_paths, getattr(boundary, f'PQ_V{version}_DELTA_PATHS'))
         new_coverage = ({'README.md'} if version == 11 else {
@@ -849,6 +851,8 @@ class ProjectBoundaryTests(unittest.TestCase):
             'scripts/dev_circuit_usefulness_readback.py',
             'scripts/test_dev_circuit_usefulness_readback.py',
         }) | set(self._publication_markers(version)[2:])
+        if version == 13:
+            new_coverage = set(['docs/development/specs/pon/NATIVE_HEAD_EVALUATION_V1.md', 'docs/development/specs/pon/examples/native_head_admission_v1.json', 'docs/development/specs/pon/examples/native_head_request_v1.json', 'scripts/ci/check_pq_current_source_successor_v13.py', 'scripts/ci/test_pq_current_source_successor_v13.py', 'scripts/dev_native_head_evaluation.py', 'scripts/test_dev_native_head_evaluation.py'])
         for path in source_paths - set(self._publication_markers(version)[2:]):
             self.write(path, '' if path == 'README.md' else f'previous fixture source: {path}\n')
         self.write('trillionnium/Cargo.lock', '# Fixture lock identity\n')
@@ -942,6 +946,22 @@ class ProjectBoundaryTests(unittest.TestCase):
         for mode in ('--staged', '--push'):
             self.assertIsNone(self._checkpoint_check(state, mode))
         path = 'scripts/dev_circuit_usefulness_readback.py'
+        exact = self._checkpoint_git_bytes('show', 'HEAD:' + path)
+        self.write(path, 'Unreviewed staged composition change\n')
+        self.git('add', path)
+        (self.root / path).write_bytes(exact)
+        with self.assertRaisesRegex(ValueError, 'committed metadata child requires a clean index'):
+            self._checkpoint_check(state, '--staged')
+
+    def test_v13_checkpoint_exact_metadata_child_and_refusal_controls(self):
+        state = self._checkpoint_fixture(version=13)
+        self.assertIsNone(self._checkpoint_check(state, '--staged'))
+        with self.assertRaisesRegex(ValueError, 'current metadata commit is not direct reviewed source child'):
+            self._checkpoint_check(state, '--push')
+        self._checkpoint_commit_metadata()
+        for mode in ('--staged', '--push'):
+            self.assertIsNone(self._checkpoint_check(state, mode))
+        path = 'scripts/dev_native_head_evaluation.py'
         exact = self._checkpoint_git_bytes('show', 'HEAD:' + path)
         self.write(path, 'Unreviewed staged composition change\n')
         self.git('add', path)
