@@ -2669,23 +2669,19 @@ mod tests {
         let cell = first.cell.clone();
         drop(first);
 
-        // Stop the live reader inside the first record. Its row lock proves
-        // that it has entered the snapshot; scheduling a thread alone does not.
+        // Stop the live reader inside the first record. Snapshot releases the
+        // row before waiting on the task owner, so polling that brief row lock
+        // can miss entry. Observe the completed copy while this owner is held.
         let task_guard = cell.task.lock().unwrap();
+        let (copied_tx, copied_rx) = std::sync::mpsc::sync_channel(1);
         let reader = observer.clone();
-        let snapshot_thread = thread::spawn(move || reader.snapshot());
-        let deadline = Instant::now() + std::time::Duration::from_secs(5);
-        let reader_entered = loop {
-            match cell.row.try_lock() {
-                Err(std::sync::TryLockError::WouldBlock) => break true,
-                Err(std::sync::TryLockError::Poisoned(_)) => panic!("unexpected poisoned row"),
-                Ok(guard) => drop(guard),
-            }
-            if Instant::now() >= deadline {
-                break false;
-            }
-            thread::yield_now();
-        };
+        let snapshot_thread = thread::spawn(move || {
+            snapshot_lock_tests::snapshot_with_row_copy_notification(reader, copied_tx)
+        });
+        let reader_entered = copied_rx
+            .recv_timeout(std::time::Duration::from_secs(5))
+            .is_ok();
+        let reader_waiting = !snapshot_thread.is_finished();
         let second = observer.connection();
         let second_retained = second.is_some();
         if let Some(second) = second {
@@ -2699,6 +2695,7 @@ mod tests {
             reader_entered,
             "live snapshot did not enter the held record"
         );
+        assert!(reader_waiting, "live snapshot bypassed the held task owner");
         assert!(second_retained, "live snapshot omitted another connection");
         let closed = observer.snapshot();
         assert_eq!(closed.accepted_connections_seen, 2);

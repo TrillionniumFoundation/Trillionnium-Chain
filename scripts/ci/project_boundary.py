@@ -168,6 +168,26 @@ PQ_V9_EXACT_SOURCE_BLOBS = {
     "trillionnium/crates/trnm-data-availability/examples/real_model_retention/observe.rs": "0e4caa8fdb4ab292b696374786106edd7e9ef220"
 }
 
+PQ_V10_SUCCESSOR = 'config/pon/pq-current-source-successor-v10.json'
+PQ_V10_REVIEW = 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V10.json'
+PQ_V10_CHECK = 'scripts/ci/check_pq_current_source_successor_v10.py'
+PQ_V10_TEST = 'scripts/ci/test_pq_current_source_successor_v10.py'
+PQ_V10_PATHS = (PQ_V10_SUCCESSOR, PQ_V10_REVIEW, PQ_V10_CHECK, PQ_V10_TEST)
+PQ_V10_PREVIOUS = {'commit': '800125f7ef772c33ad41270e190828332d40fea5', 'current_delta_sha256': '61cff23afc9ac3bf312f3190b7ff75655547137dae47fae118d4aeab06e1edee', 'exact_entry_count': 626, 'manifest_blob': 'bc805a41fdfa5d01da79f21c6f6264e24f18878a', 'manifest_sha256': '1f1b4b9072f3059d9eab72833f5ad1d46de30bce3d6903394432b63f817d64d2', 'review_blob': '8806de73c592b661c6e3fc172d014e5eedcb9b80', 'review_sha256': '38c3ea774aadb45f51db658a26ee691ab8843ddad47960a5bc61bf785315fdfc', 'tree': '1368ae1b38f6a74c4d0f0ac309a2d8f00d3f8dda'}
+PQ_V10_ENTRY_COUNT = 642
+PQ_V10_DELTA_PATHS = frozenset(['scripts/ci/check_pq_current_source_successor_v10.py', 'scripts/ci/test_pq_current_source_successor_v10.py', 'trillionnium/crates/trnm-checkpoint-store/examples/checkpoint_fault_domain_probe.rs', 'trillionnium/crates/trnm-checkpoint-store/src/frame_read_v2.rs', 'trillionnium/crates/trnm-checkpoint-store/src/main.rs', 'trillionnium/crates/trnm-checkpoint-store/tests/cold_recovery.rs', 'trillionnium/crates/trnm-checkpoint-store/tests/cross_process.rs', 'trillionnium/crates/trnm-checkpoint-store/tests/socket_ownership.rs', 'trillionnium/crates/trnm-peer-lease/src/bin/trnm-peer-lease-daemon.rs', 'trillionnium/crates/trnm-peer-lease/src/lib.rs', 'trillionnium/crates/trnm-peer-lease/src/payload.rs', 'trillionnium/crates/trnm-peer-lease/src/payload_body.rs', 'trillionnium/crates/trnm-peer-lease/src/payload_recovery/part_02_owner.rs', 'trillionnium/crates/trnm-peer-lease/src/payload_recovery/part_04_io_ack.rs', 'trillionnium/crates/trnm-peer-lease/src/store.rs', 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs', 'trillionnium/crates/trnm-sqlite-io-boundary/src/transaction_scope.rs', 'trillionnium/crates/trnm-sqlite-io-boundary/src/vfs.rs'])
+PQ_V10_EXACT_SOURCE_BLOBS = {'trillionnium/crates/trnm-checkpoint-store/examples/checkpoint_fault_domain_probe.rs': 'a69d67e4621eb2d1dcabff5353761565d81644cd', 'trillionnium/crates/trnm-checkpoint-store/src/frame_read_v2.rs': '185fe5c9dad2f4b098f2332d47303b2955aa7fe1', 'trillionnium/crates/trnm-checkpoint-store/src/main.rs': '1c7eb1fd391674b2c87bef8a812d5a3548271874', 'trillionnium/crates/trnm-checkpoint-store/tests/cold_recovery.rs': '542b4e83e812f75ca84c9e0b3835d5f0e20683a9', 'trillionnium/crates/trnm-checkpoint-store/tests/cross_process.rs': '6c318deb41619e25fbd4450989b4173024d00d21', 'trillionnium/crates/trnm-checkpoint-store/tests/socket_ownership.rs': 'cf12543fb8acdd33bba8c599953850aaf6994e02', 'trillionnium/crates/trnm-peer-lease/src/bin/trnm-peer-lease-daemon.rs': '96ba6c749f76935a58be856985f8582c603593c7', 'trillionnium/crates/trnm-peer-lease/src/lib.rs': 'f4ce4e10287b814f73b1eea00ff0e6dfe3c634d0', 'trillionnium/crates/trnm-peer-lease/src/payload.rs': '382dd7d1f900cf528b1fcc824d4cd7d07833cde8', 'trillionnium/crates/trnm-peer-lease/src/payload_body.rs': 'c8dbf4c8ab8445b49ab1523ce8757d497f009822', 'trillionnium/crates/trnm-peer-lease/src/payload_recovery/part_02_owner.rs': '17258b20575cd0445a9f2fe92f20ab84b3ce2c4a', 'trillionnium/crates/trnm-peer-lease/src/payload_recovery/part_04_io_ack.rs': 'c8a92a577de376d8d77cd8f38a068b069372fc8b', 'trillionnium/crates/trnm-peer-lease/src/store.rs': '99ea88243562b0be275855c6905fd1fedba2dfe7', 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs': '5a60c78a2cb736a2f6e8d25ef98d2b5fd603e8cc', 'trillionnium/crates/trnm-sqlite-io-boundary/src/transaction_scope.rs': '9d26a90e27dcc7392eb64cf7d8668a3ec20baa63', 'trillionnium/crates/trnm-sqlite-io-boundary/src/vfs.rs': 'e525f284cc854327a91188f540f2fba9cfb498ea'}
+
+PQ_V11_SUCCESSOR = 'config/pon/pq-current-source-successor-v11.json'
+PQ_V11_REVIEW = 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V11.json'
+PQ_V11_CHECK = 'scripts/ci/check_pq_current_source_successor_v11.py'
+PQ_V11_TEST = 'scripts/ci/test_pq_current_source_successor_v11.py'
+PQ_V11_PATHS = (PQ_V11_SUCCESSOR, PQ_V11_REVIEW, PQ_V11_CHECK, PQ_V11_TEST)
+PQ_V11_PREVIOUS = {'commit': '7f00287d4b0a1a6af9bc55d33b002afc1de5556c', 'tree': '61d589a3f3803d3a5d2cf4dde7c6987d912e8c51', 'manifest_blob': 'e71397bb3487a084afc6648fe64de4dc7f1d612c', 'manifest_sha256': 'd79b7ce224c46a9e9a2b0c8618dc4afba99fbfcca56dade24c957518f1748329', 'review_blob': '3b2de9648d86b9ce966d2bd73735c4e525093a36', 'review_sha256': '6d5d9c1be315b2c1cf901dd2a2a87649553c1d1306f628d4ce0fd6775578a2b9', 'current_delta_sha256': '27241d7473147b9e4ec1f7a290d702d5c973221961b9fae2762b15b4807285ca', 'exact_entry_count': 642}
+PQ_V11_ENTRY_COUNT = 645
+PQ_V11_DELTA_PATHS = frozenset(['README.md', 'scripts/ci/check_pq_current_source_successor_v11.py', 'scripts/ci/project_boundary.py', 'scripts/ci/test_pq_current_source_successor_v11.py', 'scripts/ci/test_project_boundary.py', 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs', 'trillionnium/crates/trnm-pon-node/src/ingress/public_v3/request_observation.rs', 'trillionnium/crates/trnm-pon-node/src/ingress/public_v3/request_observation_snapshot_tests.rs'])
+PQ_V11_EXACT_SOURCE_BLOBS = {'trillionnium/crates/trnm-pon-node/src/ingress/public_v3/request_observation.rs': '267409774539a2daf48ae264b4e47eaed2af9880', 'trillionnium/crates/trnm-pon-node/src/ingress/public_v3/request_observation_snapshot_tests.rs': '3266d46ead48ce7d7b185308dc1e9542cb9aca24', 'README.md': 'bc88ace802b1c68fadfad43553c573962b07e822', 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs': '3853717623e8d1e2546b93d6c620c712bcbbd88e'}
+
 PQ_V3_PREVIOUS = {
     'commit': 'f75653064f39ad954fff69477589c82ded9c86db',
     'tree': '0480ff44b29cea352cc5c528435a3a62d224a89b',
@@ -215,6 +235,122 @@ def source(path,mode):
     if mode=='--staged': return git('show',':'+path)
     if mode=='--push': return git('show','HEAD:'+path)
     return (ROOT/path).read_text()
+def require_review_receipts(ledger, prior_review, delta, fail_unless):
+    """Check evidence identity without executing or qualifying any research."""
+    canonical=lambda value:json.dumps(value,sort_keys=True,separators=(',',':'),
+                                     ensure_ascii=False,allow_nan=False).encode('utf-8')
+    digest=lambda value,n:type(value) is str and re.fullmatch('[0-9a-f]{'+str(n)+'}',value) is not None
+    rows,receipts=ledger['rows'],ledger.get('receipt_index')
+    fail_unless(type(receipts) is dict and 0<len(receipts)<=len(rows)*8,
+                'missing/excessive independent receipt index')
+    used=set()
+    for identity,record in receipts.items():
+        fail_unless(digest(identity,64) and type(record) is dict and set(record)=={
+                    'kind','scope','tested_source_commit','log_sha256','observation','limitations'},
+                    'invalid receipt contents')
+        fail_unless(hashlib.sha256(canonical(record)).hexdigest()==identity,
+                    'receipt contents differ from bound identity')
+        fail_unless(record['kind'] in ('actual-test-log-digest','test-observation-without-raw-log',
+                                      'manual-static-delta-review'), 'unknown validation evidence kind')
+        fail_unless(type(record['scope']) is str and 10<=len(record['scope'])<=300,
+                    'invalid receipt scope')
+        fail_unless(record['tested_source_commit'] is None or digest(record['tested_source_commit'],40),
+                    'invalid tested receipt source commit')
+        fail_unless(digest(record['log_sha256'],64) if record['kind']=='actual-test-log-digest'
+                    else record['log_sha256'] is None,'invalid receipt log identity')
+        fail_unless(all(type(record[key]) is str and 10<=len(record[key])<=4000
+                        for key in ('observation','limitations')),'missing receipt limitations or observation')
+    for path,row in rows.items():
+        fail_unless(type(row) is dict and set(row)=={'path','old_blob','new_blob','origin_commit',
+                    'source_diff_sha256','review_scope','review_notes','validation_receipts'},
+                    'invalid review row fields '+path)
+        fail_unless(digest(row['origin_commit'],40) and digest(row['source_diff_sha256'],64) and
+                    row['review_scope']=='current-source-identity-and-bounded-review' and
+                    type(row['review_notes']) is str and 20<=len(row['review_notes'])<=4000,
+                    'invalid bounded review row '+path)
+        refs=row['validation_receipts']
+        fail_unless(type(refs) is list and 0<len(refs)<=32,'missing validation receipts '+path)
+        for ref in refs:
+            fail_unless(type(ref) is dict and set(ref)=={'scope','sha256'} and
+                        ref['sha256'] in receipts and ref['scope']==receipts[ref['sha256']]['scope'],
+                        'unbound or mismatched validation receipt '+path)
+            used.add(ref['sha256'])
+            if path not in delta:
+                fail_unless(receipts[ref['sha256']]==prior_review['receipt_index'][ref['sha256']],
+                            'unchanged prior review receipt substituted')
+    fail_unless(used==set(receipts),'unused review receipt')
+
+
+def require_source_checkpoint(mode,head,successor,ledger,git_bytes,regular_oid,fail_unless,
+                              previous,delta_paths,metadata_paths):
+    """Accept only the reviewed source checkpoint plus its exact metadata child.
+
+    During the real pre-commit, HEAD is the non-publishable source checkpoint
+    and the index is the complete metadata child. A clean committed child is
+    also accepted. A source-only HEAD is never accepted for push.
+    """
+    checkpoint=successor.get('reviewed_source_commit')
+    source_tree=successor.get('reviewed_source_tree')
+    fail_unless(all(type(value) is str and re.fullmatch('[0-9a-f]{40}',value)
+                    for value in (head,checkpoint,source_tree)), 'invalid source checkpoint identity')
+    def parents(commit):
+        header=git_bytes('cat-file','commit',commit).split(b'\n\n',1)[0]
+        return [line[7:].decode('ascii') for line in header.splitlines() if line.startswith(b'parent ')]
+    def changed(left,right):
+        return {p.decode('utf-8') for p in git_bytes('diff-tree','-r','--no-commit-id',
+                '--no-renames','--name-only','-z',left,right).split(b'\0') if p}
+    fail_unless(git_bytes('rev-parse','HEAD').decode().strip()==head,'HEAD changed during publication check')
+    fail_unless(git_bytes('rev-parse',previous['commit']+'^{tree}').decode().strip()==previous['tree'],
+                'frozen previous source tree differs')
+    fail_unless(parents(checkpoint)==[previous['commit']], 'reviewed source checkpoint is not direct previous child')
+    fail_unless(git_bytes('rev-parse',checkpoint+'^{tree}').decode().strip()==source_tree,
+                'reviewed source checkpoint tree mismatch')
+    fail_unless(changed(previous['commit'],checkpoint)==set(delta_paths),
+                'reviewed source checkpoint path set differs')
+    if mode=='--staged' and head==checkpoint:
+        staged={p.decode('utf-8') for p in git_bytes('diff','--cached','--no-ext-diff',
+                '--no-textconv','--no-renames','--name-only','-z',checkpoint).split(b'\0') if p}
+        fail_unless(staged==set(metadata_paths),'source checkpoint requires the exact complete metadata index')
+    else:
+        fail_unless(head!=checkpoint and parents(head)==[checkpoint],
+                    'current metadata commit is not direct reviewed source child')
+        fail_unless(changed(checkpoint,head)==set(metadata_paths),'unexpected metadata-child source change')
+        if mode=='--staged':
+            fail_unless(not git_bytes('diff','--cached','--no-ext-diff','--no-textconv',
+                                      '--no-renames','--name-only','-z',head),
+                        'committed metadata child requires a clean index')
+    roster={p:r['new_blob'] for p,r in
+            {**successor['source_advancements'],**successor['new_coverage_paths']}.items()}
+    for path in sorted(delta_paths):
+        row=ledger['rows'][path]
+        fail_unless(row['origin_commit']==checkpoint,'current delta origin checkpoint differs: '+path)
+        raw=git_bytes('diff','--binary','--full-index','--no-color','--no-ext-diff',
+                      '--no-textconv','--no-renames',previous['commit'],checkpoint,'--',path)
+        fail_unless(hashlib.sha256(raw).hexdigest()==row['source_diff_sha256'],
+                    'reviewed source delta bytes differ: '+path)
+        fail_unless(git_bytes('rev-parse',checkpoint+':'+path).decode().strip()==roster[path]
+                    and regular_oid(path)==roster[path], 'current delta published source differs: '+path)
+    # Check the inventory's existing exact renderer on the publication inputs.
+    raw=(git_bytes('ls-files','-z') if mode=='--staged'
+         else git_bytes('ls-tree','-r','--name-only','-z',head))
+    names={p.decode('utf-8') for p in raw.split(b'\0') if p}
+    inventory='trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs'
+    paths={p for p in names if p.startswith(('trillionnium/crates/','config/'))
+           and (pathlib.PurePosixPath(p).suffix in {'.rs','.json','.der'}
+                or pathlib.PurePosixPath(p).name=='Cargo.toml')}
+    paths.update(('trillionnium/Cargo.toml','trillionnium/Cargo.lock',inventory))
+    rendered=['// Embedded exact bytes. Regenerate inventory when adding native source files.',
+              'pub const FILES: &[(&str, &[u8])] = &[']
+    for path in sorted(paths):
+        regular_oid(path)
+        rendered.extend(('    (',f'        "{path}",','        include_bytes!(concat!(',
+                         '            env!("CARGO_MANIFEST_DIR"),',f'            "/../../../{path}"',
+                         '        )),','    ),'))
+    rendered.append('];')
+    fail_unless(git_bytes('cat-file','blob',regular_oid(inventory))==('\n'.join(rendered)+'\n').encode(),
+                'native source inventory path roster differs from publication')
+
+
 def require_pq_source_pins(mode, head):
     """Check the declared current-source pins against the exact Git publication.
 
@@ -270,6 +406,22 @@ def require_pq_source_pins(mode, head):
     projected = {}
     # Any v3 publication marker selects the strict v3 route; no old-v2
     # fallback can excuse a partial or missing v3 manifest/review.
+    marker_pattern=rb'(?:config/pon/pq-current-source-successor-v|docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V|scripts/ci/(?:check|test)_pq_current_source_successor_v)([0-9]+)\.(?:json|py)'
+    for path in entries:
+        marker=re.fullmatch(marker_pattern,path)
+        fail_unless(marker is None or int(marker[1])<=11,'unsupported future publication marker')
+    current_v11 = any(path.encode() in entries for path in PQ_V11_PATHS)
+    if current_v11:
+        fail_unless(all(path.encode() in entries for path in PQ_V11_PATHS),
+                    'incomplete explicit v11 publication paths')
+        fail_unless(all(path.encode() in entries for path in PQ_V10_PATHS),
+                    'v11 previous v10 publication paths absent')
+    current_v10 = any(path.encode() in entries for path in PQ_V10_PATHS)
+    if current_v10:
+        fail_unless(all(path.encode() in entries for path in PQ_V10_PATHS),
+                    'incomplete explicit v10 publication paths')
+        fail_unless(all(path.encode() in entries for path in PQ_V9_PATHS),
+                    'v10 previous v9 publication paths absent')
     current_v9 = any(path.encode() in entries for path in PQ_V9_PATHS)
     if current_v9:
         fail_unless(all(path.encode() in entries for path in PQ_V9_PATHS),
@@ -393,6 +545,30 @@ def require_pq_source_pins(mode, head):
         prior=json.loads(old_v8_manifest_raw,object_pairs_hook=unique)
         prior_review=json.loads(old_v8_review_raw,object_pairs_hook=unique)
         version,successor_path,review_path='v9',PQ_V9_SUCCESSOR,PQ_V9_REVIEW
+    if current_v10:
+        fail_unless(regular_oid(PQ_V9_SUCCESSOR)==PQ_V10_PREVIOUS['manifest_blob'] and
+                    regular_oid(PQ_V9_REVIEW)==PQ_V10_PREVIOUS['review_blob'],
+                    'v10 frozen previous v9 manifest/review differs')
+        old_v9_manifest_raw=git_bytes('cat-file','blob',regular_oid(PQ_V9_SUCCESSOR))
+        old_v9_review_raw=git_bytes('cat-file','blob',regular_oid(PQ_V9_REVIEW))
+        fail_unless(hashlib.sha256(old_v9_manifest_raw).hexdigest()==PQ_V10_PREVIOUS['manifest_sha256'] and
+                    hashlib.sha256(old_v9_review_raw).hexdigest()==PQ_V10_PREVIOUS['review_sha256'],
+                    'v10 frozen previous v9 raw identity differs')
+        prior=json.loads(old_v9_manifest_raw,object_pairs_hook=unique)
+        prior_review=json.loads(old_v9_review_raw,object_pairs_hook=unique)
+        version,successor_path,review_path='v10',PQ_V10_SUCCESSOR,PQ_V10_REVIEW
+    if current_v11:
+        fail_unless(regular_oid(PQ_V10_SUCCESSOR)==PQ_V11_PREVIOUS['manifest_blob'] and
+                    regular_oid(PQ_V10_REVIEW)==PQ_V11_PREVIOUS['review_blob'],
+                    'v11 frozen previous v10 manifest/review differs')
+        old_v10_manifest_raw=git_bytes('cat-file','blob',regular_oid(PQ_V10_SUCCESSOR))
+        old_v10_review_raw=git_bytes('cat-file','blob',regular_oid(PQ_V10_REVIEW))
+        fail_unless(hashlib.sha256(old_v10_manifest_raw).hexdigest()==PQ_V11_PREVIOUS['manifest_sha256'] and
+                    hashlib.sha256(old_v10_review_raw).hexdigest()==PQ_V11_PREVIOUS['review_sha256'],
+                    'v11 frozen previous v10 raw identity differs')
+        prior=json.loads(old_v10_manifest_raw,object_pairs_hook=unique)
+        prior_review=json.loads(old_v10_review_raw,object_pairs_hook=unique)
+        version,successor_path,review_path='v11',PQ_V11_SUCCESSOR,PQ_V11_REVIEW
     if current_v3 or regular_oid(PQ_CORPUS) == PQ_PREDECESSOR or PQ_SUCCESSOR.encode() in entries:
         successor = read_json(successor_path)
         fail_unless(successor.get('schema') == 'trnm-pq-current-source-successor-'+version and
@@ -413,7 +589,69 @@ def require_pq_source_pins(mode, head):
         fail_unless(type(changes) is dict and type(new) is dict and type(rows) is dict and
                     set(changes) <= set(pins) and not set(new) & set(pins) and
                     set(rows) == set(changes) | set(new), 'invalid successor coverage')
-        if current_v9:
+        if current_v11 or current_v10:
+            current = 11 if current_v11 else 10
+            prior_identity = PQ_V11_PREVIOUS if current_v11 else PQ_V10_PREVIOUS
+            exact_count = PQ_V11_ENTRY_COUNT if current_v11 else PQ_V10_ENTRY_COUNT
+            exact_paths = PQ_V11_DELTA_PATHS if current_v11 else PQ_V10_DELTA_PATHS
+            exact_donors = PQ_V11_EXACT_SOURCE_BLOBS if current_v11 else PQ_V10_EXACT_SOURCE_BLOBS
+            fail_unless(set(successor)==set(prior)|{'previous_v'+str(current-1)} and
+                        set(ledger)==set(prior_review), version+' unknown or missing metadata fields')
+            fail_unless(all(successor.get(key)==prior.get(key) for key in
+                            ('historical_corpus_commit','historical_corpus_blob',
+                             'predecessor_corpus_blob','provider_contract')),
+                        version+' frozen historical/provider contract differs')
+            fail_unless(all(type(successor.get(key)) is str and
+                            re.fullmatch('[0-9a-f]{40}',successor[key]) is not None
+                            for key in ('reviewed_source_commit','reviewed_source_tree')),
+                        version+' invalid reviewed source identity')
+            envelopes = {2:PQ_V3_PREVIOUS,3:PQ_V4_PREVIOUS,4:PQ_V5_PREVIOUS,
+                         5:PQ_V6_PREVIOUS,6:PQ_V7_PREVIOUS,7:PQ_V8_PREVIOUS,
+                         8:PQ_V9_PREVIOUS,9:PQ_V10_PREVIOUS,10:PQ_V11_PREVIOUS}
+            fail_unless(all(successor.get('previous_v'+str(v))==envelopes[v]
+                            for v in range(2,current)),
+                        version+' previous frozen envelope identity differs')
+            fail_unless(len(changes)+len(new)==exact_count and not set(changes)&set(new),
+                        version+' exact current entry count differs')
+            old_map={p:r['new_blob'] for p,r in
+                     {**prior['source_advancements'],**prior['new_coverage_paths']}.items()}
+            new_map={p:r['new_blob'] for p,r in {**changes,**new}.items()}
+            fail_unless(len(old_map)==prior_identity['exact_entry_count'] and set(old_map)<=set(new_map),
+                        version+' previous reviewed path omitted')
+            delta={p:{'previous_blob':old_map.get(p),'current_blob':blob}
+                   for p,blob in new_map.items() if old_map.get(p)!=blob}
+            canonical_json=lambda v:json.dumps(v,sort_keys=True,separators=(',',':'),
+                                               ensure_ascii=False,allow_nan=False).encode('utf-8')
+            fail_unless(set(delta)==exact_paths,version+' exact current delta path roster differs')
+            fail_unless(hashlib.sha256(canonical_json(delta)).hexdigest()==successor.get('current_delta_sha256'),
+                        version+' exact current delta identities differ')
+            fail_unless(not any(p.startswith(('formal/','qualification/','evidence/')) for p in delta),
+                        version+' no historical/formal/qualification advancement allowed')
+            fail_unless(all(delta.get(p,{}).get('current_blob')==blob
+                            for p,blob in exact_donors.items()),
+                        version+' exact reviewed ordinary source blob differs')
+            fail_unless(all(rows[p]==row for p,row in prior_review['rows'].items() if p not in delta),
+                        version+' unchanged previous review row differs')
+            required_qualification={'historical_corpus_qualified':False,'whole_chain_pq_qualified':False,
+                                    'cryptographic_acceptance':False,'production_activation':False,
+                                    'public_projection_substitutes_original':False}
+            fail_unless(successor.get('qualification')==required_qualification and
+                        all(v is False for v in successor['qualification'].values()),
+                        version+' qualification promotion refused')
+            require_review_receipts(ledger,prior_review,delta,fail_unless)
+            if current_v11:
+                executed='scripts/ci/project_boundary.py'
+                raw_executed=(ROOT/executed).read_bytes()
+                executed_oid=hashlib.sha1(b'blob '+str(len(raw_executed)).encode()+b'\0'+raw_executed).hexdigest()
+                fail_unless(not (ROOT/executed).is_symlink() and executed_oid==regular_oid(executed),
+                            'executed publication guard differs from selected source')
+                fail_unless(new.get('README.md',{}).get('old_blob') is None and
+                            new.get('README.md',{}).get('new_blob')==PQ_V11_EXACT_SOURCE_BLOBS['README.md'],
+                            'v11 exact new-only README coverage differs')
+                require_source_checkpoint(mode,head,successor,ledger,git_bytes,regular_oid,fail_unless,
+                                          PQ_V11_PREVIOUS,PQ_V11_DELTA_PATHS,
+                                          {PQ_V11_SUCCESSOR,PQ_V11_REVIEW})
+        elif current_v9:
             fail_unless(successor.get('previous_v2')==PQ_V3_PREVIOUS and
                         successor.get('previous_v3')==PQ_V4_PREVIOUS and
                         successor.get('previous_v4')==PQ_V5_PREVIOUS and

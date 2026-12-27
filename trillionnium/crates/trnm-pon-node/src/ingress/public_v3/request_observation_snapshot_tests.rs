@@ -2,7 +2,7 @@
 //! These deterministic controls run the actual original update/snapshot path.
 use super::*;
 use std::cell::RefCell;
-use std::sync::mpsc::sync_channel;
+use std::sync::mpsc::{sync_channel, SyncSender};
 use std::time::Duration;
 
 thread_local! {
@@ -17,6 +17,27 @@ pub(super) fn after_row_copy() {
     });
 }
 
+pub(super) fn snapshot_with_row_copy_notification(
+    reader: PublicRequestObserver,
+    copied_tx: SyncSender<()>,
+) -> PublicRequestObservationSnapshot {
+    // A later row may be registered while this reader is held. Notify only
+    // once so observing that new row cannot wait for another channel receive.
+    let mut copied_tx = Some(copied_tx);
+    AFTER_ROW_COPY.with(|hook| {
+        *hook.borrow_mut() = Some(Box::new(move || {
+            if let Some(copied_tx) = copied_tx.take() {
+                copied_tx.send(()).unwrap();
+            }
+        }));
+    });
+    let result = reader.snapshot();
+    AFTER_ROW_COPY.with(|hook| {
+        hook.borrow_mut().take();
+    });
+    result
+}
+
 fn snapshot_copy_releases_reactor_row(hold_phase: bool, close_before_snapshot: bool) {
     let observer = PublicRequestObserver::new(1).unwrap();
     let connection = observer.connection().unwrap();
@@ -26,16 +47,8 @@ fn snapshot_copy_releases_reactor_row(hold_phase: bool, close_before_snapshot: b
     let phase_guard = hold_phase.then(|| cell.phases.0.rows.lock().unwrap());
     let (copied_tx, copied_rx) = sync_channel(1);
     let reader = observer.clone();
-    let snapshot_thread = thread::spawn(move || {
-        AFTER_ROW_COPY.with(|hook| {
-            *hook.borrow_mut() = Some(Box::new(move || copied_tx.send(()).unwrap()));
-        });
-        let result = reader.snapshot();
-        AFTER_ROW_COPY.with(|hook| {
-            hook.borrow_mut().take();
-        });
-        result
-    });
+    let snapshot_thread =
+        thread::spawn(move || snapshot_with_row_copy_notification(reader, copied_tx));
     // The real snapshot has copied this row. It cannot finish the subsequent
     // task/phase snapshot while this original owner still holds that mutex.
     copied_rx.recv_timeout(Duration::from_secs(5)).unwrap();

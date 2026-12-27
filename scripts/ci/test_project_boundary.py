@@ -7,7 +7,9 @@ is used. The same entry point is exercised in dev/audit/staged/push modes.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -690,6 +692,369 @@ class ProjectBoundaryTests(unittest.TestCase):
                       'only checked-out HEAD can be pushed')
         after = (self.git('show-ref'), self.git('config', '--local', '--list'),
                  self.git('status', '--porcelain'), self.git('diff', 'HEAD'))
+        self.assertEqual(before, after)
+
+
+    @staticmethod
+    def _publication_markers(version):
+        return (f'config/pon/pq-current-source-successor-v{version}.json',
+                f'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V{version}.json',
+                f'scripts/ci/check_pq_current_source_successor_v{version}.py',
+                f'scripts/ci/test_pq_current_source_successor_v{version}.py')
+
+    def test_latest_all_nonempty_partial_marker_subsets_refuse_staged_and_push(self):
+        original_head = self.head
+        for version in (10, 11):
+            markers = self._publication_markers(version)
+            # All 14 nonempty proper subsets, including missing either metadata file.
+            for mask in range(1, 15):
+                selected = [path for i, path in enumerate(markers) if mask & (1 << i)]
+                with self.subTest(version=version, mask=mask):
+                    for path in selected:
+                        self.write(path, '{}\n')
+                    self.git('add', *selected)
+                    expected = f'incomplete explicit v{version} publication paths'
+                    self.rejected(self.preflight('--staged'), expected)
+                    self.passed(self.preflight('--push', updates=self.update()))
+                    self.git('commit', '-m', 'Partial publication marker fixture')
+                    self.head = self.git('rev-parse', 'HEAD')
+                    self.rejected(self.preflight('--push', updates=self.update()), expected)
+                    self.git('reset', '--hard', original_head)
+                    self.head = original_head
+
+    def test_latest_complete_markers_require_previous_version_markers(self):
+        original_head = self.head
+        for version in (10, 11):
+            with self.subTest(version=version):
+                markers = self._publication_markers(version)
+                for path in markers:
+                    self.write(path, '{}\n')
+                self.git('add', *markers)
+                expected = f'v{version} previous v{version - 1} publication paths absent'
+                self.rejected(self.preflight('--staged'), expected)
+                self.git('commit', '-m', 'Missing previous publication fixture')
+                self.head = self.git('rev-parse', 'HEAD')
+                self.rejected(self.preflight('--push', updates=self.update()), expected)
+                self.git('reset', '--hard', original_head)
+                self.head = original_head
+
+    def test_latest_frozen_previous_raw_metadata_cannot_change_whitespace(self):
+        original_head = self.head
+        for version in (10, 11):
+            for altered_slot in (0, 1):
+                with self.subTest(version=version, altered_slot=altered_slot):
+                    for prior in range(2, version):
+                        markers = self._publication_markers(prior)
+                        for path in markers[:2]:
+                            target = self.root / path
+                            target.parent.mkdir(parents=True, exist_ok=True)
+                            target.write_bytes((ROOT / path).read_bytes())
+                        if prior >= 3:
+                            for path in markers[2:]:
+                                self.write(path, '# Frozen-version marker fixture\n')
+                    for path in self._publication_markers(version):
+                        self.write(path, '{}\n')
+                    altered = self.root / self._publication_markers(version - 1)[altered_slot]
+                    altered.write_bytes(altered.read_bytes() + b'\n')
+                    self.git('add', '.')
+                    expected = f'v{version} frozen previous v{version - 1} manifest/review differs'
+                    self.rejected(self.preflight('--staged'), expected)
+                    self.git('commit', '-m', 'Frozen metadata whitespace mutation fixture')
+                    self.head = self.git('rev-parse', 'HEAD')
+                    self.rejected(self.preflight('--push', updates=self.update()), expected)
+                    self.git('reset', '--hard', original_head)
+                    self.head = original_head
+
+    def test_latest_markers_do_not_relax_detached_or_protected_branch_rule(self):
+        marker = self._publication_markers(11)[2]
+        self.write(marker, '# Partial latest marker fixture\n')
+        self.git('add', marker)
+        self.git('checkout', '--detach', self.head)
+        for mode in ('--dev', '--staged', '--push'):
+            with self.subTest(branch='detached', mode=mode):
+                self.rejected(self.preflight(mode, updates=self.update()),
+                              'not an allowed development branch')
+        self.git('checkout', BRANCH)
+        self.git('branch', '-m', 'main')
+        for mode in ('--dev', '--staged', '--push'):
+            with self.subTest(branch='main', mode=mode):
+                self.rejected(self.preflight(mode, updates=self.update()),
+                              'not an allowed development branch')
+
+    def test_unknown_future_publication_markers_cannot_fallback(self):
+        original_head = self.head
+        for marker in self._publication_markers(12):
+            with self.subTest(marker=marker):
+                self.write(marker, '{}\n')
+                self.git('add', marker)
+                self.rejected(self.preflight('--staged'), 'unsupported future publication marker')
+                self.passed(self.preflight('--push', updates=self.update()))
+                self.git('commit', '-m', 'Unsupported future marker fixture')
+                self.head = self.git('rev-parse', 'HEAD')
+                self.rejected(self.preflight('--push', updates=self.update()),
+                              'unsupported future publication marker')
+                self.git('reset', '--hard', original_head)
+                self.head = original_head
+
+    def _checkpoint_git_bytes(self, *args):
+        return subprocess.run(
+            ['git', '--no-replace-objects', '-c', 'protocol.allow=never', *args],
+            cwd=self.root, env={**self.env, 'GIT_NO_LAZY_FETCH': '1'},
+            capture_output=True, check=True, timeout=10).stdout
+
+    @staticmethod
+    def _checkpoint_inventory_text(paths):
+        # Valid fixture input for the existing native inventory format.
+        lines = ['// Embedded exact bytes. Regenerate inventory when adding native source files.',
+                 'pub const FILES: &[(&str, &[u8])] = &[']
+        for path in sorted(paths):
+            lines.extend(('    (', f'        "{path}",',
+                          '        include_bytes!(concat!(',
+                          '            env!("CARGO_MANIFEST_DIR"),',
+                          f'            "/../../../{path}"', '        )),', '    ),'))
+        return '\n'.join([*lines, '];']) + '\n'
+
+    def _checkpoint_fixture(self, *, omit_inventory_path=None):
+        """Real local Git S/M objects; only the source-checkpoint helper is exercised.
+
+        These small synthetic source bytes are not the 645-row corpus, an actual
+        candidate publication, a native build, or a private evidence qualification.
+        The existing fixture-only hook isolation in setUp remains unchanged.
+        """
+        spec = importlib.util.spec_from_file_location(
+            'boundary_checkpoint_contract', ROOT / 'scripts/ci/project_boundary.py')
+        boundary = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(boundary)
+        inventory = 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs'
+        source_paths = frozenset({
+            'README.md', 'scripts/ci/project_boundary.py', 'scripts/ci/test_project_boundary.py',
+            'scripts/ci/check_pq_current_source_successor_v11.py',
+            'scripts/ci/test_pq_current_source_successor_v11.py', inventory,
+            'trillionnium/crates/trnm-pon-node/src/ingress/public_v3/request_observation.rs',
+            'trillionnium/crates/trnm-pon-node/src/ingress/public_v3/request_observation_snapshot_tests.rs',
+        })
+        metadata_paths = frozenset(self._publication_markers(11)[:2])
+        self.assertEqual(source_paths, boundary.PQ_V11_DELTA_PATHS)
+        new_coverage = {'README.md', *self._publication_markers(11)[2:]}
+        for path in source_paths - set(self._publication_markers(11)[2:]):
+            self.write(path, '' if path == 'README.md' else f'previous fixture source: {path}\n')
+        self.write('trillionnium/Cargo.lock', '# Fixture lock identity\n')
+        self.git('add', '.')
+        self.git('commit', '-m', 'Source-checkpoint fixture predecessor')
+        previous = {'commit': self.git('rev-parse', 'HEAD'),
+                    'tree': self.git('rev-parse', 'HEAD^{tree}')}
+        for path in source_paths - {inventory}:
+            self.write(path, f'reviewed fixture source: {path}\n')
+        names = set(self.git('ls-files').splitlines()) | source_paths | metadata_paths
+        inventory_paths = {path for path in names
+                           if path.startswith(('trillionnium/crates/', 'config/'))
+                           and (Path(path).suffix in {'.rs', '.json', '.der'}
+                                or Path(path).name == 'Cargo.toml')}
+        inventory_paths.update(('trillionnium/Cargo.toml', 'trillionnium/Cargo.lock', inventory))
+        if omit_inventory_path is not None:
+            self.assertIn(omit_inventory_path, inventory_paths)
+            inventory_paths.remove(omit_inventory_path)
+        self.write(inventory, self._checkpoint_inventory_text(inventory_paths))
+        self.git('add', *sorted(source_paths))
+        self.git('commit', '-m', 'Non-publishable source-checkpoint fixture')
+        checkpoint = self.git('rev-parse', 'HEAD')
+        successor = {'reviewed_source_commit': checkpoint,
+                     'reviewed_source_tree': self.git('rev-parse', 'HEAD^{tree}'),
+                     'source_advancements': {}, 'new_coverage_paths': {}}
+        ledger = {'rows': {}}
+        for path in sorted(source_paths):
+            target = 'new_coverage_paths' if path in new_coverage else 'source_advancements'
+            successor[target][path] = {'new_blob': self.git('rev-parse', checkpoint + ':' + path)}
+            raw = self._checkpoint_git_bytes(
+                'diff', '--binary', '--full-index', '--no-color', '--no-ext-diff',
+                '--no-textconv', '--no-renames', previous['commit'], checkpoint, '--', path)
+            ledger['rows'][path] = {'origin_commit': checkpoint,
+                                    'source_diff_sha256': hashlib.sha256(raw).hexdigest()}
+        self.write(self._publication_markers(11)[0], json.dumps(successor))
+        self.write(self._publication_markers(11)[1], json.dumps(ledger))
+        self.git('add', *sorted(metadata_paths))
+        self.head = checkpoint
+        return {'boundary': boundary, 'previous': previous, 'successor': successor,
+                'ledger': ledger, 'source_paths': source_paths, 'metadata_paths': metadata_paths,
+                'checkpoint': checkpoint, 'inventory': inventory}
+
+    def _checkpoint_check(self, state, mode, *, supplied_head=None):
+        head = self.git('rev-parse', 'HEAD')
+        boundary = state['boundary']
+
+        def regular_oid(path):
+            if mode == '--staged':
+                raw = self._checkpoint_git_bytes('ls-files', '--stage', '-z', '--', path)
+            else:
+                raw = self._checkpoint_git_bytes('ls-tree', '-z', head, '--', path)
+            entries = [row for row in raw.split(b'\0') if row]
+            boundary.require(len(entries) == 1, 'fixture source is missing or unmerged: ' + path)
+            header, selected_path = entries[0].split(b'\t', 1)
+            fields = header.split()
+            boundary.require(selected_path.decode() == path and len(fields) == 3
+                             and fields[0] in (b'100644', b'100755'),
+                             'fixture source is not regular: ' + path)
+            if mode == '--staged':
+                boundary.require(fields[2] == b'0', 'fixture source is unmerged: ' + path)
+                return fields[1].decode()
+            boundary.require(fields[1] == b'blob', 'fixture source is not a blob: ' + path)
+            return fields[2].decode()
+
+        return boundary.require_source_checkpoint(
+            mode, supplied_head or head, state['successor'], state['ledger'],
+            self._checkpoint_git_bytes, regular_oid, boundary.require,
+            state['previous'], state['source_paths'], state['metadata_paths'])
+
+    def _checkpoint_commit_metadata(self):
+        self.git('commit', '-m', 'Exact metadata-child fixture')
+        self.head = self.git('rev-parse', 'HEAD')
+        return self.head
+
+    def test_checkpoint_exact_metadata_index_and_direct_child_succeed(self):
+        state = self._checkpoint_fixture()
+        self.assertIsNone(self._checkpoint_check(state, '--staged'))
+        self._checkpoint_commit_metadata()
+        self.assertEqual(self.git('rev-list', '--parents', '-n', '1', 'HEAD').split(),
+                         [self.head, state['checkpoint']])
+        for mode in ('--staged', '--push'):
+            with self.subTest(mode=mode):
+                self.assertIsNone(self._checkpoint_check(state, mode))
+
+    def test_checkpoint_source_only_head_never_passes_push(self):
+        state = self._checkpoint_fixture()
+        with self.assertRaisesRegex(ValueError, 'current metadata commit is not direct reviewed source child'):
+            self._checkpoint_check(state, '--push')
+
+    def test_checkpoint_missing_metadata_index_is_rejected(self):
+        state = self._checkpoint_fixture()
+        path = self._publication_markers(11)[1]
+        self.git('reset', 'HEAD', '--', path)
+        with self.assertRaisesRegex(ValueError, 'exact complete metadata index'):
+            self._checkpoint_check(state, '--staged')
+
+    def test_checkpoint_staged_source_change_cannot_be_rescued_by_worktree_repair(self):
+        state = self._checkpoint_fixture()
+        path = 'README.md'
+        exact = self._checkpoint_git_bytes('show', state['checkpoint'] + ':' + path)
+        self.write(path, 'Unreviewed staged source\n')
+        self.git('add', path)
+        (self.root / path).write_bytes(exact)
+        with self.assertRaisesRegex(ValueError, 'exact complete metadata index'):
+            self._checkpoint_check(state, '--staged')
+
+    def test_checkpoint_committed_child_uses_head_and_requires_clean_staged_index(self):
+        state = self._checkpoint_fixture()
+        self._checkpoint_commit_metadata()
+        exact = self._checkpoint_git_bytes('show', 'HEAD:README.md')
+        self.write('README.md', 'Unpublished worktree edit\n')
+        for mode in ('--staged', '--push'):
+            self.assertIsNone(self._checkpoint_check(state, mode))
+        self.git('add', 'README.md')
+        (self.root / 'README.md').write_bytes(exact)
+        with self.assertRaisesRegex(ValueError, 'committed metadata child requires a clean index'):
+            self._checkpoint_check(state, '--staged')
+        self.assertIsNone(self._checkpoint_check(state, '--push'))
+
+    def test_checkpoint_wrong_head_and_tree_identities_are_rejected(self):
+        state = self._checkpoint_fixture()
+        with self.assertRaisesRegex(ValueError, 'HEAD changed during publication check'):
+            self._checkpoint_check(state, '--staged', supplied_head=state['previous']['commit'])
+        state['previous']['tree'] = '0' * 40
+        with self.assertRaisesRegex(ValueError, 'frozen previous source tree differs'):
+            self._checkpoint_check(state, '--staged')
+        state['previous']['tree'] = self.git('rev-parse', state['previous']['commit'] + '^{tree}')
+        state['successor']['reviewed_source_tree'] = '0' * 40
+        with self.assertRaisesRegex(ValueError, 'reviewed source checkpoint tree mismatch'):
+            self._checkpoint_check(state, '--staged')
+
+    def test_checkpoint_wrong_source_parent_is_rejected(self):
+        state = self._checkpoint_fixture()
+        wrong = self.git('commit-tree', state['successor']['reviewed_source_tree'],
+                         '-p', self.old, '-m', 'Wrong source parent fixture')
+        state['successor']['reviewed_source_commit'] = wrong
+        with self.assertRaisesRegex(ValueError, 'reviewed source checkpoint is not direct previous child'):
+            self._checkpoint_check(state, '--staged')
+
+    def test_checkpoint_extra_source_path_is_rejected(self):
+        state = self._checkpoint_fixture()
+        self.git('reset', '--hard', state['checkpoint'])
+        self.write('unreviewed-extra-source.rs', 'Extra source fixture\n')
+        self.git('add', 'unreviewed-extra-source.rs')
+        self.git('commit', '--amend', '--no-edit')
+        state['successor']['reviewed_source_commit'] = self.git('rev-parse', 'HEAD')
+        state['successor']['reviewed_source_tree'] = self.git('rev-parse', 'HEAD^{tree}')
+        with self.assertRaisesRegex(ValueError, 'reviewed source checkpoint path set differs'):
+            self._checkpoint_check(state, '--staged')
+
+    def test_checkpoint_missing_source_path_is_rejected(self):
+        state = self._checkpoint_fixture()
+        self.git('reset', '--hard', state['checkpoint'])
+        self.git('checkout', state['previous']['commit'], '--', 'README.md')
+        self.git('commit', '--amend', '--no-edit')
+        state['successor']['reviewed_source_commit'] = self.git('rev-parse', 'HEAD')
+        state['successor']['reviewed_source_tree'] = self.git('rev-parse', 'HEAD^{tree}')
+        with self.assertRaisesRegex(ValueError, 'reviewed source checkpoint path set differs'):
+            self._checkpoint_check(state, '--staged')
+
+    def test_checkpoint_metadata_child_cannot_change_source(self):
+        state = self._checkpoint_fixture()
+        self.write('README.md', 'Unexpected metadata-child source edit\n')
+        self.git('add', 'README.md')
+        self._checkpoint_commit_metadata()
+        with self.assertRaisesRegex(ValueError, 'unexpected metadata-child source change'):
+            self._checkpoint_check(state, '--push')
+
+    def test_checkpoint_metadata_child_cannot_omit_a_metadata_file(self):
+        state = self._checkpoint_fixture()
+        path = self._publication_markers(11)[1]
+        self.git('reset', 'HEAD', '--', path)
+        self._checkpoint_commit_metadata()
+        with self.assertRaisesRegex(ValueError, 'unexpected metadata-child source change'):
+            self._checkpoint_check(state, '--push')
+
+    def test_checkpoint_grandchild_and_merge_child_are_rejected(self):
+        state = self._checkpoint_fixture()
+        valid = self._checkpoint_commit_metadata()
+        self.git('commit', '--allow-empty', '-m', 'Unexpected metadata grandchild fixture')
+        with self.assertRaisesRegex(ValueError, 'current metadata commit is not direct reviewed source child'):
+            self._checkpoint_check(state, '--push')
+        merge = self.git('commit-tree', self.git('rev-parse', valid + '^{tree}'),
+                         '-p', state['checkpoint'], '-p', state['previous']['commit'],
+                         '-m', 'Unexpected metadata merge-parent fixture')
+        self.git('reset', '--hard', merge)
+        with self.assertRaisesRegex(ValueError, 'current metadata commit is not direct reviewed source child'):
+            self._checkpoint_check(state, '--push')
+
+    def test_checkpoint_origin_diff_and_source_blob_are_exact(self):
+        state = self._checkpoint_fixture()
+        path = 'README.md'
+        exact = copy.deepcopy(state['ledger']['rows'][path])
+        state['ledger']['rows'][path]['origin_commit'] = state['previous']['commit']
+        with self.assertRaisesRegex(ValueError, 'current delta origin checkpoint differs'):
+            self._checkpoint_check(state, '--staged')
+        state['ledger']['rows'][path] = copy.deepcopy(exact)
+        state['ledger']['rows'][path]['source_diff_sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'reviewed source delta bytes differ'):
+            self._checkpoint_check(state, '--staged')
+        state['ledger']['rows'][path] = exact
+        state['successor']['new_coverage_paths'][path]['new_blob'] = '0' * 40
+        with self.assertRaisesRegex(ValueError, 'current delta published source differs'):
+            self._checkpoint_check(state, '--staged')
+
+    def test_checkpoint_inventory_must_include_future_metadata_config(self):
+        state = self._checkpoint_fixture(omit_inventory_path=self._publication_markers(11)[0])
+        with self.assertRaisesRegex(ValueError, 'native source inventory path roster differs'):
+            self._checkpoint_check(state, '--staged')
+
+    def test_checkpoint_helper_does_not_mutate_refs_config_or_index(self):
+        state = self._checkpoint_fixture()
+        before = (self.git('show-ref'), self.git('config', '--local', '--list'),
+                  self.git('ls-files', '--stage'), self.git('status', '--porcelain'))
+        self.assertIsNone(self._checkpoint_check(state, '--staged'))
+        with self.assertRaisesRegex(ValueError, 'current metadata commit is not direct reviewed source child'):
+            self._checkpoint_check(state, '--push')
+        after = (self.git('show-ref'), self.git('config', '--local', '--list'),
+                 self.git('ls-files', '--stage'), self.git('status', '--porcelain'))
         self.assertEqual(before, after)
 
 
