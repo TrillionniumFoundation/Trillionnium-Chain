@@ -330,6 +330,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/pq-current-source-successor-v12.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/pq-current-source-successor-v12.json"
+        )),
+    ),
+    (
         "config/pon/pq-current-source-successor-v2.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
