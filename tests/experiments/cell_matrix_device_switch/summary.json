@@ -1,0 +1,691 @@
+{
+  "qualification": false,
+  "results": [
+    {
+      "conditional_identical_reuses_including_first": 28,
+      "groups_32": 4098,
+      "inputs_bytes": [
+        1572864,
+        533520,
+        557328
+      ],
+      "kind": "normal32",
+      "probe": "4acda4a31e8ded97e98b9638837e5216740f2a01022872b2c6285fb5d0546454",
+      "ready": {
+        "faster": [
+          20,
+          23
+        ],
+        "median_ns": [
+          185460,
+          128718,
+          128024
+        ],
+        "paired_saved_ns": [
+          55189,
+          55644
+        ],
+        "saved_ns": [
+          56742,
+          57436
+        ]
+      },
+      "staged": {
+        "faster": [
+          21,
+          0,
+          21
+        ],
+        "median_ns": [
+          368135,
+          302073,
+          2130637,
+          81595
+        ],
+        "paired_saved_ns": [
+          60038,
+          -1752441,
+          276411
+        ],
+        "saved_ns": [
+          66062,
+          -1762502,
+          286540
+        ]
+      },
+      "versions": [
+        2,
+        3
+      ]
+    },
+    {
+      "conditional_identical_reuses_including_first": 13,
+      "groups_32": 1041,
+      "inputs_bytes": [
+        1572864,
+        201096,
+        141576
+      ],
+      "kind": "normal32",
+      "probe": "de13193193122634579e11b96ec106ab9ec25e141a4503e273824b58bd9f7024",
+      "ready": {
+        "faster": [
+          23,
+          23
+        ],
+        "median_ns": [
+          185852,
+          118160,
+          117083
+        ],
+        "paired_saved_ns": [
+          69735,
+          68911
+        ],
+        "saved_ns": [
+          67692,
+          68769
+        ]
+      },
+      "staged": {
+        "faster": [
+          21,
+          0,
+          21
+        ],
+        "median_ns": [
+          359210,
+          230861,
+          1821621,
+          83197
+        ],
+        "paired_saved_ns": [
+          136933,
+          -1463821,
+          273252
+        ],
+        "saved_ns": [
+          128349,
+          -1462411,
+          276013
+        ]
+      },
+      "versions": [
+        3,
+        4
+      ]
+    },
+    {
+      "conditional_identical_reuses_including_first": 12,
+      "groups_32": 1041,
+      "inputs_bytes": [
+        1572864,
+        168264,
+        141576
+      ],
+      "kind": "normal32",
+      "probe": "9a22daf89abad5f2a9ab8ffff3d1ba11ec3b9366247c387028f57dea32333402",
+      "ready": {
+        "faster": [
+          23,
+          23
+        ],
+        "median_ns": [
+          186556,
+          123206,
+          118779
+        ],
+        "paired_saved_ns": [
+          64944,
+          69325
+        ],
+        "saved_ns": [
+          63350,
+          67777
+        ]
+      },
+      "staged": {
+        "faster": [
+          21,
+          0,
+          21
+        ],
+        "median_ns": [
+          357874,
+          223165,
+          1765637,
+          82152
+        ],
+        "paired_saved_ns": [
+          143879,
+          -1391409,
+          273563
+        ],
+        "saved_ns": [
+          134709,
+          -1407763,
+          275722
+        ]
+      },
+      "versions": [
+        4,
+        5
+      ]
+    },
+    {
+      "conditional_identical_reuses_including_first": 28,
+      "groups_32": 4130,
+      "inputs_bytes": [
+        1572864,
+        599184,
+        561680
+      ],
+      "kind": "normal32",
+      "probe": "70d05f33be67cc12ab53aaf3ccf9d5ed42cab48e1864ba3e4b1968062b0f531f",
+      "ready": {
+        "faster": [
+          23,
+          22
+        ],
+        "median_ns": [
+          189183,
+          134534,
+          130430
+        ],
+        "paired_saved_ns": [
+          53992,
+          58556
+        ],
+        "saved_ns": [
+          54649,
+          58753
+        ]
+      },
+      "staged": {
+        "faster": [
+          21,
+          0,
+          21
+        ],
+        "median_ns": [
+          354235,
+          291547,
+          2001153,
+          80894
+        ],
+        "paired_saved_ns": [
+          66037,
+          -1637722,
+          272077
+        ],
+        "saved_ns": [
+          62688,
+          -1646918,
+          273341
+        ]
+      },
+      "versions": [
+        5,
+        6
+      ]
+    },
+    {
+      "conditional_identical_reuses_including_first": 12,
+      "groups_32": 1041,
+      "inputs_bytes": [
+        1572864,
+        168264,
+        141576
+      ],
+      "kind": "normal32",
+      "probe": "4a07e1933c2e73bf1bf0eb073d4237c2d20bbe81d3cea3e58611c258db44e329",
+      "ready": {
+        "faster": [
+          23,
+          23
+        ],
+        "median_ns": [
+          186680,
+          121306,
+          119729
+        ],
+        "paired_saved_ns": [
+          68295,
+          67489
+        ],
+        "saved_ns": [
+          65374,
+          66951
+        ]
+      },
+      "staged": {
+        "faster": [
+          21,
+          0,
+          21
+        ],
+        "median_ns": [
+          357823,
+          219558,
+          1748505,
+          81298
+        ],
+        "paired_saved_ns": [
+          142395,
+          -1395432,
+          275878
+        ],
+        "saved_ns": [
+          138265,
+          -1390682,
+          276525
+        ]
+      },
+      "versions": [
+        6,
+        7
+      ]
+    },
+    {
+      "conditional_identical_reuses_including_first": 13,
+      "groups_32": 1041,
+      "inputs_bytes": [
+        1572864,
+        168264,
+        141576
+      ],
+      "kind": "normal32",
+      "probe": "4a07e1933c2e73bf1bf0eb073d4237c2d20bbe81d3cea3e58611c258db44e329",
+      "ready": {
+        "faster": [
+          22,
+          22
+        ],
+        "median_ns": [
+          189864,
+          124590,
+          120239
+        ],
+        "paired_saved_ns": [
+          67222,
+          70315
+        ],
+        "saved_ns": [
+          65274,
+          69625
+        ]
+      },
+      "staged": {
+        "faster": [
+          21,
+          0,
+          21
+        ],
+        "median_ns": [
+          351160,
+          222042,
+          1854588,
+          81044
+        ],
+        "paired_saved_ns": [
+          140147,
+          -1495783,
+          270631
+        ],
+        "saved_ns": [
+          129118,
+          -1503428,
+          270116
+        ]
+      },
+      "versions": [
+        2,
+        7
+      ]
+    },
+    {
+      "conditional_identical_reuses_including_first": null,
+      "groups_32": 4098,
+      "inputs_bytes": [
+        786432,
+        267280,
+        295056
+      ],
+      "kind": "normal16",
+      "probe": "89624283e289973d82be509e5e9902b0e32166437388ccd6959ed57b4046b13a",
+      "ready": {
+        "faster": [
+          13,
+          14
+        ],
+        "median_ns": [
+          106485,
+          104871,
+          106905
+        ],
+        "paired_saved_ns": [
+          4171,
+          7220
+        ],
+        "saved_ns": [
+          1614,
+          -420
+        ]
+      },
+      "staged": {
+        "faster": [
+          3,
+          0,
+          21
+        ],
+        "median_ns": [
+          203164,
+          226737,
+          1887789,
+          55014
+        ],
+        "paired_saved_ns": [
+          -19801,
+          -1689660,
+          144633
+        ],
+        "saved_ns": [
+          -23573,
+          -1684625,
+          148150
+        ]
+      },
+      "versions": [
+        2,
+        3
+      ]
+    },
+    {
+      "conditional_identical_reuses_including_first": 123,
+      "groups_32": 1041,
+      "inputs_bytes": [
+        786432,
+        84296,
+        74952
+      ],
+      "kind": "normal16",
+      "probe": "378c4d56180ceb3648907edc04680f9c6ed3b4211206284ab4b88687321a439f",
+      "ready": {
+        "faster": [
+          12,
+          14
+        ],
+        "median_ns": [
+          104141,
+          107882,
+          100378
+        ],
+        "paired_saved_ns": [
+          4309,
+          3552
+        ],
+        "saved_ns": [
+          -3741,
+          3763
+        ]
+      },
+      "staged": {
+        "faster": [
+          17,
+          0,
+          21
+        ],
+        "median_ns": [
+          201189,
+          187350,
+          1882880,
+          54897
+        ],
+        "paired_saved_ns": [
+          17914,
+          -1675851,
+          145092
+        ],
+        "saved_ns": [
+          13839,
+          -1681691,
+          146292
+        ]
+      },
+      "versions": [
+        3,
+        4
+      ]
+    },
+    {
+      "conditional_identical_reuses_including_first": 73,
+      "groups_32": 1041,
+      "inputs_bytes": [
+        786432,
+        84296,
+        74952
+      ],
+      "kind": "normal16",
+      "probe": "89624283e289973d82be509e5e9902b0e32166437388ccd6959ed57b4046b13a",
+      "ready": {
+        "faster": [
+          14,
+          17
+        ],
+        "median_ns": [
+          106127,
+          102645,
+          98556
+        ],
+        "paired_saved_ns": [
+          2101,
+          7678
+        ],
+        "saved_ns": [
+          3482,
+          7571
+        ]
+      },
+      "staged": {
+        "faster": [
+          16,
+          0,
+          21
+        ],
+        "median_ns": [
+          201946,
+          177830,
+          1933129,
+          53240
+        ],
+        "paired_saved_ns": [
+          24756,
+          -1729214,
+          143670
+        ],
+        "saved_ns": [
+          24116,
+          -1731183,
+          148706
+        ]
+      },
+      "versions": [
+        4,
+        5
+      ]
+    },
+    {
+      "conditional_identical_reuses_including_first": null,
+      "groups_32": 4130,
+      "inputs_bytes": [
+        786432,
+        300176,
+        297360
+      ],
+      "kind": "normal16",
+      "probe": "5a36ae35ccb0def6034c22f0040a0e70bd15b13138ed80dd232a8efb4c7a3c61",
+      "ready": {
+        "faster": [
+          12,
+          9
+        ],
+        "median_ns": [
+          102658,
+          100325,
+          105190
+        ],
+        "paired_saved_ns": [
+          2975,
+          -2514
+        ],
+        "saved_ns": [
+          2333,
+          -2532
+        ]
+      },
+      "staged": {
+        "faster": [
+          3,
+          0,
+          21
+        ],
+        "median_ns": [
+          199106,
+          239134,
+          1973764,
+          53521
+        ],
+        "paired_saved_ns": [
+          -22796,
+          -1766097,
+          144635
+        ],
+        "saved_ns": [
+          -40028,
+          -1774658,
+          145585
+        ]
+      },
+      "versions": [
+        5,
+        6
+      ]
+    },
+    {
+      "conditional_identical_reuses_including_first": 100,
+      "groups_32": 1041,
+      "inputs_bytes": [
+        786432,
+        84296,
+        74952
+      ],
+      "kind": "normal16",
+      "probe": "d53530466072d97f81171312f47d5a41ca057b83be3b69eb4edc30d1df1be54e",
+      "ready": {
+        "faster": [
+          17,
+          17
+        ],
+        "median_ns": [
+          106810,
+          98242,
+          98866
+        ],
+        "paired_saved_ns": [
+          8701,
+          7044
+        ],
+        "saved_ns": [
+          8568,
+          7944
+        ]
+      },
+      "staged": {
+        "faster": [
+          17,
+          0,
+          21
+        ],
+        "median_ns": [
+          199563,
+          182386,
+          1890212,
+          55838
+        ],
+        "paired_saved_ns": [
+          20983,
+          -1680740,
+          141405
+        ],
+        "saved_ns": [
+          17177,
+          -1690649,
+          143725
+        ]
+      },
+      "versions": [
+        6,
+        7
+      ]
+    },
+    {
+      "conditional_identical_reuses_including_first": 130,
+      "groups_32": 1041,
+      "inputs_bytes": [
+        786432,
+        84296,
+        74952
+      ],
+      "kind": "normal16",
+      "probe": "d53530466072d97f81171312f47d5a41ca057b83be3b69eb4edc30d1df1be54e",
+      "ready": {
+        "faster": [
+          10,
+          16
+        ],
+        "median_ns": [
+          103278,
+          101487,
+          98327
+        ],
+        "paired_saved_ns": [
+          -1216,
+          5056
+        ],
+        "saved_ns": [
+          1791,
+          4951
+        ]
+      },
+      "staged": {
+        "faster": [
+          15,
+          0,
+          21
+        ],
+        "median_ns": [
+          200017,
+          186844,
+          1892657,
+          57766
+        ],
+        "paired_saved_ns": [
+          22325,
+          -1692640,
+          141183
+        ],
+        "saved_ns": [
+          13173,
+          -1692640,
+          142251
+        ]
+      },
+      "versions": [
+        2,
+        7
+      ]
+    }
+  ],
+  "timed_calls": 1836,
+  "versions": 12
+}
