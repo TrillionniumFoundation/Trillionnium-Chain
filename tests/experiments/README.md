@@ -128,6 +128,10 @@ transactions and useful model outcomes have different denominators.
 | Can entry survive a CPU quota? | [Cold controls](v10b_quota_entry/README.md), [retained history](v10b_warm_entry/README.md) | Fixed release deadlines expose misses hidden by gating the next block on a busy reader. Warm entry shifts work to an earlier process. |
 | Which costs can be reduced? | [Account controls](v10b_account_cost_limits/README.md), [record reuse](v10b_record_handoff/README.md), [packet decoding](v10b_packet_reuse/README.md), [readback scopes](v10b_history_scope/README.md) | Wall and thread clocks can disagree. Identical suffix data does not establish that the second walk can be omitted. |
 | Can a repaired Cell survive a term change? | [Per-height reads](cell_v10b_height_reads/README.md), [two storage terms](cell_v10b_cross_term/README.md), [policy changes](cell_v10b_cross_policy/README.md) | Check the selected version, physical coverage and live authorization separately. The two devices had one operator. |
+| Which receipts are still active? | [Last operation](cell_v10b_tail_exit/README.md), [32-block scan](cell_v10b_history_scan/README.md), [two switches](cell_v10b_branch_receipts/README.md), [open claims](cell_v10b_open_settlement/README.md) | Current payments follow the active branch. Equal final budgets can coexist with different observation histories. |
+| Can different devices contribute separate streams? | [Striped file replay](cell_v10b_striped_copy/README.md) | Three explicitly placed pairs of streams and a fourth reader, all fifteen four-stream choices in two orders. One operator and an out-of-band plan. |
+| Does reusing SQL statements help during live admission? | [Dependency check](v10b_dependency_walk/README.md), [live reads](v10b_live_leases/README.md) | The short paired run retained all responses. There was no increase in timely confirmations. |
+| What if production overlaps startup? | [Shared CPU](v10b_quota_handoff/README.md), [scheduled starts](v10b_periodic_admission/README.md) | The earliest qualified cut can have no remaining coverage. An exact repeated-cost calculation separates a finite burst from sustainable spacing under its assumptions. |
 
 ## Offline readback
 
@@ -382,6 +386,17 @@ python3 -B "$d"/cell_v10b_cross_policy/verify.py
 python3 -B "$d"/v10b_account_cost_limits/test_cost.py
 python3 -B "$d"/v10b_history_scope/test_scope.py
 python3 -B "$d"/v10b_warm_entry/test_handover.py
+python3 -B "$d"/cell_v10b_tail_exit/verify.py
+python3 -B "$d"/v10b_dependency_walk/test_dependency.py
+python3 -B "$d"/cell_v10b_history_scan/verify.py
+python3 -B "$d"/v10b_quota_handoff/test_overlap.py
+python3 -B "$d"/v10b_quota_handoff/test_entry.py
+python3 -B "$d"/cell_v10b_striped_copy/verify.py
+python3 -B "$d"/cell_v10b_branch_receipts/verify_branch.py
+python3 -B "$d"/v10b_periodic_admission/test_period.py
+python3 -B "$d"/v10b_live_leases/test_lease.py --smoke-only
+python3 -B "$d"/v10b_live_leases/checkout_bound.py
+python3 -B "$d"/cell_v10b_open_settlement/check_open.py
 ```
 
 Separately, run `python3 -B tests/experiments/public_pq_records/observe.py`.
