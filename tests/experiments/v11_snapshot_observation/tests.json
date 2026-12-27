@@ -1,0 +1,541 @@
+{
+  "binary": "b33e6911364e8d17750488c5743cb06225c7752987be4da116294cb92a4ef2a0",
+  "checker": "6f211d1a23521e9960df94ebd6de63c6c9733489d795eb7d2d4eaac1b790db28",
+  "exact": [
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::snapshot_lock_tests::closure_after_row_copy_stays_incomplete_until_next_snapshot ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3326907,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::snapshot_lock_tests::closure_after_row_copy_stays_incomplete_until_next_snapshot",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::snapshot_lock_tests::closure_after_row_copy_stays_incomplete_until_next_snapshot"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::snapshot_lock_tests::snapshot_copy_releases_row_before_phase_snapshot ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3945691,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::snapshot_lock_tests::snapshot_copy_releases_row_before_phase_snapshot",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::snapshot_lock_tests::snapshot_copy_releases_row_before_phase_snapshot"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::snapshot_lock_tests::snapshot_copy_releases_row_before_task_snapshot ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3447980,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::snapshot_lock_tests::snapshot_copy_releases_row_before_task_snapshot",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::snapshot_lock_tests::snapshot_copy_releases_row_before_task_snapshot"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::active_phase_context_is_lock_free_and_uses_declared_nested_spans ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3725814,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::active_phase_context_is_lock_free_and_uses_declared_nested_spans",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::active_phase_context_is_lock_free_and_uses_declared_nested_spans"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::active_phase_context_keeps_sibling_overlap_and_unwind_explicit ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3515486,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::active_phase_context_keeps_sibling_overlap_and_unwind_explicit",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::active_phase_context_keeps_sibling_overlap_and_unwind_explicit"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::authenticated_caller_requires_explicit_v4_and_single_binding ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3729743,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::authenticated_caller_requires_explicit_v4_and_single_binding",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::authenticated_caller_requires_explicit_v4_and_single_binding"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::bounded_records_and_saturating_counter_overflow_remain_explicit ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3672667,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::bounded_records_and_saturating_counter_overflow_remain_explicit",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::bounded_records_and_saturating_counter_overflow_remain_explicit"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::cancellation_and_worker_clocks_do_not_wait_for_diagnostic_row_locks ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3964299,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::cancellation_and_worker_clocks_do_not_wait_for_diagnostic_row_locks",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::cancellation_and_worker_clocks_do_not_wait_for_diagnostic_row_locks"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::cancellation_does_not_reconstruct_an_earlier_unobserved_signal ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 4157558,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::cancellation_does_not_reconstruct_an_earlier_unobserved_signal",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::cancellation_does_not_reconstruct_an_earlier_unobserved_signal"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::cancellation_duplicate_worker_entry_preserves_first_owner_and_marks_capture_failed ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3661837,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::cancellation_duplicate_worker_entry_preserves_first_owner_and_marks_capture_failed",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::cancellation_duplicate_worker_entry_preserves_first_owner_and_marks_capture_failed"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::cancellation_keeps_first_flag_transition_and_separates_worker_from_resource_close ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3656438,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::cancellation_keeps_first_flag_transition_and_separates_worker_from_resource_close",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::cancellation_keeps_first_flag_transition_and_separates_worker_from_resource_close"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::cancellation_live_snapshots_keep_signal_census_and_worker_creation_consistent ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3696005,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::cancellation_live_snapshots_keep_signal_census_and_worker_creation_consistent",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::cancellation_live_snapshots_keep_signal_census_and_worker_creation_consistent"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::capture_contention_and_arithmetic_overflow_never_block_task_release ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3339146,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::capture_contention_and_arithmetic_overflow_never_block_task_release",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::capture_contention_and_arithmetic_overflow_never_block_task_release"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::connection_and_task_close_on_different_threads_complete_once_without_aliasing ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 7456187,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::connection_and_task_close_on_different_threads_complete_once_without_aliasing",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::connection_and_task_close_on_different_threads_complete_once_without_aliasing"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::connection_observation_does_not_wait_for_independent_task_progress ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3437180,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::connection_observation_does_not_wait_for_independent_task_progress",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::connection_observation_does_not_wait_for_independent_task_progress"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::coverage_rejects_a_poisoned_record_even_when_retained_records_are_complete ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3411152,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::coverage_rejects_a_poisoned_record_even_when_retained_records_are_complete",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::coverage_rejects_a_poisoned_record_even_when_retained_records_are_complete"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::cpu_clock_intervals_stay_on_the_execution_thread_and_are_nested ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3434590,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::cpu_clock_intervals_stay_on_the_execution_thread_and_are_nested",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::cpu_clock_intervals_stay_on_the_execution_thread_and_are_nested"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::default_observer_preserves_complete_v4_serialization ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3657668,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::default_observer_preserves_complete_v4_serialization",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::default_observer_preserves_complete_v4_serialization"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::dispatch_diagnostic_survives_distinct_terminal_cancellation_without_changing_codes ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3627889,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::dispatch_diagnostic_survives_distinct_terminal_cancellation_without_changing_codes",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::dispatch_diagnostic_survives_distinct_terminal_cancellation_without_changing_codes"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::error_diagnostic_contention_does_not_block_or_reclassify_rejection ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3732433,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::error_diagnostic_contention_does_not_block_or_reclassify_rejection",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::error_diagnostic_contention_does_not_block_or_reclassify_rejection"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::error_diagnostics_preserve_typed_identity_origin_and_bounded_utf8 ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3415962,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::error_diagnostics_preserve_typed_identity_origin_and_bounded_utf8",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::error_diagnostics_preserve_typed_identity_origin_and_bounded_utf8"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::first_error_time_keeps_original_cause_phase_and_owner_clock ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 4240523,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::first_error_time_keeps_original_cause_phase_and_owner_clock",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::first_error_time_keeps_original_cause_phase_and_owner_clock"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::fixed_phase_slots_never_overwrite_a_previous_failure_with_a_retry ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3666137,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::fixed_phase_slots_never_overwrite_a_previous_failure_with_a_retry",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::fixed_phase_slots_never_overwrite_a_previous_failure_with_a_retry"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::independent_task_observation_survives_connection_frame_update ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3441560,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::independent_task_observation_survives_connection_frame_update",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::independent_task_observation_survives_connection_frame_update"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::lifecycle_keeps_task_and_connection_closure_order_independent ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3642619,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::lifecycle_keeps_task_and_connection_closure_order_independent",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::lifecycle_keeps_task_and_connection_closure_order_independent"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::lifecycle_retains_disconnect_until_actual_task_owner_exits ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3695456,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::lifecycle_retains_disconnect_until_actual_task_owner_exits",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::lifecycle_retains_disconnect_until_actual_task_owner_exits"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::lifecycle_snapshot_hides_clocks_until_their_close_publication_is_observed ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3647958,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::lifecycle_snapshot_hides_clocks_until_their_close_publication_is_observed",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::lifecycle_snapshot_hides_clocks_until_their_close_publication_is_observed"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::lifecycle_unknown_clock_is_not_zero_and_snapshot_cannot_block_closure ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 4233104,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::lifecycle_unknown_clock_is_not_zero_and_snapshot_cannot_block_closure",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::lifecycle_unknown_clock_is_not_zero_and_snapshot_cannot_block_closure"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::observed_native_submit_keeps_rejection_success_and_duplicate_phase_boundaries ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.01s\n\n",
+      "elapsed_ns": 15759725,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::observed_native_submit_keeps_rejection_success_and_duplicate_phase_boundaries",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::observed_native_submit_keeps_rejection_success_and_duplicate_phase_boundaries"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::queue_cancellation_keeps_original_identity_and_dropped_wait_interval ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3464189,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::queue_cancellation_keeps_original_identity_and_dropped_wait_interval",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::queue_cancellation_keeps_original_identity_and_dropped_wait_interval"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::reactor_io_capture_contention_and_overflow_do_not_block_or_manufacture_zero_cost ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3539684,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::reactor_io_capture_contention_and_overflow_do_not_block_or_manufacture_zero_cost",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::reactor_io_capture_contention_and_overflow_do_not_block_or_manufacture_zero_cost"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::reactor_io_cpu_clock_cannot_migrate_between_threads ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3454910,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::reactor_io_cpu_clock_cannot_migrate_between_threads",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::reactor_io_cpu_clock_cannot_migrate_between_threads"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::reactor_io_keeps_unknown_clocks_and_error_attempts_in_their_denominators ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3382753,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::reactor_io_keeps_unknown_clocks_and_error_attempts_in_their_denominators",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::reactor_io_keeps_unknown_clocks_and_error_attempts_in_their_denominators"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::registry_concurrent_connections_are_retained_once_within_capacity ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 7423299,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::registry_concurrent_connections_are_retained_once_within_capacity",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::registry_concurrent_connections_are_retained_once_within_capacity"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::registry_snapshot_does_not_omit_unrelated_accepted_connections ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3395013,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::registry_snapshot_does_not_omit_unrelated_accepted_connections",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::registry_snapshot_does_not_omit_unrelated_accepted_connections"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::submit_phase_capture_contention_is_optional_and_does_not_block_dispatch ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3459080,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::submit_phase_capture_contention_is_optional_and_does_not_block_dispatch",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::submit_phase_capture_contention_is_optional_and_does_not_block_dispatch"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::submit_phase_outcomes_are_bounded_and_keep_abandoned_measurements_unknown ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3387034,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::submit_phase_outcomes_are_bounded_and_keep_abandoned_measurements_unknown",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::submit_phase_outcomes_are_bounded_and_keep_abandoned_measurements_unknown"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::task_contention_still_records_unknown_without_blocking_release ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3579062,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::task_contention_still_records_unknown_without_blocking_release",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::task_contention_still_records_unknown_without_blocking_release"
+      }
+    },
+    {
+      "body": "\nrunning 1 test\ntest ingress::public_v3::request_observation::tests::terminal_error_contention_marks_first_event_coverage_unknown ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1703 filtered out; finished in 0.00s\n\n",
+      "elapsed_ns": 3416442,
+      "exit": 0,
+      "name": "ingress::public_v3::request_observation::tests::terminal_error_contention_marks_first_event_coverage_unknown",
+      "reader_exit": 0,
+      "verdict": {
+        "executed_tests": 1,
+        "result": "PASS",
+        "scope": "named-libtest-execution-only",
+        "test": "ingress::public_v3::request_observation::tests::terminal_error_contention_marks_first_event_coverage_unknown"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "body": "\nrunning 39 tests\ntest ingress::public_v3::request_observation::snapshot_lock_tests::closure_after_row_copy_stays_incomplete_until_next_snapshot ... ok\ntest ingress::public_v3::request_observation::snapshot_lock_tests::snapshot_copy_releases_row_before_phase_snapshot ... ok\ntest ingress::public_v3::request_observation::snapshot_lock_tests::snapshot_copy_releases_row_before_task_snapshot ... ok\ntest ingress::public_v3::request_observation::tests::active_phase_context_is_lock_free_and_uses_declared_nested_spans ... ok\ntest ingress::public_v3::request_observation::tests::active_phase_context_keeps_sibling_overlap_and_unwind_explicit ... ok\ntest ingress::public_v3::request_observation::tests::authenticated_caller_requires_explicit_v4_and_single_binding ... ok\ntest ingress::public_v3::request_observation::tests::bounded_records_and_saturating_counter_overflow_remain_explicit ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_and_worker_clocks_do_not_wait_for_diagnostic_row_locks ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_does_not_reconstruct_an_earlier_unobserved_signal ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_duplicate_worker_entry_preserves_first_owner_and_marks_capture_failed ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_keeps_first_flag_transition_and_separates_worker_from_resource_close ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_live_snapshots_keep_signal_census_and_worker_creation_consistent ... ok\ntest ingress::public_v3::request_observation::tests::capture_contention_and_arithmetic_overflow_never_block_task_release ... ok\ntest ingress::public_v3::request_observation::tests::connection_and_task_close_on_different_threads_complete_once_without_aliasing ... ok\ntest ingress::public_v3::request_observation::tests::connection_observation_does_not_wait_for_independent_task_progress ... ok\ntest ingress::public_v3::request_observation::tests::coverage_rejects_a_poisoned_record_even_when_retained_records_are_complete ... ok\ntest ingress::public_v3::request_observation::tests::cpu_clock_intervals_stay_on_the_execution_thread_and_are_nested ... ok\ntest ingress::public_v3::request_observation::tests::default_observer_preserves_complete_v4_serialization ... ok\ntest ingress::public_v3::request_observation::tests::dispatch_diagnostic_survives_distinct_terminal_cancellation_without_changing_codes ... ok\ntest ingress::public_v3::request_observation::tests::error_diagnostic_contention_does_not_block_or_reclassify_rejection ... ok\ntest ingress::public_v3::request_observation::tests::error_diagnostics_preserve_typed_identity_origin_and_bounded_utf8 ... ok\ntest ingress::public_v3::request_observation::tests::first_error_time_keeps_original_cause_phase_and_owner_clock ... ok\ntest ingress::public_v3::request_observation::tests::fixed_phase_slots_never_overwrite_a_previous_failure_with_a_retry ... ok\ntest ingress::public_v3::request_observation::tests::independent_task_observation_survives_connection_frame_update ... ok\ntest ingress::public_v3::request_observation::tests::lifecycle_keeps_task_and_connection_closure_order_independent ... ok\ntest ingress::public_v3::request_observation::tests::lifecycle_retains_disconnect_until_actual_task_owner_exits ... ok\ntest ingress::public_v3::request_observation::tests::lifecycle_snapshot_hides_clocks_until_their_close_publication_is_observed ... ok\ntest ingress::public_v3::request_observation::tests::lifecycle_unknown_clock_is_not_zero_and_snapshot_cannot_block_closure ... ok\ntest ingress::public_v3::request_observation::tests::observed_native_submit_keeps_rejection_success_and_duplicate_phase_boundaries ... ok\ntest ingress::public_v3::request_observation::tests::queue_cancellation_keeps_original_identity_and_dropped_wait_interval ... ok\ntest ingress::public_v3::request_observation::tests::reactor_io_capture_contention_and_overflow_do_not_block_or_manufacture_zero_cost ... ok\ntest ingress::public_v3::request_observation::tests::reactor_io_cpu_clock_cannot_migrate_between_threads ... ok\ntest ingress::public_v3::request_observation::tests::reactor_io_keeps_unknown_clocks_and_error_attempts_in_their_denominators ... ok\ntest ingress::public_v3::request_observation::tests::registry_concurrent_connections_are_retained_once_within_capacity ... ok\ntest ingress::public_v3::request_observation::tests::registry_snapshot_does_not_omit_unrelated_accepted_connections ... ok\ntest ingress::public_v3::request_observation::tests::submit_phase_capture_contention_is_optional_and_does_not_block_dispatch ... ok\ntest ingress::public_v3::request_observation::tests::submit_phase_outcomes_are_bounded_and_keep_abandoned_measurements_unknown ... ok\ntest ingress::public_v3::request_observation::tests::task_contention_still_records_unknown_without_blocking_release ... ok\ntest ingress::public_v3::request_observation::tests::terminal_error_contention_marks_first_event_coverage_unknown ... ok\n\ntest result: ok. 39 passed; 0 failed; 0 ignored; 0 measured; 1665 filtered out; finished in 0.01s\n\n",
+      "elapsed_ns": 13828747,
+      "exit": 0,
+      "threads": 1
+    },
+    {
+      "body": "\nrunning 39 tests\ntest ingress::public_v3::request_observation::tests::active_phase_context_is_lock_free_and_uses_declared_nested_spans ... ok\ntest ingress::public_v3::request_observation::snapshot_lock_tests::snapshot_copy_releases_row_before_phase_snapshot ... ok\ntest ingress::public_v3::request_observation::snapshot_lock_tests::closure_after_row_copy_stays_incomplete_until_next_snapshot ... ok\ntest ingress::public_v3::request_observation::snapshot_lock_tests::snapshot_copy_releases_row_before_task_snapshot ... ok\ntest ingress::public_v3::request_observation::tests::bounded_records_and_saturating_counter_overflow_remain_explicit ... ok\ntest ingress::public_v3::request_observation::tests::authenticated_caller_requires_explicit_v4_and_single_binding ... ok\ntest ingress::public_v3::request_observation::tests::active_phase_context_keeps_sibling_overlap_and_unwind_explicit ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_and_worker_clocks_do_not_wait_for_diagnostic_row_locks ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_does_not_reconstruct_an_earlier_unobserved_signal ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_duplicate_worker_entry_preserves_first_owner_and_marks_capture_failed ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_keeps_first_flag_transition_and_separates_worker_from_resource_close ... ok\ntest ingress::public_v3::request_observation::tests::capture_contention_and_arithmetic_overflow_never_block_task_release ... ok\ntest ingress::public_v3::request_observation::tests::connection_and_task_close_on_different_threads_complete_once_without_aliasing ... ok\ntest ingress::public_v3::request_observation::tests::connection_observation_does_not_wait_for_independent_task_progress ... ok\ntest ingress::public_v3::request_observation::tests::cpu_clock_intervals_stay_on_the_execution_thread_and_are_nested ... ok\ntest ingress::public_v3::request_observation::tests::default_observer_preserves_complete_v4_serialization ... ok\ntest ingress::public_v3::request_observation::tests::coverage_rejects_a_poisoned_record_even_when_retained_records_are_complete ... ok\ntest ingress::public_v3::request_observation::tests::dispatch_diagnostic_survives_distinct_terminal_cancellation_without_changing_codes ... ok\ntest ingress::public_v3::request_observation::tests::error_diagnostic_contention_does_not_block_or_reclassify_rejection ... ok\ntest ingress::public_v3::request_observation::tests::error_diagnostics_preserve_typed_identity_origin_and_bounded_utf8 ... ok\ntest ingress::public_v3::request_observation::tests::first_error_time_keeps_original_cause_phase_and_owner_clock ... ok\ntest ingress::public_v3::request_observation::tests::fixed_phase_slots_never_overwrite_a_previous_failure_with_a_retry ... ok\ntest ingress::public_v3::request_observation::tests::independent_task_observation_survives_connection_frame_update ... ok\ntest ingress::public_v3::request_observation::tests::lifecycle_keeps_task_and_connection_closure_order_independent ... ok\ntest ingress::public_v3::request_observation::tests::lifecycle_retains_disconnect_until_actual_task_owner_exits ... ok\ntest ingress::public_v3::request_observation::tests::lifecycle_snapshot_hides_clocks_until_their_close_publication_is_observed ... ok\ntest ingress::public_v3::request_observation::tests::lifecycle_unknown_clock_is_not_zero_and_snapshot_cannot_block_closure ... ok\ntest ingress::public_v3::request_observation::tests::queue_cancellation_keeps_original_identity_and_dropped_wait_interval ... ok\ntest ingress::public_v3::request_observation::tests::reactor_io_capture_contention_and_overflow_do_not_block_or_manufacture_zero_cost ... ok\ntest ingress::public_v3::request_observation::tests::reactor_io_keeps_unknown_clocks_and_error_attempts_in_their_denominators ... ok\ntest ingress::public_v3::request_observation::tests::reactor_io_cpu_clock_cannot_migrate_between_threads ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_live_snapshots_keep_signal_census_and_worker_creation_consistent ... ok\ntest ingress::public_v3::request_observation::tests::submit_phase_capture_contention_is_optional_and_does_not_block_dispatch ... ok\ntest ingress::public_v3::request_observation::tests::registry_snapshot_does_not_omit_unrelated_accepted_connections ... ok\ntest ingress::public_v3::request_observation::tests::task_contention_still_records_unknown_without_blocking_release ... ok\ntest ingress::public_v3::request_observation::tests::submit_phase_outcomes_are_bounded_and_keep_abandoned_measurements_unknown ... ok\ntest ingress::public_v3::request_observation::tests::terminal_error_contention_marks_first_event_coverage_unknown ... ok\ntest ingress::public_v3::request_observation::tests::registry_concurrent_connections_are_retained_once_within_capacity ... ok\ntest ingress::public_v3::request_observation::tests::observed_native_submit_keeps_rejection_success_and_duplicate_phase_boundaries ... ok\n\ntest result: ok. 39 passed; 0 failed; 0 ignored; 0 measured; 1665 filtered out; finished in 0.01s\n\n",
+      "elapsed_ns": 9530207,
+      "exit": 0,
+      "threads": 4
+    },
+    {
+      "body": "\nrunning 39 tests\ntest ingress::public_v3::request_observation::snapshot_lock_tests::snapshot_copy_releases_row_before_phase_snapshot ... ok\ntest ingress::public_v3::request_observation::snapshot_lock_tests::snapshot_copy_releases_row_before_task_snapshot ... ok\ntest ingress::public_v3::request_observation::snapshot_lock_tests::closure_after_row_copy_stays_incomplete_until_next_snapshot ... ok\ntest ingress::public_v3::request_observation::tests::active_phase_context_is_lock_free_and_uses_declared_nested_spans ... ok\ntest ingress::public_v3::request_observation::tests::active_phase_context_keeps_sibling_overlap_and_unwind_explicit ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_and_worker_clocks_do_not_wait_for_diagnostic_row_locks ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_does_not_reconstruct_an_earlier_unobserved_signal ... ok\ntest ingress::public_v3::request_observation::tests::authenticated_caller_requires_explicit_v4_and_single_binding ... ok\ntest ingress::public_v3::request_observation::tests::bounded_records_and_saturating_counter_overflow_remain_explicit ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_duplicate_worker_entry_preserves_first_owner_and_marks_capture_failed ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_keeps_first_flag_transition_and_separates_worker_from_resource_close ... ok\ntest ingress::public_v3::request_observation::tests::capture_contention_and_arithmetic_overflow_never_block_task_release ... ok\ntest ingress::public_v3::request_observation::tests::connection_observation_does_not_wait_for_independent_task_progress ... ok\ntest ingress::public_v3::request_observation::tests::connection_and_task_close_on_different_threads_complete_once_without_aliasing ... ok\ntest ingress::public_v3::request_observation::tests::coverage_rejects_a_poisoned_record_even_when_retained_records_are_complete ... ok\ntest ingress::public_v3::request_observation::tests::default_observer_preserves_complete_v4_serialization ... ok\ntest ingress::public_v3::request_observation::tests::cpu_clock_intervals_stay_on_the_execution_thread_and_are_nested ... ok\ntest ingress::public_v3::request_observation::tests::dispatch_diagnostic_survives_distinct_terminal_cancellation_without_changing_codes ... ok\ntest ingress::public_v3::request_observation::tests::error_diagnostic_contention_does_not_block_or_reclassify_rejection ... ok\ntest ingress::public_v3::request_observation::tests::first_error_time_keeps_original_cause_phase_and_owner_clock ... ok\ntest ingress::public_v3::request_observation::tests::fixed_phase_slots_never_overwrite_a_previous_failure_with_a_retry ... ok\ntest ingress::public_v3::request_observation::tests::lifecycle_keeps_task_and_connection_closure_order_independent ... ok\ntest ingress::public_v3::request_observation::tests::error_diagnostics_preserve_typed_identity_origin_and_bounded_utf8 ... ok\ntest ingress::public_v3::request_observation::tests::independent_task_observation_survives_connection_frame_update ... ok\ntest ingress::public_v3::request_observation::tests::lifecycle_retains_disconnect_until_actual_task_owner_exits ... ok\ntest ingress::public_v3::request_observation::tests::lifecycle_snapshot_hides_clocks_until_their_close_publication_is_observed ... ok\ntest ingress::public_v3::request_observation::tests::lifecycle_unknown_clock_is_not_zero_and_snapshot_cannot_block_closure ... ok\ntest ingress::public_v3::request_observation::tests::queue_cancellation_keeps_original_identity_and_dropped_wait_interval ... ok\ntest ingress::public_v3::request_observation::tests::reactor_io_capture_contention_and_overflow_do_not_block_or_manufacture_zero_cost ... ok\ntest ingress::public_v3::request_observation::tests::reactor_io_keeps_unknown_clocks_and_error_attempts_in_their_denominators ... ok\ntest ingress::public_v3::request_observation::tests::reactor_io_cpu_clock_cannot_migrate_between_threads ... ok\ntest ingress::public_v3::request_observation::tests::registry_snapshot_does_not_omit_unrelated_accepted_connections ... ok\ntest ingress::public_v3::request_observation::tests::submit_phase_capture_contention_is_optional_and_does_not_block_dispatch ... ok\ntest ingress::public_v3::request_observation::tests::submit_phase_outcomes_are_bounded_and_keep_abandoned_measurements_unknown ... ok\ntest ingress::public_v3::request_observation::tests::task_contention_still_records_unknown_without_blocking_release ... ok\ntest ingress::public_v3::request_observation::tests::terminal_error_contention_marks_first_event_coverage_unknown ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_live_snapshots_keep_signal_census_and_worker_creation_consistent ... ok\ntest ingress::public_v3::request_observation::tests::registry_concurrent_connections_are_retained_once_within_capacity ... ok\ntest ingress::public_v3::request_observation::tests::observed_native_submit_keeps_rejection_success_and_duplicate_phase_boundaries ... ok\n\ntest result: ok. 39 passed; 0 failed; 0 ignored; 0 measured; 1665 filtered out; finished in 0.01s\n\n",
+      "elapsed_ns": 9239664,
+      "exit": 0,
+      "threads": 4
+    },
+    {
+      "body": "\nrunning 39 tests\ntest ingress::public_v3::request_observation::snapshot_lock_tests::closure_after_row_copy_stays_incomplete_until_next_snapshot ... ok\ntest ingress::public_v3::request_observation::snapshot_lock_tests::snapshot_copy_releases_row_before_phase_snapshot ... ok\ntest ingress::public_v3::request_observation::snapshot_lock_tests::snapshot_copy_releases_row_before_task_snapshot ... ok\ntest ingress::public_v3::request_observation::tests::active_phase_context_is_lock_free_and_uses_declared_nested_spans ... ok\ntest ingress::public_v3::request_observation::tests::active_phase_context_keeps_sibling_overlap_and_unwind_explicit ... ok\ntest ingress::public_v3::request_observation::tests::authenticated_caller_requires_explicit_v4_and_single_binding ... ok\ntest ingress::public_v3::request_observation::tests::bounded_records_and_saturating_counter_overflow_remain_explicit ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_and_worker_clocks_do_not_wait_for_diagnostic_row_locks ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_does_not_reconstruct_an_earlier_unobserved_signal ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_duplicate_worker_entry_preserves_first_owner_and_marks_capture_failed ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_keeps_first_flag_transition_and_separates_worker_from_resource_close ... ok\ntest ingress::public_v3::request_observation::tests::cancellation_live_snapshots_keep_signal_census_and_worker_creation_consistent ... ok\ntest ingress::public_v3::request_observation::tests::capture_contention_and_arithmetic_overflow_never_block_task_release ... ok\ntest ingress::public_v3::request_observation::tests::connection_and_task_close_on_different_threads_complete_once_without_aliasing ... ok\ntest ingress::public_v3::request_observation::tests::connection_observation_does_not_wait_for_independent_task_progress ... ok\ntest ingress::public_v3::request_observation::tests::coverage_rejects_a_poisoned_record_even_when_retained_records_are_complete ... ok\ntest ingress::public_v3::request_observation::tests::cpu_clock_intervals_stay_on_the_execution_thread_and_are_nested ... ok\ntest ingress::public_v3::request_observation::tests::default_observer_preserves_complete_v4_serialization ... ok\ntest ingress::public_v3::request_observation::tests::dispatch_diagnostic_survives_distinct_terminal_cancellation_without_changing_codes ... ok\ntest ingress::public_v3::request_observation::tests::error_diagnostic_contention_does_not_block_or_reclassify_rejection ... ok\ntest ingress::public_v3::request_observation::tests::error_diagnostics_preserve_typed_identity_origin_and_bounded_utf8 ... ok\ntest ingress::public_v3::request_observation::tests::first_error_time_keeps_original_cause_phase_and_owner_clock ... ok\ntest ingress::public_v3::request_observation::tests::fixed_phase_slots_never_overwrite_a_previous_failure_with_a_retry ... ok\ntest ingress::public_v3::request_observation::tests::independent_task_observation_survives_connection_frame_update ... ok\ntest ingress::public_v3::request_observation::tests::lifecycle_keeps_task_and_connection_closure_order_independent ... ok\ntest ingress::public_v3::request_observation::tests::lifecycle_retains_disconnect_until_actual_task_owner_exits ... ok\ntest ingress::public_v3::request_observation::tests::lifecycle_snapshot_hides_clocks_until_their_close_publication_is_observed ... ok\ntest ingress::public_v3::request_observation::tests::lifecycle_unknown_clock_is_not_zero_and_snapshot_cannot_block_closure ... ok\ntest ingress::public_v3::request_observation::tests::observed_native_submit_keeps_rejection_success_and_duplicate_phase_boundaries ... ok\ntest ingress::public_v3::request_observation::tests::queue_cancellation_keeps_original_identity_and_dropped_wait_interval ... ok\ntest ingress::public_v3::request_observation::tests::reactor_io_capture_contention_and_overflow_do_not_block_or_manufacture_zero_cost ... ok\ntest ingress::public_v3::request_observation::tests::reactor_io_cpu_clock_cannot_migrate_between_threads ... ok\ntest ingress::public_v3::request_observation::tests::reactor_io_keeps_unknown_clocks_and_error_attempts_in_their_denominators ... ok\ntest ingress::public_v3::request_observation::tests::registry_concurrent_connections_are_retained_once_within_capacity ... ok\ntest ingress::public_v3::request_observation::tests::registry_snapshot_does_not_omit_unrelated_accepted_connections ... ok\ntest ingress::public_v3::request_observation::tests::submit_phase_capture_contention_is_optional_and_does_not_block_dispatch ... ok\ntest ingress::public_v3::request_observation::tests::submit_phase_outcomes_are_bounded_and_keep_abandoned_measurements_unknown ... ok\ntest ingress::public_v3::request_observation::tests::task_contention_still_records_unknown_without_blocking_release ... ok\ntest ingress::public_v3::request_observation::tests::terminal_error_contention_marks_first_event_coverage_unknown ... ok\n\ntest result: ok. 39 passed; 0 failed; 0 ignored; 0 measured; 1665 filtered out; finished in 0.01s\n\n",
+      "elapsed_ns": 10860380,
+      "exit": 0,
+      "threads": 1
+    }
+  ],
+  "hosted": false,
+  "production": false
+}

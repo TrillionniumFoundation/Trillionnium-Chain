@@ -1,0 +1,160 @@
+{
+  "base": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "binary": "b33e6911364e8d17750488c5743cb06225c7752987be4da116294cb92a4ef2a0",
+  "cargo_build": false,
+  "compiler": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "dependencies": {
+    "fs2": {
+      "fingerprint": "1c1ea5e067cc0eec",
+      "name": "libfs2-8f160db607b8a902.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "441b9bf6e66c4065441f9d80ebcdd35e57b57d83ddd800bb8498c13ebc7b0b57"
+    },
+    "getrandom": {
+      "fingerprint": "725bf12abb725db3",
+      "name": "libgetrandom-9ec51414d7dd5f02.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "e8dabba8c9590771aa262ee0cae40f9f215424a4c6f926317fe3df2149612756"
+    },
+    "hex": {
+      "fingerprint": "c8c52f6436318053",
+      "name": "libhex-51762e6a7918e424.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "deea1132ba3eb5d0b5fa4a2e76bf51471380bdcb5da55b3434de62b581536895"
+    },
+    "libc": {
+      "fingerprint": "dd57a642d361b51d",
+      "name": "liblibc-04835e20d0a42df5.rlib",
+      "profile": 7322064999780386650,
+      "sha256": "85b22394eccd2f3da75454ef98af50519476aee87412bbfbcae278400851cc3f"
+    },
+    "nix": {
+      "fingerprint": "aa96fb9d8df4c5bf",
+      "name": "libnix-649119c4b276922f.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "2eedd1dfa20ab800ddc801d4196a8bfded78162ddbe9e8113f077c335575fbd2"
+    },
+    "rusqlite": {
+      "fingerprint": "de4ffcca18cdff1e",
+      "name": "librusqlite-f5edf85c744ecb62.rlib",
+      "profile": 5617826617843872108,
+      "sha256": "6cc97dbeed0a372b36ee19f21bca5c92cfe418bc7f0391b886d87d8c109f9efe"
+    },
+    "rustix": {
+      "fingerprint": "3db1ca9a6c47cc78",
+      "name": "librustix-e4e126f953b625d5.rlib",
+      "profile": 14570367778713232093,
+      "sha256": "017ad7ec69d6dffaccc476be4fc4dd97bbc7fb779c13b84e19742e332ad84b69"
+    },
+    "serde": {
+      "fingerprint": "70aea59b8d45e886",
+      "name": "libserde-1c1f8a18dd1c464c.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "d038a5a687b2c979be58a9c8319dc6b5796956f7bf16cd1c13a1be0633789f2c"
+    },
+    "serde_json": {
+      "fingerprint": "987e53762a148587",
+      "name": "libserde_json-ca958c3f5429a5fd.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "3c1dcd2adbe00cb704075ba934b7b4d15d013cdc440ad14aadb2a5759fe27174"
+    },
+    "sha2": {
+      "fingerprint": "f335b1b5a01f8ee1",
+      "name": "libsha2-e1f2add98c42879a.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "0cf498779978a70f4b48d9435def6a0f1a7bc3a3b5a7365eb81d5f4d2572b92d"
+    },
+    "tempfile": {
+      "fingerprint": "101f4b96adaa0cc6",
+      "name": "libtempfile-36888c276217faaa.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "147cb2e342c5a3a87a2be347930f7a7cf8fba977bc833f845c89d15502ab3f18"
+    },
+    "trnm_crypto_primitives": {
+      "fingerprint": "86ddf8348717fc4e",
+      "name": "libtrnm_crypto_primitives-c76f23d2e8cb8ae1.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "c8ff4a8fb977c42153578531aad35081f0bf98a50e28cc48f406de6c8c9acb99"
+    },
+    "trnm_data_availability": {
+      "fingerprint": "414b4de57162cebc",
+      "name": "libtrnm_data_availability-961f9e3f280a142a.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "c23176c909703ba037ec5a436f22d39d664b3f4bbe29e3a3670ab8e7cf6a4076"
+    },
+    "trnm_mempool": {
+      "fingerprint": "3e48261d8f607e8f",
+      "name": "libtrnm_mempool-d646131c1f27a45f.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "7aff35b73527d7640655d7ddf97ec0e3f58b35b42d0f17d3e1c02d3ab7e29989"
+    },
+    "trnm_mvcc_fee": {
+      "fingerprint": "d4dda70aeb5cedd8",
+      "name": "libtrnm_mvcc_fee-894b1a769023a557.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "d948d2ee583cc4a079947f7c609f097ac3b33d345ad68ad3aadc751b37cf764e"
+    },
+    "trnm_protocol": {
+      "fingerprint": "16feb41100496492",
+      "name": "libtrnm_protocol-74290e0890c64f5f.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "78ac1a04a12c19af003c1de31a72df72c97244f1c86fdb9550c396d4a6625cf3"
+    },
+    "trnm_release_bundle": {
+      "fingerprint": "0c89caa04817eb53",
+      "name": "libtrnm_release_bundle-b86ee6f74c69008c.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "28da2bf29e4f3f89d84f7b6a500c97acff743181b01eabee3382bc681ab31097"
+    },
+    "trnm_service_settlement": {
+      "fingerprint": "2d90788fa7cea86b",
+      "name": "libtrnm_service_settlement-e7c629776ce01f02.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "07eeb0455d58584d284b542d2a3befcdca09113b6a8ef31d3152363c9a0e3038"
+    },
+    "trnm_sqlite_io_boundary": {
+      "fingerprint": "10e986c2d3d872a2",
+      "name": "libtrnm_sqlite_io_boundary-a2ad75862299c2cf.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "c40086d0ba9f1c99d5e57047b188f055acab87bdb69d5ab869c90ffc46757589"
+    },
+    "trnm_transport": {
+      "fingerprint": "c995827c58a8ee5e",
+      "name": "libtrnm_transport-0646d557aa06f7a2.rlib",
+      "profile": 2040997289075261528,
+      "sha256": "60a5df84c5c95015d9de0376e67f3a63a8b94a698dad86e5f88e5fec9aa0906c"
+    },
+    "zeroize": {
+      "fingerprint": "7a52c58a001853a8",
+      "name": "libzeroize-f3cecc851551bfc8.rlib",
+      "profile": 10117591767840398519,
+      "sha256": "4428589eacf307ceec6bba678549789cf99eee4c9d4ee949fddc65aeeccd4d94"
+    }
+  },
+  "elapsed_ns": 63829371029,
+  "exit": 0,
+  "flags": [
+    "--edition=2021",
+    "--crate-name",
+    "trnm_pon_node",
+    "--test",
+    "src/lib.rs",
+    "--cfg",
+    "feature=\"default\"",
+    "-C",
+    "opt-level=1",
+    "-C",
+    "debuginfo=0",
+    "-C",
+    "overflow-checks=yes",
+    "-C",
+    "debug-assertions=yes"
+  ],
+  "head": "66585be5b018df47fcc005ea9cb9ef544dd3e88d",
+  "listed": 1704,
+  "prior_image": "189d5ba70f8dd19a593bb52800e69719ba1a72a9698f322b47875b6d28eabe44",
+  "production": false,
+  "registry": "74c842f44189ddc3861c7106454ba4f9a216e5248b714c44bd3d0becdfa82757",
+  "source_fingerprint_sha256": "c92164e0c9581b27b52296b482e624586cfedc334ba7a5a879a52c66d95d5d56",
+  "tree": "d21ed868cdca076817ba0cdb8f004fd1bcda58ed"
+}
