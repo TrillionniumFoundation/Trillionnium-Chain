@@ -1,0 +1,9 @@
+# Customer receipt calendar
+
+Use the same development work, signed timestamp spacing of ten seconds, 120-second allowance, 256 entries per loaded block, six subsequent blocks and check of both depth and work. At the 10 s cadence set the intake cut at the nominal start, even if production slips. No speculative earlier client work. The model only counts arrivals at a local FIFO, with no assumption about a customer's network trip. The original workload has no observed customer submission timestamps.
+
+Check a 10-loaded, 6-empty cycle repeated five times, a 74-loaded, 6-empty cycle, and 80 consecutive loaded opportunities with six successors. Distinguish closing intake after 800 s, repeating the 86 slots without closing intake, and keeping every slot open. For each include cold startup, the least opening inventory for every offered batch to be full, and finite residual work. Treat up-to-256 and full-256-only as separate application policies. The latter can leave a partial group waiting when arrivals stop.
+
+Use exact rational uniform arrivals with all offsets including ties, at each shape's capacity and the common rates 16, 23.68, 25.6 per second. Prove an infinite-service condition and independently enumerate small FIFO calendars, every phase cell and service slack extremes. Include all first-period arrivals when reporting finite pending counts. Use a hypothetical zero to six seconds for a local positive read after the sixth nominal successor time, separately from the scheduled block deadline. Keep the cost symbolic in the proof. No confirmation before the sixth successor. Do not apply these conditions to a slower implementation without checking it.
+
+This is a deterministic accounting experiment. No native service is run or modified here. A source check for the existing development callers is separate from the model. There is no live customer traffic, qualification decision or network service bound.

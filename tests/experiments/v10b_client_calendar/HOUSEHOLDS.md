@@ -1,0 +1,3 @@
+# Household extension
+
+After obtaining the aggregate-stream results, compare the same rates split evenly across 1, 16, 256 and 512 households. These counts divide each period's total customers. Use the same FIFO gates and continuous receipt window. Sweep every common phase for synchronized households. Ask whether any other offset placement could induce a longer wait for work-conserving partial batches. Give separate, conservative bounds for unequal rates and full-only service. Include miniature staggered and coincident household queues, tied arrivals and cold carryover. Do not interpret any phase as a measured household distribution.
