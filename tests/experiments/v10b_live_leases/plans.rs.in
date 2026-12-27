@@ -1,0 +1,120 @@
+// Isolated development observer. One handle set per in-transaction history walk.
+struct DepLease<'r, 'd> {
+    handle: Option<rusqlite::CachedStatement<'d>>,
+    slot: Option<&'r mut Option<rusqlite::CachedStatement<'d>>>,
+}
+impl<'r, 'd> std::ops::Deref for DepLease<'r, 'd> {
+    type Target = rusqlite::CachedStatement<'d>;
+    fn deref(&self) -> &Self::Target {
+        self.handle.as_ref().unwrap()
+    }
+}
+impl<'r, 'd> std::ops::DerefMut for DepLease<'r, 'd> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        self.handle.as_mut().unwrap()
+    }
+}
+impl Drop for DepLease<'_, '_> {
+    fn drop(&mut self) {
+        if let Some(slot) = self.slot.take() {
+            let mut handle = self.handle.take().unwrap();
+            handle.clear_bindings();
+            *slot = Some(handle);
+        }
+    }
+}
+
+struct DepPlans<'d> {
+    db: &'d Connection,
+    retain: bool,
+    calls: [u64; 4],
+    opens: [u64; 4],
+    slots: [Option<rusqlite::CachedStatement<'d>>; 4],
+}
+
+impl<'d> DepPlans<'d> {
+    fn prepare_cached(&mut self, sql: &'static str) -> rusqlite::Result<DepLease<'_, 'd>> {
+        let i = match sql {
+            "SELECT substr(data,1,?) FROM native_state_commitments WHERE block=?" => 0,
+            NATIVE_BLOCK_SQL => 1,
+            NATIVE_PARENT_SQL => 2,
+            DELTA_ROWS_SQL => 3,
+            _ => unreachable!(),
+        };
+        self.calls[i] += 1;
+        let handle = match self.slots[i].take() {
+            Some(handle) => handle,
+            None => {
+                self.opens[i] += 1;
+                self.db.prepare_cached(sql)?
+            }
+        };
+        let slot = if self.retain { Some(&mut self.slots[i]) } else { None };
+        Ok(DepLease { handle: Some(handle), slot })
+    }
+}
+
+thread_local! {
+    static LIVE_ROUTE: std::cell::Cell<u8> = std::cell::Cell::new(initial_live_route());
+    static LIVE_COUNTS: std::cell::Cell<[u64; 11]> = const { std::cell::Cell::new([0; 11]) };
+}
+
+#[cfg(not(test))]
+fn initial_live_route() -> u8 { 0 }
+
+#[cfg(test)]
+fn initial_live_route() -> u8 {
+    match std::env::var("TRNM_DEV_LEASE_TEST_MODE").as_deref() {
+        Ok("1") => 1,
+        Ok("2") => 2,
+        _ => 0,
+    }
+}
+
+impl super::Node {
+    #[doc(hidden)]
+    pub fn dev_lease_mode(&self, mode: u8) -> [u64; 11] {
+        assert!(mode <= 2 && self.db.is_autocommit());
+        LIVE_ROUTE.set(mode);
+        LIVE_COUNTS.replace([0; 11])
+    }
+}
+
+pub(super) fn verify_history_with_readback(
+    db: &Connection,
+    settings: &Settings,
+    block: Hash,
+    progress: &mut dyn FnMut() -> Result<()>,
+    cache: Option<&ArithmeticCache>,
+    readback: Option<&mut PostWriteReadback<'_>>,
+) -> Result<()> {
+    let mode = LIVE_ROUTE.get();
+    if mode == 0 || db.is_autocommit() || cache.is_none() {
+        return original_history_with_readback(db, settings, block, progress, cache, readback);
+    }
+    let mut visits = 0u64;
+    let mut checked = || {
+        visits += 1;
+        progress()
+    };
+    let (result, calls, opens) = if mode == 1 {
+        let rc = original_history_with_readback(db, settings, block, &mut checked, cache, readback);
+        (rc, [0;4], [0;4])
+    } else {
+        let mut plans = DepPlans {
+            db, retain: true, calls: [0;4], opens: [0;4], slots: [None,None,None,None],
+        };
+        let rc = dep_verify_history_with_readback(&mut plans, db, settings, block, &mut checked, cache, readback);
+        (rc, plans.calls, plans.opens)
+    };
+    let row = [1, u64::from(result.is_ok()), visits, calls[0], calls[1], calls[2], calls[3],
+               opens[0], opens[1], opens[2], opens[3]];
+    let mut sum = LIVE_COUNTS.get();
+    for (total, add) in sum.iter_mut().zip(row) {
+        *total += add;
+    }
+    LIVE_COUNTS.set(sum);
+    #[cfg(test)]
+    eprintln!("LEASE_OBSERVATION {row:?}");
+    result
+}
