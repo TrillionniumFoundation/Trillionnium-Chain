@@ -1,0 +1,58 @@
+{
+  "account_nonce_digest_sha256": "9f782ee4cbe052c240dced70d147dceec01bcef7e85a335864ad04f216c2216f",
+  "actual_accounts": 65537,
+  "actual_canonical_kv_sha256": "0231637e8effba96fd75d6c61f16c20ffbe17ab9cbf97c505f0392369e26d3e0",
+  "actual_state_keys": 65562,
+  "actual_working_keys": 25,
+  "commitment": {
+    "account_balance": 38783561,
+    "account_count": 65537,
+    "account_root": "f9a79ca1335052aebbb686819113b317a9fe27a5486129ce9cee77585836811c",
+    "escrow_balance": 0,
+    "issued": 40257000,
+    "maximum_permanent_accounts": 1000000,
+    "maximum_working_keys": 65536,
+    "network": "a49ba8bb70db5c6398d61e36b2cdae3a36dff79202ab059ad28283e0273f3973",
+    "parameters": "0605aa1bfecbfcb48f27d5dfae84b6df0ae934b13363a716519b98c191699ddc",
+    "reward_balance": 1473439,
+    "working_count": 25,
+    "working_root": "ddaa8070a6b47c2c865346c355af64e24cb2122fa5371ec47f70416e6179a871"
+  },
+  "database_files": {
+    "native.sqlite": {
+      "bytes": 439197696,
+      "sha256": "62f0e1d2d0fd4eb180fcfa5b4e0e0f94fa6a959c7c7a87446270cbe40bc02f83"
+    }
+  },
+  "encoded_commitment": "47534332a49ba8bb70db5c6398d61e36b2cdae3a36dff79202ab059ad28283e0273f39730605aa1bfecbfcb48f27d5dfae84b6df0ae934b13363a716519b98c191699ddcf9a79ca1335052aebbb686819113b317a9fe27a5486129ce9cee77585836811c010001000000000049ca4f020000000040420f0000000000ddaa8070a6b47c2c865346c355af64e24cb2122fa5371ec47f70416e6179a8711900000000000000000001000000000000000000000000009f7b160000000000e845660200000000",
+  "generation": 257,
+  "genesis": "12369b2d242631a7e4b60c22766b396e67a2626441428d957a638f6967c5483d",
+  "git_head_at_execution_as_reported": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "git_reported_clean_at_execution": true,
+  "git_tree_at_execution_as_reported": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51",
+  "height": 257,
+  "historical_65536_key_profile_would_reject": true,
+  "native_json_sha256": "4e75f52a698a6814bb016d58d35140159415503ddb5372d0e403ea6150227b6d",
+  "network": "a49ba8bb70db5c6398d61e36b2cdae3a36dff79202ab059ad28283e0273f3973",
+  "parameters": "0605aa1bfecbfcb48f27d5dfae84b6df0ae934b13363a716519b98c191699ddc",
+  "result": "PASS",
+  "schema": "independent-native-gsc2-current-root-readback-v1",
+  "scope": {
+    "actual_sqlite_schema_matches_source_ddl": true,
+    "boundary_fault_causality_replayed": false,
+    "bounded_witness_qualified": false,
+    "current_complete_state_root_verified": true,
+    "declared_sender_nonces_or_creation_history_replayed": false,
+    "full_history_signatures_or_w1_replayed": false,
+    "independent_operators_qualified": false,
+    "mandatory_liability_reserves_recomputed": false,
+    "physical_power_loss_qualified": false,
+    "production_activation": false,
+    "reader_executes_native_code": false,
+    "source_or_compiler_identity_attested": false,
+    "uses_complete_state": true
+  },
+  "state_root": "50ced4ab479eb469ba71586fc1d60ba31ea07a2fc91707b188db157e851094e5",
+  "storage_schema": "3c265d8da252bfd2cbf5e89b012d735e60283449358e298c9d48d3ed3d4b6b97",
+  "tip": "9b4ae8364eb11fcbc46ce94c137a0105e0e0ed54d96ad8e4c561d0eaa63e4610"
+}

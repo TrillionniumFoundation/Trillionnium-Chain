@@ -1,0 +1,124 @@
+{
+  "change_by_16_heights": [
+    {
+      "cpu_us": 24051,
+      "height": 16,
+      "wall_ns": 86690805
+    },
+    {
+      "cpu_us": 410923,
+      "height": 32,
+      "wall_ns": 1627328546
+    },
+    {
+      "cpu_us": -135148,
+      "height": 48,
+      "wall_ns": -519439656
+    },
+    {
+      "cpu_us": -1267166,
+      "height": 64,
+      "wall_ns": -4996893992
+    },
+    {
+      "cpu_us": 571604,
+      "height": 80,
+      "wall_ns": 2768410789
+    },
+    {
+      "cpu_us": 1723415,
+      "height": 96,
+      "wall_ns": 6912760651
+    },
+    {
+      "cpu_us": 6132486,
+      "height": 112,
+      "wall_ns": 24538639327
+    },
+    {
+      "cpu_us": 8078833,
+      "height": 128,
+      "wall_ns": 32383148491
+    },
+    {
+      "cpu_us": 4482090,
+      "height": 144,
+      "wall_ns": 18184102933
+    },
+    {
+      "cpu_us": 7683537,
+      "height": 160,
+      "wall_ns": 31660470698
+    },
+    {
+      "cpu_us": -1068826,
+      "height": 176,
+      "wall_ns": -4156739158
+    },
+    {
+      "cpu_us": -2691473,
+      "height": 192,
+      "wall_ns": -9294279677
+    },
+    {
+      "cpu_us": -3864634,
+      "height": 208,
+      "wall_ns": -14669195321
+    },
+    {
+      "cpu_us": -4722949,
+      "height": 224,
+      "wall_ns": -18548596817
+    },
+    {
+      "cpu_us": -3263814,
+      "height": 240,
+      "wall_ns": -11840635160
+    },
+    {
+      "cpu_us": -698697,
+      "height": 256,
+      "wall_ns": -2159072430
+    }
+  ],
+  "disk": {
+    "cpu_fraction": 0.24984769,
+    "cpu_us": 2724233594,
+    "elapsed_ns": 10903577321785,
+    "excess_vs_180min_ns": 103577321785,
+    "fixture_rate": 6.01022931,
+    "io_delta": {
+      "rbytes": 0,
+      "rios": 0,
+      "wbytes": 0,
+      "wios": 0
+    },
+    "peak_bytes": 683077632,
+    "periods": 109030,
+    "throttled": 108923
+  },
+  "production": false,
+  "qualification": "HOLD_NO_GO",
+  "same_database_bytes": true,
+  "same_manifest": true,
+  "state_root": "50ced4ab479eb469ba71586fc1d60ba31ea07a2fc91707b188db157e851094e5",
+  "terminal_balance": 38783561,
+  "terminal_reward": 1473439,
+  "tip": "9b4ae8364eb11fcbc46ce94c137a0105e0e0ed54d96ad8e4c561d0eaa63e4610",
+  "tmpfs": {
+    "cpu_fraction": 0.24999157,
+    "cpu_us": 2713974793,
+    "elapsed_ns": 10856265199211,
+    "excess_vs_180min_ns": 56265199211,
+    "fixture_rate": 6.03642218,
+    "io_delta": {
+      "rbytes": 0,
+      "rios": 0,
+      "wbytes": 0,
+      "wios": 0
+    },
+    "peak_bytes": 778788864,
+    "periods": 108563,
+    "throttled": 108563
+  }
+}
