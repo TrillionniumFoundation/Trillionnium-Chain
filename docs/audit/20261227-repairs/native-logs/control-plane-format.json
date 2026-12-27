@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "rustfmt",
+    "--edition",
+    "2021",
+    "--check",
+    "trillionnium/crates/trnm-control-plane/src/lib.rs"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.02347421646118164,
+  "source_before_sha256": "7eb523f68256a54b36db4cb940b3bcab876c151c70fb578ef8799062ed5abd35",
+  "source_after_sha256": "7eb523f68256a54b36db4cb940b3bcab876c151c70fb578ef8799062ed5abd35",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "base_commit": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+  "scope": "Actual native component check of uncommitted four-file repair; no full-CI or production qualification"
+}

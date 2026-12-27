@@ -1,0 +1,42 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.21
+   Compiling syn v3.0.10
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.230
+   Compiling itoa v1.0.18
+   Compiling memchr v2.8.0
+   Compiling hex v0.4.3
+   Compiling trnm-oracle v0.1.0 (/tmp/chain-system-audit-58b021/trillionnium-chain/trillionnium/crates/trnm-oracle)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.09s
+     Running unittests src/lib.rs (/tmp/chain-audit-control-plane-58b021/debug/deps/trnm_oracle-336266b2693031b4)
+
+running 2 tests
+
+thread 'tests::large_baseline_deviation_preserves_exact_ratios_and_the_cap' (528) panicked at crates/trnm-oracle/src/lib.rs:4004:13:
+assertion `left == right` failed
+  left: 2
+ right: 10000
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'tests::large_baseline_policy_rejects_drift_and_preserves_threshold_rounding' (529) panicked at crates/trnm-oracle/src/lib.rs:4018:13:
+assertion `left == right` failed
+  left: 4
+ right: 499
+test tests::large_baseline_policy_rejects_drift_and_preserves_threshold_rounding ... FAILED
+test tests::large_baseline_deviation_preserves_exact_ratios_and_the_cap ... FAILED
+
+failures:
+
+failures:
+    tests::large_baseline_deviation_preserves_exact_ratios_and_the_cap
+    tests::large_baseline_policy_rejects_drift_and_preserves_threshold_rounding
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 122 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p trnm-oracle --lib`

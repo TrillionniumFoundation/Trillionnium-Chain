@@ -1,0 +1,31 @@
+{
+  "source": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+  "source_unchanged": true,
+  "files": 89,
+  "observations": [
+    {
+      "name": "adoption-reader",
+      "source": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+      "command": [
+        "python3",
+        "-B",
+        "scripts/test_cell_adoption_readback.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.251,
+      "log_sha256": "c63b73793448371268d560f76ffdca1043cfb97ca6f1efa0737a95caadb928f6"
+    },
+    {
+      "name": "completion-reader",
+      "source": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+      "command": [
+        "python3",
+        "-B",
+        "scripts/test_cell_learning_completion_join.py"
+      ],
+      "exit_code": 5,
+      "elapsed_seconds": 0.25,
+      "log_sha256": "90bfe8f23137f2933312169ae6fdc00091983ffd85d5d203a024aea3d170b096"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "name": "storage-model",
+    "source": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-v"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1.934,
+    "output_sha256": "8a6a0a358e368d8adf6b5e187066889b13be4f78a69eddbeb6af1ba489fa04d1"
+  },
+  {
+    "name": "storage-ci-contract",
+    "source": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+    "command": [
+      "python3",
+      "-B",
+      "scripts/ci/test_cell_storage_convergence_ci.py"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 3.483,
+    "output_sha256": "cd4032a9838e9cc5bb2fbee002fc6844adc5056fc331ea827ec5122726b5d575"
+  },
+  {
+    "name": "adoption-readback",
+    "source": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+    "command": [
+      "python3",
+      "-B",
+      "scripts/test_cell_adoption_readback.py"
+    ],
+    "exit_code": 5,
+    "elapsed_seconds": 0.1,
+    "output_sha256": "b7cb4924b9a8ac112463a2fafa52fec56705e3d11c0a24cb3be0c5157de06bc8"
+  },
+  {
+    "name": "completion-readback",
+    "source": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+    "command": [
+      "python3",
+      "-B",
+      "scripts/test_cell_learning_completion_join.py"
+    ],
+    "exit_code": 5,
+    "elapsed_seconds": 0.2,
+    "output_sha256": "ba4eb67968839aa2d518fbbbdb4c65db04dbf770c50946e3e6b3718d6fd0f6c4"
+  }
+]

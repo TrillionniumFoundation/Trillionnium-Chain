@@ -1,0 +1,27 @@
+{
+  "schema": "independent-oracle-integer-differential-result-v1",
+  "result": "PASS",
+  "scope": "Ordinary integer arithmetic correctness only; Python transcription, not compiled Rust execution.",
+  "cases": 831198,
+  "overflow_fallback_cases": 367572,
+  "max_fallback_comparisons": 14,
+  "mismatches": 0,
+  "case_groups": {
+    "special_values": 361,
+    "small_exhaustive": 160801,
+    "basis_point_boundaries": 570036,
+    "seeded_random_pairs": 100000
+  },
+  "seed": 20261227,
+  "python_version": "3.12.16",
+  "script_sha256": "6d3d670adc92e1cfc0f535fcbb3bd354c31659cee7fe823223fb3ff514bbd56c",
+  "parameters_sha256": "fe308f127f0d6e096df6887b22d72a11970bcc408ad241a35360cca19afb82c8",
+  "reviewed_source": {
+    "base_commit": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+    "repository_relative_path": "trillionnium/crates/trnm-oracle/src/lib.rs",
+    "sha256": "b4cdddacafbff73da34ec447b8f40dbaa10569e9d2797a0270ee52d468cf0148"
+  },
+  "reviewed_source_hash_checked": true,
+  "reference": "min(10000, abs(value-baseline)*10000//abs(baseline)) with equal-input and zero-baseline rules",
+  "crate_compiled_or_executed": false
+}

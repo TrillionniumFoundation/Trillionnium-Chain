@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-oracle",
+    "large_baseline",
+    "--",
+    "--nocapture"
+  ],
+  "exit_code": 101,
+  "log_sha256": "47024f62104efb2e1025c4fe7ad4e520710f459bd8863ecc73f57c8692ca0018",
+  "scope": "test additions on public V12 before production arithmetic fix",
+  "source_sha256": "3a3a25f61d57638011f1c9a14d3cc8bdc2c65cb97482de09db63aafb968e124c"
+}

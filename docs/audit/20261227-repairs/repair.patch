@@ -1,0 +1,553 @@
+diff --git a/trillionnium/crates/trnm-control-plane/README.md b/trillionnium/crates/trnm-control-plane/README.md
+index 380fb6069355878763b22e196b1288433c32e95a..dee421fb64ffbe224b44315ce77e8278e31b1df4 100644
+--- a/trillionnium/crates/trnm-control-plane/README.md
++++ b/trillionnium/crates/trnm-control-plane/README.md
+@@ -4,6 +4,17 @@ Owner: M16. Reusable candidate component; no consensus activation.
+ 
+ Observer/planner/guard only; does not grant consensus authority.
+ 
++The in-memory `ObserverRegistryV0` retains at most 4,096 workload observations
++across its modules. At capacity a new `(module_id, workload_digest)` returns
++`MeasurementCapacity`. Exact retries still succeed, conflicting facts retain
++`MeasurementSubstitution`, and invalid measurements or unknown modules retain
++their original errors. Refusal leaves every retained observation intact.
++Registering another module or a later descriptor generation does not reset the
++shared limit or evict earlier observations. This is a record-count limit, not
++an allocator byte limit or a durable lifetime-retention policy. Workload keys
++retain the existing V0 meaning; measurements are not newly bound to descriptor
++generations by this capacity check.
++
+ Domains and data schemas use a fresh portability namespace. Never open a deployed
+ historical database as an upgrade shortcut. Retained tests cover local behavior only.
+ 
+diff --git a/trillionnium/crates/trnm-control-plane/src/lib.rs b/trillionnium/crates/trnm-control-plane/src/lib.rs
+index 4bd00605f448f19e763352866be117a9334b3aa3..4760ad93a357b05f10afd2e82d0efc1cd0b3d461 100644
+--- a/trillionnium/crates/trnm-control-plane/src/lib.rs
++++ b/trillionnium/crates/trnm-control-plane/src/lib.rs
+@@ -20,6 +20,9 @@ pub const MAX_PLAN_ACTIONS_V0: usize = 128;
+ pub const MAX_PARAMETER_NAME_BYTES_V0: usize = 128;
+ pub const MAX_DESCRIPTOR_CAPABILITIES_V0: usize = 256;
+ pub const MAX_RECEIPT_RESULTS_V0: usize = 128;
++/// Maximum retained workload observations across all modules in one registry.
++/// This bounds record count; it is not a measured allocator or process RAM limit.
++pub const MAX_WORKLOAD_MEASUREMENTS_V0: usize = 4096;
+ 
+ #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+ pub struct Digest32V0(pub [u8; 32]);
+@@ -171,6 +174,12 @@ impl ObserverRegistryV0 {
+                 Err(ControlPlaneErrorV0::MeasurementSubstitution)
+             };
+         }
++        // Preserve exact replay and conflict detection even when full. Never
++        // evict old facts or clear them on a descriptor-generation update to
++        // make room: doing so would silently reopen a retained observation key.
++        if self.measurements.len() >= MAX_WORKLOAD_MEASUREMENTS_V0 {
++            return Err(ControlPlaneErrorV0::MeasurementCapacity);
++        }
+         self.measurements.insert(key, measurement);
+         Ok(())
+     }
+@@ -631,6 +640,7 @@ pub enum ControlPlaneErrorV0 {
+     DuplicatePlanAction = 24,
+     UnsupportedPlanAction = 25,
+     GenerationOverflow = 26,
++    MeasurementCapacity = 27,
+ }
+ 
+ impl fmt::Display for ControlPlaneErrorV0 {
+@@ -670,6 +680,7 @@ impl fmt::Display for ControlPlaneErrorV0 {
+                 "control-plane v0 permits only bounded operational-local parameters"
+             }
+             Self::GenerationOverflow => "control-plane generation cannot advance",
++            Self::MeasurementCapacity => "workload observation registry is at capacity",
+         })
+     }
+ }
+@@ -702,6 +713,101 @@ mod tests {
+         Digest32V0([byte; 32])
+     }
+ 
++    fn descriptor(module_id: u16, generation: u64) -> ModuleDescriptorV0 {
++        let mut value = ModuleDescriptorV0 {
++            module_id,
++            generation,
++            contract_digest: d(1),
++            implementation_digest: d(2),
++            dependency_graph_digest: d(3),
++            configuration_digest: d(4),
++            capability_digests: vec![d(5)],
++            invariant_digest: d(6),
++            descriptor_digest: d(0),
++        };
++        value.descriptor_digest = value.canonical_digest();
++        value
++    }
++
++    fn measurement(workload: u64) -> WorkloadMeasurementV0 {
++        let mut workload_digest = [0; 32];
++        workload_digest[..8].copy_from_slice(&workload.to_be_bytes());
++        WorkloadMeasurementV0 {
++            workload_digest: Digest32V0(workload_digest),
++            validity_region_digest: d(2),
++            committed_goodput_milli: 1000,
++            finality_p50_micros: 100,
++            finality_p95_micros: 200,
++            finality_p99_micros: 300,
++            cpu_milli: 500,
++            memory_bytes: 1024,
++            disk_bytes: 2048,
++            network_bytes: 4096,
++            queue_pressure_milli: 500,
++            error_count: 0,
++            drop_count: 0,
++            recovery_cost_milli: 100,
++            evidence_digest: d(3),
++        }
++    }
++
++    #[test]
++    fn workload_registry_bounds_new_records_without_losing_replay_or_conflicts() {
++        assert_eq!(MAX_WORKLOAD_MEASUREMENTS_V0, 4096);
++        let mut registry = ObserverRegistryV0::default();
++        registry.register(descriptor(4, 1)).unwrap();
++        for workload in 1..=4096 {
++            registry.observe(4, measurement(workload)).unwrap();
++        }
++        let before = registry.measurements.clone();
++        assert_eq!(before.len(), 4096);
++        assert_eq!(
++            registry.observe(4, measurement(4097)),
++            Err(ControlPlaneErrorV0::MeasurementCapacity)
++        );
++        registry.observe(4, measurement(1)).unwrap();
++        registry.observe(4, measurement(4096)).unwrap();
++        let mut changed = measurement(1);
++        changed.committed_goodput_milli += 1;
++        assert_eq!(
++            registry.observe(4, changed),
++            Err(ControlPlaneErrorV0::MeasurementSubstitution)
++        );
++        assert_eq!(
++            registry.observe(4, measurement(0)),
++            Err(ControlPlaneErrorV0::InvalidMeasurement)
++        );
++        assert_eq!(
++            registry.observe(5, measurement(4097)),
++            Err(ControlPlaneErrorV0::UnknownModule)
++        );
++        assert_eq!(registry.measurements, before);
++    }
++
++    #[test]
++    fn workload_capacity_is_shared_and_descriptor_updates_do_not_reopen_it() {
++        let mut registry = ObserverRegistryV0::default();
++        registry.register(descriptor(4, 1)).unwrap();
++        registry.register(descriptor(5, 1)).unwrap();
++        for workload in 1..=2048 {
++            registry.observe(4, measurement(workload)).unwrap();
++            registry.observe(5, measurement(workload)).unwrap();
++        }
++        let before = registry.measurements.clone();
++        registry.register(descriptor(4, 2)).unwrap();
++        registry.register(descriptor(6, 1)).unwrap();
++        for module_id in [4, 5, 6] {
++            assert_eq!(
++                registry.observe(module_id, measurement(2049)),
++                Err(ControlPlaneErrorV0::MeasurementCapacity)
++            );
++        }
++        registry.observe(4, measurement(1)).unwrap();
++        registry.observe(5, measurement(2048)).unwrap();
++        assert_eq!(registry.descriptor(4).unwrap().generation, 2);
++        assert_eq!(registry.measurements, before);
++    }
++
+     struct AcceptSignature;
+     impl PlanSignatureVerifierV0 for AcceptSignature {
+         type Error = Infallible;
+diff --git a/trillionnium/crates/trnm-oracle/README.md b/trillionnium/crates/trnm-oracle/README.md
+index 71b1928a5628b65a0a1e7c512404480cc73c4fd1..b69bf61b064f193ccfd5cbd6b6cd326d1270bc47 100644
+--- a/trillionnium/crates/trnm-oracle/README.md
++++ b/trillionnium/crates/trnm-oracle/README.md
+@@ -4,6 +4,23 @@ Owner: M11. Reusable candidate component; no consensus activation.
+ 
+ Application evidence aggregation, not ledger quorum or voting.
+ 
++Deviation checks preserve the exact integer floor of the basis-point ratio,
++capped at 10,000, over the full `i128` input range. Large baselines do not
++weaken a drift threshold when scaling the absolute difference would overflow
++`u128`. The ordinary checked-multiply path remains; overflow uses at most 14
++bounded comparisons with representable products. Existing zero-baseline,
++threshold-equality and rounding rules are unchanged. This verifies numerical
++admissibility only; source truth, independence and settlement authority remain
++with their respective owners.
++
++Observation and metric counters retain their `u32` public and serialized fields.
++The existing `u32` total helpers are display values that saturate at `u32::MAX`.
++Sample conservation and bridge consistency use exact `u64` sums instead, so
++overflow cannot wrap or saturate an invalid aggregate into a valid sample count.
++Bridge consistency rejects overflowing deserialized aggregates in debug and release
++builds. The normal observation path still produces one outcome with 0/1 counters;
++these aggregate controls do not establish source truth or remote execution.
++
+ Domains and data schemas use a fresh portability namespace. Never open a deployed
+ historical database as an upgrade shortcut. Retained tests cover local behavior only.
+ 
+diff --git a/trillionnium/crates/trnm-oracle/src/lib.rs b/trillionnium/crates/trnm-oracle/src/lib.rs
+index c6bed5fdb0a6f3bf51736f03a86a78e6e394f566..c2c44ebd875deafb49e18b3b147c8769c1742faa 100644
+--- a/trillionnium/crates/trnm-oracle/src/lib.rs
++++ b/trillionnium/crates/trnm-oracle/src/lib.rs
+@@ -355,12 +355,36 @@ fn deviation_bps(value: i128, baseline: i128) -> u32 {
+         return MAX_DEVIATION_BPS_CAP;
+     }
+ 
+-    let numerator = value
+-        .abs_diff(baseline)
+-        .saturating_mul(MAX_DEVIATION_BPS_CAP as u128);
++    let difference = value.abs_diff(baseline);
+     let denominator = baseline.unsigned_abs();
+-    let scaled = numerator / denominator;
+-    scaled.min(MAX_DEVIATION_BPS_CAP as u128) as u32
++    if difference >= denominator {
++        return MAX_DEVIATION_BPS_CAP;
++    }
++    let scale = u128::from(MAX_DEVIATION_BPS_CAP);
++    if let Some(numerator) = difference.checked_mul(scale) {
++        return (numerator / denominator) as u32;
++    }
++
++    // Find the exact floor(difference * scale / denominator) without forming
++    // the overflowing product. q is admissible precisely when difference is
++    // at least ceil(denominator * q / scale). Split the denominator before
++    // multiplication: q < scale keeps the first product <= denominator, and
++    // the residual product is smaller than scale squared. The complete sum
++    // is <= denominator <= 2^127. At most 14 bounded comparisons are needed.
++    let whole = denominator / scale;
++    let remainder = denominator % scale;
++    let (mut lower, mut upper) = (0, MAX_DEVIATION_BPS_CAP - 1);
++    while lower < upper {
++        let candidate = lower + (upper - lower).div_ceil(2);
++        let candidate_wide = u128::from(candidate);
++        let threshold = whole * candidate_wide + (remainder * candidate_wide).div_ceil(scale);
++        if difference >= threshold {
++            lower = candidate;
++        } else {
++            upper = candidate - 1;
++        }
++    }
++    lower
+ }
+ 
+ #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+@@ -373,16 +397,30 @@ pub struct OracleValidationObservation {
+ }
+ 
+ impl OracleValidationObservation {
++    fn exact_classified_reject_total(&self) -> u64 {
++        u64::from(self.stale_reject_total)
++            + u64::from(self.quorum_reject_total)
++            + u64::from(self.drift_reject_total)
++    }
++
++    fn exact_classified_outcome_total(&self) -> u64 {
++        u64::from(self.accepted_total) + self.exact_classified_reject_total()
++    }
++
++    /// Display total, capped at `u32::MAX`; not evidence of sample conservation.
+     pub fn classified_reject_total(&self) -> u32 {
+-        self.stale_reject_total + self.quorum_reject_total + self.drift_reject_total
++        self.exact_classified_reject_total()
++            .min(u64::from(u32::MAX)) as u32
+     }
+ 
++    /// Display total, capped at `u32::MAX`; not evidence of sample conservation.
+     pub fn classified_outcome_total(&self) -> u32 {
+-        self.accepted_total + self.classified_reject_total()
++        self.exact_classified_outcome_total()
++            .min(u64::from(u32::MAX)) as u32
+     }
+ 
+     pub fn classified_outcome_conserves_sample_count(&self, sample_count: u32) -> bool {
+-        self.classified_outcome_total() == sample_count
++        self.exact_classified_outcome_total() == u64::from(sample_count)
+     }
+ }
+ 
+@@ -398,18 +436,30 @@ pub struct OracleValidationMetrics {
+ }
+ 
+ impl OracleValidationMetrics {
++    fn exact_classified_reject_total(&self) -> u64 {
++        u64::from(self.oracle_stale_reject_total)
++            + u64::from(self.oracle_quorum_reject_total)
++            + u64::from(self.oracle_drift_reject_total)
++    }
++
++    fn exact_classified_outcome_total(&self) -> u64 {
++        u64::from(self.accepted_total) + self.exact_classified_reject_total()
++    }
++
++    /// Display total, capped at `u32::MAX`; not evidence of sample conservation.
+     pub fn classified_reject_total(&self) -> u32 {
+-        self.oracle_stale_reject_total
+-            + self.oracle_quorum_reject_total
+-            + self.oracle_drift_reject_total
++        self.exact_classified_reject_total()
++            .min(u64::from(u32::MAX)) as u32
+     }
+ 
++    /// Display total, capped at `u32::MAX`; not evidence of sample conservation.
+     pub fn classified_outcome_total(&self) -> u32 {
+-        self.accepted_total + self.classified_reject_total()
++        self.exact_classified_outcome_total()
++            .min(u64::from(u32::MAX)) as u32
+     }
+ 
+     pub fn classified_outcome_conserves_sample_count(&self) -> bool {
+-        self.classified_outcome_total() == self.sample_count
++        self.exact_classified_outcome_total() == u64::from(self.sample_count)
+     }
+ }
+ 
+@@ -513,8 +563,8 @@ impl OracleValidationReport {
+         !self.ok
+             && self.has_explicit_unclassified_error_label()
+             && self.metrics.accepted_total == 0
+-            && self.classified_reject_total() == 0
+-            && self.observation_classified_reject_total() == 0
++            && self.metrics.exact_classified_reject_total() == 0
++            && self.observation.exact_classified_reject_total() == 0
+             && self.metrics.sample_count > 0
+     }
+ 
+@@ -524,13 +574,13 @@ impl OracleValidationReport {
+         }
+ 
+         if self.has_explicit_unclassified_error_label() {
+-            return self.classified_reject_total() == 0
+-                && self.observation_classified_reject_total() == 0;
++            return self.metrics.exact_classified_reject_total() == 0
++                && self.observation.exact_classified_reject_total() == 0;
+         }
+ 
+         self.has_non_empty_error_label()
+-            && self.classified_reject_total() > 0
+-            && self.observation_classified_reject_total() > 0
++            && self.metrics.exact_classified_reject_total() > 0
++            && self.observation.exact_classified_reject_total() > 0
+     }
+ 
+     pub fn bridge_contract_consistent(&self) -> bool {
+@@ -3591,6 +3641,138 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn classified_totals_saturate_display_but_compare_exact_counts() {
++        let max = u32::MAX;
++        for (stale, quorum, drift, accepted) in [
++            (0, 0, 0, 0),
++            (max, 0, 0, 0),
++            (max - 1, 1, 0, 0),
++            (max, 1, 0, 0),
++            (0, max, 1, 0),
++            (0, 0, max, 1),
++            (0, 0, 0, max),
++            (max, max, max, max),
++        ] {
++            let observation = OracleValidationObservation {
++                stale_reject_total: stale,
++                quorum_reject_total: quorum,
++                drift_reject_total: drift,
++                accepted_total: accepted,
++            };
++            let mut metrics = OracleValidationMetrics {
++                oracle_stale_reject_total: stale,
++                oracle_quorum_reject_total: quorum,
++                oracle_drift_reject_total: drift,
++                oracle_source_cardinality: 0,
++                accepted_total: accepted,
++                sample_count: 0,
++            };
++            let rejects: u64 = [stale, quorum, drift].into_iter().map(u64::from).sum();
++            let outcomes = rejects + u64::from(accepted);
++            let displayed_rejects = u32::try_from(rejects).unwrap_or(max);
++            let displayed_outcomes = u32::try_from(outcomes).unwrap_or(max);
++            assert_eq!(observation.classified_reject_total(), displayed_rejects);
++            assert_eq!(metrics.classified_reject_total(), displayed_rejects);
++            assert_eq!(observation.classified_outcome_total(), displayed_outcomes);
++            assert_eq!(metrics.classified_outcome_total(), displayed_outcomes);
++            for sample_count in [0, 1, max] {
++                metrics.sample_count = sample_count;
++                let conserved = outcomes == u64::from(sample_count);
++                assert_eq!(
++                    observation.classified_outcome_conserves_sample_count(sample_count),
++                    conserved
++                );
++                assert_eq!(
++                    metrics.classified_outcome_conserves_sample_count(),
++                    conserved
++                );
++            }
++        }
++    }
++
++    fn boundary_counter_report(
++        quorum: u32,
++        error: &str,
++        sample_count: u32,
++    ) -> OracleValidationReport {
++        serde_json::from_value(serde_json::json!({
++            "ok": false,
++            "now_ts_ms": 0,
++            "observation": {
++                "stale_reject_total": u32::MAX,
++                "quorum_reject_total": quorum,
++                "drift_reject_total": 0,
++                "accepted_total": 0
++            },
++            "metrics": {
++                "oracle_stale_reject_total": u32::MAX,
++                "oracle_quorum_reject_total": quorum,
++                "oracle_drift_reject_total": 0,
++                "oracle_source_cardinality": 0,
++                "accepted_total": 0,
++                "sample_count": sample_count
++            },
++            "error": error
++        }))
++        .expect("public schema admits full u32 counter values")
++    }
++
++    #[test]
++    fn deserialized_counts_cannot_wrap_or_use_unclassified_exception() {
++        for (quorum, error) in [(2, "stale"), (1, "rate")] {
++            let report = boundary_counter_report(quorum, error, 1);
++            assert_eq!(report.classified_reject_total(), u32::MAX);
++            assert_eq!(report.classified_outcome_total(), u32::MAX);
++            assert!(report.observation_matches_metrics());
++            assert!(!report.classified_outcome_conserves_sample_count());
++            assert!(!report.observation_classified_outcome_conserves_sample_count());
++            assert!(!report.has_explicit_unclassified_failure_accounting());
++            assert!(!report.bridge_contract_consistent());
++        }
++    }
++
++    #[test]
++    fn saturated_total_matching_sample_count_does_not_prove_conservation() {
++        let report = boundary_counter_report(1, "stale", u32::MAX);
++        assert_eq!(
++            report.classified_outcome_total(),
++            report.metrics.sample_count
++        );
++        assert_eq!(
++            report.observation_classified_outcome_total(),
++            report.metrics.sample_count
++        );
++        assert!(report.observation_matches_metrics());
++        assert!(!report.classified_outcome_conserves_sample_count());
++        assert!(!report.observation_classified_outcome_conserves_sample_count());
++        assert!(!report.bridge_contract_consistent());
++    }
++
++    #[test]
++    fn maximum_representable_counts_preserve_valid_bridge_reports() {
++        let mut report = boundary_counter_report(0, "stale", u32::MAX);
++        assert!(report.classified_outcome_conserves_sample_count());
++        assert!(report.observation_classified_outcome_conserves_sample_count());
++        assert!(report.bridge_contract_consistent());
++
++        report.ok = true;
++        report.error = None;
++        report.observation.stale_reject_total = 0;
++        report.observation.accepted_total = u32::MAX;
++        report.metrics.oracle_stale_reject_total = 0;
++        report.metrics.accepted_total = u32::MAX;
++        report.metrics.oracle_source_cardinality = 1;
++        assert!(report.bridge_contract_consistent());
++
++        report.observation.stale_reject_total = 1;
++        report.metrics.oracle_stale_reject_total = 1;
++        assert_eq!(report.classified_outcome_total(), u32::MAX);
++        assert!(!report.classified_outcome_conserves_sample_count());
++        assert!(!report.observation_classified_outcome_conserves_sample_count());
++        assert!(!report.bridge_contract_consistent());
++    }
++
+     #[test]
+     fn bridge_contract_consistent_rejects_metrics_sample_count_mismatch() {
+         let mut report = validate_snapshot_observed(
+@@ -3989,4 +4171,73 @@ mod tests {
+         p.validate_snapshot(&snap, 10_100)
+             .expect("snapshot one bps inside drift threshold should remain admissible");
+     }
++
++    #[test]
++    fn large_baseline_deviation_preserves_exact_ratios_and_the_cap() {
++        for (value, baseline, expected) in [
++            (0, i128::MAX, 10_000),
++            (0, i128::MIN, 10_000),
++            (i128::MAX, i128::MIN, 10_000),
++            (i128::MIN, i128::MAX, 10_000),
++            (i128::MAX / 2, i128::MAX, 5_000),
++            (i128::MIN / 2, i128::MIN, 5_000),
++            (i128::MAX - 1, i128::MAX, 0),
++        ] {
++            assert_eq!(deviation_bps(value, baseline), expected);
++        }
++    }
++
++    #[test]
++    fn large_baseline_policy_rejects_drift_and_preserves_threshold_rounding() {
++        let p = policy();
++        // Scaling both inputs preserves the exact ratio. These products fit
++        // i128, while multiplying their difference by 10,000 exceeds u128.
++        let unit = i128::MAX / 200_000;
++        for sign in [1, -1] {
++            let baseline = sign * 100_000 * unit;
++            let inside = snapshot_with(sign * 104_999 * unit, Some(baseline), 10_000);
++            let boundary = snapshot_with(sign * 105_000 * unit, Some(baseline), 10_000);
++            assert_eq!(deviation_bps(inside.value, baseline), 499);
++            assert_eq!(deviation_bps(boundary.value, baseline), 500);
++            p.validate_snapshot(&inside, 10_100).unwrap();
++            assert_eq!(
++                p.validate_snapshot(&boundary, 10_100),
++                Err(OracleError::DeviationExceeded {
++                    deviation_bps: 500,
++                    max_deviation_bps: 500,
++                })
++            );
++        }
++        let all_lost = snapshot_with(0, Some(i128::MAX), 10_000);
++        assert_eq!(
++            p.validate_snapshot(&all_lost, 10_100),
++            Err(OracleError::DeviationExceeded {
++                deviation_bps: 10_000,
++                max_deviation_bps: 500,
++            })
++        );
++    }
++
++    #[test]
++    fn large_baseline_covers_every_basis_point_and_just_below_it() {
++        let unit = i128::MAX / 30_000;
++        let baseline = 10_000 * unit;
++        for basis_points in 0..=10_000_u32 {
++            let offset = i128::from(basis_points) * unit;
++            for sign in [1, -1] {
++                assert_eq!(
++                    deviation_bps(sign * (baseline + offset), sign * baseline),
++                    basis_points,
++                    "exact boundary {basis_points}, sign {sign}"
++                );
++                if basis_points > 0 {
++                    assert_eq!(
++                        deviation_bps(sign * (baseline + offset - 1), sign * baseline),
++                        basis_points - 1,
++                        "below boundary {basis_points}, sign {sign}"
++                    );
++                }
++            }
++        }
++    }
+ }

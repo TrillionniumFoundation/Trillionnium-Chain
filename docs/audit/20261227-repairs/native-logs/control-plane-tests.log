@@ -1,0 +1,14 @@
+
+running 7 tests
+test tests::bounded_operational_plan_is_accepted ... ok
+test tests::forbidden_authority_is_rejected_before_evaluation ... ok
+test tests::duplicate_parameter_targets_fail_closed ... ok
+test tests::placement_and_critical_parameters_remain_uncommissioned ... ok
+test tests::same_generation_descriptor_substitution_fails_closed ... ok
+test tests::workload_registry_bounds_new_records_without_losing_replay_or_conflicts ... ok
+test tests::workload_capacity_is_shared_and_descriptor_updates_do_not_reopen_it ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running unittests src/lib.rs (/tmp/chain-audit-control-plane-58b021/debug/deps/trnm_control_plane-a257385c6c59174f)

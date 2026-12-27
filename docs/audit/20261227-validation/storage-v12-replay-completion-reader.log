@@ -1,0 +1,13 @@
+E
+======================================================================
+ERROR: setUpClass (__main__.CompletedNativeLearningTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-staging/storage-reader-replay-v12/scripts/test_cell_learning_completion_join.py", line 33, in setUpClass
+    raise AssertionError("original native stdout changed")
+AssertionError: original native stdout changed
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.001s
+
+FAILED (errors=1)

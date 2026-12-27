@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "cargo",
+    "run",
+    "--offline",
+    "--manifest-path",
+    "/tmp/chain-audit-staging/oracle-metrics-probe/Cargo.toml"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-12-27T16:47:04.178625+00:00",
+  "finished_utc": "2026-12-27T16:47:08.598011+00:00",
+  "source_before_sha256": "814834114fa4df614b62615a7d356cffc84c1bed8ba18ba9dcd343ea14abe229",
+  "source_after_sha256": "814834114fa4df614b62615a7d356cffc84c1bed8ba18ba9dcd343ea14abe229",
+  "log_sha256": "cba085f6c75444101769d9731a655283b8815fb85f63cc17512a76f8a7218ddd",
+  "scope": "public OracleValidationReport JSON accounting; no network or cryptographic adversary"
+}

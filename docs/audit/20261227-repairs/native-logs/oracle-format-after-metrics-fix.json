@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "rustfmt",
+    "--edition",
+    "2021",
+    "--check",
+    "trillionnium/crates/trnm-oracle/src/lib.rs"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-12-27T16:48:53.728127+00:00",
+  "finished_utc": "2026-12-27T16:48:53.804649+00:00",
+  "source_before_sha256": "b4cdddacafbff73da34ec447b8f40dbaa10569e9d2797a0270ee52d468cf0148",
+  "source_after_sha256": "b4cdddacafbff73da34ec447b8f40dbaa10569e9d2797a0270ee52d468cf0148",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "base_commit": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+  "scope": "uncommitted oracle deviation and accounting correctness fixes"
+}

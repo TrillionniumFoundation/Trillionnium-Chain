@@ -20,6 +20,9 @@ pub const MAX_PLAN_ACTIONS_V0: usize = 128;
 pub const MAX_PARAMETER_NAME_BYTES_V0: usize = 128;
 pub const MAX_DESCRIPTOR_CAPABILITIES_V0: usize = 256;
 pub const MAX_RECEIPT_RESULTS_V0: usize = 128;
+/// Maximum retained workload observations across all modules in one registry.
+/// This bounds record count; it is not a measured allocator or process RAM limit.
+pub const MAX_WORKLOAD_MEASUREMENTS_V0: usize = 4096;
 
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 pub struct Digest32V0(pub [u8; 32]);
@@ -170,6 +173,12 @@ impl ObserverRegistryV0 {
             } else {
                 Err(ControlPlaneErrorV0::MeasurementSubstitution)
             };
+        }
+        // Preserve exact replay and conflict detection even when full. Never
+        // evict old facts or clear them on a descriptor-generation update to
+        // make room: doing so would silently reopen a retained observation key.
+        if self.measurements.len() >= MAX_WORKLOAD_MEASUREMENTS_V0 {
+            return Err(ControlPlaneErrorV0::MeasurementCapacity);
         }
         self.measurements.insert(key, measurement);
         Ok(())
@@ -631,6 +640,7 @@ pub enum ControlPlaneErrorV0 {
     DuplicatePlanAction = 24,
     UnsupportedPlanAction = 25,
     GenerationOverflow = 26,
+    MeasurementCapacity = 27,
 }
 
 impl fmt::Display for ControlPlaneErrorV0 {
@@ -670,6 +680,7 @@ impl fmt::Display for ControlPlaneErrorV0 {
                 "control-plane v0 permits only bounded operational-local parameters"
             }
             Self::GenerationOverflow => "control-plane generation cannot advance",
+            Self::MeasurementCapacity => "workload observation registry is at capacity",
         })
     }
 }
@@ -700,6 +711,101 @@ mod tests {
 
     fn d(byte: u8) -> Digest32V0 {
         Digest32V0([byte; 32])
+    }
+
+    fn descriptor(module_id: u16, generation: u64) -> ModuleDescriptorV0 {
+        let mut value = ModuleDescriptorV0 {
+            module_id,
+            generation,
+            contract_digest: d(1),
+            implementation_digest: d(2),
+            dependency_graph_digest: d(3),
+            configuration_digest: d(4),
+            capability_digests: vec![d(5)],
+            invariant_digest: d(6),
+            descriptor_digest: d(0),
+        };
+        value.descriptor_digest = value.canonical_digest();
+        value
+    }
+
+    fn measurement(workload: u64) -> WorkloadMeasurementV0 {
+        let mut workload_digest = [0; 32];
+        workload_digest[..8].copy_from_slice(&workload.to_be_bytes());
+        WorkloadMeasurementV0 {
+            workload_digest: Digest32V0(workload_digest),
+            validity_region_digest: d(2),
+            committed_goodput_milli: 1000,
+            finality_p50_micros: 100,
+            finality_p95_micros: 200,
+            finality_p99_micros: 300,
+            cpu_milli: 500,
+            memory_bytes: 1024,
+            disk_bytes: 2048,
+            network_bytes: 4096,
+            queue_pressure_milli: 500,
+            error_count: 0,
+            drop_count: 0,
+            recovery_cost_milli: 100,
+            evidence_digest: d(3),
+        }
+    }
+
+    #[test]
+    fn workload_registry_bounds_new_records_without_losing_replay_or_conflicts() {
+        assert_eq!(MAX_WORKLOAD_MEASUREMENTS_V0, 4096);
+        let mut registry = ObserverRegistryV0::default();
+        registry.register(descriptor(4, 1)).unwrap();
+        for workload in 1..=4096 {
+            registry.observe(4, measurement(workload)).unwrap();
+        }
+        let before = registry.measurements.clone();
+        assert_eq!(before.len(), 4096);
+        assert_eq!(
+            registry.observe(4, measurement(4097)),
+            Err(ControlPlaneErrorV0::MeasurementCapacity)
+        );
+        registry.observe(4, measurement(1)).unwrap();
+        registry.observe(4, measurement(4096)).unwrap();
+        let mut changed = measurement(1);
+        changed.committed_goodput_milli += 1;
+        assert_eq!(
+            registry.observe(4, changed),
+            Err(ControlPlaneErrorV0::MeasurementSubstitution)
+        );
+        assert_eq!(
+            registry.observe(4, measurement(0)),
+            Err(ControlPlaneErrorV0::InvalidMeasurement)
+        );
+        assert_eq!(
+            registry.observe(5, measurement(4097)),
+            Err(ControlPlaneErrorV0::UnknownModule)
+        );
+        assert_eq!(registry.measurements, before);
+    }
+
+    #[test]
+    fn workload_capacity_is_shared_and_descriptor_updates_do_not_reopen_it() {
+        let mut registry = ObserverRegistryV0::default();
+        registry.register(descriptor(4, 1)).unwrap();
+        registry.register(descriptor(5, 1)).unwrap();
+        for workload in 1..=2048 {
+            registry.observe(4, measurement(workload)).unwrap();
+            registry.observe(5, measurement(workload)).unwrap();
+        }
+        let before = registry.measurements.clone();
+        registry.register(descriptor(4, 2)).unwrap();
+        registry.register(descriptor(6, 1)).unwrap();
+        for module_id in [4, 5, 6] {
+            assert_eq!(
+                registry.observe(module_id, measurement(2049)),
+                Err(ControlPlaneErrorV0::MeasurementCapacity)
+            );
+        }
+        registry.observe(4, measurement(1)).unwrap();
+        registry.observe(5, measurement(2048)).unwrap();
+        assert_eq!(registry.descriptor(4).unwrap().generation, 2);
+        assert_eq!(registry.measurements, before);
     }
 
     struct AcceptSignature;

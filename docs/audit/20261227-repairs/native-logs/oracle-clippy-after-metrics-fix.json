@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "cargo",
+    "clippy",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-oracle",
+    "--all-targets",
+    "--all-features",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-12-27T16:48:51.346331+00:00",
+  "finished_utc": "2026-12-27T16:48:53.727744+00:00",
+  "source_before_sha256": "b4cdddacafbff73da34ec447b8f40dbaa10569e9d2797a0270ee52d468cf0148",
+  "source_after_sha256": "b4cdddacafbff73da34ec447b8f40dbaa10569e9d2797a0270ee52d468cf0148",
+  "log_sha256": "c602b898ba255ef4e16ea625bd5707073e72e8a83913a99d7748843ec0ea4310",
+  "base_commit": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+  "scope": "uncommitted oracle deviation and accounting correctness fixes"
+}

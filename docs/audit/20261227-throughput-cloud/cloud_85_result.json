@@ -1,0 +1,75 @@
+{
+  "all_85_passed": true,
+  "configured_cloud_profile": "public-ml-600s-work1g-art32m-v1",
+  "fixture_randomness": "original deterministic fixtures unchanged",
+  "hard_timeout_per_suite_seconds": 30,
+  "hash_seed": 0,
+  "planned_tests": 85,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "production_activation": false,
+  "profile_max_wall_seconds": 600,
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "qualified_public_tps": null,
+  "results": [
+    {
+      "exact_test_scope_passed": true,
+      "exit_code": 0,
+      "expected_tests": 57,
+      "observed_test_counts": [
+        57
+      ],
+      "stderr_sha256": "9fa9fd454c192816a36c549edbcac6224d7754376a8baf8b2a381e2a35f72d06",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test": "formal/pon-native-fullpath-v1/test_transaction_throughput.py",
+      "timed_out": false,
+      "wall_ns": 5129419552
+    },
+    {
+      "exact_test_scope_passed": true,
+      "exit_code": 0,
+      "expected_tests": 13,
+      "observed_test_counts": [
+        13
+      ],
+      "stderr_sha256": "835a8c96bdb0dc1f6c59ba0ff8fe2ecdceb72e6dd812fe675ed18612664c49b3",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test": "formal/throughput-v1/test_tail_confidence.py",
+      "timed_out": false,
+      "wall_ns": 624170572
+    },
+    {
+      "exact_test_scope_passed": true,
+      "exit_code": 0,
+      "expected_tests": 4,
+      "observed_test_counts": [
+        4
+      ],
+      "stderr_sha256": "5c3317abb40e3e2c064a4bb5cd3b1ab838ceda691a44010b99ed9f9dc53a4a48",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test": "scripts/experiments/component_transfer_v1/test_transfer.py",
+      "timed_out": false,
+      "wall_ns": 930046949
+    },
+    {
+      "exact_test_scope_passed": true,
+      "exit_code": 0,
+      "expected_tests": 11,
+      "observed_test_counts": [
+        11
+      ],
+      "stderr_sha256": "2f060e953a3f11ece16882268937dd5e1dd1c08d26367b543116c80b9b29a902",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test": "scripts/experiments/discovery_cost_v1/test_analyze.py",
+      "timed_out": false,
+      "wall_ns": 250507662
+    }
+  ],
+  "schema": "trnm-colab-v12-throughput-readers-v1",
+  "scope": "functional reproduction of public throughput readers and retained local data; no native node, WAN, model training, or cryptographic attack experiment",
+  "source_archive_sha256": "9bf473ab6797d7991a370c1f503be250b939ae4fd2ce7dd7dc8f91091b9ead16",
+  "source_bytes_changed": [],
+  "source_commit": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+  "source_file_count": 29,
+  "suite_count": 4,
+  "total_wall_ns": 6961337156
+}

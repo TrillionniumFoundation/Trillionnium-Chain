@@ -1,0 +1,23 @@
+test_exhaustive_small_outcomes_and_moments (test_demand.DemandTests.test_exhaustive_small_outcomes_and_moments) ... ok
+test_invalid_parameters (test_demand.DemandTests.test_invalid_parameters) ... ok
+test_larger_budget_can_reuse_smaller_policy (test_demand.DemandTests.test_larger_budget_can_reuse_smaller_policy) ... ok
+test_single_wave_matches_separate_placement_formula (test_demand.DemandTests.test_single_wave_matches_separate_placement_formula) ... ok
+test_two_wave_optimum_against_all_first_widths (test_demand.DemandTests.test_two_wave_optimum_against_all_first_widths) ... ok
+test_evolution_matches_full_matrix (test_placement.PlacementTests.test_evolution_matches_full_matrix) ... ok
+test_fully_shared_outages_erase_the_split (test_placement.PlacementTests.test_fully_shared_outages_erase_the_split) ... ok
+test_margins_and_fixed_budget (test_placement.PlacementTests.test_margins_and_fixed_budget) ... ok
+test_no_shared_outage_reduces_to_exact_count_chain (test_placement.PlacementTests.test_no_shared_outage_reduces_to_exact_count_chain) ... ok
+test_temporal_edges (test_placement.PlacementTests.test_temporal_edges) ... ok
+test_extinction_is_counted (test_window.ParticleTests.test_extinction_is_counted) ... ok
+test_reproducible_replicates (test_window.ParticleTests.test_reproducible_replicates) ... ok
+test_all_or_none (test_window.WindowTests.test_all_or_none) ... ok
+test_bad_configuration (test_window.WindowTests.test_bad_configuration) ... ok
+test_exhaustive (test_window.WindowTests.test_exhaustive) ... ok
+test_short_stripe (test_window.WindowTests.test_short_stripe) ... ok
+test_stationary (test_window.WindowTests.test_stationary) ... ok
+test_temporal_limits_and_order (test_window.WindowTests.test_temporal_limits_and_order) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.788s
+
+OK

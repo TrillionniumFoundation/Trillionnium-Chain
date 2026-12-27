@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-oracle",
+    "--all-targets",
+    "--all-features"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-12-27T16:48:47.762813+00:00",
+  "finished_utc": "2026-12-27T16:48:51.345297+00:00",
+  "source_before_sha256": "b4cdddacafbff73da34ec447b8f40dbaa10569e9d2797a0270ee52d468cf0148",
+  "source_after_sha256": "b4cdddacafbff73da34ec447b8f40dbaa10569e9d2797a0270ee52d468cf0148",
+  "log_sha256": "4c4ed772c53a426d002adc57e6cda7cf2f3abf8d5c31e669af73580fde0739b7",
+  "base_commit": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+  "scope": "uncommitted oracle deviation and accounting correctness fixes"
+}

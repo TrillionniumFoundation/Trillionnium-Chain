@@ -1,0 +1,68 @@
+{
+  "schema": "independent-oracle-integer-differential-v1",
+  "scope": "Ordinary integer arithmetic correctness only; Python transcription, not compiled Rust execution.",
+  "cap_bps": 10000,
+  "integer_width_bits": 128,
+  "seed": 20261227,
+  "random_pairs": 100000,
+  "exhaustive_small_range": {
+    "minimum": -200,
+    "maximum": 200
+  },
+  "special_values_decimal": [
+    "-170141183460469231731687303715884105728",
+    "-170141183460469231731687303715884105727",
+    "-85070591730234615865843651857942052864",
+    "-34028236692093846346337460743176821",
+    "-10001",
+    "-10000",
+    "-9999",
+    "-2",
+    "-1",
+    "0",
+    "1",
+    "2",
+    "9999",
+    "10000",
+    "10001",
+    "34028236692093846346337460743176821",
+    "85070591730234615865843651857942052863",
+    "170141183460469231731687303715884105726",
+    "170141183460469231731687303715884105727"
+  ],
+  "boundary_denominators_decimal": [
+    "170141183460469231731687303715884105727",
+    "170141183460469231731687303715884105728",
+    "56713727820156410577229101238628035242",
+    "85070591730234615865843651857942052881",
+    "34028236692093846346337460743176822",
+    "34028236692093846346337460743176820"
+  ],
+  "basis_point_range": {
+    "minimum": 0,
+    "maximum": 10000
+  },
+  "threshold_neighbor_offsets": [
+    -1,
+    0,
+    1
+  ],
+  "baseline_signs": [
+    1,
+    -1
+  ],
+  "value_difference_signs": [
+    -1,
+    1
+  ],
+  "reviewed_source": {
+    "base_commit": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+    "repository_relative_path": "trillionnium/crates/trnm-oracle/src/lib.rs",
+    "sha256": "b4cdddacafbff73da34ec447b8f40dbaa10569e9d2797a0270ee52d468cf0148"
+  },
+  "expected_results": {
+    "cases": 831198,
+    "overflow_fallback_cases": 367572,
+    "max_fallback_comparisons": 14
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/ci/test_ci_source_integrity.py"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 5.147382974624634,
+  "log_sha256": "50a2fa798192980a2a320c6b74e850916f5eba0539ea39dfde69975b30d9b532",
+  "base_commit": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+  "scope": "Negative controls of source verifier in isolated fixture repositories; no worktree or product qualification."
+}

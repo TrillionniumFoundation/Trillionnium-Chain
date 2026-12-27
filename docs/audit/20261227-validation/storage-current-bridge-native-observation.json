@@ -1,0 +1,30 @@
+{
+  "chain_source": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+  "hepta_source": "beab161a409ec0c621d016065c632a7af905cae3",
+  "rust": "1.96.0 ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "integrations/hepta-selected-cell-current-source-v1/Cargo.toml",
+    "--test",
+    "source_root_current",
+    "--test",
+    "current_source",
+    "--test",
+    "durable_revocation",
+    "--",
+    "--test-threads=1"
+  ],
+  "build_jobs": 1,
+  "profile_dev_debug": 0,
+  "profile_test_debug": 0,
+  "incremental": false,
+  "exit_code": 101,
+  "elapsed_seconds": 160.622,
+  "selected_source_files": 638,
+  "selected_source_unchanged": true,
+  "log_sha256": "fad11c1b73b70af877cd774e1651517f2e2b1ff0fec688cc659790718a02e43d"
+}

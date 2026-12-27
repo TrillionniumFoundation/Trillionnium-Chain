@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "cargo",
+    "run",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "/tmp/chain-audit-staging/oracle-metrics-probe/Cargo.toml",
+    "--release"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-12-27T16:48:54.628348+00:00",
+  "finished_utc": "2026-12-27T16:48:56.945061+00:00",
+  "source_before_sha256": "b4cdddacafbff73da34ec447b8f40dbaa10569e9d2797a0270ee52d468cf0148",
+  "source_after_sha256": "b4cdddacafbff73da34ec447b8f40dbaa10569e9d2797a0270ee52d468cf0148",
+  "log_sha256": "8bc9aa39061dc33ffe1a3b84dad9904939f328997e9cd662f4e4b5ded03bccee",
+  "base_commit": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+  "scope": "uncommitted oracle deviation and accounting correctness fixes"
+}

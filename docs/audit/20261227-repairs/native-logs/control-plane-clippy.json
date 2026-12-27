@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "cargo",
+    "clippy",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-control-plane",
+    "--all-targets",
+    "--all-features",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 1.704770803451538,
+  "source_before_sha256": "7eb523f68256a54b36db4cb940b3bcab876c151c70fb578ef8799062ed5abd35",
+  "source_after_sha256": "7eb523f68256a54b36db4cb940b3bcab876c151c70fb578ef8799062ed5abd35",
+  "log_sha256": "0a3588dbd765a68a86351704dc86975d94676569476e3d72bdb803609ff2b5af",
+  "base_commit": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+  "scope": "Actual native component check of uncommitted four-file repair; no full-CI or production qualification"
+}

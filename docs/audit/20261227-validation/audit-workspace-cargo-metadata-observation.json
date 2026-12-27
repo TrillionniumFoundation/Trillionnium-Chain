@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "cargo",
+    "metadata",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--format-version",
+    "1"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.3103952407836914,
+  "lock_before_sha256": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+  "lock_after_sha256": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+  "stdout_sha256": "58f31b2282d6337c7a30863e52d2c7243f85a8b01cca8fad7611b5c62de0e502",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "default_workspace_only": true,
+  "native_tests_executed": false,
+  "workspace_members": 26,
+  "resolved_packages": 182
+}

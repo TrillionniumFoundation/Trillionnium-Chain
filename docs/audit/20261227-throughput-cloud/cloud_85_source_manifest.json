@@ -1,0 +1,151 @@
+{
+  "source_commit": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+  "archive_sha256": "9bf473ab6797d7991a370c1f503be250b939ae4fd2ce7dd7dc8f91091b9ead16",
+  "files": [
+    {
+      "path": "config/pon/devnet-v1.json",
+      "bytes": 1964,
+      "sha256": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4"
+    },
+    {
+      "path": "config/pon/ledger-v1.json",
+      "bytes": 7793,
+      "sha256": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a"
+    },
+    {
+      "path": "config/pon/model-family-v1.json",
+      "bytes": 1383,
+      "sha256": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1"
+    },
+    {
+      "path": "config/pon/work-profile-v1.json",
+      "bytes": 1596,
+      "sha256": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/contract_wire.py",
+      "bytes": 8924,
+      "sha256": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6"
+    },
+    {
+      "path": "formal/pon-native-fullpath-v1/adapt_native.py",
+      "bytes": 23190,
+      "sha256": "1db2e0cfc8258a064faf93aa820e692aa09b234417113b0824883e1913f1fea3"
+    },
+    {
+      "path": "formal/pon-native-fullpath-v1/fullpath_gate.py",
+      "bytes": 32763,
+      "sha256": "434a448c961fe2a88dc6a1a95ec796906823feb513c3ce2e1f9b009698808032"
+    },
+    {
+      "path": "formal/pon-native-fullpath-v1/test_adapt_native.py",
+      "bytes": 15327,
+      "sha256": "e323141ac220ba9b8974b03abb99503fed50b593e972f2d3df967a1010075ff0"
+    },
+    {
+      "path": "formal/pon-native-fullpath-v1/test_fullpath_gate.py",
+      "bytes": 24105,
+      "sha256": "be049338fc337d9d7035deb25671f0314e139fbeb3c27b6072b3dd4723385a38"
+    },
+    {
+      "path": "formal/pon-native-fullpath-v1/test_transaction_throughput.py",
+      "bytes": 36217,
+      "sha256": "fd96f4762825570631e36ef09fd640fdd016d7edefcf46593c14555010981043"
+    },
+    {
+      "path": "formal/pon-native-fullpath-v1/transaction_throughput.py",
+      "bytes": 25111,
+      "sha256": "555e35ac10518da406ceaf45794bce533ff732899af2d25f72bd37f426d5caba"
+    },
+    {
+      "path": "formal/throughput-v1/tail_confidence.py",
+      "bytes": 10537,
+      "sha256": "d79e3c715c2e09a7734c8fb7288a6266016a9bf3d7159602fdd1485eafe4c029"
+    },
+    {
+      "path": "formal/throughput-v1/test_tail_confidence.py",
+      "bytes": 9054,
+      "sha256": "552806ae45bb147c4760d076f356ff720353290721cad6a06ccc11ee78c9bf07"
+    },
+    {
+      "path": "scripts/ci/check_required_native_test.py",
+      "bytes": 2928,
+      "sha256": "6f211d1a23521e9960df94ebd6de63c6c9733489d795eb7d2d4eaac1b790db28"
+    },
+    {
+      "path": "scripts/ci/from_zero_phase_cost.py",
+      "bytes": 4877,
+      "sha256": "3d9e7f7323a88a39853629e31b19faedd84d8b5d8762cc97074aaeb39ace7cfc"
+    },
+    {
+      "path": "scripts/ci/replay_pinned_native.py",
+      "bytes": 18571,
+      "sha256": "d14d2f61ab98bb30b5932530437064dce5d3a330c05a9530988fe776cefea44a"
+    },
+    {
+      "path": "scripts/ci/run_from_zero_native.py",
+      "bytes": 123448,
+      "sha256": "b196556f773b79e181d3ea0c78c789865a361e61a3f48a06dc921a4175241446"
+    },
+    {
+      "path": "scripts/ci/test_run_from_zero_native.py",
+      "bytes": 165261,
+      "sha256": "2111b0a78c73be159e537992676985ff43a98b3d0e855844d50bbbadff0587a0"
+    },
+    {
+      "path": "scripts/ci/verify_ci_source.py",
+      "bytes": 11231,
+      "sha256": "0ddfd07719eae98913348c82b06d3e4522d721c353d9b01d6deac0dfda619946"
+    },
+    {
+      "path": "scripts/experiments/component_transfer_v1/observed.jsonl",
+      "bytes": 64098,
+      "sha256": "850581d693fec572060a56d34e3716d019efd236ebe1a777a4139d541578b7a0"
+    },
+    {
+      "path": "scripts/experiments/component_transfer_v1/repeat.jsonl",
+      "bytes": 64098,
+      "sha256": "bf2a4682834d1551e30ffa6b95a90386f790d9c1035bd5f5be8191d8e3364e1e"
+    },
+    {
+      "path": "scripts/experiments/component_transfer_v1/test_transfer.py",
+      "bytes": 2595,
+      "sha256": "21ccfc5643ae5996b3dfea1b2421cc0fa63983d42d1b28c573c6e960894e076a"
+    },
+    {
+      "path": "scripts/experiments/component_transfer_v1/transfer.py",
+      "bytes": 3622,
+      "sha256": "f77cb8aeb156577d8f6b5f284a3d3fa2b28b483ff7d3f4f3cd09b6c020163eca"
+    },
+    {
+      "path": "scripts/experiments/discovery_cost_v1/analyze.py",
+      "bytes": 5146,
+      "sha256": "01174a6ae242b1666aff2855e94b1e9929d74e640a85360babf8a74b80250e65"
+    },
+    {
+      "path": "scripts/experiments/discovery_cost_v1/measured.jsonl",
+      "bytes": 36908,
+      "sha256": "46bc56fdbb9bb0f6cad6f07fad1ddfc77e24663a58ef42474c2ce1f7e0f4d817"
+    },
+    {
+      "path": "scripts/experiments/discovery_cost_v1/test_analyze.py",
+      "bytes": 1987,
+      "sha256": "0282b2b72f1035803e89e99bf429970f003757b4d7388d8e3c4d7716435c3278"
+    },
+    {
+      "path": "scripts/experiments/repack_release_v1/check.py",
+      "bytes": 4305,
+      "sha256": "e8984b701f812ed03388c0b64082633347fb7f3f7f1f92c0e006ac6d1ac490d2"
+    },
+    {
+      "path": "scripts/pon_public_v3_phase_read.py",
+      "bytes": 117127,
+      "sha256": "13716cafe28a6ecda2eafe0173566f38841e2da890bb68dfe67a0ef14f482e8d"
+    },
+    {
+      "path": "scripts/pon_public_v3_policy_read.py",
+      "bytes": 8068,
+      "sha256": "0ca0533ea091571e24f5585d9aee8bfe5193ebb738c5e712fab5753c632b74df"
+    }
+  ]
+}

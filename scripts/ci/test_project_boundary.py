@@ -704,7 +704,7 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_latest_all_nonempty_partial_marker_subsets_refuse_staged_and_push(self):
         original_head = self.head
-        for version in (10, 11, 12):
+        for version in (10, 11, 12, 14):
             markers = self._publication_markers(version)
             # All 14 nonempty proper subsets, including missing either metadata file.
             for mask in range(1, 15):
@@ -724,13 +724,14 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_latest_complete_markers_require_previous_version_markers(self):
         original_head = self.head
-        for version in (10, 11, 12):
+        for version in (10, 11, 12, 14):
             with self.subTest(version=version):
                 markers = self._publication_markers(version)
                 for path in markers:
                     self.write(path, '{}\n')
                 self.git('add', *markers)
-                expected = f'v{version} previous v{version - 1} publication paths absent'
+                previous_version = 12 if version == 14 else version - 1
+                expected = f'v{version} previous v{previous_version} publication paths absent'
                 self.rejected(self.preflight('--staged'), expected)
                 self.git('commit', '-m', 'Missing previous publication fixture')
                 self.head = self.git('rev-parse', 'HEAD')
@@ -740,10 +741,11 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_latest_frozen_previous_raw_metadata_cannot_change_whitespace(self):
         original_head = self.head
-        for version in (10, 11, 12):
+        for version in (10, 11, 12, 14):
             for altered_slot in (0, 1):
                 with self.subTest(version=version, altered_slot=altered_slot):
-                    for prior in range(2, version):
+                    previous_version = 12 if version == 14 else version - 1
+                    for prior in range(2, previous_version + 1):
                         markers = self._publication_markers(prior)
                         for path in markers[:2]:
                             target = self.root / path
@@ -754,10 +756,10 @@ class ProjectBoundaryTests(unittest.TestCase):
                                 self.write(path, '# Frozen-version marker fixture\n')
                     for path in self._publication_markers(version):
                         self.write(path, '{}\n')
-                    altered = self.root / self._publication_markers(version - 1)[altered_slot]
+                    altered = self.root / self._publication_markers(previous_version)[altered_slot]
                     altered.write_bytes(altered.read_bytes() + b'\n')
                     self.git('add', '.')
-                    expected = f'v{version} frozen previous v{version - 1} manifest/review differs'
+                    expected = f'v{version} frozen previous v{previous_version} manifest/review differs'
                     self.rejected(self.preflight('--staged'), expected)
                     self.git('commit', '-m', 'Frozen metadata whitespace mutation fixture')
                     self.head = self.git('rev-parse', 'HEAD')
@@ -783,7 +785,7 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_unknown_future_publication_markers_cannot_fallback(self):
         original_head = self.head
-        for marker in self._publication_markers(13):
+        for marker in (*self._publication_markers(13), *self._publication_markers(15)):
             with self.subTest(marker=marker):
                 self.write(marker, '{}\n')
                 self.git('add', marker)
@@ -795,6 +797,34 @@ class ProjectBoundaryTests(unittest.TestCase):
                               'unsupported future publication marker')
                 self.git('reset', '--hard', original_head)
                 self.head = original_head
+
+    def test_v14_markers_do_not_admit_separate_v13(self):
+        for path in self._publication_markers(14):
+            self.write(path, '{}\n')
+        self.write(self._publication_markers(13)[2], '# Unadmitted separate source version\n')
+        self.git('add', '.')
+        self.rejected(self.preflight('--staged'), 'unsupported future publication marker')
+
+    def test_v14_unfrozen_binding_refuses_after_exact_previous_metadata(self):
+        for version in range(2, 13):
+            markers = self._publication_markers(version)
+            for path in markers[:2]:
+                target = self.root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((ROOT / path).read_bytes())
+            if version >= 3:
+                for path in markers[2:]:
+                    self.write(path, '# Frozen-version marker fixture\n')
+        for path in self._publication_markers(14):
+            self.write(path, '{}\n')
+        guard_path = self.root / 'scripts/ci/project_boundary.py'
+        lines = guard_path.read_text().splitlines()
+        for index, line in enumerate(lines):
+            if line.startswith('PQ_V14_ENTRY_COUNT = '):
+                lines[index] = 'PQ_V14_ENTRY_COUNT = None  # Intentionally unfinished test scope.'
+        guard_path.write_text('\n'.join(lines) + '\n')
+        self.git('add', '.')
+        self.rejected(self.preflight('--staged'), 'v14 source binding is not frozen')
 
     def _checkpoint_git_bytes(self, *args):
         return subprocess.run(
@@ -842,6 +872,10 @@ class ProjectBoundaryTests(unittest.TestCase):
                 'scripts/ci/check_pq_current_source_successor_v12.py',
                 'scripts/ci/test_pq_current_source_successor_v12.py', inventory,
             })
+        elif version == 14:
+            source_paths = boundary.PQ_V14_DELTA_PATHS
+            self.assertIsInstance(source_paths, frozenset,
+                                  'V14 positive fixtures require the final frozen source roster')
         metadata_paths = frozenset(self._publication_markers(version)[:2])
         self.assertEqual(source_paths, getattr(boundary, f'PQ_V{version}_DELTA_PATHS'))
         new_coverage = ({'README.md'} if version == 11 else {
@@ -849,6 +883,10 @@ class ProjectBoundaryTests(unittest.TestCase):
             'scripts/dev_circuit_usefulness_readback.py',
             'scripts/test_dev_circuit_usefulness_readback.py',
         }) | set(self._publication_markers(version)[2:])
+        if version == 14:
+            # Only helper-level S/M Git relations are tested in this fixture.
+            # The full immutable corpus and real V14 ledger have separate gates.
+            new_coverage = set(source_paths)
         for path in source_paths - set(self._publication_markers(version)[2:]):
             self.write(path, '' if path == 'README.md' else f'previous fixture source: {path}\n')
         self.write('trillionnium/Cargo.lock', '# Fixture lock identity\n')
@@ -953,6 +991,33 @@ class ProjectBoundaryTests(unittest.TestCase):
         state = self._checkpoint_fixture()
         with self.assertRaisesRegex(ValueError, 'current metadata commit is not direct reviewed source child'):
             self._checkpoint_check(state, '--push')
+
+    def test_v14_exact_metadata_child_preserves_source_only_and_dirty_index_refusals(self):
+        state = self._checkpoint_fixture(version=14)
+        self.assertIsNone(self._checkpoint_check(state, '--staged'))
+        with self.assertRaisesRegex(ValueError, 'current metadata commit is not direct reviewed source child'):
+            self._checkpoint_check(state, '--push')
+        self._checkpoint_commit_metadata()
+        for mode in ('--staged', '--push'):
+            self.assertIsNone(self._checkpoint_check(state, mode))
+        path = 'trillionnium/crates/trnm-oracle/src/lib.rs'
+        exact = self._checkpoint_git_bytes('show', 'HEAD:' + path)
+        self.write(path, 'Unreviewed V14 source change\n')
+        self.git('add', path)
+        (self.root / path).write_bytes(exact)
+        with self.assertRaisesRegex(ValueError, 'committed metadata child requires a clean index'):
+            self._checkpoint_check(state, '--staged')
+
+    def test_v14_source_origin_and_two_metadata_paths_remain_exact(self):
+        state = self._checkpoint_fixture(version=14)
+        path = 'trillionnium/crates/trnm-control-plane/src/lib.rs'
+        state['ledger']['rows'][path]['origin_commit'] = state['previous']['commit']
+        with self.assertRaisesRegex(ValueError, 'current delta origin checkpoint differs'):
+            self._checkpoint_check(state, '--staged')
+        state['ledger']['rows'][path]['origin_commit'] = state['checkpoint']
+        self.git('reset', 'HEAD', '--', self._publication_markers(14)[1])
+        with self.assertRaisesRegex(ValueError, 'exact complete metadata index'):
+            self._checkpoint_check(state, '--staged')
 
     def test_checkpoint_missing_metadata_index_is_rejected(self):
         state = self._checkpoint_fixture()

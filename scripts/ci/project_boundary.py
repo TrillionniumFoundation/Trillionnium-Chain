@@ -198,6 +198,162 @@ PQ_V12_ENTRY_COUNT = 650
 PQ_V12_DELTA_PATHS = frozenset(['docs/audit/CELL_TRAJECTORY_CIRCUIT_AUDIT_20261227.md', 'scripts/ci/check_pq_current_source_successor_v12.py', 'scripts/ci/project_boundary.py', 'scripts/ci/test_pq_current_source_successor_v12.py', 'scripts/ci/test_project_boundary.py', 'scripts/dev_circuit_usefulness_readback.py', 'scripts/test_dev_circuit_usefulness_readback.py', 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs'])
 PQ_V12_EXACT_SOURCE_BLOBS = {'docs/audit/CELL_TRAJECTORY_CIRCUIT_AUDIT_20261227.md': '27ec71abbd84af688cf10fbccc652beaffdd845a', 'scripts/dev_circuit_usefulness_readback.py': 'cf45578f3f56897945d76fd939413fc04f15fd31', 'scripts/test_dev_circuit_usefulness_readback.py': '7f84dcaf003138b196f1de3050ae80e0026f19a1', 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs': '03e0b15cbfcb31d4c0666d523890a18f94588c47'}
 
+
+# V14 directly continues public V12. The unrelated unpublished V13 is not admitted.
+PQ_V14_SUCCESSOR = 'config/pon/pq-current-source-successor-v14.json'
+PQ_V14_REVIEW = 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V14.json'
+PQ_V14_CHECK = 'scripts/ci/check_pq_current_source_successor_v14.py'
+PQ_V14_TEST = 'scripts/ci/test_pq_current_source_successor_v14.py'
+PQ_V14_PATHS = (PQ_V14_SUCCESSOR, PQ_V14_REVIEW, PQ_V14_CHECK, PQ_V14_TEST)
+PQ_V14_PREVIOUS = {'commit': '7036395693dc3d8512d6fe15b41281c0254c8afe', 'tree': '75cb3be97c47080e2cadd2ce17acdd3b22778ce5', 'manifest_blob': '5efce7a9a563cbf090579b537a9909ff0105e2d4', 'manifest_sha256': 'e2abfa5455c6b9a956b8096ff3aeabe516d42a9ab8751045c42e5f4593029051', 'review_blob': '1ea818be8aedfa750586e539ca0a8e888159cb8d', 'review_sha256': 'bd2adff1119004e63aecfb251ef15f3f5b3fa9ec6f402473558609270721595c', 'current_delta_sha256': '715319a7c2afa1e85397969544a748e392e9af913e3d968b6ed75a2824645b61', 'exact_entry_count': 650}
+PQ_V14_ENTRY_COUNT = 721
+PQ_V14_DELTA_PATHS = frozenset(['docs/audit/20261227-consensus.md',
+ 'docs/audit/20261227-remote-refs.json',
+ 'docs/audit/20261227-repairs/deviation_bps_differential.py',
+ 'docs/audit/20261227-repairs/native-logs/control-plane-clippy.json',
+ 'docs/audit/20261227-repairs/native-logs/control-plane-clippy.log',
+ 'docs/audit/20261227-repairs/native-logs/control-plane-format.json',
+ 'docs/audit/20261227-repairs/native-logs/control-plane-format.log',
+ 'docs/audit/20261227-repairs/native-logs/control-plane-tests.json',
+ 'docs/audit/20261227-repairs/native-logs/control-plane-tests.log',
+ 'docs/audit/20261227-repairs/native-logs/oracle-clippy-after-metrics-fix.json',
+ 'docs/audit/20261227-repairs/native-logs/oracle-clippy-after-metrics-fix.log',
+ 'docs/audit/20261227-repairs/native-logs/oracle-complete-after-metrics-fix.json',
+ 'docs/audit/20261227-repairs/native-logs/oracle-complete-after-metrics-fix.log',
+ 'docs/audit/20261227-repairs/native-logs/oracle-format-after-metrics-fix.json',
+ 'docs/audit/20261227-repairs/native-logs/oracle-format-after-metrics-fix.log',
+ 'docs/audit/20261227-repairs/native-logs/oracle-large-baseline-pre-fix.json',
+ 'docs/audit/20261227-repairs/native-logs/oracle-large-baseline-pre-fix.log',
+ 'docs/audit/20261227-repairs/native-logs/oracle-metrics-after-fix-debug.json',
+ 'docs/audit/20261227-repairs/native-logs/oracle-metrics-after-fix-debug.log',
+ 'docs/audit/20261227-repairs/native-logs/oracle-metrics-after-fix-release.json',
+ 'docs/audit/20261227-repairs/native-logs/oracle-metrics-after-fix-release.log',
+ 'docs/audit/20261227-repairs/native-logs/oracle-metrics-pre-fix-debug.json',
+ 'docs/audit/20261227-repairs/native-logs/oracle-metrics-pre-fix-debug.log',
+ 'docs/audit/20261227-repairs/native-logs/oracle-metrics-pre-fix-release.json',
+ 'docs/audit/20261227-repairs/native-logs/oracle-metrics-pre-fix-release.log',
+ 'docs/audit/20261227-repairs/parameters.json',
+ 'docs/audit/20261227-repairs/repair-identity.json',
+ 'docs/audit/20261227-repairs/repair.patch',
+ 'docs/audit/20261227-repairs/result.json',
+ 'docs/audit/20261227-repairs/review.md',
+ 'docs/audit/20261227-storage-hepta.md',
+ 'docs/audit/20261227-system-audit.md',
+ 'docs/audit/20261227-throughput-cloud/README.md',
+ 'docs/audit/20261227-throughput-cloud/cloud_85_result.json',
+ 'docs/audit/20261227-throughput-cloud/cloud_85_source_manifest.json',
+ 'docs/audit/20261227-throughput-cloud/cloud_85_stderr.log',
+ 'docs/audit/20261227-throughput-cloud/cloud_85_stdout.log',
+ 'docs/audit/20261227-throughput-cloud/cloud_receipt.json',
+ 'docs/audit/20261227-throughput-cloud/colab_v12_throughput_readers.py',
+ 'docs/audit/20261227-throughput-cloud/local_reverification.json',
+ 'docs/audit/20261227-throughput-cloud/provider_stderr.log',
+ 'docs/audit/20261227-throughput-cloud/provider_stdout.log',
+ 'docs/audit/20261227-throughput.md',
+ 'docs/audit/20261227-validation/README.md',
+ 'docs/audit/20261227-validation/audit-source-integrity-controls.json',
+ 'docs/audit/20261227-validation/audit-source-integrity-controls.log',
+ 'docs/audit/20261227-validation/audit-workspace-cargo-metadata-observation.json',
+ 'docs/audit/20261227-validation/file-digests.json',
+ 'docs/audit/20261227-validation/pq-auth-functional-attempt01-observation.json',
+ 'docs/audit/20261227-validation/pq-auth-functional-attempt01.log',
+ 'docs/audit/20261227-validation/pq-auth-functional-attempt02-observation.json',
+ 'docs/audit/20261227-validation/pq-auth-functional-attempt02.log',
+ 'docs/audit/20261227-validation/source_inventory.json',
+ 'docs/audit/20261227-validation/storage-ci-contract.log',
+ 'docs/audit/20261227-validation/storage-current-bridge-native-observation.json',
+ 'docs/audit/20261227-validation/storage-current-bridge-native.log',
+ 'docs/audit/20261227-validation/storage-current-bridge-supported-native-observation.json',
+ 'docs/audit/20261227-validation/storage-current-bridge-supported-native.log',
+ 'docs/audit/20261227-validation/storage-model.log',
+ 'docs/audit/20261227-validation/storage-native-bep52-observation.json',
+ 'docs/audit/20261227-validation/storage-native-bep52.log',
+ 'docs/audit/20261227-validation/storage-python-observations.json',
+ 'docs/audit/20261227-validation/storage-reader-replay-v12-observation.json',
+ 'docs/audit/20261227-validation/storage-v12-replay-adoption-reader.log',
+ 'docs/audit/20261227-validation/storage-v12-replay-completion-reader.log',
+ 'scripts/ci/check_pq_current_source_successor_v14.py',
+ 'scripts/ci/project_boundary.py',
+ 'scripts/ci/test_pq_current_source_successor_v14.py',
+ 'scripts/ci/test_project_boundary.py',
+ 'trillionnium/crates/trnm-control-plane/README.md',
+ 'trillionnium/crates/trnm-control-plane/src/lib.rs',
+ 'trillionnium/crates/trnm-oracle/README.md',
+ 'trillionnium/crates/trnm-oracle/src/lib.rs',
+ 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs'])
+PQ_V14_EXACT_SOURCE_BLOBS = {'docs/audit/20261227-consensus.md': '74cf44a939f450204affaa717644f3ae552e01e1',
+ 'docs/audit/20261227-remote-refs.json': '9af7557605a465e102720fa94a78db1bbd7aa754',
+ 'docs/audit/20261227-repairs/deviation_bps_differential.py': '8eab2cc858e053104122dafbe5e288bdc8ab19b1',
+ 'docs/audit/20261227-repairs/native-logs/control-plane-clippy.json': '7a2309e846962c893ffb0426d3f9f5812e1e5cbe',
+ 'docs/audit/20261227-repairs/native-logs/control-plane-clippy.log': 'dc72024f9ef822448f5a087f7c269c1253b68133',
+ 'docs/audit/20261227-repairs/native-logs/control-plane-format.json': '1c79ec18ec65017a22484b7ef1c11feabd9867ff',
+ 'docs/audit/20261227-repairs/native-logs/control-plane-format.log': 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391',
+ 'docs/audit/20261227-repairs/native-logs/control-plane-tests.json': '21d201f422e60a6a48cfdad0df0a4ca2232f4458',
+ 'docs/audit/20261227-repairs/native-logs/control-plane-tests.log': '0681103b78295d056bb1f78a3c353d8c7ef4552b',
+ 'docs/audit/20261227-repairs/native-logs/oracle-clippy-after-metrics-fix.json': 'afd108e79f44fa276a680b5035cd80b61ca0b0dd',
+ 'docs/audit/20261227-repairs/native-logs/oracle-clippy-after-metrics-fix.log': 'cc22bc8e6490719a7391bc04fa5b83702ff4e6f5',
+ 'docs/audit/20261227-repairs/native-logs/oracle-complete-after-metrics-fix.json': '548820b19ba421cbf834b7c334c8b7d4a0467e1b',
+ 'docs/audit/20261227-repairs/native-logs/oracle-complete-after-metrics-fix.log': '2f4106a712f1e7aa253b8d1286295a700b72c92e',
+ 'docs/audit/20261227-repairs/native-logs/oracle-format-after-metrics-fix.json': 'ce98a30e8062b1ee8f4399cdbf486ae05607d220',
+ 'docs/audit/20261227-repairs/native-logs/oracle-format-after-metrics-fix.log': 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391',
+ 'docs/audit/20261227-repairs/native-logs/oracle-large-baseline-pre-fix.json': '9ccfb6d2c1c450ae71da0a08bd406ade9b8a4111',
+ 'docs/audit/20261227-repairs/native-logs/oracle-large-baseline-pre-fix.log': '07373cddb0885aaa01ecd7beeb1b3bedfc02206f',
+ 'docs/audit/20261227-repairs/native-logs/oracle-metrics-after-fix-debug.json': '738684d4506ff7ac4771f0df8162cdb4482c0c5e',
+ 'docs/audit/20261227-repairs/native-logs/oracle-metrics-after-fix-debug.log': 'cb1f076e0903367ec9615a5c7c7af5477af42fd7',
+ 'docs/audit/20261227-repairs/native-logs/oracle-metrics-after-fix-release.json': 'ad0299efbcd2369045a93b28cb6b26f472d27082',
+ 'docs/audit/20261227-repairs/native-logs/oracle-metrics-after-fix-release.log': 'ef88d4fff00cc18b4ce9052a97d7170a353d43bb',
+ 'docs/audit/20261227-repairs/native-logs/oracle-metrics-pre-fix-debug.json': 'fd8d423b42dd771f005b55e20863f6df6c219c31',
+ 'docs/audit/20261227-repairs/native-logs/oracle-metrics-pre-fix-debug.log': 'd005ccb1bdff4210d7fb33e9227d662c44ee2ddd',
+ 'docs/audit/20261227-repairs/native-logs/oracle-metrics-pre-fix-release.json': '7c4470502bda46a9f1dfafef072b328b41fb90d3',
+ 'docs/audit/20261227-repairs/native-logs/oracle-metrics-pre-fix-release.log': 'd848a29d0fbc15827e54a4b2e4a377789cddac61',
+ 'docs/audit/20261227-repairs/parameters.json': 'e16319ca6c749599d71889f4a8d077580a2ccf19',
+ 'docs/audit/20261227-repairs/repair-identity.json': '454cdcee43c4ea480d852d179991946bbd4490be',
+ 'docs/audit/20261227-repairs/repair.patch': '58a09b21c82bbbd26403d75e57d397c64664eebe',
+ 'docs/audit/20261227-repairs/result.json': 'f0dc0616be6cd1599248f8004ede8b89ff898b7d',
+ 'docs/audit/20261227-repairs/review.md': '4dd86191ea2e1adde004d722b2764f33277c10c3',
+ 'docs/audit/20261227-storage-hepta.md': 'd24004ecbe97a46b892e23ec482c7716ce445410',
+ 'docs/audit/20261227-system-audit.md': '557b5cd4655e8509271208ae75f189317529585f',
+ 'docs/audit/20261227-throughput-cloud/README.md': 'a1a53b740e98e12cf4d33127c88563764ef501d7',
+ 'docs/audit/20261227-throughput-cloud/cloud_85_result.json': 'a962f9b5e7eeec7937eaf4b62d1de680974345d2',
+ 'docs/audit/20261227-throughput-cloud/cloud_85_source_manifest.json': '31706d582b630badcfd2cb94a53c5a3308cc925b',
+ 'docs/audit/20261227-throughput-cloud/cloud_85_stderr.log': '267ae9d7618cc61701b482bcb4b47194c55de9d7',
+ 'docs/audit/20261227-throughput-cloud/cloud_85_stdout.log': '8fc85cf22c43051c37b48ea4d72ef74c161806df',
+ 'docs/audit/20261227-throughput-cloud/cloud_receipt.json': 'bbf05f55911557d0307f1476f7b170a223d0d8f7',
+ 'docs/audit/20261227-throughput-cloud/colab_v12_throughput_readers.py': '2a9c71e35448cc925ba8c89c4cf0476a5931bb51',
+ 'docs/audit/20261227-throughput-cloud/local_reverification.json': 'eeaf723c0763aeb5f276bd068772917ec1dd0723',
+ 'docs/audit/20261227-throughput-cloud/provider_stderr.log': 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391',
+ 'docs/audit/20261227-throughput-cloud/provider_stdout.log': '07e71ef04b84b4278091434ae0dbc6b75a0d4b87',
+ 'docs/audit/20261227-throughput.md': '8be8673a50a75725eff7f00e328590514f5fd950',
+ 'docs/audit/20261227-validation/README.md': 'a3ce991399ef0d01a723c80e12b2cb709e5b2bf3',
+ 'docs/audit/20261227-validation/audit-source-integrity-controls.json': '4b13eadd454407e4e109e09c05055cf3d463f560',
+ 'docs/audit/20261227-validation/audit-source-integrity-controls.log': '00b181ff4db9d6f3869d5bad02b99f2d97572309',
+ 'docs/audit/20261227-validation/audit-workspace-cargo-metadata-observation.json': 'bfc491d721b6c3d622c731d747f8eb9ef5dd1e48',
+ 'docs/audit/20261227-validation/file-digests.json': '34453f81586468516f143010fbc7de0126aa39bb',
+ 'docs/audit/20261227-validation/pq-auth-functional-attempt01-observation.json': '83dc031a3252889321ea6e06a4b6781389916773',
+ 'docs/audit/20261227-validation/pq-auth-functional-attempt01.log': '4a992d01c76fcb5b3dbdf6553514adddc4b5ca86',
+ 'docs/audit/20261227-validation/pq-auth-functional-attempt02-observation.json': '04720bbd5d36d7493393e3e6b47e9115db12b6db',
+ 'docs/audit/20261227-validation/pq-auth-functional-attempt02.log': 'e2b37cc6236254569b1357197c5c94a81a448c59',
+ 'docs/audit/20261227-validation/source_inventory.json': '126888e3092805d84f078c9f2841dfebe56bdaf0',
+ 'docs/audit/20261227-validation/storage-ci-contract.log': '5ece5b7bbcae28610e68b9c6588cfe51a25f99f3',
+ 'docs/audit/20261227-validation/storage-current-bridge-native-observation.json': 'f7237236d3da1e0374d41a2dbae6830a16302463',
+ 'docs/audit/20261227-validation/storage-current-bridge-native.log': 'e387cfef185dc419e7bd24d07841bbe1719f26a3',
+ 'docs/audit/20261227-validation/storage-current-bridge-supported-native-observation.json': '248ee2f19ab60db3fc76b9e98c51df466af0aba8',
+ 'docs/audit/20261227-validation/storage-current-bridge-supported-native.log': '96935d97ead72744efec62604a535fa57697ebbd',
+ 'docs/audit/20261227-validation/storage-model.log': 'e70f8d16a89cae0206bb4b416a33f7938cdda57b',
+ 'docs/audit/20261227-validation/storage-native-bep52-observation.json': '85c53450d5b38e42fb6716a1305cb2c3c2061208',
+ 'docs/audit/20261227-validation/storage-native-bep52.log': 'd702edb62223410f45fc2752d3083e3f744214d0',
+ 'docs/audit/20261227-validation/storage-python-observations.json': '58db4d3fde563cc6b4160d82b270cd6e1a59e980',
+ 'docs/audit/20261227-validation/storage-reader-replay-v12-observation.json': 'd175d9805e18a131af108569194ba873fce3e370',
+ 'docs/audit/20261227-validation/storage-v12-replay-adoption-reader.log': '3dc05d6b264a3c096a6027c12f23865011efbe03',
+ 'docs/audit/20261227-validation/storage-v12-replay-completion-reader.log': '2f7a750c6899eef4c2f341601a623852acd27aac',
+ 'trillionnium/crates/trnm-control-plane/README.md': 'dee421fb64ffbe224b44315ce77e8278e31b1df4',
+ 'trillionnium/crates/trnm-control-plane/src/lib.rs': '4760ad93a357b05f10afd2e82d0efc1cd0b3d461',
+ 'trillionnium/crates/trnm-oracle/README.md': 'b69bf61b064f193ccfd5cbd6b6cd326d1270bc47',
+ 'trillionnium/crates/trnm-oracle/src/lib.rs': 'c2c44ebd875deafb49e18b3b147c8769c1742faa',
+ 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs': '936b362ee113ae924057ada9e682f4929f4446b5'}
+PQ_V14_SELF_SOURCE_PATHS = frozenset((PQ_V14_CHECK, PQ_V14_TEST,
+    'scripts/ci/project_boundary.py', 'scripts/ci/test_project_boundary.py'))
+
 PQ_V3_PREVIOUS = {
     'commit': 'f75653064f39ad954fff69477589c82ded9c86db',
     'tree': '0480ff44b29cea352cc5c528435a3a62d224a89b',
@@ -419,7 +575,14 @@ def require_pq_source_pins(mode, head):
     marker_pattern=rb'(?:config/pon/pq-current-source-successor-v|docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V|scripts/ci/(?:check|test)_pq_current_source_successor_v)([0-9]+)\.(?:json|py)'
     for path in entries:
         marker=re.fullmatch(marker_pattern,path)
-        fail_unless(marker is None or int(marker[1])<=12,'unsupported future publication marker')
+        fail_unless(marker is None or int(marker[1])<=12 or int(marker[1])==14,
+                    'unsupported future publication marker')
+    current_v14 = any(path.encode() in entries for path in PQ_V14_PATHS)
+    if current_v14:
+        fail_unless(all(path.encode() in entries for path in PQ_V14_PATHS),
+                    'incomplete explicit v14 publication paths')
+        fail_unless(all(path.encode() in entries for path in PQ_V12_PATHS),
+                    'v14 previous v12 publication paths absent')
     current_v12 = any(path.encode() in entries for path in PQ_V12_PATHS)
     if current_v12:
         fail_unless(all(path.encode() in entries for path in PQ_V12_PATHS),
@@ -597,6 +760,29 @@ def require_pq_source_pins(mode, head):
         prior=json.loads(old_v11_manifest_raw,object_pairs_hook=unique)
         prior_review=json.loads(old_v11_review_raw,object_pairs_hook=unique)
         version,successor_path,review_path='v12',PQ_V12_SUCCESSOR,PQ_V12_REVIEW
+    if current_v14:
+        fail_unless(regular_oid(PQ_V12_SUCCESSOR)==PQ_V14_PREVIOUS['manifest_blob'] and
+                    regular_oid(PQ_V12_REVIEW)==PQ_V14_PREVIOUS['review_blob'],
+                    'v14 frozen previous v12 manifest/review differs')
+        old_v12_manifest_raw=git_bytes('cat-file','blob',regular_oid(PQ_V12_SUCCESSOR))
+        old_v12_review_raw=git_bytes('cat-file','blob',regular_oid(PQ_V12_REVIEW))
+        fail_unless(hashlib.sha256(old_v12_manifest_raw).hexdigest()==PQ_V14_PREVIOUS['manifest_sha256'] and
+                    hashlib.sha256(old_v12_review_raw).hexdigest()==PQ_V14_PREVIOUS['review_sha256'],
+                    'v14 frozen previous v12 raw identity differs')
+        fail_unless(type(PQ_V14_ENTRY_COUNT) is int and
+                    PQ_V14_ENTRY_COUNT>PQ_V14_PREVIOUS['exact_entry_count'] and
+                    type(PQ_V14_DELTA_PATHS) is frozenset and bool(PQ_V14_DELTA_PATHS) and
+                    type(PQ_V14_EXACT_SOURCE_BLOBS) is dict and bool(PQ_V14_EXACT_SOURCE_BLOBS),
+                    'v14 source binding is not frozen')
+        fail_unless(PQ_V14_SELF_SOURCE_PATHS<=PQ_V14_DELTA_PATHS and
+                    set(PQ_V14_EXACT_SOURCE_BLOBS)==PQ_V14_DELTA_PATHS-PQ_V14_SELF_SOURCE_PATHS and
+                    not {PQ_V14_SUCCESSOR,PQ_V14_REVIEW}&PQ_V14_DELTA_PATHS and
+                    all(type(blob) is str and re.fullmatch('[0-9a-f]{40}',blob)
+                        for blob in PQ_V14_EXACT_SOURCE_BLOBS.values()),
+                    'v14 frozen source scope is inconsistent')
+        prior=json.loads(old_v12_manifest_raw,object_pairs_hook=unique)
+        prior_review=json.loads(old_v12_review_raw,object_pairs_hook=unique)
+        version,successor_path,review_path='v14',PQ_V14_SUCCESSOR,PQ_V14_REVIEW
     if current_v3 or regular_oid(PQ_CORPUS) == PQ_PREDECESSOR or PQ_SUCCESSOR.encode() in entries:
         successor = read_json(successor_path)
         fail_unless(successor.get('schema') == 'trnm-pq-current-source-successor-'+version and
@@ -617,14 +803,16 @@ def require_pq_source_pins(mode, head):
         fail_unless(type(changes) is dict and type(new) is dict and type(rows) is dict and
                     set(changes) <= set(pins) and not set(new) & set(pins) and
                     set(rows) == set(changes) | set(new), 'invalid successor coverage')
-        if current_v12 or current_v11 or current_v10:
-            current = 12 if current_v12 else (11 if current_v11 else 10)
+        if current_v14 or current_v12 or current_v11 or current_v10:
+            current = 14 if current_v14 else (12 if current_v12 else (11 if current_v11 else 10))
+            previous_version = 12 if current_v14 else current-1
             prior_identity,exact_count,exact_paths,exact_donors = {
                 10:(PQ_V10_PREVIOUS,PQ_V10_ENTRY_COUNT,PQ_V10_DELTA_PATHS,PQ_V10_EXACT_SOURCE_BLOBS),
                 11:(PQ_V11_PREVIOUS,PQ_V11_ENTRY_COUNT,PQ_V11_DELTA_PATHS,PQ_V11_EXACT_SOURCE_BLOBS),
                 12:(PQ_V12_PREVIOUS,PQ_V12_ENTRY_COUNT,PQ_V12_DELTA_PATHS,PQ_V12_EXACT_SOURCE_BLOBS),
+                14:(PQ_V14_PREVIOUS,PQ_V14_ENTRY_COUNT,PQ_V14_DELTA_PATHS,PQ_V14_EXACT_SOURCE_BLOBS),
             }[current]
-            fail_unless(set(successor)==set(prior)|{'previous_v'+str(current-1)} and
+            fail_unless(set(successor)==set(prior)|{'previous_v'+str(previous_version)} and
                         set(ledger)==set(prior_review), version+' unknown or missing metadata fields')
             fail_unless(all(successor.get(key)==prior.get(key) for key in
                             ('historical_corpus_commit','historical_corpus_blob',
@@ -637,9 +825,9 @@ def require_pq_source_pins(mode, head):
             envelopes = {2:PQ_V3_PREVIOUS,3:PQ_V4_PREVIOUS,4:PQ_V5_PREVIOUS,
                          5:PQ_V6_PREVIOUS,6:PQ_V7_PREVIOUS,7:PQ_V8_PREVIOUS,
                          8:PQ_V9_PREVIOUS,9:PQ_V10_PREVIOUS,10:PQ_V11_PREVIOUS,
-                         11:PQ_V12_PREVIOUS}
+                         11:PQ_V12_PREVIOUS,12:PQ_V14_PREVIOUS}
             fail_unless(all(successor.get('previous_v'+str(v))==envelopes[v]
-                            for v in range(2,current)),
+                            for v in range(2,previous_version+1)),
                         version+' previous frozen envelope identity differs')
             fail_unless(len(changes)+len(new)==exact_count and not set(changes)&set(new),
                         version+' exact current entry count differs')
@@ -669,7 +857,7 @@ def require_pq_source_pins(mode, head):
                         all(v is False for v in successor['qualification'].values()),
                         version+' qualification promotion refused')
             require_review_receipts(ledger,prior_review,delta,fail_unless)
-            if current_v12 or current_v11:
+            if current_v14 or current_v12 or current_v11:
                 executed='scripts/ci/project_boundary.py'
                 raw_executed=(ROOT/executed).read_bytes()
                 executed_oid=hashlib.sha1(b'blob '+str(len(raw_executed)).encode()+b'\0'+raw_executed).hexdigest()

@@ -1,0 +1,2198 @@
+{
+  "schema": "trnm-system-audit-remote-refs-v1",
+  "observed_date": "2026-12-27",
+  "observation_timezone": "America/New_York",
+  "scope": "GitHub API branch inventory; not a source or execution qualification",
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "branch_count": 435,
+  "branches": [
+    {
+      "name": "audit/chain-paired-qualification-20261201-fadf",
+      "sha": "5e46d72b33532aada6623ab522f4d270c3c5082e",
+      "protected": false
+    },
+    {
+      "name": "audit/chain-pressure-readback-20261201-fadf",
+      "sha": "afe1210d54f98c413c2c92d93b014d24d66ef090",
+      "protected": false
+    },
+    {
+      "name": "audit/chain-selected-readout-20261128-5bdf",
+      "sha": "dd6f8e1ed86fb0f850cd9f52aeb6b5baed0438b1",
+      "protected": false
+    },
+    {
+      "name": "checkpoint/chain-owned-recovery-20261130-f84b",
+      "sha": "00c9afee30543d2ad3f995b1948c25d2f10292a4",
+      "protected": false
+    },
+    {
+      "name": "chore/chain-repo-cleanup-20261225",
+      "sha": "cee6a897fad85fc5f63255931187d2e9627d493a",
+      "protected": false
+    },
+    {
+      "name": "chore/chain-rust-unify-20261117",
+      "sha": "8d229a183083c407720e280fa57642d7186c8cac",
+      "protected": false
+    },
+    {
+      "name": "dependabot/cargo/trillionnium/cc-1.11.2",
+      "sha": "acdd5bc2dc9b68243d854567ea540fdfabb66c70",
+      "protected": false
+    },
+    {
+      "name": "dependabot/cargo/trillionnium/clap-4.6.8",
+      "sha": "b76f39dfecf1037a23ea5629d40da550e9739aa0",
+      "protected": false
+    },
+    {
+      "name": "dependabot/cargo/trillionnium/thiserror-2.0.21",
+      "sha": "b1c3616b44144571347bc49c947eff319db92552",
+      "protected": false
+    },
+    {
+      "name": "dependabot/github_actions/actions/download-artifact-8.0.2",
+      "sha": "f9e4d8e85e38c5138c5672e037e05d721bc3994a",
+      "protected": false
+    },
+    {
+      "name": "dependabot/github_actions/actions/setup-python-7.1.0",
+      "sha": "5b8a1fea1181b28147d388dd7e35cf5a5b501ad9",
+      "protected": false
+    },
+    {
+      "name": "dependabot/github_actions/actions/upload-artifact-7.0.2",
+      "sha": "0701a9528f0d928a1c919b744274bd65a456bf59",
+      "protected": false
+    },
+    {
+      "name": "dependabot/github_actions/github/codeql-action/analyze-4.39.3",
+      "sha": "4742ba6fca188bb661f84c0b85f664454d989626",
+      "protected": false
+    },
+    {
+      "name": "dependabot/github_actions/github/codeql-action/init-4.39.3",
+      "sha": "8e2ac350860e7dc3e37fb9faa17b254a2409c545",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-bep52-historical-geometry-replay-20261226",
+      "sha": "e2adc85d9645951094f8048fb228a4f6dfad007e",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-bounded-credit-current-usage-20261226",
+      "sha": "b2f9d02d538918ba73429dffa3e87038fbeba002",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-bounded-v6-credit-source-links-20261226",
+      "sha": "742b40df3075168cc0032f7dc7ab5c6953ae758c",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-cell-online-review-20261213-f14e",
+      "sha": "eaa41d970db3858e153211c3082ecb6fc032641c",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-cell-task-computation-qualification-20261201-fadf",
+      "sha": "ee2d70833cb33011f60b211820cf884ab393b8e8",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-cookie-observation-20261201-fadf",
+      "sha": "630e9cea6e36359ff47c621bf3d93809013d9257",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-cost-json-qualification-20261201-fadf",
+      "sha": "10f3122ffc841080ce55b7beec07716111511280",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-credit-moments-20261214-0edf",
+      "sha": "19e98619ca6f7013e405c0ae0e4a966b61a177f5",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-current-audit-20261220-35662",
+      "sha": "589ab71bdbfe1ee3d35c11f1072c8f01918fcea7",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-current-storage-and-two-v6-profiles-20261226",
+      "sha": "49d1094082a03cd8521988acf19ba710ff319255",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-executed-deltas-f0-20261118-2e9b",
+      "sha": "cb04bbd5d29f839980f5c90bfcda621f9a6a490c",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-historical-budget-v4-reader-20261226",
+      "sha": "32403026a6785ed454d55a3477dc84dd9ddc37bd",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-methodology-evidence-20261215-0edf",
+      "sha": "f0d83857515d28cfb158426523d47f4753d8b8ea",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-native-cohort-20261201-fadf",
+      "sha": "30d05adb11813d010adcbef30bd94c7e303b0202",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-native-operation-readback-f0-20261119-2e9b",
+      "sha": "f0a8364118df01113c14d6a81fbb6fdb6210e4ff",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-native-owned-append-f0-20261119-2e9b",
+      "sha": "ea356c57bc8ae8e69bc48fe6d7e1496afca3e3da",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-native-root-body-delay-f0-20261119-2e9b",
+      "sha": "f088f1d4f8a50aff0c5ecd465480b2aeee6e5e94",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-original-admission-span-readback-v1-20261226",
+      "sha": "938dd9dac7c39b9cfc722f0b4892b78a7a796c13",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-pft-negative-cost-20261129-c157",
+      "sha": "c5988fd2567c12869680d64c0f57b229af34c4eb",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-real-owner-gate-evidence-20261128",
+      "sha": "eec79022fabfcc44da90440810aa76d929505201",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-record-frontier-f0-20261118-2e9b",
+      "sha": "8d8e50e4256c1f4a5e0bcaa6dfb4d0e19eb5510f",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-record-graph-f0-20261118-2e9b",
+      "sha": "e2c2f4b7f7066357fa0ad4b5af09858c7caacad8",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-retained-ordinary-storage-methods-20261226",
+      "sha": "698c0dfa824ae4c7cfce6f98894e27594d3b6606",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-selected-owner-validation-records-20261128",
+      "sha": "7e83e547e5acc3f56ff0daf4c4e5f97d0a8a07e1",
+      "protected": false
+    },
+    {
+      "name": "docs/chain-storage-current-profiles-20261220-35662",
+      "sha": "4922a13bfd0573c6a0a817d0c0124453d052e2e5",
+      "protected": false
+    },
+    {
+      "name": "dot/bep52-original-release-window-geometry",
+      "sha": "6345510891f9e2018f481ed522c79ec580aad719",
+      "protected": false
+    },
+    {
+      "name": "dot/cell-private-current-requalification-20261226",
+      "sha": "793a036f03148ec81eb78e9a084d38983b1502e7",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-527-isolated-research-source-20261226",
+      "sha": "06c048d8ae8708727a723793749dd2a6bd100698",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-981-original-experiment-source-only-20261226",
+      "sha": "fce98947bf1c8ac6b4cee6ecf7a67289c7780ac6",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-cell-handoff-elf-fixture-20261226",
+      "sha": "635355e8f64115bfbf16dab5e4c7f4aa84bb1467",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-cpu-v2-v3-ordinary-ancestry-20261226",
+      "sha": "ea97c13de103b02df5806c761b62b1eac2d502ca",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-current-bep52-ordinary-guide-20261226",
+      "sha": "85787ca6ac8ba0bc31e46fbaa35aa3e5c1fa4729",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-current-cpu-v2-research-control-20261226",
+      "sha": "ec81e12552004dfb854fcb6af4e7f3936a25a22f",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-four-recovered-source-controls-ci-20261226",
+      "sha": "19bd09dc72370450e6ce728fe2fb1ee749d6064e",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-hia-bench-original-path-carrier",
+      "sha": "b6d4225a26b7853da8c261ee9929e839b5dcfe1a",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-hia-component-artifact-boundary",
+      "sha": "72ca5a75df273a1a71f3d6c55e1d0e671f7a74f1",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-llm-source-closure-fixture-20261226",
+      "sha": "207221454baff6a84b5e45755b6dbb54e51c1124",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-ordinary-strict-json-control-20261226",
+      "sha": "251efed262e3212a710f38e2d18bc832f44120f9",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-ordinary-tail-confidence-20261226",
+      "sha": "6da1280ba0d0631caadf9b3408ec2d88f2f9070a",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-original-clustered-usefulness-source-only-20261226",
+      "sha": "be2ba39ed9f503eb01179ef7729a8ec78d116e32",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-original-history-cpu-gate-20261226",
+      "sha": "246c456bf35d45bc2ced8975a650a5e9a80188d6",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-original-joint-receipt-ancestry-20261226",
+      "sha": "f0c92c97dee9dbce545e521bcdc10f3a86c5b7a6",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-original-v2-retained-panel-research-source-20261226",
+      "sha": "1d57b9453e0d2e0a4c3ef91a9fbb6e93048d0922",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-payload-metadata-inventory",
+      "sha": "e44d56812fb27b714d4912ec5a6eacc6b4470860",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-pft-synthetic-readers-research-20261226",
+      "sha": "841897485cc217b5fd2948e1ca76d2fdd0c3d81d",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-r8-r9-independent-research-source-20261226",
+      "sha": "56ed795d1039ed97e4955b2498285503ebd84f67",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-retained-repack-component-original-20261226",
+      "sha": "04dc35eb5858f7c3cc29320c37213a51a2e481b4",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-6b9-format-20261226",
+      "sha": "7b52a49637b931be67f3238222e9071991451a15",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-bep52-checked-cas-control-20261226",
+      "sha": "1b4b9c8bd59ed77f78ec8235b57023dc1d291c10",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-bep52-choke-deadline-20261226",
+      "sha": "e48975a219ffc71266e3fb70cd9fe1176409bf97",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-bep52-interop-observer-20261226",
+      "sha": "b13e4522fa727f42541c69fe6077c9af2697afd8",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-bep52-loader-metadata-20261226",
+      "sha": "938cfd9b1e3489a8f655b56aaf2e8c7f656d7e26",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-bep52-matched-io-20261226",
+      "sha": "bd48b48987be4b2a1766dd39e95efc4762a63fb8",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-bep52-member-schedule-20261226",
+      "sha": "1ba1bcb90c946a24649f5a123ff49bcfe310ab09",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-bep52-normal-diagnostics-20261226",
+      "sha": "010729aa09534ed8c0ba8842e1b6e7e24a6e5da0",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-bep52-observation-strict-20261226",
+      "sha": "b4bd0b8aeb2061940b22df4ecb682b5bbdf64bf7",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-bep52-rarity-scheduling-20261226",
+      "sha": "53e0c6bdfda54476b637f050af35e602f0d4abb2",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-bep52-ready-quantum-20261226",
+      "sha": "1b448700c5e159be3161353f99643afb5e44fb52",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-bep52-release-cli-source-port-20261226",
+      "sha": "7e7428cde5f9d67cab42079dce12ff92e482f3af",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-bep52-release-dht-20261226",
+      "sha": "dea49f79b6e4baa9e5dfaa00368980c8133a574b",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-bep52-roster-source-20261226",
+      "sha": "2b135e85e8fae4b53aafa046e6369d8d6f0c815e",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-bep52-schedule-wait-20261226",
+      "sha": "71c09b3ff82087035c05b685ede15c0fed100f58",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-bounded-general-pack-20261226",
+      "sha": "ef676aee15c9a296aac923b79493b6f5c02b450d",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-cargo-four-branch-merge-20261225",
+      "sha": "9093a7d0f9813863d225bc6edbb9bac0158a4957",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-cell-development-succession-20261225",
+      "sha": "d9083dd15359da3abf3c2d81c0f2f01291aeaf38",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-cell-task-development-current-main-20261225",
+      "sha": "c8fdf60a625999d00c3b45f0cd60c32bb3e35ab6",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-codeql-20261226",
+      "sha": "57a2f4a71a573c8aa6a34caa3819830a9a9484bf",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-current-pq-source-review-20261226",
+      "sha": "d1d043b63d03e3777a6036cb4295aaa8140638f1",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-current-required-gate-repairs-20261226",
+      "sha": "830e4636f91612a97951a0e4c071d361817710f8",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-custody-resource-adversarial-20261226",
+      "sha": "5a22ffd90606670e076182252951f71f801d7c82",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-custody-resource-envelope-20261226",
+      "sha": "057e55cce94ba4acd58b19c89978af6f7b442897",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-eight-branch-maintenance-succession-20261225",
+      "sha": "6b9de63e890dee32e15f284adfe3bd02fa6da7b0",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-fa757-native-inventory-20261226",
+      "sha": "16eea758f721c4f1c81845454b77b7e9995db826",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-five-verified-scope-combined-20261225",
+      "sha": "0f3ce34ea1b12915a7ac7bffc5d267d19a59bf95",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-maintenance-lock-alignment-20261225",
+      "sha": "91661beac4402654cad6d4180b4226a6f2bdf275",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-metered-storage-source-owner-20261226",
+      "sha": "334517c8b7ec79c36f1a2b1a835f6bc1130954d5",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-original-ancestry-next5-20261226",
+      "sha": "91fa7f9b46085e0de5ac86ec05570e65043acc80",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-original-ancestry-next6-20261226",
+      "sha": "953114a9050953d57919ac002bd0c17dc15dfae1",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-original-r21-ancestry-20261226",
+      "sha": "754ca58791f109178b649533ce21f4c74fdd03de",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-paged-parser-synthetic-fixture-20261226",
+      "sha": "8c49c5f23e1421f75137a986254eafd1a62b16d7",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-paid-fixture-codeql-compose-20261226",
+      "sha": "bf7ab7c08c36ecc4602c0454c755f6370709ba23",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-partial-release-observer-20261226",
+      "sha": "eb1afb3e79914373a9df4f2199849ea41bf82944",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-partial-release-source-20261226",
+      "sha": "c8a6c91d263a21646b5e1078ba1e7c9a5d551ca5",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-pq-current-successor-20261226",
+      "sha": "4fd2ec211c08fd45a96ebb8008186427309a29a5",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-production-donor-mac-portability-20261226",
+      "sha": "a00037cc750d4dae49ae1cb5ff1364910f26609c",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-qualified-aggregate-next2-20261226",
+      "sha": "fa05dd75f36d77383e0fc600a974b5e2063e31f2",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-qualified-aggregate-next3-20261226",
+      "sha": "b01104b91866dd867f689b13a083b66c45ccb2fb",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-qualified-aggregate-next4-20261226",
+      "sha": "f75653064f39ad954fff69477589c82ded9c86db",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-qualified-aggregate-next-20261226",
+      "sha": "9bcac6eb633cf0b255fd6fb94cd0eb2d4b725445",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-rarity-actual-common-request-fixture-20261226",
+      "sha": "28083a037c415f146809184bc5789f2a76ce8dd8",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-residency-observer-port-20261226",
+      "sha": "64089c6fb12c8cb8cd2fc4126ca8cf6df81bc138",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-retention-cpu-test-port-20261226",
+      "sha": "753665c34324666301848f26210d6eee82fe7aa4",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-seven-branch-learning-test-succession-20261225",
+      "sha": "df192d0dafad832cb32698e4d403c0678f15a0e9",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-strict-json-integer-20261226",
+      "sha": "26aa4ff486fbb15284b7ec82f87a2b160a938e48",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-rust-unify-current-main-20261225",
+      "sha": "1d27435734a8c53dc4824530ff9b0125f6010f3c",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-smollm-current-cpu-v3-research-control-20261226",
+      "sha": "67d7bbfe09ecfb3db35f2461f6c2cf4ae30c3b8b",
+      "protected": false
+    },
+    {
+      "name": "dot/chain-utility-aaf-ancestry-ordinary-20261226",
+      "sha": "cbd79522321b406e90e3846b0318d2343fdebab0",
+      "protected": false
+    },
+    {
+      "name": "dot/hepta-owned-head-authored-admission-controls-20261226",
+      "sha": "2f1b4d3b166ca20980619d96ac1e6816ba0ff85a",
+      "protected": false
+    },
+    {
+      "name": "dot/paired-loop-bidirectional-namespace-regression-20261226",
+      "sha": "cb1ae7963ae1f8c56dba3c4f7c9bf959b959a283",
+      "protected": false
+    },
+    {
+      "name": "dot/pft-raw-statistics-synthetic-relation-20261226",
+      "sha": "ee05baf402d81619965e53445aac02d212a9b2b1",
+      "protected": false
+    },
+    {
+      "name": "evidence/chain-original-records-20261118-392934",
+      "sha": "0f152b34ae7b4c406cbd9adf84ab23a8bb638586",
+      "protected": false
+    },
+    {
+      "name": "feat/hia-q24-residual-native-20261202-48de",
+      "sha": "ddd93bd390caed42952809ef09cba975a0ba95b9",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-bep52-v2-compose-20261212",
+      "sha": "120028cc1ec2212e714c9db599973da88e0c73ef",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-cas-buffer-reuse-20261220",
+      "sha": "22221d7b09148d8a1a145f853d28135c086acbc7",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-cell-independent-utility-20261226-e175",
+      "sha": "9b22925288319322929c75947a626235accadc17",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-cell-routing-evidence-20261226-528c",
+      "sha": "00fe72e250e3745c6d1a20eba01783b82900ee91",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-cell-utility-20261224-e814",
+      "sha": "86313805cdf325a48336e54c20fcd14b92fe92ca",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-ci-reviewed-register-ingress-r21-20261219-8d0f",
+      "sha": "333100a43639326f7156956f85d10717521e1aec",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hepta-head-replay-20261207-5ff3",
+      "sha": "3db98d56c31e74bdd893ec78cf84ef8da7c1233b",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hepta-live-owned-target-20261207-5ff3",
+      "sha": "b1b0bf48c0b37cd2c115c8c8fadb3a444013794d",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hepta-owned-process-20261207-5ff3",
+      "sha": "ed6f5b661a7c73d884a7f88b83ae39a02d1438c2",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hepta-prospective-intake-20261207-5ff3",
+      "sha": "e3dced9803e91d8a3f98c0f573fe3d276d3a864d",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hepta-retained-panel-20261207-5ff3",
+      "sha": "f793bf02857013216904d7cb7d8d36651d619a6b",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hepta-revoke-native-20261212",
+      "sha": "c8cdaf300e5d690c890e6811e90ad783f03c8763",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-dot-native",
+      "sha": "25e42624b2f0c804017ffd6e3c2a3254bfaf921c",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-m04-direct-arm64-913b",
+      "sha": "453fdc4fd88f02f4cf61ea68dd5570372fa865b7",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-native",
+      "sha": "e4ac30788ab2a9f9e3d7d42ef3dae6e65a05d2f9",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-native-arm64-direct-913b",
+      "sha": "2c5bb70f5b6f5eeacf8902cd44a0b8482e5689b6",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-native-joint17-913b",
+      "sha": "80aa9d3fc145a498acbaf0983037c17544de3392",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-native-value-ports",
+      "sha": "8e2b4f47b1f5e61f3d10827b38b37bed3d68f3b9",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-node-directory-sync-aarch64-913b",
+      "sha": "45250a5fc68605228cd8ecf617233ae593b6b243",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-node-init-cargo-arm64-913b",
+      "sha": "3b20b291f4033508f4a328b9ad79e193a2f137cd",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-node-init-io-arm64-913b",
+      "sha": "a7dfe25aa5fd7d473932dbb336f2954d5990ab41",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-node-init-validation-aarch64-913b",
+      "sha": "3eae20fd29ee3601ec5b2057d6bd922681626909",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-node-socket-arm64-913b",
+      "sha": "be9a2417ae5bc0638852ed587a454a096abe9538",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-node-tcp-frame-913b",
+      "sha": "522e729180abc9dd8bfc4af3b3a24a5d899d6883",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-node-worker-combined-x64-913b",
+      "sha": "9e081861ec1b6eccb6c6ff6fb828c2f2fb64dfa4",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-optimized-storage-qualifier-20261116-v8",
+      "sha": "4e1c1ada42f3b8fea854e2338dd09435df257cad",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-ack-arm64-913b",
+      "sha": "74e9f0dbff721f79921ff39d0626f43d0eeb0ecf",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-ack-cargo-arm64-913b",
+      "sha": "49d2cb21c78f9417e7b0dec5f64845d538136ae8",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-clock-arm64-913b",
+      "sha": "57c29b66ab14d73fd86d348751b66be158fc6e8b",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-combined-arm64-913b",
+      "sha": "cec8cf560a2c4e4f3b90593f84a82670e425f4ab",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-direct-arm64-913b",
+      "sha": "8ed8287dbbb5ccdaa9a1f1252d512fc1f9c67096",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-file-arm64-913b",
+      "sha": "21995f4b9dcc7da5b337e28fc4dfec5b392515e1",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-file-stdio-arm64-913b",
+      "sha": "119dbfb863d1a8c02f791fc336620bf3e2880f18",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-ingress-flush-update-arm64-913b",
+      "sha": "15c84f8210f9e55fb0a1c215c7fc62c82cd1cb00",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-ingress-flush-update-cargo-arm64-913b",
+      "sha": "1370857a6d2b3d75b2a1db44860f499e8ea9d46b",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-ingress-snapshot-arm64-913b",
+      "sha": "7f251cd637f4a20a279efa1452b9a4b58115a722",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-ingress-snapshot-cargo-arm64-913b",
+      "sha": "4feb3e84a070651ffebc225e588f90ecc977217a",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-ingress-static-arm64-913b",
+      "sha": "f7ef28d9a3e58a2ebad7f5f7b0846e0d8df80a83",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-journal-lock-arm64-913b",
+      "sha": "8dbb3b9e97e640a3820d890f10f320bbedd1c07c",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-journal-replace-arm64-913b",
+      "sha": "6684db5db2f428fbbdbba74cd028b68d4d5900f0",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-journal-replace-static-arm64-913b",
+      "sha": "bd3be27517db3f92de07a059d20dd6ef3e88b30d",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-journal-write-arm64-913b",
+      "sha": "21be5bd8fb62d598d8cc9594cfafc6ada7dfd980",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-log-arm64-913b",
+      "sha": "02b71a0b98d5b0600b30108201cd1c7c27145034",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-log-cargo-arm64-913b",
+      "sha": "bc52cc732def54b2232ebc21377bb587f4646fc4",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-native-owner-913b",
+      "sha": "31872646121bd1ce7d629d6497189b9d407b27f4",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-native-owner-7704-913b",
+      "sha": "ac1242a6b981de88a30712cebfeed93b99da61dd",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-process-aarch64-913b",
+      "sha": "425d08281c21271f076ff2086a20b7f7161bc0b5",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-process-io-913b",
+      "sha": "3abe0e31bfd8ec4e59f4533bcf03c056447bea00",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-process-io-b4d-913b",
+      "sha": "903b39b206d1f1f738482becb837db3786c5046a",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-task-lock-arm64-913b",
+      "sha": "4686142cd6e482d9d397927aa21db425a922deb7",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-task-lock-static-arm64-913b",
+      "sha": "d386a8c216b707c839871249a5dd94cb9aae5956",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-task-lock-static-arm64-913b-artifact-transfer",
+      "sha": "0568bc5829649e353bf1d1099d959d544298a9a3",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-task-lock-wide-cargo-arm64-913b",
+      "sha": "0eb6bf82f17254a2d7808cc378d242ffe43748e5",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-task-log-combined-arm64-913b",
+      "sha": "65fffd6dcb332e5c0a4d522a2d8d6a73e6e5d1b7",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-hia-worker-task-log-flush-arm64-913b",
+      "sha": "c8fea38ea26d16dbd578c8ed62361b92d5578b5d",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-inline-trained-source-exposure",
+      "sha": "ec441313202e296733402a2bdcefe9027a9ccf27",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-native-learning-contract",
+      "sha": "331a848afdb03b7907889bb17565a848b401a8c2",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-normal-phase-observer-20261220",
+      "sha": "aabf93dab25f7d643cf84f297d6a5458418ee67a",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-observer-single-condition-20261221-4dcd2e",
+      "sha": "1063f4d8a3a7fb0f45c2d086225c8dbdeafbecdc",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-observer-trace-20261220-9bf684",
+      "sha": "b1b168ca61d4b03aae12a4639d8c226d79066f09",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-offline-circuit-evaluation",
+      "sha": "85bccef27bef7437cb7408c54f74f7c5dc96929e",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-paired-intake-evaluation",
+      "sha": "bb70d5ea58c65b355678552065ce32e5edcd8369",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-paired-score-readback",
+      "sha": "6d112e0be6185c9a9cad15af7dcc4719b2109892",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-prepare-learning-request",
+      "sha": "105175d7b0f266be611020b540150c63cf910f5c",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-private-consumer-v3-qualified",
+      "sha": "e43ee4908eb636b0f8235f061b1b902065fedff3",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-private-ingress-carrier-v1-qualified",
+      "sha": "e03431c12734e4b9344eb6b63022ee9d8144053f",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-private-ingress-carrier-v4-qualified",
+      "sha": "5f0d6e4278769dd89ddae4057ecb586ecf11a407",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-private-ingress-replace-flush-lock-ack-log-v6-qualified",
+      "sha": "885d8fd75f5ba0f57a71e464ed05eeec1f2f27b4",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-private-ingress-replace-flush-lock-ack-v5-qualified",
+      "sha": "c311b6f8a6b2c984f83c8100c24f50d257670b89",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-private-ingress-replace-flush-lock-v4-qualified",
+      "sha": "f32d47f808f633f4986e593a943273accab45bbf",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-private-ingress-replace-flush-v3-qualified",
+      "sha": "b526c4a926495b57e513af9b50ad9e9ceef87f60",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-private-ingress-replace-v2-qualified",
+      "sha": "2a55dee596c95a1d822b0c7ed92724c7e169055d",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-private-ingress-v1-qualified",
+      "sha": "cb3df368e0af9cf09b2522e5e96d27b2b0400883",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-private-selected-source-v1",
+      "sha": "5100914df8a8cee1ac5396688b4f77b5f2d2b322",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-private-v6-worker-candidate",
+      "sha": "73515e91f678af2e34844b356b373f1a37999f41",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-public-history-evaluation",
+      "sha": "bbf31291231f59c517c52273465643a8cc3913d9",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-release-capacity-audit-20261226-b284",
+      "sha": "5624f6009770177e677576404e2d009b55d5a903",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-single-artifact-transport-20261221-518996",
+      "sha": "ee45226c49be97dd7b802f1d2f9847ae43c3d402",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-smollm-cell-source-pack-batch-r6-r2",
+      "sha": "a75d7f571da0fdad3227d334b8be9e3be85c48ee",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-storage-r8-round-robin-20261221-518996",
+      "sha": "1ab63b0a50e50c9690b5dd2e92a51447332e99db",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-storage-r9-observer-20261221-518996",
+      "sha": "728e813b9900dedf448ed0be2a083cc34afbb70d",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-storage-r9-readiness-20261221-518996",
+      "sha": "e4f30e9dbdc6ad92d60bafd1371258fe95565d72",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-trace-useful-learning-20261214",
+      "sha": "f1c354e86cd016b27ef607189ad21142ce8a0ef1",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-twohost-snapshot-diagnostics-20261221-518996",
+      "sha": "05b0288fe6828e244987f2c9b496f47d78d0f8e2",
+      "protected": false
+    },
+    {
+      "name": "feature/chain-v49-source-closure-20261220",
+      "sha": "98103e9187cf7ef7c1c6c548c238d98cd6b2d5f2",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-admission-commit-attribution-20261130-3346",
+      "sha": "b6469d34a60caeb6f82f8172fe5dcc2e77e2c0ef",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-archived-admission-20261130-f84b",
+      "sha": "84391b147bca0b183a1108f2a7439c7e8b910fc3",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-artifact-identity-20261125-7c9e",
+      "sha": "11d4bbe356331ef533d662ef4080a096ed20c8b1",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-authority-current-source-register-20261126-7c9e",
+      "sha": "a3e429d2c6bade191f0fd0791ac5464009629296",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-authority-register-mac-fixture-20261226",
+      "sha": "09518a163f6abc2ee641eb149c34c2956a62cdb9",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-authority-register-readback-epoch-20261226",
+      "sha": "0c6cb7281bd3730d8cb2e65edb33df0691a8ff66",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-backpressure-source-bindings-20261118",
+      "sha": "31bab0859421aa2666a51d295a190e32b91d32b6",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-bep52-download-count-20261225",
+      "sha": "7bb59560375b36f2f18418b592e9a907fa8f8f15",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-bound-learning-loop-20261124",
+      "sha": "998d40da03644363d33a2153cbee1d7a8b11163f",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-bound-loop-frozen-type-relation-20261226",
+      "sha": "a0a0f12f9901a684e18731efaf18b588cef8cf6d",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-bt-interop-20261207-7dca",
+      "sha": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-bt-multi-peer-20261207-7dca",
+      "sha": "dc4bbc311e9aaba73cd3b94fdc100d7fa9de3236",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-bt-source-budget-20261207-7dca",
+      "sha": "4f1099383d4460c5ab2a6f0d9f5633e60a3891b1",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-bt-window-20261207-7dca",
+      "sha": "56c873a4725846ffe743cdda9ba12e90f4013d4d",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-budget-dual-generation-481716",
+      "sha": "88d8c306c6edff9a843850113d617b879e02f219",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-cargo-graph-current-v1-20261226",
+      "sha": "4900ad0ae2d946f69159e5e91e0fc47060990fc3",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-ccee9c-ci-exact9-v1",
+      "sha": "e622afc7a52ced53b1a11afe1c48adfa4644a08e",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-cell-task-computation-ci-20261201-fadf",
+      "sha": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-choke-progress-20261208-7846",
+      "sha": "68b9154d8453d595886419862410b368f656ec36",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-ci-audit-20261208-25c24",
+      "sha": "572335fc6c8ba22980e010a4edc06f094195ff15",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-ci-evidence-20261219-cf8c",
+      "sha": "83bc2a1e44a3e8de27ad1e7641bb25b5ed324f95",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-circuit-evidence-audit-20261203",
+      "sha": "efe83d0bc7b0d75c222760a248e23dec3e00f2b2",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-circuit-runtime-caps-20261205-67ad8f",
+      "sha": "36827a4cc7a36c8202de453a3b849f44d10e6f35",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-circuit-source-audit-20261204",
+      "sha": "74f36e5b7cfbce13dd73e98f25dd37bef06d7a94",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-circuit-timing-audit-20261204",
+      "sha": "2c90edce4b2afc9f269e1d693708a1ce8a5c4ac3",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-circuit-work-readback-20261202-17dd",
+      "sha": "98a5b3d09ce9c55619c05ae6e72670803c33e16e",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-closure-20261207-7dca",
+      "sha": "fa0f8dc1c16bf3c015e9450561ac1ba72343c8e2",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-closure-d7c4-20261225",
+      "sha": "981349d35344e634872d94e9421b74a4f1170342",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-clustered-usefulness-20261207",
+      "sha": "7631cbb721d000f7b3990d0bdf4ac813df0eaadd",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-codeql-default-scope-20261125-7c9e",
+      "sha": "31d73b15ba90cd0ecea4f69db865aa9a9c752c97",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-composition-corpus-20261125-7c9e",
+      "sha": "6ee5ec33746cf58b6dc3ca4723570aeb445d09de",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-confirmation-phase-process-cost-20261226",
+      "sha": "659538eb0384a6c49cc08019bb1feef77eba440e",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-cookie-original-pressure-20261201-fadf",
+      "sha": "1611ff6a29023bedd8d9ba6d1a090ff86a133b59",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-cookie-wire-cost-20261129-481716",
+      "sha": "2c15f7b3b86ce69c0d2180a70d75442560230b61",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-cost-json-feature-20261201-fadf",
+      "sha": "53b82cb0bf1b56b433e751fcfc8f180acd68f925",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-active-read-epoch-consistency-20261226",
+      "sha": "4df7d5d7924902b7c3d0d80f26472399bf379f45",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-canonical-scalar-oracle-20261226",
+      "sha": "03b01c53ad998da8beb53be9276c059c9d2bff07",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-composition-20261125-7c9e",
+      "sha": "29c31746a81b41e38fbfad7da4e8478457fce85e",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-contract-gates-20261126-7c9e",
+      "sha": "3a6247210ccaffa7337d39e612b8679ea5af6e0b",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-cpu-profile-v2-20261212",
+      "sha": "b5f72ee9f351ef0b110a9259578979133a0232e9",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-darwin-original-deadline-20261226",
+      "sha": "29b147697f0c414254147eae3c5b33b314b4084a",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-fresh-circuit-refusal-controls-20261226",
+      "sha": "fbcb4127671dbb86b2d9c24918397be28c62e0be",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-held-detached-root-controls-20261226",
+      "sha": "9b0259a9f0278990daf96589af4e3b0925a6aab6",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-learning-contract-reader-binding-20261226",
+      "sha": "a14407a8156c9d289355ff3dcf85609211bf44b4",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-legacy-tail-source-continuation-20261226",
+      "sha": "6f2fc49fd6de63480d21a95199206096288c6c97",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-original-business-overlap-20261226",
+      "sha": "f7d08f6c5f3bf3464edcbccc2fc8cc1ce248330c",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-original-circuit-dataflow-readback-20261226",
+      "sha": "168798398b9cd6cc3e1de57249fcc3a63b255d95",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-original-circuit-router-timing-readback-20261226",
+      "sha": "379cc0d5813cf9b47f4266ca24aec2491b85602a",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-owned-cost-active-namespace-control-20261226",
+      "sha": "d59c6f7654979f917edd4a09853d48a51e0b7987",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-paid-refusal-pq-source-controls-20261226",
+      "sha": "92ea6e17d37696957d3370fe5c4790c46aede31c",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-pft-owner-resident-controls-20261226",
+      "sha": "5a2b6923b18600ba2be92a14646f59a3973cbc1f",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-current-source-timing-20261222-c48d",
+      "sha": "64074f31596020a6e741a8a904f6d2b7d7478dd8",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-da-complete-storage-batch-compatibility-20261226",
+      "sha": "d710a35ef64306a186d3630799b37e92578af8a3",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-da-discovery-signed-short-ttl-fixture-20261226",
+      "sha": "a1920c718eafe045bb88942ed266657888d36ce9",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-da-explicit-parallel-release-cli-20261226",
+      "sha": "2a18c82f5008b4ed9dd9860fa13f004650d18942",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-da-ordinary-fixture-transport-20261226",
+      "sha": "13893fbde012063ae0b3ce2b6828f390a531d6e0",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-da-original-individual-tcp-publication-trace-20261226",
+      "sha": "5090b67ad56064581bd486759d66cd63d022a414",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-da-source-cpu-component-observer-20261226",
+      "sha": "3cd4e118b0e833b0e6f27a90226ce5ce7f4b28fb",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-dalek-security-20261129-c157",
+      "sha": "09fe1af870afc847875e25b6cf0090c7912fb946",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-darwin-historical-support-20261226",
+      "sha": "49ffa6fa68dd61e82bf6aea3a6e8a0d20085d38a",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-development-payment-bindings-20261129-255f",
+      "sha": "86a222a1934da230228b06388020ac9535e87c7a",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-distributed-receipts-20261203-3f50",
+      "sha": "62495a500d448f15239ceb3f83721b4bac9d7725",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-doc-entry-20261212",
+      "sha": "8308a212e275e96313d1e9c230a59425efffcabd",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-dual-head-pair-20261208-7846",
+      "sha": "fc8d63f75e93726b650bcd70f484d51b1f6f7de8",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-early-engineering-controls-20261125-7c9e",
+      "sha": "3ee476eb1591c4ad3f92061c0eb906cb5ad22f89",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-evaluation-and-owner-pins-20261204-3a1d",
+      "sha": "c57031678aee09fb04493fda049d67258f8588cf",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-evaluation-attempt-cost-20261125-7c9e",
+      "sha": "2f0c7bf637cdae4b3a429b29118e2f16b09c42c9",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-evaluation-deadline-20261129-3346",
+      "sha": "d774428c05efc56d4a7e9e22b432e1a02077e60d",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-executed-deltas-20261118-2e9b",
+      "sha": "e6af21fd47347ba900ef87842447ed6fe227a6f0",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-five-ordinary-actions-pins-next6-20261226",
+      "sha": "775d8e92fd61dfe984a8975e00c5be17087a320c",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-frozen-budget-v3-dual-generation-next6-20261226",
+      "sha": "59c49e5d079550978a3e7395699a8275b1d4e172",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-frozen-evaluation-strict-relation-20261226",
+      "sha": "45b05d5ea53416c9ebeed0862f2187af777ebf5a",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-functional-audit-20261223-0fcd",
+      "sha": "7debaa806b1ce0b72a4dac49355a8b22c8e23a3f",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-funded-owned-cost-20261130-d965",
+      "sha": "2584d44e1c71d5bdb664ba9c793265c642540c6a",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-funded-toolchain-isolation-20261202-48de",
+      "sha": "a97ae11fc11e9b2820f4e54544d58aad1d42dddd",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-hash-purpose-continuation-20261130-f84b",
+      "sha": "8f96d96f9269476ebd47d6bdcf294eaef82295d1",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-hepta-bridge-current-profile-20261225",
+      "sha": "24311c47479f21488713796477732089500c0db7",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-hepta-current-source-20261212",
+      "sha": "7abd83da8f7e26c14de95822d0d9e5e6e8a72fe2",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-hepta-head-capability-fence-20261226",
+      "sha": "cd1dd4c0dfda646476112308349200302f2033d5",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-hepta-head-current-security-controls-20261225",
+      "sha": "1adb3b8361f19e404fd8109ca7ff8cd158ca2f52",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-hepta-q24-current-security-controls-20261226",
+      "sha": "5ffae4167c661c40404ec2bb90bd4f733c3c14b1",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-hepta-recovery-launch-e43449fa",
+      "sha": "685d9d765fd1afa3a7a53f59cbc09c79ab9667ec",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-hia-review-d670-d6",
+      "sha": "f7ff1f33ddfb00ea19c7c4f7e5946190f7b2dd93",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-historical-raw-ci-20261211",
+      "sha": "0e2dff9c004c3a6625ad502defceb025c1c61e1f",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-honest-online-ci-20261212",
+      "sha": "371ddb6a8f56993a705d49c8d5b418fd3e4177ab",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-host-stat-20261118-2e9b",
+      "sha": "eeef078c7dd12dd2456d6a202c2839f7b8af316d",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-isolated-toolchain-20261202-17dd",
+      "sha": "6fae38a1cb54e36d80d641447d21f7bbc89b9858",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-joint-lifetime-service-20261117-8e76",
+      "sha": "aba692750bfc5c7dc1a840a885ef0ceca2018859",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-json-deps-audit-20261213",
+      "sha": "5fb0680e128c61761977d79b8567f8d20bffa0a4",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-json-deps-reuse-e43449fa",
+      "sha": "04eb2402aced587ef617cc09399de030b85a19d2",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-kernel-core-sched-counter-20261126-7c9e",
+      "sha": "b14a7b18b54ca8cad439d632b4cd1e38d5fd0e7f",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-kernel-cpu-observation-20261126-7c9e",
+      "sha": "109703e75f4496ecc6fd7a4c99e75616945d64d8",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-known-invalid-backpressure-20261118",
+      "sha": "27d6a4b19ff58de78f3f5804e44ccae41857c794",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-learning-audit-20261202-48de",
+      "sha": "972c6e42f88bd978cbec5ac5714c3d3212b2053d",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-learning-audit-20261202-84ee",
+      "sha": "477aa1c7964903dfd47d4effb2270b64f6f57884",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-learning-boundary-audit-20261204-5362",
+      "sha": "d078e4effd39192d3193688c43840a9d37f4509d",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-learning-contract-bindings-20261202-e649",
+      "sha": "1f2216ba2cff9de64fd79f1c480587fd7c93a978",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-legacy-successor-material-20261129-c157",
+      "sha": "1380c06d25f35f1fe6e6d7ceda4b13ecfe378cfd",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-legacy-tail-source-control-20261129-c157",
+      "sha": "1766ff980929ae69d93d0232a93e5e005cb2b5aa",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-linear-test-attribution-20261125-7c9e",
+      "sha": "dfa822ce0b900df1dde3ee1cd3493219c33c89d4",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-liveness-e1e6-20261118",
+      "sha": "119cbdc8b7060df28b74230fa9265ada7bc75541",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-main-filelock-442-20261212",
+      "sha": "9e5a0a828a0506e1657d3c3fbd14056a0e7665ee",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-main-serde-curve-20261212",
+      "sha": "949ace3e04425591db7b6d5c3534b0aa075d54e0",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-measured-window-20261118-2e9b",
+      "sha": "ca80a6925b7d6b757f145ba667eaea2ee81ebf0e",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-metered-product-refusal-stress-20261226",
+      "sha": "d1f8a90c27ac3ab5162fcc40cd3d9db9fba512fe",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-ml-dsa-test-profile-20261126-7c9e",
+      "sha": "6ea15818ef8f2e2769c3982f7202325e16410080",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-mm3-packed-dense-strict-program-source-only-20261226",
+      "sha": "86570d7e7c2ffdff90326d894b0d39f9dafea8a7",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-mm3-pure-full-replay-comparison-controls-20261226",
+      "sha": "d1aff29b7fa5491d144d73238eae4dd386da2168",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-native-b1-filelock-442-20261212",
+      "sha": "e0fee5678e7651ee4d8888ed4aa5765831ed94eb",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-native-operation-readback-20261119-2e9b",
+      "sha": "3db79eb2682ba3bcbbf33557c5eee3b67731028f",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-native-owned-append-20261119-2e9b",
+      "sha": "de5f5766fe44fdc42507afe14b30873060c9e4d2",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-native-owned-cost-validation-20261201-d965",
+      "sha": "14997643ec5ff13a0e7b77f2dffb34e038ec8ea5",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-native-record-frontier-20261118-2e9b",
+      "sha": "d95239eda6a666458aa264ddeaf993d6d9fbf37d",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-native-record-graph-20261118-2e9b",
+      "sha": "1380eaae3c902b3e17d5e5a7d73bf242b0366562",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-native-root-body-delay-20261119-2e9b",
+      "sha": "333fe8cd89f0ec855e7b856e99e40f48f56c2137",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-negative-diagnostics-20261130-3346",
+      "sha": "c31597ff587c356568753db3e0e98a25f8e368cd",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-node-input-closure-20261223-c48d",
+      "sha": "735bbd4d016ac68846de95b3f9afd13edc0c1249",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-node-original-commit-observer-20261226",
+      "sha": "926b19d7b9432bf2bb4b0d1c1c1d85c331cb8fe0",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-observation-snapshot-lock-order-20261226",
+      "sha": "8fe78e8afa0f5e6f75c289eacd5a76c4d626ec01",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-old-profile-rejection-controls-20261226",
+      "sha": "7474fb2de8cb2a6d7382ad4a9fd49f8f652cc21f",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-ordinary-phase-driver-and-pagination-20261226",
+      "sha": "8f27551ea43a6ade4e86c867d91730018831eed9",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-original-budget-input-comparison-20261226",
+      "sha": "27eb87afeeda7d0e2a91a5e9911925a6b7a42333",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-original-credit-moments-and-methodology-evidence-20261226",
+      "sha": "bcf49ac65cd03f8fcde6d82aba037c4452d5b0a2",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-original-distributed-receipt-retention-20261226",
+      "sha": "aac063917935ebd505a2d247340356a99cbd68e5",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-original-rust-attributed-navigation-20261226",
+      "sha": "7aded15aad9f2b7e027facc6852667cc539b7840",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-original-selection-identity-gate-20261226",
+      "sha": "9dd4e48971ef518a8d4de20890296089d28667fc",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-original-utility-ordinary-native-controls-20261226",
+      "sha": "7460633e24b6110235f60e9a891366f7b46f132c",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-owned-ci-inputs-20261201-fadf",
+      "sha": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-owned-evaluation-cpu-20261128",
+      "sha": "46de309840c70b85012c1d8f77ec89a518302ac0",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-owned-evaluation-v2-20261130-f84b",
+      "sha": "1bed30a590cfd3b73a0bfb5b731d38cbba355bdd",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-owned-json-numbers-20261202-e649",
+      "sha": "d58692f4a572acd9fdb508aa9b9ead3c7d453cdd",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-owned-paired-readback-v12-20261227",
+      "sha": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-paired-denominator-20261201-fadf",
+      "sha": "48ead95f104a8b29e4009ef9b6b1fed2c835d35f",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-panel-cluster-join-20261207",
+      "sha": "fa0f8dc1c16bf3c015e9450561ac1ba72343c8e2",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pft-current-owner-regression-20261226",
+      "sha": "0ef29bbffa5a36116509174ef8fae26ea1a32db5",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pft-file-input-boundary-20261128",
+      "sha": "8a8341832c02841bdac7e24fa3c32118987b8ee1",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pft-native-loader-20261128",
+      "sha": "4b93ab654bf676aaac5bc677a58323c605d9994e",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pft-native-loader-controls-20261128",
+      "sha": "063ef92f62c1309eaf8054a6dcc893ff41a34247",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pft-normal-equation-readback-20261128",
+      "sha": "0a415445326ed74d1dc816a2cd3070ad3f5f81ab",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pft-raw-recovery-20261130-d965",
+      "sha": "d193a080ebb98e170a2ecbee329d53e6957d1114",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pft-reference-consumption-20261128",
+      "sha": "4f0a1ea9c37a545a454dd17b3901cf800340311e",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pft-research-candidate-readback-20261128",
+      "sha": "1aca36cd5b6f2592af89180a479fe0701076c17e",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pft-resident-selected-20261130-6b5e",
+      "sha": "65ab5d608a259b3f51c0e06f868d76dd067e5a09",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pft-source-bindings-20261128-481716",
+      "sha": "7b84a9b008bd8f2237b8b1edb086b88cbb14e050",
+      "protected": true
+    },
+    {
+      "name": "fix/chain-pft-typed-f64-historical-20261128",
+      "sha": "6a9eb25662330cf4e8b7845f6bbf5cfc6d9f875a",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pft-typed-f64-preparation-20261128",
+      "sha": "3e27bd2b479c57b09453f23b23d9c8655e24ee0f",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pouw-audit-20261209-4379",
+      "sha": "e88f40b549bc7ed5c27157279fb11ee54b516926",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pouw-composed-guards-20261206-dcd208",
+      "sha": "4023a05c180a9913d6fe99de18db20a387019e39",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pouw-frozen-json-20261207-5ff3",
+      "sha": "70cc862b073defb1e3e252f0c3420abe3ca11b81",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pq-current-map-refresh-20261125-7c9e",
+      "sha": "6b851bc64db9d87db1bae083654902846f14c275",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pq-current-source-20261125-7c9e",
+      "sha": "b57d0b3f9d2b15494c23e089df384b757a6cf875",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pq-exact-publication-preflight-20261226",
+      "sha": "28c5153fd8638ff31b637242dc7c34568b37fe4e",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pq-failure-phases-20261202-17dd",
+      "sha": "62d4fdd31df9e19d9801d988c469eb517b12cf57",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pq-map-audit-20261213",
+      "sha": "4c1716a0a0549085ea526cc4fae1ba961164a5f0",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pq-original-baseline-before-negative-guards-20261226",
+      "sha": "8659163e14144425fa26e14201b9229c5aa580e4",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pq-owned-two-process-controls-20261126-7c9e",
+      "sha": "cdc0f90c27a461833e552bfc1a39d4485507e89b",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pq-private-tmpfs-20261125-7c9e",
+      "sha": "9af9de721543bcf279f62278568cbff939d0aaf0",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pq-source-owner-pin-20261204-cdaf",
+      "sha": "ce8fa71391c91eaaddaaaff2c5944003d4864e43",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pq-workflow-context-20261125-7c9e",
+      "sha": "323490a19c0db5f87b58a8ea3e4cfa5f578c04eb",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-pressure-overlap-20261125-7c9e",
+      "sha": "647e74ecf4d8ebdbf78721f810583d272a0662b5",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-profile-mapping-continuation-20261129-3346",
+      "sha": "fac333f1ba9c0c376a0987f65bb2a8181a437130",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-public-cpu-fairness-20261118",
+      "sha": "cf53f57d12af8fe4dc4d0273cfac630e999155a2",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-queue-toolchain-stage-20261202-17dd",
+      "sha": "a02df0f4f9486403e3466a8ccf5e6bbd716d1c80",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-raw-owned-timeval-20261201-d965",
+      "sha": "ffc45b158ddca823c812ee214f751cdd09fecd0f",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-ready-batch-observer-e43449fa",
+      "sha": "9ea91dc336c4149bcb05fd7bd0d7f0ba3fe84453",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-relay-bounded-serde-20261226",
+      "sha": "9ac14f2fc93446bc8dec1f88e67bfbf51447c70a",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-release-readback-20261223",
+      "sha": "15c4387d64e333a66e4d4b801c19f940bdd7002f",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-relocated-darwin-current-support-20261226",
+      "sha": "1e16419b9bfa980ffc838704498cd4355cafb03b",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-replay-attribution-export-completion-20261226",
+      "sha": "9adc95ea3777375d6590f5f27f9115bb9b3060f3",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-repository-literal-json-scan-20261226",
+      "sha": "3b790197e5f4469525e460871393f06993dd23eb",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-research-ed25519-canonical-20261226",
+      "sha": "077b8972e75148fb4172d509b385239fd171e8be",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-research-register-codeql-successor-20261226",
+      "sha": "627de16867465ff37d8f6a5a1241316c84c94fab",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-research-serde-json-20261212",
+      "sha": "06c342dfcc1925c3d2d02bb9ba3cd71cc998bb93",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-response-signing-20261125-7c9e",
+      "sha": "53e5b37f44603cb9128e0bf1d924bcddf8a35dbf",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-retain-original-refusal-evidence-20261226",
+      "sha": "6c6f3803d4cb176336df5a58a1fa8076505bd8fa",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-retained-panel-20261207",
+      "sha": "9a935ab9ef484c12732f165ef2046e64de618776",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-retained-panel-inputs-20261208-a892",
+      "sha": "2ef39f13e29ebd34967d27861b581bacf5ae9293",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-revocation-finite-reference-source-only-20261226",
+      "sha": "7ea265ca9c3a49ffd730c1a78353f6359659b760",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-rust-consolidation-v6-20261226",
+      "sha": "66585be5b018df47fcc005ea9cb9ef544dd3e88d",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-security-integration-20261129-3346",
+      "sha": "e0991042067e775e90ad9604a4bf1890b8cdc754",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-selected-manifest-guard-20261128",
+      "sha": "7259c9859dd9f51bbf68e57cf186c7aabf9727f8",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-selected-pft-inspection-20261128",
+      "sha": "c471cba4aad9112dfb7226cd524b286093e176ea",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-selected-readout-20261128-5bdf",
+      "sha": "dd6f8e1ed86fb0f850cd9f52aeb6b5baed0438b1",
+      "protected": true
+    },
+    {
+      "name": "fix/chain-semantic-receipt-bindings-20261129-c157",
+      "sha": "9c1d9e310caf7ce859b374965f4debcd83d78938",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-semantic-unique-max-20261208-7846",
+      "sha": "413447bd103b08a1ad649fb767cc26a19108b55a",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-serde-json-157-20261212",
+      "sha": "0af5022410ba53e06df417a737e77c5a3a4c44d6",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-smollm-current-cpu-v3-20261212",
+      "sha": "17a06d9d19c903fbc2df6880239043a3678a1088",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-state-toolchain-fixture-min-20261221-5189",
+      "sha": "cb1944efa82f838bdc3df52bd61a4e1f7a35fb21",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-system-audit-20261207-06bb",
+      "sha": "1461a5cb87070e791ec1ea979a3cafa946a56c14",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-system-audit-20261221-e43449fa",
+      "sha": "af660a0af0d9aec9ec26b33c88333b8c490dc746",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-system-review-20261212",
+      "sha": "2a5e879a7e59fd6fb56e69c633c4f01d23961c1a",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-trace-learning-original-ancestry-ordinary-source-20261226",
+      "sha": "4f2eccc5ca8a625db0c3126da1960fa22fb1174b",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-unix-stat-width-20261212",
+      "sha": "fb347fae8c495abd26c7781682bb5a8fe0a2f24e",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-usefulness-mixture-current-20261209-0910",
+      "sha": "432b52fad4a1bfe62ea6240ee73312a57db88be6",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-utility-original-ancestry-ordinary-successor-20261226",
+      "sha": "d316a5c883c95a5b861ad7ed0fb3ac0bc23866b4",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-w1-current-closure-exact-116-named-controls-20261226",
+      "sha": "1d3f2cf4a985cbab9b2e02238e8f0345c26c41f8",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-w1-current-isolated-host-profile-20261226",
+      "sha": "6c3b9dfad8e9a8e4e8ed8f007ea3248ef906ae95",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-w1-current-native-roster-controls-20261226",
+      "sha": "32a6cc23659dc26748421c660ebdd62224f4d39c",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-w1-current-v3-research-reconcile-20261226",
+      "sha": "d7004378e03a86b35905211125c9716b2079b768",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-w1-native-v2-current-host-locks-research-20261226",
+      "sha": "87a05007b5002a10839d308aaa85a98e5f7ef7e1",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-w1-noise-frame-20261125-7c9e",
+      "sha": "18ccda7b583a96add9402a87117e3b687efc6a02",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-w1-provenance-bridge-20261117",
+      "sha": "34e3d8b9550c46708c2b62a5e7145922f68a7d6f",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-w1-retained-host-current-lock-20261226",
+      "sha": "84466ef1ca63856830ecbb2370bc25dcbab17e5f",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-witness-boundary-w1-current-20261125-7c9e",
+      "sha": "92ec9b983dfd7a9194c3c1e2dd75076a1e1b4cf7",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-witness-phase-diagnostics-20261125-7c9e",
+      "sha": "875234c4d2c3621fa6aac49224122067f149f3f4",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-worker-original-overlay-ordinary-controls-20261226",
+      "sha": "0728e057e43e811ff4b035b870fa4fd1ba86c761",
+      "protected": false
+    },
+    {
+      "name": "fix/chain-worker-task-identity-durable-sync-20261226",
+      "sha": "bd47c33934dffd623d25643092a44186a3f01ec9",
+      "protected": false
+    },
+    {
+      "name": "main",
+      "sha": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+      "protected": true
+    },
+    {
+      "name": "research/chain-historical-experiment-replay-20261226",
+      "sha": "96a407145885dfae254200c403410840cf205002",
+      "protected": false
+    },
+    {
+      "name": "research/chain-source-security-review-20261125-7c9e",
+      "sha": "c1221acaa448accd789c51c64774a2285aa7f125",
+      "protected": false
+    },
+    {
+      "name": "research/consumer-ledger-cross-readback-20261123",
+      "sha": "7c0aefcb622a6959cedde6e450e1be8be3d5bae9",
+      "protected": false
+    },
+    {
+      "name": "research/mm3-packed-dense-20261205-f0372",
+      "sha": "18ad65e119a0db184be69e85c897e5cbf780f195",
+      "protected": false
+    },
+    {
+      "name": "test/chain-bep52-bounded-members-20261214-0edf",
+      "sha": "8c5dd3949d89f84cdeeefcb26028b2bfd366c6dd",
+      "protected": false
+    },
+    {
+      "name": "test/chain-cross-user-admission-20261202-17dd",
+      "sha": "4a8cbfc750e356f1a0c377efa3ddb1aee72d823d",
+      "protected": false
+    },
+    {
+      "name": "test/chain-current-original-attempt-race-controls-20261226",
+      "sha": "3aebb2f217a34184e31ce580e2c46b1e0d9b8fc8",
+      "protected": false
+    },
+    {
+      "name": "test/chain-current-real-historical-pin-refusals-20261226",
+      "sha": "83fa0bf824788bcdfd9ce7e39435fce25d9cfe48",
+      "protected": false
+    },
+    {
+      "name": "test/chain-hepta-owner-bridge-20261220",
+      "sha": "0898a79f4bdb6fe355610ec277b4dc50998fb34e",
+      "protected": false
+    },
+    {
+      "name": "test/chain-host-capacity-boundary-20261202-17dd",
+      "sha": "7b561a92fea72b8ddd808f2c45658c701e19d5dc",
+      "protected": false
+    },
+    {
+      "name": "test/chain-model-source-two-generations-20261226",
+      "sha": "408c202b6754dfba4d8d78762bbf1c56ac7f1d8e",
+      "protected": false
+    },
+    {
+      "name": "test/chain-native-full-union-persistence-20261226",
+      "sha": "9215691d4daafbdfe5c452d4a12d280df1411bc9",
+      "protected": false
+    },
+    {
+      "name": "test/chain-nondeployable-budget-v2-driver-20261129-481716",
+      "sha": "5c9f04b048f05d2fb913c4c2a00d0049e752e481",
+      "protected": false
+    },
+    {
+      "name": "test/chain-nondeployable-budget-v3-20261129-481716",
+      "sha": "5a3543fdb332f0c5d6c54f58968ab1227ca4fb24",
+      "protected": false
+    },
+    {
+      "name": "test/chain-nondeployable-pool-scan-v3-20261129-481716",
+      "sha": "dfeb13521a88ba6d01794e2a96360c66450c6e46",
+      "protected": false
+    },
+    {
+      "name": "test/chain-nondeployable-pool-v3-20261129-481716",
+      "sha": "a6125015af22c43b0883e07783889cf119c35803",
+      "protected": false
+    },
+    {
+      "name": "test/chain-physical-arbitration-readiness-20261202-17dd",
+      "sha": "244040f44ce302c5b893a965d0244369071c50f3",
+      "protected": false
+    },
+    {
+      "name": "test/chain-pon-budget-before-v4-20261204",
+      "sha": "f7a74b7b2a1b99a0c0095a3758fc695a79162e26",
+      "protected": false
+    },
+    {
+      "name": "test/chain-pon-pool-before-v4-20261204",
+      "sha": "d8f4c206e1b4fcdd7fefd142193930c923c02700",
+      "protected": false
+    },
+    {
+      "name": "test/chain-pon-pool-scan-before-v3-20261204",
+      "sha": "9a1c4853585f59d606fd35ecf1c59330ab504a8a",
+      "protected": false
+    },
+    {
+      "name": "test/chain-release-consumer-fb36c42-r2",
+      "sha": "fab0439b08603e34a79ef606c53f0390704adc33",
+      "protected": false
+    },
+    {
+      "name": "test/chain-replay-owner-admission-20261202-17dd",
+      "sha": "8d147847cbfc2f8c85bef54a9ff0de162aef41f4",
+      "protected": false
+    },
+    {
+      "name": "test/chain-selected-pft-owner-controls-20261128",
+      "sha": "1bd4a71c6efaa6921237fd4612d37cb7ef0e4645",
+      "protected": false
+    },
+    {
+      "name": "test/chain-sequential-benefit-proof-20261202-17dd",
+      "sha": "8c5187b132a7fad664268ed963d2bb4747680055",
+      "protected": false
+    },
+    {
+      "name": "test/chain-useful-work-boundary-20261202-17dd",
+      "sha": "a79f68f96944d661b58e226cfc2692f6b77a0e88",
+      "protected": false
+    },
+    {
+      "name": "test/chain-validation-ab9d255",
+      "sha": "ab9d25557c50dbbc27a7a6305406d62a69f0ecaa",
+      "protected": false
+    }
+  ],
+  "reviewed_refs": {
+    "main": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+    "rust_integration_pr1118": "66585be5b018df47fcc005ea9cb9ef544dd3e88d",
+    "paired_readback_pr1119": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+    "hia_pr949": "e4ac30788ab2a9f9e3d7d42ef3dae6e65a05d2f9",
+    "hepta_main": "beab161a409ec0c621d016065c632a7af905cae3"
+  },
+  "unpublished_local_source": {
+    "sha": "6e783177b8915b060792d0016b2c1d700b6d6bdc",
+    "github_git_commit_get_status": 404,
+    "used_as_remote_baseline": false
+  },
+  "production_activation": false
+}

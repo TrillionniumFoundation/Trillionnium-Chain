@@ -1,0 +1,22 @@
+{
+  "source": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+  "command": [
+    "cargo",
+    "test",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--locked",
+    "--offline",
+    "-p",
+    "trnm-data-availability",
+    "--lib",
+    "cell::bep52",
+    "--",
+    "--test-threads=1"
+  ],
+  "exit_code": 101,
+  "elapsed_seconds": 124.673,
+  "selected_source_unchanged": true,
+  "selected_source_files": 318,
+  "log_sha256": "fe7262b1fc82f79dd11d5c508870a07d19fd0dc5f8829019add75a2b614a0274"
+}

@@ -355,12 +355,36 @@ fn deviation_bps(value: i128, baseline: i128) -> u32 {
         return MAX_DEVIATION_BPS_CAP;
     }
 
-    let numerator = value
-        .abs_diff(baseline)
-        .saturating_mul(MAX_DEVIATION_BPS_CAP as u128);
+    let difference = value.abs_diff(baseline);
     let denominator = baseline.unsigned_abs();
-    let scaled = numerator / denominator;
-    scaled.min(MAX_DEVIATION_BPS_CAP as u128) as u32
+    if difference >= denominator {
+        return MAX_DEVIATION_BPS_CAP;
+    }
+    let scale = u128::from(MAX_DEVIATION_BPS_CAP);
+    if let Some(numerator) = difference.checked_mul(scale) {
+        return (numerator / denominator) as u32;
+    }
+
+    // Find the exact floor(difference * scale / denominator) without forming
+    // the overflowing product. q is admissible precisely when difference is
+    // at least ceil(denominator * q / scale). Split the denominator before
+    // multiplication: q < scale keeps the first product <= denominator, and
+    // the residual product is smaller than scale squared. The complete sum
+    // is <= denominator <= 2^127. At most 14 bounded comparisons are needed.
+    let whole = denominator / scale;
+    let remainder = denominator % scale;
+    let (mut lower, mut upper) = (0, MAX_DEVIATION_BPS_CAP - 1);
+    while lower < upper {
+        let candidate = lower + (upper - lower).div_ceil(2);
+        let candidate_wide = u128::from(candidate);
+        let threshold = whole * candidate_wide + (remainder * candidate_wide).div_ceil(scale);
+        if difference >= threshold {
+            lower = candidate;
+        } else {
+            upper = candidate - 1;
+        }
+    }
+    lower
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -373,16 +397,30 @@ pub struct OracleValidationObservation {
 }
 
 impl OracleValidationObservation {
-    pub fn classified_reject_total(&self) -> u32 {
-        self.stale_reject_total + self.quorum_reject_total + self.drift_reject_total
+    fn exact_classified_reject_total(&self) -> u64 {
+        u64::from(self.stale_reject_total)
+            + u64::from(self.quorum_reject_total)
+            + u64::from(self.drift_reject_total)
     }
 
+    fn exact_classified_outcome_total(&self) -> u64 {
+        u64::from(self.accepted_total) + self.exact_classified_reject_total()
+    }
+
+    /// Display total, capped at `u32::MAX`; not evidence of sample conservation.
+    pub fn classified_reject_total(&self) -> u32 {
+        self.exact_classified_reject_total()
+            .min(u64::from(u32::MAX)) as u32
+    }
+
+    /// Display total, capped at `u32::MAX`; not evidence of sample conservation.
     pub fn classified_outcome_total(&self) -> u32 {
-        self.accepted_total + self.classified_reject_total()
+        self.exact_classified_outcome_total()
+            .min(u64::from(u32::MAX)) as u32
     }
 
     pub fn classified_outcome_conserves_sample_count(&self, sample_count: u32) -> bool {
-        self.classified_outcome_total() == sample_count
+        self.exact_classified_outcome_total() == u64::from(sample_count)
     }
 }
 
@@ -398,18 +436,30 @@ pub struct OracleValidationMetrics {
 }
 
 impl OracleValidationMetrics {
-    pub fn classified_reject_total(&self) -> u32 {
-        self.oracle_stale_reject_total
-            + self.oracle_quorum_reject_total
-            + self.oracle_drift_reject_total
+    fn exact_classified_reject_total(&self) -> u64 {
+        u64::from(self.oracle_stale_reject_total)
+            + u64::from(self.oracle_quorum_reject_total)
+            + u64::from(self.oracle_drift_reject_total)
     }
 
+    fn exact_classified_outcome_total(&self) -> u64 {
+        u64::from(self.accepted_total) + self.exact_classified_reject_total()
+    }
+
+    /// Display total, capped at `u32::MAX`; not evidence of sample conservation.
+    pub fn classified_reject_total(&self) -> u32 {
+        self.exact_classified_reject_total()
+            .min(u64::from(u32::MAX)) as u32
+    }
+
+    /// Display total, capped at `u32::MAX`; not evidence of sample conservation.
     pub fn classified_outcome_total(&self) -> u32 {
-        self.accepted_total + self.classified_reject_total()
+        self.exact_classified_outcome_total()
+            .min(u64::from(u32::MAX)) as u32
     }
 
     pub fn classified_outcome_conserves_sample_count(&self) -> bool {
-        self.classified_outcome_total() == self.sample_count
+        self.exact_classified_outcome_total() == u64::from(self.sample_count)
     }
 }
 
@@ -513,8 +563,8 @@ impl OracleValidationReport {
         !self.ok
             && self.has_explicit_unclassified_error_label()
             && self.metrics.accepted_total == 0
-            && self.classified_reject_total() == 0
-            && self.observation_classified_reject_total() == 0
+            && self.metrics.exact_classified_reject_total() == 0
+            && self.observation.exact_classified_reject_total() == 0
             && self.metrics.sample_count > 0
     }
 
@@ -524,13 +574,13 @@ impl OracleValidationReport {
         }
 
         if self.has_explicit_unclassified_error_label() {
-            return self.classified_reject_total() == 0
-                && self.observation_classified_reject_total() == 0;
+            return self.metrics.exact_classified_reject_total() == 0
+                && self.observation.exact_classified_reject_total() == 0;
         }
 
         self.has_non_empty_error_label()
-            && self.classified_reject_total() > 0
-            && self.observation_classified_reject_total() > 0
+            && self.metrics.exact_classified_reject_total() > 0
+            && self.observation.exact_classified_reject_total() > 0
     }
 
     pub fn bridge_contract_consistent(&self) -> bool {
@@ -3592,6 +3642,138 @@ mod tests {
     }
 
     #[test]
+    fn classified_totals_saturate_display_but_compare_exact_counts() {
+        let max = u32::MAX;
+        for (stale, quorum, drift, accepted) in [
+            (0, 0, 0, 0),
+            (max, 0, 0, 0),
+            (max - 1, 1, 0, 0),
+            (max, 1, 0, 0),
+            (0, max, 1, 0),
+            (0, 0, max, 1),
+            (0, 0, 0, max),
+            (max, max, max, max),
+        ] {
+            let observation = OracleValidationObservation {
+                stale_reject_total: stale,
+                quorum_reject_total: quorum,
+                drift_reject_total: drift,
+                accepted_total: accepted,
+            };
+            let mut metrics = OracleValidationMetrics {
+                oracle_stale_reject_total: stale,
+                oracle_quorum_reject_total: quorum,
+                oracle_drift_reject_total: drift,
+                oracle_source_cardinality: 0,
+                accepted_total: accepted,
+                sample_count: 0,
+            };
+            let rejects: u64 = [stale, quorum, drift].into_iter().map(u64::from).sum();
+            let outcomes = rejects + u64::from(accepted);
+            let displayed_rejects = u32::try_from(rejects).unwrap_or(max);
+            let displayed_outcomes = u32::try_from(outcomes).unwrap_or(max);
+            assert_eq!(observation.classified_reject_total(), displayed_rejects);
+            assert_eq!(metrics.classified_reject_total(), displayed_rejects);
+            assert_eq!(observation.classified_outcome_total(), displayed_outcomes);
+            assert_eq!(metrics.classified_outcome_total(), displayed_outcomes);
+            for sample_count in [0, 1, max] {
+                metrics.sample_count = sample_count;
+                let conserved = outcomes == u64::from(sample_count);
+                assert_eq!(
+                    observation.classified_outcome_conserves_sample_count(sample_count),
+                    conserved
+                );
+                assert_eq!(
+                    metrics.classified_outcome_conserves_sample_count(),
+                    conserved
+                );
+            }
+        }
+    }
+
+    fn boundary_counter_report(
+        quorum: u32,
+        error: &str,
+        sample_count: u32,
+    ) -> OracleValidationReport {
+        serde_json::from_value(serde_json::json!({
+            "ok": false,
+            "now_ts_ms": 0,
+            "observation": {
+                "stale_reject_total": u32::MAX,
+                "quorum_reject_total": quorum,
+                "drift_reject_total": 0,
+                "accepted_total": 0
+            },
+            "metrics": {
+                "oracle_stale_reject_total": u32::MAX,
+                "oracle_quorum_reject_total": quorum,
+                "oracle_drift_reject_total": 0,
+                "oracle_source_cardinality": 0,
+                "accepted_total": 0,
+                "sample_count": sample_count
+            },
+            "error": error
+        }))
+        .expect("public schema admits full u32 counter values")
+    }
+
+    #[test]
+    fn deserialized_counts_cannot_wrap_or_use_unclassified_exception() {
+        for (quorum, error) in [(2, "stale"), (1, "rate")] {
+            let report = boundary_counter_report(quorum, error, 1);
+            assert_eq!(report.classified_reject_total(), u32::MAX);
+            assert_eq!(report.classified_outcome_total(), u32::MAX);
+            assert!(report.observation_matches_metrics());
+            assert!(!report.classified_outcome_conserves_sample_count());
+            assert!(!report.observation_classified_outcome_conserves_sample_count());
+            assert!(!report.has_explicit_unclassified_failure_accounting());
+            assert!(!report.bridge_contract_consistent());
+        }
+    }
+
+    #[test]
+    fn saturated_total_matching_sample_count_does_not_prove_conservation() {
+        let report = boundary_counter_report(1, "stale", u32::MAX);
+        assert_eq!(
+            report.classified_outcome_total(),
+            report.metrics.sample_count
+        );
+        assert_eq!(
+            report.observation_classified_outcome_total(),
+            report.metrics.sample_count
+        );
+        assert!(report.observation_matches_metrics());
+        assert!(!report.classified_outcome_conserves_sample_count());
+        assert!(!report.observation_classified_outcome_conserves_sample_count());
+        assert!(!report.bridge_contract_consistent());
+    }
+
+    #[test]
+    fn maximum_representable_counts_preserve_valid_bridge_reports() {
+        let mut report = boundary_counter_report(0, "stale", u32::MAX);
+        assert!(report.classified_outcome_conserves_sample_count());
+        assert!(report.observation_classified_outcome_conserves_sample_count());
+        assert!(report.bridge_contract_consistent());
+
+        report.ok = true;
+        report.error = None;
+        report.observation.stale_reject_total = 0;
+        report.observation.accepted_total = u32::MAX;
+        report.metrics.oracle_stale_reject_total = 0;
+        report.metrics.accepted_total = u32::MAX;
+        report.metrics.oracle_source_cardinality = 1;
+        assert!(report.bridge_contract_consistent());
+
+        report.observation.stale_reject_total = 1;
+        report.metrics.oracle_stale_reject_total = 1;
+        assert_eq!(report.classified_outcome_total(), u32::MAX);
+        assert!(!report.classified_outcome_conserves_sample_count());
+        assert!(!report.observation_classified_outcome_conserves_sample_count());
+        assert!(!report.bridge_contract_consistent());
+    }
+
+    #[test]
     fn bridge_contract_consistent_rejects_metrics_sample_count_mismatch() {
         let mut report = validate_snapshot_observed(
             &policy(),
@@ -3988,5 +4170,74 @@ mod tests {
 
         p.validate_snapshot(&snap, 10_100)
             .expect("snapshot one bps inside drift threshold should remain admissible");
+    }
+
+    #[test]
+    fn large_baseline_deviation_preserves_exact_ratios_and_the_cap() {
+        for (value, baseline, expected) in [
+            (0, i128::MAX, 10_000),
+            (0, i128::MIN, 10_000),
+            (i128::MAX, i128::MIN, 10_000),
+            (i128::MIN, i128::MAX, 10_000),
+            (i128::MAX / 2, i128::MAX, 5_000),
+            (i128::MIN / 2, i128::MIN, 5_000),
+            (i128::MAX - 1, i128::MAX, 0),
+        ] {
+            assert_eq!(deviation_bps(value, baseline), expected);
+        }
+    }
+
+    #[test]
+    fn large_baseline_policy_rejects_drift_and_preserves_threshold_rounding() {
+        let p = policy();
+        // Scaling both inputs preserves the exact ratio. These products fit
+        // i128, while multiplying their difference by 10,000 exceeds u128.
+        let unit = i128::MAX / 200_000;
+        for sign in [1, -1] {
+            let baseline = sign * 100_000 * unit;
+            let inside = snapshot_with(sign * 104_999 * unit, Some(baseline), 10_000);
+            let boundary = snapshot_with(sign * 105_000 * unit, Some(baseline), 10_000);
+            assert_eq!(deviation_bps(inside.value, baseline), 499);
+            assert_eq!(deviation_bps(boundary.value, baseline), 500);
+            p.validate_snapshot(&inside, 10_100).unwrap();
+            assert_eq!(
+                p.validate_snapshot(&boundary, 10_100),
+                Err(OracleError::DeviationExceeded {
+                    deviation_bps: 500,
+                    max_deviation_bps: 500,
+                })
+            );
+        }
+        let all_lost = snapshot_with(0, Some(i128::MAX), 10_000);
+        assert_eq!(
+            p.validate_snapshot(&all_lost, 10_100),
+            Err(OracleError::DeviationExceeded {
+                deviation_bps: 10_000,
+                max_deviation_bps: 500,
+            })
+        );
+    }
+
+    #[test]
+    fn large_baseline_covers_every_basis_point_and_just_below_it() {
+        let unit = i128::MAX / 30_000;
+        let baseline = 10_000 * unit;
+        for basis_points in 0..=10_000_u32 {
+            let offset = i128::from(basis_points) * unit;
+            for sign in [1, -1] {
+                assert_eq!(
+                    deviation_bps(sign * (baseline + offset), sign * baseline),
+                    basis_points,
+                    "exact boundary {basis_points}, sign {sign}"
+                );
+                if basis_points > 0 {
+                    assert_eq!(
+                        deviation_bps(sign * (baseline + offset - 1), sign * baseline),
+                        basis_points - 1,
+                        "below boundary {basis_points}, sign {sign}"
+                    );
+                }
+            }
+        }
     }
 }

@@ -1,0 +1,16 @@
+{
+  "base_commit": "7036395693dc3d8512d6fe15b41281c0254c8afe",
+  "scope": "Four repaired files only; reviewed bytes, no publication or full-CI claim",
+  "repair_patch_sha256": "27ff70a2b706cbe02eb2298e3eb3aca8e110a09f213035f9a2189d279d025c3b",
+  "files": {
+    "trillionnium/crates/trnm-control-plane/README.md": "5bfb9fc5eeb2142034dfb19b675855c0732d2e68c34ebf4188939a1d2c7eaeca",
+    "trillionnium/crates/trnm-control-plane/src/lib.rs": "7eb523f68256a54b36db4cb940b3bcab876c151c70fb578ef8799062ed5abd35",
+    "trillionnium/crates/trnm-oracle/README.md": "f574120f623fbae7e9bba3584d01fb31e0d104e4a5a465580de149e0d9edcbac",
+    "trillionnium/crates/trnm-oracle/src/lib.rs": "b4cdddacafbff73da34ec447b8f40dbaa10569e9d2797a0270ee52d468cf0148"
+  },
+  "full_ci_executed": false,
+  "independent_rust_review": "review.md",
+  "independent_integer_differential": "result.json",
+  "actual_oracle_passed": 129,
+  "actual_control_plane_passed": 7
+}

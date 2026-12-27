@@ -1,0 +1,14 @@
+     Locking 25 packages to latest compatible versions
+   Compiling sha2 v0.10.9
+   Compiling memchr v2.8.1
+   Compiling trnm-oracle v0.1.0 (/tmp/chain-system-audit-58b021/trillionnium-chain/trillionnium/crates/trnm-oracle)
+   Compiling serde_json v1.0.157
+   Compiling oracle-metrics-probe v0.0.0 (/tmp/chain-audit-staging/oracle-metrics-probe)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.36s
+     Running `/tmp/chain-audit-control-plane-58b021/debug/oracle-metrics-probe`
+parsed=true exact_classified_outcome=4294967297 sample_count=1
+
+thread 'main' (6) panicked at /tmp/chain-system-audit-58b021/trillionnium-chain/trillionnium/crates/trnm-oracle/src/lib.rs:426:9:
+attempt to add with overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+bridge_contract_consistent=PANIC
