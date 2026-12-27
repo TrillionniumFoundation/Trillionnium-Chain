@@ -1,0 +1,102 @@
+{
+  "growth": {
+    "between_markers": {
+      "all_carry_waits_at_most_6s": {
+        "forcing_marks": [
+          16,
+          240
+        ],
+        "least_ns": 8178305987132
+      },
+      "all_six_at_most_60s": {
+        "forcing_marks": [
+          0,
+          240
+        ],
+        "least_ns": 8149594881522
+      },
+      "all_steps_at_most_6s": {
+        "forcing_marks": [
+          0,
+          240
+        ],
+        "least_ns": 9109594881522
+      },
+      "first_height": 16
+    },
+    "including_start": {
+      "all_carry_waits_at_most_6s": {
+        "forcing_marks": [
+          32,
+          256
+        ],
+        "least_ns": 8178305987132
+      },
+      "all_six_at_most_60s": {
+        "forcing_marks": [
+          16,
+          256
+        ],
+        "least_ns": 8149594881522
+      },
+      "all_steps_at_most_6s": {
+        "forcing_marks": [
+          16,
+          256
+        ],
+        "least_ns": 9109594881522
+      },
+      "first_height": 0
+    }
+  },
+  "interrupted": {
+    "between_markers": {
+      "all_carry_waits_at_most_6s": {
+        "forcing_marks": [
+          16,
+          176
+        ],
+        "least_ns": 4258875523957
+      },
+      "all_six_at_most_60s": {
+        "forcing_marks": [
+          16,
+          176
+        ],
+        "least_ns": 4244875523957
+      },
+      "all_steps_at_most_6s": {
+        "forcing_marks": [
+          0,
+          176
+        ],
+        "least_ns": 4937696435443
+      },
+      "first_height": 16
+    },
+    "including_start": {
+      "all_carry_waits_at_most_6s": {
+        "forcing_marks": [
+          32,
+          192
+        ],
+        "least_ns": 4258875523957
+      },
+      "all_six_at_most_60s": {
+        "forcing_marks": [
+          32,
+          192
+        ],
+        "least_ns": 4244875523957
+      },
+      "all_steps_at_most_6s": {
+        "forcing_marks": [
+          16,
+          192
+        ],
+        "least_ns": 4937696435443
+      },
+      "first_height": 0
+    }
+  }
+}
