@@ -1,0 +1,47 @@
+{
+  "against_source": {
+    "components_clear": 32,
+    "components_touching_prior": 4,
+    "eligible_pairs": 49,
+    "matching": 32,
+    "new_blobs": 49,
+    "new_paths": 36,
+    "pairs": 53
+  },
+  "against_source_and_434w": {
+    "components_clear": 0,
+    "components_touching_prior": 36,
+    "eligible_pairs": 0,
+    "matching": 0,
+    "new_blobs": 0,
+    "new_paths": 0,
+    "pairs": 53
+  },
+  "authority": false,
+  "branch_matching_distribution": {
+    "0": 434
+  },
+  "branches_added": 0,
+  "branches_changed": 2,
+  "branches_removed": 0,
+  "classified_added": 0,
+  "classified_removed": 0,
+  "counts_by_class": {
+    "M00": 0,
+    "M04": 0,
+    "M10": 0
+  },
+  "main": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "newer": "af1448190258c463b303013a46b8677da2fed54cd42130ab9e4987325a2a9299",
+  "older": "a447d39b53d305c15e5833c8a0db59b07cbe4f09861ef5aacbbc09827447d042",
+  "opened_candidate_bodies": false,
+  "pairs_by_snapshot": [
+    54012,
+    330570,
+    330573
+  ],
+  "payment": false,
+  "schema": "branch-cross-snapshot-aliases-v1",
+  "source": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "verified_independent_files": 0
+}
