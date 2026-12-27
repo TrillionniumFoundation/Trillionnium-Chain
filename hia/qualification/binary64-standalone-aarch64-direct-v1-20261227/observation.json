@@ -1,0 +1,112 @@
+{
+  "byte_refusal_controls": 9,
+  "byte_success_counts": {
+    "add": 103165,
+    "div": 103019,
+    "from_u64": 9432,
+    "mul": 103165
+  },
+  "chain_context_commit": "264d913257ba4ddd82f2d72ac03e1ce3c7e8c4f9",
+  "helper_replay_sha256": "4a7106f88d4f52a66446793b95d0771ba387cea0160f9df8e284e0aa4051b011",
+  "limits": {
+    "full_chain_current_admission": false,
+    "original_rust_oracle": false,
+    "physical_arm64": false,
+    "production_activation": false,
+    "qemu_user_mode": true,
+    "selfhost": false,
+    "whole_chain_native": false
+  },
+  "manifest_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+  "public_replay_sha256": "5fae5f2745870d9221ce13283a65688fd69da45f999fcc416d67106ec85418c6",
+  "qemu_version": "qemu-aarch64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)",
+  "results": {
+    "byte": {
+      "actual_bytes": 2550320,
+      "actual_sha256": "69234d33dde23980c7f9937b5f6f83e8a75c2dd892e8d1d2f15085fa53aa67fc",
+      "driver_sha256": "1dcb390d4812c2d35e954eb23f6baaf6db3370fc46706b59d684b175bc3b1939",
+      "exit_code": 0,
+      "expected_sha256": "69234d33dde23980c7f9937b5f6f83e8a75c2dd892e8d1d2f15085fa53aa67fc",
+      "exports": [
+        "f0",
+        "fp64_add",
+        "fp64_div",
+        "fp64_exponent",
+        "fp64_from_u64",
+        "fp64_jam",
+        "fp64_mantissa",
+        "fp64_mul",
+        "fp64_pack",
+        "fp64_product_high",
+        "fp64_product_low",
+        "fp64_ratio",
+        "fp64_valid"
+      ],
+      "input_sha256": "0a0663f099b7247807ce6af3ed4d06f94fe6b49fc4f3a1d7eea40c955ac4121b",
+      "linked_elf_sha256": "e1cc799ad953fdae54bd3622bd862e0a927c6f92fffa32a6cb42119ac461321f",
+      "object_bytes": 34632,
+      "object_sha256": "c60f9dd1433d95d457d35bc3d4e306684b9d249ec8630e70a9a1779dc833a0c6",
+      "profile": "hepta.hia.program.direct-linux-aarch64-borrowed-bytes-main-reference.v1",
+      "rows": 318790,
+      "status": "PASS",
+      "stderr_bytes": 0
+    },
+    "scalar": {
+      "actual_bytes": 4340120,
+      "actual_sha256": "70c1cb1ec7a9ec08ec12c85087f200c0ae476649ad0f553f0771a92c8b9814ac",
+      "driver_sha256": "a704e051d8a535330e59444ee990a4c941afb8e05dd4b9105ad6ab4818100c2e",
+      "exit_code": 0,
+      "expected_sha256": "70c1cb1ec7a9ec08ec12c85087f200c0ae476649ad0f553f0771a92c8b9814ac",
+      "exports": [
+        "fp64_add",
+        "fp64_div",
+        "fp64_exponent",
+        "fp64_from_u64",
+        "fp64_jam",
+        "fp64_mantissa",
+        "fp64_mul",
+        "fp64_pack",
+        "fp64_product_high",
+        "fp64_product_low",
+        "fp64_ratio",
+        "fp64_valid"
+      ],
+      "input_sha256": "51b315ae9d321f0c32200a630a4de2468e05e60625e042cbf395cadc69349f81",
+      "linked_elf_sha256": "8721afa9f10f2af645751d4b052aebda4688443ba1c6bb5ba84d0b9d00f3f1d1",
+      "object_bytes": 33848,
+      "object_sha256": "002ef3b7fafef8f53f41ea7f3b5aee9523f3d2d1f261dc7b8525c3fdaeed1081",
+      "profile": "hepta.hia.program.direct-linux-aarch64-main-reference.v1",
+      "rows": 542515,
+      "status": "PASS",
+      "stderr_bytes": 0
+    }
+  },
+  "rustc_version": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "scalar_counts": {
+    "add": 103165,
+    "div": 103019,
+    "exponent": 18668,
+    "from_u64": 9432,
+    "jam": 31360,
+    "mantissa": 18668,
+    "mul": 103165,
+    "pack": 105022,
+    "product_high": 3984,
+    "product_low": 3984,
+    "ratio": 8256,
+    "valid": 33792
+  },
+  "schema": "trnm.binary64.standalone-aarch64-direct-qemu.v1",
+  "source_blob": "41c31d06178483a4181f07b95426b88b6dc3b43d",
+  "source_sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0",
+  "status": "PASS",
+  "target_lock_blob": "c24e7d9815dfdc0293f36d3cc392ed2fc126192b",
+  "tool_digests": {
+    "lld": "d9e01686cf6c278090dd461f9f033e49252829e1388cfa88c9643579701d8c39",
+    "qemu": "73cc2584f119f9e74c85c0a8549dbb6fd104ae3897a06a7500797f9e5b4d0943",
+    "rustc": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75"
+  },
+  "total_native_emulated_calls": 861305,
+  "upstream_commit": "62649f3b05e84ef1309837de52958ca6df8fb923",
+  "upstream_tree": "189b18b3532ac745743e4deed2d560ec10250f27"
+}
