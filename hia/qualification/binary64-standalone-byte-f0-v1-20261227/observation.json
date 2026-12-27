@@ -1,0 +1,53 @@
+{
+  "additional_exact_corpus": {
+    "actual_sha256": "f9b9f2b94d09511dfeba56789307086e20fc55feab1646eefd9a24e016a083f4",
+    "counts": {
+      "add": 103165,
+      "div": 103019,
+      "from_u64": 9432,
+      "mul": 103165
+    },
+    "expected_sha256": "f9b9f2b94d09511dfeba56789307086e20fc55feab1646eefd9a24e016a083f4",
+    "mismatches": {}
+  },
+  "artifact_sha256": "785eef4a4d130b37bc200e73183252ef714134783f58c823517d9f9471a01b65",
+  "backend": "upstream standalone x86_64 Direct byte wrapper",
+  "chain_context_commit": "906612311857cf53dac244ba5d1e1595da9e7c53",
+  "exports": [
+    "f0",
+    "fp64_add",
+    "fp64_div",
+    "fp64_exponent",
+    "fp64_from_u64",
+    "fp64_jam",
+    "fp64_mantissa",
+    "fp64_mul",
+    "fp64_pack",
+    "fp64_product_high",
+    "fp64_product_low",
+    "fp64_ratio",
+    "fp64_valid"
+  ],
+  "limitations": {
+    "chain_manifest_admission": false,
+    "full_signed_ieee754": false,
+    "original_rust_oracle": false,
+    "physical_arm64": false,
+    "production_activation": false,
+    "selfhost": false,
+    "whole_chain_native": false
+  },
+  "manifest_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+  "original_test_blob": "6c53d5700fcead1cd0a4fa10e8b8873f7cb2aa4a",
+  "original_test_errors": 0,
+  "original_test_failures": 0,
+  "original_test_methods": 3,
+  "original_test_rows": 11706,
+  "scalar_replay_sha256": "5fae5f2745870d9221ce13283a65688fd69da45f999fcc416d67106ec85418c6",
+  "schema": "trnm.binary64.standalone-byte-f0-rational.v1",
+  "source_blob": "41c31d06178483a4181f07b95426b88b6dc3b43d",
+  "source_sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0",
+  "status": "PASS",
+  "total_native_calls": 330487,
+  "upstream_revision": "f33d8da316de8fdf27b504371f1a5310997ff548"
+}
