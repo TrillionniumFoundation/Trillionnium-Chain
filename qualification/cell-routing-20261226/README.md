@@ -1,5 +1,11 @@
 # 轨迹模仿的证据复算
 
+## 同一来源和分片有什么价值
+
+[64 个成员组合与 720 种加入顺序](RIDGE_CREDIT.md)独立复现了[四机选择器](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/64fac66c83fa2d72c6a128a93797169c8307ff4a/research/cell_routing_20261226/NATIVE_RIDGE.md)的数值差异与复核结果。平均贡献全部为正，192 种加入情形中有 72 种使至少一个面板变差。把退出损失相加只能解释 5.74 个百分点，全部共同得分是 55.97%。人工工具任务未取得结算资格。
+
+[固定方向的上界](ROBUST_EDGE.md)给出 4,096 个方向集合、32 个探测情景下的精确选择及随机化上界。零售的最有利静态删边也无法追平合并训练。两项检查都只依赖 Python 标准库运行验证部分，重放入口和数据版本见各文。
+
 ## 多快送达也有价值
 
 [按服务逐项重演](RELAY_VALUE.md)枚举四个本地教师和四个转发入口的 256 个组合。固定本地可学时，转发多完成 38 个工单、少问 38 次，所有节点的末态能力相同。只按最终收益会漏掉这项贡献，按完整配置下单项退出计价也漏掉大部分收益。两项少成功两次的子集都节约 896 字节。[四台设备的实际任务](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6a6ca445614ea2c63051d18079bf70fc89e39b8b/research/cell_routing_20261226/PEER_TEACHING.md)是同一操作者控制的临时模拟环境。未形成真实用户训练、独立证人、结算或网络放行。
