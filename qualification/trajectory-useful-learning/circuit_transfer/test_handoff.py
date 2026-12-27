@@ -1,43 +1,76 @@
+from itertools import product
+from pathlib import Path
 import json
 import os
-from pathlib import Path
 import unittest
-from itertools import permutations,product
-from collections import Counter
-from fractions import Fraction as F
-import check_handoff as h
+import handoff as h
+
+P = os.getenv("HANDOFF_EVENTS")
+R = json.loads(Path(__file__).with_name("handoff.json").read_bytes())
 
 
-class Handoff(unittest.TestCase):
-    def test_simple(self):
-        for x in ((1,0),(2,2,1),(0,1,2,3),(3,3,0,0),(1,1,2,3,5,3)):
-            ref = {v for v in permutations(x) if all(i!=j for i,j in enumerate(v))}
-            self.assertCountEqual(list(h.graphs(Counter(x))),ref)
+def brute(rows):
+    nodes = sorted({z[0] for row in rows for z in row})
+    pairs = set()
+    for seq in product((0,1),repeat=len(nodes)):
+        take = dict(zip(nodes,seq,strict=True))
+        miss = saved = 0
+        for row in rows:
+            for node,n,_,ok in row:
+                if take[node] and n:
+                    miss += 1-ok
+                    saved += n*ok
+                    break
+        pairs.add((miss,saved))
+    return {m:s for m,s in pairs if not any(x<=m and y>=s and (x,y)!=(m,s) for x,y in pairs)}
 
-    def test_linear_price(self):
-        self.assertIsNone(h.interval((7,3),[(8,2)]))
-        self.assertIsNone(h.interval((7,3),[(8,3)]))
-        self.assertEqual(h.interval((7,3),[(8,6),(6,2)]),[F(1,3),F(1)])
-        self.assertEqual(h.interval((8,1),[(8,2)]),[0,None])
 
-    def test_sorting(self):
-        for base in range(-2,3):
-            for xs in product((-1,0,1),repeat=4):
-                vals = [base+sum(x*t for x,t in zip(xs,w)) for w in product((0,1),repeat=4) if sum(w)==2]
-                self.assertEqual((min(vals),max(vals)),(base+sum(sorted(xs)[:2]),base+sum(sorted(xs)[2:])))
+class Stopping(unittest.TestCase):
+    def test_tree(self):
+        for a,b,c,d,e,f in product((0,1),repeat=6):
+            rows = [[[0,2,1,a],[1,1,0,b]],[[0,2,1,c],[1,1,0,d]],
+                    [[0,2,1,0],[2,2,1,e]],[[0,2,1,0]],[[3,1,0,f]]]
+            self.assertEqual(h.frontier(rows),brute(rows))
+        self.assertEqual(h.frontier([[[1,2,0,0]],[[1,2,0,0]]]),{0:0})
 
-    def test_known(self):
-        d = json.loads(Path(__file__).with_name("handoff.json").read_bytes())
-        for m in d["verified"].values():
-            a = m["observed"][0]
-            self.assertTrue(m["strict_both"]>0 and m["optimal_price_interval"] is None)
-            self.assertLessEqual(a,m["best_same"][0])
-            self.assertLessEqual(m["best_same"][0],m["per_source_best"])
-            self.assertLessEqual(m["per_source_best"],m["per_task_best"])
-        self.assertEqual(d["sensitivity_only"]["attainable"],[-25,32])
+    def test_cost(self):
+        self.assertEqual(h.interval([(2,4,True),(-1,-3,True)]),["1/3",False,"1/2",False])
+        self.assertIsNone(h.interval([(2,4,True),(-1,-2,False)]))
+        self.assertIsNone(h.interval([(0,0,True)]))
+        self.assertEqual(h.interval([(0,2,False)]),["0",True,"0",True])
+        self.assertEqual(h.interval([(3,-2,True)]),["0",True,None,False])
 
-    @unittest.skipUnless(os.getenv("DMETA") and os.getenv("MATRIX"),"fixed inputs required")
-    def test_rebuild(self):
-        d = h.main(os.environ["DMETA"],os.environ["MATRIX"])
-        self.assertEqual(json.loads(json.dumps(d,default=str)),
-                         json.loads(Path(__file__).with_name("handoff.json").read_bytes()))
+    def test_structure(self):
+        row = [[0,2,1,1],[1,1,1,1],[2,1,1,0]]
+        packet = [[0,"gpt",[[2,2,row,row]]]]
+        self.assertEqual(h.parse(packet),packet)
+        self.assertEqual(h.score(2,row,"raw2")[6:9],[-2,2,1])
+        other = [[3,2,1,1],*row[1:]]
+        packet[0][2].append([2,2,other,other])
+        with self.assertRaises(ValueError):
+            h.parse(packet)
+        with self.assertRaises(ValueError):
+            h.parse([[1,"mini",[[2,2,row,[[0,2,1,1],[1,1,1,1],[2,1,1,1]]]]]])
+
+    def test_report(self):
+        self.assertFalse(R["primary"] or R["settlement"])
+        g = R["groups"]["unseen"]
+        self.assertIsNone(g["both"])
+        self.assertEqual(g["shared"]["budget"],[13,13,17,18,19,19,19,19])
+        self.assertEqual(g["local"]["budget"],[19,19,23,27,29,30,30,30])
+        self.assertEqual(R["groups"]["all"]["both"],["86/109",False,"53/41",False])
+        self.assertIsNone(R["groups"]["all"]["also_domains"])
+        for case in R["groups"].values():
+            for side in ("local","shared"):
+                z = case[side]
+                self.assertEqual(z["budget"],sorted(z["budget"]))
+                self.assertLessEqual(z["unlimited"],z["perfect"])
+                self.assertEqual(z["cost_two"],max(b-2*a for a,b in z["frontier"]))
+
+    @unittest.skipUnless(P,"public aggregate and event pair")
+    def test_events(self):
+        self.assertEqual(h.report(P),R)
+
+
+if __name__=="__main__":
+    unittest.main()
