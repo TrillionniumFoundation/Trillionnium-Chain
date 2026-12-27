@@ -1,0 +1,715 @@
+{
+  "measured_infinite_trace": false,
+  "production": false,
+  "qualification": "HOLD_NO_GO",
+  "trials": [
+    {
+      "a_total_ns": 41487003210,
+      "b_ns": 56808668186,
+      "blocks": 80,
+      "budgets": [
+        {
+          "cycle_average_min_ns": 658468791,
+          "deadline_ns": 6000000000,
+          "finite_constraint": [
+            "opening",
+            0,
+            47318485235
+          ],
+          "finite_min_ns": null,
+          "from_ready_misses": 80,
+          "measured_max_ns": 79736171396,
+          "misses": 80,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "opening",
+            0,
+            47318485235
+          ],
+          "repeated_min_ns": null,
+          "request_period_ns": 250000000,
+          "sustained_on_replay": false
+        },
+        {
+          "cycle_average_min_ns": 658468791,
+          "deadline_ns": 8000000000,
+          "finite_constraint": [
+            "opening",
+            0,
+            47318485235
+          ],
+          "finite_min_ns": null,
+          "from_ready_misses": 80,
+          "measured_max_ns": 79736171396,
+          "misses": 80,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "opening",
+            0,
+            47318485235
+          ],
+          "repeated_min_ns": null,
+          "request_period_ns": 250000000,
+          "sustained_on_replay": false
+        }
+      ],
+      "id": "s0",
+      "max_isolated_ns": 2228478099,
+      "quota": 25,
+      "stage": "paced",
+      "w_total_ns": 52677503210
+    },
+    {
+      "a_total_ns": 9559488576,
+      "b_ns": 12701377007,
+      "blocks": 80,
+      "budgets": [
+        {
+          "cycle_average_min_ns": 230821305,
+          "deadline_ns": 6000000000,
+          "finite_constraint": [
+            "opening",
+            73,
+            14115668001,
+            73
+          ],
+          "finite_min_ns": 193365316,
+          "from_ready_misses": 0,
+          "measured_max_ns": 2897587959,
+          "misses": 0,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "reader",
+            18465704392,
+            80
+          ],
+          "repeated_min_ns": 230821305,
+          "request_period_ns": 250000000,
+          "sustained_on_replay": true
+        },
+        {
+          "cycle_average_min_ns": 230821305,
+          "deadline_ns": 8000000000,
+          "finite_constraint": [
+            "opening",
+            79,
+            13167081399,
+            79
+          ],
+          "finite_min_ns": 166671917,
+          "from_ready_misses": 0,
+          "measured_max_ns": 2897587959,
+          "misses": 0,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "reader",
+            18465704392,
+            80
+          ],
+          "repeated_min_ns": 230821305,
+          "request_period_ns": 250000000,
+          "sustained_on_replay": true
+        }
+      ],
+      "id": "s1",
+      "max_isolated_ns": 773610222,
+      "quota": 100,
+      "stage": "paced",
+      "w_total_ns": 18465704392
+    },
+    {
+      "a_total_ns": 1475203647,
+      "b_ns": 8569391933,
+      "blocks": 16,
+      "budgets": [
+        {
+          "cycle_average_min_ns": 212995232,
+          "deadline_ns": 6000000000,
+          "finite_constraint": [
+            "none"
+          ],
+          "finite_min_ns": 0,
+          "from_ready_misses": 0,
+          "measured_max_ns": 795738592,
+          "misses": 0,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "reader",
+            3407923710,
+            16
+          ],
+          "repeated_min_ns": 212995232,
+          "request_period_ns": 954000000,
+          "sustained_on_replay": true
+        },
+        {
+          "cycle_average_min_ns": 212995232,
+          "deadline_ns": 8000000000,
+          "finite_constraint": [
+            "none"
+          ],
+          "finite_min_ns": 0,
+          "from_ready_misses": 0,
+          "measured_max_ns": 795738592,
+          "misses": 0,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "reader",
+            3407923710,
+            16
+          ],
+          "repeated_min_ns": 212995232,
+          "request_period_ns": 954000000,
+          "sustained_on_replay": true
+        }
+      ],
+      "id": "s2",
+      "max_isolated_ns": 795738592,
+      "quota": 100,
+      "stage": "renew",
+      "w_total_ns": 3407923710
+    },
+    {
+      "a_total_ns": 6905155825,
+      "b_ns": 39209955452,
+      "blocks": 16,
+      "budgets": [
+        {
+          "cycle_average_min_ns": 562448601,
+          "deadline_ns": 6000000000,
+          "finite_constraint": [
+            "opening",
+            0,
+            29703355456
+          ],
+          "finite_min_ns": null,
+          "from_ready_misses": 16,
+          "measured_max_ns": 29703355456,
+          "misses": 16,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "opening",
+            0,
+            29703355456
+          ],
+          "repeated_min_ns": null,
+          "request_period_ns": 954000000,
+          "sustained_on_replay": false
+        },
+        {
+          "cycle_average_min_ns": 562448601,
+          "deadline_ns": 8000000000,
+          "finite_constraint": [
+            "opening",
+            0,
+            29703355456
+          ],
+          "finite_min_ns": null,
+          "from_ready_misses": 16,
+          "measured_max_ns": 29703355456,
+          "misses": 16,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "opening",
+            0,
+            29703355456
+          ],
+          "repeated_min_ns": null,
+          "request_period_ns": 954000000,
+          "sustained_on_replay": false
+        }
+      ],
+      "id": "s3",
+      "max_isolated_ns": 2358987612,
+      "quota": 25,
+      "stage": "renew",
+      "w_total_ns": 8999177604
+    },
+    {
+      "a_total_ns": 42305123605,
+      "b_ns": 57315048025,
+      "blocks": 80,
+      "budgets": [
+        {
+          "cycle_average_min_ns": 631129474,
+          "deadline_ns": 6000000000,
+          "finite_constraint": [
+            "opening",
+            0,
+            47803771707
+          ],
+          "finite_min_ns": null,
+          "from_ready_misses": 80,
+          "measured_max_ns": 97805405889,
+          "misses": 80,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "opening",
+            0,
+            47803771707
+          ],
+          "repeated_min_ns": null,
+          "request_period_ns": 0,
+          "sustained_on_replay": false
+        },
+        {
+          "cycle_average_min_ns": 631129474,
+          "deadline_ns": 8000000000,
+          "finite_constraint": [
+            "opening",
+            0,
+            47803771707
+          ],
+          "finite_min_ns": null,
+          "from_ready_misses": 80,
+          "measured_max_ns": 97805405889,
+          "misses": 80,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "opening",
+            0,
+            47803771707
+          ],
+          "repeated_min_ns": null,
+          "request_period_ns": 0,
+          "sustained_on_replay": false
+        }
+      ],
+      "id": "s4",
+      "max_isolated_ns": 2215289835,
+      "quota": 25,
+      "stage": "busy",
+      "w_total_ns": 50490357864
+    },
+    {
+      "a_total_ns": 9394044359,
+      "b_ns": 8022937750,
+      "blocks": 80,
+      "budgets": [
+        {
+          "cycle_average_min_ns": 214358402,
+          "deadline_ns": 6000000000,
+          "finite_constraint": [
+            "path",
+            0,
+            0,
+            79,
+            11189443667,
+            79
+          ],
+          "finite_min_ns": 141638528,
+          "from_ready_misses": 50,
+          "measured_max_ns": 17189443667,
+          "misses": 60,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "reader",
+            17148672157,
+            80
+          ],
+          "repeated_min_ns": 214358402,
+          "request_period_ns": 0,
+          "sustained_on_replay": false
+        },
+        {
+          "cycle_average_min_ns": 214358402,
+          "deadline_ns": 8000000000,
+          "finite_constraint": [
+            "path",
+            0,
+            0,
+            79,
+            9189443667,
+            79
+          ],
+          "finite_min_ns": 116322072,
+          "from_ready_misses": 0,
+          "measured_max_ns": 17189443667,
+          "misses": 54,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "reader",
+            17148672157,
+            80
+          ],
+          "repeated_min_ns": 214358402,
+          "request_period_ns": 0,
+          "sustained_on_replay": false
+        }
+      ],
+      "id": "s5",
+      "max_isolated_ns": 996102778,
+      "quota": 100,
+      "stage": "busy",
+      "w_total_ns": 17148672157
+    },
+    {
+      "a_total_ns": 11108412794,
+      "b_ns": 9451326953,
+      "blocks": 80,
+      "budgets": [
+        {
+          "cycle_average_min_ns": 243382393,
+          "deadline_ns": 6000000000,
+          "finite_constraint": [
+            "path",
+            0,
+            0,
+            79,
+            13643091542,
+            79
+          ],
+          "finite_min_ns": 172697362,
+          "from_ready_misses": 42,
+          "measured_max_ns": 19643091542,
+          "misses": 59,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "reader",
+            19470591401,
+            80
+          ],
+          "repeated_min_ns": 243382393,
+          "request_period_ns": 0,
+          "sustained_on_replay": false
+        },
+        {
+          "cycle_average_min_ns": 243382393,
+          "deadline_ns": 8000000000,
+          "finite_constraint": [
+            "path",
+            0,
+            0,
+            79,
+            11643091542,
+            79
+          ],
+          "finite_min_ns": 147380906,
+          "from_ready_misses": 6,
+          "measured_max_ns": 19643091542,
+          "misses": 52,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "reader",
+            19470591401,
+            80
+          ],
+          "repeated_min_ns": 243382393,
+          "request_period_ns": 0,
+          "sustained_on_replay": false
+        }
+      ],
+      "id": "s6",
+      "max_isolated_ns": 674909512,
+      "quota": 100,
+      "stage": "busy",
+      "w_total_ns": 19470591401
+    },
+    {
+      "a_total_ns": 44799985398,
+      "b_ns": 58789079932,
+      "blocks": 80,
+      "budgets": [
+        {
+          "cycle_average_min_ns": 622518142,
+          "deadline_ns": 6000000000,
+          "finite_constraint": [
+            "opening",
+            0,
+            49220107708
+          ],
+          "finite_min_ns": null,
+          "from_ready_misses": 80,
+          "measured_max_ns": 98590531254,
+          "misses": 80,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "opening",
+            0,
+            49220107708
+          ],
+          "repeated_min_ns": null,
+          "request_period_ns": 0,
+          "sustained_on_replay": false
+        },
+        {
+          "cycle_average_min_ns": 622518142,
+          "deadline_ns": 8000000000,
+          "finite_constraint": [
+            "opening",
+            0,
+            49220107708
+          ],
+          "finite_min_ns": null,
+          "from_ready_misses": 80,
+          "measured_max_ns": 98590531254,
+          "misses": 80,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "opening",
+            0,
+            49220107708
+          ],
+          "repeated_min_ns": null,
+          "request_period_ns": 0,
+          "sustained_on_replay": false
+        }
+      ],
+      "id": "s7",
+      "max_isolated_ns": 2700858551,
+      "quota": 25,
+      "stage": "busy",
+      "w_total_ns": 49801451322
+    },
+    {
+      "a_total_ns": 6700487926,
+      "b_ns": 38204717881,
+      "blocks": 16,
+      "budgets": [
+        {
+          "cycle_average_min_ns": 543246175,
+          "deadline_ns": 6000000000,
+          "finite_constraint": [
+            "opening",
+            0,
+            28700266390
+          ],
+          "finite_min_ns": null,
+          "from_ready_misses": 16,
+          "measured_max_ns": 28700266390,
+          "misses": 16,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "opening",
+            0,
+            28700266390
+          ],
+          "repeated_min_ns": null,
+          "request_period_ns": 954000000,
+          "sustained_on_replay": false
+        },
+        {
+          "cycle_average_min_ns": 543246175,
+          "deadline_ns": 8000000000,
+          "finite_constraint": [
+            "opening",
+            0,
+            28700266390
+          ],
+          "finite_min_ns": null,
+          "from_ready_misses": 16,
+          "measured_max_ns": 28700266390,
+          "misses": 16,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "opening",
+            0,
+            28700266390
+          ],
+          "repeated_min_ns": null,
+          "request_period_ns": 954000000,
+          "sustained_on_replay": false
+        }
+      ],
+      "id": "s8",
+      "max_isolated_ns": 2170232958,
+      "quota": 25,
+      "stage": "renew",
+      "w_total_ns": 8691938793
+    },
+    {
+      "a_total_ns": 694214056,
+      "b_ns": 7852507901,
+      "blocks": 16,
+      "budgets": [
+        {
+          "cycle_average_min_ns": 132903340,
+          "deadline_ns": 6000000000,
+          "finite_constraint": [
+            "none"
+          ],
+          "finite_min_ns": 0,
+          "from_ready_misses": 0,
+          "measured_max_ns": 417447875,
+          "misses": 0,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "reader",
+            2126453426,
+            16
+          ],
+          "repeated_min_ns": 132903340,
+          "request_period_ns": 954000000,
+          "sustained_on_replay": true
+        },
+        {
+          "cycle_average_min_ns": 132903340,
+          "deadline_ns": 8000000000,
+          "finite_constraint": [
+            "none"
+          ],
+          "finite_min_ns": 0,
+          "from_ready_misses": 0,
+          "measured_max_ns": 417447875,
+          "misses": 0,
+          "opening_within_budget": true,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "reader",
+            2126453426,
+            16
+          ],
+          "repeated_min_ns": 132903340,
+          "request_period_ns": 954000000,
+          "sustained_on_replay": true
+        }
+      ],
+      "id": "s9",
+      "max_isolated_ns": 417447875,
+      "quota": 100,
+      "stage": "renew",
+      "w_total_ns": 2126453426
+    },
+    {
+      "a_total_ns": 4562270398,
+      "b_ns": 7955413302,
+      "blocks": 80,
+      "budgets": [
+        {
+          "cycle_average_min_ns": 157782769,
+          "deadline_ns": 6000000000,
+          "finite_constraint": [
+            "path",
+            0,
+            0,
+            79,
+            6674231710,
+            79
+          ],
+          "finite_min_ns": 84483946,
+          "from_ready_misses": 0,
+          "measured_max_ns": 456913847,
+          "misses": 0,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "reader",
+            12622621476,
+            80
+          ],
+          "repeated_min_ns": 157782769,
+          "request_period_ns": 250000000,
+          "sustained_on_replay": true
+        },
+        {
+          "cycle_average_min_ns": 157782769,
+          "deadline_ns": 8000000000,
+          "finite_constraint": [
+            "path",
+            0,
+            0,
+            79,
+            4674231710,
+            79
+          ],
+          "finite_min_ns": 59167490,
+          "from_ready_misses": 0,
+          "measured_max_ns": 456913847,
+          "misses": 0,
+          "opening_within_budget": true,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "reader",
+            12622621476,
+            80
+          ],
+          "repeated_min_ns": 157782769,
+          "request_period_ns": 250000000,
+          "sustained_on_replay": true
+        }
+      ],
+      "id": "s10",
+      "max_isolated_ns": 456913847,
+      "quota": 100,
+      "stage": "paced",
+      "w_total_ns": 12622621476
+    },
+    {
+      "a_total_ns": 41887299313,
+      "b_ns": 57086879233,
+      "blocks": 80,
+      "budgets": [
+        {
+          "cycle_average_min_ns": 643768552,
+          "deadline_ns": 6000000000,
+          "finite_constraint": [
+            "opening",
+            0,
+            47500393709
+          ],
+          "finite_min_ns": null,
+          "from_ready_misses": 80,
+          "measured_max_ns": 78838363318,
+          "misses": 80,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "opening",
+            0,
+            47500393709
+          ],
+          "repeated_min_ns": null,
+          "request_period_ns": 250000000,
+          "sustained_on_replay": false
+        },
+        {
+          "cycle_average_min_ns": 643768552,
+          "deadline_ns": 8000000000,
+          "finite_constraint": [
+            "opening",
+            0,
+            47500393709
+          ],
+          "finite_min_ns": null,
+          "from_ready_misses": 80,
+          "measured_max_ns": 78838363318,
+          "misses": 80,
+          "opening_within_budget": false,
+          "qualification_made": false,
+          "repeated_constraint": [
+            "opening",
+            0,
+            47500393709
+          ],
+          "repeated_min_ns": null,
+          "request_period_ns": 250000000,
+          "sustained_on_replay": false
+        }
+      ],
+      "id": "s11",
+      "max_isolated_ns": 2018675271,
+      "quota": 25,
+      "stage": "paced",
+      "w_total_ns": 51501484085
+    }
+  ]
+}
