@@ -1,0 +1,5 @@
+# Independent tmpfs pair
+
+Both control and candidate reconstruct the same 128-block prefix and append 320 new blocks at 160,000,000 ns planned intervals. Run the original path first and the lease path second, once each, as separate processes in fresh temporary directories. Both databases use tmpfs, including temporary SQLite files under the working directory. Reuse only the linked library and caller source from the disk smoke experiment. Do not reuse any timing, database or denominator from it.
+
+Measure the entire original route under identical settings. Compare the original verification outcomes, progress calls, native counters, arithmetic charges, application handovers and all responses after reopening. Preserve both the six- and eight-second clocks and distinguish inclusion from confirmation and scheduled from actual release. Keep failed attempts. Limit the experiment to 3 GiB of scratch, sampling the dedicated directory at roughly one-second intervals with a threshold of 2 GiB. No recompilation of the Node library and no change to its checks. This is a shared machine and a single ordered pair. No physical-disk persistence or speed result may be inferred.
