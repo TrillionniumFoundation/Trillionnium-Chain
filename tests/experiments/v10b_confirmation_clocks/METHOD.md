@@ -1,0 +1,9 @@
+# First observed confirmation and service clocks
+
+Keep all 25 request trials and six separate clock trials of the earlier identity ledger. Identify each batch by the same catalogued block and transfer interval. Preserve 1,250 ordinary confirmation pairs and all 2,540 repeat requests. Do not use trials from the earlier pacing study as observations of these runs.
+
+The local producer starts a batch before constructing its transfers. A later mark follows their construction. Treat these as bounds on an individual fixture transfer's creation. There is no external submission timestamp. Measure separately from the ready mark before sending its encoded packet. For the serial receiver, use the recorded marks enclosing the first positive confirmation read at six successors, after activation and before verified. In the separate instrumented clock group also use the inner marks enclosing the exact positive read. No wall subtraction across trials, nor any substitution of header timestamps for elapsed time.
+
+For both the six and eight second allowances count definite completion, indeterminate and definite miss inclusively. Retain the original six-second scheduled block and one-second binding conditions. Compare query arrival and dispatch separately. A positive read at the successor, application completion, and delivery of a historical copy have their own timestamps. Keep the 40 handoff requests distinct. Report common quantiles with conservative integer brackets. A second check will compare the earlier greedy selection routine, on these new streams, to the original participation documents for each allowance. Do not claim that the finite score test imposes an individual transfer deadline.
+
+No new native tasks, labels, signing, parameter changes or promotion are involved. All measured populations are reused synthetic workloads.
