@@ -1,0 +1,68 @@
+--- a/branch.rs
++++ b/branch.rs
+@@ -1,4 +1,4 @@
+-// Development fixture conventions map claims and budgets to the
++// Development fixture conventions map each operation, claim and budget to the
+ // same index. Membership and amounts are discovered from native owner records.
+ use std::cell::Cell as Counter;
+ use trnm_pon_node::GrowthProgress;
+@@ -6,7 +6,6 @@
+     tasks: Vec<Value>,
+     subjects: Vec<Value>,
+     prices: Vec<u64>,
+-    operations: Vec<Value>,
+ }
+
+ fn restore(n: &mut Node, j: &Journal, ledger: &Value) -> R<Bindings> {
+@@ -16,10 +15,11 @@
+     let mut effects = BTreeMap::new();
+     let mut members = BTreeSet::new();
+     let mut bind = |op: Hash, claim: Hash, effect: Hash| {
+-        let k = claim[1] as usize;
++        let k = op[1] as usize;
++        assert_eq!(op, id(k, 1));
+         assert_eq!(claim, id(k, 2));
+-        if let Some(prior) = effects.insert(k, (op, effect)) {
+-            assert_eq!(prior, (op, effect));
++        if let Some(prior) = effects.insert(k, effect) {
++            assert_eq!(prior, effect);
+         }
+     };
+     for chunk in p.file.plan().chunks() {
+@@ -72,7 +72,6 @@
+     let mut tasks = vec![Value::Null; rows.len()];
+     let mut subjects = vec![Value::Null; rows.len()];
+     let mut prices = vec![0; rows.len()];
+-    let mut operations = vec![Value::Null; rows.len()];
+     for row in rows {
+         let key = decode(&row["budget"])?;
+         let k = key[1] as usize;
+@@ -84,9 +83,7 @@
+             .ok_or("Task")?;
+         assert!(tasks[k].is_null());
+         tasks[k] = json!(value);
+-        let (op, effect) = effects.remove(&k).ok_or("missing owner")?;
+-        subjects[k] = json!(hex::encode(effect));
+-        operations[k] = json!(hex::encode(op));
++        subjects[k] = json!(hex::encode(effects.remove(&k).ok_or("missing owner")?));
+         prices[k] = row["cap"].as_u64().ok_or("cap")?;
+         assert_eq!(row["committed_units"], prices[k]);
+         assert_eq!(row["closed"], true);
+@@ -96,7 +93,6 @@
+         tasks,
+         subjects,
+         prices,
+-        operations,
+     })
+ }
+
+--- a/scan.rs
++++ b/scan.rs
+@@ -231,7 +231,6 @@
+     out["owner_checks"] = json!(settled.len());
+     out["sources"]=json!(s.tasks);
+     out["effects"]=json!(s.subjects);
+-    out["operations"]=json!(s.operations);
+     out["ledger"]=ledger.clone();
+     compare(&mut n,&j,&ledger,settled,&mut out)?;
+     println!("{out}");
