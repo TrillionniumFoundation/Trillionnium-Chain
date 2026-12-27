@@ -1,0 +1,15 @@
+{
+  "binary_before": "751124561d2e03f0577086352ae0618aaedca541616a29182005880e4078aea2",
+  "changed_lines": [
+    "-     assert_eq!(bindings,[cut,0,n,0,0]);",
+    "+     assert_eq!(bindings,[cut,0,cut,0,0]);",
+    "-     assert_eq!(bindings,[n-cut,0,n,0,0]);",
+    "+     assert_eq!(bindings,[n-cut,0,n-cut,0,0]);"
+  ],
+  "diagnostic": "\nthread 'main' (process) panicked at observer.rs:563:5:\nassertion `left == right` failed\n  left: [9, 0, 9, 0, 0]\n right: [9, 0, 16, 0, 0]\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+  "exit": 101,
+  "length": 216,
+  "stderr": "5aeb56376b7977164aabc5e7d1d57025ee8dde28fe41383cddebaf7a592f9e05",
+  "test_after": "8d4120375cdeae41e30e0555c88984813bb8cf2a7ea5c14706906639f86cb5c8",
+  "test_before": "a96993143fd18325599304de6f69ec856138f7f727cd7f47e6a42690b270424a"
+}
