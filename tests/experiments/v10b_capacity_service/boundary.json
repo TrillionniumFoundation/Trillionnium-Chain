@@ -1,0 +1,45 @@
+{
+  "global_qualification": "HOLD_NO_GO",
+  "growth": {
+    "cold_reopen_observed": false,
+    "cpu_us": 1586788218,
+    "elapsed_ns": 6363910676063,
+    "eligibility": false,
+    "marker": {
+      "active_accounts": 49156,
+      "height": 192,
+      "tip": "c43f9de16b49365869682df9c99efaeb412348164ce5a4db96653b29a7e410ff"
+    },
+    "markers": 12,
+    "peak_bytes": 387022848,
+    "scratch_at_marker": 315568128,
+    "selector_539": "FAIL_DISK_FULL"
+  },
+  "quarter_core_preallocated": {
+    "cpu_us": 1727098780,
+    "elapsed_ns": 6911358106639,
+    "peak_bytes": 972050432,
+    "periods": 69097,
+    "throttled": 69080
+  },
+  "sensitivity": [
+    {
+      "all_cost_removed_floor_s": 3390.252377,
+      "phases": [
+        "validator_admit"
+      ],
+      "share": 0.50938748,
+      "simultaneous_double_speed_s": 5150.248316
+    },
+    {
+      "all_cost_removed_floor_s": 2452.03097,
+      "phases": [
+        "validator_admit",
+        "validator_activate"
+      ],
+      "share": 0.64516001,
+      "simultaneous_double_speed_s": 4681.137612
+    }
+  ],
+  "success_scope": "463 only"
+}
