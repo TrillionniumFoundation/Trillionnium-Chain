@@ -1,0 +1,94 @@
+{
+  "candidate": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "source": "Regenerate 109 blocks from the public catalog fixture. No supplied local owner store.",
+  "frozen_height": 110,
+  "accounting_sequence": 837,
+  "domain": "one closed development owner at a time",
+  "operation_count": 9,
+  "order": [
+    "await",
+    "apply",
+    "match",
+    "confirm"
+  ],
+  "schedules": {
+    "cold": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "single": [
+      36
+    ],
+    "offset": [
+      1,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "item": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "acceptance": [
+    "All 36 native stage bodies must match through and after every restart.",
+    "Every step must reread the approved plan and all existing markers. The live command cannot select an operation.",
+    "The next intent is durable before application, and no later intent exists before confirmation.",
+    "Each completed operation has a distinct intent, matched record and completion file, all equal to that authorized row.",
+    "Both retired root pins must advance through the exact precommitted successors. Every member requires the native individual readback.",
+    "After every stage check the stored exact pin, the stage markers, the generation and the M12 report. No extra payment or closure.",
+    "Every schedule must pass a separate terminal native readback and a no-op repeated confirmation from a fresh process."
+  ],
+  "accounting": "Compare serialized live stages only, then add independent startup, final repeat and terminal observation per schedule. Count all child wall and CPU microseconds, stdin, stdout and self I/O counter deltas. Timing gains are not pass conditions.",
+  "schedule_order": [
+    "cold",
+    "single",
+    "offset",
+    "item"
+  ]
+}
