@@ -1,0 +1,186 @@
+{
+  "blobs": {
+    "config/pon/applicability-v1.json": "11d4af4233fce82e9962bf98fe29aef0395b903d",
+    "config/pon/devnet-v1.json": "a60f403b2f0e7343aed61170ca2aef875a787790",
+    "config/pon/ledger-v1.json": "f7d8dba05cd0267b716834d76774a7ce94a1276b",
+    "config/pon/module-maturity-v1.json": "06cc64fc6a3f7041d779e09fa73f5ef597ff528a",
+    "formal/pon-nakamoto-v1/check_gsc2_native_readback.py": "9d858dd3223368ae759646011327059e96f16a9f",
+    "scripts/ci/check_required_native_test.py": "277137b9e6ced74e9ec81061040ebfbb3949ffaf",
+    "scripts/ci/ci_job.sh": "ad582851d4f3cf5c6f329752f5273198afd75454",
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs": "612e56d7412c82c8d2538d7da31effef7740def0",
+    "trillionnium/crates/trnm-pon-node/src/account_archive_prototype/native_primitive_tests.rs": "2a4cfe2dd66692cfd27bc99948ee1d509ebb9dbf",
+    "trillionnium/crates/trnm-pon-node/src/account_archive_prototype/native_store_batch_tests.rs": "e8e120ce340e3af4917188c797667a8e2b1fffa0",
+    "trillionnium/crates/trnm-pon-node/src/store.rs": "612177a24a61002a0d74426344811c5c8ac4824a",
+    "trillionnium/crates/trnm-pon-node/src/store/growth/tests.rs": "166915e2e607e824ab3b9853824e1b8b8db57a86",
+    "trillionnium/crates/trnm-pon-node/src/store/growth_reference_tests.rs": "4892ba9b7ba1abdc9a7d528831e6f2ddf845d4cf",
+    "trillionnium/crates/trnm-protocol/src/pon_wire.rs": "a92d02b7e1edd316aba52cb1b2ff8b546e65c03d"
+  },
+  "development": {
+    "block_subsidy_units": 1000,
+    "byte_fee_units": 1,
+    "confirmation_depth": 6,
+    "confirmation_work_multiplier": 6,
+    "genesis_accounts": 4,
+    "genesis_funding_units_per_account": 10000000,
+    "max_transactions": 256,
+    "reward_maturity_blocks": 20,
+    "subsidy_halving_interval": 100000
+  },
+  "further_postconditions": {
+    "518": "test ! -e \"$trnm_native_receipt_root/native-growth-reference/readback.json\"",
+    "519": "test ! -L \"$trnm_native_receipt_root/native-growth-reference/readback.json\"",
+    "520": "python3 -B formal/pon-nakamoto-v1/check_gsc2_native_readback.py --artifact-dir \"$trnm_native_receipt_root/native-growth-reference\" --source-root \"$(pwd -P)\" --minimum-accounts 65537 > \"$trnm_native_receipt_root/native-growth-reference/readback.json\"",
+    "527": "test -s \"$trnm_native_receipt_root/native-growth-v2/native.json\"",
+    "528": "test ! -L \"$trnm_native_receipt_root/native-growth-v2/native.json\""
+  },
+  "recipe": [
+    {
+      "export": null,
+      "function_line": 381,
+      "name": "account_archive_prototype::native_store::batch_tests::native_authenticated_full_capacity_refund_entry_and_pending_reorganization_recover",
+      "preconditions": [
+        [
+          "test",
+          "!",
+          "-e",
+          "$trnm_native_receipt_root/native-capacity-release.log"
+        ],
+        [
+          "test",
+          "!",
+          "-L",
+          "$trnm_native_receipt_root/native-capacity-release.log"
+        ]
+      ],
+      "reader_line": 511,
+      "selector_index": 463,
+      "shell_line": 510,
+      "source": "trillionnium/crates/trnm-pon-node/src/account_archive_prototype/native_store_batch_tests.rs"
+    },
+    {
+      "export": "TRNM_NATIVE_GROWTH_EXPORT_DIRECTORY=$trnm_native_receipt_root/native-growth-reference",
+      "function_line": 241,
+      "name": "store::growth_reference::tests::native_growth_reference_65537_signed_accounts_and_cold_reopen",
+      "preconditions": [
+        [
+          "test",
+          "!",
+          "-e",
+          "$trnm_native_receipt_root/native-growth-reference-release.log"
+        ],
+        [
+          "test",
+          "!",
+          "-L",
+          "$trnm_native_receipt_root/native-growth-reference-release.log"
+        ],
+        [
+          "test",
+          "!",
+          "-e",
+          "$trnm_native_receipt_root/native-growth-reference"
+        ],
+        [
+          "test",
+          "!",
+          "-L",
+          "$trnm_native_receipt_root/native-growth-reference"
+        ]
+      ],
+      "reader_line": 517,
+      "selector_index": 539,
+      "shell_line": 516,
+      "source": "trillionnium/crates/trnm-pon-node/src/store/growth_reference_tests.rs"
+    },
+    {
+      "export": "TRNM_NATIVE_GROWTH_V2_EXPORT_DIR=$trnm_native_receipt_root/native-growth-v2",
+      "function_line": 1944,
+      "name": "store::growth::tests::native_growth_v2_signed_cross_65536_bounded_io_zero_nonce_and_reopen",
+      "preconditions": [
+        [
+          "test",
+          "!",
+          "-e",
+          "$trnm_native_receipt_root/native-growth-v2-release.log"
+        ],
+        [
+          "test",
+          "!",
+          "-L",
+          "$trnm_native_receipt_root/native-growth-v2-release.log"
+        ],
+        [
+          "test",
+          "!",
+          "-e",
+          "$trnm_native_receipt_root/native-growth-v2"
+        ],
+        [
+          "test",
+          "!",
+          "-L",
+          "$trnm_native_receipt_root/native-growth-v2"
+        ]
+      ],
+      "reader_line": 526,
+      "selector_index": null,
+      "shell_line": 525,
+      "source": "trillionnium/crates/trnm-pon-node/src/store/growth/tests.rs"
+    },
+    {
+      "export": "TRNM_NATIVE_ACCOUNT_VERIFY_COST_DIRECTORY=$trnm_native_receipt_root/native-account-verification-cost",
+      "function_line": 521,
+      "name": "account_archive_prototype::native_primitive_tests::native_complete_account_verification_cost",
+      "preconditions": [
+        [
+          "test",
+          "!",
+          "-e",
+          "$trnm_native_receipt_root/native-account-verification-cost"
+        ],
+        [
+          "test",
+          "!",
+          "-L",
+          "$trnm_native_receipt_root/native-account-verification-cost"
+        ],
+        [
+          "test",
+          "!",
+          "-e",
+          "$trnm_native_receipt_root/native-account-verification-cost.log"
+        ],
+        [
+          "test",
+          "!",
+          "-L",
+          "$trnm_native_receipt_root/native-account-verification-cost.log"
+        ]
+      ],
+      "reader_line": 534,
+      "selector_index": 454,
+      "shell_line": 533,
+      "source": "trillionnium/crates/trnm-pon-node/src/account_archive_prototype/native_primitive_tests.rs"
+    }
+  ],
+  "registry_index_525": "trillionnium/crates/trnm-pon-node/src/store.rs::missing_caller_state_and_retired_replies_remain_nonfatal_stale_context",
+  "registry_size": 638,
+  "sha": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "transfer": {
+    "base_fee_units": 100,
+    "fixed_payload_bytes": 40,
+    "name": "transfer",
+    "payload": [
+      {
+        "name": "recipient",
+        "type": "hash32"
+      },
+      {
+        "name": "amount",
+        "type": "u64"
+      }
+    ],
+    "tag": 1
+  },
+  "tree": "61d589a3f3803d3a5d2cf4dde7c6987d912e8c51"
+}
