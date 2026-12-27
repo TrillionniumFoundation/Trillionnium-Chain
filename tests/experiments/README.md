@@ -132,6 +132,10 @@ transactions and useful model outcomes have different denominators.
 | Can different devices contribute separate streams? | [Striped file replay](cell_v10b_striped_copy/README.md) | Three explicitly placed pairs of streams and a fourth reader, all fifteen four-stream choices in two orders. One operator and an out-of-band plan. |
 | Does reusing SQL statements help during live admission? | [Dependency check](v10b_dependency_walk/README.md), [live reads](v10b_live_leases/README.md) | The short paired run retained all responses. There was no increase in timely confirmations. |
 | What if production overlaps startup? | [Shared CPU](v10b_quota_handoff/README.md), [scheduled starts](v10b_periodic_admission/README.md) | The earliest qualified cut can have no remaining coverage. An exact repeated-cost calculation separates a finite burst from sustainable spacing under its assumptions. |
+| Does the original full-capacity control pass a CPU quota? | [Preallocated and signed controls](v10b_capacity_service/README.md) | The preallocated test passed. The separate signed trajectory stopped with a disk-full result after its 192nd block marker. |
+| Can owner changes overlap a continuous schedule? | [Retained service](v10b_retained_stream/README.md), [five handovers](v10b_repeated_switch/README.md), [switching bound](v10b_burst_envelope/README.md) | Scheduled delay, producer binding time and actual coverage have different gates. Arbitrary concatenation of observed costs can exceed the worst individual cycle. |
+| How can a planned stop preserve eligibility and accounting? | [History equivalence](cell_v10b_recovery_equivalence/README.md), [active claims](cell_v10b_active_accounting/README.md), [exact intent](cell_v10b_intent_pin/README.md), [single preview](cell_v10b_serial_plan/README.md) | Reconcile old and new terms separately. The local recovery protocol depends on approved intent and a single writer. A projection cannot authorize an unknown earlier transition. |
+| Did the storage and dependency changes qualify? | [Wait accounting](v10b_live_leases_tmpfs/README.md), [six dependencies](v10b_dependency_profile/README.md), [SQLite build](v10b_sqlite_codegen/README.md) | Small timings, callback results and acceptance decisions remain separate. The two SQLite timing pairs failed the original sampled-memory condition. |
 
 ## Offline readback
 
@@ -397,6 +401,21 @@ python3 -B "$d"/v10b_periodic_admission/test_period.py
 python3 -B "$d"/v10b_live_leases/test_lease.py --smoke-only
 python3 -B "$d"/v10b_live_leases/checkout_bound.py
 python3 -B "$d"/cell_v10b_open_settlement/check_open.py
+python3 -B "$d"/v10b_live_leases_tmpfs/verify_tmpfs.py
+python3 -B "$d"/v10b_live_leases_tmpfs/test_tmpfs.py
+python3 -B "$d"/v10b_retained_stream/test_joint.py
+python3 -B "$d"/cell_v10b_recovery_equivalence/verify_eq.py
+python3 -B "$d"/v10b_burst_envelope/test_switch.py
+python3 -B "$d"/v10b_dependency_profile/test_profile.py
+python3 -B "$d"/v10b_dependency_profile/cancel_probe.py
+python3 -B "$d"/cell_v10b_active_accounting/check_active.py
+python3 -B "$d"/cell_v10b_intent_pin/check_pin.py
+python3 -B "$d"/v10b_capacity_service/test_budget.py
+python3 -B "$d"/v10b_capacity_service/boundary.py
+python3 -B "$d"/v10b_repeated_switch/test_repeated.py
+python3 -B "$d"/v10b_sqlite_codegen/verify_refusals.py
+python3 -B "$d"/v10b_sqlite_codegen/test_engine.py
+python3 -B "$d"/cell_v10b_serial_plan/check_serial.py
 ```
 
 Separately, run `python3 -B tests/experiments/public_pq_records/observe.py`.
