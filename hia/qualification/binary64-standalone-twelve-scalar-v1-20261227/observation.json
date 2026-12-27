@@ -1,0 +1,64 @@
+{
+  "artifact_sha256": "64417bddf681d9dd8b938ddabd6f7482f97b13f9e9d30e2ad537a9faf493ddaa",
+  "backend": "standalone upstream x86_64 Direct (no chain component-manifest gate executed)",
+  "chain_context_commit": "ba590b41fc20fcf01237f7c2ff094ae1439e84cb",
+  "exports": [
+    "fp64_add",
+    "fp64_div",
+    "fp64_exponent",
+    "fp64_from_u64",
+    "fp64_jam",
+    "fp64_mantissa",
+    "fp64_mul",
+    "fp64_pack",
+    "fp64_product_high",
+    "fp64_product_low",
+    "fp64_ratio",
+    "fp64_valid"
+  ],
+  "helpers": {
+    "actual_sha256": "36e4d080d1c851f4788c2ed38684696839017ce3c4de43b3b9764badc2d04d5d",
+    "counts": {
+      "fp64_exponent": 18668,
+      "fp64_jam": 31360,
+      "fp64_mantissa": 18668,
+      "fp64_pack": 105022,
+      "fp64_product_high": 3984,
+      "fp64_product_low": 3984,
+      "fp64_ratio": 8256,
+      "fp64_valid": 33792
+    },
+    "expected_sha256": "36e4d080d1c851f4788c2ed38684696839017ce3c4de43b3b9764badc2d04d5d",
+    "mismatch_counts": {}
+  },
+  "historical_helper_replay_sha256": "4a7106f88d4f52a66446793b95d0771ba387cea0160f9df8e284e0aa4051b011",
+  "limitations": {
+    "original_rust_oracle": false,
+    "physical_arm64": false,
+    "production_activation": false,
+    "public_byte_f0": false,
+    "selfhost": false,
+    "whole_chain_native": false
+  },
+  "manifest_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+  "oracle": "exact Python integer/Fraction RN-even, finite nonnegative and negative zero; public arithmetic cross-checked against host Python binary64 bits",
+  "public": {
+    "actual_sha256": "f9b9f2b94d09511dfeba56789307086e20fc55feab1646eefd9a24e016a083f4",
+    "counts": {
+      "add": 103165,
+      "div": 103019,
+      "from_u64": 9432,
+      "mul": 103165
+    },
+    "expected_sha256": "f9b9f2b94d09511dfeba56789307086e20fc55feab1646eefd9a24e016a083f4",
+    "hardware_mismatches": {},
+    "hardware_sha256": "f9b9f2b94d09511dfeba56789307086e20fc55feab1646eefd9a24e016a083f4",
+    "mismatch_counts": {},
+    "mismatch_examples": []
+  },
+  "schema": "trnm.binary64.standalone-twelve-scalar-exact-rational.v1",
+  "source_blob": "41c31d06178483a4181f07b95426b88b6dc3b43d",
+  "source_sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0",
+  "status": "PASS",
+  "upstream_revision": "f33d8da316de8fdf27b504371f1a5310997ff548"
+}
