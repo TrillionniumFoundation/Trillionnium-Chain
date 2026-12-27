@@ -1,0 +1,145 @@
+{
+  "bootstrap": {
+    "compiler_matches_historical_binding": true,
+    "modified_generations": [
+      "166b7c524aa7018f7a7e1145dbe68f0df9889f724bafaa6a3efcc642239a9e93",
+      "04ea7e20c64109b3ff3e6f96b4a35283b44d6051cc442d5d11d98e2be1044ed2",
+      "04ea7e20c64109b3ff3e6f96b4a35283b44d6051cc442d5d11d98e2be1044ed2"
+    ],
+    "original_generations": [
+      "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0",
+      "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0",
+      "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0"
+    ],
+    "receipt_sha256": "b1a6c6c3d0fc5b078719c9544e5add40956185ca2712c0c655fb111b22ae1ddb",
+    "standalone_exec_fixed_point": true,
+    "status": "PASS"
+  },
+  "chain_context_commit": "264d913257ba4ddd82f2d72ac03e1ce3c7e8c4f9",
+  "chain_manifest_root_paths_verified": 767,
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "helper_replay": {
+    "backends": {
+      "direct": {
+        "actual_sha256": "36e4d080d1c851f4788c2ed38684696839017ce3c4de43b3b9764badc2d04d5d",
+        "artifact_sha256": "64417bddf681d9dd8b938ddabd6f7482f97b13f9e9d30e2ad537a9faf493ddaa",
+        "completed_rows": 223734,
+        "per_export": {
+          "fp64_exponent": 18668,
+          "fp64_jam": 31360,
+          "fp64_mantissa": 18668,
+          "fp64_pack": 105022,
+          "fp64_product_high": 3984,
+          "fp64_product_low": 3984,
+          "fp64_ratio": 8256,
+          "fp64_valid": 33792
+        },
+        "status": "PASS"
+      },
+      "selfhost": {
+        "actual_sha256": "36e4d080d1c851f4788c2ed38684696839017ce3c4de43b3b9764badc2d04d5d",
+        "artifact_sha256": "53353058de32ab94584acc214bcb4709376d37dfd31a3a8f59e4c6931cda3254",
+        "completed_rows": 223734,
+        "per_export": {
+          "fp64_exponent": 18668,
+          "fp64_jam": 31360,
+          "fp64_mantissa": 18668,
+          "fp64_pack": 105022,
+          "fp64_product_high": 3984,
+          "fp64_product_low": 3984,
+          "fp64_ratio": 8256,
+          "fp64_valid": 33792
+        },
+        "status": "PASS"
+      }
+    },
+    "helpers_per_backend": 223734,
+    "original_report_sha256": "cbc981335de3d6caca7cbad24aa9a95bef732be0f433aa5856e89df2b1042650",
+    "status": "PASS"
+  },
+  "historical_cold": {
+    "all_original_checks_pass": true,
+    "archive_hashes_verified": true,
+    "binding_sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+    "compressed_nested_sha256": "da5be887e256d72f0c75f3cb4621392fb66239e8d647ea91f6abab50778ca5c9",
+    "fresh_full_cold_rerun": false,
+    "historical_status": "COLD_SELFHOST_REPLAY_PASS",
+    "outer_sha256": "1d5d1a0be1aa6773d67b5b125de3fdd34a111bbbf2fff604d013d5cf0924dbab",
+    "source_files_exact": 916,
+    "source_files_expected": 916,
+    "uncompressed_nested_bytes": 53163943,
+    "uncompressed_nested_sha256": "7d01bc56b6dc8c211549e9c4ba16f7c580933812a6952654403f399c0cc3fa13"
+  },
+  "manifest_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+  "original_byte_selfhost": {
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "native_calls": 11706,
+    "original_report_sha256": "0068c5c06ca614dd8a5b1936fc31890ebf0af8d87397f886a9ec48f1faca25db",
+    "original_unittest_exit_code": 0,
+    "runtime_artifact_sha256": "53418e315e245eb1c50353adfb4e457dde5ff65b763d94b5ab1236efce100c02",
+    "test_blob": "6c53d5700fcead1cd0a4fa10e8b8873f7cb2aa4a",
+    "test_methods_passed": 3
+  },
+  "original_rust_oracle": false,
+  "physical_arm64": false,
+  "production_activation": false,
+  "public_corpus": {
+    "expected_sha256": "f9b9f2b94d09511dfeba56789307086e20fc55feab1646eefd9a24e016a083f4",
+    "report_sha256": "d32d5f0571a9de6ad2b133117782b6da1ff0771fbcd942fca4e12cd193da4cd0",
+    "results": [
+      {
+        "actual_sha256": "f9b9f2b94d09511dfeba56789307086e20fc55feab1646eefd9a24e016a083f4",
+        "artifact_sha256": "53353058de32ab94584acc214bcb4709376d37dfd31a3a8f59e4c6931cda3254",
+        "backend": "selfhost",
+        "counts": {
+          "add": 103165,
+          "div": 103019,
+          "from_u64": 9432,
+          "mul": 103165
+        },
+        "exports": [
+          "fp64_add",
+          "fp64_div",
+          "fp64_exponent",
+          "fp64_from_u64",
+          "fp64_jam",
+          "fp64_mantissa",
+          "fp64_mul",
+          "fp64_pack",
+          "fp64_product_high",
+          "fp64_product_low",
+          "fp64_ratio",
+          "fp64_valid"
+        ],
+        "mismatches": {},
+        "mode": "scalar",
+        "status": "PASS"
+      },
+      {
+        "actual_sha256": "f9b9f2b94d09511dfeba56789307086e20fc55feab1646eefd9a24e016a083f4",
+        "artifact_sha256": "53418e315e245eb1c50353adfb4e457dde5ff65b763d94b5ab1236efce100c02",
+        "backend": "selfhost",
+        "counts": {
+          "add": 103165,
+          "div": 103019,
+          "from_u64": 9432,
+          "mul": 103165
+        },
+        "exports": [
+          "f0"
+        ],
+        "mismatches": {},
+        "mode": "byte",
+        "status": "PASS"
+      }
+    ],
+    "rows_per_route": 318781
+  },
+  "schema": "trnm.binary64.exact-selfhost-requalification.v1",
+  "scoped_actual_calls_without_repeat_count": 1096736,
+  "selfhost_actual_calls_without_repeat_count": 873002,
+  "source_blob": "41c31d06178483a4181f07b95426b88b6dc3b43d",
+  "status": "PASS",
+  "upstream_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "whole_chain_native": false
+}

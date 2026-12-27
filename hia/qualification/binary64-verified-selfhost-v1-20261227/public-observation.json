@@ -1,0 +1,59 @@
+{
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "context_commit": "264d913257ba4ddd82f2d72ac03e1ce3c7e8c4f9",
+  "expected_sha256": "f9b9f2b94d09511dfeba56789307086e20fc55feab1646eefd9a24e016a083f4",
+  "manifest_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+  "production_activation": false,
+  "public_replay_sha256": "5fae5f2745870d9221ce13283a65688fd69da45f999fcc416d67106ec85418c6",
+  "public_rows_per_mode": 318781,
+  "results": [
+    {
+      "actual_sha256": "f9b9f2b94d09511dfeba56789307086e20fc55feab1646eefd9a24e016a083f4",
+      "artifact_sha256": "53353058de32ab94584acc214bcb4709376d37dfd31a3a8f59e4c6931cda3254",
+      "backend": "selfhost",
+      "counts": {
+        "add": 103165,
+        "div": 103019,
+        "from_u64": 9432,
+        "mul": 103165
+      },
+      "exports": [
+        "fp64_add",
+        "fp64_div",
+        "fp64_exponent",
+        "fp64_from_u64",
+        "fp64_jam",
+        "fp64_mantissa",
+        "fp64_mul",
+        "fp64_pack",
+        "fp64_product_high",
+        "fp64_product_low",
+        "fp64_ratio",
+        "fp64_valid"
+      ],
+      "mismatches": {},
+      "mode": "scalar",
+      "status": "PASS"
+    },
+    {
+      "actual_sha256": "f9b9f2b94d09511dfeba56789307086e20fc55feab1646eefd9a24e016a083f4",
+      "artifact_sha256": "53418e315e245eb1c50353adfb4e457dde5ff65b763d94b5ab1236efce100c02",
+      "backend": "selfhost",
+      "counts": {
+        "add": 103165,
+        "div": 103019,
+        "from_u64": 9432,
+        "mul": 103165
+      },
+      "exports": [
+        "f0"
+      ],
+      "mismatches": {},
+      "mode": "byte",
+      "status": "PASS"
+    }
+  ],
+  "schema": "trnm.binary64.verified-selfhost-public-corpus.v1",
+  "source_blob": "41c31d06178483a4181f07b95426b88b6dc3b43d",
+  "whole_chain_native": false
+}
