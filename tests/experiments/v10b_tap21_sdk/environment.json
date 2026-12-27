@@ -1,0 +1,29 @@
+{
+  "cffi": "2.1.1",
+  "cryptography": "50.0.2",
+  "dev": {
+    "exit": 0,
+    "original_report": "25d8226a6d0b8ba09538bc20802b8997ef58d23333c8fa8624c31dbb396c4fa9",
+    "stdout": "fd6616ada96a69b7ace40a7cc84524697702a6a3a20c7cf40f1758c46a3a5565"
+  },
+  "exact_full_python_environment": false,
+  "extension": "1e5d23fa66915204b9b67202a46993844d81cda56f6ad52cead2def37617ee29",
+  "filename": "cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl",
+  "fixtures": {
+    "scripts/ci/model-runtime-current-cpu-v2-requirements.txt": "5b14e7d3fc45eae2527e19e4ff83c79fa69976501558fe564bf7b2f7fdb3ae59",
+    "trillionnium/crates/trnm-crypto-primitives/tests/fixtures/pq/tuf_tap21_mldsa65_v1.json": "d56d1c460e0372e262fe4d0cfc4b255b9dc325eda93e512638bedbd3e18deef2",
+    "trillionnium/crates/trnm-crypto-primitives/tests/independent_backend/mldsa_native_differential.py": "222395c704bc8b63ef47e196c1fc9e99b8735b51532307504777a92fb3217218",
+    "trillionnium/crates/trnm-crypto-primitives/tests/independent_backend/tuf_sdk_differential.py": "6d721cacaabe5fbbdc4608293247c6660fbcc573b1d307ffb77636b3c3cbf0ba"
+  },
+  "head": "7f00287d4b0a1a6af9bc55d33b002afc1de5556c",
+  "installed_files": 112,
+  "openssl": "OpenSSL 4.0.3 29 Sep 2026",
+  "pin": "9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079",
+  "production": false,
+  "python": "3.12.16",
+  "release": {
+    "exit": 0,
+    "original_report": "6c7f4ef0acfc1875a72401cb3d0c3b479dbded96325c4fce47cd9ca83af21181",
+    "stdout": "64e3ebeace8599d89a0d09347b32b14d1d9c89ceb86f65b751bbecbb942080c3"
+  }
+}

@@ -1,0 +1,1128 @@
+{
+  "backend": {
+    "cryptography": "50.0.2",
+    "extension_sha256": "1e5d23fa66915204b9b67202a46993844d81cda56f6ad52cead2def37617ee29",
+    "openssl": "OpenSSL 4.0.3 29 Sep 2026",
+    "sdk": "1.5.1"
+  },
+  "elapsed_seconds": 0.754545,
+  "fixture_sha256": "d56d1c460e0372e262fe4d0cfc4b255b9dc325eda93e512638bedbd3e18deef2",
+  "full_tuf_updater_qualified": false,
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "system": "Linux"
+  },
+  "imported_sdk_modules": {
+    "securesystemslib": "a00cdb3a1ecdc4c07a75cf50d7220a70df622bfaa3ee20fa7210ed2242168d34",
+    "securesystemslib._gpg": "10e1b0e9f6627db01b72200fe19cc80d275111ebd3d3296b6063421309a8463c",
+    "securesystemslib._gpg.common": "8706cb6f1130aa62740075d7ba535202a247b5078aee8d8f0798b3963b55d760",
+    "securesystemslib._gpg.constants": "4fa85f155329bef827b8ee771b2626606f6123074a9ddf5395f5954e8566e185",
+    "securesystemslib._gpg.dsa": "56ca59fd90d1cf679f7b2d78b6ce5aa99612939bb15d378279c5842e3aaddb6f",
+    "securesystemslib._gpg.eddsa": "1033befa665796c724e2c749ccc47ea94f890631f6a3eb2393931daa8ee35bb9",
+    "securesystemslib._gpg.exceptions": "985caaf83f0670214851d13a73066f6fec243d750368a582b76aff1679b86815",
+    "securesystemslib._gpg.functions": "0ec4201d43765619f96075e911e55d3c72fab09fb2b9c555967609f94c641497",
+    "securesystemslib._gpg.handlers": "96c96c91ccc087094c3e2b85c9fdabd278f715256986c4a376afd6fa96246d20",
+    "securesystemslib._gpg.rsa": "db1c3a66804f7966d1eb8edb26ffa92c777405662d564ee585d7264855c1e22c",
+    "securesystemslib._gpg.util": "7e5e5f86833475172cc9cc75530571c215461cb300891382586b20c0ddaf0bbf",
+    "securesystemslib._internal.utils": "f48b642f6a0f21aa86c10c59b877f419ab313a0122812eebc1b023d5165aa389",
+    "securesystemslib._vendor": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "securesystemslib._vendor.ed25519": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "securesystemslib._vendor.ed25519.ed25519": "8021f85b12579c88a677f8f379fd922805f55e55f4ef8493d0e79c9c7060ce93",
+    "securesystemslib.exceptions": "5ca5814d5c88aa3f997935e3ad7e6c9d04f57c696ebc53693f5598b44eb1fac6",
+    "securesystemslib.formats": "b80f2cf7a48f8e670efe930f2f0607aca9bf5528cdd83fbe6fe43eaf8a58ffdb",
+    "securesystemslib.signer": "f65176e1797db03540a37275c9e4ba5bc3bac8131931f075bda694898fa07443",
+    "securesystemslib.signer._aws_signer": "9b38709462df8e835f7f32c5a3ecc2e704b3363ebfdede679002daae9f4b4ef2",
+    "securesystemslib.signer._azure_signer": "5a97e27bc1765967bb9660a9d400f62b13bf86e9f4766d3bbf20623ee0043b73",
+    "securesystemslib.signer._constants": "8e9ec26ba1af9eeebea3ec8b36f21b137fdb46d7638ed3b5a40270f68883d227",
+    "securesystemslib.signer._crypto_signer": "7f757aae5fcdcc38d41cf2257cfd719640a080a5d1ef1f7903e1710c849ba222",
+    "securesystemslib.signer._crypto_utils": "34df9106ec0d05b8127f9f99e2ea4b8c304dd504016c84eb09097b09c18afca7",
+    "securesystemslib.signer._gcp_signer": "1c5bc6170495e7a93aaa675c3ea553fffb16ccadada2bb686c64ae95a721b023",
+    "securesystemslib.signer._gpg_signer": "353cedf2fe3260c77b3d7a8893767fbb975655fe9c5c3016a2b6e7df5798e5c8",
+    "securesystemslib.signer._hsm_signer": "0270732cdc3a65f714b99ea268e7ea7677556e338c2afec0e496ab18e65fae1e",
+    "securesystemslib.signer._key": "843b1f692c7c6e7ed676ca8c1050a4693203789a47642f43ac495250fef25f2b",
+    "securesystemslib.signer._signature": "c13886ed2d91b162071bcc1230d65e3ff20f94dc5d593c74d6eae06c77e1f0aa",
+    "securesystemslib.signer._signer": "dbdf943134a731b07653c7d0f6c92a3d4178442a34678b6041b8fa8ad6b2dbe4",
+    "securesystemslib.signer._sigstore_signer": "7d86138ae89f3bd9d399c5e5301ccdbbf247125b7e57416b61458ee277ecdd8a",
+    "securesystemslib.signer._spx_signer": "4da7875fdba43e63c360a5c19898d7bff18035b555fdc1e2aa64bb54c080cd21",
+    "securesystemslib.signer._tkey_signer": "80c1e8b71cba25f92a5f9e30caea771eae4bde5f67d31ceb2bcc026e8e7f90e0",
+    "securesystemslib.signer._utils": "0320cc7b5058f51434aeee98532b891c440ea1adf05060487479c48740e8ec5b",
+    "securesystemslib.signer._vault_signer": "d4bbbfd768614cd56e3cae996c8aad1ad3a06639f2d2ab57722898a025a2cca2"
+  },
+  "observations": [
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-0-metadata-0",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-0-metadata-0",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-0-metadata-0",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-0-metadata-0",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-0-metadata-1",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-0-metadata-1",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-0-metadata-1",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-0-metadata-1",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-0-metadata-2",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-0-metadata-2",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-0-metadata-2",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-0-metadata-2",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-0-metadata-3",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-0-metadata-3",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-0-metadata-3",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-0-metadata-3",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-0-metadata-4",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-0-metadata-4",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-0-metadata-4",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-0-metadata-4",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-0-metadata-5",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-0-metadata-5",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-0-metadata-5",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-0-metadata-5",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-177-metadata-0",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-177-metadata-0",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-177-metadata-0",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-177-metadata-0",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-177-metadata-1",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-177-metadata-1",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-177-metadata-1",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-177-metadata-1",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-177-metadata-2",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-177-metadata-2",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-177-metadata-2",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-177-metadata-2",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-177-metadata-3",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-177-metadata-3",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-177-metadata-3",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-177-metadata-3",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-177-metadata-4",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-177-metadata-4",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-177-metadata-4",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-177-metadata-4",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-177-metadata-5",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-177-metadata-5",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-177-metadata-5",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-177-metadata-5",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-255-metadata-0",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-255-metadata-0",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-255-metadata-0",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-255-metadata-0",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-255-metadata-1",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-255-metadata-1",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-255-metadata-1",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-255-metadata-1",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-255-metadata-2",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-255-metadata-2",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-255-metadata-2",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-255-metadata-2",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-255-metadata-3",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-255-metadata-3",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-255-metadata-3",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-255-metadata-3",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-255-metadata-4",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-255-metadata-4",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-255-metadata-4",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-255-metadata-4",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "rust-to-sdk-seed-255-metadata-5",
+      "expected": true
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "sdk-positive-seed-255-metadata-5",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "sdk-to-rust-seed-255-metadata-5",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "backend": "rust",
+      "case": "canonical-key-order-seed-255-metadata-5",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "retained-fixture",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "retained-fixture",
+      "expected": true,
+      "observed": [
+        {
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "changed-_type",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "changed-_type",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "changed-version",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "changed-version",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "changed-targets",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "changed-targets",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "signature-bit",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "signature-bit",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "signature-short",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "signature-short",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "signature-long",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "signature-long",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "signature-empty",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "signature-empty",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "scheme-ml-dsa",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "scheme-ml-dsa",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "scheme-ml-dsa-65",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "scheme-ml-dsa-65",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "scheme-ml-dsa-65/0",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "scheme-ml-dsa-65/0",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "scheme-ml-dsa-65/01",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "scheme-ml-dsa-65/01",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "scheme-ml-dsa-65/2",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "scheme-ml-dsa-65/2",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "scheme-ml-dsa-44/1",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "scheme-ml-dsa-44/1",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "scheme-ml-dsa-87/1",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "scheme-ml-dsa-87/1",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "scheme-ML-DSA-65/1",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "scheme-ML-DSA-65/1",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "scheme-ml-dsa-65/1 ",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "scheme-ml-dsa-65/1 ",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "scheme-hash-ml-dsa-65/1",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "scheme-hash-ml-dsa-65/1",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "no-fallback-raw-metadata",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "no-fallback-raw-metadata",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "no-fallback-digest-only",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "no-fallback-digest-only",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "no-fallback-version2",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "no-fallback-version2",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "no-fallback-other-domain",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "no-fallback-other-domain",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "no-fallback-nonempty-context",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "no-fallback-nonempty-context",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "wrong-key-id",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "wrong-key-pin",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": false,
+      "backend": "sdk",
+      "case": "wrong-key",
+      "expected": false
+    },
+    {
+      "backend": "rust",
+      "case": "wrong-key",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "valid-outside-product-not-object",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "product-refuses-not-object",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "valid-outside-product-integer-domain",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "product-refuses-integer-domain",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "valid-outside-product-canonical-byte-limit",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "product-refuses-canonical-byte-limit",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "valid-outside-product-value-count-limit",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "product-refuses-value-count-limit",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "backend": "sdk",
+      "case": "valid-outside-product-depth-limit",
+      "expected": true
+    },
+    {
+      "backend": "rust",
+      "case": "product-refuses-depth-limit",
+      "expected": false,
+      "observed": [
+        {
+          "accepted": false
+        }
+      ]
+    }
+  ],
+  "oracle_sha256": "f83a038477a5c5e9cfa6f8c6c0ffdd31cf91262a053e632881b01a61f520e753",
+  "positive_metadata_pairs": 18,
+  "production_activation": false,
+  "result": "PASS",
+  "runner_sha256": "6d721cacaabe5fbbdc4608293247c6660fbcc573b1d307ffb77636b3c3cbf0ba",
+  "rust_verifications": 66,
+  "schema": "trnm.pq.tuf-sdk-differential.v1",
+  "scope": "actual SSlibKey/CryptoSigner and Rust ML-DSA-65/1 signature APIs only",
+  "sdk_generic_key_dispatch": "ML-DSA not registered by default in pinned 1.5.1",
+  "sdk_namespace_packages": [
+    "securesystemslib._internal"
+  ],
+  "sdk_verifications": 66,
+  "upstream": {
+    "commit": "15064ca640222edba024af9f13191fa5dbad3825",
+    "files": 46,
+    "source_sha256": "fa7343ae1f4cea3a34817e556e7d93d577e6a5eb97e9359896b0dd3b5970241b"
+  }
+}
