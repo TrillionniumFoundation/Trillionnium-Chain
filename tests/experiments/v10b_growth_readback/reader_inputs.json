@@ -1,0 +1,16 @@
+{
+  "disk": {
+    "native.sqlite": 439197696,
+    "native.sqlite-shm": 32768,
+    "native.sqlite-wal": 0,
+    "owner.lock": 0
+  },
+  "first_attempt_disk": "closed database without sidecars",
+  "first_copy_attempt_disk": "closed input with no WAL content",
+  "tmpfs": {
+    "native.sqlite": 439197696,
+    "native.sqlite-shm": 32768,
+    "native.sqlite-wal": 0,
+    "owner.lock": 0
+  }
+}
