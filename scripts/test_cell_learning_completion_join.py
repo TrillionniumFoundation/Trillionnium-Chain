@@ -13,6 +13,8 @@ import unittest
 import capture_cell_learning_completion as capture
 import cell_adoption_readback as native
 import cell_learning_completion_join as completion
+import cell_learning_completion_redacted_view as fixture_view
+import test_cell_learning_completion_redacted_view as fixture_view_tests
 import cell_learning_iteration_join as iteration
 from test_cell_learning_iteration_join import mutated_encoding, rehash_mutation
 
@@ -23,25 +25,27 @@ FIXTURES = ROOT / "evidence/cell-learning-completion-20261108/native-readbacks"
 class CompletedNativeLearningTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.manifest = json.loads((FIXTURES / "fixture-manifest.json").read_bytes())
+        manifest_raw = (FIXTURES / "fixture-manifest.json").read_bytes()
+        cls.manifest = json.loads(manifest_raw)
         if cls.manifest["scope"] != "original-native-engineering-fixtures-not-production":
             raise AssertionError("fixture scope changed")
         if cls.manifest["pins_are_fixture_derived"] is not True:
             raise AssertionError("fixture expectations cannot establish independent custody")
         log = (FIXTURES / "native.stdout").read_bytes()
-        if native.sha(log) != cls.manifest["source_log_sha256"]:
-            raise AssertionError("original native stdout changed")
+        cls.view = fixture_view.review_redacted_completion_log(
+            log, manifest_raw, view_schema=fixture_view.SCHEMA)
         for phase, record in cls.manifest["exports"].items():
             for name, digest in record["files"].items():
                 if native.sha((FIXTURES / name).read_bytes()) != digest:
                     raise AssertionError("native corpus file changed: " + name)
-            for kind, point in record["captures"].items():
+            for kind in record["captures"]:
                 suffix = {"READBACK_V1": ".json", "CHECKPOINT_V2": ".selection-export.json",
                           "COMPLETION_V1": ".completed-export.json"}[kind]
                 raw = (FIXTURES / (phase + suffix)).read_bytes()
-                start, length = point["byte_offset"], point["byte_length"]
+                served = cls.view["captures"][phase][kind]
+                start, length = served["byte_offset"], served["byte_length"]
                 if log[start:start + length] != raw or length != len(raw):
-                    raise AssertionError("native export is not the retained stdout slice")
+                    raise AssertionError("native export is not the reviewed redacted-view slice")
 
     def case(self, phase="adopted_acked"):
         suffixes = (".selection.bin", ".completed.bin", ".json", ".freeze.json", ".expected.json")
@@ -189,13 +193,19 @@ class CompletedNativeLearningTests(unittest.TestCase):
 
     def test_capture_refuses_missing_or_duplicate_native_completion(self):
         log = (FIXTURES / "native.stdout").read_bytes()
-        point = self.manifest["exports"]["adopted_acked"]["captures"]["COMPLETION_V1"]
+        point = self.view["captures"]["adopted_acked"]["COMPLETION_V1"]
         prefix = b"HEPTA_LEARNING_COMPLETION_V1 adopted_acked "
         start, end = point["byte_offset"] - len(prefix), point["byte_offset"] + point["byte_length"]
         for changed, code in ((log[:start] + log[end + 1:], "CAPTURE_MISSING_EXPORT"),
                               (log + log[start:end] + b"\n", "CAPTURE_EXPORT_ROSTER")):
             with self.subTest(code=code), self.assertRaisesRegex(native.ReadbackRefusal, code):
                 capture.capture(changed, self.manifest["native_source"])
+
+
+def load_tests(loader, tests, pattern):
+    """Keep the redacted-view refusal controls on the existing CI entry."""
+    tests.addTests(loader.loadTestsFromModule(fixture_view_tests))
+    return tests
 
 
 if __name__ == "__main__":
