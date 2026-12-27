@@ -1,0 +1,141 @@
+{
+  "active": 65520,
+  "actual_and_exclusive_limit": {
+    "copied_nodes": [
+      417,
+      4096
+    ],
+    "point_reads": [
+      59,
+      1024
+    ],
+    "witness_bytes": [
+      3722,
+      64000
+    ]
+  },
+  "archive": {
+    "account_route": [
+      [
+        0,
+        7
+      ],
+      [
+        200000,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        7
+      ]
+    ],
+    "active_generation": 3,
+    "archive_nodes": 131490,
+    "database_bytes": 25841664,
+    "delta_rows": 46,
+    "events": 7,
+    "inserted": [
+      131039,
+      417,
+      34,
+      0,
+      0,
+      0
+    ],
+    "packet_bytes": 285747,
+    "reorg_steps": 5,
+    "states": [
+      [
+        65520,
+        0,
+        40000000,
+        0,
+        0,
+        40000000
+      ],
+      [
+        65552,
+        34,
+        39990133,
+        10867,
+        0,
+        40001000
+      ],
+      [
+        65552,
+        2,
+        39989834,
+        12166,
+        0,
+        40002000
+      ],
+      [
+        65520,
+        0,
+        40000000,
+        1000,
+        0,
+        40001000
+      ],
+      [
+        65520,
+        0,
+        40000000,
+        2000,
+        0,
+        40002000
+      ],
+      [
+        65520,
+        0,
+        40000000,
+        3000,
+        0,
+        40003000
+      ]
+    ]
+  },
+  "database_sha256": "e81f299fd93ddddf56196344e6ea99c39783d9212bb1d5d6c6c929e4fd8fea1b",
+  "generated_all_from_small_genesis": false,
+  "growth": 32,
+  "historical_peak": 65552,
+  "native_case": true,
+  "production": false,
+  "qualification": "HOLD_NO_GO",
+  "services": {
+    "disk": {
+      "cpu": {
+        "nr_periods": 920,
+        "nr_throttled": 909,
+        "usage_usec": 22813159
+      },
+      "harness_s": 91.96,
+      "peak_bytes": 319438848,
+      "wall_ns": 91959147857
+    },
+    "tmpfs": {
+      "cpu": {
+        "nr_periods": 884,
+        "nr_throttled": 884,
+        "usage_usec": 22070190
+      },
+      "harness_s": 88.34,
+      "peak_bytes": 254111744,
+      "wall_ns": 88337343169
+    }
+  },
+  "signed_transfers": 34,
+  "start": 65520
+}
