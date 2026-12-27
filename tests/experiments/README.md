@@ -145,6 +145,12 @@ transactions and useful model outcomes have different denominators.
 * The [SDK](v10b_tap21_sdk/README.md) and [manifest lifecycle](cell_v10b_manifest_lifecycle/README.md) experiments are role and implementation checks for isolated development artifacts. Neither changes chain-wide qualification.
 * [Utility controls](v10b_utility_controls/README.md), [routed training](v10b_routed_training/README.md) and [file coverage](v10b_expert_coverage/README.md) compare actual fitted candidates and fixed evaluation results with retrospective ceilings. The latest candidate improves several macro averages but still earns zero in every primary context. Follow the individual source options to reproduce fitting and the original evaluation separately.
 
+## Live clocks, delayed answers and Cell budgets
+
+* The [current reader](v10b_timed_readers/README.md) and [historical delivery](v10b_pinned_delivery/README.md) serve different questions. [Receipt bandwidth](v10b_receipt_bandwidth/README.md) bounds an ideal dedicated link using measured local completions. [Sampled clocks](v10b_observer_clocks/README.md) distinguish the timestamp of a development view from elapsed host time.
+* [Recovery windows](cell_v10b_recovery_windows/README.md) and [shared I/O](cell_v10b_recovery_io/README.md) study joint request feasibility. [Dynamic loading](cell_v10b_dynamic_reads/README.md), [indexed slices](cell_v10b_indexed_slices/README.md) and [local handoffs](cell_v10b_pipe_handoff/README.md) exercise the public units through different reader paths. [Two contacts](cell_v10b_contact_budget/README.md) quantifies the extra first-round bytes needed when the last available source is unknown.
+* [Routing capacity](v10b_route_capacity/README.md) and [causal routing](v10b_causal_file_routing/README.md) compare decisions under different information budgets. [One cumulative model](v10b_cumulative_single/README.md) and [checkpoint costs](v10b_single_checkpoints/README.md) tie answer counts to actual process and restart work. The [calibration rule](v10b_transfer_guard/README.md) failed its transfer comparison. Keep these observed development data separate from a new, unseen evaluation.
+
 ## Offline readback
 
 Use Python 3.11+, standard project dependencies, Git and a full checkout
@@ -440,6 +446,23 @@ python3 -B "$d"/v10b_routed_training/test_routing.py
 python3 -B "$d"/v10b_reader_overlap/test_overlap.py
 python3 -B "$d"/cell_v10b_sustainable_supply/verify.py
 python3 -B "$d"/v10b_expert_coverage/test_coverage.py
+python3 -B "$d"/cell_v10b_recovery_windows/verify.py
+python3 -B "$d"/v10b_route_capacity/test_capacity.py
+python3 -B "$d"/cell_v10b_recovery_io/verify.py
+python3 -B "$d"/v10b_causal_file_routing/test_stream.py
+python3 -B "$d"/cell_v10b_dynamic_reads/verify.py --all
+python3 -B "$d"/cell_v10b_indexed_slices/verify.py
+python3 -B "$d"/v10b_cumulative_single/test_service.py
+python3 -B "$d"/v10b_cumulative_single/verify.py
+python3 -B "$d"/v10b_timed_readers/test_delay.py
+python3 -B "$d"/cell_v10b_pipe_handoff/verify.py
+python3 -B "$d"/v10b_single_checkpoints/test_checkpoint.py
+python3 -B "$d"/v10b_single_checkpoints/verify_cuts.py
+python3 -B "$d"/v10b_pinned_delivery/test_retained.py
+python3 -B "$d"/v10b_receipt_bandwidth/test_link.py
+python3 -B "$d"/v10b_observer_clocks/test_fit.py
+python3 -B "$d"/cell_v10b_contact_budget/verify.py
+python3 -B "$d"/v10b_transfer_guard/test_guard.py
 ```
 
 Separately, run `python3 -B tests/experiments/public_pq_records/observe.py`.
