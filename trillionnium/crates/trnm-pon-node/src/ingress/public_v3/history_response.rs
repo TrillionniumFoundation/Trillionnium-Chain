@@ -41,6 +41,30 @@ impl EncodingContext {
     }
 }
 
+// Each input byte contributes exactly two lowercase ASCII bytes. Collect
+// pairs in one sized allocation, then reuse it as the output string.
+fn packet_hex(raw: &[u8]) -> Result<String> {
+    const PAIRS: [[u8; 2]; 256] = {
+        let digits = b"0123456789abcdef";
+        let mut pairs = [[0; 2]; 256];
+        let mut i = 0;
+        while i < pairs.len() {
+            pairs[i] = [digits[i >> 4], digits[i & 15]];
+            i += 1;
+        }
+        pairs
+    };
+    let pairs: Vec<_> = raw.iter().map(|&byte| PAIRS[usize::from(byte)]).collect();
+    String::from_utf8(pairs.into_flattened())
+        .map_err(|_| crate::Error::from("PUBLIC_HISTORY_BYTES"))
+}
+
+#[test]
+fn packet_hex_matches_hex_for_all_byte_values() {
+    let bytes: Vec<_> = (0..=u8::MAX).collect();
+    assert_eq!(packet_hex(&bytes).unwrap(), hex::encode(&bytes));
+}
+
 pub(super) fn read(
     node: &Mutex<Node>,
     tip: String,
@@ -99,7 +123,7 @@ pub(super) fn read(
                 .is_some_and(|length| length <= 2 * MAX_PACKET),
             "PUBLIC_HISTORY_BYTES",
         )?;
-        encoded.push(hex::encode(raw));
+        encoded.push(packet_hex(&raw)?);
         progress(used)?;
     }
     let page = serde_json::to_value(crate::ingress::Page {
