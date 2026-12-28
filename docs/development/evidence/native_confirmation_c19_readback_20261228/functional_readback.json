@@ -1,0 +1,128 @@
+[
+  {
+    "mode": "disabled",
+    "source_consistent": true,
+    "binary_sha256": "163d5cfd24f9396c68bd9f39cca24a93f3611a93097650a6b87727f783aac925",
+    "retained_report": {
+      "state": "present",
+      "bytes": 14063318,
+      "sha256": "22ffd530a266d23632a23ce985d5091b0da181d8b3a3f359544370072f3be008"
+    },
+    "prepared": true,
+    "all_named_tests_passed": true,
+    "format_passed": true,
+    "native_passed": false,
+    "controller_passed": false,
+    "controller_exit": 1,
+    "host_errors": [],
+    "finite_target_met": false,
+    "source_commit": "9ba0a3103fa9459869c774d0821e5491d46ab20d",
+    "source_tree": "5fb615f6b6ae78308bea843fc8f8318c76342fd9",
+    "readback": {
+      "state": "disabled_observed",
+      "error": null,
+      "original_native_passed": false,
+      "original_native_child_exit": 1,
+      "original_controller_exit": 1,
+      "exact_original_window_cpu_ns": null,
+      "business_acceptance_authority": false,
+      "resource_fairness_qualified": false,
+      "independent_accepted": false,
+      "production_activation": false
+    },
+    "phases": [
+      {
+        "mode": "attack-free-baseline",
+        "requested_window_ns": 4000000000,
+        "finite_business_target_met": true,
+        "client_confirmed_before_original_window_end": true,
+        "client_confirmed_transactions": 1,
+        "client_confirmation_latency_ns": 3287209054,
+        "maximum_honest_head_gap_ns": 111818920,
+        "honest_head_successes_in_window": 55,
+        "accounting_closed": true,
+        "full_native_state_equal": true,
+        "receiver_matches_valid_honest_prefix": true,
+        "verification_errors": []
+      },
+      {
+        "mode": "from-zero-pressure",
+        "requested_window_ns": 4000000000,
+        "finite_business_target_met": false,
+        "client_confirmed_before_original_window_end": false,
+        "client_confirmed_transactions": 0,
+        "client_confirmation_latency_ns": null,
+        "maximum_honest_head_gap_ns": 295484442,
+        "honest_head_successes_in_window": 29,
+        "accounting_closed": true,
+        "full_native_state_equal": false,
+        "receiver_matches_valid_honest_prefix": true,
+        "verification_errors": [
+          "PUBLIC_REQUEST_DEADLINE"
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "enabled",
+    "source_consistent": true,
+    "binary_sha256": "163d5cfd24f9396c68bd9f39cca24a93f3611a93097650a6b87727f783aac925",
+    "retained_report": {
+      "state": "present",
+      "bytes": 17030330,
+      "sha256": "689794bd8e8bd8ed13a636dfdfd364c022ba4f3d46aaf421474346e9d78ba4de"
+    },
+    "prepared": true,
+    "all_named_tests_passed": true,
+    "format_passed": true,
+    "native_passed": true,
+    "controller_passed": true,
+    "controller_exit": 0,
+    "host_errors": [],
+    "finite_target_met": true,
+    "source_commit": "9ba0a3103fa9459869c774d0821e5491d46ab20d",
+    "source_tree": "5fb615f6b6ae78308bea843fc8f8318c76342fd9",
+    "readback": {
+      "state": "observed",
+      "error": null,
+      "original_native_passed": true,
+      "original_native_child_exit": 0,
+      "original_controller_exit": 0,
+      "exact_original_window_cpu_ns": null,
+      "business_acceptance_authority": false,
+      "resource_fairness_qualified": false,
+      "independent_accepted": false,
+      "production_activation": false
+    },
+    "phases": [
+      {
+        "mode": "attack-free-baseline",
+        "requested_window_ns": 4000000000,
+        "finite_business_target_met": true,
+        "client_confirmed_before_original_window_end": true,
+        "client_confirmed_transactions": 1,
+        "client_confirmation_latency_ns": 1301607293,
+        "maximum_honest_head_gap_ns": 103424056,
+        "honest_head_successes_in_window": 82,
+        "accounting_closed": true,
+        "full_native_state_equal": true,
+        "receiver_matches_valid_honest_prefix": true,
+        "verification_errors": []
+      },
+      {
+        "mode": "from-zero-pressure",
+        "requested_window_ns": 4000000000,
+        "finite_business_target_met": true,
+        "client_confirmed_before_original_window_end": true,
+        "client_confirmed_transactions": 1,
+        "client_confirmation_latency_ns": 3205164005,
+        "maximum_honest_head_gap_ns": 105083573,
+        "honest_head_successes_in_window": 63,
+        "accounting_closed": true,
+        "full_native_state_equal": true,
+        "receiver_matches_valid_honest_prefix": true,
+        "verification_errors": []
+      }
+    ]
+  }
+]

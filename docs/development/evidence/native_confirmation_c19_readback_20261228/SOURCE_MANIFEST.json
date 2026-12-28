@@ -1,0 +1,40 @@
+{
+  "schema": "chain.c19.functional-resource-readback.v1",
+  "tested_source": "9ba0a3103fa9459869c774d0821e5491d46ab20d",
+  "tested_tree": "5fb615f6b6ae78308bea843fc8f8318c76342fd9",
+  "workflow_run": 52236864154,
+  "new_test_invocations": 0,
+  "new_model_calls": 0,
+  "original_deadline_seconds": 4,
+  "original_runs_are_different_ci_vms": true,
+  "causal_speed_comparison": false,
+  "exact_original_window_cpu_available": false,
+  "resource_fairness_qualified": false,
+  "production_activation": false,
+  "reward_authority": false,
+  "source_projection_sha256": "07725e94ab1f91e9e7e6ff761305d18c147d585439a970d081d91c0f1bffd14a",
+  "process_cost_projection_sha256": "f75405eb8a8399b874b9b8931b8e0d9e7834ba67c2c62f147a581082a24d33f8",
+  "artifacts": [
+    {
+      "mode": "disabled",
+      "job_id": 161537073003,
+      "artifact_id": 18030535559,
+      "bytes": 7344998,
+      "sha256": "57b7b1f88cb2708283e64794e085301463116d2d0b1ef397465de038b9b4d3bf",
+      "members": 88,
+      "crc_valid": true,
+      "initial_retained_partial_bytes": 7143424
+    },
+    {
+      "mode": "enabled",
+      "job_id": 161537073214,
+      "artifact_id": 18028972534,
+      "bytes": 7569507,
+      "sha256": "7c04f20a5178dbdee54c66f93a7f70e148119f3f9054f6b47e59aae437ec3568",
+      "members": 88,
+      "crc_valid": true,
+      "initial_retained_partial_bytes": 7438336
+    }
+  ],
+  "scope": "Existing source identity, functional confirmation and process/resource observations only; full original archives remain separately retained."
+}
