@@ -102,6 +102,49 @@ impl CellRetainedShardPlanFileV1 {
         Ok(owner)
     }
 
+    /// Explicit read-only recovery for an existing CRP1 whose creation result
+    /// was lost. Supply the exact authorized original request and catalog anchor
+    /// from independent custody, never from the plan or its disposable cache.
+    /// Use open directly when the original commitment is already available.
+    ///
+    /// This is a separately admitted observation at the current height. It
+    /// cannot attest to a previous sync or deadline, publish a missing file,
+    /// or authorize payment, repair or provider work. Keep the recovered pin.
+    pub fn open_from_cached_request(
+        path: &Path,
+        catalog: &mut CellVersionRetentionStoreV3,
+        cache: &CellStoreV1,
+        original: CellRetainedShardPlanRequestV1,
+        current_height: u64,
+        deadline: Instant,
+    ) -> CellResultV1<Self> {
+        check(deadline)?;
+        parent_path(path)?;
+        require(
+            original.current_height <= current_height
+                && current_height < original.required_until_height,
+            "retained shard plan current owner/window",
+        )?;
+        // Rebuild every descriptor from live custody and a single read-only
+        // snapshot. Do not read the destination to derive its expected pin.
+        let (expected, confirmed) =
+            CellRetainedShardPlanV1::derive::<true, false>(catalog, cache, original, deadline)?;
+        check(deadline)?;
+        require(
+            confirmed == expected.chunks().len(),
+            "retained shard plan recovery incomplete codewords",
+        )?;
+        let owner = Self::open(path, expected.commitment(), deadline)?;
+        require(
+            owner.plan == expected,
+            "retained shard plan recovery descriptor mismatch",
+        )?;
+        drop(expected);
+        owner.read_current(catalog, current_height, deadline)?;
+        check(deadline)?;
+        Ok(owner)
+    }
+
     pub fn open(path: &Path, expected: CellDigestV1, deadline: Instant) -> CellResultV1<Self> {
         check(deadline)?;
         let parent_path = parent_path(path)?;

@@ -677,3 +677,182 @@ fn retained_shard_plan_current_read_matches_two_fresh_reads_across_owners() {
         assert_eq!(observed.commitment(), file.commitment());
     }
 }
+
+#[test]
+fn retained_shard_plan_open_from_cached_request_rechecks_original_after_reopen() {
+    let dir = tempfile::tempdir().unwrap();
+    let db = dir.path().join("source.sqlite");
+    let path = dir.path().join("catalog");
+    let output = dir.path().join("plan.crp1");
+    let source = capacity_cache(&db);
+    let settings = config(32);
+    let mut catalog = CellVersionRetentionStoreV3::create(&path, settings.clone()).unwrap();
+    let contract = make_contract(&source, 1);
+    let earlier = catalog.anchor(deadline()).unwrap();
+    acknowledge(&mut catalog, &contract, &source);
+    let original = request(&catalog, 2);
+    let anchor = original.expected_catalog;
+    // Model a lost result after a real successful sync. Keep neither owner
+    // nor file-derived pin. This does not force or reclassify a create timeout.
+    drop(
+        CellRetainedShardPlanFileV1::create(
+            &output,
+            &mut catalog,
+            &source,
+            original.clone(),
+            deadline(),
+        )
+        .unwrap(),
+    );
+    assert!(matches!(
+        CellRetainedShardPlanFileV1::resume_from_cached_sources(
+            &output,
+            &mut catalog,
+            &source,
+            original.clone(),
+            deadline(),
+        ),
+        Err(CellErrorV1::Invalid("retained shard plan already exists"))
+    ));
+    let before = source.cache_usage().unwrap();
+    drop(source);
+    drop(catalog);
+
+    let mut catalog = CellVersionRetentionStoreV3::open(&path, settings, anchor).unwrap();
+    let reader = CellStoreV1::open_read_only(&db).unwrap();
+    let changes = reader.resume_test_changes().unwrap();
+    let mut recover = |request, height, end| {
+        CellRetainedShardPlanFileV1::open_from_cached_request(
+            &output,
+            &mut catalog,
+            &reader,
+            request,
+            height,
+            end,
+        )
+    };
+    assert!(matches!(
+        recover(original.clone(), 11, Instant::now()),
+        Err(CellErrorV1::Invalid("retained shard plan deadline"))
+    ));
+    for height in [9, 90] {
+        assert!(matches!(
+            recover(original.clone(), height, deadline()),
+            Err(CellErrorV1::Invalid(
+                "retained shard plan current owner/window"
+            ))
+        ));
+    }
+    let mut previous = original.clone();
+    previous.expected_catalog = earlier;
+    assert!(matches!(
+        recover(previous, 11, deadline()),
+        Err(CellErrorV1::Invalid("retained shard plan catalog anchor"))
+    ));
+    let mut other = original.clone();
+    other.funding_operations[0].swap(0, 1);
+    assert!(matches!(
+        recover(other, 11, deadline()),
+        Err(CellErrorV1::Invalid(
+            "retained shard plan independent pin/size"
+        ))
+    ));
+
+    let recovered = recover(original.clone(), 11, deadline()).unwrap();
+    let plan = recovered.read_current(&catalog, 89, deadline()).unwrap();
+    let pin = recovered.commitment();
+    assert_eq!(plan.commitment(), pin);
+    assert_eq!(plan.chunks().len(), 2);
+    for (chunk, funding) in plan.chunks().iter().zip(&original.funding_operations) {
+        for (slot, operation) in chunk.slots().iter().zip(funding) {
+            assert_eq!(slot.owner().original_operation, original.operation);
+            assert_eq!(slot.owner().funding_operation, *operation);
+        }
+    }
+    assert_eq!(reader.resume_test_changes().unwrap(), changes);
+    assert_eq!(reader.cache_usage().unwrap(), before);
+    assert_eq!(catalog.anchor(deadline()).unwrap(), anchor);
+    drop(recovered);
+    let pinned = CellRetainedShardPlanFileV1::open(&output, pin, deadline()).unwrap();
+    assert_eq!(pinned.read_current(&catalog, 89, deadline()).unwrap(), plan);
+    assert_eq!(fs::read(&output).unwrap(), plan.encode());
+}
+
+#[test]
+fn retained_shard_plan_open_from_cached_request_requires_all_slots_without_writing() {
+    let dir = tempfile::tempdir().unwrap();
+    let reference = capacity_cache(&dir.path().join("source.sqlite"));
+    let mut catalog =
+        CellVersionRetentionStoreV3::create(&dir.path().join("catalog"), config(32)).unwrap();
+    let contract = make_contract(&reference, 1);
+    acknowledge(&mut catalog, &contract, &reference);
+    let original = request(&catalog, 2);
+    let output = dir.path().join("plan.crp1");
+    let known = CellRetainedShardPlanFileV1::create(
+        &output,
+        &mut catalog,
+        &reference,
+        original.clone(),
+        deadline(),
+    )
+    .unwrap();
+    let plan = known.read_current(&catalog, 10, deadline()).unwrap();
+    drop(known);
+    let path = dir.path().join("partial.sqlite");
+    let writer = capacity_cache(&path);
+    catalog
+        .populate_cache(contract.operation, &writer, deadline())
+        .unwrap();
+    let copy = |index: usize, target: &CellStoreV1| {
+        let slot = &plan.chunks()[index / 6].slots()[index % 6];
+        let id = slot.manifest().chunks()[0].sha256;
+        let wire = reference.chunk(id).unwrap().unwrap();
+        CellRs46ShardProviderV1::cache_shard(slot, slot.operation(), &wire, target, deadline())
+            .unwrap();
+    };
+    for index in 0..11 {
+        copy(index, &writer);
+    }
+    let before = writer.cache_usage().unwrap();
+    drop(writer);
+    let reader = CellStoreV1::open_read_only(&path).unwrap();
+    let changes = reader.resume_test_changes().unwrap();
+    assert!(matches!(
+        CellRetainedShardPlanFileV1::open_from_cached_request(
+            &output,
+            &mut catalog,
+            &reader,
+            original.clone(),
+            11,
+            deadline(),
+        ),
+        Err(CellErrorV1::Invalid(
+            "retained shard plan recovery incomplete codewords"
+        ))
+    ));
+    assert_eq!(reader.cache_usage().unwrap(), before);
+    assert_eq!(reader.resume_test_changes().unwrap(), changes);
+    assert_eq!(fs::read(&output).unwrap(), plan.encode());
+    drop(reader);
+
+    // Only an explicit, separate cache writer can supply the final slot.
+    let writer = capacity_cache(&path);
+    copy(11, &writer);
+    drop(writer);
+    let reader = CellStoreV1::open_read_only(&path).unwrap();
+    let restored = CellRetainedShardPlanFileV1::open_from_cached_request(
+        &output,
+        &mut catalog,
+        &reader,
+        original,
+        11,
+        deadline(),
+    )
+    .unwrap();
+    assert_eq!(
+        restored.read_current(&catalog, 11, deadline()).unwrap(),
+        plan
+    );
+    assert_eq!(restored.commitment(), plan.commitment());
+    assert_eq!(reader.resume_test_changes().unwrap(), 0);
+}
