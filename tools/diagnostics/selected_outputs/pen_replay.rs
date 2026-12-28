@@ -46,7 +46,7 @@ fn examples() -> &'static [u8; 500] {
     static DATA: std::sync::OnceLock<[u8; 500]> = std::sync::OnceLock::new();
     DATA.get_or_init(|| asset("PEN_EXAMPLES"))
 }
-const HEAD_HEADER: &[u8] = br#"{"head":{"dtype":"F32","shape":[490],"data_offsets":[0,1960]}}  "#;
+const HEAD_HEADER: &[u8] = br#"{"head":{"dtype":"F32","shape":[490],"data_offsets":[0,1960]},"tail_policy":{"dtype":"U8","shape":[40],"data_offsets":[1960,2000]}}     "#;
 
 #[cfg(target_os = "linux")]
 fn pen_transaction(
@@ -182,17 +182,13 @@ fn pen_transaction(
         let declared = u64::from_le_bytes(suffix[..8].try_into().unwrap()) as usize;
         assert_eq!(declared, HEAD_HEADER.len());
         assert_eq!(&suffix[8..8 + declared], HEAD_HEADER);
-        assert_eq!(suffix.len(), 8 + declared + 1960);
-        model.extend_from_slice(&suffix[8 + declared..]);
+        assert_eq!(suffix.len(), 8 + declared + 1960 + tail_v1::DESCRIPTOR_LEN);
+        let (head, policy) = suffix[8 + declared..].split_at(1960);
+        model.extend_from_slice(head);
         assert_eq!(model.as_slice(), native.as_slice());
         let pin = Digest32::of_bytes(native);
         let recovered = frozen::HcsnPenPhaseV1::load(&model, pin).unwrap();
-        let mut policy_file = bundle
-            .file("zzz-tail.htc", CellFileRoleV1::Configuration)
-            .unwrap();
-        let mut policy = Vec::new();
-        policy_file.read_to_end(&mut policy).unwrap();
-        let tail = tail_v1::TailV1::bind(&policy, model.len(), pin.into_array()).unwrap();
+        let tail = tail_v1::TailV1::bind(policy, model.len(), pin.into_array()).unwrap();
         assert_eq!(tail.model_sha256(), pin.into_array());
         let direct = frozen::HcsnPenPhaseV1::load(native, pin).unwrap();
         assert_eq!(&examples()[..8], b"HCPRAW01");
@@ -250,7 +246,7 @@ fn pen_transaction(
         );
         println!(
             "PEN_TAIL op={op} descriptor={:x} calibrated={:x}",
-            Sha256::digest(&policy),
+            Sha256::digest(policy),
             adjusted.finalize()
         );
         inflight::Loaded {
@@ -260,7 +256,7 @@ fn pen_transaction(
     };
     // Three admission queries, two per member (including cached ones),
     // then four to check the complete and sealed views.
-    assert_eq!(owner.source_usage().current_queries, 3 + 2 * 11 + 4);
+    assert_eq!(owner.source_usage().current_queries, 3 + 2 * 10 + 4);
     println!(
         "PEN_QUERIES op={op} current={}",
         owner.source_usage().current_queries
@@ -271,7 +267,7 @@ fn pen_transaction(
 
 #[test]
 #[cfg(target_os = "linux")]
-fn pen_phase_calibrated_on_eleven_received_members() {
+fn pen_phase_calibrated_on_packed_readout() {
     assert_eq!(parent_weights()[..8704], first_weights()[..8704]);
     assert_ne!(parent_weights()[8704..], first_weights()[8704..]);
     assert_eq!(parent_weights()[..8704], second_weights()[..8704]);
@@ -311,13 +307,13 @@ fn pen_phase_calibrated_on_eleven_received_members() {
         if op == 3 {
             let independent = cells.empty_cache("independent.sqlite");
             let (cold, _) = pen_transaction(&cells, &registry, &item, 12, &independent, native);
-            assert_eq!(cold, (11, 10959));
+            assert_eq!(cold, (10, 11031));
         }
         history.push(item);
     }
-    assert_eq!(totals[0], (11, 10959));
-    assert_eq!(totals[1], (2, 2072));
-    assert_eq!(totals[2], (2, 2072));
+    assert_eq!(totals[0], (10, 11031));
+    assert_eq!(totals[1], (1, 2144));
+    assert_eq!(totals[2], (1, 2144));
     assert_eq!(totals[3], (0, 0));
     let active = history.pop().unwrap();
     let final_model = Cells::from_pen(false, 0, parent_weights());

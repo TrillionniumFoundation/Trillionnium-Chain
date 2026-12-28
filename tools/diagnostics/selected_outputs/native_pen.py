@@ -40,18 +40,17 @@ def common(text):
         weights.extend_from_slice(header);
         weights.extend_from_slice(&native[8..8704]);
 """ + text[j:]
-    text = change(text, "(1..8).collect()", "(1..10).collect()")
-    text = change(text, "bindings().len(), 9", "bindings().len(), 11")
+    text = change(text, "(1..8).collect()", "(1..9).collect()")
+    text = change(text, "bindings().len(), 9", "bindings().len(), 10")
     anchor = "        let model_closure = CellReleaseClosureV1::new"
     text = change(text, anchor, """        let head = crate::HEAD_HEADER;
         let mut update = (head.len()as u64).to_le_bytes().to_vec();
         update.extend_from_slice(head);
         update.extend_from_slice(&native[8704..]);
+        let policy = crate::tail_v1::descriptor(Digest32::of_bytes(native).into_array());
+        update.extend_from_slice(&policy);
         files.push(insert_file(&store,&mut manifests,&ctx,&update,
                                "zz-head.safetensors",CellFileRoleV1::Adapter,vec![]));
-        let policy = crate::tail_v1::descriptor(Digest32::of_bytes(native).into_array());
-        files.push(insert_file(&store,&mut manifests,&ctx,&policy,
-                               "zzz-tail.htc",CellFileRoleV1::Configuration,vec![]));
 """ + anchor)
     return change(text, "CellFileRoleV1::Base,\n                CellFileRoleV1::Configuration,",
                   "CellFileRoleV1::Base,\n                CellFileRoleV1::Adapter,\n"

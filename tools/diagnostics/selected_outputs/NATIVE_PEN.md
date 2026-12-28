@@ -19,7 +19,7 @@ cd "$chain"
 export PEN_MODEL PEN_CHILD PEN_LARGE PEN_EXAMPLES
 export PEN_MODEL_SHA256 PEN_CHILD_SHA256 PEN_LARGE_SHA256 PEN_EXAMPLES_SHA256
 manifest=integrations/hepta-selected-cell-current-source-v1/Cargo.toml
-cargo +1.96.0 test --manifest-path "$manifest" --offline --locked --test native_pen -- pen_phase_calibrated_on_eleven_received_members --exact --nocapture --test-threads=1
+cargo +1.96.0 test --manifest-path "$manifest" --offline --locked --test native_pen -- pen_phase_calibrated_on_packed_readout --exact --nocapture --test-threads=1
 cargo +1.96.0 clippy --manifest-path "$manifest" --offline --locked --test native_pen --no-deps -- -D warnings
 ```
 
@@ -29,14 +29,14 @@ The staging tool checks the loader, regenerates the 264-entry inputs, adds a sep
 
 All three models are HCSNPD01 files of 10,664 bytes. They have the same first 8,704 bytes and three distinct 1,960-byte readouts. PEN_MODEL is the parent. PEN_CHILD and PEN_LARGE are two independently supplied variants of that parent. PEN_EXAMPLES is the 500-byte HCPRAW01 eight-row fixture. This check compares the recovered outputs with direct loading on the same host. It does not score task quality.
 
-The receiver opens a single local store again for every release. Each release is a new development registry generation, even for the last reuse of parent content. The model and environment descriptors are verified together. The two F32 tensors use a fixed header and shape. Each of the eleven members has one chunk. Every needed member uses a loopback listener. There is no public peer discovery.
+The receiver opens a single local store again for every release. Each release is a new development registry generation, even for the last reuse of parent content. The model and environment descriptors are verified together. The two F32 tensors use a fixed header and shape. Each of the ten members has one chunk. Every needed member uses a loopback listener. There is no public peer discovery.
 
 | Operation | Content | New member downloads | Content bytes |
 | --- | --- | ---: | ---: |
-| 1 | Parent | 11 | 10,959 |
-| 2 | First readout | 2 | 2,072 |
-| 3 | Second readout | 2 | 2,072 |
-| 12 | Same second readout in an independent empty store | 11 | 10,959 |
+| 1 | Parent | 10 | 11,031 |
+| 2 | First readout | 1 | 2,144 |
+| 3 | Second readout | 1 | 2,144 |
+| 12 | Same second readout in an independent empty store | 10 | 11,031 |
 | 4 | Republish parent | 0 | 0 |
 
 Check for one passed test, five PEN_WIRE and five PEN_REPLAY records, and one REVOCATION record with count 4 and generation 5. A download count of zero still involves registry and verification work. Application tx and rx exclude lower-layer overhead. For each replay, bare hashes eight concatenated records of a class byte, little-endian spike count (u16) and ten little-endian binary32 scores. Five PEN_TAIL lines give the policy digest and the hash of the 80 calibrated f64 scores in little-endian order. PEN_QUERIES accounts for three admissions, two registry reads per member and four final checks. The independent read must match operation 3. Operation 4 must match operation 1.
@@ -83,6 +83,6 @@ Both readers use the same host and filesystem. This private test pipe is specifi
 
 Use the two reviewed Rust files in tools/hcsn/pen_native_readout_20261228 of the local Hepta calibration revision 581b8c1dbc8d009fbebefb61403438c3ec002f81. The staging command checks both files by SHA-256. Supply the absolute folder path via PEN_POLICY_SOURCE. The files stay in the private projection. The original loader and the withdrawal service retain the versions from the earlier setup instructions.
 
-The extra member is a model configuration file named zzz-tail.htc. It contains the fixed HTC1 version and options, followed by the complete model digest. It travels through the ordinary member path. The receiver reads it from the sealed bundle after reconstructing the raw model. The loaded model and its matching policy share the same reader generation. A separately coded direct-load calculation uses descending rank order and piecewise clipping to check all output bytes. The fixed transformation preserves the raw winner. These are development fixtures. Independent approval of the policy and predictive benefit are outside this test.
+The model adapter zz-head.safetensors holds two tensors. The head is a 490-element F32 vector at offsets [0, 1960). The tail_policy is a 40-element U8 vector at offsets [1960, 2000). Its eight-byte options header is followed by the complete model digest. A fixed 136-byte JSON header plus its eight-byte length bring the adapter to 2,144 bytes. The receiver checks the sealed file, reconstructs the native model from the first tensor and binds the policy to that same model. The loaded model and policy share a generation. A separate direct-load calculation uses descending rank order and piecewise clipping to check all output bytes. The fixed transformation preserves the raw winner.
 
-Adding this member raises the per-release registry query count from 27 to 29, including full cache hits. The original 10-member control remains available in the parent revision. This separate-file design trades one additional changed member for explicit binding to the entire model.
+The preceding revision kept the policy in a separate member. Combining them adds 72 payload bytes per changed readout, avoids a second member transfer on the measured path and takes the registry count from 29 back to 27 queries. The adapter must be downloaded again if only the policy changes. The tradeoff is specific to the size and update frequency of these components. Do not infer a speedup for larger models from byte counts alone. Independent approval of the policy and predictive benefit are outside this test.
