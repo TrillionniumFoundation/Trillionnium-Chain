@@ -1276,4 +1276,248 @@ mod adopted {
             })
         );
     }
+
+    // The two public release pins were recorded before this consumer test.
+    // The score digests also occur in the independent route_retained fixture.
+    const TYPED: [&str; 2] = [
+        "8feba75faa83360341fe64459d74fb04de9643c4da5593141ecca4a4455528f893e9a190be28b8df5c8797062e5eed04adb94eed0c51fe7e07c0d8d54debc816",
+        "954076e6bd3253ed7dd3d2166abc880c9959b81e4b3fef9094bc26bffa7c8168d8c2ba07eaec3f4f0a0a8e40dce7283397118acea660ac01306e4a166c7341ec",
+    ];
+    const SCORES: [&str; 2] = [
+        "47b7f3fed2d96c2c4399f43aef0931fb0c6805dadfa6442f7a93d3f880107645",
+        "27e5627577108980d69ba85a532c81dd94c0e3e46340bd2cb9ae10b749a87ff6",
+    ];
+
+    struct TypedRoute<'a> {
+        release: &'a CellReleaseSnapshotV1,
+        model: CellLoaderContextV1,
+        environment: CellLoaderContextV1,
+        role: usize,
+    }
+
+    impl<'a> TypedRoute<'a> {
+        fn load(
+            pool: &mut CellResidencyV1,
+            store: &CellStoreV1,
+            release: &'a CellReleaseSnapshotV1,
+            role: usize,
+        ) -> Self {
+            assert_eq!(hex::encode(release.commitment()), TYPED[role]);
+            let version = release.version();
+            let model = owner(version.model().closure(), CellFileRoleV1::Base);
+            let environment = owner(version.environment(), CellFileRoleV1::Configuration);
+            let end = deadline();
+            let stop = AtomicBool::new(false);
+            pool.prepare_cached(store, version.environment(), &environment, end, &stop)
+                .unwrap();
+            pool.prepare_cached(store, version.model().closure(), &model, end, &stop)
+                .unwrap();
+            let route = Self {
+                release,
+                model,
+                environment,
+                role,
+            };
+            // Validate both the rules and the real typed weights before adoption.
+            let task = [71 + role as u8; 32];
+            let pins = route.pins();
+            pool.admit_local_release_snapshot(task, release, &pins, LIMITS, end, &stop)
+                .unwrap()
+                .with_local(task, &pins, |v| check(&v, release, role))
+                .unwrap();
+            route
+        }
+
+        fn pins(&self) -> CellReleaseSnapshotLoaderContextV1<'_> {
+            CellReleaseSnapshotLoaderContextV1 {
+                snapshot: self.release.commitment(),
+                composition_profile: [8; 32],
+                version: CellVersionLoaderContextV1 {
+                    commitment: self.release.version().commitment(),
+                    model: &self.model,
+                    environment: &self.environment,
+                },
+            }
+        }
+
+        fn select(
+            &self,
+            pool: &mut CellResidencyV1,
+            prior: Option<CellLocalSelectionStateV1>,
+            task: CellDigestV1,
+        ) -> CellLocalReleaseSelectionV1 {
+            pool.select_local_release_snapshot(
+                prior,
+                task,
+                self.release,
+                &self.pins(),
+                LIMITS,
+                deadline(),
+                &AtomicBool::new(false),
+            )
+            .unwrap()
+        }
+
+        fn infer(
+            &self,
+            pool: &CellResidencyV1,
+            ticket: CellLocalReleaseSelectionV1,
+            task: CellDigestV1,
+            adoption: CellAdoptionUseV1<'_>,
+            calls: &std::cell::Cell<usize>,
+        ) -> CellResultV1<Response> {
+            let pins = self.pins();
+            let end = deadline();
+            let stop = AtomicBool::new(false);
+            let resident = pool.admit_selected_local_release_snapshot(
+                ticket,
+                task,
+                self.release,
+                &pins,
+                LIMITS,
+                end,
+                &stop,
+            )?;
+            let result = resident.with_adopted_version(task, &pins, adoption, |view| {
+                calls.set(calls.get() + 1);
+                check(&view, self.release, self.role);
+                // Only resident F32 values supply the scorer. The original
+                // training arrays are read separately by the per-case oracle.
+                let t = view.tensors().tensor(0, "weights").unwrap();
+                let weights = (0..PARAMS as u64)
+                    .map(|i| {
+                        let value = t.read_f32(i).unwrap();
+                        let integer = value as i16;
+                        assert_eq!(value.to_bits(), f32::from(integer).to_bits());
+                        integer
+                    })
+                    .collect();
+                let model = Release {
+                    role: self.role,
+                    weights,
+                };
+                let response = verify_request(&model, self.role);
+                assert_eq!(response.score_sha256, SCORES[self.role]);
+                response
+            })?;
+            assert!(Instant::now() < end);
+            Ok(result)
+        }
+    }
+
+    #[test]
+    fn adopted_route_scores_only_matching_local_and_durable_versions() {
+        assert_eq!(digest(FIXTURE), BLOB);
+        assert_eq!(digest(training(0)), BASE);
+        assert_eq!(digest(training(1)), FIT);
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().canonicalize().unwrap();
+        fs::set_permissions(&root, fs::Permissions::from_mode(0o700)).unwrap();
+        let disk = root.join("consumer.sqlite");
+        let db = root.join("owner.sqlite");
+        let store = cache(&disk);
+        let first = make_release(&root, &store, None);
+        let next = make_release(&root, &store, Some(&first));
+        let policy = policy(&first);
+        let calls = std::cell::Cell::new(0);
+        let mut pool = CellResidencyV1::new(LIMITS).unwrap();
+        let parent = TypedRoute::load(&mut pool, &store, &first, 0);
+        let candidate = TypedRoute::load(&mut pool, &store, &next, 1);
+        let mut journal = CellAdoptionOwnerV1::create(&db, &policy).unwrap();
+        let a = first.version().commitment();
+        let b = next.version().commitment();
+        journal
+            .observe_candidate(first.version(), None, CellCandidateEvidenceV1::default())
+            .unwrap();
+        let genesis = journal.snapshot().unwrap();
+        let initial = journal
+            .decide([1; 32], &genesis, CellAdoptionActionV1::Adopt, a, [51; 64])
+            .unwrap();
+        let old = parent.select(&mut pool, None, [73; 32]);
+        let before = parent
+            .infer(
+                &pool,
+                old,
+                [74; 32],
+                choice(&mut journal, initial.after()),
+                &calls,
+            )
+            .unwrap();
+        journal
+            .observe_candidate(next.version(), Some(a), CellCandidateEvidenceV1::default())
+            .unwrap();
+        let switch = journal
+            .decide(
+                [2; 32],
+                initial.after(),
+                CellAdoptionActionV1::Adopt,
+                b,
+                [52; 64],
+            )
+            .unwrap();
+        let floor = switch.after();
+        assert_eq!(floor.revision(), 2);
+        // The local ticket still matches its own pool. It cannot override
+        // the new durable selection during this explicit handoff interval.
+        assert_eq!(pool.release_selection(), Some(old));
+        assert!(matches!(
+            parent.infer(&pool, old, [75; 32], choice(&mut journal, floor), &calls),
+            Err(CellErrorV1::Invalid("adoption selected use snapshot"))
+        ));
+        assert_eq!(calls.get(), 1);
+        let active = candidate.select(
+            &mut pool,
+            Some(CellLocalSelectionStateV1::Release(old)),
+            [76; 32],
+        );
+        let after = candidate
+            .infer(&pool, active, [77; 32], choice(&mut journal, floor), &calls)
+            .unwrap();
+        assert_eq!(
+            before
+                .predictions
+                .iter()
+                .zip(&after.predictions)
+                .filter(|(a, b)| a != b)
+                .count(),
+            103
+        );
+        assert_eq!(journal.snapshot().unwrap(), *floor);
+        drop(journal);
+        drop(pool);
+        drop(store);
+
+        let mut reopened = CellAdoptionOwnerV1::open(&db, &policy, floor).unwrap();
+        let disk_only = CellStoreV1::open_read_only(&disk).unwrap();
+        let mut fresh = CellResidencyV1::new(LIMITS).unwrap();
+        let restored = TypedRoute::load(&mut fresh, &disk_only, &next, 1);
+        assert!(fresh.local_selection().is_none());
+        let ticket = restored.select(&mut fresh, None, [78; 32]);
+        assert_ne!(ticket, active);
+        let repeat = restored
+            .infer(
+                &fresh,
+                ticket,
+                [79; 32],
+                choice(&mut reopened, floor),
+                &calls,
+            )
+            .unwrap();
+        assert_eq!(repeat, after);
+        assert_eq!(reopened.snapshot().unwrap(), *floor);
+        assert_eq!(calls.get(), 3);
+        println!(
+            "ADOPTED_INFERENCE {}",
+            json!({
+                "fixture": BLOB, "cts1": TYPED, "tcv1": [hex::encode(a), hex::encode(b)],
+                "score_sha256": [before.score_sha256, after.score_sha256, repeat.score_sha256],
+                "correct_by_role": [before.correct, after.correct],
+                "local_revisions": [old.revision(), active.revision(), ticket.revision()],
+                "durable_revision": floor.revision(), "calls": calls.get(),
+                "distinct_predictions": 2 * (HISTORY + ARCHIVE),
+                "distinct_scores": 2 * CLASSES * (HISTORY + ARCHIVE),
+                "same_process_reopen": true, "production_activation": false,
+            })
+        );
+    }
 }
