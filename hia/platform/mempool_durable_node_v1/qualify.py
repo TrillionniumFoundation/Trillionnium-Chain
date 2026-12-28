@@ -172,7 +172,9 @@ def loader_controls(executable, output, command, sources, target):
     return evidence
 
 
-def run(output, *, standalone=True, target=None, extended=False):
+def run(output, *, standalone=True, target=None, extended=False, full_suite_timeout=7200):
+    publish.require(type(full_suite_timeout) is int and 2400 <= full_suite_timeout <= 14400,
+                    "full Cargo suite timeout must be between 2400 and 14400 seconds")
     out = Path(output).absolute()
     publish.require(out.resolve() == out and not out.exists() and not out.is_symlink()
                     and not out.is_relative_to(ROOT), "fresh canonical external qualification output required")
@@ -195,6 +197,8 @@ def run(output, *, standalone=True, target=None, extended=False):
     result["integrated_source_map"] = {"path": "integrated-source-map.json", "count": len(integrated_sources),
                                        **publish.identity(raw_sources)}
     result["cargo_target_directory"] = env["CARGO_TARGET_DIR"]
+    result["full_cargo_suite_timeout_seconds"] = full_suite_timeout
+    result["individual_test_elf_timeout_seconds"] = 2400
     contexts = ExitStack()
     cargo_loader = None
     cargo_loader_pin = None
@@ -206,8 +210,13 @@ def run(output, *, standalone=True, target=None, extended=False):
             current[PROFILE] = selected
         if extra:
             current.update(extra)
-        current["TRNM_DURABLE_TEST_TIMEOUT_SECONDS"] = str(timeout)
         argv = list(map(str, argv))
+        # A Cargo all-targets command runs many independent test executables.
+        # Its total interval is distinct from each unchanged test ELF budget.
+        runner_timeout = min(timeout, 2400)
+        if argv[:2] == ["cargo", "test"] and "--all-targets" in argv and expected_error is None:
+            timeout = full_suite_timeout
+        current["TRNM_DURABLE_TEST_TIMEOUT_SECONDS"] = str(runner_timeout)
         if argv[0] == "cargo":
             publish.require(cargo_loader is not None and loader_identity(cargo_loader) == cargo_loader_pin,
                             "normal compiler loader directory changed")
@@ -221,7 +230,8 @@ def run(output, *, standalone=True, target=None, extended=False):
             proc = SimpleNamespace(returncode=None, stdout=error.stdout or b"", stderr=error.stderr or b"")
         row = {"name": name, "argv": argv, "cwd": str(cwd), "returncode": proc.returncode,
                "elapsed_seconds": time.monotonic() - start, "profile": selected,
-               "expected_error": expected_error, "extra_environment": extra or {}, "timed_out": timed_out}
+               "expected_error": expected_error, "extra_environment": extra or {}, "timed_out": timed_out,
+               "command_timeout_seconds": timeout, "individual_test_elf_timeout_seconds": runner_timeout}
         if argv[0] == "cargo":
             row["normal_cargo_loader_directory"] = str(cargo_loader)
         for stream in ("stdout", "stderr"):
@@ -280,6 +290,20 @@ def run(output, *, standalone=True, target=None, extended=False):
         host_env = contexts.enter_context(test_runner.host(ROOT, host_directory, Path(env["CARGO_TARGET_DIR"])))
         env.update(host_env)
         workspace = ROOT / "trillionnium"
+        if extended:
+            lifecycle = out / "selected-4500-lifecycle"
+            command("selected-4500-lifecycle", ["cargo", "test", "--locked", "--offline", "-p", "trnm-pon-node",
+                    "--features", FEATURE, "--test", "local_mempool",
+                    LIFECYCLE_TEST,
+                    "--", "--ignored", "--exact", "--nocapture"], selected="selfhost", cwd=workspace,
+                    extra={"LOCAL_POOL_V2_EVIDENCE_DIR": str(lifecycle)},
+                    expected_names=(LIFECYCLE_TEST,), expected_passed=1)
+            lifecycle_raw = publish.read_file(lifecycle / "summary.json")
+            observed = json.loads(lifecycle_raw)
+            publish.require(observed["valid_raw_admissions"] == 4500 and observed["actual_activated_blocks"] == 563,
+                            "explicit selected lifecycle observation count differs")
+            result["selected_4500_lifecycle"] = {"path": "selected-4500-lifecycle/summary.json",
+                                                 **publish.identity(lifecycle_raw), "observed": observed}
         packages = ["-p", "trnm-mempool", "-p", "trnm-pon-node"]
         result["ordinary_node_linkage"] = {}
         native = {}
@@ -374,19 +398,6 @@ def run(output, *, standalone=True, target=None, extended=False):
                     "-p", "trnm-sqlite-io-boundary", "-p", "trnm-pon-node", "--all-targets",
                     "--features", boundary_features, "--", "-D", "warnings"],
                     selected="selfhost", cwd=workspace, extra=native)
-            lifecycle = out / "selected-4500-lifecycle"
-            command("selected-4500-lifecycle", ["cargo", "test", "--locked", "--offline", "-p", "trnm-pon-node",
-                    "--features", FEATURE, "--test", "local_mempool",
-                    LIFECYCLE_TEST,
-                    "--", "--ignored", "--exact", "--nocapture"], selected="selfhost", cwd=workspace,
-                    extra={"LOCAL_POOL_V2_EVIDENCE_DIR": str(lifecycle)},
-                    expected_names=(LIFECYCLE_TEST,), expected_passed=1)
-            lifecycle_raw = publish.read_file(lifecycle / "summary.json")
-            observed = json.loads(lifecycle_raw)
-            publish.require(observed["valid_raw_admissions"] == 4500 and observed["actual_activated_blocks"] == 563,
-                            "explicit selected lifecycle observation count differs")
-            result["selected_4500_lifecycle"] = {"path": "selected-4500-lifecycle/summary.json",
-                                                 **publish.identity(lifecycle_raw), "observed": observed}
         contexts.close()
         host_report = publish.read_file(host_directory / "report.json")
         result["host_runner"] = {"report": "host/report.json", **publish.identity(host_report),
@@ -419,8 +430,11 @@ def main():
     parser.add_argument("--skip-standalone", action="store_true")
     parser.add_argument("--target-dir", type=Path)
     parser.add_argument("--extended", action="store_true")
+    parser.add_argument("--full-suite-timeout-seconds", type=int, default=7200,
+                        help="total all-targets Cargo test interval; each test ELF remains limited to 2400 seconds")
     args = parser.parse_args()
-    report = run(args.output, standalone=not args.skip_standalone, target=args.target_dir, extended=args.extended)
+    report = run(args.output, standalone=not args.skip_standalone, target=args.target_dir,
+                 extended=args.extended, full_suite_timeout=args.full_suite_timeout_seconds)
     print(json.dumps({"status": report["status"], "commands": len(report["commands"]),
                       "elapsed_seconds": report["elapsed_seconds"]}))
 

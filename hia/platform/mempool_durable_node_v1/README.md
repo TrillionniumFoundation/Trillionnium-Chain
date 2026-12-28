@@ -94,12 +94,24 @@ temporary parent/unit state before a final PASS. CI markers and source receipts
 are not fabricated to bypass the kernel predicate. `host/report.json` records
 setup, executions and cleanup; each command supplies its actual timeout.
 
+A complete `cargo test --all-targets` command runs many independent test
+executables. Its default total timeout is 7200 seconds, selected explicitly
+with `--full-suite-timeout-seconds` in the range 2400 through 14400. Each
+individual test ELF retains its original 2400-second limit, including the
+actual constrained service runner. Command reports record both limits. This
+separates the total suite duration from per-test execution and leaves fixtures,
+test selection, compiler optimization, assertions, and Host resource controls
+unchanged. An expired interval remains a failure with its original streams.
+
 The base CI command is the ordinary default/selected gate and may use
 `--skip-standalone` because the independent native differential workflow owns
 that separate repetition. An explicit `--extended` run additionally executes
 durable plus QoS coexistence, the re-emitted six-archive Node boundary together
 with durable selection, their strict Clippy checks, and the normally ignored
 4500-admission/563-block bounded-cache lifecycle with native durable selection.
+That full signed lifecycle runs first inside the actual Host context, before
+the long default and selected all-targets suites. Every later suite and
+composition control still executes before the final success result.
 Those scopes have separate report flags. Filtered adapter tests must execute
 the four exact named tests; the lifecycle filter must execute exactly its one
 named test. Zero-match success is refused. Unfiltered Cargo test commands record

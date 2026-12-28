@@ -24,7 +24,7 @@ import hia_exact_ci_graph_v58 as predecessor
 SCHEMA = "trnm.current-cargo-graph-observation.v60"
 AUTHORITY = "config/pon/hia-current-cargo-graph-v60.json"
 # Filled only after the genuine eight-command generation has been reviewed.
-AUTHORITY_SHA = "00498122f199ebbd5e18eece610a98e564f3e3f2a7b780f29e4be10444abffc7"
+AUTHORITY_SHA = "5143fe18a081d334d6976e28290deb8b65f2102f0f6257e03768cdcc43fa150d"
 GRAPHS = "hia/qualification/current-cargo-graph-v60/normalized-graphs.json.gz"
 OLD = "d2fdf1054ac7ad6682b5bdc7c538be4971284d7a"
 OLD_TREE = "1cdf43b4253a59579a02a15d5df945ae52aa681d"

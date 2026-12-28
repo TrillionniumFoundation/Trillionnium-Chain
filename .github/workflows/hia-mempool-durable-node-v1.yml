@@ -21,7 +21,7 @@ jobs:
   ordinary-node:
     if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 360
     defaults:
       run:
         shell: bash
@@ -77,6 +77,7 @@ jobs:
           python3 -B -m hia.platform.mempool_durable_node_v1.qualify \
             --output "$evidence/qualification" \
             --target-dir "$RUNNER_TEMP/durable-node-target" \
+            --full-suite-timeout-seconds 7200 \
             --skip-standalone > "$evidence/qualification.stdout.raw" 2> "$evidence/qualification.stderr.raw"
           result=$?
           set -e

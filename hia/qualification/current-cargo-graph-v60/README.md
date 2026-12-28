@@ -148,3 +148,43 @@ External directories `v60-generate-r2/` and `v60-candidate-r2/` retain the raw
 streams, command exit codes, source interval and generated documents. These
 candidate results still report `exact_committed_current_qualified=false`; the
 corrected committed head requires its own fresh exact gate.
+
+## Aggregate-suite budget correction
+
+The later ordinary Node run exhausted its aggregate command budget while
+continuing the retained integration suites. Its executed tests and failure logs
+remain evidence for that earlier interval. The corrected qualifier admits a
+7,200-second aggregate budget, rejects values above 14,400 seconds, and keeps
+each actual test executable's 2,400-second limit. Its source-bound M05
+publication was genuinely emitted again before this capture.
+
+Generation job `1a2bc729574-49c7-7b51` then executed all eight real metadata
+commands against the corrected physical inputs and the unchanged genuine d2
+historical checkout. The generated authority SHA-256 is
+`5143fe18a081d334d6976e28290deb8b65f2102f0f6257e03768cdcc43fa150d`;
+the generation capture SHA-256 is
+`586abe8c26da23feed3f6e49d23a94abeaa0570bcab3e97303eb6f3d341e3bd6`.
+
+An exact comparison with the preceding authority found four changed leaves:
+the SHA-256 and Git blob identity of the current M05
+`mempool_durable_selfhost.manifest`, repeated in the supplemental transition.
+No Cargo graph, target, feature, dependency, lock, historical source or
+historical evidence changed. The actual generated graph archive is byte-for-byte
+identical, retaining SHA-256
+`4337fda36ee76d11473dd44b6183d168e48922ea3981e4ff7d7744885bc8cbbb`.
+
+Candidate job `1a2bc74838e-49c7-7bb3` independently executed eight further
+metadata commands and passed all 15 methods and 261 recorded observations,
+with zero failures, errors or skips. Its capture SHA-256 is
+`55bbc40d191d73d956833fca550cc7c4f20e83607166dc8994a6b25678a03756`.
+All source, runner, compiler and registry identities remained stable across
+both observed intervals.
+
+The fresh external directories `v60-generate-run-r3/`,
+`v60-generate-r3/`, `v60-install-generated-r3/` and
+`v60-candidate-r3/` preserve the exact commands, original streams, exit codes,
+prior authority, generated authority and readback results. This remains
+uncommitted candidate evidence with
+`exact_committed_current_qualified=false`. The corrected source commit
+requires a separate strict exact-head gate. Earlier captures and failed
+ordinary-suite logs are preserved without relabeling.

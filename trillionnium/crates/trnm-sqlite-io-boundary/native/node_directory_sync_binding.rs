@@ -2,9 +2,9 @@
 // Source/archive binding only; emission is not Node qualification.
 pub const COMPILER_SHA256: &str =
     "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
-pub const MANIFEST_BYTES: usize = 1028233;
+pub const MANIFEST_BYTES: usize = 1028234;
 pub const MANIFEST_SHA256: &str =
-    "f2801c04afc410cf78781426152e3f8618f87f7b33b6ad0c7afdbdabbfe0a5bc";
+    "50724289ddca80b1aa3a1168d920d819041698e4c60c99bef5fbab069d5c785a";
 pub const ARCHIVE_BYTES: usize = 27848;
 pub const ARCHIVE_SHA256: &str = "e8b4436305432406932158d7934452f50ac3aad9f03df060f729420370289365";
 pub const ARCHIVE_HEX_BYTES: usize = 55697;
@@ -53,8 +53,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         ".github/workflows/hia-mempool-durable-node-v1.yml",
-        3943,
-        "654042d9f27cbf6f12c7b72ad548ab5d2bd7ada74662907a7947136208287f3c",
+        3991,
+        "c078698a5545adf692038a543ba590fa2b00b2db9f12b8ef89c0770d79aeecbe",
     ),
     (
         ".github/workflows/hia-native-migration.yml",
@@ -284,7 +284,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     (
         "config/pon/hia-current-cargo-graph-v60.json",
         470911,
-        "00498122f199ebbd5e18eece610a98e564f3e3f2a7b780f29e4be10444abffc7",
+        "5143fe18a081d334d6976e28290deb8b65f2102f0f6257e03768cdcc43fa150d",
     ),
     (
         "config/pon/integer-factor-candidate-v2.json",
@@ -1973,8 +1973,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "hia/platform/mempool_durable_node_v1/README.md",
-        7893,
-        "f8f13f195853d10bd8fa7702c586997e401d341a00ce5c588a563bab8ce31a19",
+        8718,
+        "460c107579b085ace00c263549ff2d597be72b64584b7bcf04c812d1840f9227",
     ),
     (
         "hia/platform/mempool_durable_node_v1/publish.py",
@@ -1983,8 +1983,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "hia/platform/mempool_durable_node_v1/qualify.py",
-        27644,
-        "de664b13668ee371f616b35924e9952e37268f45fd94bfba626fbd57c1c26e83",
+        28712,
+        "98e95d7ae1ad985617e4284528582a7e6c2fabb9af9ec21c0dee882da17d35ac",
     ),
     (
         "hia/platform/mempool_durable_node_v1/test_runner.py",
@@ -9268,8 +9268,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "hia/qualification/current-cargo-graph-v60/README.md",
-        8705,
-        "8ae50ca4d64d3e5d3dff4efe1c3a9f526dfcdcabe9f06ca94e100c1d1ec8b20d",
+        10893,
+        "55bd661e25d06cfda098d1082224d34eae11c430512fe80f751ae674d3a3b189",
     ),
     (
         "hia/qualification/current-cargo-graph-v60/historical-v58-dispatcher.yml",
@@ -16129,7 +16129,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     (
         "scripts/ci/hia_exact_ci_graph_v60.py",
         30799,
-        "428e8c71b7b317201def7e6c6672fd6b9168255249a207c7d5f65f333f164b9f",
+        "dd8bae7de7ad010bc2ec0a4a8173a12f1c47c1e06cb6c8f62e3026a72af62d09",
     ),
     (
         "scripts/ci/hia_exact_ci_inputs_v42.py",
@@ -19014,7 +19014,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     (
         "trillionnium/crates/trnm-mempool/native/mempool_durable_selfhost.manifest",
         7665,
-        "687d4fedc6f59ffb25c2fc8917bd76d15f0f6f7fcb11a94e3afb63f109470399",
+        "3e6106f90d51a74ccfe87c2800a875047b1ca62fa3dc7afa8983a15514994ec6",
     ),
     (
         "trillionnium/crates/trnm-mempool/native/mempool_qos_selfhost.hex",
