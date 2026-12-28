@@ -209,6 +209,32 @@ impl<'a> CellResidentReleaseSnapshotV1<'a> {
         self.version.usage()
     }
 
+    /// Consume this pinned CTS1 while its complete TCV1 is still adopted.
+    /// The local decision journal fences cooperating writers through the
+    /// callback. Recheck the original task and both release pins after the
+    /// journal read. The journal selects a version, not a tensor schema or
+    /// composition profile. The caller supplies those independent CTS1 pins.
+    ///
+    /// This does not require or update the pool's optional routing hint.
+    /// Keep the normal authorization, withdrawal and FinalUse guards. The
+    /// journal cannot undo external effects or recall copied bytes.
+    pub fn with_adopted_version<'view, T>(
+        &'view self,
+        task: CellDigestV1,
+        current: &CellReleaseSnapshotLoaderContextV1<'_>,
+        choice: super::CellAdoptionUseV1<'_>,
+        consume: impl FnOnce(CellResidentReleaseSnapshotViewV1<'a, 'view>) -> T,
+    ) -> CellResultV1<T> {
+        self.with_local(task, current, |_| {
+            choice.owner.with_selected_commitment_guard(
+                choice.snapshot,
+                self.version_commitment(),
+                choice.execution,
+                || self.with_local(task, current, consume),
+            )
+        })?
+    }
+
     pub fn with_local<'view, T>(
         &'view self,
         task: CellDigestV1,

@@ -873,3 +873,407 @@ fn native_route_hot_after_rs46() {
         })
     );
 }
+
+// The real local adoption journal is the only selector in this test.
+// The historical reader has no authority to issue a current-version receipt.
+#[cfg(unix)]
+mod adopted {
+    use super::*;
+    use std::{os::unix::fs::PermissionsExt, process::Command};
+
+    const RULES: &[u8] = br#"{"tensor":"weights","layout":"class-major"}"#;
+    const LIMITS: CellResidencyConfigV1 = CellResidencyConfigV1 {
+        max_resident_bytes: CAP,
+        max_resident_closures: 3,
+        max_chunk_references: 5,
+    };
+    const EXECUTION: CellExecutionBoundaryV1 = CellExecutionBoundaryV1 {
+        network: [31; 32],
+        consensus: [32; 32],
+        fees: [33; 32],
+        root_authority: [34; 32],
+        node_software: [35; 32],
+        protocol_configuration: [36; 32],
+    };
+
+    fn make_release(
+        dir: &Path,
+        store: &CellStoreV1,
+        parent: Option<&CellReleaseSnapshotV1>,
+    ) -> CellReleaseSnapshotV1 {
+        let pack = |name: &str, bytes: &[u8], ctx| {
+            let path = dir.join(name);
+            fs::write(&path, bytes).unwrap();
+            let ready = store.pack_file_batched(&path, ctx, 16_384).unwrap();
+            fs::remove_file(path).unwrap();
+            ready
+        };
+        let env = pack("env", ENV, context([5; 32]));
+        let runtime = closure(
+            &env,
+            "runtime/config.json",
+            CellFileRoleV1::Configuration,
+            1,
+        );
+        let mut ctx = context(runtime.id());
+        let mut lineage = vec![];
+        if let Some(old) = parent {
+            ctx.parent = old.version().model().id();
+            lineage.push(ctx.parent);
+        }
+        let role = usize::from(parent.is_some());
+        let weights = pack("weights", &payload(role), ctx.clone());
+        let rules = pack("rules", RULES, ctx.clone());
+        let file = |m: &CellManifestV1, path: &str, role, dependencies| CellClosureFileV1 {
+            path: path.into(),
+            role,
+            manifest: m.id(),
+            payload_sha256: m.payload_sha256(),
+            payload_bytes: m.size(),
+            dependencies,
+        };
+        let files = vec![
+            file(&weights, "base.safetensors", CellFileRoleV1::Base, vec![1]),
+            file(&rules, "rules.json", CellFileRoleV1::Configuration, vec![]),
+        ];
+        let base =
+            CellReleaseClosureV1::new(ctx, 2 + role as u64, [7; 32], vec![0], files).unwrap();
+        let model = CellModelReleaseRootV1::new(base, lineage).unwrap();
+        let contract = CellTensorContractV1::new(
+            model.id(),
+            vec![CellTensorFileV1 {
+                file_index: 0,
+                tensors: vec![CellTensorSpecV1 {
+                    name: "weights".into(),
+                    dtype: CellTensorDTypeV1::F32,
+                    shape: vec![3, 257],
+                }],
+            }],
+        )
+        .unwrap();
+        let tensors = CellTensorModelManifestV1::new(model.clone(), contract).unwrap();
+        let mut manifests = vec![env, weights, rules];
+        manifests.sort_by_key(CellManifestV1::id);
+        let version = CellVersionManifestV1::new(model, runtime, manifests).unwrap();
+        CellReleaseSnapshotV1::new(version, tensors, 1, [8; 32]).unwrap()
+    }
+
+    fn policy(first: &CellReleaseSnapshotV1) -> CellAdoptionPolicyV1 {
+        let boundary = CellModelUpdateBoundaryV1::new(
+            first.version(),
+            vec![CellFileRoleV1::Base],
+            EXECUTION,
+            CAP,
+            16,
+        )
+        .unwrap();
+        CellAdoptionPolicyV1::new([41; 32], [42; 32], [43; 32], boundary).unwrap()
+    }
+
+    fn choice<'a>(
+        owner: &'a mut CellAdoptionOwnerV1,
+        snapshot: &'a CellAdoptionSnapshotV1,
+    ) -> CellAdoptionUseV1<'a> {
+        CellAdoptionUseV1 {
+            owner,
+            snapshot,
+            execution: &EXECUTION,
+        }
+    }
+
+    fn check(
+        view: &CellResidentReleaseSnapshotViewV1<'_, '_>,
+        route: &CellReleaseSnapshotV1,
+        role: usize,
+    ) {
+        assert_eq!(view.version().commitment(), route.version().commitment());
+        assert_eq!(view.tensors().model_root(), route.version().model().id());
+        assert_eq!(view.composition().chunks().next().unwrap(), RULES);
+        assert_eq!(
+            view.version().environment().files()[0]
+                .chunks()
+                .next()
+                .unwrap(),
+            ENV
+        );
+        let tensor = view.tensors().tensor(0, "weights").unwrap();
+        assert_eq!(tensor.shape(), &[3, 257]);
+        let mut bytes = [0; PARAMS * 4];
+        tensor.copy_bytes(0, &mut bytes).unwrap();
+        // Independently pinned integer digest, including the fitted transpose.
+        Release::from_verified(role, &bytes);
+    }
+
+    fn exercise(
+        root: &Path,
+        first: &CellReleaseSnapshotV1,
+        next: &CellReleaseSnapshotV1,
+        floor: Option<CellAdoptionSnapshotV1>,
+    ) -> CellAdoptionSnapshotV1 {
+        let path = root.join("adoption.sqlite");
+        let disk = root.join("consumer.sqlite");
+        let policy = policy(first);
+        let old_model = owner(first.version().model().closure(), CellFileRoleV1::Base);
+        let new_model = owner(next.version().model().closure(), CellFileRoleV1::Base);
+        let env = owner(first.version().environment(), CellFileRoleV1::Configuration);
+        let pins = |s: &CellReleaseSnapshotV1, model| CellReleaseSnapshotLoaderContextV1 {
+            snapshot: s.commitment(),
+            composition_profile: [8; 32],
+            version: CellVersionLoaderContextV1 {
+                commitment: s.version().commitment(),
+                model,
+                environment: &env,
+            },
+        };
+        let old = pins(first, &old_model);
+        let new = pins(next, &new_model);
+        let live = AtomicBool::new(false);
+        let mut pool = CellResidencyV1::new(LIMITS).unwrap();
+        let mut journal;
+        let selected = if let Some(recovery) = floor {
+            journal = CellAdoptionOwnerV1::open(&path, &policy, &recovery).unwrap();
+            let selected = journal.snapshot().unwrap();
+            assert_eq!(selected, recovery);
+            let cache = CellStoreV1::open_read_only(&disk).unwrap();
+            pool.prepare_cached(
+                &cache,
+                next.version().environment(),
+                &env,
+                deadline(),
+                &live,
+            )
+            .unwrap();
+            pool.prepare_cached(
+                &cache,
+                next.version().model().closure(),
+                &new_model,
+                deadline(),
+                &live,
+            )
+            .unwrap();
+            selected
+        } else {
+            let store = cache(&disk);
+            pool.prepare_cached(
+                &store,
+                first.version().environment(),
+                &env,
+                deadline(),
+                &live,
+            )
+            .unwrap();
+            pool.prepare_cached(
+                &store,
+                first.version().model().closure(),
+                &old_model,
+                deadline(),
+                &live,
+            )
+            .unwrap();
+            {
+                let task = pool
+                    .admit_local_release_snapshot([1; 32], first, &old, LIMITS, deadline(), &live)
+                    .unwrap();
+                task.with_local([1; 32], &old, |v| check(&v, first, 0))
+                    .unwrap();
+            }
+            journal = CellAdoptionOwnerV1::create(&path, &policy).unwrap();
+            journal
+                .observe_candidate(first.version(), None, CellCandidateEvidenceV1::default())
+                .unwrap();
+            let initial = journal.snapshot().unwrap();
+            journal
+                .decide(
+                    [1; 32],
+                    &initial,
+                    CellAdoptionActionV1::Adopt,
+                    old.version.commitment,
+                    [51; 64],
+                )
+                .unwrap();
+            let before = journal.snapshot().unwrap();
+            journal
+                .observe_candidate(
+                    next.version(),
+                    Some(old.version.commitment),
+                    CellCandidateEvidenceV1::default(),
+                )
+                .unwrap();
+            // Transfer metadata first. Rules and environment are shared, only the
+            // fitted weight chunk is absent from this consumer's cache.
+            for m in next.version().manifests() {
+                store.put_manifest(m.id(), &m.encode()).unwrap();
+            }
+            let usage = pool.usage();
+            let prepare = |pool: &mut CellResidencyV1| {
+                pool.prepare_cached(
+                    &store,
+                    next.version().model().closure(),
+                    &new_model,
+                    deadline(),
+                    &live,
+                )
+            };
+            assert!(matches!(prepare(&mut pool), Err(CellErrorV1::Unavailable)));
+            assert_eq!(pool.usage(), usage);
+            assert_eq!(journal.snapshot().unwrap(), before);
+            let current = pool
+                .admit_local_release_snapshot([2; 32], first, &old, LIMITS, deadline(), &live)
+                .unwrap();
+            current
+                .with_adopted_version([2; 32], &old, choice(&mut journal, &before), |v| {
+                    check(&v, first, 0)
+                })
+                .unwrap();
+            let id = next.version().model().closure().files()[0].manifest;
+            let manifest = store.manifest(id).unwrap().unwrap();
+            assert_eq!(manifest.chunks().len(), 1);
+            store.put_chunk(&manifest.chunks()[0], &payload(1)).unwrap();
+            prepare(&mut pool).unwrap();
+            assert_eq!(pool.usage().unique_chunks, 4);
+            assert_eq!(pool.usage().chunk_references, 5);
+            let staged = pool
+                .admit_local_release_snapshot([3; 32], next, &new, LIMITS, deadline(), &live)
+                .unwrap();
+            staged
+                .with_local([3; 32], &new, |v| check(&v, next, 1))
+                .unwrap();
+            let history = pool
+                .admit_local_release_snapshot([4; 32], first, &old, LIMITS, deadline(), &live)
+                .unwrap();
+            let mut writer = CellAdoptionOwnerV1::open(&path, &policy, &before).unwrap();
+            let mut adopt = || {
+                writer.decide(
+                    [2; 32],
+                    &before,
+                    CellAdoptionActionV1::Adopt,
+                    new.version.commitment,
+                    [52; 64],
+                )
+            };
+            let old_ref = &old;
+            history.with_adopted_version([4; 32], &old, choice(&mut journal, &before), |v| {
+                check(&v, first, 0);
+                assert!(matches!(adopt(), Err(CellErrorV1::Sql(e)) if e.sqlite_error_code() == Some(rusqlite::ErrorCode::DatabaseBusy)));
+            }).unwrap();
+            // Historical access uses the immutable local handle only. The two
+            // typed consumers overlap without holding two current selections.
+            let selected = thread::scope(|scope| {
+                let (start, ready) = mpsc::sync_channel(0);
+                let (resume, wait) = mpsc::sync_channel(0);
+                let reader = scope.spawn(move || {
+                    history
+                        .with_local([4; 32], old_ref, |v| {
+                            check(&v, first, 0);
+                            start.send(()).unwrap();
+                            wait.recv().unwrap();
+                            check(&v, first, 0);
+                        })
+                        .unwrap();
+                });
+                ready.recv().unwrap();
+                let after = adopt().unwrap().after().clone();
+                staged
+                    .with_adopted_version([3; 32], &new, choice(&mut journal, &after), |v| {
+                        check(&v, next, 1);
+                        resume.send(()).unwrap();
+                        reader.join().unwrap();
+                    })
+                    .unwrap();
+                after
+            });
+            let historical = pool
+                .admit_local_release_snapshot([6; 32], first, &old, LIMITS, deadline(), &live)
+                .unwrap();
+            assert!(matches!(
+                historical.with_adopted_version(
+                    [6; 32],
+                    &old,
+                    choice(&mut journal, &before),
+                    |_| panic!("stale selection reached consumer")
+                ),
+                Err(CellErrorV1::Invalid("adoption selected use snapshot"))
+            ));
+            selected
+        };
+        assert_eq!(selected.revision(), 2);
+        assert_eq!(selected.selected(), Some(new.version.commitment));
+        let request = pool
+            .admit_local_release_snapshot([5; 32], next, &new, LIMITS, deadline(), &live)
+            .unwrap();
+        request
+            .with_adopted_version([5; 32], &new, choice(&mut journal, &selected), |v| {
+                check(&v, next, 1)
+            })
+            .unwrap();
+        assert_eq!(journal.snapshot().unwrap(), selected);
+        selected
+    }
+
+    #[test]
+    fn typed_route_tracks_adoption_over_partial_staging_history_and_restart() {
+        assert_eq!(digest(FIXTURE), BLOB);
+        if let Some(root) = std::env::var_os("ROUTE_ADOPTED_READBACK") {
+            let root = PathBuf::from(root);
+            let decode = |key| hex::decode(std::env::var(key).unwrap()).unwrap();
+            let restore = |key| {
+                CellReleaseSnapshotV1::decode_pinned(
+                    &fs::read(root.join(key)).unwrap(),
+                    decode(key).try_into().unwrap(),
+                )
+                .unwrap()
+            };
+            let floor = CellAdoptionSnapshotV1::decode(&decode("ROUTE_ADOPTED_FLOOR")).unwrap();
+            exercise(
+                &root,
+                &restore("CTS_FIRST"),
+                &restore("CTS_NEXT"),
+                Some(floor),
+            );
+            println!("COLD_ADOPTED_OK");
+            return;
+        }
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().canonicalize().unwrap();
+        fs::set_permissions(&root, fs::Permissions::from_mode(0o700)).unwrap();
+        let first = make_release(&root, &cache(&root.join("consumer.sqlite")), None);
+        let remote = tempfile::tempdir().unwrap();
+        let next = make_release(
+            remote.path(),
+            &cache(&remote.path().join("source.sqlite")),
+            Some(&first),
+        );
+        remote.close().unwrap();
+        let floor = exercise(&root, &first, &next, None);
+        fs::write(root.join("CTS_FIRST"), first.encode()).unwrap();
+        fs::write(root.join("CTS_NEXT"), next.encode()).unwrap();
+        let child = Command::new(std::env::current_exe().unwrap())
+            .args([
+                "adopted::typed_route_tracks_adoption_over_partial_staging_history_and_restart",
+                "--exact",
+                "--nocapture",
+                "--test-threads=1",
+            ])
+            .env("ROUTE_ADOPTED_READBACK", &root)
+            .env("ROUTE_ADOPTED_FLOOR", hex::encode(floor.encode()))
+            .env("CTS_FIRST", hex::encode(first.commitment()))
+            .env("CTS_NEXT", hex::encode(next.commitment()))
+            .output()
+            .unwrap();
+        let stdout = String::from_utf8(child.stdout).unwrap();
+        assert!(
+            child.status.success() && stdout.contains("COLD_ADOPTED_OK"),
+            "{stdout}\n{}",
+            String::from_utf8_lossy(&child.stderr)
+        );
+        println!(
+            "ADOPTED_ROUTE {}",
+            json!({
+                "fixture": BLOB, "integer_sha256": [BASE, TRANSPOSE],
+                "tcv1": [hex::encode(first.version().commitment()), hex::encode(next.version().commitment())],
+                "cts1": [hex::encode(first.commitment()), hex::encode(next.commitment())],
+                "revision": floor.revision(), "child_reopened": true,
+            })
+        );
+    }
+}
