@@ -1741,10 +1741,12 @@ fn growth_limited_service_capture(
 
 // The following hand-off files belong to this test only. The three PGH2
 // databases, not the files, determine the active heads and remaining work.
-fn growth_restart_phase(root: &std::path::Path, save: bool) -> serde_json::Value {
+fn growth_restart_phase(root: &std::path::Path, phase: &str) -> serde_json::Value {
     use std::collections::VecDeque;
     use std::fs;
 
+    let save = matches!(phase, "save" | "seed");
+    let rebuild = !matches!(phase, "save" | "resume");
     type Frame = (u64, Hash, Vec<u8>);
     let origin = std::time::Instant::now();
     let stamp = || u64::try_from(origin.elapsed().as_nanos()).unwrap();
@@ -1818,7 +1820,12 @@ fn growth_restart_phase(root: &std::path::Path, save: bool) -> serde_json::Value
     let (tip, top) = source.active().unwrap();
     let a_head = a.active().unwrap();
     let b_head = b.active().unwrap();
-    assert_eq!([top, a_head.1, b_head.1], [55, 51, 50]);
+    let expected = match phase {
+        "finish" => [55, 52, 51],
+        "recheck" => [55, 55, 55],
+        _ => [55, 51, 50],
+    };
+    assert_eq!([top, a_head.1, b_head.1], expected);
     let now = source.growth_packet(tip).unwrap().header.ledger.timestamp;
     let mut ids = Vec::new();
     let mut parent = tip;
@@ -1849,6 +1856,10 @@ fn growth_restart_phase(root: &std::path::Path, save: bool) -> serde_json::Value
     };
     let heads = [state(&source), state(&a), state(&b)];
     let checkpoint = root.join("fixture.json");
+    if rebuild {
+        assert!(!checkpoint.exists());
+        assert!((51..=55).all(|h| !root.join(format!("packet-{h}")).exists()));
+    }
     let mut retained = Vec::new();
     for h in b_head.1 + 1..=top {
         let path = root.join(format!("packet-{h}"));
@@ -1856,20 +1867,31 @@ fn growth_restart_phase(root: &std::path::Path, save: bool) -> serde_json::Value
         let stored = source.growth_packet(id).unwrap();
         let timestamp = stored.header.ledger.timestamp;
         if !save {
-            let wire = fs::read(&path).unwrap().into_boxed_slice().into_vec();
-            q.push_back((timestamp, id, wire));
+            let bytes = if rebuild {
+                stored.encode().unwrap()
+            } else {
+                fs::read(&path).unwrap()
+            };
+            q.push_back((timestamp, id, bytes.into_boxed_slice().into_vec()));
         }
         let f = &q[usize::try_from(h - b_head.1 - 1).unwrap()];
         assert_eq!((f.0, f.1), (timestamp, id));
         assert_eq!(f.2, stored.encode().unwrap());
-        if save {
+        if rebuild {
+            // Output only. The supervisor compares exact bytes and sends none back.
+            println!("GROWTH_REBUILT_BYTES {}", hex::encode(&f.2));
+        } else if save {
             fs::write(&path, &f.2).unwrap();
         }
         retained.push(json!([h, hex::encode(id), f.2.len()]));
     }
-    assert_eq!(q.len(), 5);
-    assert_eq!(q.iter().map(|v| v.2.len()).sum::<usize>(), 248_885);
-    let manifest = if save {
+    assert_eq!(q.len(), usize::try_from(top - b_head.1).unwrap());
+    assert_eq!(q.iter().map(|v| v.2.len()).sum::<usize>(), 49_777 * q.len());
+    let manifest = if rebuild {
+        // Only the seed has original queue timestamps. Re-encoding is not publication.
+        let pushes = if save { &published[50..] } else { &[] };
+        json!({"heads":heads,"retained":retained,"push_ns":pushes})
+    } else if save {
         let m = json!({"heads":heads,"retained":retained,"push_ns":&published[50..]});
         fs::write(&checkpoint, serde_json::to_vec(&m).unwrap()).unwrap();
         m
@@ -1888,6 +1910,12 @@ fn growth_restart_phase(root: &std::path::Path, save: bool) -> serde_json::Value
             if a.active().unwrap().1 < next {
                 receive("A", &mut a, f, now);
             }
+            if phase == "split" && next == 52 {
+                // A has already activated 52. B still needs this complete packet.
+                assert_eq!(a.active().unwrap(), (at(52), 52));
+                assert_eq!(b.active().unwrap(), (at(51), 51));
+                break;
+            }
             receive("B", &mut b, f, now);
             assert_eq!(a.active().unwrap(), b.active().unwrap());
             let common = state(&a);
@@ -1895,7 +1923,15 @@ fn growth_restart_phase(root: &std::path::Path, save: bool) -> serde_json::Value
             resumed.push(common);
             q.pop_front().unwrap();
         }
-        assert_eq!(resumed.last().unwrap(), &heads[0]);
+    }
+    let exit_heads = rebuild.then(|| [state(&source), state(&a), state(&b)]);
+    if !save && phase != "split" {
+        if phase == "recheck" {
+            assert_eq!(heads[0], heads[1]);
+            assert_eq!(heads[0], heads[2]);
+        } else {
+            assert_eq!(resumed.last().unwrap(), &heads[0]);
+        }
         let mut previous = cfg.genesis();
         for id in ids {
             let row = growth_reward_history_row(&source, id);
@@ -1906,31 +1942,55 @@ fn growth_restart_phase(root: &std::path::Path, save: bool) -> serde_json::Value
             previous = id;
         }
     }
-    json!({
+    let mut result = json!({
         "save":save, "pid":std::process::id(), "opened_ns":opened, "ready_ns":ready,
         "manifest":manifest, "events":events, "resumed":resumed,
         "remaining":q.len(), "end_ns":stamp()
-    })
+    });
+    if let Some(end) = exit_heads {
+        result["exit_heads"] = json!(end);
+        result["phase"] = json!(phase);
+    }
+    result
 }
 
 #[test]
 fn growth_rejoin_restores_queue_and_receiver_progress_across_processes() {
     const TEST: &str =
         "store::growth::tests::confirmation::growth_rejoin_restores_queue_and_receiver_progress_across_processes";
+    growth_restart_run(TEST, false);
+}
+
+#[test]
+fn growth_rejoin_rebuilds_from_source_history_across_restarts() {
+    const TEST: &str =
+        "store::growth::tests::confirmation::growth_rejoin_rebuilds_from_source_history_across_restarts";
+    growth_restart_run(TEST, true);
+}
+
+fn growth_restart_run(test: &str, rebuild: bool) {
     if let Some(dir) = std::env::var_os("TRNM_TEST_GROWTH_RESTART_DIR") {
         let phase = std::env::var("TRNM_TEST_GROWTH_RESTART_PHASE").unwrap();
-        assert!(matches!(phase.as_str(), "save" | "resume"));
-        let row = growth_restart_phase(std::path::Path::new(&dir), phase == "save");
+        if rebuild {
+            assert!(matches!(
+                phase.as_str(),
+                "seed" | "split" | "finish" | "recheck"
+            ));
+        } else {
+            assert!(matches!(phase.as_str(), "save" | "resume"));
+        }
+        let row = growth_restart_phase(std::path::Path::new(&dir), &phase);
         println!("GROWTH_RESTART_CHILD {row}");
         return;
     }
     let dir = tempfile::tempdir().unwrap();
     let origin = std::time::Instant::now();
     let stamp = || u64::try_from(origin.elapsed().as_nanos()).unwrap();
-    let run = |phase: &str| {
+    let mut bodies: Vec<Vec<u8>> = Vec::new();
+    let mut run = |phase: &str| {
         let lo = stamp();
         let output = std::process::Command::new(std::env::current_exe().unwrap())
-            .args(["--exact", TEST, "--test-threads=1", "--nocapture"])
+            .args(["--exact", test, "--test-threads=1", "--nocapture"])
             .env("TRNM_TEST_GROWTH_RESTART_DIR", dir.path())
             .env("TRNM_TEST_GROWTH_RESTART_PHASE", phase)
             .output()
@@ -1954,11 +2014,52 @@ fn growth_rejoin_restores_queue_and_receiver_progress_across_processes() {
         let (_, record) = rows.next().unwrap();
         assert!(rows.next().is_none());
         let child: serde_json::Value = serde_json::from_str(record).unwrap();
-        assert_eq!(child["save"], phase == "save");
+        assert_eq!(child["save"], matches!(phase, "save" | "seed"));
+        if rebuild {
+            assert_eq!(child["phase"], phase);
+            let packets: Vec<_> = stdout
+                .lines()
+                .filter_map(|s| s.split_once("GROWTH_REBUILT_BYTES "))
+                .map(|(_, bytes)| hex::decode(bytes).unwrap())
+                .collect();
+            let retained = child["manifest"]["retained"].as_array().unwrap();
+            assert_eq!(packets.len(), retained.len());
+            if phase == "seed" {
+                bodies = packets;
+                assert_eq!(bodies.len(), 5);
+            } else {
+                assert_eq!(packets, bodies[bodies.len() - packets.len()..]);
+            }
+        }
         assert_ne!(child["pid"], std::process::id());
         assert!(child["end_ns"].as_u64().unwrap() <= hi - lo);
         json!({"bracket_ns":[lo,hi],"child":child})
     };
+    if rebuild {
+        let mut phases: Vec<serde_json::Value> = Vec::new();
+        let mut workers = std::collections::BTreeSet::new();
+        for (name, received, remaining) in [
+            ("seed", 101, 5),
+            ("split", 2, 4),
+            ("finish", 7, 0),
+            ("recheck", 0, 0),
+        ] {
+            let record = run(name);
+            let child = &record["child"];
+            assert!(workers.insert(child["pid"].as_u64().unwrap()));
+            assert_eq!(child["events"].as_array().unwrap().len(), received);
+            assert_eq!(child["remaining"], remaining);
+            if let Some(prev) = phases.last() {
+                assert_eq!(child["manifest"]["heads"], prev["child"]["exit_heads"]);
+            }
+            phases.push(record);
+        }
+        let data = json!({
+            "schema":"growth-rebuilt-delivery-v1", "parent_pid":std::process::id(), "phases":phases
+        });
+        println!("PON_GROWTH_REBUILT_DELIVERY {data}");
+        return;
+    }
     let save = run("save");
     let resume = run("resume");
     assert_ne!(save["child"]["pid"], resume["child"]["pid"]);
