@@ -29,7 +29,6 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       RUSTUP_TOOLCHAIN: "1.95.0"
-      CARGO_HOME: ${{ runner.temp }}/durable-node-cargo
       LC_ALL: C
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -42,6 +41,9 @@ jobs:
         run: |
           set -euo pipefail
           umask 022
+          hia_cargo_home="$RUNNER_TEMP/durable-node-cargo"
+          mkdir -p "$hia_cargo_home"
+          printf 'CARGO_HOME=%s\n' "$hia_cargo_home" >> "$GITHUB_ENV"
           evidence="$RUNNER_TEMP/durable-node-observations"
           mkdir -p "$evidence"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"

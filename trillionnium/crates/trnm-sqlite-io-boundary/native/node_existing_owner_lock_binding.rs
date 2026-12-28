@@ -3,7 +3,7 @@ pub const COMPILER_SHA256: &str =
     "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
 pub const MANIFEST_BYTES: usize = 1028126;
 pub const MANIFEST_SHA256: &str =
-    "d16c1862b27f85fef1e69794969ec95d1d4ffc80e1676ea58af4b3863318b84c";
+    "6e7f71d1f4d78d6812390baa102bb825079ac1e541fb0f44a1a75dd5cd53fea2";
 pub const ARCHIVE_BYTES: usize = 16844;
 pub const ARCHIVE_SHA256: &str = "a0b947b2baad7ccc2ec0452f115d24f29044a233ccb5d130a7817427fd9a0dfc";
 pub const ARCHIVE_HEX_BYTES: usize = 33689;
@@ -52,8 +52,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         ".github/workflows/hia-mempool-durable-node-v1.yml",
-        3991,
-        "c078698a5545adf692038a543ba590fa2b00b2db9f12b8ef89c0770d79aeecbe",
+        4101,
+        "9687e7a602a8884fa5994c98ded21bb86f63345da34f3dca6b656846f3f6213f",
     ),
     (
         ".github/workflows/hia-native-migration.yml",

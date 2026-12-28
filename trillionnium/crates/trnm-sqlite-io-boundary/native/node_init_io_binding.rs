@@ -2,7 +2,7 @@
 // Source/archive binding only; emission is not Node qualification.
 pub const MANIFEST_BYTES: usize = 19008407;
 pub const MANIFEST_SHA256: &str =
-    "aead33ee91fb23f00a94af94167b81205473fb1b11e3c503e63f45c6f0a81bbc";
+    "43a1005223ef90afbc5f5de41c08b26a74db8d3e12f602f10cf3479200284de1";
 pub const ARCHIVE_BYTES: usize = 322928;
 pub const ARCHIVE_SHA256: &str = "b17537d3b48f8fa6c33ac29517ac8f6ff5d990382935d9cb2539440fca51bc08";
 pub const ARCHIVE_HEX_BYTES: usize = 645857;
@@ -54,8 +54,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         ".github/workflows/hia-mempool-durable-node-v1.yml",
-        3991,
-        "c078698a5545adf692038a543ba590fa2b00b2db9f12b8ef89c0770d79aeecbe",
+        4101,
+        "9687e7a602a8884fa5994c98ded21bb86f63345da34f3dca6b656846f3f6213f",
     ),
     (
         ".github/workflows/hia-native-migration.yml",
