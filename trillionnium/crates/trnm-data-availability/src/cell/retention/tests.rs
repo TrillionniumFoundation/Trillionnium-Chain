@@ -2139,3 +2139,165 @@ fn reservation_preflight_composes_live_capacity_without_changing_original_rows()
     store.reserve(second).unwrap();
     assert_eq!(count(&store), 2);
 }
+
+#[test]
+fn repair_intent_adjacent_checkpoints_preserve_cold_dispatch_identity() {
+    fn changes(store: &CellRetentionStoreV1) -> u64 {
+        store
+            .connection
+            .query_row("SELECT total_changes()", [], |row| row.get(0))
+            .unwrap()
+    }
+
+    let dir = tempfile::tempdir().unwrap();
+    let (cache, manifest, _) = material(dir.path(), 5000);
+    let cfg = config(1, 8192);
+    let duty = contract(1, &manifest);
+    let original = [101_u8; 32];
+    let next = [102_u8; 32];
+    let mut preceding = None;
+    // Same one-cell fixture, two stores. Observe the first committed pending
+    // intent first. Then stop at its immediate predecessor on the fresh store.
+    // The statement count proves the second cut reached both writes. Only a
+    // cold read determines whether those writes actually committed.
+    for committed in [true, false] {
+        let phase = if committed {
+            "committed"
+        } else {
+            "pending_commit"
+        };
+        let path = dir.path().join(phase);
+        let arena = path.join("payload.arena");
+        let mut store = CellRetentionStoreV1::create(&path, cfg.clone()).unwrap();
+        store.reserve(duty.clone()).unwrap();
+        let mut expected = store
+            .acknowledge(duty.operation, &cache, deadline())
+            .unwrap();
+        assert_eq!(expected.repair_bytes_committed, 0);
+        let complete = fs::read(&arena).unwrap();
+        damage(&mut store);
+        let damaged = fs::read(&arena).unwrap();
+        let observer = Connection::open_with_flags(
+            path.join("retention.sqlite"),
+            rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY,
+        )
+        .unwrap();
+        let mut callbacks = 0_usize;
+        let prior = changes(&store);
+        let result =
+            store.repair_controlled(duty.operation, original, &cache, deadline(), &mut || {
+                callbacks += 1;
+                let state: (u64, Option<u64>, Option<bool>) = observer.query_row(
+                    "SELECT o.repair_bytes,r.amount,r.complete FROM obligations o
+                 LEFT JOIN repairs r ON r.obligation=o.operation AND r.operation=?1
+                 WHERE o.operation=?2",
+                    params![original.as_slice(), duty.operation.as_slice()],
+                    |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+                )?;
+                let visible = match state {
+                    (0, None, None) => false,
+                    (5000, Some(5000), Some(false)) => true,
+                    _ => panic!("unexpected intent and charge: {state:?}"),
+                };
+                if visible || preceding == Some(callbacks) {
+                    assert_eq!(visible, committed);
+                    return Err(CellErrorV1::Invalid("test intent boundary stop"));
+                }
+                Ok(())
+            });
+        assert!(matches!(
+            result,
+            Err(CellErrorV1::Invalid("test intent boundary stop"))
+        ));
+        if committed {
+            assert!(callbacks > 1);
+            preceding = Some(callbacks - 1);
+        } else {
+            assert_eq!(Some(callbacks), preceding);
+        }
+        let statements = changes(&store) - prior;
+        assert_eq!(statements, 2);
+        assert!(store.connection.is_autocommit());
+        drop(observer);
+        drop(store);
+
+        let mut store = CellRetentionStoreV1::open(&path, cfg.clone()).unwrap();
+        let pending = committed.then_some((duty.operation, 5000_u64, false));
+        let first_charge = if committed { 5000 } else { 0 };
+        expected.repair_bytes_committed = first_charge;
+        assert_eq!(store.reserve(duty.clone()).unwrap(), expected);
+        assert_eq!(store.repair_row(original).unwrap(), pending);
+        assert!(store
+            .reconcile_repair(duty.operation, original, deadline())
+            .is_err());
+        if committed {
+            assert!(matches!(
+                store.repair(duty.operation, original, &cache, deadline()),
+                Err(CellErrorV1::Invalid(
+                    "retention repair requires reconciliation"
+                ))
+            ));
+        }
+        assert_eq!(store.repair_row(original).unwrap(), pending);
+        assert_eq!(store.reserve(duty.clone()).unwrap(), expected);
+        assert_eq!(fs::read(&arena).unwrap(), damaged);
+
+        let dispatch = if committed { next } else { original };
+        expected.repair_bytes_committed += 5000;
+        assert_eq!(
+            store
+                .repair(duty.operation, dispatch, &cache, deadline())
+                .unwrap(),
+            expected
+        );
+        assert_eq!(fs::read(&arena).unwrap(), complete);
+        if committed {
+            assert_eq!(store.repair_row(original).unwrap(), pending);
+        }
+        let mark = std::time::UNIX_EPOCH + Duration::from_secs(1);
+        store.arena.set_modified(mark).unwrap();
+        assert_eq!(store.arena.metadata().unwrap().modified().unwrap(), mark);
+        assert_eq!(
+            store
+                .reconcile_repair(duty.operation, original, deadline())
+                .unwrap(),
+            expected
+        );
+        drop(store);
+
+        let mut store = CellRetentionStoreV1::open(&path, cfg.clone()).unwrap();
+        let closed = Some((duty.operation, 5000_u64, true));
+        assert_eq!(store.repair_row(original).unwrap(), closed);
+        assert_eq!(
+            store.repair_row(next).unwrap(),
+            if committed { closed } else { None }
+        );
+        assert_eq!(store.reserve(duty.clone()).unwrap(), expected);
+        assert_eq!(store.verify(duty.operation, deadline()).unwrap(), expected);
+        assert_eq!(
+            store
+                .repair(duty.operation, original, &cache, deadline())
+                .unwrap(),
+            expected
+        );
+        let (rows, bytes, done): (u64, u64, u64) = store
+            .connection
+            .query_row(
+                "SELECT count(*),sum(amount),sum(complete) FROM repairs",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            )
+            .unwrap();
+        assert_eq!(rows, if committed { 2 } else { 1 });
+        assert_eq!(rows, done);
+        assert_eq!(bytes, expected.repair_bytes_committed);
+        assert_eq!(store.arena.metadata().unwrap().modified().unwrap(), mark);
+        assert_eq!(fs::read(&arena).unwrap(), complete);
+        eprintln!(
+            "REPAIR_STATE phase={phase} callbacks={callbacks} statements={statements} \
+             first_charge={first_charge} original=101 dispatch={} complete={done} \
+             final_charge={bytes} exact_retry_extra_bytes=0 arena_unchanged=true",
+            dispatch[0]
+        );
+    }
+}
