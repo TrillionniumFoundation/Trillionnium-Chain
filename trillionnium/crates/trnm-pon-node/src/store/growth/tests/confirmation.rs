@@ -2342,25 +2342,40 @@ fn growth_pipe_snapshot(node: &Node, now: u64) -> serde_json::Value {
         "ledger":ledger,"view":view})
 }
 
-fn growth_pipe_receive(receiver: &mut Node, take: usize) {
+fn growth_pipe_ns(origin: Option<std::time::Instant>) -> u64 {
+    origin.map_or(0, |start| {
+        let duration = std::time::Instant::now()
+            .checked_duration_since(start)
+            .unwrap();
+        u64::try_from(duration.as_nanos()).unwrap()
+    })
+}
+
+fn growth_pipe_receive(receiver: &mut Node, take: usize, clock: Option<std::time::Instant>) {
     use std::io::{Read, Write};
     fn field<const N: usize>(input: &mut &[u8]) -> [u8; N] {
         let mut b = [0; N];
         input.read_exact(&mut b).unwrap();
         b
     }
+    let stamp = || growth_pipe_ns(clock);
+    let opened = stamp();
     let active = receiver.active().unwrap();
     let request = format!("GROWTH_PIPE_REQUEST {} {take}\n", hex::encode(active.0));
+    let request_before = stamp();
     print!("{request}");
     std::io::stdout().flush().unwrap();
+    let flushed = stamp();
 
     // This framing belongs only to the local test. stdin contains no harness output.
     let bound = 60 + take * (4 + limits::MAX_PACKET_BYTES);
     let mut wire = Vec::new();
+    let read_before = stamp();
     let bytes = std::io::stdin()
         .take(u64::try_from(bound + 1).unwrap())
         .read_to_end(&mut wire)
         .unwrap();
+    let read_after = stamp();
     assert!(bytes <= bound);
     let mut input = wire.as_slice();
     let tip: Hash = field(&mut input);
@@ -2370,6 +2385,8 @@ fn growth_pipe_receive(receiver: &mut Node, take: usize) {
     let count = u32::from_be_bytes(field(&mut input));
     assert_eq!(usize::try_from(count).unwrap(), take);
     let before = growth_pipe_snapshot(receiver, now);
+    let before_checked = stamp();
+    let mut admissions = Vec::new();
     let mut admitted = active.0;
     let mut packets = Vec::new();
     for _ in 0..count {
@@ -2380,57 +2397,93 @@ fn growth_pipe_receive(receiver: &mut Node, take: usize) {
         let packet = GrowthPacket::decode(body).unwrap();
         assert_eq!(packet.header.ledger.parent, admitted);
         assert_eq!(packet.encode().unwrap(), body);
+        let lo = stamp();
         admitted = receiver.admit_growth(&packet, now).unwrap();
+        let hi = stamp();
         assert_eq!(admitted, packet.id().unwrap());
         assert_eq!(
             receiver.growth_packet(admitted).unwrap().encode().unwrap(),
             body
         );
         assert_eq!(receiver.active().unwrap(), active);
+        if clock.is_some() {
+            admissions.push([lo, hi, stamp()]);
+        }
         packets.push((packet.header.ledger.height, hex::encode(admitted), n));
     }
     assert!(input.is_empty());
+    let mut activation = None;
     if take > 0 {
-        assert_eq!(receiver.activate_observed(admitted, now).unwrap(), admitted);
+        let lo = stamp();
+        let returned = receiver.activate_observed(admitted, now).unwrap();
+        activation = Some([lo, stamp()]);
+        assert_eq!(returned, admitted);
         assert_eq!(receiver.active().unwrap(), (admitted, active.1 + 1));
     } else {
         assert_eq!(receiver.active().unwrap(), active);
         assert_eq!(active.0, tip);
     }
     let after = growth_pipe_snapshot(receiver, now);
-    let row = json!({"pid":std::process::id(),"source":[hex::encode(tip),generation,top],
+    let checked = stamp();
+    let mut row = json!({"pid":std::process::id(),"source":[hex::encode(tip),generation,top],
         "now":now,"before":before,"packets":packets,"taken":take,"after":after,
         "read_bytes":bytes,"request_bytes":request.len()});
+    if clock.is_some() {
+        let metadata = stamp();
+        row["receiver_ns"] = json!({
+            "opened":opened,"request_before":request_before,"flushed":flushed,
+            "read_before":read_before,"read_after":read_after,"before_checked":before_checked,
+            "admissions":admissions,"activation":activation,"after_checked":checked,"metadata":metadata
+        });
+    }
     println!("GROWTH_PIPE_RESULT {row}");
 }
 
-fn growth_pipe_send(source: &Node, destination: &Path, take: usize) -> serde_json::Value {
+fn growth_pipe_send(
+    source: &Node,
+    destination: &Path,
+    take: usize,
+    clock: Option<std::time::Instant>,
+) -> serde_json::Value {
     use std::io::{BufRead, BufReader, Read, Write};
     use std::process::{Command, Stdio};
-    const TEST: &str = "store::growth::tests::confirmation::growth_prefix_crosses_process_pipes_and_restores_each_receiver";
+    let stamp = || growth_pipe_ns(clock);
+    let test = if clock.is_some() {
+        "store::growth::tests::confirmation::growth_prefix_observes_process_pipe_service_and_batch_waits"
+    } else {
+        "store::growth::tests::confirmation::growth_prefix_crosses_process_pipes_and_restores_each_receiver"
+    };
+    let spawn_before = stamp();
     let mut child = Command::new(std::env::current_exe().unwrap())
-        .args(["--exact", TEST, "--test-threads=1", "--nocapture"])
+        .args(["--exact", test, "--test-threads=1", "--nocapture"])
         .env("TRNM_TEST_PIPE_RECEIVER", destination)
         .env("TRNM_TEST_PIPE_TAKE", take.to_string())
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .spawn()
         .unwrap();
+    let spawn_after = stamp();
     let mut reader = BufReader::new(child.stdout.take().unwrap());
     let mut line = String::new();
     let mut stdout_bytes = 0;
-    let (cursor, request_bytes) = loop {
+    let (cursor, request_bytes, request_line) = loop {
         line.clear();
         let n = reader.read_line(&mut line).unwrap();
+        let read_at = stamp();
         assert_ne!(n, 0);
         stdout_bytes += n;
         if let Some((_, request)) = line.split_once("GROWTH_PIPE_REQUEST ") {
             let (key, requested) = request.trim_end().split_once(' ').unwrap();
             assert_eq!(requested.parse::<usize>().unwrap(), take);
             let cursor: Hash = hex::decode(key).unwrap().try_into().unwrap();
-            break (cursor, "GROWTH_PIPE_REQUEST ".len() + request.len());
+            break (
+                cursor,
+                "GROWTH_PIPE_REQUEST ".len() + request.len(),
+                read_at,
+            );
         }
     };
+    let parsed = stamp();
     let pinned = source.active().unwrap();
     let top = source.record(pinned.0).unwrap().height;
     let now = source
@@ -2441,11 +2494,14 @@ fn growth_pipe_send(source: &Node, destination: &Path, take: usize) -> serde_jso
         .timestamp;
     assert_eq!(top, 55);
     let changes = source.db.total_changes();
+    let select_before = stamp();
     let packets = source
         .growth_active_prefix(pinned, cursor, 55, take, take * limits::MAX_PACKET_BYTES)
         .unwrap();
+    let select_after = stamp();
     assert_eq!(source.db.total_changes(), changes);
     assert_eq!(packets.len(), take);
+    let encode_before = stamp();
     let mut wire = Vec::new();
     wire.extend_from_slice(&pinned.0);
     for field in [pinned.1, top, now] {
@@ -2462,12 +2518,32 @@ fn growth_pipe_send(source: &Node, destination: &Path, take: usize) -> serde_jso
         wire.extend_from_slice(&body);
         sent.push((packet.header.ledger.height, hex::encode(last), body.len()));
     }
+    let encode_after = stamp();
     let mut sink = child.stdin.take().unwrap();
+    let write_before = stamp();
     sink.write_all(&wire).unwrap();
+    let write_after = stamp();
     drop(sink);
+    let closed = stamp();
     let mut stdout = String::new();
+    let mut result_line = None;
+    if clock.is_some() {
+        loop {
+            let offset = stdout.len();
+            let n = reader.read_line(&mut stdout).unwrap();
+            let read_at = stamp();
+            assert_ne!(n, 0);
+            stdout_bytes += n;
+            if stdout[offset..].contains("GROWTH_PIPE_RESULT ") {
+                result_line = Some(read_at);
+                break;
+            }
+        }
+    }
     stdout_bytes += reader.read_to_string(&mut stdout).unwrap();
+    let eof = stamp();
     assert!(child.wait().unwrap().success());
+    let waited = stamp();
     assert_eq!(
         stdout
             .matches("test result: ok. 1 passed; 0 failed")
@@ -2490,12 +2566,32 @@ fn growth_pipe_send(source: &Node, destination: &Path, take: usize) -> serde_jso
         growth_reward_history_row(source, last)
     );
     assert_eq!(source.active().unwrap(), pinned);
-    json!({"written_bytes":wire.len(),"child_stdout_bytes":stdout_bytes,
-           "result_json_bytes":payload.len(),"record":row})
+    let checked = stamp();
+    let mut stage = json!({"written_bytes":wire.len(),"child_stdout_bytes":stdout_bytes,
+           "result_json_bytes":payload.len(),"record":row});
+    if let Some(reply) = result_line {
+        stage["sender_ns"] = json!({
+            "spawn_before":spawn_before,"spawn_after":spawn_after,"request_line":request_line,
+            "parsed":parsed,"select_before":select_before,"select_after":select_after,
+            "encode_before":encode_before,"encode_after":encode_after,"write_before":write_before,
+            "write_after":write_after,"closed":closed,"result_line":reply,"eof":eof,
+            "waited":waited,"checked":checked
+        });
+    }
+    stage
 }
 
 #[test]
 fn growth_prefix_crosses_process_pipes_and_restores_each_receiver() {
+    growth_run_pipe_service(false);
+}
+
+#[test]
+fn growth_prefix_observes_process_pipe_service_and_batch_waits() {
+    growth_run_pipe_service(true);
+}
+
+fn growth_run_pipe_service(trace: bool) {
     let cfg = settings();
     let open =
         |path: &Path| Node::open_with_permanent_account_growth_v2(path, cfg.clone()).unwrap();
@@ -2504,7 +2600,8 @@ fn growth_prefix_crosses_process_pipes_and_restores_each_receiver() {
             .unwrap()
             .parse::<usize>()
             .unwrap();
-        growth_pipe_receive(&mut open(Path::new(&path)), take);
+        let clock = trace.then(std::time::Instant::now);
+        growth_pipe_receive(&mut open(Path::new(&path)), take, clock);
         return;
     }
     let origin = tempfile::tempdir().unwrap();
@@ -2517,17 +2614,26 @@ fn growth_prefix_crosses_process_pipes_and_restores_each_receiver() {
         tip = source.admit_growth(&packet, now).unwrap();
         assert_eq!(source.activate_observed(tip, now).unwrap(), tip);
     }
+    let clock = trace.then(std::time::Instant::now);
     let mut heads = [None, None];
     let mut stages = Vec::new();
     let mut workers = BTreeSet::from([std::process::id()]);
     for (who, take) in [(0, 45), (1, 38), (1, 14), (0, 10), (1, 3), (0, 0), (1, 0)] {
+        let submitted = growth_pipe_ns(clock);
+        let mut reopen = None;
         if stages.len() == 3 {
+            let lo = growth_pipe_ns(clock);
             let before = source.active().unwrap();
             drop(source);
             source = open(origin.path());
             assert_eq!(source.active().unwrap(), before);
+            reopen = Some([lo, growth_pipe_ns(clock)]);
         }
-        let mut stage = growth_pipe_send(&source, dirs[who].path(), take);
+        let mut stage = growth_pipe_send(&source, dirs[who].path(), take, clock);
+        if trace {
+            stage["sender_ns"]["submitted"] = json!(submitted);
+            stage["sender_ns"]["reopen"] = json!(reopen);
+        }
         let label = ["A", "B"][who];
         stage["receiver"] = json!(label);
         let row = &stage["record"];
@@ -2547,5 +2653,9 @@ fn growth_prefix_crosses_process_pipes_and_restores_each_receiver() {
     assert_eq!(a["block"], b["block"]);
     let report =
         json!({"schema":"growth-process-pipe-v1","parent_pid":std::process::id(),"stages":stages});
-    println!("PON_GROWTH_PIPE {report}");
+    if trace {
+        println!("PON_GROWTH_PIPE_CLOCK {report}");
+    } else {
+        println!("PON_GROWTH_PIPE {report}");
+    }
 }
