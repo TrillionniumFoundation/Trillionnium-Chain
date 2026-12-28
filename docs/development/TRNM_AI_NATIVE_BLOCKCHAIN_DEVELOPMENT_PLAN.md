@@ -1,3 +1,17 @@
+**2026-12-28 fixed-model legacy BPE compatibility — bounded correction:**
+
+The first actual full-material ordinary trial on `d1fee063` aborted during
+tokenizer construction. All seven material pins passed; the original journal
+retains that abort and one spent attempt. The fixed public tokenizer has 48,900
+legacy string merge rows, while the selected tokenizer library serializes the
+same ordered pairs as arrays. The loader now compares these two precise
+representations without changing raw-file pins, merge rank or other semantics.
+The [red/green and full-tokenizer record](../audit/20261227-system-integration/legacy-merges-verification.json)
+contains the actual failure, diagnostic, three new controls, all 40 selected
+controls passing, and exact pinned-tokenizer observations. Complete pretrained
+training and independent learning gains are subsequent gates; the original
+allowance and its history must be reused for the next registered trial.
+
 **2026-12-28 ordinary CPU CLI dependency isolation — bounded implementation:**
 
 Ordinary `run`, `_child`, ledger commands and top-level help now load only their

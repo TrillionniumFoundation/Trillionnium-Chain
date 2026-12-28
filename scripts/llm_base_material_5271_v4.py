@@ -181,7 +181,18 @@ def _source_tokenizer_backend(material):
     require(canonical(model_options) == canonical(expected_model) and
             canonical(actual_backend) == canonical(expected_backend) and
             type(backend['added_tokens']) is list, 'RUNTIME5271_TOKENIZER_SOURCE_PROFILE')
-    return backend
+    # The pinned public file stores legacy "left right" merge rows; tokenizers
+    # 0.23 serializes the same ordered ranks as two-string arrays. Normalize only
+    # that representation for comparison. Captured bytes and snapshot hashes
+    # remain unchanged; no row is trimmed, discarded, reordered or deduplicated.
+    merges = []
+    for row in model['merges']:
+        pair = row.split(' ') if type(row) is str else row
+        require(type(pair) is list and len(pair) == 2 and
+                all(type(piece) is str and piece for piece in pair),
+                'RUNTIME5271_TOKENIZER_SOURCE_MERGES')
+        merges.append(pair)
+    return dict(backend, model=dict(model, merges=merges))
 
 
 def tokenizer_from_material(material):

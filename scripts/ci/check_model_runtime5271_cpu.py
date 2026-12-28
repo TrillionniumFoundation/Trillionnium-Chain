@@ -2,7 +2,8 @@
 """Run only the explicit Transformers 5.27.1 CPU migration controls.
 
 This entry never runs a pretrained campaign, broad protocol suite or hosted job.
-The 24 loader, 5 ordinary-entry and 8 profile controls use local synthetic data.
+The 24 loader, 5 ordinary-entry, 8 profile and 3 legacy-merge controls use
+local synthetic data.
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ GROUPS = (
     ('test_llm_runtime_5271_torch', 5),
     ('test_llm_base_material_5271_v4_torch', 24),
     ('test_llm_runtime_5271_profile', 8),
+    ('test_llm_runtime_5271_legacy_merges', 3),
 )
 QUALIFICATIONS = {
     'public_network_ready': False,
@@ -36,7 +38,7 @@ QUALIFICATIONS = {
 
 def main():
     argparse.ArgumentParser(description=__doc__).parse_args()
-    report = dict(schema=SCHEMA, expected_tests=37, tests_run=0,
+    report = dict(schema=SCHEMA, expected_tests=40, tests_run=0,
                   qualifications=dict(QUALIFICATIONS), result='REFUSED')
     if os.environ.get('TRNM_TRANSFORMERS5271_TENSOR_TESTS') != '1':
         report['error'] = 'RUNTIME5271_EXPLICIT_TENSOR_OPT_IN_REQUIRED'
@@ -67,10 +69,10 @@ def main():
             print(json.dumps(report, sort_keys=True))
             return 2
         suite = unittest.TestSuite(group for _, _, group in groups)
-        if suite.countTestCases() != 37:
+        if suite.countTestCases() != 40:
             raise ValueError('RUNTIME5271_TEST_COUNT')
         result = unittest.TextTestRunner(verbosity=2).run(suite)
-        passed = (result.testsRun == 37 and result.wasSuccessful() and not result.skipped)
+        passed = (result.testsRun == 40 and result.wasSuccessful() and not result.skipped)
         report.update(result='PASS' if passed else 'FAIL', tests_run=result.testsRun,
                       skipped=len(result.skipped),
                       skipped_names=[str(test) for test, _ in result.skipped],
