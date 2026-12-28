@@ -92,10 +92,24 @@ The separate-file revision 68ce2f7a kept the policy in a separate member. Combin
 
 Point PEN_METER_SOURCE at the scripts/cell_transition directory of a separate checkout of f1b565e6b8c8743eb5f9b545eb2e593ecf185eed. Staging checks the contents of cell_transition.py, history_store.py and receipt_store.py. It puts those three sources beside the two new test adapters in the private projection. Use a Python 3.11 or later interpreter with SQLite support on the test path. Keep the projection mounted at test runtime. The following sequence takes place after the original reader has admitted and verified the release and before withdrawal.
 
-The Rust adapter decodes the TCV2 declaration, checks it against the expected loader context and content commitment, and pairs it with the current registry head and the previously approved publication prefix. For this fixture, ten individual files contain ten chunks. The adapter reads them from the verified model and environment bundles. A local pipe passes these bytes to one process at a time. The application traffic counts above do not include the local pipe. Each operation passes the full input packet three times. This deliberately exercises repeat handling with the original input.
+The Rust adapter decodes the TCV2 declaration, checks it against the expected loader context and content commitment, and pairs it with the current registry head and the previously approved publication prefix. For this fixture, ten individual files contain ten chunks. The adapter reads them from the verified model and environment bundles. A local pipe supplies only new members during a publication. Application traffic excludes the local pipe. Rust independently computes the expected TRC1 view tag over the complete sealed input in sorted locator order. Each process checks the returned tag and verifies every newly supplied member by byte comparison. The unmodified store still reconstructs the full view and checks its contents on every call.
 
-One private, temporary TRC1 file receives operations in order 1, 2, 3, 12 and 4. A command opens a fresh store handle to submit the operation, another process repeats the same request, and a third process reads its completed receipt. Each checks all ten returned file contents against the sealed source. The independent cold read of generation three adds one read to the shared ledger. It does not publish the model again. Reusing the parent content in generation four is a new publication and uses a distinct head. The fixture IDs are deterministic within this disposable database.
+One private, temporary TRC1 file receives operations in order 1, 2, 3, 12 and 4. A command opens a fresh store handle to submit the operation, another process repeats the same request, and a third process reads its completed receipt. The independent cold read of generation three adds one read to the shared ledger. It does not publish the model again. Reusing the parent content in generation four is a new publication and uses a distinct head. The fixture IDs are deterministic within this disposable database.
 
 Expect five METER lines. Their columns count original request units, publication positions, inserted bytes and inserted parts. The initial submissions account for nine request units, four publication positions and twelve distinct chunks with 15,319 bytes. All nine retries and nine read-only checks add zero units and zero positions. The receipt tuple contains the ordinal, view tag and original inserted sizes. After the exercise the private temporary directory is released.
 
 The registry and TRC1 have separate transactions. The test does not atomically commit across stores, settle external fees or establish independent consumption. It does not serve content after withdrawal. Production would need a current authorization decision for every read and explicit recovery across the participating services.
+
+### Input accounting
+
+The local PNM2 header contains the operation, publication pin, registry context and expected view tag. It takes 133 bytes. A read of an already published release and a completion lookup need only this header. A publisher adds the original prefix and length-framed declaration to both submit and retry. Submit also sends a member count and the newly supplied members. The sender records a locator only after all three calls succeed. This relies on one writer, an initially empty store, no eviction and unique one-chunk members in the fixture. It is not a general cache negotiation scheme.
+
+| Operation | Submit B | Retry B | Lookup B |
+| --- | ---: | ---: | ---: |
+| 1 | 17,753 | 6,361 | 133 |
+| 2 | 8,606 | 6,425 | 133 |
+| 3 | 8,670 | 6,489 | 133 |
+| 12 | 133 | 133 | 133 |
+| 4 | 6,554 | 6,553 | 133 |
+
+In the fixed replay the 15 child inputs total 68,342 bytes. Revision dbb3e680 passed the entire packet on all three calls and compared all returned bytes directly. Its total was 267,336 bytes. All nine receipt tuples agree between the two runs. The new comparison of resident members relies on the standard TRC1 digest and the store's own readback checks. The counts exclude child responses, storage I/O, process startup and network traffic. They do not measure execution speed.

@@ -1,5 +1,7 @@
 //! Feed only the verified development fixture to a disposable local receipt store.
 use crate::common::Cells;
+use sha2::{Digest, Sha256};
+use std::collections::{BTreeMap, BTreeSet};
 use std::io::{Read, Write};
 use std::path::Path;
 use std::process::{Command, Stdio};
@@ -10,6 +12,7 @@ pub struct Meter {
     dir: tempfile::TempDir,
     prior: Vec<[u8; 64]>,
     contexts: Vec<[u8; 32]>,
+    resident: BTreeSet<[u8; 32]>,
 }
 
 fn frame(buf: &mut Vec<u8>, payload: &[u8]) {
@@ -23,6 +26,7 @@ impl Meter {
             dir: tempfile::tempdir().unwrap(),
             prior: Vec::new(),
             contexts: Vec::new(),
+            resident: BTreeSet::new(),
         }
     }
 
@@ -78,14 +82,7 @@ impl Meter {
                 assert_eq!(self.prior[0], pin);
             }
         }
-        let mut packet = b"PNM1".to_vec();
-        packet.push(op);
-        packet.extend_from_slice(&pin);
-        packet.extend_from_slice(&context);
-        for entry in &self.prior[..revision - 1] {
-            packet.extend_from_slice(entry);
-        }
-        frame(&mut packet, &wire);
+        let mut files = BTreeMap::new();
         for bundle in [
             verified.sealed_version().model().bundle(),
             verified.sealed_version().environment().bundle(),
@@ -94,11 +91,50 @@ impl Meter {
                 let mut file = bundle.file(&declared.path, declared.role).unwrap();
                 let mut body = Vec::new();
                 file.read_to_end(&mut body).unwrap();
-                packet.extend_from_slice(&declared.manifest);
-                frame(&mut packet, &body);
+                assert!(files.insert(declared.manifest, body).is_none());
             }
         }
-        let (issued, counts) = self.run("submit", &packet);
+        assert_eq!(files.len(), 10);
+        // Match TRC1's iteration order without using the receipt as the expected value.
+        let mut hash = Sha256::new();
+        hash.update(b"TRC1/checked-view");
+        hash.update(pin);
+        hash.update(u64::try_from(revision).unwrap().to_be_bytes());
+        let mut missing = Vec::new();
+        let mut total = 0;
+        for (key, body) in &files {
+            total += body.len();
+            hash.update(key);
+            hash.update(u64::try_from(body.len()).unwrap().to_be_bytes());
+            hash.update(body);
+            if !self.resident.contains(key) {
+                missing.push((key, body));
+            }
+        }
+        assert_eq!(total, 11031);
+        let mut check = b"PNM2".to_vec();
+        check.push(op);
+        check.extend_from_slice(&pin);
+        check.extend_from_slice(&context);
+        check.extend_from_slice(&hash.finalize());
+        let mut retry = check.clone();
+        if op != 12 {
+            for entry in &self.prior[..revision - 1] {
+                retry.extend_from_slice(entry);
+            }
+            frame(&mut retry, &wire);
+        }
+        let mut submit = retry.clone();
+        if op != 12 {
+            submit.push(u8::try_from(missing.len()).unwrap());
+            for (key, body) in missing {
+                submit.extend_from_slice(key);
+                frame(&mut submit, body);
+            }
+        } else {
+            assert!(missing.is_empty());
+        }
+        let (issued, counts) = self.run("submit", &submit);
         let expected = match op {
             1 => "2 1 11031 10",
             2 | 3 => "2 1 2144 1",
@@ -107,19 +143,22 @@ impl Meter {
             _ => panic!("fixture order"),
         };
         assert_eq!(counts, expected);
-        for mode in ["retry", "check"] {
-            let (again, extra) = self.run(mode, &packet);
+        for (mode, packet) in [("retry", &retry), ("check", &check)] {
+            let (again, extra) = self.run(mode, packet);
             assert_eq!(again, issued);
             assert_eq!(extra, "0 0 0 0");
         }
         if op != 12 {
+            self.resident.extend(files.into_keys());
             self.prior.push(pin);
             self.contexts.push(context);
         }
         println!(
-            "METER op={op} request_publish_bytes_parts={counts} wire={} local_packet={} receipts={issued}",
+            "METER op={op} request_publish_bytes_parts={counts} wire={} local_submit={} local_retry={} local_check={} receipts={issued}",
             wire.len(),
-            packet.len()
+            submit.len(),
+            retry.len(),
+            check.len()
         );
     }
 }

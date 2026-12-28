@@ -10,7 +10,7 @@ from cell_transition import _project, require
 from receipt_store import Request, Store
 
 
-def read_packet(blob):
+def read_packet(blob, mode):
     stream = BytesIO(blob)
 
     def get(size):
@@ -23,30 +23,34 @@ def read_packet(blob):
         require(0 < n <= limit, "length")
         return get(n)
 
-    require(get(4) == b"PNM1", "fixture")
+    require(get(4) == b"PNM2", "fixture")
     op = get(1)[0]
     require(op in (1, 2, 3, 12, 4), "operation")
     revision = 3 if op == 12 else op
-    pin, context = get(64), get(32)
-    prior = tuple(get(64) for _ in range(revision - 1))
-    wire = data(1 << 20)
-    files = {}
-    for _ in range(10):
-        key = get(32)
-        require(key not in files, "member identity")
-        files[key] = data(16384)
+    pin, context, tag = get(64), get(32), get(32)
+    prior, wire, files, chunks = (), None, {}, {}
+    if mode != "check" and op != 12:
+        prior = tuple(get(64) for _ in range(revision - 1))
+        wire = data(1 << 20)
+        members = _project(wire, pin)
+        require(len(members) == 10 and all(len(m.chunks) == 1 for m in members), "fixture")
+        table = {m.locator: m.chunks[0] for m in members}
+        require(len(table) == len(set(table.values())) == 10, "distinct fixture members")
+        if mode == "submit":
+            count = get(1)[0]
+            require(count <= 10, "member count")
+            for _ in range(count):
+                key = get(32)
+                require(key in table and key not in files, "member identity")
+                files[key] = data(16384)
+                chunks[table[key]] = files[key]
     require(not stream.read(1), "end of packet")
-    members = _project(wire, pin)
-    require({m.locator for m in members} == files.keys(), "complete roster")
-    require(all(len(m.chunks) == 1 for m in members), "one piece per member")
-    chunks = {m.chunks[0]: files[m.locator] for m in members}
-    require(sum(map(len, files.values())) == 11031, "pen fixture")
-    return op, revision, pin, context, prior, wire, files, chunks
+    return op, revision, pin, context, prior, wire, files, chunks, tag
 
 
 def run(db, mode, packet):
     require(mode in ("submit", "retry", "check"), "mode")
-    op, revision, pin, context, prior, wire, files, chunks = read_packet(packet)
+    op, revision, pin, context, prior, wire, files, chunks, tag = read_packet(packet, mode)
     first = mode == "submit"
     args = (db, 4 << 20, 4, 9)
     store = Store.create(*args) if op == 1 and first else Store(*args)
@@ -73,8 +77,9 @@ def run(db, mode, packet):
         receipt = outcome.receipt
         require(receipt.completed and receipt.request == request and receipt.kind == kind, "identity")
         require(outcome.view.pin == pin and outcome.view.revision == revision, "view")
-        recovered = {k: b"".join(v) for k, v in outcome.view.files.items()}
-        require(files == recovered, "sealed byte equality")
+        require(receipt.view_tag == tag and len(outcome.view.files) == 10, "sealed view")
+        for key, body in files.items():
+            require(outcome.view.files[key] == (body,), "supplied bytes")
         if first:
             inserted += receipt.new_bytes
         units += outcome.request_units
@@ -82,6 +87,7 @@ def run(db, mode, packet):
         receipt_ids.append(f"{receipt.ordinal}:{receipt.view_tag.hex()}:{receipt.new_parts}:{receipt.new_bytes}")
 
     expected = {1: 11031, 2: 2144, 3: 2144, 12: 0, 4: 0}[op] if first else 0
+    require(set(seen) == chunks.keys() and len(seen) == len(chunks), "exact supply")
     require(inserted == sum(k.size for k in seen) == expected, "unique bytes")
     require(units == len(operations) * int(first), "request units")
     require(publications == int(first and op != 12), "publication count")
