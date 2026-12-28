@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check W1's actual completion gate against source names and false successes."""
+from collections import Counter
 import hashlib
 import json
 import os
@@ -11,7 +12,7 @@ import tempfile
 import unittest
 
 from w1_native_controls import GROUPS, NativeControlError, SUITES, validate_log
-from check_w1_native_roster import ROSTERS
+from check_w1_native_roster import ROSTERS, check as check_roster
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/pon-w1-work-security.yml"
@@ -22,7 +23,7 @@ COUNTS = {
     "legal-native-controls": (13, 0),
     "factorial-kernel-tests": (19, 0), "factorial-example-tests": (11, 0),
     "header-binding-tests": (1, 0), "history-w1-tests": (5, 0),
-    "history-import-tests": (42, 1), "cpu-completion-tests": (11, 0),
+    "history-import-tests": (44, 1), "cpu-completion-tests": (11, 0),
 }
 HISTORY = [
     "deadline_controls::final_resource_completion_preserves_error_priority_and_original_deadline",
@@ -54,6 +55,39 @@ def source_names(path, prefix):
     names = re.findall(r"#\[test\]\s*(?:#\[[^\]]*\]\s*)*fn (\w+)",
                        (ROOT / path).read_text())
     return {prefix + name for name in names}
+
+
+HISTORY_CHILD_MODULES = (
+    ("history_import_deadline_tests.rs", "deadline_controls"),
+    ("history_import_detached_budget_tests.rs", "detached_budget_controls"),
+    ("history_admission_attribution_tests.rs", "admission_attribution_controls"),
+)
+ADMISSION_CONTROLS = (
+    "ingress::history_import::tests::admission_attribution_controls::"
+    "actual_admission_observation_keeps_callback_sequence_and_cancellation_rollback",
+    "ingress::history_import::tests::admission_attribution_controls::"
+    "actual_admission_unwind_remains_rollback_and_never_reports_commit_success",
+)
+
+
+def history_child_modules(raw):
+    """Refuse unregistered, repeated or renamed child modules before reading them."""
+    declarations = re.findall(r'#\[path = "([^"]+)"\]\s*mod (\w+);', raw)
+    modules = re.findall(r"(?m)^\s*mod (\w+)\s*(?:;|\{)", raw)
+    if (Counter(declarations) != Counter(HISTORY_CHILD_MODULES)
+            or Counter(modules) != Counter(module for _, module in HISTORY_CHILD_MODULES)):
+        raise ValueError("complete history child-module source registration differs")
+    return declarations
+
+
+def history_source_names():
+    filename = NODE + "src/ingress/history_import_tests.rs"
+    children = history_child_modules((ROOT / filename).read_text())
+    prefix = "ingress::history_import::tests::"
+    names = source_names(filename, prefix)
+    for child, module in children:
+        names |= source_names(NODE + "src/ingress/" + child, prefix + module + "::")
+    return names
 
 
 def example_names(version):
@@ -124,20 +158,12 @@ class NativeGateTests(unittest.TestCase):
             roster = ROSTERS[profile]
             ignored = len(roster['ignored'])
             self.assertEqual(COUNTS[suite], (len(roster['names']) - ignored, ignored))
-        # Integrated source registration: 43 cases, one original child.
-        history_root = ROOT / 'trillionnium/crates/trnm-pon-node/src/ingress'
-        actual = []
-        for filename, module in (
-                ('history_import_tests.rs', ''),
-                ('history_import_deadline_tests.rs', 'deadline_controls::'),
-                ('history_import_detached_budget_tests.rs', 'detached_budget_controls::')):
-            actual += ['ingress::history_import::tests::' + module + name for name in
-                       re.findall(r'#\[test\]\s+(?:#\[[^\]]+\]\s+)*fn (\w+)',
-                                  (history_root / filename).read_text())]
-        self.assertEqual(len(actual), 43)
+        # Integrated source registration: 45 cases, one original child.
+        actual = history_source_names()
+        self.assertEqual(len(actual), 45)
         self.assertCountEqual(actual, ROSTERS['history-import']['names'])
         history = ROSTERS['history-import']
-        self.assertEqual(len(history['names']), 43)
+        self.assertEqual(len(history['names']), 45)
         self.assertEqual(history['ignored'], [
             'ingress::history_import::tests::history_kill_cut_child'])
         for name in (
@@ -151,6 +177,59 @@ class NativeGateTests(unittest.TestCase):
         ):
             self.assertEqual(history['names'].count(name), 1)
 
+
+    def test_history_source_registration_refuses_missing_duplicate_extra_or_renamed_child(self):
+        raw = (ROOT / NODE / "src/ingress/history_import_tests.rs").read_text()
+        child = ('#[path = "history_admission_attribution_tests.rs"]\n'
+                 'mod admission_attribution_controls;')
+        self.assertEqual(raw.count(child), 1)
+        self.assertCountEqual(history_child_modules(raw), HISTORY_CHILD_MODULES)
+        mutants = (
+            raw.replace(child, "", 1),
+            raw + "\n" + child,
+            raw + '\n#[path = "future_history_tests.rs"]\nmod future_controls;\n',
+            raw + "\nmod unregistered_controls;\n",
+            raw.replace("mod admission_attribution_controls;", "mod wrong_controls;", 1),
+            raw.replace('"history_admission_attribution_tests.rs"', '"wrong_source.rs"', 1),
+        )
+        for mutant in mutants:
+            with self.subTest(mutant=mutant[-200:]), self.assertRaises(ValueError):
+                history_child_modules(mutant)
+
+    def test_admission_attribution_controls_are_mandatory_in_both_complete_rosters(self):
+        suite, profile = "history-import-tests", "history-import"
+        original = self.logs[suite]
+        self.assertEqual(validate_log(suite, original)["passed_count"], 44)
+        self.assertEqual(check_roster(original, profile)["named"], 45)
+        for name in ADMISSION_CONTROLS:
+            self.assertEqual(SUITES[suite]["passed"].count(name), 1)
+            self.assertEqual(ROSTERS[profile]["names"].count(name), 1)
+            self.assertNotIn(name, SUITES[suite]["ignored"])
+            line = f"test {name} ... ok\n"
+            removed = original.replace(line, "", 1)
+            mutants = (
+                removed,
+                removed.replace("running 45 tests", "running 44 tests", 1)
+                       .replace("44 passed;", "43 passed;", 1),
+                original.replace(line, line + line, 1),
+                original.replace(name, name + "_substitute", 1),
+                original.replace(line, line + "test unexpected::control ... ok\n", 1),
+                original.replace(line, line.replace(" ... ok", " ... FAILED"), 1),
+                original.replace(line, line.replace(" ... ok", " ... ignored"), 1),
+            )
+            for index, mutant in enumerate(mutants):
+                with self.subTest(control=name, mutant=index):
+                    self.rejects(suite, mutant)
+                    with self.assertRaises(ValueError):
+                        check_roster(mutant, profile)
+        old_complete = original
+        for name in ADMISSION_CONTROLS:
+            old_complete = old_complete.replace(f"test {name} ... ok\n", "", 1)
+        old_complete = old_complete.replace("running 45 tests", "running 43 tests", 1)
+        old_complete = old_complete.replace("44 passed;", "42 passed;", 1)
+        self.rejects(suite, old_complete)
+        with self.assertRaises(ValueError):
+            check_roster(old_complete, profile)
 
     def test_current_history_admission_boundaries_are_mandatory(self):
         suite = "history-import-tests"
@@ -170,7 +249,8 @@ class NativeGateTests(unittest.TestCase):
     def test_previous_incomplete_positive_fixture_is_refused(self):
         for suite, old_passes, ignored in [('factorial-example-tests', 6, 0),
                                           ('history-import-tests', 28, 1),
-                                          ('history-import-tests', 38, 1)]:
+                                          ('history-import-tests', 38, 1),
+                                          ('history-import-tests', 42, 1)]:
             original = self.logs[suite]
             self.logs[suite] = original.replace(
                 f'test result: ok. {COUNTS[suite][0]} passed;',
@@ -203,10 +283,7 @@ class NativeGateTests(unittest.TestCase):
         shared |= source_names(CRYPTO + "examples/support/w1_material.rs", "w1_material::tests::")
         history = source_names(NODE + "src/ingress/history_import_tests.rs",
                                "ingress::history_import::tests::")
-        deadline = source_names(NODE + "src/ingress/history_import_deadline_tests.rs",
-                                "ingress::history_import::tests::deadline_controls::")
-        detached = source_names(NODE + "src/ingress/history_import_detached_budget_tests.rs",
-                                "ingress::history_import::tests::detached_budget_controls::")
+        complete_history = history_source_names()
         expected = {
             "legal-native-controls": shared | source_names(
                 NODE + "examples/pon_w1_legal_strategy_v1.rs", "tests::"),
@@ -218,7 +295,7 @@ class NativeGateTests(unittest.TestCase):
                            "pon_work::legal_attempt::low_rank::tests::"),
             "header-binding-tests": source_names(NODE + "tests/work_header_binding.rs", ""),
             "history-w1-tests": {name for name in history if name.split("::")[-1].startswith("history_w1_")},
-            "history-import-tests": history | deadline | detached,
+            "history-import-tests": complete_history,
             "cpu-completion-tests": source_names(
                 NODE + "src/ingress/public_v3/scalar_cpu_completion_tests.rs",
                 "ingress::public_v3::scalar_cpu::completion_tests::"),
@@ -303,11 +380,13 @@ class NativeGateTests(unittest.TestCase):
     def test_original_old_counts_cannot_certify_the_current_roster(self):
         for suite, old, current in (("legal-native-controls", 8, 13),
                                     ("factorial-example-tests", 6, 11),
-                                    ("history-import-tests", 28, 42),
-                                    ("history-import-tests", 33, 42),
-                                    ("history-import-tests", 38, 42),
-                                    ("history-import-tests", 40, 42),
-                                    ("history-import-tests", 41, 42),
+                                    ("history-import-tests", 28, 44),
+                                    ("history-import-tests", 33, 44),
+                                    ("history-import-tests", 38, 44),
+                                    ("history-import-tests", 40, 44),
+                                    ("history-import-tests", 41, 44),
+                                    ("history-import-tests", 42, 44),
+                                    ("history-import-tests", 43, 44),
                                     ("factorial-kernel-tests", 14, 19)):
             self.rejects(suite, self.logs[suite].replace(f"{current} passed;", f"{old} passed;"))
 

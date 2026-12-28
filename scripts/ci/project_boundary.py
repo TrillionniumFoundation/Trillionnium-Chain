@@ -238,6 +238,16 @@ PQ_V16_ENTRY_COUNT = 675
 PQ_V16_DELTA_PATHS = frozenset(['docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md', 'docs/development/specs/pon/NATIVE_HEAD_NEXT_USE_PAIR_V1.md', 'scripts/ci/check_pq_current_source_successor_v16.py', 'scripts/ci/project_boundary.py', 'scripts/ci/run_cell_learning_business_readback.py', 'scripts/ci/test_cell_learning_business_collector_roster.py', 'scripts/ci/test_pq_current_source_successor_v16.py', 'scripts/ci/test_project_boundary.py', 'scripts/dev_native_head_next_use_pair.py', 'scripts/test_dev_native_head_next_use_pair.py', 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs'])
 PQ_V16_EXACT_SOURCE_BLOBS = {'docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md': '7292ee082b09470ff666829fab316efe6796c813', 'docs/development/specs/pon/NATIVE_HEAD_NEXT_USE_PAIR_V1.md': 'fdca7805139a4e965262bb3c538dcec32dbb6721', 'scripts/ci/run_cell_learning_business_readback.py': '6a602e62b3e6542555b4e1d6b2d7c1c3818312f3', 'scripts/ci/test_cell_learning_business_collector_roster.py': '70cf1a24bc8eb2b5a158cf92a6348841d6a0a72f', 'scripts/dev_native_head_next_use_pair.py': '6306ee432bbf56d1bb4f25b42c9893c93260b372', 'scripts/test_dev_native_head_next_use_pair.py': '70839353738093e4dd8d4f0274b6a601a164041d', 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs': '70ae05df3ff7613752f502b876cd87bfe1ef59df'}
 
+PQ_V17_SUCCESSOR = 'config/pon/pq-current-source-successor-v17.json'
+PQ_V17_REVIEW = 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V17.json'
+PQ_V17_CHECK = 'scripts/ci/check_pq_current_source_successor_v17.py'
+PQ_V17_TEST = 'scripts/ci/test_pq_current_source_successor_v17.py'
+PQ_V17_PATHS = (PQ_V17_SUCCESSOR, PQ_V17_REVIEW, PQ_V17_CHECK, PQ_V17_TEST)
+PQ_V17_PREVIOUS = {"commit":"9453465cff62b0c150a0738eb2ecef1d688e94ef","tree":"e2b9c44177fe74b939743024221a9ec8add56006","manifest_blob":"e5514d477378a05f54d900ee81149359f7d644dc","manifest_sha256":"31a16396ede2617a548e0a1213174425ca1262c623f65db0079d5ae264434b5c","review_blob":"cc4efd310ecfeb188dee326a385f8e8f5d4a5db7","review_sha256":"f091965920b0621819965841bb7a0ab8b1afc35cdbf756edb3a4055e7d2301de","current_delta_sha256":"9970c1bb7756f58638a3a3e76ecb9837a10c31abdb98304caeba1c14c50b3c43","exact_entry_count":675}
+PQ_V17_ENTRY_COUNT = 677
+PQ_V17_DELTA_PATHS = frozenset(["docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md","scripts/ci/check_pq_current_source_successor_v17.py","scripts/ci/project_boundary.py","scripts/ci/test_pq_current_source_successor_v17.py","scripts/ci/test_project_boundary.py","scripts/ci/test_w1_factorial_native_gate.py","scripts/ci/w1_native_controls.py","scripts/ci/w1_native_rosters_v1.json","trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"])
+PQ_V17_EXACT_SOURCE_BLOBS = {"scripts/ci/test_w1_factorial_native_gate.py":"2979753bb105c9fc5be7b5fbc371caea1a61a4ca","scripts/ci/w1_native_controls.py":"92e80824d4eb8c75f10f54ab7b4fe8000cdf24c6","scripts/ci/w1_native_rosters_v1.json":"082a9e844303f151effacb5223283123326799d4","docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md":"b2965aaa5677ecddd517c1dda159b25e416c659c","trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs":"4c9743816268812dfbb628d3d13aef5492c08567"}
+
 PQ_V3_PREVIOUS = {
     'commit': 'f75653064f39ad954fff69477589c82ded9c86db',
     'tree': '0480ff44b29cea352cc5c528435a3a62d224a89b',
@@ -459,7 +469,13 @@ def require_pq_source_pins(mode, head):
     marker_pattern=rb'(?:config/pon/pq-current-source-successor-v|docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V|scripts/ci/(?:check|test)_pq_current_source_successor_v)([0-9]+)\.(?:json|py)'
     for path in entries:
         marker=re.fullmatch(marker_pattern,path)
-        fail_unless(marker is None or int(marker[1])<=16,'unsupported future publication marker')
+        fail_unless(marker is None or int(marker[1])<=17,'unsupported future publication marker')
+    current_v17 = any(path.encode() in entries for path in PQ_V17_PATHS)
+    if current_v17:
+        fail_unless(all(path.encode() in entries for path in PQ_V17_PATHS),
+                    'incomplete explicit v17 publication paths')
+        fail_unless(all(path.encode() in entries for path in PQ_V16_PATHS),
+                    'v17 previous v16 publication paths absent')
     current_v16 = any(path.encode() in entries for path in PQ_V16_PATHS)
     if current_v16:
         fail_unless(all(path.encode() in entries for path in PQ_V16_PATHS),
@@ -709,6 +725,18 @@ def require_pq_source_pins(mode, head):
         prior=json.loads(old_v15_manifest_raw,object_pairs_hook=unique)
         prior_review=json.loads(old_v15_review_raw,object_pairs_hook=unique)
         version,successor_path,review_path='v16',PQ_V16_SUCCESSOR,PQ_V16_REVIEW
+    if current_v17:
+        fail_unless(regular_oid(PQ_V16_SUCCESSOR)==PQ_V17_PREVIOUS['manifest_blob'] and
+                    regular_oid(PQ_V16_REVIEW)==PQ_V17_PREVIOUS['review_blob'],
+                    'v17 frozen previous v16 manifest/review differs')
+        old_v16_manifest_raw=git_bytes('cat-file','blob',regular_oid(PQ_V16_SUCCESSOR))
+        old_v16_review_raw=git_bytes('cat-file','blob',regular_oid(PQ_V16_REVIEW))
+        fail_unless(hashlib.sha256(old_v16_manifest_raw).hexdigest()==PQ_V17_PREVIOUS['manifest_sha256'] and
+                    hashlib.sha256(old_v16_review_raw).hexdigest()==PQ_V17_PREVIOUS['review_sha256'],
+                    'v17 frozen previous v16 raw identity differs')
+        prior=json.loads(old_v16_manifest_raw,object_pairs_hook=unique)
+        prior_review=json.loads(old_v16_review_raw,object_pairs_hook=unique)
+        version,successor_path,review_path='v17',PQ_V17_SUCCESSOR,PQ_V17_REVIEW
     if current_v3 or regular_oid(PQ_CORPUS) == PQ_PREDECESSOR or PQ_SUCCESSOR.encode() in entries:
         successor = read_json(successor_path)
         fail_unless(successor.get('schema') == 'trnm-pq-current-source-successor-'+version and
@@ -729,8 +757,11 @@ def require_pq_source_pins(mode, head):
         fail_unless(type(changes) is dict and type(new) is dict and type(rows) is dict and
                     set(changes) <= set(pins) and not set(new) & set(pins) and
                     set(rows) == set(changes) | set(new), 'invalid successor coverage')
-        if current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11 or current_v10:
-            current = 16 if current_v16 else (15 if current_v15 else (14 if current_v14 else (13 if current_v13 else (12 if current_v12 else (11 if current_v11 else 10)))))
+        if current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11 or current_v10:
+            current = next(version for version, selected in (
+                (17, current_v17), (16, current_v16), (15, current_v15), (14, current_v14),
+                (13, current_v13), (12, current_v12), (11, current_v11), (10, current_v10))
+                if selected)
             prior_identity,exact_count,exact_paths,exact_donors = {
                 10:(PQ_V10_PREVIOUS,PQ_V10_ENTRY_COUNT,PQ_V10_DELTA_PATHS,PQ_V10_EXACT_SOURCE_BLOBS),
                 11:(PQ_V11_PREVIOUS,PQ_V11_ENTRY_COUNT,PQ_V11_DELTA_PATHS,PQ_V11_EXACT_SOURCE_BLOBS),
@@ -739,6 +770,7 @@ def require_pq_source_pins(mode, head):
                 14:(PQ_V14_PREVIOUS,PQ_V14_ENTRY_COUNT,PQ_V14_DELTA_PATHS,PQ_V14_EXACT_SOURCE_BLOBS),
                 15:(PQ_V15_PREVIOUS,PQ_V15_ENTRY_COUNT,PQ_V15_DELTA_PATHS,PQ_V15_EXACT_SOURCE_BLOBS),
                 16:(PQ_V16_PREVIOUS,PQ_V16_ENTRY_COUNT,PQ_V16_DELTA_PATHS,PQ_V16_EXACT_SOURCE_BLOBS),
+                17:(PQ_V17_PREVIOUS,PQ_V17_ENTRY_COUNT,PQ_V17_DELTA_PATHS,PQ_V17_EXACT_SOURCE_BLOBS),
             }[current]
             fail_unless(set(successor)==set(prior)|{'previous_v'+str(current-1)} and
                         set(ledger)==set(prior_review), version+' unknown or missing metadata fields')
@@ -754,7 +786,7 @@ def require_pq_source_pins(mode, head):
                          5:PQ_V6_PREVIOUS,6:PQ_V7_PREVIOUS,7:PQ_V8_PREVIOUS,
                          8:PQ_V9_PREVIOUS,9:PQ_V10_PREVIOUS,10:PQ_V11_PREVIOUS,
                          11:PQ_V12_PREVIOUS,12:PQ_V13_PREVIOUS,13:PQ_V14_PREVIOUS,
-                         14:PQ_V15_PREVIOUS,15:PQ_V16_PREVIOUS}
+                         14:PQ_V15_PREVIOUS,15:PQ_V16_PREVIOUS,16:PQ_V17_PREVIOUS}
             fail_unless(all(successor.get('previous_v'+str(v))==envelopes[v]
                             for v in range(2,current)),
                         version+' previous frozen envelope identity differs')
@@ -786,14 +818,14 @@ def require_pq_source_pins(mode, head):
                         all(v is False for v in successor['qualification'].values()),
                         version+' qualification promotion refused')
             require_review_receipts(ledger,prior_review,delta,fail_unless)
-            if current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11:
+            if current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11:
                 executed='scripts/ci/project_boundary.py'
                 raw_executed=(ROOT/executed).read_bytes()
                 executed_oid=hashlib.sha1(b'blob '+str(len(raw_executed)).encode()+b'\0'+raw_executed).hexdigest()
                 fail_unless(not (ROOT/executed).is_symlink() and executed_oid==regular_oid(executed),
                             'executed publication guard differs from selected source')
-                # Only the reviewed V15 route restores the owner-cleared empty
-                # README. Every older route retains its frozen V11 identity.
+                # V15 and its explicit successors preserve the owner-cleared
+                # empty README. Older routes retain their frozen V11 identity.
                 expected_readme = (PQ_V15_EXACT_SOURCE_BLOBS['README.md'] if current_v15
                                    else PQ_V11_EXACT_SOURCE_BLOBS['README.md'])
                 fail_unless(new.get('README.md',{}).get('old_blob') is None and

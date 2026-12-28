@@ -15980,3 +15980,61 @@ The business readback collector retains fixed suite identities: 29 business cont
 The new [paired next-use module](specs/pon/NATIVE_HEAD_NEXT_USE_PAIR_V1.md) adds a parent next-use cold process to the retained three-arm native archive. It compares the frozen parent and selected candidate on the same later, disjoint task rows, preserving source components, exact paired quality, and whole-batch owned CPU/wall costs. Batch costs are not fabricated as independent per-component measurements.
 
 V16 is a finite ordinary-source successor of the exact V15 metadata child. Previous V2-V15 metadata and historical evidence remain immutable; current source checkpoints require their complete metadata child before publication. This entry does not grant private historical qualification, production activation, independent-user evidence, or whole-chain usefulness. Actual build and execution outcomes are retained with their exact source identities.
+
+
+### 2026-12-27: native history roster and exact V17 source continuation
+
+The original four factorial jobs on candidate
+`1abac952215f75b797f7310232481ec464a22efd` actually ran 45 named
+history-import controls: 44 passed and the existing SIGKILL child was ignored.
+Both fixed readers still expected 42 passed plus that one ignored child. They
+omitted the two already implemented admission-attribution controls,
+`actual_admission_observation_keeps_callback_sequence_and_cancellation_rollback`
+and `actual_admission_unwind_remains_rollback_and_never_reports_commit_success`.
+The original x64/arm64 head/prospective failures remain retained; their job IDs
+are 161339484007, 161339483920, 161339483900 and 161339483884 in the
+[original workflow run](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/52162508465).
+
+The [native control registry](../../scripts/ci/w1_native_controls.py) and
+[fixed JSON roster](../../scripts/ci/w1_native_rosters_v1.json) now require both
+exact names, all 44 passes and the sole original ignored child. The
+[gate controls](../../scripts/ci/test_w1_factorial_native_gate.py) verify all
+three registered source child modules and reject missing, duplicate, renamed,
+extra, failed or newly ignored controls, including a forged old 42-plus-one
+transcript. The eleven native CPU controls and eleven factorial example
+controls are retained. The reviewed three-file donor
+`ad61ccdad67ad0ac39dfc86cf4a38a48a55fb24c` is preserved on its local
+feature branch; the V17 source stage uses exactly those bytes.
+
+Actual verification of the donor comprised 25 gate and six roster methods,
+all passing without skips. Four projections of the complete original native
+harnesses were rejected by the old registry and accepted by the corrected
+registry. Projection only removes the recorded GitHub per-line timestamp
+prefix and selects the original complete 45-case harness; the complete
+original logs remain archived. This is readback of actual old native
+execution, not a new native compilation or a new green result for those
+failed jobs. An initial Mac temporary-directory alias refusal is retained;
+the rerun used a canonical temporary path without relaxing the source reader.
+
+V17 advances only nine ordinary source paths from the exact V16 metadata
+child `9453465cff62b0c150a0738eb2ecef1d688e94ef`. The cumulative reviewed
+roster grows from 675 to 677 through the two new V17 checker/test paths.
+All 60 V2-V16 manifest, review, checker and test files remain byte-identical.
+The exact native/config inventory grows from 1693 to 1694 solely for the
+new V17 manifest. The Cargo workspace, lockfile and M00-M17 package ownership
+inventory remain unchanged. The new source checkpoint must be a direct V16
+child; publication requires its direct child containing only the V17
+manifest and review ledger. The source checkpoint alone cannot pass push
+preflight.
+
+The sealed original-C audit verified all 704 historical source bindings.
+Of 43 manifest evidence files, 37 match and six retain digest differences
+between expected original bytes and the available projected bytes.
+The real pressure failures still include independent local replay refusing
+the original four-second deadline after successful History RPCs. The long
+history server still reaches its original 1800-second lifetime before all
+4105 one-packet paid pages complete. The missing retained artifact
+11531476198 from run 37730166589 is not replaced by later success.
+These failures, incomplete costs and missing original materials are open;
+source correspondence does not promote historical qualification,
+cryptographic acceptance, reward authority or production activation.
