@@ -1075,6 +1075,30 @@ fn confirmed_service_history(
     }))
 }
 
+fn paid_service_prefix(node: &mut Node, arbitration: bool) -> (Hash, Hash) {
+    let cfg = node.settings().clone();
+    let terms = contract();
+    let (task, reserved) = reserve(node, &terms);
+    let output = [40; 32];
+    let payload = [task.as_slice(), output.as_slice()].concat();
+    let receipt = signed(&cfg, 1, 1, 4, payload.clone());
+    let delivered = mine(node, reserved, vec![receipt]);
+    let decision = if arbitration {
+        verdict(
+            &cfg,
+            &terms,
+            task,
+            output,
+            FundedServiceVerdictV1::PayProvider,
+            1,
+        )
+    } else {
+        signed(&cfg, 0, 2, 5, payload)
+    };
+    let tip = mine(node, delivered, vec![decision]);
+    (task, tip)
+}
+
 #[test]
 #[ignore = "isolated paid history readback after active task cleanup"]
 fn confirmed_paid_history_follows_the_active_prefix_across_pages_and_reopen() {
@@ -1084,26 +1108,7 @@ fn confirmed_paid_history_follows_the_active_prefix_across_pages_and_reopen() {
         for arbitration in [false, true] {
             let directory = tempfile::tempdir().unwrap();
             let mut node = open(directory.path(), backend);
-            let cfg = node.settings().clone();
-            let terms = contract();
-            let (task, reserved) = reserve(&mut node, &terms);
-            let output = [40; 32];
-            let payload = [task.as_slice(), output.as_slice()].concat();
-            let receipt = signed(&cfg, 1, 1, 4, payload.clone());
-            let delivered = mine(&mut node, reserved, vec![receipt]);
-            let decision = if arbitration {
-                verdict(
-                    &cfg,
-                    &terms,
-                    task,
-                    output,
-                    FundedServiceVerdictV1::PayProvider,
-                    1,
-                )
-            } else {
-                signed(&cfg, 0, 2, 5, payload)
-            };
-            let mut tip = mine(&mut node, delivered, vec![decision]);
+            let (task, mut tip) = paid_service_prefix(&mut node, arbitration);
             for height in 4..=23 {
                 tip = mine(&mut node, tip, vec![]);
                 if matches!(height, 9 | 17 | 23) {
@@ -1131,6 +1136,78 @@ fn confirmed_paid_history_follows_the_active_prefix_across_pages_and_reopen() {
                     node = open(directory.path(), backend);
                     assert_eq!(read(&node, "reopen"), prior);
                 }
+            }
+        }
+    }
+}
+
+#[test]
+#[ignore = "measure the first observed confirmations without treating escrow release as finality"]
+fn paid_prefix_confirmation_transitions_and_accounting_are_distinct() {
+    use serde_json::json;
+
+    for backend in [Backend::Legacy, Backend::Authenticated] {
+        for arbitration in [false, true] {
+            let directory = tempfile::tempdir().unwrap();
+            let mut node = open(directory.path(), backend);
+            let (task, mut tip) = paid_service_prefix(&mut node, arbitration);
+            let packets = node.history(tip, node.settings().genesis(), 3).unwrap();
+            assert_eq!(packets.len(), 3);
+            let queries: Vec<_> = packets
+                .iter()
+                .map(|packet| {
+                    assert_eq!(packet.transactions.len(), 1);
+                    let tx = Envelope::decode(&packet.transactions[0]).unwrap();
+                    (tx.id().unwrap(), packet.id().unwrap())
+                })
+                .collect();
+            let (paid, original, _) = service_snapshot(&node);
+            for height in 4..=9 {
+                tip = mine(&mut node, tip, vec![]);
+                if height < 6 {
+                    continue;
+                }
+                let before = node.read_active().unwrap();
+                let read = |n: &Node, phase: &str| {
+                    let batch = n.confirmations(&queries, CLOCK).unwrap();
+                    let current = n
+                        .native_funding_observation(NativeFundingSourceV1::Task(task))
+                        .unwrap();
+                    let (balances, pending, issued) = service_snapshot(n);
+                    assert_eq!(n.read_active().unwrap(), before);
+                    assert_eq!(
+                        (current.anchor.block, current.anchor.generation),
+                        (tip, before.1)
+                    );
+                    assert_eq!(current.row.is_some(), height == 6);
+                    assert_eq!(balances, paid);
+                    assert_eq!(issued, 1000 * height);
+                    assert_eq!(pending, original + 1000 * (height - 3));
+                    assert_eq!(batch.ancestry_checked, height);
+                    assert_eq!(batch.distinct_bodies_checked, 3);
+                    assert_eq!(batch.observations.len(), queries.len());
+                    for (row, (tx, block)) in batch.observations.iter().zip(&queries) {
+                        assert_eq!(row.transaction, hex::encode(tx));
+                        assert_eq!(row.included_block, hex::encode(block));
+                        assert_eq!(row.observed_tip, hex::encode(tip));
+                        assert_eq!(row.observed_height, height);
+                        assert_eq!(row.active_generation, before.1);
+                        assert_eq!(row.observed_now, CLOCK);
+                        assert_eq!(row.confirmed, height >= row.included_height + 6);
+                        assert!(!row.reorged && !row.finalized && !row.execution_authority);
+                    }
+                    let result = json!({
+                        "arbitration": arbitration, "height": height, "payment_balance_deltas": balances,
+                        "issued_delta": issued, "pending": pending, "row_present": current.row.is_some(),
+                        "observations": batch.observations
+                    });
+                    println!("B03_CUTS_V1 {backend:?} {phase} {result}");
+                    result
+                };
+                let observed = read(&node, "active");
+                drop(node);
+                node = open(directory.path(), backend);
+                assert_eq!(read(&node, "reopen"), observed);
             }
         }
     }
