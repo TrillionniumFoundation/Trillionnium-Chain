@@ -60,6 +60,23 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode()
 
 
+class UnsupportedBazelLock(ValueError):
+    """Retain completed Cargo checks, without interpreting an unknown Bazel schema."""
+
+    def __init__(self, version, chain_commit, hepta_commit, issues, declarations, lock_rows):
+        super().__init__("unsupported Bazel lock consumer schema")
+        self.diagnostic = {
+            "chain_commit": chain_commit, "hepta_commit": hepta_commit,
+            "expected_lock_version": 28,
+            "observed_lock_version": version if type(version) is int else None,
+            "cargo_declarations": len(declarations),
+            "cargo_chain_lock_rows": len(lock_rows),
+            "prior_issue_codes": sorted({item["code"] for item in issues}),
+            "bazel_roster_checked": False,
+            "source_dependency_alignment": "UNASSESSED",
+        }
+
+
 class GitSource:
     """An immutable object reader, deliberately separate from a live worktree."""
 
@@ -196,8 +213,9 @@ def inspect(chain_root, chain_commit, hepta_root, hepta_commit):
         issues.append({"code": "DECLARED_CHAIN_PACKAGE_ABSENT_FROM_LOCK"})
 
     bazel = load_json(hepta.read("MODULE.bazel.lock"))
-    require(isinstance(bazel, dict) and type(bazel.get("lockFileVersion")) is int
-            and bazel["lockFileVersion"] == 28, "unsupported Bazel lock consumer schema")
+    version = bazel.get("lockFileVersion") if isinstance(bazel, dict) else None
+    if type(version) is not int or version != 28:
+        raise UnsupportedBazelLock(version, chain_commit, hepta_commit, issues, declarations, lock_rows)
     for location, table in dictionaries(bazel):
         for key, value in table.items():
             if "trillionnium-chain" not in key.lower() and not re.search(r"_trnm-[a-z0-9-]+$", key):
@@ -262,8 +280,11 @@ def main():
         print(json.dumps(result, indent=2, sort_keys=True))
         return 0 if result["source_dependency_alignment"] == "PASS" else 1
     except (ValueError, OSError, KeyError, TypeError, subprocess.SubprocessError) as error:
-        print(json.dumps({"schema": "trnm-cross-repository-source-error-v1", "error": str(error),
-                          "complete_candidate_qualified": False, "production_activation": False}), file=sys.stderr)
+        report = {"schema": "trnm-cross-repository-source-error-v1", "error": str(error),
+                  "complete_candidate_qualified": False, "production_activation": False}
+        if isinstance(error, UnsupportedBazelLock):
+            report["partial_diagnostic"] = error.diagnostic
+        print(json.dumps(report), file=sys.stderr)
         return 2
 
 

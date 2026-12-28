@@ -223,6 +223,38 @@ class CrossRepositoryCandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "serialized JSON"):
             self.inspect(commit(self.hepta))
 
+    def test_unsupported_lock_preserves_missing_cargo_evidence_without_a_candidate(self):
+        write(self.hepta, "codex-rs/Cargo.lock", "version = 4\n")
+        write(self.hepta, "codex-rs/hepta-fleet/Cargo.toml", "[dependencies]\n")
+        write(self.hepta, "MODULE.bazel.lock", json.dumps({"lockFileVersion": 26}))
+        hepta = commit(self.hepta)
+        run = subprocess.run(
+            [sys.executable, str(HERE / "check_cross_repo_candidate.py"),
+             "--chain-root", str(self.chain), "--chain-commit", self.chain_commit,
+             "--hepta-root", str(self.hepta), "--hepta-commit", hepta],
+            text=True, capture_output=True, timeout=30, check=False,
+        )
+        self.assertEqual((run.returncode, run.stdout), (2, ""))
+        result = json.loads(run.stderr)
+        self.assertNotIn("candidate_sha256", result)
+        self.assertIs(result["complete_candidate_qualified"], False)
+        self.assertIs(result["production_activation"], False)
+        self.assertEqual(result["partial_diagnostic"], {
+            "chain_commit": self.chain_commit, "hepta_commit": hepta,
+            "expected_lock_version": 28, "observed_lock_version": 26,
+            "cargo_declarations": 0, "cargo_chain_lock_rows": 0,
+            "prior_issue_codes": ["CARGO_CHAIN_PACKAGE_ROSTER", "NO_CHAIN_DEPENDENCY_DECLARATION"],
+            "bazel_roster_checked": False, "source_dependency_alignment": "UNASSESSED",
+        })
+
+    def test_invalid_version_type_never_becomes_a_numeric_observation(self):
+        for version in (True, "28", None):
+            write(self.hepta, "MODULE.bazel.lock", json.dumps({"lockFileVersion": version}))
+            with self.assertRaises(VERIFIER.UnsupportedBazelLock) as error:
+                self.inspect(commit(self.hepta))
+            self.assertIsNone(error.exception.diagnostic["observed_lock_version"])
+            self.assertFalse(error.exception.diagnostic["bazel_roster_checked"])
+
     def test_duplicate_bazel_keys_are_rejected_before_last_value_wins(self):
         key = source(self.chain_commit) + "_trnm-protocol"
         value = json.dumps(json.dumps({"strip_prefix": "crates/trnm-protocol"}))
