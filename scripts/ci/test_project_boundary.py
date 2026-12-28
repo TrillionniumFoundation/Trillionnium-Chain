@@ -783,7 +783,7 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_unknown_future_publication_markers_cannot_fallback(self):
         original_head = self.head
-        for marker in self._publication_markers(16):
+        for marker in self._publication_markers(17):
             with self.subTest(marker=marker):
                 self.write(marker, '{}\n')
                 self.git('add', marker)
@@ -848,6 +848,8 @@ class ProjectBoundaryTests(unittest.TestCase):
             source_paths = frozenset(['docs/development/specs/pon/NATIVE_HEAD_PROVENANCE_CLUSTER_REVIEW_V1.md', 'scripts/ci/check_pq_current_source_successor_v14.py', 'scripts/ci/project_boundary.py', 'scripts/ci/test_pq_current_source_successor_v14.py', 'scripts/ci/test_project_boundary.py', 'scripts/dev_native_head_cluster_review.py', 'scripts/test_dev_native_head_cluster_review.py', 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs'])
         if version == 15:
             source_paths = frozenset([".github/workflows/cell-learning-business-readback.yml","README.md","docs/development/specs/pon/CELL_LEARNING_COMPLETION_REDACTED_VIEW_V1.md","scripts/cell_learning_completion_redacted_view.py","scripts/ci/check_pq_current_source_successor_v15.py","scripts/ci/project_boundary.py","scripts/ci/run_cell_learning_business_readback.py","scripts/ci/test_pq_current_source_successor_v15.py","scripts/ci/test_project_boundary.py","scripts/test_cell_learning_completion_join.py","scripts/test_cell_learning_completion_redacted_view.py","trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"])
+        if version == 16:
+            source_paths = frozenset(['docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md', 'docs/development/specs/pon/NATIVE_HEAD_NEXT_USE_PAIR_V1.md', 'scripts/ci/check_pq_current_source_successor_v16.py', 'scripts/ci/project_boundary.py', 'scripts/ci/run_cell_learning_business_readback.py', 'scripts/ci/test_cell_learning_business_collector_roster.py', 'scripts/ci/test_pq_current_source_successor_v16.py', 'scripts/ci/test_project_boundary.py', 'scripts/dev_native_head_next_use_pair.py', 'scripts/test_dev_native_head_next_use_pair.py', 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs'])
         metadata_paths = frozenset(self._publication_markers(version)[:2])
         self.assertEqual(source_paths, getattr(boundary, f'PQ_V{version}_DELTA_PATHS'))
         new_coverage = ({'README.md'} if version == 11 else {
@@ -861,6 +863,8 @@ class ProjectBoundaryTests(unittest.TestCase):
             new_coverage = set(['docs/development/specs/pon/NATIVE_HEAD_PROVENANCE_CLUSTER_REVIEW_V1.md', 'scripts/ci/check_pq_current_source_successor_v14.py', 'scripts/ci/test_pq_current_source_successor_v14.py', 'scripts/dev_native_head_cluster_review.py', 'scripts/test_dev_native_head_cluster_review.py'])
         if version == 15:
             new_coverage = set(["docs/development/specs/pon/CELL_LEARNING_COMPLETION_REDACTED_VIEW_V1.md","scripts/cell_learning_completion_redacted_view.py","scripts/ci/check_pq_current_source_successor_v15.py","scripts/ci/run_cell_learning_business_readback.py","scripts/ci/test_pq_current_source_successor_v15.py","scripts/test_cell_learning_completion_join.py","scripts/test_cell_learning_completion_redacted_view.py"])
+        if version == 16:
+            new_coverage = set(['docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md', 'docs/development/specs/pon/NATIVE_HEAD_NEXT_USE_PAIR_V1.md', 'scripts/ci/check_pq_current_source_successor_v16.py', 'scripts/ci/test_cell_learning_business_collector_roster.py', 'scripts/ci/test_pq_current_source_successor_v16.py', 'scripts/dev_native_head_next_use_pair.py', 'scripts/test_dev_native_head_next_use_pair.py'])
         for path in source_paths - set(self._publication_markers(version)[2:]):
             self.write(path, ('previous fixture README\n' if version == 15 else '')
                        if path == 'README.md' else f'previous fixture source: {path}\n')
@@ -1010,6 +1014,39 @@ class ProjectBoundaryTests(unittest.TestCase):
         (self.root / path).write_bytes(exact)
         with self.assertRaisesRegex(ValueError, 'committed metadata child requires a clean index'):
             self._checkpoint_check(state, '--staged')
+
+
+    def test_v16_checkpoint_exact_metadata_child_and_refusal_controls(self):
+        state = self._checkpoint_fixture(version=16)
+        self.assertIsNone(self._checkpoint_check(state, '--staged'))
+        with self.assertRaisesRegex(ValueError, 'current metadata commit is not direct reviewed source child'):
+            self._checkpoint_check(state, '--push')
+        self._checkpoint_commit_metadata()
+        for mode in ('--staged', '--push'):
+            with self.subTest(mode=mode):
+                self.assertIsNone(self._checkpoint_check(state, mode))
+        path = 'scripts/dev_native_head_next_use_pair.py'
+        exact = self._checkpoint_git_bytes('show', 'HEAD:' + path)
+        self.write(path, 'Unreviewed staged composition change\n')
+        self.git('add', path)
+        (self.root / path).write_bytes(exact)
+        with self.assertRaisesRegex(ValueError, 'committed metadata child requires a clean index'):
+            self._checkpoint_check(state, '--staged')
+
+    def test_partial_v16_publication_markers_cannot_fallback(self):
+        original_head = self.head
+        for marker in self._publication_markers(16):
+            with self.subTest(marker=marker):
+                self.write(marker, '{}\n')
+                self.git('add', marker)
+                self.rejected(self.preflight('--staged'), 'incomplete explicit v16 publication paths')
+                self.passed(self.preflight('--push', updates=self.update()))
+                self.git('commit', '-m', 'Incomplete V16 marker fixture')
+                self.head = self.git('rev-parse', 'HEAD')
+                self.rejected(self.preflight('--push', updates=self.update()),
+                              'incomplete explicit v16 publication paths')
+                self.git('reset', '--hard', original_head)
+                self.head = original_head
 
     def test_checkpoint_source_only_head_never_passes_push(self):
         state = self._checkpoint_fixture()

@@ -15971,3 +15971,12 @@ open and four new controls remain outside this tested commit and NOT_RUN here.
 The [signed W1 receipt-origin reader](../research/PON_W1_EXECUTION_RECEIPT_BRIDGE_V1.md) retains its exact original pinned scalar/accounting source and negative controls; it authenticates only the statement of the pinned signing key, not physical execution, native admission, signer independence, payment, adoption or production. Its original donor is `34e3d8b9550c46708c2b62a5e7145922f68a7d6f`.
 
 The [joint lifetime/service finite-law checker](../protocol/pon-nakamoto-v1/details/JOINT_LIFETIME_SERVICE_V1.md) retains exact original source and tests from `aba692750bfc5c7dc1a840a885ef0ceca2018859`. It composes declared target/time/credit, entry debt, adaptive starts, complete service and non-refundable lifetime spending; actual environmental laws, all-strategy coverage, CP/CG/CQ, six-successor and lifetime risk remain open. Original frozen formal documents retain their historical identity; these two opt-in research continuations are separately registered in the original CI test lanes.
+
+
+### 2026-12-27: Cell paired next-use and sequential utility continuation
+
+The business readback collector retains fixed suite identities: 29 business controls, 25 CI-contract methods, and the existing 23 completion controls. Missing, extra, duplicated, skipped, or substituted tests remain refusals. The original failed job is retained separately.
+
+The new [paired next-use module](specs/pon/NATIVE_HEAD_NEXT_USE_PAIR_V1.md) adds a parent next-use cold process to the retained three-arm native archive. It compares the frozen parent and selected candidate on the same later, disjoint task rows, preserving source components, exact paired quality, and whole-batch owned CPU/wall costs. Batch costs are not fabricated as independent per-component measurements.
+
+V16 is a finite ordinary-source successor of the exact V15 metadata child. Previous V2-V15 metadata and historical evidence remain immutable; current source checkpoints require their complete metadata child before publication. This entry does not grant private historical qualification, production activation, independent-user evidence, or whole-chain usefulness. Actual build and execution outcomes are retained with their exact source identities.
