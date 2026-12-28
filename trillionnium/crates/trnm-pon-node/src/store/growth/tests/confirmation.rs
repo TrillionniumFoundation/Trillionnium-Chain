@@ -1738,3 +1738,236 @@ fn growth_limited_service_capture(
     });
     (data, timing)
 }
+
+// The following hand-off files belong to this test only. The three PGH2
+// databases, not the files, determine the active heads and remaining work.
+fn growth_restart_phase(root: &std::path::Path, save: bool) -> serde_json::Value {
+    use std::collections::VecDeque;
+    use std::fs;
+
+    type Frame = (u64, Hash, Vec<u8>);
+    let origin = std::time::Instant::now();
+    let stamp = || u64::try_from(origin.elapsed().as_nanos()).unwrap();
+    let cfg = settings();
+    let open = |name: &str| {
+        let path = root.join(name);
+        if save {
+            fs::create_dir(&path).unwrap();
+        }
+        Node::open_with_permanent_account_growth_v2(&path, cfg.clone()).unwrap()
+    };
+    let mut source = open("source");
+    let mut a = open("returning");
+    let mut b = open("fresh");
+    let opened = stamp();
+    let transaction = transfer(&cfg, 0, 1, public(100), 1000);
+    let member = hash(b"tx-id", &[&transaction]);
+    let mut q = VecDeque::<Frame>::new();
+    let mut published = Vec::new();
+    let mut events = Vec::new();
+    let mut receive = |who: &str, node: &mut Node, f: &Frame, now: u64| {
+        let event = growth_rejoin_receive_at(node, f, now, origin, || {});
+        events.push(json!([
+            who,
+            event[0],
+            now,
+            event[2],
+            hex::encode(f.1),
+            event[6]
+        ]));
+    };
+    if save {
+        let mut publish = |node: &mut Node, queue: &mut VecDeque<Frame>| {
+            let (tip, h) = node.active().unwrap();
+            let (now, packet) = growth_receiver_fixture_packet(node, tip, h + 1, &transaction);
+            let wire = packet.encode().unwrap().into_boxed_slice().into_vec();
+            let id = node.admit_growth(&packet, now).unwrap();
+            assert_eq!(node.activate_observed(id, now).unwrap(), id);
+            let lo = stamp();
+            queue.push_back((now, id, wire));
+            published.push([lo, stamp()]);
+            assert!(queue.iter().map(|v| v.2.capacity()).sum::<usize>() <= 2_588_621);
+        };
+        for _ in 1..=37 {
+            publish(&mut source, &mut q);
+            let f = q.back().unwrap();
+            receive("A", &mut a, f, f.0);
+        }
+        for _ in 38..=52 {
+            publish(&mut source, &mut q);
+        }
+        // Same spaced delivery prefix as the single-process fixture.
+        for delivered in 0..=50 {
+            let now = q.back().unwrap().0;
+            if [4, 13, 19, 24, 30, 35, 40, 44, 45, 46, 47, 48, 49, 50].contains(&delivered) {
+                let offset = usize::try_from(a.active().unwrap().1 - delivered).unwrap();
+                receive("A", &mut a, &q[offset], now);
+            }
+            if delivered == 50 {
+                break;
+            }
+            receive("B", &mut b, q.front().unwrap(), now);
+            assert!(a.active().unwrap().1 > delivered);
+            q.pop_front().unwrap();
+            if delivered < 3 {
+                publish(&mut source, &mut q);
+            }
+        }
+        assert_eq!(published.len(), 55);
+    }
+    let (tip, top) = source.active().unwrap();
+    let a_head = a.active().unwrap();
+    let b_head = b.active().unwrap();
+    assert_eq!([top, a_head.1, b_head.1], [55, 51, 50]);
+    let now = source.growth_packet(tip).unwrap().header.ledger.timestamp;
+    let mut ids = Vec::new();
+    let mut parent = tip;
+    for _ in 0..top {
+        ids.push(parent);
+        parent = source.record(parent).unwrap().parent.unwrap();
+    }
+    assert_eq!(parent, cfg.genesis());
+    ids.reverse();
+    let at = |height: u64| ids[usize::try_from(height - 1).unwrap()];
+    assert_eq!(a_head.0, at(a_head.1));
+    assert_eq!(b_head.0, at(b_head.1));
+    let state = |node: &Node| {
+        let (id, height) = node.active().unwrap();
+        assert_eq!(at(height), id);
+        node.check_observed_history(id, now).unwrap();
+        let ledger = growth_reward_history_row(node, id);
+        let view = node.confirmation(member, at(31), now).unwrap();
+        assert_eq!(view.confirmed, height >= 52);
+        assert!(!view.finalized && !view.execution_authority && !view.reorged);
+        json!({
+            "height":height, "tip":hex::encode(id), "view":view,
+            "work":hex::encode(node.record(id).unwrap().work.bytes()),
+            "commitment":hex::encode(node.growth_observe(id).unwrap().commitment.id),
+            "balance":ledger["balance"], "issued":ledger["issued"],
+            "pending":ledger["pending"], "accounts":ledger["accounts"]
+        })
+    };
+    let heads = [state(&source), state(&a), state(&b)];
+    let checkpoint = root.join("fixture.json");
+    let mut retained = Vec::new();
+    for h in b_head.1 + 1..=top {
+        let path = root.join(format!("packet-{h}"));
+        let id = at(h);
+        let stored = source.growth_packet(id).unwrap();
+        let timestamp = stored.header.ledger.timestamp;
+        if !save {
+            let wire = fs::read(&path).unwrap().into_boxed_slice().into_vec();
+            q.push_back((timestamp, id, wire));
+        }
+        let f = &q[usize::try_from(h - b_head.1 - 1).unwrap()];
+        assert_eq!((f.0, f.1), (timestamp, id));
+        assert_eq!(f.2, stored.encode().unwrap());
+        if save {
+            fs::write(&path, &f.2).unwrap();
+        }
+        retained.push(json!([h, hex::encode(id), f.2.len()]));
+    }
+    assert_eq!(q.len(), 5);
+    assert_eq!(q.iter().map(|v| v.2.len()).sum::<usize>(), 248_885);
+    let manifest = if save {
+        let m = json!({"heads":heads,"retained":retained,"push_ns":&published[50..]});
+        fs::write(&checkpoint, serde_json::to_vec(&m).unwrap()).unwrap();
+        m
+    } else {
+        let m: serde_json::Value = serde_json::from_slice(&fs::read(&checkpoint).unwrap()).unwrap();
+        assert_eq!(m["heads"], json!(heads));
+        assert_eq!(m["retained"], json!(retained));
+        m
+    };
+    let ready = stamp();
+    let mut resumed = Vec::new();
+    if !save {
+        while let Some(f) = q.front() {
+            let next = b.active().unwrap().1 + 1;
+            assert_eq!(f.1, at(next));
+            if a.active().unwrap().1 < next {
+                receive("A", &mut a, f, now);
+            }
+            receive("B", &mut b, f, now);
+            assert_eq!(a.active().unwrap(), b.active().unwrap());
+            let common = state(&a);
+            assert_eq!(common, state(&b));
+            resumed.push(common);
+            q.pop_front().unwrap();
+        }
+        assert_eq!(resumed.last().unwrap(), &heads[0]);
+        let mut previous = cfg.genesis();
+        for id in ids {
+            let row = growth_reward_history_row(&source, id);
+            for receiver in [&a, &b] {
+                assert_eq!(receiver.record(id).unwrap().parent, Some(previous));
+                assert_eq!(growth_reward_history_row(receiver, id), row);
+            }
+            previous = id;
+        }
+    }
+    json!({
+        "save":save, "pid":std::process::id(), "opened_ns":opened, "ready_ns":ready,
+        "manifest":manifest, "events":events, "resumed":resumed,
+        "remaining":q.len(), "end_ns":stamp()
+    })
+}
+
+#[test]
+fn growth_rejoin_restores_queue_and_receiver_progress_across_processes() {
+    const TEST: &str =
+        "store::growth::tests::confirmation::growth_rejoin_restores_queue_and_receiver_progress_across_processes";
+    if let Some(dir) = std::env::var_os("TRNM_TEST_GROWTH_RESTART_DIR") {
+        let phase = std::env::var("TRNM_TEST_GROWTH_RESTART_PHASE").unwrap();
+        assert!(matches!(phase.as_str(), "save" | "resume"));
+        let row = growth_restart_phase(std::path::Path::new(&dir), phase == "save");
+        println!("GROWTH_RESTART_CHILD {row}");
+        return;
+    }
+    let dir = tempfile::tempdir().unwrap();
+    let origin = std::time::Instant::now();
+    let stamp = || u64::try_from(origin.elapsed().as_nanos()).unwrap();
+    let run = |phase: &str| {
+        let lo = stamp();
+        let output = std::process::Command::new(std::env::current_exe().unwrap())
+            .args(["--exact", TEST, "--test-threads=1", "--nocapture"])
+            .env("TRNM_TEST_GROWTH_RESTART_DIR", dir.path())
+            .env("TRNM_TEST_GROWTH_RESTART_PHASE", phase)
+            .output()
+            .unwrap();
+        let hi = stamp();
+        let stdout = String::from_utf8(output.stdout).unwrap();
+        assert!(
+            output.status.success(),
+            "{phase}\n{stdout}\n{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert_eq!(
+            stdout
+                .matches("test result: ok. 1 passed; 0 failed")
+                .count(),
+            1
+        );
+        let mut rows = stdout
+            .lines()
+            .filter_map(|s| s.split_once("GROWTH_RESTART_CHILD "));
+        let (_, record) = rows.next().unwrap();
+        assert!(rows.next().is_none());
+        let child: serde_json::Value = serde_json::from_str(record).unwrap();
+        assert_eq!(child["save"], phase == "save");
+        assert_ne!(child["pid"], std::process::id());
+        assert!(child["end_ns"].as_u64().unwrap() <= hi - lo);
+        json!({"bracket_ns":[lo,hi],"child":child})
+    };
+    let save = run("save");
+    let resume = run("resume");
+    assert_ne!(save["child"]["pid"], resume["child"]["pid"]);
+    assert_eq!(save["child"]["manifest"], resume["child"]["manifest"]);
+    assert_eq!(save["child"]["events"].as_array().unwrap().len(), 101);
+    assert_eq!(resume["child"]["events"].as_array().unwrap().len(), 9);
+    let data = json!({
+        "schema":"growth-process-restart-v1", "parent_pid":std::process::id(),
+        "save":save, "resume":resume
+    });
+    println!("PON_GROWTH_PROCESS_RESTART {data}");
+}
