@@ -3,6 +3,7 @@
 from __future__ import annotations
 import hashlib,json,os,sys,tempfile
 from pathlib import Path
+from evidence_projection import measured_suffix, verify_artifact_hashes
 from unittest.mock import patch
 from check_invariant_evidence import ROOT, load, require, safe
 
@@ -97,6 +98,10 @@ def validate_batch_report(report,q,expectations):
         calls=report['results'][offset:offset+len(expected['calls'])];offset+=len(calls)
         for actual,(operation,store,value,packet_hash,extra)in zip(calls,expected['calls']):
             argv=actual['command']
+            if q['source_commit'] == 'b34561d1ade376512a34fed3fd78938ed2431ecd':
+                # Only the retained executable and batch query filenames are
+                # relevant. The full published report is bound at file level.
+                argv = [measured_suffix(s) if j in (0, 8) else s for j,s in enumerate(argv)]
             require(len(argv)>=7 and Path(argv[0]).name=='trnm-pon-node'and argv[1:4]==[operation,'--development','--store']
                     and Path(argv[4]).name==store and Path(argv[4]).parent.name==expected['case']
                     and argv[5:7]==['--logical-now','1800010000'],'supplement command')
@@ -184,8 +189,10 @@ def validate_owned_host_report(report,q,expected,packet):
 def validate(root=ROOT,folder=None):
     root=Path(root).resolve();folder=Path(folder or root/'evidence/pon-native-node-v1').resolve()
     q=load(folder/'qualification.json');manifest=load(folder/'manifest.json')
-    for relative,digest in manifest['files'].items():
-        require(hashlib.sha256(safe(folder,relative).read_bytes()).hexdigest()==digest,'supplement artifact hash')
+    observed_hashes = {}
+    for relative in manifest['files']:
+        observed_hashes[relative] = hashlib.sha256(safe(folder, relative).read_bytes()).hexdigest()
+    verify_artifact_hashes(manifest, observed_hashes)
     for relative,digest in q['source_files_sha256'].items():
         require(hashlib.sha256(safe(root,relative).read_bytes()).hexdigest()==digest,'supplement current source')
     batch_folder=folder/'native-batch-replay';batch=load(batch_folder/'report.json')

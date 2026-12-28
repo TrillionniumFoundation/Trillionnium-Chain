@@ -3,6 +3,7 @@
 from __future__ import annotations
 import hashlib,json,re,subprocess
 from pathlib import Path
+from evidence_projection import verify_artifact_hashes
 from check_invariant_evidence import ROOT,require,load,safe,source_bytes
 
 PARAMETERS={'config/pon/devnet-v1.json','config/pon/ledger-v1.json','config/pon/work-profile-v1.json','config/pon/model-family-v1.json'}
@@ -23,8 +24,10 @@ def validate(root=ROOT,evidence=None,*,current_runtime=True):
     for flag in ['independent_accepted','ordinary_hepta_entry','three_improving_generations','physical_power_loss','public_network_ready','production_activation']:
         require(manifest[flag]is False,'unearned scope '+flag)
     require({'qualification/report.json','comparison/report.json','summary.json','native-hosts/report.json','native-hosts/source-manifest.json','native-hosts/requests.json','native-hosts/remote-driver.py'}<=set(manifest['files']),'missing report')
-    for relative,digest in manifest['files'].items():
-        require(hashlib.sha256(safe(folder,relative).read_bytes()).hexdigest()==digest,'changed artifact '+relative)
+    observed_hashes = {}
+    for relative in manifest['files']:
+        observed_hashes[relative] = hashlib.sha256(safe(folder, relative).read_bytes()).hexdigest()
+    verify_artifact_hashes(manifest, observed_hashes)
     q=load(folder/'qualification/report.json');commit=q['source_commit']
     require(commit==manifest['implementation_commit'] and q['source_tree']==manifest['implementation_tree'],'source identity')
     require(subprocess.check_output(['git','rev-parse',commit+'^{tree}'],cwd=root,text=True).strip()==q['source_tree'],'source tree')

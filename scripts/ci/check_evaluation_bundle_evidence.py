@@ -3,6 +3,7 @@
 from __future__ import annotations
 import hashlib,json,re,subprocess,sys
 from pathlib import Path
+from evidence_projection import verify_artifact_hashes
 from check_invariant_evidence import ROOT,load,require,safe,source_bytes
 
 PARAMETERS={'config/pon/devnet-v1.json','config/pon/ledger-v1.json','config/pon/model-family-v1.json','config/pon/work-profile-v1.json','config/pon/evaluation-round-v1.json'}
@@ -28,8 +29,10 @@ def validate(root=ROOT,evidence=None,*,exact_inventory=True):
  require(manifest['source_clean']is True and manifest['all_commands_passed']is True,'incomplete evidence')
  require({'qualification.json','model/report.json','model/evaluation-bundle.json','cycles/report.json',
           'settlement/report.json','hosts/report.json','hosts/source-manifest.json'}<=set(manifest['files']),'missing mandatory artifact')
- for relative,digest in manifest['files'].items():
-  require(hashlib.sha256(safe(folder,relative).read_bytes()).hexdigest()==digest,'changed evidence '+relative)
+ observed_hashes = {}
+ for relative in manifest['files']:
+  observed_hashes[relative] = hashlib.sha256(safe(folder, relative).read_bytes()).hexdigest()
+ verify_artifact_hashes(manifest, observed_hashes)
  require(hashlib.sha256(safe(root,'evidence/pon-v4/manifest.json').read_bytes()).hexdigest()==manifest['historical_v4_sha256'],'old evidence replaced')
  q=load(folder/'qualification.json');commit=q['source_commit']
  require({'pon_execute','pon_work_io'}<=set(q['native_binary_sha256']) and all(re.fullmatch('[0-9a-f]{64}',v)for v in q['native_binary_sha256'].values()),'missing native binary identity')

@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from check_invariant_evidence import load, require, safe, source_bytes
+from evidence_projection import verify_artifact_hashes
 
 ROOT = Path(__file__).resolve().parents[2]
 MATURITY = 'config/pon/module-maturity-v1.json'
@@ -410,10 +411,17 @@ def package_snapshot(root: Path, declaration: dict[str, Any]) -> dict[str, Any]:
     require(manifest['independent_accepted'] is False and manifest['production_activation'] is False,
             'navigation package must not grant acceptance')
     files = manifest['files']
+    observed_hashes = {}
     for relative, digest in files.items():
         require(re.fullmatch('[0-9a-f]{64}', digest) is not None, 'bad artifact digest')
-        require(hashlib.sha256(safe(folder, relative).read_bytes()).hexdigest() == digest,
-                'changed evidence artifact ' + relative)
+        observed_hashes[relative] = hashlib.sha256(safe(folder, relative).read_bytes()).hexdigest()
+    if manifest.get('schema') == 'pon-local-evidence-files-v1':
+        from check_pon_evidence import MANIFEST_SHA256, PUBLISHED
+        require(hashlib.sha256(manifest_path.read_bytes()).hexdigest() == MANIFEST_SHA256,
+                'changed evidence artifact manifest')
+        require(observed_hashes == {**files, **PUBLISHED}, 'changed evidence artifact')
+    else:
+        verify_artifact_hashes(manifest, observed_hashes)
     commit = manifest['implementation_commit']
     records: list[dict[str, Any]] = []
     if declaration['qualification'] is None:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 import hashlib,json,re,subprocess
 from pathlib import Path
+from evidence_projection import verify_artifact_hashes
 ROOT=Path(__file__).resolve().parents[2]
 
 def require(condition,message):
@@ -42,8 +43,10 @@ def validate(root=ROOT,evidence=None,require_current_runtime=True):
     require(manifest['independent_accepted']is False and manifest['production_activation']is False,'unearned acceptance')
     required={'qualification/report.json','long-history/report.json','parallel/report.json','work/admission.json','work/structured.json','learning/report.json','multihost/report.json','multihost/source-manifest.json','multihost/disk-errors.json','multihost/disk-errors-initial-harness-failure.json'}
     require(required<=set(manifest['files']),'missing declared campaign')
-    for relative,digest in manifest['files'].items():
-        require(hashlib.sha256(safe(folder,relative).read_bytes()).hexdigest()==digest,'changed artifact '+relative)
+    observed_hashes = {}
+    for relative in manifest['files']:
+        observed_hashes[relative] = hashlib.sha256(safe(folder, relative).read_bytes()).hexdigest()
+    verify_artifact_hashes(manifest, observed_hashes)
     q=load(folder/'qualification/report.json');commit=q['source_commit']
     require(commit==manifest['implementation_commit']and q['source_tree']==manifest['implementation_tree'],'source identity mismatch')
     actual_tree=subprocess.check_output(['git','rev-parse',commit+'^{tree}'],cwd=root,text=True).strip()

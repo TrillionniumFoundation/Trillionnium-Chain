@@ -15,6 +15,7 @@ import stat
 import subprocess
 import sys
 from pathlib import Path
+from evidence_projection import verify_artifact_hashes
 from unittest.mock import patch
 from report_module_evidence import rust_code, rust_group_end
 
@@ -160,12 +161,15 @@ def validate_artifacts(root, folder, manifest, *, tracked=True):
         if path.is_file() and path != folder/'manifest.json':
             observed.add(path.relative_to(folder).as_posix())
     require(set(files) == observed, 'artifact inventory mismatch')
+    observed_hashes = {}
     for name, fingerprint in files.items():
         limit = PIPELINE_BINARY_LIMIT if name == 'binaries/continuous_pipeline' else None
         observed_sha, _ = hash_file(safe(folder, name), limit=limit)
-        require(observed_sha == digest(fingerprint), 'artifact bytes changed '+name)
+        digest(fingerprint)
+        observed_hashes[name] = observed_sha
         if name.endswith('.json'):
             scope_flags(load(safe(folder,name)))
+    verify_artifact_hashes(manifest, observed_hashes)
     if tracked and folder.is_relative_to(root):
         index = set(git(root, 'ls-files').splitlines())
         prefix = folder.relative_to(root)
@@ -1052,10 +1056,17 @@ if __name__ == '__main__':
     folder = args.evidence or args.root/('evidence/pon-public-readiness-v1' if args.historical else 'evidence/pon-public-readiness-v2')
     if args.historical:
         from historical_evidence import measured_checkout
-        validate_artifacts(args.root.resolve(),folder.absolute(),load(safe(folder,'manifest.json')))
+        from evidence_projection import READINESS
+        retained = load(safe(folder,'manifest.json'))
+        validate_artifacts(args.root.resolve(),folder.absolute(),retained)
         with measured_checkout(args.root,folder) as source:
-            child = subprocess.run([sys.executable,'-B',str(source/'scripts/ci/check_public_readiness_evidence.py'),
-                                    '--root',str(source),'--evidence',str(folder.absolute())],
+            if retained.get('implementation_commit') == READINESS:
+                command = [str(Path(__file__).resolve().with_name('historical_readiness_v1.py')),
+                           str(folder.absolute())]
+            else:
+                command = [str(source/'scripts/ci/check_public_readiness_evidence.py'),
+                           '--root',str(source),'--evidence',str(folder.absolute())]
+            child = subprocess.run([sys.executable,'-B',*command],
                                    cwd=source,check=True,capture_output=True,text=True)
             original = json.loads(child.stdout.splitlines()[-1])
         result = dict(original,current_source_qualified_by_this_check=False,runtime_matches=False,
