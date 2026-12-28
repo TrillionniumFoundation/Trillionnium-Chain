@@ -1283,18 +1283,29 @@ fn growth_rejoin_receive(
     frame: &(u64, Hash, Vec<u8>),
     now: u64,
 ) -> serde_json::Value {
-    let start = std::time::Instant::now();
+    growth_rejoin_receive_at(node, frame, now, std::time::Instant::now(), || {})
+}
+
+fn growth_rejoin_receive_at(
+    node: &mut Node,
+    frame: &(u64, Hash, Vec<u8>),
+    now: u64,
+    start: std::time::Instant,
+    mut before_call: impl FnMut(),
+) -> serde_json::Value {
     let packet = GrowthPacket::decode(&frame.2).unwrap();
     let decoded = start.elapsed().as_nanos();
     let header = &packet.header.ledger;
     assert_eq!(header.timestamp, frame.0);
     assert_eq!(node.active().unwrap(), (header.parent, header.height - 1));
+    before_call();
     let id = node.admit_growth(&packet, now).unwrap();
     let stored = start.elapsed().as_nanos();
     assert_eq!(id, frame.1);
     assert_eq!(node.active().unwrap(), (header.parent, header.height - 1));
     assert_eq!(node.growth_packet(id).unwrap().encode().unwrap(), frame.2);
     let checked = start.elapsed().as_nanos();
+    before_call();
     assert_eq!(node.activate_observed(id, now).unwrap(), id);
     let activated = start.elapsed().as_nanos();
     assert_eq!(node.active().unwrap(), (id, header.height));
@@ -1439,6 +1450,18 @@ fn growth_rejoin_and_fresh_receiver_replay_retained_prefix_then_follow() {
 
 #[test]
 fn growth_rejoin_releases_each_shared_packet_at_the_held_byte_boundary() {
+    let (data, _) = growth_limited_service_capture();
+    println!("PON_GROWTH_LIMITED_QUEUE {data}");
+}
+
+#[test]
+fn growth_rejoin_records_local_service_windows_for_both_receivers() {
+    let (queue, timing) = growth_limited_service_capture();
+    let record = json!({"schema":"growth-local-service-v1","queue":queue,"timing":timing});
+    println!("PON_GROWTH_LOCAL_SERVICE {record}");
+}
+
+fn growth_limited_service_capture() -> (serde_json::Value, serde_json::Value) {
     use std::collections::VecDeque;
     use std::rc::Rc;
     type Queue = VecDeque<Rc<(u64, Hash, Vec<u8>)>>;
@@ -1463,7 +1486,38 @@ fn growth_rejoin_releases_each_shared_packet_at_the_held_byte_boundary() {
         assert!(capacity <= LIMIT);
         [q.len(), bytes, capacity]
     };
-    let publish = |node: &mut Node, q: &mut Queue, height: u64| {
+    // One process-local epoch. These are observations, not deadlines or model time.
+    let origin = std::time::Instant::now();
+    let stamp = || u64::try_from(origin.elapsed().as_nanos()).unwrap();
+    let mut published = Vec::new();
+    let mut received = Vec::new();
+    let mut snapshots = Vec::new();
+    let mut dropped = Vec::new();
+    let mut receive = |who: &str, node: &mut Node, frame: &(u64, Hash, Vec<u8>), now: u64| {
+        let begin = stamp();
+        let mut edges = [0; 2];
+        let mut calls = edges.iter_mut();
+        let event = growth_rejoin_receive_at(node, frame, now, origin, || {
+            *calls.next().unwrap() = stamp();
+        });
+        let end = stamp();
+        assert!(calls.next().is_none());
+        let times = [
+            begin,
+            event[3].as_u64().unwrap(),
+            edges[0],
+            event[4].as_u64().unwrap(),
+            event[5].as_u64().unwrap(),
+            edges[1],
+            event[6].as_u64().unwrap(),
+            end,
+        ];
+        assert!(times.windows(2).all(|p| p[0] <= p[1]));
+        received.push(json!([who, event[0], event[1], event[2], times]));
+        event
+    };
+    let mut publish = |node: &mut Node, q: &mut Queue, height: u64| {
+        let begin = stamp();
         let (tip, generation) = node.active().unwrap();
         assert_eq!(generation + 1, height);
         let (now, packet) = growth_receiver_fixture_packet(node, tip, height, &transfer);
@@ -1471,9 +1525,14 @@ fn growth_rejoin_releases_each_shared_packet_at_the_held_byte_boundary() {
         let size = wire.len();
         let capacity = wire.capacity();
         assert!(held(q)[2].checked_add(capacity).unwrap() <= LIMIT);
+        let ready = stamp();
         let id = node.admit_growth(&packet, now).unwrap();
+        let admitted = stamp();
         assert_eq!(node.activate_observed(id, now).unwrap(), id);
+        let before_push = stamp();
         q.push_back(Rc::new((now, id, wire)));
+        let after_push = stamp();
+        published.push([begin, ready, admitted, before_push, after_push]);
         (id, size, capacity, held(q))
     };
     let mut queue = Queue::new();
@@ -1481,7 +1540,7 @@ fn growth_rejoin_releases_each_shared_packet_at_the_held_byte_boundary() {
     for height in 1..=37 {
         inputs.push(publish(&mut source, &mut queue, height));
         let frame = queue.back().unwrap();
-        let event = growth_rejoin_receive(&mut returning, frame, frame.0);
+        let event = receive("A", &mut returning, frame, frame.0);
         assert_eq!(event[0], height);
     }
     let left = returning.active().unwrap();
@@ -1490,16 +1549,31 @@ fn growth_rejoin_releases_each_shared_packet_at_the_held_byte_boundary() {
     for height in 38..=52 {
         inputs.push(publish(&mut source, &mut queue, height));
     }
+    let before_return = stamp();
     let mut returning = open(&returning_dir);
     assert_eq!(returning.active().unwrap(), left);
+    let after_return = stamp();
     let mut fresh = open(&fresh_dir);
     assert_eq!(fresh.active().unwrap(), (cfg.genesis(), 0));
-    let cut = |op: &str, q: &Queue, owner: &Node, a: &Node, b: &Node| {
+    let after_fresh = stamp();
+    let mut cut = |op: &str, q: &Queue, owner: &Node, a: &Node, b: &Node| {
+        let begin = stamp();
         let s = owner.active().unwrap().1;
         let x = a.active().unwrap().1;
         let y = b.active().unwrap().1;
         assert_eq!(q.len() as u64, s - x.min(y));
-        json!([op, s, x, y, held(q)])
+        // The two outstanding suffixes can overlap in the same queue.
+        let waiting = |h: u64| {
+            let n = usize::try_from(s - h).unwrap();
+            assert!(n <= q.len());
+            q.iter().rev().take(n).map(|v| v.2.len()).sum::<usize>()
+        };
+        let a_bytes = waiting(x);
+        let b_bytes = waiting(y);
+        let size = held(q);
+        assert_eq!(a_bytes.max(b_bytes), size[1]);
+        snapshots.push((begin, stamp(), a_bytes, b_bytes));
+        json!([op, s, x, y, size])
     };
     assert_eq!(held(&queue)[1], LIMIT);
     let mut cuts = vec![cut("-", &queue, &source, &returning, &fresh)];
@@ -1508,11 +1582,11 @@ fn growth_rejoin_releases_each_shared_packet_at_the_held_byte_boundary() {
         let now = queue.back().unwrap().0;
         let front = queue.front().unwrap();
         if height > 37 {
-            let event = growth_rejoin_receive(&mut returning, front, now);
+            let event = receive("A", &mut returning, front, now);
             assert_eq!(event[0], height);
             cuts.push(cut("A", &queue, &source, &returning, &fresh));
         }
-        let event = growth_rejoin_receive(&mut fresh, front, now);
+        let event = receive("B", &mut fresh, front, now);
         assert_eq!(event[0], height);
         assert!(returning.active().unwrap().1 >= height);
         assert_eq!(fresh.active().unwrap(), (front.1, height));
@@ -1521,7 +1595,9 @@ fn growth_rejoin_releases_each_shared_packet_at_the_held_byte_boundary() {
         let initial = witness.strong_count();
         let before = held(&queue);
         assert_eq!(initial, 1);
+        let before_drop = stamp();
         drop(queue.pop_front().unwrap());
+        dropped.push([before_drop, stamp()]);
         let after = held(&queue);
         let remaining = witness.strong_count();
         let gone = witness.upgrade().is_none();
@@ -1555,7 +1631,9 @@ fn growth_rejoin_releases_each_shared_packet_at_the_held_byte_boundary() {
         assert!(view.confirmed && !view.finalized && !view.execution_authority);
         serde_json::to_value(view).unwrap()
     };
+    let before_queries = stamp();
     let views = [query(&source), query(&returning), query(&fresh)];
+    let after_queries = stamp();
     assert_eq!(views[0], views[1]);
     assert_eq!(views[0], views[2]);
     let mut packets = Vec::new();
@@ -1569,5 +1647,14 @@ fn growth_rejoin_releases_each_shared_packet_at_the_held_byte_boundary() {
         "schema":"growth-limited-queue-v1", "limit":LIMIT, "packets":packets,
         "cuts":cuts, "releases":releases, "views":views
     });
-    println!("PON_GROWTH_LIMITED_QUEUE {data}");
+    assert_eq!(published.len(), 55);
+    assert_eq!(received.len(), 110);
+    assert_eq!(dropped.len(), 55);
+    assert_eq!(snapshots.len(), 77);
+    let timing = json!({
+        "published":published, "received":received, "cuts":snapshots, "dropped":dropped,
+        "opening":[before_return,after_return,after_fresh],
+        "queries":[before_queries,after_queries]
+    });
+    (data, timing)
 }
