@@ -1850,6 +1850,236 @@ mod adopted {
             })
         );
     }
+
+    // Only the writer creates model bytes. The next process begins with two
+    // pinned CTS1 files, the cache, the journal and the owner's recovery floor.
+    fn rollback_process(root: &Path, write: bool) {
+        let db = root.join("owner.sqlite");
+        let disk = root.join("consumer.sqlite");
+        let checkpoint = root.join("rollback.tas1");
+        // Fixed from a prior fixture generation, independent of the reopened files.
+        const FLOOR_SHA256: &str =
+            "4d58a18432b35fb39726f25215efbacf77e4fc82920b3d9fdb180885d9bb3986";
+        let mut blocked = 0;
+        let mut historical = 0;
+        let store = if write {
+            cache(&disk)
+        } else {
+            CellStoreV1::open_read_only(&disk).unwrap()
+        };
+        let releases = if write {
+            let first = make_release(root, &store, None);
+            let next = make_release(root, &store, Some(&first));
+            [first, next]
+        } else {
+            std::array::from_fn(|i| {
+                CellReleaseSnapshotV1::decode_pinned(
+                    &fs::read(root.join(format!("{i}.cts1"))).unwrap(),
+                    hex::decode(TYPED[i]).unwrap().try_into().unwrap(),
+                )
+                .unwrap()
+            })
+        };
+        let [a, b] = releases.each_ref().map(|r| r.version().commitment());
+        let policy = policy(&releases[0]);
+        let mut pool = CellResidencyV1::new(LIMITS).unwrap();
+        let calls = std::cell::Cell::new(0);
+        let mut scores = Vec::new();
+        let routes = [
+            TypedRoute::descriptor(&releases[0], 0),
+            TypedRoute::descriptor(&releases[1], 1),
+        ];
+        for (i, route) in routes.iter().enumerate() {
+            assert_eq!(hex::encode(route.release.commitment()), TYPED[i]);
+            route.warm(&store, &mut pool, 31 + i as u8).unwrap();
+        }
+        assert!(pool.local_selection().is_none());
+
+        let floor = if write {
+            let mut journal = CellAdoptionOwnerV1::create(&db, &policy).unwrap();
+            let mut head = journal.snapshot().unwrap();
+            for (i, route) in routes.iter().enumerate() {
+                let version = route.release.version();
+                journal
+                    .observe_candidate(version, head.selected(), CellCandidateEvidenceV1::default())
+                    .unwrap();
+                let n = i as u8;
+                head = journal
+                    .decide(
+                        [1 + n; 32],
+                        &head,
+                        CellAdoptionActionV1::Adopt,
+                        version.commitment(),
+                        [51 + n; 64],
+                    )
+                    .unwrap()
+                    .after()
+                    .clone();
+                let prior = pool.local_selection();
+                let ticket = route.select(&mut pool, prior, [33 + n; 32]);
+                let live = route
+                    .infer(
+                        &pool,
+                        ticket,
+                        [35 + n; 32],
+                        choice(&mut journal, &head),
+                        &calls,
+                    )
+                    .unwrap();
+                scores.push(live.score_sha256);
+                fs::write(root.join(format!("{i}.cts1")), route.release.encode()).unwrap();
+            }
+            assert_eq!(head.selected(), Some(b));
+            let reverted = journal
+                .decide([3; 32], &head, CellAdoptionActionV1::Rollback, a, [53; 64])
+                .unwrap();
+            let floor = journal.snapshot().unwrap();
+            assert_eq!(reverted.after(), &floor);
+            // Exit in the handoff interval, before replacing B's local hint.
+            assert_eq!(pool.release_selection().unwrap().version(), b);
+            assert_eq!(calls.get(), 2);
+            fs::write(&checkpoint, floor.encode()).unwrap();
+            floor
+        } else {
+            let bytes = fs::read(&checkpoint).unwrap();
+            assert_eq!(digest(&bytes), FLOOR_SHA256);
+            let floor = CellAdoptionSnapshotV1::decode(&bytes).unwrap();
+            assert_eq!(floor.revision(), 3);
+            assert_eq!(floor.selected(), Some(a));
+            let mut journal = CellAdoptionOwnerV1::open(&db, &policy, &floor).unwrap();
+            assert_eq!(journal.snapshot().unwrap(), floor);
+            let ticket = routes[0].select(&mut pool, None, [37; 32]);
+            let current = routes[0]
+                .infer(
+                    &pool,
+                    ticket,
+                    [38; 32],
+                    choice(&mut journal, &floor),
+                    &calls,
+                )
+                .unwrap();
+            scores.push(current.score_sha256);
+            let task = [39; 32];
+            let pins = routes[1].pins();
+            let end = deadline();
+            let live = AtomicBool::new(false);
+            let history = pool
+                .admit_local_release_snapshot(task, &releases[1], &pins, LIMITS, end, &live)
+                .unwrap();
+            let refused =
+                history.with_adopted_version(task, &pins, choice(&mut journal, &floor), |_| {
+                    calls.set(calls.get() + 1)
+                });
+            assert!(matches!(
+                refused,
+                Err(CellErrorV1::Invalid("adoption selected use snapshot"))
+            ));
+            blocked += 1;
+            assert_eq!(calls.get(), 1);
+            let old = history
+                .with_local(task, &pins, |view| {
+                    historical += 1;
+                    check(&view, &releases[1], 1);
+                    let mut buf = [0; PARAMS * 4];
+                    view.tensors()
+                        .tensor(0, "weights")
+                        .unwrap()
+                        .copy_bytes(0, &mut buf)
+                        .unwrap();
+                    verify_request(&Release::from_verified(1, &buf), 1)
+                })
+                .unwrap();
+            assert!(Instant::now() < end);
+            scores.push(old.score_sha256);
+            assert_eq!(pool.release_selection(), Some(ticket));
+            assert_eq!(journal.snapshot().unwrap(), floor);
+            floor
+        };
+        assert_eq!(floor.selected(), Some(a));
+        assert_eq!(floor.revision(), 3);
+        assert_eq!(floor.policy_digest(), policy.digest());
+        assert_eq!(digest(&floor.encode()), FLOOR_SHA256);
+        assert_eq!((blocked, historical), if write { (0, 0) } else { (1, 1) });
+        assert_eq!(scores, SCORES);
+        println!(
+            "ROLLBACK_PHASE {}",
+            json!({
+                "pid": std::process::id(), "writer": write, "tas1": hex::encode(floor.encode()),
+                "tcv1": [hex::encode(a), hex::encode(b)], "score_sha256": scores,
+                "current_calls": calls.get(), "blocked_current": blocked, "history_calls": historical,
+            })
+        );
+    }
+
+    #[test]
+    fn cached_route_replays_rollback_after_writer_exit() {
+        const PHASE: &str = "TRNM_ROUTE_ROLLBACK_PHASE";
+        assert_eq!(digest(FIXTURE), BLOB);
+        assert_eq!(digest(training(0)), BASE);
+        assert_eq!(digest(training(1)), FIT);
+        if let Ok(phase) = std::env::var(PHASE) {
+            assert!(matches!(phase.as_str(), "write" | "read"));
+            rollback_process(&std::env::current_dir().unwrap(), phase == "write");
+            return;
+        }
+        let dir = tempfile::tempdir().unwrap();
+        fs::set_permissions(dir.path(), fs::Permissions::from_mode(0o700)).unwrap();
+        let mut rows = Vec::new();
+        for phase in ["write", "read"] {
+            let child = Command::new(std::env::current_exe().unwrap())
+                .args([
+                    "adopted::cached_route_replays_rollback_after_writer_exit",
+                    "--exact",
+                    "--nocapture",
+                    "--test-threads=1",
+                ])
+                .env(PHASE, phase)
+                .current_dir(dir.path())
+                .stdout(std::process::Stdio::piped())
+                .stderr(std::process::Stdio::piped())
+                .spawn()
+                .unwrap();
+            let pid = child.id();
+            let output = child.wait_with_output().unwrap();
+            let stdout = String::from_utf8(output.stdout).unwrap();
+            assert!(
+                output.status.success(),
+                "{stdout}\n{}",
+                String::from_utf8_lossy(&output.stderr)
+            );
+            assert_eq!(
+                stdout
+                    .matches("test result: ok. 1 passed; 0 failed")
+                    .count(),
+                1
+            );
+            let mut lines = stdout
+                .lines()
+                .filter_map(|line| line.split_once("ROLLBACK_PHASE "));
+            let row: serde_json::Value = serde_json::from_str(lines.next().unwrap().1).unwrap();
+            assert!(lines.next().is_none());
+            assert_eq!(row["pid"], pid);
+            assert_eq!(row["writer"], phase == "write");
+            assert_eq!(
+                row["tas1"],
+                hex::encode(fs::read(dir.path().join("rollback.tas1")).unwrap())
+            );
+            rows.push(row);
+        }
+        assert_ne!(rows[0]["pid"], rows[1]["pid"]);
+        for field in ["tas1", "tcv1", "score_sha256"] {
+            assert_eq!(rows[0][field], rows[1][field]);
+        }
+        println!(
+            "ROLLBACK_RESTART {}",
+            json!({
+                "fixture": BLOB, "cts1": TYPED, "phases": rows,
+                "distinct_predictions": 2 * (HISTORY + ARCHIVE),
+                "distinct_scores": 2 * CLASSES * (HISTORY + ARCHIVE),
+                "production_activation": false
+            })
+        );
+    }
 }
 
 // All two-provider absences, once per representation. The origin store is
