@@ -277,6 +277,26 @@ impl CellStoreV1 {
         chunks: &[(&CellChunkV1, &[u8])],
         deadline: Option<Instant>,
     ) -> CellResultV1<()> {
+        self.write_chunk_batch(chunks, None, deadline)
+    }
+
+    /// Install the verified manifest and its first contiguous payload batch
+    /// together. The ordinary cache writer still owns admission and COMMIT.
+    pub(super) fn put_retained_prefix_with_deadline(
+        &self,
+        manifest: &CellManifestV1,
+        chunks: &[(&CellChunkV1, &[u8])],
+        deadline: Instant,
+    ) -> CellResultV1<()> {
+        self.write_chunk_batch(chunks, Some(manifest), Some(deadline))
+    }
+
+    fn write_chunk_batch(
+        &self,
+        chunks: &[(&CellChunkV1, &[u8])],
+        prefix: Option<&CellManifestV1>,
+        deadline: Option<Instant>,
+    ) -> CellResultV1<()> {
         require(
             !chunks.is_empty() && chunks.len() <= MAX_CHUNK_COMMIT_BATCH,
             "chunk commit batch bound",
@@ -286,7 +306,40 @@ impl CellStoreV1 {
         for (expected, bytes) in chunks {
             verify_chunk_with_deadline(expected, bytes, deadline)?;
         }
+        let staged = if let Some(manifest) = prefix {
+            check_data_deadline(deadline)?;
+            let pin = manifest.id();
+            let wire = manifest.encode();
+            let decoded = CellManifestV1::decode(&wire)?;
+            require(decoded.id() == pin, "manifest digest")?;
+            let ordered = chunks.iter().map(|(expected, _)| *expected);
+            require(
+                ordered.eq(decoded.chunks().iter().take(chunks.len())),
+                "retained manifest chunk prefix",
+            )?;
+            // Each verified member is at most 4 MiB and the count is at most
+            // eight. Include the manifest wire in the original byte ceiling.
+            let payload: usize = chunks.iter().map(|(_, bytes)| bytes.len()).sum();
+            require(
+                wire.len() + payload <= MAX_CHUNK_COMMIT_BATCH * MAX_CHUNK_BYTES as usize,
+                "retained cache batch bytes",
+            )?;
+            check_data_deadline(deadline)?;
+            Some((pin, wire))
+        } else {
+            None
+        };
         self.write_with_deadline(deadline, |transaction| {
+            if let Some((pin, wire)) = &staged {
+                require(
+                    transaction.execute(
+                        "INSERT INTO cell_manifests_v1(id, wire) VALUES (?1, ?2)
+                         ON CONFLICT(id) DO UPDATE SET wire = excluded.wire",
+                        params![pin.as_slice(), wire.as_slice()],
+                    )? == 1,
+                    "cache manifest write",
+                )?;
+            }
             {
                 let mut statement = transaction.prepare_cached(
                     "INSERT INTO cell_chunks_v1(hash, bytes) VALUES (?1, ?2)

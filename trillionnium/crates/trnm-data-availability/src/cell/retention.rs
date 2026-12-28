@@ -883,11 +883,6 @@ impl CellRetentionStoreV1 {
         let row = self.required_row(operation)?;
         require(row.status == 1, "retention unavailable")?;
         self.verify_payload(&row, deadline)?;
-        cache.put_manifest_with_deadline(
-            row.contract.manifest.id(),
-            &row.contract.manifest.encode(),
-            Some(deadline),
-        )?;
         self.arena.seek(SeekFrom::Start(row.offset))?;
         // required_row validates chunk_bytes and every actual chunk length.
         // Bound buffered payloads by the existing maximum chunk size, and each
@@ -895,7 +890,8 @@ impl CellRetentionStoreV1 {
         // Cache batches committed before a later error are not rolled back.
         let batch_len = MAX_CHUNK_COMMIT_BATCH
             .min((MAX_CHUNK_BYTES / row.contract.manifest.chunk_bytes()) as usize);
-        for chunks in row.contract.manifest.chunks().chunks(batch_len) {
+        let manifest = &row.contract.manifest;
+        for (index, chunks) in manifest.chunks().chunks(batch_len).enumerate() {
             let mut payloads = Vec::with_capacity(chunks.len());
             for chunk in chunks {
                 check_deadline(deadline)?;
@@ -908,7 +904,13 @@ impl CellRetentionStoreV1 {
                 .zip(&payloads)
                 .map(|(chunk, bytes)| (chunk, bytes.as_slice()))
                 .collect();
-            cache.put_chunk_batch_with_deadline(&batch, Some(deadline))?;
+            if index == 0 {
+                // There is no useful manifest-only cache prefix on failure.
+                // Retention state and all later batch boundaries stay intact.
+                cache.put_retained_prefix_with_deadline(manifest, &batch, deadline)?;
+            } else {
+                cache.put_chunk_batch_with_deadline(&batch, Some(deadline))?;
+            }
         }
         cache.verify_complete_until(&row.contract.manifest, deadline)?;
         self.readback(&row)

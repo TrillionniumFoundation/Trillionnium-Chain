@@ -174,6 +174,89 @@ fn while_cache_writer_locked<T: Send>(
 }
 
 #[test]
+fn retained_prefix_first_batch_quota_failure_leaves_no_manifest_after_reopen() {
+    let dir = tempfile::tempdir().unwrap();
+    let (source, manifest, _) = material(dir.path(), 37_000);
+    let mut retention =
+        CellRetentionStoreV1::create(&dir.path().join("retained"), config(1, 65_536)).unwrap();
+    retention.reserve(contract(1, &manifest)).unwrap();
+    let original = retention.acknowledge([1; 32], &source, deadline()).unwrap();
+    let path = dir.path().join("target.sqlite");
+    let mut finite = cache_config();
+    finite.max_chunk_rows = 1;
+    let target = CellStoreV1::open(&path, finite).unwrap();
+    let before = target.cache_usage().unwrap();
+    assert!(matches!(
+        retention.populate_cache([1; 32], &target, deadline()),
+        Err(CellErrorV1::CacheQuotaExceeded)
+    ));
+    drop(target);
+    let reopened = CellStoreV1::open_read_only(&path).unwrap();
+    assert_eq!(reopened.cache_usage().unwrap(), before);
+    assert_eq!(reopened.manifest(manifest.id()).unwrap(), None);
+    assert_eq!(retention.verify([1; 32], deadline()).unwrap(), original);
+}
+
+#[test]
+fn retained_prefix_later_failure_preserves_first_batch_across_reopen() {
+    let dir = tempfile::tempdir().unwrap();
+    let size = (MAX_CHUNK_COMMIT_BATCH + 1) * 16_384;
+    let (source, manifest, bytes) = material(dir.path(), size);
+    let mut retention =
+        CellRetentionStoreV1::create(&dir.path().join("retained"), config(1, 262_144)).unwrap();
+    retention.reserve(contract(1, &manifest)).unwrap();
+    let original = retention.acknowledge([1; 32], &source, deadline()).unwrap();
+    let path = dir.path().join("prefix.sqlite");
+    let mut finite = cache_config();
+    finite.max_chunk_rows = MAX_CHUNK_COMMIT_BATCH as u64;
+    let target = CellStoreV1::open(&path, finite).unwrap();
+    assert!(matches!(
+        retention.populate_cache([1; 32], &target, deadline()),
+        Err(CellErrorV1::CacheQuotaExceeded)
+    ));
+    drop(target);
+    let reopened = CellStoreV1::open_read_only(&path).unwrap();
+    let usage = reopened.cache_usage().unwrap();
+    assert_eq!(usage.chunk_rows, MAX_CHUNK_COMMIT_BATCH as u64);
+    assert_eq!(usage.manifest_rows, 1);
+    let restored = reopened.manifest(manifest.id()).unwrap().unwrap();
+    assert_eq!(restored, manifest);
+    for (index, chunk) in manifest.chunks().iter().enumerate() {
+        let stored = reopened.chunk(chunk.sha256).unwrap();
+        if index < MAX_CHUNK_COMMIT_BATCH {
+            let start = index * 16_384;
+            assert_eq!(stored.unwrap(), bytes[start..start + 16_384]);
+        } else {
+            assert_eq!(stored, None);
+        }
+    }
+    let retry = CellStoreV1::open(&dir.path().join("retry.sqlite"), cache_config()).unwrap();
+    let result = retention
+        .populate_cache([1; 32], &retry, deadline())
+        .unwrap();
+    assert_eq!(result, original);
+    retry.verify_complete(&manifest).unwrap();
+}
+
+#[test]
+fn retained_prefix_requires_ordered_members_and_original_deadline() {
+    let dir = tempfile::tempdir().unwrap();
+    let (_, manifest, bytes) = material(dir.path(), 37_000);
+    let target = CellStoreV1::open(&dir.path().join("target.sqlite"), cache_config()).unwrap();
+    let before = target.cache_usage().unwrap();
+    let first = (&manifest.chunks()[0], &bytes[..16_384]);
+    let second = (&manifest.chunks()[1], &bytes[16_384..32_768]);
+    assert!(matches!(
+        target.put_retained_prefix_with_deadline(&manifest, &[second, first], deadline()),
+        Err(CellErrorV1::Invalid("retained manifest chunk prefix"))
+    ));
+    assert!(target
+        .put_retained_prefix_with_deadline(&manifest, &[first], Instant::now())
+        .is_err());
+    assert_eq!(target.cache_usage().unwrap(), before);
+}
+
+#[test]
 fn retention_population_preserves_original_deadline_during_cache_writer_contention() {
     let dir = tempfile::tempdir().unwrap();
     let (source, manifest, _) = material(dir.path(), 5000);
