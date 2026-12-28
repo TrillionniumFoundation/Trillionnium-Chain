@@ -4033,6 +4033,77 @@
     "unchanged_pinned_blob_count": 3876,
     "whole_chain_native_qualification": false
   },
+  "current_source_transition_20261228_v27": {
+    "added_pinned_blobs": {
+      "config/pon/joint-consensus-current-source-v6.json": {
+        "bytes": 10339,
+        "git_blob": "953ad5ca0c8728fc9180a7e1665af37563fcd016",
+        "sha256": "5d1119b585dfab2bb9a370d80bec569bb894df48bcd3435c109370a84e783812"
+      },
+      "config/pon/joint-consensus-current-source-v7.json": {
+        "bytes": 10339,
+        "git_blob": "0f1da76d9cf8d71a0b50398b1a6af7514e633c66",
+        "sha256": "94462e5c295ab3ebf7ef09edc3d09a2a7f3c9b5af83e7c22b2cc904bd579b130"
+      }
+    },
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      "formal/pon-nakamoto-v1/joint_consensus_qualification.py": {
+        "current": {
+          "bytes": 34308,
+          "git_blob": "e0b017ccda688e3fb336ad49a04256df643d1530",
+          "sha256": "c68ff525311813b2534c1e157b0afcf5aaec755210d89407ae6be550b749dc84"
+        },
+        "previous": {
+          "bytes": 30063,
+          "git_blob": "ef2081f495a2d56ee14d529b98066b247823df46",
+          "sha256": "db51b187a5a5026a1895bbef35eca8adbbe92ba9522323176994decc55a626b2"
+        }
+      },
+      "formal/pon-nakamoto-v1/test_joint_consensus_qualification.py": {
+        "current": {
+          "bytes": 76576,
+          "git_blob": "f60c057c7131eb232e7d43dbbe930de72fd48fb9",
+          "sha256": "9964ccf8024ac3bf017336b1042a62d0334145045f5639f88e9f13dd2b57ccd4"
+        },
+        "previous": {
+          "bytes": 65487,
+          "git_blob": "07a9f5e600c61b948ff3403e4cea784177d69fe0",
+          "sha256": "ba39cf8a66332393864d0afc212f15ae407d364787de00936c6b642c2fa67a32"
+        }
+      },
+      "scripts/ci/ci_job.sh": {
+        "current": {
+          "bytes": 47615,
+          "git_blob": "aa229822f4dac246af6123bf0b456b5120e1dad6",
+          "sha256": "f5ded385a0affb42b51ca32718c121c41a1af99e32e7052c5d8eea4c2bee930e"
+        },
+        "previous": {
+          "bytes": 47615,
+          "git_blob": "60958183c327e49dbc6b85b70b55017c83220fb3",
+          "sha256": "c83332a42af0bcadde2e97d2ec0fb0dd10ec8fe77da862608034d825868e4033"
+        }
+      }
+    },
+    "exact_required_path_relocation": null,
+    "previous_corpus": {
+      "bytes": 964107,
+      "git_blob": "fc522c4e047de1bf10641e546de81f6876b6c57c",
+      "sha256": "652b342d31123f8422dd8836c92c9f26162a4eace77b4219c845a2991e48c824"
+    },
+    "previous_required_path_count": 3782,
+    "previous_source_commit": "efaf3be1d14b613b69c51746541717fb05817d52",
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "required_path_additions": [
+      "config/pon/joint-consensus-current-source-v6.json",
+      "config/pon/joint-consensus-current-source-v7.json"
+    ],
+    "required_path_count": 3784,
+    "schema": "trnm-pq-reviewed-current-source-transition-v3",
+    "unchanged_pinned_blob_count": 3875,
+    "whole_chain_native_qualification": false
+  },
   "deadline_native_crypto_refinement": {
     "allow_legacy_fallback": false,
     "default_profile_migrated": false,
@@ -4279,6 +4350,8 @@
     "config/pon/joint-consensus-current-source-v3.json": "d324e7b8ab1bbc380ecd92cf7b96e6ffd639bf70",
     "config/pon/joint-consensus-current-source-v4.json": "d4ae2f41c08e4443e12342622ea7ee3452ce3fa1",
     "config/pon/joint-consensus-current-source-v5.json": "0229736e638ecb890582b739fa80b655837538f5",
+    "config/pon/joint-consensus-current-source-v6.json": "953ad5ca0c8728fc9180a7e1665af37563fcd016",
+    "config/pon/joint-consensus-current-source-v7.json": "0f1da76d9cf8d71a0b50398b1a6af7514e633c66",
     "config/pon/joint-consensus-qualification-v1.json": "26a25d12b2b4421e575e37498fcaaf01ea69cec2",
     "config/pon/ledger-v1.json": "f7d8dba05cd0267b716834d76774a7ce94a1276b",
     "config/pon/local-resource-owner-v1.json": "e8abd03d071cb6b6a82bf23974e19a08ae470de9",
@@ -6388,7 +6461,7 @@
     "formal/pon-nakamoto-v1/fixed_success_query_frontier.py": "c61925ed5127c01561b2f8c1355e01fed940e40a",
     "formal/pon-nakamoto-v1/fixtures/native-collector-e4abb172.py.raw": "421b10241820580efcdabc692ccb1f6dd27b6586",
     "formal/pon-nakamoto-v1/ghostdag_order_reference.py": "ff3c8476f014090ab937df5e6cf008f118b8501c",
-    "formal/pon-nakamoto-v1/joint_consensus_qualification.py": "ef2081f495a2d56ee14d529b98066b247823df46",
+    "formal/pon-nakamoto-v1/joint_consensus_qualification.py": "e0b017ccda688e3fb336ad49a04256df643d1530",
     "formal/pon-nakamoto-v1/joint_production_tail_v1.py": "4b7818c7b95e4c12f396ad5e7ee8621b8c1b8955",
     "formal/pon-nakamoto-v1/ledger.py": "ea90d7df31a6765302d59ae53a86ed5486dc7618",
     "formal/pon-nakamoto-v1/llm_adapter_contract.py": "02691b70446440bb7804aed84413a0e7662ae378",
@@ -6445,7 +6518,7 @@
     "formal/pon-nakamoto-v1/test_dynamic_participation_v1.py": "a61a633231786c8b7fa33ec1e6d60fddbde85804",
     "formal/pon-nakamoto-v1/test_fixed_success_query_frontier.py": "606daf980e08058f747aa5e8238aec07760989a6",
     "formal/pon-nakamoto-v1/test_ghostdag_order_reference.py": "a469fa5192603b771eb773e89e1fbdd5a14cdf82",
-    "formal/pon-nakamoto-v1/test_joint_consensus_qualification.py": "07a9f5e600c61b948ff3403e4cea784177d69fe0",
+    "formal/pon-nakamoto-v1/test_joint_consensus_qualification.py": "f60c057c7131eb232e7d43dbbe930de72fd48fb9",
     "formal/pon-nakamoto-v1/test_joint_production_tail_v1.py": "0f23426d4d9a7e14760502d42a1ece24f977756e",
     "formal/pon-nakamoto-v1/test_joint_resource_competition_campaign.py": "5efda4aacedb0e1aa8ea2accacaaeca15c4e3150",
     "formal/pon-nakamoto-v1/test_model_release_root.py": "8e42e810e40f195175edfcb0953b1410d08cc009",
@@ -6714,7 +6787,7 @@
     "scripts/ci/check_public_readiness_evidence.py": "bf35f8a1ca128b1e6d4cf315f37d0be02405110f",
     "scripts/ci/check_sqlite_build_requalification.py": "568f4b9a00235a69f48d63a517a0fb2910fe9653",
     "scripts/ci/check_w1_native_roster.py": "3dbbb1cd5475ef2f776848882eb069ea488d89d2",
-    "scripts/ci/ci_job.sh": "60958183c327e49dbc6b85b70b55017c83220fb3",
+    "scripts/ci/ci_job.sh": "aa229822f4dac246af6123bf0b456b5120e1dad6",
     "scripts/ci/ci_observation.py": "9ee54850767a1fce3848483660860dd8d976c777",
     "scripts/ci/collect_pinned_codeql_metadata_v1.py": "bd4b98f504ad756d09b2176367cec691bb5e2091",
     "scripts/ci/fixtures/collected-unit-empty-v1/original-b23c0ef8/.github/workflows/pon-history-epoch-v1-native.yml": "4407770349745a3e1d3cc0ad0a1fd0e63fc12ca4",
@@ -11831,7 +11904,9 @@
     "config/pon/hia-current-cargo-graph-v56.json",
     "hia/qualification/current-cargo-graph-v56/normalized-graphs.json.gz",
     "scripts/ci/hia_exact_ci_graph_v56.py",
-    "scripts/ci/test_hia_exact_ci_graph_v56.py"
+    "scripts/ci/test_hia_exact_ci_graph_v56.py",
+    "config/pon/joint-consensus-current-source-v6.json",
+    "config/pon/joint-consensus-current-source-v7.json"
   ],
   "schema": "trnm-pq-cross-branch-corpus-v1",
   "source_composition": {
