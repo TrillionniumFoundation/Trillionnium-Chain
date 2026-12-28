@@ -369,14 +369,10 @@ impl CellStoreV1 {
         self.put_manifest_chunk_batch_with_deadline(entries, Some(deadline))
     }
 
-    /// Atomically cache a bounded set of complete single-chunk cells. All
-    /// manifest pins and full payloads are checked before taking the writer
-    /// permit; a later member or quota failure cannot publish a prefix.
-    pub(super) fn put_manifest_chunk_batch_with_deadline(
-        &self,
+    fn checked_single_chunk_cells(
         cells: &[(CellDigestV1, &[u8], &[u8])],
         deadline: Option<Instant>,
-    ) -> CellResultV1<()> {
+    ) -> CellResultV1<Vec<CellManifestV1>> {
         check_data_deadline(deadline)?;
         require(
             !cells.is_empty() && cells.len() <= MAX_CHUNK_COMMIT_BATCH,
@@ -407,6 +403,69 @@ impl CellStoreV1 {
             verify_chunk_with_deadline(&manifest.chunks()[0], payload, deadline)?;
             manifests.push(manifest);
         }
+        Ok(manifests)
+    }
+
+    /// Keep all CRP1 prefix checks on one read-only cache generation.
+    /// The caller finishes the arena reads first and drops the view before
+    /// rechecking the catalog. No write-capable connection is admitted here.
+    pub(super) fn codeword_snapshot(
+        &self,
+        deadline: Instant,
+    ) -> CellResultV1<rusqlite::Transaction<'_>> {
+        check_data_deadline(Some(deadline))?;
+        require(
+            self.read_only,
+            "codeword observation requires read-only cache",
+        )?;
+        Ok(rusqlite::Transaction::new_unchecked(
+            &self.connection,
+            rusqlite::TransactionBehavior::Deferred,
+        )?)
+    }
+
+    pub(super) fn cached_codeword_matches(
+        &self,
+        entries: &[(CellDigestV1, &[u8], &[u8])],
+        deadline: Instant,
+    ) -> CellResultV1<bool> {
+        check_data_deadline(Some(deadline))?;
+        require(
+            self.read_only && !self.connection.is_autocommit(),
+            "codeword observation needs active read-only snapshot",
+        )?;
+        let manifests = Self::checked_single_chunk_cells(entries, Some(deadline))?;
+        for ((pinned, wire, payload), manifest) in entries.iter().zip(manifests) {
+            check_data_deadline(Some(deadline))?;
+            let Some(current) = self.manifest_with_deadline(*pinned, Some(deadline))? else {
+                return Ok(false);
+            };
+            require(
+                current == manifest && current.encode().as_slice() == *wire,
+                "codeword cache manifest changed",
+            )?;
+            let hash = manifest.chunks()[0].sha256;
+            let Some(bytes) = self.chunk_with_deadline(hash, Some(deadline))? else {
+                return Ok(false);
+            };
+            require(
+                bytes.as_slice() == *payload,
+                "codeword cache payload changed",
+            )?;
+        }
+        check_data_deadline(Some(deadline))?;
+        Ok(true)
+    }
+
+    /// Atomically cache a bounded set of complete single-chunk cells. All
+    /// manifest pins and full payloads are checked before taking the writer
+    /// permit; a later member or quota failure cannot publish a prefix.
+    pub(super) fn put_manifest_chunk_batch_with_deadline(
+        &self,
+        cells: &[(CellDigestV1, &[u8], &[u8])],
+        deadline: Option<Instant>,
+    ) -> CellResultV1<()> {
+        let manifests = Self::checked_single_chunk_cells(cells, deadline)?;
         self.write_with_deadline(deadline, |transaction| {
             let mut write_manifest = transaction.prepare_cached(
                 "INSERT INTO cell_manifests_v1(id, wire) VALUES (?1, ?2)

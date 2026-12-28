@@ -245,6 +245,36 @@ impl CellRetainedShardPlanV1 {
         request: CellRetainedShardPlanRequestV1,
         deadline: Instant,
     ) -> CellResultV1<Self> {
+        Self::derive::<false>(catalog, cache, request, deadline).map(|(plan, _)| plan)
+    }
+
+    /// Count complete consecutive six-slot groups in one existing read-only
+    /// cache snapshot, in canonical CRP1 order. A count below the original
+    /// request's funding row count is the zero-based first unconfirmed group.
+    /// Missing original source data is an error, not an empty prefix.
+    ///
+    /// Recheck the full protected catalog, physical originals and descriptors,
+    /// even after a gap. The mutable catalog reference serves the arena reader.
+    /// No plan file, write permit, provider ACK or recovery authority is issued.
+    /// The count is an observation only. Never skip a subsequent write or
+    /// authorize publication on its basis.
+    pub fn cached_codeword_prefix(
+        catalog: &mut CellVersionRetentionStoreV3,
+        cache: &CellStoreV1,
+        request: CellRetainedShardPlanRequestV1,
+        deadline: Instant,
+    ) -> CellResultV1<usize> {
+        let (_, prefix) = Self::derive::<true>(catalog, cache, request, deadline)?;
+        check(deadline)?;
+        Ok(prefix)
+    }
+
+    fn derive<const OBSERVE: bool>(
+        catalog: &mut CellVersionRetentionStoreV3,
+        cache: &CellStoreV1,
+        request: CellRetainedShardPlanRequestV1,
+        deadline: Instant,
+    ) -> CellResultV1<(Self, usize)> {
         check(deadline)?;
         require(
             request.operation != [0; 32] && (1..=16).contains(&request.maximum_repairs_per_slot),
@@ -307,11 +337,28 @@ impl CellRetainedShardPlanV1 {
         }
         for root in &source.roots {
             check(deadline)?;
-            catalog.populate_cache(root.operation, cache, deadline)?;
+            if OBSERVE {
+                catalog.verify_version(root.operation, deadline)?;
+            } else {
+                catalog.populate_cache(root.operation, cache, deadline)?;
+            }
         }
+        let snapshot = if OBSERVE {
+            Some(cache.codeword_snapshot(deadline)?)
+        } else {
+            None
+        };
+        let mut prefix = 0;
         let mut chunks = Vec::with_capacity(source.chunks);
         for manifest in &source.manifests {
             check(deadline)?;
+            if OBSERVE {
+                let current = cache
+                    .manifest_with_deadline(manifest.id(), Some(deadline))?
+                    .ok_or(CellErrorV1::Unavailable)?;
+                require(&current == manifest, "codeword original manifest changed")?;
+                cache.verify_complete_until(manifest, deadline)?;
+            }
             let pinned =
                 CellRs46ManifestBindingV1::new(manifest, manifest.id(), manifest.context())?;
             for (index, chunk) in manifest.chunks().iter().enumerate() {
@@ -366,13 +413,27 @@ impl CellRetainedShardPlanV1 {
                     let contract = &slots[slot];
                     (contract, contract.operation(), wires[slot].as_slice())
                 });
-                CellRs46ShardProviderV1::cache_shard_batch(&staged, cache, deadline)?;
+                if OBSERVE {
+                    if prefix == chunks.len()
+                        && CellRs46ShardProviderV1::cached_shard_batch_matches(
+                            &staged, cache, deadline,
+                        )?
+                    {
+                        prefix += 1;
+                    }
+                } else {
+                    CellRs46ShardProviderV1::cache_shard_batch(&staged, cache, deadline)?;
+                }
                 chunks.push(CellRetainedShardChunkV1 {
                     manifest: pinned.manifest_id(),
                     index: index as u32,
                     slots,
                 });
             }
+        }
+        if let Some(view) = snapshot {
+            view.commit()?;
+            check(deadline)?;
         }
         let value = Self {
             operation: request.operation,
@@ -390,7 +451,7 @@ impl CellRetainedShardPlanV1 {
             value.encode().len() <= MAX_CELL_RETAINED_SHARD_PLAN_BYTES_V1,
             "retained shard plan metadata capacity",
         )?;
-        Ok(value)
+        Ok((value, prefix))
     }
 
     fn validate(&self, deadline: Instant) -> CellResultV1<()> {

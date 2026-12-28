@@ -436,3 +436,165 @@ fn retained_shard_plan_namespace_pins_and_actual_immutable_file_are_checked() {
 
 #[path = "shard_plan_capacity.rs"]
 mod capacity;
+
+#[test]
+fn retained_shard_plan_read_only_prefix_survives_unpublished_retry_and_reopen() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("prefix.sqlite");
+    let output = dir.path().join("unpublished.crp1");
+    let owner = dir.path().join("catalog");
+    let store_config = config(16);
+    let mut catalog = CellVersionRetentionStoreV3::create(&owner, store_config.clone()).unwrap();
+    // Two original cells and exactly one six-slot group can fit. The second
+    // group hits the ordinary quota and may not publish any partial result.
+    let writable = CellStoreV1::open(
+        &path,
+        CellCacheConfigV4 {
+            max_database_bytes: 64 << 20,
+            max_logical_bytes: 32 << 20,
+            max_chunk_rows: 8,
+            max_manifest_rows: 8,
+        },
+    )
+    .unwrap();
+    let contract = make_contract(&writable, 1);
+    acknowledge(&mut catalog, &contract, &writable);
+    let original = request(&catalog, 2);
+    let anchor = original.expected_catalog;
+    drop(writable);
+    let empty = CellStoreV1::open_read_only(&path).unwrap();
+    assert_eq!(
+        CellRetainedShardPlanV1::cached_codeword_prefix(
+            &mut catalog,
+            &empty,
+            original.clone(),
+            deadline(),
+        )
+        .unwrap(),
+        0
+    );
+    drop(empty);
+    let writable = CellStoreV1::open(
+        &path,
+        CellCacheConfigV4 {
+            max_database_bytes: 64 << 20,
+            max_logical_bytes: 32 << 20,
+            max_chunk_rows: 8,
+            max_manifest_rows: 8,
+        },
+    )
+    .unwrap();
+    assert!(matches!(
+        CellRetainedShardPlanFileV1::create(
+            &output,
+            &mut catalog,
+            &writable,
+            original.clone(),
+            deadline(),
+        ),
+        Err(CellErrorV1::CacheQuotaExceeded)
+    ));
+    let usage = writable.cache_usage().unwrap();
+    assert_eq!((usage.manifest_rows, usage.chunk_rows), (8, 8));
+    assert!(!output.exists());
+    // The original first group is already complete. This separate attempt
+    // has an expired deadline on entry and cannot publish a plan or extend it.
+    let expired = Instant::now();
+    assert!(matches!(
+        CellRetainedShardPlanFileV1::create(
+            &output,
+            &mut catalog,
+            &writable,
+            original.clone(),
+            expired,
+        ),
+        Err(CellErrorV1::Invalid("retained shard plan deadline"))
+    ));
+    assert_eq!(writable.cache_usage().unwrap(), usage);
+    drop(writable);
+    drop(catalog);
+
+    let mut catalog = CellVersionRetentionStoreV3::open(&owner, store_config, anchor).unwrap();
+    let reader = CellStoreV1::open_read_only(&path).unwrap();
+    assert!(matches!(
+        CellRetainedShardPlanV1::cached_codeword_prefix(
+            &mut catalog,
+            &reader,
+            original.clone(),
+            expired,
+        ),
+        Err(CellErrorV1::Invalid("retained shard plan deadline"))
+    ));
+    for _ in 0..2 {
+        assert_eq!(
+            CellRetainedShardPlanV1::cached_codeword_prefix(
+                &mut catalog,
+                &reader,
+                original.clone(),
+                deadline(),
+            )
+            .unwrap(),
+            1
+        );
+        assert_eq!(reader.cache_usage().unwrap(), usage);
+        assert_eq!(catalog.anchor(deadline()).unwrap(), anchor);
+        assert!(!output.exists());
+    }
+}
+
+#[test]
+fn retained_shard_plan_read_only_prefix_confirms_all_reopened_codewords() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("complete.sqlite");
+    let output = dir.path().join("complete.crp1");
+    let mut catalog =
+        CellVersionRetentionStoreV3::create(&dir.path().join("catalog"), config(16)).unwrap();
+    let writer = cache(&path);
+    let contract = make_contract(&writer, 1);
+    acknowledge(&mut catalog, &contract, &writer);
+    let original = request(&catalog, 2);
+    let file = CellRetainedShardPlanFileV1::create(
+        &output,
+        &mut catalog,
+        &writer,
+        original.clone(),
+        deadline(),
+    )
+    .unwrap();
+    let expected = file.plan().chunks().len();
+    let pin = file.commitment();
+    let usage = writer.cache_usage().unwrap();
+    assert_eq!(expected, 2);
+    assert!(matches!(
+        CellRetainedShardPlanV1::cached_codeword_prefix(
+            &mut catalog,
+            &writer,
+            original.clone(),
+            deadline(),
+        ),
+        Err(CellErrorV1::Invalid(
+            "codeword observation requires read-only cache"
+        ))
+    ));
+    drop(file);
+    drop(writer);
+    let reader = CellStoreV1::open_read_only(&path).unwrap();
+    assert_eq!(
+        CellRetainedShardPlanV1::cached_codeword_prefix(
+            &mut catalog,
+            &reader,
+            original,
+            deadline(),
+        )
+        .unwrap(),
+        expected
+    );
+    assert_eq!(reader.cache_usage().unwrap(), usage);
+    let file = CellRetainedShardPlanFileV1::open(&output, pin, deadline()).unwrap();
+    assert_eq!(
+        file.read_current(&catalog, 10, deadline())
+            .unwrap()
+            .commitment(),
+        pin
+    );
+}
