@@ -2241,12 +2241,17 @@ def main():
     worker.add_argument('--artifact')
     worker.add_argument('--parent-step-input')
     worker.add_argument('--expected-parent-step-input')
-    # Existing ledger-only commands need no parent-step or model module graph.
-    ledger_only = len(sys.argv) > 1 and sys.argv[1] in (
-        'trial-ledger-init', 'trial-ledger-inspect', 'trial-ledger-reconcile', 'cpu-runtime-check')
-    if not ledger_only:
+    # Only an explicit parent-step command needs its optional parser graph.
+    # Ordinary run, _child and top-level help must not import unrelated parent
+    # workflows. A parent-step _child loads its implementation in child().
+    command_args = sys.argv[1:]
+    if command_args[:1] == ['--']:
+        command_args = command_args[1:]
+    if command_args[:1] == ['parent-step']:
         from llm_runtime_parent_step import add_parser, run as run_parent_step
         add_parser(commands)
+    else:
+        commands.add_parser('parent-step', help='execute an explicit parent-consumption operation')
     args = parser.parse_args()
     if args.command in ('run', '_child', 'parent-step', 'cpu-runtime-check'):
         establish_cpu_offline_policy()

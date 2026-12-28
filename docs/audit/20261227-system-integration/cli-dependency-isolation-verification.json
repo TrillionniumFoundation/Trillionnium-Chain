@@ -1,0 +1,154 @@
+{
+  "schema": "trnm-ordinary-cpu-cli-dependency-verification-v1",
+  "source_parent": "a1dfdcccf1d3491b88405e209fb63ec4f62780c1",
+  "source_binding": "exact changed file bytes on the named parent; a post-commit receipt is kept separately",
+  "source_files": {
+    "scripts/llm_runtime_pilot.py": {
+      "bytes": 129984,
+      "sha256": "baafd8749a82e52d23392baac8086b5e01d7808c977e3afb353671a670db2fc1"
+    },
+    "scripts/test_llm_runtime_cli_dependencies.py": {
+      "bytes": 4010,
+      "sha256": "e027b1e533fb91038725a3479db89820ad67a1d37507b00b40264e60630730fb"
+    }
+  },
+  "observation_date": "2026-12-28",
+  "before_fix": {
+    "schema": "chain-cli-unrelated-parent-import-before-v1",
+    "commit": "a1dfdcccf1d3491b88405e209fb63ec4f62780c1",
+    "source_sha256": "8ca486212a3f7c65fbb80d815b0abe2676676a7b04e26e34ccca98fbd695ab11",
+    "cases": [
+      {
+        "case": "ordinary_missing_ledger",
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpkvc3ghnf/scripts/llm_runtime_pilot.py\", line 2275, in <module>\n    main()\n  File \"/tmp/tmpkvc3ghnf/scripts/llm_runtime_pilot.py\", line 2248, in main\n    from llm_runtime_parent_step import add_parser, run as run_parent_step\nModuleNotFoundError: No module named 'llm_runtime_parent_step'\n",
+        "output_created": false,
+        "ledger_created": false
+      },
+      {
+        "case": "ordinary_child_missing_plan",
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpkvc3ghnf/scripts/llm_runtime_pilot.py\", line 2275, in <module>\n    main()\n  File \"/tmp/tmpkvc3ghnf/scripts/llm_runtime_pilot.py\", line 2248, in main\n    from llm_runtime_parent_step import add_parser, run as run_parent_step\nModuleNotFoundError: No module named 'llm_runtime_parent_step'\n",
+        "output_created": false,
+        "ledger_created": false
+      },
+      {
+        "case": "top_level_help",
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpkvc3ghnf/scripts/llm_runtime_pilot.py\", line 2275, in <module>\n    main()\n  File \"/tmp/tmpkvc3ghnf/scripts/llm_runtime_pilot.py\", line 2248, in main\n    from llm_runtime_parent_step import add_parser, run as run_parent_step\nModuleNotFoundError: No module named 'llm_runtime_parent_step'\n",
+        "output_created": false,
+        "ledger_created": false
+      }
+    ]
+  },
+  "verification": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_llm_runtime_cli_dependencies",
+      "test_llm_runtime_trial_ledger.TrialLedgerTests.test_ledger_only_cli_uses_only_existing_ledger_modules",
+      "test_llm_runtime_trial_ledger.TrialLedgerTests.test_process_exit_after_reservation_keeps_pending_allowance",
+      "test_llm_runtime_trial_ledger.TrialLedgerTests.test_reconciliation_cli_has_no_current_model_dependency",
+      "test_llm_runtime_trial_replay.TrialLedgerReplayTests.test_current_runner_module_is_not_imported_during_history_readback",
+      "test_llm_runtime_trial_replay.TrialLedgerReplayTests.test_pending_history_can_be_aborted_but_not_completed_with_changed_components"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 5.119988759000989,
+    "stdout": "",
+    "stderr": "test_delimited_parent_command_requires_its_real_implementation (test_llm_runtime_cli_dependencies.RuntimeCliDependencyTests.test_delimited_parent_command_requires_its_real_implementation) ... ok\ntest_explicit_parent_command_requires_its_real_implementation (test_llm_runtime_cli_dependencies.RuntimeCliDependencyTests.test_explicit_parent_command_requires_its_real_implementation) ... ok\ntest_ordinary_child_reaches_missing_plan_refusal_without_parent_modules (test_llm_runtime_cli_dependencies.RuntimeCliDependencyTests.test_ordinary_child_reaches_missing_plan_refusal_without_parent_modules) ... ok\ntest_ordinary_run_reaches_missing_authority_refusal_without_parent_modules (test_llm_runtime_cli_dependencies.RuntimeCliDependencyTests.test_ordinary_run_reaches_missing_authority_refusal_without_parent_modules) ... ok\ntest_parent_child_requires_its_real_implementation (test_llm_runtime_cli_dependencies.RuntimeCliDependencyTests.test_parent_child_requires_its_real_implementation) ... ok\ntest_top_level_help_loads_no_optional_parent_workflow (test_llm_runtime_cli_dependencies.RuntimeCliDependencyTests.test_top_level_help_loads_no_optional_parent_workflow) ... ok\ntest_ledger_only_cli_uses_only_existing_ledger_modules (test_llm_runtime_trial_ledger.TrialLedgerTests.test_ledger_only_cli_uses_only_existing_ledger_modules) ... ok\ntest_process_exit_after_reservation_keeps_pending_allowance (test_llm_runtime_trial_ledger.TrialLedgerTests.test_process_exit_after_reservation_keeps_pending_allowance) ... ok\ntest_reconciliation_cli_has_no_current_model_dependency (test_llm_runtime_trial_ledger.TrialLedgerTests.test_reconciliation_cli_has_no_current_model_dependency) ... ok\ntest_current_runner_module_is_not_imported_during_history_readback (test_llm_runtime_trial_replay.TrialLedgerReplayTests.test_current_runner_module_is_not_imported_during_history_readback) ... ok\ntest_pending_history_can_be_aborted_but_not_completed_with_changed_components (test_llm_runtime_trial_replay.TrialLedgerReplayTests.test_pending_history_can_be_aborted_but_not_completed_with_changed_components) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 4.782s\n\nOK\n"
+  },
+  "initial_fixture_failure_retained": {
+    "schema": "chain-cli-dependency-test-observation-v1",
+    "source": "actual local unittest invocation, tool chunk 06b7a7",
+    "command": "python -B -m unittest -v test_llm_runtime_cli_dependencies",
+    "tests_run": 5,
+    "failures": 1,
+    "errors": 0,
+    "failing_case": "test_ordinary_run_reaches_missing_authority_refusal_without_parent_modules",
+    "observed_error": "ModuleNotFoundError: No module named 'llm_runtime_assessment'",
+    "cause": "The isolated fixture omitted the ordinary runner's own assessment module.",
+    "correction": "Include the actual unchanged assessment module in the fixture; retain the missing-authority and no-side-effect assertions.",
+    "qualification": false
+  },
+  "qualification": {
+    "ordinary_cli_dependency_isolation_verified": true,
+    "full_pretrained_execution_verified": false,
+    "whole_repository_tests_verified": false,
+    "independent_acceptance": false,
+    "production_activation": false
+  },
+  "initial_validation": {
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_llm_runtime_cli_dependencies",
+      "test_llm_runtime_trial_ledger.TrialLedgerTests.test_ledger_only_cli_uses_only_existing_ledger_modules",
+      "test_llm_runtime_trial_ledger.TrialLedgerTests.test_process_exit_after_reservation_keeps_pending_allowance",
+      "test_llm_runtime_trial_ledger.TrialLedgerTests.test_reconciliation_cli_has_no_current_model_dependency",
+      "test_llm_runtime_trial_replay.TrialLedgerReplayTests.test_current_runner_module_is_not_imported_during_history_readback",
+      "test_llm_runtime_trial_replay.TrialLedgerReplayTests.test_pending_history_can_be_aborted_but_not_completed_with_changed_components"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 7.579956264999055,
+    "stdout": "",
+    "stderr": "test_explicit_parent_command_requires_its_real_implementation (test_llm_runtime_cli_dependencies.RuntimeCliDependencyTests.test_explicit_parent_command_requires_its_real_implementation) ... ok\ntest_ordinary_child_reaches_missing_plan_refusal_without_parent_modules (test_llm_runtime_cli_dependencies.RuntimeCliDependencyTests.test_ordinary_child_reaches_missing_plan_refusal_without_parent_modules) ... ok\ntest_ordinary_run_reaches_missing_authority_refusal_without_parent_modules (test_llm_runtime_cli_dependencies.RuntimeCliDependencyTests.test_ordinary_run_reaches_missing_authority_refusal_without_parent_modules) ... ok\ntest_parent_child_requires_its_real_implementation (test_llm_runtime_cli_dependencies.RuntimeCliDependencyTests.test_parent_child_requires_its_real_implementation) ... ok\ntest_top_level_help_loads_no_optional_parent_workflow (test_llm_runtime_cli_dependencies.RuntimeCliDependencyTests.test_top_level_help_loads_no_optional_parent_workflow) ... ok\ntest_ledger_only_cli_uses_only_existing_ledger_modules (test_llm_runtime_trial_ledger.TrialLedgerTests.test_ledger_only_cli_uses_only_existing_ledger_modules) ... ok\ntest_process_exit_after_reservation_keeps_pending_allowance (test_llm_runtime_trial_ledger.TrialLedgerTests.test_process_exit_after_reservation_keeps_pending_allowance) ... ok\ntest_reconciliation_cli_has_no_current_model_dependency (test_llm_runtime_trial_ledger.TrialLedgerTests.test_reconciliation_cli_has_no_current_model_dependency) ... ok\ntest_current_runner_module_is_not_imported_during_history_readback (test_llm_runtime_trial_replay.TrialLedgerReplayTests.test_current_runner_module_is_not_imported_during_history_readback) ... ok\ntest_pending_history_can_be_aborted_but_not_completed_with_changed_components (test_llm_runtime_trial_replay.TrialLedgerReplayTests.test_pending_history_can_be_aborted_but_not_completed_with_changed_components) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 7.041s\n\nOK\n"
+  },
+  "real_parent_parser": {
+    "results": [
+      {
+        "args": [
+          "parent-step",
+          "--help"
+        ],
+        "exit_code": 0,
+        "stdout": "usage: llm_runtime_pilot.py parent-step [-h]\n                                        [--initial-setup-profile {canonical-positive-zero-to-caller-peft-A-v2,canonical-positive-zero-to-caller-peft-A-new-task-v2,canonical-positive-zero-answer-eos-balanced-v3,canonical-positive-zero-answer-eos-balanced-new-task-v4,canonical-parent-original-task-observed-execution-v1,canonical-positive-zero-binary-batch-observed-v2,canonical-positive-zero-binary-diverse60-observed-v3}]\n                                        [--parent-material PARENT_MATERIAL]\n                                        [--parent-material-sha256 PARENT_MATERIAL_SHA256]\n                                        [--research-plan RESEARCH_PLAN]\n                                        [--research-plan-sha256 RESEARCH_PLAN_SHA256]\n                                        [--observation-plan OBSERVATION_PLAN]\n                                        [--observation-plan-sha256 OBSERVATION_PLAN_SHA256]\n                                        [--binary-plan BINARY_PLAN]\n                                        [--binary-plan-sha256 BINARY_PLAN_SHA256]\n                                        [--diverse-plan DIVERSE_PLAN]\n                                        [--diverse-plan-sha256 DIVERSE_PLAN_SHA256]\n                                        [--diverse-training-data DIVERSE_TRAINING_DATA]\n                                        [--diverse-training-data-sha256 DIVERSE_TRAINING_DATA_SHA256]\n                                        --materials MATERIALS --plan PLAN\n                                        --expected-plan EXPECTED_PLAN --output\n                                        OUTPUT --attempt-id ATTEMPT_ID\n                                        --parent-contract PARENT_CONTRACT\n                                        --parent-adapter PARENT_ADAPTER\n                                        --parent-artifact PARENT_ARTIFACT\n                                        --expected-contract EXPECTED_CONTRACT\n                                        --expected-parent-adapter\n                                        EXPECTED_PARENT_ADAPTER\n                                        --expected-parent-file-sha256\n                                        EXPECTED_PARENT_FILE_SHA256\n                                        --operation {train,evaluate,readback}\n                                        [--candidate-directory CANDIDATE_DIRECTORY]\n                                        [--expected-candidate-adapter EXPECTED_CANDIDATE_ADAPTER]\n                                        [--expected-candidate-file-sha256 EXPECTED_CANDIDATE_FILE_SHA256]\n                                        [--expected-candidate-record-sha256 EXPECTED_CANDIDATE_RECORD_SHA256]\n                                        [--expected-candidate-result-sha256 EXPECTED_CANDIDATE_RESULT_SHA256]\n\nExplicit parent consumption for the existing pilot, without installation\nauthority. This is one engineering operation, not the five-participant\nexperiment or a selection decision. The caller retains pins and unique attempt\nidentities. No registry, CURRENT writer, generation counter or additional\nsupervisor is owned here. Old-source artifacts deliberately fail the same-\nsource contract check.\n\noptions:\n  -h, --help            show this help message and exit\n  --initial-setup-profile {canonical-positive-zero-to-caller-peft-A-v2,canonical-positive-zero-to-caller-peft-A-new-task-v2,canonical-positive-zero-answer-eos-balanced-v3,canonical-positive-zero-answer-eos-balanced-new-task-v4,canonical-parent-original-task-observed-execution-v1,canonical-positive-zero-binary-batch-observed-v2,canonical-positive-zero-binary-diverse60-observed-v3}\n  --parent-material PARENT_MATERIAL\n  --parent-material-sha256 PARENT_MATERIAL_SHA256\n  --research-plan RESEARCH_PLAN\n  --research-plan-sha256 RESEARCH_PLAN_SHA256\n  --observation-plan OBSERVATION_PLAN\n  --observation-plan-sha256 OBSERVATION_PLAN_SHA256\n  --binary-plan BINARY_PLAN\n  --binary-plan-sha256 BINARY_PLAN_SHA256\n  --diverse-plan DIVERSE_PLAN\n  --diverse-plan-sha256 DIVERSE_PLAN_SHA256\n  --diverse-training-data DIVERSE_TRAINING_DATA\n  --diverse-training-data-sha256 DIVERSE_TRAINING_DATA_SHA256\n  --materials MATERIALS\n  --plan PLAN\n  --expected-plan EXPECTED_PLAN\n  --output OUTPUT\n  --attempt-id ATTEMPT_ID\n  --parent-contract PARENT_CONTRACT\n  --parent-adapter PARENT_ADAPTER\n  --parent-artifact PARENT_ARTIFACT\n  --expected-contract EXPECTED_CONTRACT\n  --expected-parent-adapter EXPECTED_PARENT_ADAPTER\n  --expected-parent-file-sha256 EXPECTED_PARENT_FILE_SHA256\n  --operation {train,evaluate,readback}\n  --candidate-directory CANDIDATE_DIRECTORY\n  --expected-candidate-adapter EXPECTED_CANDIDATE_ADAPTER\n  --expected-candidate-file-sha256 EXPECTED_CANDIDATE_FILE_SHA256\n  --expected-candidate-record-sha256 EXPECTED_CANDIDATE_RECORD_SHA256\n  --expected-candidate-result-sha256 EXPECTED_CANDIDATE_RESULT_SHA256\n",
+        "stderr": ""
+      },
+      {
+        "args": [
+          "--",
+          "parent-step",
+          "--help"
+        ],
+        "exit_code": 0,
+        "stdout": "usage: llm_runtime_pilot.py parent-step [-h]\n                                        [--initial-setup-profile {canonical-positive-zero-to-caller-peft-A-v2,canonical-positive-zero-to-caller-peft-A-new-task-v2,canonical-positive-zero-answer-eos-balanced-v3,canonical-positive-zero-answer-eos-balanced-new-task-v4,canonical-parent-original-task-observed-execution-v1,canonical-positive-zero-binary-batch-observed-v2,canonical-positive-zero-binary-diverse60-observed-v3}]\n                                        [--parent-material PARENT_MATERIAL]\n                                        [--parent-material-sha256 PARENT_MATERIAL_SHA256]\n                                        [--research-plan RESEARCH_PLAN]\n                                        [--research-plan-sha256 RESEARCH_PLAN_SHA256]\n                                        [--observation-plan OBSERVATION_PLAN]\n                                        [--observation-plan-sha256 OBSERVATION_PLAN_SHA256]\n                                        [--binary-plan BINARY_PLAN]\n                                        [--binary-plan-sha256 BINARY_PLAN_SHA256]\n                                        [--diverse-plan DIVERSE_PLAN]\n                                        [--diverse-plan-sha256 DIVERSE_PLAN_SHA256]\n                                        [--diverse-training-data DIVERSE_TRAINING_DATA]\n                                        [--diverse-training-data-sha256 DIVERSE_TRAINING_DATA_SHA256]\n                                        --materials MATERIALS --plan PLAN\n                                        --expected-plan EXPECTED_PLAN --output\n                                        OUTPUT --attempt-id ATTEMPT_ID\n                                        --parent-contract PARENT_CONTRACT\n                                        --parent-adapter PARENT_ADAPTER\n                                        --parent-artifact PARENT_ARTIFACT\n                                        --expected-contract EXPECTED_CONTRACT\n                                        --expected-parent-adapter\n                                        EXPECTED_PARENT_ADAPTER\n                                        --expected-parent-file-sha256\n                                        EXPECTED_PARENT_FILE_SHA256\n                                        --operation {train,evaluate,readback}\n                                        [--candidate-directory CANDIDATE_DIRECTORY]\n                                        [--expected-candidate-adapter EXPECTED_CANDIDATE_ADAPTER]\n                                        [--expected-candidate-file-sha256 EXPECTED_CANDIDATE_FILE_SHA256]\n                                        [--expected-candidate-record-sha256 EXPECTED_CANDIDATE_RECORD_SHA256]\n                                        [--expected-candidate-result-sha256 EXPECTED_CANDIDATE_RESULT_SHA256]\n\nExplicit parent consumption for the existing pilot, without installation\nauthority. This is one engineering operation, not the five-participant\nexperiment or a selection decision. The caller retains pins and unique attempt\nidentities. No registry, CURRENT writer, generation counter or additional\nsupervisor is owned here. Old-source artifacts deliberately fail the same-\nsource contract check.\n\noptions:\n  -h, --help            show this help message and exit\n  --initial-setup-profile {canonical-positive-zero-to-caller-peft-A-v2,canonical-positive-zero-to-caller-peft-A-new-task-v2,canonical-positive-zero-answer-eos-balanced-v3,canonical-positive-zero-answer-eos-balanced-new-task-v4,canonical-parent-original-task-observed-execution-v1,canonical-positive-zero-binary-batch-observed-v2,canonical-positive-zero-binary-diverse60-observed-v3}\n  --parent-material PARENT_MATERIAL\n  --parent-material-sha256 PARENT_MATERIAL_SHA256\n  --research-plan RESEARCH_PLAN\n  --research-plan-sha256 RESEARCH_PLAN_SHA256\n  --observation-plan OBSERVATION_PLAN\n  --observation-plan-sha256 OBSERVATION_PLAN_SHA256\n  --binary-plan BINARY_PLAN\n  --binary-plan-sha256 BINARY_PLAN_SHA256\n  --diverse-plan DIVERSE_PLAN\n  --diverse-plan-sha256 DIVERSE_PLAN_SHA256\n  --diverse-training-data DIVERSE_TRAINING_DATA\n  --diverse-training-data-sha256 DIVERSE_TRAINING_DATA_SHA256\n  --materials MATERIALS\n  --plan PLAN\n  --expected-plan EXPECTED_PLAN\n  --output OUTPUT\n  --attempt-id ATTEMPT_ID\n  --parent-contract PARENT_CONTRACT\n  --parent-adapter PARENT_ADAPTER\n  --parent-artifact PARENT_ARTIFACT\n  --expected-contract EXPECTED_CONTRACT\n  --expected-parent-adapter EXPECTED_PARENT_ADAPTER\n  --expected-parent-file-sha256 EXPECTED_PARENT_FILE_SHA256\n  --operation {train,evaluate,readback}\n  --candidate-directory CANDIDATE_DIRECTORY\n  --expected-candidate-adapter EXPECTED_CANDIDATE_ADAPTER\n  --expected-candidate-file-sha256 EXPECTED_CANDIDATE_FILE_SHA256\n  --expected-candidate-record-sha256 EXPECTED_CANDIDATE_RECORD_SHA256\n  --expected-candidate-result-sha256 EXPECTED_CANDIDATE_RESULT_SHA256\n",
+        "stderr": ""
+      }
+    ],
+    "equal_real_parser_help": true
+  },
+  "initial_dispatch_regression": {
+    "source_sha256": "67f669b928b5834fef3c8b75961a46771d4a2e94112a70faf3853188c4710524",
+    "observation_tool_chunk": "5c34e4",
+    "cases": [
+      {
+        "arguments": [
+          "--",
+          "parent-step",
+          "--help"
+        ],
+        "exit_code": 0,
+        "observed": "empty placeholder help succeeded without real parent module"
+      },
+      {
+        "arguments": [
+          "--",
+          "parent-step"
+        ],
+        "exit_code": 1,
+        "error_type": "UnboundLocalError"
+      }
+    ],
+    "fix": "recognize the optional leading argparse end-of-options delimiter before selecting the real command parser; keep parser.parse_args input unchanged",
+    "new_negative_test": "test_delimited_parent_command_requires_its_real_implementation"
+  }
+}

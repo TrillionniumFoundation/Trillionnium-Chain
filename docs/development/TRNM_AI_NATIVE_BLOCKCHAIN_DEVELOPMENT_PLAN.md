@@ -1,3 +1,16 @@
+**2026-12-28 ordinary CPU CLI dependency isolation — bounded implementation:**
+
+Ordinary `run`, `_child`, ledger commands and top-level help now load only their
+required command graph; parent material helpers remain part of the ordinary
+runner. An explicit `parent-step`, with or without a leading `--`, requires its actual
+implementation; missing parent modules cannot become a successful fallback. The
+[exact changed-source verification](../audit/20261227-system-integration/cli-dependency-isolation-verification.json)
+retains the pre-fix failures, the corrected delimiter regression, and eleven passing
+CLI, durable-reservation and historical
+readback tests. No stored schema, signed domain, trial allowance, child budget or
+qualification flag changes. Full pretrained execution and complete product
+integration remain separate gates.
+
 
 **2026-12-27 source-selection and system-integration audit — acceptance remains open:**
 
