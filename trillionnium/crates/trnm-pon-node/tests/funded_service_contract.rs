@@ -486,11 +486,33 @@ fn service_path_observation(
         "balances": balances, "nonces": nonces, "task": task_row, "rewards": rewards,
         "liquid": liquid, "escrow": escrow, "other": other, "pending": pending, "issued": issued
     });
-    println!("B11_SEVEN_V1 {observation}");
+    if matches!(phase, "tail" | "tail_reopen") {
+        let mut keys: Vec<_> = state
+            .iter()
+            .filter(|(key, _)| key.starts_with("reward:"))
+            .map(|(key, row)| (row["maturity"].as_u64().unwrap(), key))
+            .collect();
+        keys.sort_unstable();
+        let mut observation = observation;
+        observation["reward_keys"] = json!(keys);
+        println!("B11_MATURITY_V1 {observation}");
+    } else {
+        println!("B11_SEVEN_V1 {observation}");
+    }
 }
 
 #[test]
 fn funded_accounting_seven_paths_and_reward_maturity() {
+    run_funded_paths(false);
+}
+
+#[test]
+#[ignore = "extends six settlement histories by twenty blocks on each backend"]
+fn remaining_six_funded_reward_queues_mature_and_reopen() {
+    run_funded_paths(true);
+}
+
+fn run_funded_paths(extend: bool) {
     use ServiceResolutionKindV1::{
         ArbitratorPaid, ArbitratorRefunded, CustomerAccepted, NonDeliveryRefund,
     };
@@ -512,6 +534,9 @@ fn funded_accounting_seven_paths_and_reward_maturity() {
     ];
     for backend in [Backend::Legacy, Backend::Authenticated] {
         for (case, (kind, delivered, end, expected, fees)) in cases.into_iter().enumerate() {
+            if extend && kind == Some(CustomerAccepted) {
+                continue;
+            }
             let directory = tempfile::tempdir().unwrap();
             let mut node = open(directory.path(), backend);
             let cfg = node.settings().clone();
@@ -523,7 +548,9 @@ fn funded_accounting_seven_paths_and_reward_maturity() {
             let output = if delivered { [40; 32] } else { [0; 32] };
             let expected_task = terms.task_id(cfg.network(), cfg.parameters(), public(0), 1);
             let observe = |node: &Node, tip, phase: &str| {
-                service_path_observation(node, tip, expected_task, backend, case, phase);
+                if !extend || matches!(phase, "tail" | "tail_reopen") {
+                    service_path_observation(node, tip, expected_task, backend, case, phase);
+                }
             };
             observe(&node, cfg.genesis(), "active");
             let (task, mut tip) = reserve(&mut node, &terms);
@@ -570,6 +597,52 @@ fn funded_accounting_seven_paths_and_reward_maturity() {
             let mut node = open(directory.path(), backend);
             observe(&node, tip, "reopen");
             assert_eq!(service_snapshot(&node), terminal);
+            if extend {
+                // Original liabilities must leave exactly once. New empty blocks
+                // issue fresh rewards, so the queue as a whole never drains.
+                let original: Vec<_> = node
+                    .read_active()
+                    .unwrap()
+                    .2
+                    .into_iter()
+                    .filter(|(key, _)| key.starts_with("reward:"))
+                    .collect();
+                assert_eq!(original.len() as u64, end);
+                let last = end + 20;
+                for height in end..=last {
+                    if height != end {
+                        tip = mine(&mut node, tip, vec![]);
+                    }
+                    let snapshot = node.read_active().unwrap();
+                    let mut matured = 0;
+                    for (key, reward) in &original {
+                        let current = snapshot.2.get(key);
+                        if reward["maturity"].as_u64().unwrap() <= height {
+                            assert!(current.is_none());
+                            matured += reward["amount"].as_u64().unwrap();
+                        } else {
+                            assert_eq!(current, Some(reward));
+                        }
+                    }
+                    let mut projected = expected;
+                    projected[3] += i128::from(matured);
+                    let supply_delta = height * 1000;
+                    assert_eq!(
+                        service_snapshot(&node),
+                        (projected, supply_delta + fees - matured, supply_delta)
+                    );
+                    observe(&node, tip, "tail");
+                    if height == last {
+                        assert_eq!(matured, issued + fees);
+                    }
+                    if matches!(height, 20 | 21) || height == last {
+                        drop(node);
+                        node = open(directory.path(), backend);
+                        assert_eq!(node.read_active().unwrap(), snapshot);
+                        observe(&node, tip, "tail_reopen");
+                    }
+                }
+            }
             if kind == Some(CustomerAccepted) {
                 // The first three miner rewards mature at heights 21, 22, 23.
                 for height in 4..=26 {
