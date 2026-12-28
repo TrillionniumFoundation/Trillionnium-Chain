@@ -2659,6 +2659,26 @@ fn growth_prefix_observes_process_pipe_service_and_batch_waits() {
 }
 
 fn growth_run_pipe_service(trace: bool, order: Option<GrowthReopenOrder>) {
+    let Some(report) = growth_pipe_report(trace, order, [45, 38]) else {
+        return;
+    };
+    match order {
+        Some(GrowthReopenOrder::Serial) => println!("PON_GROWTH_REOPEN_SERIAL {report}"),
+        Some(GrowthReopenOrder::SpawnFirst) => println!("PON_GROWTH_REOPEN_SPAWN_FIRST {report}"),
+        Some(GrowthReopenOrder::AfterReply) => println!("PON_GROWTH_TAIL_AFTER {report}"),
+        Some(GrowthReopenOrder::DuringReply) => println!("PON_GROWTH_TAIL_DURING {report}"),
+        Some(GrowthReopenOrder::SecondWindow) => println!("PON_GROWTH_SECOND_WINDOW {report}"),
+        Some(GrowthReopenOrder::ThirdWindow) => println!("PON_GROWTH_THIRD_WINDOW {report}"),
+        None if trace => println!("PON_GROWTH_PIPE_CLOCK {report}"),
+        None => println!("PON_GROWTH_PIPE {report}"),
+    }
+}
+
+fn growth_pipe_report(
+    trace: bool,
+    order: Option<GrowthReopenOrder>,
+    [a, b]: [usize; 2],
+) -> Option<serde_json::Value> {
     let cfg = settings();
     let open =
         |path: &Path| Node::open_with_permanent_account_growth_v2(path, cfg.clone()).unwrap();
@@ -2669,7 +2689,7 @@ fn growth_run_pipe_service(trace: bool, order: Option<GrowthReopenOrder>) {
             .unwrap();
         let clock = trace.then(std::time::Instant::now);
         growth_pipe_receive(&mut open(Path::new(&path)), take, clock);
-        return;
+        return None;
     }
     let origin = tempfile::tempdir().unwrap();
     let dirs = [tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap()];
@@ -2685,7 +2705,16 @@ fn growth_run_pipe_service(trace: bool, order: Option<GrowthReopenOrder>) {
     let mut heads = [None, None];
     let mut stages = Vec::new();
     let mut workers = BTreeSet::from([std::process::id()]);
-    for (who, take) in [(0, 45), (1, 38), (1, 14), (0, 10), (1, 3), (0, 0), (1, 0)] {
+    let batches = [
+        (0, a),
+        (1, b),
+        (1, 52 - b),
+        (0, 55 - a),
+        (1, 3),
+        (0, 0),
+        (1, 0),
+    ];
+    for (who, take) in batches {
         let submitted = growth_pipe_ns(clock);
         let mut reopen = None;
         let mut tail_reopen = None;
@@ -2766,18 +2795,7 @@ fn growth_run_pipe_service(trace: bool, order: Option<GrowthReopenOrder>) {
     assert_eq!(b["generation"], 3);
     assert_eq!(a["block"], hex::encode(tip));
     assert_eq!(a["block"], b["block"]);
-    let report =
-        json!({"schema":"growth-process-pipe-v1","parent_pid":std::process::id(),"stages":stages});
-    match order {
-        Some(GrowthReopenOrder::Serial) => println!("PON_GROWTH_REOPEN_SERIAL {report}"),
-        Some(GrowthReopenOrder::SpawnFirst) => println!("PON_GROWTH_REOPEN_SPAWN_FIRST {report}"),
-        Some(GrowthReopenOrder::AfterReply) => println!("PON_GROWTH_TAIL_AFTER {report}"),
-        Some(GrowthReopenOrder::DuringReply) => println!("PON_GROWTH_TAIL_DURING {report}"),
-        Some(GrowthReopenOrder::SecondWindow) => println!("PON_GROWTH_SECOND_WINDOW {report}"),
-        Some(GrowthReopenOrder::ThirdWindow) => println!("PON_GROWTH_THIRD_WINDOW {report}"),
-        None if trace => println!("PON_GROWTH_PIPE_CLOCK {report}"),
-        None => println!("PON_GROWTH_PIPE {report}"),
-    }
+    Some(json!({"schema":"growth-process-pipe-v1","parent_pid":std::process::id(),"stages":stages}))
 }
 
 #[test]
@@ -2814,4 +2832,55 @@ fn growth_prefix_pairs_reopen_second_then_third_window() {
 fn growth_prefix_pairs_reopen_third_then_second_window() {
     growth_run_pipe_service(true, Some(GrowthReopenOrder::ThirdWindow));
     growth_run_pipe_service(true, Some(GrowthReopenOrder::SecondWindow));
+}
+
+#[test]
+fn growth_prefix_rebalances_frames_across_both_reopen_windows() {
+    for (window, marker) in [
+        (GrowthReopenOrder::SecondWindow, "SECOND"),
+        (GrowthReopenOrder::ThirdWindow, "THIRD"),
+    ] {
+        let report = growth_pipe_report(true, Some(window), [42, 41]).unwrap();
+        let stages = report["stages"].as_array().unwrap();
+        let heights = [42_u64, 41, 52, 55, 55, 55, 55];
+        let debt = [3_385_053_u64, 1_343_979, 796_432, 149_331, 0, 0, 0];
+        assert_eq!(stages.len(), heights.len());
+        let mut remaining = 5_475_904_u64;
+        let mut visits = [0_u64; 2];
+        let mut peak = 0_u64;
+        let mut total = 0_u64;
+        for (step, stage) in stages.iter().enumerate() {
+            let row = &stage["record"];
+            let after = &row["after"];
+            let view = &after["view"];
+            let ledger = &after["ledger"];
+            assert_eq!(after["height"], heights[step]);
+            assert_eq!(view["included_height"], 31);
+            assert_eq!(view["depth"], heights[step] - 31);
+            assert_eq!(view["confirmed"], step >= 2);
+            let queued = ledger["queued"].as_array().unwrap();
+            let reward = queued.iter().find(|r| r[0] == 51);
+            assert_eq!(
+                reward.map(|r| r[1].as_u64().unwrap()),
+                (step < 2).then_some(1299)
+            );
+            assert_eq!(ledger["pending"], if step < 2 { 20_299 } else { 20_000 });
+
+            // Infer loop iterations from the fixed tip and durable cursor.
+            // Debt counts each recipient's outstanding packet bodies separately.
+            assert_eq!(row["source"][2], 55);
+            let owner = usize::from(stage["receiver"] == "B");
+            visits[owner] += 55 - row["before"]["height"].as_u64().unwrap();
+            for packet in row["packets"].as_array().unwrap() {
+                remaining -= packet[2].as_u64().unwrap();
+            }
+            assert_eq!(remaining, debt[step]);
+            let bytes = row["read_bytes"].as_u64().unwrap();
+            peak = peak.max(bytes);
+            total += bytes;
+        }
+        assert_eq!(visits, [68, 72]);
+        assert_eq!((peak, total), (2_091_079, 5_476_764));
+        println!("PON_GROWTH_REBALANCED_{marker} {report}");
+    }
 }
