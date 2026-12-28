@@ -1,4 +1,15 @@
 
+**2026-12-27 source-selection and system-integration audit — acceptance remains open:**
+
+The [dated integration source audit](../audit/20261227-system-integration/README.md)
+distinguishes Chain main `660e56dd`, the existing integration candidate `66585be5`,
+and Hepta main `a09f6a41`. It ties ordinary-entry recovery and observer-version
+gaps, complete Cell release boundaries, state/history costs and exact-source check
+status to their actual owners. The 18-module registry still records zero native
+product integrations and zero independent acceptances; this is an acceptance
+inventory, not a percentage-completion estimate. Historical records below retain
+their source identities and do not become current-source qualifications.
+
 **PoN and learning-outcome composition, 2026-11-11 America/New_York — HOLD:**
 
 Continue the fixed #907 source `58f225e973054f69661bf06aeda936f9126ea8e1`

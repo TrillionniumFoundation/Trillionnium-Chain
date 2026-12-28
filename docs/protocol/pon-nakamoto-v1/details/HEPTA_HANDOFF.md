@@ -15,6 +15,61 @@ pins an older Chain source, so it is not a receipt for this pair. The latest
 V8 document amendment is a design input, not evidence of installation or
 learning. The PN3 target at the end of this file governs the remaining handoff.
 
+## 2026-12-27 source selection and ordinary-entry status
+
+The historical inspections and candidate results below retain their original source
+scope. This source review fixes the current comparison to the following immutable
+revisions; it is not a paired runtime execution receipt.
+
+| Role | Repository revision |
+| --- | --- |
+| Chain main | 660e56ddb933c9a30740599d86ea932d07dc6f5e |
+| Chain PR1118 integration candidate | 66585be5b018df47fcc005ea9cb9ef544dd3e88d |
+| Hepta main | a09f6a410113eea200c5d4651d1c61d8dc7e0fea |
+
+At the inspected Hepta main,
+[the compiled effect host](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a09f6a410113eea200c5d4651d1c61d8dc7e0fea/codex-rs/hepta-agentd/src/automation_effect_host.rs)
+has blob 55a41cff8221130d917681ad85380fc37abda0f2. Its configured adapter and
+authorized driver are still the HTTP implementations. The normal
+AutomationExecuteEffect and AutomationReconcileEffect control paths call this
+host; the historical local PoN adapter is not installed in this inspected path.
+
+The same main's
+[AuthorizedEffectPending and dispatch path](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a09f6a410113eea200c5d4651d1c61d8dc7e0fea/codex-rs/hepta-automation/src/authorized_effect.rs)
+and
+[effect-attempt ledger](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a09f6a410113eea200c5d4651d1c61d8dc7e0fea/codex-rs/hepta-automation/src/effect_dispatch_ledger.rs)
+retain the provider key and bound digests, but not the original wire packet.
+Its schema version is 22. The current v20 provider-identity migration deliberately
+does not persist wire requests, so a bounded, explicitly selected recovery-material
+increment must use a new forward migration and preserve the existing HTTP policy.
+A later adapter cannot reconstruct an original packet from these digest-only rows.
+
+[Hepta PR1432](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/1432)
+at db075baf7dc192bd82feed20696975cfcd9fdb40 and
+[Hepta PR1433](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/1433)
+at b78777b9eb606786f7ac6c8a551f97e2c8af3479 are closed and unmerged in the
+inspected GitHub records. Their historical implementation and test statements
+remain candidate evidence. The source inspection above, rather than PR state
+alone, establishes the current ordinary-entry gap.
+
+The selected Chain candidate returns the current
+[exact-packet observation v3](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/66585be5b018df47fcc005ea9cb9ef544dd3e88d/trillionnium/crates/trnm-pon-node/src/store.rs#L7170-L7268).
+The historical v2-only adapter parser therefore also requires an explicit current
+contract update. The local observer respects the existing namespace owner and
+refuses a live writer; a development fixture using a stopped writer does not
+qualify a live-node query path.
+
+Accordingly, later statements that the recovery prerequisite or ordinary local
+submit/reconcile/observation seam is closed apply only to the historical source
+stack named in those sections. They are not a completion claim for the current
+pair above. Closing this pair requires an atomic recovery-material addition in
+the existing TaskFlow owner, actual compiled-host dispatch and reconciliation
+wiring, and source-bound ordinary Agentd restart/lost-ACK execution evidence.
+FinalUse, revocation, current generation and immutable local effect facts must
+remain under their existing owners. The subsequent artifact evaluation,
+selection, actual model loading and next-task learning loop remains a separate
+obligation. None of this source review activates production.
+
 ## Required product sequence
 
 1. Normal task owner records actual task/input/output and authorized learning scope.

@@ -67,6 +67,44 @@ TCM1 byte protocol permits at most 64 GiB and 16,384 chunks per cell, with the
 smaller bound applying; each fetch also obeys its caller's finite byte and other
 resource budgets. The protocol ceiling is not a local memory or storage grant.
 
+## Implemented transport entrypoints and scale limits
+
+These are separate implemented profiles. Select the actual entrypoint before
+comparing results; a later library continuation does not silently change an
+older profile, historical outcome or ordinary CLI call.
+
+| Selected path | Implemented mechanism | Current bound or owner boundary |
+| --- | --- | --- |
+| TCQ1 / TCQ2 / TCQ3 | Single-request TCP, explicit persistent sessions and inventory/rarest-first retrieval | At most eight configured peers and four client workers; persistent sessions retain their original shared connection/byte/deadline owner. |
+| Original BEP52 V1 | Pinned magnet/metadata and TCP peer transfer | Fixed 16 KiB pieces and at most 16,384 leaves: at most 256 MiB per member. |
+| BEP52 storage V2 | 16 KiB transport leaves mapped to independently verified TCM1 storage chunks; explicit window and parallel library paths | Request window at most 64 and parallel peers at most eight; caller and cache budgets still apply. |
+| Complete-release BEP52 V2 | Exact TCV1 model/environment union with one shared reservation | The entire release is at most 16 GiB and 4,096 storage chunks, not those allowances per member. |
+| Complete-content BEP52 V3 | Separately pinned complete-content library owner and Linux sealed-content readback | Separate from the TCV1 CLI; it grants no CURRENT, FinalUse, funding or production authority. |
+| BEP5 discovery | Separate one-hop query and opt-in bounded iterative IPv4 lookup | At most eight queries and 32 peer candidates per lookup; no persisted routing table, announce or automatic TCP dial. |
+
+The ordinary Unix `trnm-cell fetch-bep52-release` command selects the complete
+TCV1 release owner and explicitly configured peers, with optional per-member
+parallel data. It does not automatically select DHT, scheduled-member,
+ready-quantum, ready-batch or idle-wait library entrypoints. The
+[exact entrypoint map](../development/specs/pon/CELL_BEP52_PEER_V1.md#explicit-continuations-and-entrypoint-map)
+identifies those continuations and their original budgets.
+
+The generic TCM1 ceiling remains 64 GiB, at most 16,384 storage chunks and at
+most 4 MiB per storage chunk. It must not be substituted for the smaller
+original BEP52 V1 bound or the complete-release union bound. None of these
+format ceilings grants local RAM, database space or physical disk capacity.
+The finite DHT client is distinct from the configured rendezvous component;
+neither establishes independently operated public discovery or durable custody.
+
+Report verified newly acquired payload, accounted wire bytes, complete-release
+latency, cold/warm loader latency and unique confirmed chain TPS separately.
+A warm cache materialization is not newly downloaded payload. Whole-run setup,
+failed attempts, probes, drain and cleanup keep their declared denominators;
+loopback and queued-delay-proxy observations do not become WAN measurements.
+The [complete-version acceptance register](../development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md#acceptance-register)
+continues to require ordinary Hepta owner composition, real paid renewal/repair,
+independent failure domains and the original PN5 WAN campaign.
+
 ## Concrete regression selectors
 
 `formal/pon-nakamoto-v1/test_artifacts.py::ArtifactBindingTests.test_exact_expected_artifact_not_mutable_path`

@@ -1,0 +1,333 @@
+{
+  "audit_date": "2026-12-27",
+  "audit_timezone": "America/New_York",
+  "complete_local_readback": {
+    "complete_snapshot_with_local": true,
+    "current_or_final_use_granted": false,
+    "files": [
+      {
+        "bytes": 65611,
+        "closure": "model",
+        "path": "base.safetensors",
+        "sha256": "5f1ef993fc142c25831f8da0678b1d98da00514b31755b0c413585c4cc4b375c"
+      },
+      {
+        "bytes": 70,
+        "closure": "model",
+        "path": "rules.json",
+        "sha256": "03bc0bf080fb9fc893c4fac4d8beb0a0221266183d4fa31b01deb1089f2928de"
+      },
+      {
+        "bytes": 27,
+        "closure": "model",
+        "path": "tokenizer.json",
+        "sha256": "47827deea416c770cf1e43fe70493d115c20860a1bbf88ed99076470b95e0180"
+      },
+      {
+        "bytes": 54,
+        "closure": "environment",
+        "path": "environment.txt",
+        "sha256": "bee672ea45ef7943836a0111f132527c4498746b50394456c9ed93ff6f2b36ee"
+      }
+    ],
+    "materialized_and_sealed_file_sets_identical": true,
+    "offline_is_separate_local_operation": true,
+    "offline_network_capability_used": false,
+    "receiver_and_offline_full_readback_objects_identical": true,
+    "receiver_original_owner_readback_attempts": 2,
+    "receiver_readback_reserved_bytes": 131524,
+    "reopened_verified_members": 4,
+    "source_host_shutdown_or_network_disconnection_tested": false,
+    "source_service_native_process_reaped_before_offline_launch": true,
+    "source_service_restarted": false,
+    "typed_reference": {
+      "dtype": "F32",
+      "elements_checked": 16384,
+      "input_sha256": "38099e0e11f5273de608888717caeef3487b87b37ec5401891f47b90cdb610bc",
+      "model_semantics_executed": false,
+      "reference": "element i has the exact little-endian F32 encoding of integer i",
+      "reference_sha256": "38099e0e11f5273de608888717caeef3487b87b37ec5401891f47b90cdb610bc",
+      "shape": [
+        16384
+      ]
+    }
+  },
+  "deadlines": {
+    "fetch": {
+      "per_member_deadline_reset": false,
+      "scope": "One original dispatch deadline covers validation, fresh cache, all members, complete verification, readonly reopen and local readback",
+      "seconds": 360
+    },
+    "native_budgets_modified_for_experiment": false,
+    "offline_readback": {
+      "refunds_previous_fetch_deadline": false,
+      "scope": "New separate local command after source process exit; readonly cache verification, materialization, typed load and sealing",
+      "seconds": 360
+    },
+    "prepare": {
+      "not_hard_os_preemption": true,
+      "scope": "Preparation deadline is created after source SQLite open; external wall envelope can exceed 30 seconds",
+      "seconds": 30
+    },
+    "serve": {
+      "per_member_deadline_reset": false,
+      "scope": "One original dispatch deadline covers control/cache open, listener publication, peer wait and all four members",
+      "seconds": 360,
+      "separate_source_cpu_work_budget_seconds": 30
+    }
+  },
+  "external_process_observations": [
+    {
+      "exit_code": 1,
+      "external_wait4_envelope_wall_ns": 41083099697,
+      "native_process_reaped": true,
+      "original_native_deadline_seconds": 30,
+      "phase": "v1_prepare_failed",
+      "runtime_supervisor_seconds": 180,
+      "runtime_supervisor_timeout": false,
+      "system_cpu_seconds": 0.022972,
+      "user_cpu_seconds": 0.011059999999999999,
+      "wait4_max_rss_kib_linux": 18768
+    },
+    {
+      "exit_code": 0,
+      "external_wait4_envelope_wall_ns": 17071336177,
+      "native_process_reaped": true,
+      "original_native_deadline_seconds": 30,
+      "phase": "v2_prepare",
+      "runtime_supervisor_seconds": 180,
+      "runtime_supervisor_timeout": false,
+      "system_cpu_seconds": 0.023490999999999998,
+      "user_cpu_seconds": 0.021448,
+      "wait4_max_rss_kib_linux": 18992
+    },
+    {
+      "exit_code": 0,
+      "external_wait4_envelope_wall_ns": 19802122973,
+      "native_process_reaped": true,
+      "original_native_deadline_seconds": 360,
+      "phase": "v2_source_serve",
+      "runtime_supervisor_seconds": 480,
+      "runtime_supervisor_timeout": false,
+      "system_cpu_seconds": 0.1465,
+      "user_cpu_seconds": 0.053841,
+      "wait4_max_rss_kib_linux": 18856
+    },
+    {
+      "exit_code": 0,
+      "external_wait4_envelope_wall_ns": 118513519,
+      "native_process_reaped": true,
+      "original_native_deadline_seconds": 360,
+      "phase": "v2_receiver_fetch",
+      "runtime_supervisor_seconds": 480,
+      "runtime_supervisor_timeout": false,
+      "system_cpu_seconds": 0.002313,
+      "user_cpu_seconds": 0.006939,
+      "wait4_max_rss_kib_linux": 20364
+    },
+    {
+      "exit_code": 0,
+      "external_wait4_envelope_wall_ns": 11908879,
+      "native_process_reaped": true,
+      "original_native_deadline_seconds": 360,
+      "phase": "v2_offline_readback",
+      "runtime_supervisor_seconds": 480,
+      "runtime_supervisor_timeout": false,
+      "system_cpu_seconds": 0.00145,
+      "user_cpu_seconds": 0.00145,
+      "wait4_max_rss_kib_linux": 20044
+    }
+  ],
+  "fixture": {
+    "chunks": 8,
+    "current_or_final_use_granted": false,
+    "full_model_or_hepta_adoption": false,
+    "kind": "finite synthetic F32 byte fixture",
+    "members": 4,
+    "model_semantics_executed": false,
+    "payload_bytes": 65762,
+    "performance_measurement": false,
+    "resident_closures": 2,
+    "topology": "two distinct Linux hosts on one private LAN",
+    "transport": "native TCP BEP52 peer protocol",
+    "typed_dtype": "F32",
+    "typed_elements": 16384,
+    "typed_shape": [
+      16384
+    ]
+  },
+  "fresh_receiver": {
+    "cached_chunk_references_by_member": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "downloaded_bytes_by_member": [
+      70,
+      54,
+      27,
+      65611
+    ],
+    "downloaded_chunks_by_member": [
+      1,
+      1,
+      1,
+      5
+    ],
+    "fresh_application_directory": true,
+    "initial_chunk_rows_reported": 0,
+    "initial_manifest_rows_zero_guard_passed": true,
+    "manifest_rows_basis": "Native success enforces zero chunk rows and zero manifest rows; success JSON emits only initial_chunk_rows",
+    "operating_system_caches_declared_cold": false
+  },
+  "identity": {
+    "control_bytes": 10337,
+    "control_sha256": "fae6756b6515fa8dc365448c0d7ade296024ad3647a9ed22acbd768a53e9fe1e",
+    "endpoints_bytes": 253,
+    "endpoints_sha256": "a36214cc8badc8b21ca3c521d461cdea31b996a3f8a98ab7002d0bf349abc19d",
+    "exact_data_source_files_equal_at_both_hosts": true,
+    "metadata_handoff": "Only exact control/endpoints JSON; source-emitted hashes independently recomputed at coordinator and checked at receiver",
+    "payload_or_source_database_copied_out_of_band": false,
+    "plan": "45c615b381407f2b8995f7febdacd698fa83f025ed89f424b3cd2e9048a92e08c50a0aaee88c6019afa8741dc1d0cc12d1e987e1f278e8fd26687b5554ee6be3",
+    "preflight_passed_both_hosts": true,
+    "receiver_binary_sha256": "1a87663b276e10956b240b2572f64115e6454f0e5ea187d02ec49a35353ffe2f",
+    "snapshot": "1f706d7f6ab061192cf72704dc66e210d443304f8da1f89628ae7499a03c2394e47a8b150f7d172e85a37efbf153b50b153f09d1d71b5d10fabc86ce530b79fe",
+    "source_binary_sha256": "91be08ee928d69eef450d0670bc13adaf35cc25aee9f5e675e702aa2918207f4"
+  },
+  "limits": [
+    "One finite application fixture in one direction on a private LAN; no WAN qualification",
+    "Both hosts share operator control; independent administrative-failure-domain resilience untested",
+    "Explicit endpoint handoff; DHT discovery, NAT traversal and broad swarm behavior not exercised",
+    "No training, inference, consensus, Hepta adoption or FinalUse authorization",
+    "No throughput, TPS, p99, sustained load, churn, repair, long-term replication or DA SLA claim",
+    "Resource-pressure snapshots do not establish the cause of initial prepare failure",
+    "Raw evidence retained locally; this redacted summary is not the complete raw evidence bundle"
+  ],
+  "process_measurement_scope": {
+    "controlled_hardware_comparison": false,
+    "cross_host_clock_synchronization_established": false,
+    "environmental_resource_pressure_observed": true,
+    "phase_walls_must_not_be_summed_as_network_latency": true,
+    "rss": "Linux wait4 child-process record; not separately sampled Rust-only VmHWM or whole-host memory maximum",
+    "source_serve_wall_includes_waiting_for_receiver": true,
+    "wall": "External monotonic wait4 envelope includes child launch and log-handle overhead; excludes preflight, prior metadata handoff, build time and subsequent receipt hashing"
+  },
+  "protocol_stream_accounting": {
+    "bidirectional_sum_bytes": 67869,
+    "connections": 4,
+    "dht_query_attempts": 0,
+    "includes_native_peer_protocol_frames_and_payload": true,
+    "includes_separately_handed_off_control_or_endpoints_json": false,
+    "includes_tcp_ip_or_link_headers": false,
+    "measures_tcp_retransmission_or_physical_link_bytes": false,
+    "message_counters_are_local_bookkeeping_not_packet_counts": true,
+    "receiver_completed_fetches": 4,
+    "receiver_counters": {
+      "completed_fetches": 4,
+      "connections": 4,
+      "dht_query_attempts": 0,
+      "received_bytes": 67177,
+      "received_messages": 24,
+      "refused_connections": 0,
+      "refused_dht_queries": 0,
+      "sent_bytes": 692,
+      "sent_messages": 24
+    },
+    "receiver_to_source_bytes": 692,
+    "refused_connections": 0,
+    "refused_dht_queries": 0,
+    "scope": "Successful byte counts returned by instrumented TcpStream read/write in the native peer protocol",
+    "source_counters": {
+      "completed_fetches": 0,
+      "connections": 4,
+      "dht_query_attempts": 0,
+      "received_bytes": 692,
+      "received_messages": 28,
+      "refused_connections": 0,
+      "refused_dht_queries": 0,
+      "sent_bytes": 67177,
+      "sent_messages": 24
+    },
+    "source_member_counters_are_cumulative": true,
+    "source_to_receiver_bytes": 67177
+  },
+  "raw_native_artifact_hashes": {
+    "v1_prepare_failed": {
+      "receipt_sha256": "8f375f3c53a6782febe3aad659b708019967ff3a294e730b94f7cb4031e21851",
+      "stderr_bytes": 166,
+      "stderr_sha256": "a49055148cbaebe26b155a436d8336657fa4a53857ed2202f9364cd1fc7207b3",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v2_offline_readback": {
+      "receipt_sha256": "933a99cc459275d84fcb1ee265d4f15e8ed546fdb4c0ae23007bf3c0f49f0dce",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2011,
+      "stdout_sha256": "be0d8732f9bf091b3143bbb0b2608197e1c366f3cdbafd8f0c863d4c5d912669"
+    },
+    "v2_prepare": {
+      "receipt_sha256": "606602368f510b2017ec57505db1ffe70dbc79f29f0bea571a3462c23b0cb93d",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 640,
+      "stdout_sha256": "c6c5840e8d72957da2f062d0794e93e0c66ae86fb4aaab1621037cd898934943"
+    },
+    "v2_receiver_fetch": {
+      "receipt_sha256": "2e03b272d8ba745ff9d0251ac56bb228c7a42c948df36b6e57dac9a0acef6b62",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 4273,
+      "stdout_sha256": "8d1eadfa4702b76ba386105909c193ff303b12974edfb664a1e3bcb670cc5b4d"
+    },
+    "v2_source_serve": {
+      "receipt_sha256": "5566d4eacbfe6650620215d27a6a79f42b36d5ac76e4bd7b517963dd2a083027",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2239,
+      "stdout_sha256": "192b07f3f0215397aa45187afb66df9a8d51bdd3d2d9c3a08e202ed6f86e662d"
+    }
+  },
+  "result": "bounded_real_two_host_fixture_pass_with_retained_prior_prepare_failure",
+  "retained_prior_cohort": {
+    "cohort": "initial_prepare_attempt_v1",
+    "external_wait4_envelope_wall_ns": 41083099697,
+    "failure_root_cause_established": false,
+    "listener_started": false,
+    "native_error": "original operation deadline",
+    "native_exit_code": 1,
+    "not_the_separate_historical_cross_host_transfer_failure": true,
+    "original_prepare_deadline_seconds": 30,
+    "partial_files_retained": true,
+    "phase": "prepare",
+    "receiver_payload_transferred": false,
+    "runtime_cancelled": false,
+    "runtime_supervisor_timeout": false
+  },
+  "schema": "trnm-twohost-dense-audit-observation-v1",
+  "source_commit": "66585be5b018df47fcc005ea9cb9ef544dd3e88d",
+  "source_references": {
+    "driver": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/66585be5b018df47fcc005ea9cb9ef544dd3e88d/trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1/driver.rs",
+    "fixture": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/66585be5b018df47fcc005ea9cb9ef544dd3e88d/trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1/fixture.rs",
+    "peer_byte_accounting": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/66585be5b018df47fcc005ea9cb9ef544dd3e88d/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+    "readback": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/66585be5b018df47fcc005ea9cb9ef544dd3e88d/trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1/readback.rs"
+  },
+  "source_tree": "d21ed868cdca076817ba0cdb8f004fd1bcda58ed",
+  "source_work_accounting": {
+    "chunk_loads": 16,
+    "cpu_scopes": 4,
+    "refusal_latched": false,
+    "reserved_byte_fields_are_budget_reservations_not_measured_disk_io_or_network_bytes": true,
+    "reserved_chunk_hash_bytes": 134546986,
+    "reserved_read_bytes": 134217728
+  },
+  "verification": {
+    "full_source_receiver_offline_terminal_events_verified": true,
+    "native_receipts_stdout_stderr_byte_sizes_and_sha256_verified": true,
+    "raw_runtime_log_truncations": 0,
+    "runtime_cancelled_jobs": 0,
+    "runtime_jobs_terminal": 8,
+    "runtime_supervisor_timeouts": 0
+  }
+}

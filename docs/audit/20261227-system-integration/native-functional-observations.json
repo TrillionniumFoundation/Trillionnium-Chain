@@ -1,0 +1,190 @@
+{
+  "schema": "chain-system-audit-functional-observations-v1",
+  "source_base": "66585be5b018df47fcc005ea9cb9ef544dd3e88d",
+  "rust_toolchain": "1.95.0",
+  "cargo_release_locked_offline": true,
+  "rust_source_overlay_sha256": {
+    "trillionnium/crates/trnm-pon-node/examples/distributed_pipeline.rs": "b6f7eba1ebef8eefa48c154b008c69401c084e46acad7b68194ddba813a86579",
+    "trillionnium/crates/trnm-pon-node/src/main.rs": "399efdd7b8eda4f0569be51883c4b810c53e14bb2184fbc920a4a1be5a87cfe2"
+  },
+  "native_checks": [
+    {
+      "name": "twohost-example-unit-tests",
+      "exit_code": 0,
+      "expected_tests": 7,
+      "observed_passed_tests": 7,
+      "stdout_bytes": 3566,
+      "stderr_bytes": 411,
+      "stdout_sha256": "b972629ffac38a5d9e586c949df71d055f77455d8f43aad77cc984c2e3d85622",
+      "stderr_sha256": "4b978eb8b96bb2c0b39a36d9de8732e589fa71e17ad1477cfb731a73a5c06c55"
+    },
+    {
+      "name": "admission-prefix",
+      "exit_code": 0,
+      "expected_tests": 1,
+      "observed_passed_tests": 1,
+      "stdout_bytes": 202,
+      "stderr_bytes": 2365,
+      "stdout_sha256": "ecec8474aed6f700d92a974bbab362ac8023ed0601380fb38dfcb45ddbec47bb",
+      "stderr_sha256": "c6903558862e9707db158bf7d69b60d9fb849bae4f958ec8754209c73b8eaf85"
+    },
+    {
+      "name": "absolute-deadline",
+      "exit_code": 0,
+      "expected_tests": 1,
+      "observed_passed_tests": 1,
+      "stdout_bytes": 203,
+      "stderr_bytes": 420,
+      "stdout_sha256": "06005c7b18aca8ba4995568349ce0429807d4968d393883af55fbe1467fecc14",
+      "stderr_sha256": "a1c0ab9e195708218995fbdea1b9a24dae631608e2073dbe05a8eb4b0c4c92a0"
+    },
+    {
+      "name": "twohost-example-clippy",
+      "exit_code": 0,
+      "expected_tests": null,
+      "observed_passed_tests": null,
+      "stdout_bytes": 0,
+      "stderr_bytes": 2350,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "59211dc77264cb5630a4f78bc37c79dcd8fdc4a2d8d0f114660372c2e964b369"
+    },
+    {
+      "name": "batching-unit-tests",
+      "exit_code": 0,
+      "expected_tests": 6,
+      "observed_passed_tests": 6,
+      "stdout_bytes": 614,
+      "stderr_bytes": 384,
+      "stdout_sha256": "f39f59be3a73735025158546a10f9270d00ca638e8e9f09a15dfa2f9c419e505",
+      "stderr_sha256": "e431dc0a1022bdc1e0baeaaf3b05afc55a77a50dcfab58bf587ef5a90f75db63"
+    },
+    {
+      "name": "batching-clippy",
+      "exit_code": 0,
+      "expected_tests": null,
+      "observed_passed_tests": null,
+      "stdout_bytes": 0,
+      "stderr_bytes": 1969,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b8c5f6ab2da24b7817fd81eae68c54be20d97308636e4eba6b44d05e161e6882"
+    },
+    {
+      "name": "format-check",
+      "exit_code": 0,
+      "expected_tests": null,
+      "observed_passed_tests": null,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cli-unit-tests",
+      "exit_code": 0,
+      "expected_tests": 4,
+      "observed_passed_tests": 4,
+      "stdout_bytes": 457,
+      "stderr_bytes": 365,
+      "stdout_sha256": "fe1b2c86b4d54d9aa4c5a3e6e02990ae7cbea67dc80fd36a4e8caee99f3eaea5",
+      "stderr_sha256": "f509882008349aec462e4104d9e8a101e494396ec06dffa2090eb65a1e2c6ff1"
+    },
+    {
+      "name": "cli-clippy",
+      "exit_code": 0,
+      "expected_tests": null,
+      "observed_passed_tests": null,
+      "stdout_bytes": 0,
+      "stderr_bytes": 211,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c4f0591c4cc3dd59ec691cdbcc368980ceaba9ca457d7a05ef10de9fb47ea797"
+    },
+    {
+      "name": "node-json-feature-tree",
+      "exit_code": 0,
+      "expected_tests": null,
+      "observed_passed_tests": null,
+      "stdout_bytes": 3156,
+      "stderr_bytes": 0,
+      "stdout_sha256": "72f8f0a858efed10379bb635a0174dd17c5a8ad7e58eef98754435529f577da0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "data-json-feature-tree",
+      "exit_code": 0,
+      "expected_tests": null,
+      "observed_passed_tests": null,
+      "stdout_bytes": 1253,
+      "stderr_bytes": 0,
+      "stdout_sha256": "619b43ca338879efa0ae4157b0a697164f666db5272ec5172afeabd68d9929b3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "wycheproof-conformance",
+      "exit_code": 0,
+      "expected_tests": 1,
+      "observed_passed_tests": 1,
+      "stdout_bytes": 210,
+      "stderr_bytes": 2244,
+      "stdout_sha256": "ce0828c88076842c79e0862447081637b86bc9bd4d211d32a49327973b8b3154",
+      "stderr_sha256": "3ec052e8634055a994ac2690f38e52b69c20afffb0edd7c67b2b5f8940eef653"
+    }
+  ],
+  "unique_selected_rust_tests": 20,
+  "unique_selected_python_tests": 71,
+  "repeat_runs_counted_as_new_tests": false,
+  "failure_retained": {
+    "initial_cli_clippy_exit": 101,
+    "rule": "clippy::nonminimal_bool",
+    "stderr_sha256": "52ed6310b187ae97b55db39f60fb86872f7daf099eab55361e397b40d9243029",
+    "followup_cli_tests": 4,
+    "followup_cli_clippy_exit": 0
+  },
+  "loopback_cell_observer": {
+    "raw_jsonl_sha256": "edae02362608131fb6ef52f567ca06e5c159a25fa22e23ba3c42d22403f807ae",
+    "raw_bytes": 105618,
+    "records": 350,
+    "payload_bytes_per_fetch": 262144,
+    "successful_fetches": 16,
+    "expected_refusals": 1,
+    "unexpected_errors": 0,
+    "verified_new_cold_bytes": 2097152,
+    "verified_local_warm_bytes": 2097152,
+    "inner_whole_run_wall_ns": 4949965880,
+    "outer_child_wall_ns": 4954097041,
+    "service_completed_requests": 153,
+    "service_response_bytes": 2118041,
+    "failed_client_transport_counters": "unknown",
+    "physical_wire_bytes_measured": false,
+    "os_device_cache_controlled": false
+  },
+  "acceptance": {
+    "whole_workspace_tested": false,
+    "protected_main_checks_satisfied": false,
+    "wan_or_network_tps_qualified": false,
+    "ordinary_hepta_product_integrated": false,
+    "independent_operators_accepted": false,
+    "production_or_activation_qualified": false
+  },
+  "source_integrity_negative": {
+    "tests_observed": 1,
+    "test_source_sha256": "d46d92b789dc95798e5406a0ccd685e4449dbc38ab040d8035621268fa4f5f6e",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "44279b641df0c113645ecac7a6039b3fdb4a9169fd3cb1d03ba61c7c949d8a89",
+    "whole_source_integrity_suite": false,
+    "accepted": true
+  },
+  "fixed_external_vector_conformance": {
+    "test_functions": 1,
+    "vectors": 210,
+    "valid_vectors": 79,
+    "invalid_vectors": 131,
+    "corpus": "pinned Wycheproof ML-DSA-65",
+    "corpus_sha256": "1ca235f61928421a173a171780beb00264ae9155dc33c52a11e1766cc7979034",
+    "application_context_policy_checked": true,
+    "no_default_features": true,
+    "standard_module_validation": false,
+    "whole_system_pq_qualification": false,
+    "observed_openssl_cli_version": "3.5.5",
+    "openssl_provider_or_rust_linkage_qualified": false
+  }
+}

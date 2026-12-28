@@ -18,7 +18,7 @@ use trnm_crypto_primitives::{sign_hex, signing_key_from_hex, verify_hex_strict};
 use trnm_pon_node::{
     development_public, digest,
     ingress::{self, AuthenticatedClient, AuthenticatedServer, DevelopmentIdentity, Request},
-    Node, Packet, Result, Settings,
+    ConfirmationBatch, Node, Packet, Result, Settings,
 };
 use trnm_protocol::pon_wire::{hash, Envelope};
 mod source_inventory {
@@ -626,6 +626,65 @@ fn ancestry(node: &Node, tip: [u8; 32]) -> Result<Vec<Packet>> {
 }
 type TransactionMembership = ([u8; 32], [u8; 32]);
 type BlockConfirmationQueries = Vec<TransactionMembership>;
+const CONFIRMATION_BATCH_LIMIT: usize = 256;
+
+/// Pack complete inclusion-block groups in their original order. Keeping a
+/// group whole avoids reading its body twice across a batch boundary. Every
+/// resulting call still performs the Node's complete State and history checks.
+fn pack_confirmation_groups(
+    groups: Vec<BlockConfirmationQueries>,
+) -> Result<Vec<BlockConfirmationQueries>> {
+    let mut batches = Vec::new();
+    let mut pending = Vec::new();
+    for group in groups {
+        ensure(
+            (1..=CONFIRMATION_BATCH_LIMIT).contains(&group.len()),
+            "CONFIRMATION_LIMIT",
+        )?;
+        if pending.len() + group.len() > CONFIRMATION_BATCH_LIMIT {
+            batches.push(std::mem::take(&mut pending));
+        }
+        pending.extend(group);
+    }
+    if !pending.is_empty() {
+        batches.push(pending);
+    }
+    Ok(batches)
+}
+
+fn confirm_workload_groups(
+    groups: Vec<BlockConfirmationQueries>,
+    mut confirm: impl FnMut(&[TransactionMembership]) -> Result<ConfirmationBatch>,
+) -> Result<(Vec<Value>, usize)> {
+    let mut batches = Vec::new();
+    let mut confirmed = 0usize;
+    for queries in pack_confirmation_groups(groups)? {
+        let result = confirm(&queries)?;
+        ensure(
+            result.observations.len() == queries.len(),
+            "CONFIRMATION_LENGTH",
+        )?;
+        for (obs, (tx, block)) in result.observations.iter().zip(&queries) {
+            ensure(
+                obs.transaction == hex::encode(tx)
+                    && obs.included_block == hex::encode(block)
+                    && !obs.finalized
+                    && !obs.execution_authority,
+                "CONFIRMATION_IDENTITY",
+            )?;
+            if obs.confirmed && !obs.reorged {
+                confirmed += 1;
+            }
+        }
+        // Retain the actual native batch, including its ancestry/body counters;
+        // never split or restamp it into synthetic per-block observations.
+        batches.push(serde_json::to_value(result)?);
+    }
+    // A later error returns no partial successful round. The caller retains
+    // its original attempt/error receipt and cannot publish a completion.
+    Ok((batches, confirmed))
+}
+
 fn checked_workload(c: &Config, node: &Node) -> Result<Vec<BlockConfirmationQueries>> {
     let packets = ancestry(node, node.active()?.0)?;
     ensure(
@@ -1001,28 +1060,9 @@ fn confirmer(c: &Config, receipts: &mut Receipts, secret: &str, resume: bool) ->
                 }
             }
             let groups = checked_workload(c, &node)?;
-            let mut batches = Vec::new();
-            let mut confirmed = 0usize;
-            for queries in groups {
-                let result = node.confirmations(&queries, ingress::now()?)?;
-                ensure(
-                    result.observations.len() == queries.len(),
-                    "CONFIRMATION_LENGTH",
-                )?;
-                for (obs, (tx, block)) in result.observations.iter().zip(&queries) {
-                    ensure(
-                        obs.transaction == hex::encode(tx)
-                            && obs.included_block == hex::encode(block)
-                            && !obs.finalized
-                            && !obs.execution_authority,
-                        "CONFIRMATION_IDENTITY",
-                    )?;
-                    if obs.confirmed && !obs.reorged {
-                        confirmed += 1;
-                    }
-                }
-                batches.push(serde_json::to_value(result)?);
-            }
+            let (batches, confirmed) = confirm_workload_groups(groups, |queries| {
+                node.confirmations(queries, ingress::now()?)
+            })?;
             let done = local["height"] == (c.data_blocks + c.drain_blocks) as u64
                 && confirmed == c.data_blocks * c.transactions_per_block;
             last_observation = Some((tip, confirmed, done));
@@ -1091,6 +1131,228 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    // These fixtures exercise only packing and retained result handling. No
+    // Node, work construction, signature or native confirmation is executed.
+    fn synthetic_confirmation_groups(lengths: &[usize]) -> Vec<BlockConfirmationQueries> {
+        lengths
+            .iter()
+            .enumerate()
+            .map(|(group, length)| {
+                let mut block = [0; 32];
+                block[..8].copy_from_slice(&(group as u64 + 1).to_be_bytes());
+                (0..*length)
+                    .map(|index| {
+                        let mut transaction = block;
+                        transaction[8..16].copy_from_slice(&(index as u64 + 1).to_be_bytes());
+                        (transaction, block)
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+
+    fn synthetic_confirmation_batch(
+        queries: &[TransactionMembership],
+        ancestry_checked: u64,
+    ) -> ConfirmationBatch {
+        ConfirmationBatch {
+            observations: queries
+                .iter()
+                .map(|(transaction, block)| trnm_pon_node::Observation {
+                    transaction: hex::encode(transaction),
+                    genesis: "00".repeat(32),
+                    policy: "synthetic-packing-control".into(),
+                    required_work_delta: format!("{:0128x}", 6),
+                    network: "11".repeat(32),
+                    parameters: "22".repeat(32),
+                    included_block: hex::encode(block),
+                    observed_tip: "33".repeat(32),
+                    included_height: 1,
+                    observed_height: 7,
+                    depth: Some(6),
+                    work_delta: Some(format!("{:0128x}", 6)),
+                    active_generation: 7,
+                    observed_now: 1_800_000_000,
+                    confirmed: true,
+                    reorged: false,
+                    finalized: false,
+                    execution_authority: false,
+                })
+                .collect(),
+            ancestry_checked,
+            distinct_bodies_checked: queries
+                .iter()
+                .map(|(_, block)| block)
+                .collect::<std::collections::BTreeSet<_>>()
+                .len(),
+        }
+    }
+
+    #[test]
+    fn confirmation_packing_keeps_whole_groups_order_and_exact_limits() {
+        for (lengths, expected_lengths) in [
+            (vec![], vec![]),
+            (vec![1], vec![1]),
+            (vec![255], vec![255]),
+            (vec![256], vec![256]),
+            (vec![4, 4], vec![8]),
+            (vec![4, 252], vec![256]),
+            (vec![4, 253], vec![4, 253]),
+            (vec![256, 1], vec![256, 1]),
+            (vec![200, 200, 100], vec![200, 200, 100]),
+            (vec![4, 4, 250, 3], vec![8, 253]),
+        ] {
+            let groups = synthetic_confirmation_groups(&lengths);
+            let expected: Vec<_> = groups.iter().flatten().copied().collect();
+            let batches = pack_confirmation_groups(groups.clone()).unwrap();
+            assert_eq!(
+                batches.iter().map(Vec::len).collect::<Vec<_>>(),
+                expected_lengths
+            );
+            assert_eq!(
+                batches.iter().flatten().copied().collect::<Vec<_>>(),
+                expected
+            );
+            assert!(batches
+                .iter()
+                .all(|batch| (1..=CONFIRMATION_BATCH_LIMIT).contains(&batch.len())));
+            for group in groups {
+                assert_eq!(
+                    batches
+                        .iter()
+                        .filter(|batch| batch.iter().any(|(_, block)| *block == group[0].1))
+                        .count(),
+                    1
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn confirmation_packing_refuses_invalid_groups_without_deduplicating() {
+        for lengths in [vec![0], vec![4, 0], vec![257], vec![4, 257]] {
+            assert_eq!(
+                pack_confirmation_groups(synthetic_confirmation_groups(&lengths))
+                    .unwrap_err()
+                    .to_string(),
+                "CONFIRMATION_LIMIT"
+            );
+        }
+        let repeated = ([1; 32], [2; 32]);
+        assert_eq!(
+            pack_confirmation_groups(vec![vec![repeated, repeated]]).unwrap(),
+            vec![vec![repeated, repeated]]
+        );
+    }
+
+    #[test]
+    fn confirmation_batches_preserve_mixed_block_results_and_actual_counters() {
+        let groups = synthetic_confirmation_groups(&[4, 4, 250, 3]);
+        let mut calls = Vec::new();
+        let mut expected = Vec::new();
+        let (batches, confirmed) = confirm_workload_groups(groups, |queries| {
+            calls.push(queries.to_vec());
+            let mut result = synthetic_confirmation_batch(queries, 96 + calls.len() as u64);
+            result.observations[0].confirmed = false;
+            if calls.len() == 1 {
+                result.observations[0].depth = Some(5);
+            } else {
+                result.observations[0].reorged = true;
+                result.observations[0].depth = None;
+                result.observations[0].work_delta = None;
+            }
+            expected.push(serde_json::to_value(&result).unwrap());
+            Ok(result)
+        })
+        .unwrap();
+        assert_eq!(calls.iter().map(Vec::len).collect::<Vec<_>>(), [8, 253]);
+        assert_eq!(batches, expected);
+        assert_eq!(confirmed, 259);
+        assert_eq!(batches[0]["ancestry_checked"], 97);
+        assert_eq!(batches[1]["ancestry_checked"], 98);
+        assert!(batches
+            .iter()
+            .all(|batch| batch["distinct_bodies_checked"] == 2));
+        assert_ne!(
+            batches[0]["observations"][0]["included_block"],
+            batches[0]["observations"][4]["included_block"]
+        );
+    }
+
+    #[test]
+    fn confirmation_batches_later_failure_returns_no_partial_round() {
+        let mut calls = 0;
+        let error =
+            confirm_workload_groups(synthetic_confirmation_groups(&[256, 256, 1]), |queries| {
+                calls += 1;
+                if calls == 2 {
+                    return Err("STALE_VIEW".into());
+                }
+                Ok(synthetic_confirmation_batch(queries, 100))
+            })
+            .unwrap_err();
+        assert_eq!(error.to_string(), "STALE_VIEW");
+        assert_eq!(
+            error.kind(),
+            trnm_pon_node::Error::from("STALE_VIEW").kind()
+        );
+        assert_eq!(calls, 2);
+    }
+
+    #[test]
+    fn confirmation_batches_later_invalid_result_keeps_original_refusal() {
+        for damage in [
+            "length",
+            "transaction",
+            "block",
+            "order",
+            "finality",
+            "authority",
+        ] {
+            let mut calls = 0;
+            let error =
+                confirm_workload_groups(synthetic_confirmation_groups(&[256, 256, 1]), |queries| {
+                    calls += 1;
+                    let mut result = synthetic_confirmation_batch(queries, 100);
+                    if calls == 2 {
+                        match damage {
+                            "length" => {
+                                result.observations.pop();
+                            }
+                            "transaction" => result.observations[0].transaction = "ff".repeat(32),
+                            "block" => result.observations[0].included_block = "ff".repeat(32),
+                            "order" => result.observations.swap(0, 1),
+                            "finality" => result.observations[0].finalized = true,
+                            "authority" => result.observations[0].execution_authority = true,
+                            _ => unreachable!(),
+                        }
+                    }
+                    Ok(result)
+                })
+                .unwrap_err();
+            assert_eq!(
+                error.to_string(),
+                if damage == "length" {
+                    "CONFIRMATION_LENGTH"
+                } else {
+                    "CONFIRMATION_IDENTITY"
+                }
+            );
+            assert_eq!(calls, 2);
+        }
+    }
+
+    #[test]
+    fn confirmation_batches_empty_workload_has_no_call_or_observation() {
+        let (batches, confirmed) = confirm_workload_groups(Vec::new(), |_| {
+            panic!("an empty workload must not create a confirmation attempt")
+        })
+        .unwrap();
+        assert!(batches.is_empty());
+        assert_eq!(confirmed, 0);
+    }
+
     fn config(root: &Path) -> Config {
         Config {
             schema: "pon-distributed-role-config-v1".into(),
