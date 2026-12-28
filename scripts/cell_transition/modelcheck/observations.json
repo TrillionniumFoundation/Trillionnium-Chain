@@ -1,0 +1,237 @@
+{
+  "new_chunk_lengths": [
+    16384,
+    16384,
+    1
+  ],
+  "new_order": [
+    "165fdab4",
+    "6442daf2",
+    "a14e8821",
+    "b2d1535a"
+  ],
+  "old_order": [
+    "165fdab4",
+    "a14e8821",
+    "a59bd2fc",
+    "b2d1535a"
+  ],
+  "scenarios": {
+    "bounded_retry": {
+      "event_counts": {
+        "abort_before_publish": 616,
+        "borrow": 740,
+        "duplicate_hit": 3598,
+        "old_after_switch": 468,
+        "publish": 616,
+        "read": 8880,
+        "refuse_budget": 4928,
+        "refused_readback": 616,
+        "release": 10127,
+        "reserve": 7952,
+        "restart": 11550,
+        "stale_writer": 270,
+        "store_verified": 7952,
+        "verified_readback": 616
+      },
+      "limits": {
+        "probes": 5,
+        "reserved": 49159,
+        "retained": 32769
+      },
+      "mid_read_publication_states": 429,
+      "publication_reachable": true,
+      "restart_states_reaching_publication": 336,
+      "states": 10867,
+      "transitions": 58929,
+      "violations": 0
+    },
+    "exact": {
+      "event_counts": {
+        "abort_before_publish": 84,
+        "borrow": 180,
+        "duplicate_hit": 420,
+        "old_after_switch": 60,
+        "publish": 84,
+        "read": 2160,
+        "refuse_budget": 2688,
+        "refused_readback": 84,
+        "release": 2405,
+        "reserve": 2016,
+        "restart": 2436,
+        "stale_writer": 54,
+        "store_verified": 2016,
+        "verified_readback": 84
+      },
+      "limits": {
+        "probes": 3,
+        "reserved": 32772,
+        "retained": 32769
+      },
+      "mid_read_publication_states": 55,
+      "publication_reachable": true,
+      "restart_states_reaching_publication": 0,
+      "states": 2585,
+      "transitions": 14771,
+      "violations": 0
+    },
+    "extra_probe_only": {
+      "event_counts": {
+        "abort_before_publish": 84,
+        "borrow": 224,
+        "duplicate_hit": 588,
+        "old_after_switch": 60,
+        "publish": 84,
+        "read": 2688,
+        "refuse_budget": 3360,
+        "refused_readback": 84,
+        "release": 2977,
+        "reserve": 2520,
+        "restart": 3108,
+        "stale_writer": 54,
+        "store_verified": 2520,
+        "verified_readback": 84
+      },
+      "limits": {
+        "probes": 4,
+        "reserved": 32772,
+        "retained": 32769
+      },
+      "mid_read_publication_states": 55,
+      "publication_reachable": true,
+      "restart_states_reaching_publication": 0,
+      "states": 3201,
+      "transitions": 18435,
+      "violations": 0
+    },
+    "one_full_retry": {
+      "event_counts": {
+        "abort_before_publish": 336,
+        "borrow": 462,
+        "duplicate_hit": 1926,
+        "old_after_switch": 252,
+        "publish": 336,
+        "read": 5544,
+        "refuse_budget": 4032,
+        "refused_readback": 336,
+        "release": 6279,
+        "reserve": 5040,
+        "restart": 6966,
+        "stale_writer": 162,
+        "store_verified": 5040,
+        "verified_readback": 336
+      },
+      "limits": {
+        "probes": 4,
+        "reserved": 49157,
+        "retained": 32769
+      },
+      "mid_read_publication_states": 231,
+      "publication_reachable": true,
+      "restart_states_reaching_publication": 168,
+      "states": 6741,
+      "transitions": 37047,
+      "violations": 0
+    },
+    "one_probe_short": {
+      "event_counts": {
+        "borrow": 63,
+        "duplicate_hit": 84,
+        "read": 756,
+        "refuse_budget": 1680,
+        "release": 819,
+        "reserve": 672,
+        "restart": 756,
+        "store_verified": 672
+      },
+      "limits": {
+        "probes": 2,
+        "reserved": 32772,
+        "retained": 32769
+      },
+      "mid_read_publication_states": 0,
+      "publication_reachable": false,
+      "restart_states_reaching_publication": 0,
+      "states": 882,
+      "transitions": 5502,
+      "violations": 0
+    },
+    "one_reserved_byte_short": {
+      "event_counts": {
+        "borrow": 107,
+        "duplicate_hit": 252,
+        "read": 1284,
+        "refuse_budget": 2352,
+        "release": 1391,
+        "reserve": 1176,
+        "restart": 1428,
+        "store_verified": 1176
+      },
+      "limits": {
+        "probes": 3,
+        "reserved": 32771,
+        "retained": 32769
+      },
+      "mid_read_publication_states": 0,
+      "publication_reachable": false,
+      "restart_states_reaching_publication": 0,
+      "states": 1498,
+      "transitions": 9166,
+      "violations": 0
+    },
+    "one_retained_byte_short": {
+      "event_counts": {
+        "borrow": 166,
+        "duplicate_hit": 420,
+        "read": 1992,
+        "refuse_budget": 2772,
+        "refuse_retention": 84,
+        "release": 2158,
+        "reserve": 1932,
+        "restart": 2436,
+        "store_verified": 1932
+      },
+      "limits": {
+        "probes": 3,
+        "reserved": 32772,
+        "retained": 32768
+      },
+      "mid_read_publication_states": 0,
+      "publication_reachable": false,
+      "restart_states_reaching_publication": 0,
+      "states": 2324,
+      "transitions": 13892,
+      "violations": 0
+    },
+    "one_short_retry": {
+      "event_counts": {
+        "abort_before_publish": 196,
+        "borrow": 323,
+        "duplicate_hit": 1090,
+        "old_after_switch": 144,
+        "publish": 196,
+        "read": 3876,
+        "refuse_budget": 3584,
+        "refused_readback": 196,
+        "release": 4355,
+        "reserve": 3584,
+        "restart": 4674,
+        "stale_writer": 108,
+        "store_verified": 3584,
+        "verified_readback": 196
+      },
+      "limits": {
+        "probes": 4,
+        "reserved": 32774,
+        "retained": 32769
+      },
+      "mid_read_publication_states": 132,
+      "publication_reachable": true,
+      "restart_states_reaching_publication": 84,
+      "states": 4678,
+      "transitions": 26106,
+      "violations": 0
+    }
+  },
+  "scope": "Finite abstract safety and existential reachability only"
+}
