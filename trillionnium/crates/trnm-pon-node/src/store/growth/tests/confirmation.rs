@@ -1035,6 +1035,32 @@ fn growth_task_supply_history_survives_explicit_and_cold_recovery() {
     println!("PON_GROWTH_SUPPLY_HISTORY {record}");
 }
 
+fn growth_receiver_fixture_packet(
+    sender: &Node,
+    tip: Hash,
+    height: u64,
+    transfer: &[u8],
+) -> (u64, GrowthPacket) {
+    // Use the existing 37-block fixture's schedule, then carry the same
+    // spacing through another boundary while the transfer remains live.
+    let now = if height <= 15 {
+        1 + height
+    } else if height <= 31 {
+        161 + (height - 16) * 40
+    } else {
+        761 + (height - 31) * 10
+    };
+    let txs = if height == 31 {
+        vec![transfer.to_vec()]
+    } else {
+        vec![]
+    };
+    let packet = sender
+        .make_growth_consensus_maintenance(tip, txs, public(3), now, 4096)
+        .unwrap();
+    (now, packet)
+}
+
 #[test]
 fn growth_receiver_observes_confirmation_across_retarget_and_reopen() {
     use std::time::{Instant, SystemTime, UNIX_EPOCH};
@@ -1067,23 +1093,7 @@ fn growth_receiver_observes_confirmation_across_retarget_and_reopen() {
         ]
     };
     for height in 1..=55_u64 {
-        // Use the existing 37-block fixture's schedule, then carry the same
-        // spacing through another boundary while the transfer remains live.
-        let now = if height <= 15 {
-            1 + height
-        } else if height <= 31 {
-            161 + (height - 16) * 40
-        } else {
-            761 + (height - 31) * 10
-        };
-        let txs = if height == 31 {
-            vec![transfer.clone()]
-        } else {
-            vec![]
-        };
-        let packet = sender
-            .make_growth_consensus_maintenance(tip, txs, public(3), now, 4096)
-            .unwrap();
+        let (now, packet) = growth_receiver_fixture_packet(&sender, tip, height, &transfer);
         let id = sender.admit_growth(&packet, now).unwrap();
         let header = &packet.header.ledger;
         assert_eq!(header.height, height);
@@ -1163,4 +1173,107 @@ fn growth_receiver_observes_confirmation_across_retarget_and_reopen() {
         "transaction": hex::encode(member), "observed": observed,
     });
     println!("PON_LOCAL_RECEIVER_CLOCK {data}");
+}
+
+fn growth_reward_history_row(node: &Node, block: Hash) -> serde_json::Value {
+    let header = node.growth_packet(block).unwrap().header.ledger;
+    assert_eq!(header.miner, public(3));
+    let c = node.growth_observe(block).unwrap().commitment;
+    let state = node.growth_working(block).unwrap();
+    let balance = node
+        .growth_account(block, header.miner)
+        .unwrap()
+        .unwrap()
+        .balance;
+    let mut rewards = Vec::new();
+    for (key, value) in &state {
+        if key.starts_with("reward:") {
+            assert_eq!(value["owner"], hex::encode(header.miner));
+            rewards.push((
+                value["maturity"].as_u64().unwrap(),
+                value["amount"].as_u64().unwrap(),
+            ));
+        }
+    }
+    rewards.sort_unstable();
+    assert_eq!(rewards.iter().map(|r| r.1).sum::<u64>(), c.reward_balance);
+    assert_eq!(state["meta:issued"], c.issued);
+    assert_eq!(c.escrow_balance, 0);
+    assert_eq!(
+        c.permanent_account_balance.checked_add(c.reward_balance),
+        Some(c.issued)
+    );
+    json!({
+        "block":hex::encode(block), "height":header.height, "miner":hex::encode(header.miner),
+        "balance":balance, "queued":rewards, "pending":c.reward_balance,
+        "accounts":c.permanent_account_balance, "issued":c.issued, "escrow":c.escrow_balance
+    })
+}
+
+#[test]
+fn growth_transfer_reward_matures_before_local_confirmation_after_reopen() {
+    let cfg = settings();
+    let sender_dir = tempfile::tempdir().unwrap();
+    let receiver_dir = tempfile::tempdir().unwrap();
+    let mut sender =
+        Node::open_with_permanent_account_growth_v2(sender_dir.path(), cfg.clone()).unwrap();
+    let open =
+        || Node::open_with_permanent_account_growth_v2(receiver_dir.path(), cfg.clone()).unwrap();
+    let mut receiver = open();
+    let transfer = transfer(&cfg, 0, 1, public(100), 1000);
+    let member = hash(b"tx-id", &[&transfer]);
+    let fee = cfg.app.fees[1] + transfer.len() as u64 * cfg.limit("byte_fee_units").unwrap();
+    let initial = cfg.limit("genesis_funding_units_per_account").unwrap();
+    let subsidy = cfg.limit("block_subsidy_units").unwrap();
+    let delay = cfg.limit("reward_maturity_blocks").unwrap();
+    assert_eq!(delay, 20);
+    let mut tip = cfg.genesis();
+    let mut included = tip;
+    let mut checkpoints = Vec::new();
+    let mut blocks = Vec::new();
+    for height in 1..=55_u64 {
+        let (now, packet) = growth_receiver_fixture_packet(&sender, tip, height, &transfer);
+        tip = sender.admit_growth(&packet, now).unwrap();
+        let received = GrowthPacket::decode(&packet.encode().unwrap()).unwrap();
+        assert_eq!(receiver.admit_growth(&received, now).unwrap(), tip);
+        assert_eq!(receiver.activate_observed(tip, now).unwrap(), tip);
+        blocks.push(tip);
+        if height == 31 {
+            included = tip;
+        }
+        if matches!(height, 20 | 21 | 31 | 50 | 51 | 52 | 55) {
+            let read = |node: &Node| {
+                assert_eq!(node.active().unwrap(), (tip, height));
+                node.check_observed_history(tip, now).unwrap();
+                let ledger = growth_reward_history_row(node, tip);
+                let paid = height.saturating_sub(delay);
+                let paid_fee = if paid >= 31 { fee } else { 0 };
+                assert_eq!(ledger["balance"], initial + paid * subsidy + paid_fee);
+                let view = if height >= 31 {
+                    let value = node.confirmation(member, included, now).unwrap();
+                    assert_eq!(value.confirmed, height >= 52);
+                    assert!(!value.reorged && !value.finalized && !value.execution_authority);
+                    serde_json::to_value(value).unwrap()
+                } else {
+                    serde_json::Value::Null
+                };
+                json!({"ledger":ledger, "view":view})
+            };
+            let before = read(&receiver);
+            drop(receiver);
+            receiver = open();
+            let after = read(&receiver);
+            assert_eq!(before, after);
+            checkpoints.push(json!({"height":height, "before":before, "after":after}));
+        }
+    }
+    let history: Vec<_> = blocks
+        .into_iter()
+        .map(|id| growth_reward_history_row(&receiver, id))
+        .collect();
+    let data = json!({
+        "schema":"growth-local-reward-replay-v1", "transaction":hex::encode(member),
+        "encoded_bytes":transfer.len(), "checkpoints":checkpoints, "history":history
+    });
+    println!("PON_GROWTH_REWARD_REPLAY {data}");
 }
