@@ -6,14 +6,14 @@ use std::path::Path;
 use trnm_crypto_primitives::{sign_hex, signing_key_from_hex};
 use trnm_mvcc_fee::continuity_v1;
 use trnm_mvcc_fee::pon_executor::funded_service_v1::{
-    RECORD_FIELD, ServiceContractRecordV1, ServiceResolutionKindV1,
+    ServiceContractRecordV1, ServiceResolutionKindV1, RECORD_FIELD,
 };
-use trnm_pon_node::{Node, Settings, development_public};
+use trnm_pon_node::{development_public, Node, Settings};
 use trnm_protocol::funded_service_task_v1::{
     FundedServiceContractV1, FundedServiceDecisionV1, FundedServiceReservationV1,
     FundedServiceVerdictV1,
 };
-use trnm_protocol::pon_wire::{Envelope, Hash, hash};
+use trnm_protocol::pon_wire::{hash, Envelope, Hash};
 use trnm_service_settlement::native_budget::{NativeFundingSourceV1, NativePaymentQueryV1};
 
 const BUDGET: u64 = 2_000;
@@ -79,10 +79,9 @@ fn mine(node: &mut Node, parent: Hash, txs: Vec<Vec<u8>>) -> Hash {
 fn refused(node: &mut Node, parent: Hash, tx: Vec<u8>) {
     let active = node.active().unwrap();
     let timestamp = 1 + 10 * (node.parent_height(parent).unwrap() + 1);
-    assert!(
-        node.make_consensus_maintenance(parent, vec![tx], public(3), timestamp, 4096)
-            .is_err()
-    );
+    assert!(node
+        .make_consensus_maintenance(parent, vec![tx], public(3), timestamp, 4096)
+        .is_err());
     assert_eq!(node.active().unwrap(), active);
 }
 
@@ -391,10 +390,9 @@ fn unresolved_native_contract_expiry_refunds_payer_and_is_not_a_service_payment(
             FundedServiceVerdictV1::PayProvider,
             1,
         );
-        assert!(
-            node.native_payment_observation(&query(task, output, &pay))
-                .is_err()
-        );
+        assert!(node
+            .native_payment_observation(&query(task, output, &pay))
+            .is_err());
         drop(node);
         let node = open(directory.path(), backend);
         assert_eq!(row(&node, task)["status"], "expired");

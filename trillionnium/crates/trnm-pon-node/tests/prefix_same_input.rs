@@ -1,7 +1,7 @@
 //! Two isolated local stores, one development vector and two input orders.
 //! Direct byte replay only. No sockets, timing claims or production authority.
 use serde_json::Value;
-use trnm_pon_node::{Node, Packet, Settings, development_public, digest};
+use trnm_pon_node::{development_public, digest, Node, Packet, Settings};
 use trnm_protocol::pon_wire::{Hash, Header};
 
 const NOW: u64 = 1_800_010_000;
@@ -12,12 +12,10 @@ fn initial() -> (Packet, Hash) {
             "../../../../formal/pon-nakamoto-v1/vectors/accepted-block/header.bin"
         ))
         .unwrap(),
-        transactions: vec![
-            include_bytes!(
-                "../../../../formal/pon-nakamoto-v1/vectors/accepted-block/transaction.bin"
-            )
-            .to_vec(),
-        ],
+        transactions: vec![include_bytes!(
+            "../../../../formal/pon-nakamoto-v1/vectors/accepted-block/transaction.bin"
+        )
+        .to_vec()],
         proof: include_bytes!("../../../../formal/pon-nakamoto-v1/vectors/accepted-block/work.bin")
             .to_vec(),
     };
