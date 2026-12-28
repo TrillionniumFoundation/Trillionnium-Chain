@@ -11,11 +11,15 @@ An independent campaign owner freezes the two TCV2 pins, exact workload,
 single task per independent cluster, family of comparisons, scoring rules,
 budget, eligibility and stop time before revealing outcomes. Retain that
 manifest and the original observations outside this reader. Bind the
-prospective revision to the realized switch receipt. A rollback to the same
+prospective revision to the realized switch receipt. The receipt captures the
+immediately preceding local pin while the writer holds its admission lock.
+The measured parent must equal that pin, even when rolling back. Seed and
+legacy receipts without a predecessor are ineligible. The immediate local
+predecessor may differ from the training ancestor of the candidate. A rollback to the same
 bytes under a later revision is a separate trial. Take one final reading at
 the fixed stop time. Repeated interim looks need a different statistical plan.
 
-The caller verifies signatures, task provenance, the expected parent,
+The caller verifies signatures, task provenance, the ancestry of the training artifact,
 actual installation, model use, applicable revocation status and a common
 measurement window. It supplies the elapsed interval and the original
 outcome per task. NoUpdate does not switch the version and belongs in a
@@ -61,7 +65,7 @@ python3 -B -m unittest discover -s scripts/cell_transition -v
 python3 -B -O -m unittest discover -s scripts/cell_transition -v
 ```
 
-The six added tests use an actual in-memory switch with synthetic fixture
+The eight tests use an actual in-memory switch with synthetic fixture
 bytes. They compare all tails through 12 signs against direct enumeration
 and the missing-data interval against all ternary completions of eight
 partially observed positions with a winning prefix. They also cover ties,

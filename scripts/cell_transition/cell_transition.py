@@ -109,6 +109,7 @@ class Receipt:
     fetched_bytes: int
     payload_readback_bytes: int
     reserved_union_bytes: int
+    previous_pin: bytes | None = None
 
 
 def _readback(member, resident, fetch):
@@ -173,6 +174,7 @@ class Window:
             with self._lock:
                 require(type(expected) is int and expected == self._revision, "stale revision")
                 require(len(self._live) < self._max_versions, "live version budget")
+                previous = self._live[expected][0].pin if expected else None
                 retained_sets = tuple(chunks for _, chunks in self._live.values())
             resident = {k: v for chunks in retained_sets for k, v in chunks.items()}
             files = _project(wire, pin)
@@ -187,7 +189,7 @@ class Window:
             view = View(rev, pin, MappingProxyType(payloads))
             retained = {k: resident[k] for k in target}
             receipt = Receipt(rev, pin, len(missing), sum(k.size for k in missing),
-                              sum(f.size for f in files), peak)
+                              sum(f.size for f in files), peak, previous)
             with self._lock:
                 self._live[rev] = view, retained
                 self._borrows[rev] = 0

@@ -58,6 +58,26 @@ class PairedUse(unittest.TestCase):
         with self.assertRaises(ValueError):
             measure(replace(self.plan, pairs=(Pair("a", "c"), Pair("b", "c"))), ())
 
+    def test_parent_binds_actual_previous_local_view(self):
+        wrong_parent = b"p" * 64
+        coherent_rows = tuple(replace(r, parent=wrong_parent) for r in self.rows)
+        with self.assertRaisesRegex(ValueError, "actual previous"):
+            measure(replace(self.plan, parent=wrong_parent), coherent_rows)
+        legacy = replace(self.plan.candidate, previous_pin=None)
+        with self.assertRaisesRegex(ValueError, "actual previous"):
+            measure(replace(self.plan, candidate=legacy), self.rows)
+
+    def test_rollback_captures_immediate_predecessor(self):
+        w = Window(5 * 32769)
+        a = w.switch(0, *fixture())
+        self.assertIsNone(a.previous_pin)
+        b = w.switch(1, *fixture(84, 3))
+        self.assertEqual(b.previous_pin, a.pin)
+        restored = w.switch(2, *fixture())
+        self.assertEqual((restored.pin, restored.previous_pin, restored.revision), (a.pin, b.pin, 3))
+        plan = Trial(b.pin, restored, (Pair("task", "unit"),), 1, 1)
+        self.assertEqual(measure(plan, ()).missing, ("task",))
+
     def test_ties_losses_and_unmeasured_efficiency(self):
         rows = tuple(replace(x, parent_correct=True, candidate_correct=False) for x in self.rows)
         self.assertEqual(measure(self.plan, rows).net_correct_per_cost, Fraction(-1, 3))

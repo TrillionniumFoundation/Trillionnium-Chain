@@ -72,6 +72,8 @@ def measure(plan: Trial, rows: tuple[Outcome, ...]) -> Result:
             "switch receipt required")
     require(all(type(x) is bytes and len(x) == 64 for x in (plan.parent, target.pin))
             and plan.parent != target.pin, "distinct TCV2 pins")
+    require(type(target.previous_pin) is bytes and plan.parent == target.previous_pin,
+            "parent must match the actual previous local version")
     require(type(plan.pairs) is tuple and 1 <= len(plan.pairs) <= MAX_PAIRS, "roster")
     require(type(rows) is tuple and len(rows) <= len(plan.pairs), "rows")
     require(type(plan.comparisons) is int and 1 <= plan.comparisons <= 1000000
