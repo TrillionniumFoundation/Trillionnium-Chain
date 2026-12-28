@@ -172,6 +172,64 @@ fn stop_and_join<T>(stop: &AtomicBool, server: thread::JoinHandle<Result<T>>) ->
     server.join().map_err(|_| "SERVER_THREAD")?
 }
 
+// Optional caller-only offsets reuse existing Instants. No remote clock is sampled.
+struct CallerClockRow {
+    path: [Instant; 10],
+    confirmation: Option<[Instant; 2]>,
+}
+
+fn caller_clock_witness(
+    started: Instant,
+    completed: Instant,
+    summary: &Value,
+    samples: &[CallerClockRow],
+) -> Result<Value> {
+    let records = summary["records"]
+        .as_array()
+        .ok_or("CALLER_CLOCK_RECORDS")?;
+    if completed < started || records.len() != samples.len() {
+        return Err("CALLER_CLOCK_COVERAGE".into());
+    }
+    let ns = |t: Instant| t.duration_since(started).as_nanos();
+    let mut previous = started;
+    let mut rows = Vec::with_capacity(records.len());
+    for (record, sample) in records.iter().zip(samples) {
+        let path = sample.path;
+        if path[0] < previous || !path.is_sorted() || path[9] > completed {
+            return Err("CALLER_CLOCK_ORDER".into());
+        }
+        previous = path[9];
+        // A later poll can complete several earlier blocks in one RPC.
+        if sample
+            .confirmation
+            .is_some_and(|[lo, hi]| lo < previous || hi < lo || hi > completed)
+        {
+            return Err("CALLER_CLOCK_RPC_ORDER".into());
+        }
+        let marks = path.map(ns);
+        let rpc = sample.confirmation.map(|pair| pair.map(ns));
+        if record["intake_to_inclusion_ns"] != json!(marks[7] - marks[0])
+            || record["intake_to_confirmation_ns"] != json!(rpc.map(|p| p[1] - marks[0]))
+        {
+            return Err("CALLER_CLOCK_DURATION".into());
+        }
+        rows.push(json!({
+            "height":record["height"], "block":record["block"],
+            "path_ns":marks, "confirmation_rpc_ns":rpc,
+            "made_to_ack_ns":marks[7] - marks[3]
+        }));
+    }
+    Ok(json!({
+        "schema":"trnm-continuous-caller-clock-v1",
+        "scope":"caller Instant offsets from campaign start, recorded blocks only",
+        "campaign_passed":summary["campaign_passed"], "genesis":summary["genesis"],
+        "completed_ns":ns(completed),
+        "path_order":["intake","constructed","work_started","made","checked",
+            "local_committed","submitted","included","membership_started","membership_done"],
+        "records":rows
+    }))
+}
+
 fn run() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     if args.len() != 6 {
@@ -194,6 +252,11 @@ fn run() -> Result<()> {
     {
         return Err("CAMPAIGN_LIMIT".into());
     }
+    let mut clock_rows = match std::env::var_os("TRNM_PIPELINE_CALLER_CLOCK_V1") {
+        None => None,
+        Some(value) if value == "1" => Some(Vec::with_capacity(blocks + 6)),
+        Some(_) => return Err("CALLER_CLOCK_OPTION".into()),
+    };
     // A new directory is a concrete run identity. Never reuse a prior database/report.
     fs::create_dir(&directory)?;
     let clock = ingress::now()?;
@@ -402,6 +465,23 @@ fn run() -> Result<()> {
             }
             let record = json!({"block":hex::encode(id),"height":index+1,"transaction_count":packet.transactions.len(),"packet_bytes":encoded.len(),"timestamp":timestamp,"attempts":packet.header.nonce+1,"scheduled_lateness_ns":intake.saturating_duration_since(scheduled).as_nanos(),"construct_sign_ns":constructed.duration_since(intake).as_nanos(),"execute_and_mine_ns":made.duration_since(work_started).as_nanos(),"producer_full_verify_and_store_ns":checked.duration_since(made).as_nanos(),"producer_activate_ns":local_committed.duration_since(checked).as_nanos(),"socket_admission_verify_store_activate_ns":included.duration_since(submitted).as_nanos(),"membership_query_ns":membership_done.duration_since(membership_started).as_nanos(),"intake_to_inclusion_ns":included.duration_since(intake).as_nanos(),"disk_bytes_before":disk_before,"disk_bytes_after":bytes_on_disk(&directory)?,"producer_state_keys":producer.stats()?["state_keys"],"initial_membership":membership});
             records.push(record);
+            if let Some(rows) = &mut clock_rows {
+                rows.push(CallerClockRow {
+                    path: [
+                        intake,
+                        constructed,
+                        work_started,
+                        made,
+                        checked,
+                        local_committed,
+                        submitted,
+                        included,
+                        membership_started,
+                        membership_done,
+                    ],
+                    confirmation: None,
+                });
+            }
             records[index]["ledger_disk_bytes_before"] = json!(ledger_disk_before);
             records[index]["ledger_disk_bytes_after"] = json!(
                 bytes_on_disk(&directory.join("producer"))?
@@ -444,6 +524,10 @@ fn run() -> Result<()> {
                         if complete {
                             let latency = observed.duration_since(*intake).as_nanos();
                             confirmation_latencies.push(latency);
+                            if let Some(rows) = &mut clock_rows {
+                                rows[*record_index].confirmation =
+                                    Some([confirmation_started, observed]);
+                            }
                             records[*record_index]["intake_to_confirmation_ns"] = json!(latency);
                             records[*record_index]["confirmation_query_ns"] =
                                 json!(observed.duration_since(confirmation_started).as_nanos());
@@ -550,6 +634,15 @@ fn run() -> Result<()> {
         "{}",
         json!({"report":directory.join("summary.json"),"accepted_transactions":accepted_transactions,"confirmed_transactions":confirmed_transactions,"measured_inclusion_transactions_per_second":inclusion_rate,"public_qualified":false})
     );
+    // Write after the original summary and keep any primary run error first.
+    let clock_result = clock_rows.map_or(Ok(()), |samples| -> Result<()> {
+        let witness = caller_clock_witness(started, completed, &summary, &samples)?;
+        fs::write(
+            directory.join("caller-clock-v1.json"),
+            serde_json::to_vec_pretty(&witness)?,
+        )?;
+        Ok(())
+    });
     campaign_result?;
     producer_final?;
     server_result?;
@@ -559,7 +652,7 @@ fn run() -> Result<()> {
     if !pending.is_empty() {
         return Err("UNCONFIRMED_CAMPAIGN".into());
     }
-    Ok(())
+    clock_result
 }
 fn main() {
     if let Err(error) = run() {
@@ -571,6 +664,36 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn caller_clock_preserves_shared_poll_and_empty_drain() {
+        let start = Instant::now();
+        let tick = |i| start + Duration::from_millis(i);
+        let shared = Some([tick(30), tick(31)]);
+        let sample = |base: u64, confirmation| CallerClockRow {
+            path: std::array::from_fn(|i| tick(base + i as u64)),
+            confirmation,
+        };
+        let rows = [sample(0, shared), sample(10, shared), sample(20, None)];
+        let summary = json!({"records":[
+            {"height":1,"intake_to_inclusion_ns":7000000,"intake_to_confirmation_ns":31000000},
+            {"height":2,"intake_to_inclusion_ns":7000000,"intake_to_confirmation_ns":21000000},
+            {"height":3,"intake_to_inclusion_ns":7000000}
+        ]});
+        let output = caller_clock_witness(start, tick(32), &summary, &rows).unwrap();
+        let records = output["records"].as_array().unwrap();
+        assert_eq!(records.len(), 3);
+        assert_eq!(records[0]["made_to_ack_ns"], 4_000_000);
+        assert_eq!(
+            records[0]["confirmation_rpc_ns"],
+            json!([30000000, 31000000])
+        );
+        assert_eq!(
+            records[0]["confirmation_rpc_ns"],
+            records[1]["confirmation_rpc_ns"]
+        );
+        assert!(records[2]["confirmation_rpc_ns"].is_null());
+    }
 
     #[test]
     fn failed_poll_retains_deferred_failed_and_unread_obligations() {
