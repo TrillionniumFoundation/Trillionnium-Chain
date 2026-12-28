@@ -2442,6 +2442,8 @@ fn growth_pipe_receive(receiver: &mut Node, take: usize, clock: Option<std::time
 fn growth_pipe_send(
     prepare_source: impl FnOnce() -> Node,
     watch_request: bool,
+    tail_order: Option<GrowthReopenOrder>,
+    reopen_tail: impl FnOnce(Node) -> Node,
     destination: &Path,
     take: usize,
     clock: Option<std::time::Instant>,
@@ -2543,21 +2545,47 @@ fn growth_pipe_send(
     let closed = stamp();
     let mut stdout = String::new();
     let mut result_line = None;
-    if clock.is_some() {
-        loop {
-            let offset = stdout.len();
-            let n = reader.read_line(&mut stdout).unwrap();
-            let read_at = stamp();
-            assert_ne!(n, 0);
-            stdout_bytes += n;
-            if stdout[offset..].contains("GROWTH_PIPE_RESULT ") {
-                result_line = Some(read_at);
-                break;
+    // In both third-reply arms the reader records its own return before
+    // joining. Only the parent thread owns the source database.
+    let mut read_result = || {
+        let start = tail_order.map(|_| stamp());
+        if clock.is_some() {
+            loop {
+                let offset = stdout.len();
+                let n = reader.read_line(&mut stdout).unwrap();
+                let read_at = stamp();
+                assert_ne!(n, 0);
+                stdout_bytes += n;
+                if stdout[offset..].contains("GROWTH_PIPE_RESULT ") {
+                    result_line = Some(read_at);
+                    break;
+                }
             }
         }
-    }
-    stdout_bytes += reader.read_to_string(&mut stdout).unwrap();
-    let eof = stamp();
+        stdout_bytes += reader.read_to_string(&mut stdout).unwrap();
+        (start, stamp())
+    };
+    let (source, (reading, eof), saved) = if let Some(order) = tail_order {
+        std::thread::scope(|scope| {
+            let task = scope.spawn(read_result);
+            let copy_start = stamp();
+            let row = serde_json::to_vec(&growth_reward_history_row(&source, last)).unwrap();
+            assert_eq!(source.active().unwrap(), pinned);
+            let copy_end = stamp();
+            let (restored, reply) = if order == GrowthReopenOrder::DuringReply {
+                let restored = reopen_tail(source);
+                (restored, task.join().unwrap())
+            } else {
+                assert_eq!(order, GrowthReopenOrder::AfterReply);
+                let reply = task.join().unwrap();
+                (reopen_tail(source), reply)
+            };
+            (restored, reply, Some((row, [copy_start, copy_end])))
+        })
+    } else {
+        (source, read_result(), None)
+    };
+    let joined = tail_order.map(|_| stamp());
     assert!(child.wait().unwrap().success());
     let waited = stamp();
     assert_eq!(
@@ -2577,10 +2605,15 @@ fn growth_pipe_send(
     assert_eq!(row["read_bytes"], wire.len());
     assert_eq!(row["before"]["block"], hex::encode(cursor));
     assert_eq!(row["packets"], json!(sent));
-    assert_eq!(
-        row["after"]["ledger"],
-        growth_reward_history_row(&source, last)
-    );
+    let ledger = growth_reward_history_row(&source, last);
+    assert_eq!(row["after"]["ledger"], ledger);
+    if let Some((saved_row, _)) = &saved {
+        assert_eq!(&serde_json::to_vec(&ledger).unwrap(), saved_row);
+        assert_eq!(
+            &serde_json::to_vec(&row["after"]["ledger"]).unwrap(),
+            saved_row
+        );
+    }
     assert_eq!(source.active().unwrap(), pinned);
     let checked = stamp();
     let mut stage = json!({"written_bytes":wire.len(),"child_stdout_bytes":stdout_bytes,
@@ -2597,13 +2630,20 @@ fn growth_pipe_send(
     if let Some(marks) = reader_marks {
         stage["sender_ns"]["request_reader"] = json!(marks);
     }
+    if let Some((saved_row, copy)) = saved {
+        stage["sender_ns"]["reply_reader"] = json!([reading.unwrap(), joined.unwrap()]);
+        stage["sender_ns"]["ledger_copy"] = json!(copy);
+        stage["saved_ledger_bytes"] = json!(saved_row.len());
+    }
     (source, stage)
 }
 
-#[derive(Clone, Copy, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 enum GrowthReopenOrder {
     Serial,
     SpawnFirst,
+    AfterReply,
+    DuringReply,
 }
 
 #[test]
@@ -2646,29 +2686,37 @@ fn growth_run_pipe_service(trace: bool, order: Option<GrowthReopenOrder>) {
     for (who, take) in [(0, 45), (1, 38), (1, 14), (0, 10), (1, 3), (0, 0), (1, 0)] {
         let submitted = growth_pipe_ns(clock);
         let mut reopen = None;
-        let mut recover = |current: Node| {
+        let mut tail_reopen = None;
+        let recover = |current: Node, interval: &mut Option<[u64; 2]>| {
             let lo = growth_pipe_ns(clock);
             let before = current.active().unwrap();
             drop(current);
             let restored = open(origin.path());
             assert_eq!(restored.active().unwrap(), before);
-            reopen = Some([lo, growth_pipe_ns(clock)]);
+            *interval = Some([lo, growth_pipe_ns(clock)]);
             restored
         };
         let fourth = stages.len() == 3;
         let spawn_first = order == Some(GrowthReopenOrder::SpawnFirst);
-        if fourth && !spawn_first {
-            source = recover(source);
+        let with_tail = matches!(
+            order,
+            Some(GrowthReopenOrder::AfterReply | GrowthReopenOrder::DuringReply)
+        );
+        let tail_order = order.filter(|_| stages.len() == 2 && with_tail);
+        if fourth && !spawn_first && !with_tail {
+            source = recover(source, &mut reopen);
         }
         let (restored, mut stage) = growth_pipe_send(
             || {
                 if fourth && spawn_first {
-                    recover(source)
+                    recover(source, &mut reopen)
                 } else {
                     source
                 }
             },
             fourth && order.is_some(),
+            tail_order,
+            |node| recover(node, &mut tail_reopen),
             dirs[who].path(),
             take,
             clock,
@@ -2676,7 +2724,8 @@ fn growth_run_pipe_service(trace: bool, order: Option<GrowthReopenOrder>) {
         source = restored;
         if trace {
             stage["sender_ns"]["submitted"] = json!(submitted);
-            stage["sender_ns"]["reopen"] = json!(reopen);
+            assert_eq!(tail_reopen.is_some(), tail_order.is_some());
+            stage["sender_ns"]["reopen"] = json!(reopen.or(tail_reopen));
         }
         let label = ["A", "B"][who];
         stage["receiver"] = json!(label);
@@ -2700,6 +2749,8 @@ fn growth_run_pipe_service(trace: bool, order: Option<GrowthReopenOrder>) {
     match order {
         Some(GrowthReopenOrder::Serial) => println!("PON_GROWTH_REOPEN_SERIAL {report}"),
         Some(GrowthReopenOrder::SpawnFirst) => println!("PON_GROWTH_REOPEN_SPAWN_FIRST {report}"),
+        Some(GrowthReopenOrder::AfterReply) => println!("PON_GROWTH_TAIL_AFTER {report}"),
+        Some(GrowthReopenOrder::DuringReply) => println!("PON_GROWTH_TAIL_DURING {report}"),
         None if trace => println!("PON_GROWTH_PIPE_CLOCK {report}"),
         None => println!("PON_GROWTH_PIPE {report}"),
     }
@@ -2715,4 +2766,16 @@ fn growth_prefix_pairs_source_reopen_serial_then_spawn_first() {
 fn growth_prefix_pairs_source_reopen_spawn_first_then_serial() {
     growth_run_pipe_service(true, Some(GrowthReopenOrder::SpawnFirst));
     growth_run_pipe_service(true, Some(GrowthReopenOrder::Serial));
+}
+
+#[test]
+fn growth_prefix_pairs_reopen_after_then_during_third_reply() {
+    growth_run_pipe_service(true, Some(GrowthReopenOrder::AfterReply));
+    growth_run_pipe_service(true, Some(GrowthReopenOrder::DuringReply));
+}
+
+#[test]
+fn growth_prefix_pairs_reopen_during_then_after_third_reply() {
+    growth_run_pipe_service(true, Some(GrowthReopenOrder::DuringReply));
+    growth_run_pipe_service(true, Some(GrowthReopenOrder::AfterReply));
 }
