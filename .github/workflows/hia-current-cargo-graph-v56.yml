@@ -1,9 +1,21 @@
-name: HIA exact current Cargo graph V58 successor
+name: HIA exact current Cargo graph V60 successor
 on:
   pull_request:
     types: [opened, reopened, synchronize]
     branches: [main]
     paths:
+      - .github/workflows/hia-current-cargo-graph-v60.yml
+      - scripts/ci/hia_exact_ci_graph_v60.py
+      - scripts/ci/test_hia_exact_ci_graph_v60.py
+      - config/pon/hia-current-cargo-graph-v60.json
+      - hia/qualification/current-cargo-graph-v60/**
+      - hia/platform/mempool_durable_batch_v1/**
+      - hia/platform/mempool_terminal_gc_v1/**
+      - hia/platform/mempool_durable_node_v1/**
+      - config/systemd/trnmponpublic.slice
+      - scripts/ci/public_host_ci_observation.py
+      - trillionnium/crates/trnm-mempool/durable_build.rs
+      - trillionnium/crates/trnm-mempool/native/**
       - .github/workflows/hia-current-cargo-graph-v58.yml
       - scripts/ci/hia_exact_ci_graph_v58.py
       - scripts/ci/test_hia_exact_ci_graph_v58.py
@@ -70,11 +82,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: hia-current-cargo-graph-v58-${{ github.event.pull_request.head.sha }}-${{ github.event.pull_request.base.sha }}-${{ github.sha }}
+  group: hia-current-cargo-graph-v60-${{ github.event.pull_request.head.sha }}-${{ github.event.pull_request.base.sha }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   exact-metadata:
     if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event.pull_request.number == 949 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/chain-hia-native'
-    uses: ./.github/workflows/hia-current-cargo-graph-v58.yml
+    uses: ./.github/workflows/hia-current-cargo-graph-v60.yml
     with:
       head_sha: ${{ github.event.pull_request.head.sha }}

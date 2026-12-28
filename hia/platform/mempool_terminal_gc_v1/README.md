@@ -3,8 +3,10 @@
 `decision.hepta` executes the ordered terminal cache eviction decision from
 `trnm-pon-node/src/store/mempool.rs`. It chooses complete groups, returns their
 ordered zero-based indices, and returns retained record and byte totals. The
-component is a callable native archive with typed C and Rust adapters. Node
-SQLite writes and production activation are not connected by this increment.
+component is a callable native archive with typed C and Rust adapters. The
+[ordinary Node integration](../mempool_durable_node_v1/README.md) selects this
+decision through the safe M05 interface. The existing Node owns SQLite writes
+and its transaction; this component has no database access.
 
 ## Immutable observation frame
 
@@ -50,7 +52,7 @@ checks bound the standalone frame; they do not claim to decode or authenticate
 raw transaction bodies. The largest frame is 14408 bytes.
 
 The caller must capture the nonce observations from the same parent snapshot
-that owns this admission. Future Node integration must preserve the existing
+that owns this admission. The ordinary Node adapter preserves the existing
 parent/generation checks, validation before persistence, and SQLite transaction.
 The decision does not certify freshness or authorization of caller observations.
 
@@ -104,10 +106,15 @@ python3 -B -m hia.platform.mempool_terminal_gc_v1.static_build --output /tmp/tgc
 python3 -B -m unittest hia.tests.test_mempool_terminal_gc -v
 ```
 
-The differential harness verifies the full original Rust source SHA-256
-`9fa3e45e78b637d75d0e1f21b3a93f2b0bf01d17eadde725274dfffd461ab62c`, extracts
-the uniquely delimited GC block byte for byte, and compiles that unchanged block
-with small immutable observation adapters. Direct and selfhost native HIA are
+The differential harness verifies the complete current Rust owner against
+`original_oracle.SOURCE_SHA256`, then extracts the uniquely delimited GC block
+byte for byte. Its original owner at commit
+`d2fdf1054ac7ad6682b5bdc7c538be4971284d7a` has SHA-256
+`9fa3e45e78b637d75d0e1f21b3a93f2b0bf01d17eadde725274dfffd461ab62c`.
+The retained decision block remains exactly 1237 bytes with SHA-256
+`abd3efb08520a790f7db8201266c6af482a057e185a2048d91488bcb9ad7370a`.
+The harness compiles that unchanged block with small immutable observation
+adapters. Direct and selfhost native HIA are
 compared to its actual outputs. Native C and Rust consumers link each produced
 archive. The tests retain full-width comparisons, exhaustive bounded boundary
 combinations, randomized ordered groups, error precedence, all truncations,

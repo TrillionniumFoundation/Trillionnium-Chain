@@ -1,7 +1,9 @@
-//! Source-bound selected ordinary M05 read-only QoS snapshot.
+//! Source-bound selected ordinary M05 QoS and durable-pool decisions.
+mod durable_build;
 use std::env;
 const PROFILE: &str = "TRNM_MEMPOOL_QOS_PROFILE";
 fn main() {
+    durable_build::configure();
     println!("cargo:rerun-if-env-changed={PROFILE}");
     println!("cargo:rustc-check-cfg=cfg(mempool_qos_hia)");
     let profile = env::var_os(PROFILE);

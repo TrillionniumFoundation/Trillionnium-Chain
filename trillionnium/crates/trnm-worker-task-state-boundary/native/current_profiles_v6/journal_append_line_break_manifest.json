@@ -11,8 +11,8 @@
   "collector_current_source_binding": {
     "collector": {
       "actual_emission_result": {
-        "bytes": 16079,
-        "sha256": "a9006e398376f694f93dfc7f431f4751bcdfb3e6c855f659a49d7a09770eb2bf"
+        "bytes": 17782,
+        "sha256": "1d4e77e67c002814f3fa0a78355517f862ec746c3952dafd8ae5409ea532844f"
       },
       "archive": {
         "bytes": 11216,
@@ -40,7 +40,7 @@
     "original_readers_and_producers_changed": false,
     "physical_current_source_map": {
       "bytes": 275018,
-      "sha256": "3bb721ed81f5af69343f63190c530eb42ecbff25e59403019e0d95910e1a5bbf"
+      "sha256": "6fc2e901494a3afd8393a8fd857ad7946da585f9e968965790f586ebcea0e9ed"
     },
     "publisher": {
       "bytes": 16076,
@@ -49,11 +49,11 @@
     },
     "retained_actual_manifest": {
       "bytes": 287963,
-      "sha256": "ee61c5b3f6c110b5b36b5615c374d8eedfbaad27d0cd941ffb0ca134bf364eef"
+      "sha256": "faa3fda4f0fa61b020d1f2e190a8e21c393d909adf9231400802bec9bfb297f0"
     },
     "retained_actual_source_map": {
       "bytes": 273374,
-      "sha256": "9fafad1c781a44a8452cdba834d317597593c7402600bd1ce9f5680db87aac2f"
+      "sha256": "c751f6c1d3161ca3a3861efa60aa77f29a5869e3c8d067464eb8d746e0800aa9"
     },
     "retained_native_archive_bytes_unchanged": true,
     "schema": "trnm.worker-collector-current-source.v1"
@@ -63,7 +63,7 @@
     "all_native_archive_bytes_unchanged": true,
     "current_inputs": {
       "bytes": 273374,
-      "sha256": "9fafad1c781a44a8452cdba834d317597593c7402600bd1ce9f5680db87aac2f"
+      "sha256": "c751f6c1d3161ca3a3861efa60aa77f29a5869e3c8d067464eb8d746e0800aa9"
     },
     "historical_result_is_current_worker_qualification": false,
     "inverse_contract": {
@@ -5671,8 +5671,8 @@
       "sha256": "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf"
     },
     "trillionnium/crates/trnm-mempool/Cargo.toml": {
-      "bytes": 290,
-      "sha256": "bb428dc88e25ec394b366b7adc2d9decd5238ab85890358d4ec31315111655d0"
+      "bytes": 401,
+      "sha256": "256c9292fb3d833e6ff33ef67f1e79a25b66324e519179ac7f9df457f08d8c49"
     },
     "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
       "bytes": 998,
@@ -5687,8 +5687,8 @@
       "sha256": "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f"
     },
     "trillionnium/crates/trnm-pon-node/Cargo.toml": {
-      "bytes": 5204,
-      "sha256": "dfd0e10524211d1fa12385b666963f4a361e12bc172d0cdb703daedfb2be2205"
+      "bytes": 5359,
+      "sha256": "218c690ce4c93ae1e28fd1d97e1f069315540394a164cceadc26b53081f11ea3"
     },
     "trillionnium/crates/trnm-pq-public-verify-bridge/Cargo.toml": {
       "bytes": 376,

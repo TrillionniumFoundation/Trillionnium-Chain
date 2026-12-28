@@ -22093,3 +22093,47 @@ parent/generation checks, execution preview and durable database ownership.
 Selecting these callable components in those ordinary owners, qualification on
 the remaining targets and the nine full-chain gates remain the next integration
 work. All twenty-six original Rust packages retain their retirement status.
+
+## 2026-12-28 ordinary local-pool native caller integration
+
+The next continuation starts from `d2fdf1054ac7ad6682b5bdc7c538be4971284d7a`.
+The development feature `hia-mempool-durable-native` routes ordinary Node
+group selection, retained-batch binding and terminal-cache eviction through
+the two qualified HIA byte entries. The safe public adapters live in
+`trnm-mempool`; the Node keeps its existing prohibition on unsafe Rust.
+The selected build requires `TRNM_MEMPOOL_DURABLE_PROFILE=selfhost` and the
+exact compiler, target, caller, bridge, tests and emitted archive identities.
+Missing, mismatched or unselected profiles fail before publication.
+
+The existing Node methods continue to own source reconciliation, the active
+parent and generation checks, M05/M06 execution preview, owner permits and
+the immediate SQLite transaction. Batch binding supplies transactions from
+the verified retained source. Immutable nonce observation failures enter the
+GC frame as data, so HIA retains the original capacity break, skipped states,
+expiry short circuit and collection of all inspected member results.
+The default Rust decision blocks remain byte-exact differential inputs;
+the selected feature excludes those decision helpers from its caller path.
+
+The new feature changes the actual Node/M05 Cargo graph. V60 records that
+bounded successor with genuine old and current metadata commands, source
+and target identities, registry archives and refusal controls. The V58
+authority remains historical. Current QoS, socket, transport, Worker and
+Node source-bound publications must be regenerated against the final source
+closure using their actual native producers. The integrated Node publication
+successor also binds the new caller and V60 inputs.
+
+The public-fixture test runner provisions the original fixed Linux resource
+parent only when no prior owner exists. Cargo and the compiler remain outside
+that constrained parent; the existing public test ELFs run as the original
+unprivileged caller with the actual CPU, memory, task and capability limits.
+Original test bodies and kernel checks remain authoritative. The runner records
+source, executable, ownership and cleanup observations without fabricating a
+hosted-CI context, and removes only the temporary runtime unit it created.
+
+Acceptance requires the retained ordinary pool, mining, public API and control
+tests under default and selected configurations; strict Clippy and formatting;
+coexistence with the existing QoS native feature; source/profile refusal
+controls; and exact committed-source metadata and link checks. Execution
+records belong to the corresponding qualification delivery. The original
+twenty-six packages retain their retirement status, and the nine full-chain
+gates retain their separate acceptance conditions.

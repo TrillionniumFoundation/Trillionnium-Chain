@@ -138,9 +138,16 @@ class TerminalGcNative(unittest.TestCase):
         selected = original_oracle.extract(raw)
         self.assertEqual((self.out / "original/original_loop.rs").read_bytes(), selected)
         self.assertEqual(self.oracle_receipt["extracted_sha256"], hashlib.sha256(selected).hexdigest())
+        self.assertEqual(self.oracle_receipt["extracted_sha256"], original_oracle.EXTRACTED_SHA256)
+        self.assertEqual(self.oracle_receipt["historical_owner_source_sha256"], original_oracle.HISTORICAL_SOURCE_SHA256)
         self.assertIn(b".collect::<Result<Vec<bool>>>()?", selected)
         with self.assertRaisesRegex(ValueError, "source identity"):
             original_oracle.extract(raw + b"\n")
+        changed = raw.replace(b"kept_records + raws.len() <= limits.max_records", b"kept_records + raws.len() < limits.max_records", 1)
+        self.assertNotEqual(changed, raw)
+        with mock.patch.object(original_oracle, "SOURCE_SHA256", hashlib.sha256(changed).hexdigest()):
+            with self.assertRaisesRegex(ValueError, "extracted loop identity"):
+                original_oracle.extract(changed)
 
     def test_original_compiler_identity_rejects_wrong_release_or_host(self):
         compiler = self.oracle_receipt["compiler"]

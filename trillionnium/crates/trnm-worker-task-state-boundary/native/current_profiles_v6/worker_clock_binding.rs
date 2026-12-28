@@ -1,5 +1,5 @@
 // Generated from the pinned full clock owner; reproduce before changing.
-pub const MANIFEST_SHA256: &str = "201762e84666f88304147046495a2cdb880b51a89920383244d4252e9e86666b";
+pub const MANIFEST_SHA256: &str = "44c1e688ef4412dd6aacd2ce7b1862cc0be16110f3de7ef2b36a1d84aaacbdad";
 pub const MANIFEST_BYTES: usize = 292782;
 pub const COMPILER_SHA256: &str = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
 pub const TOOLCHAIN_COMMIT: &str = "f33d8da316de8fdf27b504371f1a5310997ff548";
@@ -1403,11 +1403,11 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("trillionnium/crates/trnm-executor/Cargo.toml", 184, "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3"),
     ("trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml", 827, "980f113631642951d7ab0dfa0028ea7e8fbedd75de33179db382f881bc843e3b"),
     ("trillionnium/crates/trnm-governance-guard/Cargo.toml", 351, "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf"),
-    ("trillionnium/crates/trnm-mempool/Cargo.toml", 290, "bb428dc88e25ec394b366b7adc2d9decd5238ab85890358d4ec31315111655d0"),
+    ("trillionnium/crates/trnm-mempool/Cargo.toml", 401, "256c9292fb3d833e6ff33ef67f1e79a25b66324e519179ac7f9df457f08d8c49"),
     ("trillionnium/crates/trnm-mvcc-fee/Cargo.toml", 998, "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b"),
     ("trillionnium/crates/trnm-oracle/Cargo.toml", 251, "550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004"),
     ("trillionnium/crates/trnm-peer-lease/Cargo.toml", 2011, "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f"),
-    ("trillionnium/crates/trnm-pon-node/Cargo.toml", 5204, "dfd0e10524211d1fa12385b666963f4a361e12bc172d0cdb703daedfb2be2205"),
+    ("trillionnium/crates/trnm-pon-node/Cargo.toml", 5359, "218c690ce4c93ae1e28fd1d97e1f069315540394a164cceadc26b53081f11ea3"),
     ("trillionnium/crates/trnm-pq-public-verify-bridge/Cargo.toml", 376, "3f84b7394847cc0d92b62371575b7602d921f43893413a0972c4e11f2f60babd"),
     ("trillionnium/crates/trnm-protocol/Cargo.toml", 684, "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"),
     ("trillionnium/crates/trnm-release-bundle/Cargo.toml", 673, "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e"),

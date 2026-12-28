@@ -17,6 +17,96 @@ use trnm_protocol::{
 };
 const POLICY: &str = "native-public-evaluation-dev-v1";
 const CLOCK: u64 = 1_800_010_000;
+
+#[test]
+fn ordinary_batch_stops_before_later_small_groups_and_refuses_exact_raw_mutations() {
+    let directory = tempfile::tempdir().unwrap();
+    let settings = Settings::development_with_profiles(None, POLICY, PROFILE).unwrap();
+    let policy = limits(8, 16384);
+    let mut node = Node::open(directory.path(), settings.clone(), 2).unwrap();
+    node.enable_local_mempool(policy.clone()).unwrap();
+    let first = transfer(&settings, 0, 1, 1, 20);
+    let second = transfer(&settings, 1, 1, 2, 2);
+    let later = transfer(&settings, 2, 1, 1, 1);
+    node.pool_submit_bundle(vec![first.clone(), second.clone()])
+        .unwrap();
+    node.pool_submit(later.clone()).unwrap();
+    let before = serde_json::to_value(node.pool_status().unwrap()).unwrap();
+    let (parent, generation) = node.active().unwrap();
+    let record_limited = node
+        .pool_mining_batch(parent, generation, 1, 16384)
+        .unwrap();
+    assert!(record_limited.transactions.is_empty() && record_limited.groups.is_empty());
+    let byte_limit = first.len() + second.len() - 1;
+    assert!(later.len() <= byte_limit);
+    let byte_limited = node
+        .pool_mining_batch(parent, generation, 8, byte_limit)
+        .unwrap();
+    assert!(byte_limited.transactions.is_empty() && byte_limited.groups.is_empty());
+    let batch = node
+        .pool_mining_batch(parent, generation, 2, first.len() + second.len())
+        .unwrap();
+    assert_eq!(batch.transactions, vec![first.clone(), second.clone()]);
+    assert_eq!(batch.groups.len(), 1);
+    assert_eq!(node.pool_validate_batch(&batch).unwrap(), 2);
+    let mut changed = batch.clone();
+    let last = changed.transactions[1].len() - 1;
+    changed.transactions[1][last] ^= 1;
+    assert_eq!(
+        node.pool_validate_batch(&changed).unwrap_err().to_string(),
+        "POOL_BATCH_BINDING"
+    );
+    let mut changed = batch.clone();
+    changed.transactions.reverse();
+    assert_eq!(
+        node.pool_validate_batch(&changed).unwrap_err().to_string(),
+        "POOL_BATCH_BINDING"
+    );
+    let mut changed = batch.clone();
+    changed.groups[0][31] ^= 1;
+    assert_eq!(
+        node.pool_validate_batch(&changed).unwrap_err().to_string(),
+        "POOL_BATCH_BINDING"
+    );
+    let mut changed = batch.clone();
+    changed.transactions.pop();
+    assert_eq!(
+        node.pool_validate_batch(&changed).unwrap_err().to_string(),
+        "POOL_BATCH_BINDING"
+    );
+    let mut changed = batch.clone();
+    changed.context[0] ^= 1;
+    assert_eq!(
+        node.pool_validate_batch(&changed).unwrap_err().to_string(),
+        "POOL_STALE_PARENT"
+    );
+    assert_eq!(
+        node.pool_mining_batch(parent, generation, 0, 0)
+            .unwrap_err()
+            .to_string(),
+        "POOL_BATCH_LIMIT"
+    );
+    assert_eq!(
+        node.pool_mining_batch([0; 32], generation, 0, 0)
+            .unwrap_err()
+            .to_string(),
+        "POOL_STALE_PARENT"
+    );
+    assert_eq!(
+        serde_json::to_value(node.pool_status().unwrap()).unwrap(),
+        before
+    );
+    assert_eq!(node.active().unwrap(), (parent, generation));
+    drop(node);
+    let mut reopened = Node::open(directory.path(), settings, 1).unwrap();
+    reopened.enable_local_mempool(policy).unwrap();
+    let after = reopened
+        .pool_mining_batch(parent, generation, 3, 16384)
+        .unwrap();
+    assert_eq!(after.transactions, vec![first, second, later]);
+    assert_eq!(reopened.pool_validate_batch(&after).unwrap(), 3);
+}
+
 fn signature(who: u64, message: &[u8]) -> [u8; 64] {
     let key =
         signing_key_from_hex(&hex::encode(hash(b"DEV-ONLY-KEY", &[&who.to_le_bytes()]))).unwrap();

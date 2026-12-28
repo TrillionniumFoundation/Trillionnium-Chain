@@ -1,5 +1,18 @@
 use std::collections::{HashSet, VecDeque};
 
+#[cfg(all(feature = "hia-mempool-durable-native", not(mempool_durable_hia)))]
+compile_error!("M05 durable HIA decisions require the source-qualified selfhost profile");
+#[cfg(all(feature = "hia-mempool-durable-native", trnm_tgc_direct_test_abi))]
+compile_error!("The Direct packed GC test ABI cannot select the ordinary Selfhost archive");
+/// Complete ordered batch selection and exact retained-source binding.
+#[cfg(all(feature = "hia-mempool-durable-native", mempool_durable_hia))]
+#[path = "../../../../hia/platform/mempool_durable_batch_v1/consumer.rs"]
+pub mod durable_batch;
+/// Admission-triggered terminal-cache choices over immutable Node observations.
+#[cfg(all(feature = "hia-mempool-durable-native", mempool_durable_hia))]
+#[path = "../../../../hia/platform/mempool_terminal_gc_v1/bridge.rs"]
+pub mod terminal_gc;
+
 #[cfg(feature = "hia-mempool-qos-native")]
 mod qos_native;
 mod typed_admission;

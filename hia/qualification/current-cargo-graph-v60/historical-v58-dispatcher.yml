@@ -1,0 +1,80 @@
+name: HIA exact current Cargo graph V58 successor
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches: [main]
+    paths:
+      - .github/workflows/hia-current-cargo-graph-v58.yml
+      - scripts/ci/hia_exact_ci_graph_v58.py
+      - scripts/ci/test_hia_exact_ci_graph_v58.py
+      - config/pon/hia-current-cargo-graph-v58.json
+      - hia/qualification/current-cargo-graph-v58/**
+      - hia/qualification/current-cargo-graph-v57-bpro-inert-20261224/**
+      - .github/workflows/hia-current-cargo-graph-v56.yml
+      - scripts/ci/hia_exact_ci_graph_v56.py
+      - scripts/ci/test_hia_exact_ci_graph_v56.py
+      - config/pon/hia-current-cargo-graph-v56.json
+      - hia/qualification/current-cargo-graph-v56/**
+      - .github/workflows/hia-current-cargo-graph-v55.yml
+      - scripts/ci/hia_exact_ci_graph_v55.py
+      - scripts/ci/test_hia_exact_ci_graph_v55.py
+      - config/pon/hia-current-cargo-graph-v55.json
+      - hia/qualification/current-cargo-graph-v55/**
+      - .github/workflows/hia-current-cargo-graph-v54.yml
+      - scripts/ci/hia_exact_ci_graph_v54.py
+      - scripts/ci/test_hia_exact_ci_graph_v54.py
+      - config/pon/hia-current-cargo-graph-v54.json
+      - hia/qualification/current-cargo-graph-v54/**
+      - .github/workflows/hia-current-cargo-graph-v53.yml
+      - scripts/ci/hia_exact_ci_graph_v53.py
+      - scripts/ci/test_hia_exact_ci_graph_v53.py
+      - config/pon/hia-current-cargo-graph-v53.json
+      - hia/qualification/current-cargo-graph-v53/**
+      - .github/workflows/hia-current-cargo-graph-v52.yml
+      - scripts/ci/hia_exact_ci_graph_v52.py
+      - scripts/ci/test_hia_exact_ci_graph_v52.py
+      - config/pon/hia-current-cargo-graph-v52.json
+      - hia/qualification/current-cargo-graph-v52/**
+      - .github/workflows/hia-current-cargo-graph-v51.yml
+      - scripts/ci/hia_exact_ci_graph_v51.py
+      - scripts/ci/test_hia_exact_ci_graph_v51.py
+      - config/pon/hia-current-cargo-graph-v51.json
+      - hia/qualification/current-cargo-graph-v51/**
+      - trillionnium/Cargo.toml
+      - trillionnium/Cargo.lock
+      - trillionnium/crates/**/Cargo.toml
+      - trillionnium/crates/**/README.md
+      - trillionnium/crates/**/build.rs
+      - trillionnium/crates/**/src/**
+      - trillionnium/crates/**/examples/**
+      - trillionnium/crates/**/tests/**
+      - trillionnium/crates/**/benches/**
+      - rust-toolchain.toml
+      - .github/workflows/hia-current-cargo-graph-v50.yml
+      - scripts/ci/hia_exact_ci_graph_v50.py
+      - scripts/ci/test_hia_exact_ci_graph_v50.py
+      - config/pon/hia-current-cargo-graph-v50.json
+      - hia/qualification/current-cargo-graph-v50/**
+      - tests/fuzz/**
+      - .github/workflows/hia-current-cargo-graph-v49.yml
+      - scripts/ci/hia_exact_ci_graph_v49.py
+      - scripts/ci/test_hia_exact_ci_graph_v49.py
+      - config/pon/hia-current-cargo-graph-v49.json
+      - hia/qualification/current-cargo-graph-v49/**
+      - scripts/ci/hia_exact_ci_graph_v42.py
+      - scripts/ci/test_hia_exact_ci_graph_v42.py
+      - scripts/ci/hia_exact_ci_inputs_v42.py
+      - scripts/ci/hia_current_execution_scope_v48.py
+      - scripts/ci/hia_current_execution_scope_v48.json
+      - scripts/ci/join_generation_current_consumers_v48.py
+permissions:
+  contents: read
+concurrency:
+  group: hia-current-cargo-graph-v58-${{ github.event.pull_request.head.sha }}-${{ github.event.pull_request.base.sha }}-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  exact-metadata:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event.pull_request.number == 949 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/chain-hia-native'
+    uses: ./.github/workflows/hia-current-cargo-graph-v58.yml
+    with:
+      head_sha: ${{ github.event.pull_request.head.sha }}

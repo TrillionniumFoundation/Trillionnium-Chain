@@ -137,6 +137,35 @@ struct Group {
     reason: String,
     rows: Vec<Row>,
 }
+struct PoolSelection {
+    ids: Vec<Hash>,
+    raws: Vec<Vec<u8>>,
+}
+
+struct TerminalGcInput<'a> {
+    groups: &'a [Group],
+    raws: &'a [Vec<u8>],
+    total: usize,
+    limits: &'a PoolLimits,
+    retained: usize,
+    bytes: usize,
+    height: u64,
+    state: &'a State,
+}
+
+#[cfg(not(feature = "hia-mempool-durable-native"))]
+struct BorrowedGcGroups<'a>(&'a [Group]);
+
+#[cfg(not(feature = "hia-mempool-durable-native"))]
+impl<'a> IntoIterator for &BorrowedGcGroups<'a> {
+    type Item = &'a Group;
+    type IntoIter = std::slice::Iter<'a, Group>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        self.0.iter()
+    }
+}
+
 pub(super) struct ContinuousPoolGroupSnapshot {
     pub id: Hash,
     pub state: PoolState,
@@ -1258,39 +1287,16 @@ impl Node {
         // Admission-triggered cache GC is branch-relative and never creates an
         // operator removal. A group classification can cover only one consumed
         // member: every original member must independently be terminal here.
-        let mut kept_records = retained;
-        let mut kept_bytes = bytes;
-        let mut evictions = Vec::new();
-        for group in &groups {
-            if kept_records + raws.len() <= limits.max_records
-                && kept_bytes + total <= limits.max_bytes
-            {
-                break;
-            }
-            if !matches!(
-                group.status,
-                PoolState::SequenceConsumed | PoolState::Expired
-            ) {
-                continue;
-            }
-            let wholly_terminal = group
-                .rows
-                .iter()
-                .map(|row| Ok(height > row.expiry || row.nonce <= chain_nonce(state, row.sender)?))
-                .collect::<Result<Vec<bool>>>()?
-                .into_iter()
-                .all(|terminal| terminal);
-            if wholly_terminal {
-                kept_records -= group.rows.len();
-                kept_bytes -= group.rows.iter().map(|row| row.raw.len()).sum::<usize>();
-                evictions.push(group);
-            }
-        }
-        ensure(
-            kept_records + raws.len() <= limits.max_records,
-            "POOL_RECORD_LIMIT",
-        )?;
-        ensure(kept_bytes + total <= limits.max_bytes, "POOL_BYTE_LIMIT")?;
+        let evictions = Self::pool_terminal_evictions(TerminalGcInput {
+            groups: &groups,
+            raws: &raws,
+            total,
+            limits: &limits,
+            retained,
+            bytes,
+            height,
+            state,
+        })?;
         let mut gc = self.pool_gc_snapshot()?;
         let mut gc_head = bytes32(hex::decode(&gc.history_head).map_err(|_| "POOL_GC_STATE")?)?;
         for group in &evictions {
@@ -1384,6 +1390,203 @@ impl Node {
         self.record_continuous_pool_commit(id, &raws);
         Ok(PoolReceipt{group:hex::encode(id),duplicate:false,state:PoolState::Queued,typed_gate_admissions:admitted,typed_gate_ready_metadata:admitted,scope:"M05 typed queue checks plus M06 local prefix preview, SQLite group commit and admission-triggered terminal cache eviction; no block execution, irreversible cache drop or confirmation authority"})
     }
+    #[cfg(not(feature = "hia-mempool-durable-native"))]
+    fn pool_select_retained(
+        groups: Vec<Group>,
+        max_records: usize,
+        max_bytes: usize,
+    ) -> Result<PoolSelection> {
+        let mut raws = Vec::new();
+        let mut ids = Vec::new();
+        let mut bytes = 0;
+        for group in groups.into_iter().filter(|g| g.status == PoolState::Queued) {
+            let size: usize = group.rows.iter().map(|r| r.raw.len()).sum();
+            if raws.len() + group.rows.len() > max_records || bytes + size > max_bytes {
+                break;
+            }
+            bytes += size;
+            ids.push(group.id);
+            raws.extend(group.rows.into_iter().map(|r| r.raw));
+        }
+        Ok(PoolSelection { ids, raws })
+    }
+
+    #[cfg(feature = "hia-mempool-durable-native")]
+    fn pool_select_retained(
+        groups: Vec<Group>,
+        max_records: usize,
+        max_bytes: usize,
+    ) -> Result<PoolSelection> {
+        let observed = Self::pool_native_batch_groups(&groups);
+        let selected = trnm_mempool::durable_batch::select(&observed, max_records, max_bytes)?;
+        Ok(PoolSelection {
+            ids: selected.groups,
+            raws: selected.transactions,
+        })
+    }
+
+    #[cfg(not(feature = "hia-mempool-durable-native"))]
+    fn pool_bind_retained(groups: &[Group], batch: &PoolBatch) -> Result<Vec<Vec<u8>>> {
+        let queued: Vec<_> = groups
+            .iter()
+            .filter(|g| g.status == PoolState::Queued)
+            .collect();
+        ensure(batch.groups.len() <= queued.len(), "POOL_BATCH_BINDING")?;
+        let chosen = &queued[..batch.groups.len()];
+        ensure(
+            chosen.iter().map(|g| g.id).eq(batch.groups.iter().copied()),
+            "POOL_BATCH_BINDING",
+        )?;
+        let raws: Vec<_> = chosen
+            .iter()
+            .flat_map(|g| g.rows.iter().map(|r| r.raw.clone()))
+            .collect();
+        ensure(raws == batch.transactions, "POOL_BATCH_BINDING")?;
+        Ok(raws)
+    }
+
+    #[cfg(feature = "hia-mempool-durable-native")]
+    fn pool_bind_retained(groups: &[Group], batch: &PoolBatch) -> Result<Vec<Vec<u8>>> {
+        let observed = Self::pool_native_batch_groups(groups);
+        Ok(
+            trnm_mempool::durable_batch::bind(&observed, &batch.groups, &batch.transactions)?
+                .transactions,
+        )
+    }
+
+    #[cfg(feature = "hia-mempool-durable-native")]
+    fn pool_native_batch_groups(
+        groups: &[Group],
+    ) -> Vec<trnm_mempool::durable_batch::RetainedGroup<'_>> {
+        groups
+            .iter()
+            .map(|group| trnm_mempool::durable_batch::RetainedGroup {
+                id: &group.id,
+                state: group.status.code(),
+                rows: group.rows.iter().map(|row| row.raw.as_slice()).collect(),
+            })
+            .collect()
+    }
+
+    #[cfg(not(feature = "hia-mempool-durable-native"))]
+    fn pool_terminal_evictions(input: TerminalGcInput<'_>) -> Result<Vec<&Group>> {
+        let TerminalGcInput {
+            groups,
+            raws,
+            total,
+            limits,
+            retained,
+            bytes,
+            height,
+            state,
+        } = input;
+        let groups = BorrowedGcGroups(groups);
+        let mut kept_records = retained;
+        let mut kept_bytes = bytes;
+        let mut evictions = Vec::new();
+        for group in &groups {
+            if kept_records + raws.len() <= limits.max_records
+                && kept_bytes + total <= limits.max_bytes
+            {
+                break;
+            }
+            if !matches!(
+                group.status,
+                PoolState::SequenceConsumed | PoolState::Expired
+            ) {
+                continue;
+            }
+            let wholly_terminal = group
+                .rows
+                .iter()
+                .map(|row| Ok(height > row.expiry || row.nonce <= chain_nonce(state, row.sender)?))
+                .collect::<Result<Vec<bool>>>()?
+                .into_iter()
+                .all(|terminal| terminal);
+            if wholly_terminal {
+                kept_records -= group.rows.len();
+                kept_bytes -= group.rows.iter().map(|row| row.raw.len()).sum::<usize>();
+                evictions.push(group);
+            }
+        }
+        ensure(
+            kept_records + raws.len() <= limits.max_records,
+            "POOL_RECORD_LIMIT",
+        )?;
+        ensure(kept_bytes + total <= limits.max_bytes, "POOL_BYTE_LIMIT")?;
+        Ok(evictions)
+    }
+
+    #[cfg(feature = "hia-mempool-durable-native")]
+    fn pool_terminal_evictions(input: TerminalGcInput<'_>) -> Result<Vec<&Group>> {
+        use trnm_mempool::terminal_gc as native;
+        // A failed immutable nonce observation is data, not an early refusal.
+        // HIA preserves the original capacity break, state skip, expiry short
+        // circuit, and collect-before-all evaluation order over these results.
+        let rows: Vec<Vec<_>> = input
+            .groups
+            .iter()
+            .map(|group| {
+                group
+                    .rows
+                    .iter()
+                    .map(|row| native::Row {
+                        raw_bytes: row.raw.len() as u64,
+                        expiry: row.expiry,
+                        nonce: row.nonce,
+                        state_nonce: match chain_nonce(input.state, row.sender) {
+                            Ok(value) => native::NonceObservation::Value(value),
+                            Err(_) => native::NonceObservation::StateNonceError,
+                        },
+                    })
+                    .collect()
+            })
+            .collect();
+        let groups: Vec<_> = input
+            .groups
+            .iter()
+            .zip(&rows)
+            .map(|(group, rows)| native::Group {
+                state: u64::from(group.status.code()),
+                rows,
+            })
+            .collect();
+        let decision = native::decide(&native::Request {
+            height: input.height,
+            new_records: input.raws.len() as u64,
+            new_bytes: input.total as u64,
+            max_records: input.limits.max_records as u64,
+            max_bytes: input.limits.max_bytes as u64,
+            groups: &groups,
+        })
+        .map_err(|error| {
+            crate::Error::from(match error {
+                native::Error::StateNonce => "STATE_NONCE",
+                native::Error::RecordLimit => "POOL_RECORD_LIMIT",
+                native::Error::ByteLimit => "POOL_BYTE_LIMIT",
+                native::Error::InvalidFrame
+                | native::Error::InsufficientOutput
+                | native::Error::NativeAbi(_)
+                | native::Error::NativeProtocol => "POOL_GC_NATIVE_CONTRACT",
+            })
+        })?;
+        ensure(
+            decision.kept_records <= input.retained as u64
+                && decision.kept_bytes <= input.bytes as u64,
+            "POOL_GC_NATIVE_CONTRACT",
+        )?;
+        decision
+            .eviction_indices
+            .into_iter()
+            .map(|index| {
+                input
+                    .groups
+                    .get(index)
+                    .ok_or_else(|| "POOL_GC_NATIVE_CONTRACT".into())
+            })
+            .collect()
+    }
+
     pub fn pool_mining_batch(
         &mut self,
         parent: Hash,
@@ -1417,18 +1620,8 @@ impl Node {
         )?;
         self.pool_reconcile_with_control(control)?;
         let groups = self.pool_groups_with_control(&limits, control)?;
-        let mut raws = Vec::new();
-        let mut ids = Vec::new();
-        let mut bytes = 0;
-        for group in groups.into_iter().filter(|g| g.status == PoolState::Queued) {
-            let size: usize = group.rows.iter().map(|r| r.raw.len()).sum();
-            if raws.len() + group.rows.len() > max_records || bytes + size > max_bytes {
-                break;
-            }
-            bytes += size;
-            ids.push(group.id);
-            raws.extend(group.rows.into_iter().map(|r| r.raw));
-        }
+        let PoolSelection { ids, raws } =
+            Self::pool_select_retained(groups, max_records, max_bytes)?;
         let height = self.parent_height(parent)?.checked_add(1).ok_or("HEIGHT")?;
         let state = self.state_at_with_progress(parent, &mut || {
             (control.progress)(ExecutionProgress::BeforeParentBinding)
@@ -1474,21 +1667,7 @@ impl Node {
         )?;
         self.pool_reconcile_with_control(control)?;
         let groups = self.pool_groups_with_control(&limits, control)?;
-        let queued: Vec<_> = groups
-            .iter()
-            .filter(|g| g.status == PoolState::Queued)
-            .collect();
-        ensure(batch.groups.len() <= queued.len(), "POOL_BATCH_BINDING")?;
-        let chosen = &queued[..batch.groups.len()];
-        ensure(
-            chosen.iter().map(|g| g.id).eq(batch.groups.iter().copied()),
-            "POOL_BATCH_BINDING",
-        )?;
-        let raws: Vec<_> = chosen
-            .iter()
-            .flat_map(|g| g.rows.iter().map(|r| r.raw.clone()))
-            .collect();
-        ensure(raws == batch.transactions, "POOL_BATCH_BINDING")?;
+        let raws = Self::pool_bind_retained(&groups, batch)?;
         let height = self
             .parent_height(batch.parent)?
             .checked_add(1)
@@ -2394,3 +2573,7 @@ mod binding_tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "mempool_durable_tests.rs"]
+mod durable_decision_tests;

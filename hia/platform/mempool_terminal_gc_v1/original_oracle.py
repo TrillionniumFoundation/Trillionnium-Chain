@@ -9,9 +9,11 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = "trillionnium/crates/trnm-pon-node/src/store/mempool.rs"
-SOURCE_SHA256 = "9fa3e45e78b637d75d0e1f21b3a93f2b0bf01d17eadde725274dfffd461ab62c"
+HISTORICAL_SOURCE_SHA256 = "9fa3e45e78b637d75d0e1f21b3a93f2b0bf01d17eadde725274dfffd461ab62c"
+SOURCE_SHA256 = "87045822c3df2b4faf9f0fae0482cf99796051ec62c00117f2102b9ab76aaee3"
+EXTRACTED_SHA256 = "abd3efb08520a790f7db8201266c6af482a057e185a2048d91488bcb9ad7370a"
 BEGIN = b"        let mut kept_records = retained;\n"
-END = b"        let mut gc = self.pool_gc_snapshot()?;\n"
+END = b"        Ok(evictions)\n"
 RUST_VERSION = "1.95.0"
 RUST_HOST = "x86_64-unknown-linux-gnu"
 
@@ -24,7 +26,10 @@ def extract(raw):
     start, end = raw.index(BEGIN), raw.index(END)
     if end <= start:
         raise ValueError("original Rust extraction boundaries are reversed")
-    return raw[start:end]
+    selected = raw[start:end]
+    if hashlib.sha256(selected).hexdigest() != EXTRACTED_SHA256:
+        raise ValueError("original Rust extracted loop identity differs")
+    return selected
 
 
 def require_pinned_version(raw):
@@ -178,6 +183,7 @@ def build(output, rustc="rustc"):
     receipt = {
         "schema": "trnm.mempool-terminal-gc.original-rust.v1",
         "source": SOURCE, "source_sha256": SOURCE_SHA256,
+        "historical_owner_source_sha256": HISTORICAL_SOURCE_SHA256,
         "extracted_bytes": len(selected), "extracted_sha256": hashlib.sha256(selected).hexdigest(),
         "compiled_source_sha256": hashlib.sha256(source).hexdigest(),
         "original_loop_modified": False,

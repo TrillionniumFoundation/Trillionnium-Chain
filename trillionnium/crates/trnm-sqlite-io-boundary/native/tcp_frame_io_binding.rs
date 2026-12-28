@@ -1,9 +1,9 @@
 // Generated from the source-bound borrowed TCP frame build.
 pub const ARCHIVE_BYTES: u64 = 17184;
 pub const ARCHIVE_SHA256: &str = "85bf32e3a529b12377d4eee4718210b330649b659341cb18b4296ad23c712ea2";
-pub const MANIFEST_BYTES: u64 = 15667;
+pub const MANIFEST_BYTES: u64 = 17664;
 pub const MANIFEST_SHA256: &str =
-    "caaa16769074dbfc8ac74cb30f4d5229cb7b2d768c11f254d1aadf8e4ba611b3";
+    "5b5ad596a26f2266630b614cb90c7b3f6c5a2b0b487afb2be5ae8ae066c4e810";
 pub const HEX_BYTES: u64 = 34369;
 pub const HEX_SHA256: &str = "d3921c8fa94580132a1433fd664364a2657f6c301dcbd6703abf0547a3a2c244";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
@@ -63,9 +63,9 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-pon-node/Cargo.toml",
-        5204,
+        5359,
         420,
-        "dfd0e10524211d1fa12385b666963f4a361e12bc172d0cdb703daedfb2be2205",
+        "218c690ce4c93ae1e28fd1d97e1f069315540394a164cceadc26b53081f11ea3",
     ),
     (
         "trillionnium/crates/trnm-pon-node/src/ingress.rs",

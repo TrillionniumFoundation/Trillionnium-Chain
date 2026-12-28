@@ -157,10 +157,34 @@ _WORKER_PROCESS_IO_TEST_WITNESSES = {
 }
 
 
+_MEMPOOL_DURABLE_CALLERS = frozenset({
+    "trillionnium/crates/trnm-mempool/Cargo.toml",
+    "trillionnium/crates/trnm-mempool/build.rs",
+    "trillionnium/crates/trnm-mempool/durable_build.rs",
+    "trillionnium/crates/trnm-mempool/src/lib.rs",
+    "trillionnium/crates/trnm-pon-node/Cargo.toml",
+    "trillionnium/crates/trnm-pon-node/src/store/mempool.rs",
+    "trillionnium/crates/trnm-pon-node/src/store/mempool_durable_tests.rs",
+    "trillionnium/crates/trnm-pon-node/src/pool_run_control_tests.rs",
+    "trillionnium/crates/trnm-pon-node/src/pool_reconcile_control_tests.rs",
+    "trillionnium/crates/trnm-pon-node/tests/local_mempool.rs",
+    "trillionnium/crates/trnm-pon-node/tests/pool_mining.rs",
+    "trillionnium/crates/trnm-pon-node/tests/public_pool_v3.rs",
+    "trillionnium/crates/trnm-pon-node/tests/public_pool_cli.rs",
+})
+# Exact ordinary callers and retained test inputs for these two decisions only.
+# This finite authority neither admits Rust as a native source nor retires M05.
+_MEMPOOL_DURABLE_TEST_WITNESSES = {
+    "mempool/durable-batch-v1": _MEMPOOL_DURABLE_CALLERS,
+    "mempool/terminal-cache-gc-v1": _MEMPOOL_DURABLE_CALLERS,
+}
+
+
 def external_test_witnesses(records):
-    """Validate exact pre-existing Node boundary caller authorities, not native sources."""
+    """Validate exact owner-bound caller authorities, never native-source exemptions."""
     present = {row["id"] for row in records}
-    authorities = {**_NODE_TEST_WITNESSES, **_WORKER_PROCESS_IO_TEST_WITNESSES}
+    authorities = {**_NODE_TEST_WITNESSES, **_WORKER_PROCESS_IO_TEST_WITNESSES,
+                   **_MEMPOOL_DURABLE_TEST_WITNESSES}
     expected = {(owner, path) for owner, paths in authorities.items()
                 if owner in present for path in paths}
     observed = set()

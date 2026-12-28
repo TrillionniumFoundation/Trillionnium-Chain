@@ -22,6 +22,13 @@ borrowed extents, constructs the ABI frame, invokes the native object, and
 materializes the returned typed values. There is no runtime Rust implementation
 of either successful group operation inside this adapter.
 
+The [ordinary Node integration](../mempool_durable_node_v1/README.md) selects
+both operations through the safe M05 interface using
+`hia-mempool-durable-native` and `TRNM_MEMPOOL_DURABLE_PROFILE=selfhost`.
+The Node keeps its existing admission and persistence boundaries. The original
+Rust fragments remain the default profile and the independent comparison
+authority; a selected native refusal does not switch to that profile.
+
 ## Borrowed ABI
 
 `batch.hepta` exports the stock Selfhost

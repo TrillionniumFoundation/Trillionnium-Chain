@@ -4,7 +4,8 @@ import tempfile
 import unittest
 
 from hia.tools.check_migration import (
-    _NODE_TEST_WITNESSES, external_test_witnesses, source_inventory,
+    _NODE_TEST_WITNESSES, _MEMPOOL_DURABLE_TEST_WITNESSES,
+    external_test_witnesses, source_inventory,
 )
 
 WITNESS = "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs"
@@ -16,6 +17,35 @@ def record(owner, tests):
 
 
 class ExternalNodeWitnessPaths(unittest.TestCase):
+    def test_durable_callers_are_complete_and_owner_bound(self):
+        loader = "trillionnium/crates/trnm-mempool/durable_build.rs"
+        caller = "trillionnium/crates/trnm-pon-node/src/store/mempool.rs"
+        for owner, paths in _MEMPOOL_DURABLE_TEST_WITNESSES.items():
+            with self.subTest(owner=owner):
+                self.assertIn(loader, paths)
+                self.assertIn(caller, paths)
+                self.assertEqual(external_test_witnesses([record(owner, paths)]), paths)
+                with self.assertRaisesRegex(ValueError, "roster differs"):
+                    external_test_witnesses([record(owner, paths - {loader})])
+                with self.assertRaisesRegex(ValueError, "Unregistered"):
+                    external_test_witnesses([record("mempool/unregistered-owner", paths)])
+
+    def test_durable_authority_does_not_admit_crate_wildcards(self):
+        unexpected = "trillionnium/crates/trnm-pon-node/src/not_a_registered_caller.rs"
+        for owner, paths in _MEMPOOL_DURABLE_TEST_WITNESSES.items():
+            with self.subTest(owner=owner), self.assertRaisesRegex(ValueError, "Unregistered"):
+                external_test_witnesses([record(owner, paths | {unexpected})])
+
+    def test_durable_caller_cannot_replace_hia_native_source(self):
+        owner = "mempool/durable-batch-v1"
+        paths = _MEMPOOL_DURABLE_TEST_WITNESSES[owner]
+        inv = {"components": [], "native_foundations": [{
+            "id": owner, "sources": ["trillionnium/crates/trnm-mempool/durable_build.rs"],
+            "tests": sorted(paths - {"trillionnium/crates/trnm-mempool/durable_build.rs"}),
+            "node_integration_complete": False, "retirement_accepted": False}]}
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(ValueError, "native source"):
+            source_inventory(inv, Path(tmp))
+
     def test_exact_existing_owner_path_roster(self):
         rows = [record(owner, sorted(paths)) for owner, paths in _NODE_TEST_WITNESSES.items()]
         self.assertEqual(sum(len(row["tests"]) for row in rows), 31)
