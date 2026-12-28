@@ -418,6 +418,77 @@ fn service_snapshot(node: &Node) -> ([i128; 4], u64, u64) {
     (delta, pending, issued)
 }
 
+// One read-only snapshot per reached height, plus the existing terminal reopen.
+fn service_path_observation(
+    node: &Node,
+    expected: Hash,
+    task: Hash,
+    backend: Backend,
+    case: usize,
+    phase: &str,
+) {
+    use serde_json::json;
+
+    let (tip, generation, state) = node.read_active().unwrap();
+    let height = node.parent_height(tip).unwrap();
+    assert_eq!(tip, expected);
+    assert_eq!(node.state_at(tip).unwrap(), state);
+    let owners = [0, 1, 2, 3].map(public);
+    let accounts = owners.map(|who| &state[&format!("account:{}", hex::encode(who))]);
+    let balances = accounts.map(|row| row["balance"].as_u64().unwrap());
+    let nonces = accounts.map(|row| row["nonce"].as_u64().unwrap());
+    let task_row = state
+        .get(&format!("task:{}", hex::encode(task)))
+        .map(|row| {
+            let stored: ServiceContractRecordV1 =
+                serde_json::from_value(row[RECORD_FIELD].clone()).unwrap();
+            let resolution = stored.resolution.map(|r| {
+                let actor = owners.iter().position(|owner| owner == &r.actor).unwrap();
+                json!([r.kind, actor, r.nonce, r.height])
+            });
+            json!([
+                row["status"],
+                row["remaining"],
+                stored.receipt_height,
+                resolution
+            ])
+        });
+    let miner = hex::encode(owners[3]);
+    let mut rewards = Vec::new();
+    for (key, row) in &state {
+        if key.starts_with("reward:") {
+            assert_eq!(row["owner"], miner);
+            let maturity = row["maturity"].as_u64().unwrap();
+            assert!(maturity > height);
+            rewards.push((maturity, row["amount"].as_u64().unwrap()));
+        }
+    }
+    rewards.sort_unstable();
+    let sum = |prefix: &str, field: &str| {
+        state
+            .iter()
+            .filter(|(key, _)| key.starts_with(prefix))
+            .map(|(_, row)| row[field].as_u64().unwrap())
+            .sum::<u64>()
+    };
+    let liquid = sum("account:", "balance");
+    let escrow = sum("task:", "remaining");
+    let other = sum("quota:", "remaining") + sum("release:", "remaining");
+    let pending = sum("reward:", "amount");
+    let issued = state["meta:issued"].as_u64().unwrap();
+    assert_eq!(liquid, balances.iter().sum::<u64>());
+    assert_eq!(other, 0);
+    assert_eq!(liquid + escrow + other + pending, issued);
+    assert_eq!(node.active().unwrap(), (tip, generation));
+    let observation = json!({
+        "backend": format!("{backend:?}"), "case": case, "phase": phase,
+        "height": height, "tip": hex::encode(tip), "generation": generation,
+        "balances": balances, "nonces": nonces, "task": task_row, "rewards": rewards,
+        "liquid": liquid, "escrow": escrow, "other": other, "pending": pending, "issued": issued
+    });
+    println!("B11_SEVEN_V1 {observation}");
+}
+
 #[test]
 fn funded_accounting_seven_paths_and_reward_maturity() {
     use ServiceResolutionKindV1::{
@@ -440,7 +511,7 @@ fn funded_accounting_seven_paths_and_reward_maturity() {
         (None, false, 10, [-719, 0, 0, 0], 719),
     ];
     for backend in [Backend::Legacy, Backend::Authenticated] {
-        for (kind, delivered, end, expected, fees) in cases {
+        for (case, (kind, delivered, end, expected, fees)) in cases.into_iter().enumerate() {
             let directory = tempfile::tempdir().unwrap();
             let mut node = open(directory.path(), backend);
             let cfg = node.settings().clone();
@@ -450,18 +521,27 @@ fn funded_accounting_seven_paths_and_reward_maturity() {
                 terms.dispute_deadline = 10;
             }
             let output = if delivered { [40; 32] } else { [0; 32] };
+            let expected_task = terms.task_id(cfg.network(), cfg.parameters(), public(0), 1);
+            let observe = |node: &Node, tip, phase: &str| {
+                service_path_observation(node, tip, expected_task, backend, case, phase);
+            };
+            observe(&node, cfg.genesis(), "active");
             let (task, mut tip) = reserve(&mut node, &terms);
+            assert_eq!(task, expected_task);
+            observe(&node, tip, "active");
             let payload = [task.as_slice(), output.as_slice()].concat();
             assert_eq!(service_snapshot(&node), ([-2719, 0, 0, 0], 1719, 1000));
             assert_eq!(row(&node, task)["remaining"], BUDGET);
             if delivered {
                 let tx = signed(&cfg, 1, 1, 4, payload.clone());
                 tip = mine(&mut node, tip, vec![tx]);
+                observe(&node, tip, "active");
                 assert_eq!(service_snapshot(&node), ([-2719, -343, 0, 0], 3062, 2000));
                 assert_eq!(row(&node, task)["remaining"], BUDGET);
             }
             while node.parent_height(tip).unwrap() + 1 < end {
                 tip = mine(&mut node, tip, vec![]);
+                observe(&node, tip, "active");
             }
             let txs = match kind {
                 Some(CustomerAccepted) => vec![signed(&cfg, 0, 2, 5, payload)],
@@ -477,6 +557,7 @@ fn funded_accounting_seven_paths_and_reward_maturity() {
                 None => vec![],
             };
             tip = mine(&mut node, tip, txs);
+            observe(&node, tip, "active");
             assert_eq!(node.parent_height(tip).unwrap(), end);
             let stored = record(&node, task);
             assert_eq!(stored.resolution.map(|r| r.kind), kind);
@@ -487,11 +568,13 @@ fn funded_accounting_seven_paths_and_reward_maturity() {
             assert_eq!(service_snapshot(&node), terminal);
             drop(node);
             let mut node = open(directory.path(), backend);
+            observe(&node, tip, "reopen");
             assert_eq!(service_snapshot(&node), terminal);
             if kind == Some(CustomerAccepted) {
                 // The first three miner rewards mature at heights 21, 22, 23.
                 for height in 4..=26 {
                     tip = mine(&mut node, tip, vec![]);
+                    observe(&node, tip, "active");
                     let matured = match height {
                         4..=20 => 0,
                         21 => 1719,
