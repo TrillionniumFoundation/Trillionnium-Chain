@@ -2211,15 +2211,19 @@ impl Node {
                     [marker],
                 )?;
             }
+            let growth_seed = if state_backend == StateBackend::PermanentAccountGrowthV2 {
+                Some(growth::GenesisSeed::new(&tx, &settings)?)
+            } else {
+                None
+            };
             tx.execute(
                 "INSERT INTO blocks VALUES(?,NULL,0,?,NULL,?)",
                 params![
                     settings.genesis.as_slice(),
                     [0u8; 64].as_slice(),
-                    if state_backend == StateBackend::PermanentAccountGrowthV2 {
-                        growth::initial_root(&settings)?
-                    } else {
-                        settings.state_root(&settings.initial)?
+                    match &growth_seed {
+                        Some(seed) => seed.root(),
+                        None => settings.state_root(&settings.initial)?,
                     }
                     .as_slice()
                 ],
@@ -2228,7 +2232,9 @@ impl Node {
                 "INSERT INTO active VALUES(1,?,0,0)",
                 [settings.genesis.as_slice()],
             )?;
-            if state_backend != StateBackend::PermanentAccountGrowthV2 {
+            if let Some(seed) = growth_seed {
+                seed.write()?;
+            } else {
                 for (key, value) in &settings.initial {
                     tx.execute(
                         "INSERT INTO kv VALUES(0,?,?)",
@@ -2239,8 +2245,6 @@ impl Node {
                     "INSERT INTO snapshots VALUES(?,?)",
                     params![settings.genesis.as_slice(), canonical(&settings.initial)?],
                 )?;
-            } else {
-                growth::seed(&tx, &settings)?;
             }
             if state_backend == StateBackend::AuthenticatedV1 {
                 native_authenticated::seed(&tx, &settings)?;

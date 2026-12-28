@@ -224,26 +224,48 @@ fn save(db: &Connection, id: Hash, value: &StoredState) -> Result<()> {
     )?;
     ensure(load(db, id)? == *value, "STORAGE_WRITE").map_err(Error::local_integrity)
 }
-pub(super) fn initial_root(settings: &Settings) -> Result<Hash> {
-    Ok(
-        growth_commitment_from_complete_state_v2(settings, &settings.initial)
-            .map_err(execution_error)?
-            .id,
-    )
+
+/// Prepared only for the new database transaction. Both inserts use the
+/// same immutable settings. The independent cold audit still recomputes the
+/// expected commitment from those settings after the transaction commits.
+pub(super) struct GenesisSeed<'a> {
+    db: &'a Connection,
+    settings: &'a Settings,
+    commitment: VerifiedGrowthStateCommitmentV2,
 }
-pub(super) fn seed(db: &Connection, settings: &Settings) -> Result<()> {
-    profile::require(settings)?;
-    let accounts = native_store::seed_growth(db, &settings.initial)?;
-    let commitment = growth_commitment_from_complete_state_v2(settings, &settings.initial)
-        .map_err(execution_error)?;
-    let state = StoredState {
-        commitment: commitment.observation().clone(),
-        accounts,
-        working: working(&settings.initial),
-        parent_commitment: None,
-        deltas: delta_hash(&[])?,
-    };
-    save(db, settings.genesis(), &state)
+
+impl<'a> GenesisSeed<'a> {
+    pub(super) fn new(db: &'a Connection, settings: &'a Settings) -> Result<Self> {
+        let commitment = growth_commitment_from_complete_state_v2(settings, &settings.initial)
+            .map_err(execution_error)?;
+        Ok(Self {
+            db,
+            settings,
+            commitment,
+        })
+    }
+
+    pub(super) fn root(&self) -> Hash {
+        self.commitment.id
+    }
+
+    pub(super) fn write(self) -> Result<()> {
+        let Self {
+            db,
+            settings,
+            commitment,
+        } = self;
+        profile::require(settings)?;
+        let accounts = native_store::seed_growth(db, &settings.initial)?;
+        let state = StoredState {
+            commitment: commitment.observation().clone(),
+            accounts,
+            working: working(&settings.initial),
+            parent_commitment: None,
+            deltas: delta_hash(&[])?,
+        };
+        save(db, settings.genesis(), &state)
+    }
 }
 
 impl Node {
