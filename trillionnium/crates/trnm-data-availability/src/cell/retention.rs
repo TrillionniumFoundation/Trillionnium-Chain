@@ -28,6 +28,9 @@ use super::{
     MAX_CHUNK_BYTES,
 };
 
+const OBLIGATION_ROW_SQL: &str = "SELECT funding,CASE WHEN length(manifest)<=1048576 THEN manifest ELSE NULL END,
+             retain_from,retain_until,repair_limit,successor_store,successor_operation,position,reserved,status,initial_bytes,repair_bytes,checksum
+             FROM obligations WHERE operation=?1";
 const APPLICATION_ID: i64 = 0x5443_5231;
 const ALIGNMENT: u64 = 4096;
 const MAX_RECORDS: u32 = 4096;
@@ -1414,14 +1417,34 @@ impl CellRetentionStoreV1 {
         config: &CellRetentionConfigV1,
         operation: CellDigestV1,
     ) -> CellResultV1<Option<Row>> {
-        let raw = connection.query_row(
-            "SELECT funding,CASE WHEN length(manifest)<=1048576 THEN manifest ELSE NULL END,
-             retain_from,retain_until,repair_limit,successor_store,successor_operation,position,reserved,status,initial_bytes,repair_bytes,checksum
-             FROM obligations WHERE operation=?1", [operation.as_slice()], |r| {
-                Ok((r.get::<_,Vec<u8>>(0)?,r.get::<_,Option<Vec<u8>>>(1)?,r.get::<_,u64>(2)?,
-                    r.get::<_,u64>(3)?,r.get::<_,u64>(4)?,r.get::<_,Option<Vec<u8>>>(5)?,r.get::<_,Option<Vec<u8>>>(6)?,
-                    r.get::<_,u64>(7)?,r.get::<_,u64>(8)?,r.get::<_,u8>(9)?,r.get::<_,u64>(10)?,r.get::<_,u64>(11)?,r.get::<_,Vec<u8>>(12)?))
-            }).optional()?;
+        let mut lookup = connection.prepare(OBLIGATION_ROW_SQL)?;
+        Self::read_obligation(&mut lookup, config, operation)
+    }
+
+    fn read_obligation(
+        lookup: &mut rusqlite::Statement<'_>,
+        config: &CellRetentionConfigV1,
+        operation: CellDigestV1,
+    ) -> CellResultV1<Option<Row>> {
+        let raw = lookup
+            .query_row([operation.as_slice()], |r| {
+                Ok((
+                    r.get::<_, Vec<u8>>(0)?,
+                    r.get::<_, Option<Vec<u8>>>(1)?,
+                    r.get::<_, u64>(2)?,
+                    r.get::<_, u64>(3)?,
+                    r.get::<_, u64>(4)?,
+                    r.get::<_, Option<Vec<u8>>>(5)?,
+                    r.get::<_, Option<Vec<u8>>>(6)?,
+                    r.get::<_, u64>(7)?,
+                    r.get::<_, u64>(8)?,
+                    r.get::<_, u8>(9)?,
+                    r.get::<_, u64>(10)?,
+                    r.get::<_, u64>(11)?,
+                    r.get::<_, Vec<u8>>(12)?,
+                ))
+            })
+            .optional()?;
         let Some((
             funding,
             wire,
@@ -1502,16 +1525,26 @@ impl CellRetentionStoreV1 {
         let mut ids = stmt.query([])?;
         let mut rows = Vec::with_capacity(count as usize);
         let mut end = 0;
+        // Compile only after a real ID and its checkpoint. Keep the statement,
+        // never its result, for the lifetime of this ordered walk alone.
+        let mut prepared = None;
         while let Some(id) = ids.next()? {
             checkpoint()?;
-            let row = Self::row_from(connection, config, digest(id.get(0)?)?)?
+            let operation = digest(id.get(0)?)?;
+            let mut lookup = match prepared.take() {
+                Some(previous) => previous,
+                None => connection.prepare(OBLIGATION_ROW_SQL)?,
+            };
+            let row = Self::read_obligation(&mut lookup, config, operation)?
                 .ok_or(CellErrorV1::Invalid("retention unknown obligation"))?;
             if row.status != 2 {
                 require(row.offset >= end, "retention overlapping duties")?;
                 end = row.offset + row.reserved;
             }
             rows.push(row);
+            prepared = Some(lookup);
         }
+        drop(prepared);
         checkpoint()?;
         let repair_count: u64 =
             connection.query_row("SELECT count(*) FROM repairs", [], |r| r.get(0))?;
