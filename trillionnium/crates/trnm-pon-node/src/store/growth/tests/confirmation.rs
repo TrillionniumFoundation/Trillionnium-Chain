@@ -1436,3 +1436,138 @@ fn growth_rejoin_and_fresh_receiver_replay_retained_prefix_then_follow() {
     });
     println!("PON_GROWTH_REJOIN {data}");
 }
+
+#[test]
+fn growth_rejoin_releases_each_shared_packet_at_the_held_byte_boundary() {
+    use std::collections::VecDeque;
+    use std::rc::Rc;
+    type Queue = VecDeque<Rc<(u64, Hash, Vec<u8>)>>;
+    // The cap covers stored encoded payloads only. Database history, temporary
+    // encodings, node working state and container overhead are separate.
+    const LIMIT: usize = 2_588_621;
+    let cfg = settings();
+    let source_dir = tempfile::tempdir().unwrap();
+    let returning_dir = tempfile::tempdir().unwrap();
+    let fresh_dir = tempfile::tempdir().unwrap();
+    let open = |dir: &tempfile::TempDir| {
+        Node::open_with_permanent_account_growth_v2(dir.path(), cfg.clone()).unwrap()
+    };
+    let mut source = open(&source_dir);
+    let mut returning = open(&returning_dir);
+    let transfer = transfer(&cfg, 0, 1, public(100), 1000);
+    let member = hash(b"tx-id", &[&transfer]);
+    let held = |q: &Queue| {
+        let bytes = q.iter().map(|v| v.2.len()).sum::<usize>();
+        let capacity = q.iter().map(|v| v.2.capacity()).sum::<usize>();
+        assert_eq!(bytes, capacity);
+        assert!(capacity <= LIMIT);
+        [q.len(), bytes, capacity]
+    };
+    let publish = |node: &mut Node, q: &mut Queue, height: u64| {
+        let (tip, generation) = node.active().unwrap();
+        assert_eq!(generation + 1, height);
+        let (now, packet) = growth_receiver_fixture_packet(node, tip, height, &transfer);
+        let wire = packet.encode().unwrap().into_boxed_slice().into_vec();
+        let size = wire.len();
+        let capacity = wire.capacity();
+        assert!(held(q)[2].checked_add(capacity).unwrap() <= LIMIT);
+        let id = node.admit_growth(&packet, now).unwrap();
+        assert_eq!(node.activate_observed(id, now).unwrap(), id);
+        q.push_back(Rc::new((now, id, wire)));
+        (id, size, capacity, held(q))
+    };
+    let mut queue = Queue::new();
+    let mut inputs = Vec::new();
+    for height in 1..=37 {
+        inputs.push(publish(&mut source, &mut queue, height));
+        let frame = queue.back().unwrap();
+        let event = growth_rejoin_receive(&mut returning, frame, frame.0);
+        assert_eq!(event[0], height);
+    }
+    let left = returning.active().unwrap();
+    assert_eq!(left, (inputs[36].0, 37));
+    drop(returning);
+    for height in 38..=52 {
+        inputs.push(publish(&mut source, &mut queue, height));
+    }
+    let mut returning = open(&returning_dir);
+    assert_eq!(returning.active().unwrap(), left);
+    let mut fresh = open(&fresh_dir);
+    assert_eq!(fresh.active().unwrap(), (cfg.genesis(), 0));
+    let cut = |op: &str, q: &Queue, owner: &Node, a: &Node, b: &Node| {
+        let s = owner.active().unwrap().1;
+        let x = a.active().unwrap().1;
+        let y = b.active().unwrap().1;
+        assert_eq!(q.len() as u64, s - x.min(y));
+        json!([op, s, x, y, held(q)])
+    };
+    assert_eq!(held(&queue)[1], LIMIT);
+    let mut cuts = vec![cut("-", &queue, &source, &returning, &fresh)];
+    let mut releases = Vec::new();
+    for height in 1..=55_u64 {
+        let now = queue.back().unwrap().0;
+        let front = queue.front().unwrap();
+        if height > 37 {
+            let event = growth_rejoin_receive(&mut returning, front, now);
+            assert_eq!(event[0], height);
+            cuts.push(cut("A", &queue, &source, &returning, &fresh));
+        }
+        let event = growth_rejoin_receive(&mut fresh, front, now);
+        assert_eq!(event[0], height);
+        assert!(returning.active().unwrap().1 >= height);
+        assert_eq!(fresh.active().unwrap(), (front.1, height));
+        let id = front.1;
+        let witness = Rc::downgrade(front);
+        let initial = witness.strong_count();
+        let before = held(&queue);
+        assert_eq!(initial, 1);
+        drop(queue.pop_front().unwrap());
+        let after = held(&queue);
+        let remaining = witness.strong_count();
+        let gone = witness.upgrade().is_none();
+        assert!(gone);
+        assert_eq!(remaining, 0);
+        releases.push(json!([
+            height,
+            hex::encode(id),
+            now,
+            before,
+            after,
+            initial,
+            remaining,
+            gone
+        ]));
+        cuts.push(cut("B", &queue, &source, &returning, &fresh));
+        if height <= 3 {
+            inputs.push(publish(&mut source, &mut queue, 52 + height));
+            assert_eq!(held(&queue)[1], LIMIT);
+            cuts.push(cut("S", &queue, &source, &returning, &fresh));
+        }
+    }
+    assert!(queue.is_empty());
+    let included = inputs[30].0;
+    let tip = inputs[54].0;
+    let now = source.growth_packet(tip).unwrap().header.ledger.timestamp;
+    let query = |node: &Node| {
+        assert_eq!(node.active().unwrap(), (tip, 55));
+        node.check_observed_history(tip, now).unwrap();
+        let view = node.confirmation(member, included, now).unwrap();
+        assert!(view.confirmed && !view.finalized && !view.execution_authority);
+        serde_json::to_value(view).unwrap()
+    };
+    let views = [query(&source), query(&returning), query(&fresh)];
+    assert_eq!(views[0], views[1]);
+    assert_eq!(views[0], views[2]);
+    let mut packets = Vec::new();
+    for (id, size, capacity, occupancy) in inputs {
+        let row = growth_reward_history_row(&source, id);
+        assert_eq!(growth_reward_history_row(&returning, id), row);
+        assert_eq!(growth_reward_history_row(&fresh, id), row);
+        packets.push(json!([hex::encode(id), size, capacity, occupancy]));
+    }
+    let data = json!({
+        "schema":"growth-limited-queue-v1", "limit":LIMIT, "packets":packets,
+        "cuts":cuts, "releases":releases, "views":views
+    });
+    println!("PON_GROWTH_LIMITED_QUEUE {data}");
+}
