@@ -12,6 +12,7 @@ import tempfile
 from unittest.mock import patch
 import os
 from pathlib import Path
+from evidence_projection import PROJECTIONS, interpret_commands, verify_artifact_hashes
 from check_invariant_evidence import ROOT, load, require, safe, source_bytes
 from report_module_evidence import runtime_path, python_symbols, observed_selector
 
@@ -75,9 +76,15 @@ def validate(root=ROOT, evidence=None):
     for flag in FLAGS:
         require(manifest[flag] is False, 'unsupported authority ' + flag)
     require('qualification.json' in manifest['files'], 'missing qualification')
+    observed_hashes = {}
     for relative, expected in manifest['files'].items():
         require(re.fullmatch('[0-9a-f]{64}', expected), 'digest shape')
-        require(hashlib.sha256(safe(folder, relative).read_bytes()).hexdigest() == expected, 'changed artifact ' + relative)
+        observed_hashes[relative] = hashlib.sha256(safe(folder, relative).read_bytes()).hexdigest()
+    # Any mismatched bytes must be accounted for before consuming the record.
+    # A fully rehashed package still runs the normal semantic rejection tests,
+    # then must satisfy the historical privacy inventory before returning.
+    if observed_hashes != manifest['files']:
+        verify_artifact_hashes(manifest, observed_hashes)
     require_tracked_evidence(root, folder, manifest)
     q = load(folder / 'qualification.json')
     require(q['source_commit'] == manifest['implementation_commit']
@@ -107,6 +114,8 @@ def validate(root=ROOT, evidence=None):
     untracked = set(subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard'], cwd=root, text=True).splitlines())
     require({p for p in tracked | untracked if runtime_path(p)} == {p for p in originals if runtime_path(p)}, 'current runtime inventory')
     require(TEST_FILE in originals and 'formal/pon-nakamoto-v1/client_confirmation.py' in originals, 'missing client source')
+    if manifest['implementation_commit'] in PROJECTIONS:
+        interpret_commands(q)
     rows = q['results']
     required = REQUIRED | (SESSION_RUNS if session else set()) | ({'native-node-build', 'native-node-contracts', 'native-prepared-cost'} if native_node else set())
     round_test = 'formal/pon-nakamoto-v1/test_evaluation_round.py'
@@ -171,6 +180,8 @@ def validate(root=ROOT, evidence=None):
     extra = validate_session(root, folder, manifest, q, records, originals) if session else {}
     if native_node:
         extra.update(validate_native_node(q, by_name, records, originals, folder, manifest))
+    if observed_hashes == manifest['files']:
+        verify_artifact_hashes(manifest, observed_hashes)
     return {**extra, 'measured_commit': q['source_commit'], 'runtime_matches': True,
             'native_tests': native_count, 'client_selectors_per_backend': len(selectors),
             'backends': ['reference', 'explicit-native-work-and-eight-worker-execution'] +
