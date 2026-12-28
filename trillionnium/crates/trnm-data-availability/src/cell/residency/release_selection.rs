@@ -91,6 +91,55 @@ impl CellResidencyV1 {
         }
     }
 
+    /// Prewarm both closures and validate the complete typed snapshot under one
+    /// deadline. This changes neither the current selection nor any hot pin.
+    /// Existing residents are reusable: success does not attest disk retention.
+    ///
+    /// On a returned error, reclaim only this call's new mappings, even if the
+    /// deadline has elapsed. Shared chunks remain charged to earlier mappings.
+    /// Callers still select explicitly, then admit each task under fresh owner
+    /// pins and the normal adoption, withdrawal and FinalUse rules.
+    #[allow(clippy::too_many_arguments)]
+    pub fn prepare_cached_release_snapshot(
+        &mut self,
+        store: &crate::cell::CellStoreV1,
+        task: CellDigestV1,
+        snapshot: &CellReleaseSnapshotV1,
+        expected: &CellReleaseSnapshotLoaderContextV1<'_>,
+        limits: CellResidencyConfigV1,
+        deadline: Instant,
+        cancelled: &AtomicBool,
+    ) -> CellResultV1<()> {
+        checkpoint(deadline, cancelled)?;
+        snapshot.verify_for_loader(expected)?;
+        let version = snapshot.version();
+        let mut added = Vec::with_capacity(2);
+        let result = (|| {
+            for (closure, pins) in [
+                (version.environment(), expected.version.environment),
+                (version.model().closure(), expected.version.model),
+            ] {
+                let new_mapping = !self.residents.contains_key(&pins.closure_id);
+                self.prepare_cached(store, closure, pins, deadline, cancelled)?;
+                if new_mapping {
+                    added.push(pins.closure_id);
+                }
+            }
+            let resident = self.admit_local_release_snapshot(
+                task, snapshot, expected, limits, deadline, cancelled,
+            )?;
+            resident.with_local(task, expected, |_| ())
+        })();
+        if result.is_err() {
+            // Exclusive access throughout. A newly staged mapping cannot be
+            // selected or hot, and no borrowed view outlives the admission.
+            for id in added.into_iter().rev() {
+                self.evict(id)?;
+            }
+        }
+        result
+    }
+
     /// Validate complete resident bytes, tensor schema and both owner contexts
     /// under the supplied task's original limits before one atomic assignment.
     /// Failed staging, stale/foreign/ABA tickets, cancellation and expiry leave

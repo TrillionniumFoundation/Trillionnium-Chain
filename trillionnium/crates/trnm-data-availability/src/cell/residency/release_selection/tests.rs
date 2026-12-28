@@ -550,3 +550,134 @@ fn restart_rehydrates_bytes_without_restoring_selection_or_old_ticket() {
     assert_eq!(stale.revision(), fresh.revision());
     assert_ne!(stale, fresh);
 }
+
+fn prewarm(
+    pool: &mut CellResidencyV1,
+    store: &CellStoreV1,
+    release: &CellReleaseSnapshotV1,
+    task_limits: CellResidencyConfigV1,
+) -> CellResultV1<()> {
+    let (model, env) = owners(release);
+    pool.prepare_cached_release_snapshot(
+        store,
+        TASK,
+        release,
+        &expected(release, &model, &env),
+        task_limits,
+        deadline(),
+        &AtomicBool::new(false),
+    )
+}
+
+#[test]
+fn cached_snapshot_reopens_shared_chunks_and_switches_back_explicitly() {
+    let (dir, store, first) = fixture();
+    let second = successor(&store, &first);
+    drop(store);
+    let src = CellStoreV1::open_read_only(&dir.path().join("cache.sqlite")).unwrap();
+    let mut pool = CellResidencyV1::new(limits()).unwrap();
+    prewarm(&mut pool, &src, &first, limits()).unwrap();
+    assert!(pool.local_selection().is_none());
+    let a = select(&mut pool, &first);
+    let initial = pool.usage();
+    prewarm(&mut pool, &src, &second, limits()).unwrap();
+    assert_eq!(pool.release_selection(), Some(a));
+    let shared = pool.usage();
+    assert_eq!(shared.unique_payload_bytes, initial.unique_payload_bytes);
+    assert_eq!(shared.unique_chunks, initial.unique_chunks);
+    assert_eq!(shared.chunk_references, 2 * initial.chunk_references);
+    prewarm(&mut pool, &src, &second, limits()).unwrap();
+    assert_eq!(pool.usage(), shared);
+    let b = select(&mut pool, &second);
+    assert_ne!(a.version(), b.version());
+    pool.evict(a.model_closure()).unwrap();
+    pool.evict(a.environment_closure()).unwrap();
+    assert_eq!(pool.usage(), initial);
+    prewarm(&mut pool, &src, &first, limits()).unwrap();
+    assert_eq!(pool.release_selection(), Some(b));
+    let restored = select(&mut pool, &first);
+    assert_eq!(restored.snapshot(), a.snapshot());
+    assert_eq!(restored.revision(), 3);
+    let (model, env) = owners(&first);
+    let pins = expected(&first, &model, &env);
+    let running = AtomicBool::new(false);
+    let request = [54; 32];
+    let ready = pool
+        .admit_selected_local_release_snapshot(
+            restored,
+            request,
+            &first,
+            &pins,
+            limits(),
+            deadline(),
+            &running,
+        )
+        .unwrap();
+    ready
+        .with_local(request, &pins, |view| {
+            assert_eq!(view.version().commitment(), a.version());
+            assert_eq!(view.composition().path(), "rules.json");
+            assert_eq!(
+                view.version().environment().closure_id(),
+                a.environment_closure()
+            );
+            assert_eq!(
+                view.tensors()
+                    .tensor(0, "weight")
+                    .unwrap()
+                    .read_f32(1)
+                    .unwrap(),
+                -2.0
+            );
+        })
+        .unwrap();
+}
+
+#[test]
+fn cached_snapshot_returns_last_free_slot_on_partial_staging() {
+    let (_dir, store, first) = fixture();
+    let next = successor(&store, &first);
+    let mut cap = limits();
+    cap.max_resident_closures = 3;
+    let mut pool = CellResidencyV1::new(cap).unwrap();
+    prewarm(&mut pool, &store, &first, limits()).unwrap();
+    let current = select(&mut pool, &first);
+    let before = pool.usage();
+    assert_eq!(before.resident_closures, 2);
+    assert!(matches!(
+        prewarm(&mut pool, &store, &next, limits()),
+        Err(CellErrorV1::Invalid("resident closure budget"))
+    ));
+    assert_eq!(pool.usage(), before);
+    assert_eq!(pool.release_selection(), Some(current));
+    let (_, env) = owners(&next);
+    assert!(!pool.residents.contains_key(&env.closure_id));
+    prepare_component(&mut pool, &store, next.version().environment(), &env);
+    assert_eq!(pool.usage().resident_closures, 3);
+}
+
+#[test]
+fn cached_snapshot_task_limit_refunds_only_new_mappings() {
+    let (_dir, store, first) = fixture();
+    let mut pool = CellResidencyV1::new(limits()).unwrap();
+    let mut one = limits();
+    one.max_resident_closures = 1;
+    let (_, env) = owners(&first);
+    for existing in [false, true] {
+        if existing {
+            prepare_component(&mut pool, &store, first.version().environment(), &env);
+            pool.pin_hot(&env).unwrap();
+        }
+        let before = pool.usage();
+        assert!(matches!(
+            prewarm(&mut pool, &store, &first, one),
+            Err(CellErrorV1::Invalid("resident task closure budget"))
+        ));
+        assert_eq!(pool.usage(), before);
+        assert!(pool.local_selection().is_none());
+    }
+    assert!(pool.residents[&env.closure_id].hot);
+    prewarm(&mut pool, &store, &first, limits()).unwrap();
+    assert!(pool.residents[&env.closure_id].hot);
+    assert_eq!(pool.usage().resident_closures, 2);
+}
