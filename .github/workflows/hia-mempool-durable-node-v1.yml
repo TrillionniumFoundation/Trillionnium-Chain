@@ -53,6 +53,10 @@ jobs:
           test -x "$hia_rustc"
           printf 'RUSTC=%s\n' "$hia_rustc" >> "$GITHUB_ENV"
           printf '%s\n' "$(dirname "$hia_rustc")" >> "$GITHUB_PATH"
+          hia_sysroot="$("$hia_rustc" --print sysroot)"
+          hia_rustlib="$(realpath -e "$hia_sysroot/lib")"
+          test -d "$hia_rustlib"
+          printf 'LD_LIBRARY_PATH=%s\n' "$hia_rustlib" >> "$GITHUB_ENV"
           "$hia_rustc" --version --verbose > "$evidence/rust-version.txt"
           git rev-parse HEAD HEAD^{tree} > "$evidence/committed-source.txt"
       - name: Fetch exact locked dependencies

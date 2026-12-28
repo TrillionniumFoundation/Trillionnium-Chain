@@ -31,11 +31,19 @@ V60 may bind the durable M05 outputs because the durable publisher does not
 depend on V60. Node v2 binds V60. V60 does not bind the resulting six Node v2
 outputs. Generated Node outputs are explicitly rejected from their own source
 roster. Qualification logs remain outside source closures.
-The v2 roster also includes the five original Git fixtures absent from the v1
-closure. They were identified by checking all 2253 literal and
-`CARGO_MANIFEST_DIR` concatenated `include_bytes!`/`include_str!` inputs in M05
-and Node. Missing sparse-checkout files are hydrated from their exact Git blobs;
-fixture bytes are never regenerated or edited to satisfy compilation.
+The v2 roster also includes original Git fixtures absent from the v1 closure.
+The initial M05/Node-only literal include scan identified five fixtures; full
+all-target compilation exposed two more inputs in an imported
+`trnm-data-availability` example test. The follow-up scan covers Rust sources
+across all 1960 physical Rust source files in the workspace and records the
+originating source for 2271 distinct literal or `CARGO_MANIFEST_DIR` inputs.
+It found six additional inputs referenced by sources already in the closure:
+the two example-test JSON files, two included Python scripts, and two original
+MVCC vector JSON files. All six join the source roster. No other include form
+was unresolved in that recorded scan.
+Missing sparse-checkout files are hydrated from their exact Git blobs; fixture
+bytes are never regenerated or edited to satisfy compilation. Actual Cargo
+test compilation and execution remain the admission gates for imported examples.
 
 ## Existing consumers and Worker refresh
 

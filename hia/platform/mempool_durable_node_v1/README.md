@@ -55,7 +55,14 @@ python3 -B -m hia.platform.mempool_durable_node_v1.qualify \
 
 The runner requires actual Rust 1.95.0 for x86-64 Linux. It preserves every
 command, exit status, stdout, stderr, and source interval outside the source
-tree. It runs publication refusal controls; retained standalone original-Rust,
+tree. It queries that exact compiler for its sysroot, verifies its canonical
+`lib` directory, and supplies that directory to Cargo through
+`LD_LIBRARY_PATH`. Cargo supplies its normal target and host-library directories;
+the unchanged SQLite boundary checks the complete derived set. Inherited loader
+overrides are removed from the qualification environment. The standalone native
+oracles do not receive this Cargo-only setting. Any successful Cargo command
+that reports an unqualified SQLite boundary still fails qualification.
+It runs publication refusal controls; retained standalone original-Rust,
 Direct, Selfhost, C and Rust bridge suites; both default and selected ordinary
 M05/Node tests; and strict Clippy in both profiles. It also executes exact
 missing, mismatched, and noncanonical profile rejection controls.

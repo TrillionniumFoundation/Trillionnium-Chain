@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import struct
 import subprocess
 import sys
@@ -41,10 +42,20 @@ def environment(output, target=None):
     env = {key: value for key, value in os.environ.items()
            if not (key.startswith("TRNM_") and key.endswith("_PROFILE"))
            and key not in {"RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "RUSTC_WRAPPER",
-                           "RUSTC_WORKSPACE_WRAPPER", "RUSTC_BOOTSTRAP"}}
+                           "RUSTC_WORKSPACE_WRAPPER", "RUSTC_BOOTSTRAP", "LD_LIBRARY_PATH",
+                           "LD_PRELOAD", "LD_AUDIT"}}
     env.update(PYTHONPATH=str(ROOT), PYTHONDONTWRITEBYTECODE="1", LC_ALL="C",
                CARGO_TARGET_DIR=str(target or output / "cargo-target"), CARGO_BUILD_JOBS="2")
     return env
+
+
+def loader_identity(path):
+    publish.require(path.is_absolute() and path.resolve(strict=True) == path and not path.is_symlink(),
+                    "normal compiler loader directory must be canonical")
+    value = path.lstat()
+    publish.require(stat.S_ISDIR(value.st_mode), "normal compiler loader path must be a directory")
+    return {"path": str(path), "device": value.st_dev, "inode": value.st_ino,
+            "mode": value.st_mode, "uid": value.st_uid, "gid": value.st_gid}
 
 
 def executable_text(raw):
@@ -185,6 +196,8 @@ def run(output, *, standalone=True, target=None, extended=False):
                                        **publish.identity(raw_sources)}
     result["cargo_target_directory"] = env["CARGO_TARGET_DIR"]
     contexts = ExitStack()
+    cargo_loader = None
+    cargo_loader_pin = None
 
     def command(name, argv, *, selected=None, expected_error=None, cwd=ROOT, extra=None, timeout=2400,
                 required_passed=(), expected_names=None, expected_passed=None):
@@ -195,6 +208,10 @@ def run(output, *, standalone=True, target=None, extended=False):
             current.update(extra)
         current["TRNM_DURABLE_TEST_TIMEOUT_SECONDS"] = str(timeout)
         argv = list(map(str, argv))
+        if argv[0] == "cargo":
+            publish.require(cargo_loader is not None and loader_identity(cargo_loader) == cargo_loader_pin,
+                            "normal compiler loader directory changed")
+            current["LD_LIBRARY_PATH"] = str(cargo_loader)
         start = time.monotonic()
         timed_out = False
         try:
@@ -205,6 +222,8 @@ def run(output, *, standalone=True, target=None, extended=False):
         row = {"name": name, "argv": argv, "cwd": str(cwd), "returncode": proc.returncode,
                "elapsed_seconds": time.monotonic() - start, "profile": selected,
                "expected_error": expected_error, "extra_environment": extra or {}, "timed_out": timed_out}
+        if argv[0] == "cargo":
+            row["normal_cargo_loader_directory"] = str(cargo_loader)
         for stream in ("stdout", "stderr"):
             raw = getattr(proc, stream); path = name + "." + stream + ".raw"
             (out / path).write_bytes(raw)
@@ -239,6 +258,15 @@ def run(output, *, standalone=True, target=None, extended=False):
         publish.require("release: 1.95.0\n" in version and "host: x86_64-unknown-linux-gnu\n" in version,
                         "qualified Rust 1.95.0 x86_64 compiler required")
         result["rust_compiler"] = {"version": version, "path": str(rustc), **publish.identity(publish.read_file(rustc))}
+        raw_sysroot = command("rust-sysroot", [rustc, "--print", "sysroot"], timeout=30).decode()
+        publish.require(raw_sysroot.endswith("\n") and raw_sysroot.count("\n") == 1,
+                        "one actual compiler sysroot required")
+        sysroot = Path(raw_sysroot[:-1])
+        publish.require(sysroot.is_absolute() and sysroot.resolve(strict=True) == sysroot
+                        and sysroot == rustc.parent.parent, "actual compiler sysroot differs from its layout")
+        cargo_loader = sysroot / "lib"
+        cargo_loader_pin = loader_identity(cargo_loader)
+        result["normal_cargo_loader_directory"] = cargo_loader_pin
         command("publication-controls", [sys.executable, "-B", "-m", "unittest", "-v",
                                         "hia.tests.test_mempool_durable_node_publication"], timeout=120)
         if standalone:

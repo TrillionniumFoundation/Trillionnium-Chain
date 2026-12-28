@@ -94,9 +94,9 @@ production activation or a complete native chain. The ordinary Node native
 publication and retained runtime suites supply their own evidence. Local X64
 metadata does not establish physical ARM64 execution.
 
-## Observed candidate evidence
+## Initial candidate evidence
 
-Generation used the final M05 publication, the fixed Host runner and the genuine
+Initial generation used the first frozen M05 publication, the fixed Host runner and the genuine
 independent d2 checkout. Both runs below executed all eight real metadata
 commands, with unchanged source, runner, tool and registry-archive identities
 across the observed interval. The refusal suite passed all 15 methods and 261
@@ -107,8 +107,8 @@ recorded method/subtest outcomes, with no failures, errors or skips.
 | Authority generation | `1a2bc1c4ddc-49c7-6b8a` | `7cd08cb7862cefe1d7f3e8cb38457750247b088a127be12f6a456faca42c879c` |
 | Uncommitted candidate controls | `1a2bc1dfe03-49c7-6bf0` | `b0c13c051c6876e1327f290dba2679e43a4ac7d5ad70a33ed54efd148abd8b5b` |
 
-The generated [authority](../../../config/pon/hia-current-cargo-graph-v60.json)
-has SHA-256 `c9ad6eb5a105feded09525c98eed45f557ccc98a3fd9581e0977b63c8d179205`.
+That initial authority had SHA-256
+`c9ad6eb5a105feded09525c98eed45f557ccc98a3fd9581e0977b63c8d179205`.
 The [normalized graph archive](normalized-graphs.json.gz) has SHA-256
 `4337fda36ee76d11473dd44b6183d168e48922ea3981e4ff7d7744885bc8cbbb`.
 The external `v60-candidate-evidence-r1.tar.gz` preserves 61 files, including all
@@ -118,3 +118,33 @@ its SHA-256 is `e6722103d15c8722855070c9f2be9a29581a06a2868469400c1dc830e9cdd741
 These observations explicitly report `exact_committed_current_qualified=false`.
 The exact committed-head gates run separately after the integration commit;
 neither candidate generation nor its refusal controls substitute for those gates.
+
+## Corrected current source capture
+
+Ordinary Node qualification subsequently required complete imported example
+inputs and the actual compiler library directory in its test environment. The
+ordinary qualifier and its source-bound M05 manifest were regenerated. The
+earlier candidate and exact `97cac046dece939203f3738af36b0dd650e29b7a`
+observations remain evidence for their original source interval.
+
+Fresh generation `1a2bc405c0c-49c7-71b4` executed all eight locked metadata
+commands against the corrected current bytes and the same genuine d2 baseline.
+The reviewed authority delta contains only the SHA-256 and Git blob identity of
+`mempool_durable_selfhost.manifest`, in its current source map and supplemental
+transition. The feature declarations, target changes, dependency locks,
+historical evidence and normalized graphs remain identical. This comparison
+was made after actual metadata generation; it did not replace generation.
+
+The current [authority](../../../config/pon/hia-current-cargo-graph-v60.json)
+has SHA-256 `00498122f199ebbd5e18eece610a98e564f3e3f2a7b780f29e4be10444abffc7`.
+The graph archive remains
+`4337fda36ee76d11473dd44b6183d168e48922ea3981e4ff7d7744885bc8cbbb`.
+
+Fresh candidate job `1a2bc412e00-49c7-71de` independently repeated all eight
+metadata commands and passed all 15 refusal-test methods, with zero failures,
+errors or skips. Its capture SHA-256 is
+`250944a68306fcbd7a6125de0c1defbac6f81c98abbb0118b0c8455c014b7b33`.
+External directories `v60-generate-r2/` and `v60-candidate-r2/` retain the raw
+streams, command exit codes, source interval and generated documents. These
+candidate results still report `exact_committed_current_qualified=false`; the
+corrected committed head requires its own fresh exact gate.
