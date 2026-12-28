@@ -174,7 +174,7 @@ impl CellRs46ShardProviderV1 {
     ) -> CellResultV1<()> {
         check(deadline)?;
         contract.verify_pin(expected_operation)?;
-        contract.verify_wire(wire)?;
+        contract.checked_wire(wire)?;
         check(deadline)?;
         cache.put_manifest_with_deadline(
             contract.manifest().id(),
@@ -209,7 +209,7 @@ impl CellRs46ShardProviderV1 {
         for (contract, expected, wire) in shards {
             check(deadline)?;
             contract.verify_pin(*expected)?;
-            contract.verify_wire(wire)?;
+            contract.checked_wire(wire)?;
             check(deadline)?;
             manifests.push((contract.manifest().id(), contract.manifest().encode()));
         }
@@ -573,7 +573,7 @@ impl CellRs46ShardProviderV1 {
             .ok_or(CellErrorV1::Unavailable)?;
         controlled(deadline, checkpoint)?;
         verify_chunk(expected, &bytes)?;
-        contract.verify_wire(&bytes)?;
+        contract.checked_wire(&bytes)?;
         controlled(deadline, checkpoint)
     }
 

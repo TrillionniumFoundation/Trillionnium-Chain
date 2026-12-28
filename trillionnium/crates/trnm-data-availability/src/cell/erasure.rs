@@ -248,27 +248,92 @@ impl CellRs46ShardV1 {
         &self.bytes
     }
 
+    fn view(&self) -> ShardView<'_> {
+        ShardView {
+            manifest: self.manifest,
+            chunk_index: self.chunk_index,
+            source_size: self.source_size,
+            source_sha256: self.source_sha256,
+            index: self.index,
+            bytes: &self.bytes,
+        }
+    }
+
     pub fn encode(&self) -> Vec<u8> {
         let mut out = Vec::with_capacity(SHARD_HEADER_BYTES + self.bytes.len());
-        out.extend_from_slice(b"CRS1");
-        out.extend_from_slice(&self.manifest);
-        out.extend_from_slice(&self.chunk_index.to_be_bytes());
-        out.extend_from_slice(&self.source_size.to_be_bytes());
-        out.extend_from_slice(&self.source_sha256);
-        out.push(self.index);
-        out.extend_from_slice(&(self.bytes.len() as u32).to_be_bytes());
+        out.extend_from_slice(&self.view().header());
         out.extend_from_slice(&self.bytes);
         out
     }
 
     pub fn id(&self) -> CellDigestV1 {
-        let mut hash = Sha256::new();
-        hash.update(b"trnm.cell-rs46-shard.v1\0");
-        hash.update(self.encode());
-        hash.finalize().into()
+        self.view().id()
     }
 
     pub fn decode(bytes: &[u8]) -> CellResultV1<Self> {
+        ShardView::decode(bytes).map(ShardView::into_owned)
+    }
+
+    fn validate_shape(&self) -> CellResultV1<()> {
+        require(
+            (1..=MAX_CHUNK_BYTES).contains(&self.source_size),
+            "RS46 source size",
+        )?;
+        require(
+            self.chunk_index <= MAX_CHUNK_INDEX && self.index < 6,
+            "RS46 shard index",
+        )?;
+        require(
+            self.bytes.len() == self.source_size.div_ceil(4) as usize,
+            "RS46 shard coverage",
+        )
+    }
+}
+
+// A temporary view of one CRS1 payload. Its backing bytes remain immutable
+// through all shape, owner and full content checks. It cannot certify a pin.
+struct ShardView<'a> {
+    manifest: CellDigestV1,
+    chunk_index: u32,
+    source_size: u32,
+    source_sha256: CellDigestV1,
+    index: u8,
+    bytes: &'a [u8],
+}
+
+impl<'a> ShardView<'a> {
+    fn into_owned(self) -> CellRs46ShardV1 {
+        CellRs46ShardV1 {
+            manifest: self.manifest,
+            chunk_index: self.chunk_index,
+            source_size: self.source_size,
+            source_sha256: self.source_sha256,
+            index: self.index,
+            bytes: self.bytes.to_vec(),
+        }
+    }
+
+    fn header(&self) -> [u8; SHARD_HEADER_BYTES] {
+        let mut header = [0; SHARD_HEADER_BYTES];
+        header[..4].copy_from_slice(b"CRS1");
+        header[4..36].copy_from_slice(&self.manifest);
+        header[36..40].copy_from_slice(&self.chunk_index.to_be_bytes());
+        header[40..44].copy_from_slice(&self.source_size.to_be_bytes());
+        header[44..76].copy_from_slice(&self.source_sha256);
+        header[76] = self.index;
+        header[77..81].copy_from_slice(&(self.bytes.len() as u32).to_be_bytes());
+        header
+    }
+
+    fn id(&self) -> CellDigestV1 {
+        let mut hash = Sha256::new();
+        hash.update(b"trnm.cell-rs46-shard.v1\0");
+        hash.update(self.header());
+        hash.update(self.bytes);
+        hash.finalize().into()
+    }
+
+    fn decode(bytes: &'a [u8]) -> CellResultV1<Self> {
         require(
             (SHARD_HEADER_BYTES + 1..=MAX_CELL_RS46_SHARD_WIRE_BYTES_V1).contains(&bytes.len()),
             "RS46 shard wire size",
@@ -296,23 +361,8 @@ impl CellRs46ShardV1 {
             source_size,
             source_sha256: bytes[44..76].try_into().unwrap(),
             index: bytes[76],
-            bytes: bytes[SHARD_HEADER_BYTES..].to_vec(),
+            bytes: &bytes[SHARD_HEADER_BYTES..],
         })
-    }
-
-    fn validate_shape(&self) -> CellResultV1<()> {
-        require(
-            (1..=MAX_CHUNK_BYTES).contains(&self.source_size),
-            "RS46 source size",
-        )?;
-        require(
-            self.chunk_index <= MAX_CHUNK_INDEX && self.index < 6,
-            "RS46 shard index",
-        )?;
-        require(
-            self.bytes.len() == self.source_size.div_ceil(4) as usize,
-            "RS46 shard coverage",
-        )
     }
 }
 
@@ -396,3 +446,49 @@ fn gf_pow(mut value: u8, mut exponent: u8) -> u8 {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod borrowed_tests {
+    use super::*;
+
+    #[test]
+    fn crs1_borrowed_checks_preserve_owned_bytes_and_canonical_ids() {
+        // Compare against the original field-by-field wire construction,
+        // including both aligned and padded sources. No provider is contacted.
+        for source_size in [1, 2, 3, 4, 5, 16_384, MAX_CHUNK_BYTES] {
+            let length = source_size.div_ceil(4) as usize;
+            for index in 0..6 {
+                let owned = CellRs46ShardV1 {
+                    manifest: [0x71; 32],
+                    chunk_index: MAX_CHUNK_INDEX,
+                    source_size,
+                    source_sha256: [0x83; 32],
+                    index,
+                    bytes: vec![index + 11; length],
+                };
+                let mut reference = Vec::with_capacity(81 + length);
+                reference.extend_from_slice(b"CRS1");
+                reference.extend_from_slice(&owned.manifest);
+                reference.extend_from_slice(&owned.chunk_index.to_be_bytes());
+                reference.extend_from_slice(&owned.source_size.to_be_bytes());
+                reference.extend_from_slice(&owned.source_sha256);
+                reference.push(index);
+                reference.extend_from_slice(&(length as u32).to_be_bytes());
+                reference.extend_from_slice(owned.payload());
+                assert_eq!(owned.encode(), reference);
+                let mut hash = Sha256::new();
+                hash.update(b"trnm.cell-rs46-shard.v1\0");
+                hash.update(&reference);
+                let expected: CellDigestV1 = hash.finalize().into();
+                let view = ShardView::decode(&reference).unwrap();
+                assert!(std::ptr::eq(view.bytes, &reference[81..]));
+                assert_eq!(view.id(), expected);
+                assert_eq!(owned.id(), expected);
+                assert_eq!(view.into_owned(), owned);
+                let decoded = CellRs46ShardV1::decode(&reference).unwrap();
+                drop(reference);
+                assert_eq!(decoded, owned);
+            }
+        }
+    }
+}

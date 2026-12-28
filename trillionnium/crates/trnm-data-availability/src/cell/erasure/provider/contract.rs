@@ -5,6 +5,7 @@ use std::io::{Cursor, Read};
 
 use sha2::{Digest, Sha256};
 
+use super::super::ShardView;
 use super::*;
 use crate::cell::{CellChunkV1, CellContextV1, CellManifestV1, MAX_CHUNK_BYTES};
 
@@ -279,6 +280,10 @@ impl CellRs46ShardContractV1 {
     }
 
     pub(super) fn verify_wire(&self, wire: &[u8]) -> CellResultV1<CellRs46ShardV1> {
+        self.checked_wire(wire).map(ShardView::into_owned)
+    }
+
+    pub(super) fn checked_wire<'a>(&self, wire: &'a [u8]) -> CellResultV1<ShardView<'a>> {
         require(
             wire.len() as u64 == self.manifest.size()
                 && <[u8; 32]>::from(Sha256::digest(wire)) == self.manifest.payload_sha256(),
@@ -334,17 +339,17 @@ fn validate_owner(owner: &CellRs46ShardOwnerV1) -> CellResultV1<()> {
     )
 }
 
-fn verify_shard(
+fn verify_shard<'a>(
     binding: &CellRs46ChunkBindingV1,
     codeword: &CellRs46CodewordV1,
     slot: u8,
-    wire: &[u8],
-) -> CellResultV1<CellRs46ShardV1> {
+    wire: &'a [u8],
+) -> CellResultV1<ShardView<'a>> {
     require(
         usize::from(slot) < CELL_RS46_TOTAL_SHARDS_V1,
         "RS46 provider slot",
     )?;
-    let shard = CellRs46ShardV1::decode(wire)?;
+    let shard = ShardView::decode(wire)?;
     require(
         shard.index == slot
             && shard.manifest == binding.manifest
