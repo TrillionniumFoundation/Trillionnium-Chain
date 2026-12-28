@@ -458,3 +458,116 @@ fn growth_confirmation_refuses_foreign_wal_commits_hidden_inside_the_read_snapsh
         );
     }
 }
+
+#[test]
+fn growth_reopen_preserves_batch_at_observed_boundary() {
+    let cfg = settings();
+    let skew = cfg.limit("future_skew_seconds").unwrap();
+    let dir = tempfile::tempdir().unwrap();
+    let open = || Node::open_with_permanent_account_growth_v2(dir.path(), cfg.clone()).unwrap();
+    let mut node = open();
+    let mut active = node.active().unwrap();
+    assert_eq!(active, (cfg.genesis(), 0));
+    let mut requested = Vec::new();
+    let mut timestamps = Vec::new();
+    let mut at = 0_u64;
+    for height in 1..=7_u64 {
+        let transactions = match height {
+            1 => vec![transfer(&cfg, 0, 1, public(1), 1)],
+            7 => vec![transfer(&cfg, 0, 2, public(1), 1)],
+            _ => Vec::new(),
+        };
+        let packet = node
+            .make_growth_consensus_maintenance(
+                active.0,
+                transactions,
+                public(3),
+                990 + height * 10,
+                4096,
+            )
+            .unwrap();
+        let id = packet.id().unwrap();
+        let timestamp = packet.header.ledger.timestamp;
+        timestamps.push(timestamp);
+        at = at.max(timestamp.checked_sub(skew).unwrap());
+        assert_eq!(at + skew, timestamp);
+        assert_eq!(node.admit_growth(&packet, at).unwrap(), id);
+        assert_eq!(node.active().unwrap(), active);
+        assert_eq!(node.activate_observed(id, at).unwrap(), id);
+        active = (id, active.1 + 1);
+        assert_eq!(node.active().unwrap(), active);
+        for raw in &packet.transactions {
+            requested.push((hash(b"tx-id", &[raw]), id));
+        }
+    }
+
+    assert_eq!(requested.len(), 2);
+    requested.reverse();
+    let stored = rows(&node.db);
+    let read = |node: &Node, now: u64| {
+        node.check_observed_history(active.0, now).unwrap();
+        let bodies = std::sync::Mutex::new(Vec::new());
+        let ancestors = std::sync::Mutex::new(Vec::new());
+        let batch = node
+            .growth_confirmations_with_progress(&requested, now, &|point| {
+                match point {
+                    GrowthProgress::ConfirmationBody { index } => {
+                        bodies.lock().unwrap().push(index)
+                    }
+                    GrowthProgress::ConfirmationAncestor { index } => {
+                        ancestors.lock().unwrap().push(index);
+                    }
+                    _ => {}
+                }
+                Ok(())
+            })
+            .unwrap();
+        let bodies = bodies.into_inner().unwrap();
+        let ancestors = ancestors.into_inner().unwrap();
+        assert_eq!(bodies, [0, 1]);
+        assert_eq!(ancestors, [0, 1, 2, 3, 4, 5, 6, 7]);
+        assert_eq!(batch.ancestry_checked, 7);
+        assert_eq!(batch.distinct_bodies_checked, 2);
+        assert_eq!(batch.observations.len(), requested.len());
+        for (index, &(tx, block)) in requested.iter().enumerate() {
+            let row = &batch.observations[index];
+            assert_eq!(row.transaction, hex::encode(tx));
+            assert_eq!(row.included_block, hex::encode(block));
+            assert_eq!(row.observed_tip, hex::encode(active.0));
+            assert_eq!(row.active_generation, active.1);
+            assert_eq!(row.observed_now, now);
+            assert_eq!(row.depth, Some([0_u64, 6][index]));
+            assert_eq!(row.confirmed, index == 1);
+            assert!(!row.reorged && !row.finalized && !row.execution_authority);
+            let scalar = node.confirmation(tx, block, now).unwrap();
+            assert_eq!(json!(scalar), json!(row));
+        }
+        assert_eq!(node.active().unwrap(), active);
+        assert_eq!(rows(&node.db), stored);
+        json!({"batch": batch, "bodies": bodies, "ancestors": ancestors})
+    };
+
+    let before = read(&node, at);
+    drop(node);
+    let mut node = open();
+    assert_eq!(node.active().unwrap(), active);
+    assert_eq!(rows(&node.db), stored);
+    assert_eq!(node.recover().unwrap(), active.0);
+    assert_eq!(rows(&node.db), stored);
+    assert_eq!(node.active().unwrap(), active);
+    let after = read(&node, at);
+    assert_eq!(before, after);
+    let later = at.checked_add(1).unwrap();
+    let next = read(&node, later);
+    let mut projected = next.clone();
+    for row in projected["batch"]["observations"].as_array_mut().unwrap() {
+        row["observed_now"] = json!(at);
+    }
+    assert_eq!(projected, before);
+    let record = json!({
+        "schema": "local-growth-reopen-v1", "skew": skew, "timestamps": timestamps,
+        "at": at, "later": later, "tip": hex::encode(active.0), "generation": active.1,
+        "before": before, "after": after, "next": next
+    });
+    println!("PON_GROWTH_REOPEN {record}");
+}
