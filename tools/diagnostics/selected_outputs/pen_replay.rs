@@ -3,6 +3,7 @@
 mod common;
 mod frozen;
 mod inflight;
+mod meter;
 mod reopen;
 mod selection;
 mod tail_v1;
@@ -56,6 +57,7 @@ fn pen_transaction(
     op: u8,
     destination: &CellStoreV1,
     native: &[u8; 10664],
+    meter: &mut meter::Meter,
 ) -> ((u64, u64), inflight::Loaded) {
     let listeners: Vec<Option<TcpListener>> = cells
         .plan
@@ -262,6 +264,12 @@ fn pen_transaction(
         owner.source_usage().current_queries
     );
     assert_eq!(owner.source_usage().returned_sealed, 1);
+    meter.record(
+        cells,
+        &pair,
+        op,
+        published.head.witness.head_digest.into_array(),
+    );
     ((needed, downloaded), received)
 }
 
@@ -280,6 +288,7 @@ fn pen_phase_calibrated_on_packed_readout() {
     let mut previous = None;
     let mut history = Vec::new();
     let mut reader = inflight::Reader::new();
+    let mut meter = meter::Meter::new();
     for (op, env, native) in [
         (1u8, 0, parent_weights()),
         (2, 0, first_weights()),
@@ -300,13 +309,22 @@ fn pen_phase_calibrated_on_packed_readout() {
         previous = Some(item.head.witness.head_digest);
         assert_eq!(item.head.witness.generation.get(), u64::from(op));
         let target = CellStoreV1::open(&database, cache_config()).unwrap();
-        let (current, received) = pen_transaction(&cells, &registry, &item, op, &target, native);
+        let (current, received) =
+            pen_transaction(&cells, &registry, &item, op, &target, native, &mut meter);
         reader.publish(u64::from(op), received, native);
         totals.push(current);
         drop(target);
         if op == 3 {
             let independent = cells.empty_cache("independent.sqlite");
-            let (cold, _) = pen_transaction(&cells, &registry, &item, 12, &independent, native);
+            let (cold, _) = pen_transaction(
+                &cells,
+                &registry,
+                &item,
+                12,
+                &independent,
+                native,
+                &mut meter,
+            );
             assert_eq!(cold, (10, 11031));
         }
         history.push(item);

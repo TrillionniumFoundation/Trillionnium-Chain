@@ -83,7 +83,7 @@ def withdrawal(text):
 """
 
 
-def project(base, donor, loader, calibration, dest):
+def project(base, donor, loader, calibration, meter, dest):
     stage.need(not dest.exists() and not dest.is_symlink(), "fresh private output required")
     code = loader.read_bytes()
     stage.need(stage.digest(code) == LOADER_SHA, "unexpected local loader")
@@ -98,6 +98,8 @@ def project(base, donor, loader, calibration, dest):
             "revoke.rs": withdrawal((tests / "durable_revocation.rs").read_text("utf8")).encode(),
             "main.rs": (stage.HERE / "pen_replay.rs").read_bytes(),
             "frozen.rs": code,
+            "meter.py": (stage.HERE / "meter.py").read_bytes(),
+            "meter.rs": (stage.HERE / "meter.rs").read_bytes(),
             "reopen.rs": (stage.HERE / "reopen.rs").read_bytes(),
             "selection.rs": (stage.HERE / "selection.rs").read_bytes(),
             "inflight.rs": (stage.HERE / "inflight.rs").read_bytes(),
@@ -106,6 +108,14 @@ def project(base, donor, loader, calibration, dest):
                           ("tail_v1_tests.rs", "51e78f2d89821e298ee4d56db2af195c9d1158bf382c24d0c0e5a46036c18671")]:
             data = (calibration / name).read_bytes()
             stage.need(stage.digest(data) == pin, "unexpected local calibration module")
+            content[name] = data
+        for name, pin in [
+            ("cell_transition.py", "0d51f2d60c17ca30c309706636dc72fcc36053d37583a3aea79a3c8bbcb4b5fc"),
+            ("history_store.py", "f278cbee5a111a158eedd9f24a8c44305853839b40b768fd5c5f2896d5054fc5"),
+            ("receipt_store.py", "f9ff3a2dd89763fbdbf17faea422b3829b17291185a090f19b83782af928edf4"),
+        ]:
+            data = (meter / name).read_bytes()
+            stage.need(stage.digest(data) == pin, "unexpected local meter dependency")
             content[name] = data
         manifest = root / PROFILE
         before = manifest.read_bytes()
@@ -117,7 +127,7 @@ def project(base, donor, loader, calibration, dest):
             f.write(TARGET.encode())
         stage.need(manifest.read_bytes() == before + TARGET.encode(), "manifest readback")
         files = stage.inventory(root)
-        stage.need(len(files) == 273, "unexpected file count")
+        stage.need(len(files) == 278, "unexpected file count")
         result.update(replay_files=len(files), replay_sha256=stage.identity(files))
         dest.mkdir(mode=0o700)
         root.replace(dest)
@@ -127,7 +137,7 @@ def project(base, donor, loader, calibration, dest):
 if __name__ == "__main__":
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
-    for arg in ("base", "donor", "loader", "calibration", "output"):
+    for arg in ("base", "donor", "loader", "calibration", "meter", "output"):
         parser.add_argument(arg, type=Path)
     args = parser.parse_args()
-    print(json.dumps(project(args.base, args.donor, args.loader, args.calibration, args.output), sort_keys=True))
+    print(json.dumps(project(args.base, args.donor, args.loader, args.calibration, args.meter, args.output), sort_keys=True))

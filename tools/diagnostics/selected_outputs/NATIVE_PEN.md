@@ -2,7 +2,7 @@
 
 This opt-in diagnostic extends the private projection described in [README.md](README.md). It needs the same two pinned workspaces, local donor Git objects, 144-package integration lock and the learning-artifact **candidate** for durable withdrawal. The default integration manifest and the original two-weight tests stay unchanged.
 
-Run the README setup through creation of the clean Chain archive, **skip** the two commands that run stage.py and copy its output, and finish the Hepta and owner archives. Use the clean Chain tree before applying any projection. Supply absolute paths to the reviewed native Rust loader, the local calibration sources, three model files and the fixed eight-example file. Set the four digest variables from a separately reviewed input record. They are lowercase SHA-256 hex. The example uses the shell variables from the README.
+Run the README setup through creation of the clean Chain archive, **skip** the two commands that run stage.py and copy its output, and finish the Hepta and owner archives. Use the clean Chain tree before applying any projection. Supply absolute paths to the reviewed native Rust loader, the local calibration sources, the local metering sources, three model files and the fixed eight-example file. Set the four digest variables from a separately reviewed input record. They are lowercase SHA-256 hex. The example uses the shell variables from the README.
 
 ```sh
 set -eu
@@ -11,7 +11,8 @@ cd "$here"
 bash scripts/project-preflight.sh
 loader="$hepta/codex-rs/hepta-neuron/src/hcsn_pen_phase.rs"
 calibration="${PEN_POLICY_SOURCE:?path to the reviewed calibration folder}"
-python3 -B tools/diagnostics/selected_outputs/native_pen.py "$chain" "$here" "$loader" "$calibration" "$root/native"
+meter="${PEN_METER_SOURCE:?path to reviewed scripts/cell_transition}"
+python3 -B tools/diagnostics/selected_outputs/native_pen.py "$chain" "$here" "$loader" "$calibration" "$meter" "$root/native"
 cp -R "$root/native/." "$chain/"
 cd "$chain"
 : "${PEN_MODEL:?}" "${PEN_CHILD:?}" "${PEN_LARGE:?}" "${PEN_EXAMPLES:?}"
@@ -23,7 +24,7 @@ cargo +1.96.0 test --manifest-path "$manifest" --offline --locked --test native_
 cargo +1.96.0 clippy --manifest-path "$manifest" --offline --locked --test native_pen --no-deps -- -D warnings
 ```
 
-The staging tool checks the loader, regenerates the 264-entry inputs, adds a separate target in the disposable tree and reports the identity of all 273 entries. The staging folder, copied loader and build artifacts must stay private. The model files are read at run time. There is no bundled loader, sample data, weight file, training command or automatic download.
+The staging tool checks the loader, regenerates the 264-entry inputs, adds a separate target in the disposable tree and reports the identity of all 278 entries. The staging folder, copied loader and build artifacts must stay private. The model files are read at run time. There is no bundled loader, sample data, weight file, training command or automatic download.
 
 ## Input and operation contracts
 
@@ -85,4 +86,16 @@ Use the two reviewed Rust files in tools/hcsn/pen_native_readout_20261228 of the
 
 The model adapter zz-head.safetensors holds two tensors. The head is a 490-element F32 vector at offsets [0, 1960). The tail_policy is a 40-element U8 vector at offsets [1960, 2000). Its eight-byte options header is followed by the complete model digest. A fixed 136-byte JSON header plus its eight-byte length bring the adapter to 2,144 bytes. The receiver checks the sealed file, reconstructs the native model from the first tensor and binds the policy to that same model. The loaded model and policy share a generation. A separate direct-load calculation uses descending rank order and piecewise clipping to check all output bytes. The fixed transformation preserves the raw winner.
 
-The preceding revision kept the policy in a separate member. Combining them adds 72 payload bytes per changed readout, avoids a second member transfer on the measured path and takes the registry count from 29 back to 27 queries. The adapter must be downloaded again if only the policy changes. The tradeoff is specific to the size and update frequency of these components. Do not infer a speedup for larger models from byte counts alone. Independent approval of the policy and predictive benefit are outside this test.
+The separate-file revision 68ce2f7a kept the policy in a separate member. Combining them adds 72 payload bytes per changed readout, avoids a second member transfer on the measured path and takes the registry count from 29 back to 27 queries. The adapter must be downloaded again if only the policy changes. The tradeoff is specific to the size and update frequency of these components. Do not infer a speedup for larger models from byte counts alone. Independent approval of the policy and predictive benefit are outside this test.
+
+## Local receipt exercise
+
+Point PEN_METER_SOURCE at the scripts/cell_transition directory of a separate checkout of f1b565e6b8c8743eb5f9b545eb2e593ecf185eed. Staging checks the contents of cell_transition.py, history_store.py and receipt_store.py. It puts those three sources beside the two new test adapters in the private projection. Use a Python 3.11 or later interpreter with SQLite support on the test path. Keep the projection mounted at test runtime. The following sequence takes place after the original reader has admitted and verified the release and before withdrawal.
+
+The Rust adapter decodes the TCV2 declaration, checks it against the expected loader context and content commitment, and pairs it with the current registry head and the previously approved publication prefix. For this fixture, ten individual files contain ten chunks. The adapter reads them from the verified model and environment bundles. A local pipe passes these bytes to one process at a time. The application traffic counts above do not include the local pipe. Each operation passes the full input packet three times. This deliberately exercises repeat handling with the original input.
+
+One private, temporary TRC1 file receives operations in order 1, 2, 3, 12 and 4. A command opens a fresh store handle to submit the operation, another process repeats the same request, and a third process reads its completed receipt. Each checks all ten returned file contents against the sealed source. The independent cold read of generation three adds one read to the shared ledger. It does not publish the model again. Reusing the parent content in generation four is a new publication and uses a distinct head. The fixture IDs are deterministic within this disposable database.
+
+Expect five METER lines. Their columns count original request units, publication positions, inserted bytes and inserted parts. The initial submissions account for nine request units, four publication positions and twelve distinct chunks with 15,319 bytes. All nine retries and nine read-only checks add zero units and zero positions. The receipt tuple contains the ordinal, view tag and original inserted sizes. After the exercise the private temporary directory is released.
+
+The registry and TRC1 have separate transactions. The test does not atomically commit across stores, settle external fees or establish independent consumption. It does not serve content after withdrawal. Production would need a current authorization decision for every read and explicit recovery across the participating services.
