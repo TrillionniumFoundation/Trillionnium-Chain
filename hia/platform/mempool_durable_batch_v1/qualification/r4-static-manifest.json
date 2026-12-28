@@ -1,0 +1,80 @@
+{
+  "schema": "trnm-mempool-durable-batch-static-v1",
+  "status": "BUILT_NOT_EXECUTED",
+  "source": {
+    "batch.hepta": {
+      "bytes": 21390,
+      "sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834"
+    },
+    "abi.h": {
+      "bytes": 800,
+      "sha256": "4f106c207f92a4fa7a9802384520746cfbc6ce6e3b3dc407d8ebcb17e45e6938"
+    },
+    "build.py": {
+      "bytes": 3225,
+      "sha256": "a5f3ef46b1b60f07367717db57c115e5de9af1a12405b038f05e769e1074f99a"
+    },
+    "consumer.rs": {
+      "bytes": 7971,
+      "sha256": "250c99a2b3425ec43beda41e6630447ff188553ced55342aad68a17b1a4dc014"
+    }
+  },
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "build": {
+    "schema": "trnm.hia.selfhost-build.v1",
+    "ok": true,
+    "status": "native_emitted_not_executed",
+    "output": "/home/alex/chain-hia-6e614e15bc40-build-20261228/mempool-batch-static-r4/batch.o",
+    "kind": "object",
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "compiler_wire_sha256": "b8c20877620cf60bd8492eff7b3090c8f6da071c17ff3a3e0fcd7475f5c15b55",
+    "object_sha256": "d217d810ba70a654c791b2ae15298c8f3503a6a480261ce6469903a8de095361",
+    "artifact_sha256": "d217d810ba70a654c791b2ae15298c8f3503a6a480261ce6469903a8de095361",
+    "artifact_bytes": 24920,
+    "exports": [
+      "f0"
+    ],
+    "borrowed_entry_profile": "legacy-f0-private-buffers",
+    "output_profile_selection": "selfhost_elf",
+    "claims": {
+      "direct_machine_code": true,
+      "self_hosted": true,
+      "python_emitter_used": false,
+      "fallback_used": false,
+      "external_linker_used": false,
+      "whole_native_delivery_qualified": false
+    },
+    "chain_migration": {
+      "toolchain_repository": "TrillionniumFoundation/Hepta",
+      "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+      "source_sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834",
+      "composed_source_sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834",
+      "core_sha256": "9c76255f760cd62fa74f278f67f8bd732b13a78cef939927bb987b0d59c96574",
+      "inputs": [
+        {
+          "path": "platform/mempool_durable_batch_v1/batch.hepta",
+          "sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834"
+        },
+        {
+          "path": "components.json",
+          "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+        }
+      ],
+      "backend": "selfhost",
+      "hosted_build_driver": true,
+      "whole_chain_native": false
+    }
+  },
+  "object": {
+    "bytes": 24952,
+    "sha256": "6427c7f5c624b5e296cc767fdfc120fae15350d0d2525315684443a7cb4261b8"
+  },
+  "archive": {
+    "bytes": 25122,
+    "sha256": "03f7dbdebc7a10b27063c5506239517b7f631af28629fb4e4ff30bdd4c8e2fe4"
+  },
+  "symbol": "trnm_mempool_durable_batch_hia_v1",
+  "undefined_symbols": [],
+  "whole_chain_native": false,
+  "production_activation": false
+}

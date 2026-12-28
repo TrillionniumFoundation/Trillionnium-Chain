@@ -1,0 +1,1073 @@
+{
+  "schema": "trnm-mempool-durable-batch-qualification-v1",
+  "success": true,
+  "tests_run": 5,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds": 7.244264502995065,
+  "source_before": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/mempool_durable_batch_v1/README.md": {
+      "bytes": 5732,
+      "sha256": "5d17a8aeb16d07b94f68c3a79aa79047ef1b60378e11a38562e5b2ad9fc1da85"
+    },
+    "hia/platform/mempool_durable_batch_v1/abi.h": {
+      "bytes": 800,
+      "sha256": "4f106c207f92a4fa7a9802384520746cfbc6ce6e3b3dc407d8ebcb17e45e6938"
+    },
+    "hia/platform/mempool_durable_batch_v1/batch.hepta": {
+      "bytes": 21390,
+      "sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834"
+    },
+    "hia/platform/mempool_durable_batch_v1/build.py": {
+      "bytes": 3171,
+      "sha256": "7889bbad4c7dc65584d21574856f112061c20401bcceeb67cf9924351061135d"
+    },
+    "hia/platform/mempool_durable_batch_v1/c_abi.c": {
+      "bytes": 2227,
+      "sha256": "598a434cd6acf83b5dc4efd90867c039bc1aa199fd624942a0ca79881757e0cd"
+    },
+    "hia/platform/mempool_durable_batch_v1/consumer.rs": {
+      "bytes": 7921,
+      "sha256": "a5eac44a4c3cd637ae08d9d01e23d54dc5ae7524dc067879866abf0137674d00"
+    },
+    "hia/platform/mempool_durable_batch_v1/consumer_tests.rs": {
+      "bytes": 4903,
+      "sha256": "c729ed27076f76baab86b1f0060efb415566175e4c89259fa38268ef383aabf3"
+    },
+    "hia/platform/mempool_durable_batch_v1/corpus.py": {
+      "bytes": 4886,
+      "sha256": "11ac14134a37a901a8bcd3c564b8f3650b56100cd5f73e7b672c29a1701e1328"
+    },
+    "hia/platform/mempool_durable_batch_v1/original-binding.json": {
+      "bytes": 719,
+      "sha256": "1378a5a7434715d92597463bb6fa13e938cea03ccd35f66815261be9fc74cf92"
+    },
+    "hia/platform/mempool_durable_batch_v1/original-binding.rs": {
+      "bytes": 607,
+      "sha256": "fa2b10236074255864f3bf6510c623beba90c3744f071d81a849dff15a8cc195"
+    },
+    "hia/platform/mempool_durable_batch_v1/original-limits.rs": {
+      "bytes": 151,
+      "sha256": "844cc8d9b721fcaeb83af9b67fac5fca31bdff8be754bf3bde3937370af32fd7"
+    },
+    "hia/platform/mempool_durable_batch_v1/original-selection.rs": {
+      "bytes": 515,
+      "sha256": "202206e37aaf16f65783dfa2eb6430f7bc57ea6b1e79b6aca69d9fd30a764415"
+    },
+    "hia/platform/mempool_durable_batch_v1/qualify.py": {
+      "bytes": 2493,
+      "sha256": "715867715ef2755d7c004743ba6e694599b00b051141e9a141b0f6315f960c96"
+    },
+    "hia/platform/mempool_durable_batch_v1/reference.py": {
+      "bytes": 7400,
+      "sha256": "66a6964a467522fa52522bbf0f2c9d3a8324031be42d2887aa3d82de8fd064e3"
+    },
+    "hia/tests/native_support.py": {
+      "bytes": 11826,
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+    },
+    "hia/tests/test_mempool_durable_batch.py": {
+      "bytes": 8236,
+      "sha256": "a2024676b5b72cc7a3cec52fe8f5733273f9813768a6e7f43edcafaa95e7ec81"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/mempool.rs": {
+      "bytes": 93605,
+      "sha256": "9fa3e45e78b637d75d0e1f21b3a93f2b0bf01d17eadde725274dfffd461ab62c"
+    }
+  },
+  "source_after": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/mempool_durable_batch_v1/README.md": {
+      "bytes": 5732,
+      "sha256": "5d17a8aeb16d07b94f68c3a79aa79047ef1b60378e11a38562e5b2ad9fc1da85"
+    },
+    "hia/platform/mempool_durable_batch_v1/abi.h": {
+      "bytes": 800,
+      "sha256": "4f106c207f92a4fa7a9802384520746cfbc6ce6e3b3dc407d8ebcb17e45e6938"
+    },
+    "hia/platform/mempool_durable_batch_v1/batch.hepta": {
+      "bytes": 21390,
+      "sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834"
+    },
+    "hia/platform/mempool_durable_batch_v1/build.py": {
+      "bytes": 3171,
+      "sha256": "7889bbad4c7dc65584d21574856f112061c20401bcceeb67cf9924351061135d"
+    },
+    "hia/platform/mempool_durable_batch_v1/c_abi.c": {
+      "bytes": 2227,
+      "sha256": "598a434cd6acf83b5dc4efd90867c039bc1aa199fd624942a0ca79881757e0cd"
+    },
+    "hia/platform/mempool_durable_batch_v1/consumer.rs": {
+      "bytes": 7921,
+      "sha256": "a5eac44a4c3cd637ae08d9d01e23d54dc5ae7524dc067879866abf0137674d00"
+    },
+    "hia/platform/mempool_durable_batch_v1/consumer_tests.rs": {
+      "bytes": 4903,
+      "sha256": "c729ed27076f76baab86b1f0060efb415566175e4c89259fa38268ef383aabf3"
+    },
+    "hia/platform/mempool_durable_batch_v1/corpus.py": {
+      "bytes": 4886,
+      "sha256": "11ac14134a37a901a8bcd3c564b8f3650b56100cd5f73e7b672c29a1701e1328"
+    },
+    "hia/platform/mempool_durable_batch_v1/original-binding.json": {
+      "bytes": 719,
+      "sha256": "1378a5a7434715d92597463bb6fa13e938cea03ccd35f66815261be9fc74cf92"
+    },
+    "hia/platform/mempool_durable_batch_v1/original-binding.rs": {
+      "bytes": 607,
+      "sha256": "fa2b10236074255864f3bf6510c623beba90c3744f071d81a849dff15a8cc195"
+    },
+    "hia/platform/mempool_durable_batch_v1/original-limits.rs": {
+      "bytes": 151,
+      "sha256": "844cc8d9b721fcaeb83af9b67fac5fca31bdff8be754bf3bde3937370af32fd7"
+    },
+    "hia/platform/mempool_durable_batch_v1/original-selection.rs": {
+      "bytes": 515,
+      "sha256": "202206e37aaf16f65783dfa2eb6430f7bc57ea6b1e79b6aca69d9fd30a764415"
+    },
+    "hia/platform/mempool_durable_batch_v1/qualify.py": {
+      "bytes": 2493,
+      "sha256": "715867715ef2755d7c004743ba6e694599b00b051141e9a141b0f6315f960c96"
+    },
+    "hia/platform/mempool_durable_batch_v1/reference.py": {
+      "bytes": 7400,
+      "sha256": "66a6964a467522fa52522bbf0f2c9d3a8324031be42d2887aa3d82de8fd064e3"
+    },
+    "hia/tests/native_support.py": {
+      "bytes": 11826,
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+    },
+    "hia/tests/test_mempool_durable_batch.py": {
+      "bytes": 8236,
+      "sha256": "a2024676b5b72cc7a3cec52fe8f5733273f9813768a6e7f43edcafaa95e7ec81"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/mempool.rs": {
+      "bytes": 93605,
+      "sha256": "9fa3e45e78b637d75d0e1f21b3a93f2b0bf01d17eadde725274dfffd461ab62c"
+    }
+  },
+  "source_unchanged": true,
+  "observations": [
+    {
+      "scope": "actual_original_rust",
+      "rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+      "source_sha256": "e64baca4ea4fc9464df970bfab4dd1e737780c564818784db610631d384d38ef",
+      "binary_sha256": "570bdf5f9da1dc140c930d7e251a9aca7cbe94cef698b700276ac4522a7bc533",
+      "owner_source_sha256": "9fa3e45e78b637d75d0e1f21b3a93f2b0bf01d17eadde725274dfffd461ab62c",
+      "cases": 923,
+      "stdin_sha256": "8d67d8277e4818ea84367ab21ac01aa38974381f052ba2d4c2a1dcbfee390c12",
+      "stdout_sha256": "6ce1927eefd6be4eb4760fa7ad76f9bc04575addbe6c1504ce7a77422480b93c",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "scope": "native",
+      "backend": "direct",
+      "calls": 923,
+      "receipt": {
+        "schema": "hepta.hia.program.direct-native.v1",
+        "ok": true,
+        "status": "native_emitted_not_executed",
+        "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+        "target": "x86_64-unknown-linux-gnu",
+        "kind": "shared",
+        "output": "/tmp/trnm-hia-native-7s83v7wh/module.so",
+        "supported_core_schemas": [
+          "hepta.hia.program.v1",
+          "hepta.hia.program.v2",
+          "hepta.hia.program.v3",
+          "hepta.hia.program.v4",
+          "hepta.hia.program.v5",
+          "hepta.hia.program.v6",
+          "hepta.hia.program.v7",
+          "hepta.hia.program.v8"
+        ],
+        "supported_opcodes": [
+          "bit.and",
+          "bit.not",
+          "bit.or",
+          "bit.xor",
+          "bool.and",
+          "bool.not",
+          "bool.or",
+          "borrow.mut",
+          "borrow.read",
+          "buffer.copy",
+          "buffer.copy_range",
+          "buffer.fill",
+          "buffer.fill_range",
+          "buffer.len",
+          "buffer.load",
+          "buffer.move_within",
+          "buffer.new",
+          "buffer.store",
+          "buffer.swap",
+          "buffer.try_new",
+          "call",
+          "chain.empty",
+          "chain.head_mut",
+          "chain.head_read",
+          "chain.is_empty",
+          "chain.pop",
+          "chain.try_push",
+          "compare.eq",
+          "compare.ge",
+          "compare.gt",
+          "compare.le",
+          "compare.lt",
+          "compare.ne",
+          "const",
+          "int.add.checked",
+          "int.add.wrap",
+          "int.cast",
+          "int.div.checked",
+          "int.mul.checked",
+          "int.mul.wrap",
+          "int.neg.checked",
+          "int.rem.checked",
+          "int.shl.checked",
+          "int.shr.checked",
+          "int.sub.checked",
+          "int.sub.wrap",
+          "loan.end",
+          "owner.drop",
+          "owner.move",
+          "select"
+        ],
+        "input_sha256": "9c76255f760cd62fa74f278f67f8bd732b13a78cef939927bb987b0d59c96574",
+        "core_sha256": "9c76255f760cd62fa74f278f67f8bd732b13a78cef939927bb987b0d59c96574",
+        "implementation_sha256": "ce622f4e903a9ec410c30d0dd49ff2c32dfc12226b6327c049afe4db60a41a80",
+        "machine_text_sha256": "fe614d09bb592a821d1922bb693fb44c996becad38242df31386ca51efbc8640",
+        "object_sha256": "e431ee48779addde7cd5ced1a8bf8fc67f999c6d7591e8e3d69d375a3c1d8a38",
+        "artifact_sha256": "625087f4e0d5d03cfe8d04912b33043fa3ed4f7fa01a17a47b19964dedd1eaf5",
+        "artifact_bytes": 38744,
+        "machine_text_bytes": 25645,
+        "exports": [
+          "batch_pack",
+          "f0"
+        ],
+        "binary_inventory": {
+          "schema": "hepta.elf-shared-abi.v1",
+          "format": "ELF64",
+          "machine": 62,
+          "kind": "ET_DYN",
+          "dynamic_exports": [
+            "batch_pack",
+            "f0"
+          ],
+          "unresolved_imports": [
+            "abort",
+            "memcpy"
+          ],
+          "source_exports_rechecked": true,
+          "claims": {
+            "binary_abi_observed": true,
+            "native_execution_proven": false,
+            "whole_language_memory_safety_proven": false,
+            "backend_refinement_proven": false
+          }
+        },
+        "build_host": {
+          "system": "Linux",
+          "machine": "x86_64",
+          "byteorder": "little",
+          "pointer_bits": 64,
+          "long_bits": 64,
+          "size_t_bits": 64
+        },
+        "toolchain": {
+          "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "sha256": "0dcc0b9181fe2263dc83173d516728c3894eab796e32c498539dcb778ecfe6ad",
+          "version": "GNU ld (GNU Binutils for Ubuntu) 2.46",
+          "default_target": "elf_x86_64 (explicit emulation)",
+          "mode": "gnu-ld",
+          "role": "link_generated_object_only"
+        },
+        "flags": [
+          "-m",
+          "elf_x86_64",
+          "-shared",
+          "-z",
+          "defs",
+          "-z",
+          "noexecstack",
+          "-z",
+          "relro",
+          "-z",
+          "now",
+          "--build-id=none",
+          "--hash-style=both"
+        ],
+        "function_frames": {
+          "f0": 1120,
+          "batch_word": 320,
+          "batch_put": 304,
+          "batch_equal": 336,
+          "batch_group_end": 672,
+          "batch_scan": 816,
+          "batch_pack": 160,
+          "batch_choose": 912,
+          "batch_bind": 1168,
+          "batch_publish": 896
+        },
+        "machine_plan_sha256": null,
+        "foreign_buffer_exports": [
+          [
+            "f0",
+            1048576
+          ]
+        ],
+        "implicit_profitability_optimizer_used": false,
+        "parent_death_guarded_linker": false,
+        "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+        "runtime_assumptions": [
+          "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+          "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+          "free releases a live allocation; libc memory functions implement their standard byte semantics",
+          "abort terminates execution; traps do not promise cleanup",
+          "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+          "foreign caller supplies live, correctly sized allocations for the synchronous call",
+          "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+          "numeric guards do not prove allocation provenance or pointer liveness"
+        ],
+        "claims": {
+          "standalone_core_reverified": true,
+          "direct_machine_code": true,
+          "llvm_ir_used": false,
+          "llvm_codegen_used": false,
+          "assembler_used": false,
+          "source_ast_required": false,
+          "rust_reference_required": false,
+          "rust_codegen_used": false,
+          "c_codegen_used": false,
+          "fallback_used": false,
+          "external_linker_used": true,
+          "native_execution_qualified": false,
+          "backend_refinement_proved": false,
+          "whole_language_soundness_proved": false,
+          "self_hosted": false,
+          "foreign_buffer_entrypoints_exposed": true
+        },
+        "chain_migration": {
+          "toolchain_repository": "TrillionniumFoundation/Hepta",
+          "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+          "source_sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834",
+          "composed_source_sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834",
+          "core_sha256": "9c76255f760cd62fa74f278f67f8bd732b13a78cef939927bb987b0d59c96574",
+          "inputs": [
+            {
+              "path": "platform/mempool_durable_batch_v1/batch.hepta",
+              "sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834"
+            },
+            {
+              "path": "components.json",
+              "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+            }
+          ],
+          "backend": "direct",
+          "hosted_build_driver": true,
+          "whole_chain_native": false
+        }
+      },
+      "wide_private_input": false
+    },
+    {
+      "scope": "native",
+      "backend": "selfhost",
+      "calls": 923,
+      "receipt": {
+        "schema": "trnm.hia.selfhost-build.v1",
+        "ok": true,
+        "status": "native_emitted_not_executed",
+        "output": "/tmp/trnm-hia-native-5okdikq1/module.so",
+        "kind": "shared",
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "compiler_wire_sha256": "b8c20877620cf60bd8492eff7b3090c8f6da071c17ff3a3e0fcd7475f5c15b55",
+        "object_sha256": "d217d810ba70a654c791b2ae15298c8f3503a6a480261ce6469903a8de095361",
+        "artifact_sha256": "8812277684b146e72ac7722329adb8ac95cde216737a47e63f5fae01baba6e49",
+        "artifact_bytes": 33640,
+        "exports": [
+          "f0"
+        ],
+        "borrowed_entry_profile": "legacy-f0-private-buffers",
+        "output_profile_selection": "selfhost_elf",
+        "claims": {
+          "direct_machine_code": true,
+          "self_hosted": true,
+          "python_emitter_used": false,
+          "fallback_used": false,
+          "external_linker_used": true,
+          "whole_native_delivery_qualified": false
+        },
+        "chain_migration": {
+          "toolchain_repository": "TrillionniumFoundation/Hepta",
+          "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+          "source_sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834",
+          "composed_source_sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834",
+          "core_sha256": "9c76255f760cd62fa74f278f67f8bd732b13a78cef939927bb987b0d59c96574",
+          "inputs": [
+            {
+              "path": "platform/mempool_durable_batch_v1/batch.hepta",
+              "sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834"
+            },
+            {
+              "path": "components.json",
+              "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+            }
+          ],
+          "backend": "selfhost",
+          "hosted_build_driver": true,
+          "whole_chain_native": false
+        }
+      },
+      "wide_private_input": false
+    },
+    {
+      "scope": "callable_static_c_and_typed_rust",
+      "calls": 14,
+      "archive": {
+        "schema": "trnm-mempool-durable-batch-static-v1",
+        "status": "BUILT_NOT_EXECUTED",
+        "source": {
+          "batch.hepta": {
+            "bytes": 21390,
+            "sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834"
+          },
+          "abi.h": {
+            "bytes": 800,
+            "sha256": "4f106c207f92a4fa7a9802384520746cfbc6ce6e3b3dc407d8ebcb17e45e6938"
+          },
+          "build.py": {
+            "bytes": 3171,
+            "sha256": "7889bbad4c7dc65584d21574856f112061c20401bcceeb67cf9924351061135d"
+          },
+          "consumer.rs": {
+            "bytes": 7921,
+            "sha256": "a5eac44a4c3cd637ae08d9d01e23d54dc5ae7524dc067879866abf0137674d00"
+          }
+        },
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "build": {
+          "schema": "trnm.hia.selfhost-build.v1",
+          "ok": true,
+          "status": "native_emitted_not_executed",
+          "output": "/tmp/trnm-batch-static-ddz63klk/native/batch.o",
+          "kind": "object",
+          "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+          "compiler_wire_sha256": "b8c20877620cf60bd8492eff7b3090c8f6da071c17ff3a3e0fcd7475f5c15b55",
+          "object_sha256": "d217d810ba70a654c791b2ae15298c8f3503a6a480261ce6469903a8de095361",
+          "artifact_sha256": "d217d810ba70a654c791b2ae15298c8f3503a6a480261ce6469903a8de095361",
+          "artifact_bytes": 24920,
+          "exports": [
+            "f0"
+          ],
+          "borrowed_entry_profile": "legacy-f0-private-buffers",
+          "output_profile_selection": "selfhost_elf",
+          "claims": {
+            "direct_machine_code": true,
+            "self_hosted": true,
+            "python_emitter_used": false,
+            "fallback_used": false,
+            "external_linker_used": false,
+            "whole_native_delivery_qualified": false
+          },
+          "chain_migration": {
+            "toolchain_repository": "TrillionniumFoundation/Hepta",
+            "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+            "source_sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834",
+            "composed_source_sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834",
+            "core_sha256": "9c76255f760cd62fa74f278f67f8bd732b13a78cef939927bb987b0d59c96574",
+            "inputs": [
+              {
+                "path": "platform/mempool_durable_batch_v1/batch.hepta",
+                "sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834"
+              },
+              {
+                "path": "components.json",
+                "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+              }
+            ],
+            "backend": "selfhost",
+            "hosted_build_driver": true,
+            "whole_chain_native": false
+          }
+        },
+        "object": {
+          "bytes": 24952,
+          "sha256": "6427c7f5c624b5e296cc767fdfc120fae15350d0d2525315684443a7cb4261b8"
+        },
+        "archive": {
+          "bytes": 25122,
+          "sha256": "03f7dbdebc7a10b27063c5506239517b7f631af28629fb4e4ff30bdd4c8e2fe4"
+        },
+        "symbol": "trnm_mempool_durable_batch_hia_v1",
+        "undefined_symbols": [],
+        "whole_chain_native": false,
+        "production_activation": false
+      },
+      "original": {
+        "rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+        "source_sha256": "e64baca4ea4fc9464df970bfab4dd1e737780c564818784db610631d384d38ef",
+        "binary_sha256": "f96e55dde68057502d7aca1b158e1f8fc3040257360d8abdd1fa158f44bda300",
+        "owner_source_sha256": "9fa3e45e78b637d75d0e1f21b3a93f2b0bf01d17eadde725274dfffd461ab62c",
+        "cases": 14,
+        "stdin_sha256": "280dacaab52a3adc1af21825df8a3b78f5bd8efa888d7c05fd5c2c5d8efeda2f",
+        "stdout_sha256": "e890be9bd7de1d0f4e133d4ea1e44dae29ccdaafe6465c3dd2359747e027ec0a",
+        "returncode": 0,
+        "stderr": ""
+      },
+      "typed_result": "\nrunning 4 tests\ntest all_identifiers_and_transaction_boundaries_and_bytes_are_bound ... ok\ntest original_limit_refusals_and_native_contract_fail_closed ... ok\ntest ordered_groups_are_never_split_or_skipped_after_first_overflow ... ok\ntest maximum_retained_bytes_and_final_byte_recheck_use_native_static_abi ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n",
+      "c_stdout_sha256": "41dde3ea2e113c5c7c81f612d6c266958c8c4cce167ebf295d0e4ec7c2d942c9"
+    },
+    {
+      "scope": "native",
+      "backend": "direct",
+      "calls": 1,
+      "receipt": {
+        "schema": "hepta.hia.program.direct-native.v1",
+        "ok": true,
+        "status": "native_emitted_not_executed",
+        "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+        "target": "x86_64-unknown-linux-gnu",
+        "kind": "shared",
+        "output": "/tmp/trnm-hia-native-k1o3jm_n/module.so",
+        "supported_core_schemas": [
+          "hepta.hia.program.v1",
+          "hepta.hia.program.v2",
+          "hepta.hia.program.v3",
+          "hepta.hia.program.v4",
+          "hepta.hia.program.v5",
+          "hepta.hia.program.v6",
+          "hepta.hia.program.v7",
+          "hepta.hia.program.v8"
+        ],
+        "supported_opcodes": [
+          "bit.and",
+          "bit.not",
+          "bit.or",
+          "bit.xor",
+          "bool.and",
+          "bool.not",
+          "bool.or",
+          "borrow.mut",
+          "borrow.read",
+          "buffer.copy",
+          "buffer.copy_range",
+          "buffer.fill",
+          "buffer.fill_range",
+          "buffer.len",
+          "buffer.load",
+          "buffer.move_within",
+          "buffer.new",
+          "buffer.store",
+          "buffer.swap",
+          "buffer.try_new",
+          "call",
+          "chain.empty",
+          "chain.head_mut",
+          "chain.head_read",
+          "chain.is_empty",
+          "chain.pop",
+          "chain.try_push",
+          "compare.eq",
+          "compare.ge",
+          "compare.gt",
+          "compare.le",
+          "compare.lt",
+          "compare.ne",
+          "const",
+          "int.add.checked",
+          "int.add.wrap",
+          "int.cast",
+          "int.div.checked",
+          "int.mul.checked",
+          "int.mul.wrap",
+          "int.neg.checked",
+          "int.rem.checked",
+          "int.shl.checked",
+          "int.shr.checked",
+          "int.sub.checked",
+          "int.sub.wrap",
+          "loan.end",
+          "owner.drop",
+          "owner.move",
+          "select"
+        ],
+        "input_sha256": "9c76255f760cd62fa74f278f67f8bd732b13a78cef939927bb987b0d59c96574",
+        "core_sha256": "9c76255f760cd62fa74f278f67f8bd732b13a78cef939927bb987b0d59c96574",
+        "implementation_sha256": "ce622f4e903a9ec410c30d0dd49ff2c32dfc12226b6327c049afe4db60a41a80",
+        "machine_text_sha256": "fe614d09bb592a821d1922bb693fb44c996becad38242df31386ca51efbc8640",
+        "object_sha256": "e431ee48779addde7cd5ced1a8bf8fc67f999c6d7591e8e3d69d375a3c1d8a38",
+        "artifact_sha256": "625087f4e0d5d03cfe8d04912b33043fa3ed4f7fa01a17a47b19964dedd1eaf5",
+        "artifact_bytes": 38744,
+        "machine_text_bytes": 25645,
+        "exports": [
+          "batch_pack",
+          "f0"
+        ],
+        "binary_inventory": {
+          "schema": "hepta.elf-shared-abi.v1",
+          "format": "ELF64",
+          "machine": 62,
+          "kind": "ET_DYN",
+          "dynamic_exports": [
+            "batch_pack",
+            "f0"
+          ],
+          "unresolved_imports": [
+            "abort",
+            "memcpy"
+          ],
+          "source_exports_rechecked": true,
+          "claims": {
+            "binary_abi_observed": true,
+            "native_execution_proven": false,
+            "whole_language_memory_safety_proven": false,
+            "backend_refinement_proven": false
+          }
+        },
+        "build_host": {
+          "system": "Linux",
+          "machine": "x86_64",
+          "byteorder": "little",
+          "pointer_bits": 64,
+          "long_bits": 64,
+          "size_t_bits": 64
+        },
+        "toolchain": {
+          "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "sha256": "0dcc0b9181fe2263dc83173d516728c3894eab796e32c498539dcb778ecfe6ad",
+          "version": "GNU ld (GNU Binutils for Ubuntu) 2.46",
+          "default_target": "elf_x86_64 (explicit emulation)",
+          "mode": "gnu-ld",
+          "role": "link_generated_object_only"
+        },
+        "flags": [
+          "-m",
+          "elf_x86_64",
+          "-shared",
+          "-z",
+          "defs",
+          "-z",
+          "noexecstack",
+          "-z",
+          "relro",
+          "-z",
+          "now",
+          "--build-id=none",
+          "--hash-style=both"
+        ],
+        "function_frames": {
+          "f0": 1120,
+          "batch_word": 320,
+          "batch_put": 304,
+          "batch_equal": 336,
+          "batch_group_end": 672,
+          "batch_scan": 816,
+          "batch_pack": 160,
+          "batch_choose": 912,
+          "batch_bind": 1168,
+          "batch_publish": 896
+        },
+        "machine_plan_sha256": null,
+        "foreign_buffer_exports": [
+          [
+            "f0",
+            1048576
+          ]
+        ],
+        "implicit_profitability_optimizer_used": false,
+        "parent_death_guarded_linker": false,
+        "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+        "runtime_assumptions": [
+          "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+          "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+          "free releases a live allocation; libc memory functions implement their standard byte semantics",
+          "abort terminates execution; traps do not promise cleanup",
+          "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+          "foreign caller supplies live, correctly sized allocations for the synchronous call",
+          "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+          "numeric guards do not prove allocation provenance or pointer liveness"
+        ],
+        "claims": {
+          "standalone_core_reverified": true,
+          "direct_machine_code": true,
+          "llvm_ir_used": false,
+          "llvm_codegen_used": false,
+          "assembler_used": false,
+          "source_ast_required": false,
+          "rust_reference_required": false,
+          "rust_codegen_used": false,
+          "c_codegen_used": false,
+          "fallback_used": false,
+          "external_linker_used": true,
+          "native_execution_qualified": false,
+          "backend_refinement_proved": false,
+          "whole_language_soundness_proved": false,
+          "self_hosted": false,
+          "foreign_buffer_entrypoints_exposed": true
+        },
+        "chain_migration": {
+          "toolchain_repository": "TrillionniumFoundation/Hepta",
+          "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+          "source_sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834",
+          "composed_source_sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834",
+          "core_sha256": "9c76255f760cd62fa74f278f67f8bd732b13a78cef939927bb987b0d59c96574",
+          "inputs": [
+            {
+              "path": "platform/mempool_durable_batch_v1/batch.hepta",
+              "sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834"
+            },
+            {
+              "path": "components.json",
+              "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+            }
+          ],
+          "backend": "direct",
+          "hosted_build_driver": true,
+          "whole_chain_native": false
+        }
+      },
+      "wide_private_input": false
+    },
+    {
+      "scope": "native",
+      "backend": "selfhost",
+      "calls": 5,
+      "receipt": {
+        "schema": "trnm.hia.selfhost-build.v1",
+        "ok": true,
+        "status": "native_emitted_not_executed",
+        "output": "/tmp/trnm-hia-native-rdqdocb1/module.so",
+        "kind": "shared",
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "compiler_wire_sha256": "b8c20877620cf60bd8492eff7b3090c8f6da071c17ff3a3e0fcd7475f5c15b55",
+        "object_sha256": "d217d810ba70a654c791b2ae15298c8f3503a6a480261ce6469903a8de095361",
+        "artifact_sha256": "8812277684b146e72ac7722329adb8ac95cde216737a47e63f5fae01baba6e49",
+        "artifact_bytes": 33640,
+        "exports": [
+          "f0"
+        ],
+        "borrowed_entry_profile": "legacy-f0-private-buffers",
+        "output_profile_selection": "selfhost_elf",
+        "claims": {
+          "direct_machine_code": true,
+          "self_hosted": true,
+          "python_emitter_used": false,
+          "fallback_used": false,
+          "external_linker_used": true,
+          "whole_native_delivery_qualified": false
+        },
+        "chain_migration": {
+          "toolchain_repository": "TrillionniumFoundation/Hepta",
+          "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+          "source_sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834",
+          "composed_source_sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834",
+          "core_sha256": "9c76255f760cd62fa74f278f67f8bd732b13a78cef939927bb987b0d59c96574",
+          "inputs": [
+            {
+              "path": "platform/mempool_durable_batch_v1/batch.hepta",
+              "sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834"
+            },
+            {
+              "path": "components.json",
+              "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+            }
+          ],
+          "backend": "selfhost",
+          "hosted_build_driver": true,
+          "whole_chain_native": false
+        }
+      },
+      "wide_private_input": true
+    },
+    {
+      "scope": "native_atomic_refusals",
+      "backend": "direct",
+      "calls": 142,
+      "receipt": {
+        "schema": "hepta.hia.program.direct-native.v1",
+        "ok": true,
+        "status": "native_emitted_not_executed",
+        "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+        "target": "x86_64-unknown-linux-gnu",
+        "kind": "shared",
+        "output": "/tmp/trnm-hia-native-llailjrb/module.so",
+        "supported_core_schemas": [
+          "hepta.hia.program.v1",
+          "hepta.hia.program.v2",
+          "hepta.hia.program.v3",
+          "hepta.hia.program.v4",
+          "hepta.hia.program.v5",
+          "hepta.hia.program.v6",
+          "hepta.hia.program.v7",
+          "hepta.hia.program.v8"
+        ],
+        "supported_opcodes": [
+          "bit.and",
+          "bit.not",
+          "bit.or",
+          "bit.xor",
+          "bool.and",
+          "bool.not",
+          "bool.or",
+          "borrow.mut",
+          "borrow.read",
+          "buffer.copy",
+          "buffer.copy_range",
+          "buffer.fill",
+          "buffer.fill_range",
+          "buffer.len",
+          "buffer.load",
+          "buffer.move_within",
+          "buffer.new",
+          "buffer.store",
+          "buffer.swap",
+          "buffer.try_new",
+          "call",
+          "chain.empty",
+          "chain.head_mut",
+          "chain.head_read",
+          "chain.is_empty",
+          "chain.pop",
+          "chain.try_push",
+          "compare.eq",
+          "compare.ge",
+          "compare.gt",
+          "compare.le",
+          "compare.lt",
+          "compare.ne",
+          "const",
+          "int.add.checked",
+          "int.add.wrap",
+          "int.cast",
+          "int.div.checked",
+          "int.mul.checked",
+          "int.mul.wrap",
+          "int.neg.checked",
+          "int.rem.checked",
+          "int.shl.checked",
+          "int.shr.checked",
+          "int.sub.checked",
+          "int.sub.wrap",
+          "loan.end",
+          "owner.drop",
+          "owner.move",
+          "select"
+        ],
+        "input_sha256": "9c76255f760cd62fa74f278f67f8bd732b13a78cef939927bb987b0d59c96574",
+        "core_sha256": "9c76255f760cd62fa74f278f67f8bd732b13a78cef939927bb987b0d59c96574",
+        "implementation_sha256": "ce622f4e903a9ec410c30d0dd49ff2c32dfc12226b6327c049afe4db60a41a80",
+        "machine_text_sha256": "fe614d09bb592a821d1922bb693fb44c996becad38242df31386ca51efbc8640",
+        "object_sha256": "e431ee48779addde7cd5ced1a8bf8fc67f999c6d7591e8e3d69d375a3c1d8a38",
+        "artifact_sha256": "625087f4e0d5d03cfe8d04912b33043fa3ed4f7fa01a17a47b19964dedd1eaf5",
+        "artifact_bytes": 38744,
+        "machine_text_bytes": 25645,
+        "exports": [
+          "batch_pack",
+          "f0"
+        ],
+        "binary_inventory": {
+          "schema": "hepta.elf-shared-abi.v1",
+          "format": "ELF64",
+          "machine": 62,
+          "kind": "ET_DYN",
+          "dynamic_exports": [
+            "batch_pack",
+            "f0"
+          ],
+          "unresolved_imports": [
+            "abort",
+            "memcpy"
+          ],
+          "source_exports_rechecked": true,
+          "claims": {
+            "binary_abi_observed": true,
+            "native_execution_proven": false,
+            "whole_language_memory_safety_proven": false,
+            "backend_refinement_proven": false
+          }
+        },
+        "build_host": {
+          "system": "Linux",
+          "machine": "x86_64",
+          "byteorder": "little",
+          "pointer_bits": 64,
+          "long_bits": 64,
+          "size_t_bits": 64
+        },
+        "toolchain": {
+          "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "sha256": "0dcc0b9181fe2263dc83173d516728c3894eab796e32c498539dcb778ecfe6ad",
+          "version": "GNU ld (GNU Binutils for Ubuntu) 2.46",
+          "default_target": "elf_x86_64 (explicit emulation)",
+          "mode": "gnu-ld",
+          "role": "link_generated_object_only"
+        },
+        "flags": [
+          "-m",
+          "elf_x86_64",
+          "-shared",
+          "-z",
+          "defs",
+          "-z",
+          "noexecstack",
+          "-z",
+          "relro",
+          "-z",
+          "now",
+          "--build-id=none",
+          "--hash-style=both"
+        ],
+        "function_frames": {
+          "f0": 1120,
+          "batch_word": 320,
+          "batch_put": 304,
+          "batch_equal": 336,
+          "batch_group_end": 672,
+          "batch_scan": 816,
+          "batch_pack": 160,
+          "batch_choose": 912,
+          "batch_bind": 1168,
+          "batch_publish": 896
+        },
+        "machine_plan_sha256": null,
+        "foreign_buffer_exports": [
+          [
+            "f0",
+            1048576
+          ]
+        ],
+        "implicit_profitability_optimizer_used": false,
+        "parent_death_guarded_linker": false,
+        "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+        "runtime_assumptions": [
+          "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+          "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+          "free releases a live allocation; libc memory functions implement their standard byte semantics",
+          "abort terminates execution; traps do not promise cleanup",
+          "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+          "foreign caller supplies live, correctly sized allocations for the synchronous call",
+          "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+          "numeric guards do not prove allocation provenance or pointer liveness"
+        ],
+        "claims": {
+          "standalone_core_reverified": true,
+          "direct_machine_code": true,
+          "llvm_ir_used": false,
+          "llvm_codegen_used": false,
+          "assembler_used": false,
+          "source_ast_required": false,
+          "rust_reference_required": false,
+          "rust_codegen_used": false,
+          "c_codegen_used": false,
+          "fallback_used": false,
+          "external_linker_used": true,
+          "native_execution_qualified": false,
+          "backend_refinement_proved": false,
+          "whole_language_soundness_proved": false,
+          "self_hosted": false,
+          "foreign_buffer_entrypoints_exposed": true
+        },
+        "chain_migration": {
+          "toolchain_repository": "TrillionniumFoundation/Hepta",
+          "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+          "source_sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834",
+          "composed_source_sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834",
+          "core_sha256": "9c76255f760cd62fa74f278f67f8bd732b13a78cef939927bb987b0d59c96574",
+          "inputs": [
+            {
+              "path": "platform/mempool_durable_batch_v1/batch.hepta",
+              "sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834"
+            },
+            {
+              "path": "components.json",
+              "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+            }
+          ],
+          "backend": "direct",
+          "hosted_build_driver": true,
+          "whole_chain_native": false
+        }
+      }
+    },
+    {
+      "scope": "native_atomic_refusals",
+      "backend": "selfhost",
+      "calls": 142,
+      "receipt": {
+        "schema": "trnm.hia.selfhost-build.v1",
+        "ok": true,
+        "status": "native_emitted_not_executed",
+        "output": "/tmp/trnm-hia-native-osuwn6mn/module.so",
+        "kind": "shared",
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "compiler_wire_sha256": "b8c20877620cf60bd8492eff7b3090c8f6da071c17ff3a3e0fcd7475f5c15b55",
+        "object_sha256": "d217d810ba70a654c791b2ae15298c8f3503a6a480261ce6469903a8de095361",
+        "artifact_sha256": "8812277684b146e72ac7722329adb8ac95cde216737a47e63f5fae01baba6e49",
+        "artifact_bytes": 33640,
+        "exports": [
+          "f0"
+        ],
+        "borrowed_entry_profile": "legacy-f0-private-buffers",
+        "output_profile_selection": "selfhost_elf",
+        "claims": {
+          "direct_machine_code": true,
+          "self_hosted": true,
+          "python_emitter_used": false,
+          "fallback_used": false,
+          "external_linker_used": true,
+          "whole_native_delivery_qualified": false
+        },
+        "chain_migration": {
+          "toolchain_repository": "TrillionniumFoundation/Hepta",
+          "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+          "source_sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834",
+          "composed_source_sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834",
+          "core_sha256": "9c76255f760cd62fa74f278f67f8bd732b13a78cef939927bb987b0d59c96574",
+          "inputs": [
+            {
+              "path": "platform/mempool_durable_batch_v1/batch.hepta",
+              "sha256": "32047f15ae04c8bed020bf9e14942143ebd12043d7438f35bedb75fed7525834"
+            },
+            {
+              "path": "components.json",
+              "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+            }
+          ],
+          "backend": "selfhost",
+          "hosted_build_driver": true,
+          "whole_chain_native": false
+        }
+      }
+    }
+  ],
+  "ordinary_node_integration_executed": false,
+  "sqlite_transaction_ownership": false,
+  "whole_chain_native": false,
+  "production_activation": false
+}

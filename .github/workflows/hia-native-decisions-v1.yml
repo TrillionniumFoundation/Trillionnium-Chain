@@ -1,0 +1,122 @@
+name: HIA callable Worker and pool decisions
+on:
+  push:
+    branches: [feature/chain-hia-native]
+    paths:
+      - .github/workflows/hia-native-decisions-v1.yml
+      - hia/platform/worker_proc_identity_callable_v1/**
+      - hia/platform/mempool_durable_batch_v1/**
+      - hia/platform/mempool_terminal_gc_v1/**
+      - hia/tests/*worker_proc_identity*
+      - hia/tests/*mempool_durable_batch*
+      - hia/tests/*mempool_terminal_gc*
+      - hia/tests/native_support.py
+      - hia/src/worker_agent/proc_identity.hepta
+      - hia/src/worker_agent/audit_metadata_normalize.hepta
+      - hia/src/codec/json_primitives.hepta
+      - hia/tools/**
+      - hia/components.json
+      - hia/toolchain.lock.json
+      - trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs
+      - trillionnium/crates/trnm-pon-node/src/store/mempool.rs
+      - rust-toolchain.toml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hia-native-decisions-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  callable:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [worker_proc_identity_callable, mempool_durable_batch, mempool_terminal_gc]
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      LC_ALL: C
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: chain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /config/
+            /scripts/
+            /trillionnium/
+            /hia/
+            !/hia/qualification/
+            !/hia/artifacts/
+            /docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Bind exact source and pinned compiler
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(uname -sm)" = "Linux x86_64"
+          git switch --create feature/chain-hia-native-decisions-check "$GITHUB_SHA"
+          bash scripts/project-preflight.sh
+          rustup toolchain install 1.95.0 --profile minimal
+          printf 'RUSTUP_TOOLCHAIN=1.95.0\n' >> "$GITHUB_ENV"
+          printf 'RUSTC=%s\n' "$(rustup which --toolchain 1.95.0 rustc)" >> "$GITHUB_ENV"
+          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          printf 'HIA_NATIVE_COMPILER=%s/decisions-bootstrap/native-compiler\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'HIA_NATIVE_COMPILER_SHA256=87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54\n' >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/decision-observations"
+      - name: Reproduce native compiler and execute original differential
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/decision-observations"
+          python3 -B hia/tools/bootstrap.py --output "$RUNNER_TEMP/decisions-bootstrap" > "$evidence/bootstrap.stdout" 2> "$evidence/bootstrap.stderr"
+          "$RUSTC" --version --verbose > "$evidence/rust-version.txt"
+          case "$SUITE" in
+            worker_proc_identity_callable)
+              export TRNM_PROC_IDENTITY_CALLABLE_EVIDENCE="$evidence/qualification"
+              command=(python3 -B -m unittest hia.tests.test_worker_proc_identity_callable -v)
+              ;;
+            mempool_durable_batch)
+              command=(python3 -B -m hia.platform.mempool_durable_batch_v1.qualify --out "$evidence/qualification")
+              ;;
+            mempool_terminal_gc)
+              export TRNM_TGC_QUALIFICATION_DIR="$evidence/qualification"
+              command=(python3 -B -m unittest hia.tests.test_mempool_terminal_gc -v)
+              ;;
+            *) exit 2 ;;
+          esac
+          set +e
+          timeout 900 "${command[@]}" > "$evidence/native-tests.stdout" 2> "$evidence/native-tests.stderr"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$evidence/native-tests.exit-code"
+          cat "$evidence/native-tests.stdout" "$evidence/native-tests.stderr"
+          test "$result" -eq 0
+          git diff --exit-code
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-decisions-${{ matrix.suite }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/decision-observations/
+            ${{ runner.temp }}/decisions-bootstrap/
+          if-no-files-found: error
+          retention-days: 7

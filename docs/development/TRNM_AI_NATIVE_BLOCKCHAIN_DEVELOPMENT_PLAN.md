@@ -22059,3 +22059,37 @@ use the same final source. Existing process profiles require fresh publication
 when their bound caller or Cargo inputs change. All nine global gates and all
 original package-retirement decisions remain open until their own conditions
 are satisfied. Executed outcomes are recorded separately from this work plan.
+
+
+## 2026-12-28 callable Worker identity and local-pool operations
+
+The continuation starts from `ba85c09266b2e8df8507509e96e70589c0874da6`.
+The retained proc identity HIA parser gains a source-bound callable static
+archive and typed Rust diagnostic bridge. Its successful path decodes the four
+native identity fields; its error path preserves the original standard UTF-8
+and integer error types and details. Independent C callers exercise read-only
+spans, guard pages and concurrent calls. The unchanged original Rust parser
+supplies the complete differential and actual procfs observations.
+
+The local-pool batch component moves complete ordered group selection and exact
+retained-prefix validation into HIA. Selection stops at the first group that
+exceeds either budget and preserves every group and transaction boundary.
+Validation compares all group IDs and raw transaction bytes. The terminal-cache
+component computes whole-group eviction choices from immutable observations,
+retaining capacity-before-scan order, strict expiry comparison, complete unsigned
+nonce values and the original collection of all inspected member results.
+Two-pass publication leaves output unchanged on refusals.
+
+Each static archive exposes the actual fixed Selfhost borrowed-span ABI.
+The focused workflow rebuilds the pinned compiler and executes the original
+Rust differentials with native C and typed Rust callers. Component observations
+are recorded in the [qualification record](../../hia/qualification/callable-decisions-20261228/README.md).
+The six current Node archives must be regenerated after ownership-registry and
+plan changes, checking original machine archive equality and current source
+bindings separately.
+
+The existing ordinary Worker and Node retain process observation, source custody,
+parent/generation checks, execution preview and durable database ownership.
+Selecting these callable components in those ordinary owners, qualification on
+the remaining targets and the nine full-chain gates remain the next integration
+work. All twenty-six original Rust packages retain their retirement status.

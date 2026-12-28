@@ -1,0 +1,541 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_mempool_durable_batch_v1
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  n:usize = buffer.len(i)
+  h:usize = const() {"value":64}
+  enough:bool = compare.ge(n,h)
+  branch enough header(i,o) invalid()
+block header(hi:readbuf,ho:mutbuf)
+  hp0:usize = const() {"value":0}
+  hp8:usize = const() {"value":8}
+  magic:u64 = call(hi,hp0) {"function":"batch_word"}
+  op:u64 = call(hi,hp8) {"function":"batch_word"}
+  expected:u64 = const() {"value":211900584012}
+  last_op:u64 = const() {"value":1}
+  hm:bool = compare.eq(magic,expected)
+  hop:bool = compare.le(op,last_op)
+  hv:bool = bool.and(hm,hop)
+  branch hv limits(hi,ho,op) invalid()
+block limits(li:readbuf,lo:mutbuf,lop:u64)
+  lzero:u64 = const() {"value":0}
+  selecting:bool = compare.eq(lop,lzero)
+  branch selecting select_limits(li,lo) bind_limits(li,lo)
+block select_limits(si:readbuf,so:mutbuf)
+  sp16:usize = const() {"value":16}
+  sp24:usize = const() {"value":24}
+  mr:u64 = call(si,sp16) {"function":"batch_word"}
+  mb:u64 = call(si,sp24) {"function":"batch_word"}
+  sz:u64 = const() {"value":0}
+  srmax:u64 = const() {"value":256}
+  sbmax:u64 = const() {"value":524288}
+  srnonzero:bool = compare.gt(mr,sz)
+  srbounded:bool = compare.le(mr,srmax)
+  sbnonzero:bool = compare.gt(mb,sz)
+  sbbounded:bool = compare.le(mb,sbmax)
+  srv:bool = bool.and(srnonzero,srbounded)
+  sbv:bool = bool.and(sbnonzero,sbbounded)
+  slv:bool = bool.and(srv,sbv)
+  branch slv select_shape(si,so) bad_limit()
+block select_shape(ssi:readbuf,sso:mutbuf)
+  ssp40:usize = const() {"value":40}
+  ssp48:usize = const() {"value":48}
+  ssp56:usize = const() {"value":56}
+  sse:u64 = call(ssi,ssp40) {"function":"batch_word"}
+  ssg:u64 = call(ssi,ssp48) {"function":"batch_word"}
+  ssr:u64 = call(ssi,ssp56) {"function":"batch_word"}
+  ssn0:usize = buffer.len(ssi)
+  ssn:u64 = int.cast(ssn0) {"mode":"wrap"}
+  ssz:u64 = const() {"value":0}
+  ssgr:u64 = bit.or(ssg,ssr)
+  ssno:bool = compare.eq(ssgr,ssz)
+  ssend:bool = compare.eq(sse,ssn)
+  ssok:bool = bool.and(ssno,ssend)
+  branch ssok scan(ssi,sso) invalid()
+block bind_limits(bi:readbuf,bo:mutbuf)
+  bp16:usize = const() {"value":16}
+  bp24:usize = const() {"value":24}
+  br:u64 = call(bi,bp16) {"function":"batch_word"}
+  bb:u64 = call(bi,bp24) {"function":"batch_word"}
+  brb:u64 = bit.or(br,bb)
+  bz:u64 = const() {"value":0}
+  bv:bool = compare.eq(brb,bz)
+  branch bv scan(bi,bo) invalid()
+block scan(ci:readbuf,co:mutbuf)
+  queued:u64 = call(ci) {"function":"batch_scan"}
+  bad:u64 = const() {"value":18446744073709551615}
+  scanned:bool = compare.ne(queued,bad)
+  branch scanned count(ci,co,queued) bad_shape()
+block count(qi:readbuf,qo:mutbuf,qq:u64)
+  qp8:usize = const() {"value":8}
+  qp48:usize = const() {"value":48}
+  qop:u64 = call(qi,qp8) {"function":"batch_word"}
+  qg:u64 = call(qi,qp48) {"function":"batch_word"}
+  qz:u64 = const() {"value":0}
+  qs:bool = compare.eq(qop,qz)
+  qc:bool = compare.le(qg,qq)
+  qv:bool = bool.or(qs,qc)
+  branch qv choose(qi,qo,qop) bad_binding()
+block choose(ki:readbuf,ko:mutbuf,kop:u64)
+  selected:u64 = call(ki) {"function":"batch_choose"}
+  kz:u64 = const() {"value":0}
+  ks:bool = compare.eq(kop,kz)
+  branch ks publish(ki,ko,selected) bind(ki,ko,selected)
+block bind(vi:readbuf,vo:mutbuf,vselected:u64)
+  checked:u32 = call(vi,vselected) {"function":"batch_bind"}
+  vz:u32 = const() {"value":0}
+  vv:bool = compare.eq(checked,vz)
+  branch vv publish(vi,vo,vselected) bind_error(checked)
+block bind_error(be:u32)
+  ret(be)
+block publish(pi:readbuf,po:mutbuf,pselected:u64)
+  result:u32 = call(pi,po,pselected) {"function":"batch_publish"}
+  ret(result)
+block invalid()
+  e1:u32 = const() {"value":1}
+  ret(e1)
+block bad_limit()
+  e4:u32 = const() {"value":4}
+  ret(e4)
+block bad_shape()
+  e3:u32 = const() {"value":3}
+  ret(e3)
+block bad_binding()
+  e5:u32 = const() {"value":5}
+  ret(e5)
+end
+
+fn batch_word(i:readbuf,p:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:usize)
+  z:usize = const() {"value":0}
+  w:u64 = const() {"value":0}
+  jump loop(i,p,z,w)
+block loop(li:readbuf,lp:usize,lk:usize,lw:u64)
+  eight:usize = const() {"value":8}
+  more:bool = compare.lt(lk,eight)
+  branch more byte(li,lp,lk,lw) done(lw)
+block byte(bi:readbuf,bp:usize,bk:usize,bw:u64)
+  at:usize = int.add.wrap(bp,bk)
+  b:u8 = buffer.load(bi,at)
+  wide:u64 = int.cast(b) {"mode":"wrap"}
+  k64:u64 = int.cast(bk) {"mode":"wrap"}
+  shift_unit:u64 = const() {"value":8}
+  shift:u64 = int.mul.wrap(k64,shift_unit)
+  shifted:u64 = int.shl.checked(wide,shift)
+  nextw:u64 = bit.or(bw,shifted)
+  one:usize = const() {"value":1}
+  nextk:usize = int.add.wrap(bk,one)
+  jump loop(bi,bp,nextk,nextw)
+block done(dw:u64)
+  ret(dw)
+end
+
+fn batch_put(o:mutbuf,p:usize,w:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,p:usize,w:u64)
+  z:usize = const() {"value":0}
+  jump loop(o,p,w,z)
+block loop(lo:mutbuf,lp:usize,lw:u64,lk:usize)
+  eight:usize = const() {"value":8}
+  more:bool = compare.lt(lk,eight)
+  branch more byte(lo,lp,lw,lk) done()
+block byte(bo:mutbuf,bp:usize,bw:u64,bk:usize)
+  at:usize = int.add.wrap(bp,bk)
+  k64:u64 = int.cast(bk) {"mode":"wrap"}
+  unit:u64 = const() {"value":8}
+  shift:u64 = int.mul.wrap(k64,unit)
+  shifted:u64 = int.shr.checked(bw,shift)
+  b:u8 = int.cast(shifted) {"mode":"wrap"}
+  _ = buffer.store(bo,at,b)
+  one:usize = const() {"value":1}
+  nextk:usize = int.add.wrap(bk,one)
+  jump loop(bo,bp,bw,nextk)
+block done()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
+
+fn batch_equal(i:readbuf,a:usize,b:usize,n:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,a:usize,b:usize,n:usize)
+  z:usize = const() {"value":0}
+  jump loop(i,a,b,n,z)
+block loop(li:readbuf,la:usize,lb:usize,ln:usize,lk:usize)
+  more:bool = compare.lt(lk,ln)
+  branch more byte(li,la,lb,ln,lk) equal()
+block byte(bi:readbuf,ba:usize,bb:usize,bn:usize,bk:usize)
+  ap:usize = int.add.wrap(ba,bk)
+  bp:usize = int.add.wrap(bb,bk)
+  av:u8 = buffer.load(bi,ap)
+  bv:u8 = buffer.load(bi,bp)
+  same:bool = compare.eq(av,bv)
+  one:usize = const() {"value":1}
+  nextk:usize = int.add.wrap(bk,one)
+  branch same loop(bi,ba,bb,bn,nextk) different()
+block equal()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block different()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn batch_group_end(i:readbuf,p:usize,e:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:usize,e:usize)
+  ordered:bool = compare.le(p,e)
+  branch ordered width(i,p,e) invalid()
+block width(wi:readbuf,wp:usize,we:usize)
+  left:usize = int.sub.wrap(we,wp)
+  fixed:usize = const() {"value":48}
+  fits:bool = compare.ge(left,fixed)
+  branch fits header(wi,wp,we) invalid()
+block header(hi:readbuf,hp:usize,he:usize)
+  p32:usize = const() {"value":32}
+  p40:usize = const() {"value":40}
+  p48:usize = const() {"value":48}
+  status_at:usize = int.add.wrap(hp,p32)
+  count_at:usize = int.add.wrap(hp,p40)
+  status:u64 = call(hi,status_at) {"function":"batch_word"}
+  rows:u64 = call(hi,count_at) {"function":"batch_word"}
+  max_status:u64 = const() {"value":3}
+  max_rows:u64 = const() {"value":16}
+  zero:u64 = const() {"value":0}
+  sv:bool = compare.le(status,max_status)
+  rv:bool = compare.le(rows,max_rows)
+  rn:bool = compare.gt(rows,zero)
+  a:bool = bool.and(sv,rv)
+  valid:bool = bool.and(a,rn)
+  start:usize = int.add.wrap(hp,p48)
+  branch valid loop(hi,start,he,rows) invalid()
+block loop(li:readbuf,lp:usize,le:usize,lr:u64)
+  lz:u64 = const() {"value":0}
+  more:bool = compare.gt(lr,lz)
+  branch more row_width(li,lp,le,lr) done(lp)
+block row_width(ri:readbuf,rp:usize,re:usize,rr:u64)
+  remain:usize = int.sub.wrap(re,rp)
+  word:usize = const() {"value":8}
+  fit:bool = compare.ge(remain,word)
+  branch fit row(ri,rp,re,rr) invalid()
+block row(di:readbuf,dp:usize,de:usize,dr:u64)
+  len:u64 = call(di,dp) {"function":"batch_word"}
+  min:u64 = const() {"value":0}
+  max:u64 = const() {"value":2048}
+  positive:bool = compare.gt(len,min)
+  bounded:bool = compare.le(len,max)
+  len_ok:bool = bool.and(positive,bounded)
+  eight:usize = const() {"value":8}
+  body:usize = int.add.wrap(dp,eight)
+  available:usize = int.sub.wrap(de,body)
+  length:usize = int.cast(len) {"mode":"wrap"}
+  contains:bool = compare.le(length,available)
+  valid_row:bool = bool.and(len_ok,contains)
+  nextp:usize = int.add.wrap(body,length)
+  one:u64 = const() {"value":1}
+  nextr:u64 = int.sub.wrap(dr,one)
+  branch valid_row loop(di,nextp,de,nextr) invalid()
+block done(donep:usize)
+  ret(donep)
+block invalid()
+  error:usize = const() {"value":0}
+  ret(error)
+end
+
+fn batch_scan(i:readbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf)
+  p32:usize = const() {"value":32}
+  p40:usize = const() {"value":40}
+  gc:u64 = call(i,p32) {"function":"batch_word"}
+  end:u64 = call(i,p40) {"function":"batch_word"}
+  n0:usize = buffer.len(i)
+  n:u64 = int.cast(n0) {"mode":"wrap"}
+  start:u64 = const() {"value":64}
+  max:u64 = const() {"value":256}
+  gcok:bool = compare.le(gc,max)
+  minok:bool = compare.ge(end,start)
+  maxok:bool = compare.le(end,n)
+  a:bool = bool.and(gcok,minok)
+  valid:bool = bool.and(a,maxok)
+  e:usize = int.cast(end) {"mode":"wrap"}
+  p:usize = const() {"value":64}
+  z:u64 = const() {"value":0}
+  branch valid loop(i,p,e,gc,z,z,z) invalid()
+block loop(li:readbuf,lp:usize,le:usize,lg:u64,lr:u64,lb:u64,lq:u64)
+  zero:u64 = const() {"value":0}
+  more:bool = compare.gt(lg,zero)
+  branch more group(li,lp,le,lg,lr,lb,lq) final(li,lp,le,lq)
+block group(gi:readbuf,gp:usize,ge:usize,gg:u64,gr:u64,gb:u64,gq:u64)
+  next:usize = call(gi,gp,ge) {"function":"batch_group_end"}
+  gz:usize = const() {"value":0}
+  valid_group:bool = compare.ne(next,gz)
+  branch valid_group accumulate(gi,gp,ge,gg,gr,gb,gq,next) invalid()
+block accumulate(ai:readbuf,ap:usize,ae:usize,ag:u64,ar:u64,ab:u64,aq:u64,an:usize)
+  a32:usize = const() {"value":32}
+  a40:usize = const() {"value":40}
+  statusp:usize = int.add.wrap(ap,a32)
+  rowp:usize = int.add.wrap(ap,a40)
+  status:u64 = call(ai,statusp) {"function":"batch_word"}
+  count:u64 = call(ai,rowp) {"function":"batch_word"}
+  totalrows:u64 = int.add.wrap(ar,count)
+  span0:usize = int.sub.wrap(an,ap)
+  span:u64 = int.cast(span0) {"mode":"wrap"}
+  eight:u64 = const() {"value":8}
+  fixed:u64 = const() {"value":48}
+  lengths:u64 = int.mul.wrap(count,eight)
+  overhead:u64 = int.add.wrap(lengths,fixed)
+  raw:u64 = int.sub.wrap(span,overhead)
+  totalbytes:u64 = int.add.wrap(ab,raw)
+  maxr:u64 = const() {"value":256}
+  maxb:u64 = const() {"value":524288}
+  rowsok:bool = compare.le(totalrows,maxr)
+  bytesok:bool = compare.le(totalbytes,maxb)
+  validtotals:bool = bool.and(rowsok,bytesok)
+  az:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  queued:bool = compare.eq(status,az)
+  plus:u64 = select(queued,one,az)
+  nextq:u64 = int.add.wrap(aq,plus)
+  nextg:u64 = int.sub.wrap(ag,one)
+  branch validtotals loop(ai,an,ae,nextg,totalrows,totalbytes,nextq) invalid()
+block final(fi:readbuf,fp:usize,fe:usize,fq:u64)
+  exact:bool = compare.eq(fp,fe)
+  branch exact done(fq) invalid()
+block done(dq:u64)
+  ret(dq)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+
+fn batch_pack(g:u64,r:u64,b:u64) -> (u64) effects(trap) entry(entry)
+block entry(g:u64,r:u64,b:u64)
+  s48:u64 = const() {"value":48}
+  s32:u64 = const() {"value":32}
+  gs:u64 = int.shl.checked(g,s48)
+  rs:u64 = int.shl.checked(r,s32)
+  gr:u64 = bit.or(gs,rs)
+  out:u64 = bit.or(gr,b)
+  ret(out)
+end
+
+fn batch_choose(i:readbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf)
+  p:usize = const() {"value":64}
+  z:u64 = const() {"value":0}
+  jump loop(i,p,z,z,z,z)
+block loop(li:readbuf,lp:usize,lk:u64,lg:u64,lr:u64,lb:u64)
+  p32:usize = const() {"value":32}
+  gc:u64 = call(li,p32) {"function":"batch_word"}
+  more:bool = compare.lt(lk,gc)
+  branch more group(li,lp,lk,lg,lr,lb) done(lg,lr,lb)
+block group(gi:readbuf,gp:usize,gk:u64,gg:u64,gr:u64,gb:u64)
+  p8:usize = const() {"value":8}
+  p32g:usize = const() {"value":32}
+  p40g:usize = const() {"value":40}
+  p48g:usize = const() {"value":48}
+  op:u64 = call(gi,p8) {"function":"batch_word"}
+  groupend64:u64 = call(gi,p40g) {"function":"batch_word"}
+  groupend:usize = int.cast(groupend64) {"mode":"wrap"}
+  statusp:usize = int.add.wrap(gp,p32g)
+  status:u64 = call(gi,statusp) {"function":"batch_word"}
+  next:usize = call(gi,gp,groupend) {"function":"batch_group_end"}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  nextk:u64 = int.add.wrap(gk,one)
+  queued:bool = compare.eq(status,zero)
+  branch queued consider(gi,gp,next,nextk,gg,gr,gb,op) loop(gi,next,nextk,gg,gr,gb)
+block consider(ci:readbuf,cp:usize,cn:usize,ck:u64,cg:u64,cr:u64,cb:u64,cop:u64)
+  cp40:usize = const() {"value":40}
+  rp:usize = int.add.wrap(cp,cp40)
+  rows:u64 = call(ci,rp) {"function":"batch_word"}
+  span0:usize = int.sub.wrap(cn,cp)
+  span:u64 = int.cast(span0) {"mode":"wrap"}
+  fixed:u64 = const() {"value":48}
+  eight:u64 = const() {"value":8}
+  lengths:u64 = int.mul.wrap(rows,eight)
+  overhead:u64 = int.add.wrap(fixed,lengths)
+  rawbytes:u64 = int.sub.wrap(span,overhead)
+  nr:u64 = int.add.wrap(cr,rows)
+  nb:u64 = int.add.wrap(cb,rawbytes)
+  cz:u64 = const() {"value":0}
+  selection:bool = compare.eq(cop,cz)
+  branch selection budget(ci,cn,ck,cg,cr,cb,nr,nb) number(ci,cn,ck,cg,cr,cb,nr,nb)
+block budget(bi:readbuf,bn:usize,bk:u64,bg:u64,br:u64,bb:u64,bnr:u64,bnb:u64)
+  bp16:usize = const() {"value":16}
+  bp24:usize = const() {"value":24}
+  maxr:u64 = call(bi,bp16) {"function":"batch_word"}
+  maxb:u64 = call(bi,bp24) {"function":"batch_word"}
+  rfits:bool = compare.le(bnr,maxr)
+  bfits:bool = compare.le(bnb,maxb)
+  fits:bool = bool.and(rfits,bfits)
+  oneb:u64 = const() {"value":1}
+  bng:u64 = int.add.wrap(bg,oneb)
+  branch fits loop(bi,bn,bk,bng,bnr,bnb) done(bg,br,bb)
+block number(ni:readbuf,nn:usize,nk:u64,ng:u64,oldnr:u64,oldnb:u64,nnr:u64,nnb:u64)
+  np48:usize = const() {"value":48}
+  wanted:u64 = call(ni,np48) {"function":"batch_word"}
+  take:bool = compare.lt(ng,wanted)
+  onen:u64 = const() {"value":1}
+  nng:u64 = int.add.wrap(ng,onen)
+  branch take loop(ni,nn,nk,nng,nnr,nnb) done(ng,oldnr,oldnb)
+block done(dg:u64,dr:u64,db:u64)
+  packed:u64 = call(dg,dr,db) {"function":"batch_pack"}
+  ret(packed)
+end
+
+fn batch_bind(i:readbuf,packed:u64) -> (u32) effects(read,trap) entry(entry)
+block entry(i:readbuf,packed:u64)
+  p40:usize = const() {"value":40}
+  s48:u64 = const() {"value":48}
+  wanted:u64 = int.shr.checked(packed,s48)
+  ge64:u64 = call(i,p40) {"function":"batch_word"}
+  ge:usize = int.cast(ge64) {"mode":"wrap"}
+  n:usize = buffer.len(i)
+  left:usize = int.sub.wrap(n,ge)
+  w:usize = int.cast(wanted) {"mode":"wrap"}
+  fixed:usize = const() {"value":32}
+  idbytes:usize = int.mul.wrap(w,fixed)
+  fit:bool = compare.le(idbytes,left)
+  start:usize = const() {"value":64}
+  zero:u64 = const() {"value":0}
+  rawstart:usize = int.add.wrap(ge,idbytes)
+  branch fit ids(i,start,ge,rawstart,zero,wanted,packed) bad_shape()
+block ids(li:readbuf,lp:usize,lid:usize,lraw:usize,lk:u64,lwant:u64,lpacked:u64)
+  more:bool = compare.lt(lk,lwant)
+  branch more id_group(li,lp,lid,lraw,lk,lwant,lpacked) row_count(li,lraw,lwant,lpacked)
+block id_group(gi:readbuf,gp:usize,gid:usize,graw:usize,gk:u64,gwant:u64,gpacked:u64)
+  off32:usize = const() {"value":32}
+  off40:usize = const() {"value":40}
+  statp:usize = int.add.wrap(gp,off32)
+  stat:u64 = call(gi,statp) {"function":"batch_word"}
+  idend64:u64 = call(gi,off40) {"function":"batch_word"}
+  idend:usize = int.cast(idend64) {"mode":"wrap"}
+  next:usize = call(gi,gp,idend) {"function":"batch_group_end"}
+  z:u64 = const() {"value":0}
+  queued:bool = compare.eq(stat,z)
+  branch queued id_compare(gi,gp,next,gid,graw,gk,gwant,gpacked) ids(gi,next,gid,graw,gk,gwant,gpacked)
+block id_compare(ci:readbuf,cp:usize,cn:usize,cid:usize,craw:usize,ck:u64,cwant:u64,cpacked:u64)
+  width:usize = const() {"value":32}
+  same:bool = call(ci,cp,cid,width) {"function":"batch_equal"}
+  nextid:usize = int.add.wrap(cid,width)
+  one:u64 = const() {"value":1}
+  nextk:u64 = int.add.wrap(ck,one)
+  branch same ids(ci,cn,nextid,craw,nextk,cwant,cpacked) bad_binding()
+block row_count(ri:readbuf,rraw:usize,rwant:u64,rpacked:u64)
+  p56:usize = const() {"value":56}
+  s32:u64 = const() {"value":32}
+  mask:u64 = const() {"value":65535}
+  shifted:u64 = int.shr.checked(rpacked,s32)
+  expected:u64 = bit.and(shifted,mask)
+  actual:u64 = call(ri,p56) {"function":"batch_word"}
+  equal:bool = compare.eq(actual,expected)
+  p:usize = const() {"value":64}
+  zero_r:u64 = const() {"value":0}
+  branch equal rows(ri,p,rraw,zero_r,rwant) bad_binding()
+block rows(oi:readbuf,op:usize,oraw:usize,ok:u64,owant:u64)
+  more_r:bool = compare.lt(ok,owant)
+  branch more_r row_group(oi,op,oraw,ok,owant) final(oi,oraw)
+block row_group(pi:readbuf,pp:usize,praw:usize,pk:u64,pwant:u64)
+  off32p:usize = const() {"value":32}
+  off40p:usize = const() {"value":40}
+  statpp:usize = int.add.wrap(pp,off32p)
+  rowstat:u64 = call(pi,statpp) {"function":"batch_word"}
+  gep64:u64 = call(pi,off40p) {"function":"batch_word"}
+  gep:usize = int.cast(gep64) {"mode":"wrap"}
+  nextp:usize = call(pi,pp,gep) {"function":"batch_group_end"}
+  zp:u64 = const() {"value":0}
+  qp:bool = compare.eq(rowstat,zp)
+  branch qp row_extent(pi,pp,nextp,praw,pk,pwant) rows(pi,nextp,praw,pk,pwant)
+block row_extent(ei:readbuf,ep:usize,en:usize,eraw:usize,ek:u64,ewant:u64)
+  fixed_e:usize = const() {"value":48}
+  start_e:usize = int.add.wrap(ep,fixed_e)
+  extent_e:usize = int.sub.wrap(en,start_e)
+  len_e:usize = buffer.len(ei)
+  remaining_e:usize = int.sub.wrap(len_e,eraw)
+  enough_e:bool = compare.le(extent_e,remaining_e)
+  branch enough_e row_compare(ei,start_e,en,eraw,ek,ewant,extent_e) bad_binding()
+block row_compare(vi:readbuf,vp:usize,vn:usize,vraw:usize,vk:u64,vwant:u64,vsize:usize)
+  same_r:bool = call(vi,vp,vraw,vsize) {"function":"batch_equal"}
+  nextraw:usize = int.add.wrap(vraw,vsize)
+  one_v:u64 = const() {"value":1}
+  nextv:u64 = int.add.wrap(vk,one_v)
+  branch same_r rows(vi,vn,nextraw,nextv,vwant) bad_binding()
+block final(fi:readbuf,fp:usize)
+  lenf:usize = buffer.len(fi)
+  exact:bool = compare.eq(fp,lenf)
+  branch exact success() bad_binding()
+block success()
+  okcode:u32 = const() {"value":0}
+  ret(okcode)
+block bad_shape()
+  e3:u32 = const() {"value":3}
+  ret(e3)
+block bad_binding()
+  e5:u32 = const() {"value":5}
+  ret(e5)
+end
+
+fn batch_publish(i:readbuf,o:mutbuf,packed:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,packed:u64)
+  s48:u64 = const() {"value":48}
+  s32:u64 = const() {"value":32}
+  mask16:u64 = const() {"value":65535}
+  mask32:u64 = const() {"value":4294967295}
+  groups:u64 = int.shr.checked(packed,s48)
+  rows_high:u64 = int.shr.checked(packed,s32)
+  rows:u64 = bit.and(rows_high,mask16)
+  bytes:u64 = bit.and(packed,mask32)
+  c32:u64 = const() {"value":32}
+  c8:u64 = const() {"value":8}
+  ids:u64 = int.mul.wrap(groups,c32)
+  lengths:u64 = int.mul.wrap(rows,c8)
+  prefix:u64 = int.add.wrap(c32,ids)
+  tail:u64 = int.add.wrap(lengths,bytes)
+  size:u64 = int.add.wrap(prefix,tail)
+  n0:usize = buffer.len(o)
+  n:u64 = int.cast(n0) {"mode":"wrap"}
+  fits:bool = compare.ge(n,size)
+  branch fits header(i,o,groups,rows,bytes,size,prefix) short()
+block header(hi:readbuf,ho:mutbuf,hg:u64,hr:u64,hb:u64,hs:u64,hprefix:u64)
+  hp0:usize = const() {"value":0}
+  hp8:usize = const() {"value":8}
+  hp16:usize = const() {"value":16}
+  hp24:usize = const() {"value":24}
+  w0:u32 = call(ho,hp0,hg) {"function":"batch_put"}
+  w8:u32 = call(ho,hp8,hr) {"function":"batch_put"}
+  w16:u32 = call(ho,hp16,hb) {"function":"batch_put"}
+  w24:u32 = call(ho,hp24,hs) {"function":"batch_put"}
+  source:usize = const() {"value":64}
+  dest:usize = const() {"value":32}
+  rawdest:usize = int.cast(hprefix) {"mode":"wrap"}
+  zero:u64 = const() {"value":0}
+  jump loop(hi,ho,source,dest,rawdest,zero,hg)
+block loop(li:readbuf,lo:mutbuf,lp:usize,lid:usize,lraw:usize,lk:u64,lwant:u64)
+  more:bool = compare.lt(lk,lwant)
+  branch more group(li,lo,lp,lid,lraw,lk,lwant) done()
+block group(gi:readbuf,go:mutbuf,gp:usize,gid:usize,graw:usize,gk:u64,gwant:u64)
+  off32:usize = const() {"value":32}
+  off40:usize = const() {"value":40}
+  statp:usize = int.add.wrap(gp,off32)
+  stat:u64 = call(gi,statp) {"function":"batch_word"}
+  end64:u64 = call(gi,off40) {"function":"batch_word"}
+  end:usize = int.cast(end64) {"mode":"wrap"}
+  next:usize = call(gi,gp,end) {"function":"batch_group_end"}
+  z:u64 = const() {"value":0}
+  queued:bool = compare.eq(stat,z)
+  branch queued copy(gi,go,gp,next,gid,graw,gk,gwant) loop(gi,go,next,gid,graw,gk,gwant)
+block copy(ci:readbuf,co:mutbuf,cp:usize,cn:usize,cid:usize,craw:usize,ck:u64,cwant:u64)
+  cwidth:usize = const() {"value":32}
+  fixed:usize = const() {"value":48}
+  rowstart:usize = int.add.wrap(cp,fixed)
+  rowsize:usize = int.sub.wrap(cn,rowstart)
+  _ = buffer.copy_range(co,ci,cid,cp,cwidth)
+  _ = buffer.copy_range(co,ci,craw,rowstart,rowsize)
+  nextid:usize = int.add.wrap(cid,cwidth)
+  nextraw:usize = int.add.wrap(craw,rowsize)
+  one:u64 = const() {"value":1}
+  nextk:u64 = int.add.wrap(ck,one)
+  jump loop(ci,co,cn,nextid,nextraw,nextk,cwant)
+block done()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block short()
+  e2:u32 = const() {"value":2}
+  ret(e2)
+end

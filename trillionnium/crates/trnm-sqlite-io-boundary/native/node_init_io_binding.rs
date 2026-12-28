@@ -2,7 +2,7 @@
 // Source/archive binding only; emission is not Node qualification.
 pub const MANIFEST_BYTES: usize = 18816243;
 pub const MANIFEST_SHA256: &str =
-    "7f77449b8ce23b15f9f15871fff76a12b32adea335bf92df45f8736cfac0ab6a";
+    "d7646048dd6ff9ea897c859354fe2660324561b475d556edf4f9d936e4e867f1";
 pub const ARCHIVE_BYTES: usize = 322928;
 pub const ARCHIVE_SHA256: &str = "b17537d3b48f8fa6c33ac29517ac8f6ff5d990382935d9cb2539440fca51bc08";
 pub const ARCHIVE_HEX_BYTES: usize = 645857;
@@ -154,8 +154,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "config/hia-migration-additions-v2.json",
-        390212,
-        "db86430814b43eccf2915bab346df1eda8d222b908580fe00b68c0691ab5cfa4",
+        393171,
+        "f9fc4ba8f2d8df30dc16187d385a0d8e6e497e3ab290e25d6867262e2a435828",
     ),
     (
         "config/hia-migration-v1.json",
@@ -395,7 +395,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     (
         "config/pon/pq-cross-branch-corpus-v1.json",
         964107,
-        "edabf9da301fd9fa198acbcc7636636a10c1db1ba048b8d7eaa3641246646606",
+        "e73cc02badb6fc4daae92a772cb34d23d7ddc68f86a9b9d376155b8946fbb148",
     ),
     (
         "config/pon/pq-initial-root-material-required-tests-v1.json",
@@ -769,8 +769,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
-        1969193,
-        "2de17944fbae8b15d547902fd991bc01ac25caba55524aa1f30a4db2b7efeb40",
+        1971296,
+        "0c0492c58d718fe64615fec579ba645d54e98909d99d7065786fb8f2b80e0003",
     ),
     (
         "evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json",

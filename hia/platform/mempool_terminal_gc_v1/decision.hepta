@@ -1,0 +1,405 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_mempool_terminal_gc_v1
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  n:usize = buffer.len(i)
+  lo:usize = const() {"value":72}
+  hi:usize = const() {"value":14408}
+  low:bool = compare.ge(n,lo)
+  high:bool = compare.le(n,hi)
+  shape:bool = bool.and(low,high)
+  branch shape validate(i,o) invalid()
+block validate(vi:readbuf,vo:mutbuf)
+  checked:u32 = call(vi) {"function":"gc_validate"}
+  zero:u32 = const() {"value":0}
+  valid:bool = compare.eq(checked,zero)
+  branch valid plan(vi,vo) invalid()
+block plan(pi:readbuf,po:mutbuf)
+  no:bool = const() {"value":false}
+  packed:u64 = call(pi,po,no) {"function":"gc_scan"}
+  marker:u64 = const() {"value":9223372036854775808}
+  failed:bool = compare.ge(packed,marker)
+  branch failed failure(packed) capacity(pi,po,packed)
+block failure(error:u64)
+  code:u32 = int.cast(error) {"mode":"wrap"}
+  ret(code)
+block capacity(ci:readbuf,co:mutbuf,cp:u64)
+  mask:u64 = const() {"value":65535}
+  count:u64 = bit.and(cp,mask)
+  eight:u64 = const() {"value":8}
+  header:u64 = const() {"value":24}
+  indices:u64 = int.mul.wrap(count,eight)
+  need64:u64 = int.add.wrap(header,indices)
+  need:usize = int.cast(need64) {"mode":"wrap"}
+  available:usize = buffer.len(co)
+  enough:bool = compare.ge(available,need)
+  branch enough publish(ci,co,cp,count) short()
+block publish(ei:readbuf,eo:mutbuf,ep:u64,ec:u64)
+  yes:bool = const() {"value":true}
+  repeat:u64 = call(ei,eo,yes) {"function":"gc_scan"}
+  base:u64 = const() {"value":65536}
+  word:u64 = const() {"value":4294967296}
+  mask_p:u64 = const() {"value":65535}
+  quotient:u64 = int.div.checked(ep,base)
+  records:u64 = bit.and(quotient,mask_p)
+  bytes:u64 = int.div.checked(ep,word)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  a:u32 = call(eo,p0,ec) {"function":"gc_store"}
+  b:u32 = call(eo,p8,records) {"function":"gc_store"}
+  c:u32 = call(eo,p16,bytes) {"function":"gc_store"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block invalid()
+  malformed:u32 = const() {"value":4294967295}
+  ret(malformed)
+block short()
+  insufficient:u32 = const() {"value":4294967294}
+  ret(insufficient)
+end
+
+fn gc_validate(i:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(i:readbuf)
+  p0:usize = const() {"value":0}
+  p16:usize = const() {"value":16}
+  p24:usize = const() {"value":24}
+  p32:usize = const() {"value":32}
+  p40:usize = const() {"value":40}
+  p48:usize = const() {"value":48}
+  p56:usize = const() {"value":56}
+  p64:usize = const() {"value":64}
+  tag:u64 = call(i,p0) {"function":"gc_word"}
+  newr:u64 = call(i,p16) {"function":"gc_word"}
+  newb:u64 = call(i,p24) {"function":"gc_word"}
+  maxr:u64 = call(i,p32) {"function":"gc_word"}
+  maxb:u64 = call(i,p40) {"function":"gc_word"}
+  groups:u64 = call(i,p48) {"function":"gc_word"}
+  retained:u64 = call(i,p56) {"function":"gc_word"}
+  retained_b:u64 = call(i,p64) {"function":"gc_word"}
+  magic:u64 = const() {"value":826492756}
+  zero:u64 = const() {"value":0}
+  sixteen:u64 = const() {"value":16}
+  rlimit:u64 = const() {"value":256}
+  blimit:u64 = const() {"value":524288}
+  body:u64 = const() {"value":2048}
+  max_new:u64 = int.mul.wrap(newr,body)
+  v0:bool = compare.eq(tag,magic)
+  v1:bool = compare.gt(newr,zero)
+  v2:bool = compare.le(newr,sixteen)
+  v3:bool = compare.le(newr,maxr)
+  v4:bool = compare.ge(newb,newr)
+  v5:bool = compare.le(newb,max_new)
+  v6:bool = compare.le(newb,maxb)
+  v7:bool = compare.gt(maxr,zero)
+  v8:bool = compare.le(maxr,rlimit)
+  v9:bool = compare.gt(maxb,zero)
+  v10:bool = compare.le(maxb,blimit)
+  v11:bool = compare.le(groups,rlimit)
+  v12:bool = compare.le(groups,retained)
+  v13:bool = compare.le(retained,maxr)
+  v14:bool = compare.le(retained_b,maxb)
+  c0:bool = bool.and(v0,v1)
+  c1:bool = bool.and(c0,v2)
+  c2:bool = bool.and(c1,v3)
+  c3:bool = bool.and(c2,v4)
+  c4:bool = bool.and(c3,v5)
+  c5:bool = bool.and(c4,v6)
+  c6:bool = bool.and(c5,v7)
+  c7:bool = bool.and(c6,v8)
+  c8:bool = bool.and(c7,v9)
+  c9:bool = bool.and(c8,v10)
+  c10:bool = bool.and(c9,v11)
+  c11:bool = bool.and(c10,v12)
+  c12:bool = bool.and(c11,v13)
+  valid:bool = bool.and(c12,v14)
+  start:usize = const() {"value":72}
+  z:usize = const() {"value":0}
+  ng:usize = int.cast(groups) {"mode":"wrap"}
+  branch valid group(i,start,z,ng,zero,zero) invalid()
+block group(gi:readbuf,at:usize,index:usize,total:usize,rows:u64,bytes:u64)
+  finished:bool = compare.eq(index,total)
+  branch finished finish(gi,at,rows,bytes) header(gi,at,index,total,rows,bytes)
+block header(hi:readbuf,ha:usize,hx:usize,ht:usize,hr:u64,hb:u64)
+  hsize:usize = const() {"value":16}
+  hend:usize = int.add.wrap(ha,hsize)
+  extent:usize = buffer.len(hi)
+  header_ok:bool = compare.le(hend,extent)
+  branch header_ok fields(hi,ha,hend,hx,ht,hr,hb) invalid()
+block fields(fi:readbuf,fa:usize,fr:usize,fx:usize,ft:usize,fc:u64,fb:u64)
+  offset:usize = const() {"value":8}
+  count_at:usize = int.add.wrap(fa,offset)
+  state:u64 = call(fi,fa) {"function":"gc_word"}
+  nr:u64 = call(fi,count_at) {"function":"gc_word"}
+  last:u64 = const() {"value":3}
+  zero_f:u64 = const() {"value":0}
+  sixteen_f:u64 = const() {"value":16}
+  state_ok:bool = compare.le(state,last)
+  count_low:bool = compare.gt(nr,zero_f)
+  count_high:bool = compare.le(nr,sixteen_f)
+  count_ok:bool = bool.and(count_low,count_high)
+  fields_ok:bool = bool.and(state_ok,count_ok)
+  branch fields_ok extent(fi,fr,fx,ft,fc,fb,nr) invalid()
+block extent(ei:readbuf,er:usize,ex:usize,et:usize,ec:u64,eb:u64,en:u64)
+  stride:usize = const() {"value":40}
+  count:usize = int.cast(en) {"mode":"wrap"}
+  length:usize = int.mul.wrap(count,stride)
+  next:usize = int.add.wrap(er,length)
+  size:usize = buffer.len(ei)
+  rows_ok:bool = compare.le(next,size)
+  branch rows_ok members(ei,er,ex,et,ec,eb,en,count,next) invalid()
+block members(mi:readbuf,mr:usize,mx:usize,mt:usize,mc:u64,mb:u64,mn:u64,mcount:usize,mnext:usize)
+  group_bytes:u64 = call(mi,mr,mcount) {"function":"gc_rows_validate"}
+  bad:u64 = const() {"value":9223372036854775808}
+  clean:bool = compare.lt(group_bytes,bad)
+  sum_r:u64 = int.add.wrap(mc,mn)
+  sum_b:u64 = int.add.wrap(mb,group_bytes)
+  rlim:u64 = const() {"value":256}
+  blim:u64 = const() {"value":524288}
+  rfit:bool = compare.le(sum_r,rlim)
+  bfit:bool = compare.le(sum_b,blim)
+  sums:bool = bool.and(rfit,bfit)
+  all_ok:bool = bool.and(clean,sums)
+  one:usize = const() {"value":1}
+  after:usize = int.add.wrap(mx,one)
+  branch all_ok group(mi,mnext,after,mt,sum_r,sum_b) invalid()
+block finish(zi:readbuf,za:usize,zr:u64,zb:u64)
+  zsize:usize = buffer.len(zi)
+  zp56:usize = const() {"value":56}
+  zp64:usize = const() {"value":64}
+  want_r:u64 = call(zi,zp56) {"function":"gc_word"}
+  want_b:u64 = call(zi,zp64) {"function":"gc_word"}
+  exact:bool = compare.eq(za,zsize)
+  counts:bool = compare.eq(zr,want_r)
+  sizes:bool = compare.eq(zb,want_b)
+  cs:bool = bool.and(counts,sizes)
+  done:bool = bool.and(exact,cs)
+  branch done success() invalid()
+block success()
+  accepted:u32 = const() {"value":0}
+  ret(accepted)
+block invalid()
+  refused:u32 = const() {"value":4294967295}
+  ret(refused)
+end
+
+fn gc_rows_validate(i:readbuf,at:usize,count:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize,count:usize)
+  zero:u64 = const() {"value":0}
+  jump row(i,at,count,zero)
+block row(ri:readbuf,ra:usize,rn:usize,total:u64)
+  bytes:u64 = call(ri,ra) {"function":"gc_word"}
+  error_offset:usize = const() {"value":32}
+  error_at:usize = int.add.wrap(ra,error_offset)
+  error:u64 = call(ri,error_at) {"function":"gc_word"}
+  z:u64 = const() {"value":0}
+  max:u64 = const() {"value":2048}
+  one:u64 = const() {"value":1}
+  low:bool = compare.gt(bytes,z)
+  high:bool = compare.le(bytes,max)
+  canonical:bool = compare.le(error,one)
+  size_ok:bool = bool.and(low,high)
+  valid:bool = bool.and(size_ok,canonical)
+  sum:u64 = int.add.wrap(total,bytes)
+  branch valid advance(ri,ra,rn,sum) invalid()
+block advance(ai:readbuf,aa:usize,an:usize,ab:u64)
+  last:usize = const() {"value":1}
+  finished:bool = compare.eq(an,last)
+  stride:usize = const() {"value":40}
+  after:usize = int.add.wrap(aa,stride)
+  left:usize = int.sub.wrap(an,last)
+  branch finished done(ab) row(ai,after,left,ab)
+block done(result:u64)
+  ret(result)
+block invalid()
+  bad:u64 = const() {"value":9223372036854775808}
+  ret(bad)
+end
+
+fn gc_scan(i:readbuf,o:mutbuf,emit:bool) -> (u64) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,emit:bool)
+  p56:usize = const() {"value":56}
+  p64:usize = const() {"value":64}
+  records:u64 = call(i,p56) {"function":"gc_word"}
+  bytes:u64 = call(i,p64) {"function":"gc_word"}
+  zero:usize = const() {"value":0}
+  zero64:u64 = const() {"value":0}
+  first:usize = const() {"value":72}
+  jump group(i,o,emit,zero,first,records,bytes,zero64)
+block group(gi:readbuf,go:mutbuf,ge:bool,gx:usize,ga:usize,gr:u64,gb:u64,gc:u64)
+  p16:usize = const() {"value":16}
+  p24:usize = const() {"value":24}
+  p32:usize = const() {"value":32}
+  p40:usize = const() {"value":40}
+  nr:u64 = call(gi,p16) {"function":"gc_word"}
+  nb:u64 = call(gi,p24) {"function":"gc_word"}
+  mr:u64 = call(gi,p32) {"function":"gc_word"}
+  mb:u64 = call(gi,p40) {"function":"gc_word"}
+  needed_r:u64 = int.add.wrap(gr,nr)
+  needed_b:u64 = int.add.wrap(gb,nb)
+  rfit:bool = compare.le(needed_r,mr)
+  bfit:bool = compare.le(needed_b,mb)
+  fits:bool = bool.and(rfit,bfit)
+  branch fits done(gr,gb,gc) remaining(gi,go,ge,gx,ga,gr,gb,gc,rfit)
+block remaining(ri:readbuf,ro:mutbuf,re:bool,rx:usize,ra:usize,rr:u64,rb:u64,rc:u64,rf:bool)
+  p48:usize = const() {"value":48}
+  total64:u64 = call(ri,p48) {"function":"gc_word"}
+  total:usize = int.cast(total64) {"mode":"wrap"}
+  more:bool = compare.lt(rx,total)
+  branch more classify(ri,ro,re,rx,ra,rr,rb,rc) exhausted(rf)
+block classify(ci:readbuf,co:mutbuf,ce:bool,cx:usize,ca:usize,cr:u64,cb:u64,cc:u64)
+  eight:usize = const() {"value":8}
+  sixteen:usize = const() {"value":16}
+  forty:usize = const() {"value":40}
+  count_at:usize = int.add.wrap(ca,eight)
+  state:u64 = call(ci,ca) {"function":"gc_word"}
+  n64:u64 = call(ci,count_at) {"function":"gc_word"}
+  count:usize = int.cast(n64) {"mode":"wrap"}
+  start:usize = int.add.wrap(ca,sixteen)
+  length:usize = int.mul.wrap(count,forty)
+  next:usize = int.add.wrap(start,length)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  consumed:bool = compare.eq(state,one)
+  expired:bool = compare.eq(state,two)
+  selected:bool = bool.or(consumed,expired)
+  branch selected check(ci,co,ce,cx,start,next,count,cr,cb,cc) advance(ci,co,ce,cx,next,cr,cb,cc)
+block check(ki:readbuf,ko:mutbuf,ke:bool,kx:usize,ka:usize,kn:usize,kcount:usize,kr:u64,kb:u64,kc:u64)
+  p8:usize = const() {"value":8}
+  height:u64 = call(ki,p8) {"function":"gc_word"}
+  terminal:u64 = call(ki,ka,kcount,height) {"function":"gc_terminal"}
+  two_k:u64 = const() {"value":2}
+  error:bool = compare.eq(terminal,two_k)
+  branch error nonce_error() checked(ki,ko,ke,kx,ka,kn,kcount,kr,kb,kc,terminal)
+block checked(ti:readbuf,to:mutbuf,te:bool,tx:usize,ta:usize,tn:usize,tcount:usize,tr:u64,tb:u64,tc:u64,terminal_value:u64)
+  one_t:u64 = const() {"value":1}
+  whole:bool = compare.eq(terminal_value,one_t)
+  branch whole evict(ti,to,te,tx,ta,tn,tcount,tr,tb,tc) advance(ti,to,te,tx,tn,tr,tb,tc)
+block evict(ei:readbuf,eo:mutbuf,ee:bool,ex:usize,ea:usize,en:usize,ecount:usize,er:u64,eb:u64,ec:u64)
+  group_bytes:u64 = call(ei,ea,ecount) {"function":"gc_rows_validate"}
+  count64:u64 = int.cast(ecount) {"mode":"wrap"}
+  kept_r:u64 = int.sub.wrap(er,count64)
+  kept_b:u64 = int.sub.wrap(eb,group_bytes)
+  one_e:u64 = const() {"value":1}
+  after_c:u64 = int.add.wrap(ec,one_e)
+  branch ee output(ei,eo,ee,ex,en,kept_r,kept_b,ec,after_c) advance(ei,eo,ee,ex,en,kept_r,kept_b,after_c)
+block output(oi:readbuf,oo:mutbuf,oe:bool,ox:usize,on:usize,or_:u64,ob:u64,oc:u64,after:u64)
+  header:usize = const() {"value":24}
+  width:usize = const() {"value":8}
+  index:usize = int.cast(oc) {"mode":"wrap"}
+  slot:usize = int.mul.wrap(index,width)
+  dest:usize = int.add.wrap(header,slot)
+  value:u64 = int.cast(ox) {"mode":"wrap"}
+  written:u32 = call(oo,dest,value) {"function":"gc_store"}
+  jump advance(oi,oo,oe,ox,on,or_,ob,after)
+block advance(ai:readbuf,ao:mutbuf,ae:bool,ax:usize,an:usize,ar:u64,ab:u64,ac:u64)
+  one_a:usize = const() {"value":1}
+  next_x:usize = int.add.wrap(ax,one_a)
+  jump group(ai,ao,ae,next_x,an,ar,ab,ac)
+block done(dr:u64,db:u64,dc:u64)
+  rbase:u64 = const() {"value":65536}
+  bbase:u64 = const() {"value":4294967296}
+  rpart:u64 = int.mul.wrap(dr,rbase)
+  bpart:u64 = int.mul.wrap(db,bbase)
+  low:u64 = int.add.wrap(dc,rpart)
+  result:u64 = int.add.wrap(low,bpart)
+  ret(result)
+block exhausted(records_fit:bool)
+  record_error:u64 = const() {"value":9223372036854775811}
+  byte_error:u64 = const() {"value":9223372036854775812}
+  failure:u64 = select(records_fit,byte_error,record_error)
+  ret(failure)
+block nonce_error()
+  malformed_nonce:u64 = const() {"value":9223372036854775810}
+  ret(malformed_nonce)
+end
+
+fn gc_terminal(i:readbuf,at:usize,count:usize,height:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize,count:usize,height:u64)
+  yes:bool = const() {"value":true}
+  jump row(i,at,count,height,yes)
+block row(ri:readbuf,ra:usize,rn:usize,rh:u64,all:bool)
+  eight:usize = const() {"value":8}
+  expiry_at:usize = int.add.wrap(ra,eight)
+  expiry:u64 = call(ri,expiry_at) {"function":"gc_word"}
+  expired:bool = compare.gt(rh,expiry)
+  branch expired advance(ri,ra,rn,rh,all) error_check(ri,ra,rn,rh,all)
+block error_check(ei:readbuf,ea:usize,en:usize,eh:u64,eall:bool)
+  offset:usize = const() {"value":32}
+  error_at:usize = int.add.wrap(ea,offset)
+  error:u64 = call(ei,error_at) {"function":"gc_word"}
+  zero_e:u64 = const() {"value":0}
+  clean:bool = compare.eq(error,zero_e)
+  branch clean nonce(ei,ea,en,eh,eall) invalid()
+block nonce(ni:readbuf,na:usize,nn:usize,nh:u64,nall:bool)
+  sixteen:usize = const() {"value":16}
+  twentyfour:usize = const() {"value":24}
+  nonce_at:usize = int.add.wrap(na,sixteen)
+  chain_at:usize = int.add.wrap(na,twentyfour)
+  transaction:u64 = call(ni,nonce_at) {"function":"gc_word"}
+  chain:u64 = call(ni,chain_at) {"function":"gc_word"}
+  consumed:bool = compare.le(transaction,chain)
+  whole:bool = bool.and(nall,consumed)
+  jump advance(ni,na,nn,nh,whole)
+block advance(ai:readbuf,aa:usize,an:usize,ah:u64,aall:bool)
+  one:usize = const() {"value":1}
+  stride:usize = const() {"value":40}
+  finished:bool = compare.eq(an,one)
+  after:usize = int.add.wrap(aa,stride)
+  left:usize = int.sub.wrap(an,one)
+  branch finished done(aall) row(ai,after,left,ah,aall)
+block done(result:bool)
+  yes_d:u64 = const() {"value":1}
+  no_d:u64 = const() {"value":0}
+  value:u64 = select(result,yes_d,no_d)
+  ret(value)
+block invalid()
+  error_d:u64 = const() {"value":2}
+  ret(error_d)
+end
+
+fn gc_word(i:readbuf,at:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  eight:usize = const() {"value":8}
+  jump byte(i,at,eight,zero,one)
+block byte(bi:readbuf,ba:usize,bw:usize,bv:u64,bm:u64)
+  octet:u8 = buffer.load(bi,ba)
+  value:u64 = int.cast(octet) {"mode":"wrap"}
+  part:u64 = int.mul.wrap(value,bm)
+  next:u64 = int.add.wrap(bv,part)
+  single:usize = const() {"value":1}
+  remaining:usize = int.sub.wrap(bw,single)
+  finished:bool = compare.eq(bw,single)
+  branch finished done(next) again(bi,ba,remaining,next,bm)
+block again(ai:readbuf,aa:usize,aw:usize,av:u64,am:u64)
+  step:usize = const() {"value":1}
+  base:u64 = const() {"value":256}
+  after:usize = int.add.wrap(aa,step)
+  multiplier:u64 = int.mul.wrap(am,base)
+  jump byte(ai,after,aw,av,multiplier)
+block done(result:u64)
+  ret(result)
+end
+
+fn gc_store(o:mutbuf,at:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,at:usize,value:u64)
+  width:usize = const() {"value":8}
+  jump byte(o,at,value,width)
+block byte(bo:mutbuf,ba:usize,bv:u64,bw:usize)
+  octet:u8 = int.cast(bv) {"mode":"wrap"}
+  _ = buffer.store(bo,ba,octet)
+  single:usize = const() {"value":1}
+  finished:bool = compare.eq(bw,single)
+  branch finished done() again(bo,ba,bv,bw)
+block again(ao:mutbuf,aa:usize,av:u64,aw:usize)
+  one:usize = const() {"value":1}
+  base:u64 = const() {"value":256}
+  after:usize = int.add.wrap(aa,one)
+  rest:u64 = int.div.checked(av,base)
+  remaining:usize = int.sub.wrap(aw,one)
+  jump byte(ao,after,rest,remaining)
+block done()
+  success:u32 = const() {"value":0}
+  ret(success)
+end

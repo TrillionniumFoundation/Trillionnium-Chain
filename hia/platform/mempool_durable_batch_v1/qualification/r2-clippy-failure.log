@@ -1,0 +1,20 @@
+Retained actual strict Clippy observation on pocket4.
+Job: 1a2bbc784fb-49c7-5c5f
+Source consumer.rs SHA256: a5eac44a4c3cd637ae08d9d01e23d54dc5ae7524dc067879866abf0137674d00
+Static archive SHA256: 03f7dbdebc7a10b27063c5506239517b7f631af28629fb4e4ff30bdd4c8e2fe4
+Command: clippy-driver --edition=2021 --test -O -Dwarnings consumer_tests.rs -L native=BUILD -l static=trnm_mempool_durable_batch_v1 -o BUILD/typed-clippy
+
+error: very complex type used. Consider factoring parts into `type` definitions
+  --> hia/platform/mempool_durable_batch_v1/consumer.rs:48:12
+   |
+48 |     batch: Option<(&[[u8; 32]], &[Vec<u8>])>,
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#type_complexity
+   = note: `-D clippy::type-complexity` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::type_complexity)]`
+
+error: aborting due to 1 previous error
+
+The successor introduces a named BorrowedBatch type. It does not suppress the
+lint, change native instructions, or relabel this failed strict check as passed.

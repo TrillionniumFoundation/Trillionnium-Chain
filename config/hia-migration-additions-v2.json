@@ -825,6 +825,15 @@
       "hia/platform/worker_decisions/check_profiles.py",
       "hia/tests/worker_workflow_original.py",
       "hia/tests/test_worker_workflow_original.py"
+    ],
+    "worker-agent/proc-identity": [
+      "hia/platform/worker_proc_identity_callable_v1/CONTRACT.md",
+      "hia/platform/worker_proc_identity_callable_v1/static_build.py",
+      "hia/platform/worker_proc_identity_callable_v1/binding.rs",
+      "hia/platform/worker_proc_identity_callable_v1/worker_proc_identity.h",
+      "hia/tests/test_worker_proc_identity_callable.py",
+      "hia/tests/c_worker_proc_identity_callable.c",
+      "hia/tests/rust_worker_proc_identity_callable.rs"
     ]
   },
   "native_foundations": [
@@ -4993,6 +5002,49 @@
         "hia/platform/worker_collector_v1/static_build.py",
         "hia/tests/test_worker_collector_live.py",
         "hia/tests/c_worker_collector_live.c"
+      ]
+    },
+    {
+      "id": "mempool/durable-batch-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Callable native ordered local-pool group selection and exact retained-prefix batch binding. HIA preserves group identifiers, transaction boundaries, complete raw bytes and stopping at the first over-budget group. The existing Node owns reconciliation, parent/generation checks, execution preview and SQLite transactions.",
+      "sources": [
+        "hia/platform/mempool_durable_batch_v1/batch.hepta"
+      ],
+      "tests": [
+        "hia/platform/mempool_durable_batch_v1/abi.h",
+        "hia/platform/mempool_durable_batch_v1/build.py",
+        "hia/platform/mempool_durable_batch_v1/c_abi.c",
+        "hia/platform/mempool_durable_batch_v1/consumer.rs",
+        "hia/platform/mempool_durable_batch_v1/consumer_tests.rs",
+        "hia/platform/mempool_durable_batch_v1/corpus.py",
+        "hia/platform/mempool_durable_batch_v1/original-binding.json",
+        "hia/platform/mempool_durable_batch_v1/original-binding.rs",
+        "hia/platform/mempool_durable_batch_v1/original-limits.rs",
+        "hia/platform/mempool_durable_batch_v1/original-selection.rs",
+        "hia/platform/mempool_durable_batch_v1/qualify.py",
+        "hia/platform/mempool_durable_batch_v1/reference.py",
+        "hia/tests/test_mempool_durable_batch.py"
+      ]
+    },
+    {
+      "id": "mempool/terminal-cache-gc-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Callable native terminal-cache eviction planning over immutable original group and nonce observations. HIA preserves ordinal order, capacity-before-scan, expiry short-circuiting, errors through all inspected members and record-before-byte failure precedence. The existing Node owns state observation, preview, counters and durable commit.",
+      "sources": [
+        "hia/platform/mempool_terminal_gc_v1/decision.hepta"
+      ],
+      "tests": [
+        "hia/platform/mempool_terminal_gc_v1/README.md",
+        "hia/platform/mempool_terminal_gc_v1/bridge.h",
+        "hia/platform/mempool_terminal_gc_v1/bridge.rs",
+        "hia/platform/mempool_terminal_gc_v1/c_consumer.c",
+        "hia/platform/mempool_terminal_gc_v1/original_oracle.py",
+        "hia/platform/mempool_terminal_gc_v1/rust_consumer.rs",
+        "hia/platform/mempool_terminal_gc_v1/static_build.py",
+        "hia/tests/test_mempool_terminal_gc.py"
       ]
     }
   ],

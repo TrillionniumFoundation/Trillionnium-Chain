@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-28",
+  "durable_batch": {
+    "final": "r4",
+    "job_id": "1a2bbcbe8dd-49c7-5d3c",
+    "main_differential_per_backend": 923,
+    "malformed_per_backend": 142,
+    "maximum_cases": {
+      "direct": 1,
+      "selfhost": 5
+    },
+    "path_refusals": 10,
+    "source_integrity_controls": 4,
+    "static_c_cases": 14,
+    "strict_clippy": "PASS",
+    "tests": 6,
+    "typed_rust_tests": 4
+  },
+  "host": "pocket4",
+  "node_boundary": {
+    "default_strict_clippy": "PASS",
+    "default_tests": "PASS",
+    "final_binding_r3": "PASS_CURRENT_NODE_BINDINGS_IDENTICAL_MACHINE_ARCHIVES",
+    "initial_workspace_format": "FAIL_MISSING_TRACKED_SPARSE_FILES",
+    "publisher_refusals": "PASS",
+    "selected_strict_clippy": "PASS",
+    "selected_tests": "PASS",
+    "workspace_format_r2": "PASS"
+  },
+  "node_publication": {
+    "final": "r2",
+    "generated_outputs": 18,
+    "independently_reemitted_archives": 6,
+    "source_count": 5470,
+    "status": "EMITTED_AND_VALIDATED"
+  },
+  "ordinary_owner_selected_by_new_components": false,
+  "production_activation": false,
+  "qualified_source_checks": {
+    "durable-batch-r4": {
+      "matches_current_source": true,
+      "source_files": 20
+    },
+    "proc-identity-r3": {
+      "matches_current_source": true,
+      "source_files": 18
+    },
+    "terminal-gc-r3": {
+      "matches_current_source": true,
+      "source_files": 17
+    }
+  },
+  "retired_owners": [],
+  "schema": "trnm.callable-decisions.qualification-summary.v1",
+  "scope": "recorded component snapshots; final committed-HEAD gates and remote publication are separate integration actions",
+  "sqlite_writer_integrated_by_new_components": false,
+  "status": "PASS_RECORDED_COMPONENT_QUALIFICATION",
+  "terminal_gc": {
+    "c_fault_cases": {
+      "direct": 50,
+      "selfhost": 45
+    },
+    "compiler_identity_refusals": 2,
+    "final": "r3",
+    "job_id": "1a2bbcc1aad-49c7-5d3f",
+    "native_calls_checked": {
+      "direct": 3097,
+      "selfhost": 3097
+    },
+    "original_rust_frames": 2568,
+    "original_source_sha256": "9fa3e45e78b637d75d0e1f21b3a93f2b0bf01d17eadde725274dfffd461ab62c",
+    "rust_fault_cases": {
+      "direct": 50,
+      "selfhost": 45
+    },
+    "schema": "trnm.mempool-terminal-gc.native-observations.v1",
+    "sqlite_writer_integrated": false,
+    "tests": 9,
+    "unittest_exit_status_is_the_qualification_result": true
+  },
+  "whole_chain_native": false,
+  "worker_proc_identity": {
+    "concurrent_calls": 8192,
+    "final": "r3",
+    "job_id": "1a2bbc26476-49c7-5b88",
+    "output_capacities": 126,
+    "real_process_cases": 3,
+    "retained_differential_cases": 368,
+    "tests": 8
+  }
+}

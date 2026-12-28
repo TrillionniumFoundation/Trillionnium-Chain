@@ -3,7 +3,7 @@ pub const COMPILER_SHA256: &str =
     "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
 pub const MANIFEST_BYTES: usize = 1017547;
 pub const MANIFEST_SHA256: &str =
-    "4c9f55a835416fbab4e90e1bda41b8a694f10bed263797d5caece3d147e5dde2";
+    "ee57aa0d426cceaef64b3327fabf51c94cde99dde907441c9452f144018e7eba";
 pub const ARCHIVE_BYTES: usize = 23396;
 pub const ARCHIVE_SHA256: &str = "c50763fd263b6d6ab294278900c8fd1acedeb815e38fe51d9d480229d7bcd64f";
 pub const ARCHIVE_HEX_BYTES: usize = 46793;
@@ -152,8 +152,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "config/hia-migration-additions-v2.json",
-        390212,
-        "db86430814b43eccf2915bab346df1eda8d222b908580fe00b68c0691ab5cfa4",
+        393171,
+        "f9fc4ba8f2d8df30dc16187d385a0d8e6e497e3ab290e25d6867262e2a435828",
     ),
     (
         "config/hia-migration-v1.json",
@@ -393,7 +393,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     (
         "config/pon/pq-cross-branch-corpus-v1.json",
         964107,
-        "edabf9da301fd9fa198acbcc7636636a10c1db1ba048b8d7eaa3641246646606",
+        "e73cc02badb6fc4daae92a772cb34d23d7ddc68f86a9b9d376155b8946fbb148",
     ),
     (
         "config/pon/pq-initial-root-material-required-tests-v1.json",
@@ -767,8 +767,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
-        1969193,
-        "2de17944fbae8b15d547902fd991bc01ac25caba55524aa1f30a4db2b7efeb40",
+        1971296,
+        "0c0492c58d718fe64615fec579ba645d54e98909d99d7065786fb8f2b80e0003",
     ),
     (
         "evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json",
