@@ -25,7 +25,7 @@ def require(condition, label):
         raise ValueError(label)
 
 
-def isolated(binary):
+def isolated(binary, directory=False):
     """Expose only the example, the public fixtures and a disposable filesystem."""
     require(sys.platform == "linux", "Linux required")
     with TemporaryDirectory() as tmp:
@@ -41,10 +41,13 @@ def isolated(binary):
                  Path("formal/pon-nakamoto-v1/vectors/cell-version-content-v2.json")]
         files += [Path("scripts/cell_transition") / name for name in (
             "cell_transition.py", "journal.py", "test_cell_transition.py", Path(__file__).name)]
+        if directory:
+            files.append(Path("scripts/cell_transition/fixture_directory.py"))
         for rel in files:
             cmd += ["--ro-bind", str(HERE.parents[1] / rel), str(Path("/fixture") / rel)]
         subprocess.run(cmd + ["--", "/usr/bin/python3", "-ISB",
-                               "/fixture/scripts/cell_transition/" + Path(__file__).name, "--inside"],
+                               "/fixture/scripts/cell_transition/" + Path(__file__).name,
+                               "--inside-directory" if directory else "--inside"],
                        check=True, timeout=125)
 
 
@@ -106,7 +109,7 @@ def providers(root, releases, roster):
                     "bidirectional socket accounting")
 
 
-def exercise(root):
+def exercise(root, directory=False):
     sys.path.insert(0, str(HERE))
     from journal import Journal
     from test_cell_transition import fixture, VECTOR
@@ -128,6 +131,19 @@ def exercise(root):
     journal_path = root / "local.sqlite"
     journal = Journal.create(journal_path, 5 * SIZE)
     receipts = []
+
+    discovery = []
+
+    @contextmanager
+    def present(roster):
+        with providers(root, releases, roster) as (observed, consumers):
+            if directory:
+                from fixture_directory import replay
+                resolved, report = replay(releases, observed)
+                discovery.append(dict(roster=list(roster), **report))
+            else:
+                resolved = observed
+            yield resolved, consumers
 
     def fetch(name, version, *, reuse=False, hold=False, offline=False):
         """Use an explicit owner for each member. A cached member needs no socket."""
@@ -187,7 +203,7 @@ def exercise(root):
         path.rmdir()
 
     roster = (0, 1, 2)
-    with providers(root, releases, roster) as (ports, consumers):
+    with present(roster) as (ports, consumers):
         fetch("primary", 0)
         switch(0, 0)
         with journal.read() as retained:
@@ -210,21 +226,26 @@ def exercise(root):
         require(active.revision == 3 and dict(active.files) == old, "rollback under a new revision")
     for omitted in (0, 1, 2):
         roster = tuple(p for p in range(3) if p != omitted)
-        with providers(root, releases, roster) as (ports, consumers):
+        with present(roster) as (ports, consumers):
             for version in (0, 1):
                 fetch(f"pair-without-{omitted}-{version}", version)
+    if directory:
+        require(len(discovery) == 4, "all provider sets")
+    extra = {"directory": discovery} if directory else {}
     print(json.dumps(dict(revisions=[1, 2, 3], versions=[0, 1, 0], reads=receipts,
-                          loopback_only=True, production=False, independent_operators=0),
+                          loopback_only=True, production=False, independent_operators=0, **extra),
                      sort_keys=True))
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("supply the cell_local_swarm example path")
-    if sys.argv[1] == "--inside":
+    if len(sys.argv) == 3 and sys.argv[1] == "--directory":
+        isolated(Path(sys.argv[2]).resolve(strict=True), directory=True)
+    elif len(sys.argv) != 2:
+        raise SystemExit("supply [--directory] and the cell_local_swarm example path")
+    elif sys.argv[1] in ("--inside", "--inside-directory"):
         require(int(Path("/fixture/netns").read_text()) != os.stat("/proc/self/ns/net").st_ino,
                 "new network namespace required")
         with TemporaryDirectory(dir="/tmp") as work:
-            exercise(Path(work))
+            exercise(Path(work), directory=sys.argv[1] == "--inside-directory")
     else:
         isolated(Path(sys.argv[1]).resolve(strict=True))
