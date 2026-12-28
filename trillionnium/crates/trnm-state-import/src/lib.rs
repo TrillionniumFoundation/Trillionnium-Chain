@@ -2116,25 +2116,24 @@ fn test_pause_after_delta_rows_v0() {
 }
 
 #[cfg(test)]
-static PAUSE_AFTER_SNAPSHOT_METADATA_V0: std::sync::atomic::AtomicBool =
-    std::sync::atomic::AtomicBool::new(false);
-#[cfg(test)]
-static SNAPSHOT_METADATA_REACHED_V0: std::sync::atomic::AtomicBool =
-    std::sync::atomic::AtomicBool::new(false);
+struct SnapshotPauseV0 {
+    reached: std::sync::mpsc::Sender<()>,
+    resume: std::sync::mpsc::Receiver<()>,
+}
+
 #[cfg(test)]
 std::thread_local! {
-    static SNAPSHOT_METADATA_PAUSE_ARMED_V0: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    static SNAPSHOT_PAUSE_V0: std::cell::Cell<Option<SnapshotPauseV0>> = const { std::cell::Cell::new(None) };
 }
 
 #[cfg(test)]
 fn test_pause_after_snapshot_metadata_v0() {
-    let armed = SNAPSHOT_METADATA_PAUSE_ARMED_V0.with(std::cell::Cell::get);
-    if !armed {
-        return;
-    }
-    SNAPSHOT_METADATA_REACHED_V0.store(true, std::sync::atomic::Ordering::SeqCst);
-    while PAUSE_AFTER_SNAPSHOT_METADATA_V0.load(std::sync::atomic::Ordering::SeqCst) {
-        std::thread::yield_now();
+    if let Some(pause) = SNAPSHOT_PAUSE_V0.with(std::cell::Cell::take) {
+        pause.reached.send(()).unwrap();
+        pause
+            .resume
+            .recv_timeout(std::time::Duration::from_secs(30))
+            .expect("writer did not release the snapshot reader");
     }
 }
 
@@ -4087,27 +4086,26 @@ mod tests {
         )
         .unwrap();
 
-        PAUSE_AFTER_SNAPSHOT_METADATA_V0.store(true, std::sync::atomic::Ordering::SeqCst);
-        SNAPSHOT_METADATA_REACHED_V0.store(false, std::sync::atomic::Ordering::SeqCst);
+        // Synchronize on the actual metadata read. A bounded number of
+        // yield_now calls does not guarantee the reader has been scheduled.
+        let (reached, metadata) = std::sync::mpsc::channel();
+        let (release, resume) = std::sync::mpsc::channel();
         let reader_store = store.clone();
         let reader = std::thread::spawn(move || {
-            SNAPSHOT_METADATA_PAUSE_ARMED_V0.with(|armed| armed.set(true));
+            SNAPSHOT_PAUSE_V0.with(|slot| slot.set(Some(SnapshotPauseV0 { reached, resume })));
             reader_store.readback_with_root_builder_v0(&HashRoot)
         });
-        for _ in 0..10_000 {
-            if SNAPSHOT_METADATA_REACHED_V0.load(std::sync::atomic::Ordering::SeqCst) {
-                break;
-            }
-            std::thread::yield_now();
-        }
-        assert!(SNAPSHOT_METADATA_REACHED_V0.load(std::sync::atomic::Ordering::SeqCst));
+        metadata
+            .recv_timeout(std::time::Duration::from_secs(30))
+            .expect("reader did not reach snapshot metadata");
 
         // WAL permits the writer to commit after the reader's metadata query;
         // a pinned deferred transaction must still return the predecessor
         // metadata and predecessor rows as one coherent readback.
-        store.apply_delta_v0(&delta, &HashRoot).unwrap();
-        PAUSE_AFTER_SNAPSHOT_METADATA_V0.store(false, std::sync::atomic::Ordering::SeqCst);
+        let write = store.apply_delta_v0(&delta, &HashRoot);
+        release.send(()).unwrap();
         let before = reader.join().unwrap().unwrap();
+        write.unwrap();
         assert_eq!(before.generation, 0);
         assert_eq!(before.rows_digest, target_rows_digest_v0(&base));
         assert_eq!(store.readback_v0().unwrap().generation, 1);
