@@ -5,6 +5,7 @@ coordinator and one queue slot. Only a separate caller may publish a release.
 """
 from dataclasses import dataclass
 from hashlib import sha256
+from os import getpid
 from struct import Struct
 
 from snapshots import catalog
@@ -39,10 +40,13 @@ class Source:
         self.domain, self.release, self.pin = domain, release, pin
         self.rows, self.read, self.chunk = catalog(wire, pin), read, chunk
         for i, (key, n) in enumerate(self.rows):
-            digest = sha256()
-            for start in range(0, n, chunk):
-                digest.update(self._read(i, start, min(chunk, n-start)))
-            _require(digest.hexdigest() == key)
+            _require(self._digest(i, n) == key)
+
+    def _digest(self, i, n):
+        digest = sha256()
+        for start in range(0, n, self.chunk):
+            digest.update(self._read(i, start, min(self.chunk, n-start)))
+        return digest.hexdigest()
 
     def _read(self, i, start, length):
         raw = self.read(i, start, length)
@@ -65,6 +69,114 @@ class Source:
                          for j in range(0, len(data), 2))
         _require(len(body) == hi-lo)
         return _REPLY.pack(b"MSA1", d, g, gap, i, serial, a, n, pin, len(body)) + body
+
+
+class _Members:
+    """Exact bytes handles. The temporary lookup dies before returning from open."""
+
+    def __init__(self, values, known):
+        self.values = values
+        self.known = known
+        self.checked = 0
+        self.served = 0
+
+    def __call__(self, i, start, length):
+        if self.known is None:
+            self.served += length
+        return self.values[i][start:start+length]
+
+
+class _Retained(Source):
+    def _digest(self, i, n):
+        value = self.read.values[i]
+        _require(len(value) == n)
+        identity = id(value)
+        if identity not in self.read.known:
+            self.read.known[identity] = (value, super()._digest(i, n))
+            self.read.checked += n
+        retained, digest = self.read.known[identity]
+        _require(retained is value)
+        return digest
+
+
+class _Handle:
+    def __init__(self, pool):
+        self._pool = pool
+
+    def serve(self, query):
+        return self._pool._serve(self, query)
+
+    def close(self):
+        self._pool._sources.pop(self, None)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+
+class FrozenSources:
+    """One process, authorization scope and domain. Serialize calls and close handles.
+
+    Only immutable bytes objects are retained. authorize(domain, release, pin)
+    must affirm each opening and every request in the current reader context.
+    """
+
+    def __init__(self, *, domain, chunk, capacity, handles, authorize):
+        _require(all(type(x) is int and x > 0 for x in (chunk, capacity, handles)))
+        _require(type(domain) is int and domain in range(3) and chunk <= 65535 and callable(authorize))
+        self._pid, self._sources = getpid(), {}
+        self._domain, self._chunk = domain, chunk
+        self._capacity, self._handles, self._authorize = capacity, handles, authorize
+        self.checked = self.reused = self.served = 0
+
+    def _allowed(self, release, pin):
+        _require(getpid() == self._pid)
+        _require(self._authorize(self._domain, release, pin) is True)
+
+    def _known(self):
+        current = {}
+        for source in self._sources.values():
+            for member, (digest, _) in zip(source.read.values, source.rows, strict=True):
+                current[id(member)] = (member, digest)
+        return current
+
+    @property
+    def retained(self):
+        return sum(len(value) for value, _ in self._known().values())
+
+    def open(self, *, release, pin, wire, members):
+        _require(type(release) is int and release in range(256))
+        _require(type(pin) is str and type(wire) is bytes)
+        self._allowed(release, pin)
+        _require(type(members) is tuple and len(members) == 10)
+        _require(all(type(v) is bytes for v in members))
+        known = self._known()
+        extra = {id(v): len(v) for v in members if id(v) not in known}
+        size = sum(len(v) for v, _ in known.values()) + sum(extra.values())
+        if size > self._capacity or len(self._sources) >= self._handles:
+            raise BufferError("release older handles before opening another source")
+        callback = _Members(members, known)
+        source = _Retained(domain=self._domain, release=release, pin=pin,
+                           wire=wire, read=callback, chunk=self._chunk)
+        callback.known = None
+        self.checked += callback.checked
+        self.reused += sum(map(len, members)) - callback.checked
+        handle = _Handle(self)
+        self._sources[handle] = source
+        return handle
+
+    def _serve(self, handle, query):
+        source = self._sources[handle]
+        self._allowed(source.release, source.pin)
+        before = source.read.served
+        reply = source.serve(query)
+        self.served += source.read.served - before
+        return reply
+
+    def close(self):
+        self._sources.clear()
 
 
 @dataclass(frozen=True)
