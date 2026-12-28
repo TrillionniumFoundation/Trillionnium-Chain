@@ -2644,6 +2644,8 @@ enum GrowthReopenOrder {
     SpawnFirst,
     AfterReply,
     DuringReply,
+    SecondWindow,
+    ThirdWindow,
 }
 
 #[test]
@@ -2698,11 +2700,25 @@ fn growth_run_pipe_service(trace: bool, order: Option<GrowthReopenOrder>) {
         };
         let fourth = stages.len() == 3;
         let spawn_first = order == Some(GrowthReopenOrder::SpawnFirst);
-        let with_tail = matches!(
-            order,
-            Some(GrowthReopenOrder::AfterReply | GrowthReopenOrder::DuringReply)
-        );
-        let tail_order = order.filter(|_| stages.len() == 2 && with_tail);
+        let step = stages.len() + 1;
+        let window = match order {
+            Some(GrowthReopenOrder::SecondWindow) => Some(2),
+            Some(GrowthReopenOrder::ThirdWindow) => Some(3),
+            _ => None,
+        };
+        let with_tail = window.is_some()
+            || matches!(
+                order,
+                Some(GrowthReopenOrder::AfterReply | GrowthReopenOrder::DuringReply)
+            );
+        // Observe both reply windows in both arms, including the ledger
+        // copy and read thread. Only the selected callback reopens the node.
+        let tail_order = match (window, step) {
+            (Some(_), 2 | 3) => Some(GrowthReopenOrder::DuringReply),
+            (None, 3) if with_tail => order,
+            _ => None,
+        };
+        let recover_here = window.unwrap_or(step) == step;
         if fourth && !spawn_first && !with_tail {
             source = recover(source, &mut reopen);
         }
@@ -2716,7 +2732,13 @@ fn growth_run_pipe_service(trace: bool, order: Option<GrowthReopenOrder>) {
             },
             fourth && order.is_some(),
             tail_order,
-            |node| recover(node, &mut tail_reopen),
+            |node| {
+                if recover_here {
+                    recover(node, &mut tail_reopen)
+                } else {
+                    node
+                }
+            },
             dirs[who].path(),
             take,
             clock,
@@ -2724,7 +2746,7 @@ fn growth_run_pipe_service(trace: bool, order: Option<GrowthReopenOrder>) {
         source = restored;
         if trace {
             stage["sender_ns"]["submitted"] = json!(submitted);
-            assert_eq!(tail_reopen.is_some(), tail_order.is_some());
+            assert_eq!(tail_reopen.is_some(), tail_order.is_some() && recover_here);
             stage["sender_ns"]["reopen"] = json!(reopen.or(tail_reopen));
         }
         let label = ["A", "B"][who];
@@ -2751,6 +2773,8 @@ fn growth_run_pipe_service(trace: bool, order: Option<GrowthReopenOrder>) {
         Some(GrowthReopenOrder::SpawnFirst) => println!("PON_GROWTH_REOPEN_SPAWN_FIRST {report}"),
         Some(GrowthReopenOrder::AfterReply) => println!("PON_GROWTH_TAIL_AFTER {report}"),
         Some(GrowthReopenOrder::DuringReply) => println!("PON_GROWTH_TAIL_DURING {report}"),
+        Some(GrowthReopenOrder::SecondWindow) => println!("PON_GROWTH_SECOND_WINDOW {report}"),
+        Some(GrowthReopenOrder::ThirdWindow) => println!("PON_GROWTH_THIRD_WINDOW {report}"),
         None if trace => println!("PON_GROWTH_PIPE_CLOCK {report}"),
         None => println!("PON_GROWTH_PIPE {report}"),
     }
@@ -2778,4 +2802,16 @@ fn growth_prefix_pairs_reopen_after_then_during_third_reply() {
 fn growth_prefix_pairs_reopen_during_then_after_third_reply() {
     growth_run_pipe_service(true, Some(GrowthReopenOrder::DuringReply));
     growth_run_pipe_service(true, Some(GrowthReopenOrder::AfterReply));
+}
+
+#[test]
+fn growth_prefix_pairs_reopen_second_then_third_window() {
+    growth_run_pipe_service(true, Some(GrowthReopenOrder::SecondWindow));
+    growth_run_pipe_service(true, Some(GrowthReopenOrder::ThirdWindow));
+}
+
+#[test]
+fn growth_prefix_pairs_reopen_third_then_second_window() {
+    growth_run_pipe_service(true, Some(GrowthReopenOrder::ThirdWindow));
+    growth_run_pipe_service(true, Some(GrowthReopenOrder::SecondWindow));
 }
