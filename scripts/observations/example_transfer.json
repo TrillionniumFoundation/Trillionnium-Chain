@@ -1,0 +1,11 @@
+[
+  {
+    "id": "example-call",
+    "client_origin": 1000,
+    "server_origin": 1000,
+    "client": [[0, 0, 0, 1], [9, 5, 3, 10], [84, 42, 28, 85], [98, 49, 33, 99]],
+    "server": [[17, 9, 6, 18], [73, 37, 24, 74]],
+    "deadline": 101,
+    "complete_reply": true
+  }
+]

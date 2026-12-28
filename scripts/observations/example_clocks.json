@@ -1,0 +1,22 @@
+{
+  "events": [
+    {
+      "requested_window_ns": 4000000000,
+      "history": [{"status": "ok", "response": {"heights": [1]}}],
+      "replays": [
+        {"replay_accepted": true, "replay_ended_ns": 300, "history_call_index": 0, "prior_number": 0, "next_number": 1}
+      ]
+    },
+    {
+      "requested_window_ns": 4000000000,
+      "history": [{"status": "ok", "response": {"heights": [1]}}],
+      "replays": [
+        {"replay_accepted": true, "replay_ended_ns": 500, "history_call_index": 0, "prior_number": 0, "next_number": 1}
+      ]
+    }
+  ],
+  "read_observations": [
+    [{"measurement_failures": 0, "packets": [{"work": [20, 120, 60, true, true]}]}],
+    [{"measurement_failures": 0, "packets": [{"work": [40, 190, 70, true, true]}]}]
+  ]
+}
