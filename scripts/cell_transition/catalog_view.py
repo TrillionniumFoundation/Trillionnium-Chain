@@ -1,4 +1,5 @@
 """Ordered, independently approved HCT1 sidecars. Single in-process selection point."""
+from collections import OrderedDict
 from dataclasses import dataclass
 from hashlib import sha256
 from struct import Struct
@@ -71,14 +72,107 @@ def _check(wire, pin, limit):
     return count, end
 
 
+@dataclass(frozen=True)
+class CacheLimits:
+    """Logical member bytes and entries are separate from the 356-byte catalogs."""
+    payload_bytes: int = 0
+    windows: int = 0
+    catalogs: int = 0
+    whole_members: bool = False
+
+
+class _Retention:
+    def __init__(self, limits):
+        _require(type(limits) is CacheLimits and type(limits.whole_members) is bool)
+        _require(all(type(n) is int and n >= 0 for n in
+                     (limits.payload_bytes, limits.windows, limits.catalogs)))
+        self.limits = limits
+        self.lock = Lock()
+        self.generation = self.used = 0
+        self.windows = OrderedDict()
+        self.catalogs = OrderedDict()
+        self.hits = self.metadata_hits = self.evicted = self.metadata_evicted = 0
+
+    def counts(self):
+        with self.lock:
+            return dict(windows=len(self.windows), payload_bytes=self.used, catalogs=len(self.catalogs),
+                        catalog_bytes=356*len(self.catalogs), window_hits=self.hits,
+                        catalog_hits=self.metadata_hits, window_evictions=self.evicted,
+                        catalog_evictions=self.metadata_evicted)
+
+    def clear(self, pin):
+        with self.lock:
+            self.generation += 1
+            for k in list(self.windows):
+                if pin is None or pin == k[0]:
+                    self.used -= len(self.windows.pop(k)[1])
+            for k in list(self.catalogs):
+                if pin is None or pin == k[0]:
+                    del self.catalogs[k]
+
+    def metadata(self, key):
+        with self.lock:
+            wire = self.catalogs.get(key)
+            if wire is not None:
+                self.catalogs.move_to_end(key)
+                self.metadata_hits += 1
+            return self.generation, wire
+
+    def keep_catalog(self, generation, key, wire):
+        with self.lock:
+            if generation != self.generation or not self.limits.catalogs:
+                return
+            self.catalogs[key] = wire
+            self.catalogs.move_to_end(key)
+            while len(self.catalogs) > self.limits.catalogs:
+                self.catalogs.popitem(last=False)
+                self.metadata_evicted += 1
+
+    def lookup(self, key, lower, upper):
+        with self.lock:
+            found = self.windows.get(key)
+            if found and found[0] <= lower and upper <= found[0]+len(found[1]):
+                self.windows.move_to_end(key)
+                self.hits += 1
+                return found
+            return None
+
+    def keep_verified(self, generation, key, lower, upper, spool):
+        if self.limits.whole_members:
+            lower, upper = 0, key[-1]
+        if self.limits.windows == 0 or upper-lower > self.limits.payload_bytes:
+            return
+        spool.seek(lower)
+        data = spool.read(upper-lower)
+        _require(len(data) == upper-lower)
+        with self.lock:
+            if generation != self.generation:
+                return
+            if key in self.windows:
+                self.used -= len(self.windows.pop(key)[1])
+            while self.used+len(data) > self.limits.payload_bytes or len(self.windows) >= self.limits.windows:
+                self.used -= len(self.windows.popitem(last=False)[1][1])
+                self.evicted += 1
+            self.windows[key] = (lower, data)
+            self.used += len(data)
+
+
 class Catalogs:
     """Caller controls approval, selection and retention of captured views."""
 
-    def __init__(self, *, authorize, max_parts):
+    def __init__(self, *, authorize, max_parts, cache=CacheLimits()):
         _require(callable(authorize) and type(max_parts) is int and max_parts > 0)
         self._authorize, self._limit = authorize, max_parts
         self._current = None
         self._lock = Lock()
+        self._cache = _Retention(cache)
+
+    def cache_info(self):
+        return self._cache.counts()
+
+    def clear_cache(self, pin=None):
+        """Drop entries retained by this catalog book, optionally for one approved root."""
+        self._cache.clear(pin)
 
     def select(self, wire, pin):
         """Select a directory only. Does not attest to network availability."""
@@ -89,7 +183,7 @@ class Catalogs:
             if old and old.pin == pin:
                 return old.epoch
             epoch = old.epoch+1 if old else 1
-            self._current = _View(epoch, pin, total, count, wire, self._authorize)
+            self._current = _View(epoch, pin, total, count, wire, self._authorize, self._cache)
             return epoch
 
     def capture(self):
@@ -107,6 +201,7 @@ class _View:
     count: int
     _wire: bytes
     _authorize: object
+    _cache: _Retention
 
     def _overlap(self, start, stop):
         if start == stop:
@@ -143,24 +238,41 @@ class _View:
                 _require(self._authorize(self.pin, part) is True)
                 return exchange(self.pin, part, requests)
 
-            d = pair[-1]
-            q = meta._QUERY.pack(b"TRQ1", meta._META, d, part.release, 3-sum(pair),
-                                 serial, 0, bytes.fromhex(part.pin))
-            answer, = send([(d, q)])
-            ack = meta._ACK.unpack_from(answer)
-            _require(ack == (b"TRA1", *meta._QUERY.unpack(q)[1:], 356))
-            rows = catalog(answer[meta._ACK.size:], part.pin)
+            identity = (self.pin, part.index, part.release, part.pin)
+            _require(self._authorize(self.pin, part) is True)
+            generation, wire = self._cache.metadata(identity)
+            if wire is None:
+                d = pair[-1]
+                q = meta._QUERY.pack(b"TRQ1", meta._META, d, part.release, 3-sum(pair),
+                                     serial, 0, bytes.fromhex(part.pin))
+                answer, = send([(d, q)])
+                ack = meta._ACK.unpack_from(answer)
+                _require(ack == (b"TRA1", *meta._QUERY.unpack(q)[1:], 356))
+                wire = bytes(answer[meta._ACK.size:])
+                calls += 1
+                stages += 1
+                binary += len(q)+len(answer)
+                lines += _encoded(len(q))+_encoded(len(answer))
+            rows = catalog(wire, part.pin)
             _require(sum(size for _, size in rows) == part.stop-part.start)
+            self._cache.keep_catalog(generation, identity, wire)
             parts += 1
-            calls += 1
-            stages += 1
-            binary += len(q)+len(answer)
-            lines += _encoded(len(q))+_encoded(len(answer))
             pos = part.start
             for i, (key, n) in enumerate(rows):
                 lower, upper = max(start, pos)-pos, min(stop, pos+n)-pos
                 pos += n
                 if lower >= upper:
+                    continue
+                window = identity + (i, key, n)
+                found = self._cache.lookup(window, lower, upper)
+                if found is not None:
+                    offset, value = found
+                    for a in range(lower, upper, chunk):
+                        width = min(chunk, upper-a)
+                        _require(self._authorize(self.pin, part) is True)
+                        _require(write(value[a-offset:a-offset+width]) == width)
+                        delivered += width
+                    members += 1
                     continue
                 digest = sha256()
                 with TemporaryFile(buffering=0) as spool:
@@ -180,6 +292,8 @@ class _View:
                     _require(digest.hexdigest() == key)
                     members += 1
                     verified += n
+                    _require(self._authorize(self.pin, part) is True)
+                    self._cache.keep_verified(generation, window, lower, upper, spool)
                     spool.seek(lower)
                     for a in range(lower, upper, chunk):
                         width = min(chunk, upper-a)
