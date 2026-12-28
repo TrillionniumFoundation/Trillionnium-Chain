@@ -2126,3 +2126,167 @@ fn growth_active_suffix_reads_height_independently_of_generation() {
     drop(source);
     read(&open());
 }
+
+fn growth_read_own_cursor(source: &Node, receiver: &mut Node, take: usize) -> serde_json::Value {
+    let cfg = settings();
+    let member = hash(b"tx-id", &[&transfer(&cfg, 0, 1, public(100), 1000)]);
+    let pinned = source.active().unwrap();
+    let top = source.record(pinned.0).unwrap().height;
+    assert_eq!(top, 55);
+    let now = source
+        .growth_packet(pinned.0)
+        .unwrap()
+        .header
+        .ledger
+        .timestamp;
+    let mut included = pinned.0;
+    for _ in 31..top {
+        included = source.record(included).unwrap().parent.unwrap();
+    }
+    let snapshot = |node: &Node| {
+        let (id, generation) = node.active().unwrap();
+        let height = node.record(id).unwrap().height;
+        if height == 0 {
+            assert_eq!((id, generation), (cfg.genesis(), 0));
+            return json!({"height":0,"generation":0,"block":hex::encode(id)});
+        }
+        let ledger = growth_reward_history_row(node, id);
+        assert_eq!(ledger, growth_reward_history_row(source, id));
+        let view = node.confirmation(member, included, now).unwrap();
+        assert_eq!(view.active_generation, generation);
+        assert_eq!(view.confirmed, height >= 52);
+        assert!(!view.finalized && !view.execution_authority && !view.reorged);
+        json!({"height":height,"generation":generation,"block":hex::encode(id),
+            "ledger":ledger,"view":view})
+    };
+    let before = snapshot(receiver);
+    let active = receiver.active().unwrap();
+    let height = receiver.record(active.0).unwrap().height;
+    let count = usize::try_from(top - height).unwrap();
+    let changes = source.db.total_changes();
+    let suffix = source
+        .growth_active_suffix(pinned, active.0, count, count * limits::MAX_PACKET_BYTES)
+        .unwrap();
+    assert_eq!(source.db.total_changes(), changes);
+    assert_eq!(suffix.len(), count);
+    assert!(take <= count);
+    let mut admitted = active.0;
+    let mut packets = Vec::new();
+    for (index, packet) in suffix.into_iter().enumerate() {
+        let id = packet.id().unwrap();
+        let wire = packet.encode().unwrap();
+        assert_eq!(wire, source.growth_packet(id).unwrap().encode().unwrap());
+        packets.push((packet.header.ledger.height, hex::encode(id), wire.len()));
+        if index < take {
+            let received = GrowthPacket::decode(&wire).unwrap();
+            assert_eq!(received.header.ledger.parent, admitted);
+            admitted = receiver.admit_growth(&received, now).unwrap();
+            assert_eq!(admitted, id);
+            assert_eq!(receiver.growth_packet(id).unwrap().encode().unwrap(), wire);
+            assert_eq!(receiver.active().unwrap(), active);
+        }
+    }
+    if take > 0 {
+        assert_eq!(receiver.activate_observed(admitted, now).unwrap(), admitted);
+        assert_eq!(receiver.active().unwrap(), (admitted, active.1 + 1));
+    } else {
+        assert!(packets.is_empty());
+        assert_eq!(receiver.active().unwrap(), active);
+    }
+    let after = snapshot(receiver);
+    assert_eq!(after["height"], height + u64::try_from(take).unwrap());
+    assert_eq!(source.active().unwrap(), pinned);
+    assert_eq!(source.db.total_changes(), changes);
+    json!({"pid":std::process::id(),"source":[hex::encode(pinned.0),pinned.1,top],"now":now,
+        "before":before,"packets":packets,"taken":take,"after":after})
+}
+
+#[test]
+fn growth_rejoin_resumes_independent_cursors_across_alternating_leads() {
+    const TEST: &str = "store::growth::tests::confirmation::growth_rejoin_resumes_independent_cursors_across_alternating_leads";
+    let cfg = settings();
+    let open =
+        |path: &Path| Node::open_with_permanent_account_growth_v2(path, cfg.clone()).unwrap();
+    if let Some(path) = std::env::var_os("TRNM_TEST_CURSOR_SOURCE") {
+        let destination = std::env::var_os("TRNM_TEST_CURSOR_RECEIVER").unwrap();
+        let take = std::env::var("TRNM_TEST_CURSOR_TAKE")
+            .unwrap()
+            .parse::<usize>()
+            .unwrap();
+        let source = open(Path::new(&path));
+        let mut receiver = open(Path::new(&destination));
+        let row = growth_read_own_cursor(&source, &mut receiver, take);
+        println!("GROWTH_CURSOR_CHILD {row}");
+        return;
+    }
+    let origin = tempfile::tempdir().unwrap();
+    let dirs = [tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap()];
+    let mut source = open(origin.path());
+    let tx = transfer(&cfg, 0, 1, public(100), 1000);
+    let mut tip = cfg.genesis();
+    for height in 1..=55 {
+        let (now, packet) = growth_receiver_fixture_packet(&source, tip, height, &tx);
+        tip = source.admit_growth(&packet, now).unwrap();
+        assert_eq!(source.activate_observed(tip, now).unwrap(), tip);
+    }
+    drop(source);
+    let mut stages = Vec::new();
+    let mut workers = BTreeSet::from([std::process::id()]);
+    let mut heads = [None, None];
+    // Only a directory pair and a local receive count cross the process boundary.
+    for (who, take, expected) in [
+        (0, 45, 45),
+        (1, 38, 38),
+        (1, 14, 52),
+        (0, 10, 55),
+        (1, 3, 55),
+        (0, 0, 55),
+        (1, 0, 55),
+    ] {
+        let output = std::process::Command::new(std::env::current_exe().unwrap())
+            .args(["--exact", TEST, "--test-threads=1", "--nocapture"])
+            .env("TRNM_TEST_CURSOR_SOURCE", origin.path())
+            .env("TRNM_TEST_CURSOR_RECEIVER", dirs[who].path())
+            .env("TRNM_TEST_CURSOR_TAKE", take.to_string())
+            .output()
+            .unwrap();
+        let stdout = String::from_utf8(output.stdout).unwrap();
+        assert!(
+            output.status.success(),
+            "{stdout}\n{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert_eq!(
+            stdout
+                .matches("test result: ok. 1 passed; 0 failed")
+                .count(),
+            1
+        );
+        let mut records = stdout
+            .lines()
+            .filter_map(|s| s.split_once("GROWTH_CURSOR_CHILD "));
+        let (_, payload) = records.next().unwrap();
+        assert!(records.next().is_none());
+        let row: serde_json::Value = serde_json::from_str(payload).unwrap();
+        assert!(workers.insert(u32::try_from(row["pid"].as_u64().unwrap()).unwrap()));
+        assert_eq!(row["source"][0], hex::encode(tip));
+        assert_eq!(row["taken"], take);
+        assert_eq!(row["after"]["height"], expected);
+        if let Some(previous) = heads[who].replace(row["after"].clone()) {
+            assert_eq!(row["before"], previous);
+        } else {
+            assert_eq!(row["before"]["height"], 0);
+        }
+        let receiver = ["A", "B"][who];
+        stages.push(json!({"receiver":receiver,"record":row}));
+    }
+    let [a, b] = heads.map(Option::unwrap);
+    assert_eq!(a["ledger"], b["ledger"]);
+    assert_eq!(a["generation"], 2);
+    assert_eq!(b["generation"], 3);
+    assert_eq!(a["block"], hex::encode(tip));
+    assert_eq!(a["block"], b["block"]);
+    let report =
+        json!({"schema":"growth-own-cursors-v1","parent_pid":std::process::id(),"stages":stages});
+    println!("PON_GROWTH_OWN_CURSORS {report}");
+}
