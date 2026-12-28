@@ -1,0 +1,12 @@
+{
+  "schema": "development-clock-constraints-v1",
+  "rates": {
+    "first": {"min_rate_ppm": 999999, "max_rate_ppm": 1000001, "timestamp_error_ns": 1},
+    "second": {"min_rate_ppm": 999999, "max_rate_ppm": 1000001, "timestamp_error_ns": 1}
+  },
+  "events": [
+    {"label":"select","domain":"first","local_ns":[50,51],"model_anchor_ns":[100,105]},
+    {"label":"observe","domain":"first","local_ns":[70,80],"model_anchor_ns":null},
+    {"label":"reopen","domain":"second","local_ns":[2,3],"model_anchor_ns":null}
+  ]
+}

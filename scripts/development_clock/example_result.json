@@ -1,0 +1,36 @@
+{
+  "authority": false,
+  "conditioned_on_input": true,
+  "cuts": [
+    {
+      "event": "select",
+      "model_ns": [
+        100,
+        105
+      ],
+      "rank": 1
+    },
+    {
+      "event": "observe",
+      "model_ns": [
+        116,
+        138
+      ],
+      "rank": 2
+    },
+    {
+      "event": "reopen",
+      "model_ns": [
+        116,
+        null
+      ],
+      "rank": 3
+    }
+  ],
+  "first_to_last_ns": [
+    16,
+    null
+  ],
+  "production_qualification": false,
+  "schema": "development-clock-ranges-v1"
+}

@@ -1,0 +1,100 @@
+{
+  "bridges": {
+    "independent_reference": {
+      "cuts": [
+        {
+          "event": "select",
+          "model_ns": [
+            100,
+            101
+          ],
+          "rank": 1
+        },
+        {
+          "event": "observe",
+          "model_ns": [
+            105,
+            106
+          ],
+          "rank": 2
+        },
+        {
+          "event": "reopen",
+          "model_ns": [
+            110,
+            112
+          ],
+          "rank": 3
+        }
+      ],
+      "first_to_last_ns": [
+        9,
+        12
+      ]
+    },
+    "no_bridge": {
+      "cuts": [
+        {
+          "event": "select",
+          "model_ns": [
+            100,
+            101
+          ],
+          "rank": 1
+        },
+        {
+          "event": "observe",
+          "model_ns": [
+            105,
+            106
+          ],
+          "rank": 2
+        },
+        {
+          "event": "reopen",
+          "model_ns": [
+            105,
+            null
+          ],
+          "rank": 3
+        }
+      ],
+      "first_to_last_ns": [
+        5,
+        null
+      ]
+    },
+    "ordered_tie": {
+      "cuts": [
+        {
+          "event": "A",
+          "model_ns": [
+            10,
+            10
+          ],
+          "rank": 1
+        },
+        {
+          "event": "B",
+          "model_ns": [
+            10,
+            10
+          ],
+          "rank": 2
+        }
+      ],
+      "first_to_last_ns": [
+        0,
+        0
+      ]
+    }
+  },
+  "continuous_m15_trials": 2268,
+  "elapsed_trials": 25776,
+  "enclosures": 147,
+  "integer_networks": {
+    "empty": 7924,
+    "feasible": 8076,
+    "pair_extrema": 48456
+  }
+}
