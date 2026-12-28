@@ -6,14 +6,14 @@ use std::path::Path;
 use trnm_crypto_primitives::{sign_hex, signing_key_from_hex};
 use trnm_mvcc_fee::continuity_v1;
 use trnm_mvcc_fee::pon_executor::funded_service_v1::{
-    ServiceContractRecordV1, ServiceResolutionKindV1, RECORD_FIELD,
+    RECORD_FIELD, ServiceContractRecordV1, ServiceResolutionKindV1,
 };
-use trnm_pon_node::{development_public, Node, Settings};
+use trnm_pon_node::{Node, Settings, development_public};
 use trnm_protocol::funded_service_task_v1::{
     FundedServiceContractV1, FundedServiceDecisionV1, FundedServiceReservationV1,
     FundedServiceVerdictV1,
 };
-use trnm_protocol::pon_wire::{hash, Envelope, Hash};
+use trnm_protocol::pon_wire::{Envelope, Hash, hash};
 use trnm_service_settlement::native_budget::{NativeFundingSourceV1, NativePaymentQueryV1};
 
 const BUDGET: u64 = 2_000;
@@ -79,9 +79,10 @@ fn mine(node: &mut Node, parent: Hash, txs: Vec<Vec<u8>>) -> Hash {
 fn refused(node: &mut Node, parent: Hash, tx: Vec<u8>) {
     let active = node.active().unwrap();
     let timestamp = 1 + 10 * (node.parent_height(parent).unwrap() + 1);
-    assert!(node
-        .make_consensus_maintenance(parent, vec![tx], public(3), timestamp, 4096)
-        .is_err());
+    assert!(
+        node.make_consensus_maintenance(parent, vec![tx], public(3), timestamp, 4096)
+            .is_err()
+    );
     assert_eq!(node.active().unwrap(), active);
 }
 
@@ -306,7 +307,9 @@ fn actual_arbitrator_payment_reopens_and_reorg_refund_cannot_claim_service_payme
         assert_eq!(balance(&node, 0), reserved_payer_balance + BUDGET);
         assert_eq!(balance(&node, 1), provider_before);
         assert!(node.native_payment_observation(&payment_query).is_err());
-        eprintln!("native contract arbitration: backend={backend:?}, exact_pay_and_refund={BUDGET}, reopens=2, reorg=true");
+        eprintln!(
+            "native contract arbitration: backend={backend:?}, exact_pay_and_refund={BUDGET}, reopens=2, reorg=true"
+        );
     }
 }
 
@@ -388,13 +391,123 @@ fn unresolved_native_contract_expiry_refunds_payer_and_is_not_a_service_payment(
             FundedServiceVerdictV1::PayProvider,
             1,
         );
-        assert!(node
-            .native_payment_observation(&query(task, output, &pay))
-            .is_err());
+        assert!(
+            node.native_payment_observation(&query(task, output, &pay))
+                .is_err()
+        );
         drop(node);
         let node = open(directory.path(), backend);
         assert_eq!(row(&node, task)["status"], "expired");
         assert_eq!(balance(&node, 0), payer + BUDGET);
         assert_eq!(balance(&node, 1), provider);
+    }
+}
+
+// One isolated task per directory. These balances are relative to genesis,
+// including every sender fee. Review budgets are outside this native fixture.
+fn service_snapshot(node: &Node) -> ([i128; 4], u64, u64) {
+    let state = node.read_active().unwrap().2;
+    let delta = [0, 1, 2, 3].map(|who| {
+        let key = format!("account:{}", hex::encode(public(who)));
+        i128::from(state[&key]["balance"].as_u64().unwrap()) - 10_000_000
+    });
+    let pending = state
+        .iter()
+        .filter(|(key, _)| key.starts_with("reward:"))
+        .map(|(_, value)| value["amount"].as_u64().unwrap())
+        .sum();
+    let issued = state["meta:issued"].as_u64().unwrap() - 40_000_000;
+    (delta, pending, issued)
+}
+
+#[test]
+fn funded_accounting_seven_paths_and_reward_maturity() {
+    use ServiceResolutionKindV1::{
+        ArbitratorPaid, ArbitratorRefunded, CustomerAccepted, NonDeliveryRefund,
+    };
+
+    let cases = [
+        (Some(CustomerAccepted), true, 3, [-3062, 1657, 0, 0], 1405),
+        (Some(ArbitratorPaid), true, 3, [-2719, 1657, -412, 0], 1474),
+        (
+            Some(ArbitratorRefunded),
+            true,
+            5,
+            [-719, -343, -412, 0],
+            1474,
+        ),
+        (None, true, 6, [-719, -343, 0, 0], 1062),
+        (Some(NonDeliveryRefund), false, 6, [-1010, 0, 0, 0], 1010),
+        (Some(ArbitratorRefunded), false, 6, [-719, 0, -412, 0], 1131),
+        (None, false, 10, [-719, 0, 0, 0], 719),
+    ];
+    for backend in [Backend::Legacy, Backend::Authenticated] {
+        for (kind, delivered, end, expected, fees) in cases {
+            let directory = tempfile::tempdir().unwrap();
+            let mut node = open(directory.path(), backend);
+            let cfg = node.settings().clone();
+            let mut terms = contract();
+            if !delivered {
+                terms.delivery_deadline = 5;
+                terms.dispute_deadline = 10;
+            }
+            let output = if delivered { [40; 32] } else { [0; 32] };
+            let (task, mut tip) = reserve(&mut node, &terms);
+            let payload = [task.as_slice(), output.as_slice()].concat();
+            assert_eq!(service_snapshot(&node), ([-2719, 0, 0, 0], 1719, 1000));
+            assert_eq!(row(&node, task)["remaining"], BUDGET);
+            if delivered {
+                let tx = signed(&cfg, 1, 1, 4, payload.clone());
+                tip = mine(&mut node, tip, vec![tx]);
+                assert_eq!(service_snapshot(&node), ([-2719, -343, 0, 0], 3062, 2000));
+                assert_eq!(row(&node, task)["remaining"], BUDGET);
+            }
+            while node.parent_height(tip).unwrap() + 1 < end {
+                tip = mine(&mut node, tip, vec![]);
+            }
+            let txs = match kind {
+                Some(CustomerAccepted) => vec![signed(&cfg, 0, 2, 5, payload)],
+                Some(NonDeliveryRefund) => vec![signed(&cfg, 0, 2, 3, task.to_vec())],
+                Some(ArbitratorPaid | ArbitratorRefunded) => {
+                    let decision = if kind == Some(ArbitratorPaid) {
+                        FundedServiceVerdictV1::PayProvider
+                    } else {
+                        FundedServiceVerdictV1::RefundPayer
+                    };
+                    vec![verdict(&cfg, &terms, task, output, decision, 1)]
+                }
+                None => vec![],
+            };
+            tip = mine(&mut node, tip, txs);
+            assert_eq!(node.parent_height(tip).unwrap(), end);
+            let stored = record(&node, task);
+            assert_eq!(stored.resolution.map(|r| r.kind), kind);
+            assert_eq!(stored.delivered_output, delivered.then_some(output));
+            assert_eq!(row(&node, task)["remaining"], 0);
+            let issued = end * 1000;
+            let terminal = (expected, issued + fees, issued);
+            assert_eq!(service_snapshot(&node), terminal);
+            drop(node);
+            let mut node = open(directory.path(), backend);
+            assert_eq!(service_snapshot(&node), terminal);
+            if kind == Some(CustomerAccepted) {
+                // The first three miner rewards mature at heights 21, 22, 23.
+                for height in 4..=26 {
+                    tip = mine(&mut node, tip, vec![]);
+                    let matured = match height {
+                        4..=20 => 0,
+                        21 => 1719,
+                        22 => 3062,
+                        _ => (height - 20) * 1000 + fees,
+                    };
+                    let (mut balances, pending, issued) = service_snapshot(&node);
+                    assert_eq!(issued, height * 1000);
+                    assert_eq!(pending, issued + fees - matured);
+                    assert_eq!(balances[3], i128::from(matured));
+                    balances[3] = 0;
+                    assert_eq!(balances, expected);
+                }
+            }
+        }
     }
 }
