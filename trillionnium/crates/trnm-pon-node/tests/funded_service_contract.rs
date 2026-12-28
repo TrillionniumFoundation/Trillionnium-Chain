@@ -808,3 +808,73 @@ fn paired_refunds_reopen_and_replay_after_cleanup() {
         }
     }
 }
+
+// One development payment, read on the active branch before and after task cleanup.
+#[test]
+#[ignore = "isolated observation across the payment, cleanup and confirmation cuts"]
+fn closed_task_payment_and_confirmation_share_one_active_prefix() {
+    use serde_json::json;
+
+    for backend in [Backend::Legacy, Backend::Authenticated] {
+        let directory = tempfile::tempdir().unwrap();
+        let mut node = open(directory.path(), backend);
+        let cfg = node.settings().clone();
+        let terms = contract();
+        let (task, reserved) = reserve(&mut node, &terms);
+        let output = [40; 32];
+        let payload = [task.as_slice(), output.as_slice()].concat();
+        let receipt = signed(&cfg, 1, 1, 4, payload.clone());
+        let delivered = mine(&mut node, reserved, vec![receipt]);
+        let acceptance = signed(&cfg, 0, 2, 5, payload);
+        let request = query(task, output, &acceptance);
+        let paid = mine(&mut node, delivered, vec![acceptance]);
+        let key = format!("task:{}", hex::encode(task));
+        let saved = row(&node, task);
+        assert_eq!(saved["status"], "settled");
+        let observe = |n: &Node, tip: Hash, height: u64, phase: &str| {
+            let anchor = n.active().unwrap();
+            assert_eq!(anchor.0, tip);
+            let live = n.native_funding_observation(request.source).unwrap();
+            let payment = n.native_payment_observation(&request).unwrap();
+            let seen = n.confirmation(request.operation, paid, CLOCK).unwrap();
+            assert_eq!(n.state_at(paid).unwrap()[&key], saved);
+            assert_eq!(live.anchor, payment.anchor);
+            assert_eq!((payment.anchor.block, payment.anchor.generation), anchor);
+            assert_eq!(payment.anchor.height, height);
+            assert_eq!(payment.operation, request.operation);
+            assert_eq!(payment.beneficiary_credit, BUDGET);
+            assert_eq!(payment.gross_escrow_debit, BUDGET);
+            assert_eq!(live.row.as_ref(), (height <= 6).then_some(&saved));
+            assert_eq!(seen.included_block, hex::encode(paid));
+            assert_eq!(seen.transaction, hex::encode(payment.operation));
+            assert_eq!(seen.observed_tip, hex::encode(tip));
+            assert_eq!(seen.observed_height, height);
+            assert_eq!(seen.active_generation, anchor.1);
+            assert_eq!(seen.depth, Some(height - 3));
+            assert_eq!(seen.confirmed, height >= 9);
+            assert!(!seen.reorged && !seen.finalized && !seen.execution_authority);
+            assert_eq!(n.active().unwrap(), anchor);
+            let result = json!({
+                "backend": format!("{backend:?}"), "row_present": live.row.is_some(),
+                "debit": payment.gross_escrow_debit, "credit": payment.beneficiary_credit,
+                "observation": seen
+            });
+            println!("B03_SERVICE_V1 {phase} {result}");
+            result
+        };
+        let mut tip = paid;
+        for height in 3..=23 {
+            if height > 3 {
+                tip = mine(&mut node, tip, vec![]);
+            }
+            if matches!(height, 3 | 6..=9 | 22 | 23) {
+                let before = observe(&node, tip, height, "active");
+                if matches!(height, 7 | 9 | 23) {
+                    drop(node);
+                    node = open(directory.path(), backend);
+                    assert_eq!(observe(&node, tip, height, "reopen"), before);
+                }
+            }
+        }
+    }
+}
