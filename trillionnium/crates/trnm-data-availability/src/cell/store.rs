@@ -1040,3 +1040,174 @@ pub(super) fn verify_chunk_length(expected: &CellChunkV1, bytes: &[u8]) -> CellR
         "chunk length",
     )
 }
+
+// Isolated V5 experiment. One fresh import has different row atomicity
+// from the ordinary V4 incremental writer. No production entry calls it.
+#[cfg(all(test, target_os = "linux"))]
+pub(super) struct Import28 {
+    pub start: Instant,
+    pub end: Instant,
+    pub marks: Vec<u128>,
+    pub counts: [u64; 18],
+}
+
+#[cfg(all(test, target_os = "linux"))]
+impl Import28 {
+    pub fn stamp(&mut self) {
+        self.marks.push(self.start.elapsed().as_nanos());
+    }
+
+    pub fn files(&mut self, path: &Path, first: usize) -> CellResultV1<()> {
+        use std::os::unix::fs::MetadataExt;
+        self.counts[first] = fs::metadata(path)?.dev();
+        for (i, suffix) in ["", "-wal", "-shm"].into_iter().enumerate() {
+            self.counts[first + i + 1] =
+                fs::metadata(super::cache_wal::sidecar(path, suffix))?.len();
+        }
+        Ok(())
+    }
+}
+
+#[cfg(all(test, target_os = "linux"))]
+impl CellStoreV1 {
+    // The plan owns both the complete originals and the exact six-slot
+    // descriptions. The staging DB does not select entries or supply pins.
+    pub(super) fn import_cold28(
+        &self,
+        staged: &Self,
+        manifests: &[&CellManifestV1],
+        log: &mut Import28,
+    ) -> CellResultV1<()> {
+        const RECORDS: usize = 128 * 7;
+        const TRANSFER_BYTES: u64 = 32 << 20;
+        let end = log.end;
+        check_data_deadline(Some(end))?;
+        require(
+            staged.read_only && !self.read_only && staged.path != self.path,
+            "cold28 caches",
+        )?;
+        require(
+            !manifests.is_empty() && manifests.len() <= RECORDS,
+            "cold28 manifest count",
+        )?;
+        let mut count = 0usize;
+        let mut budget = 0u64;
+        // Limit referenced bytes even for repeated identities. Admit the
+        // complete window before copying payloads out of the read snapshot.
+        for &m in manifests {
+            check_data_deadline(Some(end))?;
+            m.validate()?;
+            count += m.chunks().len();
+            require(count <= RECORDS, "cold28 chunk count")?;
+            let keys = 32 * (1 + m.chunks().len() as u64);
+            let bytes = m.size() + m.encode().len() as u64 + keys;
+            budget = budget
+                .checked_add(bytes)
+                .ok_or(CellErrorV1::Invalid("cold28 budget"))?;
+            require(budget <= TRANSFER_BYTES, "cold28 budget")?;
+        }
+        log.counts[8] = manifests.len() as u64;
+        log.counts[9] = count as u64;
+        log.counts[10] = budget;
+        log.stamp();
+        let mut descriptors = Vec::with_capacity(manifests.len());
+        let mut chunks = Vec::with_capacity(count);
+        let snapshot = staged.codeword_snapshot(end)?;
+        {
+            let mut exact = snapshot.prepare(
+                "SELECT EXISTS(SELECT 1 FROM cell_manifests_v1 WHERE id=?1 AND wire=?2)",
+            )?;
+            let mut query = snapshot.prepare(
+                "SELECT CASE WHEN length(bytes)=?2 THEN bytes END FROM cell_chunks_v1 WHERE hash=?1",
+            )?;
+            for &m in manifests {
+                check_data_deadline(Some(end))?;
+                let id = m.id();
+                let wire = m.encode();
+                let present: bool = exact.query_row(params![id.as_slice(), &wire], |r| r.get(0))?;
+                require(present, "cold28 descriptor absent")?;
+                descriptors.push((id, wire));
+                let mut full = Sha256::new();
+                let mut total = 0u64;
+                for expected in m.chunks() {
+                    check_data_deadline(Some(end))?;
+                    let bytes = query
+                        .query_row(
+                            params![expected.sha256.as_slice(), i64::from(expected.size)],
+                            |r| r.get::<_, Option<Vec<u8>>>(0),
+                        )
+                        .optional()?
+                        .flatten()
+                        .ok_or(CellErrorV1::Unavailable)?;
+                    verify_chunk_with_deadline(expected, &bytes, Some(end))?;
+                    full.update(&bytes);
+                    total += bytes.len() as u64;
+                    chunks.push((expected.sha256, bytes));
+                }
+                require(
+                    total == m.size() && <[u8; 32]>::from(full.finalize()) == m.payload_sha256(),
+                    "cold28 aggregate digest",
+                )?;
+            }
+        }
+        snapshot.commit()?;
+        let payloads: u64 = descriptors
+            .iter()
+            .chain(&chunks)
+            .map(|(_, value)| value.len() as u64)
+            .sum();
+        require(
+            payloads + 32 * ((descriptors.len() + chunks.len()) as u64) == budget,
+            "cold28 transfer accounting",
+        )?;
+        let capacities: usize = descriptors
+            .iter()
+            .chain(&chunks)
+            .map(|(_, value)| value.capacity())
+            .sum();
+        let vectors = (descriptors.capacity() + chunks.capacity())
+            * std::mem::size_of::<(CellDigestV1, Vec<u8>)>();
+        log.counts[11] = payloads;
+        log.counts[12] = (capacities + vectors) as u64;
+        require(log.counts[12] <= TRANSFER_BYTES, "cold28 vector capacity")?;
+        log.stamp();
+
+        // No cursors on the staging DB and no open staging transaction.
+        // Reuse the actual V4 pager, writer budget, gate, schema and triggers.
+        let until = end.min(Instant::now() + super::cache_wal::WRITER_BUDGET);
+        self.write_with_deadline(Some(until), |tx| {
+            log.stamp();
+            let usage = super::cache_budget::audit(tx, Some(self.config))?;
+            require(
+                usage.manifest_rows == 0 && usage.chunk_rows == 0 && usage.logical_bytes == 0,
+                "cold28 target not empty",
+            )?;
+            let mut descriptor = tx.prepare(
+                "INSERT INTO cell_manifests_v1(id,wire) VALUES (?1,?2)
+                 ON CONFLICT(id) DO UPDATE SET wire=excluded.wire",
+            )?;
+            let mut block = tx.prepare(
+                "INSERT INTO cell_chunks_v1(hash,bytes) VALUES (?1,?2)
+                 ON CONFLICT(hash) DO UPDATE SET bytes=excluded.bytes",
+            )?;
+            for (key, wire) in &descriptors {
+                super::cache_wal::remaining(until)?;
+                require(
+                    descriptor.execute(params![key.as_slice(), wire])? == 1,
+                    "cold28 descriptor write",
+                )?;
+            }
+            for (key, bytes) in &chunks {
+                super::cache_wal::remaining(until)?;
+                require(
+                    block.execute(params![key.as_slice(), bytes])? == 1,
+                    "cold28 payload write",
+                )?;
+            }
+            log.stamp();
+            Ok(())
+        })?;
+        log.stamp();
+        Ok(())
+    }
+}

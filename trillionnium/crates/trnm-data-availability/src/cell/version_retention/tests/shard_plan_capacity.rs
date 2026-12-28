@@ -856,3 +856,303 @@ fn retained_shard_plan_open_from_cached_request_requires_all_slots_without_writi
     assert_eq!(restored.commitment(), plan.commitment());
     assert_eq!(reader.resume_test_changes().unwrap(), 0);
 }
+
+#[cfg(target_os = "linux")]
+#[test]
+#[ignore = "explicit Linux cold-import experiment with a writable /dev/shm"]
+fn crp1_cold28_import_065() {
+    cold28_fixture(65);
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+#[ignore = "explicit Linux cold-import experiment with a writable /dev/shm"]
+fn crp1_cold28_import_128() {
+    cold28_fixture(128);
+}
+
+#[cfg(target_os = "linux")]
+fn cold28_fixture(n: usize) {
+    use crate::cell::store::Import28;
+    use std::os::unix::fs::MetadataExt;
+    let setup = Instant::now();
+    let dir = tempfile::tempdir().unwrap();
+    let stage = Path::new("/dev/shm");
+    let medium = fs::metadata(dir.path()).unwrap().dev();
+    let scratch = fs::metadata(stage).unwrap().dev();
+    eprintln!("IMPORT28_START n={n} target={medium} staging={scratch}");
+    let source_path = dir.path().join("source.sqlite");
+    let source = capacity_cache(&source_path);
+    let contract = complete_contract(&source, n - 1);
+    let owner = dir.path().join("catalog");
+    let settings = config(1024);
+    let mut catalog = CellVersionRetentionStoreV3::create(&owner, settings.clone()).unwrap();
+    acknowledge(&mut catalog, &contract, &source);
+    let anchor = catalog.anchor(deadline()).unwrap();
+    drop(source);
+    drop(catalog);
+    fs::remove_file(source_path).unwrap();
+    let mut catalog = CellVersionRetentionStoreV3::open(&owner, settings.clone(), anchor).unwrap();
+    let path = dir.path().join("empty.sqlite");
+    let target = capacity_cache(&path);
+    let request = capacity_request(&catalog, n);
+    let output = dir.path().join("complete.crp1");
+    let changes = target.resume_test_changes().unwrap();
+    let original = request.clone();
+    let setup_ns = setup.elapsed().as_nanos();
+    let end = deadline();
+    let start = Instant::now();
+    let mut log = Import28 {
+        start,
+        end,
+        marks: Vec::with_capacity(12),
+        counts: [0; 18],
+    };
+    let result = CellRetainedShardPlanFileV1::create_cold28(
+        &output,
+        &mut catalog,
+        &target,
+        original,
+        stage,
+        &mut log,
+    );
+    let elapsed_ns = start.elapsed().as_nanos();
+    let delta = target.resume_test_changes().unwrap() - changes;
+    let usage = target.cache_usage().unwrap();
+    eprintln!("IMPORT28_RESULT n={n} setup={setup_ns} budget={} elapsed={elapsed_ns} changes={delta} manifests={} chunks={} logical={} file={} marks={:?} counts={:?} error={:?}",
+        end.duration_since(start).as_nanos(),usage.manifest_rows,usage.chunk_rows,usage.logical_bytes,
+        output.exists(),log.marks,log.counts,result.as_ref().err());
+    drop(target);
+    drop(catalog);
+    let reader = CellStoreV1::open_read_only(&path).unwrap();
+    let cold = reader.cache_usage().unwrap();
+    eprintln!(
+        "IMPORT28_REOPEN n={n} manifests={} chunks={} logical={} file={}",
+        cold.manifest_rows,
+        cold.chunk_rows,
+        cold.logical_bytes,
+        output.exists()
+    );
+    assert_eq!(cold, usage);
+    let file = result.unwrap();
+    let (size, pin) = direct_capacity_pin(n);
+    assert_eq!(log.marks.len(), 12);
+    assert_eq!(log.counts[0], scratch);
+    assert_eq!(log.counts[4], medium);
+    assert_eq!(log.counts[16], 0);
+    assert_eq!(log.counts[10], usage.logical_bytes);
+    assert_eq!(
+        log.counts[13..16],
+        [usage.manifest_rows, usage.chunk_rows, usage.logical_bytes]
+    );
+    assert_eq!(usage.manifest_rows, (2 + 6 * n) as u64);
+    assert_eq!(usage.chunk_rows, (7 * n) as u64);
+    assert_eq!(delta, 2 * (usage.manifest_rows + usage.chunk_rows) as i64);
+    assert_eq!(file.commitment(), pin);
+    drop(file);
+    let mut catalog = CellVersionRetentionStoreV3::open(&owner, settings, anchor).unwrap();
+    let recovered = CellRetainedShardPlanFileV1::open(&output, pin, deadline()).unwrap();
+    let plan = recovered.read_current(&catalog, 11, deadline()).unwrap();
+    assert_eq!(plan.chunks().len(), n);
+    assert_eq!(plan.manifests().len(), 2);
+    assert_eq!(plan.roots().len(), 1);
+    assert_eq!(plan.roots()[0].version(), contract.version.commitment());
+    let wire = fs::read(&output).unwrap();
+    assert_eq!(wire.len(), size);
+    assert_eq!(plan.encode(), wire);
+    assert_eq!(plan_digest(&wire), pin);
+    for manifest in contract.version.manifests() {
+        reader.verify_complete(manifest).unwrap();
+    }
+    for (group, claims) in plan.chunks().iter().zip(&request.funding_operations) {
+        for (slot, claim) in group.slots().iter().zip(claims) {
+            reader.verify_complete(slot.manifest()).unwrap();
+            assert_eq!(slot.owner().funding_operation, *claim);
+            assert_eq!(slot.owner().original_operation, request.operation);
+        }
+    }
+    assert_eq!(
+        CellRetainedShardPlanV1::cached_codeword_prefix(
+            &mut catalog,
+            &reader,
+            request.clone(),
+            deadline()
+        )
+        .unwrap(),
+        n
+    );
+    assert_eq!(catalog.anchor(deadline()).unwrap(), anchor);
+    drop(reader);
+    let reopened = capacity_cache(&path);
+    let changes = reopened.resume_test_changes().unwrap();
+    let other = dir.path().join("other.crp1");
+    let mut repeat = Import28 {
+        start: Instant::now(),
+        end: deadline(),
+        marks: Vec::new(),
+        counts: [0; 18],
+    };
+    assert!(matches!(
+        CellRetainedShardPlanFileV1::create_cold28(
+            &other,
+            &mut catalog,
+            &reopened,
+            request,
+            stage,
+            &mut repeat,
+        ),
+        Err(CellErrorV1::Invalid("cold28 target not empty"))
+    ));
+    assert!(!other.exists());
+    assert!(repeat.marks.is_empty());
+    assert_eq!(reopened.resume_test_changes().unwrap(), changes);
+    assert_eq!(reopened.cache_usage().unwrap(), usage);
+    eprintln!("IMPORT28_DONE n={n} size={size} pin={pin:02x?} prefix={n} nonempty_refused=true");
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+#[ignore = "explicit Linux cold-import experiment with a writable /dev/shm"]
+fn crp1_cold28_boundaries_rollback_and_separately_readmit_a_complete_union() {
+    use crate::cell::store::Import28;
+    use std::os::unix::fs::MetadataExt;
+    let dir = tempfile::tempdir().unwrap();
+    let stage = tempfile::tempdir_in("/dev/shm").unwrap();
+    let root = dir.path().join("catalog");
+    let source = capacity_cache(&stage.path().join("source.sqlite"));
+    let duty = complete_contract(&source, 2);
+    let settings = config(1024);
+    let mut catalog = CellVersionRetentionStoreV3::create(&root, settings.clone()).unwrap();
+    acknowledge(&mut catalog, &duty, &source);
+    let original = capacity_request(&catalog, 3);
+    let anchor = original.expected_catalog;
+    let temp = stage.path().join("staging.sqlite");
+    let scratch = capacity_cache(&temp);
+    let reference = CellRetainedShardPlanFileV1::create(
+        &stage.path().join("reference.crp1"),
+        &mut catalog,
+        &scratch,
+        original.clone(),
+        deadline(),
+    )
+    .unwrap();
+    let digest = reference.commitment();
+    let plan = reference.read_current(&catalog, 11, deadline()).unwrap();
+    drop(reference);
+    drop(source);
+    drop(scratch);
+    let reader = CellStoreV1::open_read_only(&temp).unwrap();
+    let usage = reader.cache_usage().unwrap();
+    let manifests: Vec<_> = plan
+        .manifests()
+        .iter()
+        .chain(
+            plan.chunks()
+                .iter()
+                .flat_map(|group| group.slots().iter().map(|slot| slot.manifest())),
+        )
+        .collect();
+    assert_eq!((usage.manifest_rows, usage.chunk_rows), (20, 21));
+    let new_log = || {
+        let end = deadline();
+        Import28 {
+            start: Instant::now(),
+            end,
+            marks: Vec::with_capacity(5),
+            counts: [0; 18],
+        }
+    };
+    let final_path = dir.path().join("retained.crp1");
+    let medium = fs::metadata(dir.path()).unwrap().dev();
+    // Only the very last distinct chunk exceeds this valid immutable quota.
+    // A failed SQLite transaction can still advance total_changes().
+    let small_path = dir.path().join("limited.sqlite");
+    let limited = CellStoreV1::open(
+        &small_path,
+        CellCacheConfigV4 {
+            max_chunk_rows: 20,
+            ..reader.config
+        },
+    )
+    .unwrap();
+    let mut failed = new_log();
+    let prior = limited.resume_test_changes().unwrap();
+    let result = limited.import_cold28(&reader, &manifests, &mut failed);
+    let attempted = limited.resume_test_changes().unwrap() - prior;
+    eprintln!(
+        "EDGE28_LIMIT target={medium} error={:?} marks={:?} attempted={attempted}",
+        result.as_ref().err(),
+        failed.marks
+    );
+    assert!(matches!(result, Err(CellErrorV1::CacheQuotaExceeded)));
+    assert_eq!(failed.marks.len(), 3);
+    drop(limited);
+    let cold = CellStoreV1::open_read_only(&small_path).unwrap();
+    let empty = cold.cache_usage().unwrap();
+    assert_eq!(
+        (empty.logical_bytes, empty.manifest_rows, empty.chunk_rows),
+        (0, 0, 0)
+    );
+    drop(cold);
+    assert!(!final_path.exists());
+
+    // A different fresh target admits the complete batch. Stop explicitly
+    // at this API boundary. No plan is published by the import operation.
+    let target_path = dir.path().join("fresh.sqlite");
+    let target = capacity_cache(&target_path);
+    let mut log = new_log();
+    let prior = target.resume_test_changes().unwrap();
+    target.import_cold28(&reader, &manifests, &mut log).unwrap();
+    let committed = target.resume_test_changes().unwrap() - prior;
+    assert_eq!(committed, 82);
+    assert_eq!(log.marks.len(), 5);
+    assert_eq!(target.cache_usage().unwrap(), usage);
+    assert!(!final_path.exists());
+    let mut repeat = new_log();
+    assert!(matches!(
+        target.import_cold28(&reader, &manifests, &mut repeat),
+        Err(CellErrorV1::Invalid("cold28 target not empty"))
+    ));
+    assert_eq!(repeat.marks.len(), 3);
+    assert_eq!(target.resume_test_changes().unwrap() - prior, committed);
+    drop(reader);
+    drop(catalog);
+    drop(target);
+    stage.close().unwrap();
+    let mut catalog = CellVersionRetentionStoreV3::open(&root, settings, anchor).unwrap();
+    let cold = CellStoreV1::open_read_only(&target_path).unwrap();
+    assert_eq!(cold.cache_usage().unwrap(), usage);
+    let prefix = CellRetainedShardPlanV1::cached_codeword_prefix(
+        &mut catalog,
+        &cold,
+        original.clone(),
+        deadline(),
+    )
+    .unwrap();
+    assert_eq!(prefix, 3);
+    drop(cold);
+    eprintln!("EDGE28_IMPORT empty=0,0,0 changes={committed} marks={:?} prefix={prefix} no_file={} nonempty_refused=true",
+        log.marks,!final_path.exists());
+    let writer = capacity_cache(&target_path);
+    let prior = writer.resume_test_changes().unwrap();
+    let end = deadline();
+    let start = Instant::now();
+    let (file, reused) = CellRetainedShardPlanFileV1::resume_from_cached_sources(
+        &final_path,
+        &mut catalog,
+        &writer,
+        original,
+        end,
+    )
+    .unwrap();
+    let elapsed = start.elapsed().as_nanos();
+    let delta = writer.resume_test_changes().unwrap() - prior;
+    assert_eq!((reused, delta), (3, 0));
+    assert_eq!(file.commitment(), digest);
+    assert_eq!(file.read_current(&catalog, 11, deadline()).unwrap(), plan);
+    assert_eq!(fs::read(&final_path).unwrap(), plan.encode());
+    assert_eq!(writer.cache_usage().unwrap(), usage);
+    assert_eq!(catalog.anchor(deadline()).unwrap(), anchor);
+    eprintln!("EDGE28_RESUME budget={} elapsed={elapsed} reused={reused} changed={delta} pin={digest:02x?}",
+        end.duration_since(start).as_nanos());
+}

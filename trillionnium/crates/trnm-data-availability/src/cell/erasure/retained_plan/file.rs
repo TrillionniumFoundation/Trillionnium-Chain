@@ -325,3 +325,72 @@ fn check_file(path: &Path, file: &File) -> CellResultV1<()> {
     }
     Ok(())
 }
+
+#[cfg(all(test, target_os = "linux"))]
+impl CellRetainedShardPlanFileV1 {
+    // Experimental fresh-target import only. The caller supplies the working
+    // directory and the sole deadline. This does not automatically retry a
+    // missing owner or admit a subsequent provider request.
+    pub(in crate::cell) fn create_cold28(
+        path: &Path,
+        catalog: &mut CellVersionRetentionStoreV3,
+        target: &CellStoreV1,
+        original: CellRetainedShardPlanRequestV1,
+        work: &Path,
+        log: &mut crate::cell::store::Import28,
+    ) -> CellResultV1<Self> {
+        let end = log.end;
+        check(end)?;
+        parent_path(path)?;
+        require(!path.try_exists()?, "cold28 existing output")?;
+        let initial = target.cache_usage()?;
+        require(
+            initial.manifest_rows == 0 && initial.chunk_rows == 0 && initial.logical_bytes == 0,
+            "cold28 target not empty",
+        )?;
+        let temporary = tempfile::tempdir_in(work)?;
+        let staging = temporary.path().join("stage.sqlite");
+        let scratch = CellStoreV1::open(&staging, target.config)?;
+        log.stamp();
+        check(end)?;
+        let height = original.current_height;
+        let candidate = CellRetainedShardPlanV1::build(catalog, &scratch, original, end)?;
+        log.stamp();
+        log.files(&staging, 0)?;
+        let usage = scratch.cache_usage()?;
+        log.counts[13] = usage.manifest_rows;
+        log.counts[14] = usage.chunk_rows;
+        log.counts[15] = usage.logical_bytes;
+        drop(scratch);
+        check(end)?;
+        let reader = CellStoreV1::open_read_only(&staging)?;
+        let all: Vec<_> = candidate
+            .manifests()
+            .iter()
+            .chain(
+                candidate
+                    .chunks()
+                    .iter()
+                    .flat_map(|c| c.slots().iter().map(CellRs46ShardContractV1::manifest)),
+            )
+            .collect();
+        log.stamp();
+        target.import_cold28(&reader, &all, log)?;
+        log.files(&target.path, 4)?;
+        drop(reader);
+        temporary.close()?;
+        log.stamp();
+        check(end)?;
+        target.verify_resume_cache(all.into_iter(), end)?;
+        log.stamp();
+        log.counts[16] = fs::metadata(crate::cell::cache_wal::sidecar(&target.path, "-wal"))?.len();
+        log.counts[17] = fs::metadata(&target.path)?.len();
+        candidate.verify_current_catalog(catalog, height, end)?;
+        log.stamp();
+        check(end)?;
+        let file = Self::persist(path, catalog, candidate, end)?;
+        log.stamp();
+        check(end)?;
+        Ok(file)
+    }
+}
