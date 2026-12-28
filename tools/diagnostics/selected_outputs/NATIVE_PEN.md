@@ -22,7 +22,7 @@ cargo +1.96.0 test --manifest-path "$manifest" --offline --locked --test native_
 cargo +1.96.0 clippy --manifest-path "$manifest" --offline --locked --test native_pen --no-deps -- -D warnings
 ```
 
-The staging tool checks the loader, regenerates the 264-entry inputs, adds a separate target in the disposable tree and reports the identity of all 270 entries. The staging folder, copied loader and build artifacts must stay private. The model files are read at run time. There is no bundled loader, sample data, weight file, training command or automatic download.
+The staging tool checks the loader, regenerates the 264-entry inputs, adds a separate target in the disposable tree and reports the identity of all 271 entries. The staging folder, copied loader and build artifacts must stay private. The model files are read at run time. There is no bundled loader, sample data, weight file, training command or automatic download.
 
 ## Input and operation contracts
 
@@ -46,7 +46,7 @@ All four artifact IDs share the same dataset. The final step reuses the original
 
 All four releases use a single process-local selector. Each model is constructed from the recovered sealed body and readout. The external harness checks the registry generation, predecessor, model and environment before the selector receives a value. An independent cold read is a control and is never installed.
 
-At a switch the harness pauses a real inference after four rows and runs a complete eight-row inference on the newly installed generation. It resumes the old batch after the new one finishes. Four SELECT_NEW records and three SELECT_HELD records must match the corresponding direct-load bytes. A fourth batch is paused during local closure. A new request is denied, the paused output is suppressed, and the harness waits for the readers to leave before submitting the durable withdrawal. It checks local closure again after the registry is reopened. A new process still needs an external admission check.
+At a switch the harness pauses a real inference after four rows and runs a complete eight-row inference on the newly installed generation. It resumes the old batch after the new one finishes. Four SELECT_NEW records and three SELECT_HELD records must match the corresponding direct-load bytes. A fourth batch is paused during local closure. A new request is denied, the paused output is suppressed, and the harness waits for the readers to leave before submitting the durable withdrawal. It checks local closure again after the registry is reopened. A fresh registry reader checks the persisted state before and after withdrawal. External admission remains a separate requirement.
 
 The selector is for immutable in-memory payloads, a single ordered publisher and pure scoring callbacks. Do not put external effects in the callback. A failed registry transaction leaves the local gate closed. It cannot retract a result whose release decision already preceded closure. A receiver would need separate delivery and acknowledgement semantics. The reader limit bounds simultaneously admitted calls. It does not bound preloading memory, outputs retained by a caller or deallocation time.
 
@@ -69,3 +69,11 @@ python3 -ISBO selection_model.py
 ```
 
 The separate Python model counts interleavings of a five-event writer and three named readers with three events each. Rejected requests carry two padding events for a fixed schedule space. With two permits the exact count is 14! / (5! × 6³) = 3,363,360 schedules. Counts in the output are event multiplicities, not observed traffic proportions. The model checks capacity, generation range, terminal drainage and one outcome per request. It abstracts away mutex implementation, payload lifetime details, scheduling fairness, I/O and timeouts. The finite enumeration and the Rust tests provide separate evidence. Neither establishes a formal refinement from the compiled program to the model.
+
+## Fresh-process readback
+
+The native integration command runs a child case in a fresh copy of the test executable. It runs after the fourth publication and again after closing the withdrawal service, before retrying. A pipe supplies 264 bytes comprising public fixture verification settings and a signed anchor. The parent compares both decoded objects against the originals. The child starts with a cleared environment plus the registry directory. It receives no model paths, training samples or private signing material from the parent.
+
+The child uses the original existing-registry reader and checks the current receipt against the supplied anchor. It reads the states of the four predetermined artifact IDs. The parent checks both the process status and the expected counts. The PROCESS_CHECK records must report four eligible and zero revoked at generation four, then zero eligible and four revoked at generation five. The parent explicitly invokes the otherwise ignored child case.
+
+Both readers use the same host and filesystem. This private test pipe is specific to the development fixture. Distributed storage, independent trust and production authorization remain outside this experiment.

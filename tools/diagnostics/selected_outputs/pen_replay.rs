@@ -3,6 +3,7 @@
 mod common;
 mod frozen;
 mod inflight;
+mod reopen;
 mod selection;
 
 use codex_hepta_learning_artifacts::ArtifactKind;
@@ -299,6 +300,7 @@ fn pen_phase_native_on_ten_received_members() {
         view.observation().receipt().head_digest,
         active.head.witness.head_digest
     );
+    reopen::observe(registry.directory.path(), &registry.trust, &active.head);
     reader.close();
     withdraw_and_reopen(&reopened, registry, active, &mut source, &history);
     reader.check_closed();
