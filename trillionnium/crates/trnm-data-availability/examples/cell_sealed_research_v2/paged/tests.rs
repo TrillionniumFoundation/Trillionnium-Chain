@@ -470,34 +470,114 @@ fn paged_research_original_cancellation_is_not_reset_for_cold_reconstruction() {
 }
 
 fn wrapper() -> serde_json::Value {
-    let mut source: serde_json::Value = serde_json::from_str(include_str!(concat!(
+    // Parser-only synthetic source. The historical source-inputs.v2.json and
+    // index.json remain held exact validation paths under R004, not build
+    // inputs. These fixture identities deliberately do not reproduce or
+    // authenticate any historical model, parent, host or retained observation.
+    let pin32 = |label: &str| {
+        hex::encode(Sha256::digest(
+            format!("paged-parser-synthetic-v1:{label}").as_bytes(),
+        ))
+    };
+    let pin64 = |label: &str| {
+        hex::encode(sha2::Sha512::digest(
+            format!("paged-parser-synthetic-v1:{label}").as_bytes(),
+        ))
+    };
+    let worker_sha256 = hex::encode(Sha256::digest(include_bytes!(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/../../../evidence/cell-capacity-release-dc0357-20261109/model/source-inputs.v2.json"
-    )))
-    .unwrap();
-    let index: serde_json::Value = serde_json::from_str(include_str!(concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../../../evidence/cell-capacity-release-dc0357-20261109/model/index.json"
-    )))
-    .unwrap();
-    source["operation"] = json!("42".repeat(32));
-    source["output"] = json!("/unused-paged-research-wire-fixture");
-    let pins = &index["operation_pins"];
+        "/../../../scripts/llm_cell_sealed_worker_v1.py"
+    ))));
+    let entries = |names: &[&str]| -> serde_json::Map<String, serde_json::Value> {
+        names
+            .iter()
+            .map(|name| {
+                (
+                    (*name).to_owned(),
+                    json!({
+                        "path": format!("/ordinary-synthetic-paged-parser/never-opened/{name}"),
+                        "sha256": pin32(name),
+                    }),
+                )
+            })
+            .collect()
+    };
+    let model = entries(&[
+        "base/README.md",
+        "base/config.json",
+        "base/generation_config.json",
+        "base/material-manifest.json",
+        "base/model.safetensors",
+        "base/special_tokens_map.json",
+        "base/tokenizer.json",
+        "base/tokenizer_config.json",
+        "adapter/artifact.safetensors",
+        "adapter/target-contract.json",
+        "adapter/wrapped-adapter.json",
+    ]);
+    let mut environment = entries(&[
+        "formal/pon-nakamoto-v1/contract_wire.py",
+        "formal/pon-nakamoto-v1/llm_adapter_contract.py",
+        "scripts/llm_runtime_pilot.py",
+        "scripts/llm_base_material.py",
+        "scripts/llm_parent_material.py",
+        "scripts/llm_inherited_runtime.py",
+        "scripts/llm_neural_read_worker.py",
+        "scripts/llm_python_runtime_contract.py",
+        "scripts/llm_runtime_rss_diagnostics.py",
+        "scripts/llm_runtime_exit_observation.py",
+        "config/pon/devnet-v1.json",
+        "config/pon/ledger-v1.json",
+        "config/pon/work-profile-v1.json",
+        "config/pon/model-family-v1.json",
+        "config/pon/model-family-smollm2-135m-v1.json",
+        "scripts/llm_cell_sealed_worker_v1.py",
+        "scripts/cell_sealed_bootstrap_v1.py",
+        "runtime/runtime-snapshot.json",
+    ]);
+    environment
+        .get_mut("scripts/llm_cell_sealed_worker_v1.py")
+        .unwrap()["sha256"] = json!(worker_sha256);
+    let grant = json!({"max_connections":64, "max_received_bytes":1u64<<30,
+        "max_sent_bytes":1u64<<30,"max_messages":1_000_000,
+        "max_readback_bytes":512u64<<20,"max_readback_chunks":2048,"max_readback_attempts":1});
+    let total = json!({"max_connections":128, "max_received_bytes":2u64<<30,
+        "max_sent_bytes":2u64<<30,"max_messages":2_000_000,
+        "max_readback_bytes":1024u64<<20,"max_readback_chunks":4096,"max_readback_attempts":2});
+    let manifest_count = model.len() + environment.len();
     json!({
         "schema": "trnm.cell-sealed-paged-research-source.v1",
-        "source": source,
-        "custody": {
-            "schema": "trnm.cell-sealed-paged-custody.v1",
-            "chunks_per_page": 64,
-            "available_slots": [0,2,4,5],
+        "source": {
+            "schema":"trnm.cell-sealed-research-source.v2", "operation":pin32("fresh-operation"),
+            "context":{"family":"synthetic-paged-parser-only", "base":pin32("base"),
+                "parent":pin32("parent"),"tokenizer":pin32("tokenizer"),
+                "layout":pin32("layout"),"runtime":worker_sha256},
+            "environment_generation":1,
+            "network":{"schema":"trnm.cell-sealed-research-network.v2","request_timeout_ms":3000,
+                "total":total,"publisher":grant,"consumer":grant},
+            "snapshot":{"schema":"trnm.cell-sealed-research-snapshot.v2",
+                "model_loader":"sealed-smollm2-dense-v1", "environment_loader":"sealed-python-runtime-snapshot-v1",
+                "tensor_codec":"safetensors-dense-f32-f16-bf16-v1", "quantization":"none",
+                "composition_file":"adapter/target-contract.json", "composition_profile":"sealed-smollm2-parent-lora-v1",
+                "material_profile":"current-contract-v1", "worker_sha256":worker_sha256},
+            "model":model,"environment":environment,
+            "python":{"path":"/ordinary-synthetic-paged-parser/never-opened/python","sha256":pin32("python")},
+            "output":"/ordinary-synthetic-paged-parser/unused-output", "seconds":60,
+            "max_snapshot_bytes":1u64<<20,"runtime_rss_bytes":1u64<<30,"threads":1,
+            "material_profile":"current-contract-v1",
+            "parent":{"generation":1,"operation_id":"synthetic-previous-parent",
+                "contract":pin32("parent-contract"),"adapter":pin32("parent-adapter"),
+                "file_sha256":pin32("parent-file")},
+            "requests":[{"request_id":"synthetic-first","prompt":"parser only"},
+                {"request_id":"synthetic-second","prompt":"another parser-only input"}],
         },
+        "custody": {"schema": "trnm.cell-sealed-paged-custody.v1", "chunks_per_page": 64,
+            "available_slots": [0,2,4,5]},
         "expected": {
-            "previous_operation": pins["operation"],
-            "tcv1": pins["tcv1"], "tcv2": pins["tcv2"], "cts1": pins["cts1"],
-            "bep52_plan": pins["bep52_plan"],
-            "payload_bytes": index["inputs"]["payload_bytes"],
-            "manifest_count": index["inputs"]["manifest_count"],
-            "chunks": index["inputs"]["storage_chunks"],
+            "previous_operation":pin32("previous-operation"),
+            "tcv1":pin64("tcv1"),"tcv2":pin64("tcv2"),"cts1":pin64("cts1"),
+            "bep52_plan":pin64("bep52-plan"),"payload_bytes":65537,
+            "manifest_count":manifest_count,"chunks":manifest_count+1,
         },
     })
 }
@@ -507,6 +587,18 @@ fn paged_research_wrapper_is_explicit_and_old_v2_wire_stays_closed() {
     let raw = wrapper();
     let parsed: super::super::PagedSpec = serde_json::from_value(raw.clone()).unwrap();
     parsed.validate().unwrap();
+    parsed.source.network.validate().unwrap();
+    parsed.source.snapshot.validate().unwrap();
+    assert_eq!(parsed.source.model.len(), 11);
+    assert_eq!(parsed.source.environment.len(), 18);
+    assert!(parsed
+        .source
+        .model
+        .values()
+        .chain(parsed.source.environment.values())
+        .all(|input| input
+            .path
+            .starts_with("/ordinary-synthetic-paged-parser/never-opened")));
     assert!(serde_json::from_value::<super::super::Spec>(raw["source"].clone()).is_ok());
     assert!(serde_json::from_value::<super::super::Spec>(raw.clone()).is_err());
     let mut source = raw["source"].clone();

@@ -365,3 +365,82 @@ fn absent_or_unfinished_rejection_observation_never_claims_a_cache_hit() {
     assert!(!observed.completed);
     assert!(observed.cache.is_none());
 }
+
+#[test]
+fn independent_exact_rejection_cache_never_grants_authority_or_skips_control() {
+    let directory = tempfile::tempdir().unwrap();
+    let clock = crate::ingress::now().unwrap();
+    let settings = Settings::development(Some(clock - 100)).unwrap();
+    let source = Node::open(directory.path(), settings.clone(), 1).unwrap();
+    let valid = source
+        .make(
+            settings.genesis(),
+            vec![],
+            crate::development_public(0).unwrap(),
+            clock - 50,
+            4096,
+        )
+        .unwrap();
+    let mut bad = valid.clone();
+    let offset = 4 + 2 * pon_work::CELLS * 4;
+    let word = u32::from_le_bytes(bad.proof[offset..offset + 4].try_into().unwrap());
+    bad.proof[offset..offset + 4].copy_from_slice(&u32::from(word == 0).to_le_bytes());
+    let mut distinct = bad.clone();
+    let offset = offset + 4;
+    let word = u32::from_le_bytes(distinct.proof[offset..offset + 4].try_into().unwrap());
+    distinct.proof[offset..offset + 4].copy_from_slice(&u32::from(word == 0).to_le_bytes());
+    let mut malformed = bad.clone();
+    malformed.proof.pop();
+    let cache = RejectionCache::new(8, Duration::from_secs(30)).unwrap();
+
+    // No observer or external scheduling authority is needed to verify exact
+    // mathematical refusals. Cancellation and invalid structure cannot create
+    // an exact Product fact for the later complete packet.
+    assert!(verify(valid.clone(), &cache, &mut |_| Ok(()), None).is_ok());
+    assert!(verify(malformed, &cache, &mut |_| Ok(()), None).is_err());
+    let cancelled = verify(
+        bad.clone(),
+        &cache,
+        &mut |_| Err("PUBLIC_REQUEST_CANCELLED".into()),
+        None,
+    );
+    assert!(matches!(cancelled, Err(error) if error.is(crate::ErrorCode::PublicRequestCancelled)));
+    for (packet, expected_tiles) in [
+        (bad.clone(), 512),
+        (bad.clone(), 0),
+        (bad.clone(), 0),
+        (distinct, 512),
+    ] {
+        let mut points = Vec::new();
+        let outcome = verify(
+            packet,
+            &cache,
+            &mut |point| {
+                points.push(point);
+                Ok(())
+            },
+            None,
+        );
+        assert_eq!(outcome.err().unwrap().to_string(), "WORK:Product");
+        assert_eq!(
+            points
+                .iter()
+                .filter(|point| matches!(point, VerificationProgress::TranscriptTile { .. }))
+                .count(),
+            expected_tiles
+        );
+        if expected_tiles == 0 {
+            assert_eq!(points, vec![VerificationProgress::BeforeReplay]);
+        }
+    }
+    let cancelled_hit = verify(
+        bad,
+        &cache,
+        &mut |_| Err("PUBLIC_REQUEST_CANCELLED".into()),
+        None,
+    );
+    assert!(
+        matches!(cancelled_hit, Err(error) if error.is(crate::ErrorCode::PublicRequestCancelled))
+    );
+    assert!(verify(valid, &cache, &mut |_| Ok(()), None).is_ok());
+}

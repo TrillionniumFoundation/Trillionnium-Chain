@@ -13,7 +13,7 @@ impl Node {
     /// A read transaction can hide a foreign WAL commit until it ends. Capture
     /// the live owner before opening that snapshot and compare again after it
     /// is released; otherwise old funding or payment can escape as current.
-    fn native_money_observation_epoch(&self) -> Result<(Hash, u64, i64)> {
+    pub(in crate::store) fn native_money_observation_epoch(&self) -> Result<(Hash, u64, i64)> {
         self.ready()?;
         self.storage_context()?;
         let (block, generation) = self.active()?;
@@ -23,7 +23,10 @@ impl Node {
         Ok((block, generation, data_version))
     }
 
-    fn check_native_money_observation_epoch(&self, expected: (Hash, u64, i64)) -> Result<()> {
+    pub(in crate::store) fn check_native_money_observation_epoch(
+        &self,
+        expected: (Hash, u64, i64),
+    ) -> Result<()> {
         ensure(
             self.native_money_observation_epoch()? == expected,
             "NATIVE_MONEY_OBSERVATION_EPOCH_CHANGED",

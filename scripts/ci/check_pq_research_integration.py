@@ -1749,8 +1749,10 @@ def _git_blob(data: bytes) -> str:
     return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
 
 
-def _check_canonical_provider_contract(root: Path) -> None:
-    """Check real Cargo declarations in addition to their reviewed source pins."""
+def _check_canonical_provider_contract(root: Path, *, expected_provider_version="=0.1.1") -> None:
+    """Check real Cargo declarations; original default provider is fixed."""
+    if expected_provider_version not in ("=0.1.1", "=0.1.3"):
+        raise IntegrityError("unreviewed canonical provider version")
     manifests = {}
     for name in ("trnm-crypto-primitives", "trnm-mvcc-fee", "trnm-pon-node"):
         relative = f"trillionnium/crates/{name}/Cargo.toml"
@@ -1779,7 +1781,7 @@ def _check_canonical_provider_contract(root: Path) -> None:
             raise IntegrityError("canonical provider/default activation contract changed")
         manifests[name] = value
     provider = manifests["trnm-crypto-primitives"].get("dependencies", {}).get("ml-dsa")
-    if (not isinstance(provider, dict) or provider.get("version") != "=0.1.1"
+    if (not isinstance(provider, dict) or provider.get("version") != expected_provider_version
             or provider.get("optional", False) is not False
             or provider.get("default-features") is not False
             or not isinstance(provider.get("features"), list)
@@ -1827,6 +1829,18 @@ def check(root: Path) -> dict:
     # checkout ancestors instead of silently selecting their resolved target.
     root = Path(root).absolute()
     m = _json(root, REL_MANIFEST)
+    return _check_manifest(root, m)
+
+
+def _check_manifest(root: Path, m: dict, *, expected_provider_version="=0.1.1") -> dict:
+    """Shared original validation; default current-v1 entry remains unchanged."""
+    if expected_provider_version not in ("=0.1.1", "=0.1.3"):
+        raise IntegrityError("unreviewed canonical provider version")
+    # Only a separate explicit successor can request the reviewed patch
+    # version; the original default corpus/provider statement remains fixed.
+    native_expected = dict(NATIVE_V2_EXPECTED)
+    if expected_provider_version == "=0.1.3":
+        native_expected["canonical_provider"] = "RustCrypto/ml-dsa-0.1.3"
     if m.get("schema") != "trnm-pq-cross-branch-corpus-v1" or m.get("status") != "research-only-hold-no-go":
         raise IntegrityError("corpus must remain research/HOLD")
     if m.get("parent_profile") != "pon-nakamoto-v1":
@@ -1859,12 +1873,12 @@ def check(root: Path) -> dict:
         raise IntegrityError("superseded PNQ1 native slice cannot select this candidate")
     native = m.get("native_network_owner_slice_v2")
     if (not isinstance(native, dict)
-            or set(native) != set(NATIVE_V2_EXPECTED) | {"evidence"}
+            or set(native) != set(native_expected) | {"evidence"}
             or any(type(native.get(key)) is not type(value) or native.get(key) != value
-                   for key, value in NATIVE_V2_EXPECTED.items())
+                   for key, value in native_expected.items())
             or not NATIVE_REQUIRED_PATHS.issubset(required)):
         raise IntegrityError("canonical PNQ2 bounded-profile contract changed")
-    _check_canonical_provider_contract(root)
+    _check_canonical_provider_contract(root, expected_provider_version=expected_provider_version)
     evidence = native.get("evidence")
     if (type(evidence) is not str
             or not evidence.startswith(("evidence/", "qualification/"))

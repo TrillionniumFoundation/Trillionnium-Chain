@@ -953,3 +953,96 @@ fn native_cli_refuses_writable_symlinked_missing_owner_inputs_and_new_store_crea
         .arg(&claim);
     cli_refusal(run_cli(&mut missing), "missing --cell-expected");
 }
+
+#[test]
+fn ordinary_cell_profile_model_and_foreign_packet_families_fail_closed() {
+    use trnm_data_availability::cell::{CellTensorModelManifestV1, CellVersionManifestV1};
+
+    let (_directory, node) = node(false);
+    let request = admission("tool_proposal");
+    assert_eq!(
+        cell::model_artifact(&request.model).unwrap(),
+        request.before.model_artifact
+    );
+    let retained = expected(&node, &request);
+    let owner = cell::canonical(&request).unwrap();
+    assert_eq!(
+        retained.owner_admission_sha256(),
+        <[u8; 32]>::from(Sha256::digest(&owner))
+    );
+    let mut wrong_pin: [u8; 32] = Sha256::digest(&owner).into();
+    wrong_pin[0] ^= 1;
+    refusal(
+        node.cell_expected_from_owner(node.settings().genesis(), &owner, wrong_pin),
+        "CELL_OWNER_ADMISSION_SHA256",
+    );
+
+    let mut wrong = request.clone();
+    wrong.input_profile = "foreign-input-profile".into();
+    let raw = cell::canonical(&wrong).unwrap();
+    refusal(
+        node.cell_expected_from_owner(node.settings().genesis(), &raw, Sha256::digest(&raw).into()),
+        "CELL_ADMISSION_PROFILE",
+    );
+    let mut wrong = request.clone();
+    wrong.schema = "foreign-owner-schema".into();
+    let raw = cell::canonical(&wrong).unwrap();
+    refusal(
+        node.cell_expected_from_owner(node.settings().genesis(), &raw, Sha256::digest(&raw).into()),
+        "CELL_ADMISSION_PROFILE",
+    );
+
+    // The old public probe used historical heads. Independently authored
+    // zero-valued shapes and isolated one-value mutations exercise the same
+    // profile/range rejection without restoring any historical source data.
+    for (rows, columns) in [(15, 65), (16, 65), (3, 256), (3, 258), (2, 257), (4, 257)] {
+        let mut wrong = request.model.clone();
+        wrong.base = vec![vec![0; columns]; rows];
+        refusal(cell::model_artifact(&wrong), "CELL_MATRIX_SHAPE_OR_RANGE");
+    }
+    for value in [-32768, 32768, i64::MIN, i64::MAX] {
+        for matrix in 0..5 {
+            let mut wrong = request.model.clone();
+            match matrix {
+                0 => wrong.base[0][0] = value,
+                1 => wrong.router[0][0] = value,
+                n => wrong.deltas[n - 2][0][0] = value,
+            }
+            refusal(cell::model_artifact(&wrong), "CELL_MATRIX_SHAPE_OR_RANGE");
+        }
+    }
+    let mut wrong = request.model.clone();
+    wrong.schema = "foreign-model-schema".into();
+    refusal(cell::model_artifact(&wrong), "CELL_MODEL_SCHEMA");
+
+    // Current independently authored Q24 fixtures are foreign to all four
+    // current ordinary Cell parsers, even with an exact externally supplied
+    // byte hash. This does not assert anything about historical packet bytes.
+    let foreign: &[&[u8]] = &[
+        include_bytes!("fixtures/hepta-cell-head-fresh-current-v1/unsigned-parent.json"),
+        include_bytes!("fixtures/hepta-cell-head-fresh-current-v1/unsigned-candidate.json"),
+        include_bytes!("fixtures/hepta-cell-head-fresh-current-v1/unsigned-contract.json"),
+        include_bytes!("fixtures/hepta-cell-head-fresh-current-v1/signed-parent.json"),
+        include_bytes!("fixtures/hepta-cell-head-fresh-current-v1/signed-candidate.json"),
+        include_bytes!("fixtures/hepta-cell-head-fresh-current-v1/signed-contract.json"),
+        include_bytes!("fixtures/hepta-cell-head-fresh-current-v1/unique-parent.json"),
+        include_bytes!("fixtures/hepta-cell-head-fresh-current-v1/unique-candidate.json"),
+        include_bytes!("fixtures/hepta-cell-head-fresh-current-v1/unique-contract.json"),
+    ];
+    for raw in foreign {
+        assert!(serde_json::from_slice::<cell::Model>(raw).is_err());
+        refusal(
+            node.cell_expected_from_owner(
+                node.settings().genesis(),
+                raw,
+                Sha256::digest(raw).into(),
+            ),
+            "CELL_INPUT_SCHEMA",
+        );
+        assert!(CellVersionManifestV1::decode(raw).is_err());
+        assert!(CellTensorModelManifestV1::decode(raw).is_err());
+        let textual_digest = hex::encode(Sha256::digest(raw));
+        assert!(CellVersionManifestV1::decode(textual_digest.as_bytes()).is_err());
+        assert!(CellTensorModelManifestV1::decode(textual_digest.as_bytes()).is_err());
+    }
+}

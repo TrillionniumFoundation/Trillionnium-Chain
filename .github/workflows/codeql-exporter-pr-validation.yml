@@ -1,0 +1,41 @@
+name: CodeQL exporter offline PR validation
+on:
+  pull_request:
+permissions:
+  contents: read
+# The candidate verifier never needs a workflow cache or an API token.
+cache-mode: none
+concurrency:
+  group: codeql-exporter-pr-validation-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  validate-exporter:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPORTER_HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Checkout the exact candidate for offline exporter controls
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPORTER_HEAD }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate candidate exporter without an API token
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPORTER_HEAD" --output "$RUNNER_TEMP/codeql-exporter-source-before.json"
+          bash scripts/project-preflight.sh --audit
+          python3 scripts/test_export_codeql_analysis.py
+          python3 scripts/ci/test_codeql_retention.py
+      - name: Verify unchanged candidate exporter source
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPORTER_HEAD" --output "$RUNNER_TEMP/codeql-exporter-source-after.json"

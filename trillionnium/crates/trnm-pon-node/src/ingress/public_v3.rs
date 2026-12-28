@@ -20,6 +20,8 @@ mod canonical_packet;
 mod growth;
 mod history_response;
 pub(super) mod request_observation;
+#[cfg(test)]
+mod response_signing_tests;
 pub mod scalar_cpu;
 mod work_arithmetic;
 mod work_rejection;
@@ -45,15 +47,13 @@ pub use scalar_cpu::{
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-#[cfg(test)]
-use std::sync::atomic::AtomicU64;
 use std::{
     cell::{Cell, RefCell},
     collections::BTreeMap,
     io::{Read, Write},
     net::{SocketAddr, TcpListener, TcpStream},
     sync::{
-        atomic::{AtomicBool, Ordering},
+        atomic::{AtomicBool, AtomicU64, Ordering},
         mpsc::{self, RecvTimeoutError, TryRecvError, TrySendError},
         Arc, Mutex, OnceLock,
     },
@@ -602,32 +602,31 @@ struct Cookie {
     mac: String,
     signature: String,
 }
+#[derive(Serialize)]
+struct CookieWire<'a> {
+    schema: &'a str,
+    profile: &'a str,
+    network: &'a str,
+    parameters: &'a str,
+    genesis: &'a str,
+    server: &'a str,
+    epoch: &'a str,
+    connection_nonce: &'a str,
+    peer_binding: &'a str,
+    caller: &'a str,
+    client_nonce: &'a str,
+    op: u8,
+    body_len: u32,
+    body_digest: &'a str,
+    bits: u8,
+    lifetime_ms: u64,
+    issued_tick_ms: u64,
+    expires_tick_ms: u64,
+    mac: &'a str,
+    signature: &'a str,
+}
 impl Cookie {
-    fn unsigned(&self) -> Result<Vec<u8>> {
-        // Keep Cookie's ordered JSON representation without cloning its strings.
-        #[derive(Serialize)]
-        struct UnsignedCookie<'a> {
-            schema: &'a str,
-            profile: &'a str,
-            network: &'a str,
-            parameters: &'a str,
-            genesis: &'a str,
-            server: &'a str,
-            epoch: &'a str,
-            connection_nonce: &'a str,
-            peer_binding: &'a str,
-            caller: &'a str,
-            client_nonce: &'a str,
-            op: u8,
-            body_len: u32,
-            body_digest: &'a str,
-            bits: u8,
-            lifetime_ms: u64,
-            issued_tick_ms: u64,
-            expires_tick_ms: u64,
-            mac: &'a str,
-            signature: &'a str,
-        }
+    fn wire(&self) -> CookieWire<'_> {
         // No "..": adding a Cookie field must also revisit this wire view.
         let Self {
             schema,
@@ -648,10 +647,10 @@ impl Cookie {
             lifetime_ms,
             issued_tick_ms,
             expires_tick_ms,
-            mac: _,
-            signature: _,
+            mac,
+            signature,
         } = self;
-        Ok(serde_json::to_vec(&UnsignedCookie {
+        CookieWire {
             schema,
             profile,
             network,
@@ -670,14 +669,20 @@ impl Cookie {
             lifetime_ms: *lifetime_ms,
             issued_tick_ms: *issued_tick_ms,
             expires_tick_ms: *expires_tick_ms,
-            mac: "",
-            signature: "",
-        })?)
+            mac,
+            signature,
+        }
+    }
+    fn unsigned(&self) -> Result<Vec<u8>> {
+        let mut wire = self.wire();
+        wire.mac = "";
+        wire.signature = "";
+        Ok(serde_json::to_vec(&wire)?)
     }
     fn server_message(&self) -> Result<Vec<u8>> {
-        let mut c = self.clone();
-        c.signature.clear();
-        let raw = serde_json::to_vec(&c)?;
+        let mut wire = self.wire();
+        wire.signature = "";
+        let raw = serde_json::to_vec(&wire)?;
         if self.schema == "public-resource-cookie-pq-v4" {
             let mut out = b"TRNM/PoN/PaidHistory/Cookie/PQ/v4\0".to_vec();
             out.extend_from_slice(&sha2::Sha384::digest(&raw));
@@ -1054,22 +1059,54 @@ struct Response {
     signature: String,
 }
 impl Response {
+    fn signing_bytes(&self) -> Result<Vec<u8>> {
+        // Preserve Response's field order and empty signature without cloning
+        // its strings or the bounded response value into a second owned tree.
+        #[derive(Serialize)]
+        struct UnsignedResponse<'a> {
+            schema: &'a str,
+            profile: &'a str,
+            network: &'a str,
+            parameters: &'a str,
+            genesis: &'a str,
+            server: &'a str,
+            cookie_digest: &'a str,
+            request_digest: &'a str,
+            ok: bool,
+            value: &'a Value,
+            signature: &'a str,
+        }
+        // Exhaustive matching makes a new Response field require an explicit
+        // signing-view review instead of silently excluding it from the bytes.
+        let Self {
+            schema,
+            profile,
+            network,
+            parameters,
+            genesis,
+            server,
+            cookie_digest,
+            request_digest,
+            ok,
+            value,
+            signature: _,
+        } = self;
+        Ok(serde_json::to_vec(&UnsignedResponse {
+            schema,
+            profile,
+            network,
+            parameters,
+            genesis,
+            server,
+            cookie_digest,
+            request_digest,
+            ok: *ok,
+            value,
+            signature: "",
+        })?)
+    }
     fn message(&self) -> Result<Vec<u8>> {
-        let mut r = Self {
-            schema: self.schema.clone(),
-            profile: self.profile.clone(),
-            network: self.network.clone(),
-            parameters: self.parameters.clone(),
-            genesis: self.genesis.clone(),
-            server: self.server.clone(),
-            cookie_digest: self.cookie_digest.clone(),
-            request_digest: self.request_digest.clone(),
-            ok: self.ok,
-            value: self.value.clone(),
-            signature: String::new(),
-        };
-        r.signature.clear();
-        let raw = serde_json::to_vec(&r)?;
+        let raw = self.signing_bytes()?;
         if self.schema == "public-protected-response-pq-v4" {
             let mut out = b"TRNM/PoN/PaidHistory/Response/PQ/v4\0".to_vec();
             out.extend_from_slice(&sha2::Sha384::digest(&raw));
@@ -1321,6 +1358,7 @@ struct Task {
     raw_body: Vec<u8>,
     ready_at: Instant,
     backpressure_seen: bool,
+    last_full_generation: Option<u64>,
     deadline: Instant,
     cancelled: Arc<AtomicBool>,
     // Buffered/queued task disposal must free the actual bytes before another
@@ -1330,6 +1368,52 @@ struct Task {
     // Mark task closure only after its resources have actually been released.
     observation: Option<TaskObservation>,
 }
+
+// This tracks publication of capacity changes after actual lane receives.
+// It never admits a task: every enqueue still belongs to SyncSender::try_send.
+// Each existing lane has its own counter; no task, permit or queue is added.
+#[derive(Default)]
+struct QueueDequeueGeneration(AtomicU64);
+impl QueueDequeueGeneration {
+    fn observed(&self) -> Option<u64> {
+        let value = self.0.load(Ordering::Acquire);
+        // Saturation or any worker exit permanently restores ordinary retries.
+        (value != u64::MAX).then_some(value)
+    }
+
+    fn dequeued(&self, reactor: &thread::Thread) {
+        let _ = self
+            .0
+            .fetch_update(Ordering::Release, Ordering::Relaxed, |value| {
+                value.checked_add(1)
+            });
+        // Wake the existing reactor park. Tokens may coalesce or be consumed
+        // elsewhere; this counter persists and the original timed poll remains.
+        reactor.unpark();
+    }
+
+    fn worker_scope<'a>(&'a self, reactor: &'a thread::Thread) -> QueueWorkerGuard<'a> {
+        QueueWorkerGuard {
+            generation: self,
+            reactor,
+        }
+    }
+}
+
+struct QueueWorkerGuard<'a> {
+    generation: &'a QueueDequeueGeneration,
+    reactor: &'a thread::Thread,
+}
+impl Drop for QueueWorkerGuard<'_> {
+    fn drop(&mut self) {
+        // Every return and unwinding path disables stale Full hints. In
+        // particular, a failed lane must still observe a real Disconnected
+        // result rather than retain a request until its deadline.
+        self.generation.0.store(u64::MAX, Ordering::Release);
+        self.reactor.unpark();
+    }
+}
+
 struct Finished {
     id: u64,
     bytes: Result<Vec<u8>>,
@@ -1864,13 +1948,38 @@ fn write_available_observed(
 // Existing body/lane permits own every pending task. Reactor iteration order is
 // connection ID order. Retries preserve the original work and overall deadlines.
 fn enqueue_paid_task(
-    task: Task,
+    task: Box<Task>,
     sender: &mpsc::SyncSender<Task>,
     metrics: &Mutex<PublicMetrics>,
+    dequeues: &QueueDequeueGeneration,
 ) -> Result<Stage> {
+    // This sample MUST precede try_send. Reading it after Full could hide a
+    // dequeue that released capacity between that Full and the later sample.
+    let generation = dequeues.observed();
+    if generation.is_some() && task.last_full_generation == generation {
+        // The caller still checks the original deadline, stop, cancellation
+        // and socket EOF on every pass. Keep the same bounded Task allocation.
+        return Ok(Stage::Enqueue(task));
+    }
     let waited = elapsed_ns(task.ready_at);
     let backpressure_seen = task.backpressure_seen;
-    match sender.try_send(task) {
+    finish_paid_enqueue(
+        sender.try_send(*task),
+        generation,
+        waited,
+        backpressure_seen,
+        metrics,
+    )
+}
+
+fn finish_paid_enqueue(
+    sent: std::result::Result<(), TrySendError<Task>>,
+    generation: Option<u64>,
+    waited: u64,
+    backpressure_seen: bool,
+    metrics: &Mutex<PublicMetrics>,
+) -> Result<Stage> {
+    match sent {
         Ok(()) => {
             let mut m = metrics.lock().map_err(|_| "PUBLIC_METRICS")?;
             m.tasks_enqueued += 1;
@@ -1880,6 +1989,7 @@ fn enqueue_paid_task(
         }
         Err(TrySendError::Full(mut task)) => {
             task.backpressure_seen = true;
+            task.last_full_generation = generation;
             metrics
                 .lock()
                 .map_err(|_| "PUBLIC_METRICS")?
@@ -2499,6 +2609,8 @@ fn serve_public_protected_v3_inner(
     let end = Instant::now() + lifetime;
     let (proof_tx, proof_rx) = mpsc::sync_channel::<Task>(2);
     let (read_tx, read_rx) = mpsc::sync_channel::<Task>(2);
+    let proof_dequeues = QueueDequeueGeneration::default();
+    let read_dequeues = QueueDequeueGeneration::default();
     let proof_rx = Arc::new(Mutex::new(proof_rx));
     let read_rx = Arc::new(Mutex::new(read_rx));
     let (finished_tx, finished_rx) = mpsc::sync_channel::<Finished>(8);
@@ -2527,6 +2639,11 @@ fn serve_public_protected_v3_inner(
             } else {
                 read_rx.clone()
             };
+            let dequeues = if index < 2 {
+                &proof_dequeues
+            } else {
+                &read_dequeues
+            };
             let finished = finished_tx.clone();
             let node = node.clone();
             let metrics = metrics.clone();
@@ -2537,6 +2654,7 @@ fn serve_public_protected_v3_inner(
             let kernel_for_worker = host_kernel.as_ref();
             let reactor_thread = reactor_thread.clone();
             workers.push(scope.spawn(move || -> Result<()> {
+                let _queue_worker = dequeues.worker_scope(&reactor_thread);
                 loop {
                     // Its drop is last in this iteration, after the dequeued
                     // Task, scoped native work, CPU settlement and output handoff.
@@ -2554,6 +2672,9 @@ fn serve_public_protected_v3_inner(
                         .recv_timeout(Duration::from_millis(1));
                     match task {
                         Ok(mut task) => {
+                            // recv has released capacity. Publish before any
+                            // observation, CPU wait, native work or early exit.
+                            dequeues.dequeued(&reactor_thread);
                             _worker_observation = task
                                 .observation
                                 .as_ref()
@@ -3126,14 +3247,17 @@ fn serve_public_protected_v3_inner(
                                 server.validate(&cookie, &settings, true)?;
                                 ensure(
                                     bytes[..4]
-                                        == *pq_identity::solution_magic(server.identity.is_pq())
-                                        && bytes[4..36] == cookie.id()?,
+                                        == *pq_identity::solution_magic(server.identity.is_pq()),
                                     "PUBLIC_SOLUTION",
                                 )?;
+                                // The owned Cookie is immutable for this validation stage.
+                                // Keep the original magic refusal before serializing its id.
+                                let cookie_id = cookie.id()?;
+                                ensure(bytes[4..36] == cookie_id, "PUBLIC_SOLUTION")?;
                                 let nonce = u64::from_le_bytes(
                                     bytes[36..44].try_into().map_err(|_| "PUBLIC_SOLUTION")?,
                                 );
-                                if !winner(cookie.id()?, nonce, server.policy.bits) {
+                                if !winner(cookie_id, nonce, server.policy.bits) {
                                     metrics
                                         .lock()
                                         .map_err(|_| "PUBLIC_METRICS")?
@@ -3150,11 +3274,9 @@ fn serve_public_protected_v3_inner(
                                 if let Some(observation) = &conn.observation {
                                     observation.authenticated_caller(&cookie.caller);
                                 }
-                                if let Err(e) = spent.reserve(
-                                    cookie.id()?,
-                                    cookie.expires_tick_ms,
-                                    server.tick()?,
-                                ) {
+                                if let Err(e) =
+                                    spent.reserve(cookie_id, cookie.expires_tick_ms, server.tick()?)
+                                {
                                     let mut m = metrics.lock().map_err(|_| "PUBLIC_METRICS")?;
                                     if e.is(crate::ErrorCode::PublicTicketReplay) {
                                         m.replay_refusals += 1;
@@ -3302,6 +3424,7 @@ fn serve_public_protected_v3_inner(
                                     raw_body: bytes,
                                     ready_at,
                                     backpressure_seen: false,
+                                    last_full_generation: None,
                                     deadline: conn
                                         .total_deadline
                                         .min(ready_at + Duration::from_millis(WORK_MS)),
@@ -3330,12 +3453,12 @@ fn serve_public_protected_v3_inner(
                                     }
                                     return Err(error);
                                 }
-                                let sender = if mutating_operation(task.cookie.op) {
-                                    &proof_tx
+                                let (sender, dequeues) = if mutating_operation(task.cookie.op) {
+                                    (&proof_tx, &proof_dequeues)
                                 } else {
-                                    &read_tx
+                                    (&read_tx, &read_dequeues)
                                 };
-                                enqueue_paid_task(*task, sender, &metrics)
+                                enqueue_paid_task(task, sender, &metrics, dequeues)
                             }
                             Stage::Await => {
                                 // R2 requires the caller's write half to remain open
@@ -4360,6 +4483,83 @@ mod tests {
         c.mac.clear();
         c.signature.clear();
         Ok(serde_json::to_vec(&c)?)
+    }
+
+    // The former production server-message body remains an independent oracle.
+    // It serializes Cookie's own derive, not the borrowed view under review.
+    fn original_cookie_server_message_clone_oracle(cookie: &Cookie) -> Result<Vec<u8>> {
+        let mut c = cookie.clone();
+        c.signature.clear();
+        let raw = serde_json::to_vec(&c)?;
+        if cookie.schema == "public-resource-cookie-pq-v4" {
+            let mut out = b"TRNM/PoN/PaidHistory/Cookie/PQ/v4\0".to_vec();
+            out.extend_from_slice(&sha2::Sha384::digest(&raw));
+            Ok(out)
+        } else {
+            Ok(hash(b"public-cookie-server-sign-v3", &[&raw]).to_vec())
+        }
+    }
+
+    fn assert_cookie_server_message_matches_clone_oracle(cookie: &Cookie) -> Vec<u8> {
+        let before = serde_json::to_vec(cookie).unwrap();
+        let id_before = cookie.id().unwrap();
+        let expected = original_cookie_server_message_clone_oracle(cookie).unwrap();
+        let actual = cookie.server_message().unwrap();
+        assert_eq!(actual, expected);
+        assert_eq!(serde_json::to_vec(cookie).unwrap(), before);
+        assert_eq!(cookie.id().unwrap(), id_before);
+        actual
+    }
+
+    #[test]
+    fn cookie_server_message_matches_original_clone_and_authenticator_domains() {
+        for schema in ["public-resource-cookie-v3", "public-resource-cookie-pq-v4"] {
+            let mut cookie = cookie_unsigned_encoding_fixture();
+            cookie.schema = schema.to_owned();
+            let baseline = assert_cookie_server_message_matches_clone_oracle(&cookie);
+            let original = serde_json::to_value(&cookie).unwrap();
+            let fields = original.as_object().unwrap();
+            assert_eq!(fields.len(), 20);
+            for (name, value) in fields {
+                let replacements = if value.is_string() {
+                    vec![
+                        json!(""),
+                        json!("\"\\/\n\r\t\u{0}\u{8}\u{c}\u{e9}\u{6f22}\u{1f642}"),
+                        json!("a different nonempty value"),
+                    ]
+                } else {
+                    let max = match name.as_str() {
+                        "op" | "bits" => u64::from(u8::MAX),
+                        "body_len" => u64::from(u32::MAX),
+                        "lifetime_ms" | "issued_tick_ms" | "expires_tick_ms" => u64::MAX,
+                        _ => panic!("unreviewed Cookie scalar field: {name}"),
+                    };
+                    vec![json!(0), json!(max)]
+                };
+                for replacement in replacements {
+                    assert_ne!(&replacement, value, "{name}: control must change the field");
+                    let mut changed = original.clone();
+                    changed[name.as_str()] = replacement;
+                    let changed: Cookie = serde_json::from_value(changed).unwrap();
+                    let actual = assert_cookie_server_message_matches_clone_oracle(&changed);
+                    if name == "signature" {
+                        assert_eq!(actual, baseline, "only signature is omitted");
+                    } else {
+                        assert_ne!(actual, baseline, "{name}: field must remain committed");
+                    }
+                }
+            }
+            for maximum in [false, true] {
+                let mut boundary = cookie.clone();
+                boundary.op = if maximum { u8::MAX } else { 0 };
+                boundary.body_len = if maximum { u32::MAX } else { 0 };
+                boundary.bits = if maximum { u8::MAX } else { 0 };
+                boundary.lifetime_ms = if maximum { u64::MAX } else { 0 };
+                boundary.issued_tick_ms = if maximum { u64::MAX } else { 0 };
+                boundary.expires_tick_ms = if maximum { u64::MAX } else { 0 };
+                assert_cookie_server_message_matches_clone_oracle(&boundary);
+            }
+        }
     }
 
     fn cookie_unsigned_encoding_fixture() -> Cookie {
@@ -5933,44 +6133,56 @@ mod tests {
         let lane_pool = Arc::new(Mutex::new(0));
         let metrics = Mutex::new(PublicMetrics::default());
         let (sender, receiver) = mpsc::sync_channel(2);
+        let dequeues = QueueDequeueGeneration::default();
         let ready_at = Instant::now();
         let deadline = ready_at + Duration::from_millis(WORK_MS);
-        let make_task = |id| Task {
-            observation: None,
-            _permit: BufferPermit::acquire(body_pool.clone(), 3, MAX_PAID_BODY_BYTES).unwrap(),
-            _lane_permit: Arc::new(PaidLanePermit {
-                _global: BufferPermit::acquire(lane_pool.clone(), 1, MAX_READ_GRANTS).unwrap(),
-                _caller: None,
-            }),
-            id,
-            cookie: cookie.clone(),
-            raw_body: serde_json::to_vec(&Request::Head).unwrap(),
-            ready_at,
-            backpressure_seen: false,
-            deadline,
-            cancelled: Arc::new(AtomicBool::new(false)),
+        let make_task = |id| {
+            Box::new(Task {
+                observation: None,
+                _permit: BufferPermit::acquire(body_pool.clone(), 3, MAX_PAID_BODY_BYTES).unwrap(),
+                _lane_permit: Arc::new(PaidLanePermit {
+                    _global: BufferPermit::acquire(lane_pool.clone(), 1, MAX_READ_GRANTS).unwrap(),
+                    _caller: None,
+                }),
+                id,
+                cookie: cookie.clone(),
+                raw_body: serde_json::to_vec(&Request::Head).unwrap(),
+                ready_at,
+                backpressure_seen: false,
+                last_full_generation: None,
+                deadline,
+                cancelled: Arc::new(AtomicBool::new(false)),
+            })
         };
         assert!(matches!(
-            enqueue_paid_task(make_task(1), &sender, &metrics).unwrap(),
+            enqueue_paid_task(make_task(1), &sender, &metrics, &dequeues).unwrap(),
             Stage::Await
         ));
         assert!(matches!(
-            enqueue_paid_task(make_task(2), &sender, &metrics).unwrap(),
+            enqueue_paid_task(make_task(2), &sender, &metrics, &dequeues).unwrap(),
             Stage::Await
         ));
         let mut task = make_task(3);
         for _ in 0..4 {
-            let Stage::Enqueue(pending) = enqueue_paid_task(task, &sender, &metrics).unwrap()
+            let Stage::Enqueue(pending) =
+                enqueue_paid_task(task, &sender, &metrics, &dequeues).unwrap()
             else {
                 panic!("full channel must retain paid task");
             };
             assert_eq!(pending.deadline, deadline);
             assert_eq!(pending.ready_at, ready_at);
             assert!(pending.backpressure_seen);
+            assert_eq!(pending.last_full_generation, Some(0));
             assert_eq!(*body_pool.lock().unwrap(), 9);
             assert_eq!(*lane_pool.lock().unwrap(), 3);
-            task = *pending;
+            task = pending;
         }
+        task.cancelled.store(true, Ordering::Release);
+        assert!(
+            task_alive(task.deadline, &AtomicBool::new(false), &task.cancelled)
+                .unwrap_err()
+                .is(crate::ErrorCode::PublicRequestCancelled)
+        );
         drop(task);
         assert_eq!(*body_pool.lock().unwrap(), 6);
         assert_eq!(*lane_pool.lock().unwrap(), 2);
@@ -5978,8 +6190,196 @@ mod tests {
         drop(receiver.try_recv().unwrap());
         assert_eq!(*body_pool.lock().unwrap(), 0);
         assert_eq!(*lane_pool.lock().unwrap(), 0);
-        assert_eq!(metrics.lock().unwrap().queue_backpressure_events, 4);
+        // Only the first retry actually finds Full. Subsequent passes retain
+        // the same paid task without inventing channel attempts or changing
+        // any deadline or permit ownership.
+        assert_eq!(metrics.lock().unwrap().queue_backpressure_events, 1);
         assert_eq!(metrics.lock().unwrap().queue_refusals, 0);
+    }
+
+    struct PaidQueueTasks {
+        cookie: Cookie,
+        body_pool: Arc<Mutex<usize>>,
+        lane_pool: Arc<Mutex<usize>>,
+        ready_at: Instant,
+    }
+    impl PaidQueueTasks {
+        fn new() -> Self {
+            let settings = Settings::development(Some(1)).unwrap();
+            Self {
+                cookie: server()
+                    .cookie(&settings, hello(2, 1), "127.0.0.1:1".parse().unwrap())
+                    .unwrap(),
+                body_pool: Arc::new(Mutex::new(0)),
+                lane_pool: Arc::new(Mutex::new(0)),
+                ready_at: Instant::now(),
+            }
+        }
+        fn task(&self, id: u64) -> Box<Task> {
+            Box::new(Task {
+                id,
+                cookie: self.cookie.clone(),
+                raw_body: serde_json::to_vec(&Request::Head).unwrap(),
+                ready_at: self.ready_at,
+                backpressure_seen: false,
+                last_full_generation: None,
+                deadline: self.ready_at + Duration::from_millis(WORK_MS),
+                cancelled: Arc::new(AtomicBool::new(false)),
+                _permit: BufferPermit::acquire(self.body_pool.clone(), 3, MAX_PAID_BODY_BYTES)
+                    .unwrap(),
+                _lane_permit: Arc::new(PaidLanePermit {
+                    _global: BufferPermit::acquire(self.lane_pool.clone(), 1, MAX_READ_GRANTS)
+                        .unwrap(),
+                    _caller: None,
+                }),
+                observation: None,
+            })
+        }
+        fn assert_released(&self) {
+            assert_eq!(*self.body_pool.lock().unwrap(), 0);
+            assert_eq!(*self.lane_pool.lock().unwrap(), 0);
+        }
+    }
+
+    #[test]
+    fn queue_dequeue_between_full_and_retention_does_not_hide_released_capacity() {
+        let tasks = PaidQueueTasks::new();
+        let metrics = Mutex::new(PublicMetrics::default());
+        let dequeues = QueueDequeueGeneration::default();
+        let (sender, receiver) = mpsc::sync_channel(2);
+        for id in 1..=2 {
+            assert!(matches!(
+                enqueue_paid_task(tasks.task(id), &sender, &metrics, &dequeues).unwrap(),
+                Stage::Await
+            ));
+        }
+        let task = tasks.task(3);
+        let deadline = task.deadline;
+        let generation = dequeues.observed();
+        let waited = elapsed_ns(task.ready_at);
+        let sent = sender.try_send(*task);
+        assert!(matches!(&sent, Err(TrySendError::Full(_))));
+        // Exact race: a real receive frees capacity after Full but before the
+        // reactor retains that result. Retention must save the PRE-send sample.
+        let first = receiver.try_recv().unwrap();
+        assert_eq!(first.id, 1);
+        drop(first);
+        dequeues.dequeued(&thread::current());
+        let Stage::Enqueue(pending) =
+            finish_paid_enqueue(sent, generation, waited, false, &metrics).unwrap()
+        else {
+            panic!("Full must retain the original task");
+        };
+        assert_eq!(pending.last_full_generation, Some(0));
+        assert_eq!(dequeues.observed(), Some(1));
+        assert_eq!(pending.deadline, deadline);
+        assert!(matches!(
+            enqueue_paid_task(pending, &sender, &metrics, &dequeues).unwrap(),
+            Stage::Await
+        ));
+        for id in 2..=3 {
+            let task = receiver.try_recv().unwrap();
+            assert_eq!(task.id, id);
+            assert_eq!(task.deadline, deadline);
+            drop(task);
+        }
+        tasks.assert_released();
+        let m = metrics.lock().unwrap();
+        assert_eq!(m.tasks_enqueued, 3);
+        assert_eq!(m.enqueued_after_backpressure, 1);
+        assert_eq!(m.queue_backpressure_events, 1);
+    }
+
+    #[test]
+    fn queue_full_hint_is_lane_local_and_worker_exit_restores_disconnected() {
+        for panic_worker in [false, true] {
+            let tasks = PaidQueueTasks::new();
+            let metrics = Mutex::new(PublicMetrics::default());
+            let dequeues = QueueDequeueGeneration::default();
+            let other_lane = QueueDequeueGeneration::default();
+            let (sender, receiver) = mpsc::sync_channel(2);
+            for id in 1..=2 {
+                assert!(matches!(
+                    enqueue_paid_task(tasks.task(id), &sender, &metrics, &dequeues).unwrap(),
+                    Stage::Await
+                ));
+            }
+            let Stage::Enqueue(task) =
+                enqueue_paid_task(tasks.task(3), &sender, &metrics, &dequeues).unwrap()
+            else {
+                panic!("full channel must retain task");
+            };
+            let allocation = &*task as *const Task;
+            other_lane.dequeued(&thread::current());
+            let Stage::Enqueue(task) =
+                enqueue_paid_task(task, &sender, &metrics, &dequeues).unwrap()
+            else {
+                panic!("another lane cannot release this capacity");
+            };
+            assert_eq!(&*task as *const Task, allocation);
+            assert_eq!(metrics.lock().unwrap().queue_backpressure_events, 1);
+            // A new request has no prior Full result and still tries the real
+            // sender; the hint never changes another request's admission.
+            let fresh = enqueue_paid_task(tasks.task(4), &sender, &metrics, &dequeues).unwrap();
+            assert!(matches!(&fresh, Stage::Enqueue(_)));
+            assert_eq!(metrics.lock().unwrap().queue_backpressure_events, 2);
+            drop(fresh);
+
+            let reactor = thread::current();
+            let worker = thread::scope(|scope| {
+                scope
+                    .spawn(|| {
+                        let _worker = dequeues.worker_scope(&reactor);
+                        drop(receiver);
+                        if panic_worker {
+                            panic!("queue worker exits while a Full hint is retained");
+                        }
+                    })
+                    .join()
+            });
+            assert_eq!(worker.is_err(), panic_worker);
+            assert_eq!(dequeues.observed(), None);
+            assert_eq!(
+                enqueue_paid_task(task, &sender, &metrics, &dequeues)
+                    .err()
+                    .unwrap()
+                    .to_string(),
+                "PUBLIC_QUEUE_CLOSED"
+            );
+            tasks.assert_released();
+        }
+    }
+
+    #[test]
+    fn queue_dequeue_generation_saturation_disables_hints_without_wrapping() {
+        let tasks = PaidQueueTasks::new();
+        let metrics = Mutex::new(PublicMetrics::default());
+        let dequeues = QueueDequeueGeneration(AtomicU64::new(u64::MAX - 1));
+        let (sender, receiver) = mpsc::sync_channel(2);
+        for id in 1..=2 {
+            assert!(matches!(
+                enqueue_paid_task(tasks.task(id), &sender, &metrics, &dequeues).unwrap(),
+                Stage::Await
+            ));
+        }
+        let Stage::Enqueue(task) =
+            enqueue_paid_task(tasks.task(3), &sender, &metrics, &dequeues).unwrap()
+        else {
+            panic!("full channel must retain task");
+        };
+        assert_eq!(task.last_full_generation, Some(u64::MAX - 1));
+        drop(receiver.try_recv().unwrap());
+        dequeues.dequeued(&thread::current());
+        assert_eq!(dequeues.observed(), None);
+        assert!(matches!(
+            enqueue_paid_task(task, &sender, &metrics, &dequeues).unwrap(),
+            Stage::Await
+        ));
+        drop(receiver.try_recv().unwrap());
+        dequeues.dequeued(&thread::current());
+        assert_eq!(dequeues.observed(), None);
+        drop(receiver);
+        tasks.assert_released();
     }
 
     fn wait_for_released_pool(pool: &Mutex<usize>) -> bool {
@@ -6031,6 +6431,7 @@ mod tests {
             raw_body,
             ready_at,
             backpressure_seen: false,
+            last_full_generation: None,
             deadline: ready_at + Duration::from_millis(WORK_MS),
             cancelled: Arc::new(AtomicBool::new(true)),
             observation: Some(record),
@@ -6260,6 +6661,7 @@ mod tests {
                     raw_body: raw_body.clone(),
                     ready_at,
                     backpressure_seen: false,
+                    last_full_generation: None,
                     deadline: ready_at + Duration::from_millis(WORK_MS),
                     cancelled: Arc::new(AtomicBool::new(true)),
                     _permit: BufferPermit::acquire(
@@ -7798,7 +8200,7 @@ mod tests {
             PublicPolicy::new(8, Duration::from_secs(2)).unwrap()
         );
         assert_eq!((server.policy.bits, server.policy.lifetime_ms), (8, 2000));
-        // Preserve exact r10-r15, r18 and r19 signed predecessor inputs;
+        // Preserve exact r10-r15, r18, r19 and alternative candidate inputs;
         // combined r20 rejects them under the unchanged current signature checks.
         assert_eq!(scalar_cpu::COMPLETION_WORK_CAPACITY, 4096);
         for (bits, current_profile, historical_r19, predecessor_profiles) in [
@@ -7814,6 +8216,9 @@ mod tests {
                     "98db0a0a3cf84367cc62b293ace125ecfed37798b45c74e1382c9e625d3955b0",
                     "0d262ab290e74fa827b89bf11b581053eff9c347d54f511899315d4362febadc",
                     "099c63fdd9a5feedd83dea1e681bcf35fa4ce219338df81a46c621ee5f5c028a",
+                    "af19bd40e20d1ad8f9ab010c6b40bd26e38a2dfff8105d1af2c92a2b8dcd8a94",
+                    "f42c4a65fe07c39b2ec4349231742f20714f4d9b0c12842ff6cb30cdb2e04748",
+                    "eac3a96f115592a98d5ebea84ef80b7752f8abbc4270ef7cc6d1e4050510505e",
                 ],
             ),
             (
@@ -7828,6 +8233,9 @@ mod tests {
                     "0b32dc1c5cb3cd32f127792c2437a7e06afdee24dfd145e6c147ae9effc93973",
                     "1141ff9f730ab723f9499215ae7396ef3c26020973c8ab345179bd78b31da9e7",
                     "fbd012278826496785fbd166d2d920ffa70a3491e52ddf2c9211d782357f9c35",
+                    "ef1e7166720901dc7ff6747823fc6c379702acf2e794ce2982e4fbb22492336a",
+                    "1f45524fae91b3d13fc9bed2c27a48fc0e0c4e943db6f8dc3724bdd6a0dd30be",
+                    "559547f1aa93a3d6aa24399f4e2d7c9fd62926778e459eada7c488f5387bceea",
                 ],
             ),
             (
@@ -7842,6 +8250,9 @@ mod tests {
                     "56f683ca9a56a872747f58899c2734763303ad547cabf88d24a18c3994517d15",
                     "dfdba7a8bfc98ff3019425222a7d66d1e7d75dd164fad5eda3d9a54d61e5e5ce",
                     "a589532b416e0d35273235ec692cf47040edf182df2121702c1b237c8cff52e7",
+                    "9eb8b90a2b797a4cce6c35eb3da0dfe3eec6f125b076c353301b2d82ed9d9377",
+                    "2b6312e818992d9d323e457eb350824bcaa0f32162f565f336cf0a90fd983fc6",
+                    "49613f580225a1696c484d45721c8e5c9a342557df434b9d33a020c86e3add0b",
                 ],
             ),
         ] {

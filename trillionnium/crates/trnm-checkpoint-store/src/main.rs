@@ -1,18 +1,23 @@
+#[cfg(unix)]
 use std::{env, ffi::OsString, path::PathBuf, process::ExitCode};
 
+#[cfg(unix)]
 use trnm_checkpoint_store::{
     read_external_journal_checkpoint_v1, run_daemon, run_daemon_with_external_checkpoint,
     write_new_external_journal_checkpoint_v1, UnixExternalCheckpointStoreV2,
 };
 
+#[cfg(unix)]
 mod node_commit_ledger_v1;
 
+#[cfg(unix)]
 use node_commit_ledger_v1::{
     read_checkpoint_file_v1, NodeCommitConvergenceV1, NodeCommitLedgerV1,
     NODE_COMMIT_LEDGER_EXACT_SOURCE_OR_TARGET_V1, NODE_COMMIT_LEDGER_IMPLEMENTED_V1,
     NODE_COMMIT_LEDGER_PRODUCTION_ACTIVATION_V1,
 };
 
+#[cfg(unix)]
 fn usage() -> ! {
     eprintln!(
         "usage:\n  trnm-external-node-checkpoint-v2 register-new <socket-path> <log-path>\n  trnm-external-node-checkpoint-v2 reopen <socket-path> <log-path> <independently-retained-journal-checkpoint-bin>\n  trnm-external-node-checkpoint-v2 journal-checkpoint <live-socket-path> <new-export-bin>\n  trnm-external-node-checkpoint-v2 ledger-init <ledger-dir> <anchor-checkpoint-bin>\n  trnm-external-node-checkpoint-v2 ledger-advance <ledger-dir> <source-checkpoint-bin> <target-checkpoint-bin>\n  trnm-external-node-checkpoint-v2 ledger-resolve <ledger-dir> <source-checkpoint-bin> <target-checkpoint-bin>\nRecovery never derives an expected checkpoint from the local journal or its sibling head."
@@ -20,15 +25,18 @@ fn usage() -> ! {
     std::process::exit(64);
 }
 
+#[cfg(unix)]
 fn fail(error: impl std::fmt::Display) -> ExitCode {
     eprintln!("external node-checkpoint authority failed: {error}");
     ExitCode::from(1)
 }
 
+#[cfg(unix)]
 fn next_path(args: &mut impl Iterator<Item = OsString>) -> PathBuf {
     args.next().map(PathBuf::from).unwrap_or_else(|| usage())
 }
 
+#[cfg(unix)]
 fn main() -> ExitCode {
     let _candidate_contract = (
         NODE_COMMIT_LEDGER_IMPLEMENTED_V1,
@@ -184,6 +192,7 @@ fn main() -> ExitCode {
     }
 }
 
+#[cfg(unix)]
 fn hex_digest(bytes: [u8; 32]) -> String {
     const HEX: &[u8; 16] = b"0123456789abcdef";
     let mut output = String::with_capacity(64);
@@ -192,4 +201,10 @@ fn hex_digest(bytes: [u8; 32]) -> String {
         output.push(char::from(HEX[usize::from(byte & 0x0f)]));
     }
     output
+}
+
+#[cfg(not(unix))]
+fn main() -> std::process::ExitCode {
+    eprintln!("external node-checkpoint authority requires Unix private storage and sockets");
+    std::process::ExitCode::FAILURE
 }

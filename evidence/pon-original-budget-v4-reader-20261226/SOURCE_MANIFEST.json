@@ -1,0 +1,88 @@
+{
+  "current_gate_changed": false,
+  "deterministic_controls": {
+    "executed": 46,
+    "exit_status": 0,
+    "failed": 0,
+    "logs": {
+      "reader-controls.stderr": {
+        "bytes": 7935,
+        "sha256": "03c8f363ceec6eabfe11437a1037f18f47a01154e40f39c5b4ce6cd29041d34b"
+      },
+      "reader-controls.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "native_counterexamples_reexecuted": false,
+  "original_controlled_subjects": {
+    "budget-before-v3": "270eb51919d9b02e3962ffab5140ccffbbbb1470",
+    "pool-before-v3": "e6c530ccd3edd035892870315877ae9adfff7e23",
+    "pool-scan-before-v2": "d84b9e0af0943c1f779b432589e31ca58db3364f"
+  },
+  "original_source_commit": "f0d83857515d28cfb158426523d47f4753d8b8ea",
+  "original_source_tree": "0bde7de5cfce134c8c474a9513ad3a8f6ee8c4fa",
+  "production_activation": false,
+  "schema": "trnm-historical-budget-control-reader-retention-v1",
+  "scope": "exact historical source reader and deterministic parser/runner controls only; not the current required gate or current native qualification",
+  "sources": [
+    {
+      "bytes": 3902,
+      "original_blob": "7db3783f96580a352ae15fce725dc20129f3a636",
+      "original_mode": "100644",
+      "original_path": ".github/workflows/pon-budget-controls.yml",
+      "retained_path": "source-tree/.github/workflows/pon-budget-controls.yml",
+      "sha256": "a1de1e923ab3cf5742ec25025be929c339400c421c7c9583c2922dfe546a25c6"
+    },
+    {
+      "bytes": 47782,
+      "original_blob": "16a3cf78e6a948753df0eac6067123ee5e79bc23",
+      "original_mode": "100644",
+      "original_path": "scripts/ci/run_pon_budget_controls.py",
+      "retained_path": "source-tree/scripts/ci/run_pon_budget_controls.py",
+      "sha256": "73c94e18183ee77a5322a6ed104be03b1dfb9207cb40bef694868427b781b596"
+    },
+    {
+      "bytes": 63066,
+      "original_blob": "c15f727023a7dd6260675a91b4409aebb927d5a8",
+      "original_mode": "100644",
+      "original_path": "scripts/ci/test_pon_budget_controls.py",
+      "retained_path": "source-tree/scripts/ci/test_pon_budget_controls.py",
+      "sha256": "8f0d65d352e51ef156c5404da98aec39cd026e1c19db2a53756ae527eff7f19d"
+    },
+    {
+      "bytes": 2928,
+      "original_blob": "277137b9e6ced74e9ec81061040ebfbb3949ffaf",
+      "original_mode": "100644",
+      "original_path": "scripts/ci/check_required_native_test.py",
+      "retained_path": "source-tree/scripts/ci/check_required_native_test.py",
+      "sha256": "6f211d1a23521e9960df94ebd6de63c6c9733489d795eb7d2d4eaac1b790db28"
+    },
+    {
+      "bytes": 18571,
+      "original_blob": "2e633556e2b6f5cc4278491d5c4c8edf437fab81",
+      "original_mode": "100644",
+      "original_path": "scripts/ci/replay_pinned_native.py",
+      "retained_path": "source-tree/scripts/ci/replay_pinned_native.py",
+      "sha256": "d14d2f61ab98bb30b5932530437064dce5d3a330c05a9530988fe776cefea44a"
+    },
+    {
+      "bytes": 11231,
+      "original_blob": "c775290c138c3b41a32e654f56ed5cbe9acec3ee",
+      "original_mode": "100644",
+      "original_path": "scripts/ci/verify_ci_source.py",
+      "retained_path": "source-tree/scripts/ci/verify_ci_source.py",
+      "sha256": "0ddfd07719eae98913348c82b06d3e4522d721c353d9b01d6deac0dfda619946"
+    },
+    {
+      "bytes": 8536,
+      "original_blob": "2a41c8cf8e1cd781a604f6fcaf43ade17c42e2cc",
+      "original_mode": "100644",
+      "original_path": "trillionnium/crates/trnm-pon-node/src/pool_reconcile_control_tests.rs",
+      "retained_path": "source-tree/trillionnium/crates/trnm-pon-node/src/pool_reconcile_control_tests.rs",
+      "sha256": "b732a3c613f6da0d73f84c7e345d390bfaa357fa337af001d2c4ed68afd6a197"
+    }
+  ],
+  "whole_business_liveness_qualified": false
+}

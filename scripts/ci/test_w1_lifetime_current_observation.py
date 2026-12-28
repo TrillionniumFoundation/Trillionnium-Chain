@@ -27,7 +27,7 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        for name in [current.LEGACY, current.CONTRACT, *self.sources]:
+        for name in [current.LEGACY, current.PREVIOUS_CONTRACT, current.CONTRACT, *self.sources]:
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, target)
@@ -83,11 +83,11 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
         ])
         self.assertEqual(len(self.sources), 20)
         lock = next(row for row in self.contract['sources'] if row['path'] == 'trillionnium/Cargo.lock')
-        self.assertEqual(lock['bytes'], 42127)
+        self.assertEqual(lock['bytes'], 41856)
         self.assertEqual(lock['historical_sha256'], '05cce83ab22c3085ff18ba8107b28bed70349fa56176784eab033897c282216c')
-        self.assertEqual(lock['current_sha256'], '86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e')
+        self.assertEqual(lock['current_sha256'], 'b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc')
         self.assertEqual(self.contract['sources'][7]['current_sha256'],
-                         '9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820')
+                         'a3fc532afc98ca0e95d3a48da43e261350e1b2f120d7780b252be74e448ce7a4')
         self.assertEqual(self.contract['sources'][7]['historical_sha256'],
                          'b712a86b9997a098df5e8257f309d22445b2c749c9aa474457e958a0f65f5153')
 
@@ -108,6 +108,82 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256((ROOT / current.CONTRACT).read_bytes()).hexdigest(),
                          current.CONTRACT_SHA256)
         self.assertNotEqual(current.CURRENT, current.HISTORICAL)
+
+    def test_preceding_current_lifetime_map_is_independently_frozen(self):
+        raw = (ROOT / current.PREVIOUS_CONTRACT).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         'ea0f8e2a0c82a01c0601e627cf64d8df34682457904fb00a65639138a0be46fa')
+        previous = json.loads(raw)
+        self.assertEqual(len(previous['sources']), 20)
+        old_lock = next(row for row in previous['sources'] if row['path'] == 'trillionnium/Cargo.lock')
+        self.assertEqual((old_lock['bytes'], old_lock['current_sha256']),
+                         (42127, '86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e'))
+        expected = {
+            'trillionnium/Cargo.lock': (41856, 'b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc'),
+            'trillionnium/crates/trnm-crypto-primitives/Cargo.toml': (1016, '2a943d4159486f381a61ae7f8f360cd319bd609675145f2c3ce1006690051209'),
+            'trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs': (106379, '7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4'),
+            'trillionnium/crates/trnm-pon-node/src/store.rs': (396551, 'a3fc532afc98ca0e95d3a48da43e261350e1b2f120d7780b252be74e448ce7a4'),
+        }
+        rows = {row['path']: row for row in self.contract['sources']}
+        self.assertEqual(set(expected), current.CURRENT_SOURCE_CONTINUATION_PATHS)
+        for path, pin in expected.items():
+            self.assertEqual((rows[path]['bytes'], rows[path]['current_sha256']), pin)
+
+    def test_preceding_current_lifetime_map_mutation_refuses(self):
+        path = self.root / current.PREVIOUS_CONTRACT
+        path.write_bytes(path.read_bytes() + b'\n')
+        with self.assertRaisesRegex(ValueError, 'preceding current lifetime source contract changed'):
+            current.load(self.root)
+
+    def test_each_current_lifetime_continuation_path_mutation_refuses(self):
+        for name in sorted(current.CURRENT_SOURCE_CONTINUATION_PATHS):
+            with self.subTest(path=name):
+                path = self.root / name
+                original = path.read_bytes()
+                try:
+                    path.write_bytes(original + b'\n')
+                    with self.assertRaises((ValueError, OSError)):
+                        current.load(self.root)
+                finally:
+                    path.write_bytes(original)
+
+    def test_current_survey_preserves_original_exact_anchors(self):
+        historical = (ROOT / current.LEGACY).read_text()
+        selected = (ROOT / 'scripts/w1_lifetime_current_observation.py').read_text()
+        section = lambda text: text.split('    anchors = (', 1)[1].split('    observations = {}', 1)[0]
+        self.assertEqual(section(historical), section(selected))
+        result = current.report(self.root)
+        self.assertEqual(result['selected_source_survey']['canonical_signature']['crate_version'], '0.1.3')
+        self.assertEqual(result['selected_source_survey']['canonical_signature']['crate_checksum'],
+                         '38e28827319205698f363692c269e81a627ed8a4817b0e2e94e26a062c39614f')
+
+    def test_current_provider_does_not_accept_old_version_or_other_checksum(self):
+        for before, after in ((b'version = "0.1.3"', b'version = "0.1.1"'),
+                              (b'38e28827319205698f363692c269e81a627ed8a4817b0e2e94e26a062c39614f', b'0' * 64)):
+            with self.subTest(after=after):
+                sources, pins = dict(self.sources), dict(self.pins)
+                path = 'trillionnium/Cargo.lock'
+                raw = sources[path]
+                # Replace only the exact selected provider record/version, not other crates.
+                if before.startswith(b'version'):
+                    before = b'name = "ml-dsa"\n' + before
+                    after = b'name = "ml-dsa"\n' + after
+                self.assertEqual(raw.count(before), 1)
+                sources[path] = raw.replace(before, after, 1)
+                pins[path] = hashlib.sha256(sources[path]).hexdigest()
+                with self.assertRaisesRegex(ValueError, 'current locked ML-DSA graph'):
+                    current.current_source_survey(self.legacy, sources, pins)
+
+    def test_current_provider_feature_change_refuses_even_with_rebound_test_pin(self):
+        sources, pins = dict(self.sources), dict(self.pins)
+        path = 'trillionnium/crates/trnm-crypto-primitives/Cargo.toml'
+        raw = sources[path]
+        before = b'features = ["alloc", "zeroize"]'
+        self.assertEqual(raw.count(before), 1)
+        sources[path] = raw.replace(before, b'features = ["alloc"]')
+        pins[path] = hashlib.sha256(sources[path]).hexdigest()
+        with self.assertRaisesRegex(ValueError, 'current reviewed ML-DSA provider features'):
+            current.current_source_survey(self.legacy, sources, pins)
 
     def test_ledger_arithmetic_and_input_semantics_are_not_rewritten(self):
         raw = self.legacy.template()

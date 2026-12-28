@@ -14,6 +14,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pon_public_v3_phase_read as reader
 from test_pon_public_v3_policy_read import arithmetic_observation as arithmetic_policy, observation
+from test_pon_history_kernel_cpu_observation import KernelCpuReadbackControls
 
 
 def record():

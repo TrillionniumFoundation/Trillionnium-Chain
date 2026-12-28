@@ -595,6 +595,7 @@ impl PayloadReplayStoreV1 {
         path: impl AsRef<Path>,
         namespace: PayloadReplayNamespaceV1,
     ) -> Result<Self, PayloadReplayErrorV1> {
+        crate::require_private_storage_platform()?;
         let path = path.as_ref().to_path_buf();
         let (directory, parent) = private_parent(&path)?;
         let directory_identity =
@@ -1805,6 +1806,8 @@ pub(crate) fn set_private_mode(file: &File) -> Result<(), PayloadReplayErrorV1> 
 }
 
 pub(crate) fn set_private_mode_options(options: &mut OpenOptions) {
+    #[cfg(not(unix))]
+    let _ = options;
     #[cfg(unix)]
     {
         options.mode(PRIVATE_MODE_V1);

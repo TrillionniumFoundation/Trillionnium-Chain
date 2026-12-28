@@ -496,6 +496,69 @@ fn tcp_metadata_payload_complete_cas_resume_and_same_byte_dedup() {
 }
 
 #[test]
+fn tcp_repeated_uncached_chunk_references_count_actual_downloaded_objects() {
+    let mut bytes = vec![b'A'; 3 * 16_384];
+    bytes.extend([b'B'; 97]);
+    let (dir, path, manifest, binding) = fixture(&bytes);
+    assert_eq!(manifest.chunks().len(), 4);
+    assert_eq!(manifest.chunks()[0], manifest.chunks()[1]);
+    assert_eq!(manifest.chunks()[1], manifest.chunks()[2]);
+    let consumer = CellStoreV1::open(&dir.path().join("consumer"), config()).unwrap();
+    let (address, server) = start_seed(&path, &binding);
+    let mut budget = session();
+    let deadline = budget.deadline();
+    let report = fetch_cell_bep52(
+        &consumer,
+        &binding,
+        &[address],
+        *b"-CT0001-read-peer001",
+        &mut budget,
+    )
+    .unwrap();
+    server.join().unwrap();
+
+    // Three logical references share one transferred object. The short final
+    // chunk is a second object; wire framing is accounted by the session.
+    assert_eq!(report.payload_bytes, bytes.len() as u64);
+    assert_eq!(report.cached_chunks, 0);
+    assert_eq!(report.downloaded_bytes, 16_384 + 97);
+    assert_eq!(report.downloaded_chunks, 2);
+    assert_eq!(consumer.cache_usage().unwrap().chunk_rows, 2);
+    assert_eq!(report.supplying_peers, BTreeSet::from([address]));
+    assert_eq!(budget.usage().connection_attempts, 1);
+    assert_eq!(budget.usage().completed_fetches, 1);
+    assert!(budget.usage().received_bytes > report.downloaded_bytes);
+    assert!(budget.usage().received_bytes < report.payload_bytes);
+    consumer.verify_complete(&manifest).unwrap();
+
+    let spent = budget.usage().clone();
+    let cached = fetch_cell_bep52(
+        &consumer,
+        &binding,
+        &[],
+        *b"-CT0001-read-peer001",
+        &mut budget,
+    )
+    .unwrap();
+    // Cache hits remain manifest-reference coverage, matching storage V2.
+    assert_eq!(cached.cached_chunks, manifest.chunks().len());
+    assert_eq!(cached.downloaded_chunks, 0);
+    assert_eq!(cached.downloaded_bytes, 0);
+    assert_eq!(consumer.cache_usage().unwrap().chunk_rows, 2);
+    assert_eq!(
+        budget.usage().connection_attempts,
+        spent.connection_attempts
+    );
+    assert_eq!(budget.usage().received_bytes, spent.received_bytes);
+    assert_eq!(budget.usage().sent_bytes, spent.sent_bytes);
+    assert_eq!(
+        budget.usage().completed_fetches,
+        spent.completed_fetches + 1
+    );
+    assert_eq!(budget.deadline(), deadline);
+}
+
+#[test]
 fn tcp_independent_wire_dynamic_metadata_id_and_short_final_piece() {
     let bytes = b"an independent TCP fixture";
     let (dir, _, manifest, binding) = fixture(bytes);

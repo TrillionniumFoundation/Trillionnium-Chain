@@ -1,0 +1,86 @@
+{
+  "base": "b0ce01f653631e859c2781016539e657ef46f9d7",
+  "external_native_qualified": false,
+  "full_local_disposition_sha256": "011cac132c20b2e101a50a3404716696eed25303ae38818d0b4ae39582fb2672",
+  "heads": [
+    "4922a13bfd0573c6a0a817d0c0124453d052e2e5",
+    "7631cbb721d000f7b3990d0bdf4ac813df0eaadd",
+    "f793bf02857013216904d7cb7d8d36651d619a6b"
+  ],
+  "ledgers": [
+    "3c9100e16eed25742c613970ff62cb9e4747924ed64b06ffc9f57beacdf119c7",
+    "50f23c35b22bebb08cfb660e87d3b9a4cf715515f32947f08b308c34c5fc35d7",
+    "083ad382ed4fbf6f436c6f5363b7e44ffd7eab3b793a3a18bf3319db34ae9380"
+  ],
+  "named_hia_43_ancestry_metadata_sha256": "3f130e2bc00dc5631fbc218d265595b0b3eeb9a945246b45fa831e124ff52992",
+  "per_original": [
+    {
+      "actual_active_deltas_count": 1002,
+      "actual_active_deltas_sha256": "343a540e0a775b2b70cdf6373a7496a620a2ac2de6efba85c639b30cd134e810",
+      "actual_merge_bases": [
+        "a1ec973d8be0927f2ad3ee877074f67cc8e27770"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "a710e955e2b69962ea3f7fdcc6cdf0de58c989ce",
+      "dispositions": {
+        "18 same old functions, additive gated publication trace and three new modules; latest full default and feature DA 2476 passed exact current crate": 1,
+        "49d current SQLite lock and original donor PN5 scope, preserve prior bounded observation and current three links, historical pinned link; next6 pending": 1,
+        "exact previously reviewed source pair; preserve active successor and recorded HOLD": 46,
+        "generated source from current tree; stale cutoff fixed next5 final exact actual original generator and --check; no old inventory restore": 1,
+        "nine added dated historical sections retained by exact original Git ancestry; do not republish obsolete raw links, old qualification or duplicate current plan": 1,
+        "retain exact historical tree metadata only; no payload restoration": 951,
+        "six same old functions, old checked CAS helper replaced exact current source direct read+verify under same deadline; full latest DA actual and prior bounded read controls": 1
+      },
+      "local_preview_merge": "5afa27ac1ba7c10a90382dc90b4f6e27e1a41929",
+      "merge_log_sha256": "38c9e98740cecd08b15406208ce68acb48e838dd783989f95b5d77cf13b73f6c",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "4922a13bfd0573c6a0a817d0c0124453d052e2e5",
+      "parent": "b0ce01f653631e859c2781016539e657ef46f9d7",
+      "resolved_tree": "bba7e1af90d6898c5a4fe31a1872a52aaf71886b",
+      "source_tree": "c91f3d61c0de3c31f54b08f28dfea604534f79f0"
+    },
+    {
+      "actual_active_deltas_count": 24,
+      "actual_active_deltas_sha256": "62e233a4f78c2f76509ed675e4a1768ea856ca8dd24590d8dd7686b4922e29cb",
+      "actual_merge_bases": [
+        "b1b0bf48c0b37cd2c115c8c8fadb3a444013794d"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "09565d029be9458c415e3f996f2fc30313a42534",
+      "dispositions": {
+        "CURRENT_COMPOSED_SOURCE_DISTINCT_REVIEW": 2,
+        "HISTORICAL_ANCESTRY_ONLY": 22
+      },
+      "local_preview_merge": "89a386c21e09969d478bef029f18a4ae8ff30a18",
+      "merge_log_sha256": "9a9b3360b9b4058172438c40020317f43f93e7321eb6406fe7e8668e8736e85d",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "7631cbb721d000f7b3990d0bdf4ac813df0eaadd",
+      "parent": "5afa27ac1ba7c10a90382dc90b4f6e27e1a41929",
+      "resolved_tree": "bba7e1af90d6898c5a4fe31a1872a52aaf71886b",
+      "source_tree": "e18b1f15344c82298187863d328c4b8ed931bffa"
+    },
+    {
+      "actual_active_deltas_count": 3,
+      "actual_active_deltas_sha256": "05818fd650dc5b9da67e995caaa5ee7e7c7267ca2006b72fb86ce74fc1050009",
+      "actual_merge_bases": [
+        "392688f2e1dd1273eecff4e55cf3b6a84a37d34d"
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "a386e0703ff5ad50c6dd423cc7b01cc99f833e45",
+      "dispositions": {
+        "HISTORICAL_EVIDENCE_METADATA_ONLY_NO_ACTIVE_RESTORE": 2,
+        "HISTORICAL_EXACT_DOCUMENT_CONDITIONAL_SCOPE": 1
+      },
+      "local_preview_merge": "356883f0e7154115e538a4a1129bedf350026bc3",
+      "merge_log_sha256": "088ed80df1ad0c987ea1cd8e5024dc097987349a1786dc0be783601941440f8d",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "f793bf02857013216904d7cb7d8d36651d619a6b",
+      "parent": "89a386c21e09969d478bef029f18a4ae8ff30a18",
+      "resolved_tree": "bba7e1af90d6898c5a4fe31a1872a52aaf71886b",
+      "source_tree": "749652f61a62ef49ef0a20c393e5b2a1d902e09d"
+    }
+  ],
+  "production_activation": false,
+  "schema": "trnm-next6-4922-7631-f793-original-ancestry-v1",
+  "scope": "Actual ordinary original ancestry only; root-reviewed 4922 current two docs applied, prior current V1/V2 retained-panel and exact original pure controls preserved. Old historical native/external Circuit/Hepta model material/raw, source and old live workflows not restored. 43 named HIA original new history overlap and bidirectional direct ancestry all zero for 7631/f793. Current active tree and HIA paths unchanged; no model/native/production authority."
+}

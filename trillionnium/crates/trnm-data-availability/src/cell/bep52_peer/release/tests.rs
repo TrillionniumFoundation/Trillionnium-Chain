@@ -1,4 +1,14 @@
 use super::*;
+
+#[cfg(target_os = "linux")]
+mod complete_observation;
+mod dht;
+mod loader_inputs;
+#[cfg(target_os = "linux")]
+mod member_schedule_positive;
+#[cfg(unix)]
+mod member_schedule_preflight;
+mod parallel;
 use crate::cell::{
     release_snapshot::tests::{expected as owner_expected, fixture, owners},
     CellCacheConfigV4, CellChunkV1, CellClosureFileV1, CellFileRoleV1, CellManifestV1,
@@ -6,6 +16,9 @@ use crate::cell::{
     CellTensorModelManifestV1,
 };
 use std::{net::TcpListener, thread};
+
+#[cfg(target_os = "linux")]
+mod source;
 
 fn config() -> CellCacheConfigV4 {
     CellCacheConfigV4 {

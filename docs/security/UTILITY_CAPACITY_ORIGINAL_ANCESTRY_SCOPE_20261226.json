@@ -1,0 +1,135 @@
+{
+  "active_original_dependency_graph_installed": false,
+  "actual_additions": 7,
+  "actual_merge_tree_before_disposition": "06e28c19e6503a8bc406bd02cfbcbf03f7662ca7",
+  "actual_modify_delete_conflicts": 3,
+  "aggregate_exact_saved": true,
+  "authority": false,
+  "current_parent": "8aadaad883e016ca218dcebf295572f83a3612e6",
+  "exact_historical_source_rows": [
+    {
+      "current_active": false,
+      "new_blob": "2d273fcdb6927d688a791e698baad733d2c63475",
+      "old_blob": null,
+      "path": "qualification/trajectory-useful-learning/public_fit_387.json",
+      "sha256": "c2244fd4aeb4d3a69cf69678fc2f64b27475ab5ed9901270d24d7f4360cd07af"
+    },
+    {
+      "current_active": false,
+      "new_blob": "d8d75a11e08c3a8c010e939c28a5966536710404",
+      "old_blob": "a2a81e1e93c38b35b486765438045b36330fe079",
+      "path": "qualification/trajectory-useful-learning/public_fit_aliases.py",
+      "sha256": "ad97ab608fed87937bef44ae9c5ec23d195d222a4a6f723d889ec90ce46b809e"
+    },
+    {
+      "current_active": false,
+      "new_blob": "087953992e070ad0f402d3433bd763a598f98179",
+      "old_blob": null,
+      "path": "qualification/trajectory-useful-learning/public_fit_heads_387.json",
+      "sha256": "88360caa7d2ff5b5e93f0d6a4fa5e4e44c4af8e545812d65e52a4ad424a22e0d"
+    },
+    {
+      "current_active": false,
+      "new_blob": "9df08a015298f47db9b4c12c1628e6a1ab1e1b86",
+      "old_blob": "8f7543a95a89fa452f3d8eb1f5d865ec42d7023e",
+      "path": "qualification/trajectory-useful-learning/public_fit_next.md",
+      "sha256": "9f35baa032feb1b1f0d77aec18f63fa254672fb92cbae651676cdadbf89b5b9b"
+    },
+    {
+      "current_active": false,
+      "new_blob": "69953024a21e9a4ca38934c6bd72222af7a947e8",
+      "old_blob": null,
+      "path": "qualification/trajectory-useful-learning/public_fit_withdraw.md",
+      "sha256": "3e741518b09f17ef6b7fe6adf65575461451616c843f8608f0e1c51d4e4bdbbc"
+    },
+    {
+      "current_active": false,
+      "new_blob": "b95a7163dd8844efe5923ca08a80f6f34055d286",
+      "old_blob": null,
+      "path": "qualification/trajectory-useful-learning/public_fit_withdraw_repeat.json",
+      "sha256": "d534bd8178c5329b079a2d872c54954f2a46da55517b49c39863eac8b479e630"
+    },
+    {
+      "current_active": false,
+      "new_blob": "afbd3267ab7b8d7d77fa6ce7fdd6581b3c831208",
+      "old_blob": null,
+      "path": "qualification/trajectory-useful-learning/public_fit_withdraw_results.json",
+      "sha256": "0527ef57c53ff806401811419726d71549b0f5631e2a4ca8dbb61a0c453ad011"
+    },
+    {
+      "current_active": false,
+      "new_blob": "3df0674ad1aef972992b284931582622854192a9",
+      "old_blob": "de2c61e4b1dffa7df7ac6bd1917240c7ec1c4209",
+      "path": "qualification/trajectory-useful-learning/public_fit_withdraw_run.py",
+      "sha256": "28cf6c7ba384445454ad51105e68063e168cd80ee01ad028aa0b6a0c45678d4f"
+    },
+    {
+      "current_active": false,
+      "new_blob": "a3169832579a4ce0be3503a91f8e46bdf6d9076c",
+      "old_blob": null,
+      "path": "qualification/trajectory-useful-learning/public_fit_withdraw_times.json",
+      "sha256": "b1ed5b91393fe8a0cec9f804b7ea87c2bd27f6f592a5d3227fbd6dca8a755cfe"
+    },
+    {
+      "current_active": false,
+      "new_blob": "a6a9b54e954ba7c6fca18bbdcfec28139c57d867",
+      "old_blob": null,
+      "path": "qualification/trajectory-useful-learning/test_public_fit_withdraw_results.py",
+      "sha256": "7832682fcc8320a6f4e02886842c21e01c431562d341e093934b9fe807849d44"
+    }
+  ],
+  "full_review_ledger_sha256": "cd71f6c7c31bbbf914c8c2fe213ec6df831e1556de990f47bdefbff780dd41eb",
+  "historical_only_actual_runs": [
+    {
+      "exit": 0,
+      "result_sha256": "0527ef57c53ff806401811419726d71549b0f5631e2a4ca8dbb61a0c453ad011",
+      "run": 1,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "times_sha256": "36bc601c4222fa5e9886a31c03ff8a7c073c10af29b8391e5a4bd1dbeef2db4f",
+      "wall_ns": 8030315105,
+      "worker_compute_ns": 4266322392
+    },
+    {
+      "exit": 0,
+      "result_sha256": "0527ef57c53ff806401811419726d71549b0f5631e2a4ca8dbb61a0c453ad011",
+      "run": 2,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "times_sha256": "fd31ea9ad0643989e93eb5be7e55a757398366133e7dae67dadc04262fad3bcd",
+      "wall_ns": 9661429443,
+      "worker_compute_ns": 6420960109
+    }
+  ],
+  "historical_units": [
+    {
+      "exit": 0,
+      "stderr_sha256": "e4f44f955f9bd46cd01dd24bf287d63f23a3b5c547665eee409d95c82197f68e",
+      "tests": 18
+    },
+    {
+      "exit": 0,
+      "stderr_sha256": "79b7bd216cc312e8db4985fb65cf7db092c6bf3146e73c90449acd2d1daf01af",
+      "tests": 14
+    }
+  ],
+  "metadata_artifact_hold": {
+    "added_classified": 0,
+    "changed": 3,
+    "exact_external_367_387_snapshots_available": false,
+    "heads": 387,
+    "independent_files": 0,
+    "new_heads": 20,
+    "no_candidate_bodies_opened": true,
+    "removed_classified": 0,
+    "replay_original_metadata_CLI": "BLOCKED_EXACT_HISTORICAL_SNAPSHOT_NOT_AVAILABLE",
+    "scope": "New alias result and metadata examined; original 387 head snapshot/manifest exact external inputs unavailable. Pure18 pass, no independent full old metadata replay. Do not substitute current live refs or claim matching proof from synthetic tests."
+  },
+  "ordinary_merge_base": "18454ff0d871c0f5b2e7e881dc913a549a329b1f",
+  "original_parent": "a274332bda924f0296b45383e1a2964884ecf5d7",
+  "original_tree": "da63b69ab2ab311f3c525d7d6c52fc88bd5a8b81",
+  "production_activation": false,
+  "raw_material_published": false,
+  "remote_or_distributed_deletion_qualified": false,
+  "schema": "trnm-original-utility-capacity-current-ancestry-disposition-v1",
+  "scope": "All ten old-dependency public research-only paths absent current next4. Preserve true original ancestry, keep active current tree unchanged. Same-machine public fixed 189/1601, 7 logical participants, no HIA or private inputs. No future gain, remote deletion, paid qualification or authority.",
+  "utility_gain_qualified": false
+}

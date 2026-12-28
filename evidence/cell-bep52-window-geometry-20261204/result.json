@@ -1,0 +1,73 @@
+{
+  "bdp_leaf_window": 62,
+  "chunk_size_cap": 4194304,
+  "chunks": 95,
+  "input_sha256": {
+    "capture": "74a2d323765f0df6a447a3fe86bfb32ddba823a93b5f4aef5c27f68d71d93aca",
+    "manifest": "cf945af731b8172d6b093bded63d546ac3f3a15756524e739a50187dcdaebdc5",
+    "native": "195954d3f7b158443a719f2e79ced11c918afbd6a334e7e3513032fa49be92a3",
+    "peer": "0acbb7cabd2619415e06a0d593d416ddcc600a823b9fece46d8f605c0cb8d9fc"
+  },
+  "leaf_bytes": 16384,
+  "leaf_count_histogram": {
+    "1": 19,
+    "2": 4,
+    "3": 1,
+    "4": 1,
+    "8": 1,
+    "39": 1,
+    "57": 1,
+    "129": 1,
+    "217": 1,
+    "256": 65
+  },
+  "leaf_requests": 17124,
+  "link_bps": 100000000,
+  "members": 30,
+  "observed_each_direction_messages": 17244,
+  "payload_bytes": 280269602,
+  "rtt_ms": 80,
+  "status": "RECONSTRUCTED_GEOMETRY_NOT_WAN_MEASUREMENT",
+  "windows": [
+    {
+      "bytes_in_chunks_that_can_fill_window": 280269602,
+      "chunks_smaller_than_window": 0,
+      "ideal_one_chunk_link_and_round_floor_seconds": 1369.92,
+      "ideal_window_only_mbps": 1.6384,
+      "request_waves": 17124,
+      "window": 1
+    },
+    {
+      "bytes_in_chunks_that_can_fill_window": 279963522,
+      "chunks_smaller_than_window": 25,
+      "ideal_one_chunk_link_and_round_floor_seconds": 173.12,
+      "ideal_window_only_mbps": 13.1072,
+      "request_waves": 2164,
+      "window": 8
+    },
+    {
+      "bytes_in_chunks_that_can_fill_window": 279838283,
+      "chunks_smaller_than_window": 26,
+      "ideal_one_chunk_link_and_round_floor_seconds": 44.96,
+      "ideal_window_only_mbps": 52.4288,
+      "request_waves": 562,
+      "window": 32
+    },
+    {
+      "bytes_in_chunks_that_can_fill_window": 278279523,
+      "chunks_smaller_than_window": 28,
+      "ideal_one_chunk_link_and_round_floor_seconds": 28.8,
+      "ideal_window_only_mbps": 101.5808,
+      "request_waves": 360,
+      "window": 62
+    },
+    {
+      "bytes_in_chunks_that_can_fill_window": 278279523,
+      "chunks_smaller_than_window": 28,
+      "ideal_one_chunk_link_and_round_floor_seconds": 24.6103808,
+      "ideal_window_only_mbps": 104.8576,
+      "request_waves": 295,
+      "window": 64
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 **HOLD. Curated source consistency only; incomplete authority coverage.**
 
 The [register](../../config/pon/pq-authority-effects-v1.json) binds seven reviewed
-routes to the current listed source checkpoint
+routes to a reviewed file lock with historical lineage anchor
 `5c04c60e463462d9df8884786e0d5bb32af08a64`. The
 [checker](../../scripts/ci/pq_authority_effect_register.py) enforces their exact
 effect scopes and source sets, and compares 44 actual regular files with a fixed
@@ -17,6 +17,31 @@ classic transfer type is not interchangeable with the native account owner, and
 a signature, context comparison, downloaded artifact or certificate observation
 must not be recorded as a different downstream permission. That original source
 inventory did not itself establish a classical bypass of a PQ owner.
+
+## Retained historical correspondence, 2026-12-13
+
+Original review `4c1716a0a0` selected 44 exact Git blobs at
+`d0b9e9954893150f142757b56b3cba202a57e09c`, tree
+`ef57362f7b5343d9e957f865e6c220c19d536fac`, with lock
+`710451a54474be0208462b79a383a2a8c9e3d1a85b3cf3ef671a168e7686736e`.
+The original 18 source-register tests were independently rerun with all 44
+original SHA-256 file pins and the unchanged settlement negative fixture.
+They passed; original test log SHA-256
+`4c25e7147b88f74b2bdb73acf4306eefc883f4ce142a37c5c398be62414536c3`.
+An initial incomplete sparse fixture run was retained as failed
+(`f3c02c6e1e49d3625eec260936d351ff68031396a8b0ff653b31155e22b48ce1`).
+The earlier [hosted repository-truth failure](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49120838061/job/151175759910)
+remains a failed observation on its original candidate.
+
+That historical ingress correspondence changes from SHA-256
+`b04d1c8a2812fb17f8fd7b58c42cd3c430c42babd6889ac89f5d558cd7d07f2f`
+to `e8a0c96ac18c53f04143559f8ce93a44e6a1b55b5642a76060b6788ff9e5b964`.
+Both historical digests and the historical revision must fail when relabelled
+as the current candidate. The selected ordinary integration keeps the same
+seven routes and 44 path names, with seven later current-content digests.
+The current reader's lineage anchor is not a Git provenance attestation;
+its lock checks current file bytes. Neither historical nor current source
+consistency grants effect, runtime, PQ, or production qualification.
 
 ## Selected source correspondence after ordering review, 2026-11-14
 
@@ -662,3 +687,12 @@ refusals, exact route fields, bounded regular-file reads and all false
 qualification flags remain. These 44 paths are a curated inventory; source
 consistency supplies no complete call graph, runtime reachability or whole-chain
 security result. Earlier dated review records retain their original identities.
+
+## Bounded V8 current-source correspondence, 2026-12-26
+
+The seven reviewed route definitions, 44 required paths, historical lineage anchor and all HOLD/false qualification flags remain unchanged. The preceding current-content digest `a42390a0cb9517b651fcfc08db2c9c06ac7e95bf5d0579b3f1bd0e688b60bedc` is retained here as review history; the newly reviewed map is `4b83675ed22cd094f1917fa073a1480be943ca1c0c38ca7c6bff8df31f730f28`. Only two locked source files changed in V8:
+
+- `trillionnium/crates/trnm-pon-node/src/ingress.rs`: prior SHA-256 `4dc3565c11573ebfa399f1d3384592d040315982017d6d8dcdc3e2128dda6bd0`; current 224080 bytes, SHA-256 `ee818d07bd51b43eea64ae7ea19859fe77734b9c41df071e404b076bb17a6081`.
+- `trillionnium/crates/trnm-research-protocol/src/command.rs`: prior SHA-256 `e71870bb7a406dc625180477003de0bd99e8f8104bfc0b701eb1613d89bee35b`; current 12313 bytes, SHA-256 `6b696a2ace4d7831ad27cc62e00f31959b78f5e7046bb50b0b7f7d829e00f2c5`.
+
+The ingress edit applies the existing bounded-frame check at the direct authenticated-byte parser entrance and retains signature/canonical checks. The research command edit explicitly names a public signer sequence while preserving its legacy wire field and signed encoding. All other 42 source hashes and route categories remain byte-for-byte identical. The guard still rejects a substituted previous pair or arbitrary rehashed manifest. This is current source consistency only, not provenance authentication, runtime reachability, cryptographic acceptance or production qualification.

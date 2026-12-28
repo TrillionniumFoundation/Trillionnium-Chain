@@ -309,6 +309,8 @@ fn try_lock(
 }
 
 fn set_private_options(options: &mut OpenOptions) {
+    #[cfg(not(unix))]
+    let _ = options;
     #[cfg(unix)]
     {
         options.mode(PRIVATE_FILE_MODE_V1);

@@ -1,7 +1,9 @@
 //! Known-source partition controls through the original signed M06 executor.
-//! The 25 training/evaluation rows are public historical fixtures. Consecutive
-//! M06 execution is distinct from a PNW1 chain, independent model benefit, unknown
-//! source discovery, production adoption, or a general incentive theorem.
+//! The 25 training/evaluation rows are public historical fixtures.
+//! The original partition cases use consecutive M06 execution. The separately
+//! named two-generation case uses real PNW1 packets through both claims, then a
+//! declared M06-only expiry suffix. Neither establishes prospective model
+//! benefit, unknown source discovery, production adoption, or general incentives.
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use trnm_crypto_primitives::{sign_hex, signing_key_from_hex};
@@ -286,6 +288,9 @@ impl Fixture {
         result
     }
     fn release(&self, state: &State, c: &Config) -> (Hash, Vec<u8>) {
+        self.release_with_budget(state, c, BUDGET)
+    }
+    fn release_with_budget(&self, state: &State, c: &Config, budget: u64) -> (Hash, Vec<u8>) {
         let total = self
             .allocations
             .iter()
@@ -296,14 +301,14 @@ impl Fixture {
             c,
             self.bundle.parent_ref,
             self.bundle.contribution_id,
-            BUDGET,
+            budget,
             root,
             total,
         );
         let mut payload = id.to_vec();
         payload.extend(self.bundle.parent_ref);
         payload.extend(self.bundle.contribution_id);
-        payload.extend(BUDGET.to_le_bytes());
+        payload.extend(budget.to_le_bytes());
         payload.extend(root);
         payload.extend(total.to_le_bytes());
         payload.push(u8::try_from(self.allocations.len()).unwrap());
@@ -1077,6 +1082,9 @@ fn ordinary_node_admit_activate_and_cold_reopen_retain_v6_contribution_state() {
     assert_eq!(cold.read_active().unwrap().0, id);
     assert_eq!(active.2["model:current"], initial["model:current"]);
 }
+
+#[path = "model_source_composition_v6/two_generations.rs"]
+mod two_generations;
 
 #[test]
 fn retained_v6_profiles_have_distinct_installed_contexts() {

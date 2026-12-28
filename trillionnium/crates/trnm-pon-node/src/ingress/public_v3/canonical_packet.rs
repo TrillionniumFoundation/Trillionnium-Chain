@@ -74,13 +74,12 @@ impl<'a> CanonicalPacketText<'a> {
         Ok(Self { text })
     }
 
-    fn decode(&self) -> Result<crate::Packet> {
+    fn decode_bytes(&self) -> Vec<u8> {
         // The immutable borrow is the exact fully checked ASCII text above.
         // Convert it without another classification or owned hexadecimal copy.
         // This bounded binary allocation and the codec's owned proof/transaction
         // copies remain in the original charged Decode interval.
-        let raw: Vec<u8> = self
-            .text
+        self.text
             .as_bytes()
             .chunks_exact(2)
             .map(|pair| {
@@ -88,8 +87,11 @@ impl<'a> CanonicalPacketText<'a> {
                 let low = (pair[1] & 15) + 9 * (pair[1] >> 6);
                 (high << 4) | low
             })
-            .collect();
-        crate::Packet::decode(&raw)
+            .collect()
+    }
+
+    fn decode(&self) -> Result<crate::Packet> {
+        crate::Packet::decode(&self.decode_bytes())
     }
 }
 

@@ -1,0 +1,105 @@
+{
+  "archive_members": 15,
+  "base_public_research_commit": "2aae1d02284df679161afc2d857e43ba4a510fcc",
+  "content_files": 13,
+  "distinct_function_argument_inputs": 410,
+  "existing_studies_reexecuted_for_publication": false,
+  "files": [
+    {
+      "bytes": 4001,
+      "path": "hia-scalar-reference-v1/BYTE_PRIMITIVE_PROOF_ZH.md",
+      "sha256": "ead2c1ddfd7dd9d7d7d999b49197b38fcbe482d08b7e92887ba923a5d52bff50"
+    },
+    {
+      "bytes": 5983,
+      "path": "hia-scalar-reference-v1/FRAME_LENGTH_BOUND_ZH.md",
+      "sha256": "f4af7c48f17f1a383e33639d9d5a9114b45fc0a1a861c15c88e470edcb754982"
+    },
+    {
+      "bytes": 2800,
+      "path": "hia-scalar-reference-v1/GUARDED_BUDGET_FOLD_PROOF_ZH.md",
+      "sha256": "907a004be4dd7eba42736a387353e276a93da2cf14135f51d7b7ca890ff71fda"
+    },
+    {
+      "bytes": 4768,
+      "path": "hia-scalar-reference-v1/README_PUBLIC_ZH.md",
+      "sha256": "4c4a21280564b108df6d1288645305fb45678b609b90bba2e4cfeb50e82ff19f"
+    },
+    {
+      "bytes": 6542,
+      "path": "hia-scalar-reference-v1/calculate_frame_bounds.py",
+      "sha256": "249e965164a3952276b89bb1dc7988babe0fe7fc84beb424c5134e1ede760a67"
+    },
+    {
+      "bytes": 60417,
+      "path": "hia-scalar-reference-v1/frame-size-results.json",
+      "sha256": "8b145c65059235108488c2ac35c6a1504b5b12fd7a334e82c6f827a7b512eb37"
+    },
+    {
+      "bytes": 228936,
+      "path": "hia-scalar-reference-v1/native-normal-results-public.json",
+      "sha256": "c04c209f504b14289decee74e17c0f6e9676925b89bc2d22abdc3c63f09e6200"
+    },
+    {
+      "bytes": 2225,
+      "path": "hia-scalar-reference-v1/public-manifest.json",
+      "sha256": "bd16c71b810c71c5647afa6481ec9fe5e82ace6283bcf1db1bc3f1495a28bcb0"
+    },
+    {
+      "bytes": 1262,
+      "path": "hia-scalar-reference-v1/public-source-identities.json",
+      "sha256": "114b27ee4500dc3b49ad1e967e173e6ea34d2842e7aaae25936b13fde8a5683b"
+    },
+    {
+      "bytes": 8585,
+      "path": "hia-scalar-reference-v1/reference.hiaasm",
+      "sha256": "8db6d02032a726919102b275db22d9c3ee375ec004da642227accd244b4bde4c"
+    },
+    {
+      "bytes": 36468,
+      "path": "hia-scalar-reference-v1/wire-size-input/normal_wire_controls.py",
+      "sha256": "4fd85dd370ce5dbed55b0d7b58015ef817e626ae42703716c30bd9d49206226a"
+    },
+    {
+      "bytes": 29761,
+      "path": "hia-scalar-reference-v1/wire-size-input/risk-wire-schema.json",
+      "sha256": "d39b3543d74e50810e8e1bcdf8b396cc3063a866785854005b57114b7c45b165"
+    },
+    {
+      "bytes": 55133,
+      "path": "hia-scalar-reference-v1/workload.json",
+      "sha256": "9016580682f7dca5e2af10c481df6fb5504b114352cf293b5a25fe711d7d7f24"
+    }
+  ],
+  "full_body_codec_implemented": false,
+  "independent_all_input_native_refinement_proved": false,
+  "independent_statistical_samples_claimed": false,
+  "largest_generic_normative_frame_bytes": 975086,
+  "native_execution_during_publication": false,
+  "native_reference_evaluation_executed": true,
+  "native_result_view_kind": "Exact integer public projection, not raw runtime logs",
+  "native_rows_complete": true,
+  "native_test_logs_included": false,
+  "normal_case_records_per_arm": 506,
+  "operator_account_or_runtime_logs_included": false,
+  "original_public_archive_sha256": "44b2a9ea85b6a10ca83b58ffa2bd1dd9bd9c48fb24786faa4be97b76b1b2ec13",
+  "original_results_preserved": true,
+  "payload_bytes": 446881,
+  "private_hepta_source_included": false,
+  "private_source_pins_included": false,
+  "production": false,
+  "public_whitelist_sha256": "c8cf65e7921fb0d1dd8f1281369fd8c6b1d944a669aed5bde462a794538500cb",
+  "raw_elf_or_object_included": false,
+  "raw_security_advisory_or_exploit_included": false,
+  "real_dataset_or_uniform_sampler_qualified": false,
+  "real_model_uniform_interaction_bounds_proved": false,
+  "repeated_records_per_arm": 96,
+  "risk_wire_deployed": false,
+  "risk_wire_effects_mask": 0,
+  "same_native_artifact_both_arms": true,
+  "schema": "chain-public-hia-scalar-reference-evidence-v4",
+  "single_range_headroom_bytes": 73490,
+  "total_native_calls": 1012,
+  "whole_distributed_fwer_qualified": false,
+  "whole_measurements_artifact_recovered": false
+}

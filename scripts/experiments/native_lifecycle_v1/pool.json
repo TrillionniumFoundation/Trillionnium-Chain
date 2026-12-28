@@ -1,0 +1,118 @@
+{
+  "actual_activated_blocks": 563,
+  "actual_elapsed_ns": 18342108563,
+  "clock_scope": "logical finite native execution, no wall-clock sustained service qualification",
+  "final_account": {
+    "balance": 8650000,
+    "nonce": 4500
+  },
+  "final_status": {
+    "checked_generation": 563,
+    "checked_parent": "8ac2771577bbfd90cf1ee9015cec6c5ee16ef45ad77e7005861d9fcff7438c03",
+    "classification_current": true,
+    "context": "bcaff96dc37aa2213884e832da035f0f97a0d64b58756b03489d6e2c33e63c0c",
+    "gc": {
+      "evicted_groups": 4492,
+      "evicted_raw_bytes": 893908,
+      "evicted_records": 4492,
+      "history_head": "5629bcd6d2e540739f09918e1c221db4383ad65aff9d470c3d9e163aab9dd75f"
+    },
+    "generation": 563,
+    "groups": [
+      {
+        "digests": [
+          "23290a3f29f50f631cbc73813d5518853cef937232d0a62cd096c9a69b00524e"
+        ],
+        "group": "49115009a2ac01bc3a7e1ec9317b01b41208eaf80e56058e2e7b0282ea65f80f",
+        "raw_bytes": 199,
+        "reason": "ACTIVE_CHAIN_SEQUENCE_CONSUMED_NOT_INCLUSION_PROOF",
+        "state": "SequenceConsumed"
+      },
+      {
+        "digests": [
+          "b09884249656eb7e101433341f3d38ab9d9ae193270e083adb3c9f5bc5dff1d1"
+        ],
+        "group": "07d1dfb6f0f3306c68a15f2b872ed8bf0551c047621cb781e215cff400e320c0",
+        "raw_bytes": 199,
+        "reason": "ACTIVE_CHAIN_SEQUENCE_CONSUMED_NOT_INCLUSION_PROOF",
+        "state": "SequenceConsumed"
+      },
+      {
+        "digests": [
+          "14ca08951782b84309bb55c044bf4794db3dbfe666aea472f2cd4c1429a97c23"
+        ],
+        "group": "99f0b54235f93d4f2dc59768e4494e5f6ae003339598e8180f4cb61c5635e1f9",
+        "raw_bytes": 199,
+        "reason": "ACTIVE_CHAIN_SEQUENCE_CONSUMED_NOT_INCLUSION_PROOF",
+        "state": "SequenceConsumed"
+      },
+      {
+        "digests": [
+          "73b93f307721ba33dafe0cb624f90a4aa26156b5c35b1ad9f38cd7f4bf0554b1"
+        ],
+        "group": "3a0a80b54af6dd79ccf80d83f5bc4b20ea2dfe965ea8b7f6561d92dc9aa1c779",
+        "raw_bytes": 199,
+        "reason": "ACTIVE_CHAIN_SEQUENCE_CONSUMED_NOT_INCLUSION_PROOF",
+        "state": "SequenceConsumed"
+      },
+      {
+        "digests": [
+          "b9d6aa594147e4d7d09d9c2bdf314807014c9051bba6eb8f5e1c8bc6f8565bab"
+        ],
+        "group": "a96f639a7dc2c0839f40d418d45adc4a8731fc0a1a425c3d031a3bc1fd398789",
+        "raw_bytes": 199,
+        "reason": "ACTIVE_CHAIN_SEQUENCE_CONSUMED_NOT_INCLUSION_PROOF",
+        "state": "SequenceConsumed"
+      },
+      {
+        "digests": [
+          "2a1d02fed8b6b48ce2661d1effc249a94c4cd6e4f28b96aa6e3f9408c28332b1"
+        ],
+        "group": "d1a7e5110f6db1b6c50aca4553a7d1e00d8b5863f31bb31e4d5e4288ff2471ca",
+        "raw_bytes": 199,
+        "reason": "ACTIVE_CHAIN_SEQUENCE_CONSUMED_NOT_INCLUSION_PROOF",
+        "state": "SequenceConsumed"
+      },
+      {
+        "digests": [
+          "54c92720c01036c3076be5bc69aa6c88ff26a487ebec4c930d41f8eddcf3ff44"
+        ],
+        "group": "e342278b09c3ec69ba1c50aebd004004e77219616515a3f1e82fa078653175a3",
+        "raw_bytes": 199,
+        "reason": "ACTIVE_CHAIN_SEQUENCE_CONSUMED_NOT_INCLUSION_PROOF",
+        "state": "SequenceConsumed"
+      },
+      {
+        "digests": [
+          "fd577f88687c596c35c6a8728e85dc6e8ca47aaf4d8436068709078c63a9afce"
+        ],
+        "group": "1adb6460ac2bd35ec04fc5da46416e4efe07c2157ac06c2b0c2b85474accce12",
+        "raw_bytes": 199,
+        "reason": "ACTIVE_CHAIN_SEQUENCE_CONSUMED_NOT_INCLUSION_PROOF",
+        "state": "SequenceConsumed"
+      }
+    ],
+    "local_removals": 0,
+    "parent": "8ac2771577bbfd90cf1ee9015cec6c5ee16ef45ad77e7005861d9fcff7438c03",
+    "profile": "native-local-queued-pnx1-v2",
+    "retained_bytes": 1592,
+    "retained_records": 8,
+    "scope": "bounded local snapshot; classification belongs to checked_parent/generation and can be stale; no exact inclusion, confirmation, work or external effect authority"
+  },
+  "hardness_qualified": false,
+  "integration_lineage_base": "56a7dfea51669cd829df95c64cbecbe2c4080e56",
+  "logical_timestamp_seconds": 5630,
+  "maintenance_utility": 0,
+  "packet_bytes": 28777504,
+  "peak_retained_raw_bytes": 1592,
+  "peak_retained_records": 8,
+  "physical_disk_bounded": false,
+  "profile": "native-local-queued-pnx1-v2",
+  "proof_bytes": 27692844,
+  "public_network_ready": false,
+  "receipt_head": "b06f488db9c03142bce6c61e4c7221d56e085844fe3ee87a37e398b830874920",
+  "reopens": 1,
+  "schema": "native-local-pool-v2-actual-lifecycle-v1",
+  "source_scope": "compiled native test observation; exact executed source and binary must be bound by the external runner",
+  "valid_raw_admissions": 4500
+}

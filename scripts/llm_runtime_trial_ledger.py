@@ -30,9 +30,19 @@ import time
 _MODEL_V1 = 'HuggingFaceTB/SmolLM2-135M-Instruct'
 _REVISION_V1 = '12fd25f77366fa6b3b4b768ec3050bf629380bac'
 _REGISTERED_PLAN_V1 = 'llm-runtime-registered-public-pilot-plan-v1'
+_REGISTERED_PLAN_V2 = 'llm-runtime-registered-public-pilot-plan-v2'
+_MODEL_RUNTIME_V2_PROFILE = 'trnm-transformers5271-cpu312-base-material-v4'
+_MODEL_RUNTIME_V2_LOCK_SHA256 = '3e7f59a92640308182beca806b0ae5ee7bc6c6bc9dd0fbe33bd1e7a40d9e3453'
+_MODEL_RUNTIME_V2_VERSIONS = {
+    'torch': '2.9.1+cpu', 'transformers': '5.27.1', 'peft': '0.22.0',
+    'tokenizers': '0.23.3', 'safetensors': '0.8.0', 'huggingface-hub': '2.6.0',
+    'filelock': '4.4.2', 'kernels': '0.19.1',
+}
 _LEGACY_REPLAY = 'llm-runtime-public-history-legacy-v1'
 _CONTAINED_REPLAY = 'llm-runtime-public-history-contained-v2'
+_RUNTIME5271_REPLAY = 'llm-runtime-public-history-transformers5271-v3'
 _RESERVATION_V2 = 'llm-runtime-trial-reservation-v2'
+_RESERVATION_V3 = 'llm-runtime-trial-reservation-v3'
 # Legacy events had no replay selector. Recognize only the exact assessment
 # implementation whose stored interpretation is retained below. Never compare
 # a historical source hash to whichever source happens to be installed today.
@@ -42,6 +52,10 @@ _LEGACY_ASSESSMENT_SOURCES = {
 _COMPONENTS_V1 = frozenset(('llm_runtime_pilot.py', 'llm_runtime_trial_ledger.py',
                            'llm_runtime_assessment.py', 'llm_parent_material.py'))
 _EXIT_PROFILES_V1 = dict(zip(('llm-runtime-public-pilot-plan-v' + str(n) for n in range(1, 5)),
+    ('strict-v1', 'linux-owned-exit-cleanup-v2', 'linux-owned-exit-terminal-subset-v3',
+     'linux-owned-exit-worker-pidfd-v4')))
+_EXIT_PROFILES_V2 = dict(zip(
+    ('llm-runtime-transformers5271-cpu-pilot-plan-v' + str(n) for n in range(1, 5)),
     ('strict-v1', 'linux-owned-exit-cleanup-v2', 'linux-owned-exit-terminal-subset-v3',
      'linux-owned-exit-worker-pidfd-v4')))
 _CONTROLS_V1 = ('current-backbone', 'fresh-budget-matched-lora',
@@ -145,20 +159,20 @@ def _policy(policy):
     return policy
 
 
-def _stored_plan_v1(plan, policy, trial):
+def _stored_plan_common(plan, policy, trial, registered_schema, exit_profiles):
     """Validate the stored registered-plan structure, with no live source reads.
 
     Source digests are provenance, not an instruction to load today's files.
     The separate reservation replay selector fixes their interpretation. New
     writes also pass the current runner's stricter admission checks.
     """
-    _require(type(plan) is dict and plan.get('schema') == _REGISTERED_PLAN_V1 and
+    _require(type(plan) is dict and plan.get('schema') == registered_schema and
              plan.get('trial_policy') == _identity(policy) and plan.get('trial_id') == trial,
              'REGISTERED_PLAN')
     _require(plan.get('model') == policy['model_family'] == _MODEL_V1 and
              plan.get('revision') == _REVISION_V1 and plan.get('dtype') == 'float32',
              'PLAN_CONTEXT')
-    profile = _EXIT_PROFILES_V1.get(plan.get('pilot_schema'))
+    profile = exit_profiles.get(plan.get('pilot_schema'))
     _require(profile is not None, 'PILOT_SCHEMA')
     if profile == 'strict-v1':
         _require('exit_observation' not in plan, 'EXIT_PROFILE')
@@ -234,6 +248,25 @@ def _stored_plan_v1(plan, policy, trial):
                  row.get('partition') in ('training', 'calibration', 'evaluation'), 'PLAN_TASK_IDENTITY')
 
 
+def _stored_plan_v1(plan, policy, trial):
+    return _stored_plan_common(plan, policy, trial, _REGISTERED_PLAN_V1, _EXIT_PROFILES_V1)
+
+
+def _stored_plan_v2(plan, policy, trial):
+    _stored_plan_common(plan, policy, trial, _REGISTERED_PLAN_V2, _EXIT_PROFILES_V2)
+    profile = plan.get('model_runtime')
+    _require(type(profile) is dict and set(profile) == {
+        'schema', 'profile', 'lock_sha256', 'source_sha256', 'versions'}, 'MODEL_RUNTIME_PROFILE')
+    _require(profile['schema'] == 'trnm-model-runtime-source-profile-v4' and
+             profile['profile'] == _MODEL_RUNTIME_V2_PROFILE and
+             profile['lock_sha256'] == _MODEL_RUNTIME_V2_LOCK_SHA256 and
+             profile['versions'] == _MODEL_RUNTIME_V2_VERSIONS and
+             plan['backend'] == 'cpu', 'MODEL_RUNTIME_PROFILE')
+    _digest(profile['source_sha256'])
+    _require(plan['run_components'].get('llm_base_material_5271_v4.py') == profile['source_sha256'],
+             'MODEL_RUNTIME_SOURCE')
+
+
 def _reservation_profile(kind, value):
     fields = 'plan plan_id related_identity host observed_at_ns alpha_per_comparison'
     if kind == 'reserve':
@@ -245,8 +278,10 @@ def _reservation_profile(kind, value):
     _closed(value, fields + ' schema replay_profile')
     # New source hashes may change while this explicit immutable profile remains
     # supported. Its meaning is checked by pure code, not inferred from a digest.
-    _require(value['schema'] == _RESERVATION_V2 and
-             value['replay_profile'] == _CONTAINED_REPLAY, 'REPLAY_PROFILE')
+    expected = {'reserve-v2': (_RESERVATION_V2, _CONTAINED_REPLAY),
+                'reserve-v3': (_RESERVATION_V3, _RUNTIME5271_REPLAY)}
+    _require(kind in expected and
+             (value['schema'], value['replay_profile']) == expected[kind], 'REPLAY_PROFILE')
     _require('llm_base_material.py' in value['plan']['run_components'], 'REPLAY_COMPONENTS')
     return value['replay_profile']
 
@@ -361,7 +396,8 @@ def _cost_stages_v2(phase, role):
     return stages
 
 
-def _observe_phase_v2(plan, name, phase, role, supervisor, receipt):
+def _observe_phase_v2(plan, name, phase, role, supervisor, receipt, *,
+                      receipt_schema='llm-runtime-actual-child-v1'):
     """Bind one child receipt to the monitored call; reject absent CPU/RSS.
 
     IO and GPU time are optional physical observations in the old runtime. Their
@@ -378,7 +414,7 @@ def _observe_phase_v2(plan, name, phase, role, supervisor, receipt):
                     supervisor.get('child_spawned') is True and
                     supervisor.get('waited_child_observation_error') is None,
                     'RUNTIME_COST_SUPERVISOR_INCOMPLETE')
-    _runtime_require(receipt.get('schema') == 'llm-runtime-actual-child-v1' and
+    _runtime_require(receipt.get('schema') == receipt_schema and
                     receipt.get('outcome') == 'success' and receipt.get('phase') == phase and
                     receipt.get('role') == role and receipt.get('experiment') == _identity(plan) and
                     receipt.get('runtime_source') == plan['runtime_source'] and
@@ -507,9 +543,11 @@ def _validate_training_match_v3(plan, receipts):
     return True
 
 
-def _observe_phase_contained_v2(plan, name, phase, role, supervisor, receipt):
+def _observe_phase_contained_v2(plan, name, phase, role, supervisor, receipt, *,
+                                receipt_schema='llm-runtime-actual-child-v1'):
     """Frozen current profile: physical containment and v3 training checks."""
-    result = _observe_phase_v2(plan, name, phase, role, supervisor, receipt)
+    result = _observe_phase_v2(plan, name, phase, role, supervisor, receipt,
+                               receipt_schema=receipt_schema)
     child_wall, child_cpu, child_rss = (receipt['process_wall_ns'], receipt['process_cpu_ns'],
                                       receipt['process_peak_rss_bytes'])
     waited_cpu = supervisor['child_cpu_ns']
@@ -529,9 +567,22 @@ def _observe_phase_contained_v2(plan, name, phase, role, supervisor, receipt):
     return result
 
 
+def _observe_phase_runtime5271_v3(plan, name, phase, role, supervisor, receipt):
+    profile = plan['model_runtime']
+    _runtime_require(receipt.get('model_runtime') == profile and
+                     type(receipt.get('environment')) is dict and
+                     all(receipt['environment'].get(name) == version
+                         for name, version in profile['versions'].items()),
+                     'RUNTIME5271_CHILD_PROFILE')
+    return _observe_phase_contained_v2(plan, name, phase, role, supervisor, receipt,
+                                       receipt_schema='llm-runtime-actual-child-v2')
+
+
 def _profile_observer(profile):
     if profile == _LEGACY_REPLAY:
         return _observe_phase_v2
+    if profile == _RUNTIME5271_REPLAY:
+        return _observe_phase_runtime5271_v3
     _require(profile == _CONTAINED_REPLAY, 'REPLAY_PROFILE')
     return _observe_phase_contained_v2
 
@@ -627,9 +678,25 @@ def _build_assessment_contained_v3(plan, roster, scores, records, receipts):
     return record
 
 
+def _build_assessment_runtime5271_v4(plan, roster, scores, records, receipts):
+    record = _build_assessment_v2(plan, roster, scores, records, receipts,
+                                  observer=_observe_phase_runtime5271_v3)
+    matched = _validate_training_match_v3(plan, receipts)
+    record['schema'] = 'llm-runtime-actual-pilot-assessment-v4'
+    record['model_runtime'] = plan['model_runtime']
+    del record['training_budget_matched_by_steps_and_token_schedule']
+    record.update(training_steps_and_reported_token_counts_matched=matched,
+                  actual_token_schedule_verified=False)
+    record['unresolved_obligations'].append(
+        'actual-per-step-token-schedule-commitments-and-cross-role-verification')
+    return record
+
+
 def _profile_assessment(profile):
     if profile == _LEGACY_REPLAY:
         return _build_assessment_v2
+    if profile == _RUNTIME5271_REPLAY:
+        return _build_assessment_runtime5271_v4
     _require(profile == _CONTAINED_REPLAY, 'REPLAY_PROFILE')
     return _build_assessment_contained_v3
 
@@ -709,12 +776,15 @@ class TrialLedger:
 
     @staticmethod
     def _apply(attempts, policy, trial, kind, value):
-        if kind in ('reserve', 'reserve-v2'):
+        if kind in ('reserve', 'reserve-v2', 'reserve-v3'):
             _require(trial not in attempts and len(attempts) < policy['max_attempts'],
                      'ALLOWANCE_OR_REPLAY')
             _require(type(value) is dict and type(value.get('plan')) is dict, 'PLAN_BINDING')
             plan = value['plan']
-            _stored_plan_v1(plan, policy, trial)
+            if kind == 'reserve-v3':
+                _stored_plan_v2(plan, policy, trial)
+            else:
+                _stored_plan_v1(plan, policy, trial)
             profile = _reservation_profile(kind, value)
             _require(_identity(plan) == value['plan_id'], 'PLAN_BINDING')
             _require(all(type(value[k]) is str and 1 <= len(value[k]) <= 256
@@ -780,7 +850,7 @@ class TrialLedger:
                          for name, receipt in attempt['receipts'].items() if name != 'loader-1thread') and
                      all(attempt['receipts']['train-' + role].get('artifact') == artifact
                          for role, artifact in value['artifacts'].items()), 'TRAINED_ROSTER_BINDING')
-            if attempt['replay_profile'] == _CONTAINED_REPLAY:
+            if attempt['replay_profile'] in (_CONTAINED_REPLAY, _RUNTIME5271_REPLAY):
                 _validate_training_match_v3(attempt['reservation']['plan'], attempt['receipts'])
             attempt.update(state='evaluating', roster=value)
         elif kind == 'terminal':
@@ -833,7 +903,7 @@ class TrialLedger:
         # New effects, however, must use the exact currently admitted components
         # and satisfy current cost checks as well as their stored-format rules.
         # An old pending attempt may still be marked aborted after an upgrade.
-        if kind in ('reserve', 'reserve-v2') or (kind == 'terminal' and value['outcome'] == 'aborted'):
+        if kind in ('reserve', 'reserve-v2', 'reserve-v3') or (kind == 'terminal' and value['outcome'] == 'aborted'):
             return
         import llm_runtime_pilot as runtime
         plan = attempt['reservation']['plan']
@@ -859,18 +929,18 @@ class TrialLedger:
         runtime.validate_plan(plan)
         _digest(trial)
         _digest(expected_checkpoint)
-        _require(plan.get('schema') == 'llm-runtime-registered-public-pilot-plan-v1' and
+        _require(plan.get('schema') == _REGISTERED_PLAN_V2 and
                  plan.get('trial_policy') == self.expected_policy and plan.get('trial_id') == trial,
                  'REGISTERED_PLAN')
         _require(plan.get('model_family_configuration_sha256') in _FAMILY_CONTEXT_V1,
                  'FAMILY_CONTEXT')
-        value = dict(schema=_RESERVATION_V2, replay_profile=_CONTAINED_REPLAY,
+        value = dict(schema=_RESERVATION_V3, replay_profile=_RUNTIME5271_REPLAY,
                      plan=plan, plan_id=_identity(plan), related_identity=related_identity,
                      host=socket.gethostname(), observed_at_ns=time.time_ns())
         with self._transaction() as (db, policy, checkpoint, attempts, count):
             _require(checkpoint == expected_checkpoint, 'STALE_CHECKPOINT')
             value['alpha_per_comparison'] = _allocation(policy)
-            receipt = self._append(db, policy, checkpoint, attempts, count, trial, 'reserve-v2', value)
+            receipt = self._append(db, policy, checkpoint, attempts, count, trial, 'reserve-v3', value)
         return receipt  # The successful durable COMMIT precedes disclosure.
 
     def _transition(self, trial, kind, value):

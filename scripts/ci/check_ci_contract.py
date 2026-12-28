@@ -24,8 +24,8 @@ WORKFLOW = '.github/workflows/trnm-required-baseline.yml'
 # Allow the complete serial protocol lane to finish; per-command limits stay fixed.
 PROTOCOL_JOB_TIMEOUT_MINUTES = 240
 CHECKOUT = 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262'
-UPLOAD = 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'
-DOWNLOAD = 'actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0'
+UPLOAD = 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
+DOWNLOAD = 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333'
 RUNTIME_RELEASE_REQUIREMENT = r'''packaging==26.3 \
     --hash=sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c'''
 RUNTIME_RELEASE_COMMAND = '    "${TRNM_RUNTIME_RELEASE_PYTHON:-python3}" scripts/test_llm_runtime_release.py\n'
@@ -141,7 +141,7 @@ W1_REUSE_V3_JOB = r'''  cross-arch-w1-reuse-v3:
           python3 scripts/ci/verify_ci_source.py "${args[@]}" --output "$RUNNER_TEMP/ci-observations/source-after.json"
       - name: Retain V3 costs including all failed observations
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: w1-reuse-v3-${{ matrix.source }}-${{ matrix.arch }}-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/ci-observations/
@@ -165,11 +165,12 @@ NATIVE_OWNER_JOURNAL = ('    cargo test --offline --locked --manifest-path trill
                         + '    python3 formal/pon-nakamoto-v1/certificate_composition_evidence.py --native-run "${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/native-owner-journal/run.json" --output-dir "${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/certificate-composition"\n')
 NATIVE_RISK_LEDGER = '    cargo test --offline --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test native_risk_ledger\n    "$(realpath -e "${CARGO_TARGET_DIR:-trillionnium/target}/release/examples/native_risk_ledger_v1")" "${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/native-risk-ledger"\n    NATIVE_RISK_LEDGER_RUN="${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/native-risk-ledger/run.json" python3 -m unittest discover -s formal/pon-nakamoto-v1 -p \'test_native_risk_ledger.py\' -v\n    python3 formal/pon-nakamoto-v1/native_risk_ledger.py --run "${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/native-risk-ledger/run.json" --output "${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/native-risk-ledger/checked.json"\n'
 WORK_NATIVE_MODEL_COMMANDS = (
-    "python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_fixed_probability_contract.py' -v",
+    "python3 scripts/ci/check_current_probability_joint.py fixed-tests",
+    "python3 scripts/ci/test_current_probability_joint.py",
     "python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_credit_feasibility.py' -v",
     "python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_amortized_cost_potential.py' -v",
     "python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_amortized_cost_potential_independent.py' -v",
-    'python3 formal/pon-nakamoto-v1/fixed_probability_contract.py',
+    'python3 scripts/ci/check_current_probability_joint.py fixed-check',
     'python3 formal/pon-nakamoto-v1/fixed_probability_reuse_probe.py --check',
     'python3 formal/pon-nakamoto-v1/stateful_tail.py',
     'python3 formal/pon-nakamoto-v1/test_stateful_tail_snapshot.py -v',
@@ -187,10 +188,11 @@ WORK_NATIVE_MODEL_COMMANDS = (
 # Qualification checks retain unknown native security premises. Their successful
 # execution must not be confused with CP, CG, CQ or a confirmation-risk proof.
 JOINT_CONSENSUS_QUALIFICATION_COMMANDS = (
-    'python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --check',
-    'python3 formal/pon-nakamoto-v1/test_joint_consensus_qualification.py',
+    'python3 scripts/ci/check_current_probability_joint.py joint-check',
+    'python3 scripts/ci/check_current_probability_joint.py joint-tests',
     'python3 formal/pon-nakamoto-v1/test_dynamic_participation_v1.py',
     'python3 formal/pon-nakamoto-v1/test_joint_production_tail_v1.py',
+    'python3 formal/pon-nakamoto-v1/test_joint_lifetime_service_v1.py',
 )
 
 JOINT_RESOURCE_COMPETITION_COMMANDS = (
@@ -527,7 +529,7 @@ PROTOCOL_CONTRACT_BLOCK = PQ_MIGRATION_CONFORMANCE_PREFIX + ROOT_RECOVERY_NATIVE
     NATIVE_RISK_LEDGER_RUN="${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/native-risk-ledger/run.json" python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_native_risk_ledger.py' -v
     python3 formal/pon-nakamoto-v1/native_risk_ledger.py --run "${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/native-risk-ledger/run.json" --output "${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/native-risk-ledger/checked.json"
     cargo test --offline --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test qualified_tasks --test protected_ingress --test task_lifecycle --test task_lifecycle_v3 --test task_lifecycle_v4 --test public_evaluation --test public_intake_v2 --test public_cli --test local_mempool --test pool_mining --test public_pool_v3 --test public_pool_cli --test public_v3_observer --test pinned_peer_polling --test ancestry_long_sync --test distributed_roles --test cell_native_v1 --test grouped_fresh_admission_v0 --test grouped_verification_authority_v0
-    TRNM_DISTRIBUTED_TEST_BINARY="${CARGO_TARGET_DIR:-trillionnium/target}/release/examples/distributed_pipeline" TRNM_DISTRIBUTED_TEST_OUTPUT="${RUNNER_TEMP:-/tmp}/trnm-distributed-conformance-$$" cargo test --offline --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test distributed_roles -- --ignored --test-threads=1
+    TRNM_DISTRIBUTED_TEST_BINARY="${CARGO_TARGET_DIR:-trillionnium/target}/release/examples/distributed_pipeline" TRNM_DISTRIBUTED_TEST_OUTPUT="${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/distributed-conformance-$$" cargo test --offline --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test distributed_roles -- --ignored --test-threads=1
     python3 scripts/run_public_v3_service_campaign.py --out "${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/public-v3-service"
     python3 scripts/test_llm_runtime_pilot.py
     python3 scripts/test_llm_parent_material.py
@@ -550,6 +552,7 @@ PROTOCOL_CONTRACT_BLOCK = PQ_MIGRATION_CONFORMANCE_PREFIX + ROOT_RECOVERY_NATIVE
     python3 formal/pon-nakamoto-v1/test_work_utility.py
     python3 formal/pon-nakamoto-v1/test_four_propositions_v1.py -v
     python3 formal/pon-nakamoto-v1/test_four_propositions_w1_v2.py -v
+    python3 formal/pon-nakamoto-v1/test_w1_execution_receipt_bridge_v1.py -v
     python3 formal/pon-nakamoto-v1/test_shared_cell_operator_v1.py
     python3 scripts/ci/test_shared_material_cost_v2.py
     python3 scripts/ci/test_shared_material_security_v1.py
@@ -860,11 +863,12 @@ REPOSITORY_TRUTH_BLOCK = r'''    bash scripts/project-preflight.sh --audit
 
     # Conditional resource/event models retain unknown W1 hardware and protocol gates.
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_work_scale_contract.py' -v
-    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_fixed_probability_contract.py' -v
+    python3 scripts/ci/check_current_probability_joint.py fixed-tests
+    python3 scripts/ci/test_current_probability_joint.py
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_credit_feasibility.py' -v
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_amortized_cost_potential.py' -v
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_amortized_cost_potential_independent.py' -v
-    python3 formal/pon-nakamoto-v1/fixed_probability_contract.py
+    python3 scripts/ci/check_current_probability_joint.py fixed-check
     python3 formal/pon-nakamoto-v1/fixed_probability_reuse_probe.py --check
     python3 formal/pon-nakamoto-v1/stateful_tail.py
     python3 formal/pon-nakamoto-v1/test_stateful_tail_snapshot.py -v
@@ -876,10 +880,11 @@ REPOSITORY_TRUTH_BLOCK = r'''    bash scripts/project-preflight.sh --audit
     python3 formal/pon-nakamoto-v1/lifecycle_query_tests.py -v
     python3 formal/pon-nakamoto-v1/finite_joint_state_tests.py -v
     python3 formal/pon-nakamoto-v1/test_joint_consensus_boundaries.py -v
-    python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --check
-    python3 formal/pon-nakamoto-v1/test_joint_consensus_qualification.py
+    python3 scripts/ci/check_current_probability_joint.py joint-check
+    python3 scripts/ci/check_current_probability_joint.py joint-tests
     python3 formal/pon-nakamoto-v1/test_dynamic_participation_v1.py
     python3 formal/pon-nakamoto-v1/test_joint_production_tail_v1.py
+    python3 formal/pon-nakamoto-v1/test_joint_lifetime_service_v1.py
     python3 formal/pon-nakamoto-v1/certificate_event_coverage_tests.py -v
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_oracle_resources.py' -v
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_network_sim.py' -v
@@ -904,6 +909,14 @@ REPOSITORY_TRUTH_BLOCK = r'''    bash scripts/project-preflight.sh --audit
     python3 scripts/ci/test_invariants_registry.py
     python3 scripts/ci/test_responsibility_evidence.py
     python3 scripts/ci/test_applicability.py
+    python3 scripts/test_dev_attempt_original_controls.py
+    python3 scripts/test_dev_runtime_artifact_original_races.py
+    python3 scripts/test_dev_paired_performance_fresh.py
+    python3 scripts/test_dev_loop_identity_fresh.py
+    python3 scripts/test_dev_frozen_evaluation_identity_fresh.py
+    python3 scripts/test_dev_circuit_private_receipt.py
+    python3 scripts/test_dev_hepta_head_owned_fresh.py
+    python3 scripts/test_pft_raw_statistics_readback.py
     python3 scripts/ci/test_ci_contract.py
     python3 scripts/ci/test_ci_execution.py
     python3 scripts/ci/test_capture_chain_hepta_identity.py
@@ -958,14 +971,40 @@ root = Path(sys.argv[1])
 expected = (("cancellation-handoff", 22), ("coordinator-contract", 20),
             ("provider-contract", 11), ("generation-target", 13), ("owner-cancellation", 8),
             ("source-builder", 8),
-            ("owned-runtime-reader", 7), ("kaggle-worker-contract", 12), ("winner-identity", 4),
+            ("owned-runtime-reader", 7), ("kaggle-worker-contract", 13), ("winner-identity", 4),
             ("deployment-evidence-binding", 12), ("deployment-comparison-audit", 20),
-            ("owned-process-collector", 16))
+            ("owned-process-collector", 18))
 for name, count in expected:
     text = (root / (name + ".log")).read_text()
     if (re.findall(r"^Ran ([0-9]+) tests in ", text, re.M) != [str(count)]
             or not re.search(r"^OK$", text, re.M) or "skipped=" in text):
         raise SystemExit(f"{name}: all {count} controls must execute without skips")
+collector_expected = (
+    "ClosedExecGateSignalControls.test_closed_unreleased_gate_defers_term_without_extending_original_kill_threshold",
+    "ClosedExecGateSignalControls.test_released_root_or_unconfirmed_gate_keeps_original_term_cleanup",
+    "CollectorControls.test_actual_cancel_after_original_deadline_keeps_original_terminal_priority",
+    "CollectorControls.test_actual_cancel_before_deadline_keeps_priority_when_cleanup_crosses_it",
+    "CollectorControls.test_actual_cancel_reaps_detached_ignoring_descendant",
+    "CollectorControls.test_actual_collector_sigkill_is_unknown_even_after_guard_reaps_orphan",
+    "CollectorControls.test_actual_double_fork_new_session_root_exits_before_descendants",
+    "CollectorControls.test_actual_exec_closes_inherited_fd_and_rejects_direct_shebang",
+    "CollectorControls.test_actual_generation_dispatch_worker_exec_chain_is_wrapped_without_status_theft",
+    "CollectorControls.test_actual_internal_popen_status_and_external_sibling_are_preserved",
+    "CollectorControls.test_actual_original_timeout_reaps_after_root_has_exited",
+    "CollectorControls.test_actual_output_limit_is_bounded_and_fails_without_losing_root_status",
+    "CollectorControls.test_actual_owner_lost_is_cleaned_without_treating_successful_root_as_success",
+    "CollectorControls.test_actual_post_fork_identity_failure_reaps_gated_root_without_exec",
+    "CollectorControls.test_actual_root_signal_is_not_translated_to_success",
+    "CollectorControls.test_original_clock_gate_and_nonlinux_never_execute_payload",
+    "CollectorControls.test_reader_strict_types_identity_clock_and_actual_terminal_binding",
+    "CollectorControls.test_real_pidfd_rejects_wrong_birth_and_fifo_reads_do_not_block",
+)
+collector_text = (root / "owned-process-collector.log").read_text()
+collector_observed = sorted(cls + "." + name for name, cls in re.findall(
+    r"^(test_[A-Za-z0-9_]+) \(__main__\.([A-Za-z0-9_]+)\.\1\) \.\.\. ok$",
+    collector_text, re.M))
+if collector_observed != list(collector_expected):
+    raise SystemExit("owned-process-collector: exact 18 named original/current controls required")
 PY
     )
     python3 scripts/ci/test_pon_w1_preparation_strategy_reader_v4.py
@@ -1318,13 +1357,68 @@ W1_POSTWIN_CRITICAL_STEPS = {
               raise SystemExit('all 32 retained staged-observer controls must execute without skips')
           PY
 ''',
+    "native": r'''      - name: Verify and build the independent native crate
+        if: always() && steps.source.outcome == 'success' && steps.toolchain.outcome == 'success'
+        id: native
+        shell: bash
+        run: |
+          set -euo pipefail
+          w1_stage="$RUNNER_TEMP/trnm-w1-native-cost-host-$SOURCE_KIND-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 scripts/ci/stage_w1_current_host.py --repo "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_SOURCE" --profile native-cost --destination "$w1_stage" --receipt "$W1_PROFILE_OUT/native-host-source-before.json" 2>&1 | tee "$W1_PROFILE_OUT/native-host-stage.log"
+          w1_manifest="$w1_stage/formal/pon-nakamoto-v1/w1_native_cost/Cargo.toml"
+          cargo +1.95.0 metadata --locked --manifest-path "$w1_manifest" --format-version 1 > "$W1_PROFILE_OUT/native-cargo-graph.json" 2> "$W1_PROFILE_OUT/native-metadata.stderr.log"
+          cargo +1.95.0 fmt --manifest-path "$w1_manifest" --all -- --check 2>&1 | tee "$W1_PROFILE_OUT/native-format.log"
+          cargo +1.95.0 test --locked --release --manifest-path "$w1_manifest" -- --test-threads=1 2>&1 | tee "$W1_PROFILE_OUT/native-tests.log"
+          python3 - "$W1_PROFILE_OUT/native-tests.log" <<'PY'
+          from pathlib import Path
+          import re, sys
+          rows = re.findall(r'^test result: ok\. ([0-9]+) passed; 0 failed; ([0-9]+) ignored;', Path(sys.argv[1]).read_text(), re.M)
+          if sum(int(passed) for passed, _ in rows) < 6 or any(int(ignored) for _, ignored in rows):
+              raise SystemExit('six retained native relation controls did not execute')
+          PY
+          cargo +1.95.0 clippy --locked --release --manifest-path "$w1_manifest" --all-targets -- -D warnings 2>&1 | tee "$W1_PROFILE_OUT/native-clippy.log"
+          cargo +1.95.0 build --locked --release --manifest-path "$w1_manifest" 2>&1 | tee "$W1_PROFILE_OUT/native-build.log"
+          cp "$CARGO_TARGET_DIR/release/w1-native-cost" "$W1_PROFILE_OUT/bin/w1-native-cost"
+          sha256sum "$W1_PROFILE_OUT/bin/w1-native-cost" > "$W1_PROFILE_OUT/native-binary.sha256"
+          python3 scripts/ci/stage_w1_current_host.py --repo "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_SOURCE" --profile native-cost --destination "$w1_stage" --verify --receipt "$W1_PROFILE_OUT/native-host-source-after.json" 2>&1 | tee "$W1_PROFILE_OUT/native-host-source-after.log"
+          cmp "$W1_PROFILE_OUT/native-host-source-before.json" "$W1_PROFILE_OUT/native-host-source-after.json"
+''',
     "verifier_v2": r'''      - name: Verify and build the independent v2 verifier without a guest build
         if: always() && steps.source.outcome == 'success' && steps.toolchain.outcome == 'success'
         id: verifier_v2
         shell: bash
         run: |
           set -euo pipefail
-          w1_manifest=formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.toml
+          python3 -m unittest discover -s scripts/ci -p test_stage_w1_current_host.py -v 2>&1 | tee "$W1_PROFILE_OUT/v2-host-stage-tests.log"
+          python3 - "$W1_PROFILE_OUT/v2-host-stage-tests.log" <<'PY'
+          from pathlib import Path
+          import re, sys
+          text = Path(sys.argv[1]).read_text()
+          expected = {
+              'test_committed_symlink_refused_without_extracting',
+              'test_exact_source_selected_lock_only_and_verify_after',
+              'test_existing_destination_and_source_subdirectory_refused',
+              'test_fixed_profiles_do_not_swap_historical_guest_or_proof_inputs',
+              'test_selected_blob_reader_never_opens_unselected_missing_object',
+              'test_selected_lock_sha_must_match_even_with_matching_git_blob',
+              'test_symlinked_destination_parent_refused',
+              'test_verify_rejects_extra_file_and_symlink',
+              'test_verify_rejects_hardlink_even_with_exact_bytes',
+              'test_verify_rejects_lock_or_source_mutation',
+              'test_wrong_original_or_alternate_lock_refused',
+              'test_wrong_source_head_refused_before_create',
+          }
+          rows = re.findall(r'^(test_\S+) \(([^)]+)\) \.\.\. (.*)$', text, re.M)
+          required = sorted((name, f'test_stage_w1_current_host.HostStageTests.{name}', 'ok')
+                            for name in expected)
+          if (sorted(rows) != required
+                  or re.findall(r'^Ran ([0-9]+) tests in ', text, re.M) != ['12']
+                  or re.findall(r'^OK(?: \(.*\))?$', text, re.M) != ['OK']):
+              raise SystemExit('all 12 exact current host source staging controls must execute without skips')
+          PY
+          w1_stage="$RUNNER_TEMP/trnm-w1-v2-host-$SOURCE_KIND-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 scripts/ci/stage_w1_current_host.py --repo "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_SOURCE" --profile v2-verifier --destination "$w1_stage" --receipt "$W1_PROFILE_OUT/v2-host-source-before.json" 2>&1 | tee "$W1_PROFILE_OUT/v2-host-stage.log"
+          w1_manifest="$w1_stage/formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.toml"
           cargo +1.95.0 metadata --locked --manifest-path "$w1_manifest" --format-version 1 > "$W1_PROFILE_OUT/v2-cargo-graph.json" 2> "$W1_PROFILE_OUT/v2-metadata.stderr.log"
           python3 - "$W1_PROFILE_OUT/v2-cargo-graph.json" <<'PY'
           from pathlib import Path
@@ -1360,6 +1454,8 @@ W1_POSTWIN_CRITICAL_STEPS = {
           cargo +1.95.0 build --locked --release --manifest-path "$w1_manifest" 2>&1 | tee "$W1_PROFILE_OUT/v2-build.log"
           cp "$CARGO_TARGET_DIR/release/w1-verify-v2" "$W1_PROFILE_OUT/bin/w1-verify-v2"
           sha256sum "$W1_PROFILE_OUT/bin/w1-verify-v2" > "$W1_PROFILE_OUT/v2-binary.sha256"
+          python3 scripts/ci/stage_w1_current_host.py --repo "$GITHUB_WORKSPACE" --expected-head "$EXPECTED_SOURCE" --profile v2-verifier --destination "$w1_stage" --verify --receipt "$W1_PROFILE_OUT/v2-host-source-after.json" 2>&1 | tee "$W1_PROFILE_OUT/v2-host-source-after.log"
+          cmp "$W1_PROFILE_OUT/v2-host-source-before.json" "$W1_PROFILE_OUT/v2-host-source-after.json"
 ''',
     "real_receiver_controls": r'''      - name: Execute eleven actual full-v2 receiver and cancellation controls
         if: always() && steps.source.outcome == 'success' && steps.verifier_v2.outcome == 'success'
@@ -1572,6 +1668,29 @@ def check_independent_conformance(script: str, required: set[str]) -> None:
         require(code_lines(lanes['repository-truth']).count(command) == 1
                 and code_lines(script).count(command) == 1,
                 'WAN and immutable cross-repository controls must execute exactly once in repository-truth')
+    for command in ('python3 scripts/test_dev_attempt_original_controls.py',
+                    'python3 scripts/test_dev_runtime_artifact_original_races.py'):
+        require(code_lines(lanes['repository-truth']).count(command) == 1
+                and code_lines(script).count(command) == 1,
+                'original attempt and runtime artifact refusal controls must execute exactly once in repository-truth')
+    command = 'python3 scripts/test_dev_paired_performance_fresh.py'
+    require(code_lines(lanes['repository-truth']).count(command) == 1
+            and code_lines(script).count(command) == 1,
+            'original paired Circuit structural readback must execute exactly once in repository-truth')
+    command = 'python3 scripts/test_dev_loop_identity_fresh.py'
+    require(code_lines(lanes['repository-truth']).count(command) == 1
+            and code_lines(script).count(command) == 1,
+            'original paired loop identity controls must execute exactly once in repository-truth')
+    # Restored original frozen/readback and owned admission controls, plus
+    # independently authored PFT raw-statistics research relation. They must
+    # execute as ordinary named source tests, not old private native campaigns.
+    for command in ('python3 scripts/test_dev_frozen_evaluation_identity_fresh.py',
+                    'python3 scripts/test_dev_circuit_private_receipt.py',
+                    'python3 scripts/test_dev_hepta_head_owned_fresh.py',
+                    'python3 scripts/test_pft_raw_statistics_readback.py'):
+        require(code_lines(lanes['repository-truth']).count(command) == 1
+                and code_lines(script).count(command) == 1,
+                'recovered frozen, private receipt, Hepta admission and PFT relation controls must execute exactly once in repository-truth')
     for command in CURRENT_READER_COMMANDS:
         require(code_lines(lanes['repository-truth']).count(command) == 1
                 and code_lines(script).count(command) == 1,
@@ -1754,6 +1873,10 @@ def check_independent_conformance(script: str, required: set[str]) -> None:
     native_prefix = code_lines(ROOT_RECOVERY_NATIVE_BLOCK)
     require(code_lines(lanes['protocol-contract'])[len(pq_commands):len(pq_commands) + len(native_prefix)] == native_prefix,
             'root native suites must execute before the unchanged mandatory Host/control gate')
+    distributed_roles = 'TRNM_DISTRIBUTED_TEST_BINARY="${CARGO_TARGET_DIR:-trillionnium/target}/release/examples/distributed_pipeline" TRNM_DISTRIBUTED_TEST_OUTPUT="${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/distributed-conformance-$$" cargo test --offline --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test distributed_roles -- --ignored --test-threads=1'
+    require(code_lines(lanes['protocol-contract']).count(distributed_roles) == 1
+            and code_lines(script).count(distributed_roles) == 1,
+            'original ignored distributed-role receipts must execute once inside the uploaded receipt root')
     require(code_lines(lanes['protocol-contract']) == code_lines(PROTOCOL_CONTRACT_BLOCK),
             'protocol-contract must retain its complete straight-line command sequence without shell control flow that skips tests or swallows failures')
     require(code_lines(lanes['repository-truth']) == code_lines(REPOSITORY_TRUTH_BLOCK),
@@ -2446,6 +2569,57 @@ def check_typed_pending_worker_controls(root: Path) -> dict:
             'tests_executed': False}
 
 
+CHAIN_HEPTA_HISTORY_CPU_PATHS = (
+    'scripts/test_pon_history_kernel_cpu_observation.py',
+    'scripts/pon_public_v3_phase_read.py',
+    'scripts/pon_public_v3_policy_read.py',
+    'scripts/ci/run_from_zero_native.py',
+)
+
+
+def check_chain_hepta_history_cpu_workflow(text: str) -> None:
+    # Original campaign-reader data-contract tests run on both exact source lanes.
+    # An occurrence in an inactive branch, comment or success-masked shell is not a gate.
+    header, separator, jobs = text.partition('\npermissions:\n')
+    require(bool(separator) and header.startswith(
+            'name: Chain Hepta closure evidence contracts\non:\n  pull_request:\n    paths:\n'),
+            'Chain Hepta original pull-request source scope')
+    for path in CHAIN_HEPTA_HISTORY_CPU_PATHS:
+        require(header.count('      - ' + path + '\n') == 1,
+                'Chain Hepta original history CPU trigger: ' + path)
+    require('continue-on-error' not in text and text.count('\non:\n') == 1 and
+            text.count('\njobs:\n') == 1 and
+            'jobs:\n  contracts:\n    runs-on: ubuntu-24.04\n' in jobs and
+            '        suite: [scope, proof-profile, campaign-reader]\n' in jobs and
+            '        lane: [head, prospective-merge]\n' in jobs,
+            'Chain Hepta original history CPU exact failure-propagating lanes')
+    step = ('      - name: Check the selected evidence contract\n'
+            '        run: |\n'
+            '          set -euo pipefail\n'
+            '          case "$SUITE" in\n'
+            '            scope)\n'
+            '              python3 scripts/test_cell_learning_scope_join.py -v\n'
+            '              python3 scripts/test_cell_learning_training_no_update_join.py -v\n'
+            '              ;;\n'
+            '            proof-profile)\n'
+            '              python3 scripts/ci/test_pq_proof_profile_binding.py -v\n'
+            '              python3 scripts/ci/pq_proof_profile_binding.py \\\n'
+            '                --expected-profile-descriptor-sha256 ')
+    end = ('\n              ;;\n'
+           '            campaign-reader)\n'
+           '              python3 scripts/ci/test_audit_native_campaign_outcomes.py -v\n'
+           '              python3 -B scripts/test_pon_history_kernel_cpu_observation.py -v\n'
+           '              ;;\n'
+           '            *) exit 2 ;;\n'
+           '          esac\n')
+    expected = (re.escape(step) + r'[0-9a-f]{64}' + re.escape(end) +
+                re.escape('      - name: Recheck the actual source\n'))
+    require(len(re.findall(expected, text)) == 1 and
+            text.count('      - name: Check the selected evidence contract\n') == 1 and
+            text.count('python3 -B scripts/test_pon_history_kernel_cpu_observation.py -v') == 1,
+            'Chain Hepta original history CPU command must execute once in campaign-reader')
+
+
 def validate(root: Path = ROOT) -> dict:
     # Discovery can exit successfully with zero tests when a pattern disappears.
     # These mandatory files are executed explicitly and must also exist at review.
@@ -2456,11 +2630,18 @@ def validate(root: Path = ROOT) -> dict:
                  'test_useful_cell_multimodal_relation_v3.py',
                  'test_lifecycle_cost_v1.py', 'test_cell_lottery_cost_audit_v1.py',
                  'test_service_work_settlement_v1.py', 'test_four_propositions_v1.py',
-                 'test_four_propositions_w1_v2.py'):
+                 'test_four_propositions_w1_v2.py',
+                 'test_w1_execution_receipt_bridge_v1.py'):
         source = root / 'formal/pon-nakamoto-v1' / name
         require(source.is_file() and not source.is_symlink(),
                 'required useful Cell test source is missing: ' + name)
     check_manual_research_workflows(root)
+    for relative in CHAIN_HEPTA_HISTORY_CPU_PATHS:
+        source = root / relative
+        require(source.is_file() and not source.is_symlink(),
+                'Chain Hepta original history CPU source is missing: ' + relative)
+    check_chain_hepta_history_cpu_workflow(
+        (root / '.github/workflows/chain-hepta-closure-candidate.yml').read_text())
     typed_pending_worker_controls = check_typed_pending_worker_controls(root)
     inline_source_pins = check_inline_source_pins(root)
     pq_release_authority_controls = check_pq_release_authority_controls(root)

@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-u\",\n      \"-\"\n    ],\n    \"created_unix_ms\": 1797600531166,\n    \"cwd\": \"/home/qian-qi/trnm-w1-current-v3-20261218-build-c1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2895752de-774e-5721\",\n    \"idempotency_key\": \"trnm-w1-current-v3-independent-verify-c1-20261218\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2895752de-774e-5721\",\n    \"request_digest\": \"9858b191b0e06065f9ec4830192ef948c807d7c735433ceee8dc47221333d6eb\",\n    \"request_fingerprint\": 10977719331011453029,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2895752de-774e-5721\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a2895752de-774e-5721\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+      "type": "text"
+    }
+  ],
+  "isError": false,
+  "structuredContent": null
+}

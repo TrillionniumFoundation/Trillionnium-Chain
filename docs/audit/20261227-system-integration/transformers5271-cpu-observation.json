@@ -1,0 +1,365 @@
+{
+  "base_commit": "8db3d916fd749d308294e8f11092f86ab76abb1d",
+  "dependency_closure": {
+    "actual_key_framework_imports": true,
+    "arm64_execution": false,
+    "bootstrap_pip": "26.3",
+    "full_hash_locked_download": true,
+    "installed_inventory_sha256": "33bbf12c54df4d3419a0641271368ea252d403f9983978fb38055ba29c1f3588",
+    "installed_packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.4",
+      "PyYAML": "6.0.3",
+      "Pygments": "2.21.0",
+      "accelerate": "1.15.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "cffi": "2.0.0",
+      "click": "8.5.1",
+      "cryptography": "50.0.2",
+      "filelock": "4.4.2",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.1",
+      "httpx2": "2.18.1",
+      "huggingface_hub": "2.6.0",
+      "idna": "3.20",
+      "kernels": "0.19.1",
+      "markdown-it-py": "4.3.0",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "1.26.4",
+      "packaging": "26.3",
+      "peft": "0.22.0",
+      "pip": "26.3",
+      "psutil": "7.2.2",
+      "pycparser": "2.23",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "regex": "2026.9.29",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.9.1+cpu",
+      "tqdm": "4.70.1",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.3",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0"
+    },
+    "locked_distribution_count": 46,
+    "native_architecture": "x86_64",
+    "offline_full_dependency_install": true,
+    "pip_check": true
+  },
+  "final_runtime_source_snapshot": {
+    "archive_sha256": "f78bcdb1b7bf4ca1231404e71939ff4c8b9112cef92138606bd1180941d6daf1",
+    "archive_size": 148883,
+    "base_commit": "8db3d916fd749d308294e8f11092f86ab76abb1d",
+    "files": {
+      "config/pon/model-family-smollm2-135m-v1.json": {
+        "sha256": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+        "size": 5293
+      },
+      "scripts/ci/llm_hosted_once.py": {
+        "sha256": "8e00e9a4f4f12da18f7443ac088edaf8afa34e4735b305d6ed668845e11b4c62",
+        "size": 38283
+      },
+      "scripts/ci/model-runtime-5271-cpu-requirements.txt": {
+        "sha256": "3e7f59a92640308182beca806b0ae5ee7bc6c6bc9dd0fbe33bd1e7a40d9e3453",
+        "size": 6286
+      },
+      "scripts/ci/model-runtime-cpu-requirements.txt": {
+        "sha256": "3e7f59a92640308182beca806b0ae5ee7bc6c6bc9dd0fbe33bd1e7a40d9e3453",
+        "size": 6286
+      },
+      "scripts/fixtures/llm_runtime_8db_reservation_v2.json": {
+        "sha256": "7b4a80dffa5f9f7744f1a2374513466ef9939c9bc2136bf75a8d13571f6a10fe",
+        "size": 15096
+      },
+      "scripts/llm_base_material.py": {
+        "sha256": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+        "size": 10405
+      },
+      "scripts/llm_base_material_5271_v4.py": {
+        "sha256": "eaec3362f54390837a68fd4f3658f4d5bf9c56403df5d2ad2fe7cda9663fc97b",
+        "size": 26450
+      },
+      "scripts/llm_parent_material.py": {
+        "sha256": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+        "size": 8041
+      },
+      "scripts/llm_runtime_assessment.py": {
+        "sha256": "9b44c229dd24d1cc9161683b0c07c664e63710341ec71d1017bdc43ec6147b66",
+        "size": 20111
+      },
+      "scripts/llm_runtime_exit_observation.py": {
+        "sha256": "c1aa0ab8889e2cbe2efd8cc80ae4f9bbb52b464aebc756a51cc5bd872c3dd086",
+        "size": 10742
+      },
+      "scripts/llm_runtime_exit_subset_observation.py": {
+        "sha256": "c24af5385011acdf898a9b899f73f64c660c30dae0fadcda6e6957f80f501aff",
+        "size": 6327
+      },
+      "scripts/llm_runtime_exit_worker_observation.py": {
+        "sha256": "1ef1155708871370a3ec9e11d67ff0a1bee2c7ee205af9c47e61ad5747bf8c7b",
+        "size": 39590
+      },
+      "scripts/llm_runtime_pilot.py": {
+        "sha256": "8ca486212a3f7c65fbb80d815b0abe2676676a7b04e26e34ccca98fbd695ab11",
+        "size": 129753
+      },
+      "scripts/llm_runtime_rss_diagnostics.py": {
+        "sha256": "d15f4ddc914475ecc8ab473a16f8916b7dd805d8b39d741e49a9d2f63d8fe320",
+        "size": 6867
+      },
+      "scripts/llm_runtime_trial_ledger.py": {
+        "sha256": "8937a816c2291a388f9226c9271e86bae5e82d984687263912ec78e935a50d8d",
+        "size": 58017
+      },
+      "scripts/test_llm_base_material.py": {
+        "sha256": "eb66c8cd0f0ba2d33a4d1ba7d37f0ad1f0691352b542fd7ac6afd1c8a0bff5e9",
+        "size": 7833
+      },
+      "scripts/test_llm_base_material_5271_v4_torch.py": {
+        "sha256": "0e8b3fc8a61089122944723ddb986d52a66e8a0991955c8f964bdc726f9f239e",
+        "size": 38619
+      },
+      "scripts/test_llm_runtime_5271_profile.py": {
+        "sha256": "c22e6e0e1924044805ef65525ea591670e2766997aa11080f3003c86d20f1dee",
+        "size": 9376
+      },
+      "scripts/test_llm_runtime_5271_torch.py": {
+        "sha256": "19250659b0a508eab61352807f805d0d7a9901f264b75402e22aef1967ee930a",
+        "size": 8365
+      },
+      "scripts/test_llm_runtime_assessment.py": {
+        "sha256": "e66a404694ecf8c1b6e7cf96e97ecd8df88dd9d3ed5eccf1caad2d472e33994f",
+        "size": 26844
+      },
+      "scripts/test_llm_runtime_trial_ledger.py": {
+        "sha256": "1c1fd230bd57be75f9883205077e653d86171fb2fda104a6f6b08f568325a067",
+        "size": 23742
+      },
+      "scripts/test_llm_runtime_trial_replay.py": {
+        "sha256": "61bff6ccfe9978af6638b917eb839dbc65dd43c00331d57050fd1c570e7a2ff8",
+        "size": 29325
+      }
+    },
+    "schema": "trnm-5271-bounded-runtime-test-source-v1",
+    "uncommitted_migration": true,
+    "version": "v4"
+  },
+  "local_environment": {
+    "glibc": "2.41",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "sqlite": "3.55.0"
+  },
+  "local_final_source_controls": [
+    {
+      "evidence_sha256": "6924e565346c3fbfe11bb4b76189088590ad05c945766bdaa3c6e9b26d702f88",
+      "group": "base-material",
+      "result": "PASS",
+      "skipped": 0,
+      "tests": 10
+    },
+    {
+      "evidence_sha256": "24365f3e7cba8490eed70b9ba38bf82ac075fecc8e7e36c242fcd33dc6b09962",
+      "group": "pilot-selected",
+      "result": "PASS",
+      "skipped": 0,
+      "tests": 12
+    },
+    {
+      "evidence_sha256": "67d90d09e7a46695fcd9a93d631e2409e3aae94f55bfc03e2f16138a9ba1d36b",
+      "group": "hosted-history",
+      "result": "PASS",
+      "skipped": 0,
+      "tests": 35
+    },
+    {
+      "evidence_sha256": "aae851e0f1813aefcadff47c1808b2fe07c5c24f88f923bb15b7b4bea749b4c4",
+      "group": "replay",
+      "result": "PASS",
+      "skipped": 0,
+      "tests": 20
+    },
+    {
+      "evidence_sha256": "0c810468d4ccd71cda7ee2e3469de68a6f8c9958a8d76d5128389c1e87c61150",
+      "group": "ledger",
+      "result": "PASS",
+      "skipped": 0,
+      "tests": 25
+    },
+    {
+      "evidence_sha256": "81f38c0ccc32ebae284000e712a1d6b9fc75984eb5bf73275465bd139279d2e9",
+      "group": "assessment",
+      "result": "PASS",
+      "skipped": 0,
+      "tests": 32
+    },
+    {
+      "evidence_sha256": "a010a06bde86528f0bc7d7546bd507f05fef2f81b3cd5d78c874fffb3d70733f",
+      "group": "profile",
+      "result": "PASS",
+      "skipped": 0,
+      "tests": 8
+    }
+  ],
+  "local_final_source_tests": 142,
+  "lock_sha256": "3e7f59a92640308182beca806b0ae5ee7bc6c6bc9dd0fbe33bd1e7a40d9e3453",
+  "native_environment": {
+    "glibc": "2.43",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "sqlite": "3.54.1"
+  },
+  "native_observations": [
+    {
+      "module": "test_llm_base_material_5271_v4_torch",
+      "result": "PASS",
+      "skipped": 0,
+      "snapshot": "source-v1",
+      "tests": 24
+    },
+    {
+      "module": "test_llm_runtime_5271_torch",
+      "result": "PASS",
+      "skipped": 0,
+      "snapshot": "source-v1",
+      "tests": 4
+    },
+    {
+      "module": "test_llm_runtime_5271_profile",
+      "result": "PASS",
+      "skipped": 0,
+      "snapshot": "source-v1",
+      "tests": 8
+    },
+    {
+      "full_suite_completed": false,
+      "module": "test_llm_runtime_trial_ledger",
+      "outer_timeout_seconds": 180,
+      "result": "TIMEOUT",
+      "snapshot": "source-v1"
+    },
+    {
+      "module": "test_llm_runtime_trial_replay",
+      "result": "ERROR_DURING_SETUP",
+      "skipped": 0,
+      "snapshot": "source-v1",
+      "tests": 0,
+      "worker_timeout_seconds": 60
+    },
+    {
+      "module": "test_llm_runtime_assessment",
+      "result": "PASS",
+      "skipped": 0,
+      "snapshot": "source-v1",
+      "tests": 32
+    },
+    {
+      "failed": 1,
+      "module": "test_llm_runtime_5271_torch",
+      "passed": 4,
+      "reason": "GPT2 fixture compared sdpa against eager; actual state_dict tensors matched exactly",
+      "result": "FAIL",
+      "skipped": 0,
+      "snapshot": "source-v2",
+      "tests": 5
+    },
+    {
+      "correction": "Both attention implementations explicitly eager; exact state_dict and logits checks retained",
+      "result": "PASS",
+      "selector": "test_llm_runtime_5271_torch.ActualCurrentCpuEntryTests.test_local_tiny_gpt2_safetensors_roundtrip_is_exact_and_offline",
+      "skipped": 0,
+      "snapshot": "source-v3",
+      "tests": 1
+    },
+    {
+      "module": "test_llm_runtime_5271_torch",
+      "result": "PASS",
+      "scope": "After default material rejection ordering correction",
+      "skipped": 0,
+      "snapshot": "source-v4",
+      "tests": 5
+    }
+  ],
+  "preserved_failures": [
+    "missing ensurepip wheel in the selected CPython installation",
+    "initial filelock wheel index selection failure and transfer interruptions",
+    "local pre-migration fixture/import/indentation failures",
+    "native source-v1 ledger and replay timeouts",
+    "native source-v2 GPT2 attention mismatch",
+    "default material rejection order failed before correction"
+  ],
+  "qualifications": {
+    "authenticated_inference_accepted": false,
+    "full_pretrained_campaign": false,
+    "independent_accepted": false,
+    "new_hosted_campaign": false,
+    "production_activation": false,
+    "prospective_accepted": false,
+    "public_network_ready": false,
+    "public_reward_eligible": false
+  },
+  "raw_evidence_sha256": {
+    "default-material-control-before-fix.json": "1db85b782b5d4f6d7514da139ed76f00c7c1d766df239d9aae9da189f6e732fa",
+    "dependency_closure_result.json": "c5a71ef9730dfff3d0678ad6043b0a539250111c6b680a7168f72e1d71762e60",
+    "dependency_final_raw_readback.json": "9333dce2e059a0fc45dbb02f61e1a772d15a964eaf416d3d9a168be7722988e0",
+    "dependency_first_download_failure.json": "1e9983725cccb829d4137efba870bc4c49bbd39e1a61374aca85c446756da6d8",
+    "dependency_preparation.json": "bb3d98eeb060430df9728827cd93acdf2fc0f5edd7f216c1663c9878ef1fd162",
+    "installed_closure_inventory.json": "33bbf12c54df4d3419a0641271368ea252d403f9983978fb38055ba29c1f3588",
+    "native-failure-diagnostic.json": "9724d06e1adab5f2652f6c9a20b438694209407b60d02b88c0b1483c408ac83d",
+    "native-tests-v1-raw.json": "7262ead9ccbaaf38d980a0831624045c459d3083b0471babc41ba52f4d53b866",
+    "native-tests-v2-raw.json": "6e5789876d2cab5228f4700006175789d781619591f58f56fd08833b46b66168",
+    "native-tests-v3-raw.json": "6e0ff04e9555e0b25ca8513e8ba9bc83efb3f7c140d0483af37a3adf443c8fc6",
+    "native-tests-v4-raw.json": "ff308389a25699b05befa2ad0f3f768ae269ab7f4ba842b6f8d6c7fb6dd84391",
+    "selected-entry-refusal-v2.json": "1a5bb42ae8e8f144ff143826f42c36e4392d4ad17a59e505fe47cce74c79face",
+    "selected-entry-refusal.json": "4121336087f40d6acaa96d354ace80f5ef1de851de5337e4899c47433266c6ec"
+  },
+  "remaining_scope": [
+    "native complete ledger/replay acceptance remains open",
+    "aarch64 native qualification not executed",
+    "full pretrained model, efficacy and new hosted campaign not executed",
+    "Cell source export lists and inherited/neural worker entry qualification remain open",
+    "complete protocol-contract and GitHub required workflows not executed here"
+  ],
+  "schema": "trnm-transformers5271-cpu-migration-observation-v1",
+  "scope": [
+    "canonical CPU requirements",
+    "selected ordinary CPU pilot profile",
+    "new stored-record versions",
+    "retirement of historical hosted write APIs"
+  ],
+  "selected_recheck": {
+    "executed_as_combined_suite_before_publication": false,
+    "expected_tests": 37,
+    "group_order": [
+      "ordinary-entry-5",
+      "loader-boundary-tokenizer-24",
+      "profile-8"
+    ],
+    "missing_opt_in_refusal_observed": true,
+    "path": "scripts/ci/check_model_runtime5271_cpu.py",
+    "required_workflow_updated": false,
+    "source_sha256": "650c98fd3ca0faeee7e850a34e7dad68609d398c42ea961f2d3583b815572002"
+  },
+  "status": "CANDIDATE_NOT_ALL_TESTS_PASS",
+  "timeout_diagnostics": {
+    "later_io_pressure_observed": true,
+    "matching_same_uid_source_v1_or_tests_v1_working_directory_processes": 0,
+    "original_runtime_unit": "inactive/dead with empty ControlGroup",
+    "signals_sent": 0,
+    "timeout_root_cause_proven": false
+  }
+}

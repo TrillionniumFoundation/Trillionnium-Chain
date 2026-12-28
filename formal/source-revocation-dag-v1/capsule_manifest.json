@@ -1,0 +1,42 @@
+{
+  "schema": "trnm.research.revocation.capsule-manifest.v1",
+  "qualification_scope": "finite_reference_model_only",
+  "capsule_file": "cloud_task.py",
+  "bytes": 66307,
+  "sha256": "ec91b01ffd8f1980d9537e5a902504cd39c897d8de2456a54ae6d52a1285fa95",
+  "plan": {
+    "unit_tests": 39,
+    "random_graphs": 128,
+    "random_cases_per_oracle": 1536,
+    "oracle_baselines": 2,
+    "benchmark_rows": 18
+  },
+  "embedded_files": {
+    "revocation_model.py": {
+      "sha256": "60e6ed58b370599b2b1b6f2822d4178d3272bdaa81ccea400c67407da7da867e",
+      "bytes": 24938
+    },
+    "oracle.py": {
+      "sha256": "253f1f23596affda26b24f97d7f9005bc2c8d191cb00a34399fae43ace76ab47",
+      "bytes": 3377
+    },
+    "test_revocation_model.py": {
+      "sha256": "e1b684111f5b17451a952dfbebcde609363882f601d0b931a85a3aeb5f5cdb79",
+      "bytes": 18629
+    },
+    "benchmark_model.py": {
+      "sha256": "d04c1490a0e9dc4c9ae57a5b0d69e3d3fd62d7ce6a4a5cbc2595a7ef69b7d126",
+      "bytes": 6334
+    },
+    "run_validation.py": {
+      "sha256": "3e87a9fa390fafaf24ede6f78893fe3577d050bd90ba45f5e1689cf7cfbaa57b",
+      "bytes": 7472
+    }
+  },
+  "artifacts": [
+    "revocation_report.json",
+    "revocation_benchmark.csv",
+    "revocation_tests.txt"
+  ],
+  "production_authority": false
+}

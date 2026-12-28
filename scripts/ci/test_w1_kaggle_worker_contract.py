@@ -147,6 +147,37 @@ class WorkerDataContracts(unittest.TestCase):
             with self.assertRaises(ValueError):
                 WORKER.file_info(link)
 
+    def test_current_host_source_plans_are_explicit_disposable_and_before_after(self):
+        repo, task, logs = Path("/retained/repo"), Path("/task"), Path("/task/worker")
+        head = "1" * 40
+        before = list(WORKER.current_host_source_commands(repo, task, logs, head))
+        after = list(WORKER.current_host_source_commands(repo, task, logs, head, verify=True))
+        self.assertEqual(len(before), 2)
+        self.assertEqual(len(after), 2)
+        for pre, post, profile, directory in zip(before, after,
+                ("retained-host-v2", "v2-verifier"),
+                (task / "retained-host-source", task / "v2-verifier-source")):
+            self.assertEqual(pre[0], "current-" + profile + "-source-before")
+            self.assertEqual(post[0], "current-" + profile + "-source-after")
+            self.assertEqual(pre[2], post[2])
+            self.assertEqual(pre[2], repo)
+            self.assertEqual(pre[1][1], repo / "scripts/ci/stage_w1_current_host.py")
+            self.assertEqual(pre[1][pre[1].index("--expected-head") + 1], head)
+            self.assertEqual(pre[1][pre[1].index("--profile") + 1], profile)
+            self.assertEqual(pre[1][pre[1].index("--destination") + 1], directory)
+            self.assertNotIn("--verify", pre[1])
+            self.assertEqual(post[1][:-2], pre[1][:-1])
+            self.assertEqual(post[1][-1], "--verify")
+            self.assertEqual(pre[1][-1], logs / (profile + "-source-before.json"))
+            self.assertEqual(post[1][-2], logs / (profile + "-source-after.json"))
+        # Prevent a return to the historical lock's checkout cwd and enforce
+        # checked staging before the original proof controller is reached.
+        text = PATH.read_text()
+        self.assertIn('"w1-staged-prover-v2", "--features", "retained-v2-guest"], host_source)', text)
+        self.assertIn('"--bin", "w1-verify-v2"], verifier_source)', text)
+        self.assertLess(text.index('current_host_source_commands(repo, task, logs, config["source_commit"], verify=True)'),
+                        text.index('commands.run("full-fresh-controller"'))
+
     def test_template_does_not_automatically_dispatch(self):
         self.assertNotIn('if __name__ == "__main__"', PATH.read_text())
         self.assertTrue(callable(WORKER.main))

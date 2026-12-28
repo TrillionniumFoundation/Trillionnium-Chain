@@ -1,0 +1,82 @@
+{
+  "schema": "trnm-hepta-selected-cell-current-source-local-observation-v1",
+  "source_pair": {
+    "chain_dependencies": "fbd312511e40a0c3e647ef62260a0c2ba3a2b67b",
+    "bridge_original": "c8cdaf300e5d690c890e6811e90ad783f03c8763",
+    "hepta_sibling": "1bce98a6658fda4be816f29649c84c1b386a988e"
+  },
+  "toolchain": {
+    "rustc": "1.96.0",
+    "commit": "ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96",
+    "cargo": "1.96.0",
+    "host": "x86_64-unknown-linux-gnu"
+  },
+  "current_profile": {
+    "manifest_git_blob": "eb228f269a36c82d7a4305dca584ea065943c002",
+    "manifest_sha256": "a738c7c9a07c3a68fbed9c80d7ea07bfecf269e842f8d150992d35f3f2918057",
+    "lock_git_blob": "87da65e80ae3b6c83d909e9db6e2c39fd027aa43",
+    "lock_sha256": "2e1c07884d6af5e55b66aee3572c601a22ae5d8ae5406c349eea6baf66201fe2",
+    "lock_records": 142,
+    "linux_metadata_packages": 97,
+    "path_packages": 7,
+    "registry_archives_sha256_match": 90
+  },
+  "input_readback": {
+    "exact_git_blob_matches_before_and_after": 540,
+    "source_manifest_sha256": "ebc8f400dcbd840bcc3f3f0f2c9105c6cab551085e607ea4fb48e27352e171b1",
+    "registry_manifest_sha256": "0f06a26d8e240587d406b8ea83369d484201182c3780ae99286881a7c99daebe",
+    "additional_embedded_config_git_blob": "54e43139d3691b62f76f9e8976e1d2a974e8524b",
+    "additional_embedded_config_sha256": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+    "note": "The before/after comparison includes the donor README before its later documentation-only link correction; original Rust source and tests remain byte-exact."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 101,
+      "result": "source materialization incomplete: exact config/pon/work-profile-v1.json absent",
+      "combined_log_sha256": "93493ee7759cb2a1ecc1eb5a62bc99a8bfa3a025d8c4bb921f9f715a2cbeb2a7"
+    },
+    {
+      "attempt": 2,
+      "exit_code": 0,
+      "result": "all tests compiled and executed after restoring exact config blob",
+      "combined_log_sha256": "de2e8ee4ef545f4e754c1de7e5803813c655c9317017a3ced4bfd9f0c0c769a5"
+    }
+  ],
+  "tests": [
+    {
+      "target": "source_root_current",
+      "passed": 22,
+      "failed": 0,
+      "ignored": 0,
+      "elf_sha256": "4225170784fb4a860854b885f1bf694b9950bd2f8c32d3a55a38a92fe2eacc60"
+    },
+    {
+      "target": "current_source",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "elf_sha256": "0cbfa6da86c6bd0ca4a49fb79759b1e0749cacbcabda5c97f684d7c6d9acd46a"
+    },
+    {
+      "target": "durable_revocation",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "elf_sha256": "47dab7e12da7ea4cf8d18f7088c0921e4d5604b18d9d7c0b674f611514eddc81"
+    }
+  ],
+  "strict_clippy": {
+    "exit_code": 0,
+    "combined_log_sha256": "9a8a9bc3b52c57ac964ece15e66a5807974faee8fac3d86c8034de28930bc564"
+  },
+  "fmt_check_exit_code": 0,
+  "project_preflight": {
+    "exit_code": 0,
+    "workspace_packages": 26
+  },
+  "hosted_ci": false,
+  "production_activation": false,
+  "consensus_authority": false,
+  "final_use_authority": false
+}

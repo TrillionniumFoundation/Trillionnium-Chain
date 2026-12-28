@@ -78,16 +78,16 @@ jobs:
           # The whole-file pin covers the opt-in owner census, integrated
           # admission/readback refinements, retained legacy replay-prefix cache,
           # CMH2 module export, current-parent clock guard and Q4 renewal advice.
-          test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store.rs)" = 7942a89b4395834183741df95a43872fa4db002c
+          test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store.rs)" = 612177a24a61002a0d74426344811c5c8ac4824a
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/history_page.rs)" = abb5f3193ee4d7f02633be4e3f6fdd3e1365a5e9
-          test "$(git hash-object trillionnium/crates/trnm-pon-node/src/native_authenticated_tests.rs)" = c98c5333ab3609b30b11fd0a700917ce7f2a8999
-          test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_authenticated.rs)" = babaade9c1b7d7e8fceac68655f99efc8bd78cc4
+          test "$(git hash-object trillionnium/crates/trnm-pon-node/src/native_authenticated_tests.rs)" = eda1b4a403424a6c4e7f7f38a66a8ba3f648dc96
+          test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_authenticated.rs)" = 4a17366fee9591e3229b44617064e2d13af2df33
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/task_observation.rs)" = 9f830268d71fcea84ceca7dc2469b9861f654d86
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_fixed_blob_tests.rs)" = 5e3769d3186026a7bac012be534f0d6cad5e362a
           test "$(git hash-object trillionnium/crates/trnm-pon-node/tests/authenticated_storage_cli.rs)" = 7301aeb3033913f080b23767bfca52a2bf76d45b
           test "$(git hash-object formal/pon-nakamoto-v1/work_query_bound.py)" = e3ec8bf4bdd510f3fe718e63a4df595d342c61c6
           test "$(git hash-object formal/pon-nakamoto-v1/test_work_query_bound.py)" = 526f155f2215184aa607da6d453423ca6930ded2
-          test "$(git hash-object trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs)" = c8567475a36cf449d9fd2b33363a545fbd4704ab
+          test "$(git hash-object trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs)" = 7d4451b25dc4701aa30cb24b74a53f4d02ab12c0
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_authenticated/arithmetic_cache.rs)" = 79a7c0ab6812d5a536f551241cee9a12ebdfb494
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_authenticated/arithmetic_cache/root_arithmetic.rs)" = 3fcbc873fcc89de208922e6ffd74361442797bed
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_authenticated/arithmetic_cache/root_arithmetic/tests.rs)" = 74af81e2e181f6639dd1719a65d91c0ba5323c9b
@@ -159,8 +159,8 @@ jobs:
         run: |
           set -euo pipefail
           cargo +1.95.0 test --release --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib store::native_authenticated_tests:: -- --show-output --test-threads=1 2>&1 | tee "$OUT/native-snapshots.log"
-          grep -E '^test result: ok\. 21 passed; 0 failed; 0 ignored;' "$OUT/native-snapshots.log"
-          for test in native_dense_snapshots_retain_64_and_reconstruct_pruned_history native_dense_snapshot_insert_corruption_and_delta_omission_roll_back native_dense_snapshot_pruning_suppression_preserves_atomic_limit native_dense_snapshot_cannot_hide_old_delta_damage_from_admission native_dense_snapshot_readback_cost_keeps_full_state_and_unaccelerated_reference native_inactive_page_parents_use_checked_material_without_early_activation native_inactive_parent_material_keeps_fresh_sql_state_and_cancellation_checks; do
+          grep -E '^test result: ok\. 23 passed; 0 failed; 0 ignored;' "$OUT/native-snapshots.log"
+          for test in native_dense_snapshots_retain_64_and_reconstruct_pruned_history native_dense_snapshot_insert_corruption_and_delta_omission_roll_back native_dense_snapshot_pruning_suppression_preserves_atomic_limit native_dense_snapshot_cannot_hide_old_delta_damage_from_admission native_dense_snapshot_readback_cost_keeps_full_state_and_unaccelerated_reference native_inactive_page_parents_use_checked_material_without_early_activation native_inactive_parent_material_keeps_fresh_sql_state_and_cancellation_checks page_failure_keeps_original_error_when_observation_is_unavailable a_successful_page_still_requires_its_observation; do
             selector="store::native_authenticated_tests::$test"
             cargo +1.95.0 test --release --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib "$selector" -- --exact --show-output --test-threads=1 2>&1 | tee "$OUT/$test.log"
             python3 scripts/ci/check_required_native_test.py "$OUT/$test.log" --test "$selector"
@@ -179,10 +179,10 @@ jobs:
             cargo +1.95.0 test --release --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib "$suite" -- "${options[@]}" --show-output --test-threads=1 2>&1 | tee "$OUT/$name.log"
             grep -E '^test result: ok\. [1-9][0-9]* passed; 0 failed;' "$OUT/$name.log"
             if test "$suite" = store::native_authenticated::; then
-              grep -E '^test result: ok\. 103 passed; 0 failed; 0 ignored;' "$OUT/$name.log"
+              grep -E '^test result: ok\. 112 passed; 0 failed; 0 ignored;' "$OUT/$name.log"
               # Inspect this invocation once; retain all existing executions.
               python3 - "$OUT/$name.log" <<'PYLOG'
-          import re, sys
+          import gzip, hashlib, os, re, sys
           from pathlib import Path
           lines = Path(sys.argv[1]).read_text().splitlines()
           names = [m[1] for line in lines if (m := re.fullmatch(r'test (store::native_authenticated::[A-Za-z0-9_:]+) \.\.\. ok', line))]
@@ -205,11 +205,31 @@ jobs:
               'store::native_authenticated::history_arithmetic::legacy_activation_tail::tests::unavailable_accounting_does_not_replace_native_results',
           }
           observed_tail = {name for name in names if name.startswith('store::native_authenticated::history_arithmetic::legacy_activation_tail::tests::')}
-          if (len(names) != 103 or len(set(names)) != 103 or len(post_write) != 25
+          reference = Path(os.environ.get('GITHUB_WORKSPACE', '.')) / 'evidence/authenticated-suite-count-20261106/127701926958.txt.gz'
+          raw = gzip.decompress(reference.read_bytes())
+          if hashlib.sha256(raw).hexdigest() != '244f253489f52e62e8985323ca2041de293039981b1c2bd86f1ddab6a5f0e692':
+              raise SystemExit('retained original 97-name native log identity differs')
+          historical_names = [m[1] for line in raw.decode().splitlines() if
+                              (m := re.fullmatch(r'test (store::native_authenticated::[A-Za-z0-9_:]+) \.\.\. ok', line))]
+          metadata_insert = {
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_keeps_current_graph_and_original_independent_reader',
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_extra_sql_never_reenables_a_write_scope',
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_graph_damage_on_both_sides_of_capture_is_rechecked',
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_last_parent_callback_cannot_certify_damaged_graph',
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_rejects_triggers_even_with_a_matching_expected_catalog',
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_keeps_original_connection_and_transaction_owners',
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_current_state_final_callback_and_cancellation_remain_required',
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_extra_indexes_with_matching_catalog_use_full_reader',
+              'store::native_authenticated::post_write_readback::tests::native_metadata_insert_unrelated_table_index_keeps_the_original_pk_path',
+           }
+          expected_names = set(historical_names) | legacy_tail | metadata_insert
+          if (len(names) != 112 or len(set(names)) != 112 or len(post_write) != 34
+                  or len(historical_names) != 97 or len(set(historical_names)) != 97
+                  or len(expected_names) != 112 or set(names) != expected_names
                   or observed_current != current_accounts
                   or observed_tail != legacy_tail
-                  or len(summaries) != 1 or not summaries[0].startswith('test result: ok. 103 passed; 0 failed; 0 ignored;')):
-              raise SystemExit('current authenticated module requires all 103 executions (the original 97 plus six exact legacy-tail controls), including 25 post-write and all five current-account controls, in one log')
+                  or len(summaries) != 1 or not summaries[0].startswith('test result: ok. 112 passed; 0 failed; 0 ignored;')):
+              raise SystemExit('current authenticated module requires all 112 exact executions (original 97 plus six exact legacy-tail and nine exact metadata-insert controls), including 34 post-write and all five current-account controls, in one log')
           PYLOG
             fi
           done
@@ -350,8 +370,8 @@ jobs:
         run: |
           set -euo pipefail
           cargo +1.95.0 test --release --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib store::native_account_query_tests:: -- --show-output --test-threads=1 2>&1 | tee "$OUT/native-read-snapshot.log"
-          grep -E '^test result: ok\. 11 passed; 0 failed; 0 ignored;' "$OUT/native-read-snapshot.log"
-          for test in native_account_query_final_callback_write_is_rejected_and_rolled_back native_account_query_write_then_restore_still_has_no_commit_authority native_account_query_cancel_after_write_keeps_original_error_and_rollback native_nonce_batch_dimensions_precede_database_and_preserve_single_reads native_nonce_batch_rechecks_actual_state_and_reopens_without_a_verdict_cache native_nonce_batch_arithmetic_retains_absence_bad_nonce_and_overflow_rules native_nonce_batch_tracks_signed_execution_heavier_reorg_and_cold_reopen native_nonce_batch_complete_call_observation_preserves_reference_results; do
+          grep -E '^test result: ok\. 15 passed; 0 failed; 0 ignored;' "$OUT/native-read-snapshot.log"
+          for test in native_account_query_final_callback_write_is_rejected_and_rolled_back native_account_query_write_then_restore_still_has_no_commit_authority native_account_query_cancel_after_write_keeps_original_error_and_rollback native_nonce_batch_dimensions_precede_database_and_preserve_single_reads native_nonce_batch_rechecks_actual_state_and_reopens_without_a_verdict_cache native_nonce_batch_arithmetic_retains_absence_bad_nonce_and_overflow_rules native_nonce_batch_tracks_signed_execution_heavier_reorg_and_cold_reopen native_nonce_batch_complete_call_observation_preserves_reference_results native_active_read_epoch_refuses_final_same_connection_row_write native_active_read_epoch_refuses_final_generation_restore native_active_read_epoch_refuses_final_foreign_commit native_active_read_epoch_preserves_readonly_and_typed_cancellation; do
             selector="store::native_account_query_tests::$test"
             cargo +1.95.0 test --release --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib "$selector" -- --exact --show-output --test-threads=1 2>&1 | tee "$OUT/$test.log"
             python3 scripts/ci/check_required_native_test.py "$OUT/$test.log" --test "$selector"
@@ -435,7 +455,7 @@ jobs:
             args+=(--expected-base "$EXPECTED_BASE" --expected-merge "$EXPECTED_MERGE")
           fi
           python3 scripts/ci/read_native_cache_observation.py "$OUT/cached_delta_complete_call_observation_keeps_checks_and_results.log" --source "$OUT/source.json" --source-after "$OUT/source-after.json" "${args[@]}" --output "$OUT/native-statement-cache-readback.json"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: recent-exact-${{ matrix.runner }}-${{ matrix.source }}-${{ github.event.pull_request.head.sha }}-${{ github.run_attempt }}

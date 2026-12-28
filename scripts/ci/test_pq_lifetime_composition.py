@@ -328,6 +328,46 @@ class InventoryContractTests(ContractCase):
                 with self.assertRaises(composition.CompositionError):
                     composition.validate_manifest(data)
 
+    def test_predecessor_current_root_identity_stays_refused(self):
+        data = load(MANIFEST)
+        data["input_manifests"]["root"]["sha256"] = (
+            "2b641a5e2e1bf66ad924e17d85da21c8cf76d7431fe35c8f448ab921659ba725")
+        with self.assertRaises(composition.CompositionError):
+            composition.validate_manifest(data)
+
+    def test_predecessor_current_source_map_and_snapshot_stay_refused(self):
+        for field, old in (
+            ("sha256", "5328f618642aa14125b6325ebcc2285f8be85cf39843a11c6d9157863a0c27c6"),
+            ("source_snapshot_sha256", "f9991545b8b43b870559106d7be807d286f4b2ac555a2a10dbaf6c6e850ac8fd"),
+        ):
+            with self.subTest(field=field):
+                data = load(MANIFEST)
+                data["current_lifetime_correspondence"][field] = old
+                with self.assertRaises(composition.CompositionError):
+                    composition.validate_manifest(data)
+
+    def test_previous_aggregate_current_map_and_snapshot_remain_refused(self):
+        for field, old in (
+            ("sha256", "4ed220fb1f7a83ef90ea939d240d6117ac1694b2afbdbbcb9c2c9f36ef63d27d"),
+            ("source_snapshot_sha256", "d7f7ef96e164ae8c6304032837d494e554d8d2bc8cb0bb9fa551188e23138cb3"),
+        ):
+            with self.subTest(field=field):
+                data = load(MANIFEST)
+                data["current_lifetime_correspondence"][field] = old
+                with self.assertRaises(composition.CompositionError):
+                    composition.validate_manifest(data)
+
+    def test_pre_member_current_source_map_and_snapshot_remain_refused(self):
+        for field, old in (
+            ("sha256", "f4ebf463def4a9aaba9cfd480a32819ed3d7001ad866318ab5e84f3e8186bd0b"),
+            ("source_snapshot_sha256", "d91f9374a05e831e7df6bbb21e19132692bb306b0b52aadc3c4de4cc8f31ad9b"),
+        ):
+            with self.subTest(field=field):
+                data = load(MANIFEST)
+                data["current_lifetime_correspondence"][field] = old
+                with self.assertRaises(composition.CompositionError):
+                    composition.validate_manifest(data)
+
     def test_pre_client_timing_legacy_identity_remains_refused(self):
         for field, value in (
             ("sha256", "3ed0e9d451ff885fb27a4a6f7449ca9050eb44707d801a3a40d675fcf5ceaed4"),

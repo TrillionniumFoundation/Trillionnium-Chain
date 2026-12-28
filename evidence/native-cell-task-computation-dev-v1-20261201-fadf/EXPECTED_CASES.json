@@ -1,0 +1,48 @@
+{
+  "bridge": [
+    "store::task_operation_v2::reconciliation::cell_task_computation::tests::prior_commitments_and_native_context_match_independent_golden_vectors",
+    "store::task_operation_v2::reconciliation::cell_task_computation::tests::computed_task_observation_is_read_only_on_both_backends",
+    "store::task_operation_v2::reconciliation::cell_task_computation::tests::same_input_other_task_and_unbound_claim_do_not_cross_namespaces",
+    "store::task_operation_v2::reconciliation::cell_task_computation::tests::every_frozen_commitment_and_foreign_owner_are_checked_before_computation",
+    "store::task_operation_v2::reconciliation::cell_task_computation::tests::canonical_inputs_and_actual_cell_relation_cannot_be_replaced_by_flags",
+    "store::task_operation_v2::reconciliation::cell_task_computation::tests::expired_live_window_does_not_rewrite_historical_computation",
+    "store::task_operation_v2::reconciliation::cell_task_computation::tests::changed_parent_or_generation_never_rebinds_original_begin",
+    "store::task_operation_v2::reconciliation::cell_task_computation::tests::recovered_pending_cannot_supply_a_later_parent",
+    "store::task_operation_v2::reconciliation::cell_task_computation::tests::foreign_m12_append_after_full_replay_refuses_the_exact_postcheck",
+    "store::task_operation_v2::reconciliation::cell_task_computation::tests::native_epoch_change_after_full_replay_refuses_the_exact_postcheck"
+  ],
+  "cell": [
+    "seven_python_v2_controls_match_native_complete_values_and_all_five_w1_tiles",
+    "owner_pin_and_foreign_task_never_come_from_the_claim",
+    "rehashed_intermediate_tensor_and_checkpoint_substitution_fail_after_valid_w1",
+    "every_w1_tile_requires_full_material_product_transcript_and_challenge",
+    "historical_is_repeatable_after_expiry_but_live_checks_both_clock_cuts",
+    "two_real_node_stores_and_cold_recovery_agree_on_history_after_active_tip_changes",
+    "malformed_owner_schema_numbers_masks_and_utf8_fail_before_any_proof",
+    "state_counter_weight_and_action_rules_refuse_instead_of_saturation_or_fallback",
+    "maximum_batch_and_raw_source_token_cap_replay_all_columns_and_reject_one_more",
+    "a_following_native_task_really_consumes_the_verified_successor_model_and_state",
+    "ordinary_native_cli_uses_separate_owner_input_and_real_node_parent_for_cold_historical_replay",
+    "native_cli_refuses_writable_symlinked_missing_owner_inputs_and_new_store_creation"
+  ],
+  "funding": [
+    "store::funding::tests::native_budget_bridge_signed_escrow_anchor_reorg_and_unknown_effect_replay",
+    "store::funding::tests::native_funding_legacy_rejects_late_generation_commit",
+    "store::funding::tests::native_funding_authenticated_rejects_late_generation_commit",
+    "store::funding::tests::native_payment_legacy_rejects_late_generation_commit",
+    "store::funding::tests::native_payment_authenticated_rejects_late_generation_commit",
+    "store::funding::tests::native_funding_rejects_late_context_replacement",
+    "store::funding::tests::native_payment_rejects_late_context_replacement",
+    "store::funding::tests::native_payment_bridge_task_exact_signed_transition_net_balance_and_reorg",
+    "store::funding::tests::native_payment_bridge_quota_exact_consumer_authorized_operations_and_native_fees",
+    "store::funding::tests::native_payment_bridge_evaluated_release_claim_and_individual_reward_maturity",
+    "store::funding::tests::native_payment_bridge_reference_task_requires_confirmed_gsc2_transition",
+    "store::funding::tests::native_no_gain_research_fee_preserves_escrow_source_and_chainwork"
+  ],
+  "task": [
+    "unknown_output_uses_native_once_fence_and_real_delivery_on_both_backends",
+    "ordinary_task_cannot_claim_full_contract_v2_admission",
+    "real_old_funding_rows_cannot_backfill_a_later_native_begin_or_reservation",
+    "current_paid_observation_rechecks_original_receipts_and_settlement_on_both_backends"
+  ]
+}

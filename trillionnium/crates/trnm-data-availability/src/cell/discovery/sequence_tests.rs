@@ -301,13 +301,23 @@ struct Rendezvous {
 
 impl Rendezvous {
     fn start(path: &Path, providers: &[SocketAddr], setup: &Setup) -> Self {
-        Self::start_after_setup(path, providers, setup, || {})
+        Self::start_with_request_timeout(path, providers, setup, Duration::from_millis(250))
+    }
+
+    fn start_with_request_timeout(
+        path: &Path,
+        providers: &[SocketAddr],
+        setup: &Setup,
+        request_timeout: Duration,
+    ) -> Self {
+        Self::start_after_setup(path, providers, setup, request_timeout, || {})
     }
 
     fn start_after_setup(
         path: &Path,
         providers: &[SocketAddr],
         setup: &Setup,
+        request_timeout: Duration,
         before_initialize: impl FnOnce() + Send + 'static,
     ) -> Self {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
@@ -320,7 +330,7 @@ impl Rendezvous {
         let (accept_ready, accepting) = mpsc::sync_channel(1);
         let handle = thread::spawn(move || {
             let bounds = CellRendezvousLimitsV1 {
-                request_timeout: Duration::from_millis(250),
+                request_timeout,
                 lifetime: Duration::from_secs(30),
                 max_connections: 64,
             };
@@ -679,6 +689,7 @@ fn fixture_setup_wait_preserves_original_tcp_announcement_budget() {
         &temp.path().join("slow-start-directory.sqlite"),
         &[provider.address],
         &setup,
+        Duration::from_millis(250),
         move || thread::sleep(setup_delay),
     );
     assert!(started.elapsed() >= setup_delay);
@@ -841,17 +852,27 @@ fn tcp_newer_same_endpoint_short_ttl_expires_mid_manifest_without_publication() 
         request_timeout: Duration::from_secs(4),
         ..limits()
     };
+    let signed_ttl_seconds = 2;
+    assert!(
+        bounds.request_timeout > Duration::from_secs(signed_ttl_seconds),
+        "the signed TTL must expire inside the fixture's original request allowance"
+    );
     let backend = Peer::start(&source, bounds, &setup);
     let proxy = ExpiryProxy::start(backend.address, bounds, &setup);
-    let first = Rendezvous::start(
+    // Both sides use this test's already-declared four-second request budget.
+    // A separate 250 ms rendezvous deadline could otherwise close the seq2 ACK
+    // before signed expiry, so the intended manifest-TTL check would never run.
+    let first = Rendezvous::start_with_request_timeout(
         &temp.path().join("first-directory.sqlite"),
         &[proxy.address],
         &setup,
+        bounds.request_timeout,
     );
-    let second = Rendezvous::start(
+    let second = Rendezvous::start_with_request_timeout(
         &temp.path().join("second-directory.sqlite"),
         &[proxy.address],
         &setup,
+        bounds.request_timeout,
     );
     let addresses = policy(&[proxy.address, first.address, second.address]);
     let consumer = CellStoreV1::open(&temp.path().join("consumer.sqlite"), cache_config()).unwrap();
@@ -899,7 +920,7 @@ fn tcp_newer_same_endpoint_short_ttl_expires_mid_manifest_without_publication() 
                 .min(Duration::from_millis(1)),
         );
     };
-    let latest = record(pin, proxy.address, 2, issued, 2);
+    let latest = record(pin, proxy.address, 2, issued, signed_ttl_seconds);
     setup.finish();
     assert_eq!(
         wall_now().unwrap().as_secs(),

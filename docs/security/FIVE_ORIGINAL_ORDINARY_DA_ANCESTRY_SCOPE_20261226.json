@@ -1,0 +1,141 @@
+{
+  "current_da_qualified_test_source": "28083a037c415f146809184bc5789f2a76ce8dd8",
+  "current_guide": "85787ca6ac8ba0bc31e46fbaa35aa3e5c1fa4729",
+  "current_local_parent": "4dacb95a92fd8474dae1391a3ca1b65079dfa9c9",
+  "full_local_disposition_sha256": "5eac3bd85169bf6bb6c8a8706028898c45fba1bc3398051cf3c8852539f85f0b",
+  "heads": [
+    "8c5dd3949d89f84cdeeefcb26028b2bfd366c6dd",
+    "fab0439b08603e34a79ef606c53f0390704adc33",
+    "728e813b9900dedf448ed0be2a083cc34afbb70d",
+    "ee45226c49be97dd7b802f1d2f9847ae43c3d402",
+    "9ea91dc336c4149bcb05fd7bd0d7f0ba3fe84453"
+  ],
+  "historical_external_qualified": false,
+  "ledgers": [
+    "0798f4a5090d8cb44081726646af1139300a1028d339726cc427e12256d4050e",
+    "cd901a1032db3535304b9abe8bae6b9cf42a5d0b2ccae3457e34013b7e43e9a7",
+    "d7643d38c56071b2e98c0dddaa9d837206e5ab05810192787dd768276711627b",
+    "75d08949badf80b7e4f13557a7131bcb2b5dd8939005e3d10c1e0fc4dc9deca4"
+  ],
+  "per_original": [
+    {
+      "actual_active_deltas_count": 24,
+      "actual_active_deltas_sha256": "ff4c5bb7ffbfa456148639bc9c07a2e5b31158a2e65e5715d636c1d1ae068a1d",
+      "actual_merge_bases": [
+        "c7d2fe849d0b37bc3ad95239efc2b9b5f7e1f685"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "e67f84e64fbff321aa97ee559bc531e8306f6ec5",
+      "dispositions": {
+        "EXACT_PRIOR_UNIQUE_DONOR_REVIEW_CURRENT_PRESERVED": 5,
+        "HISTORICAL_PLAN_DATED_STATUS_AND_OBSERVATION_LOG_INSERTIONS_ONLY": 1,
+        "HISTORICAL_SOURCE_MAP_PIN_VARIANT_NOT_CURRENT;FUNCTION_AST_ROSTER_DIFF_ONLY_AND_EXPLICIT_CURRENT_SUCCESSOR": 8,
+        "ORDINARY_EXISTING_CURRENT_METHOD_DOCUMENT_RETAINED_HISTORICAL_SCOPE": 1,
+        "disposable-current-overlay-actual-not-active-path": 2,
+        "exact-prior-actual-current-bound": 3,
+        "prior-reviewed-source-successor-needs-current-hunk-binding": 4
+      },
+      "local_preview_merge": "51de6059efaa34f05eb870fa9799b91fe10f9f3a",
+      "merge_log_sha256": "48805fc347751c16e101feb7d17492121702df7be3a003874e5ae0186cc92ffd",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "8c5dd3949d89f84cdeeefcb26028b2bfd366c6dd",
+      "parent": "4dacb95a92fd8474dae1391a3ca1b65079dfa9c9",
+      "resolved_tree": "87ed92635f1b08fe1c675f7ca20634af505ffa84",
+      "source_tree": "a254924c74ce1eb7336ed50a266eab6ac5b010cf"
+    },
+    {
+      "actual_active_deltas_count": 24,
+      "actual_active_deltas_sha256": "5bf6a7b2baf49f1e56c002f2532517bebd4e9da7ef3936720b00f2d05c3d405e",
+      "actual_merge_bases": [
+        "c7d2fe849d0b37bc3ad95239efc2b9b5f7e1f685"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "a867c13a3005a73eddedcae76000a6e1d146c85e",
+      "dispositions": {
+        "EXACT_PRIOR_UNIQUE_DONOR_REVIEW_CURRENT_PRESERVED": 22,
+        "exact-prior-actual-current-bound": 1,
+        "prior-reviewed-source-successor-needs-current-hunk-binding": 1
+      },
+      "local_preview_merge": "14632f3ebad9e8b986699b55c8b7ab1f5950222c",
+      "merge_log_sha256": "6308d026938cc00b27235d2d82bafd0b71162e68e621a5cdc94c5cc9d4f59ea4",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "fab0439b08603e34a79ef606c53f0390704adc33",
+      "parent": "51de6059efaa34f05eb870fa9799b91fe10f9f3a",
+      "resolved_tree": "87ed92635f1b08fe1c675f7ca20634af505ffa84",
+      "source_tree": "e21c66b873d3baa25311dc37379c1f7f1b393cf8"
+    },
+    {
+      "actual_active_deltas_count": 143,
+      "actual_active_deltas_sha256": "2ec164b2a22855d861ea1f5a34252fc0aa4fb8e4b2d918f6a9b9f81d1d13b280",
+      "actual_merge_bases": [
+        "50ac96cddeb58521d411517573a1e55423b12999"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "4f387f90b7bf64f9021b9674280d2947d6e61c4b",
+      "dispositions": {
+        "EXACT_CURRENT_STORAGE_AND_TWO_V6_DOC_CORRECTION": 1,
+        "EXACT_PRIOR_UNIQUE_DONOR_REVIEW_CURRENT_PRESERVED": 118,
+        "HISTORICAL_CONDITIONAL_MATHEMATICAL_RESEARCH_ONLY_NO_ACTIVE_ORDINARY_RUST_SOURCE": 2,
+        "HISTORICAL_PLAN_DATED_STATUS_AND_OBSERVATION_LOG_INSERTIONS_ONLY": 1,
+        "ORIGINAL_R8_R9_RESEARCH_SOURCE_METHOD_DOCS_RETAINED_SCOPE_ONLY": 3,
+        "OWNER_CLEARED_ROOT_EMPTY_CURRENT_HISTORICAL_NAVIGATION_ONLY": 1,
+        "exact-prior-actual-current-bound": 11,
+        "prior-reviewed-source-successor-needs-current-hunk-binding": 6
+      },
+      "local_preview_merge": "d57c151d4bab8e1d6b28ff451ac80722638dd794",
+      "merge_log_sha256": "4799579c0078a15a3831a0645a6cb1e4048ee46c035fb0e5d37769d3544acff7",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "728e813b9900dedf448ed0be2a083cc34afbb70d",
+      "parent": "14632f3ebad9e8b986699b55c8b7ab1f5950222c",
+      "resolved_tree": "87ed92635f1b08fe1c675f7ca20634af505ffa84",
+      "source_tree": "1735f752a2204a7b9704e792d337ecc9049145dc"
+    },
+    {
+      "actual_active_deltas_count": 9,
+      "actual_active_deltas_sha256": "378186b61e594fe135532db49beb078e4b05289d54779e9b34c91d2f0ee8b638",
+      "actual_merge_bases": [
+        "e4f30e9dbdc6ad92d60bafd1371258fe95565d72"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "b4a72dabc4132f2939ea001032f135405138fcf7",
+      "dispositions": {
+        "EXACT_PRIOR_UNIQUE_DONOR_REVIEW_CURRENT_PRESERVED": 6,
+        "HISTORICAL_PLAN_DATED_STATUS_AND_OBSERVATION_LOG_INSERTIONS_ONLY": 1,
+        "ORDINARY_EXISTING_CURRENT_METHOD_DOCUMENT_RETAINED_HISTORICAL_SCOPE": 2
+      },
+      "local_preview_merge": "9c415be0ef7c4403f35248a38732b7347a238332",
+      "merge_log_sha256": "b2486ac5cab81e3a60c4bbc45123cde2c31894fb96469d2f14e8895c2fc5df18",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "ee45226c49be97dd7b802f1d2f9847ae43c3d402",
+      "parent": "d57c151d4bab8e1d6b28ff451ac80722638dd794",
+      "resolved_tree": "87ed92635f1b08fe1c675f7ca20634af505ffa84",
+      "source_tree": "4dee67f4a60302a71ebb051515b71735038b9adc"
+    },
+    {
+      "actual_active_deltas_count": 45,
+      "actual_active_deltas_sha256": "023a25702d0fe1323d19895a6e701b91b3dd62c38c40039a7d6f33e02b3ae364",
+      "actual_merge_bases": [
+        "1063f4d8a3a7fb0f45c2d086225c8dbdeafbecdc"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "3e9ad0ddd774e334fb662e65836f82071fb84266",
+      "dispositions": {
+        "EXACT_PRIOR_UNIQUE_DONOR_REVIEW_CURRENT_PRESERVED": 38,
+        "HISTORICAL_PLAN_DATED_STATUS_AND_OBSERVATION_LOG_INSERTIONS_ONLY": 1,
+        "ORDINARY_EXISTING_CURRENT_METHOD_DOCUMENT_RETAINED_HISTORICAL_SCOPE": 1,
+        "exact-prior-actual-current-bound": 3,
+        "prior-reviewed-source-successor-needs-current-hunk-binding": 2
+      },
+      "local_preview_merge": "ae8c53c9b883fc80c7a1f88abf856a5e1dd6ee28",
+      "merge_log_sha256": "0b58a4f4ee9eaf682880505c93d0086da4adde82c2d8695195fabd0eea6d326f",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "9ea91dc336c4149bcb05fd7bd0d7f0ba3fe84453",
+      "parent": "9c415be0ef7c4403f35248a38732b7347a238332",
+      "resolved_tree": "87ed92635f1b08fe1c675f7ca20634af505ffa84",
+      "source_tree": "d308af172d0a174f4efd5225237f1cb477e781b4"
+    }
+  ],
+  "production_activation": false,
+  "schema": "trnm-next6-five-original-ordinary-da-ancestry-v1",
+  "scope": "Actual five ordinary DA original ancestry reviewed, 43 named HIA unresolved and direct ancestry intersection0, 20 historical lexical HIA evidence paths stay absent. Exact active current native crate latest feature1247/default1229/strict test source retained, no old performance/WAN/raw or native/history authority activation. Old owner and frozen source preserved."
+}

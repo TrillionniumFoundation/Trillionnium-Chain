@@ -36,8 +36,20 @@ pub(crate) mod operator_pq_auth;
 pub mod operator_pq_startup;
 pub mod operator_task_policy;
 pub mod peer_polling;
+#[cfg(test)]
+mod pft_fresh_current_tests;
+/// Pinned research JSON loader; no execution or settlement authority.
+pub mod pft_native_loader_v1;
+/// Independent binary64 research preparation; no adoption or execution authority.
+pub mod pft_readout_f64_v1;
+/// Original selected-owner metadata guard, separate from executable readout.
+pub mod pft_selected_inspection_v1;
+/// Bounded research readout under the real selected-owner fence.
+pub mod pft_selected_readout_v1;
 pub mod pq_application_v6;
 pub mod pq_rollback_witness;
+/// Absolute kernel CPU ceiling for an explicitly disposable process only.
+pub mod process_cpu_ceiling;
 pub mod public_submit;
 /// Isolated V2 certificate reader; never votes, installs models or activates consensus.
 pub mod release_finality;
@@ -113,6 +125,7 @@ pub use store::storage_service::{
     NativeCellVersionRepairRequestV3, NativeCellVersionRetentionRequestV3,
     NativeCellVersionRetirementReadbackV3,
 };
+pub use store::task_operation_v2::NativeCellTaskComputationObservationV1;
 pub use store::{
     ConfirmationBatch, ContinuousSearchRequest, DerivedCommitmentStatus, MiningEpochCancellation,
     NativeAccountProofProgress, Node, Observation, OwnedContinuousLeaseResult,
@@ -811,8 +824,37 @@ pub use store::{
     NATIVE_CELL_SHARD_PARENT_GROUP_WIDTH_V3,
 };
 
-#[cfg(all(test, target_os = "linux"))]
+#[cfg(test)]
 mod operator_continuous_test_support;
+
+// Darwin's rustix filesystem API does not expose mkfifoat/mknodat. These
+// are test-owned paths, not production I/O: preserve the original Linux
+// descriptor-bound fixture, and create a real 0600 FIFO on Apple with its
+// native utility. Verify the actual inode type and permissions before testing.
+#[cfg(all(test, target_vendor = "apple"))]
+pub(crate) fn apple_test_fifo(path: &std::path::Path) -> std::io::Result<()> {
+    use std::os::unix::fs::{FileTypeExt, PermissionsExt};
+    if !path.is_absolute() {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            "Apple FIFO fixture requires an absolute test-owned path",
+        ));
+    }
+    let status = std::process::Command::new("/usr/bin/mkfifo")
+        .args(["-m", "600"])
+        .arg(path)
+        .status()?;
+    if !status.success() {
+        return Err(std::io::Error::other("Apple FIFO fixture creation failed"));
+    }
+    let metadata = std::fs::symlink_metadata(path)?;
+    if !metadata.file_type().is_fifo() || metadata.permissions().mode() & 0o7777 != 0o600 {
+        return Err(std::io::Error::other(
+            "Apple FIFO fixture inode/mode mismatch",
+        ));
+    }
+    Ok(())
+}
 
 #[cfg(test)]
 pub(crate) mod packet_encoding_tests {

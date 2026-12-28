@@ -5,6 +5,10 @@ use serde::{Deserialize, Deserializer};
 use serde_json::{json, Value};
 use std::io::{self, Read, Write};
 use trnm_mvcc_fee::pon_executor::{Config, ExecutionSession, State};
+#[path = "../src/strict_json_integer_lex.rs"]
+mod strict_json_integer_lex;
+use strict_json_integer_lex::JsonLex;
+
 const MAX_FRAME: usize = 16 * 1024 * 1024;
 struct Unique(Value);
 impl<'de> Deserialize<'de> for Unique {
@@ -60,6 +64,17 @@ impl<'de> Deserialize<'de> for Unique {
         d.deserialize_any(V)
     }
 }
+fn parse_frame(body: &[u8]) -> Result<Value, String> {
+    // Refuse floating and out-of-range numeric tokens before deserialize_any
+    // can represent them as private synthetic map entries.
+    let mut lex = JsonLex::default();
+    for &byte in body {
+        lex.admit(byte).map_err(|err| err.to_string())?;
+    }
+    let value: Unique = serde_json::from_slice(body).map_err(|err| err.to_string())?;
+    Ok(value.0)
+}
+
 fn fields(value: &Value, expected: &[&str]) -> Result<(), String> {
     let object = value.as_object().ok_or("OBJECT")?;
     if object.len() != expected.len() || expected.iter().any(|k| !object.contains_key(*k)) {
@@ -106,8 +121,7 @@ fn run() -> Result<(), String> {
         }
         let mut body = vec![0; n];
         input.read_exact(&mut body).map_err(|_| "SHORT_FRAME")?;
-        let value: Unique = serde_json::from_slice(&body).map_err(|e| e.to_string())?;
-        let v = value.0;
+        let v = parse_frame(&body)?;
         let response = match v["op"].as_str().ok_or("OPERATION")? {
             "open" => {
                 if session.is_some() {
@@ -200,5 +214,52 @@ fn main() {
     if let Err(e) = run() {
         eprintln!("{e}");
         std::process::exit(2)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn frame_refuses_floats_and_overflow_before_unique_visitor() {
+        for raw in [
+            "1.0",
+            "1e0",
+            "1E-2",
+            "-0",
+            "-0.0",
+            "18446744073709551616",
+            "-9223372036854775809",
+            r#"{"op":"open","state":{"nested":[1.5]}}"#,
+        ] {
+            assert_eq!(
+                parse_frame(raw.as_bytes()),
+                Err("JSON_FLOAT".to_owned()),
+                "{raw}"
+            );
+        }
+    }
+
+    #[test]
+    fn frame_preserves_exact_integer_boundaries_and_real_objects() {
+        let raw = br#"{"state":[0,-1,18446744073709551615,-9223372036854775808,true,null],"str":"-0.1E+8 \" \\","$serde_json::private::Number":"1.5"}"#;
+        let value = parse_frame(raw).unwrap();
+        assert_eq!(value["state"][2].as_u64(), Some(u64::MAX));
+        assert_eq!(value["state"][3].as_i64(), Some(i64::MIN));
+        assert_eq!(value["str"].as_str(), Some(r#"-0.1E+8 " \"#));
+        assert_eq!(value["$serde_json::private::Number"].as_str(), Some("1.5"));
+    }
+
+    #[test]
+    fn frame_keeps_duplicate_and_malformed_json_rejection() {
+        for raw in [
+            br#"{"state":{"a":1,"a":2}}"#.as_slice(),
+            br#"{"a":"unterminated"#.as_slice(),
+            b"[1,]".as_slice(),
+            b"[] trailing".as_slice(),
+        ] {
+            assert!(parse_frame(raw).is_err());
+        }
     }
 }

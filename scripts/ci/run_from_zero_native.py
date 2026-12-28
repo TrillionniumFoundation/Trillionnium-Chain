@@ -20,6 +20,7 @@ import subprocess
 import sys
 
 from check_required_native_test import validate
+from from_zero_phase_cost import read_phase_process_cost
 from replay_pinned_native import digest, json_load, require, run_child
 from verify_ci_source import verify as verify_source
 
@@ -38,7 +39,8 @@ FORMAT_SUPPORT = 'trillionnium/crates/trnm-pon-node/examples/support/w1_from_zer
 FORMAT_TEST_MODULES = ('public_v3_from_zero/fresh_challenge.rs',
                        'public_v3_from_zero/sp27_receiver_controls.rs',
                        'public_v3_from_zero/sp27_receiver_strata.rs',
-                       'public_v3_from_zero/sp27_receiver_campaign.rs')
+                       'public_v3_from_zero/sp27_receiver_campaign.rs',
+                       'public_v3_from_zero/phase_cost.rs')
 TESTS = (
     'caller_cpu_clock_keeps_missing_overflow_and_wrong_owner_distinct',
     'from_zero_search_preserves_misses_exhaustion_and_full_replay_rejection',
@@ -1255,6 +1257,58 @@ def attack_attempt_observation(workers: list | None, scheduled: int, window: int
     }
 
 
+def business_window_attack_overlap(phase: dict, attempts: dict) -> dict:
+    """Describe retained caller intervals even when confirmation never returned.
+
+    The native confirmation-interval counter is zero when its end is absent.
+    Keep that original fact, and separately intersect actual caller intervals
+    with business start through the unchanged original window. This does not
+    assert receiver execution, authenticated workload completeness or success.
+    """
+    number = ConfirmationReportChecks.number
+    start = number(phase.get('business_started_ns'))
+    end = number(phase.get('requested_window_ns'))
+    require(end == 4_000_000_000, 'CONFIRMATION_OVERLAP_ORIGINAL_WINDOW')
+    known = unknown = overlapping = 0
+    for worker in phase.get('attacks') or []:
+        for row in worker.get('calls') or []:
+            if row.get('status') not in ('ok', 'refused', 'error'):
+                continue
+            begin, finish = row.get('started_ns'), row.get('ended_ns')
+            if begin is None or finish is None:
+                unknown += 1
+                continue
+            begin, finish = number(begin), number(finish)
+            require(begin <= finish, 'CONFIRMATION_ATTACK_CALL_TIME')
+            known += 1
+            # Zero-width/adjacent intervals have no observed positive overlap.
+            # A late return may overlap the window but never extends its end.
+            overlapping += max(start, begin) < min(end, finish)
+    complete = (attempts['all_scheduled_worker_call_lists_observed']
+                and attempts['unknown_status_records'] == 0 and unknown == 0)
+    reported = phase.get('overlapping_false_calls')
+    require(reported is None or type(reported) is int, 'CONFIRMATION_NUMBER')
+    if reported is not None:
+        number(reported)
+    return {
+        'schema': 'public-v3-business-window-attack-overlap-v1',
+        'business_started_ns': start, 'original_window_ended_ns': end,
+        'positive_business_interval': start < end,
+        'submitted_calls_with_known_intervals': known,
+        'submitted_calls_with_unknown_intervals': unknown,
+        'known_overlapping_submitted_calls': overlapping,
+        'recorded_call_overlap_count': overlapping if complete else None,
+        'all_scheduled_call_lists_and_recorded_intervals_available': complete,
+        'pressure_overlap_observed': True if overlapping else (False if complete else None),
+        'original_reported_confirmation_interval_overlap': reported,
+        'confirmation_credit_granted': False,
+        'scope': 'retained caller intervals intersect business start through the original four-second window; '
+                 'this differs from overlap through a returned confirmation stamp; late calls may intersect '
+                 'but never extend the window; missing workers, lists, status or clocks keep exact count unknown; '
+                 'known count is a lower bound, not receiver dispatch, workload completeness or confirmation',
+    }
+
+
 def complete_confirmation_observation(doc: dict, report: dict) -> dict:
     """Add v2 accounting from existing facts without correlating distinct clocks.
 
@@ -1397,9 +1451,19 @@ def complete_confirmation_observation(doc: dict, report: dict) -> dict:
             **samples([roster.get(index) for index in range(phase['workers'])]),
             'scheduled_workers': phase['workers'], 'observed_worker_records': len(roster),
             'worker_roster_observed': workers is not None}
+        if 'phase_process_cost' in phase:
+            resources['phase_process_cost'] = read_phase_process_cost(phase['phase_process_cost'])
+            resources['scope'] = resources['scope'].replace(
+                'RSS and disk growth are not captured by this source',
+                'per-request RSS and physical disk I/O are not captured by this source')
+            resources['scope'] += ('; separate phase_process_cost covers all native process threads across setup, '
+                                   'traffic, shutdown and readback, with retained regular-file lengths; '
+                                   'its boundaries are wider than the original 4s window')
         measured['resource_coverage'] = resources
         measured['attacker_attempts'] = attack_attempt_observation(
             workers, phase['workers'], measured['window_ns'])
+        measured['business_window_attack_overlap'] = business_window_attack_overlap(
+            phase, measured['attacker_attempts'])
 
         business = measured['business']
         in_window = business['reported_independently_confirmed_in_window'] == 1
@@ -1437,6 +1501,46 @@ def complete_confirmation_observation(doc: dict, report: dict) -> dict:
         }
     report['schema'] = 'trnm-original-confirmation-observation-v2'
     return report
+
+
+def _last_independent_replay_attribution(replays: list, histories: list, window: int) -> dict:
+    """Bind the last measured replay to its completed fetch without conferring acceptance."""
+    result = {'status': 'unbound', 'intervals': None,
+              'scope': 'local caller timestamps only; replay wall minus caller CPU is not '
+                       'a measurement of I/O, scheduler wait, other-thread CPU or avoidable delay'}
+    if not replays:
+        return result
+    previous_call, previous_end = -1, 0
+    for item in replays:
+        index = item.get('history_call_index')
+        if (type(index) is not int or not previous_call < index < len(histories)
+                or item.get('clock_scope') !=
+                'independent verifier caller thread; wall spans all waits, CPU only this thread'):
+            return result
+        fetched = histories[index]
+        begin, fetch_end = fetched['started_ns'], fetched['ended_ns']
+        start, end = item['replay_started_ns'], item['replay_ended_ns']
+        recorded_end = item.get('history_request_ended_ns')
+        if (type(recorded_end) is not int or recorded_end != fetch_end
+                or not previous_end <= begin <= fetch_end <= start <= end
+                or fetch_end >= window or fetched.get('status') != 'ok'
+                or fetched['returned_after_window'] or fetched['returned_after_deadline']
+                or (index + 1 < len(histories) and end > histories[index + 1]['started_ns'])):
+            return result
+        previous_call, previous_end = index, end
+    wall = item['replay_wall_ns']
+    cpu = item.get('replay_thread_cpu_ns')
+    # CPU stamp endpoints differ slightly from the wall endpoints. Never clamp
+    # an incompatible sample to an apparent zero unattributed interval.
+    remainder = wall - cpu if cpu is not None and cpu <= wall else None
+    return {'status': 'bound', 'scope': result['scope'], 'history_call_index': index,
+            'replay_accepted': item['replay_accepted'], 'replay_error': item.get('replay_error'),
+            'intervals': {'fetch_wall_ns': fetch_end - begin,
+                          'between_fetch_and_replay_ns': start - fetch_end,
+                          'replay_wall_ns': wall, 'replay_calling_thread_cpu_ns': cpu,
+                          'replay_wall_minus_calling_thread_cpu_ns': remainder,
+                          'window_remaining_at_replay_start_ns': max(0, window - start),
+                          'replay_end_over_original_window_ns': max(0, end - window)}}
 
 
 def summarize_confirmation_report(path: Path, *, observation_version: int = 2) -> dict:
@@ -1535,6 +1639,7 @@ def summarize_confirmation_report(path: Path, *, observation_version: int = 2) -
             require(isinstance(replays, list) and len(replays) <= 16, 'CONFIRMATION_REPLAY_STAGES')
             walls, failures, cpus, missing_cpu = [], [], [], 0
             native_observed = 0
+            kernel_phase_observations = []
             for row in replays:
                 require(isinstance(row, dict) and type(row.get('replay_accepted')) is bool,
                         'CONFIRMATION_REPLAY_STAGES')
@@ -1551,16 +1656,40 @@ def summarize_confirmation_report(path: Path, *, observation_version: int = 2) -
                 if 'native_import_observation' in row:
                     validate_history_import_observation(row['native_import_observation'])
                     native_observed += 1
+                    kernel = row['native_import_observation'].get('kernel_cpu_observation')
+                    if kernel is not None:
+                        # The shared reader has independently checked raw text,
+                        # exact phase/result binding and each proposed delta.
+                        # Preserve failed observations; do not replace the
+                        # original service result or raise a business gate.
+                        kernel_phase_observations.append({
+                            'history_call_index': row['history_call_index'],
+                            'all_observed_intervals_qualified': kernel['all_observed_intervals_qualified'],
+                            'observed_intervals': len(kernel['records']),
+                            'measurement_failures': kernel['measurement_failures'],
+                            'original_phase_measurement_failures': kernel['original_phase_measurement_failures'],
+                        })
             replay_summary = {'attempts': len(replays), 'accepted_in_original_window': len(walls),
                               'failed_or_late': len(failures),
                               'accepted_wall': distribution(walls),
                               'failed_or_late_wall': distribution(failures),
                               'calling_thread_cpu': distribution(cpus, missing_cpu),
                               'known_calling_thread_cpu_sum_ns': sum(cpus),
+                              **({'last_bound_timing': _last_independent_replay_attribution(
+                                  replays, phase['honest_history'], window)}
+                                 if observation_version == 2 else {}),
                               'cpu_scope': 'caller thread only; excludes separately owned worker CPU',
                               'native_stage_snapshots_retained': native_observed,
                               'native_stage_snapshots_missing': len(replays) - native_observed,
                               'native_stage_scope': 'optional local snapshots; old absence remains unknown; Host/native/packet intervals are nested, not added to replay CPU'}
+            if kernel_phase_observations:
+                replay_summary['kernel_cpu_phase_observations'] = {
+                    'schema': 'pon-local-history-kernel-cpu-phase-readback-v1',
+                    'records': kernel_phase_observations,
+                    'raw_text_and_all_deltas_retained_in_original_report': True,
+                    'has_service_or_consensus_authority': False,
+                    'scope': 'whole fixed-parent cumulative counters at original selected phase boundaries; raw report digest and source identity remain mandatory; no counter sum is importer-thread CPU or proof of a four-second confirmation',
+                }
 
         count = phase.get('client_confirmed_transactions')
         latency = None

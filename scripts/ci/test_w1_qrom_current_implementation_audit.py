@@ -30,6 +30,24 @@ CONSOLIDATED_LOCAL_SOURCE_PINS = {
 }
 
 
+
+CURRENT_CONTINUATION_SOURCE_PINS = {
+    'trillionnium/Cargo.lock':
+        (41856, 'b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc'),
+    'trillionnium/Cargo.toml':
+        (2845, '6a01ce94d84bf6d139807397db2e18e2567a3740f344e5924478c7591c4ae09a'),
+    'trillionnium/crates/trnm-crypto-primitives/Cargo.toml':
+        (1016, '2a943d4159486f381a61ae7f8f360cd319bd609675145f2c3ce1006690051209'),
+    'trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs':
+        (106379, '7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4'),
+    'trillionnium/crates/trnm-crypto-primitives/src/pon_work/noise_frame.rs':
+        (5494, '5efc10dbb10209fcb3d460dee5c89febe89bda5c870e61e7564ca1268d3da0cc'),
+    'trillionnium/crates/trnm-protocol/Cargo.toml':
+        (684, '13eac94e6a11e649c094cb7b6ce88241a1d4c321a9157f644519456fe8143f6d'),
+    'trillionnium/crates/trnm-protocol/src/funded_service_task_v1.rs':
+        (14269, 'd2226533609ac4737dfe4240220c3f81e6728689165b7b6a9e74df6d988ab571'),
+}
+
 class CurrentImplementationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -46,7 +64,7 @@ class CurrentImplementationTests(unittest.TestCase):
         rows += self.contract['saved_v2_files'] + self.contract['local_path_closure']['files']
         rows += [self.contract['upstream_snapshot'], self.contract['historical_contract'],
                  self.contract['historical_reader']]
-        for name in {row['path'] for row in rows} | {current.CONTRACT}:
+        for name in {row['path'] for row in rows} | {current.CONTRACT, current.PREVIOUS_CURRENT_CONTRACT}:
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(current.ROOT / name, target)
@@ -90,7 +108,7 @@ class CurrentImplementationTests(unittest.TestCase):
 
     def test_all_six_local_crates_and_literal_inputs_are_bound(self):
         result = self.report['local_path_closure']
-        self.assertEqual(result['source_files_checked'], 145)
+        self.assertEqual(result['source_files_checked'], 146)
         self.assertTrue(result['source_before_after_equal'])
         manifests = set(self.contract['local_path_closure']['entry_manifests'])
         manifests.update(row['target'] for row in result['path_edges'])
@@ -181,7 +199,7 @@ class CurrentImplementationTests(unittest.TestCase):
         pon_work = next(row for row in self.contract['project_files']
                         if row['path'] == 'trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs')
         self.assertEqual((pon_work['bytes'], pon_work['sha256']),
-                         (106066, '7af17da8488782bf403275b5fd401ad469dd460fd0ecda38a0edb4e714c5494e'))
+                         (106379, '7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4'))
         old, _ = self.audit.load_contract(current.ROOT)
         old_rows = {row['path']: row for row in old['project_files']}
         new_rows = {row['path']: row for row in self.contract['project_files']}
@@ -190,6 +208,43 @@ class CurrentImplementationTests(unittest.TestCase):
             raw = (current.ROOT / name).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), new_rows[name]['sha256'])
 
+
+    def test_preceding_current_contract_bytes_and_inventory_remain_exact(self):
+        raw = (current.ROOT / current.PREVIOUS_CURRENT_CONTRACT).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         'b8249228d4399f12f58cb593599536b2831bb11145af59b74b7217435a68d6c1')
+        prior = json.loads(raw)
+        self.assertEqual(len(prior['local_path_closure']['files']), 145)
+        old_work = next(row for row in prior['project_files'] if row['path'] ==
+                        'trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs')
+        self.assertEqual((old_work['bytes'], old_work['sha256']),
+                         (106066, '7af17da8488782bf403275b5fd401ad469dd460fd0ecda38a0edb4e714c5494e'))
+        self.assertEqual(self.report['preceding_current_contract_sha256'], current.PREVIOUS_CURRENT_CONTRACT_SHA256)
+        rows = {row['path']: row for row in self.contract['local_path_closure']['files']}
+        for path, expected in CURRENT_CONTINUATION_SOURCE_PINS.items():
+            self.assertEqual((rows[path]['bytes'], rows[path]['sha256']), expected)
+        self.assertEqual(current.CURRENT_SOURCE_ADDITIONS,
+                         frozenset({'trillionnium/crates/trnm-crypto-primitives/src/pon_work/noise_frame.rs'}))
+
+    def test_preceding_current_contract_tamper_refuses(self):
+        self.copy_inputs()
+        path = self.root / current.PREVIOUS_CURRENT_CONTRACT
+        path.write_bytes(path.read_bytes() + b'\n')
+        with self.assertRaisesRegex(current.AuditError, 'preceding current implementation contract changed'):
+            current.build_report(self.root)
+
+    def test_each_current_continuation_source_refuses_omission_and_mutation(self):
+        for name in CURRENT_CONTINUATION_SOURCE_PINS:
+            for mode in ('missing', 'changed'):
+                with self.subTest(path=name, mode=mode):
+                    self.copy_inputs()
+                    path = self.root / name
+                    if mode == 'missing':
+                        path.unlink()
+                    else:
+                        path.write_bytes(path.read_bytes() + b'\n')
+                    with self.assertRaises((current.AuditError, OSError)):
+                        current.build_report(self.root)
 
     def test_consolidated_local_sources_have_independent_reviewed_pins(self):
         rows = {row["path"]: row for row in self.contract["local_path_closure"]["files"]}

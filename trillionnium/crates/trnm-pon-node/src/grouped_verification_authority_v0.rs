@@ -241,10 +241,13 @@ impl FrozenRelation {
             .map(|c| c.expected.clone())
             .ok_or(AuthorityError::Candidate)
     }
-    pub fn candidate_for_nonce(&self, nonce: u64) -> Result<Hash> {
+    /// Look up the public, explicitly enumerated candidate ordinal. The
+    /// protocol's existing candidate field name remains "nonce"; this is
+    /// not secret, random key material or a cryptographic initialization value.
+    pub fn candidate_for_nonce(&self, candidate_ordinal: u64) -> Result<Hash> {
         self.candidates
             .iter()
-            .find_map(|(id, c)| (c.nonce == nonce).then_some(*id))
+            .find_map(|(id, c)| (c.nonce == candidate_ordinal).then_some(*id))
             .ok_or(AuthorityError::Candidate)
     }
     pub fn challenge(&self, candidate: Hash) -> Result<Hash> {

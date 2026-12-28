@@ -18,9 +18,14 @@ on:
       - scripts/ci/test_w1_upstream_security.py
       - scripts/ci/audit_native_campaign_outcomes.py
       - scripts/ci/test_audit_native_campaign_outcomes.py
+      - scripts/test_pon_history_kernel_cpu_observation.py
+      - scripts/pon_public_v3_phase_read.py
+      - scripts/pon_public_v3_policy_read.py
+      - scripts/ci/run_from_zero_native.py
       - config/pon/pq-proof-profile-binding-v1.json
       - config/pon/w1-upstream-security-v1.json
       - config/pon/w1-qrom-implementation-current-v2.json
+      - config/pon/w1-qrom-implementation-current-v2-source-continuation-20261226.json
       - config/pon/pq128-lifetime-budget-v1.json
       - evidence/**
       - formal/pon-nakamoto-v1/**
@@ -70,10 +75,11 @@ jobs:
             proof-profile)
               python3 scripts/ci/test_pq_proof_profile_binding.py -v
               python3 scripts/ci/pq_proof_profile_binding.py \
-                --expected-profile-descriptor-sha256 2b107d47346897e951fe690b154ec6e927ce22de5b422fc52379df48fdd15cb4
+                --expected-profile-descriptor-sha256 1e7d82812a38e2c856ad5dfaa333871ea6f63b540ba3d0ddb9bac34e4ae81073
               ;;
             campaign-reader)
               python3 scripts/ci/test_audit_native_campaign_outcomes.py -v
+              python3 -B scripts/test_pon_history_kernel_cpu_observation.py -v
               ;;
             *) exit 2 ;;
           esac

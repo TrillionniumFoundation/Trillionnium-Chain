@@ -260,6 +260,13 @@ fn serve_cells_profile(
                     };
                     let store = readers[index].take().unwrap();
                     let request_deadline = deadline.min(Instant::now() + limits.request_timeout);
+                    // Darwin may inherit O_NONBLOCK from the listener. The
+                    // deadline helpers use blocking I/O; retain the deadline
+                    // computed above and the ordinary join-all failure path.
+                    if let Err(error) = stream.set_nonblocking(false) {
+                        failure = Some(error.into());
+                        break;
+                    }
                     let budget = &responses;
                     match thread::Builder::new()
                         .name("cell-serve".into())

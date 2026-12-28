@@ -2088,3 +2088,82 @@ fn history_page_cannot_decode_past_fixed_tip_before_native_admission() {
         }
     }
 }
+
+#[path = "history_admission_attribution_tests.rs"]
+mod admission_attribution_controls;
+
+#[test]
+fn observed_history_exposes_four_admission_persistence_boundaries() {
+    for shared in [false, true] {
+        let (_directory, settings, node, packet, clock) = fixture();
+        let id = packet.id().unwrap();
+        let owner = Mutex::new(node);
+        let observation = HistoryImportObserver::new();
+        let control = Control {
+            deadline: Instant::now() + Duration::from_secs(10),
+            resource: &|| Ok(()),
+        };
+        let result = if shared {
+            receive_observed(
+                Owner::Shared(&owner),
+                page(&settings, &packet),
+                id,
+                settings.genesis(),
+                clock,
+                control,
+                Some(&observation),
+            )
+        } else {
+            receive_observed(
+                Owner::Exclusive(&mut owner.lock().unwrap()),
+                page(&settings, &packet),
+                id,
+                settings.genesis(),
+                clock,
+                control,
+                Some(&observation),
+            )
+        };
+        assert_eq!(result.unwrap(), id);
+        let snapshot = observation.snapshot();
+        assert_eq!(snapshot.measurement_failures, 0);
+        assert_eq!(snapshot.phases.len(), 19);
+        let value = serde_json::to_value(&snapshot).unwrap();
+        let record =
+            &value["native_attribution"]["packets"][0]["attribution"]["admission_persistence"];
+        assert!(
+            record.is_object(),
+            "actual History Commit has no persistence substep attribution: shared={shared}"
+        );
+        assert_eq!(
+            record["schema"],
+            "pon-local-history-admission-persistence-attribution-v1"
+        );
+        assert_eq!(record["substep_capacity"], 4);
+        assert_eq!(record["observation_has_consensus_authority"], false);
+        let rows = record["substeps"].as_array().unwrap();
+        let expected = [
+            "begin_immediate",
+            "transaction_body_readback",
+            "native_completion",
+            "sqlite_commit",
+        ];
+        assert_eq!(rows.len(), expected.len());
+        let commit = snapshot.packets[0].phases[SubmitPhase::Commit as usize];
+        for (row, name) in rows.iter().zip(expected) {
+            assert_eq!(row["substep"], name);
+            assert_eq!(row["entered"], true);
+            assert_eq!(row["returned"], true);
+            assert_eq!(row["span"]["completed"], true);
+            assert_eq!(row["span"]["accepted"], true);
+            assert!(row["span"]["error_code"].is_null());
+            assert!(!row["span"]["unwound"].as_bool().unwrap());
+            let start = row["span"]["started_ns"].as_u64().unwrap();
+            let end = row["span"]["ended_ns"].as_u64().unwrap();
+            assert!(start >= commit.started_ns.unwrap());
+            assert!(end <= commit.ended_ns.unwrap());
+            assert_eq!(end - start, row["span"]["wall_ns"].as_u64().unwrap());
+        }
+        assert_eq!(owner.lock().unwrap().read_active().unwrap().0, id);
+    }
+}

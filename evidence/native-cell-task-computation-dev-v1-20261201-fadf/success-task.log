@@ -1,0 +1,17 @@
+
+running 4 tests
+test current_paid_observation_rechecks_original_receipts_and_settlement_on_both_backends ... ok
+test ordinary_task_cannot_claim_full_contract_v2_admission ... ok
+test real_old_funding_rows_cannot_backfill_a_later_native_begin_or_reservation ... ok
+test unknown_output_uses_native_once_fence_and_real_delivery_on_both_backends ... ok
+
+successes:
+
+successes:
+    current_paid_observation_rechecks_original_receipts_and_settlement_on_both_backends
+    ordinary_task_cannot_claim_full_contract_v2_admission
+    real_old_funding_rows_cannot_backfill_a_later_native_begin_or_reservation
+    unknown_output_uses_native_once_fence_and_real_delivery_on_both_backends
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.22s
+

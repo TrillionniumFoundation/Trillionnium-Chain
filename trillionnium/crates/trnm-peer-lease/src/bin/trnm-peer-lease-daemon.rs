@@ -1,3 +1,4 @@
+#[cfg(unix)]
 use std::{
     env,
     path::PathBuf,
@@ -6,13 +7,16 @@ use std::{
     time::Duration,
 };
 
+#[cfg(unix)]
 use trnm_peer_lease::UnixPeerLeaseDaemonV1;
 
+#[cfg(unix)]
 fn usage() -> ! {
     eprintln!("usage: trnm-peer-lease-daemon --socket PATH --journal PATH [--ready-file PATH]");
     std::process::exit(2);
 }
 
+#[cfg(unix)]
 fn main() -> ExitCode {
     let mut args = env::args().skip(1);
     let mut socket = None;
@@ -77,6 +81,7 @@ fn main() -> ExitCode {
     }
 }
 
+#[cfg(unix)]
 fn report_result(result: Result<(), trnm_peer_lease::PeerLeaseErrorV1>) -> ExitCode {
     match result {
         Ok(()) => ExitCode::SUCCESS,
@@ -85,4 +90,10 @@ fn report_result(result: Result<(), trnm_peer_lease::PeerLeaseErrorV1>) -> ExitC
             ExitCode::from(1)
         }
     }
+}
+
+#[cfg(not(unix))]
+fn main() -> std::process::ExitCode {
+    eprintln!("peer lease authority daemon requires Unix private storage and sockets");
+    std::process::ExitCode::FAILURE
 }

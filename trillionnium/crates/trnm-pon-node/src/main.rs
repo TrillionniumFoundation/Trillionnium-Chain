@@ -72,6 +72,28 @@ fn packet_input(args: &BTreeMap<String, String>) -> Result<Vec<u8>> {
     Ok(bytes)
 }
 
+/// Check only the existing development Submit acknowledgement. The remote
+/// active tip may differ from the submitted block; neither field is a local
+/// confirmation, finality decision or permission for physical execution.
+fn validate_development_submit_ack(value: &Value, expected_block: &str) -> Result<()> {
+    let acknowledgement = value.as_object().ok_or("DEVELOPMENT_SUBMIT_ACK")?;
+    if acknowledgement.len() != 4
+        || acknowledgement.get("block").and_then(Value::as_str) != Some(expected_block)
+        || acknowledgement
+            .get("active")
+            .and_then(Value::as_str)
+            .is_none_or(|active| digest(active).is_err())
+        || acknowledgement
+            .get("generation")
+            .and_then(Value::as_u64)
+            .is_none()
+        || acknowledgement.get("physical_execution") != Some(&Value::Bool(false))
+    {
+        return Err("DEVELOPMENT_SUBMIT_ACK".into());
+    }
+    Ok(())
+}
+
 fn growth_input_remaining(deadline: Instant) -> Result<Duration> {
     deadline
         .checked_duration_since(Instant::now())
@@ -2018,11 +2040,14 @@ fn run() -> Result<Value> {
                 "production_activation":false
             }));
         }
-        return if protected {
+        let expected_block = hex::encode(packet.id()?);
+        let response = if protected {
             ingress::call_protected(address, &request, &settings)
         } else {
             ingress::call(address, &request)
-        };
+        }?;
+        validate_development_submit_ack(&response, &expected_block)?;
+        return Ok(response);
     }
     let clock = number(&args, "--logical-now", ingress::now()?)?;
     if command == "packet-status" {
@@ -2801,6 +2826,103 @@ fn main() {
 mod tests {
     use super::*;
     use std::os::unix::fs::{symlink, PermissionsExt};
+
+    fn development_submit_ack_fixture() -> Value {
+        json!({
+            "block": "ab".repeat(32),
+            "active": "cd".repeat(32),
+            "generation": 1,
+            "physical_execution": false
+        })
+    }
+
+    #[test]
+    fn development_submit_ack_accepts_current_schema_without_promoting_active_tip() {
+        let expected = "ab".repeat(32);
+        for active in [expected.clone(), "cd".repeat(32)] {
+            for generation in [0, 1, u64::MAX] {
+                let response = json!({
+                    "block": expected,
+                    "active": active,
+                    "generation": generation,
+                    "physical_execution": false
+                });
+                let original = response.clone();
+                validate_development_submit_ack(&response, &expected).unwrap();
+                assert_eq!(response, original);
+            }
+        }
+    }
+
+    #[test]
+    fn development_submit_ack_rejects_non_objects_and_missing_fields() {
+        let expected = "ab".repeat(32);
+        for response in [
+            Value::Null,
+            json!(true),
+            json!(1),
+            json!("ok"),
+            json!([]),
+            json!({}),
+        ] {
+            assert_eq!(
+                validate_development_submit_ack(&response, &expected)
+                    .unwrap_err()
+                    .to_string(),
+                "DEVELOPMENT_SUBMIT_ACK"
+            );
+        }
+        for field in ["block", "active", "generation", "physical_execution"] {
+            let mut response = development_submit_ack_fixture();
+            response.as_object_mut().unwrap().remove(field);
+            assert!(validate_development_submit_ack(&response, &expected).is_err());
+        }
+    }
+
+    #[test]
+    fn development_submit_ack_rejects_wrong_block_and_invalid_field_types() {
+        let expected = "ab".repeat(32);
+        for (field, invalid) in [
+            ("block", json!("ef".repeat(32))),
+            ("block", json!(expected.to_uppercase())),
+            ("block", json!(1)),
+            ("active", Value::Null),
+            ("active", json!("cd".repeat(31))),
+            ("active", json!("CD".repeat(32))),
+            ("active", json!("gg".repeat(32))),
+            ("generation", Value::Null),
+            ("generation", json!(-1)),
+            ("generation", json!(1.0)),
+            ("generation", json!("1")),
+            ("physical_execution", Value::Null),
+            ("physical_execution", json!(true)),
+            ("physical_execution", json!(0)),
+        ] {
+            let mut response = development_submit_ack_fixture();
+            response[field] = invalid;
+            assert!(
+                validate_development_submit_ack(&response, &expected).is_err(),
+                "accepted malformed {field}"
+            );
+        }
+    }
+
+    #[test]
+    fn development_submit_ack_rejects_extra_or_authority_claim_fields() {
+        let expected = "ab".repeat(32);
+        for (field, extra) in [
+            ("error", json!("refused")),
+            ("ok", json!(false)),
+            ("confirmed", json!(true)),
+            ("finalized", json!(true)),
+            ("execution_authority", json!(true)),
+            ("unexpected", json!({})),
+        ] {
+            let mut response = development_submit_ack_fixture();
+            response[field] = extra;
+            assert!(validate_development_submit_ack(&response, &expected).is_err());
+        }
+    }
 
     #[test]
     fn cli_error_line_escapes_remote_log_and_terminal_controls() {

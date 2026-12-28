@@ -25,6 +25,17 @@ import time
 from typing import NamedTuple
 
 
+class OperatorStartupPath(argparse.Action):
+    """Reject repeated operator selectors instead of silently replacing them."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest, None) is not None:
+            parser.error("duplicate " + option_string)
+        if not values:
+            parser.error(option_string + " requires a nonempty absolute path")
+        setattr(namespace, self.dest, Path(values))
+
+
 def sha(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -284,6 +295,8 @@ def main() -> None:
     parser.add_argument("--consumer-mode", choices=("original-v1", "cell-host-v2"), default="original-v1")
     parser.add_argument("--handoff-config", type=Path)
     parser.add_argument("--handoff-config-sha256")
+    parser.add_argument("--evidence-recovery-frontier-file", action=OperatorStartupPath)
+    parser.add_argument("--evidence-recovery-frontier-trust-file", action=OperatorStartupPath)
     parser.add_argument("--runtime-snapshot", type=Path, required=True)
     parser.add_argument("--runtime-snapshot-sha256", required=True)
     args = parser.parse_args()
@@ -302,13 +315,19 @@ def main() -> None:
     if args.consumer_mode == "cell-host-v2":
         import llm_cell_host_handoff as cell_host
         try:
-            plan = cell_host.load(args.handoff_config, args.handoff_config_sha256, args.output, os.environ)
+            operator_startup = cell_host.OperatorStartup.from_paths(
+                args.evidence_recovery_frontier_file, args.evidence_recovery_frontier_trust_file)
+            plan = cell_host.load(args.handoff_config, args.handoff_config_sha256, args.output,
+                                  os.environ, operator_startup=operator_startup)
         except (ValueError, OSError, KeyError, TypeError, AttributeError) as error:
             status = "NOT_CONFIGURED" if isinstance(error, cell_host.NotConfigured) else "REJECTED"
             print(json.dumps({"schema": cell_host.SCHEMA, "status": status, "error": str(error)}), file=sys.stderr)
             raise SystemExit(2) from error
     elif args.handoff_config is not None or args.handoff_config_sha256 is not None:
         parser.error("handoff owner inputs require explicit cell-host-v2 mode")
+    elif (args.evidence_recovery_frontier_file is not None
+          or args.evidence_recovery_frontier_trust_file is not None):
+        parser.error("operator recovery inputs require explicit cell-host-v2 mode")
     try:
         args.output.mkdir(mode=0o700, parents=False, exist_ok=False)
     except BaseException:

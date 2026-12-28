@@ -1,0 +1,56 @@
+{
+  "common_ledger_sha256": "42dc8b467a93f1380fd003dfb2b282c00bc908aa18483ecae0b8dcbef520b7b5",
+  "current_source_candidates": [
+    "1d57b9453e0d2e0a4c3ef91a9fbb6e93048d0922",
+    "29b147697f0c414254147eae3c5b33b314b4084a"
+  ],
+  "full_local_disposition_sha256": "c3d5fc8f700bfbeb49702bfdc0f1aabea9491f9b1356f7fb4ee30769d13379f7",
+  "original_native_14_qualified": false,
+  "per_original": [
+    {
+      "actual_active_deltas_count": 2681,
+      "actual_active_deltas_sha256": "50e75c3b8e761f816a5908a056f86eb232d48cdec452cc25c249e7db0e0b6b51",
+      "actual_merge_bases": [
+        "74f36e5b7cfbce13dd73e98f25dd37bef06d7a94"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "ab2f4793cd3a49d7369187197dfbfbfd1ba30979",
+      "local_preview_merge": "f95ad22a86f59761b3872809d63f58dc6f81ba91",
+      "merge_log_sha256": "c2cc2a9ff7e425a1e15ef55b4becbeee43664e6fcb1ee75fc78f9602160746d0",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "572335fc6c8ba22980e010a4edc06f094195ff15",
+      "parent": "00e201002e7b4f21a9c80d3f22599a7aca759334",
+      "resolved_tree": "ae5296e9271277f6350a8657009561341b5f3b94",
+      "review_source_counts": {
+        "exact common original variant": 2675,
+        "exact unique original variant": 6
+      },
+      "source_tree": "cc5588b3bf7a53b18125deeb3af0d75f9807e889"
+    },
+    {
+      "actual_active_deltas_count": 52,
+      "actual_active_deltas_sha256": "405737f3e3072a9877fb2b957d7f436f1cbe4c4c3accf51e8daa7a4be0c1cf57",
+      "actual_merge_bases": [
+        "2ef39f13e29ebd34967d27861b581bacf5ae9293"
+      ],
+      "actual_merge_exit": 1,
+      "actual_merge_tree": "2520a53c9011c4eadc2df213acac71dba8257976",
+      "local_preview_merge": "bc74a6ea4456f87ff3e262bdfcbc1b8dc1c9af52",
+      "merge_log_sha256": "7236f7d0e2e0b56d43cec7470cdd61e6fb6de26a69e6ef23b45eebaa78961f73",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "e88f40b549bc7ed5c27157279fb11ee54b516926",
+      "parent": "f95ad22a86f59761b3872809d63f58dc6f81ba91",
+      "resolved_tree": "ae5296e9271277f6350a8657009561341b5f3b94",
+      "review_source_counts": {
+        "exact unique original variant": 52
+      },
+      "source_tree": "48166a8ad5eb9c712826829a11cdadc969d7a839"
+    }
+  ],
+  "production_activation": false,
+  "publication_authority": false,
+  "published_current_parent": "00e201002e7b4f21a9c80d3f22599a7aca759334",
+  "schema": "trnm-original-e88-retained-panel-family-ancestry-v1",
+  "scope": "Retain exact current active qualified source and protected tree. Original historical raw, native14 fixture/private sources, obsolete workflows, external proof and HIA not activated. Current V1/V2 current synthetic source and current Darwin actual scope retained.",
+  "unique_ledger_sha256": "98ff3c53d2c8e9701aeeb6a6d750e1d36c447c1035c3521894d9954276c08668"
+}

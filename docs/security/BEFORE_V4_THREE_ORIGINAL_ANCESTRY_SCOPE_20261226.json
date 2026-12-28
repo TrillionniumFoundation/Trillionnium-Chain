@@ -1,0 +1,218 @@
+{
+  "active_hia_tree_unchanged": true,
+  "current_darwin_linux_mac_tests_actual": [
+    89,
+    89
+  ],
+  "current_parent": "65edfc5b5e51f7303089acaf0f09714beca02ddc",
+  "full_independent_review_ledger_sha256": "91e35e4cb6af93506479b27355445b82c36adf32730d5e82b9bcaaca2833c8a5",
+  "latest_ref_original_native_not_reexecuted": true,
+  "original_current_scope": "Before-V4 nondeployable history: existing current ordinary source resolves prior negative controls. Historical source/evidence/Cargo lock and old HIA content preserved only as Git ancestry where applicable; do not reactivate, rollback active current sources or claim current native proof from prior old failure.",
+  "original_failure_hold": true,
+  "original_heads": [
+    "f7a74b7b2a1b99a0c0095a3758fc695a79162e26",
+    "d8f4c206e1b4fcdd7fefd142193930c923c02700",
+    "9a1c4853585f59d606fd35ecf1c59330ab504a8a"
+  ],
+  "original_reader_v2_tests_actual": 43,
+  "original_reader_v4_tests_actual": 46,
+  "per_original": [
+    {
+      "actual_active_delta": [
+        {
+          "actual_proposed_blob": "f0c055af02d766f7e59d951e0ae162fbde142142",
+          "current_blob": "4e6380685b4a82a23f722425bbb7ee401c2b8093",
+          "current_mode": "100644",
+          "disposition": "preserve_current_frozen_corpus_and_review_successor",
+          "original_donor": [
+            "100644",
+            "blob",
+            "c888df661531616b2b1eb65f355d716415f0d7b9"
+          ],
+          "path": "config/pon/pq-cross-branch-corpus-v1.json",
+          "reason": "Do not roll back current immutable corpus/pins to historical negative subject."
+        },
+        {
+          "actual_proposed_blob": "6b99d1cc7adabc2977d35f29497b270f4e90472c",
+          "current_blob": "e36f35f34172363ae0ee4367bb565f350f159c03",
+          "current_mode": "100644",
+          "disposition": "negative_subject_preserved_in_ancestry_not_live",
+          "original_donor": [
+            "100644",
+            "blob",
+            "67aebbc216025280109d03cddd879e7b6b6095e8"
+          ],
+          "path": "trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs",
+          "reason": "Old controlled failure subjects omit current RunBudget/fence/owner completion controls; exact current ROG 1648/0/42 and named controls passed."
+        },
+        {
+          "actual_proposed_blob": "eb35d052837fe488353c4dbaaf126c938d9397a0",
+          "current_blob": "744db0310ee04160b292e4a63c15dc364486316d",
+          "current_mode": "100644",
+          "disposition": "negative_subject_preserved_in_ancestry_not_live",
+          "original_donor": [
+            "100644",
+            "blob",
+            "eb35d052837fe488353c4dbaaf126c938d9397a0"
+          ],
+          "path": "trillionnium/crates/trnm-pon-node/src/mining.rs",
+          "reason": "Old controlled failure subjects omit current RunBudget/fence/owner completion controls; exact current ROG 1648/0/42 and named controls passed."
+        }
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "e573469aaec065958b66dd0877c183315f26d657",
+      "disposition_counts": {
+        "historical_archive_reader_ancestry_only": 17,
+        "historical_mixed_plan_ancestry_only_current_canonical_retained": 1,
+        "negative_subject_preserved_in_ancestry_not_live": 2,
+        "ordinary_exact_darwin_cleanup_candidate": 3,
+        "ordinary_exact_donor_candidate": 2,
+        "preserve_current_frozen_corpus_and_review_successor": 1,
+        "preserve_exact_historical_git_ancestry_only": 147,
+        "protected_hia_no_active_tree_mutation": 928,
+        "regenerate_from_actual_final_source": 1,
+        "retain_current_cargo_lock": 1,
+        "retain_current_historical_bytes": 1747
+      },
+      "local_merge": "a1c8e0f8d915b25568f638ec5c9018627eb14b75",
+      "merge_bases": [
+        "88f610df3717b26f3c20e6455992da9004c144db"
+      ],
+      "merge_log_sha256": "1da829797f1b80330b8f324bc774d889a6ba1b55b8112f4a13cb76839ada2161",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "f7a74b7b2a1b99a0c0095a3758fc695a79162e26",
+      "original_tree": "9ea63b114ff77c82b2e878c60bdde8e53e281693",
+      "parent": "65edfc5b5e51f7303089acaf0f09714beca02ddc",
+      "resolved_tree": "c003923d71a99bd43ec5ceeb06f35143f3d291dd",
+      "reviewed_original_variants": 2850
+    },
+    {
+      "actual_active_delta": [
+        {
+          "actual_proposed_blob": "3534c0a898a0f3aa1a5cf20c1d98c4386d9a125f",
+          "current_blob": "4e6380685b4a82a23f722425bbb7ee401c2b8093",
+          "current_mode": "100644",
+          "disposition": "preserve_current_frozen_corpus_and_review_successor",
+          "original_donor": [
+            "100644",
+            "blob",
+            "59396c2df76c85268430f799fb142e5b93f94ecb"
+          ],
+          "path": "config/pon/pq-cross-branch-corpus-v1.json",
+          "reason": "Do not roll back current immutable corpus/pins to historical negative subject."
+        },
+        {
+          "actual_proposed_blob": "0ce3ba1ed3732632b6d25487a7aff5865d571c50",
+          "current_blob": "744db0310ee04160b292e4a63c15dc364486316d",
+          "current_mode": "100644",
+          "disposition": "negative_subject_preserved_in_ancestry_not_live",
+          "original_donor": [
+            "100644",
+            "blob",
+            "0ce3ba1ed3732632b6d25487a7aff5865d571c50"
+          ],
+          "path": "trillionnium/crates/trnm-pon-node/src/mining.rs",
+          "reason": "Old controlled failure subjects omit current RunBudget/fence/owner completion controls; exact current ROG 1648/0/42 and named controls passed."
+        },
+        {
+          "actual_proposed_blob": "9ae20f508e93139b6d947c107c4c817ad5e93f06",
+          "current_blob": "f22aeb08d99c75aad3043c3db5e23fdc8b15c4a1",
+          "current_mode": "100644",
+          "disposition": "negative_subject_preserved_in_ancestry_not_live",
+          "original_donor": [
+            "100644",
+            "blob",
+            "9ae20f508e93139b6d947c107c4c817ad5e93f06"
+          ],
+          "path": "trillionnium/crates/trnm-pon-node/src/store/mempool.rs",
+          "reason": "Old controlled failure subjects omit current RunBudget/fence/owner completion controls; exact current ROG 1648/0/42 and named controls passed."
+        }
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "e67becdb23e28878f47e16dc712e530863887569",
+      "disposition_counts": {
+        "historical_archive_reader_ancestry_only": 17,
+        "historical_mixed_plan_ancestry_only_current_canonical_retained": 1,
+        "negative_subject_preserved_in_ancestry_not_live": 2,
+        "ordinary_exact_darwin_cleanup_candidate": 3,
+        "ordinary_exact_donor_candidate": 2,
+        "preserve_current_frozen_corpus_and_review_successor": 1,
+        "preserve_exact_historical_git_ancestry_only": 147,
+        "protected_hia_no_active_tree_mutation": 928,
+        "regenerate_from_actual_final_source": 1,
+        "retain_current_cargo_lock": 1,
+        "retain_current_historical_bytes": 1747
+      },
+      "local_merge": "ec4ad461ca56f2f5eaf6efceb6a9ddfcf292b371",
+      "merge_bases": [
+        "88f610df3717b26f3c20e6455992da9004c144db"
+      ],
+      "merge_log_sha256": "2a1a3f2b2e0128a14a68c36df8b450251cf5474861f3bc4fb5f0add3213c6035",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "d8f4c206e1b4fcdd7fefd142193930c923c02700",
+      "original_tree": "f89c4b634dcc3669cc4142f59b7513be434635c4",
+      "parent": "a1c8e0f8d915b25568f638ec5c9018627eb14b75",
+      "resolved_tree": "c003923d71a99bd43ec5ceeb06f35143f3d291dd",
+      "reviewed_original_variants": 2850
+    },
+    {
+      "actual_active_delta": [
+        {
+          "actual_proposed_blob": "470f625bb4a13b788619d82c9e532170cb22953a",
+          "current_blob": "4e6380685b4a82a23f722425bbb7ee401c2b8093",
+          "current_mode": "100644",
+          "disposition": "preserve_current_frozen_corpus_and_review_successor",
+          "original_donor": [
+            "100644",
+            "blob",
+            "de6df6ea0146d4213e5f2fa289cf50255f4766ed"
+          ],
+          "path": "config/pon/pq-cross-branch-corpus-v1.json",
+          "reason": "Do not roll back current immutable corpus/pins to historical negative subject."
+        },
+        {
+          "actual_proposed_blob": "f2ceac092e6c550a6812be3bdcd1eac4e5795b20",
+          "current_blob": "f22aeb08d99c75aad3043c3db5e23fdc8b15c4a1",
+          "current_mode": "100644",
+          "disposition": "negative_subject_preserved_in_ancestry_not_live",
+          "original_donor": [
+            "100644",
+            "blob",
+            "f2ceac092e6c550a6812be3bdcd1eac4e5795b20"
+          ],
+          "path": "trillionnium/crates/trnm-pon-node/src/store/mempool.rs",
+          "reason": "Old controlled failure subjects omit current RunBudget/fence/owner completion controls; exact current ROG 1648/0/42 and named controls passed."
+        }
+      ],
+      "actual_merge_exit": 0,
+      "actual_merge_tree": "fc304a93edc291a16a212c9313fb40d8e9b0cb29",
+      "disposition_counts": {
+        "historical_archive_reader_ancestry_only": 17,
+        "historical_mixed_plan_ancestry_only_current_canonical_retained": 1,
+        "negative_subject_preserved_in_ancestry_not_live": 1,
+        "ordinary_exact_darwin_cleanup_candidate": 3,
+        "ordinary_exact_donor_candidate": 2,
+        "preserve_current_frozen_corpus_and_review_successor": 1,
+        "preserve_exact_historical_git_ancestry_only": 147,
+        "protected_hia_no_active_tree_mutation": 928,
+        "regenerate_from_actual_final_source": 1,
+        "retain_current_cargo_lock": 1,
+        "retain_current_historical_bytes": 1747
+      },
+      "local_merge": "8dc2f8f24a79fdac67b322f04a56de75e68ae329",
+      "merge_bases": [
+        "88f610df3717b26f3c20e6455992da9004c144db"
+      ],
+      "merge_log_sha256": "a6dd669d029a7ef75af931366b62024e2b60999e105e34171dbac9ee1024e903",
+      "merge_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original": "9a1c4853585f59d606fd35ecf1c59330ab504a8a",
+      "original_tree": "98d9064aa7019fbcc0277d9a0a280e64399d2f8a",
+      "parent": "ec4ad461ca56f2f5eaf6efceb6a9ddfcf292b371",
+      "resolved_tree": "c003923d71a99bd43ec5ceeb06f35143f3d291dd",
+      "reviewed_original_variants": 2849
+    }
+  ],
+  "production_activation": false,
+  "qualified_original_branch_runtime": false,
+  "schema": "trnm-before-v4-original-three-ancestry-disposition-v1"
+}

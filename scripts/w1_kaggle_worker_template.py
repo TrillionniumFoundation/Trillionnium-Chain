@@ -499,6 +499,26 @@ def archive_raw(roots, destination):
     return index
 
 
+def current_host_source_commands(repo, task, logs, source_commit, *, verify=False):
+    """Exact current host source plans, isolated from the retained checkout.
+
+    The stage helper checks original and alternate lock IDs; the verifier and
+    retained host build their unchanged native targets from separate source
+    directories. The same plan is checked after building, before proof work.
+    """
+    helper = repo / "scripts/ci/stage_w1_current_host.py"
+    profiles = (("retained-host-v2", task / "retained-host-source"),
+                ("v2-verifier", task / "v2-verifier-source"))
+    phase = "after" if verify else "before"
+    for profile, directory in profiles:
+        args = [sys.executable, helper, "--repo", repo, "--expected-head", source_commit,
+                "--profile", profile, "--destination", directory,
+                "--receipt", logs / (profile + "-source-" + phase + ".json")]
+        if verify:
+            args.append("--verify")
+        yield "current-" + profile + "-source-" + phase, args, repo
+
+
 def main(config):
     decoded = validate_config(config)
     budget = Budget(config["worker_wall_seconds"])
@@ -569,12 +589,22 @@ def main(config):
         report["r0vm"] = {**file_info(r0vm), "version_output": commands.run("r0vm-version", [r0vm, "--version"], task),
                           "build_feature_declaration": "official v3.0.3 release uses the default CPU build; no CUDA feature enabled",
                           "gpu_runtime_measurement": None}
+        for name, args, directory in current_host_source_commands(repo, task, logs, config["source_commit"]):
+            commands.run(name, args, directory)
+        host_source = task / "retained-host-source"
+        verifier_source = task / "v2-verifier-source"
         manifest_path = "formal/pon-nakamoto-v1/w1_zkvm/Cargo.toml"
-        commands.run("host-locked-metadata", [cargo, "metadata", "--manifest-path", manifest_path, "--locked", "--format-version", "1", "--features", "trnm-w1-zk-host-v2/retained-v2-guest"], repo)
+        commands.run("host-locked-metadata", [cargo, "metadata", "--manifest-path", manifest_path, "--locked", "--format-version", "1", "--features", "trnm-w1-zk-host-v2/retained-v2-guest"], host_source)
         commands.run("host-retained-build", [cargo, "build", "--release", "--locked", "--manifest-path", manifest_path,
-                                             "-p", "trnm-w1-zk-host-v2", "--bin", "w1-staged-prover-v2", "--features", "retained-v2-guest"], repo)
+                                             "-p", "trnm-w1-zk-host-v2", "--bin", "w1-staged-prover-v2", "--features", "retained-v2-guest"], host_source)
         commands.run("strict-verifier-build", [cargo, "build", "--release", "--locked", "--manifest-path",
-                                               "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.toml", "--bin", "w1-verify-v2"], repo)
+                                               "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.toml", "--bin", "w1-verify-v2"], verifier_source)
+        for name, args, directory in current_host_source_commands(repo, task, logs, config["source_commit"], verify=True):
+            commands.run(name, args, directory)
+        for profile in ("retained-host-v2", "v2-verifier"):
+            require(file_info(logs / (profile + "-source-before.json")) ==
+                    file_info(logs / (profile + "-source-after.json")),
+                    "current host source receipt changed during build: " + profile)
         runner, verifier = task / "target/release/w1-staged-prover-v2", task / "target/release/w1-verify-v2"
         report["runner"] = file_info(runner); report["independent_verifier"] = file_info(verifier)
         require(not checkpoint.exists() and not controller_out.exists(), "fresh task namespace was reused")

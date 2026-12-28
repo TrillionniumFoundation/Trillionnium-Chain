@@ -67,6 +67,55 @@ fn cache(path: &std::path::Path) -> CellStoreV1 {
 }
 
 #[test]
+fn checked_storage_bytes_requires_original_hash_bep52_shape_and_deadline() {
+    let bytes: Vec<_> = (0..65_787).map(|i| (i % 251) as u8).collect();
+    let mapped = binding(&bytes, 65_536);
+    let deadline = Instant::now() + Duration::from_secs(15);
+    let original = &bytes[..65_536];
+    let checked = mapped
+        .checked_storage_bytes_until(0, original, deadline)
+        .unwrap();
+    assert_eq!(checked.manifest(), mapped.manifest());
+    assert_eq!(checked.manifest_id(), mapped.manifest_id());
+    assert_eq!(checked.index(), 0);
+    assert_eq!(checked.bytes().as_ptr(), original.as_ptr());
+    assert_eq!(checked.bytes(), original);
+    let tail = mapped
+        .checked_storage_bytes_until(1, &bytes[65_536..], deadline)
+        .unwrap();
+    assert_eq!(tail.index(), 1);
+    assert_eq!(tail.bytes().len(), 251);
+    assert!(matches!(
+        mapped.checked_storage_bytes_until(u32::MAX, original, deadline),
+        Err(CellErrorV1::Invalid("BEP52 storage chunk index"))
+    ));
+    assert!(matches!(
+        mapped.checked_storage_bytes_until(0, &original[..original.len() - 1], deadline),
+        Err(CellErrorV1::Invalid("chunk length"))
+    ));
+    let mut changed = original.to_vec();
+    changed[0] ^= 1;
+    assert!(matches!(
+        mapped.checked_storage_bytes_until(0, &changed, deadline),
+        Err(CellErrorV1::Invalid("chunk digest"))
+    ));
+    let mut roots = mapped.piece_roots().to_vec();
+    roots[0][0] ^= 1;
+    let wrong_root =
+        CellBep52StorageBindingV2::from_roots(mapped.manifest(), mapped.manifest_id(), roots);
+    // The original bytes/digest still pass, so this reaches the distinct
+    // BEP52 subtree check rather than failing an earlier legacy premise.
+    verify_chunk_with_deadline(&mapped.manifest().chunks()[0], original, Some(deadline)).unwrap();
+    assert!(matches!(
+        wrong_root.checked_storage_bytes_until(0, original, deadline),
+        Err(CellErrorV1::Invalid("BEP52 storage chunk subtree"))
+    ));
+    assert!(mapped
+        .checked_storage_bytes_until(0, original, Instant::now())
+        .is_err());
+}
+
+#[test]
 fn same_bytes_have_same_bep52_root_across_storage_sizes_and_short_file_boundaries() {
     for size in [
         1, 16_383, 16_384, 16_385, 32_768, 32_769, 65_536, 65_537, 81_923,
@@ -578,5 +627,358 @@ fn missing_storage_bytes_cannot_create_a_verified_mapping() {
             limits(&declared),
         ),
         Err(CellErrorV1::Unavailable)
+    ));
+}
+
+#[test]
+fn checked_cas_bindings_and_trees_match_raw_verification_for_valid_payloads() {
+    for size in [
+        1,
+        16_384,
+        16_385,
+        65_537,
+        MAX_CHUNK_BYTES as usize,
+        MAX_CHUNK_BYTES as usize + 257,
+    ] {
+        let bytes: Vec<_> = (0..size).map(|i| (i % 251) as u8).collect();
+        let manifest = manifest(&bytes, MAX_CHUNK_BYTES);
+        let reference = CellBep52StorageBindingV2::from_pinned_reader(
+            &manifest,
+            manifest.id(),
+            &context(),
+            &mut Cursor::new(&bytes),
+            limits(&manifest),
+        )
+        .unwrap();
+        let directory = tempfile::tempdir().unwrap();
+        let store = cache(&directory.path().join("cas-reuse.sqlite"));
+        for (expected, chunk) in manifest
+            .chunks()
+            .iter()
+            .zip(bytes.chunks(MAX_CHUNK_BYTES as usize))
+        {
+            store.put_chunk(expected, chunk).unwrap();
+        }
+        let observed = CellBep52StorageBindingV2::from_pinned_store(
+            &manifest,
+            manifest.id(),
+            &context(),
+            &store,
+            limits(&manifest),
+        )
+        .unwrap();
+        assert_eq!(observed, reference);
+        assert_eq!(observed.info_bytes(), reference.info_bytes());
+        assert_eq!(observed.metainfo_bytes(), reference.metainfo_bytes());
+        for (index, original) in bytes.chunks(MAX_CHUNK_BYTES as usize).enumerate() {
+            // Use the current checked private witness and the current CAS
+            // read path. Do not restore the older reusable tree/byte owner.
+            let deadline = limits(&manifest).deadline;
+            let actual = store
+                .chunk_with_deadline(manifest.chunks()[index].sha256, Some(deadline))
+                .unwrap()
+                .unwrap();
+            let checked = observed
+                .checked_storage_bytes_until(index as u32, &actual, deadline)
+                .unwrap();
+            assert_eq!(checked.bytes(), original);
+            assert_eq!(checked.index(), index);
+            assert_eq!(checked.manifest_id(), manifest.id());
+            assert_eq!(
+                observed
+                    .checked_chunk_levels(index as u32, checked.bytes(), Some(deadline))
+                    .unwrap(),
+                reference
+                    .checked_chunk_levels(index as u32, original, Some(deadline))
+                    .unwrap()
+            );
+            reference
+                .verify_storage_chunk(index as u32, checked.bytes())
+                .unwrap();
+        }
+    }
+}
+
+#[test]
+fn complete_chunk_batch_v1_matches_leaf_route_with_readonly_full_file_readback() {
+    let bytes: Vec<_> = (0..MAX_CHUNK_BYTES as usize + 17)
+        .map(|i| (i % 251) as u8)
+        .collect();
+    let owner = binding(&bytes, MAX_CHUNK_BYTES);
+    let receiver = CellBep52StorageBindingV2::from_pinned_mapping(
+        owner.manifest(),
+        owner.manifest_id(),
+        &context(),
+        owner.mapping_id(),
+        &owner.mapping_bytes(),
+    )
+    .unwrap();
+    let directory = tempfile::tempdir().unwrap();
+    let leaf_path = directory.path().join("leaf.sqlite");
+    let batch_path = directory.path().join("batch.sqlite");
+    let leaf_store = cache(&leaf_path);
+    let batch_store = cache(&batch_path);
+    let deadline = Instant::now() + Duration::from_secs(30);
+    let entries: Vec<_> = bytes
+        .chunks(MAX_CHUNK_BYTES as usize)
+        .enumerate()
+        .map(|(index, chunk)| (index as u32, chunk))
+        .collect();
+    assert_eq!(entries.len(), 2);
+    for (index, chunk) in &entries {
+        let served = owner.verified_storage_chunk(*index, chunk).unwrap();
+        let mut assembler = receiver.begin_storage_chunk(*index, deadline).unwrap();
+        for leaf in served.first_leaf_index()..served.first_leaf_index() + served.leaf_count() {
+            let proof = served.leaf_proof(leaf).unwrap();
+            assembler
+                .push(&proof, served.leaf_bytes(leaf).unwrap())
+                .unwrap();
+        }
+        assembler.finish_into_store(&leaf_store).unwrap();
+    }
+    receiver
+        .store_complete_storage_chunks_v1(&entries, deadline, &batch_store)
+        .unwrap();
+    for store in [&leaf_store, &batch_store] {
+        store
+            .put_manifest(owner.manifest_id(), &owner.manifest().encode())
+            .unwrap();
+        store.verify_complete(owner.manifest()).unwrap();
+        for (index, expected) in owner.manifest().chunks().iter().enumerate() {
+            assert_eq!(
+                store.chunk(expected.sha256).unwrap().unwrap(),
+                entries[index].1
+            );
+        }
+    }
+    let expected_usage = leaf_store.cache_usage().unwrap();
+    assert_eq!(expected_usage, batch_store.cache_usage().unwrap());
+    drop(leaf_store);
+    drop(batch_store);
+    for path in [&leaf_path, &batch_path] {
+        let read_only = CellStoreV1::open_read_only(path).unwrap();
+        assert_eq!(read_only.cache_usage().unwrap(), expected_usage);
+        read_only.verify_complete(owner.manifest()).unwrap();
+        let actual = CellBep52StorageBindingV2::from_pinned_store(
+            owner.manifest(),
+            owner.manifest_id(),
+            &context(),
+            &read_only,
+            CellReleaseLimitsV1 {
+                max_payload_bytes: bytes.len() as u64,
+                max_chunks: entries.len() as u64,
+                deadline,
+            },
+        )
+        .unwrap();
+        assert_eq!(actual, owner);
+    }
+}
+
+#[test]
+fn complete_chunk_batch_v1_rejects_later_invalid_member_without_publishing_prefix() {
+    let bytes = [vec![11; 16_384], vec![23; 17]].concat();
+    let mapped = binding(&bytes, 16_384);
+    let directory = tempfile::tempdir().unwrap();
+    let target = cache(&directory.path().join("target.sqlite"));
+    let empty = target.cache_usage().unwrap();
+    let deadline = Instant::now() + Duration::from_secs(30);
+    let mut changed = bytes[16_384..].to_vec();
+    changed[0] ^= 1;
+    assert!(matches!(
+        mapped.store_complete_storage_chunks_v1(
+            &[(0, &bytes[..16_384]), (1, &changed)],
+            deadline,
+            &target,
+        ),
+        Err(CellErrorV1::Invalid("chunk digest"))
+    ));
+    assert_eq!(target.cache_usage().unwrap(), empty);
+    assert!(matches!(
+        mapped.store_complete_storage_chunks_v1(
+            &[(0, &bytes[..16_384]), (1, &bytes[16_384..bytes.len() - 1])],
+            deadline,
+            &target,
+        ),
+        Err(CellErrorV1::Invalid("chunk length"))
+    ));
+    assert_eq!(target.cache_usage().unwrap(), empty);
+    let mut declaration = mapped.mapping_bytes();
+    declaration[MAPPING_HEADER_BYTES + 32] ^= 1;
+    let declared = CellBep52StorageBindingV2::from_pinned_mapping(
+        mapped.manifest(),
+        mapped.manifest_id(),
+        &context(),
+        mapping_digest(&declaration),
+        &declaration,
+    )
+    .unwrap();
+    assert!(matches!(
+        declared.store_complete_storage_chunks_v1(
+            &[(0, &bytes[..16_384]), (1, &bytes[16_384..])],
+            deadline,
+            &target,
+        ),
+        Err(CellErrorV1::Invalid("BEP52 storage chunk subtree"))
+    ));
+    assert_eq!(target.cache_usage().unwrap(), empty);
+    for expected in mapped.manifest().chunks() {
+        assert!(target.chunk(expected.sha256).unwrap().is_none());
+    }
+}
+
+#[test]
+fn complete_chunk_batch_v1_keeps_original_deadline_roster_and_readonly_refusals() {
+    let bytes = [vec![31; 16_384], vec![37; 17]].concat();
+    let mapped = binding(&bytes, 16_384);
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("target.sqlite");
+    let target = cache(&path);
+    let empty = target.cache_usage().unwrap();
+    let deadline = Instant::now() + Duration::from_secs(30);
+    let first = &bytes[..16_384];
+    let last = &bytes[16_384..];
+    assert!(matches!(
+        mapped.store_complete_storage_chunks_v1(
+            &[(0, first)],
+            Instant::now() - Duration::from_secs(1),
+            &target,
+        ),
+        Err(CellErrorV1::Invalid("BEP52 storage deadline"))
+    ));
+    assert!(matches!(
+        mapped.store_complete_storage_chunks_v1(&[], deadline, &target),
+        Err(CellErrorV1::Invalid("BEP52 storage complete batch bound"))
+    ));
+    assert!(matches!(
+        mapped.store_complete_storage_chunks_v1(&[(0, first); 9], deadline, &target),
+        Err(CellErrorV1::Invalid("BEP52 storage complete batch bound"))
+    ));
+    for entries in [[(0, first), (0, first)], [(1, last), (0, first)]] {
+        assert!(matches!(
+            mapped.store_complete_storage_chunks_v1(&entries, deadline, &target),
+            Err(CellErrorV1::Invalid("BEP52 storage complete batch order"))
+        ));
+    }
+    assert!(matches!(
+        mapped.store_complete_storage_chunks_v1(&[(2, last)], deadline, &target),
+        Err(CellErrorV1::Invalid("BEP52 storage chunk index"))
+    ));
+    assert_eq!(target.cache_usage().unwrap(), empty);
+    drop(target);
+    let read_only = CellStoreV1::open_read_only(&path).unwrap();
+    assert!(matches!(
+        mapped.store_complete_storage_chunks_v1(&[(0, first)], deadline, &read_only),
+        Err(CellErrorV1::Invalid("read-only cache"))
+    ));
+    assert_eq!(read_only.cache_usage().unwrap(), empty);
+}
+
+#[test]
+fn complete_chunk_batch_v1_allows_equal_digest_at_distinct_storage_positions() {
+    let bytes = vec![43; 32_768];
+    let mapped = binding(&bytes, 16_384);
+    assert_eq!(
+        mapped.manifest().chunks()[0].sha256,
+        mapped.manifest().chunks()[1].sha256
+    );
+    let directory = tempfile::tempdir().unwrap();
+    let target = cache(&directory.path().join("target.sqlite"));
+    mapped
+        .store_complete_storage_chunks_v1(
+            &[(0, &bytes[..16_384]), (1, &bytes[16_384..])],
+            Instant::now() + Duration::from_secs(30),
+            &target,
+        )
+        .unwrap();
+    assert_eq!(target.cache_usage().unwrap().chunk_rows, 1);
+    target
+        .put_manifest(mapped.manifest_id(), &mapped.manifest().encode())
+        .unwrap();
+    target.verify_complete(mapped.manifest()).unwrap();
+}
+
+#[test]
+fn complete_chunk_batch_v1_preserves_full_transaction_quota_rollback() {
+    let bytes = [vec![47; 16_384], vec![53; 16_384]].concat();
+    let mapped = binding(&bytes, 16_384);
+    let directory = tempfile::tempdir().unwrap();
+    let target = CellStoreV1::open(
+        &directory.path().join("target.sqlite"),
+        CellCacheConfigV4 {
+            max_database_bytes: 16 * 1024 * 1024,
+            max_logical_bytes: 16_384 + 32,
+            max_chunk_rows: 16,
+            max_manifest_rows: 8,
+        },
+    )
+    .unwrap();
+    let empty = target.cache_usage().unwrap();
+    assert!(matches!(
+        mapped.store_complete_storage_chunks_v1(
+            &[(0, &bytes[..16_384]), (1, &bytes[16_384..])],
+            Instant::now() + Duration::from_secs(30),
+            &target,
+        ),
+        Err(CellErrorV1::CacheQuotaExceeded)
+    ));
+    assert_eq!(target.cache_usage().unwrap(), empty);
+    for expected in mapped.manifest().chunks() {
+        assert!(target.chunk(expected.sha256).unwrap().is_none());
+    }
+}
+
+#[test]
+fn complete_chunk_batch_v1_does_not_replace_original_complete_payload_validation() {
+    let bytes = [vec![59; 16_384], vec![61; 17]].concat();
+    let good = binding(&bytes, 16_384);
+    let inconsistent = CellManifestV1::new(
+        context(),
+        good.manifest().size(),
+        [99; 32],
+        good.manifest().chunk_bytes(),
+        good.manifest().chunks().to_vec(),
+    )
+    .unwrap();
+    let declaration = CellBep52StorageBindingV2::from_roots(
+        &inconsistent,
+        inconsistent.id(),
+        good.piece_roots().to_vec(),
+    );
+    let mapped = CellBep52StorageBindingV2::from_pinned_mapping(
+        &inconsistent,
+        inconsistent.id(),
+        &context(),
+        declaration.mapping_id(),
+        &declaration.mapping_bytes(),
+    )
+    .unwrap();
+    let directory = tempfile::tempdir().unwrap();
+    let target = cache(&directory.path().join("target.sqlite"));
+    mapped
+        .store_complete_storage_chunks_v1(
+            &[(0, &bytes[..16_384]), (1, &bytes[16_384..])],
+            Instant::now() + Duration::from_secs(30),
+            &target,
+        )
+        .unwrap();
+    target
+        .put_manifest(inconsistent.id(), &inconsistent.encode())
+        .unwrap();
+    assert!(matches!(
+        target.verify_complete(&inconsistent),
+        Err(CellErrorV1::Invalid("complete payload digest"))
+    ));
+    assert!(matches!(
+        CellBep52StorageBindingV2::from_pinned_store(
+            &inconsistent,
+            inconsistent.id(),
+            &context(),
+            &target,
+            limits(&inconsistent),
+        ),
+        Err(CellErrorV1::Invalid(
+            "BEP52 storage complete payload digest"
+        ))
     ));
 }

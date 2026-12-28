@@ -1,3 +1,5 @@
+#![cfg(unix)]
+
 use std::{fs, os::unix::fs::PermissionsExt};
 
 use sha2::{Digest, Sha256};

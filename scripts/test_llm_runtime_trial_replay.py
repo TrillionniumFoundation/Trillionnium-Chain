@@ -21,6 +21,7 @@ import unittest
 FILES = (
     'llm_runtime_pilot.py', 'llm_runtime_trial_ledger.py',
     'llm_runtime_assessment.py', 'llm_parent_material.py', 'llm_base_material.py',
+    'llm_base_material_5271_v4.py',
     'test_llm_runtime_assessment.py', 'test_llm_runtime_trial_replay.py',
 )
 FAMILY = 'config/pon/model-family-smollm2-135m-v1.json'
@@ -121,6 +122,10 @@ class TrialLedgerReplayTests(unittest.TestCase):
         family = fixture.root / FAMILY
         family.parent.mkdir(parents=True)
         shutil.copyfile(repository / FAMILY, family)
+        locks = fixture.root / 'scripts/ci'
+        locks.mkdir()
+        for name in ('model-runtime-cpu-requirements.txt', 'model-runtime-5271-cpu-requirements.txt'):
+            shutil.copyfile(repository / 'scripts/ci' / name, locks / name)
         fixture.database = fixture.root / 'authority.sqlite3'
         cls.template_projection = fixture.worker('_create')
         cls.template = fixture.root
@@ -180,10 +185,14 @@ class TrialLedgerReplayTests(unittest.TestCase):
         import llm_runtime_trial_ledger as trial
         def edit(rows):
             reservation = rows[0][3]
-            self.assertEqual(rows[0][2], 'reserve-v2')
+            self.assertEqual(rows[0][2], 'reserve-v3')
             rows[0][2] = 'reserve'
             del reservation['schema'], reservation['replay_profile']
             plan = reservation['plan']
+            plan['schema'] = 'llm-runtime-registered-public-pilot-plan-v1'
+            plan['pilot_schema'] = 'llm-runtime-public-pilot-plan-v1'
+            del plan['model_runtime']
+            plan['run_components'].pop('llm_base_material_5271_v4.py')
             plan['run_components']['llm_runtime_assessment.py'] = (
                 '133871703daf740c26cccb30e450cd90127d1ee206c75734929ddbf364602f5d')
             plan['run_components'].pop('llm_base_material.py')
@@ -194,6 +203,9 @@ class TrialLedgerReplayTests(unittest.TestCase):
                     records.append(dict(name=value['name'], **value['observation']))
                 elif kind == 'child-receipt':
                     name, receipt = value['name'], value['receipt']
+                    receipt['schema'] = 'llm-runtime-actual-child-v1'
+                    receipt.pop('model_runtime')
+                    receipt.pop('environment')
                     actual = dict(plan, threads=1) if name == 'loader-1thread' else plan
                     receipt['experiment'] = trial._identity(actual)
                     if contradictory_wall and name == 'evaluate-candidate':
@@ -299,9 +311,9 @@ class TrialLedgerReplayTests(unittest.TestCase):
         with sqlite3.connect(self.database) as db:
             kind, raw = db.execute('SELECT kind, payload FROM events WHERE seq=1').fetchone()
             reservation = json.loads(raw)
-        self.assertEqual(kind, 'reserve-v2')
-        self.assertEqual(reservation['schema'], 'llm-runtime-trial-reservation-v2')
-        self.assertEqual(reservation['replay_profile'], 'llm-runtime-public-history-contained-v2')
+        self.assertEqual(kind, 'reserve-v3')
+        self.assertEqual(reservation['schema'], 'llm-runtime-trial-reservation-v3')
+        self.assertEqual(reservation['replay_profile'], 'llm-runtime-public-history-transformers5271-v3')
         self.assertNotEqual(reservation['plan']['run_components']['llm_runtime_assessment.py'],
                            '133871703daf740c26cccb30e450cd90127d1ee206c75734929ddbf364602f5d')
         self.append_source('llm_runtime_assessment.py',
@@ -464,7 +476,7 @@ class TrialLedgerReplayTests(unittest.TestCase):
                 self.rewrite_events(edit)
                 self.worker('_inspect', self.before['policy'], error=error)
 
-    def test_rehashed_v3_terminal_cannot_claim_actual_schedule_or_reuse_v2_claim(self):
+    def test_rehashed_v4_terminal_cannot_claim_actual_schedule_or_reuse_v2_claim(self):
         import llm_runtime_trial_ledger as trial
         original = self.database.read_bytes()
         cases = (
@@ -479,7 +491,7 @@ class TrialLedgerReplayTests(unittest.TestCase):
                 def edit(rows):
                     self.assertEqual(rows[-1][2], 'terminal')
                     terminal = rows[-1][3]
-                    self.assertEqual(terminal['record']['schema'], 'llm-runtime-actual-pilot-assessment-v3')
+                    self.assertEqual(terminal['record']['schema'], 'llm-runtime-actual-pilot-assessment-v4')
                     action(terminal['record'])
                     terminal['record_id'] = trial._identity(terminal['record'])
                 self.rewrite_events(edit)

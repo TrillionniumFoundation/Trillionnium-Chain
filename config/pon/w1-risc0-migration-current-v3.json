@@ -1,0 +1,79 @@
+{
+  "schema": "TRNM-W1-RISC0-MIGRATION-CURRENT3",
+  "scope": "Normal full-W1 relation migration research; no current-use or consensus admission authority",
+  "source_base_commit": "9677fd9e5ace9b533ae5e026f7563248e0e71157",
+  "observed_on": "2026-12-18",
+  "profile_id": "trnm-w1-risc0-3.2.0-poseidon2-join-v3",
+  "release": {
+    "url": "https://github.com/risc0/risc0/releases/tag/v3.2.0",
+    "id": 483975877,
+    "published_at": "2026-12-15T22:28:57Z",
+    "commit": "31f6d18c3aac6032f2d1730f9886af3c2724ad6d",
+    "advisories": [
+      "https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4",
+      "https://github.com/risc0/zirgen/security/advisories/GHSA-ch2h-hq7p-7w22"
+    ],
+    "affected_before": {
+      "risc0-zkvm": "3.2.0",
+      "risc0-circuit-rv32im": "4.2.0",
+      "risc0-circuit-recursion": "4.2.0",
+      "risc0-groth16": "3.0.7"
+    },
+    "regenerate_receipts": true
+  },
+  "selected_construction": {
+    "sdk": "3.2.0",
+    "r0vm": "3.2.0",
+    "hash_suite": "poseidon2",
+    "receipt_kind": "succinct",
+    "final_recursion_program": "join.zkr",
+    "control_id": "0806a4232e95bb395fab8472fde2293dac64a1347eeb1a74e3a70972e74d6a31",
+    "control_root": "361e9e5b78c94f38bce5bb51b4c8c0464ade2e6b1a57500bb857a33443d0d775",
+    "verifier_parameters": "d6f799c1857ba2e9471f6eaae59ddea2e2763c2cc9489429ae4ef10b073dd5c2",
+    "control_merkle_depth": 8,
+    "inner_control_root": null,
+    "dev_mode": false,
+    "groth16_selected": false
+  },
+  "original_relation": {
+    "statement_version": 2,
+    "journal_domain": "TRNM-W1-ZK-JOURNAL2",
+    "native_relation_manifest": "formal/pon-nakamoto-v1/w1_zkvm/relation/Cargo.toml",
+    "input_bytes": 49506,
+    "input_sha256": "67b74fa2f417c0240d974e5ecea410d2b68d97d6dde667603aeb4d7ce59036cb",
+    "header_sha256": "7b96038f228a1eedccf7b29ffc54802aba691be7259e33937846c6bf6126d78f",
+    "expected_artifacts_sha256": "802adcdd951cfb4cd7271df22c3bca6af66fee9f40454c74f8b5ff2c98a1b683",
+    "journal_sha256": "56a5fcd0a18fc4db36aa37583dc8f7f75fe8f811482eec36d9b7121bae6f07ee",
+    "guest_bytes": 375928,
+    "guest_sha256": "25718312ec3c6f5219d832e3516adfb5f82983156f669c5e7daa15bd22d1798f",
+    "guest_build_mode": "retained-original-v2-binary",
+    "guest_compilation_performed": false,
+    "image_id": [1958252411, 3287394615, 1805488136, 1516578702, 78549041, 790278610, 301018785, 4279049364],
+    "work_id": "ccf544056c6df13a5ab4e6c021e587ff0008d92388270e64f72a6e2168a326cd"
+  },
+  "upstream_binary_release": {
+    "asset": "cargo-risczero-x86_64-unknown-linux-gnu.tgz",
+    "url": "https://github.com/risc0/risc0/releases/download/v3.2.0/cargo-risczero-x86_64-unknown-linux-gnu.tgz",
+    "bytes": 53396192,
+    "sha256": "76a7b1459ebbf5ec664f8ab4d7b8d69735eaa993ec0fa444156e581aec03dbfc",
+    "r0vm_member_sha256": null,
+    "observed_installed_binary_verified": false
+  },
+  "execution_evidence": {
+    "compiled_sdk_profile_observed": false,
+    "complete_original_relation_replayed": false,
+    "fresh_normal_complete_proof_verified": false,
+    "independent_process_verification_completed": false,
+    "new_receipt_sha256": null,
+    "migration_review_completed": false
+  },
+  "qualification": {
+    "current_proof_use_eligible": false,
+    "migration_approved": false,
+    "complete_w1_soundness_qualified": false,
+    "post_quantum_soundness_qualified": false,
+    "quantum_work_qualified": false,
+    "consensus_admission": false,
+    "production_qualified": false
+  }
+}

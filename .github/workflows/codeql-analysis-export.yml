@@ -1,10 +1,16 @@
 name: CodeQL exact-source analysis export
 on:
-  pull_request:
+  workflow_run:
+    workflows: [CodeQL]
+    types: [completed]
   workflow_dispatch:
     inputs:
       pr_number:
         description: Same-repository open PR whose current source should be exported
+        required: true
+        type: string
+      head_sha:
+        description: Exact current PR head SHA whose completed analyses should be exported
         required: true
         type: string
 permissions:
@@ -12,18 +18,25 @@ permissions:
   security-events: read
   checks: read
   pull-requests: read
+# This exporter never uses an Actions cache. Deny the cache token's read/write
+# capability for every trigger, including dispatches in the default-branch scope.
+# Read-only GITHUB_TOKEN permissions alone do not restrict that separate token.
+cache-mode: none
 concurrency:
-  group: codeql-analysis-export-${{ github.event.pull_request.number || inputs.pr_number }}
+  group: codeql-analysis-export-${{ github.event_name }}-${{ github.event.workflow_run.id || inputs.pr_number }}
   cancel-in-progress: false
 jobs:
   export:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    # workflow_run is active only after this definition reaches the default
+    # branch. A candidate can be reviewed with the explicit PR/head dispatch.
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event.repository.default_branch == 'main' && github.ref == 'refs/heads/main' && github.ref_protected == true && (github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.path == 'dynamic/github-code-scanning/codeql' && github.event.workflow_run.event == 'dynamic' && github.event.workflow_run.head_repository.full_name == github.repository && startsWith(github.event.workflow_run.head_branch, 'refs/pull/') && endsWith(github.event.workflow_run.head_branch, '/head')))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       PYTHONDONTWRITEBYTECODE: "1"
-      EXPORTER_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
-      EXPORT_PR_NUMBER: ${{ inputs.pr_number }}
+      # Both triggers run only the protected default-branch consumer.
+      # The event SHA is an expected identity, never a checkout input.
+      EXPORTER_HEAD: ${{ github.sha }}
     steps:
       - name: Reserve a fresh evidence directory
         shell: bash
@@ -35,28 +48,33 @@ jobs:
       - name: Checkout the immutable exporter source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ env.EXPORTER_HEAD }}
+          repository: TrillionniumFoundation/Trillionnium-Chain
+          ref: refs/heads/main
           fetch-depth: 0
           persist-credentials: false
       - name: Verify exporter source before reading existing analyses
         shell: bash
         run: |
           set -euo pipefail
+          test "$(git rev-parse --verify HEAD)" = "$EXPORTER_HEAD"
           python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPORTER_HEAD" --output "$OUT/exporter-source-before.json"
           bash scripts/project-preflight.sh --audit 2>&1 | tee "$OUT/preflight.log"
           python3 scripts/test_export_codeql_analysis.py 2>&1 | tee "$OUT/exporter-offline-tests.log"
+          python3 scripts/ci/test_codeql_retention.py 2>&1 | tee "$OUT/retention-offline-tests.log"
       - name: Export exact PR analyses with the existing read-only token
         env:
           GITHUB_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
+          test "$(git rev-parse --verify HEAD)" = "$EXPORTER_HEAD"
           python3 scripts/export_codeql_analysis.py --out "$OUT/analysis" --wait-seconds 1200 --poll-seconds 30
       - name: Verify unchanged exporter source
         if: always()
         shell: bash
         run: |
           set -euo pipefail
+          test "$(git rev-parse --verify HEAD)" = "$EXPORTER_HEAD"
           python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPORTER_HEAD" --output "$OUT/exporter-source-after.json"
       - name: Hash all available evidence, including failures
         if: always()
@@ -73,7 +91,7 @@ jobs:
           PY
       - name: Preserve metadata, API SARIF subsets and partial failures
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: codeql-analysis-export-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ env.OUT }}

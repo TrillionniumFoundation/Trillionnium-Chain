@@ -1,0 +1,36 @@
+[
+  {
+    "argv": [
+      "nvidia-smi"
+    ],
+    "elapsed_ns": 214916245,
+    "name": "gpu-before",
+    "returncode": 0,
+    "started_unix_ns": 1797594535579642432,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 1689,
+    "stdout_sha256": "719db823164ce629c4064b96fb654ba2f92be1d52e9cbd24de59ca36e8908d66",
+    "timed_out": false
+  },
+  {
+    "argv": [
+      "/content/hepta_jobs/0afc9425-b409-4050-ae33-4777d43cdfac/work/rustup-init",
+      "-y",
+      "--no-modify-path",
+      "--profile",
+      "minimal",
+      "--default-toolchain",
+      "1.95.0"
+    ],
+    "elapsed_ns": 1319326922,
+    "name": "install-isolated-toolchain",
+    "returncode": -25,
+    "started_unix_ns": 1797594541461511259,
+    "stderr_bytes": 255,
+    "stderr_sha256": "127775bf146af3b92e5a35e828a05df7a7e617985cf3bea972df30a44b02f8ad",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false
+  }
+]

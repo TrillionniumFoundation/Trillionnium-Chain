@@ -72,11 +72,12 @@ case "${1:?required job}" in
 
     # Conditional resource/event models retain unknown W1 hardware and protocol gates.
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_work_scale_contract.py' -v
-    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_fixed_probability_contract.py' -v
+    python3 scripts/ci/check_current_probability_joint.py fixed-tests
+    python3 scripts/ci/test_current_probability_joint.py
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_credit_feasibility.py' -v
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_amortized_cost_potential.py' -v
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_amortized_cost_potential_independent.py' -v
-    python3 formal/pon-nakamoto-v1/fixed_probability_contract.py
+    python3 scripts/ci/check_current_probability_joint.py fixed-check
     python3 formal/pon-nakamoto-v1/fixed_probability_reuse_probe.py --check
     python3 formal/pon-nakamoto-v1/stateful_tail.py
     python3 formal/pon-nakamoto-v1/test_stateful_tail_snapshot.py -v
@@ -88,10 +89,11 @@ case "${1:?required job}" in
     python3 formal/pon-nakamoto-v1/lifecycle_query_tests.py -v
     python3 formal/pon-nakamoto-v1/finite_joint_state_tests.py -v
     python3 formal/pon-nakamoto-v1/test_joint_consensus_boundaries.py -v
-    python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --check
-    python3 formal/pon-nakamoto-v1/test_joint_consensus_qualification.py
+    python3 scripts/ci/check_current_probability_joint.py joint-check
+    python3 scripts/ci/check_current_probability_joint.py joint-tests
     python3 formal/pon-nakamoto-v1/test_dynamic_participation_v1.py
     python3 formal/pon-nakamoto-v1/test_joint_production_tail_v1.py
+    python3 formal/pon-nakamoto-v1/test_joint_lifetime_service_v1.py
     python3 formal/pon-nakamoto-v1/certificate_event_coverage_tests.py -v
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_oracle_resources.py' -v
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_network_sim.py' -v
@@ -116,6 +118,14 @@ case "${1:?required job}" in
     python3 scripts/ci/test_invariants_registry.py
     python3 scripts/ci/test_responsibility_evidence.py
     python3 scripts/ci/test_applicability.py
+    python3 scripts/test_dev_attempt_original_controls.py
+    python3 scripts/test_dev_runtime_artifact_original_races.py
+    python3 scripts/test_dev_paired_performance_fresh.py
+    python3 scripts/test_dev_loop_identity_fresh.py
+    python3 scripts/test_dev_frozen_evaluation_identity_fresh.py
+    python3 scripts/test_dev_circuit_private_receipt.py
+    python3 scripts/test_dev_hepta_head_owned_fresh.py
+    python3 scripts/test_pft_raw_statistics_readback.py
     python3 scripts/ci/test_ci_contract.py
     python3 scripts/ci/test_ci_execution.py
     python3 scripts/ci/test_capture_chain_hepta_identity.py
@@ -170,14 +180,40 @@ root = Path(sys.argv[1])
 expected = (("cancellation-handoff", 22), ("coordinator-contract", 20),
             ("provider-contract", 11), ("generation-target", 13), ("owner-cancellation", 8),
             ("source-builder", 8),
-            ("owned-runtime-reader", 7), ("kaggle-worker-contract", 12), ("winner-identity", 4),
+            ("owned-runtime-reader", 7), ("kaggle-worker-contract", 13), ("winner-identity", 4),
             ("deployment-evidence-binding", 12), ("deployment-comparison-audit", 20),
-            ("owned-process-collector", 16))
+            ("owned-process-collector", 18))
 for name, count in expected:
     text = (root / (name + ".log")).read_text()
     if (re.findall(r"^Ran ([0-9]+) tests in ", text, re.M) != [str(count)]
             or not re.search(r"^OK$", text, re.M) or "skipped=" in text):
         raise SystemExit(f"{name}: all {count} controls must execute without skips")
+collector_expected = (
+    "ClosedExecGateSignalControls.test_closed_unreleased_gate_defers_term_without_extending_original_kill_threshold",
+    "ClosedExecGateSignalControls.test_released_root_or_unconfirmed_gate_keeps_original_term_cleanup",
+    "CollectorControls.test_actual_cancel_after_original_deadline_keeps_original_terminal_priority",
+    "CollectorControls.test_actual_cancel_before_deadline_keeps_priority_when_cleanup_crosses_it",
+    "CollectorControls.test_actual_cancel_reaps_detached_ignoring_descendant",
+    "CollectorControls.test_actual_collector_sigkill_is_unknown_even_after_guard_reaps_orphan",
+    "CollectorControls.test_actual_double_fork_new_session_root_exits_before_descendants",
+    "CollectorControls.test_actual_exec_closes_inherited_fd_and_rejects_direct_shebang",
+    "CollectorControls.test_actual_generation_dispatch_worker_exec_chain_is_wrapped_without_status_theft",
+    "CollectorControls.test_actual_internal_popen_status_and_external_sibling_are_preserved",
+    "CollectorControls.test_actual_original_timeout_reaps_after_root_has_exited",
+    "CollectorControls.test_actual_output_limit_is_bounded_and_fails_without_losing_root_status",
+    "CollectorControls.test_actual_owner_lost_is_cleaned_without_treating_successful_root_as_success",
+    "CollectorControls.test_actual_post_fork_identity_failure_reaps_gated_root_without_exec",
+    "CollectorControls.test_actual_root_signal_is_not_translated_to_success",
+    "CollectorControls.test_original_clock_gate_and_nonlinux_never_execute_payload",
+    "CollectorControls.test_reader_strict_types_identity_clock_and_actual_terminal_binding",
+    "CollectorControls.test_real_pidfd_rejects_wrong_birth_and_fifo_reads_do_not_block",
+)
+collector_text = (root / "owned-process-collector.log").read_text()
+collector_observed = sorted(cls + "." + name for name, cls in re.findall(
+    r"^(test_[A-Za-z0-9_]+) \(__main__\.([A-Za-z0-9_]+)\.\1\) \.\.\. ok$",
+    collector_text, re.M))
+if collector_observed != list(collector_expected):
+    raise SystemExit("owned-process-collector: exact 18 named original/current controls required")
 PY
     )
     python3 scripts/ci/test_pon_w1_preparation_strategy_reader_v4.py
@@ -296,7 +332,7 @@ PY
     NATIVE_RISK_LEDGER_RUN="${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/native-risk-ledger/run.json" python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_native_risk_ledger.py' -v
     python3 formal/pon-nakamoto-v1/native_risk_ledger.py --run "${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/native-risk-ledger/run.json" --output "${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/native-risk-ledger/checked.json"
     cargo test --offline --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test qualified_tasks --test protected_ingress --test task_lifecycle --test task_lifecycle_v3 --test task_lifecycle_v4 --test public_evaluation --test public_intake_v2 --test public_cli --test local_mempool --test pool_mining --test public_pool_v3 --test public_pool_cli --test public_v3_observer --test pinned_peer_polling --test ancestry_long_sync --test distributed_roles --test cell_native_v1 --test grouped_fresh_admission_v0 --test grouped_verification_authority_v0
-    TRNM_DISTRIBUTED_TEST_BINARY="${CARGO_TARGET_DIR:-trillionnium/target}/release/examples/distributed_pipeline" TRNM_DISTRIBUTED_TEST_OUTPUT="${RUNNER_TEMP:-/tmp}/trnm-distributed-conformance-$$" cargo test --offline --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test distributed_roles -- --ignored --test-threads=1
+    TRNM_DISTRIBUTED_TEST_BINARY="${CARGO_TARGET_DIR:-trillionnium/target}/release/examples/distributed_pipeline" TRNM_DISTRIBUTED_TEST_OUTPUT="${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/distributed-conformance-$$" cargo test --offline --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test distributed_roles -- --ignored --test-threads=1
     python3 scripts/run_public_v3_service_campaign.py --out "${TRNM_CI_RECEIPT_DIR:-${RUNNER_TEMP:-/tmp}/trnm-ci-$$}/public-v3-service"
     python3 scripts/test_llm_runtime_pilot.py
     python3 scripts/test_llm_parent_material.py
@@ -319,6 +355,7 @@ PY
     python3 formal/pon-nakamoto-v1/test_work_utility.py
     python3 formal/pon-nakamoto-v1/test_four_propositions_v1.py -v
     python3 formal/pon-nakamoto-v1/test_four_propositions_w1_v2.py -v
+    python3 formal/pon-nakamoto-v1/test_w1_execution_receipt_bridge_v1.py -v
     python3 formal/pon-nakamoto-v1/test_shared_cell_operator_v1.py
     python3 scripts/ci/test_shared_material_cost_v2.py
     python3 scripts/ci/test_shared_material_security_v1.py

@@ -53,6 +53,10 @@ class CurrentCorrespondenceTests(unittest.TestCase):
             shutil.copyfile(ROOT / path, target)
         self.mapping = json.loads((self.root / MAP).read_bytes())
         self.source = self.root / "trillionnium/crates/trnm-pon-node/src/store.rs"
+        # A refusal after a mutation is meaningful only when the complete
+        # unchanged fixture was accepted. Otherwise an unrelated stale source
+        # pin can make every negative control appear to pass.
+        self.unqualified(current.inspect(self.root))
 
     def write_map(self, data):
         (self.root / MAP).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")

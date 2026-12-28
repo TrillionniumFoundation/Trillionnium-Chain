@@ -6,7 +6,7 @@ use serde::Serialize;
 use std::{
     sync::{
         atomic::{AtomicU64, Ordering},
-        Mutex,
+        Arc, Mutex,
     },
     time::{Duration, Instant},
 };
@@ -14,6 +14,12 @@ use std::{
 // A page can reserve once for decode and once for empty-page activation;
 // each packet reserves once. Reuse/overflow loses telemetry, never native work.
 const MAX_CPU_WAITS: usize = 2;
+
+mod admission;
+pub(crate) use admission::{AdmissionGuard, HistoryAdmissionSubstep};
+use admission::{
+    HistoryAdmissionPersistenceSnapshot, HistoryAdmissionSubstepObservation, MAX_ADMISSION_SUBSTEPS,
+};
 
 #[derive(Clone, Copy, Debug, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -69,6 +75,8 @@ pub struct HistoryNativeAttributionSnapshot {
     pub epoch_substeps: Vec<HistoryEpochSubstepObservation>,
     pub cpu_waits: Vec<HistoryCpuWaitObservation>,
     pub cpu_wait_capacity: usize,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub admission_persistence: Option<HistoryAdmissionPersistenceSnapshot>,
     pub intervals_are_nested_not_additive: bool,
     pub observation_has_consensus_authority: bool,
     pub scope: &'static str,
@@ -79,30 +87,38 @@ struct Slots {
     owner_mode: Option<&'static str>,
     epoch: [Option<HistoryEpochSubstepObservation>; 2],
     waits: [Option<HistoryCpuWaitObservation>; MAX_CPU_WAITS],
+    admission: [Option<HistoryAdmissionSubstepObservation>; MAX_ADMISSION_SUBSTEPS],
 }
 
-pub(super) struct NativeAttribution {
-    epoch: Instant,
+#[derive(Default)]
+struct SharedAttribution {
     slots: Mutex<Slots>,
     failures: AtomicU64,
+}
+
+/// Clones share only this optional record, never a reservation or native owner.
+#[derive(Clone)]
+pub(crate) struct NativeAttribution {
+    epoch: Instant,
+    shared: Arc<SharedAttribution>,
 }
 impl NativeAttribution {
     pub(super) fn new(epoch: Instant) -> Self {
         Self {
             epoch,
-            slots: Mutex::new(Slots::default()),
-            failures: AtomicU64::new(0),
+            shared: Arc::new(SharedAttribution::default()),
         }
     }
-    fn fail(&self) {
+    pub(crate) fn fail(&self) {
         let _ = self
+            .shared
             .failures
             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| {
                 Some(n.saturating_add(1))
             });
     }
     pub(super) fn owner(&self, mode: &'static str) {
-        if let Ok(mut slots) = self.slots.try_lock() {
+        if let Ok(mut slots) = self.shared.slots.try_lock() {
             match slots.owner_mode {
                 Some(existing) if existing != mode => self.fail(),
                 _ => slots.owner_mode = Some(mode),
@@ -112,17 +128,27 @@ impl NativeAttribution {
         }
     }
     pub(super) fn snapshot(&self) -> (Option<HistoryNativeAttributionSnapshot>, u64) {
-        let result = match self.slots.try_lock() {
+        let result = match self.shared.slots.try_lock() {
             Ok(slots) => {
                 let entered = slots.owner_mode.is_some()
                     || slots.epoch.iter().any(Option::is_some)
-                    || slots.waits.iter().any(Option::is_some);
+                    || slots.waits.iter().any(Option::is_some)
+                    || slots.admission.iter().any(Option::is_some);
                 entered.then(|| HistoryNativeAttributionSnapshot {
                     schema: "pon-local-history-native-attribution-v1",
                     owner_mode: slots.owner_mode,
                     epoch_substeps: slots.epoch.iter().flatten().copied().collect(),
                     cpu_waits: slots.waits.iter().flatten().copied().collect(),
                     cpu_wait_capacity: MAX_CPU_WAITS,
+                    admission_persistence: slots.admission.iter().any(Option::is_some).then(|| {
+                        HistoryAdmissionPersistenceSnapshot {
+                            schema: "pon-local-history-admission-persistence-attribution-v1",
+                            substeps: slots.admission.iter().flatten().copied().collect(),
+                            substep_capacity: MAX_ADMISSION_SUBSTEPS,
+                            observation_has_consensus_authority: false,
+                            scope: "same observer epoch; four entered intervals nested in original Commit; calling-thread CPU only; original transaction owner setup gap is outside the body span; intervals include bounded diagnostics and existing commit telemetry; no scheduler, fsync, budget-cause or durability inference; absent steps were not observed",
+                        }
+                    }),
                     intervals_are_nested_not_additive: true,
                     observation_has_consensus_authority: false,
                     scope: "optional same-observer epoch; original domain lookup/durable begin nested in epoch-open; actual reserve calls and sleeps nested in CPU-wait; calling-thread CPU only; no budget-cause inference; live snapshots may be unfinished",
@@ -133,7 +159,7 @@ impl NativeAttribution {
                 None
             }
         };
-        (result, self.failures.load(Ordering::Acquire))
+        (result, self.shared.failures.load(Ordering::Acquire))
     }
 }
 
@@ -199,7 +225,7 @@ impl Drop for EpochGuard<'_> {
     fn drop(&mut self) {
         self.span.end(self.recorder.epoch);
         if self.recorded {
-            if let Ok(mut slots) = self.recorder.slots.try_lock() {
+            if let Ok(mut slots) = self.recorder.shared.slots.try_lock() {
                 slots.epoch[self.substep as usize] = Some(HistoryEpochSubstepObservation {
                     substep: self.substep,
                     span: self.span.value,
@@ -219,7 +245,7 @@ pub(super) fn observe_epoch<T>(
         return action();
     };
     let span = Span::start(recorder.epoch);
-    let recorded = if let Ok(mut slots) = recorder.slots.try_lock() {
+    let recorded = if let Ok(mut slots) = recorder.shared.slots.try_lock() {
         let row = &mut slots.epoch[substep as usize];
         if row.is_none() {
             *row = Some(HistoryEpochSubstepObservation {
@@ -277,7 +303,7 @@ impl<'a> CpuWaitGuard<'a> {
             requested_sleep_ns: None,
             actual_sleep_wall_ns: None,
         };
-        let slot = if let Ok(mut slots) = recorder.slots.try_lock() {
+        let slot = if let Ok(mut slots) = recorder.shared.slots.try_lock() {
             slots
                 .waits
                 .iter()
@@ -349,7 +375,7 @@ impl Drop for CpuWaitGuard<'_> {
         self.value.span = self.span.value;
         self.value.original_deadline_remaining_at_exit_ns = remaining(self.deadline, end);
         if let Some(index) = self.slot {
-            if let Ok(mut slots) = self.recorder.slots.try_lock() {
+            if let Ok(mut slots) = self.recorder.shared.slots.try_lock() {
                 slots.waits[index] = Some(self.value);
             } else {
                 self.recorder.fail();

@@ -1,0 +1,23 @@
+{
+ "schema": "trnm-experiment-package-transfer-v1",
+ "input_tree": "a60131473c1c9e2780703eec8b4c58e192b174ce",
+ "inventory": "config/portability-inventory-v1.json",
+ "modules": ["M00","M04","M10"],
+ "sample": "one row per tracked Rust file including examples and tests in every matching package",
+ "feature": "formal model_loop.features after removing whole comment lines with model_loop.corpus regex, on whole files without path, rather than individual snippets",
+ "exclusions": "eliminate all members of duplicate normalized text and duplicate feature groups before splitting",
+ "outer": "hold one whole package per module, all 12 combinations in sorted package order",
+ "inner": "sort remaining files per module by SHA256 of UTF8 relative path, then by path, cycle initial, additional, review",
+ "reference": "class-balanced full-batch model_loop.train 120 steps on initial",
+ "proposal": "same training on initial plus additional from zero with same step count",
+ "other_controls": ["training majority","class-balanced training centroid cosine","ridge with balanced mean squared loss on x/8 and penalty 0.01 times squared norm"],
+ "quantization": "rint each of three coefficient rows times 1024, take differences against row zero, refuse out of range",
+ "packing": "ILM2 shared slot zero under composition v6 family, rows one and two, 3x2 selector and 2x257 update",
+ "peer_equivalence": "sum each package gradient computed at shared weights pooled by global class counts, compare integer export to central trainer",
+ "choice": "adopt if macro recall on review improves by at least 0.02 and no class recall drops. Otherwise NoUpdate.",
+ "scoring": "per-class equal weight. Evaluate all controls, both models and decision on complete outer package holdout. Report adverse decisions and opportunity costs. Overlapping folds do not supply independent trials.",
+ "admission": false,
+ "continuous_learning_claim": false,
+ "independent_operator": false,
+ "future_time_split": false
+}

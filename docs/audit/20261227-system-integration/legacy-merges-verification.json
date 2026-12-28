@@ -1,0 +1,446 @@
+{
+  "schema": "trnm-legacy-bpe-merge-compatibility-verification-v1",
+  "source_parent": "d1fee06309a19984e4d97a984bf9c2abb581cb5e",
+  "source_files": {
+    "scripts/llm_base_material_5271_v4.py": {
+      "bytes": 27126,
+      "sha256": "6a80fe2d4c7fe97e72743d338a4e37444866e1995a57e5552c1c4cc7eb6e0732"
+    },
+    "scripts/ci/check_model_runtime5271_cpu.py": {
+      "bytes": 3901,
+      "sha256": "880c0b01929474bb2978f5ba4ecb374eb1336c2b4acb8a3d09a4873bbfe49322"
+    },
+    "scripts/test_llm_runtime_5271_legacy_merges.py": {
+      "bytes": 4428,
+      "sha256": "d50c2d2665ae4cfa174180e65b966181f189630c66cb261ceca678804bacc7a5"
+    }
+  },
+  "original_full_trial": {
+    "source_commit": "d1fee06309a19984e4d97a984bf9c2abb581cb5e",
+    "exit_code": 1,
+    "elapsed_seconds": 2.6185418909881264,
+    "trial": "02d789576c228c1f2cb9173919a567e81f3492ccb7f7d80d46092fb315107b1d",
+    "declared_total_child_wall_bound_seconds": 13200,
+    "source_changed": [],
+    "whole_repository_ci": false,
+    "production_activation": false,
+    "readback_exit_code": 0,
+    "ledger": {
+      "attempts": {
+        "02d789576c228c1f2cb9173919a567e81f3492ccb7f7d80d46092fb315107b1d": "aborted"
+      },
+      "checkpoint": "092e0e1b32743ead82cfb095d94e091a81bf1185e55c9d7cadec0c205b3c8cd0",
+      "policy": "5b9fcc69355e223b04926593ec033c52e4c457f46df9c42d07cefc3f412c0d03",
+      "scope": "cooperative-local-public-pilot-no-global-custody-or-qualification",
+      "spent": 1
+    },
+    "assessment_present": false,
+    "abort_present": true
+  },
+  "full_source_diagnostic": {
+    "schema": "trnm-full-tokenizer5271-constructor-diagnostic-v1",
+    "source_commit": "d1fee06309a19984e4d97a984bf9c2abb581cb5e",
+    "tokenizer_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "parse_roundtrip_diff": [
+      {
+        "key": "model",
+        "source": {
+          "type": "dict",
+          "length": 10,
+          "sha256": "d9e69b065eba6f37c37cd3e961b3782be41b42e60a462fc72b7ba26e8a5b2c72"
+        },
+        "observed": {
+          "type": "dict",
+          "length": 10,
+          "sha256": "24ddfa047cf116a0dec793c316fcfdb2e125112c3b5943b36fd1e699138694cd"
+        },
+        "children": [
+          {
+            "key": "merges",
+            "source": {
+              "type": "list",
+              "length": 48900,
+              "sha256": "607ca04ae0d02c85a0191b040a1fcf8ff82c98ca5e7af8a893de3cb0e7e9180d"
+            },
+            "observed": {
+              "type": "list",
+              "length": 48900,
+              "sha256": "23f2c751d8c1f66e6e739e922d6954e3cb0d0a7defab41248953166ccd521609"
+            },
+            "source_first": [
+              "\u0120 t",
+              "\u0120 a",
+              "i n"
+            ],
+            "observed_first": [
+              [
+                "\u0120",
+                "t"
+              ],
+              [
+                "\u0120",
+                "a"
+              ],
+              [
+                "i",
+                "n"
+              ]
+            ],
+            "source_last": [
+              "ect able"
+            ],
+            "observed_last": [
+              [
+                "ect",
+                "able"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "constructor_diff": [
+      {
+        "key": "post_processor",
+        "source": {
+          "type": "NoneType",
+          "length": null,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "observed": {
+          "type": "dict",
+          "length": 4,
+          "sha256": "a443939c6288561c027ce2908243332dc594e122007588752fd052d928755b35"
+        },
+        "source_value": null,
+        "observed_value": {
+          "type": "TemplateProcessing",
+          "single": [
+            {
+              "Sequence": {
+                "id": "A",
+                "type_id": 0
+              }
+            }
+          ],
+          "pair": [
+            {
+              "Sequence": {
+                "id": "A",
+                "type_id": 0
+              }
+            },
+            {
+              "Sequence": {
+                "id": "B",
+                "type_id": 1
+              }
+            }
+          ],
+          "special_tokens": {}
+        }
+      }
+    ],
+    "raw_to_constructor_diff": [
+      {
+        "key": "model",
+        "source": {
+          "type": "dict",
+          "length": 10,
+          "sha256": "d9e69b065eba6f37c37cd3e961b3782be41b42e60a462fc72b7ba26e8a5b2c72"
+        },
+        "observed": {
+          "type": "dict",
+          "length": 10,
+          "sha256": "24ddfa047cf116a0dec793c316fcfdb2e125112c3b5943b36fd1e699138694cd"
+        },
+        "children": [
+          {
+            "key": "merges",
+            "source": {
+              "type": "list",
+              "length": 48900,
+              "sha256": "607ca04ae0d02c85a0191b040a1fcf8ff82c98ca5e7af8a893de3cb0e7e9180d"
+            },
+            "observed": {
+              "type": "list",
+              "length": 48900,
+              "sha256": "23f2c751d8c1f66e6e739e922d6954e3cb0d0a7defab41248953166ccd521609"
+            },
+            "source_first": [
+              "\u0120 t",
+              "\u0120 a",
+              "i n"
+            ],
+            "observed_first": [
+              [
+                "\u0120",
+                "t"
+              ],
+              [
+                "\u0120",
+                "a"
+              ],
+              [
+                "i",
+                "n"
+              ]
+            ],
+            "source_last": [
+              "ect able"
+            ],
+            "observed_last": [
+              [
+                "ect",
+                "able"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "key": "post_processor",
+        "source": {
+          "type": "NoneType",
+          "length": null,
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "observed": {
+          "type": "dict",
+          "length": 4,
+          "sha256": "a443939c6288561c027ce2908243332dc594e122007588752fd052d928755b35"
+        },
+        "source_value": null,
+        "observed_value": {
+          "type": "TemplateProcessing",
+          "single": [
+            {
+              "Sequence": {
+                "id": "A",
+                "type_id": 0
+              }
+            }
+          ],
+          "pair": [
+            {
+              "Sequence": {
+                "id": "A",
+                "type_id": 0
+              }
+            },
+            {
+              "Sequence": {
+                "id": "B",
+                "type_id": 1
+              }
+            }
+          ],
+          "special_tokens": {}
+        }
+      }
+    ],
+    "elapsed_seconds": 2.034517426014645,
+    "weights_loaded": false,
+    "source_changed": false
+  },
+  "red_regression": {
+    "source_parent": "d1fee06309a19984e4d97a984bf9c2abb581cb5e",
+    "production_source_unchanged": true,
+    "new_test_sha256": "d50c2d2665ae4cfa174180e65b966181f189630c66cb261ceca678804bacc7a5",
+    "exit_code": 1,
+    "elapsed_seconds": 8.879607262002537,
+    "stdout": "",
+    "stderr": "test_ambiguous_legacy_merge_rows_refuse_before_constructor (test_llm_runtime_5271_legacy_merges.Runtime5271LegacyMergeTests.test_ambiguous_legacy_merge_rows_refuse_before_constructor) ... \n  test_ambiguous_legacy_merge_rows_refuse_before_constructor (test_llm_runtime_5271_legacy_merges.Runtime5271LegacyMergeTests.test_ambiguous_legacy_merge_rows_refuse_before_constructor) (row='a  l') ... FAIL\n  test_ambiguous_legacy_merge_rows_refuse_before_constructor (test_llm_runtime_5271_legacy_merges.Runtime5271LegacyMergeTests.test_ambiguous_legacy_merge_rows_refuse_before_constructor) (row=' a') ... FAIL\n  test_ambiguous_legacy_merge_rows_refuse_before_constructor (test_llm_runtime_5271_legacy_merges.Runtime5271LegacyMergeTests.test_ambiguous_legacy_merge_rows_refuse_before_constructor) (row='a ') ... FAIL\n  test_ambiguous_legacy_merge_rows_refuse_before_constructor (test_llm_runtime_5271_legacy_merges.Runtime5271LegacyMergeTests.test_ambiguous_legacy_merge_rows_refuse_before_constructor) (row='') ... FAIL\n  test_ambiguous_legacy_merge_rows_refuse_before_constructor (test_llm_runtime_5271_legacy_merges.Runtime5271LegacyMergeTests.test_ambiguous_legacy_merge_rows_refuse_before_constructor) (row=['a']) ... FAIL\n  test_ambiguous_legacy_merge_rows_refuse_before_constructor (test_llm_runtime_5271_legacy_merges.Runtime5271LegacyMergeTests.test_ambiguous_legacy_merge_rows_refuse_before_constructor) (row=['a', 'l', 'p']) ... FAIL\ntest_constructed_merge_rank_change_remains_refused (test_llm_runtime_5271_legacy_merges.Runtime5271LegacyMergeTests.test_constructed_merge_rank_change_remains_refused) ... ok\ntest_legacy_string_merges_preserve_actual_tokens_decoder_and_forward (test_llm_runtime_5271_legacy_merges.Runtime5271LegacyMergeTests.test_legacy_string_merges_preserve_actual_tokens_decoder_and_forward) ... \nLoading weights:   0%|          | 0/11 [00:00<?, ?it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 11/11 [00:00<00:00, 28409.69it/s]\nERROR\n\n======================================================================\nERROR: test_legacy_string_merges_preserve_actual_tokens_decoder_and_forward (test_llm_runtime_5271_legacy_merges.Runtime5271LegacyMergeTests.test_legacy_string_merges_preserve_actual_tokens_decoder_and_forward)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/qq/chain-transformers5271-7234-deps-v1/legacy-merges-red-v1/source/scripts/test_llm_runtime_5271_legacy_merges.py\", line 39, in test_legacy_string_merges_preserve_actual_tokens_decoder_and_forward\n    model, tokenizer, _ = self.loaded(material)\n                          ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/chain-transformers5271-7234-deps-v1/legacy-merges-red-v1/source/scripts/test_llm_base_material_5271_v4_torch.py\", line 136, in loaded\n    tokenizer = base.tokenizer_from_material(material)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/chain-transformers5271-7234-deps-v1/legacy-merges-red-v1/source/scripts/llm_base_material_5271_v4.py\", line 204, in tokenizer_from_material\n    require(set(actual_backend) == set(source_backend) and\n  File \"/home/qq/chain-transformers5271-7234-deps-v1/legacy-merges-red-v1/source/scripts/llm_base_material.py\", line 24, in require\n    raise ValueError(code)\nValueError: RUNTIME5271_TOKENIZER_SOURCE_SEMANTICS\n\n======================================================================\nFAIL: test_ambiguous_legacy_merge_rows_refuse_before_constructor (test_llm_runtime_5271_legacy_merges.Runtime5271LegacyMergeTests.test_ambiguous_legacy_merge_rows_refuse_before_constructor) (row='a  l')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/qq/chain-transformers5271-7234-deps-v1/legacy-merges-red-v1/source/scripts/test_llm_runtime_5271_legacy_merges.py\", line 62, in test_ambiguous_legacy_merge_rows_refuse_before_constructor\n    base.tokenizer_from_material(material)\n  File \"/home/qq/chain-transformers5271-7234-deps-v1/legacy-merges-red-v1/source/scripts/llm_base_material_5271_v4.py\", line 200, in tokenizer_from_material\n    tokenizer = original.tokenizer_from_material(material)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1139, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1143, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1198, in _execute_mock_call\n    raise effect\nAssertionError: constructor reached\n\n======================================================================\nFAIL: test_ambiguous_legacy_merge_rows_refuse_before_constructor (test_llm_runtime_5271_legacy_merges.Runtime5271LegacyMergeTests.test_ambiguous_legacy_merge_rows_refuse_before_constructor) (row=' a')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/qq/chain-transformers5271-7234-deps-v1/legacy-merges-red-v1/source/scripts/test_llm_runtime_5271_legacy_merges.py\", line 62, in test_ambiguous_legacy_merge_rows_refuse_before_constructor\n    base.tokenizer_from_material(material)\n  File \"/home/qq/chain-transformers5271-7234-deps-v1/legacy-merges-red-v1/source/scripts/llm_base_material_5271_v4.py\", line 200, in tokenizer_from_material\n    tokenizer = original.tokenizer_from_material(material)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1139, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1143, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1198, in _execute_mock_call\n    raise effect\nAssertionError: constructor reached\n\n======================================================================\nFAIL: test_ambiguous_legacy_merge_rows_refuse_before_constructor (test_llm_runtime_5271_legacy_merges.Runtime5271LegacyMergeTests.test_ambiguous_legacy_merge_rows_refuse_before_constructor) (row='a ')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/qq/chain-transformers5271-7234-deps-v1/legacy-merges-red-v1/source/scripts/test_llm_runtime_5271_legacy_merges.py\", line 62, in test_ambiguous_legacy_merge_rows_refuse_before_constructor\n    base.tokenizer_from_material(material)\n  File \"/home/qq/chain-transformers5271-7234-deps-v1/legacy-merges-red-v1/source/scripts/llm_base_material_5271_v4.py\", line 200, in tokenizer_from_material\n    tokenizer = original.tokenizer_from_material(material)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1139, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1143, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1198, in _execute_mock_call\n    raise effect\nAssertionError: constructor reached\n\n======================================================================\nFAIL: test_ambiguous_legacy_merge_rows_refuse_before_constructor (test_llm_runtime_5271_legacy_merges.Runtime5271LegacyMergeTests.test_ambiguous_legacy_merge_rows_refuse_before_constructor) (row='')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/qq/chain-transformers5271-7234-deps-v1/legacy-merges-red-v1/source/scripts/test_llm_runtime_5271_legacy_merges.py\", line 62, in test_ambiguous_legacy_merge_rows_refuse_before_constructor\n    base.tokenizer_from_material(material)\n  File \"/home/qq/chain-transformers5271-7234-deps-v1/legacy-merges-red-v1/source/scripts/llm_base_material_5271_v4.py\", line 200, in tokenizer_from_material\n    tokenizer = original.tokenizer_from_material(material)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1139, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1143, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1198, in _execute_mock_call\n    raise effect\nAssertionError: constructor reached\n\n======================================================================\nFAIL: test_ambiguous_legacy_merge_rows_refuse_before_constructor (test_llm_runtime_5271_legacy_merges.Runtime5271LegacyMergeTests.test_ambiguous_legacy_merge_rows_refuse_before_constructor) (row=['a'])\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/qq/chain-transformers5271-7234-deps-v1/legacy-merges-red-v1/source/scripts/test_llm_runtime_5271_legacy_merges.py\", line 62, in test_ambiguous_legacy_merge_rows_refuse_before_constructor\n    base.tokenizer_from_material(material)\n  File \"/home/qq/chain-transformers5271-7234-deps-v1/legacy-merges-red-v1/source/scripts/llm_base_material_5271_v4.py\", line 200, in tokenizer_from_material\n    tokenizer = original.tokenizer_from_material(material)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1139, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1143, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1198, in _execute_mock_call\n    raise effect\nAssertionError: constructor reached\n\n======================================================================\nFAIL: test_ambiguous_legacy_merge_rows_refuse_before_constructor (test_llm_runtime_5271_legacy_merges.Runtime5271LegacyMergeTests.test_ambiguous_legacy_merge_rows_refuse_before_constructor) (row=['a', 'l', 'p'])\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/qq/chain-transformers5271-7234-deps-v1/legacy-merges-red-v1/source/scripts/test_llm_runtime_5271_legacy_merges.py\", line 62, in test_ambiguous_legacy_merge_rows_refuse_before_constructor\n    base.tokenizer_from_material(material)\n  File \"/home/qq/chain-transformers5271-7234-deps-v1/legacy-merges-red-v1/source/scripts/llm_base_material_5271_v4.py\", line 200, in tokenizer_from_material\n    tokenizer = original.tokenizer_from_material(material)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1139, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1143, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/unittest/mock.py\", line 1198, in _execute_mock_call\n    raise effect\nAssertionError: constructor reached\n\n----------------------------------------------------------------------\nRan 3 tests in 7.873s\n\nFAILED (failures=6, errors=1)\n"
+  },
+  "green_selected_tests": {
+    "error_names": [],
+    "expected_tests": 40,
+    "failure_names": [],
+    "groups": [
+      {
+        "discovered": 5,
+        "expected": 5,
+        "module": "test_llm_runtime_5271_torch",
+        "source_sha256": "19250659b0a508eab61352807f805d0d7a9901f264b75402e22aef1967ee930a"
+      },
+      {
+        "discovered": 24,
+        "expected": 24,
+        "module": "test_llm_base_material_5271_v4_torch",
+        "source_sha256": "0e8b3fc8a61089122944723ddb986d52a66e8a0991955c8f964bdc726f9f239e"
+      },
+      {
+        "discovered": 8,
+        "expected": 8,
+        "module": "test_llm_runtime_5271_profile",
+        "source_sha256": "c22e6e0e1924044805ef65525ea591670e2766997aa11080f3003c86d20f1dee"
+      },
+      {
+        "discovered": 3,
+        "expected": 3,
+        "module": "test_llm_runtime_5271_legacy_merges",
+        "source_sha256": "d50c2d2665ae4cfa174180e65b966181f189630c66cb261ceca678804bacc7a5"
+      }
+    ],
+    "model_runtime": {
+      "lock_sha256": "3e7f59a92640308182beca806b0ae5ee7bc6c6bc9dd0fbe33bd1e7a40d9e3453",
+      "profile": "trnm-transformers5271-cpu312-base-material-v4",
+      "schema": "trnm-model-runtime-source-profile-v4",
+      "source_sha256": "6a80fe2d4c7fe97e72743d338a4e37444866e1995a57e5552c1c4cc7eb6e0732",
+      "versions": {
+        "filelock": "4.4.2",
+        "huggingface-hub": "2.6.0",
+        "kernels": "0.19.1",
+        "peft": "0.22.0",
+        "safetensors": "0.8.0",
+        "tokenizers": "0.23.3",
+        "torch": "2.9.1+cpu",
+        "transformers": "5.27.1"
+      }
+    },
+    "qualifications": {
+      "authenticated_inference_accepted": false,
+      "cell_hepta_release_qualified": false,
+      "full_pretrained_campaign": false,
+      "independent_accepted": false,
+      "new_hosted_campaign": false,
+      "production_activation": false,
+      "prospective_accepted": false,
+      "public_network_ready": false,
+      "public_reward_eligible": false
+    },
+    "result": "PASS",
+    "runner_source_sha256": "880c0b01929474bb2978f5ba4ecb374eb1336c2b4acb8a3d09a4873bbfe49322",
+    "runtime_components": {
+      "llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+      "llm_base_material_5271_v4.py": "6a80fe2d4c7fe97e72743d338a4e37444866e1995a57e5552c1c4cc7eb6e0732",
+      "llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+      "llm_runtime_assessment.py": "9b44c229dd24d1cc9161683b0c07c664e63710341ec71d1017bdc43ec6147b66",
+      "llm_runtime_pilot.py": "baafd8749a82e52d23392baac8086b5e01d7808c977e3afb353671a670db2fc1",
+      "llm_runtime_trial_ledger.py": "8937a816c2291a388f9226c9271e86bae5e82d984687263912ec78e935a50d8d"
+    },
+    "schema": "trnm-runtime5271-cpu-selected-check-v1",
+    "skipped": 0,
+    "skipped_names": [],
+    "tests_run": 40
+  },
+  "green_full_tokenizer": {
+    "schema": "trnm-pinned-full-tokenizer5271-functional-v1",
+    "profile": {
+      "schema": "trnm-model-runtime-source-profile-v4",
+      "profile": "trnm-transformers5271-cpu312-base-material-v4",
+      "lock_sha256": "3e7f59a92640308182beca806b0ae5ee7bc6c6bc9dd0fbe33bd1e7a40d9e3453",
+      "source_sha256": "6a80fe2d4c7fe97e72743d338a4e37444866e1995a57e5552c1c4cc7eb6e0732",
+      "versions": {
+        "torch": "2.9.1+cpu",
+        "transformers": "5.27.1",
+        "peft": "0.22.0",
+        "tokenizers": "0.23.3",
+        "safetensors": "0.8.0",
+        "huggingface-hub": "2.6.0",
+        "filelock": "4.4.2",
+        "kernels": "0.19.1"
+      }
+    },
+    "tokenizer_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "merge_count": 48900,
+    "rows": [
+      {
+        "text": "123",
+        "token_ids": [
+          33,
+          34,
+          35
+        ],
+        "decoded": "123"
+      },
+      {
+        "text": "0 1 999",
+        "token_ids": [
+          32,
+          216,
+          33,
+          216,
+          41,
+          41,
+          41
+        ],
+        "decoded": "0 1 999"
+      },
+      {
+        "text": "alpha 123 beta",
+        "token_ids": [
+          13433,
+          216,
+          33,
+          34,
+          35,
+          11345
+        ],
+        "decoded": "alpha 123 beta"
+      },
+      {
+        "text": "Hello,\u4e16\u754c",
+        "token_ids": [
+          19556,
+          28,
+          7906,
+          240,
+          178,
+          239,
+          230
+        ],
+        "decoded": "Hello,\u4e16\u754c"
+      },
+      {
+        "text": "<|im_start|>user\n123<|im_end|>",
+        "token_ids": [
+          1,
+          4093,
+          198,
+          33,
+          34,
+          35,
+          2
+        ],
+        "decoded": "user\n123"
+      }
+    ],
+    "vocabulary_size": 49152,
+    "bos": 1,
+    "eos": 2,
+    "elapsed_seconds": 3.756443730992032,
+    "model_weights_loaded": false,
+    "training_performed": false,
+    "qualification": false
+  },
+  "native_overlay_receipt": {
+    "source_parent": "d1fee06309a19984e4d97a984bf9c2abb581cb5e",
+    "committed": false,
+    "overlay_sha256": "7293708e3a343eed068a58cc26ab8ba291b9699eaf7a73e9046d9696fcf2cdee",
+    "tests_exit_code": 0,
+    "elapsed_seconds": 12.343888279021485,
+    "source_changed": [],
+    "pinned_tokenizer_exit_code": 0,
+    "functional_pass": true
+  },
+  "archive_sha256": {
+    "original_full_trial": "2d584ecbfdb6b872ad4a1553a7488c37091f93c64bc6766f9777842fb93e7d68",
+    "new_regression_and_tokenizer": "6fd1db3d4f5262f5a3b3654e0bf4b6f8476686d2d362cd3b4991914235ff50ff"
+  },
+  "implementation": "normalize each legacy BPE merge string to its exact two nonempty tokens solely for comparison; preserve every ordered merge and immutable raw-file identity",
+  "qualifications": {
+    "full_model_training": false,
+    "independent_model_gain": false,
+    "whole_repository_ci": false,
+    "public_reward": false,
+    "production_activation": false
+  },
+  "independent_source_review": {
+    "reviewer_task": "cell_diagnosis",
+    "loader_sha256": "6a80fe2d4c7fe97e72743d338a4e37444866e1995a57e5552c1c4cc7eb6e0732",
+    "blocking_findings": [],
+    "scope": "read-only review of normalization, raw material identity, rank checks and retained test gates",
+    "tests_reexecuted_by_reviewer": false
+  }
+}

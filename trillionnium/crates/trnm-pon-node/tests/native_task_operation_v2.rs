@@ -40,11 +40,17 @@ fn open(path: &Path, backend: Backend) -> trnm_pon_node::Result<Node> {
         Backend::Authenticated => Node::open_with_authenticated_state(path, settings(), 1),
     }
 }
-fn signed(settings: &Settings, sender: u64, nonce: u64, tag: u8, payload: Vec<u8>) -> Vec<u8> {
+fn signed(
+    settings: &Settings,
+    sender: u64,
+    account_sequence: u64,
+    tag: u8,
+    payload: Vec<u8>,
+) -> Vec<u8> {
     let mut transaction = Envelope {
         network: settings.network(),
         sender: public(sender),
-        nonce,
+        nonce: account_sequence,
         expiry: 2_000,
         fee_limit: 1_000_000,
         tag,
@@ -71,10 +77,13 @@ fn mine(node: &mut Node, parent: Hash, transactions: Vec<Vec<u8>>) -> Hash {
     node.activate(id).unwrap();
     id
 }
-fn contract(nonce: u64) -> (FundedServiceContractV1, Hash, Hash) {
+fn contract(reservation_sequence: u64) -> (FundedServiceContractV1, Hash, Hash) {
     let cfg = settings();
     let contract = FundedServiceContractV1 {
-        request: hash(b"unknown-output-request-v2", &[&nonce.to_le_bytes()]),
+        request: hash(
+            b"unknown-output-request-v2",
+            &[&reservation_sequence.to_le_bytes()],
+        ),
         provider: public(1),
         model: [81; 32],
         input: [82; 32],
@@ -88,7 +97,12 @@ fn contract(nonce: u64) -> (FundedServiceContractV1, Hash, Hash) {
         delivery_deadline: 12,
         dispute_deadline: 24,
     };
-    let task = contract.task_id(cfg.network(), cfg.parameters(), public(0), nonce);
+    let task = contract.task_id(
+        cfg.network(),
+        cfg.parameters(),
+        public(0),
+        reservation_sequence,
+    );
     let digest = contract.digest(cfg.network(), cfg.parameters(), public(0));
     (contract, task, digest)
 }
@@ -944,6 +958,52 @@ fn capture_current_fixture(
     );
 }
 
+struct SignedSettlement {
+    original_receipt: Vec<u8>,
+    receipted: Hash,
+    decision: FundedServiceDecisionV1,
+    original_payment: Vec<u8>,
+    payment_operation: Hash,
+}
+
+fn settle_dev_output(
+    node: &mut Node,
+    store: &mut NativeTaskOperationStoreV2,
+    bind: &NativeTaskOperationBindingV2,
+    reserved: Hash,
+    output: Hash,
+) -> SignedSettlement {
+    let cfg = node.settings().clone();
+    let task = bind.task;
+    let mut receipt_payload = task.to_vec();
+    receipt_payload.extend(output);
+    let original_receipt = signed(&cfg, 1, 1, 4, receipt_payload);
+    let receipted = mine(node, reserved, vec![original_receipt.clone()]);
+    store.bind_delivery(node, bind.claim).unwrap();
+    let decision = FundedServiceDecisionV1 {
+        task,
+        contract_digest: bind.contract_digest,
+        output,
+        evidence: [74; 32],
+        verdict: FundedServiceVerdictV1::PayProvider,
+    };
+    let original_payment = signed(&cfg, 2, 1, 5, decision.encode().unwrap());
+    let payment_operation = Envelope::decode(&original_payment).unwrap().id().unwrap();
+    mine(node, receipted, vec![original_payment.clone()]);
+    store
+        .record_native_payment(node, bind.claim, payment_operation)
+        .unwrap();
+    node.reconcile_native_task_operation_v2(store, bind.claim, 23)
+        .unwrap();
+    SignedSettlement {
+        original_receipt,
+        receipted,
+        decision,
+        original_payment,
+        payment_operation,
+    }
+}
+
 fn current_paid_branch_scenario(backend: Backend, branch_case: &str) {
     let directory = tempfile::tempdir().unwrap();
     let mut node = open(&directory.path().join("node"), backend).unwrap();
@@ -1002,31 +1062,51 @@ fn current_paid_branch_scenario(backend: Backend, branch_case: &str) {
         )
         .unwrap();
     store.complete(CLAIM, OPERATION, output, [73; 32]).unwrap();
-    let mut receipt_payload = task.to_vec();
-    receipt_payload.extend(output);
-    let original_receipt = signed(&cfg, 1, 1, 4, receipt_payload);
-    let receipted = mine(&mut node, reserved, vec![original_receipt.clone()]);
-    store.bind_delivery(&mut node, CLAIM).unwrap();
-    let decision = FundedServiceDecisionV1 {
-        task,
-        contract_digest: digest,
-        output,
-        evidence: [74; 32],
-        verdict: FundedServiceVerdictV1::PayProvider,
-    };
-    let original_payment = signed(&cfg, 2, 1, 5, decision.encode().unwrap());
-    let payment_operation = Envelope::decode(&original_payment).unwrap().id().unwrap();
-    mine(&mut node, receipted, vec![original_payment.clone()]);
-    store
-        .record_native_payment(&mut node, CLAIM, payment_operation)
-        .unwrap();
-    node.reconcile_native_task_operation_v2(&store, CLAIM, 23)
-        .unwrap();
+    let SignedSettlement {
+        original_receipt,
+        receipted,
+        decision,
+        original_payment,
+        payment_operation,
+    } = settle_dev_output(&mut node, &mut store, &bind, reserved, output);
     let historical = store.snapshot(CLAIM).unwrap();
     let original = node
         .observe_current_native_task_operation_v3(&store, &bind, &terms, 23)
         .unwrap();
     assert_eq!(original["native_status"], "settled");
+    // A genuine paid receipt does not grant a different model, input, or
+    // evaluation contract authority, even if every output and receipt matches.
+    for field in 0..3 {
+        let mut wrong = terms.clone();
+        let selected = match field {
+            0 => &mut wrong.model,
+            1 => &mut wrong.input,
+            _ => &mut wrong.evaluation_protocol,
+        };
+        selected[0] ^= 1;
+        assert!(
+            node.observe_current_native_task_operation_v3(&store, &bind, &wrong, 23)
+                .is_err(),
+            "substituted contract field {field}"
+        );
+        let forged_binding = binding(
+            task,
+            wrong.digest(cfg.network(), cfg.parameters(), public(0)),
+            CLAIM,
+            OPERATION,
+        );
+        assert!(
+            node.observe_current_native_task_operation_v3(&store, &forged_binding, &wrong, 23)
+                .is_err(),
+            "substituted contract and digest {field}"
+        );
+        assert_eq!(store.snapshot(CLAIM).unwrap(), historical);
+    }
+    assert_eq!(
+        node.observe_current_native_task_operation_v3(&store, &bind, &terms, 23)
+            .unwrap(),
+        original
+    );
     capture_current_fixture(backend, branch_case, "original-paid", &original);
 
     if branch_case == "same_operations" {
@@ -1207,3 +1287,12 @@ fn current_paid_observation_rechecks_original_receipts_and_settlement_on_both_ba
         }
     }
 }
+
+#[path = "native_task_operation_v2/learning_contract.rs"]
+mod learning_contract;
+
+#[path = "native_task_operation_v2/fresh_circuit_evaluation.rs"]
+mod fresh_circuit_evaluation;
+
+#[path = "native_task_operation_v2/funded_owned_cost.rs"]
+mod funded_owned_cost;

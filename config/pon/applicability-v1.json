@@ -837,6 +837,36 @@
       ],
       "evidence_class": "source-binding",
       "receipt": null
+    },
+    {
+      "id": "native-cell-task-computation-dev-v1",
+      "configuration": null,
+      "revision_pointer": null,
+      "consensus_revision": null,
+      "document": "docs/development/specs/pon/NATIVE_CELL_TASK_COMPUTATION_DEV_V1.md",
+      "entrypoint": {
+        "path": "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation.rs",
+        "symbol": "Node::observe_native_cell_task_computation_dev_v1"
+      },
+      "modules": [
+        "M06",
+        "M12",
+        "M15"
+      ],
+      "tests": [
+        "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation/tests.rs::prior_commitments_and_native_context_match_independent_golden_vectors",
+        "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation/tests.rs::computed_task_observation_is_read_only_on_both_backends",
+        "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation/tests.rs::same_input_other_task_and_unbound_claim_do_not_cross_namespaces",
+        "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation/tests.rs::every_frozen_commitment_and_foreign_owner_are_checked_before_computation",
+        "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation/tests.rs::canonical_inputs_and_actual_cell_relation_cannot_be_replaced_by_flags",
+        "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation/tests.rs::expired_live_window_does_not_rewrite_historical_computation",
+        "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation/tests.rs::changed_parent_or_generation_never_rebinds_original_begin",
+        "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation/tests.rs::recovered_pending_cannot_supply_a_later_parent",
+        "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation/tests.rs::foreign_m12_append_after_full_replay_refuses_the_exact_postcheck",
+        "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/cell_task_computation/tests.rs::native_epoch_change_after_full_replay_refuses_the_exact_postcheck"
+      ],
+      "evidence_class": "source-binding",
+      "receipt": null
     }
   ]
 }

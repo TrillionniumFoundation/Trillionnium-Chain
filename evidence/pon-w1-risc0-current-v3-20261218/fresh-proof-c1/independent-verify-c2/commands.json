@@ -1,0 +1,103 @@
+[
+  {
+    "argv": [
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/formal/pon-nakamoto-v1/w1_current_v3/target/release/w1-current-v3",
+      "--profile"
+    ],
+    "elapsed_ns": 1411341,
+    "ended_unix_ns": 1797600665058234171,
+    "name": "compiled-profile",
+    "returncode": 0,
+    "started_unix_ns": 1797600665056813683,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 681,
+    "stdout_sha256": "f214c1850d985817f146ff5318dfac6de1fd622c2be7dceb375a16d9db2951e7"
+  },
+  {
+    "argv": [
+      "/home/qian-qi/trnm-w1-current-v3-20261218-tools/r0vm",
+      "--version"
+    ],
+    "elapsed_ns": 2022077,
+    "ended_unix_ns": 1797600665060405770,
+    "name": "r0vm-version",
+    "returncode": 0,
+    "started_unix_ns": 1797600665058383862,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 17,
+    "stdout_sha256": "190dcdacb5d0a318f363eb7107fbe948b3c9cedbe8aeb4aba5080b3b30be226c"
+  },
+  {
+    "argv": [
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/formal/pon-nakamoto-v1/w1_current_v3/target/release/w1-current-v3",
+      "--verify",
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/proof-c1/succinct.bin",
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/evidence/pon-w1-full-v2-20261105/header.bin",
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/evidence/pon-w1-full-v2-20261105/expected-artifacts.bin"
+    ],
+    "elapsed_ns": 11795325,
+    "ended_unix_ns": 1797600665072353360,
+    "name": "independent-full-verify",
+    "returncode": 0,
+    "started_unix_ns": 1797600665060558707,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 972,
+    "stdout_sha256": "9bd1fbbe1f544c8337c5cb98082b8235251fca28577eb4aec6643c925c321805"
+  },
+  {
+    "argv": [
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/formal/pon-nakamoto-v1/w1_current_v3/target/release/w1-current-v3",
+      "--native-once",
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/evidence/pon-w1-full-v2-20261105/input.bin",
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/evidence/pon-w1-full-v2-20261105/header.bin",
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/evidence/pon-w1-full-v2-20261105/expected-artifacts.bin"
+    ],
+    "elapsed_ns": 1114042,
+    "ended_unix_ns": 1797600665073682236,
+    "name": "native-original-relation",
+    "returncode": 0,
+    "started_unix_ns": 1797600665072568154,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 405,
+    "stdout_sha256": "ab986c5adede796a2aeb977c8dd4e4c28c3cc9bb02ec28c8a4498e0275a915b6"
+  },
+  {
+    "argv": [
+      "/home/qian-qi/trnm-w1-current-v3-20261218-tools/r0vm",
+      "--elf",
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/evidence/pon-w1-full-v2-20261105/guest.bin",
+      "--id"
+    ],
+    "elapsed_ns": 17711857,
+    "ended_unix_ns": 1797600665096272937,
+    "name": "retained-guest-image",
+    "returncode": 0,
+    "started_unix_ns": 1797600665078561691,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 65,
+    "stdout_sha256": "b10d4589fb99c5fe38c9e1d810ffbb0af8e99eaaa18aaf325aa6e20c56989fc4"
+  },
+  {
+    "argv": [
+      "/usr/bin/systemctl",
+      "--user",
+      "show",
+      "hepta-runtime-job-1a2890837e2-774e-5346",
+      "--property=Id,ActiveState,SubState,Result,ExecMainCode,ExecMainStatus,MemoryCurrent,MemoryPeak,CPUUsageNSec,CPUQuotaPerSecUSec,MemoryMax,InvocationID,ExecMainStartTimestamp,ExecMainExitTimestamp"
+    ],
+    "elapsed_ns": 2540602,
+    "ended_unix_ns": 1797600665099020387,
+    "name": "original-proof-unit-final",
+    "returncode": 1,
+    "started_unix_ns": 1797600665096480557,
+    "stderr_bytes": 195,
+    "stderr_sha256": "24bd92b8693e9052f38d86d80d98f5a522a4742d4e5f5774ee9efdbab8ef0083",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

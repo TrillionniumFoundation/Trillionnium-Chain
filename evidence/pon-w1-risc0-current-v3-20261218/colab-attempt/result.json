@@ -1,0 +1,18 @@
+{
+  "consensus_admission": false,
+  "current_proof_use_eligible": false,
+  "errors": [
+    "RuntimeError: stage failed: install-isolated-toolchain"
+  ],
+  "migration_approved": false,
+  "normal_proof_pipeline_complete": false,
+  "original_guest_rebuild_review_complete": false,
+  "post_quantum_soundness_qualified": false,
+  "production_qualified": false,
+  "profile_id": "trnm-w1-risc0-3.2.0-poseidon2-join-v3",
+  "retained_original_guest_recompiled": false,
+  "schema": "TRNM-W1-CURRENT-V3-COLAB-OBSERVATION1",
+  "source_base_commit": "9677fd9e5ace9b533ae5e026f7563248e0e71157",
+  "source_unchanged": true,
+  "tool_identity_interval_complete": false
+}

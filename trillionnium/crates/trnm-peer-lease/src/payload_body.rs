@@ -223,6 +223,7 @@ impl PayloadReplayBodyStoreV1 {
         path: impl AsRef<Path>,
         namespace: PayloadReplayNamespaceV1,
     ) -> Result<Self, PayloadReplayErrorV1> {
+        crate::require_private_storage_platform()?;
         let path = path.as_ref().to_path_buf();
         let (directory, parent) = private_parent(&path)?;
         let directory_identity =

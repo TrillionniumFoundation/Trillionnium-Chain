@@ -454,7 +454,8 @@ pub enum VerificationMode {
 }
 /// Canonical untrusted request identity, not an admission or verification fact.
 pub struct VerificationRequest {
-    nonce: u64,
+    // Public index into the already declared candidate enumeration.
+    candidate_ordinal: u64,
     statement: Hash,
     proof_sha256: Hash,
     capsule_sha256: Hash,
@@ -462,14 +463,14 @@ pub struct VerificationRequest {
 }
 impl VerificationRequest {
     pub fn from_digests(
-        nonce: u64,
+        candidate_ordinal: u64,
         statement: Hash,
         proof_sha256: Hash,
         capsule_sha256: Hash,
         mode: VerificationMode,
     ) -> Self {
         Self {
-            nonce,
+            candidate_ordinal,
             statement,
             proof_sha256,
             capsule_sha256,
@@ -481,7 +482,7 @@ impl VerificationRequest {
             b"pon-grouped-fresh-verifier-request-v0",
             &[
                 &[self.mode as u8],
-                &self.nonce.to_be_bytes(),
+                &self.candidate_ordinal.to_be_bytes(),
                 &self.statement,
                 &self.proof_sha256,
                 &self.capsule_sha256,
@@ -644,7 +645,7 @@ impl ResearchLedger {
     ) -> Result<VerificationPermit> {
         self.check(admission)?;
         admission.recheck(node, now_ns)?;
-        admission.candidate_bytes(request.nonce)?;
+        admission.candidate_bytes(request.candidate_ordinal)?;
         let tx = self
             .db
             .transaction_with_behavior(TransactionBehavior::Immediate)

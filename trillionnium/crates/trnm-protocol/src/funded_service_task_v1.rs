@@ -77,14 +77,22 @@ impl FundedServiceContractV1 {
         )
     }
 
-    pub fn task_id(&self, network: Hash, parameters: Hash, payer: Hash, nonce: u64) -> Hash {
+    /// Binds the payer account transaction sequence to the contract instance.
+    /// This public monotonic sequence is not an encryption nonce or salt.
+    pub fn task_id(
+        &self,
+        network: Hash,
+        parameters: Hash,
+        payer: Hash,
+        reservation_sequence: u64,
+    ) -> Hash {
         hash(
             b"funded-service-task-instance-v1",
             &[
                 &network,
                 &parameters,
                 &payer,
-                &nonce.to_le_bytes(),
+                &reservation_sequence.to_le_bytes(),
                 &self.digest(network, parameters, payer),
             ],
         )

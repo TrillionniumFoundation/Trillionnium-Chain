@@ -1,12 +1,13 @@
 //! Shared original scalar CPU accounting. A clone is the same volatile epoch.
 //! Metering is separate from task/packet authority; Native outcomes remain intact.
 use super::request_observation::ThreadCpuStamp;
+use crate::ingress::history_import::{AdmissionGuard, HistoryAdmissionSubstep, NativeAttribution};
 use crate::{ensure, Result};
 use std::{
     collections::HashMap,
     sync::{
         atomic::{AtomicBool, AtomicU64, Ordering},
-        Arc, Mutex,
+        Arc, Mutex, OnceLock,
     },
     thread,
     time::{Duration, Instant},
@@ -471,6 +472,8 @@ impl PaidMutationCpuBudget {
 pub(super) struct LiveRequestCpu {
     pub(super) budget: Arc<Mutex<PaidMutationCpuBudget>>,
     pub(super) state: Mutex<LiveRequestCpuState>,
+    // Optional bounded telemetry. It cannot replace any live accounting check.
+    history_attribution: OnceLock<NativeAttribution>,
     #[cfg(test)]
     pub(super) fail_next_sample: AtomicBool,
 }
@@ -511,6 +514,7 @@ impl LiveRequestCpu {
                 owner_thread: thread::current().id(),
                 termination_reserved: false,
             }),
+            history_attribution: OnceLock::new(),
             #[cfg(test)]
             fail_next_sample: AtomicBool::new(false),
         }
@@ -1109,6 +1113,14 @@ impl ServiceMutationCpuOperation {
     pub fn checkpoint(&self) -> Result<()> {
         self.live.checkpoint()
     }
+
+    /// Attach the same History observer once without reading or changing credit,
+    /// binding a deadline, creating a worker, or invoking a Host callback.
+    pub(crate) fn bind_history_attribution(&self, recorder: &NativeAttribution) {
+        if self.live.history_attribution.set(recorder.clone()).is_err() {
+            recorder.fail();
+        }
+    }
     /// Bind the History scope's original absolute deadline once. Shared
     /// callers may never wait from a checkpoint under their Node mutex. The
     /// exclusive native embedding owns no mutex; it may continue its exact
@@ -1219,6 +1231,16 @@ pub struct ServiceMutationCpuCheckpoint {
 impl ServiceMutationCpuCheckpoint {
     pub fn checkpoint(&self) -> Result<()> {
         self.live.checkpoint()
+    }
+
+    pub(crate) fn admission_observation(
+        &self,
+        substep: HistoryAdmissionSubstep,
+    ) -> Option<AdmissionGuard<'_>> {
+        self.live
+            .history_attribution
+            .get()
+            .map(|recorder| AdmissionGuard::new(recorder, substep))
     }
 
     /// The native owner alone constructs this evidence after all mathematical

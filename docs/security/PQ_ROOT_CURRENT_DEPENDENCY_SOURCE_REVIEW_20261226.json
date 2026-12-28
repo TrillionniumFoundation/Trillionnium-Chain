@@ -1,0 +1,228 @@
+{
+  "current_source_checkpoint": "616c48edc2022a2fdb5110280e133061070e5ef2",
+  "current_source_snapshot_sha256": "9872e117bdd84fc5ebc952be4bcebf00489fbfcc085a011741dd41cd63a23ff1",
+  "lock_identity_changes": {
+    "added": [
+      [
+        "cc",
+        "1.11.2",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "clap",
+        "4.6.8",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "clap_derive",
+        "4.6.8",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "ctutils",
+        "0.4.9",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "curve25519-dalek",
+        "5.1.0",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "find-msvc-tools",
+        "0.1.15",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "ml-dsa",
+        "0.1.3",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "module-lattice",
+        "0.2.6",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "proc-macro2",
+        "1.0.107",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "quote",
+        "1.0.47",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "serde",
+        "1.0.230",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "serde_core",
+        "1.0.230",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "serde_derive",
+        "1.0.230",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "serde_json",
+        "1.0.157",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "shlex",
+        "2.0.1",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "syn",
+        "3.0.10",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ]
+    ],
+    "common_checksum_changes": 0,
+    "current_count": 187,
+    "previous_count": 188,
+    "removed": [
+      [
+        "cc",
+        "1.2.59",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "clap",
+        "4.6.7",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "clap_derive",
+        "4.6.7",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "ctutils",
+        "0.4.6",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "curve25519-dalek",
+        "5.0.0",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "find-msvc-tools",
+        "0.1.9",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "ml-dsa",
+        "0.1.1",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "module-lattice",
+        "0.2.3",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "proc-macro2",
+        "1.0.106",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "quote",
+        "1.0.45",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "serde",
+        "1.0.229",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "serde_core",
+        "1.0.229",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "serde_derive",
+        "1.0.229",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "serde_json",
+        "1.0.149",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "syn",
+        "3.0.9",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "thiserror",
+        "1.0.69",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ],
+      [
+        "thiserror-impl",
+        "1.0.69",
+        "registry+https://github.com/rust-lang/crates.io-index"
+      ]
+    ]
+  },
+  "original_46_old_pins_match_review_base": true,
+  "original_historical_corpus_changed": false,
+  "previous_source_snapshot_sha256": "c6366414d2ecc0bc598a2a4143be69ceb5091555a70dd50dfb94a04b35fb69ec",
+  "qualification": {
+    "hosted_ci": false,
+    "native_role_production_qualified": false,
+    "production_activation": false,
+    "whole_chain_pq_qualified": false
+  },
+  "review_base_revision": "5c04c60e463462d9df8884786e0d5bb32af08a64",
+  "schema": "trnm-current-root-dependency-source-review-v1",
+  "source_changes": {
+    "trillionnium/Cargo.lock": {
+      "current_blob": "9667aa9eb8b35cab0a810675b18e46efaef24028",
+      "current_sha256": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+      "previous_blob": "19530b3bce6b679ae87cb5b92b0578faf781c0b3",
+      "previous_sha256": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
+      "review": "Exact reviewed dependency advances include ML-DSA0.1.3 security fixes, module-lattice0.2.6, revised curve25519-dalek, serde/CLI/build tool dependencies and removal of superseded thiserror1 duplicate; all common lock package checksums identical, same original provider feature constraints, root exact crypto/protocol native and strict scope previously qualified."
+    },
+    "trillionnium/Cargo.toml": {
+      "current_blob": "f9ea9ca126b41aa4d6c3944d6cf3b2d0ed29243f",
+      "current_sha256": "6a01ce94d84bf6d139807397db2e18e2567a3740f344e5924478c7591c4ae09a",
+      "previous_blob": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+      "previous_sha256": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+      "review": "Only test profile optimization for four exact ML-DSA dependency versions, assertions and overflow checks explicitly true; no default production profile or original controls reduced."
+    },
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
+      "current_blob": "4cec86b114cbad5bde39a751ef85ae67f1b6b0fa",
+      "current_sha256": "2a943d4159486f381a61ae7f8f360cd319bd609675145f2c3ce1006690051209",
+      "previous_blob": "433712fbe135626c520b88e55c58e62198d50d07",
+      "previous_sha256": "5ab0c24b08430a326f58c9ce3aa4a85eef538c4b11b2cb08287e5201b41892de",
+      "review": "Exact reviewed RustCrypto ML-DSA0.1.1\u21920.1.3; alloc+zeroize, default-features=false and independent OpenSSL profile retained, historical provider evidence not requalified."
+    },
+    "trillionnium/crates/trnm-pon-node/src/lib.rs": {
+      "current_blob": "899f5cdbb861ffcf1d941891195583df736ad59e",
+      "current_sha256": "0d9a2d655397ea31c056a448a5da8d826820cba6f9f44e77b3bca015ee0e7f50",
+      "previous_blob": "594d06db78ce4d3b3d5c417f6abe3a0a93b3df6b",
+      "previous_sha256": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
+      "review": "Exact current additive PFT research-only modules/process ceiling/typed native observation and actual reviewed scoped Mac test-only FIFO fixture with absolute path/inode/mode verification; source register original runtime authority unchanged."
+    },
+    "trillionnium/crates/trnm-protocol/Cargo.toml": {
+      "current_blob": "0250cd4530ecffa0f54e3023c0b28bde557962dd",
+      "current_sha256": "13eac94e6a11e649c094cb7b6ce88241a1d4c321a9157f644519456fe8143f6d",
+      "previous_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",
+      "previous_sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc",
+      "review": "Exact current thiserror1\u21922 and ML-DSA dev0.1.1\u21920.1.3; production authority, protocol source and original root roles unchanged."
+    }
+  },
+  "unchanged_current_paths": 41,
+  "unchanged_roles": 6
+}

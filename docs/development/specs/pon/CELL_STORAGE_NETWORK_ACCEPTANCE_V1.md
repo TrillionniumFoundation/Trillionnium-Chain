@@ -23,13 +23,15 @@ The union needed for storage accounting is the set of exact content objects
 referenced by `R`; the execution owner still selects one complete version and
 its compatible composition and router.
 
-The current archive catalog persists release-root duties. TCV1 custody and
-continuation pair model and environment observations, but they do not yet form
-a persistent atomic owner of `R`. That owner must bind both components to one
-generation, preserve pending operations across restart, retain rollback and
-successor obligations, and reconcile unknown outcomes before changing `R`.
-A transient list or a signed promise is insufficient evidence that those
-transactions have happened.
+The current [TCA3 candidate owner](../../../../trillionnium/crates/trnm-data-availability/src/cell/version_retention.rs)
+persists complete model/environment duties and binds both components to one
+generation, with pending operations, rollback and successor obligations, and
+protected shared-object roots. The [storage convergence record](CELL_STORAGE_CONVERGENCE_DEV_V1.md)
+describes these implemented component boundaries. Ordinary Hepta owner
+integration and qualification, including reconciliation of unknown external
+effects before changing `R`, remain separate acceptance obligations. A transient
+list or a signed promise is insufficient evidence that those transactions have
+happened.
 
 ## Content, delta and snapshot semantics
 
@@ -139,7 +141,7 @@ remain in the same denominator and reconcile without duplicate effects.
 
 | Mechanism | Present component mechanism | Remaining qualification |
 | --- | --- | --- |
-| Content/version | Immutable TCM1 content, TCX1 complete-target delta, TMR1/TCD1/TCV1 closure and CPV3 binding | Actual loader dependency inventory and persistent complete-version retained-set owner |
+| Content/version | Immutable TCM1 content, TCX1 complete-target delta, TMR1/TCD1/TCV1/TCV2 closure, CPV3 binding and TCA3 candidate retained-set owner | Actual loader dependency inventory and ordinary Hepta owner integration/qualification |
 | Placement/recovery | Complete-replica intersection/readback; RS(6,4) codec and verified recovery | Audited independent placement, shard lifecycle and executed paid repair |
 | Economy/retention | Durable release duties, protected shared-object GC, paired renewal/repair work items | Real funding, successor handoff, unknown-effect reconciliation and sustainable capacity |
 | Discovery | Explicit authenticated epoch V3 component, finite recovery and original aggregate budgets | Explicit deployment adoption, independent bootstraps, open-network Sybil model and WAN cohorts |

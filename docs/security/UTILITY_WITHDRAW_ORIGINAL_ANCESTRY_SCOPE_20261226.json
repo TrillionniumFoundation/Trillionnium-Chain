@@ -1,0 +1,73 @@
+{
+  "active_original_dependency_graph_installed": false,
+  "actual_merge_tree_before_disposition": "21dccb3556fbe6dfb0094c87c83770dacecd63b0",
+  "aggregate_equal": true,
+  "authority": false,
+  "current_parent": "b01104b91866dd867f689b13a083b66c45ccb2fb",
+  "exact_historical_source_rows": [
+    {
+      "blob": "971d5131ee586d921ee417e07f9fe7c0410a22b1",
+      "bytes": 3726,
+      "path": "qualification/trajectory-useful-learning/public_fit_withdraw.py",
+      "sha256": "709bdf6b4003929217960ca40dc896c89506f9276ff581bf6a8cf785357aca6c",
+      "status": "added-only; absent in current cbd795 active tree, retain true source ancestry without activating incomplete historical dependency graph"
+    },
+    {
+      "blob": "872d19cddebdfb2eb07acc6c973ef8e3bf9a15de",
+      "bytes": 4589,
+      "path": "qualification/trajectory-useful-learning/public_fit_withdraw_cells.py",
+      "sha256": "6bcaae6e5934c62006159a15aaa01005a2882e84ce304342dfac6834f9789475",
+      "status": "added-only; absent in current cbd795 active tree, retain true source ancestry without activating incomplete historical dependency graph"
+    },
+    {
+      "blob": "881491a39affcbec39d985b70b4d5e9f4922a677",
+      "bytes": 2348,
+      "path": "qualification/trajectory-useful-learning/public_fit_withdraw_protocol.md",
+      "sha256": "a90b98ffe2f29f9f4c20666582bcf310548ecbd22664cce2c93e92efb0ab1f62",
+      "status": "added-only; absent in current cbd795 active tree, retain true source ancestry without activating incomplete historical dependency graph"
+    },
+    {
+      "blob": "de2c61e4b1dffa7df7ac6bd1917240c7ec1c4209",
+      "bytes": 5435,
+      "path": "qualification/trajectory-useful-learning/public_fit_withdraw_run.py",
+      "sha256": "fa0baaa4796c483603766dbc5b356b22df9a9f1e9e74eec7ab879beb04ce9492",
+      "status": "added-only; absent in current cbd795 active tree, retain true source ancestry without activating incomplete historical dependency graph"
+    },
+    {
+      "blob": "34db03eb8aaab827781b31dc95ba4901ec303fa7",
+      "bytes": 2453,
+      "path": "qualification/trajectory-useful-learning/test_public_fit_withdraw.py",
+      "sha256": "21d9966cbe4f6526c18a72021c1ed340e27e4207f4a442720c84acf473997c31",
+      "status": "added-only; absent in current cbd795 active tree, retain true source ancestry without activating incomplete historical dependency graph"
+    }
+  ],
+  "full_review_ledger_sha256": "a4f7300e260d01b475517587a05f6059c7c972d125901c72e8efa8a3e052dae5",
+  "historical_only_actual_runs": [
+    {
+      "aggregate_sha256": "dbd7380d3934f6c2ac043221f146ceedb499291b004828b3ac493ef4aa4053b9",
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "times_sha256": "3a610c29859f05a092914dcd9e8980ac899807538ab9df1411121dc85f793e1f"
+    },
+    {
+      "aggregate_sha256": "dbd7380d3934f6c2ac043221f146ceedb499291b004828b3ac493ef4aa4053b9",
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "times_sha256": "49ba528cad304fccb94ce6ed523de43e64e395a2f0c3761909a2172c7a233a28"
+    }
+  ],
+  "historical_unit": {
+    "count": 4,
+    "exit": 0,
+    "sha256_stderr": "515facc7e330778933422d7615796e479f028f2f43151ab3ced46a79bf70f43c"
+  },
+  "ordinary_merge_base": "aaf54b508a610df69e59f32c12862918cd6d12e5",
+  "original_parent": "18454ff0d871c0f5b2e7e881dc913a549a329b1f",
+  "original_tree": "034b4ffb420bd24399f6c6f1e21afbbfcc632952",
+  "production_activation": false,
+  "raw_material_published": false,
+  "remote_or_distributed_deletion_qualified": false,
+  "schema": "trnm-original-utility-current-ancestry-disposition-v1",
+  "scope_limits": "Same machine seven local anonymous-pipe processes only. No independent new data, remote/distributed deletion, privacy, utility gain, payment, authority, production, HIA or actual client. Public corpus original locked 189 files, 1601 rows; no raw rows or models published.",
+  "utility_gain_qualified": false
+}

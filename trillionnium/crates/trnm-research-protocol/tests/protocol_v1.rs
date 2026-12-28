@@ -1068,3 +1068,155 @@ fn snapshot_v2_bound_restart_preserves_normal_command_and_exact_retry() {
     );
     assert_eq!(restored, state);
 }
+
+// RFC8032 canonical coordinates are a consensus trust-anchor boundary. The
+// pinned dalek parser accepts ZIP-215-style field reductions, including
+// non-small-order aliases. Research must match the Chain's strict key owner.
+fn noncanonical_research_key(y: u8, negative: bool) -> [u8; 32] {
+    assert!(y < 19);
+    let mut key = [255_u8; 32];
+    key[0] = 237 + y;
+    key[31] = if negative { 255 } else { 127 };
+    key
+}
+
+#[test]
+fn strict_research_ed25519_trust_anchors_reject_noncanonical_aliases() {
+    let mut aliases = 0;
+    for y in 0..19 {
+        for negative in [false, true] {
+            let raw = noncanonical_research_key(y, negative);
+            // These are genuinely accepted *non-weak* points at the current
+            // dependency boundary, not merely invalid/identity fixtures.
+            let Ok(parsed) = ed25519_dalek::VerifyingKey::from_bytes(&raw) else {
+                continue;
+            };
+            if parsed.is_weak() {
+                continue;
+            }
+            aliases += 1;
+            assert!(trnm_crypto_primitives::verifying_key_from_hex(&hex::encode(raw)).is_err());
+            let mut canonical = [0_u8; 32];
+            canonical[0] = y;
+            canonical[31] = u8::from(negative) << 7;
+            assert!(AuthorityIdentityV1::new("did:trnm:canonical".into(), canonical).is_ok());
+            assert!(matches!(
+                AuthorityIdentityV1::new("did:trnm:noncanonical".into(), raw),
+                Err(ProtocolStateError::InvalidAuthoritySet)
+            ));
+            let value = serde_json::json!({
+                "signer_did": "did:trnm:noncanonical",
+                "public_key": raw,
+            });
+            assert!(serde_json::from_value::<AuthorityIdentityV1>(value).is_err());
+        }
+    }
+    assert_eq!(aliases, 20);
+}
+
+#[test]
+fn strict_research_ed25519_command_rejects_noncanonical_key_before_signature() {
+    let original = sign(0, fixture_commands()[0].clone()).unwrap();
+    original.validate().unwrap();
+    for raw in [
+        noncanonical_research_key(3, false),
+        noncanonical_research_key(18, true),
+    ] {
+        let mut command = original.clone();
+        command.public_key = raw;
+        assert!(matches!(
+            command.validate(),
+            Err(SignedResearchCommandValidationError::InvalidPublicKey)
+        ));
+        command.signature.pop();
+        assert!(matches!(
+            command.validate(),
+            Err(SignedResearchCommandValidationError::InvalidSignature)
+        ));
+    }
+}
+
+#[test]
+fn strict_research_ed25519_handoff_rejects_noncanonical_key_before_signature() {
+    let admission = SignedHeptaAdmissionV1::sign(
+        "trnm-devnet-v1".into(),
+        "did:trnm:hepta-authority".into(),
+        hepta_admission(),
+        &SigningKey::from_bytes(&HEPTA_SEED),
+    )
+    .unwrap();
+    admission.verify_signature().unwrap();
+    for raw in [
+        noncanonical_research_key(3, false),
+        noncanonical_research_key(18, true),
+    ] {
+        let mut handoff = admission.clone();
+        handoff.public_key = raw;
+        assert!(matches!(
+            handoff.verify_signature(),
+            Err(HeptaHandoffError::InvalidPublicKey)
+        ));
+        handoff.signature.pop();
+        assert!(matches!(
+            handoff.verify_signature(),
+            Err(HeptaHandoffError::InvalidSignature)
+        ));
+    }
+    // Preserve the old refusal class for an otherwise canonical small-order
+    // key: the legacy handoff called verify_strict and returned signature error.
+    let mut weak = admission;
+    weak.public_key = [0; 32];
+    weak.public_key[0] = 1;
+    assert!(matches!(
+        weak.verify_signature(),
+        Err(HeptaHandoffError::InvalidSignature)
+    ));
+}
+
+#[test]
+fn strict_research_ed25519_envelopes_reject_noncanonical_signature_r() {
+    let mut command = sign(0, fixture_commands()[0].clone()).unwrap();
+    let mut handoff = SignedHeptaAdmissionV1::sign(
+        "trnm-devnet-v1".into(),
+        "did:trnm:hepta-authority".into(),
+        hepta_admission(),
+        &SigningKey::from_bytes(&HEPTA_SEED),
+    )
+    .unwrap();
+    for raw in [
+        noncanonical_research_key(3, false),
+        noncanonical_research_key(18, true),
+    ] {
+        command.signature[..32].copy_from_slice(&raw);
+        handoff.signature[..32].copy_from_slice(&raw);
+        assert!(matches!(
+            command.validate(),
+            Err(SignedResearchCommandValidationError::InvalidSignature)
+        ));
+        assert!(matches!(
+            handoff.verify_signature(),
+            Err(HeptaHandoffError::InvalidSignature)
+        ));
+    }
+}
+
+#[test]
+fn ordinary_hepta_admission_parser_refuses_current_foreign_q24_packets() {
+    // Use the same independently authored current fixtures as the native
+    // Cell/TCV/TCM parser control. No historical packets or authority inputs
+    // are imported, and no dependency or wire format is added.
+    let foreign: &[&[u8]] = &[
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-parent.json"),
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-candidate.json"),
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unsigned-contract.json"),
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/signed-parent.json"),
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/signed-candidate.json"),
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/signed-contract.json"),
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unique-parent.json"),
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unique-candidate.json"),
+        include_bytes!("../../trnm-pon-node/tests/fixtures/hepta-cell-head-fresh-current-v1/unique-contract.json"),
+    ];
+    for raw in foreign {
+        assert!(SignedHeptaAdmissionV1::from_canonical_bytes(raw).is_err());
+    }
+}

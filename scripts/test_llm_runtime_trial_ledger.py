@@ -343,6 +343,7 @@ class PilotRunAdmissionTests(unittest.TestCase):
         self.owner = trial.TrialLedger(self.path, self.init['policy_id'])
         self.args = SimpleNamespace(output=str(self.root / 'run'), materials=str(self.root / 'materials'),
             backend='cpu', threads=4, steps=10, exit_observation_profile='strict-v1',
+            model_runtime_profile=runtime.CURRENT_MODEL_RUNTIME_PROFILE,
             trial_ledger=str(self.path), trial_policy=self.init['policy_id'],
             trial_checkpoint=self.init['checkpoint'], trial_id='1' * 64, related_identity='related-key')
 

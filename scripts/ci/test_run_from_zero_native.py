@@ -343,6 +343,7 @@ class BinarySelectionTests(unittest.TestCase):
             support = root / 'source/examples/support/w1_from_zero.rs'
             modules = {
                 'public_v3_from_zero/fresh_challenge.rs': b'pub fn fresh_trial() {}\n',
+                'public_v3_from_zero/phase_cost.rs': b'pub fn phase_cost_trial() {}\n',
                 'public_v3_from_zero/sp27_receiver_controls.rs': b'pub fn controls_trial() {}\n',
                 'public_v3_from_zero/sp27_receiver_strata.rs': b'pub fn strata_trial() {}\n',
                 'public_v3_from_zero/sp27_receiver_campaign.rs': b'pub fn campaign_trial() {}\n',
@@ -354,6 +355,8 @@ class BinarySelectionTests(unittest.TestCase):
                                b'mod w1_from_zero;\n'
                                b'#[path = "public_v3_from_zero/fresh_challenge.rs"]\n'
                                b'mod fresh_challenge;\n'
+                               b'#[path = "public_v3_from_zero/phase_cost.rs"]\n'
+                               b'mod phase_cost;\n'
                                b'#[path = "public_v3_from_zero/sp27_receiver_controls.rs"]\n'
                                b'mod sp27_receiver_controls;\n'
                                b'#[path = "public_v3_from_zero/sp27_receiver_strata.rs"]\n'
@@ -1365,6 +1368,55 @@ class ConfirmationObservationTests(unittest.TestCase):
         self.assertEqual(replay['accepted_in_original_window'], 0)
         self.assertEqual(replay['calling_thread_cpu']['missing_samples'], 1)
 
+    @classmethod
+    def fail_after_bound_history_fetch(cls, doc):
+        cls.fail_pressure(doc)
+        phase = doc['phases'][1]
+        phase['honest_history'] = phase['honest_history'][:1]
+        stage = phase['independent_history_page_replay'][0]
+        stage.update(history_request_ended_ns=105, replay_started_ns=110,
+                     replay_wall_ns=4_000_000_001-110, replay_thread_cpu_ns=90,
+                     replay_error='PUBLIC_REQUEST_DEADLINE',
+                     clock_scope='independent verifier caller thread; wall spans all waits, CPU only this thread')
+
+    def test_last_replay_timing_distinguishes_fetch_and_replay_on_failed_original_offer(self):
+        result = self.summarize(self.fail_after_bound_history_fetch)
+        phase = result['phases'][1]
+        timing = phase['independent_page_replay']['last_bound_timing']
+        self.assertFalse(result['original_gate_validated'])
+        self.assertEqual(result['original_gate_validation_error'], 'CONFIRMATION_TARGET')
+        self.assertEqual(phase['business']['reported_independently_confirmed_in_window'], 0)
+        self.assertEqual(timing['status'], 'bound')
+        self.assertFalse(timing['replay_accepted'])
+        self.assertEqual(timing['replay_error'], 'PUBLIC_REQUEST_DEADLINE')
+        self.assertEqual(timing['intervals'], dict(
+            fetch_wall_ns=5, between_fetch_and_replay_ns=5, replay_wall_ns=3_999_999_891,
+            replay_calling_thread_cpu_ns=90, replay_wall_minus_calling_thread_cpu_ns=3_999_999_801,
+            window_remaining_at_replay_start_ns=3_999_999_890, replay_end_over_original_window_ns=1))
+
+    def test_last_replay_timing_leaves_ambiguous_bindings_and_unknown_cpu_unmeasured(self):
+        for key, odd in [('history_call_index', True), ('history_request_ended_ns', 106),
+                         ('clock_scope', 'unknown')]:
+            def edit(doc):
+                self.fail_after_bound_history_fetch(doc)
+                doc['phases'][1]['independent_history_page_replay'][0][key] = odd
+            with self.subTest(key=key):
+                phase = self.summarize(edit)['phases'][1]
+                timing = phase['independent_page_replay']['last_bound_timing']
+                self.assertEqual(timing['status'], 'unbound')
+                self.assertIsNone(timing['intervals'])
+
+        for cpu in (None, 4_000_000_000):
+            def edit(doc):
+                self.fail_after_bound_history_fetch(doc)
+                doc['phases'][1]['independent_history_page_replay'][0]['replay_thread_cpu_ns'] = cpu
+            with self.subTest(cpu=cpu):
+                phase = self.summarize(edit)['phases'][1]
+                timing = phase['independent_page_replay']['last_bound_timing']
+                self.assertEqual(timing['status'], 'bound')
+                self.assertEqual(timing['intervals']['replay_calling_thread_cpu_ns'], cpu)
+                self.assertIsNone(timing['intervals']['replay_wall_minus_calling_thread_cpu_ns'])
+
     def test_missing_confirmation_is_unknown_instead_of_zero(self):
         def edit(doc):
             self.fail_pressure(doc)
@@ -1521,6 +1573,28 @@ class ConfirmationObservationTests(unittest.TestCase):
 
 class CompleteConfirmationObservationTests(unittest.TestCase):
     """Synthetic accounting only; no request, runtime or performance is run."""
+
+    def test_native_phase_envelope_keeps_wider_scope_and_failed_business(self):
+        from test_from_zero_phase_cost import sample
+        def edit(doc):
+            doc['phases'][0]['phase_process_cost'] = sample()
+        result = self.summarize(edit)
+        resources = result['phases'][0]['resource_coverage']
+        self.assertEqual(resources['phase_process_cost']['whole_phase']['process_cpu_ns'], 350)
+        self.assertIsNone(resources['all_worker_cpu_ns'])
+        self.assertIsNone(resources['phase_process_cost']['exact_original_window_cpu_ns'])
+        # Adding a process clock is not evidence of another business transaction.
+        original = self.summarize()
+        self.assertEqual(result['phases'][0]['business'], original['phases'][0]['business'])
+
+    def test_corrupted_native_phase_envelope_is_not_silently_ignored(self):
+        from test_from_zero_phase_cost import sample
+        def edit(doc):
+            raw = sample()
+            raw['whole_phase']['process_cpu_ns'] = 0
+            doc['phases'][0]['phase_process_cost'] = raw
+        with self.assertRaisesRegex(ValueError, 'PHASE_COST_CPU_DELTA'):
+            self.summarize(edit)
 
     def summarize(self, edit=lambda doc: None, **options):
         document = simulated_confirmation_report()
@@ -1867,6 +1941,95 @@ class AttackAttemptObservationTests(unittest.TestCase):
         self.assertNotIn('attacker_attempts', report['phases'][1])
         self.assertEqual(driver.digest(json.dumps(report, sort_keys=True, separators=(',', ':')).encode()),
                          '868038bb147c31963efaf6db6f83ca824fb46701815ca4d9f27de462400e6ea1')
+
+
+class BusinessWindowAttackOverlapTests(unittest.TestCase):
+    """Missing confirmation must not erase actual original-window pressure."""
+
+    summarize = CompleteConfirmationObservationTests.summarize
+
+    def test_failed_confirmation_retains_observed_pressure_without_success_credit(self):
+        def edit(doc):
+            ConfirmationObservationTests.fail_pressure(doc)
+            doc['phases'][1]['overlapping_false_calls'] = 0
+        result = self.summarize(edit)
+        pressure = result['phases'][1]
+        overlap = pressure['business_window_attack_overlap']
+        self.assertEqual(overlap['original_reported_confirmation_interval_overlap'], 0)
+        self.assertEqual(overlap['recorded_call_overlap_count'], 16)
+        self.assertIs(overlap['pressure_overlap_observed'], True)
+        self.assertFalse(overlap['confirmation_credit_granted'])
+        self.assertFalse(result['original_gate_validated'])
+        self.assertEqual(pressure['business']['reported_independently_confirmed_in_window'], 0)
+        self.assertIsNone(pressure['business']['observed_success_latency_ns'])
+        self.assertEqual(result['phases'][0]['business_window_attack_overlap']['recorded_call_overlap_count'], 0)
+
+    def test_original_window_and_confirmation_interval_remain_distinct(self):
+        def edit(doc):
+            row = copy.deepcopy(doc['phases'][1]['attacks'][0]['calls'][1])
+            row.update(started_ns=1000, ended_ns=1100, elapsed_wall_ns=100)
+            doc['phases'][1]['attacks'][0]['calls'].append(row)
+        pressure = self.summarize(edit)['phases'][1]
+        overlap = pressure['business_window_attack_overlap']
+        self.assertEqual(overlap['recorded_call_overlap_count'], 17)
+        self.assertEqual(overlap['original_reported_confirmation_interval_overlap'], 16)
+        self.assertEqual(overlap['original_window_ended_ns'], 4_000_000_000)
+        self.assertFalse(overlap['confirmation_credit_granted'])
+
+    def test_adjacent_zero_width_and_postwindow_calls_do_not_overlap(self):
+        def edit(doc):
+            ConfirmationObservationTests.fail_pressure(doc)
+            calls = doc['phases'][1]['attacks'][0]['calls']
+            sample = calls[1]
+            for begin, end in ((0, 10), (10, 10), (20, 20),
+                               (4_000_000_000, 4_000_000_001)):
+                calls.append(dict(sample, started_ns=begin, ended_ns=end,
+                    elapsed_wall_ns=end-begin, returned_after_window=end >= 4_000_000_000))
+            calls.append(dict(sample, started_ns=3_999_999_999, ended_ns=4_000_000_001,
+                elapsed_wall_ns=2, returned_after_window=True))
+        overlap = self.summarize(edit)['phases'][1]['business_window_attack_overlap']
+        self.assertEqual(overlap['recorded_call_overlap_count'], 17)
+        self.assertEqual(overlap['original_window_ended_ns'], 4_000_000_000)
+
+    def test_missing_workers_lists_status_or_clocks_keep_exact_count_unknown(self):
+        def missing_worker(phase):
+            phase['attacks'].pop()
+        def missing_list(phase):
+            phase['attacks'][0].pop('calls')
+        def missing_status(phase):
+            phase['attacks'][0]['calls'][1].pop('status')
+        def missing_clock(phase):
+            phase['attacks'][0]['calls'][1].pop('ended_ns')
+        for mutate in (missing_worker, missing_list, missing_status, missing_clock):
+            with self.subTest(mutate=mutate.__name__):
+                def edit(doc):
+                    ConfirmationObservationTests.fail_pressure(doc)
+                    mutate(doc['phases'][1])
+                overlap = self.summarize(edit)['phases'][1]['business_window_attack_overlap']
+                self.assertIsNone(overlap['recorded_call_overlap_count'])
+                self.assertGreater(overlap['known_overlapping_submitted_calls'], 0)
+                self.assertTrue(overlap['pressure_overlap_observed'])
+                self.assertFalse(overlap['all_scheduled_call_lists_and_recorded_intervals_available'])
+
+    def test_absent_workload_is_unknown_and_exhausted_rows_cannot_create_pressure(self):
+        def absent(doc):
+            ConfirmationObservationTests.fail_pressure(doc)
+            doc['phases'][1].pop('attacks')
+        overlap = self.summarize(absent)['phases'][1]['business_window_attack_overlap']
+        self.assertIsNone(overlap['recorded_call_overlap_count'])
+        self.assertIsNone(overlap['pressure_overlap_observed'])
+        def exhausted(doc):
+            ConfirmationObservationTests.fail_pressure(doc)
+            for worker in doc['phases'][1]['attacks']:
+                worker['calls'] = [{'status': 'not_submitted_exhausted',
+                                    'started_ns': 11, 'ended_ns': 100}]
+        overlap = self.summarize(exhausted)['phases'][1]['business_window_attack_overlap']
+        self.assertEqual(overlap['recorded_call_overlap_count'], 0)
+        self.assertFalse(overlap['pressure_overlap_observed'])
+
+    def test_legacy_readback_has_no_new_window_observation(self):
+        report = self.summarize(observation_version=1)
+        self.assertNotIn('business_window_attack_overlap', report['phases'][1])
 
 
 class ReceiveClockObservationTests(unittest.TestCase):

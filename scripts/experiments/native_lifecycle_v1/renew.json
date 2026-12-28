@@ -1,0 +1,53 @@
+{
+  "clock": 1800010000,
+  "elapsed_ns": 13198535210,
+  "evaluation_policy": "native-public-evaluation-dev-v1",
+  "final_height": 1001,
+  "final_tip": "6d08062fd1579a7860014b3918b92026806b64e78cb95d24549b664d65f2bb6d",
+  "genesis": "1baafa13d037c603b32244bb25c29c453721ba22499073cd68f9ab1972dc6a4a",
+  "hardness_qualified": false,
+  "independent_requester": false,
+  "local_removals": 1,
+  "logical_spacing_seconds": 10,
+  "network": "c672f3b9f2421f7da54603ae216a3dfd8ac790e240708e3a677f8c8a278e03de",
+  "output_count": 0,
+  "packet_count": 1010,
+  "parameters": "9e97c0e54abec6c7dedb25f2d3264aba43cdd16d01872aba4eff6ceb0275cad0",
+  "pool": {
+    "checked_generation": 910,
+    "checked_parent": "6d08062fd1579a7860014b3918b92026806b64e78cb95d24549b664d65f2bb6d",
+    "classification_current": true,
+    "context": "317623f1b36622965f4bef95aad3cea68e465d4dcb9efcf3615c4b0194d375ab",
+    "gc": {
+      "evicted_groups": 0,
+      "evicted_raw_bytes": 0,
+      "evicted_records": 0,
+      "history_head": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "generation": 910,
+    "groups": [],
+    "local_removals": 1,
+    "parent": "6d08062fd1579a7860014b3918b92026806b64e78cb95d24549b664d65f2bb6d",
+    "profile": "native-local-queued-pnx1-v2",
+    "retained_bytes": 0,
+    "retained_records": 0,
+    "scope": "bounded local snapshot; classification belongs to checked_parent/generation and can be stale; no exact inclusion, confirmation, work or external effect authority"
+  },
+  "profile": "signed-task-lifecycle-dev-v4",
+  "public_network_qualified": false,
+  "queued_included_height": 905,
+  "queued_preview_next_height": 900,
+  "reopens": 2,
+  "requester_next_nonce": 2,
+  "same_raw_valid_containing_heights": [
+    900,
+    905,
+    999
+  ],
+  "schema": "task-lifecycle-v4-overlap-native-receipts-v1",
+  "scope": "actual native proofs and transitions; dev keys; frozen verifier clock and synthetic chain timestamps; local operator tombstone survives reorg and does not revoke consensus validity",
+  "source_main_next_nonce": 1,
+  "source_sequence": 2,
+  "useful_value_qualified": false,
+  "wall_continuity_qualified": false
+}

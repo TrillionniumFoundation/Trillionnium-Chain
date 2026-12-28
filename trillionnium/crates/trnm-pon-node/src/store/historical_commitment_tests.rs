@@ -262,6 +262,136 @@ fn legacy_inactive_execution_reuses_only_checked_arithmetic_and_keeps_cancellati
 }
 
 #[test]
+fn legacy_successor_material_reuses_native_output_after_complete_child_readback() -> Result<()> {
+    let directory = tempfile::tempdir()?;
+    let (producer, ids) = chain(&directory.path().join("producer"));
+    let receiver_path = directory.path().join("receiver");
+    let settings = producer.settings.clone();
+    let mut receiver = Node::open(&receiver_path, settings.clone(), 1)?;
+    let active = receiver.read_active()?;
+    let mut observations = Vec::new();
+    for id in &ids[1..=2] {
+        let packet = producer.packet(*id)?;
+        assert_eq!(receiver.admit(&packet, NOW)?, *id);
+        // Capture the existing native diagnostic before another State read can
+        // replace it. The final admission fence checks active State separately;
+        // this is the actual just-written child's complete readback result.
+        observations.push(
+            receiver
+                .derived_commitment_status()
+                .last
+                .ok_or("COMMITMENT_OBSERVATION")?,
+        );
+        assert_eq!(receiver.read_active()?, active);
+        assert_eq!(receiver.state_at(*id)?, producer.state_at(*id)?);
+        let (entries, payload, retained) = retained_status(&receiver);
+        assert!(entries <= 8);
+        assert!(payload <= 2 * 1024 * 1024);
+        assert!(retained <= 16 * 1024 * 1024);
+    }
+    println!(
+        "legacy_successor_material_observation {}",
+        json!({
+            "scope": "actual Legacy Node admission and complete child readback; arithmetic method only, not a service latency result",
+            "observations": observations.iter().map(|observation| json!({
+                "method": format!("{:?}", observation.method),
+                "actual_keys": observation.actual_keys,
+                "actual_payload_bytes": observation.actual_payload_bytes,
+                "changed_keys": observation.changed_keys,
+                "workspace_charge_bytes": observation.workspace_charge_bytes,
+            })).collect::<Vec<_>>(),
+        })
+    );
+    for observation in observations {
+        assert_eq!(observation.method, CommitmentMethod::CheckedApply);
+        assert_eq!(observation.changed_keys, 0);
+    }
+    assert_eq!(receiver.activate(ids[2])?, ids[2]);
+    let expected = receiver.read_active()?;
+    drop(receiver);
+    let reopened = Node::open(&receiver_path, settings, 1)?;
+    assert_eq!(reopened.read_active()?, expected);
+    Ok(())
+}
+
+#[test]
+fn legacy_successor_material_after_cancel_cannot_publish_or_skip_fresh_work() -> Result<()> {
+    let directory = tempfile::tempdir()?;
+    let (producer, ids) = chain(&directory.path().join("producer"));
+    let receiver_path = directory.path().join("receiver");
+    let settings = producer.settings.clone();
+    let mut receiver = Node::open(&receiver_path, settings.clone(), 1)?;
+    receiver.admit(&producer.packet(ids[1])?, NOW)?;
+    let packet = producer.packet(ids[2])?;
+    let active = receiver.read_active()?;
+    let blocks: u64 = receiver
+        .db
+        .query_row("SELECT COUNT(*) FROM blocks", [], |row| row.get(0))?;
+    let mut cancelled_work = Vec::new();
+    let cancelled = receiver.admit_with_work_progress(
+        &packet,
+        NOW,
+        &mut |point| {
+            cancelled_work.push(point);
+            Ok(())
+        },
+        &|point| {
+            if point == ExecutionProgress::BeforeDurableCommit {
+                Err(Error::new(ErrorCode::PublicRequestCancelled))
+            } else {
+                Ok(())
+            }
+        },
+    );
+    let error = cancelled.err().ok_or("EXPECTED_CANCELLATION")?;
+    assert!(error.is(ErrorCode::PublicRequestCancelled));
+    assert!(!error.requires_owner_stop());
+    assert_eq!(receiver.read_active()?, active);
+    assert_eq!(
+        receiver
+            .db
+            .query_row("SELECT COUNT(*) FROM blocks", [], |row| row
+                .get::<_, u64>(0))?,
+        blocks,
+    );
+    let absent = receiver.state_at(ids[2]).err().ok_or("EXPECTED_ABSENCE")?;
+    assert!(absent.is(ErrorCode::UnknownParent));
+    // A cancelled transaction may leave only bounded pure arithmetic. It must
+    // not supply a State, create a block row, or bypass the next full W1 call.
+    assert!(receiver
+        .historical_commitment_cache
+        .borrow()
+        .candidate(ids[2], packet.header.state)
+        .is_some());
+    let mut retried_work = Vec::new();
+    assert_eq!(
+        receiver.admit_with_work_progress(
+            &packet,
+            NOW,
+            &mut |point| {
+                retried_work.push(point);
+                Ok(())
+            },
+            &|_| Ok(()),
+        )?,
+        ids[2],
+    );
+    assert!(!cancelled_work.is_empty());
+    assert_eq!(retried_work, cancelled_work);
+    assert_eq!(receiver.state_at(ids[2])?, producer.state_at(ids[2])?);
+    assert_eq!(receiver.read_active()?, active);
+    drop(receiver);
+    let reopened = Node::open(&receiver_path, settings, 1)?;
+    assert_eq!(reopened.state_at(ids[2])?, producer.state_at(ids[2])?);
+    // Original cold recovery activates the completely admitted best chain.
+    assert_eq!(
+        reopened.read_active()?,
+        (ids[2], 1, producer.state_at(ids[2])?),
+    );
+    Ok(())
+}
+
+#[test]
 fn actual_foreign_snapshot_delta_and_root_damage_preserve_original_failures() {
     let directory = tempfile::tempdir().unwrap();
     let (node, ids) = chain(directory.path());

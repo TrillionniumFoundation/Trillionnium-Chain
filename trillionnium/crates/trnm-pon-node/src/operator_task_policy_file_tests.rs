@@ -5,12 +5,15 @@ use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
 fn fifo(path: &Path) {
+    #[cfg(not(target_vendor = "apple"))]
     rustix::fs::mkfifoat(
         rustix::fs::CWD,
         path,
         rustix::fs::Mode::RUSR | rustix::fs::Mode::WUSR,
     )
     .unwrap();
+    #[cfg(target_vendor = "apple")]
+    crate::apple_test_fifo(path).unwrap();
 }
 
 #[test]

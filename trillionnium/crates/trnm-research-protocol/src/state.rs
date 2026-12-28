@@ -8,10 +8,10 @@ use crate::types::{
     ExternalKey, IssueWorkloadReceiptV1, MatchEvidenceCommitmentV1, ObjectRefV1, ResearchCommandV1,
     ResearchObjectKind, PROTOCOL_VERSION,
 };
-use ed25519_dalek::VerifyingKey;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use thiserror::Error;
+use trnm_crypto_primitives::verifying_key_from_hex;
 
 /// Snapshot schema v2 includes signer context in the applied-command journal
 /// so signer nonce floors survive persistence and restart. This is deliberately
@@ -61,14 +61,11 @@ impl AuthorityIdentityV1 {
         {
             return Err(ProtocolStateError::InvalidAuthoritySet);
         }
-        // Authority keys are consensus trust anchors. Reject malformed or
-        // small-order Ed25519 points at genesis/configuration time rather than
-        // admitting an unusable identity that can never authenticate commands.
-        let key = VerifyingKey::from_bytes(&self.public_key)
+        // Use the same RFC8032 canonical, non-weak key owner as the Chain.
+        // Dalek's raw decompressor also accepts noncanonical field reductions;
+        // those aliases must never become distinct rooted authority identities.
+        verifying_key_from_hex(&hex::encode(self.public_key))
             .map_err(|_| ProtocolStateError::InvalidAuthoritySet)?;
-        if key.is_weak() {
-            return Err(ProtocolStateError::InvalidAuthoritySet);
-        }
         Ok(())
     }
 }

@@ -1,4 +1,6 @@
-use super::super::{begin_cpu, begin_cpu_observed, Control, HistoryImportObserver};
+use super::super::HistoryImportObserver;
+#[cfg(target_os = "linux")]
+use super::super::{begin_cpu, begin_cpu_observed, Control};
 use super::*;
 use std::sync::atomic::AtomicUsize;
 
@@ -58,7 +60,7 @@ fn epoch_unwind_and_capture_contention_cannot_turn_into_success() {
     let row = recorder.snapshot().0.unwrap().epoch_substeps[0];
     assert!(row.span.unwound && !row.span.completed);
     assert_eq!(row.span.accepted, None);
-    let lock = recorder.slots.lock().unwrap();
+    let lock = recorder.shared.slots.lock().unwrap();
     let result = observe_epoch(Some(&recorder), HistoryEpochSubstep::DomainLookup, || {
         Err::<(), _>("PUBLIC_REQUEST_CANCELLED".into())
     });
