@@ -25,7 +25,21 @@ fn capacity_cache(path: &Path) -> CellStoreV1 {
     .unwrap()
 }
 
+#[derive(Clone, Copy)]
+enum CapacitySource {
+    PerChunk,
+    RetainedBatches,
+}
+
 fn complete_contract(source: &CellStoreV1, model_chunks: usize) -> CellVersionRetentionContractV3 {
+    complete_contract_with(source, model_chunks, CapacitySource::PerChunk)
+}
+
+fn complete_contract_with(
+    source: &CellStoreV1,
+    model_chunks: usize,
+    mode: CapacitySource,
+) -> CellVersionRetentionContractV3 {
     let seed = 33;
     let mut original = make_contract(source, seed);
     let environment = original.version.environment().clone();
@@ -56,11 +70,16 @@ fn complete_contract(source: &CellStoreV1, model_chunks: usize) -> CellVersionRe
         chunks,
     )
     .unwrap();
-    source
-        .put_manifest(manifest.id(), &manifest.encode())
-        .unwrap();
-    for (expected, payload) in manifest.chunks().iter().zip(bytes.chunks(16_384)) {
-        source.put_chunk(expected, payload).unwrap();
+    match mode {
+        CapacitySource::PerChunk => {
+            source
+                .put_manifest(manifest.id(), &manifest.encode())
+                .unwrap();
+            for (expected, payload) in manifest.chunks().iter().zip(bytes.chunks(16_384)) {
+                source.put_chunk(expected, payload).unwrap();
+            }
+        }
+        CapacitySource::RetainedBatches => write_capacity_batches(source, &manifest, &bytes),
     }
     let model = CellReleaseClosureV1::new(
         manifest.context().clone(),
@@ -122,6 +141,15 @@ fn capacity_request(
 
 #[test]
 fn retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs() {
+    check_complete_catalogs(CapacitySource::PerChunk);
+}
+
+#[test]
+fn retained_shard_plan_batched_source_matches_direct_65_and_128_chunk_plans() {
+    check_complete_catalogs(CapacitySource::RetainedBatches);
+}
+
+fn check_complete_catalogs(mode: CapacitySource) {
     assert_eq!(MAX_CELL_RETAINED_SHARD_CHUNKS_V1, 128);
     assert_eq!(MAX_CELL_RETAINED_SHARD_ROOTS_V1, 64);
     assert_eq!(MAX_CELL_RETAINED_SHARD_PLAN_BYTES_V1, 2 * 1024 * 1024);
@@ -129,7 +157,7 @@ fn retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_cat
         let dir = tempfile::tempdir().unwrap();
         let source_path = dir.path().join("source.sqlite");
         let source = capacity_cache(&source_path);
-        let contract = complete_contract(&source, complete_chunks - 1);
+        let contract = complete_contract_with(&source, complete_chunks - 1, mode);
         let catalog_path = dir.path().join("catalog");
         let config = config(1024);
         let mut catalog =
@@ -191,6 +219,14 @@ fn retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_cat
             complete_chunks
         );
         assert_eq!(catalog.anchor(deadline()).unwrap(), anchor);
+        if let CapacitySource::RetainedBatches = mode {
+            let (size, expected) = direct_capacity_pin(complete_chunks);
+            let wire = fs::read(&output).unwrap();
+            assert_eq!(wire.len(), size);
+            assert_eq!(pin, expected);
+            assert_eq!(plan_digest(&wire), expected);
+            assert_eq!(reopened.plan().encode(), wire);
+        }
     }
 }
 
@@ -312,4 +348,59 @@ fn retained_shard_plan_reuses_only_local_immutable_encodings() {
         reopened.read_current(&catalog, 11, deadline()).unwrap(),
         decoded
     );
+}
+
+// Opt in only for this fully constructed, fixed-width test source. Each
+// successful group is durable independently. The first includes the manifest.
+fn write_capacity_batches(source: &CellStoreV1, manifest: &CellManifestV1, bytes: &[u8]) {
+    use crate::cell::store::MAX_CHUNK_COMMIT_BATCH;
+
+    let width = manifest.chunk_bytes() as usize;
+    assert_eq!(width, 16_384);
+    assert_eq!(bytes.len(), manifest.chunks().len() * width);
+    let members: Vec<_> = manifest
+        .chunks()
+        .iter()
+        .zip(bytes.chunks_exact(width))
+        .collect();
+    let mut batches = members.chunks(MAX_CHUNK_COMMIT_BATCH);
+    let end = deadline();
+    source
+        .put_retained_prefix_with_deadline(manifest, batches.next().unwrap(), end)
+        .unwrap();
+    for batch in batches {
+        source
+            .put_chunk_batch_with_deadline(batch, Some(end))
+            .unwrap();
+    }
+    let stored = source
+        .manifest_with_deadline(manifest.id(), Some(end))
+        .unwrap()
+        .unwrap();
+    assert_eq!(&stored, manifest);
+    source.verify_complete_until(&stored, end).unwrap();
+}
+
+// CRP1 lengths and plan commitments from the original per-chunk test after
+// successful source deletion, catalog reopen and current-plan readback.
+fn direct_capacity_pin(complete_chunks: usize) -> (usize, CellDigestV1) {
+    match complete_chunks {
+        65 => (
+            732_052,
+            [
+                0x3d, 0x44, 0xeb, 0x4a, 0x00, 0x31, 0x4d, 0xc0, 0x0f, 0xfa, 0x2a, 0xce, 0xd6, 0x55,
+                0xdc, 0xa9, 0xdb, 0x7e, 0x32, 0x64, 0x86, 0xdf, 0xa9, 0x92, 0x09, 0xbe, 0x13, 0x17,
+                0x7a, 0xee, 0xa1, 0x6b,
+            ],
+        ),
+        128 => (
+            1_440_802,
+            [
+                0xce, 0x5c, 0x0f, 0xd5, 0x3f, 0xf1, 0x22, 0xfa, 0x7f, 0xad, 0x6a, 0x68, 0x40, 0x12,
+                0xee, 0x3c, 0x02, 0x4e, 0x85, 0xb4, 0xd0, 0x0b, 0xf5, 0x39, 0x3e, 0x2a, 0x9b, 0xc4,
+                0x4d, 0x3f, 0xdd, 0xe0,
+            ],
+        ),
+        _ => unreachable!("only the two complete capacity fixtures have reference pins"),
+    }
 }
