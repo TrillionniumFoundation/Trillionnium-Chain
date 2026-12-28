@@ -643,3 +643,56 @@ fn verified_reuse_requires_the_supplied_input_even_for_a_complete_cache() {
         expected
     );
 }
+
+#[test]
+fn single_and_repeated_chunk_layouts_resume_and_materialize_the_same_payload() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("two-layouts.sqlite");
+    let input = dir.path().join("payload");
+    let mut bytes = vec![0x53; 2 * 16_384];
+    bytes.extend_from_slice(&[0x41; 17]);
+    let digest: CellDigestV1 = Sha256::digest(&bytes).into();
+    fs::write(&input, &bytes).unwrap();
+    let writer = CellStoreV1::open(&path, config()).unwrap();
+    let one = writer
+        .pack_file_batched(&input, pack_context(), 65_536)
+        .unwrap();
+    let many = writer
+        .pack_file_batched(&input, pack_context(), 16_384)
+        .unwrap();
+    assert_eq!(one.chunks().len(), 1);
+    assert_eq!(many.chunks().len(), 3);
+    assert_eq!(many.chunks()[0], many.chunks()[1]);
+    assert_eq!(many.chunks()[2].size, 17);
+    assert_ne!(one.id(), many.id());
+    assert_eq!(one.payload_sha256(), digest);
+    assert_eq!(many.payload_sha256(), digest);
+    let before = writer.cache_usage().unwrap();
+    assert_eq!((before.manifest_rows, before.chunk_rows), (2, 3));
+    let changes = writer.resume_test_changes().unwrap();
+    writer
+        .verify_resume_cache([&one, &many].into_iter(), deadline())
+        .unwrap();
+    assert_eq!(writer.resume_test_changes().unwrap(), changes);
+    drop(writer);
+    fs::remove_file(input).unwrap();
+
+    let reader = CellStoreV1::open_read_only(&path).unwrap();
+    let release = CellReleaseManifestV1::new(pack_context(), vec![one.id(), many.id()]).unwrap();
+    let limits = CellReleaseLimitsV1 {
+        max_payload_bytes: 2 * bytes.len() as u64,
+        max_chunks: 4,
+        deadline: deadline(),
+    };
+    reader.verify_release_complete(&release, limits).unwrap();
+    for (name, manifest) in [("single", one), ("ordered", many)] {
+        let output = dir.path().join(name);
+        reader
+            .materialize_until(&manifest, &output, deadline())
+            .unwrap();
+        assert_eq!(fs::read(output).unwrap(), bytes);
+    }
+    assert_eq!(reader.cache_usage().unwrap(), before);
+    assert_eq!(reader.resume_test_changes().unwrap(), 0);
+    assert_limits(&path, config());
+}

@@ -485,7 +485,7 @@ impl CellStoreV1 {
                 if !present {
                     return Err(CellErrorV1::Unavailable);
                 }
-                let mut full = Sha256::new();
+                let mut full = PayloadDigest::new(manifest);
                 let mut total = 0_u64;
                 for expected in manifest.chunks() {
                     super::cache_wal::remaining(until)?;
@@ -498,12 +498,11 @@ impl CellStoreV1 {
                         .flatten()
                         .ok_or(CellErrorV1::Unavailable)?;
                     verify_chunk_with_deadline(expected, &bytes, Some(until))?;
-                    full.update(&bytes);
+                    full.add_verified(expected, &bytes);
                     total += bytes.len() as u64;
                 }
                 require(
-                    total == manifest.size()
-                        && <[u8; 32]>::from(full.finalize()) == manifest.payload_sha256(),
+                    total == manifest.size() && full.matches(manifest.payload_sha256()),
                     "complete payload digest",
                 )?;
             }
@@ -978,7 +977,7 @@ impl CellStoreV1 {
         deadline: Option<Instant>,
     ) -> CellResultV1<()> {
         manifest.validate()?;
-        let mut full = Sha256::new();
+        let mut full = PayloadDigest::new(manifest);
         let mut total = 0_u64;
         for expected in manifest.chunks() {
             require(
@@ -989,20 +988,53 @@ impl CellStoreV1 {
                 .chunk_with_deadline(expected.sha256, deadline)?
                 .ok_or(CellErrorV1::Unavailable)?;
             // chunk() just hashed these actual bytes against expected.sha256.
-            // Retain the manifest's length relation and the ordered payload
-            // hash without hashing the same immutable buffer a second time.
+            // Reuse only that verified digest for a one-chunk payload.
+            // For multiple chunks, also check the entire ordered byte stream.
             verify_chunk_length(expected, &bytes)?;
-            full.update(&bytes);
+            full.add_verified(expected, &bytes);
             check_data_deadline(deadline)?;
             total += bytes.len() as u64;
             writer.write_all(&bytes)?;
             check_data_deadline(deadline)?;
         }
         require(
-            total == manifest.size()
-                && <[u8; 32]>::from(full.finalize()) == manifest.payload_sha256(),
+            total == manifest.size() && full.matches(manifest.payload_sha256()),
             "complete payload digest",
         )
+    }
+}
+
+// Shared only within one ordered read. A single chunk is the entire payload.
+// Its actual bytes must still be checked against the chunk digest first, then
+// the same digest must match the independent whole-payload field. For two or
+// more chunks, hash all bytes in order, including every repeated reference.
+enum PayloadDigest {
+    Single(Option<CellDigestV1>),
+    Ordered(Sha256),
+}
+
+impl PayloadDigest {
+    fn new(manifest: &CellManifestV1) -> Self {
+        if manifest.chunks().len() == 1 {
+            Self::Single(None)
+        } else {
+            Self::Ordered(Sha256::new())
+        }
+    }
+
+    // Call only after checking these exact bytes and the chunk's length.
+    fn add_verified(&mut self, chunk: &CellChunkV1, bytes: &[u8]) {
+        match self {
+            Self::Single(checked) => *checked = Some(chunk.sha256),
+            Self::Ordered(hash) => hash.update(bytes),
+        }
+    }
+
+    fn matches(self, payload: CellDigestV1) -> bool {
+        match self {
+            Self::Single(checked) => checked == Some(payload),
+            Self::Ordered(hash) => <[u8; 32]>::from(hash.finalize()) == payload,
+        }
     }
 }
 
@@ -1127,7 +1159,7 @@ impl CellStoreV1 {
                 let present: bool = exact.query_row(params![id.as_slice(), &wire], |r| r.get(0))?;
                 require(present, "cold28 descriptor absent")?;
                 descriptors.push((id, wire));
-                let mut full = Sha256::new();
+                let mut full = PayloadDigest::new(m);
                 let mut total = 0u64;
                 for expected in m.chunks() {
                     check_data_deadline(Some(end))?;
@@ -1140,12 +1172,12 @@ impl CellStoreV1 {
                         .flatten()
                         .ok_or(CellErrorV1::Unavailable)?;
                     verify_chunk_with_deadline(expected, &bytes, Some(end))?;
-                    full.update(&bytes);
+                    full.add_verified(expected, &bytes);
                     total += bytes.len() as u64;
                     chunks.push((expected.sha256, bytes));
                 }
                 require(
-                    total == m.size() && <[u8; 32]>::from(full.finalize()) == m.payload_sha256(),
+                    total == m.size() && full.matches(m.payload_sha256()),
                     "cold28 aggregate digest",
                 )?;
             }
@@ -1458,7 +1490,7 @@ impl Scratch30 {
         deadline: Option<Instant>,
     ) -> CellResultV1<()> {
         manifest.validate()?;
-        let mut full = Sha256::new();
+        let mut full = PayloadDigest::new(manifest);
         let mut total = 0_u64;
         for expected in manifest.chunks() {
             require(
@@ -1469,18 +1501,17 @@ impl Scratch30 {
                 .chunk_with_deadline(expected.sha256, deadline)?
                 .ok_or(CellErrorV1::Unavailable)?;
             // chunk() just hashed these actual bytes against expected.sha256.
-            // Retain the manifest's length relation and the ordered payload
-            // hash without hashing the same immutable buffer a second time.
+            // Reuse only that verified digest for a one-chunk payload.
+            // For multiple chunks, also check the entire ordered byte stream.
             verify_chunk_length(expected, &bytes)?;
-            full.update(&bytes);
+            full.add_verified(expected, &bytes);
             check_data_deadline(deadline)?;
             total += bytes.len() as u64;
             writer.write_all(&bytes)?;
             check_data_deadline(deadline)?;
         }
         require(
-            total == manifest.size()
-                && <[u8; 32]>::from(full.finalize()) == manifest.payload_sha256(),
+            total == manifest.size() && full.matches(manifest.payload_sha256()),
             "complete payload digest",
         )
     }
