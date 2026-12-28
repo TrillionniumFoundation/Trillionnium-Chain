@@ -1,7 +1,9 @@
-"""Real temporary Git/SQLite refusal controls; never download or run a model.
+"""Retained historical Git/SQLite controls; never download or run a model.
 
 Every database here is a disposable synthetic test authority. No production
 registration is created and no remote ref, workflow or trial is executed.
+The fixture writer is loaded only from the pinned pre-migration Git object.
+Current register/execute remain retired; their refusal controls are separate.
 """
 from __future__ import annotations
 
@@ -10,7 +12,6 @@ import importlib.util
 import json
 import os
 from pathlib import Path
-import shutil
 import sqlite3
 import subprocess
 import sys
@@ -21,6 +22,7 @@ from unittest import mock
 
 
 SOURCE = Path(__file__).resolve().parents[2]
+HISTORICAL_SOURCE = '8db3d916fd749d308294e8f11092f86ab76abb1d'
 SPEC = importlib.util.spec_from_file_location('llm_hosted_once', SOURCE / 'scripts/ci/llm_hosted_once.py')
 hosted = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(hosted)
@@ -46,7 +48,14 @@ class HostedOnceTests(unittest.TestCase):
         for name in files:
             destination = self.repo / name
             destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(SOURCE / name, destination)
+            raw = subprocess.run(['git', '-C', str(SOURCE), 'show',
+                                  HISTORICAL_SOURCE + ':' + name],
+                                 capture_output=True, check=True).stdout
+            destination.write_bytes(raw)
+        fixture_spec = importlib.util.spec_from_file_location('llm_hosted_8db_fixture',
+                                                              self.repo / hosted.DRIVER)
+        self.fixture_writer = importlib.util.module_from_spec(fixture_spec)
+        fixture_spec.loader.exec_module(self.fixture_writer)
         (self.repo / '.gitignore').write_text('__pycache__/\n*.pyc\n*.ignored\n')
         self.git('init', '-q')
         self.git('config', 'user.name', 'Synthetic refusal fixture')
@@ -63,8 +72,8 @@ class HostedOnceTests(unittest.TestCase):
                    for name, (size, sha) in self.runtime.PUBLIC_FILES.items()})
         self.manifest_path.write_bytes(hosted.canonical(manifest) + b'\n')
         self.trial = '1' * 64
-        self.registration = hosted.register(self.repo, self.source, self.ledger_path,
-                                            self.manifest_path, self.trial)
+        self.registration = self.fixture_writer.register(self.repo, self.source, self.ledger_path,
+                                                         self.manifest_path, self.trial)
         self.path = Path(self.registration['registration'])
         self.value = hosted.decode(self.path.read_bytes())
         self.commit_intent()
@@ -106,7 +115,7 @@ class HostedOnceTests(unittest.TestCase):
         with mock.patch.object(hosted, 'command') as command, \
              mock.patch.object(hosted, 'download_materials') as download:
             with self.assertRaises((ValueError, OSError)) as error:
-                hosted.execute(self.repo, self.event, self.env)
+                hosted.validate(self.repo, self.event, self.env)
             if code is not None:
                 self.assertIn(code, str(error.exception))
             command.assert_not_called()
@@ -188,6 +197,46 @@ class HostedOnceTests(unittest.TestCase):
             with self.subTest(key=key):
                 self.replace_intent({**self.value, key: item})
                 self.refused_before_effects('CONTEXT')
+
+    def test_current_profile_cannot_be_relabelled_as_historical_intent(self):
+        value = copy.deepcopy(self.value)
+        value['plan']['schema'] = 'llm-runtime-registered-public-pilot-plan-v2'
+        value['plan']['model_runtime'] = {'profile': 'trnm-transformers5271-cpu312-base-material-v4'}
+        value['plan_id'] = hosted.digest(hosted.canonical(value['plan']))
+        self.replace_intent(value)
+        self.refused_before_effects('HISTORICAL_PLAN_NAMESPACE')
+
+    def test_self_consistent_current_source_and_plan_refuse_before_import(self):
+        self.git('reset', '--hard', self.source)
+        for name in ('scripts/llm_runtime_pilot.py', 'scripts/llm_runtime_trial_ledger.py',
+                     'scripts/llm_runtime_assessment.py', 'scripts/llm_base_material_5271_v4.py',
+                     hosted.LOCK, 'scripts/ci/model-runtime-5271-cpu-requirements.txt'):
+            destination = self.repo / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes((SOURCE / name).read_bytes())
+        self.git('add', '.')
+        self.git('commit', '-qm', 'Synthetic current source; no execution')
+        self.source = self.git('rev-parse', 'HEAD').strip()
+        code = ('import json,sys; from pathlib import Path; '
+                'sys.path.insert(0,sys.argv[1]); import llm_runtime_pilot as r; '
+                'manifest=json.loads(Path(sys.argv[2]).read_text()); '
+                'plan=r.registered_plan(r.experiment_plan(manifest,threads=4,steps=10),'
+                'sys.argv[3],sys.argv[4]); r.validate_plan(plan); print(json.dumps(plan))')
+        raw = subprocess.run([sys.executable, '-B', '-s', '-c', code,
+                              str(self.repo / 'scripts'), str(self.manifest_path),
+                              self.state['policy_id'], self.trial],
+                             capture_output=True, check=True).stdout
+        value = copy.deepcopy(self.value)
+        value.update(source_commit=self.source, source_hashes=hosted.source_hashes(self.repo, self.source),
+                     plan=json.loads(raw))
+        self.assertEqual(value['plan']['schema'], 'llm-runtime-registered-public-pilot-plan-v2')
+        value['plan_id'] = hosted.digest(hosted.canonical(value['plan']))
+        self.replace_intent(value)
+        before = self.ledger_path.read_bytes()
+        with mock.patch.object(hosted, 'modules', side_effect=AssertionError('unreviewed import')) as imported:
+            self.refused_before_effects('HISTORICAL_SOURCE_PROFILE')
+            imported.assert_not_called()
+        self.assertEqual(self.ledger_path.read_bytes(), before)
 
     def test_base64_size_hash_and_original_manifest_are_bound(self):
         for key, item in (('size', 1), ('sha256', '0' * 64), ('base64', '!!!')):
@@ -315,7 +364,8 @@ class HostedOnceTests(unittest.TestCase):
         sidecar.write_bytes(b'unknown')
         original = self.ledger_path.read_bytes()
         with self.assertRaisesRegex(ValueError, 'LEDGER_SIDECAR_UNKNOWN'):
-            hosted.register(self.repo, self.source, self.ledger_path, self.manifest_path, self.trial)
+            self.fixture_writer.register(self.repo, self.source, self.ledger_path,
+                                         self.manifest_path, self.trial)
         self.assertEqual(self.ledger_path.read_bytes(), original)
         self.assertEqual(sidecar.read_bytes(), b'unknown')
 
@@ -326,8 +376,8 @@ class HostedOnceTests(unittest.TestCase):
         self.git('add', '.')
         self.git('commit', '-qm', 'source S may be unpublished until atomic R-to-I update')
         self.source = self.git('rev-parse', 'HEAD').strip()
-        registration = hosted.register(self.repo, self.source, self.ledger_path,
-                                       self.manifest_path, self.trial)
+        registration = self.fixture_writer.register(self.repo, self.source, self.ledger_path,
+                                                     self.manifest_path, self.trial)
         self.path = Path(registration['registration'])
         self.commit_intent()
         self.event['before'] = before
@@ -373,14 +423,14 @@ class HostedOnceTests(unittest.TestCase):
 
     def test_setup_failure_consumes_same_job_entry_without_pilot(self):
         with mock.patch.object(hosted.sys, 'version_info', (3, 12, 3)), \
-             mock.patch.object(hosted, 'command', side_effect=RuntimeError('synthetic setup failure')) as command, \
-             mock.patch.object(hosted, 'download_materials') as download:
+             mock.patch.object(self.fixture_writer, 'command', side_effect=RuntimeError('synthetic setup failure')) as command, \
+             mock.patch.object(self.fixture_writer, 'download_materials') as download:
             with self.assertRaisesRegex(RuntimeError, 'synthetic setup failure'):
-                hosted.execute(self.repo, self.event, self.env)
+                self.fixture_writer.execute(self.repo, self.event, self.env)
             self.assertEqual(command.call_count, 1)
             download.assert_not_called()
             with self.assertRaises(FileExistsError):
-                hosted.execute(self.repo, self.event, self.env)
+                self.fixture_writer.execute(self.repo, self.event, self.env)
             self.assertEqual(command.call_count, 1)
         root = self.runner_temp / 'pon-smollm-hosted-once-v1'
         self.assertTrue((root / 'launch-intent.json').exists())
@@ -471,9 +521,9 @@ class HostedOnceTests(unittest.TestCase):
             hosted.json_once(root / (name + '-exit.json'), dict(command=argv, returncode=0))
             return 0
         with mock.patch.object(hosted.sys, 'version_info', (3, 12, 3)), \
-             mock.patch.object(hosted, 'command', side_effect=no_execution), \
-             mock.patch.object(hosted, 'download_materials'):
-            hosted.execute(self.repo, self.event, self.env)
+             mock.patch.object(self.fixture_writer, 'command', side_effect=no_execution), \
+             mock.patch.object(self.fixture_writer, 'download_materials'):
+            self.fixture_writer.execute(self.repo, self.event, self.env)
         self.assertEqual([name for name, _, _ in seen], ['venv', 'dependencies', 'installed-metadata', 'original-pilot'])
         pilot = seen[-1][1]
         self.assertIsNone(seen[-1][2])
@@ -535,10 +585,10 @@ class HostedOnceTests(unittest.TestCase):
                 raise hosted.Refused('HOSTED_COMMAND_EXIT:original-pilot:17')
             return 0
         with mock.patch.object(hosted.sys, 'version_info', (3, 12, 3)), \
-             mock.patch.object(hosted, 'command', side_effect=no_execution), \
-             mock.patch.object(hosted, 'download_materials'):
+             mock.patch.object(self.fixture_writer, 'command', side_effect=no_execution), \
+             mock.patch.object(self.fixture_writer, 'download_materials'):
             with self.assertRaisesRegex(ValueError, 'original-pilot:17'):
-                hosted.execute(self.repo, self.event, self.env)
+                self.fixture_writer.execute(self.repo, self.event, self.env)
         root = self.runner_temp / 'pon-smollm-hosted-once-v1'
         terminal = hosted.decode((root / 'execution-terminal.json').read_bytes())
         self.assertTrue(terminal['pilot_started'])

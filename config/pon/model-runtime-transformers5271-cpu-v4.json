@@ -1,0 +1,52 @@
+{
+  "all_runtime_consumers_migrated": false,
+  "binding_namespace": "_trnm_base_material_5271_v4",
+  "canonical_cpu_installation_migrated": true,
+  "canonical_lock_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+  "cell_export_and_inherited_worker_qualified": false,
+  "declared_architectures": [
+    "x86_64",
+    "aarch64"
+  ],
+  "descriptive_metadata_only": true,
+  "full_pretrained_campaign": false,
+  "id": "transformers-5271-cpu312-selected-pilot-v4",
+  "loader_module": "scripts/llm_base_material_5271_v4.py",
+  "lock_sha256": "3e7f59a92640308182beca806b0ae5ee7bc6c6bc9dd0fbe33bd1e7a40d9e3453",
+  "locked_distributions": 46,
+  "model_qualification": false,
+  "native_environment": {
+    "glibc": "2.43",
+    "python": "3.12.16",
+    "sqlite": "3.54.1"
+  },
+  "native_verified_architectures": [
+    "x86_64"
+  ],
+  "new_hosted_campaign": false,
+  "offline_policy": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "USE_HUB_KERNELS": "0"
+  },
+  "old_hosted_write_entries_retired": true,
+  "package_profile": {
+    "filelock": "4.4.2",
+    "huggingface-hub": "2.6.0",
+    "kernels": "0.19.1",
+    "peft": "0.22.0",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "torch": "2.9.1+cpu",
+    "transformers": "5.27.1"
+  },
+  "production_activation": false,
+  "profile_lock_path": "scripts/ci/model-runtime-5271-cpu-requirements.txt",
+  "python": "CPython 3.12",
+  "required_workflows_updated": false,
+  "runtime_profile": "trnm-transformers5271-cpu312-base-material-v4",
+  "schema": "trnm-model-runtime-selected-cpu-migration-v4",
+  "selected_37_test_entry_executed_before_publication": false,
+  "selected_cpu_pilot_wired": true,
+  "status": "reviewed-candidate-with-bounded-functional-observations"
+}

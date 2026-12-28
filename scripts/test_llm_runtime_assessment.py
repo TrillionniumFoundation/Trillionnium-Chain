@@ -31,7 +31,9 @@ def fixture():
                             budget=plan['training_budget' if phase == 'train' else 'inference_budget'],
                             observed_wall_ns=1000, child_cpu_ns=200, observer_cpu_ns=50,
                             sampled_peak_rss_bytes=16 * 1024, waited_child_peak_rss_bytes=32 * 1024))
-        receipt = dict(schema='llm-runtime-actual-child-v1', phase=phase, role=role,
+        receipt = dict(schema='llm-runtime-actual-child-v2', phase=phase, role=role,
+                       model_runtime=copy.deepcopy(plan['model_runtime']),
+                       environment=dict(plan['model_runtime']['versions']),
                        experiment=runtime.identity(actual_plan), runtime_source=plan['runtime_source'],
                        actual_backend=plan['backend'], actual_threads=actual_plan['threads'],
                        scope='local-actual-runtime-no-native-admission', outcome='success',
@@ -133,7 +135,7 @@ class CostAssessmentTests(unittest.TestCase):
         self.assertFalse(result['no_update'])
         self.assertEqual(result['decision'], 'incomplete')
 
-    def test_missing_io_and_gpu_are_retained_as_unknown(self):
+    def test_missing_io_stays_unknown_and_current_gpu_profile_is_refused(self):
         args = fixture()
         args[4]['evaluate-candidate']['cost_events'][-1]['bytes_read'] = None
         result = assessment.build_assessment(*args)
@@ -149,9 +151,8 @@ class CostAssessmentTests(unittest.TestCase):
             actual_plan = dict(plan, threads=1) if name == 'loader-1thread' else plan
             receipt.update(actual_backend='cuda', experiment=runtime.identity(actual_plan))
             for event in receipt['cost_events']: event['gpu_ns'] = None
-        result = assessment.build_assessment(*args)
-        self.assertIsNone(result['aggregate_observed_costs']['stage_gpu_ns'])
-        self.assertFalse(result['local_process_channels_complete'])
+        with self.assertRaisesRegex(ValueError, 'RUNTIME5271_PLAN_PROFILE'):
+            assessment.build_assessment(*args)
 
     def test_missing_boolean_negative_or_zero_rss_refuses(self):
         for field, child in [('waited_child_peak_rss_bytes', False), ('sampled_peak_rss_bytes', False),
@@ -300,9 +301,9 @@ class TrainingReceiptAssessmentTests(unittest.TestCase):
     TRAINED = ('candidate', 'fresh-budget-matched-lora', 'budget-matched-full-tune')
     ZERO = ('current-backbone', 'randomized-rank-matched-lora')
 
-    def test_v3_names_only_reported_counts_and_retains_missing_actual_schedule(self):
+    def test_v4_names_only_reported_counts_and_retains_missing_actual_schedule(self):
         result = assessment.build_assessment(*fixture())
-        self.assertEqual(result['schema'], 'llm-runtime-actual-pilot-assessment-v3')
+        self.assertEqual(result['schema'], 'llm-runtime-actual-pilot-assessment-v4')
         self.assertTrue(result['training_steps_and_reported_token_counts_matched'])
         self.assertFalse(result['actual_token_schedule_verified'])
         self.assertNotIn('training_budget_matched_by_steps_and_token_schedule', result)

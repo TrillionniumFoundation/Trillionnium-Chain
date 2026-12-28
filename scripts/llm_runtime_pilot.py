@@ -29,6 +29,9 @@ import time
 MODEL = 'HuggingFaceTB/SmolLM2-135M-Instruct'
 REVISION = '12fd25f77366fa6b3b4b768ec3050bf629380bac'
 WEIGHT_SHA = '5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c'
+MODEL_PARAMETER_COUNT = 134515008
+MODEL_VOCABULARY_SIZE = 49152
+MODEL_LORA_PARAMETER_COUNT = 230400
 PUBLIC_FILES = {
     'config.json': (861, '8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a'),
     'generation_config.json': (132, '87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013'),
@@ -53,6 +56,48 @@ _RSS_EXIT_OBSERVATION = contextvars.ContextVar('llm-owned-rss-exit-observation',
 _RSS_EXIT_CLASS = contextvars.ContextVar('llm-owned-rss-exit-class', default=None)
 EXIT_PROFILES = ('strict-v1', 'linux-owned-exit-cleanup-v2', 'linux-owned-exit-terminal-subset-v3',
                  'linux-owned-exit-worker-pidfd-v4')
+CURRENT_PILOT_SCHEMAS = tuple('llm-runtime-transformers5271-cpu-pilot-plan-v' + str(i)
+                             for i in range(1, 5))
+CURRENT_REGISTERED_PLAN = 'llm-runtime-registered-public-pilot-plan-v2'
+CURRENT_MODEL_RUNTIME_PROFILE = 'trnm-transformers5271-cpu312-base-material-v4'
+CPU_OFFLINE_POLICY = {'USE_HUB_KERNELS': '0', 'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1'}
+
+
+def establish_cpu_offline_policy():
+    """The ordinary CLI establishes policy before any optional package import."""
+    optional_loaded = any(name in sys.modules for name in
+                          ('torch', 'transformers', 'huggingface_hub', 'kernels'))
+    require(not optional_loaded or all(os.environ.get(key) == value
+            for key, value in CPU_OFFLINE_POLICY.items()), 'RUNTIME5271_LATE_OFFLINE_POLICY')
+    os.environ.update(CPU_OFFLINE_POLICY)
+    return dict(CPU_OFFLINE_POLICY)
+
+
+def cpu_runtime_check():
+    """Real dependency/import check; never loads model material or a campaign."""
+    from llm_base_material_5271_v4 import runtime_guard
+    runtime_guard()
+    import torch
+    from transformers import GPT2Tokenizer, LlamaConfig, LlamaForCausalLM
+    from peft import LoraConfig, get_peft_model
+    from safetensors.torch import load, save
+    require(torch.version.cuda is None and torch.version.hip is None, 'RUNTIME5271_CPU_WHEEL')
+    return dict(schema='trnm-cpu-runtime-import-check-v1', profile=model_runtime_profile(),
+                python=sys.version.split()[0], offline_policy=dict(CPU_OFFLINE_POLICY),
+                imports=[obj.__name__ for obj in
+                         (GPT2Tokenizer, LlamaConfig, LlamaForCausalLM, LoraConfig, get_peft_model, load, save)],
+                model_execution_performed=False, model_qualification=False,
+                production_activation=False)
+
+
+def model_runtime_profile():
+    from llm_base_material_5271_v4 import source_profile
+    return source_profile()
+
+
+def require_current_model_runtime(plan):
+    require(type(plan) is dict and plan.get('backend') == 'cpu' and
+            plan.get('model_runtime') == model_runtime_profile(), 'RUNTIME5271_PLAN_PROFILE')
 
 
 def exit_observation_profile(profile='linux-owned-exit-cleanup-v2'):
@@ -97,9 +142,10 @@ def plan_exit_profile(plan):
                          'llm-runtime-public-pilot-plan-v2',
                          'llm-runtime-public-pilot-plan-v3',
                          'llm-runtime-public-pilot-plan-v4'), EXIT_PROFILES))
+    profiles.update(zip(CURRENT_PILOT_SCHEMAS, EXIT_PROFILES))
     require(type(plan) is dict, 'RUNTIME_EXIT_OBSERVER_PROFILE')
     schema = plan.get('schema')
-    if schema == 'llm-runtime-registered-public-pilot-plan-v1':
+    if schema in ('llm-runtime-registered-public-pilot-plan-v1', CURRENT_REGISTERED_PLAN):
         schema = plan.get('pilot_schema')
     require(schema in profiles, 'RUNTIME_EXIT_OBSERVER_PROFILE')
     expected = profiles[schema]
@@ -228,12 +274,15 @@ def tasks():
     return sorted(rows, key=lambda row: row['id'])
 
 
-def experiment_plan(materials, *, backend='cpu', threads=4, steps=10, exit_observation='strict-v1'):
-    require(backend in ('cpu', 'cuda', 'rocm', 'mps'), 'RUNTIME_BACKEND')
+def experiment_plan(materials, *, backend='cpu', threads=4, steps=10, exit_observation='strict-v1',
+                    model_profile=CURRENT_MODEL_RUNTIME_PROFILE):
+    require(backend == 'cpu', 'RUNTIME5271_CPU_PROFILE')
+    require(model_profile == CURRENT_MODEL_RUNTIME_PROFILE, 'RUNTIME5271_PLAN_PROFILE')
     require(type(threads) is int and 1 <= threads <= 8 and type(steps) is int and 1 <= steps <= 100,
             'RUNTIME_LIMIT')
     require(exit_observation in EXIT_PROFILES, 'RUNTIME_EXIT_OBSERVER_PROFILE')
-    plan = dict(schema='llm-runtime-public-pilot-plan-v1', model=MODEL, revision=REVISION,
+    plan = dict(schema=CURRENT_PILOT_SCHEMAS[0], model=MODEL, revision=REVISION,
+                model_runtime=model_runtime_profile(),
                 model_family_profile='smollm2-135m-cpu-dev-v1',
                 model_family_configuration_sha256=file_sha(FAMILY_PATH),
                 snapshot=identity(materials), runtime_source=file_sha(__file__), backend=backend,
@@ -251,16 +300,16 @@ def experiment_plan(materials, *, backend='cpu', threads=4, steps=10, exit_obser
                 source_scope='operator-controlled-public-fixtures-no-future-independent-custody',
                 **{name: False for name in QUALIFICATIONS})
     if exit_observation != 'strict-v1':
-        plan.update(schema='llm-runtime-public-pilot-plan-v'+str(EXIT_PROFILES.index(exit_observation)+1),
+        plan.update(schema=CURRENT_PILOT_SCHEMAS[EXIT_PROFILES.index(exit_observation)],
                     exit_observation=exit_observation_profile(exit_observation))
     return plan
 
 
 def registered_plan(plan, policy, trial):
     """New stored namespace for an explicitly authority-bound public pilot run."""
-    require(plan.get('schema') in {'llm-runtime-public-pilot-plan-v' + str(i)
-                                  for i in range(1, 5)}, 'RUNTIME_REGISTRATION_PLAN')
-    return dict(plan, schema='llm-runtime-registered-public-pilot-plan-v1',
+    require(plan.get('schema') in CURRENT_PILOT_SCHEMAS, 'RUNTIME_REGISTRATION_PLAN')
+    require_current_model_runtime(plan)
+    return dict(plan, schema=CURRENT_REGISTERED_PLAN,
                 pilot_schema=plan['schema'], trial_policy=policy, trial_id=trial,
                 run_components=run_components())
 
@@ -269,12 +318,16 @@ def run_components():
     # These are the changed runner dependencies, not a full release closure.
     return {name: file_sha(REPOSITORY / 'scripts' / name) for name in (
         'llm_runtime_pilot.py', 'llm_runtime_trial_ledger.py',
-        'llm_runtime_assessment.py', 'llm_parent_material.py', 'llm_base_material.py')}
+        'llm_runtime_assessment.py', 'llm_parent_material.py', 'llm_base_material.py',
+        'llm_base_material_5271_v4.py')}
 
 
 def validate_plan(plan):
     plan_exit_profile(plan)
-    if plan['schema'] == 'llm-runtime-registered-public-pilot-plan-v1':
+    require(plan.get('schema') in (*CURRENT_PILOT_SCHEMAS, CURRENT_REGISTERED_PLAN),
+            'RUNTIME5271_PLAN_NAMESPACE')
+    require_current_model_runtime(plan)
+    if plan['schema'] == CURRENT_REGISTERED_PLAN:
         from llm_runtime_trial_ledger import _digest
         _digest(plan.get('trial_policy')); _digest(plan.get('trial_id'))
         require(plan.get('run_components') == run_components(), 'RUNTIME_RUN_COMPONENTS_CHANGED')
@@ -504,6 +557,9 @@ class Observer:
 
 
 def runtime_import(plan):
+    require_current_model_runtime(plan)
+    from llm_base_material_5271_v4 import runtime_guard
+    runtime_guard()
     import torch
     require(sys.byteorder == 'little', 'RUNTIME_ENDIAN')
     torch.set_num_threads(plan['threads'])
@@ -581,23 +637,26 @@ def architecture(config):
 
 
 def load_model(materials, plan, imports):
-    from llm_base_material import capture, tokenizer_from_material, model_from_material, bind_loaded
+    import llm_base_material_5271_v4 as base
+    require_current_model_runtime(plan)
     torch, device, _, _, _, _, _ = imports
     # Preflight is an earlier observation. This sole capture both rechecks the
     # exact pins and supplies every byte used below; no parser reopens a path.
-    material = capture(materials, PUBLIC_FILES, MODEL, REVISION, WEIGHT_SHA)
+    material = base.capture(materials, PUBLIC_FILES, MODEL, REVISION, WEIGHT_SHA)
     require(identity(material.manifest()) == plan['snapshot'], 'RUNTIME_SNAPSHOT_CHANGED')
+    # Invalid bytes still refuse before optional package/environment admission.
+    base.runtime_guard()
     config = material.document('config.json')
-    shapes = contract_module().architecture_shapes(architecture(config))
-    tokenizer = tokenizer_from_material(material)
-    model, inventory = model_from_material(material, shapes, torch)
+    shapes = base.architecture_shapes(architecture(config))
+    tokenizer = base.tokenizer_from_material(material)
+    model, inventory = base.model_from_material(material, shapes, torch)
     model.to(device); model.eval()
-    require(sum(p.numel() for p in model.parameters()) == 134515008 and
+    require(sum(p.numel() for p in model.parameters()) == MODEL_PARAMETER_COUNT and
             all(p.dtype == torch.float32 and p.device.type == device.type for p in model.parameters()),
             'RUNTIME_LOADED_PARAMETERS')
     require(tokenizer.bos_token_id == 1 and tokenizer.eos_token_id == tokenizer.pad_token_id == 2 and
-            len(tokenizer) == 49152, 'RUNTIME_TOKENIZER_PROFILE')
-    bind_loaded(material, model, tokenizer)
+            len(tokenizer) == MODEL_VOCABULARY_SIZE, 'RUNTIME_TOKENIZER_PROFILE')
+    base.bind_loaded(material, model, tokenizer)
     return model, tokenizer, shapes, inventory
 
 
@@ -610,18 +669,16 @@ def prompt_tokens(tokenizer, row, maximum):
 
 
 def make_contract(model, tokenizer, shapes, materials, manifest, plan):
-    from llm_base_material import loaded_config
-    # The path remains in the public helper signature for existing callers; the
-    # contract uses the actual loaded objects and their captured input binding.
-    config = loaded_config(model, tokenizer, manifest)
-    require(architecture(model.config.to_dict()) == architecture(config),
-            'RUNTIME_BASE_CONFIG_BINDING')
-    index = {name: tensor_descriptor(tensor) for name, tensor in backbone_tensors(model, shapes).items()}
-    return contract_from_inventory(index, tokenizer.chat_template, config, manifest, plan)
+    from llm_base_material_5271_v4 import make_contract as current_contract
+    require_current_model_runtime(plan)
+    return current_contract(model, tokenizer, shapes, materials, manifest, plan)
 
 
 def contract_from_inventory(index, chat_template, config, manifest, plan):
     """The same contract constructor, also usable before optional model imports."""
+    require_current_model_runtime(plan)
+    require(architecture(config) == read_json(FAMILY_PATH)['architecture'],
+            'RUNTIME_FAMILY_ARCHITECTURE')
     c = contract_module()
     files = {name: dict(sha256=manifest['files'][name]['sha256'], byte_length=manifest['files'][name]['size'])
              for name in ('tokenizer.json', 'tokenizer_config.json', 'special_tokens_map.json')}
@@ -640,11 +697,13 @@ def contract_from_inventory(index, chat_template, config, manifest, plan):
             files_root=c.H('llm-tokenizer-file-index-v1', c.canonical(files)).hex(), vocabulary=49152,
             bos_id=1, eos_id=2, pad_id=2, add_bos=False, add_eos=False,
             chat_template=hashlib.sha256(chat_template.encode()).hexdigest(),
-            behavior_contract=identity(dict(source=plan['runtime_source'], special_token_decode='skip',
+            behavior_contract=identity(dict(source=plan['runtime_source'], model_runtime=plan['model_runtime'],
+                                             special_token_decode='skip',
                                              cleanup=False, chat_template='apply-once-no-extra-bos'))),
         numeric=dict(storage_dtype='float32', accumulation_dtype='float32', quantization='none',
             adapter_expression='x-Wt-plus-alpha-over-rank-times-x-At-Bt-v1',
-            operator_contract=identity(dict(source=plan['runtime_source'], backend=plan['backend'],
+            operator_contract=identity(dict(source=plan['runtime_source'], model_runtime=plan['model_runtime'],
+                                            backend=plan['backend'],
                                             matmul='highest-no-TF32-eager-attention')),
             runtime_status='required-not-executed'),
         targets=targets, ports=dict(schema='pon-causal-decoder-token-and-logit-ports-v1', batch_max=1,
@@ -768,12 +827,13 @@ def copy_tensor_material(target, material, shapes, torch, device):
 
 
 def insert_lora(model, plan, role, torch):
+    require_current_model_runtime(plan)
     from peft import LoraConfig, get_peft_model
     recipe = plan['recipes'][role]
     torch.manual_seed(recipe['initialization_seed'])
     model = get_peft_model(model, LoraConfig(r=4, lora_alpha=8, lora_dropout=0.0,
         target_modules=['q_proj', 'v_proj'], bias='none', use_rslora=False, use_dora=False))
-    require(sum(p.numel() for p in model.parameters() if p.requires_grad) == 230400,
+    require(sum(p.numel() for p in model.parameters() if p.requires_grad) == MODEL_LORA_PARAMETER_COUNT,
             'RUNTIME_TRAINABLE_SET')
     require(all('lora_' in name for name, p in model.named_parameters() if p.requires_grad),
             'RUNTIME_BACKBONE_FROZEN')
@@ -898,7 +958,8 @@ def child(args):
     require(plan['model_family_configuration_sha256'] == file_sha(FAMILY_PATH), 'RUNTIME_FAMILY_CHANGED')
     observer = Observer(directory, plan['backend'])
     begin, cpu_begin = time.monotonic_ns(), time.process_time_ns()
-    report = dict(schema='llm-runtime-actual-child-v1', phase=args.phase, role=args.role,
+    report = dict(schema='llm-runtime-actual-child-v2', phase=args.phase, role=args.role,
+                  model_runtime=plan['model_runtime'],
                   experiment=identity(plan), scope='local-actual-runtime-no-native-admission',
                   **{name: False for name in QUALIFICATIONS})
     try:
@@ -911,10 +972,10 @@ def child(args):
         contract, raw, cid = observer.stage('derived-material-check', lambda: make_contract(model, tokenizer, shapes, materials, manifest, plan))
         report.update(actual_backend=plan['backend'], actual_device=str(device),
                       actual_threads=torch.get_num_threads(), cpu_load_average=[str(x) for x in os.getloadavg()],
-                      parameter_count=134515008, derived_backbone_root=contract['backbone']['index_root'],
+                      parameter_count=MODEL_PARAMETER_COUNT, derived_backbone_root=contract['backbone']['index_root'],
                       contract=cid, source_bf16_inventory=inventory,
                       environment={name: importlib.metadata.version(name) for name in
-                          ('torch', 'transformers', 'peft', 'safetensors', 'tokenizers', 'numpy', 'accelerate')},
+                          sorted(set(plan['model_runtime']['versions']) | {'numpy', 'accelerate'})},
                       python=sys.version.split()[0], torch_cuda=torch.version.cuda, torch_hip=torch.version.hip,
                       source_weight_sha256=WEIGHT_SHA, runtime_source=file_sha(__file__),
                       fp32_conversion='exact BF16 values converted to FP32; new per-tensor hashes')
@@ -2040,6 +2101,9 @@ def verify_predictions(rows, plan, role, artifact, contract):
 
 
 def run(args):
+    require(getattr(args, 'backend', None) == 'cpu' and
+            getattr(args, 'model_runtime_profile', None) == CURRENT_MODEL_RUNTIME_PROFILE,
+            'RUNTIME5271_PLAN_PROFILE')
     from llm_runtime_trial_ledger import TrialLedger
     from llm_runtime_assessment import observe_phase, build_assessment
     directory = Path(args.output)
@@ -2052,7 +2116,8 @@ def run(args):
     manifest, _ = verify_materials(args.materials)
     verify_family(read_json(FAMILY_PATH))
     plan = validate_plan(registered_plan(experiment_plan(manifest, backend=args.backend,
-        threads=args.threads, steps=args.steps, exit_observation=args.exit_observation_profile),
+        threads=args.threads, steps=args.steps, exit_observation=args.exit_observation_profile,
+        model_profile=args.model_runtime_profile),
         args.trial_policy, args.trial_id))
     # An uncertain debit cannot be retried through a fresh output directory.
     reservation = ledger.reserve(plan, args.trial_id, args.trial_checkpoint, args.related_identity)
@@ -2147,11 +2212,15 @@ def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
+    commands.add_parser('cpu-runtime-check',
+        help='verify the current CPU package/profile and imports without downloading or loading a model')
     runner = commands.add_parser('run')
     runner.add_argument('--materials', required=True); runner.add_argument('--output', required=True)
     for name in ('trial-ledger', 'trial-policy', 'trial-checkpoint', 'trial-id', 'related-identity'):
         runner.add_argument('--' + name, required=True)
-    runner.add_argument('--backend', choices=['cpu','cuda','rocm','mps'], default='cpu')
+    runner.add_argument('--backend', choices=['cpu'], default='cpu')
+    runner.add_argument('--model-runtime-profile', choices=[CURRENT_MODEL_RUNTIME_PROFILE],
+                        default=CURRENT_MODEL_RUNTIME_PROFILE)
     runner.add_argument('--threads', type=int, default=4); runner.add_argument('--steps', type=int, default=10)
     runner.add_argument('--exit-observation-profile', choices=EXIT_PROFILES,
                         default='strict-v1')
@@ -2174,12 +2243,16 @@ def main():
     worker.add_argument('--expected-parent-step-input')
     # Existing ledger-only commands need no parent-step or model module graph.
     ledger_only = len(sys.argv) > 1 and sys.argv[1] in (
-        'trial-ledger-init', 'trial-ledger-inspect', 'trial-ledger-reconcile')
+        'trial-ledger-init', 'trial-ledger-inspect', 'trial-ledger-reconcile', 'cpu-runtime-check')
     if not ledger_only:
         from llm_runtime_parent_step import add_parser, run as run_parent_step
         add_parser(commands)
     args = parser.parse_args()
-    if args.command == 'trial-ledger-init':
+    if args.command in ('run', '_child', 'parent-step', 'cpu-runtime-check'):
+        establish_cpu_offline_policy()
+    if args.command == 'cpu-runtime-check':
+        print(json.dumps(cpu_runtime_check(), sort_keys=True))
+    elif args.command == 'trial-ledger-init':
         from llm_runtime_trial_ledger import initialize
         print(json.dumps(initialize(args.ledger, args.max_attempts), sort_keys=True))
     elif args.command == 'trial-ledger-inspect':

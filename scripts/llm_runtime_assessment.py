@@ -153,6 +153,12 @@ def observe_phase(plan, name, phase, role, supervisor, receipt):
     absence is preserved with an incomplete-channel marker, never imputed as zero.
     Outer elapsed/CPU and child elapsed/CPU overlap and are reported separately.
     """
+    runtime.require_current_model_runtime(plan)
+    runtime.require(type(receipt) is dict and receipt.get('model_runtime') == plan['model_runtime'] and
+                    type(receipt.get('environment')) is dict and
+                    all(receipt['environment'].get(package) == version
+                        for package, version in plan['model_runtime']['versions'].items()),
+                    'RUNTIME5271_CHILD_PROFILE')
     runtime.require(phase in ('loader', 'train', 'evaluate') and role in runtime.PARTICIPANTS,
                     'RUNTIME_COST_PHASE')
     runtime.require(type(supervisor) is dict and type(receipt) is dict, 'RUNTIME_COST_RECORD')
@@ -163,7 +169,7 @@ def observe_phase(plan, name, phase, role, supervisor, receipt):
                     supervisor.get('child_spawned') is True and
                     supervisor.get('waited_child_observation_error') is None,
                     'RUNTIME_COST_SUPERVISOR_INCOMPLETE')
-    runtime.require(receipt.get('schema') == 'llm-runtime-actual-child-v1' and
+    runtime.require(receipt.get('schema') == 'llm-runtime-actual-child-v2' and
                     receipt.get('outcome') == 'success' and receipt.get('phase') == phase and
                     receipt.get('role') == role and receipt.get('experiment') == runtime.identity(plan) and
                     receipt.get('runtime_source') == plan['runtime_source'] and
@@ -301,7 +307,7 @@ def build_assessment(plan, roster, scores, records, receipts):
     }
     for key in ('stage_bytes_read', 'stage_bytes_written', 'stage_gpu_ns'):
         aggregate[key] = None if any(r[key] is None for r in observations) else _sum(r[key] for r in observations)
-    return dict(schema='llm-runtime-actual-pilot-assessment-v3',
+    return dict(schema='llm-runtime-actual-pilot-assessment-v4', model_runtime=plan['model_runtime'],
                 experiment=runtime.identity(plan), roster=runtime.identity(roster),
                 source=plan['runtime_source'],
                 scope='actual-local-short-LLM-pilot-no-future-independent-quality-or-native-admission',

@@ -10,6 +10,11 @@ product integrations and zero independent acceptances; this is an acceptance
 inventory, not a percentage-completion estimate. Historical records below retain
 their source identities and do not become current-source qualifications.
 
+The [selected Transformers 5.27.1 CPU migration](../audit/20261227-system-integration/transformers5271-cpu-migration.md)
+and [published 8db candidate verification](../audit/20261227-system-integration/published-candidate-verification.json)
+record the subsequent bounded implementation and exact-source observations,
+including retained failures and open native, hosted and product-integration gates.
+
 **PoN and learning-outcome composition, 2026-11-11 America/New_York — HOLD:**
 
 Continue the fixed #907 source `58f225e973054f69661bf06aeda936f9126ea8e1`

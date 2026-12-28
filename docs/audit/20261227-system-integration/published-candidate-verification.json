@@ -1,0 +1,84 @@
+{
+  "schema": "chain-published-candidate-verification-v1",
+  "source_commit": "8db3d916fd749d308294e8f11092f86ab76abb1d",
+  "source_parent": "66585be5b018df47fcc005ea9cb9ef544dd3e88d",
+  "scope": "Selected functional correctness, source consistency and established-library conformance; no work-primitive or cryptanalytic research.",
+  "exact_commit_whole_91_passed": false,
+  "earlier_observations": [
+    {
+      "round": "v1",
+      "outcome": "failed-before-test-execution",
+      "cargo_exit": 101,
+      "cause_observed": "libsqlite3-sys C compiler Disk quota exceeded under /tmp",
+      "receipt_sha256": "cac46d7ea87ece1a24697ae67b827d1f65d943eb5bc1cc2c5801a547bcb1ec32"
+    },
+    {
+      "round": "v2",
+      "outcome": "runner-accounting-failure",
+      "native_cell_passed": 7,
+      "native_cell_failed": 0,
+      "cargo_exit": 0,
+      "cause_observed": "Child JSON output interleaved with a test name; original counter saw six names despite seven-pass summary. Original failed receipt retained.",
+      "receipt_sha256": "bc4a00f6d5cf0a6829b2a77030efb20841fb28ba435a05ae04cba0934afcdf65"
+    },
+    {
+      "round": "v3",
+      "outcome": "actual-cell-test-failure",
+      "native_cell_passed": 6,
+      "native_cell_failed": 1,
+      "cargo_exit": 101,
+      "failed_function": "linux::tests::failed_real_peer_preserves_same_owner_refusal_and_original_error",
+      "error": "CacheWriterBusy",
+      "failed_stage": "fixture prepare before peer operation",
+      "exact_internal_return_branch_observed": false,
+      "receipt_sha256": "fb0ebe0427ec3883355d116819aa448ecce1c163be56d634b1a219ad6cbfc21b"
+    }
+  ],
+  "remaining_coverage": {
+    "outcome": "passed",
+    "rust_functions": 13,
+    "python_functions": 71,
+    "total_functions": 84,
+    "reexecuted_previous_seven_cell_functions": false,
+    "original_outer_limit_seconds": 1800,
+    "outer_limit_extended": false,
+    "wall_ns": 954054958218,
+    "started_utc": "2026-12-28T03:00:48.331458+00:00",
+    "finished_utc": "2026-12-28T03:16:42.386347+00:00",
+    "receipt_sha256": "79709abafdb247e35c940066fa325a25edf990ad703c4e32f34391531893c779",
+    "strict_clippy_targets": [
+      "trnm-data-availability/example/cell_two_host_snapshot_v1",
+      "trnm-pon-node/example/distributed_pipeline",
+      "trnm-pon-node/bin/trnm-pon-node"
+    ],
+    "strict_clippy_exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "formatting_passed": true,
+    "implementation_projection_check_passed": true
+  },
+  "source_guards": {
+    "scope": "Four declared source roots; actual physical files compared with committed blobs before and after. Sparse missing paths remain explicit.",
+    "physical_files": 4960,
+    "listed_sparse_missing_files": 283,
+    "manifest_sha256": "6fc1c692af81a05831036534d9a44eaeca7942c669f094113a1e051b0b8abc06",
+    "cargo_lock_sha256": "b07f0cb957b5a3264755ced33783bb615d0ec8f5db4f7680c33cd2ddecfd52dc",
+    "final_diff_empty": true,
+    "final_index_empty": true,
+    "full_repository_raw_byte_guard": false,
+    "continuous_source_sealing": false,
+    "registry_and_toolchain_raw_bytes_audited": false
+  },
+  "limitations": {
+    "cell_failure_resolved": false,
+    "io_pressure_proved_as_exact_cell_cause": false,
+    "whole_workspace_tests_passed": false,
+    "protected_main_checks_satisfied": false,
+    "production_activation": false,
+    "model_improvement_qualification": false,
+    "wan_qualification": false
+  },
+  "evidence": "Complete raw logs, failed receipts, Runtime terminal records and file manifests are retained in the companion Library evidence archive."
+}

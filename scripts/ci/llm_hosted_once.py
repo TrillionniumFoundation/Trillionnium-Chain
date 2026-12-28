@@ -46,6 +46,17 @@ INTENTS = 'config/pon/hosted-model-intents-v1'
 DRIVER = 'scripts/ci/llm_hosted_once.py'
 LOCK = 'scripts/ci/model-runtime-cpu-requirements.txt'
 FAMILY = 'config/pon/model-family-smollm2-135m-v1.json'
+# Read-only compatibility family, taken from commit
+# 8db3d916fd749d308294e8f11092f86ab76abb1d. These hashes never authorize execution.
+HISTORICAL_CORE_SHA256 = {
+    'scripts/llm_runtime_pilot.py': '13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7',
+    'scripts/llm_runtime_trial_ledger.py': '56d04adad59a365ba832e4297e25b39d667dbd54b6bb9e356e62e077c6507d83',
+    'scripts/llm_runtime_assessment.py': '10045ea089335c96d351dcdc710f47f3f7b31fbe49c0ca91675b92ae3526149c',
+    'scripts/llm_parent_material.py': 'c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a',
+    'scripts/llm_base_material.py': '10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b',
+    LOCK: 'd8318822df643cb5e01576d369a73afcd529d0c22731c88a56ab8f91a8d202bf',
+    FAMILY: '0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52',
+}
 RELATED_IDENTITY = 'cooperating-git-campaign:' + CAMPAIGN
 MANIFEST_SHA256 = '6e6a76d478f28906566c1cc8db9ef767922b7a215c9f795da8d845e965c59f0c'
 MAX_INTENT = 256 * 1024
@@ -296,6 +307,14 @@ def validate_payload(value, repo, source):
     for key in ('policy_id', 'trial_id', 'initial_checkpoint', 'plan_id'):
         hex_value(value[key])
     require(value['source_hashes'] == source_hashes(repo, source), 'SOURCE_HASHES')
+    require(all(value['source_hashes'].get(name) == sha
+                for name, sha in HISTORICAL_CORE_SHA256.items()), 'HISTORICAL_SOURCE_PROFILE')
+    # This reader only interprets the frozen strict-v1 intent format. A current
+    # runtime plan cannot acquire historical admission by using the old wrapper.
+    require(type(value['plan']) is dict and
+            value['plan'].get('schema') == 'llm-runtime-registered-public-pilot-plan-v1' and
+            value['plan'].get('pilot_schema') == 'llm-runtime-public-pilot-plan-v1' and
+            'model_runtime' not in value['plan'], 'HISTORICAL_PLAN_NAMESPACE')
     database = unpacked(value['empty_ledger'], MAX_EMPTY_LEDGER)
     manifest_raw = unpacked(value['material_manifest'], MAX_MANIFEST)
     runtime, ledger = modules(repo)
@@ -369,6 +388,8 @@ def validate(repo, event, env):
 
 
 def register(repo, source, ledger_path, manifest_path, trial):
+    raise ValueError('HOSTED_ONCE_RUNTIME_NAMESPACE_RETIRED: current registration requires '
+                     'a newly reviewed intent namespace; historical identities cannot be rebound')
     """Offline only: consume existing bytes, never bootstrap or run a trial."""
     hex_value(source, 40)
     hex_value(trial)
@@ -522,6 +543,8 @@ def environment_record():
 
 
 def execute(repo, event, env):
+    raise ValueError('HOSTED_ONCE_RUNTIME_NAMESPACE_RETIRED: current execution requires '
+                     'a newly reviewed intent namespace; historical campaigns cannot be retried')
     value, admitted = validate(repo, event, env)
     root = work_root(env, repo)
     # The marker is created before venv/pip/download or any trial subprocess.
@@ -665,7 +688,9 @@ def collect(repo, event, env, *, event_error=None):
 
 def main():
     os.umask(0o077)
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__ +
+        '\nThe original hosted intent namespace is retired on current source; '
+        'its frozen source remains available in Git history.')
     commands = parser.add_subparsers(dest='command', required=True)
     registration = commands.add_parser('register', help='offline: use existing authority bytes; never run')
     registration.add_argument('--source-commit', required=True)
@@ -675,6 +700,10 @@ def main():
     for name in ('validate', 'execute', 'collect'):
         commands.add_parser(name)
     args = parser.parse_args()
+    if args.command in ('register', 'validate', 'execute'):
+        parser.error('HOSTED_ONCE_RUNTIME_NAMESPACE_RETIRED: Transformers 5.27.1 requires '
+                     'a newly reviewed hosted intent namespace. Historical source, lock, '
+                     'intent and ledger identities must not be rebound or retried.')
     repo = Path(__file__).resolve().parents[2]
     if args.command == 'register':
         print(json.dumps(register(repo, args.source_commit, args.ledger, args.manifest, args.trial_id)))
