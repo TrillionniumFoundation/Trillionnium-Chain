@@ -1156,3 +1156,175 @@ fn crp1_cold28_boundaries_rollback_and_separately_readmit_a_complete_union() {
     eprintln!("EDGE28_RESUME budget={} elapsed={elapsed} reused={reused} changed={delta} pin={digest:02x?}",
         end.duration_since(start).as_nanos());
 }
+
+#[cfg(target_os = "linux")]
+#[test]
+#[ignore = "explicit private-memory cold-import experiment"]
+fn crp1_private30_003() {
+    private30_fixture(3);
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+#[ignore = "explicit private-memory cold-import experiment"]
+fn crp1_private30_065() {
+    private30_fixture(65);
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+#[ignore = "explicit private-memory cold-import experiment"]
+fn crp1_private30_128() {
+    private30_fixture(128);
+}
+
+#[cfg(target_os = "linux")]
+fn private30_fixture(n: usize) {
+    use crate::cell::store::Import28;
+    use std::os::unix::fs::MetadataExt;
+    let setup = Instant::now();
+    let dir = tempfile::tempdir().unwrap();
+    let medium = fs::metadata(dir.path()).unwrap().dev();
+    eprintln!("PRIVATE30_START n={n} target={medium} staging=memory");
+    let source_path = dir.path().join("source.sqlite");
+    let source = capacity_cache(&source_path);
+    let contract = complete_contract(&source, n - 1);
+    let owner = dir.path().join("catalog");
+    let settings = config(1024);
+    let mut catalog = CellVersionRetentionStoreV3::create(&owner, settings.clone()).unwrap();
+    acknowledge(&mut catalog, &contract, &source);
+    let anchor = catalog.anchor(deadline()).unwrap();
+    drop(source);
+    drop(catalog);
+    fs::remove_file(source_path).unwrap();
+    let mut catalog = CellVersionRetentionStoreV3::open(&owner, settings.clone(), anchor).unwrap();
+    let path = dir.path().join("empty.sqlite");
+    let target = capacity_cache(&path);
+    let request = capacity_request(&catalog, n);
+    let output = dir.path().join("complete.crp1");
+    let changes = target.resume_test_changes().unwrap();
+    let original = request.clone();
+    let setup_ns = setup.elapsed().as_nanos();
+    let end = deadline();
+    let start = Instant::now();
+    let mut log = Import28 {
+        start,
+        end,
+        marks: Vec::with_capacity(12),
+        counts: [0; 18],
+    };
+    let result = CellRetainedShardPlanFileV1::create_private30(
+        &output,
+        &mut catalog,
+        &target,
+        original,
+        &mut log,
+    );
+    let elapsed_ns = start.elapsed().as_nanos();
+    let delta = target.resume_test_changes().unwrap() - changes;
+    let usage = target.cache_usage().unwrap();
+    eprintln!("PRIVATE30_RESULT n={n} setup={setup_ns} budget={} elapsed={elapsed_ns} changes={delta} manifests={} chunks={} logical={} file={} marks={:?} counts={:?} error={:?}",
+        end.duration_since(start).as_nanos(),usage.manifest_rows,usage.chunk_rows,usage.logical_bytes,
+        output.exists(),log.marks,log.counts,result.as_ref().err());
+    drop(target);
+    drop(catalog);
+    let reader = CellStoreV1::open_read_only(&path).unwrap();
+    let cold = reader.cache_usage().unwrap();
+    eprintln!(
+        "PRIVATE30_REOPEN n={n} manifests={} chunks={} logical={} file={}",
+        cold.manifest_rows,
+        cold.chunk_rows,
+        cold.logical_bytes,
+        output.exists()
+    );
+    assert_eq!(cold, usage);
+    let file = result.unwrap();
+    let (size, pin) = if n == 3 {
+        // Small reference from the independent V4 request in s28edge.
+        (
+            34_552,
+            [
+                0xb8, 0x6c, 0xc7, 0x4e, 0xad, 0xd9, 0x48, 0x36, 0xc1, 0x17, 0x32, 0xfe, 0x79, 0xf5,
+                0x11, 0x09, 0xf3, 0xfa, 0xda, 0x18, 0xb1, 0xcc, 0x4b, 0xea, 0x13, 0x25, 0x5f, 0xa0,
+                0xff, 0x6f, 0x36, 0xd8,
+            ],
+        )
+    } else {
+        direct_capacity_pin(n)
+    };
+    assert_eq!(log.marks.len(), 12);
+    assert!((1..=2048).contains(&log.counts[0]));
+    assert_eq!(log.counts[1], 2048);
+    assert!(log.counts[2] <= 8 << 20);
+    assert_eq!(log.counts[3], delta as u64);
+    assert!(log.counts[12] <= log.counts[2]);
+    assert_eq!(log.counts[4], medium);
+    assert_eq!(log.counts[16], 0);
+    assert_eq!(log.counts[10], usage.logical_bytes);
+    assert_eq!(
+        log.counts[13..16],
+        [usage.manifest_rows, usage.chunk_rows, usage.logical_bytes]
+    );
+    assert_eq!(usage.manifest_rows, (2 + 6 * n) as u64);
+    assert_eq!(usage.chunk_rows, (7 * n) as u64);
+    assert_eq!(delta, 2 * (usage.manifest_rows + usage.chunk_rows) as i64);
+    assert_eq!(file.commitment(), pin);
+    drop(file);
+    let mut catalog = CellVersionRetentionStoreV3::open(&owner, settings, anchor).unwrap();
+    let recovered = CellRetainedShardPlanFileV1::open(&output, pin, deadline()).unwrap();
+    let plan = recovered.read_current(&catalog, 11, deadline()).unwrap();
+    assert_eq!(plan.chunks().len(), n);
+    assert_eq!(plan.manifests().len(), 2);
+    assert_eq!(plan.roots().len(), 1);
+    assert_eq!(plan.roots()[0].version(), contract.version.commitment());
+    let wire = fs::read(&output).unwrap();
+    assert_eq!(wire.len(), size);
+    assert_eq!(plan.encode(), wire);
+    assert_eq!(plan_digest(&wire), pin);
+    for manifest in contract.version.manifests() {
+        reader.verify_complete(manifest).unwrap();
+    }
+    for (group, claims) in plan.chunks().iter().zip(&request.funding_operations) {
+        for (slot, claim) in group.slots().iter().zip(claims) {
+            reader.verify_complete(slot.manifest()).unwrap();
+            assert_eq!(slot.owner().funding_operation, *claim);
+            assert_eq!(slot.owner().original_operation, request.operation);
+        }
+    }
+    assert_eq!(
+        CellRetainedShardPlanV1::cached_codeword_prefix(
+            &mut catalog,
+            &reader,
+            request.clone(),
+            deadline()
+        )
+        .unwrap(),
+        n
+    );
+    assert_eq!(catalog.anchor(deadline()).unwrap(), anchor);
+    drop(reader);
+    let reopened = capacity_cache(&path);
+    let changes = reopened.resume_test_changes().unwrap();
+    let other = dir.path().join("other.crp1");
+    let mut repeat = Import28 {
+        start: Instant::now(),
+        end: deadline(),
+        marks: Vec::new(),
+        counts: [0; 18],
+    };
+    assert!(matches!(
+        CellRetainedShardPlanFileV1::create_private30(
+            &other,
+            &mut catalog,
+            &reopened,
+            request,
+            &mut repeat,
+        ),
+        Err(CellErrorV1::Invalid("cold28 target not empty"))
+    ));
+    assert!(!other.exists());
+    assert!(repeat.marks.is_empty());
+    assert_eq!(reopened.resume_test_changes().unwrap(), changes);
+    assert_eq!(reopened.cache_usage().unwrap(), usage);
+    eprintln!("PRIVATE30_DONE n={n} size={size} pin={pin:02x?} prefix={n} nonempty_refused=true");
+}

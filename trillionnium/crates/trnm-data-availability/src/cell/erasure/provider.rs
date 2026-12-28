@@ -752,3 +752,21 @@ fn check_descriptor_identity(path: &Path, file: &File) -> CellResultV1<()> {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(all(test, target_os = "linux"))]
+impl CellRs46ShardProviderV1 {
+    pub(super) fn cache_scratch30(
+        shards: &[(&CellRs46ShardContractV1, CellDigestV1, &[u8]); CELL_RS46_TOTAL_SHARDS_V1],
+        cache: &crate::cell::store::Scratch30,
+        deadline: Instant,
+    ) -> CellResultV1<()> {
+        let manifests = Self::checked_cache_manifests(shards, deadline)?;
+        let entries: Vec<_> = shards
+            .iter()
+            .zip(&manifests)
+            .map(|((_, _, wire), (pinned, manifest))| (*pinned, manifest.as_slice(), *wire))
+            .collect();
+        cache.stage30(&entries, Some(deadline))?;
+        check(deadline)
+    }
+}

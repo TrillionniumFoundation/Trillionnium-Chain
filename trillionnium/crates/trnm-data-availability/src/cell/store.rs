@@ -1211,3 +1211,309 @@ impl CellStoreV1 {
         Ok(())
     }
 }
+
+// No filename constructor or shared connection. This owner is consumed by import.
+#[cfg(all(test, target_os = "linux"))]
+pub(super) struct Scratch30 {
+    initial_changes: u64,
+    connection: Connection,
+    config: super::CellCacheConfigV4,
+}
+
+#[cfg(all(test, target_os = "linux"))]
+impl Scratch30 {
+    pub(super) fn new(target: &CellStoreV1) -> CellResultV1<Self> {
+        let config = super::CellCacheConfigV4 {
+            max_database_bytes: target.config.max_database_bytes.min(8 << 20),
+            max_logical_bytes: target.config.max_logical_bytes.min(8 << 20),
+            max_chunk_rows: target.config.max_chunk_rows.min(896),
+            max_manifest_rows: target.config.max_manifest_rows.min(896),
+        };
+        let connection = super::cache_budget::scratch30(config)?;
+        // The private connection has already inserted the quota singleton.
+        // Match the durable fixture's baseline immediately after initialization.
+        let (initial_changes, quota, logical, chunks, manifests): (u64, u64, u64, u64, u64) =
+            connection.query_row(
+                "SELECT total_changes(),singleton,used_bytes,chunk_rows,manifest_rows
+                 FROM cell_cache_quota_v4 WHERE singleton=1",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
+            )?;
+        assert_eq!(
+            (initial_changes, quota, logical, chunks, manifests),
+            (1, 1, 0, 0, 0)
+        );
+        Ok(Self {
+            initial_changes,
+            connection,
+            config,
+        })
+    }
+
+    fn write_with_deadline<T>(
+        &self,
+        deadline: Option<Instant>,
+        work: impl FnOnce(&Connection) -> CellResultV1<T>,
+    ) -> CellResultV1<T> {
+        let end = deadline
+            .ok_or(CellErrorV1::Invalid("scratch30 deadline"))?
+            .min(Instant::now() + super::cache_wal::WRITER_BUDGET);
+        super::cache_wal::remaining(end)?;
+        let tx = rusqlite::Transaction::new_unchecked(
+            &self.connection,
+            rusqlite::TransactionBehavior::Immediate,
+        )?;
+        let value = work(&tx)?;
+        super::cache_wal::remaining(end)?;
+        tx.commit()?;
+        super::cache_wal::remaining(end)?;
+        Ok(value)
+    }
+
+    pub(super) fn transfer(
+        self,
+        target: &CellStoreV1,
+        all: &[&CellManifestV1],
+        log: &mut Import28,
+    ) -> CellResultV1<()> {
+        check_data_deadline(Some(log.end))?;
+        require(!all.is_empty() && all.len() <= 896, "scratch30 references")?;
+        let mut total = 0u64;
+        let mut chunks = 0;
+        for &m in all {
+            check_data_deadline(Some(log.end))?;
+            m.validate()?;
+            chunks += m.chunks().len();
+            require(chunks <= 896, "scratch30 chunk references")?;
+            let tuples = (1 + m.chunks().len()) * std::mem::size_of::<(CellDigestV1, Vec<u8>)>();
+            total = total
+                .checked_add(m.size())
+                .and_then(|v| v.checked_add((m.encode().capacity() + tuples) as u64))
+                .ok_or(CellErrorV1::Invalid("scratch30 transfer overflow"))?;
+            require(total <= 8 << 20, "scratch30 admitted transfer")?;
+        }
+        self.connection.pragma_update(None, "query_only", true)?;
+        let frozen: bool = self
+            .connection
+            .pragma_query_value(None, "query_only", |r| r.get(0))?;
+        require(
+            frozen && self.connection.is_autocommit(),
+            "scratch30 freeze",
+        )?;
+        let usage = super::cache_budget::audit_scratch30(&self.connection, Some(self.config))?;
+        log.counts[0] =
+            super::cache_budget::scratch_pages30(&self.connection, self.config.max_database_bytes)?;
+        log.counts[1] = self.config.max_database_bytes / 4096;
+        log.counts[2] = total;
+        let cumulative: u64 = self
+            .connection
+            .query_row("SELECT total_changes()", [], |r| r.get(0))?;
+        let incremental = cumulative
+            .checked_sub(self.initial_changes)
+            .ok_or(CellErrorV1::Invalid("scratch30 change count"))?;
+        let expected = 2 * (usage.manifest_rows + usage.chunk_rows);
+        eprintln!("PRIVATE30_COUNTER initial={} quota=1 empty=0,0,0 cumulative={cumulative} increment={incremental} expected={expected}", self.initial_changes);
+        assert_eq!(incremental, expected);
+        assert_eq!(cumulative, 1 + expected);
+        log.counts[3] = incremental;
+        log.counts[13] = usage.manifest_rows;
+        log.counts[14] = usage.chunk_rows;
+        log.counts[15] = usage.logical_bytes;
+        // The connection has already been frozen. Only the existing read-only
+        // snapshot and payload checks are used on this private view. It cannot
+        // escape, issue a write, reopen a file or act as a durable cache.
+        let view = CellStoreV1 {
+            connection: self.connection,
+            read_only: true,
+            writer_identity: None,
+            config: self.config,
+            path: PathBuf::new(),
+        };
+        log.stamp();
+        target.import_cold28(&view, all, log)?;
+        drop(view);
+        check_data_deadline(Some(log.end))
+    }
+
+    pub(super) fn chunk_with_deadline(
+        &self,
+        key: CellDigestV1,
+        deadline: Option<Instant>,
+    ) -> CellResultV1<Option<Vec<u8>>> {
+        check_data_deadline(deadline)?;
+        let value: Option<Vec<u8>> = self
+            .connection
+            .query_row(
+                "SELECT bytes FROM cell_chunks_v1 WHERE hash=?1 AND length(bytes) BETWEEN 1 AND ?2",
+                params![key.as_slice(), MAX_CHUNK_BYTES],
+                |r| r.get(0),
+            )
+            .optional()?;
+        if let Some(bytes) = &value {
+            require(
+                <[u8; 32]>::from(Sha256::digest(bytes)) == key,
+                "scratch30 chunk digest",
+            )?;
+        }
+        check_data_deadline(deadline)?;
+        Ok(value)
+    }
+
+    pub(super) fn put_chunk_batch_with_deadline(
+        &self,
+        chunks: &[(&CellChunkV1, &[u8])],
+        deadline: Option<Instant>,
+    ) -> CellResultV1<()> {
+        self.write_chunk_batch(chunks, None, deadline)
+    }
+
+    pub(super) fn put_retained_prefix_with_deadline(
+        &self,
+        manifest: &CellManifestV1,
+        chunks: &[(&CellChunkV1, &[u8])],
+        deadline: Instant,
+    ) -> CellResultV1<()> {
+        self.write_chunk_batch(chunks, Some(manifest), Some(deadline))
+    }
+
+    fn write_chunk_batch(
+        &self,
+        chunks: &[(&CellChunkV1, &[u8])],
+        prefix: Option<&CellManifestV1>,
+        deadline: Option<Instant>,
+    ) -> CellResultV1<()> {
+        require(
+            !chunks.is_empty() && chunks.len() <= MAX_CHUNK_COMMIT_BATCH,
+            "chunk commit batch bound",
+        )?;
+        // Reject a malformed member before changing even the first cache row.
+        // Per-chunk lengths also bound this batch by 8 * MAX_CHUNK_BYTES.
+        for (expected, bytes) in chunks {
+            verify_chunk_with_deadline(expected, bytes, deadline)?;
+        }
+        let staged = if let Some(manifest) = prefix {
+            check_data_deadline(deadline)?;
+            let pin = manifest.id();
+            let wire = manifest.encode();
+            let decoded = CellManifestV1::decode(&wire)?;
+            require(decoded.id() == pin, "manifest digest")?;
+            let ordered = chunks.iter().map(|(expected, _)| *expected);
+            require(
+                ordered.eq(decoded.chunks().iter().take(chunks.len())),
+                "retained manifest chunk prefix",
+            )?;
+            // Each verified member is at most 4 MiB and the count is at most
+            // eight. Include the manifest wire in the original byte ceiling.
+            let payload: usize = chunks.iter().map(|(_, bytes)| bytes.len()).sum();
+            require(
+                wire.len() + payload <= MAX_CHUNK_COMMIT_BATCH * MAX_CHUNK_BYTES as usize,
+                "retained cache batch bytes",
+            )?;
+            check_data_deadline(deadline)?;
+            Some((pin, wire))
+        } else {
+            None
+        };
+        self.write_with_deadline(deadline, |transaction| {
+            if let Some((pin, wire)) = &staged {
+                require(
+                    transaction.execute(
+                        "INSERT INTO cell_manifests_v1(id, wire) VALUES (?1, ?2)
+                         ON CONFLICT(id) DO UPDATE SET wire = excluded.wire",
+                        params![pin.as_slice(), wire.as_slice()],
+                    )? == 1,
+                    "cache manifest write",
+                )?;
+            }
+            {
+                let mut statement = transaction.prepare_cached(
+                    "INSERT INTO cell_chunks_v1(hash, bytes) VALUES (?1, ?2)
+                 ON CONFLICT(hash) DO UPDATE SET bytes = excluded.bytes",
+                )?;
+                for (expected, bytes) in chunks {
+                    require(
+                        statement.execute(params![expected.sha256.as_slice(), bytes])? == 1,
+                        "cache chunk write",
+                    )?;
+                }
+            }
+            // synchronous=FULL is unchanged. No network operation or wait occurs
+            // inside this transaction; a failure rolls back this batch only.
+            Ok(())
+        })
+    }
+
+    pub(super) fn verify_complete_until(
+        &self,
+        manifest: &CellManifestV1,
+        deadline: Instant,
+    ) -> CellResultV1<()> {
+        self.write_verified(manifest, &mut std::io::sink(), Some(deadline))
+    }
+
+    fn write_verified(
+        &self,
+        manifest: &CellManifestV1,
+        writer: &mut impl Write,
+        deadline: Option<Instant>,
+    ) -> CellResultV1<()> {
+        manifest.validate()?;
+        let mut full = Sha256::new();
+        let mut total = 0_u64;
+        for expected in manifest.chunks() {
+            require(
+                deadline.is_none_or(|end| Instant::now() <= end),
+                "verification deadline",
+            )?;
+            let bytes = self
+                .chunk_with_deadline(expected.sha256, deadline)?
+                .ok_or(CellErrorV1::Unavailable)?;
+            // chunk() just hashed these actual bytes against expected.sha256.
+            // Retain the manifest's length relation and the ordered payload
+            // hash without hashing the same immutable buffer a second time.
+            verify_chunk_length(expected, &bytes)?;
+            full.update(&bytes);
+            check_data_deadline(deadline)?;
+            total += bytes.len() as u64;
+            writer.write_all(&bytes)?;
+            check_data_deadline(deadline)?;
+        }
+        require(
+            total == manifest.size()
+                && <[u8; 32]>::from(full.finalize()) == manifest.payload_sha256(),
+            "complete payload digest",
+        )
+    }
+
+    pub(super) fn stage30(
+        &self,
+        cells: &[(CellDigestV1, &[u8], &[u8])],
+        deadline: Option<Instant>,
+    ) -> CellResultV1<()> {
+        let manifests = CellStoreV1::checked_single_chunk_cells(cells, deadline)?;
+        self.write_with_deadline(deadline, |transaction| {
+            let mut write_manifest = transaction.prepare_cached(
+                "INSERT INTO cell_manifests_v1(id, wire) VALUES (?1, ?2)
+                 ON CONFLICT(id) DO UPDATE SET wire = excluded.wire",
+            )?;
+            let mut write_chunk = transaction.prepare_cached(
+                "INSERT INTO cell_chunks_v1(hash, bytes) VALUES (?1, ?2)
+                 ON CONFLICT(hash) DO UPDATE SET bytes = excluded.bytes",
+            )?;
+            for ((pinned, wire, payload), manifest) in cells.iter().zip(&manifests) {
+                check_data_deadline(deadline)?;
+                require(
+                    write_manifest.execute(params![pinned.as_slice(), wire])? == 1,
+                    "cache manifest write",
+                )?;
+                require(
+                    write_chunk
+                        .execute(params![manifest.chunks()[0].sha256.as_slice(), payload])?
+                        == 1,
+                    "cache chunk write",
+                )?;
+            }
+            Ok(())
+        })
+    }
+}

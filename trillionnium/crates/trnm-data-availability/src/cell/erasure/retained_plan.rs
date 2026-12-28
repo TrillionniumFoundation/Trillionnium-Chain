@@ -703,3 +703,160 @@ fn commitment(wire: &[u8]) -> CellDigestV1 {
     hash.update(wire);
     hash.finalize().into()
 }
+
+#[cfg(all(test, target_os = "linux"))]
+impl CellRetainedShardPlanV1 {
+    fn derive_scratch30(
+        catalog: &mut CellVersionRetentionStoreV3,
+        cache: &crate::cell::store::Scratch30,
+        request: CellRetainedShardPlanRequestV1,
+        deadline: Instant,
+    ) -> CellResultV1<Self> {
+        check(deadline)?;
+        require(
+            request.operation != [0; 32] && (1..=16).contains(&request.maximum_repairs_per_slot),
+            "retained shard plan original identity/repair cap",
+        )?;
+        let source = source_view(
+            catalog,
+            request.current_height,
+            request.required_until_height,
+            deadline,
+        )?;
+        require(
+            source.anchor == request.expected_catalog,
+            "retained shard plan catalog anchor",
+        )?;
+        require(
+            request.funding_operations.len() == source.chunks,
+            "retained shard plan exact funding coverage",
+        )?;
+        let mut identities = source.original_identities;
+        require(
+            identities.insert(request.operation),
+            "retained shard plan identity alias",
+        )?;
+        let mut stores = BTreeSet::new();
+        for provider in &request.providers {
+            require(
+                stores.insert(provider.store_id()?),
+                "retained shard plan provider alias",
+            )?;
+            require(
+                provider.maximum_obligations as usize >= source.chunks,
+                "retained shard plan provider history capacity",
+            )?;
+        }
+        for chunk in &request.funding_operations {
+            for funding in chunk {
+                require(
+                    *funding != [0; 32] && identities.insert(*funding),
+                    "retained shard plan original funding alias",
+                )?;
+            }
+        }
+        // Bound the entire union before any complete payload read or RS work.
+        let required_capacity = source.manifests.iter().try_fold(0_u64, |total, manifest| {
+            manifest.chunks().iter().try_fold(total, |total, chunk| {
+                let bytes = super::SHARD_HEADER_BYTES as u64 + u64::from(chunk.size).div_ceil(4);
+                total
+                    .checked_add(bytes.div_ceil(4096) * 4096)
+                    .ok_or(CellErrorV1::Invalid(
+                        "retained shard plan capacity overflow",
+                    ))
+            })
+        })?;
+        for provider in &request.providers {
+            require(
+                required_capacity <= provider.capacity_bytes,
+                "retained shard plan provider physical capacity",
+            )?;
+        }
+        for root in &source.roots {
+            check(deadline)?;
+            catalog.populate_scratch30(root.operation, cache, deadline)?;
+        }
+        let mut chunks = Vec::with_capacity(source.chunks);
+        for manifest in &source.manifests {
+            check(deadline)?;
+            let pinned =
+                CellRs46ManifestBindingV1::new(manifest, manifest.id(), manifest.context())?;
+            for (index, chunk) in manifest.chunks().iter().enumerate() {
+                check(deadline)?;
+                let binding = pinned.chunk(index as u32)?;
+                let bytes = cache
+                    .chunk_with_deadline(chunk.sha256, Some(deadline))?
+                    .ok_or(CellErrorV1::Unavailable)?;
+                let (codeword, shards) =
+                    CellRs46CodewordV1::from_verified_chunk_with_shards(&binding, &bytes)?;
+                let placement = CellRs46PlacementPolicyV1 {
+                    codeword: codeword.id(),
+                    placements: std::array::from_fn(|slot| {
+                        request.providers[slot].placement.clone()
+                    }),
+                };
+                let placement_id = placement.id()?;
+                let wires = shards.map(|shard| shard.encode());
+                let mut slots = Vec::with_capacity(6);
+                for (slot, wire) in wires.iter().enumerate() {
+                    check(deadline)?;
+                    let provider = &request.providers[slot];
+                    let contract = CellRs46ShardContractV1::from_verified_shard(
+                        CellRs46ShardOwnerV1 {
+                            original_operation: request.operation,
+                            provider_store: provider.store_id()?,
+                            owner_generation: provider.owner_generation,
+                            funding_operation: request.funding_operations[chunks.len()][slot],
+                            codeword: codeword.id(),
+                            placement: placement_id,
+                            slot: slot as u8,
+                            context: manifest.context().clone(),
+                            retain_from_height: request.current_height,
+                            retain_until_height: request.required_until_height,
+                            maximum_repair_bytes: (wire.len() as u64)
+                                .checked_mul(u64::from(request.maximum_repairs_per_slot))
+                                .ok_or(CellErrorV1::Invalid(
+                                    "retained shard plan repair overflow",
+                                ))?,
+                        },
+                        &binding,
+                        &codeword,
+                        &placement,
+                        wire,
+                    )?;
+                    slots.push(contract);
+                }
+                let slots: [CellRs46ShardContractV1; 6] = slots
+                    .try_into()
+                    .map_err(|_| CellErrorV1::Invalid("retained shard plan slots"))?;
+                let staged = std::array::from_fn(|slot| {
+                    let contract = &slots[slot];
+                    (contract, contract.operation(), wires[slot].as_slice())
+                });
+                CellRs46ShardProviderV1::cache_scratch30(&staged, cache, deadline)?;
+                chunks.push(CellRetainedShardChunkV1 {
+                    manifest: pinned.manifest_id(),
+                    index: index as u32,
+                    slots,
+                });
+            }
+        }
+        let value = Self {
+            operation: request.operation,
+            store: catalog.store_id(),
+            catalog: source.anchor,
+            retained: source.retained,
+            from: request.current_height,
+            until: request.required_until_height,
+            roots: source.roots,
+            manifests: source.manifests,
+            chunks,
+        };
+        value.verify_current_catalog(catalog, request.current_height, deadline)?;
+        require(
+            value.encode().len() <= MAX_CELL_RETAINED_SHARD_PLAN_BYTES_V1,
+            "retained shard plan metadata capacity",
+        )?;
+        Ok(value)
+    }
+}

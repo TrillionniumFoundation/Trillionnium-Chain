@@ -663,3 +663,32 @@ impl CellVersionRetentionStoreV3 {
         Ok(result)
     }
 }
+
+#[cfg(all(test, target_os = "linux"))]
+impl CellVersionRetentionStoreV3 {
+    pub(in crate::cell) fn populate_scratch30(
+        &mut self,
+        operation: CellDigestV1,
+        cache: &crate::cell::store::Scratch30,
+        deadline: Instant,
+    ) -> CellResultV1<CellVersionRetentionReadbackV3> {
+        self.check(deadline)?;
+        let row = required_row(&self.catalog, &self.config, operation)?;
+        require(row.status == 1, "version retention release unavailable")?;
+        let mut objects = Vec::with_capacity(row.contract.objects.len());
+        for object in &row.contract.objects {
+            check_deadline(deadline)?;
+            require(
+                self.retention.contract(object.operation)? == *object,
+                "version retention physical contract changed",
+            )?;
+            objects.push(
+                self.retention
+                    .populate_scratch30(object.operation, cache, deadline)?,
+            );
+        }
+        let result = self.readback(&row, self.observed.get(), objects)?;
+        check_deadline(deadline)?;
+        Ok(result)
+    }
+}

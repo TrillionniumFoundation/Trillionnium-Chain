@@ -394,3 +394,57 @@ impl CellRetainedShardPlanFileV1 {
         Ok(file)
     }
 }
+
+#[cfg(all(test, target_os = "linux"))]
+impl CellRetainedShardPlanFileV1 {
+    pub(in crate::cell) fn create_private30(
+        path: &Path,
+        catalog: &mut CellVersionRetentionStoreV3,
+        target: &CellStoreV1,
+        original: CellRetainedShardPlanRequestV1,
+        log: &mut crate::cell::store::Import28,
+    ) -> CellResultV1<Self> {
+        let end = log.end;
+        check(end)?;
+        parent_path(path)?;
+        require(!path.try_exists()?, "cold28 existing output")?;
+        let initial = target.cache_usage()?;
+        require(
+            initial.manifest_rows == 0 && initial.chunk_rows == 0 && initial.logical_bytes == 0,
+            "cold28 target not empty",
+        )?;
+        let scratch = crate::cell::store::Scratch30::new(target)?;
+        log.stamp();
+        check(end)?;
+        let height = original.current_height;
+        let candidate =
+            CellRetainedShardPlanV1::derive_scratch30(catalog, &scratch, original, end)?;
+        log.stamp();
+        check(end)?;
+        let all: Vec<_> = candidate
+            .manifests()
+            .iter()
+            .chain(
+                candidate
+                    .chunks()
+                    .iter()
+                    .flat_map(|c| c.slots().iter().map(CellRs46ShardContractV1::manifest)),
+            )
+            .collect();
+        scratch.transfer(target, &all, log)?;
+        log.files(&target.path, 4)?;
+        log.stamp();
+        check(end)?;
+        target.verify_resume_cache(all.into_iter(), end)?;
+        log.stamp();
+        log.counts[16] = fs::metadata(crate::cell::cache_wal::sidecar(&target.path, "-wal"))?.len();
+        log.counts[17] = fs::metadata(&target.path)?.len();
+        candidate.verify_current_catalog(catalog, height, end)?;
+        log.stamp();
+        check(end)?;
+        let file = Self::persist(path, catalog, candidate, end)?;
+        log.stamp();
+        check(end)?;
+        Ok(file)
+    }
+}

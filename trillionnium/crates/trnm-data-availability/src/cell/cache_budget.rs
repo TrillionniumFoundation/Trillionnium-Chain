@@ -404,3 +404,139 @@ fn check_image(
     }
     Ok(())
 }
+
+// Standalone volatile staging. File-backed admission and audits remain unchanged.
+#[cfg(all(test, target_os = "linux"))]
+pub(super) fn scratch30(cfg: CellCacheConfigV4) -> CellResultV1<Connection> {
+    cfg.validate()?;
+    require(
+        cfg.max_database_bytes <= 8 << 20
+            && cfg.max_logical_bytes <= 8 << 20
+            && cfg.max_chunk_rows <= 896
+            && cfg.max_manifest_rows <= 896,
+        "scratch30 hard limits",
+    )?;
+    let mut db = Connection::open_in_memory()?;
+    db.pragma_update(None, "trusted_schema", false)?;
+    db.pragma_update(None, "temp_store", "MEMORY")?;
+    db.pragma_update(None, "page_size", 4096)?;
+    super::cache_wal::configure(&db)?;
+    let cap: u64 =
+        db.pragma_update_and_check(None, "max_page_count", cfg.max_database_bytes / 4096, |r| {
+            r.get(0)
+        })?;
+    require(
+        cap == cfg.max_database_bytes / 4096,
+        "scratch30 pager limit",
+    )?;
+    let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+    let objects = schema();
+    for kind in ["table", "trigger"] {
+        for (_, _, sql) in objects.iter().filter(|(actual, _, _)| *actual == kind) {
+            tx.execute_batch(sql)?;
+        }
+    }
+    tx.execute(
+        "INSERT INTO cell_cache_quota_v4 VALUES(1,?1,?2,?3,?4,0,0,0)",
+        params![
+            cfg.max_logical_bytes,
+            cfg.max_chunk_rows,
+            cfg.max_manifest_rows,
+            cfg.max_database_bytes
+        ],
+    )?;
+    tx.pragma_update(None, "application_id", APPLICATION_ID)?;
+    tx.pragma_update(None, "user_version", 4)?;
+    audit_scratch30(&tx, Some(cfg))?;
+    tx.commit()?;
+    Ok(db)
+}
+
+#[cfg(all(test, target_os = "linux"))]
+pub(super) fn scratch_pages30(db: &Connection, cap: u64) -> CellResultV1<u64> {
+    let mode: String = db.pragma_query_value(None, "journal_mode", |r| r.get(0))?;
+    let temp: u64 = db.pragma_query_value(None, "temp_store", |r| r.get(0))?;
+    let pages: u64 = db.pragma_query_value(None, "page_count", |r| r.get(0))?;
+    let limit: u64 = db.pragma_query_value(None, "max_page_count", |r| r.get(0))?;
+    let size: u64 = db.pragma_query_value(None, "page_size", |r| r.get(0))?;
+    require(
+        db.path().is_none_or(str::is_empty)
+            && mode == "memory"
+            && temp == 2
+            && size == 4096
+            && pages <= limit
+            && limit == cap / 4096
+            && limit <= 2048,
+        "scratch30 private memory only",
+    )?;
+    Ok(pages)
+}
+
+#[cfg(all(test, target_os = "linux"))]
+pub(super) fn audit_scratch30(
+    connection: &Connection,
+    expected: Option<CellCacheConfigV4>,
+) -> CellResultV1<CellCacheUsageV2> {
+    validate_schema(connection)?;
+    let (config, usage) = connection.query_row(
+        "SELECT max_bytes,max_chunks,max_manifests,used_bytes,chunk_rows,manifest_rows,max_database_bytes
+         FROM cell_cache_quota_v4 WHERE singleton=1",
+        [],
+        |row| {
+            Ok((
+                CellCacheConfigV4 {
+                    max_database_bytes: row.get(6)?,
+                    max_logical_bytes: row.get(0)?,
+                    max_chunk_rows: row.get(1)?,
+                    max_manifest_rows: row.get(2)?,
+                },
+                CellCacheUsageV2 {
+                    logical_bytes: row.get(3)?,
+                    chunk_rows: row.get(4)?,
+                    manifest_rows: row.get(5)?,
+                },
+            ))
+        },
+    )?;
+    config.validate()?;
+    scratch_pages30(connection, config.max_database_bytes)?;
+    require(
+        expected.is_none_or(|value| value == config),
+        "cache configuration differs",
+    )?;
+    let mut logical = 0_u64;
+    for (table, data, limit, rows) in [
+        (
+            "cell_chunks_v1",
+            "bytes",
+            config.max_chunk_rows,
+            usage.chunk_rows,
+        ),
+        (
+            "cell_manifests_v1",
+            "wire",
+            config.max_manifest_rows,
+            usage.manifest_rows,
+        ),
+    ] {
+        // Read at most cap+1 identities, without copying the stored BLOBs into
+        // Rust. A malformed oversized catalog is refused, never repaired/reset.
+        let (count, bytes): (u64, u64) = connection.query_row(
+            &format!(
+                "SELECT count(*),coalesce(sum(length({data})+32),0)
+             FROM (SELECT {data} FROM {table} LIMIT ?1)"
+            ),
+            [limit + 1],
+            |row| Ok((row.get(0)?, row.get(1)?)),
+        )?;
+        require(count <= limit && count == rows, "cache row accounting")?;
+        logical = logical
+            .checked_add(bytes)
+            .ok_or(super::CellErrorV1::Invalid("cache accounting overflow"))?;
+    }
+    require(
+        logical == usage.logical_bytes && logical <= config.max_logical_bytes,
+        "cache byte accounting",
+    )?;
+    Ok(usage)
+}

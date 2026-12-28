@@ -2027,3 +2027,48 @@ fn check_deadline(deadline: Instant) -> CellResultV1<()> {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(all(test, target_os = "linux"))]
+impl CellRetentionStoreV1 {
+    pub(in crate::cell) fn populate_scratch30(
+        &mut self,
+        operation: CellDigestV1,
+        cache: &crate::cell::store::Scratch30,
+        deadline: Instant,
+    ) -> CellResultV1<CellRetentionReadbackV1> {
+        let row = self.required_row(operation)?;
+        require(row.status == 1, "retention unavailable")?;
+        self.verify_payload(&row, deadline)?;
+        self.arena.seek(SeekFrom::Start(row.offset))?;
+        // required_row validates chunk_bytes and every actual chunk length.
+        // Bound buffered payloads by the existing maximum chunk size, and each
+        // transaction by the store's existing member limit before the writer.
+        // The private stage is discarded on error.
+        let batch_len = MAX_CHUNK_COMMIT_BATCH
+            .min((MAX_CHUNK_BYTES / row.contract.manifest.chunk_bytes()) as usize);
+        let manifest = &row.contract.manifest;
+        for (index, chunks) in manifest.chunks().chunks(batch_len).enumerate() {
+            let mut payloads = Vec::with_capacity(chunks.len());
+            for chunk in chunks {
+                check_deadline(deadline)?;
+                let mut bytes = vec![0; chunk.size as usize];
+                self.arena.read_exact(&mut bytes)?;
+                payloads.push(bytes);
+            }
+            let batch: Vec<_> = chunks
+                .iter()
+                .zip(&payloads)
+                .map(|(chunk, bytes)| (chunk, bytes.as_slice()))
+                .collect();
+            if index == 0 {
+                // There is no useful manifest-only cache prefix on failure.
+                // Retention state and all later batch boundaries stay intact.
+                cache.put_retained_prefix_with_deadline(manifest, &batch, deadline)?;
+            } else {
+                cache.put_chunk_batch_with_deadline(&batch, Some(deadline))?;
+            }
+        }
+        cache.verify_complete_until(&row.contract.manifest, deadline)?;
+        self.readback(&row)
+    }
+}
