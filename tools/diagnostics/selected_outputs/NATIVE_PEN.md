@@ -24,7 +24,7 @@ cargo +1.96.0 test --manifest-path "$manifest" --offline --locked --test native_
 cargo +1.96.0 clippy --manifest-path "$manifest" --offline --locked --test native_pen --no-deps -- -D warnings
 ```
 
-The staging tool checks the loader, regenerates the 264-entry inputs, adds a separate target in the disposable tree and reports the identity of all 278 entries. The staging folder, copied loader and build artifacts must stay private. The model files are read at run time. There is no bundled loader, sample data, weight file, training command or automatic download.
+The staging tool checks the loader, regenerates the 264-entry inputs, adds a separate target in the disposable tree and reports the identity of all 286 entries. The staging folder, copied loader and build artifacts must stay private. The model files are read at run time. There is no bundled loader, sample data, weight file, training command or automatic download.
 
 ## Input and operation contracts
 
@@ -113,3 +113,13 @@ The local PNM2 header contains the operation, publication pin, registry context 
 | 4 | 6,554 | 6,553 | 133 |
 
 In the fixed replay the 15 child inputs total 68,342 bytes. Revision dbb3e680 passed the entire packet on all three calls and compared all returned bytes directly. Its total was 267,336 bytes. All nine receipt tuples agree between the two runs. The new comparison of resident members relies on the standard TRC1 digest and the store's own readback checks. The counts exclude child responses, storage I/O, process startup and network traffic. They do not measure execution speed.
+
+## Development inference receipt
+
+The test also projects the checkout's contract_wire.py, inference_receipt.py and four pinned development configuration files. The sources are under formal/pon-nakamoto-v1 and config/pon. The two adapters observe.rs and observe.py run inside the private tree. Use the same setup and test command above.
+
+For each of the four new-generation batches a local encoder consumes 128 feature bytes and the released 984-byte result. It never receives labels. A separate process compares the canonical inference receipt against the fixture parameters and independently supplied input and output digests. The Rust caller derives those digests from the original feature coordinates and the direct-load result. Both processes use the same Python reference implementation and development configuration. They share the same local operator.
+
+Every LOCAL_USE line identifies one batch, the full TCV2 content pin, current registry head, input and output digests, encoded length, checked receipt digest and row count. Three distinct model pins occur across four releases. Releases one and four reuse the same content and outputs with different generation numbers, heads and requests. Only the four fresh batches are counted. The overlapping batches, the cold read and the suppressed output contribute no service units to this experiment.
+
+The model and request fields use experiment-specific encodings. Provider and quota identifiers are reserved locally for this fixture. A generation number is used once per simulated provider run. The eight units count input rows. They are unrelated to the TRC1 request counts. No receipt is signed, presented for payment or submitted to a ledger. The test exercises format compatibility and local result accounting. It confers no work credit, evaluation approval, external consumption or authority.

@@ -80,7 +80,13 @@ impl Reader {
         }
     }
 
-    pub fn publish(&mut self, generation: u64, loaded: Loaded, native: &[u8; 10664]) {
+    pub fn publish(
+        &mut self,
+        release: crate::observe::Release,
+        loaded: Loaded,
+        native: &[u8; 10664],
+    ) {
+        let generation = u64::from(release.generation);
         let expected = reference(native);
         let slot = &self.slot;
         let switch = || {
@@ -92,8 +98,9 @@ impl Reader {
                 "SELECT_NEW generation={generation} combined={:x}",
                 Sha256::digest(&new.value)
             );
+            new.value
         };
-        if let Some(old) = &self.previous {
+        let delivered = if let Some(old) = &self.previous {
             thread::scope(|scope| {
                 let (paused, ready) = mpsc::sync_channel(1);
                 let (resume, wait) = mpsc::sync_channel(1);
@@ -107,7 +114,7 @@ impl Reader {
                     .unwrap()
                 });
                 ready.recv_timeout(LIMIT).unwrap();
-                switch();
+                let delivered = switch();
                 resume.send(()).unwrap();
                 let held = earlier.join().unwrap();
                 assert_eq!(held.generation + 1, generation);
@@ -117,10 +124,12 @@ impl Reader {
                     held.generation,
                     Sha256::digest(&held.value)
                 );
-            });
+                delivered
+            })
         } else {
-            switch();
-        }
+            switch()
+        };
+        release.compare(&delivered, &expected);
         self.previous = Some(expected);
     }
 

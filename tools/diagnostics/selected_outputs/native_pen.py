@@ -98,6 +98,8 @@ def project(base, donor, loader, calibration, meter, dest):
             "revoke.rs": withdrawal((tests / "durable_revocation.rs").read_text("utf8")).encode(),
             "main.rs": (stage.HERE / "pen_replay.rs").read_bytes(),
             "frozen.rs": code,
+            "observe.py": (stage.HERE / "observe.py").read_bytes(),
+            "observe.rs": (stage.HERE / "observe.rs").read_bytes(),
             "meter.py": (stage.HERE / "meter.py").read_bytes(),
             "meter.rs": (stage.HERE / "meter.rs").read_bytes(),
             "reopen.rs": (stage.HERE / "reopen.rs").read_bytes(),
@@ -117,9 +119,21 @@ def project(base, donor, loader, calibration, meter, dest):
             data = (meter / name).read_bytes()
             stage.need(stage.digest(data) == pin, "unexpected local meter dependency")
             content[name] = data
+        for name, pin in [
+            ("formal/pon-nakamoto-v1/contract_wire.py", "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6"),
+            ("formal/pon-nakamoto-v1/inference_receipt.py", "25eb9504d99f3e555c7d7adad8e7f6d5b2ad160b19b8576035d18b521c64bd76"),
+            ("config/pon/ledger-v1.json", "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a"),
+            ("config/pon/work-profile-v1.json", "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880"),
+            ("config/pon/model-family-v1.json", "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1"),
+            ("config/pon/devnet-v1.json", "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4"),
+        ]:
+            data = (stage.HERE.parents[2] / name).read_bytes()
+            stage.need(stage.digest(data) == pin, "unexpected development reference")
+            content["reference/" + name] = data
         manifest = root / PROFILE
         before = manifest.read_bytes()
         for name, data in content.items():
+            (folder / name).parent.mkdir(parents=True, exist_ok=True)
             with (folder / name).open("xb") as f:
                 f.write(data)
             stage.need((folder / name).read_bytes() == data, "target readback")
@@ -127,7 +141,7 @@ def project(base, donor, loader, calibration, meter, dest):
             f.write(TARGET.encode())
         stage.need(manifest.read_bytes() == before + TARGET.encode(), "manifest readback")
         files = stage.inventory(root)
-        stage.need(len(files) == 278, "unexpected file count")
+        stage.need(len(files) == 286, "unexpected file count")
         result.update(replay_files=len(files), replay_sha256=stage.identity(files))
         dest.mkdir(mode=0o700)
         root.replace(dest)

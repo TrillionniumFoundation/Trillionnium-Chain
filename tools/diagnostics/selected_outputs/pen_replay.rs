@@ -4,6 +4,7 @@ mod common;
 mod frozen;
 mod inflight;
 mod meter;
+mod observe;
 mod reopen;
 mod selection;
 mod tail_v1;
@@ -311,7 +312,12 @@ fn pen_phase_calibrated_on_packed_readout() {
         let target = CellStoreV1::open(&database, cache_config()).unwrap();
         let (current, received) =
             pen_transaction(&cells, &registry, &item, op, &target, native, &mut meter);
-        reader.publish(u64::from(op), received, native);
+        let release = observe::Release {
+            generation: op,
+            pin: cells.plan.content().commitment(),
+            head: item.head.witness.head_digest.into_array(),
+        };
+        reader.publish(release, received, native);
         totals.push(current);
         drop(target);
         if op == 3 {
