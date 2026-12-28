@@ -457,6 +457,77 @@ impl CellStoreV1 {
         Ok(true)
     }
 
+    /// Verify the supplied complete originals or the final CRP1 union in a
+    /// single admitted IMMEDIATE transaction. No payload staging, cache repair,
+    /// catalog access or RS encoding is performed while holding the writer.
+    /// A slow full scan can still fail under the original local writer cap.
+    pub(super) fn verify_resume_cache<'a>(
+        &self,
+        manifests: impl Iterator<Item = &'a CellManifestV1>,
+        deadline: Instant,
+    ) -> CellResultV1<()> {
+        let until = deadline.min(Instant::now() + super::cache_wal::WRITER_BUDGET);
+        self.write_with_deadline(Some(until), |transaction| {
+            let mut manifest_present = transaction.prepare_cached(
+                "SELECT EXISTS(SELECT 1 FROM cell_manifests_v1 WHERE id = ?1 AND wire = ?2)",
+            )?;
+            let mut read = transaction.prepare_cached(
+                "SELECT CASE WHEN length(bytes) = ?2 THEN bytes END
+                 FROM cell_chunks_v1 WHERE hash = ?1",
+            )?;
+            for manifest in manifests {
+                super::cache_wal::remaining(until)?;
+                manifest.validate()?;
+                let present: bool = manifest_present.query_row(
+                    params![manifest.id().as_slice(), manifest.encode()],
+                    |row| row.get(0),
+                )?;
+                if !present {
+                    return Err(CellErrorV1::Unavailable);
+                }
+                let mut full = Sha256::new();
+                let mut total = 0_u64;
+                for expected in manifest.chunks() {
+                    super::cache_wal::remaining(until)?;
+                    let bytes: Vec<u8> = read
+                        .query_row(
+                            params![expected.sha256.as_slice(), i64::from(expected.size)],
+                            |row| row.get::<_, Option<Vec<u8>>>(0),
+                        )
+                        .optional()?
+                        .flatten()
+                        .ok_or(CellErrorV1::Unavailable)?;
+                    verify_chunk_with_deadline(expected, &bytes, Some(until))?;
+                    full.update(&bytes);
+                    total += bytes.len() as u64;
+                }
+                require(
+                    total == manifest.size()
+                        && <[u8; 32]>::from(full.finalize()) == manifest.payload_sha256(),
+                    "complete payload digest",
+                )?;
+            }
+            super::cache_wal::remaining(until)?;
+            Ok(())
+        })
+    }
+
+    #[cfg(test)]
+    pub(super) fn resume_test_changes(&self) -> CellResultV1<i64> {
+        Ok(self
+            .connection
+            .query_row("SELECT total_changes()", [], |row| row.get(0))?)
+    }
+
+    pub(super) fn resume_codeword(
+        &self,
+        cells: &[(CellDigestV1, &[u8], &[u8])],
+        deadline: Instant,
+    ) -> CellResultV1<bool> {
+        require(cells.len() == 6, "resume requires one complete codeword")?;
+        self.stage_single_chunk_cells::<true>(cells, Some(deadline))
+    }
+
     /// Atomically cache a bounded set of complete single-chunk cells. All
     /// manifest pins and full payloads are checked before taking the writer
     /// permit; a later member or quota failure cannot publish a prefix.
@@ -465,8 +536,43 @@ impl CellStoreV1 {
         cells: &[(CellDigestV1, &[u8], &[u8])],
         deadline: Option<Instant>,
     ) -> CellResultV1<()> {
+        self.stage_single_chunk_cells::<false>(cells, deadline)
+            .map(|_| ())
+    }
+
+    fn stage_single_chunk_cells<const REUSE: bool>(
+        &self,
+        cells: &[(CellDigestV1, &[u8], &[u8])],
+        deadline: Option<Instant>,
+    ) -> CellResultV1<bool> {
         let manifests = Self::checked_single_chunk_cells(cells, deadline)?;
         self.write_with_deadline(deadline, |transaction| {
+            if REUSE {
+                let mut equal = transaction.prepare_cached(
+                    "SELECT EXISTS(SELECT 1 FROM cell_manifests_v1 AS m, cell_chunks_v1 AS c
+                     WHERE m.id = ?1 AND c.hash = ?2 AND m.wire = ?3 AND c.bytes = ?4)",
+                )?;
+                let mut all = true;
+                for ((pinned, wire, payload), manifest) in cells.iter().zip(&manifests) {
+                    check_data_deadline(deadline)?;
+                    let same: bool = equal.query_row(
+                        params![
+                            pinned.as_slice(),
+                            manifest.chunks()[0].sha256.as_slice(),
+                            wire,
+                            payload,
+                        ],
+                        |row| row.get(0),
+                    )?;
+                    all &= same;
+                    check_data_deadline(deadline)?;
+                }
+                if all {
+                    return Ok(true);
+                }
+                // Drop the reader, retain the same transaction and replace
+                // the whole six-slot group through the ordinary batch body.
+            }
             let mut write_manifest = transaction.prepare_cached(
                 "INSERT INTO cell_manifests_v1(id, wire) VALUES (?1, ?2)
                  ON CONFLICT(id) DO UPDATE SET wire = excluded.wire",
@@ -492,7 +598,7 @@ impl CellStoreV1 {
             // The shared writer retains the original five-second cap, checks
             // the caller's absolute deadline before COMMIT and does not wait
             // for network or payload construction while holding the writer.
-            Ok(())
+            Ok(false)
         })
     }
 

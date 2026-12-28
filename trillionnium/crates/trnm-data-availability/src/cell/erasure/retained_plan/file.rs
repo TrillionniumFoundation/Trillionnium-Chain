@@ -31,6 +31,45 @@ impl CellRetainedShardPlanFileV1 {
     ) -> CellResultV1<Self> {
         check(deadline)?;
         let plan = CellRetainedShardPlanV1::build(catalog, cache, request, deadline)?;
+        Self::persist(path, catalog, plan, deadline)
+    }
+
+    /// Explicit, separately admitted creation attempt for an unpublished plan.
+    /// The owner must retain the exact original request, including the catalog
+    /// anchor and all funding identities. The disposable cache cannot attest to
+    /// an earlier request, pay, renew a deadline, or authorize provider work.
+    ///
+    /// All original sources must be cached. Recheck their live TCA3 custody,
+    /// prepare missing six-slot groups, then verify the complete local cache in
+    /// one final transaction. An existing output still needs open and its pin.
+    /// The returned count is the number of complete groups reused, not a cursor.
+    pub fn resume_from_cached_sources(
+        path: &Path,
+        catalog: &mut CellVersionRetentionStoreV3,
+        cache: &CellStoreV1,
+        request: CellRetainedShardPlanRequestV1,
+        deadline: Instant,
+    ) -> CellResultV1<(Self, usize)> {
+        check(deadline)?;
+        parent_path(path)?;
+        match fs::symlink_metadata(path) {
+            Ok(_) => return Err(CellErrorV1::Invalid("retained shard plan already exists")),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(error.into()),
+        }
+        let (plan, reused) =
+            CellRetainedShardPlanV1::derive::<false, true>(catalog, cache, request, deadline)?;
+        check(deadline)?;
+        let owner = Self::persist(path, catalog, plan, deadline)?;
+        Ok((owner, reused))
+    }
+
+    fn persist(
+        path: &Path,
+        catalog: &CellVersionRetentionStoreV3,
+        plan: CellRetainedShardPlanV1,
+        deadline: Instant,
+    ) -> CellResultV1<Self> {
         let wire = plan.encode();
         let expected = commitment(&wire);
         let parent_path = parent_path(path)?;

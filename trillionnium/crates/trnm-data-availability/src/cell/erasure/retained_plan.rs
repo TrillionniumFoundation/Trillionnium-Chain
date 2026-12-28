@@ -245,7 +245,7 @@ impl CellRetainedShardPlanV1 {
         request: CellRetainedShardPlanRequestV1,
         deadline: Instant,
     ) -> CellResultV1<Self> {
-        Self::derive::<false>(catalog, cache, request, deadline).map(|(plan, _)| plan)
+        Self::derive::<false, false>(catalog, cache, request, deadline).map(|(plan, _)| plan)
     }
 
     /// Count complete consecutive six-slot groups in one existing read-only
@@ -264,12 +264,12 @@ impl CellRetainedShardPlanV1 {
         request: CellRetainedShardPlanRequestV1,
         deadline: Instant,
     ) -> CellResultV1<usize> {
-        let (_, prefix) = Self::derive::<true>(catalog, cache, request, deadline)?;
+        let (_, prefix) = Self::derive::<true, false>(catalog, cache, request, deadline)?;
         check(deadline)?;
         Ok(prefix)
     }
 
-    fn derive<const OBSERVE: bool>(
+    fn derive<const OBSERVE: bool, const RESUME: bool>(
         catalog: &mut CellVersionRetentionStoreV3,
         cache: &CellStoreV1,
         request: CellRetainedShardPlanRequestV1,
@@ -337,18 +337,22 @@ impl CellRetainedShardPlanV1 {
         }
         for root in &source.roots {
             check(deadline)?;
-            if OBSERVE {
+            if OBSERVE || RESUME {
                 catalog.verify_version(root.operation, deadline)?;
             } else {
                 catalog.populate_cache(root.operation, cache, deadline)?;
             }
+        }
+        if RESUME {
+            // Refuse missing originals before any new group is admitted.
+            cache.verify_resume_cache(source.manifests.iter(), deadline)?;
         }
         let snapshot = if OBSERVE {
             Some(cache.codeword_snapshot(deadline)?)
         } else {
             None
         };
-        let mut prefix = 0;
+        let mut confirmed = 0;
         let mut chunks = Vec::with_capacity(source.chunks);
         for manifest in &source.manifests {
             check(deadline)?;
@@ -414,12 +418,16 @@ impl CellRetainedShardPlanV1 {
                     (contract, contract.operation(), wires[slot].as_slice())
                 });
                 if OBSERVE {
-                    if prefix == chunks.len()
+                    if confirmed == chunks.len()
                         && CellRs46ShardProviderV1::cached_shard_batch_matches(
                             &staged, cache, deadline,
                         )?
                     {
-                        prefix += 1;
+                        confirmed += 1;
+                    }
+                } else if RESUME {
+                    if CellRs46ShardProviderV1::resume_shard_batch(&staged, cache, deadline)? {
+                        confirmed += 1;
                     }
                 } else {
                     CellRs46ShardProviderV1::cache_shard_batch(&staged, cache, deadline)?;
@@ -446,12 +454,21 @@ impl CellRetainedShardPlanV1 {
             manifests: source.manifests,
             chunks,
         };
+        if RESUME {
+            // No count authorizes publication. Fence pending WAL, then verify
+            // all originals and every derived CRS1 manifest in a single view.
+            let slots = value
+                .chunks
+                .iter()
+                .flat_map(|chunk| chunk.slots.iter().map(CellRs46ShardContractV1::manifest));
+            cache.verify_resume_cache(value.manifests.iter().chain(slots), deadline)?;
+        }
         value.verify_current_catalog(catalog, request.current_height, deadline)?;
         require(
             value.encode().len() <= MAX_CELL_RETAINED_SHARD_PLAN_BYTES_V1,
             "retained shard plan metadata capacity",
         )?;
-        Ok((value, prefix))
+        Ok((value, confirmed))
     }
 
     fn validate(&self, deadline: Instant) -> CellResultV1<()> {

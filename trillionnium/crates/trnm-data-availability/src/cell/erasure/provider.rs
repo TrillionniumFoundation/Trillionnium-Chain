@@ -216,6 +216,24 @@ impl CellRs46ShardProviderV1 {
         Ok(manifests)
     }
 
+    /// Retry one complete, freshly derived contract set without trusting an
+    /// earlier progress count. True means all six pairs matched in the writer.
+    pub(super) fn resume_shard_batch(
+        shards: &[(&CellRs46ShardContractV1, CellDigestV1, &[u8]); CELL_RS46_TOTAL_SHARDS_V1],
+        cache: &CellStoreV1,
+        deadline: Instant,
+    ) -> CellResultV1<bool> {
+        let manifests = Self::checked_cache_manifests(shards, deadline)?;
+        let entries: Vec<_> = shards
+            .iter()
+            .zip(&manifests)
+            .map(|((_, _, wire), (pinned, manifest))| (*pinned, manifest.as_slice(), *wire))
+            .collect();
+        let reused = cache.resume_codeword(&entries, deadline)?;
+        check(deadline)?;
+        Ok(reused)
+    }
+
     /// Compare one complete codeword against an existing read snapshot.
     /// A gap is not repaired and no provider is contacted.
     pub(super) fn cached_shard_batch_matches(
