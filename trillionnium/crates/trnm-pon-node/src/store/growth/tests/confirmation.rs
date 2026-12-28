@@ -882,3 +882,155 @@ fn growth_task_confirmation_after_explicit_and_cold_recovery_agrees() {
     });
     println!("PON_GROWTH_TASK_RECOVERY {record}");
 }
+
+#[test]
+fn growth_task_supply_history_survives_explicit_and_cold_recovery() {
+    let cfg = settings();
+    let skew = cfg.limit("future_skew_seconds").unwrap();
+    let now = 1080_u64.checked_sub(skew).unwrap();
+    let dir_a = tempfile::tempdir().unwrap();
+    let dir_b = tempfile::tempdir().unwrap();
+    let open = |dir: &tempfile::TempDir| {
+        Node::open_with_permanent_account_growth_v2(dir.path(), cfg.clone()).unwrap()
+    };
+    let mut a = open(&dir_a);
+    let mut b = open(&dir_b);
+    let mut blocks = Vec::new();
+    let mut deliver = |a: &mut Node, b: &mut Node, packet: &GrowthPacket| {
+        let id = packet.id().unwrap();
+        for node in [a, b] {
+            let active = node.active().unwrap();
+            assert_eq!(node.admit_growth(packet, now).unwrap(), id);
+            assert_eq!(node.active().unwrap(), active);
+        }
+        blocks.push(id);
+        id
+    };
+    let make_at = |node: &Node, parent, txs, height: u64| {
+        node.make_growth_consensus_maintenance(parent, txs, public(3), 990 + 10 * height, 4096)
+            .unwrap()
+    };
+    let task = hash(
+        b"task-instance-v3",
+        &[
+            &cfg.network(),
+            &cfg.parameters(),
+            &public(0),
+            &1u64.to_le_bytes(),
+            &public(1),
+            &12_345u64.to_le_bytes(),
+            &6u64.to_le_bytes(),
+        ],
+    );
+    let key = format!("task:{}", hex::encode(task));
+    let mut payload = task.to_vec();
+    payload.extend(public(1));
+    payload.extend(12_345u64.to_le_bytes());
+    payload.extend(6u64.to_le_bytes());
+    let lock = signed(&cfg, 0, 1, 2, payload);
+    let first = make_at(&a, cfg.genesis(), vec![lock], 1);
+    let shared = deliver(&mut a, &mut b, &first);
+    for node in [&mut a, &mut b] {
+        assert_eq!(node.activate_observed(shared, now).unwrap(), shared);
+        let initial = node.growth_current_working().unwrap();
+        assert_eq!(initial.working[&key]["remaining"], 12_345);
+        assert_eq!(initial.commitment.escrow_balance, 12_345);
+    }
+    let mut receipt = task.to_vec();
+    receipt.extend([71u8; 32]);
+    let submit = signed(&cfg, 1, 1, 4, receipt.clone());
+    let accept = signed(&cfg, 0, 2, 5, receipt);
+    let second = make_at(&a, shared, vec![submit, accept], 2);
+    let settled = deliver(&mut a, &mut b, &second);
+    for node in [&mut a, &mut b] {
+        assert_eq!(node.activate_observed(settled, now).unwrap(), settled);
+    }
+    let mut tip = settled;
+    for height in 3..=8 {
+        let packet = make_at(&a, tip, vec![], height);
+        tip = deliver(&mut a, &mut b, &packet);
+    }
+    for node in [&mut a, &mut b] {
+        assert_eq!(node.activate_observed(tip, now).unwrap(), tip);
+    }
+    let mut expiry = shared;
+    for height in 2..=9 {
+        let packet = make_at(&a, expiry, vec![], height);
+        expiry = deliver(&mut a, &mut b, &packet);
+    }
+    assert_eq!(blocks.len(), 16);
+    // Inspect both retained branches by immutable block id. No concurrent writers.
+    let read = |node: &Node, expected: Hash, generation: u64| {
+        let before = rows(&node.db);
+        assert_eq!(node.active().unwrap(), (expected, generation));
+        let mut history = Vec::new();
+        for &block in &blocks {
+            let observation = node.growth_observe(block).unwrap();
+            assert_eq!(observation.block, block);
+            let c = observation.commitment;
+            let working = node.growth_working(block).unwrap();
+            let balances = [0_u64, 1, 2, 3].map(|i| {
+                node.growth_account(block, public(i))
+                    .unwrap()
+                    .unwrap()
+                    .balance
+            });
+            assert_eq!(c.permanent_account_count, 4);
+            assert_eq!(observation.permanent_accounts, 4);
+            assert_eq!(balances.iter().sum::<u64>(), c.permanent_account_balance);
+            let mut rewards = Vec::new();
+            let mut held = 0_u64;
+            for (name, value) in &working {
+                if name.starts_with("reward:") {
+                    assert_eq!(value["owner"], hex::encode(public(3)));
+                    rewards.push((
+                        value["maturity"].as_u64().unwrap(),
+                        value["amount"].as_u64().unwrap(),
+                    ));
+                } else if name.starts_with("task:")
+                    || name.starts_with("quota:")
+                    || name.starts_with("release:")
+                {
+                    assert_eq!(name, &key);
+                    held = held
+                        .checked_add(value["remaining"].as_u64().unwrap())
+                        .unwrap();
+                }
+            }
+            rewards.sort_unstable();
+            assert_eq!(held, c.escrow_balance);
+            assert_eq!(rewards.iter().map(|r| r.1).sum::<u64>(), c.reward_balance);
+            assert_eq!(working["meta:issued"], c.issued);
+            assert_eq!(
+                c.permanent_account_balance
+                    .checked_add(c.escrow_balance)
+                    .and_then(|v| v.checked_add(c.reward_balance)),
+                Some(c.issued)
+            );
+            let task_row = working.get(&key).map(|v| {
+                json!({"status": v["status"], "remaining": v["remaining"], "deadline": v["deadline"]})
+            });
+            history.push(json!({
+                "block":hex::encode(block), "balances":balances, "task":task_row,
+                "rewards":rewards, "working_issued":working["meta:issued"],
+                "account_count":c.permanent_account_count, "account_sum":c.permanent_account_balance,
+                "escrow":c.escrow_balance, "pending":c.reward_balance, "issued":c.issued
+            }));
+        }
+        assert_eq!(node.active().unwrap(), (expected, generation));
+        assert_eq!(rows(&node.db), before);
+        history
+    };
+    let history = read(&a, tip, 3);
+    assert_eq!(read(&b, tip, 3), history);
+    assert_eq!(a.recover().unwrap(), expiry);
+    drop(b);
+    let b = open(&dir_b);
+    assert_eq!(read(&a, expiry, 4), history);
+    assert_eq!(read(&b, expiry, 4), history);
+    let record = json!({
+        "schema":"growth-task-supply-history-v1", "now":now, "task":hex::encode(task),
+        "before":hex::encode(tip), "after":hex::encode(expiry), "history":history
+    });
+    println!("PON_GROWTH_SUPPLY_HISTORY {record}");
+}
