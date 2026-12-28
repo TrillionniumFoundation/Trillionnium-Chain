@@ -2127,7 +2127,12 @@ fn growth_active_suffix_reads_height_independently_of_generation() {
     read(&open());
 }
 
-fn growth_read_own_cursor(source: &Node, receiver: &mut Node, take: usize) -> serde_json::Value {
+fn growth_read_own_cursor(
+    source: &Node,
+    receiver: &mut Node,
+    take: usize,
+    prefix: bool,
+) -> serde_json::Value {
     let cfg = settings();
     let member = hash(b"tx-id", &[&transfer(&cfg, 0, 1, public(100), 1000)]);
     let pinned = source.active().unwrap();
@@ -2164,12 +2169,21 @@ fn growth_read_own_cursor(source: &Node, receiver: &mut Node, take: usize) -> se
     let height = receiver.record(active.0).unwrap().height;
     let count = usize::try_from(top - height).unwrap();
     let changes = source.db.total_changes();
-    let suffix = source
-        .growth_active_suffix(pinned, active.0, count, count * limits::MAX_PACKET_BYTES)
-        .unwrap();
-    assert_eq!(source.db.total_changes(), changes);
-    assert_eq!(suffix.len(), count);
     assert!(take <= count);
+    let suffix = if prefix {
+        source.growth_active_prefix(
+            pinned,
+            active.0,
+            count,
+            take,
+            take * limits::MAX_PACKET_BYTES,
+        )
+    } else {
+        source.growth_active_suffix(pinned, active.0, count, count * limits::MAX_PACKET_BYTES)
+    }
+    .unwrap();
+    assert_eq!(source.db.total_changes(), changes);
+    assert_eq!(suffix.len(), if prefix { take } else { count });
     let mut admitted = active.0;
     let mut packets = Vec::new();
     for (index, packet) in suffix.into_iter().enumerate() {
@@ -2204,6 +2218,17 @@ fn growth_read_own_cursor(source: &Node, receiver: &mut Node, take: usize) -> se
 #[test]
 fn growth_rejoin_resumes_independent_cursors_across_alternating_leads() {
     const TEST: &str = "store::growth::tests::confirmation::growth_rejoin_resumes_independent_cursors_across_alternating_leads";
+    growth_run_own_cursors(TEST, false);
+}
+
+#[test]
+fn growth_rejoin_reads_only_the_next_independent_batch() {
+    const TEST: &str =
+        "store::growth::tests::confirmation::growth_rejoin_reads_only_the_next_independent_batch";
+    growth_run_own_cursors(TEST, true);
+}
+
+fn growth_run_own_cursors(test: &str, prefix: bool) {
     let cfg = settings();
     let open =
         |path: &Path| Node::open_with_permanent_account_growth_v2(path, cfg.clone()).unwrap();
@@ -2215,7 +2240,7 @@ fn growth_rejoin_resumes_independent_cursors_across_alternating_leads() {
             .unwrap();
         let source = open(Path::new(&path));
         let mut receiver = open(Path::new(&destination));
-        let row = growth_read_own_cursor(&source, &mut receiver, take);
+        let row = growth_read_own_cursor(&source, &mut receiver, take, prefix);
         println!("GROWTH_CURSOR_CHILD {row}");
         return;
     }
@@ -2244,7 +2269,7 @@ fn growth_rejoin_resumes_independent_cursors_across_alternating_leads() {
         (1, 0, 55),
     ] {
         let output = std::process::Command::new(std::env::current_exe().unwrap())
-            .args(["--exact", TEST, "--test-threads=1", "--nocapture"])
+            .args(["--exact", test, "--test-threads=1", "--nocapture"])
             .env("TRNM_TEST_CURSOR_SOURCE", origin.path())
             .env("TRNM_TEST_CURSOR_RECEIVER", dirs[who].path())
             .env("TRNM_TEST_CURSOR_TAKE", take.to_string())
@@ -2288,5 +2313,9 @@ fn growth_rejoin_resumes_independent_cursors_across_alternating_leads() {
     assert_eq!(a["block"], b["block"]);
     let report =
         json!({"schema":"growth-own-cursors-v1","parent_pid":std::process::id(),"stages":stages});
-    println!("PON_GROWTH_OWN_CURSORS {report}");
+    if prefix {
+        println!("PON_GROWTH_CURSOR_PREFIX {report}");
+    } else {
+        println!("PON_GROWTH_OWN_CURSORS {report}");
+    }
 }

@@ -514,6 +514,28 @@ impl Node {
         max_packets: usize,
         max_encoded_bytes: usize,
     ) -> Result<Vec<GrowthPacket>> {
+        self.growth_active_prefix(
+            expected_active,
+            after,
+            max_packets,
+            max_packets,
+            max_encoded_bytes,
+        )
+    }
+    /// Read up to max_packets successors immediately after the cursor on the
+    /// pinned path. Bound all ancestry steps independently, including
+    /// newer blocks visited by header only. Only returned packets have their
+    /// full bodies decoded and charged to the caller's encoded byte limit.
+    /// Exceeding the byte limit fails the entire request.
+    /// As for growth_active_suffix, admission and activation remain explicit.
+    pub fn growth_active_prefix(
+        &self,
+        expected_active: (Hash, u64),
+        after: Hash,
+        max_ancestry_steps: usize,
+        max_packets: usize,
+        max_encoded_bytes: usize,
+    ) -> Result<Vec<GrowthPacket>> {
         self.growth_guard()?;
         let read = self.db.unchecked_transaction()?;
         self.growth_guard()?;
@@ -527,11 +549,15 @@ impl Node {
             .checked_sub(self.record(after)?.height)
             .ok_or("GROWTH_ANCESTRY")?;
         let count = usize::try_from(count).map_err(|_| "PACKET_LIMIT")?;
-        ensure(count <= max_packets, "PACKET_LIMIT")?;
+        ensure(count <= max_ancestry_steps, "PACKET_LIMIT")?;
         let mut remaining = max_encoded_bytes;
         let mut packets = Vec::new();
-        for _ in 0..count {
+        for distance in (1..=count).rev() {
             let link = self.growth_evaluation_header_link(current)?;
+            if distance > max_packets {
+                current = link.header.parent;
+                continue;
+            }
             let length: usize = self.db.query_row(
                 "SELECT length(packet) FROM blocks WHERE id=?",
                 [current.as_slice()],
