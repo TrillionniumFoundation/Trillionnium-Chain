@@ -1,0 +1,85 @@
+{
+  "campaigns": [
+    {
+      "changed": 3,
+      "commit": "ed4d95c3e558ad28b5f3132152704bdf77df5f49",
+      "digest": "b140c83a7c133e7bbedb55988a94ed1a583057a76ef55b8e17a92f72b8ae0bf7",
+      "files": 71,
+      "package": "pon-client-confirmation-v1",
+      "paths": 234
+    },
+    {
+      "changed": 14,
+      "commit": "faf144086067f9b0a301a2b46760164d80fec04e",
+      "digest": "15926249c939dfadf40662df64f8de79840e4872e48d69b165b875b66f076543",
+      "files": 122,
+      "package": "pon-closed-round-v1",
+      "paths": 320
+    },
+    {
+      "changed": 7,
+      "commit": "dbb1c989342639c4c04366a0d12bc3ecb4760e04",
+      "digest": "2059ae611defcd97f7fba5ff8abb5b998e98be0157f5c22525b2ffcaa970ea26",
+      "files": 26,
+      "package": "pon-contract-authority-v1",
+      "paths": 71
+    },
+    {
+      "changed": 5,
+      "commit": "50e158640d8278ca94dbecb6539dab96c6a9fb84",
+      "digest": "da8686814f1b89048c50f4d2400d31a7d1e507ef8b6d9fd64aceeb6770db7515",
+      "files": 117,
+      "package": "pon-evaluation-bundle-v1",
+      "paths": 65
+    },
+    {
+      "changed": 13,
+      "commit": "b34561d1ade376512a34fed3fd78938ed2431ecd",
+      "digest": "d9fff5c1062cea0fc21b339c2014b68b9e3295c94fd72cc17a170f548623b01f",
+      "files": 173,
+      "package": "pon-native-node-v1",
+      "paths": 717
+    },
+    {
+      "changed": 10,
+      "commit": "fbe72b70f096d04290b8ef14ac95a4b32cdaf4fb",
+      "digest": "0251374c72b0afa9cdd6576da16ad46092e75ac645e36c366dd7b1d006b7b01c",
+      "files": 197,
+      "package": "pon-native-session-v1",
+      "paths": 538
+    },
+    {
+      "changed": 80,
+      "commit": "c2b1ca2503aeca35873d20d1b188689369edc752",
+      "digest": "2c2a155d4ebf08f0c83f45240a60be9b2da7cba05f8afe876868a4f47e99e75d",
+      "files": 1334,
+      "package": "pon-public-readiness-v1",
+      "paths": 1294
+    },
+    {
+      "changed": 5,
+      "commit": "242906bae4f281c738c60adbd2c053d2ded1eae5",
+      "digest": "7157984ade965e97b755738bad061e1230f14ecb8e78dbff0f865761769a6d79",
+      "files": 76,
+      "package": "pon-v3",
+      "paths": 291
+    },
+    {
+      "changed": 6,
+      "commit": "30b85c34d1be404dcccd9f415286bb43b00f64ea",
+      "digest": "8deb6eed9e3cc6c137b6f57c341fc371ecc6e62b0669482fc32e22199a969245",
+      "files": 44,
+      "package": "pon-v4",
+      "paths": 295
+    }
+  ],
+  "counts": {
+    "changed": 143,
+    "files": 2160,
+    "paths": 3825
+  },
+  "independent_accepted": false,
+  "original": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "production_activation": false,
+  "tree": "4c554367bbbff5a8a7183b30eb37a7e321a561cb"
+}

@@ -1,0 +1,31 @@
+{
+  "campaigns": [
+    {
+      "changed": 1,
+      "manifest": "e029536c2abe72eafe104cc146ae96f8bdc199bcc7578475cb1f2cea6db88744",
+      "members": 5,
+      "package": "pon-contract-authority-v1"
+    },
+    {
+      "changed": 1,
+      "manifest": "eaa0df5a6de077d9532f8ebb70be4d2e9323c755330cf0edd48e898013310f12",
+      "members": 5,
+      "package": "pon-native-node-v1"
+    },
+    {
+      "changed": 2,
+      "manifest": "f4d2cad7c9c48725655a4cfaaccadc5c1e1a5c6ca93ef3f586bb9ccabce5678a",
+      "members": 5,
+      "package": "pon-native-session-v1"
+    },
+    {
+      "changed": 2,
+      "manifest": "af7c42f352c899bcbb802af1641af179cda15704c4291f3dbbc530872b6398f6",
+      "members": 5,
+      "package": "pon-closed-round-v1"
+    }
+  ],
+  "original": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "production_activation": false,
+  "tree": "4c554367bbbff5a8a7183b30eb37a7e321a561cb"
+}
