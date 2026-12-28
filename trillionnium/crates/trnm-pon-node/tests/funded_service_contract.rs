@@ -509,3 +509,146 @@ fn funded_accounting_seven_paths_and_reward_maturity() {
         }
     }
 }
+
+// Same payer and deadlines, different principals and refund paths. Every
+// observation reads the actual active ledger. The caller is the only writer.
+fn paired_refund_observation(
+    node: &Node,
+    tasks: [Hash; 2],
+    height: u64,
+    backend: Backend,
+    phase: &str,
+) -> (Hash, u64, trnm_mvcc_fee::pon_executor::State) {
+    use serde_json::json;
+
+    let (tip, generation, state) = node.read_active().unwrap();
+    assert_eq!(node.parent_height(tip).unwrap(), height);
+    assert_eq!(node.state_at(tip).unwrap(), state);
+    let owners = [0, 1, 2, 3].map(public);
+    let accounts = owners.map(|who| &state[&format!("account:{}", hex::encode(who))]);
+    let balances = accounts.map(|row| row["balance"].as_u64().unwrap());
+    let nonces = accounts.map(|row| row["nonce"].as_u64().unwrap());
+    let next = node.next_nonces(&owners).unwrap();
+    assert_eq!(next, nonces.map(|n| n + 1));
+    let rows = tasks.map(|task| {
+        let obs = node
+            .native_funding_observation(NativeFundingSourceV1::Task(task))
+            .unwrap();
+        assert_eq!(obs.anchor.block, tip);
+        assert_eq!(obs.anchor.generation, generation);
+        assert_eq!(obs.anchor.height, height);
+        let key = format!("task:{}", hex::encode(task));
+        assert_eq!(state.get(&key), obs.row.as_ref());
+        obs.row.map(|r| json!([r["status"], r["remaining"]]))
+    });
+    assert_eq!(node.active().unwrap(), (tip, generation));
+
+    let sum = |prefix: &str, field: &str| {
+        state
+            .iter()
+            .filter(|(key, _)| key.starts_with(prefix))
+            .map(|(_, row)| row[field].as_u64().unwrap())
+            .sum::<u64>()
+    };
+    let liquid = sum("account:", "balance");
+    let escrow = sum("task:", "remaining");
+    let other = sum("quota:", "remaining") + sum("release:", "remaining");
+    let pending = sum("reward:", "amount");
+    let issued = state["meta:issued"].as_u64().unwrap();
+    assert_eq!(liquid, balances.iter().sum::<u64>());
+    assert_eq!(other, 0);
+    assert_eq!(liquid + escrow + other + pending, issued);
+    assert_eq!(issued, 40_000_000 + 1000 * height);
+    let i = height as usize;
+    let fees = [0, 719, 1438, 1781, 2072, 2072, 2072, 2072][i];
+    let payer = [0, 2719, 6438, 6438, 3729, 3729, 1729, 1729][i];
+    assert_eq!(pending, 1000 * height + fees);
+    assert_eq!(escrow, [0, 2000, 5000, 5000, 2000, 2000, 0, 0][i]);
+    assert_eq!(balances[0], 10_000_000 - payer);
+    assert_eq!(balances[1], 10_000_000 - 343 * u64::from(height >= 3));
+    assert_eq!(balances[2..], [10_000_000; 2]);
+    let first = match height {
+        1 | 2 => Some(json!(["reserved", 2000])),
+        3..=5 => Some(json!(["receipt", 2000])),
+        6 => Some(json!(["expired", 0])),
+        _ => None,
+    };
+    let second = match height {
+        2 | 3 => Some(json!(["reserved", 3000])),
+        4..=6 => Some(json!(["refunded", 0])),
+        _ => None,
+    };
+    assert_eq!(rows, [first, second]);
+    let observation = json!({
+        "backend": format!("{backend:?}"), "phase": phase, "height": height,
+        "generation": generation, "balances": balances, "next": next, "tasks": rows,
+        "liquid": liquid, "escrow": escrow, "other": other, "pending": pending,
+        "issued": issued
+    });
+    println!("B11_PAIR_V1 {observation}");
+    (tip, generation, state)
+}
+
+#[test]
+fn paired_refunds_reopen_and_replay_after_cleanup() {
+    for backend in [Backend::Legacy, Backend::Authenticated] {
+        let directory = tempfile::tempdir().unwrap();
+        let mut node = open(directory.path(), backend);
+        let cfg = node.settings().clone();
+        let first = contract();
+        let mut second = first.clone();
+        second.budget = 3000;
+        let a = first.task_id(cfg.network(), cfg.parameters(), public(0), 1);
+        let b = second.task_id(cfg.network(), cfg.parameters(), public(0), 2);
+        let reserve_tx = |nonce, task, contract| {
+            let payload = FundedServiceReservationV1 { task, contract }
+                .encode()
+                .unwrap();
+            signed(&cfg, 0, nonce, 2, payload)
+        };
+        let receipt = [a.as_slice(), &[40; 32]].concat();
+        let blocks = [
+            vec![],
+            vec![reserve_tx(1, a, first)],
+            vec![reserve_tx(2, b, second)],
+            vec![signed(&cfg, 1, 1, 4, receipt)],
+            vec![signed(&cfg, 0, 3, 3, b.to_vec())],
+            vec![],
+            vec![],
+            vec![],
+        ];
+        let mut tip = cfg.genesis();
+        let mut history = Vec::new();
+        for (height, txs) in (0_u64..).zip(blocks) {
+            if height > 0 {
+                tip = mine(&mut node, tip, txs);
+            }
+            let read =
+                |n: &Node, phase| paired_refund_observation(n, [a, b], height, backend, phase);
+            let snapshot = read(&node, "active");
+            assert_eq!(snapshot.0, tip);
+            if (3..=6).contains(&height) {
+                let delivered = record(&node, a);
+                assert_eq!(delivered.receipt_height, Some(3));
+                assert_eq!(delivered.delivered_output, Some([40; 32]));
+                assert!(delivered.resolution.is_none());
+            }
+            if (4..=6).contains(&height) {
+                let resolution = record(&node, b).resolution.unwrap();
+                assert_eq!(resolution.kind, ServiceResolutionKindV1::NonDeliveryRefund);
+                assert_eq!((resolution.actor, resolution.nonce), (public(0), 3));
+                assert_eq!(resolution.height, 4);
+            }
+            if matches!(height, 4 | 6 | 7) {
+                drop(node);
+                node = open(directory.path(), backend);
+                assert_eq!(read(&node, "reopen"), snapshot);
+            }
+            history.push(snapshot);
+        }
+        // The active rows are now absent. Compare all eight saved full states.
+        for (block, _, state) in history {
+            assert_eq!(node.state_at(block).unwrap(), state);
+        }
+    }
+}
