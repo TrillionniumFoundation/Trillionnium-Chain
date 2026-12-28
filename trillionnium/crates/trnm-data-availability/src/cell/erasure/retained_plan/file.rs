@@ -18,6 +18,13 @@ pub struct CellRetainedShardPlanFileV1 {
     plan: CellRetainedShardPlanV1,
 }
 
+// A read-local pair only. The first observation is always fully decoded.
+// No bytes survive a read_current call or become part of the file owner.
+struct PlanRead {
+    plan: CellRetainedShardPlanV1,
+    wire: Vec<u8>,
+}
+
 impl CellRetainedShardPlanFileV1 {
     /// Prepare the complete actual source union, then create/fsync/read back
     /// CRP1 before any provider execution. A partial existing file is never
@@ -101,7 +108,7 @@ impl CellRetainedShardPlanFileV1 {
         let parent = open_parent(&parent_path)?;
         check_parent(&parent_path, &parent)?;
         let file = open_file(path, false)?;
-        let plan = read_file(path, &file, expected, deadline)?;
+        let plan = read_file(path, &file, expected, deadline, None)?.plan;
         check_parent(&parent_path, &parent)?;
         let owner = Self {
             path: path.to_path_buf(),
@@ -126,9 +133,13 @@ impl CellRetainedShardPlanFileV1 {
     }
 
     pub fn read(&self, deadline: Instant) -> CellResultV1<CellRetainedShardPlanV1> {
+        Ok(self.observe(deadline, None)?.plan)
+    }
+
+    fn observe(&self, deadline: Instant, previous: Option<PlanRead>) -> CellResultV1<PlanRead> {
         check_parent(&self.parent_path, &self.parent)?;
-        let actual = read_file(&self.path, &self.file, self.expected, deadline)?;
-        require(actual == self.plan, "retained shard plan file changed")?;
+        let actual = read_file(&self.path, &self.file, self.expected, deadline, previous)?;
+        require(actual.plan == self.plan, "retained shard plan file changed")?;
         check_parent(&self.parent_path, &self.parent)?;
         check(deadline)?;
         Ok(actual)
@@ -140,10 +151,11 @@ impl CellRetainedShardPlanFileV1 {
         current_height: u64,
         deadline: Instant,
     ) -> CellResultV1<CellRetainedShardPlanV1> {
-        let actual = self.read(deadline)?;
-        actual.verify_current_catalog(catalog, current_height, deadline)?;
-        self.read(deadline)?;
-        Ok(actual)
+        let first = self.observe(deadline, None)?;
+        first
+            .plan
+            .verify_current_catalog(catalog, current_height, deadline)?;
+        Ok(self.observe(deadline, Some(first))?.plan)
     }
 }
 
@@ -163,7 +175,8 @@ fn read_file(
     file: &File,
     expected: CellDigestV1,
     deadline: Instant,
-) -> CellResultV1<CellRetainedShardPlanV1> {
+    previous: Option<PlanRead>,
+) -> CellResultV1<PlanRead> {
     check(deadline)?;
     check_file(path, file)?;
     let length = file.metadata()?.len();
@@ -183,10 +196,19 @@ fn read_file(
         "retained shard plan file length changed",
     )?;
     check_file(path, file)?;
-    let result = CellRetainedShardPlanV1::decode_pinned(&bytes, expected, deadline)?;
+    // Both passes read the bounded physical file and check its independent
+    // pin. Reuse the validated descriptor only on exact byte equality after
+    // the live catalog check. A different observation takes the full decoder.
+    let plan = if let Some(first) = previous.filter(|first| first.wire == bytes) {
+        CellRetainedShardPlanV1::check_wire_pin(&bytes, expected, deadline)?;
+        check(deadline)?;
+        first.plan
+    } else {
+        CellRetainedShardPlanV1::decode_pinned(&bytes, expected, deadline)?
+    };
     check_file(path, file)?;
     check(deadline)?;
-    Ok(result)
+    Ok(PlanRead { plan, wire: bytes })
 }
 
 fn open_file(path: &Path, create: bool) -> CellResultV1<File> {

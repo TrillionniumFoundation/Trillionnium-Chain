@@ -628,3 +628,52 @@ fn retained_shard_plan_resume_requires_originals_and_preserves_quota() {
     );
     assert_eq!(reader.cache_usage().unwrap(), usage);
 }
+
+#[test]
+fn retained_shard_plan_current_read_matches_two_fresh_reads_across_owners() {
+    // Two different canonical plans of equal length. Neither the expected
+    // size nor a prior read_current call is a reusable descriptor identity.
+    let dir = tempfile::tempdir().unwrap();
+    let mut cases = Vec::new();
+    for seed in [1_u8, 2] {
+        let path = dir.path().join(format!("catalog-{seed}"));
+        let output = dir.path().join(format!("plan-{seed}.crp1"));
+        let source = cache(&dir.path().join(format!("source-{seed}.sqlite")));
+        let settings = config(32);
+        let mut catalog = CellVersionRetentionStoreV3::create(&path, settings.clone()).unwrap();
+        let contract = make_contract(&source, seed);
+        acknowledge(&mut catalog, &contract, &source);
+        let prepared = request(&catalog, 2);
+        let owner = CellRetainedShardPlanFileV1::create(
+            &output,
+            &mut catalog,
+            &source,
+            prepared,
+            deadline(),
+        )
+        .unwrap();
+        let anchor = catalog.anchor(deadline()).unwrap();
+        let wire = fs::read(&output).unwrap();
+        let pin = plan_digest(&wire);
+        assert_eq!(owner.commitment(), pin);
+        drop(owner);
+        drop(source);
+        drop(catalog);
+        let catalog = CellVersionRetentionStoreV3::open(&path, settings, anchor).unwrap();
+        let file = CellRetainedShardPlanFileV1::open(&output, pin, deadline()).unwrap();
+        cases.push((catalog, file, wire));
+    }
+    assert_eq!(cases[0].2.len(), cases[1].2.len());
+    assert_ne!(cases[0].2, cases[1].2);
+    for (index, height) in [(0, 10), (1, 11), (1, 89), (0, 89)] {
+        let (catalog, file, wire) = &cases[index];
+        let end = deadline();
+        let direct = file.read(end).unwrap();
+        direct.verify_current_catalog(catalog, height, end).unwrap();
+        assert_eq!(file.read(end).unwrap(), direct);
+        let observed = file.read_current(catalog, height, deadline()).unwrap();
+        assert_eq!(observed, direct);
+        assert_eq!(observed.encode().as_slice(), wire.as_slice());
+        assert_eq!(observed.commitment(), file.commitment());
+    }
+}

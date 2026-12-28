@@ -35,6 +35,20 @@ impl CellRetainedShardPlanV1 {
         wire
     }
 
+    pub(super) fn check_wire_pin(
+        wire: &[u8],
+        expected: CellDigestV1,
+        deadline: Instant,
+    ) -> CellResultV1<()> {
+        check(deadline)?;
+        require(
+            wire.len() <= MAX_CELL_RETAINED_SHARD_PLAN_BYTES_V1
+                && expected != [0; 32]
+                && commitment(wire) == expected,
+            "retained shard plan independent pin/size",
+        )
+    }
+
     /// An independent original commitment is mandatory. Full-set freshness
     /// additionally requires verify_current_catalog on the actual TCA3 owner.
     pub fn decode_pinned(
@@ -42,13 +56,7 @@ impl CellRetainedShardPlanV1 {
         expected: CellDigestV1,
         deadline: Instant,
     ) -> CellResultV1<Self> {
-        check(deadline)?;
-        require(
-            wire.len() <= MAX_CELL_RETAINED_SHARD_PLAN_BYTES_V1
-                && expected != [0; 32]
-                && commitment(wire) == expected,
-            "retained shard plan independent pin/size",
-        )?;
+        Self::check_wire_pin(wire, expected, deadline)?;
         let mut input = Input(wire);
         require(
             input.array::<4>()? == *b"CRP1",
