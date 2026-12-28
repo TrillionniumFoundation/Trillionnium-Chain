@@ -22137,3 +22137,76 @@ controls; and exact committed-source metadata and link checks. Execution
 records belong to the corresponding qualification delivery. The original
 twenty-six packages retain their retirement status, and the nine full-chain
 gates retain their separate acceptance conditions.
+
+
+### Ordinary Worker proc identity: explicit Selfhost selection (2026-12-28)
+
+The `worker-proc-identity-candidate` Cargo feature together with
+`TRNM_WORKER_PROC_IDENTITY_PROFILE=selfhost` selects the callable HIA proc-stat
+parser at the retained `descendant_owner::identity` boundary. The ordinary
+caller copies the four native identity fields into the retained identity type.
+The original Rust identity declaration and parser remain byte-bound to SHA-256
+`c29444c4fa8e101bb34b7fd1bd9fd0c6de65443a1d4468218823b49f14cb3ba1`.
+
+The existing bounded proc read runs first. Process observation, owner
+classification, pidfd acquisition, wait/reap probes, group signaling and the
+original cleanup deadline remain at their established call sites. The selected
+adapter restores concrete `ParseIntError` and `Utf8Error` values before creating
+`anyhow::Error`; this preserves typed downcasts through original context and
+keeps numeric-parse retry classification and error precedence intact.
+
+The loader requires an exact feature/profile pair on Linux x86-64, checks its
+literal source roster and canonical manifest, and checks the fixed qualified
+archive identity independently of manifest claims. A selected failure is a
+refusal. Default and selected execution are qualified separately through the
+ordinary Worker crate, its real proc observations and retained process tests.
+
+The qualification sequence runs the original/native callable corpus, ordinary
+default/selected tests and strict Clippy, actual CLI ELF symbol/text checks,
+actual Cargo loader rejection controls, and the existing collector, pipe,
+pidfd, wait and group-signal composition. Owned child, zombie, invalid UTF-8
+comm and expired-deadline cases exercise the original process and error paths.
+The source successor republishes every affected active carrier with a precise
+inverse to the committed parent and binds the current physical caller bytes.
+ARM publication and execution observations are recorded under their own
+architecture, separately from Linux x86-64 execution.
+
+Seven exact Rust caller/test paths are registered under
+`worker-agent/proc-identity`. They remain external caller witnesses, while
+`hia/src/worker_agent/proc_identity.hepta` remains the native source. The frozen
+migration inventory, package-retirement decisions and production-activation
+state keep their existing authority. Actual source snapshots, command streams
+and committed gates are retained in qualification evidence.
+
+
+### 2026-12-28 ordinary proc selector: native ARM carrier source closure
+
+The ordinary proc consumer completed its retained native corpus, default 438-test
+and selected 439-test all-target runs, both strict Clippy runs, actual CLI text
+inspection, fourteen real loader cases and four Cargo profile refusals. Its
+31-input snapshot and actual compiler/anyhow inputs remained unchanged through
+that run. The phase-three checkout then advanced to committed parent
+`350b9d52cbe33ebdfe728065b0b261e37e7850a3` while preserving every active caller byte
+and mode.
+
+The current-source ARM publisher is explicitly registered as
+`hia/platform/worker_proc_arm_source_v1/publish.py`, its `CONTRACT.md`, and
+`hia/tests/test_worker_proc_arm_source_publication.py`. It shares the precise
+three-file Worker caller transition with `worker_proc_source_v1`: Cargo manifest,
+build script and process execution module. Historical producers retain their
+original guards. Current source bindings use the physical selected caller files.
+
+The nine affected existing ARM profile groups are process, clock, decisions,
+shell leaf, task lock, acknowledgement append, log append, ingress flush update
+and ingress snapshot. Their publication runs and controls use an isolated real
+Linux aarch64 environment with 4096-byte pages and the original producer
+toolchain contracts. ARM output identities and original command streams are
+retained under that architecture. The proc selector itself keeps its explicit
+Linux x86-64 feature/ABI contract.
+
+The final Worker source closure and Node v3 source closure include these three
+new publication files and the current migration registry and development plan.
+The committed V61 graph separately records the one new empty Worker feature,
+its workspace-all activation and the unchanged fuzz dependency graphs. Actual
+ARM publication, extended composition and exact committed gates supply their
+own subsequent qualification observations.

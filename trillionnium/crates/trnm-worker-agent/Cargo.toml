@@ -17,6 +17,7 @@ worker-clock-candidate = [
 ]
 worker-group-signal-candidate = []
 worker-collector-candidate = []
+worker-proc-identity-candidate = []
 worker-pidfd-candidate = []
 worker-waitid-candidate = []
 worker-pipe-drain-candidate = []

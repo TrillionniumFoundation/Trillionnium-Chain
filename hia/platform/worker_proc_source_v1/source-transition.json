@@ -1,0 +1,149 @@
+{
+  "files": {
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "current": {
+        "bytes": 2496,
+        "sha256": "ecf18c6748dfec82cabb02adbd688077bddc92cb17905c1d42264987763a2ded"
+      },
+      "hunks": [
+        {
+          "current": "worker-proc-identity-candidate = []\n",
+          "current_end": 545,
+          "current_start": 509,
+          "prior": "",
+          "prior_end": 509,
+          "prior_start": 509
+        }
+      ],
+      "prior": {
+        "bytes": 2460,
+        "sha256": "34fb52455e6b5339169ec0a170e3c071f0437a22148c35746435a1ea81af8bf0"
+      }
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "current": {
+        "bytes": 26194,
+        "sha256": "3e299a405a733efd7e174df4a006e3788d38cd38216c6a0cda1f95b81087013b"
+      },
+      "hunks": [
+        {
+          "current": "#[path = \"build_worker_proc_identity.rs\"]\nmod worker_proc_identity;\n\n",
+          "current_end": 69,
+          "current_start": 0,
+          "prior": "",
+          "prior_end": 0,
+          "prior_start": 0
+        },
+        {
+          "current": "    worker_proc_identity::configure();\n",
+          "current_end": 4055,
+          "current_start": 4016,
+          "prior": "",
+          "prior_end": 3947,
+          "prior_start": 3947
+        }
+      ],
+      "prior": {
+        "bytes": 26086,
+        "sha256": "1ee00aecca2cf925697ab9222dda812ecf5d36917f77d700cb3de544149af716"
+      }
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+      "current": {
+        "bytes": 35887,
+        "sha256": "721c7d8bed340ca750c0d8a39d673b1fb0799a8b36554136f56631ab423a2e58"
+      },
+      "hunks": [
+        {
+          "current": "\n#[cfg(all(feature = \"worker-proc-identity-candidate\", worker_proc_identity_hia))]\n#[path = \"command_runtime_proc_identity_hia.rs\"]\nmod native_proc_identity;\n",
+          "current_end": 300,
+          "current_start": 142,
+          "prior": "",
+          "prior_end": 142,
+          "prior_start": 142
+        },
+        {
+          "current": "        #[cfg(any(\n            test,\n            not(all(feature = \"worker-proc-identity-candidate\", worker_proc_identity_hia))\n        ))]\n",
+          "current_end": 5118,
+          "current_start": 4978,
+          "prior": "",
+          "prior_end": 4820,
+          "prior_start": 4820
+        },
+        {
+          "current": "        fn selected_identity(bytes: &[u8]) -> Result<Identity> {\n            #[cfg(all(feature = \"worker-proc-identity-candidate\", worker_proc_identity_hia))]\n            {\n                let parsed = super::super::native_proc_identity::parse(bytes)?;\n                Ok(Identity {\n                    pid: parsed.pid,\n                    parent: parsed.parent,\n                    group: parsed.group,\n                    starttime: parsed.starttime,\n                })\n            }\n            #[cfg(not(all(feature = \"worker-proc-identity-candidate\", worker_proc_identity_hia)))]\n            {\n                parse_identity(bytes)\n            }\n        }\n\n",
+          "current_end": 6578,
+          "current_start": 5916,
+          "prior": "",
+          "prior_end": 5618,
+          "prior_start": 5618
+        },
+        {
+          "current": "                Ok(bytes) => Ok(Some(selected_identity(&bytes)?)),\n",
+          "current_end": 6779,
+          "current_start": 6712,
+          "prior": "                Ok(bytes) => Ok(Some(parse_identity(&bytes)?)),\n",
+          "prior_end": 5816,
+          "prior_start": 5752
+        },
+        {
+          "current": "        }\n\n        #[cfg(test)]\n        mod proc_selection_tests {\n            include!(\"command_runtime_proc_identity_tests.rs\");\n",
+          "current_end": 16054,
+          "current_start": 15923,
+          "prior": "",
+          "prior_end": 14960,
+          "prior_start": 14960
+        }
+      ],
+      "prior": {
+        "bytes": 34793,
+        "sha256": "101e78fd3d22995735788e2bef3f1e9fac810fda094c2c1dd7dd206af9114bf8"
+      }
+    }
+  },
+  "original_publishers": {
+    "hia/platform/worker_collector_source_v1/publish.py": {
+      "bytes": 16076,
+      "sha256": "b8d1d1b15dd6b377b5af31dcfc831b54fcb43a5a72c7174f385938744599b3bb"
+    },
+    "hia/platform/worker_collector_v1/static_build.py": {
+      "bytes": 8234,
+      "sha256": "8176f1f64d16cf04002325be37406abaee574abac889375d774e01b45dfbf113"
+    },
+    "hia/platform/worker_group_signal_v1/static_build.py": {
+      "bytes": 8432,
+      "sha256": "29d82e3675b10696cd8b694d8c56bcac2d4ffcc046f208b9d22da47823cc1e2c"
+    },
+    "hia/platform/worker_journal_read_framing/static_build.py": {
+      "bytes": 5505,
+      "sha256": "2a6e630d76207b5c858fe96030093a95c07d6a80f91522a9e58c0a4b3880a093"
+    },
+    "hia/platform/worker_pidfd_v1/static_build.py": {
+      "bytes": 8229,
+      "sha256": "6dfd983254ead3d265f1878816bfde1dcaab4e027977899b5ad3b11de8b05a59"
+    },
+    "hia/platform/worker_pipe_borrowed_v1/static_build.py": {
+      "bytes": 8108,
+      "sha256": "b32e42695d072a8e1de701bfd51379b6763dba9a2d02c6c7098854060737387a"
+    },
+    "hia/platform/worker_profiles_dual_arch_v1/rebind.py": {
+      "bytes": 18106,
+      "sha256": "72aeb5399c4c6a153fb37b8730506a6c4869d35f748e27de1d04102d8ca5102e"
+    },
+    "hia/platform/worker_profiles_successor_v6/rebind.py": {
+      "bytes": 19240,
+      "sha256": "5485c2e4bcbeab4111dd6560eb3e80a629077bb847d7a4d142e84966baf7149c"
+    },
+    "hia/platform/worker_shell_leaf_v1/static_build.py": {
+      "bytes": 8173,
+      "sha256": "7d0bfbfcb46f4b4617358fecb7015cb7e4638a7e79fb8932d195078f21f3e0c2"
+    },
+    "hia/platform/worker_waitid_v1/static_build.py": {
+      "bytes": 8260,
+      "sha256": "437911a7d7d35164c45a121b2a76e8d9e8c45166bfba99b34b81ac77407e314e"
+    }
+  },
+  "parent_commit": "350b9d52cbe33ebdfe728065b0b261e37e7850a3",
+  "parent_tree": "a99e011b83f73024c5cde2a7d7b5837afddc0ecd",
+  "schema": "trnm.worker-proc-source-transition.v1"
+}

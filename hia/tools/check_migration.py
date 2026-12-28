@@ -157,6 +157,20 @@ _WORKER_PROCESS_IO_TEST_WITNESSES = {
 }
 
 
+# Exact ordinary proc callers; Rust witnesses do not become HIA sources.
+_WORKER_PROC_IDENTITY_TEST_WITNESSES = {
+    "worker-agent/proc-identity": frozenset({
+        "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+        "trillionnium/crates/trnm-worker-agent/build.rs",
+        "trillionnium/crates/trnm-worker-agent/build_worker_proc_identity.rs",
+        "trillionnium/crates/trnm-worker-agent/src/main.rs",
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_hia.rs",
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_tests.rs",
+    }),
+}
+
+
 _MEMPOOL_DURABLE_CALLERS = frozenset({
     "trillionnium/crates/trnm-mempool/Cargo.toml",
     "trillionnium/crates/trnm-mempool/build.rs",
@@ -184,7 +198,7 @@ def external_test_witnesses(records):
     """Validate exact owner-bound caller authorities, never native-source exemptions."""
     present = {row["id"] for row in records}
     authorities = {**_NODE_TEST_WITNESSES, **_WORKER_PROCESS_IO_TEST_WITNESSES,
-                   **_MEMPOOL_DURABLE_TEST_WITNESSES}
+                   **_MEMPOOL_DURABLE_TEST_WITNESSES, **_WORKER_PROC_IDENTITY_TEST_WITNESSES}
     expected = {(owner, path) for owner, paths in authorities.items()
                 if owner in present for path in paths}
     observed = set()

@@ -1,3 +1,6 @@
+#[path = "build_worker_proc_identity.rs"]
+mod worker_proc_identity;
+
 #[cfg(unix)]
 #[path = "build_worker_ingress_snapshot_aarch64.rs"]
 mod worker_ingress_snapshot_aarch64;
@@ -119,6 +122,7 @@ fn configure_direct_decisions() -> bool {
 }
 
 fn main() {
+    worker_proc_identity::configure();
     #[cfg(unix)]
     worker_collector::configure();
     #[cfg(not(unix))]

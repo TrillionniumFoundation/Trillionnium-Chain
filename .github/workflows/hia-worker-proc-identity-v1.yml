@@ -1,0 +1,92 @@
+name: HIA ordinary Worker process identity
+on:
+  push:
+    branches: [feature/chain-hia-native]
+    paths:
+      - .github/workflows/hia-worker-proc-identity-v1.yml
+      - hia/**
+      - trillionnium/**
+      - config/**
+      - scripts/ci/**
+      - scripts/project-preflight.sh
+      - docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md
+      - rust-toolchain.toml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hia-worker-proc-identity-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  ordinary-worker:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      RUSTUP_TOOLCHAIN: "1.95.0"
+      LC_ALL: C
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: chain
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Bind committed source and compiler
+        run: |
+          set -euo pipefail
+          umask 022
+          hia_cargo_home="$RUNNER_TEMP/worker-proc-identity-cargo"
+          mkdir -p "$hia_cargo_home"
+          printf 'CARGO_HOME=%s\n' "$hia_cargo_home" >> "$GITHUB_ENV"
+          evidence="$RUNNER_TEMP/worker-proc-identity-observations"
+          mkdir -p "$evidence"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(uname -sm)" = "Linux x86_64"
+          git switch --create feature/chain-hia-worker-proc-check "$GITHUB_SHA"
+          bash scripts/project-preflight.sh > "$evidence/preflight.stdout.raw" 2> "$evidence/preflight.stderr.raw"
+          rustup toolchain install 1.95.0 --profile minimal --component clippy --component rustfmt
+          hia_rustc="$(rustup which --toolchain 1.95.0 rustc)"
+          test -x "$hia_rustc"
+          printf 'RUSTC=%s\n' "$hia_rustc" >> "$GITHUB_ENV"
+          printf '%s\n' "$(dirname "$hia_rustc")" >> "$GITHUB_PATH"
+          "$hia_rustc" --version --verbose > "$evidence/rust-version.txt"
+          git rev-parse HEAD HEAD^{tree} > "$evidence/committed-source.txt"
+      - name: Fetch exact locked dependencies
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/worker-proc-identity-observations"
+          set +e
+          cargo fetch --locked --manifest-path trillionnium/Cargo.toml > "$evidence/fetch.stdout.raw" 2> "$evidence/fetch.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$evidence/fetch.exit-code"
+          test "$result" -eq 0
+      - name: Execute ordinary callers and native selection controls
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/worker-proc-identity-observations"
+          set +e
+          python3 -B -m hia.platform.worker_proc_identity_consumer_v1.qualify \
+            --output "$evidence/qualification" \
+            --target-dir "$RUNNER_TEMP/worker-proc-identity-target" \
+            --skip-standalone > "$evidence/qualification.stdout.raw" 2> "$evidence/qualification.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$evidence/qualification.exit-code"
+          cat "$evidence/qualification.stdout.raw" "$evidence/qualification.stderr.raw"
+          test "$result" -eq 0
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=all)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ordinary-worker-proc-identity-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/worker-proc-identity-observations/
+          if-no-files-found: error
+          retention-days: 7

@@ -2,6 +2,10 @@
 use anyhow::Result;
 use std::{process::Output, time::Duration};
 
+#[cfg(all(feature = "worker-proc-identity-candidate", worker_proc_identity_hia))]
+#[path = "command_runtime_proc_identity_hia.rs"]
+mod native_proc_identity;
+
 #[cfg(all(feature = "worker-collector-candidate", worker_collector_hia))]
 #[path = "command_runtime_collector_hia.rs"]
 mod native_collector;
@@ -132,6 +136,10 @@ mod unix {
             Ok(bytes)
         }
 
+        #[cfg(any(
+            test,
+            not(all(feature = "worker-proc-identity-candidate", worker_proc_identity_hia))
+        ))]
         fn parse_identity(bytes: &[u8]) -> Result<Identity> {
             let value = std::str::from_utf8(bytes)?;
             // comm may contain whitespace and ')'; the final ')' precedes state.
@@ -151,9 +159,26 @@ mod unix {
             })
         }
 
+        fn selected_identity(bytes: &[u8]) -> Result<Identity> {
+            #[cfg(all(feature = "worker-proc-identity-candidate", worker_proc_identity_hia))]
+            {
+                let parsed = super::super::native_proc_identity::parse(bytes)?;
+                Ok(Identity {
+                    pid: parsed.pid,
+                    parent: parsed.parent,
+                    group: parsed.group,
+                    starttime: parsed.starttime,
+                })
+            }
+            #[cfg(not(all(feature = "worker-proc-identity-candidate", worker_proc_identity_hia)))]
+            {
+                parse_identity(bytes)
+            }
+        }
+
         fn identity(pid: u32) -> Result<Option<Identity>> {
             match read_bounded(Path::new(&format!("/proc/{pid}/stat"))) {
-                Ok(bytes) => Ok(Some(parse_identity(&bytes)?)),
+                Ok(bytes) => Ok(Some(selected_identity(&bytes)?)),
                 Err(error)
                     if error
                         .downcast_ref::<std::io::Error>()
@@ -345,6 +370,11 @@ mod unix {
                         .min(deadline.saturating_duration_since(Instant::now())),
                 );
             }
+        }
+
+        #[cfg(test)]
+        mod proc_selection_tests {
+            include!("command_runtime_proc_identity_tests.rs");
         }
 
         #[cfg(test)]
