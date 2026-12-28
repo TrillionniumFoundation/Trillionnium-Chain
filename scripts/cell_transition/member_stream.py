@@ -191,6 +191,36 @@ class Receipt:
     remaining: int
 
 
+def _receive_slice(pair, release, serial, pin, i, size, a, n, exchange):
+    """Internal reconstruction only. Each caller verifies a full member before use."""
+    gap = 3 - sum(pair)
+    calls = stripes = binary = lines = 0
+    ranges = {d: _lane(d, gap, size, a, a+n) for d in pair}
+    qs = [(d, _QUERY.pack(b"MSQ1", d, release, gap, i, serial, a, n, bytes.fromhex(pin)))
+          for d, (lo, hi) in ranges.items() if hi > lo]
+    lanes = {}
+    for (d, q), reply in zip(qs, exchange(qs), strict=True):
+        lo, hi = ranges[d]
+        _require(_REPLY.unpack_from(reply) == (b"MSA1", *_QUERY.unpack(q)[1:], hi-lo))
+        _require(len(reply) == _REPLY.size + hi-lo)
+        lanes[d] = memoryview(reply)[_REPLY.size:]
+        calls += 1
+        stripes += hi-lo
+        binary += len(q) + len(reply)
+        lines += _encoded(len(q)) + _encoded(len(reply))
+    value = bytearray(n)
+    for pos in range(a, a+n):
+        d, k = pos % 2, pos//2
+        if d == gap:
+            b = lanes[2][k-ranges[2][0]]
+            if (pos ^ 1) < size:
+                b ^= lanes[1-d][k-ranges[1-d][0]]
+        else:
+            b = lanes[d][k-ranges[d][0]]
+        value[pos-a] = b
+    return bytes(value), calls, stripes, binary, lines
+
+
 def stage_stream(db, *, wire, pin, pair, release, serial, exchange, max_chunks=None):
     """Stage at most max_chunks successful commits. Return with an empty queue.
 
@@ -209,37 +239,19 @@ def stage_stream(db, *, wire, pin, pair, release, serial, exchange, max_chunks=N
     by_key = {}
     for j, (key, size) in enumerate(rows):
         by_key.setdefault(key, (j, size))
-    gap = 3 - sum(pair)
     before = db.tally.copy()
     chunks = calls = stripes = binary = lines = 0
 
     def fetch(key, a, n):
         nonlocal calls, stripes, binary, lines
         i, size = by_key[key]
-        ranges = {d: _lane(d, gap, size, a, a+n) for d in pair}
-        qs = [(d, _QUERY.pack(b"MSQ1", d, release, gap, i, serial, a, n, bytes.fromhex(pin)))
-              for d, (lo, hi) in ranges.items() if hi > lo]
-        lanes = {}
-        for (d, q), reply in zip(qs, exchange(qs), strict=True):
-            lo, hi = ranges[d]
-            _require(_REPLY.unpack_from(reply) == (b"MSA1", *_QUERY.unpack(q)[1:], hi-lo))
-            _require(len(reply) == _REPLY.size + hi-lo)
-            lanes[d] = memoryview(reply)[_REPLY.size:]
-            calls += 1
-            stripes += hi-lo
-            binary += len(q) + len(reply)
-            lines += _encoded(len(q)) + _encoded(len(reply))
-        value = bytearray(n)
-        for pos in range(a, a+n):
-            d, k = pos % 2, pos//2
-            if d == gap:
-                b = lanes[2][k-ranges[2][0]]
-                if (pos ^ 1) < size:
-                    b ^= lanes[1-d][k-ranges[1-d][0]]
-            else:
-                b = lanes[d][k-ranges[d][0]]
-            value[pos-a] = b
-        return bytes(value)
+        value, count, payload, raw, text = _receive_slice(
+            pair, release, serial, pin, i, size, a, n, exchange)
+        calls += count
+        stripes += payload
+        binary += raw
+        lines += text
+        return value
 
     while max_chunks is None or chunks < max_chunks:
         if not db.prefetch(fetch):
