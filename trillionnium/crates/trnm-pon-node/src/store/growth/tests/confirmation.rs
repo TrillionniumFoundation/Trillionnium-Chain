@@ -2884,3 +2884,117 @@ fn growth_prefix_rebalances_frames_across_both_reopen_windows() {
         println!("PON_GROWTH_REBALANCED_{marker} {report}");
     }
 }
+
+// A single publication can cover a whole admitted suffix. Confirmation
+// belongs to the selected block history, not to the number of publications.
+#[test]
+#[ignore = "explicit development check of all eight pending-suffix boundaries"]
+fn growth_batch_confirmation_is_stable_across_all_pending_suffix_lengths() {
+    fn read(node: &Node, chain: &[Hash], queries: &[(Hash, Hash)], cut: usize, phase: &str) {
+        let height = if phase == "pending" { cut } else { 7 };
+        let generation = height.min(cut + 1);
+        let tip = chain[height];
+        assert_eq!(node.active().unwrap(), (tip, generation as u64));
+        let writes = node.db.total_changes();
+        let journal = node
+            .db
+            .prepare("SELECT generation,ordinal,kind,block FROM events ORDER BY 1,2")
+            .unwrap()
+            .query_map([], |r| {
+                Ok((
+                    r.get::<_, usize>(0)?,
+                    r.get::<_, usize>(1)?,
+                    r.get::<_, u64>(2)?,
+                    hex::encode(r.get::<_, Vec<u8>>(3)?),
+                ))
+            })
+            .unwrap()
+            .collect::<rusqlite::Result<Vec<_>>>()
+            .unwrap();
+        assert_eq!(journal.len(), height);
+        for (index, (epoch, ordinal, kind, block)) in journal.iter().enumerate() {
+            assert_eq!(*epoch, (index + 1).min(cut + 1));
+            assert_eq!(*ordinal, index.saturating_sub(cut));
+            assert_eq!(*kind, 1);
+            assert_eq!(*block, hex::encode(chain[index + 1]));
+        }
+        let now = crate::ingress::now().unwrap();
+        let batch = node.confirmations(queries, now).unwrap();
+        assert_eq!(batch.observations.len(), 2);
+        assert_eq!(batch.distinct_bodies_checked, 2);
+        assert_eq!(batch.ancestry_checked, height as u64);
+        for (i, row) in batch.observations.iter().enumerate() {
+            let (tx, block) = queries[i];
+            let depth = (height as u64).checked_sub((i + 1) as u64);
+            assert_eq!(row.transaction, hex::encode(tx));
+            assert_eq!(row.included_block, hex::encode(block));
+            assert_eq!(row.included_height, (i + 1) as u64);
+            assert_eq!(row.observed_tip, hex::encode(tip));
+            assert_eq!(row.observed_height, height as u64);
+            assert_eq!(row.active_generation, generation as u64);
+            assert_eq!(row.observed_now, now);
+            assert_eq!(row.depth, depth);
+            assert_eq!(row.reorged, depth.is_none());
+            assert_eq!(row.work_delta.is_some(), depth.is_some());
+            assert_eq!(row.confirmed, i == 0 && height == 7);
+            assert!(!row.finalized && !row.execution_authority);
+        }
+        assert_eq!(node.active().unwrap(), (tip, generation as u64));
+        assert_eq!(node.db.total_changes(), writes);
+        let record = node.record(tip).unwrap();
+        let result = serde_json::json!({
+            "cut": cut, "phase": phase, "height": height, "generation": generation,
+            "tip": hex::encode(tip), "root": hex::encode(record.root),
+            "work": hex::encode(record.work.bytes()), "journal": journal, "batch": batch,
+        });
+        println!("GROWTH_SUFFIX_CONFIRMATION_V1 {result}");
+    }
+
+    let cfg = settings();
+    let sender_dir = tempfile::tempdir().unwrap();
+    let mut sender =
+        Node::open_with_permanent_account_growth_v2(sender_dir.path(), cfg.clone()).unwrap();
+    let mut chain = vec![cfg.genesis()];
+    let mut queries = Vec::new();
+    let mut wires = Vec::new();
+    for i in 0..7 {
+        let txs = match i {
+            0 => vec![transfer(&cfg, 0, 1, public(100), 1000)],
+            1 => vec![transfer(&cfg, 1, 1, public(101), 1000)],
+            _ => vec![],
+        };
+        let packet = make(&sender, chain[i], txs);
+        let block = sender
+            .admit_growth(&packet, crate::ingress::now().unwrap())
+            .unwrap();
+        if i < 2 {
+            queries.push((hash(b"tx-id", &[&packet.transactions[0]]), block));
+        }
+        wires.push(packet.encode().unwrap());
+        chain.push(block);
+    }
+    drop(sender);
+    for cut in 0..=7 {
+        let dir = tempfile::tempdir().unwrap();
+        let open = || Node::open_with_permanent_account_growth_v2(dir.path(), cfg.clone()).unwrap();
+        let mut node = open();
+        for (i, wire) in wires.iter().enumerate() {
+            let packet = GrowthPacket::decode(wire).unwrap();
+            let before = node.active().unwrap();
+            let id = node
+                .admit_growth(&packet, crate::ingress::now().unwrap())
+                .unwrap();
+            assert_eq!(id, chain[i + 1]);
+            assert_eq!(node.active().unwrap(), before);
+            if i < cut {
+                assert_eq!(node.activate(id).unwrap(), id);
+            }
+        }
+        read(&node, &chain, &queries, cut, "pending");
+        drop(node);
+        for phase in ["recover", "reopen"] {
+            let node = open();
+            read(&node, &chain, &queries, cut, phase);
+        }
+    }
+}
