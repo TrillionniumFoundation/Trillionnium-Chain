@@ -328,3 +328,35 @@ fn ordinary_npq6_invalid_packet_encoding_cannot_fall_back_to_classical_settings(
         }
     }
 }
+
+#[test]
+fn ordinary_npq6_receiver_replays_the_entire_application_history_via_cli() {
+    let app = Application::new();
+    let root = tempfile::tempdir().unwrap();
+    let mut producer = app.open(&root.path().join("producer"));
+    let samples = app.samples(&mut producer);
+    drop(producer);
+    assert_eq!(samples.packets.len(), 16);
+
+    // The CLI requires an initialized store. Bootstrap only the empty
+    // receiver here. Every packet enters through a fresh CLI process.
+    let directory = root.path().join("receiver");
+    drop(app.open(&directory));
+    for packet in &samples.packets {
+        let before = app.call(root.path(), &directory, "packet-status", packet);
+        assert_eq!(before["result"]["stored_exact"], false);
+        let receipt = app.call(root.path(), &directory, "submit", packet);
+        let cold = app.call(root.path(), &directory, "packet-status", packet);
+        assert_eq!(cold["result"]["block"], receipt["result"]["block"]);
+        assert_eq!(cold["result"]["stored_exact"], true);
+        assert_eq!(cold["result"]["active_chain_member"], true);
+    }
+    // Revisit the lease, task and intervening history at the final tip.
+    for packet in samples.packets.iter().rev() {
+        let observed = app.call(root.path(), &directory, "packet-status", packet);
+        assert_eq!(observed["result"]["stored_exact"], true);
+        assert_eq!(observed["result"]["active_chain_member"], true);
+    }
+    let receiver = app.open(&directory);
+    app.assert_task_and_evaluator_state(&receiver, &samples);
+}
