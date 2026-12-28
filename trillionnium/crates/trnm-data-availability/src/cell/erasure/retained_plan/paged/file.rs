@@ -250,6 +250,8 @@ impl CellPagedRetainedShardPlanFileV2 {
     /// Stage only one original chunk's six codeword payloads. The caller must
     /// select this source path only for new authorized effects; Unknown/Done
     /// reconciliation has no need to call it. Cache quotas remain unchanged.
+    /// The six disposable pairs commit together. A later catalog check can
+    /// still fail after the cache commit and conveys no provider outcome.
     pub fn stage_chunk_from_catalog(
         &self,
         page_index: usize,
@@ -268,16 +270,20 @@ impl CellPagedRetainedShardPlanFileV2 {
         let (manifest, index) = root.chunk_at(page.start_chunk() + chunk_index_in_page)?;
         let bytes = root.read_source_chunk(catalog, manifest, index, deadline)?;
         let shards = chunk.binding().encode_chunk(&bytes)?;
-        for (contract, shard) in chunk.slots().iter().zip(shards) {
+        drop(bytes);
+        // Stage exactly one codeword in the existing bounded FULL cache writer.
+        // The caller still owns all provider effects and complete readback.
+        let mut wires: [Vec<u8>; 6] = Default::default();
+        for (wire, shard) in wires.iter_mut().zip(shards) {
             check(deadline)?;
-            CellRs46ShardProviderV1::cache_shard(
-                contract,
-                contract.operation(),
-                &shard.encode(),
-                cache,
-                deadline,
-            )?;
+            *wire = shard.encode();
         }
+        check(deadline)?;
+        let staged = std::array::from_fn(|slot| {
+            let contract = &chunk.slots()[slot];
+            (contract, contract.operation(), wires[slot].as_slice())
+        });
+        CellRs46ShardProviderV1::cache_shard_batch(&staged, cache, deadline)?;
         self.read_current(catalog, current_height, deadline)?;
         check(deadline)
     }

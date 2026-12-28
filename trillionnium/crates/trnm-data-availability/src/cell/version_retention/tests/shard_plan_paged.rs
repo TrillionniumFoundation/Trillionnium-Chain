@@ -99,6 +99,105 @@ fn paged_shard_root_crosses_128_with_shared_version_and_page_local_source_stagin
 }
 
 #[test]
+fn paged_six_slot_batch_last_pair_quota_failure_has_no_prefix_after_reopen() {
+    let dir = tempfile::tempdir().unwrap();
+    let source = cache(&dir.path().join("source.sqlite"));
+    let contract = make_contract(&source, 1);
+    let mut catalog =
+        CellVersionRetentionStoreV3::create(&dir.path().join("catalog"), config(16)).unwrap();
+    acknowledge(&mut catalog, &contract, &source);
+    let original = catalog.anchor(deadline()).unwrap();
+    let prepared = paged_request(&catalog, 2, 1);
+    let output = dir.path().join("paged");
+    let owner =
+        CellPagedRetainedShardPlanFileV2::create(&output, &mut catalog, prepared, deadline())
+            .unwrap();
+    let cache_path = dir.path().join("five.sqlite");
+    let staging = CellStoreV1::open(
+        &cache_path,
+        CellCacheConfigV4 {
+            max_database_bytes: 16 << 20,
+            max_logical_bytes: 1 << 20,
+            max_chunk_rows: 5,
+            max_manifest_rows: 6,
+        },
+    )
+    .unwrap();
+    let before = staging.cache_usage().unwrap();
+    assert!(matches!(
+        owner.stage_chunk_from_catalog(0, 0, &mut catalog, &staging, 11, deadline()),
+        Err(crate::cell::CellErrorV1::CacheQuotaExceeded)
+    ));
+    drop(staging);
+    let reopened = CellStoreV1::open_read_only(&cache_path).unwrap();
+    assert_eq!(reopened.cache_usage().unwrap(), before);
+    let page = owner.read_page(0, deadline()).unwrap();
+    for slot in page.chunks()[0].slots() {
+        let manifest = slot.manifest();
+        assert_eq!(reopened.manifest(manifest.id()).unwrap(), None);
+        assert_eq!(reopened.chunk(manifest.chunks()[0].sha256).unwrap(), None);
+    }
+    assert_eq!(catalog.anchor(deadline()).unwrap(), original);
+}
+
+#[test]
+fn paged_six_slot_batch_keeps_first_codeword_on_later_refusal_and_retry() {
+    let dir = tempfile::tempdir().unwrap();
+    let source = cache(&dir.path().join("source.sqlite"));
+    let contract = make_contract(&source, 1);
+    let mut catalog =
+        CellVersionRetentionStoreV3::create(&dir.path().join("catalog"), config(16)).unwrap();
+    acknowledge(&mut catalog, &contract, &source);
+    let before = catalog.inventory(11, deadline()).unwrap().usage;
+    let prepared = paged_request(&catalog, 2, 2);
+    let output = dir.path().join("paged");
+    let owner =
+        CellPagedRetainedShardPlanFileV2::create(&output, &mut catalog, prepared, deadline())
+            .unwrap();
+    let cache_path = dir.path().join("eleven.sqlite");
+    let staging = CellStoreV1::open(
+        &cache_path,
+        CellCacheConfigV4 {
+            max_database_bytes: 16 << 20,
+            max_logical_bytes: 1 << 20,
+            max_chunk_rows: 11,
+            max_manifest_rows: 12,
+        },
+    )
+    .unwrap();
+    let expired = std::time::Instant::now();
+    assert!(owner
+        .stage_chunk_from_catalog(0, 0, &mut catalog, &staging, 11, expired)
+        .is_err());
+    assert_eq!(staging.cache_usage().unwrap().chunk_rows, 0);
+    assert!(matches!(
+        owner.stage_page_from_catalog(0, &mut catalog, &staging, 11, deadline()),
+        Err(crate::cell::CellErrorV1::CacheQuotaExceeded)
+    ));
+    let usage = staging.cache_usage().unwrap();
+    assert_eq!((usage.manifest_rows, usage.chunk_rows), (6, 6));
+    owner
+        .stage_chunk_from_catalog(0, 0, &mut catalog, &staging, 11, deadline())
+        .unwrap();
+    drop(staging);
+    let reopened = CellStoreV1::open_read_only(&cache_path).unwrap();
+    assert_eq!(reopened.cache_usage().unwrap(), usage);
+    let page = owner.read_page(0, deadline()).unwrap();
+    for slot in page.chunks()[0].slots() {
+        let manifest = slot.manifest();
+        let actual = reopened.manifest(manifest.id()).unwrap().unwrap();
+        assert_eq!(&actual, manifest);
+        reopened.verify_complete(manifest).unwrap();
+    }
+    for slot in page.chunks()[1].slots() {
+        let manifest = slot.manifest();
+        assert_eq!(reopened.manifest(manifest.id()).unwrap(), None);
+        assert_eq!(reopened.chunk(manifest.chunks()[0].sha256).unwrap(), None);
+    }
+    assert_eq!(catalog.inventory(11, deadline()).unwrap().usage, before);
+}
+
+#[test]
 fn paged_shard_global_funding_and_capacity_are_checked_before_directory_creation() {
     let dir = tempfile::tempdir().unwrap();
     let source = cache(&dir.path().join("source.sqlite"));
