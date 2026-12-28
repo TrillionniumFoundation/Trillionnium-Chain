@@ -1277,3 +1277,162 @@ fn growth_transfer_reward_matures_before_local_confirmation_after_reopen() {
     });
     println!("PON_GROWTH_REWARD_REPLAY {data}");
 }
+
+fn growth_rejoin_receive(
+    node: &mut Node,
+    frame: &(u64, Hash, Vec<u8>),
+    now: u64,
+) -> serde_json::Value {
+    let start = std::time::Instant::now();
+    let packet = GrowthPacket::decode(&frame.2).unwrap();
+    let decoded = start.elapsed().as_nanos();
+    let header = &packet.header.ledger;
+    assert_eq!(header.timestamp, frame.0);
+    assert_eq!(node.active().unwrap(), (header.parent, header.height - 1));
+    let id = node.admit_growth(&packet, now).unwrap();
+    let stored = start.elapsed().as_nanos();
+    assert_eq!(id, frame.1);
+    assert_eq!(node.active().unwrap(), (header.parent, header.height - 1));
+    assert_eq!(node.growth_packet(id).unwrap().encode().unwrap(), frame.2);
+    let checked = start.elapsed().as_nanos();
+    assert_eq!(node.activate_observed(id, now).unwrap(), id);
+    let activated = start.elapsed().as_nanos();
+    assert_eq!(node.active().unwrap(), (id, header.height));
+    json!([
+        header.height,
+        now,
+        frame.2.len(),
+        decoded,
+        stored,
+        checked,
+        activated
+    ])
+}
+
+#[test]
+fn growth_rejoin_and_fresh_receiver_replay_retained_prefix_then_follow() {
+    let cfg = settings();
+    let source_dir = tempfile::tempdir().unwrap();
+    let returning_dir = tempfile::tempdir().unwrap();
+    let fresh_dir = tempfile::tempdir().unwrap();
+    let open = |dir: &tempfile::TempDir| {
+        Node::open_with_permanent_account_growth_v2(dir.path(), cfg.clone()).unwrap()
+    };
+    let mut source = open(&source_dir);
+    let mut returning = open(&returning_dir);
+    let transfer = transfer(&cfg, 0, 1, public(100), 1000);
+    let member = hash(b"tx-id", &[&transfer]);
+    let publish = |node: &mut Node, height: u64| {
+        let (tip, generation) = node.active().unwrap();
+        assert_eq!(generation + 1, height);
+        let (now, packet) = growth_receiver_fixture_packet(node, tip, height, &transfer);
+        let id = node.admit_growth(&packet, now).unwrap();
+        assert_eq!(node.activate_observed(id, now).unwrap(), id);
+        (now, id, packet.encode().unwrap())
+    };
+    let mut frames = Vec::new();
+    let mut resumed = Vec::new();
+    let mut late = Vec::new();
+    for height in 1..=37 {
+        let frame = publish(&mut source, height);
+        resumed.push(growth_rejoin_receive(&mut returning, &frame, frame.0));
+        frames.push(frame);
+    }
+    let included = frames[30].1;
+    let snapshot = |node: &Node, now: u64| {
+        let active = node.growth_current_working().unwrap();
+        let tip = active.block;
+        assert_eq!(node.active().unwrap(), (tip, active.generation));
+        assert_eq!(active.generation, active.height);
+        node.check_observed_history(tip, now).unwrap();
+        let batch = node.confirmations(&[(member, included)], now).unwrap();
+        assert_eq!(batch.ancestry_checked, active.height);
+        assert_eq!(batch.distinct_bodies_checked, 1);
+        assert_eq!(batch.observations.len(), 1);
+        assert_eq!(batch.observations[0].confirmed, active.height >= 52);
+        assert_eq!(active.working, node.growth_working(tip).unwrap());
+        assert_eq!(
+            active.commitment,
+            node.growth_observe(tip).unwrap().commitment
+        );
+        json!({
+            "tip":hex::encode(tip), "generation":active.generation, "height":active.height,
+            "commitment":hex::encode(active.commitment.id), "accounts":active.commitment.permanent_account_balance,
+            "pending":active.commitment.reward_balance, "issued":active.commitment.issued, "batch":batch
+        })
+    };
+    let left = snapshot(&returning, frames[36].0);
+    assert_eq!(left, snapshot(&source, frames[36].0));
+    drop(returning);
+    for height in 38..=52 {
+        frames.push(publish(&mut source, height));
+    }
+    let joined_now = frames[51].0;
+    let join_tip = source.active().unwrap();
+    assert_eq!(join_tip, (frames[51].1, 52));
+    let start = std::time::Instant::now();
+    let mut returning = open(&returning_dir);
+    let resume_ns = start.elapsed().as_nanos();
+    let restored = snapshot(&returning, frames[36].0);
+    assert_eq!(restored, left);
+    let start = std::time::Instant::now();
+    let mut fresh = open(&fresh_dir);
+    let fresh_ns = start.elapsed().as_nanos();
+    let newcomer = fresh.active().unwrap();
+    assert_eq!(newcomer, (cfg.genesis(), 0));
+    let mut checkpoints = Vec::new();
+    for (index, frame) in frames.iter().enumerate() {
+        let height = index + 1;
+        if height > 37 {
+            resumed.push(growth_rejoin_receive(&mut returning, frame, joined_now));
+        }
+        late.push(growth_rejoin_receive(&mut fresh, frame, joined_now));
+        if matches!(height, 37 | 50 | 51 | 52) {
+            let a = snapshot(&returning, joined_now);
+            let b = snapshot(&fresh, joined_now);
+            assert_eq!(a, b);
+            if height == 52 {
+                assert_eq!(a, snapshot(&source, joined_now));
+            }
+            checkpoints.push([a, b]);
+        }
+    }
+    assert_eq!(source.active().unwrap(), join_tip);
+    for height in 53..=55 {
+        let frame = publish(&mut source, height);
+        resumed.push(growth_rejoin_receive(&mut returning, &frame, frame.0));
+        late.push(growth_rejoin_receive(&mut fresh, &frame, frame.0));
+        frames.push(frame);
+    }
+    let now = frames[54].0;
+    let final_state = snapshot(&source, now);
+    let a = snapshot(&returning, now);
+    let b = snapshot(&fresh, now);
+    assert_eq!(a, final_state);
+    assert_eq!(b, final_state);
+    checkpoints.push([a, b]);
+    let mut history = Vec::new();
+    let mut parent = cfg.genesis();
+    for (_, id, _) in &frames {
+        let row = growth_reward_history_row(&source, *id);
+        let observed = source.growth_observe(*id).unwrap();
+        for node in [&returning, &fresh] {
+            assert_eq!(node.record(*id).unwrap().parent, Some(parent));
+            assert_eq!(
+                node.growth_observe(*id).unwrap().commitment,
+                observed.commitment
+            );
+            assert_eq!(growth_reward_history_row(node, *id), row);
+        }
+        history.push(row);
+        parent = *id;
+    }
+    let data = json!({
+        "schema":"growth-local-rejoin-v1", "transaction":hex::encode(member),
+        "left":left, "restored":restored, "fresh_genesis":hex::encode(newcomer.0),
+        "source_at_join":hex::encode(join_tip.0), "join_now":joined_now,
+        "open_ns":[resume_ns,fresh_ns], "returning":resumed, "fresh":late,
+        "checkpoints":checkpoints, "final":final_state, "history":history
+    });
+    println!("PON_GROWTH_REJOIN {data}");
+}
