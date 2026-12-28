@@ -988,3 +988,44 @@ fn complete_owner_deadline_and_cancellation_never_create_an_admitted_empty_subse
     assert_eq!(store.inventory(20, deadline()).unwrap().usage, before.usage);
     assert_eq!(store.anchor(deadline()).unwrap(), before.anchor);
 }
+
+#[test]
+fn complete_owner_ordered_audit_matches_point_readback_after_reopen() {
+    let dir = tempfile::tempdir().unwrap();
+    let source = cache(&dir.path().join("cache.sqlite"));
+    let path = dir.path().join("owner");
+    let mut store = CellVersionRetentionStoreV3::create(&path, config(8)).unwrap();
+    let retired = make_contract(&source, 41);
+    let pending = make_contract(&source, 53);
+    let live = make_contract(&source, 67);
+    active(&mut store, &retired, &source);
+    reserve(&mut store, &pending);
+    active(&mut store, &live, &source);
+    store
+        .retire_version(retired.operation, 150, deadline())
+        .unwrap();
+    let anchor = store.anchor(deadline()).unwrap();
+    assert_eq!(anchor.generation, 6);
+
+    let mut expected = [(&retired, 2, 6), (&pending, 0, 3), (&live, 1, 5)];
+    expected.sort_by_key(|(contract, _, _)| contract.operation);
+    let verify = |owner: &CellVersionRetentionStoreV3| {
+        let snapshot = owner.check(deadline()).unwrap();
+        assert_eq!(snapshot.anchor, anchor);
+        assert_eq!(snapshot.rows.len(), expected.len());
+        let mut bytes = 0_u64;
+        for (row, (contract, status, generation)) in snapshot.rows.iter().zip(expected) {
+            let point = required_row(&owner.catalog, &owner.config, contract.operation).unwrap();
+            assert_eq!(&row.contract, contract);
+            assert_eq!(row.contract, point.contract);
+            assert_eq!((row.status, row.generation), (status, generation));
+            assert_eq!((point.status, point.generation), (status, generation));
+            bytes += contract.encode_wire().len() as u64;
+        }
+        assert_eq!(snapshot.metadata_bytes, bytes);
+    };
+    verify(&store);
+    drop(store);
+    let reopened = CellVersionRetentionStoreV3::open(&path, config(8), anchor).unwrap();
+    verify(&reopened);
+}

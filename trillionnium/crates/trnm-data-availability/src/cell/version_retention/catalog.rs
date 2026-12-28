@@ -152,13 +152,19 @@ pub(super) fn audit(
             && metadata_bytes <= config.maximum_metadata_bytes,
         "version retention catalog capacity",
     )?;
-    let mut statement =
-        connection.prepare("SELECT operation FROM version_duties ORDER BY operation")?;
+    // Fetch the bounded columns with each key, in the same primary-key order.
+    // Check the deadline before stepping over a payload and again before decoding.
+    let mut statement = connection.prepare(SCAN_DUTIES_SQL)?;
     let mut query = statement.query([])?;
     let mut rows = Vec::with_capacity(count as usize);
-    while let Some(row) = query.next()? {
+    loop {
         check_deadline(deadline)?;
-        rows.push(required_row(connection, config, digest(row.get(0)?)?)?);
+        let Some(row) = query.next()? else {
+            break;
+        };
+        check_deadline(deadline)?;
+        let operation = digest(row.get(5)?)?;
+        rows.push(checked_duty(config, operation, duty_columns(row)?)?);
     }
     validate_relationships(&rows, config, deadline)?;
     let event_count: u64 =
@@ -352,15 +358,39 @@ pub(super) fn validate_relationships(
     Ok(())
 }
 
+// The ordered scan appends the operation key to the point lookup's five columns.
+const READ_DUTY_SQL: &str = "SELECT funding,CASE WHEN length(wire) BETWEEN 1 AND 16777216 THEN wire ELSE NULL END,status,generation,checksum FROM version_duties WHERE operation=?1";
+const SCAN_DUTIES_SQL: &str = "SELECT funding,CASE WHEN length(wire) BETWEEN 1 AND 16777216 THEN wire ELSE NULL END,status,generation,checksum,operation FROM version_duties ORDER BY operation";
+
+type DutyColumns = (Vec<u8>, Option<Vec<u8>>, u8, u64, Vec<u8>);
+
+fn duty_columns(row: &rusqlite::Row<'_>) -> rusqlite::Result<DutyColumns> {
+    Ok((
+        row.get(0)?,
+        row.get(1)?,
+        row.get(2)?,
+        row.get(3)?,
+        row.get(4)?,
+    ))
+}
+
 pub(super) fn read_row(
     connection: &Connection,
     config: &CellVersionRetentionConfigV3,
     operation: CellDigestV1,
 ) -> CellResultV1<Option<DutyRow>> {
-    let raw = connection.query_row("SELECT funding,CASE WHEN length(wire) BETWEEN 1 AND 16777216 THEN wire ELSE NULL END,status,generation,checksum FROM version_duties WHERE operation=?1", [operation.as_slice()], |row| Ok((row.get::<_,Vec<u8>>(0)?, row.get::<_,Option<Vec<u8>>>(1)?, row.get::<_,u8>(2)?, row.get::<_,u64>(3)?, row.get::<_,Vec<u8>>(4)?))).optional()?;
-    let Some((funding, wire, status, generation, checksum)) = raw else {
-        return Ok(None);
-    };
+    connection
+        .query_row(READ_DUTY_SQL, [operation.as_slice()], duty_columns)
+        .optional()?
+        .map(|columns| checked_duty(config, operation, columns))
+        .transpose()
+}
+
+fn checked_duty(
+    config: &CellVersionRetentionConfigV3,
+    operation: CellDigestV1,
+    (funding, wire, status, generation, checksum): DutyColumns,
+) -> CellResultV1<DutyRow> {
     let wire = wire.ok_or(CellErrorV1::Invalid("version retention contract size"))?;
     let contract = CellVersionRetentionContractV3::decode(&wire, config)?;
     require(
@@ -371,11 +401,11 @@ pub(super) fn read_row(
             && checksum == row_checksum(&wire, status, generation),
         "version retention row integrity",
     )?;
-    Ok(Some(DutyRow {
+    Ok(DutyRow {
         contract,
         status,
         generation,
-    }))
+    })
 }
 
 pub(super) fn required_row(
