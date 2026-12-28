@@ -914,6 +914,15 @@ mod adopted {
         store: &CellStoreV1,
         parent: Option<&CellReleaseSnapshotV1>,
     ) -> CellReleaseSnapshotV1 {
+        make_release_in_environment(dir, store, parent, ENV)
+    }
+
+    fn make_release_in_environment(
+        dir: &Path,
+        store: &CellStoreV1,
+        parent: Option<&CellReleaseSnapshotV1>,
+        environment: &[u8],
+    ) -> CellReleaseSnapshotV1 {
         let pack = |name: &str, bytes: &[u8], ctx| {
             let path = dir.join(name);
             fs::write(&path, bytes).unwrap();
@@ -921,7 +930,7 @@ mod adopted {
             fs::remove_file(path).unwrap();
             ready
         };
-        let env = pack("env", ENV, context([5; 32]));
+        let env = pack("env", environment, context([5; 32]));
         let runtime = closure(
             &env,
             "runtime/config.json",
@@ -1530,6 +1539,314 @@ mod adopted {
                 "distinct_predictions": 2 * (HISTORY + ARCHIVE),
                 "distinct_scores": 2 * CLASSES * (HISTORY + ARCHIVE),
                 "same_process_reopen": true, "production_activation": false,
+            })
+        );
+    }
+
+    // A fresh owner must authorize this environment separately. Its dimensional
+    // contract matches ENV; the release identity and exact bytes do not.
+    const ALT_ENV: &[u8] = br#"{"fixture":"route-hot","classes":3,"inputs":257,"revision":2}"#;
+
+    impl<'a> TypedRoute<'a> {
+        fn descriptor(release: &'a CellReleaseSnapshotV1, role: usize) -> Self {
+            let v = release.version();
+            Self {
+                release,
+                model: owner(v.model().closure(), CellFileRoleV1::Base),
+                environment: owner(v.environment(), CellFileRoleV1::Configuration),
+                role,
+            }
+        }
+
+        fn warm(
+            &self,
+            store: &CellStoreV1,
+            pool: &mut CellResidencyV1,
+            task: u8,
+        ) -> CellResultV1<()> {
+            let end = deadline();
+            let result = pool.prepare_cached_release_snapshot(
+                store,
+                [task; 32],
+                self.release,
+                &self.pins(),
+                LIMITS,
+                end,
+                &AtomicBool::new(false),
+            );
+            assert!(Instant::now() < end);
+            result
+        }
+    }
+
+    #[test]
+    fn cached_route_staging_preserves_scores_through_handoff_and_rollback() {
+        assert_eq!(digest(FIXTURE), BLOB);
+        assert_eq!(digest(training(0)), BASE);
+        assert_eq!(digest(training(1)), FIT);
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().canonicalize().unwrap();
+        fs::set_permissions(&root, fs::Permissions::from_mode(0o700)).unwrap();
+        let disk = root.join("consumer.sqlite");
+        let db = root.join("owner.sqlite");
+        let store = cache(&disk);
+        let first = make_release(&root, &store, None);
+        let next = make_release(&root, &store, Some(&first));
+        let other = make_release_in_environment(&root, &store, Some(&first), ALT_ENV);
+        drop(store);
+        let store = CellStoreV1::open_read_only(&disk).unwrap();
+        let a = TypedRoute::descriptor(&first, 0);
+        let b = TypedRoute::descriptor(&next, 1);
+        let alt = TypedRoute::descriptor(&other, 1);
+        assert_eq!(hex::encode(first.commitment()), TYPED[0]);
+        assert_eq!(hex::encode(next.commitment()), TYPED[1]);
+        // Fixed at fixture generation, before running the pinned regression.
+        assert_eq!(hex::encode(other.commitment()), "ad91a019b796c7596b2fab258daf656142d7fc40c015fc6e7df7fb65635aa1c5ba9d916cf959bf0a23df46f4519cbc4c74b60580fc322298fb7655f41020be64");
+        assert_ne!(other.commitment(), next.commitment());
+        assert_ne!(a.environment.closure_id, alt.environment.closure_id);
+        assert_ne!(a.model.closure_id, alt.model.closure_id);
+        let mut pool = CellResidencyV1::new(LIMITS).unwrap();
+        let calls = std::cell::Cell::new(0);
+        let authority = policy(&first);
+        let mut journal = CellAdoptionOwnerV1::create(&db, &authority).unwrap();
+        journal
+            .observe_candidate(first.version(), None, CellCandidateEvidenceV1::default())
+            .unwrap();
+        a.warm(&store, &mut pool, 1).unwrap();
+        let genesis = journal.snapshot().unwrap();
+        let initial = journal
+            .decide(
+                [1; 32],
+                &genesis,
+                CellAdoptionActionV1::Adopt,
+                first.version().commitment(),
+                [51; 64],
+            )
+            .unwrap();
+        let old = a.select(&mut pool, None, [2; 32]);
+        let before = a
+            .infer(
+                &pool,
+                old,
+                [3; 32],
+                choice(&mut journal, initial.after()),
+                &calls,
+            )
+            .unwrap();
+
+        // Two of three slots in use. ALT_ENV fits, but the next mapping
+        // cannot fit. Unwind the environment and leave A fully usable.
+        let baseline = pool.usage();
+        assert_eq!(baseline.resident_closures, 2);
+        assert!(matches!(
+            alt.warm(&store, &mut pool, 4),
+            Err(CellErrorV1::Invalid("resident closure budget"))
+        ));
+        assert_eq!(pool.usage(), baseline);
+        assert_eq!(pool.release_selection(), Some(old));
+        assert_eq!(journal.snapshot().unwrap(), *initial.after());
+        let continued = a
+            .infer(
+                &pool,
+                old,
+                [5; 32],
+                choice(&mut journal, initial.after()),
+                &calls,
+            )
+            .unwrap();
+        assert_eq!(continued, before);
+
+        // The original owner can admit a successor sharing ENV.
+        journal
+            .observe_candidate(
+                next.version(),
+                Some(first.version().commitment()),
+                CellCandidateEvidenceV1::default(),
+            )
+            .unwrap();
+        b.warm(&store, &mut pool, 6).unwrap();
+        assert_eq!(pool.usage().resident_closures, 3);
+        assert_eq!(pool.usage().chunk_references, 5);
+        assert_eq!(pool.usage().unique_chunks, 4);
+        assert_eq!(pool.release_selection(), Some(old));
+        let adopted = journal
+            .decide(
+                [2; 32],
+                initial.after(),
+                CellAdoptionActionV1::Adopt,
+                next.version().commitment(),
+                [52; 64],
+            )
+            .unwrap();
+        let current = b.select(
+            &mut pool,
+            Some(CellLocalSelectionStateV1::Release(old)),
+            [7; 32],
+        );
+        let fitted = b
+            .infer(
+                &pool,
+                current,
+                [8; 32],
+                choice(&mut journal, adopted.after()),
+                &calls,
+            )
+            .unwrap();
+        assert_eq!(
+            before
+                .predictions
+                .iter()
+                .zip(&fitted.predictions)
+                .filter(|(l, r)| l != r)
+                .count(),
+            103
+        );
+
+        // B is no longer current in the durable owner, even before the
+        // local ticket changes. A fresh task must not reach the B consumer.
+        let rollback = journal
+            .decide(
+                [3; 32],
+                adopted.after(),
+                CellAdoptionActionV1::Rollback,
+                first.version().commitment(),
+                [53; 64],
+            )
+            .unwrap();
+        let floor = rollback.after();
+        assert_eq!(floor.revision(), 3);
+        assert_eq!(floor.selected(), Some(first.version().commitment()));
+        assert_eq!(calls.get(), 3);
+        assert!(matches!(
+            b.infer(&pool, current, [9; 32], choice(&mut journal, floor), &calls),
+            Err(CellErrorV1::Invalid("adoption selected use snapshot"))
+        ));
+        assert_eq!(calls.get(), 3);
+        let back = a.select(
+            &mut pool,
+            Some(CellLocalSelectionStateV1::Release(current)),
+            [10; 32],
+        );
+        assert_eq!(back.revision(), 3);
+        pool.evict(b.model.closure_id).unwrap();
+        assert_eq!(pool.usage(), baseline);
+        drop(journal);
+        drop(pool);
+        drop(store);
+
+        let store = CellStoreV1::open_read_only(&disk).unwrap();
+        let mut journal = CellAdoptionOwnerV1::open(&db, &authority, floor).unwrap();
+        let mut pool = CellResidencyV1::new(LIMITS).unwrap();
+        a.warm(&store, &mut pool, 11).unwrap();
+        assert_eq!(pool.local_selection(), None);
+        let restored = a.select(&mut pool, None, [12; 32]);
+        let replay = a
+            .infer(
+                &pool,
+                restored,
+                [13; 32],
+                choice(&mut journal, floor),
+                &calls,
+            )
+            .unwrap();
+        assert_eq!(replay, before);
+        assert_eq!(calls.get(), 4);
+        // The old bytes still exist on disk. History remains readable after
+        // restart, but the recovered floor still excludes B from current use.
+        b.warm(&store, &mut pool, 17).unwrap();
+        assert_eq!(pool.release_selection(), Some(restored));
+        {
+            let task = [18; 32];
+            let pins = b.pins();
+            let live = AtomicBool::new(false);
+            let end = deadline();
+            let history = pool
+                .admit_local_release_snapshot(task, &next, &pins, LIMITS, end, &live)
+                .unwrap();
+            history
+                .with_local(task, &pins, |view| check(&view, &next, 1))
+                .unwrap();
+            let result =
+                history.with_adopted_version(task, &pins, choice(&mut journal, floor), |_| {
+                    calls.set(calls.get() + 1)
+                });
+            assert!(matches!(
+                result,
+                Err(CellErrorV1::Invalid("adoption selected use snapshot"))
+            ));
+            assert!(Instant::now() < end);
+            assert_eq!(calls.get(), 4);
+        }
+        drop(pool);
+
+        // No permission carries over. This separate owner bootstraps from
+        // the exact non-origin checkpoint with the second environment.
+        let mut independent =
+            CellAdoptionOwnerV1::create(&root.join("other.sqlite"), &policy(&other)).unwrap();
+        independent
+            .observe_candidate(other.version(), None, CellCandidateEvidenceV1::default())
+            .unwrap();
+        let mut pool = CellResidencyV1::new(LIMITS).unwrap();
+        alt.warm(&store, &mut pool, 14).unwrap();
+        let origin = independent.snapshot().unwrap();
+        let separate = independent
+            .decide(
+                [4; 32],
+                &origin,
+                CellAdoptionActionV1::Adopt,
+                other.version().commitment(),
+                [54; 64],
+            )
+            .unwrap();
+        let ticket = alt.select(&mut pool, None, [15; 32]);
+        let end = deadline();
+        let live = AtomicBool::new(false);
+        let pins = alt.pins();
+        let task = [16; 32];
+        assert_eq!(separate.after().revision(), 1);
+        let selected = pool
+            .admit_selected_local_release_snapshot(ticket, task, &other, &pins, LIMITS, end, &live)
+            .unwrap();
+        let alternate = selected
+            .with_adopted_version(
+                task,
+                &pins,
+                choice(&mut independent, separate.after()),
+                |view| {
+                    calls.set(calls.get() + 1);
+                    assert_eq!(view.version().commitment(), other.version().commitment());
+                    assert_eq!(
+                        view.version().environment().files()[0]
+                            .chunks()
+                            .next()
+                            .unwrap(),
+                        ALT_ENV
+                    );
+                    assert_eq!(view.composition().chunks().next().unwrap(), RULES);
+                    let tensor = view.tensors().tensor(0, "weights").unwrap();
+                    assert_eq!(tensor.shape(), &[3, 257]);
+                    let mut bytes = [0; PARAMS * 4];
+                    tensor.copy_bytes(0, &mut bytes).unwrap();
+                    verify_request(&Release::from_verified(1, &bytes), 1)
+                },
+            )
+            .unwrap();
+        assert!(Instant::now() < end);
+        assert_eq!(alternate, fitted);
+        assert_eq!(calls.get(), 5);
+        assert_eq!(journal.snapshot().unwrap(), *floor);
+        println!(
+            "CACHED_HANDOFF {}",
+            json!({
+                "fixture": BLOB, "cts1": TYPED, "other_cts1": hex::encode(other.commitment()),
+                "environments": [digest(ENV), digest(ALT_ENV)],
+                "score_sha256": [before.score_sha256,continued.score_sha256,fitted.score_sha256,replay.score_sha256,alternate.score_sha256],
+                "correct_by_role": [before.correct,fitted.correct],
+                "distinct_predictions": 2*(HISTORY+ARCHIVE), "distinct_scores": 2*CLASSES*(HISTORY+ARCHIVE),
+                "resident_closures_after_cut": baseline.resident_closures, "durable_revision": floor.revision(),
+                "other_owner_revision":separate.after().revision(), "calls": calls.get(),
+                "blocked_before_local_switch": true, "blocked_after_reopen": true,
+                "history_after_reopen": true, "same_process_reopen": true, "production_activation": false,
             })
         );
     }
