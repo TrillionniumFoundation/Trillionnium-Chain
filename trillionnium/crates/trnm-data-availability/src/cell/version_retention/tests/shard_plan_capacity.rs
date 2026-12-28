@@ -1328,3 +1328,164 @@ fn private30_fixture(n: usize) {
     assert_eq!(reopened.cache_usage().unwrap(), usage);
     eprintln!("PRIVATE30_DONE n={n} size={size} pin={pin:02x?} prefix={n} nonempty_refused=true");
 }
+
+// Rebuild a fresh, deliberate prefix using only original bytes. No earlier
+// timeout is retried, converted into a success, or used as a recovery token.
+fn cache_first_111_complete_groups(store: &CellStoreV1, duty: &CellVersionRetentionContractV3) {
+    let mut manifests: Vec<_> = duty.version.manifests().iter().collect();
+    manifests.sort_by_key(|m| m.id());
+    let mut staged = 0;
+    for m in manifests {
+        for (index, chunk) in m.chunks().iter().enumerate() {
+            if staged == 111 {
+                return;
+            }
+            let binding = crate::cell::CellRs46ChunkBindingV1::from_pinned_manifest(
+                m,
+                m.id(),
+                m.context(),
+                index as u32,
+            )
+            .unwrap();
+            let bytes = store.chunk(chunk.sha256).unwrap().unwrap();
+            let cells = binding.encode_chunk(&bytes).unwrap().map(|shard| {
+                // Same single-chunk representation as erasure/provider/contract.rs.
+                // These are disposable bytes, never a provider acknowledgement.
+                let wire = shard.encode();
+                let digest: CellDigestV1 = Sha256::digest(&wire).into();
+                let manifest = CellManifestV1::new(
+                    m.context().clone(),
+                    wire.len() as u64,
+                    digest,
+                    crate::cell::MAX_CHUNK_BYTES,
+                    vec![CellChunkV1 {
+                        size: wire.len() as u32,
+                        sha256: digest,
+                    }],
+                )
+                .unwrap();
+                (manifest.id(), manifest.encode(), wire)
+            });
+            let refs = cells
+                .each_ref()
+                .map(|(id, manifest, wire)| (*id, manifest.as_slice(), wire.as_slice()));
+            store
+                .put_single_chunk_manifests_with_deadline(&refs, deadline())
+                .unwrap();
+            staged += 1;
+        }
+    }
+    assert_eq!(staged, 111);
+}
+
+#[test]
+#[ignore = "explicit cold reopen of an independently constructed 111-of-128 prefix"]
+fn retained_shard_plan_resume_111_of_128_after_cold_reopen() {
+    let dir = tempfile::tempdir().unwrap();
+    let source_path = dir.path().join("source.sqlite");
+    let root = dir.path().join("catalog");
+    let cache_path = dir.path().join("partial.sqlite");
+    let output = dir.path().join("resumed.crp1");
+    let settings = config(1024);
+    let source = capacity_cache(&source_path);
+    let duty = complete_contract(&source, 127);
+    let mut catalog = CellVersionRetentionStoreV3::create(&root, settings.clone()).unwrap();
+    acknowledge(&mut catalog, &duty, &source);
+    let original = capacity_request(&catalog, 128);
+    let anchor = original.expected_catalog;
+    drop(catalog);
+    drop(source);
+    fs::remove_file(&source_path).unwrap();
+
+    let mut catalog = CellVersionRetentionStoreV3::open(&root, settings.clone(), anchor).unwrap();
+    let writer = capacity_cache(&cache_path);
+    catalog
+        .populate_cache(duty.operation, &writer, deadline())
+        .unwrap();
+    let start_changes = writer.resume_test_changes().unwrap();
+    cache_first_111_complete_groups(&writer, &duty);
+    assert_eq!(
+        writer.resume_test_changes().unwrap() - start_changes,
+        111 * 24
+    );
+    let partial = writer.cache_usage().unwrap();
+    assert_eq!(
+        (
+            partial.manifest_rows,
+            partial.chunk_rows,
+            partial.logical_bytes
+        ),
+        (668, 794, 5_094_347)
+    );
+    assert!(!output.exists());
+    drop(writer);
+    drop(catalog);
+    drop(duty);
+
+    let mut catalog = CellVersionRetentionStoreV3::open(&root, settings.clone(), anchor).unwrap();
+    let reader = CellStoreV1::open_read_only(&cache_path).unwrap();
+    assert_eq!(reader.cache_usage().unwrap(), partial);
+    let prefix = CellRetainedShardPlanV1::cached_codeword_prefix(
+        &mut catalog,
+        &reader,
+        original.clone(),
+        deadline(),
+    )
+    .unwrap();
+    assert_eq!(prefix, 111);
+    assert_eq!(reader.cache_usage().unwrap(), partial);
+    assert_eq!(catalog.anchor(deadline()).unwrap(), anchor);
+    drop(reader);
+    assert!(!output.exists());
+    eprintln!(
+        "RESUME111_PREFIX groups={prefix} manifests=668 chunks=794 logical=5094347 published=false"
+    );
+
+    // One independently admitted resume. No prefix value enters this call.
+    let writer = capacity_cache(&cache_path);
+    let before = writer.resume_test_changes().unwrap();
+    let start = Instant::now();
+    let result = CellRetainedShardPlanFileV1::resume_from_cached_sources(
+        &output,
+        &mut catalog,
+        &writer,
+        original.clone(),
+        deadline(),
+    );
+    let ns = start.elapsed().as_nanos();
+    eprintln!("RESUME111_CALL ok={} elapsed_ns={ns}", result.is_ok());
+    let (file, reused) = result.unwrap();
+    let changes = writer.resume_test_changes().unwrap() - before;
+    assert_eq!((reused, changes), (111, 17 * 24));
+    let complete = writer.cache_usage().unwrap();
+    assert_eq!((complete.manifest_rows, complete.chunk_rows), (770, 896));
+    let (size, pin) = direct_capacity_pin(128);
+    assert_eq!(file.commitment(), pin);
+    let wire = fs::read(&output).unwrap();
+    assert_eq!(wire.len(), size);
+    assert_eq!(plan_digest(&wire), pin);
+    assert_eq!(file.plan().encode(), wire);
+    drop(file);
+    drop(writer);
+    drop(catalog);
+
+    let mut catalog = CellVersionRetentionStoreV3::open(&root, settings, anchor).unwrap();
+    let reader = CellStoreV1::open_read_only(&cache_path).unwrap();
+    let reopened = CellRetainedShardPlanFileV1::open_from_cached_request(
+        &output,
+        &mut catalog,
+        &reader,
+        original,
+        11,
+        deadline(),
+    )
+    .unwrap();
+    assert_eq!(reopened.commitment(), pin);
+    let plan = reopened.read_current(&catalog, 11, deadline()).unwrap();
+    assert_eq!(plan.encode(), wire);
+    assert_eq!(plan.chunks().len(), 128);
+    assert_eq!(reader.cache_usage().unwrap(), complete);
+    assert_eq!(catalog.anchor(deadline()).unwrap(), anchor);
+    assert!(!source_path.exists());
+    eprintln!("RESUME111_DONE reused={reused} changes={changes} manifests=770 chunks=896 bytes={size} pin={pin:02x?}");
+}
