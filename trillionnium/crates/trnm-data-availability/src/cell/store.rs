@@ -619,6 +619,65 @@ impl CellStoreV1 {
         self.put_manifest(manifest.id(), &manifest.encode())
     }
 
+    /// Check a repeated, explicitly pinned local input without re-packing it.
+    /// Use a read-only cache. Charge both passes to the caller's byte and
+    /// chunk limits. Validate the file before opening a bounded read snapshot
+    /// so a slow source never holds a SQLite transaction. This is evidence
+    /// of matching bytes at read time, not a lease or permission to activate.
+    pub fn verify_packed_file_until(
+        &self,
+        path: &Path,
+        pinned: CellDigestV1,
+        limits: CellReleaseLimitsV1,
+    ) -> CellResultV1<CellManifestV1> {
+        let deadline = Some(limits.deadline);
+        check_data_deadline(deadline)?;
+        require(
+            self.read_only,
+            "packed file verification requires read-only cache",
+        )?;
+        let expected = self
+            .manifest_with_deadline(pinned, deadline)?
+            .ok_or(CellErrorV1::Unavailable)?;
+        require(
+            expected.size() <= limits.max_payload_bytes / 2,
+            "packed file payload budget",
+        )?;
+        require(
+            expected.chunks().len() as u64 <= limits.max_chunks / 2,
+            "packed file chunk budget",
+        )?;
+        {
+            let (mut input, meta) =
+                Self::open_pack_input(path, expected.context(), expected.chunk_bytes())?;
+            check_data_deadline(deadline)?;
+            require(meta.len() == expected.size(), "packed file size")?;
+            let mut buffer = vec![0_u8; expected.chunks()[0].size as usize];
+            for chunk in expected.chunks() {
+                check_data_deadline(deadline)?;
+                let block = &mut buffer[..chunk.size as usize];
+                input.read_exact(block)?;
+                verify_chunk_with_deadline(chunk, block, deadline)?;
+            }
+            require(input.read(&mut [0; 1])? == 0, "packed file grew")?;
+        }
+        check_data_deadline(deadline)?;
+        // The descriptor can disappear during source I/O. Re-read it in the
+        // same snapshot as the complete, ordered cache payload.
+        let view = rusqlite::Transaction::new_unchecked(
+            &self.connection,
+            rusqlite::TransactionBehavior::Deferred,
+        )?;
+        let current = self
+            .manifest_with_deadline(pinned, deadline)?
+            .ok_or(CellErrorV1::Unavailable)?;
+        require(current == expected, "packed file manifest changed")?;
+        self.write_verified(&current, &mut std::io::sink(), deadline)?;
+        view.commit()?;
+        check_data_deadline(deadline)?;
+        Ok(current)
+    }
+
     pub fn verify_complete(&self, manifest: &CellManifestV1) -> CellResultV1<()> {
         self.write_verified(manifest, &mut std::io::sink(), None)
     }

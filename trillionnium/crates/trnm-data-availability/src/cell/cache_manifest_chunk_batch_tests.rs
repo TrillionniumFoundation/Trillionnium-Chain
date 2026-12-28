@@ -513,3 +513,133 @@ fn batched_pack_final_manifest_refusal_keeps_complete_groups_with_repeats() {
     }
     assert_limits(&path, finite);
 }
+
+fn repeat_limit(manifest: &CellManifestV1) -> CellReleaseLimitsV1 {
+    CellReleaseLimitsV1 {
+        max_payload_bytes: 2 * manifest.size(),
+        max_chunks: 2 * manifest.chunks().len() as u64,
+        deadline: deadline(),
+    }
+}
+
+#[test]
+fn verified_reuse_cold_single_tail_and_repeated_chunks_have_no_sql_changes() {
+    let dir = tempfile::tempdir().unwrap();
+    for (n, size) in [1, 16_384, 16_385, 9 * 16_384 + 32].into_iter().enumerate() {
+        let input = dir.path().join("source.bin");
+        let path = dir.path().join(format!("cell-{n}.sqlite"));
+        let mut bytes = vec![0x57; size];
+        bytes[size - 1] = 0x28;
+        fs::write(&input, &bytes).unwrap();
+        let writer = CellStoreV1::open(&path, config()).unwrap();
+        let manifest = writer
+            .pack_file_batched(&input, pack_context(), 16_384)
+            .unwrap();
+        let before = writer.cache_usage().unwrap();
+        drop(writer);
+        let reader = CellStoreV1::open_read_only(&path).unwrap();
+        for _ in 0..2 {
+            let loaded = reader
+                .verify_packed_file_until(&input, manifest.id(), repeat_limit(&manifest))
+                .unwrap();
+            assert_eq!(loaded.encode(), manifest.encode());
+            assert!(reader.connection.is_autocommit());
+        }
+        assert_eq!(reader.cache_usage().unwrap(), before);
+        let changes: i64 = reader
+            .connection
+            .query_row("SELECT total_changes()", [], |row| row.get(0))
+            .unwrap();
+        assert_eq!(changes, 0);
+        assert_limits(&path, config());
+    }
+}
+
+#[test]
+fn verified_reuse_charges_both_passes_and_keeps_the_original_deadline() {
+    let dir = tempfile::tempdir().unwrap();
+    let input = dir.path().join("input.bin");
+    let path = dir.path().join("limits.sqlite");
+    fs::write(&input, vec![0x36; 16_385]).unwrap();
+    let writer = CellStoreV1::open(&path, config()).unwrap();
+    let manifest = writer.pack_file(&input, pack_context(), 16_384).unwrap();
+    let pin = manifest.id();
+    let exact = repeat_limit(&manifest);
+    assert!(writer.verify_packed_file_until(&input, pin, exact).is_err());
+    let reader = CellStoreV1::open_read_only(&path).unwrap();
+    for low in [
+        CellReleaseLimitsV1 {
+            max_chunks: exact.max_chunks - 1,
+            ..exact
+        },
+        CellReleaseLimitsV1 {
+            max_payload_bytes: exact.max_payload_bytes - 1,
+            ..exact
+        },
+        CellReleaseLimitsV1 {
+            deadline: Instant::now() - Duration::from_millis(1),
+            ..exact
+        },
+    ] {
+        assert!(reader.verify_packed_file_until(&input, pin, low).is_err());
+        assert!(reader.connection.is_autocommit());
+    }
+    assert_eq!(
+        reader.verify_packed_file_until(&input, pin, exact).unwrap(),
+        manifest
+    );
+}
+
+#[test]
+fn verified_reuse_preserves_a_miss_and_observes_later_population() {
+    let dir = tempfile::tempdir().unwrap();
+    let input = dir.path().join("input.bin");
+    let path = dir.path().join("resume.sqlite");
+    let (pin, wire, payload) = material(37, 1025);
+    fs::write(&input, &payload).unwrap();
+    let writer = CellStoreV1::open(&path, config()).unwrap();
+    let manifest = writer.put_manifest(pin, &wire).unwrap();
+    let reader = CellStoreV1::open_read_only(&path).unwrap();
+    let before = writer.cache_usage().unwrap();
+    assert!(matches!(
+        reader.verify_packed_file_until(&input, pin, repeat_limit(&manifest)),
+        Err(CellErrorV1::Unavailable)
+    ));
+    assert!(reader.connection.is_autocommit());
+    assert_eq!(writer.cache_usage().unwrap(), before);
+    writer.put_chunk(&manifest.chunks()[0], &payload).unwrap();
+    assert_eq!(
+        reader
+            .verify_packed_file_until(&input, pin, repeat_limit(&manifest))
+            .unwrap(),
+        manifest
+    );
+}
+
+#[test]
+fn verified_reuse_requires_the_supplied_input_even_for_a_complete_cache() {
+    let dir = tempfile::tempdir().unwrap();
+    let input = dir.path().join("input.bin");
+    let path = dir.path().join("source.sqlite");
+    let writer = CellStoreV1::open(&path, config()).unwrap();
+    let bytes = vec![7; 16_385];
+    fs::write(&input, &bytes).unwrap();
+    let expected = writer
+        .pack_file_batched(&input, pack_context(), 16_384)
+        .unwrap();
+    let reader = CellStoreV1::open_read_only(&path).unwrap();
+    for replacement in [vec![7; 16_384], vec![8; 16_385]] {
+        fs::write(&input, &replacement).unwrap();
+        assert!(reader
+            .verify_packed_file_until(&input, expected.id(), repeat_limit(&expected))
+            .is_err());
+        assert!(reader.connection.is_autocommit());
+    }
+    fs::write(&input, &bytes).unwrap();
+    assert_eq!(
+        reader
+            .verify_packed_file_until(&input, expected.id(), repeat_limit(&expected))
+            .unwrap(),
+        expected
+    );
+}
