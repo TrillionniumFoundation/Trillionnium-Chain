@@ -1,0 +1,82 @@
+{
+  "cargo_metadata_is_native_qualification": false,
+  "main_archive": {
+    "all_members_verified": true,
+    "bytes": 1452044,
+    "contents": {
+      "bytes": 45256,
+      "sha256": "798730f77ca19f621b025dcdd7de9918e76d69b4a0ddac37667bf64a1e4c4d72"
+    },
+    "deterministic_tar_and_gzip": true,
+    "path": "exact-head-9ca6c15a.tar.gz",
+    "raw_record_count": 139,
+    "raw_records_bytes": 14827382,
+    "sha256": "0a9095086194927002016a9481ca37b177b8367a2d03f4067b26ec52f24aab89"
+  },
+  "native_execution_rerun_by_this_increment": false,
+  "omitted_input_snapshots": [
+    {
+      "bytes": 3188978,
+      "origin": "/home/alex/chain-hia-6e614e15bc40-build-20261228/exact-head-9ca6c15a/source-links/markdown-links.json/local-links.json",
+      "path": "source-links/markdown-links.json/local-links.json",
+      "reason": "large committed Markdown input/index snapshot retained at origin",
+      "sha256": "bca8e66a71b8000c33d28232c6630738e5c92435ec1270c5c988d74ce0c80508"
+    },
+    {
+      "bytes": 791322,
+      "origin": "/home/alex/chain-hia-6e614e15bc40-build-20261228/exact-head-9ca6c15a/source-links/markdown-links.json/markdown-inputs.json",
+      "path": "source-links/markdown-links.json/markdown-inputs.json",
+      "reason": "large committed Markdown input/index snapshot retained at origin",
+      "sha256": "41fba86ad58bacfa20c82ed7ec15289a0c8122a2db5e964b15a82e15af0dc4b6"
+    },
+    {
+      "bytes": 7286340,
+      "origin": "/home/alex/chain-hia-6e614e15bc40-build-20261228/exact-head-9ca6c15a/source-links/markdown-links.json/markdown-inputs.tar.gz",
+      "path": "source-links/markdown-links.json/markdown-inputs.tar.gz",
+      "reason": "large committed Markdown input/index snapshot retained at origin",
+      "sha256": "842a86138347416940cc60e48baeebe3c416d3e33e394d8b42c9c6a6feeffb67"
+    },
+    {
+      "bytes": 10144591,
+      "origin": "/home/alex/chain-hia-6e614e15bc40-build-20261228/exact-head-9ca6c15a/source-links/markdown-links.json/tree-index.z",
+      "path": "source-links/markdown-links.json/tree-index.z",
+      "reason": "large committed Markdown input/index snapshot retained at origin",
+      "sha256": "046b9083d4fc0e7cdb56b71983bfcdc194cd0d1a5e77e13004e1f92f13e9a0e7"
+    }
+  ],
+  "ordinary_owner_selected": false,
+  "peer_archive": {
+    "bytes": 340331,
+    "captured_chain_source_files_bound_to_tested_commit": 11,
+    "fresh_retained_probes": {
+      "batch": 300,
+      "gc": 345,
+      "total": 645
+    },
+    "historical_session_27786_script_or_detail_reconstructed": false,
+    "manifest": {
+      "bytes": 15611,
+      "sha256": "2bf33b18961e58ca1817df6b5d0df34b5f7831a4126a61db943472721ea90603"
+    },
+    "manifest_hashed_files": 97,
+    "native_worker_invocations": 11,
+    "original_rust_success_equivalence_claim": false,
+    "path": "peer-review-evidence.tar.gz",
+    "report": {
+      "bytes": 23162,
+      "sha256": "6b886ca0313a5f382dfbda30169703eb0955b0fb6e0f9cd191cf86cff5afe1a1"
+    },
+    "sha256": "4e1c55d88f2890bc58b259f44610e489179012792e304b8ce1a2574093c4deeb"
+  },
+  "production_activation": false,
+  "readme": {
+    "bytes": 3347,
+    "path": "README.md",
+    "sha256": "204a0130129b39ac026ac22c44f2e8da5d1fc57f76e74f5809403fb812e53d99"
+  },
+  "retired_owners": [],
+  "schema": "trnm.committed-qualification.increment.v1",
+  "tested_code_commit": "9ca6c15a2fd92b6ed2d39e6ba453af2abc1f10ff",
+  "tested_code_tree": "1adab0bd7ab4e8f5e163579862a0a4ff069d6ea8",
+  "whole_chain_native": false
+}
