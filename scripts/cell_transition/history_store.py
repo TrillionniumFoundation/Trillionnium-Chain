@@ -45,12 +45,14 @@ def _lookup(db, key):
     return row[0] if row else None
 
 
-def _view(db, revision, pin):
+def _view(db, revision, pin, resident=None):
     row = db.execute(
         "SELECT wire FROM tch1_log JOIN tch1_metadata USING(pin) "
         "WHERE revision=? AND pin=?", (revision, pin)).fetchone()
     require(row is not None, "requested revision and pin")
-    files, resident = {}, {}
+    files = {}
+    if resident is None:
+        resident = {}
     for m in _project(row[0], pin):
         _readback(m, resident, lambda key: _lookup(db, key))
         files[m.locator] = tuple(resident[k] for k in m.chunks)
@@ -117,6 +119,26 @@ class History:
         with self._db() as db:
             require(_usage(db) <= self.max_bytes, "logical limit")
             return _view(db, revision, pin)
+
+    def read_many(self, requests):
+        """Read an ordered, bounded group of (revision, pin) pairs together.
+
+        Inputs are already authorized by the caller. Views leave this method
+        only after complete readback and closing the shared read transaction.
+        Shared chunks are immutable and scoped to this one snapshot.
+        """
+        require(type(requests) in (list, tuple) and 0 < len(requests) <= self.max_positions,
+                "read count")
+        pairs = tuple((i, p) for i, p in requests)
+        if len(pairs) == 1:
+            return (self.read(*pairs[0]),)
+        for revision, pin in pairs:
+            require(type(revision) is int and 1 <= revision <= self.max_positions, "ordinal")
+            require(type(pin) is bytes and len(pin) == 64, "pin")
+        with self._db() as db:
+            require(_usage(db) <= self.max_bytes, "logical limit")
+            resident = {}
+            return tuple(_view(db, i, p, resident) for i, p in pairs)
 
     def append(self, prior, entries, fetch):
         """Append a nonempty sequence of (wire, pin) pairs as one transaction."""

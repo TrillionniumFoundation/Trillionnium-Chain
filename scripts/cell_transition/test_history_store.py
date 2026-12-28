@@ -5,7 +5,9 @@ from itertools import combinations
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
+import history_store
 from history_store import History
 from test_cell_transition import fixture, SIZE
 
@@ -85,6 +87,39 @@ class HistoricalRead(unittest.TestCase):
             results = pool.map(lambda i: h.read(i, self.pins[i-1]), order)
             for i, result in zip(order, results, strict=True):
                 self.check_view(result, i)
+        self.assertEqual(sha256(h.path.read_bytes()).digest(), original)
+
+    def test_reordered_batch_and_repeated_position(self):
+        h = History.create(self.base / "ordered", self.budget, 5)
+        self.collect(h, 0, 5)
+        order = [5, 2, 4, 2, 3]
+        requests = [(i, self.pins[i - 1]) for i in order]
+        expected = tuple(h.read(*r) for r in requests)
+        with patch.object(history_store, "_lookup", wraps=history_store._lookup) as lookup:
+            actual = h.read_many(requests)
+        self.assertEqual(actual, expected)
+        self.assertEqual(lookup.call_count, 18)
+        self.assertEqual(len({call.args[1] for call in lookup.call_args_list}), 18)
+        for i, v in zip(order, actual, strict=True):
+            self.check_view(v, i)
+
+    def test_retained_after_later_append(self):
+        h = History.create(self.base / "prior", self.budget, 5)
+        self.collect(h, 0, 2)
+        views = h.read_many(tuple(enumerate(self.pins[:2], 1)))
+        self.collect(h, 2, 5)
+        for i, v in enumerate(views, 1):
+            self.check_view(v, i)
+        self.assertEqual(views, h.read_many(list(enumerate(self.pins[:2], 1))))
+
+    def test_batch_after_reopen(self):
+        h = History.create(self.base / "later", self.budget, 5)
+        self.collect(h, 0, 5)
+        original = sha256(h.path.read_bytes()).digest()
+        other = History(h.path, self.budget, 5)
+        for size in range(1, 6):
+            requests = tuple(enumerate(self.pins[:size], 1))
+            self.assertEqual(other.read_many(requests), tuple(h.read(*r) for r in requests))
         self.assertEqual(sha256(h.path.read_bytes()).digest(), original)
 
 

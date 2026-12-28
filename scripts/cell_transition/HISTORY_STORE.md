@@ -32,6 +32,13 @@ projection and readback routines in [cell_transition.py](cell_transition.py).
   externally approved pin. It checks the complete content and returns a
   materialized immutable view. A re-selection occupies a new position even if
   the declaration and all its chunks are already present.
+- `read_many(requests)` accepts a nonempty list or tuple of at most
+  `max_positions` pairs, each with a revision and its external pin. It returns
+  views in request order, including duplicates, after one read transaction.
+  Each distinct part is loaded once per transaction. All member digests are
+  recomputed for every requested selection. A slow item delays all results.
+  Budget memory for the union of requested chunks and per-view metadata.
+  Use individual reads if the caller needs the first result immediately.
 
 ## Invariant and cost
 
