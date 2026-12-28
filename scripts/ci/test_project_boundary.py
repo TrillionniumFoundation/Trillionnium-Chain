@@ -704,7 +704,7 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_latest_all_nonempty_partial_marker_subsets_refuse_staged_and_push(self):
         original_head = self.head
-        for version in (10, 11, 12, 13, 14, 15, 16, 17, 18):
+        for version in (10, 11, 12, 13, 14, 15, 16, 17, 18, 19):
             markers = self._publication_markers(version)
             # All 14 nonempty proper subsets, including missing either metadata file.
             for mask in range(1, 15):
@@ -724,7 +724,7 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_latest_complete_markers_require_previous_version_markers(self):
         original_head = self.head
-        for version in (10, 11, 12, 13, 14, 15, 16, 17, 18):
+        for version in (10, 11, 12, 13, 14, 15, 16, 17, 18, 19):
             with self.subTest(version=version):
                 markers = self._publication_markers(version)
                 for path in markers:
@@ -740,7 +740,7 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_latest_frozen_previous_raw_metadata_cannot_change_whitespace(self):
         original_head = self.head
-        for version in (10, 11, 12, 13, 14, 15, 16, 17, 18):
+        for version in (10, 11, 12, 13, 14, 15, 16, 17, 18, 19):
             for altered_slot in (0, 1):
                 with self.subTest(version=version, altered_slot=altered_slot):
                     for prior in range(2, version):
@@ -783,7 +783,7 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_unknown_future_publication_markers_cannot_fallback(self):
         original_head = self.head
-        for marker in self._publication_markers(19):
+        for marker in self._publication_markers(20):
             with self.subTest(marker=marker):
                 self.write(marker, '{}\n')
                 self.git('add', marker)
@@ -854,6 +854,8 @@ class ProjectBoundaryTests(unittest.TestCase):
             source_paths = frozenset(["docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md","scripts/ci/check_pq_current_source_successor_v17.py","scripts/ci/project_boundary.py","scripts/ci/test_pq_current_source_successor_v17.py","scripts/ci/test_project_boundary.py","scripts/ci/test_w1_factorial_native_gate.py","scripts/ci/w1_native_controls.py","scripts/ci/w1_native_rosters_v1.json","trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"])
         if version == 18:
             source_paths = frozenset([".github/workflows/pon-confirmation-process-cost-diagnostic.yml","docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md","docs/development/specs/pon/CONFIRMATION_PROCESS_COST_DIAGNOSTIC_V1.md","scripts/ci/check_pq_current_source_successor_v18.py","scripts/ci/project_boundary.py","scripts/ci/run_from_zero_host.py","scripts/ci/test_from_zero_host_ci.py","scripts/ci/test_pq_current_source_successor_v18.py","scripts/ci/test_project_boundary.py","trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"])
+        if version == 19:
+            source_paths = frozenset([".github/workflows/pon-confirmation-process-cost-diagnostic.yml","docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md","scripts/ci/check_pq_current_source_successor_v19.py","scripts/ci/project_boundary.py","scripts/ci/test_from_zero_host_ci.py","scripts/ci/test_pq_current_source_successor_v19.py","scripts/ci/test_project_boundary.py","trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"])
         metadata_paths = frozenset(self._publication_markers(version)[:2])
         self.assertEqual(source_paths, getattr(boundary, f'PQ_V{version}_DELTA_PATHS'))
         new_coverage = ({'README.md'} if version == 11 else {
@@ -873,6 +875,8 @@ class ProjectBoundaryTests(unittest.TestCase):
             new_coverage = set(self._publication_markers(17)[2:])
         if version == 18:
             new_coverage = set([".github/workflows/pon-confirmation-process-cost-diagnostic.yml","docs/development/specs/pon/CONFIRMATION_PROCESS_COST_DIAGNOSTIC_V1.md","scripts/ci/check_pq_current_source_successor_v18.py","scripts/ci/test_from_zero_host_ci.py","scripts/ci/test_pq_current_source_successor_v18.py"])
+        if version == 19:
+            new_coverage = set(self._publication_markers(19)[2:])
         for path in source_paths - set(self._publication_markers(version)[2:]):
             self.write(path, ('previous fixture README\n' if version == 15 else '')
                        if path == 'README.md' else f'previous fixture source: {path}\n')
@@ -1112,6 +1116,36 @@ class ProjectBoundaryTests(unittest.TestCase):
         path = 'scripts/ci/run_from_zero_host.py'
         exact = self._checkpoint_git_bytes('show', 'HEAD:' + path)
         self.write(path, 'Unreviewed staged process-cost replacement\n')
+        self.git('add', path)
+        (self.root / path).write_bytes(exact)
+        with self.assertRaisesRegex(ValueError, 'committed metadata child requires a clean index'):
+            self._checkpoint_check(state, '--staged')
+
+    def test_v19_contract_matches_reviewed_source_successor(self):
+        import check_pq_current_source_successor_v19 as successor
+        spec = importlib.util.spec_from_file_location(
+            'boundary_v19_constants', ROOT / 'scripts/ci/project_boundary.py')
+        boundary = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(boundary)
+        self.assertEqual(boundary.PQ_V19_PREVIOUS, successor.PREVIOUS_V18)
+        self.assertEqual(boundary.PQ_V19_ENTRY_COUNT, 685)
+        self.assertEqual(boundary.PQ_V19_ENTRY_COUNT, successor.MAX_ADVANCEMENTS)
+        self.assertEqual(boundary.PQ_V19_DELTA_PATHS, successor.CURRENT_DELTA_PATHS)
+        self.assertEqual(boundary.PQ_V19_EXACT_SOURCE_BLOBS, successor.EXACT_DONOR_CURRENT_BLOBS)
+        self.assertEqual(len(boundary.PQ_V19_DELTA_PATHS), 8)
+
+    def test_v19_checkpoint_exact_metadata_child_and_refusal_controls(self):
+        state = self._checkpoint_fixture(version=19)
+        self.assertIsNone(self._checkpoint_check(state, '--staged'))
+        with self.assertRaisesRegex(ValueError, 'current metadata commit is not direct reviewed source child'):
+            self._checkpoint_check(state, '--push')
+        self._checkpoint_commit_metadata()
+        for mode in ('--staged', '--push'):
+            with self.subTest(mode=mode):
+                self.assertIsNone(self._checkpoint_check(state, mode))
+        path = 'scripts/ci/test_from_zero_host_ci.py'
+        exact = self._checkpoint_git_bytes('show', 'HEAD:' + path)
+        self.write(path, 'Unreviewed staged source-handoff replacement\n')
         self.git('add', path)
         (self.root / path).write_bytes(exact)
         with self.assertRaisesRegex(ValueError, 'committed metadata child requires a clean index'):

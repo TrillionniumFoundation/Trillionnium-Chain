@@ -2,10 +2,12 @@
 """Refusal and harmless process controls; never provision sysfs or execute native CI."""
 from __future__ import annotations
 
+from contextlib import chdir
 import copy
 import hashlib
 import json
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -141,6 +143,147 @@ class PhaseProcessCostOptInControls(unittest.TestCase):
                     self.assertIsNone(saved['native_child_exit'])
                     self.assertTrue(saved['host_errors'])
                     run.assert_not_called()
+
+
+class SourceReceiptReachedLockCreation(RuntimeError):
+    """A test boundary before sudo; not a completed Host/native execution."""
+
+
+@unittest.skipIf(os.getuid() == 0, 'the real Host entry requires an unprivileged test user')
+class ProcessCostWorkflowSourceHandoffControls(unittest.TestCase):
+    """Real producer, Git bytes and Host source reads; stop before privileged setup."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='trnm-process-cost-source-')
+        self.addCleanup(temporary.cleanup)
+        self.folder = Path(temporary.name).resolve()
+        self.root = self.folder / 'checkout'
+        self.root.mkdir()
+        self.receipts = self.folder / 'receipts'
+        self.receipts.mkdir()
+        producer = Path('scripts/ci/verify_ci_source.py')
+        (self.root / producer).parent.mkdir(parents=True)
+        (self.root / producer).write_bytes((host.ROOT / producer).read_bytes())
+        self.tracked = self.root / 'fixture.txt'
+        self.tracked.write_text('source identity fixture; never native evidence\n')
+        self.environment = {key: value for key, value in os.environ.items()
+                            if not key.startswith(('GIT_', 'GITHUB_', 'TRNM_'))}
+        self.environment.update(
+            GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_SYSTEM=os.devnull,
+            GIT_CONFIG_GLOBAL=os.devnull, GIT_TERMINAL_PROMPT='0',
+            PYTHONDONTWRITEBYTECODE='1')
+        self.git('init', '--quiet', '--initial-branch=fixture', '--template=')
+        self.git('config', 'user.name', 'Workflow source handoff fixture')
+        self.git('config', 'user.email', 'source-handoff@example.invalid')
+        self.git('add', '.')
+        self.git('commit', '--quiet', '--no-gpg-sign', '-m', 'source handoff fixture')
+        self.head = self.git('rev-parse', 'HEAD')
+        self.environment.update(
+            CI='true', GITHUB_ACTIONS='true', GITHUB_RUN_ID='123',
+            GITHUB_RUN_ATTEMPT='1', GITHUB_JOB='source-handoff-control',
+            TRNM_EXPECTED_SOURCE_SHA=self.head, TRNM_CI_RECEIPT_DIR=str(self.receipts))
+        workflow = (host.ROOT /
+            '.github/workflows/pon-confirmation-process-cost-diagnostic.yml').read_text()
+        block = workflow.split('      - name: Bind source and isolated output\n', 1)[1]
+        block = block.split('\n      - name:', 1)[0]
+        commands = [shlex.split(line.strip()) for line in block.splitlines()
+                    if line.strip().startswith('python3 scripts/ci/verify_ci_source.py ')]
+        self.assertEqual(len(commands), 1)
+        arguments = commands[0]
+        self.assertEqual(arguments[:5], ['python3', str(producer), '--kind', 'head',
+                                         '--expected-head'])
+        self.assertEqual(arguments[5:7], ['$TRNM_EXPECTED_SOURCE_SHA', '--output'])
+        self.assertEqual(len(arguments), 8)
+        self.producer = [sys.executable, *arguments[1:]]
+        self.producer = [item.replace('$TRNM_EXPECTED_SOURCE_SHA', self.head)
+                        .replace('$TRNM_CI_RECEIPT_DIR', str(self.receipts))
+                        for item in self.producer]
+        self.assertTrue(Path(self.producer[-1]).is_relative_to(self.receipts))
+        self.command = ['python3', 'scripts/ci/run_from_zero_native.py',
+                        '--out', str(self.receipts / 'from-zero-native')]
+        self.privileged_requests = []
+
+    def git(self, *arguments):
+        return subprocess.check_output(['git', *arguments], cwd=self.root,
+            env=self.environment, stderr=subprocess.PIPE, text=True).rstrip('\n')
+
+    def produce(self):
+        completed = subprocess.run(self.producer, cwd=self.root, env=self.environment,
+                                   check=True, capture_output=True, text=True)
+        value = json.loads(completed.stdout)
+        self.assertEqual(value['tested_commit'], self.head)
+        self.assertTrue(value['tracked_worktree_verified'])
+        self.assertFalse(value['tests_executed_by_identity_check'])
+        return Path(self.producer[-1])
+
+    def enter_actual_host(self):
+        real_run = subprocess.run
+
+        def stop_before_privileged_setup(command, *arguments, **keywords):
+            if command and command[0] == 'sudo':
+                self.assertEqual(command[:6],
+                                 ['sudo', '-n', '/usr/bin/python3', '-I', '-S', '-c'])
+                self.assertEqual(command[-1], str(host.lease.RUN / 'trnmponpublic-ci-owner.lock'))
+                self.privileged_requests.append(command)
+                raise SourceReceiptReachedLockCreation()
+            return real_run(command, *arguments, **keywords)
+
+        # Only source-root placement and the privileged effect boundary change.
+        # outer -> parent_lock -> context -> workflow_source -> real verify_source
+        # all execute. This cannot create a lock, provision a parent, build or run native.
+        with chdir(self.root), patch.dict(os.environ, self.environment, clear=True), \
+                patch.object(host, 'ROOT', self.root), \
+                patch.object(host.lease, 'ROOT', self.root), \
+                patch.object(host.lease.subprocess, 'run', side_effect=stop_before_privileged_setup), \
+                patch.object(host, 'outer_owned', side_effect=AssertionError(
+                    'test must stop before privileged setup')) as owned:
+            try:
+                return host.outer(self.command)
+            finally:
+                owned.assert_not_called()
+
+    def test_workflow_producer_reaches_actual_host_lock_boundary_in_both_modes(self):
+        self.produce()
+        for enabled in (False, True):
+            if enabled:
+                self.environment[host.PHASE_PROCESS_COST_ENV] = '1'
+            else:
+                self.environment.pop(host.PHASE_PROCESS_COST_ENV, None)
+            with self.subTest(enabled=enabled), self.assertRaises(SourceReceiptReachedLockCreation):
+                self.enter_actual_host()
+        self.assertEqual(len(self.privileged_requests), 2)
+
+    def test_missing_or_legacy_named_receipt_refuses_before_lock_creation(self):
+        path = self.produce()
+        path.rename(self.receipts / 'source-before.json')
+        with self.assertRaises(FileNotFoundError) as missing:
+            self.enter_actual_host()
+        self.assertEqual(Path(missing.exception.filename), self.receipts / 'source.json')
+        (self.receipts / 'source-before.json').unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.enter_actual_host()
+        self.assertEqual(self.privileged_requests, [])
+
+    def test_changed_receipt_or_expected_commit_refuses_before_lock_creation(self):
+        path = self.produce()
+        raw = path.read_bytes()
+        value = json.loads(raw)
+        value['tested_tree'] = 'f' * 40
+        path.write_text(json.dumps(value))
+        with self.assertRaisesRegex(ValueError, 'FIXTURE_PARENT_SOURCE_CHANGED'):
+            self.enter_actual_host()
+        path.write_bytes(raw)
+        self.environment['TRNM_EXPECTED_SOURCE_SHA'] = 'f' * 40
+        with self.assertRaisesRegex(ValueError, 'FIXTURE_PARENT_WORKFLOW_SOURCE_REQUIRED'):
+            self.enter_actual_host()
+        self.assertEqual(self.privileged_requests, [])
+
+    def test_changed_tracked_source_refuses_before_lock_creation(self):
+        self.produce()
+        self.tracked.write_text('changed after the actual workflow producer\n')
+        with self.assertRaisesRegex(ValueError, 'source is not clean'):
+            self.enter_actual_host()
+        self.assertEqual(self.privileged_requests, [])
 
 
 class OriginalHostControls(unittest.TestCase):

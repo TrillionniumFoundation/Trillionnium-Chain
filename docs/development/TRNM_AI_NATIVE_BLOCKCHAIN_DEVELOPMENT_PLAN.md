@@ -16116,3 +16116,75 @@ A direct ordinary source checkpoint S and a direct two-file metadata child C
 are required before publication. No historical evidence digest is updated, no
 public projection replaces a private original, and no cryptographic, provider,
 historical or production qualification is promoted.
+
+
+### 2026-12-27: V19 source-receipt handoff repair after both V18 wiring failures
+
+The published V18 child
+277feaf7e65620ce7a9f57bc1177176681fd96d7 reached two natural failures in diagnostic
+run 52227763218. Disabled job 161508249037 and enabled job 161508249314 both
+failed before native preparation: the workflow wrote source-before.json, while
+the existing Host lease controller requires source.json. The following readback
+also lacked controller-result.json. Both lanes retain state=unavailable,
+original_native_passed=null and empty phase observations. Neither lane ran the
+original native campaign, so these are source-receipt wiring failures, not new
+observations of the original four-second business goal.
+
+Both original artifact ZIPs were downloaded and matched their GitHub digests:
+disabled artifact 18025070215 has SHA256
+8d54c40b759de733f00227fcf821fa58cbad786b6da4043bfc50ac5e59710d34;
+enabled artifact 18024812176 has SHA256
+bb057801a3e67713ad3cd251044b338799fdc8ca9a98a78a2552cf66e1a0cd5b.
+The private raw-log/archive binding has SHA256
+a3f517098587d259b2df65ed517cdccc478b1d4e55e17acf257a88e5c80cacb5.
+Their source-before/source-after receipts bind the same exact C18 source.
+No failed archive, log, digest or original outcome is overwritten.
+
+The [workflow](../../.github/workflows/pon-confirmation-process-cost-diagnostic.yml)
+now writes its initial receipt at the existing canonical source.json path.
+The entire remaining workflow is byte-identical to V18. The four-second window,
+0.25 CPU parent, 2 GiB memory, pids.max=256, zero burst/swap, original five-test
+campaign, deadlines, exact native selectors and independent two-job design are
+unchanged. There is no manual dispatch, retry, additional campaign or production
+activation in source preparation.
+
+Four new [Host entry controls](../../scripts/ci/test_from_zero_host_ci.py)
+read the actual workflow producer command, execute the original source CLI in a
+real isolated Git fixture, and pass through the actual Host outer, parent_lock,
+context, workflow_source and Git-byte verifier. An explicit effect boundary
+stops before sudo lock creation. No fixture source verifier is replaced and
+no real parent, lease, native build or native campaign is created by these
+controls. Both opt-in modes reach that next boundary. Missing or legacy-named
+receipts, changed receipt/source identity, wrong expected commit and changed
+tracked bytes refuse before the boundary. Root test users skip these four
+unprivileged-entry controls, and a skip is not a pass.
+
+The old workflow was actually run through this control and failed at its
+missing source.json read in both modes. After the one-line repair the four
+controls passed. Combined with the unchanged seven opt-in controls, the actual
+Mac scoped result is 11 passed, zero skipped, zero failed. Initial sparse
+contract-wire and architecture import failures remain retained; unchanged
+dependencies were restored from exact C18 Git blobs. The desktop read-only
+follow-up probe retained launch_unknown and an expired SSH read deadline,
+so no Linux execution of this repair is claimed. Precommit receipts remain
+tested_source_commit=null with exact overlay hashes. These controls do not
+replace the still-required hosted native diagnostic.
+
+The independent reviewer completed the 9646-byte two-file repair patch
+62be77c075c83835c5ebb338eade958a990d7ce908779f4120b1789adeb2cd62 and its original
+red/green evidence. V19 extends the immutable C18 source ledger by exactly eight
+ordinary paths, including two new source-checker/refusal-control files, for 685
+reviewed paths. All 34 raw V2-V18 metadata envelopes and all 68 old package-file
+bytes remain unchanged. The native/config inventory gains only the future V19
+manifest and reaches 1696 entries. The source checkpoint S must be a direct C18
+child; C must be its direct two-file metadata child. Normal hooks and source-only
+publication refusal remain required.
+
+Separately, C18 business readback job 161508248759 completed its seven Python
+control suites (174 methods) and two original-material readbacks successfully.
+Its qualification stays HOLD_NO_GO, authority stays DENY_ALL, and the old
+readbacks remain retrospective with source_execution_authenticated=false.
+This result does not establish new online training, complete costs, independent
+users, positive net useful work, reward authority or a new foundation model.
+The original four-second pressure failures, 1800-second lifetime failure,
+missing original artifact and private-original evidence gaps remain open.

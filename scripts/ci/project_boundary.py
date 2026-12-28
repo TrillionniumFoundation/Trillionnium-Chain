@@ -258,6 +258,16 @@ PQ_V18_ENTRY_COUNT = 683
 PQ_V18_DELTA_PATHS = frozenset([".github/workflows/pon-confirmation-process-cost-diagnostic.yml","docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md","docs/development/specs/pon/CONFIRMATION_PROCESS_COST_DIAGNOSTIC_V1.md","scripts/ci/check_pq_current_source_successor_v18.py","scripts/ci/project_boundary.py","scripts/ci/run_from_zero_host.py","scripts/ci/test_from_zero_host_ci.py","scripts/ci/test_pq_current_source_successor_v18.py","scripts/ci/test_project_boundary.py","trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"])
 PQ_V18_EXACT_SOURCE_BLOBS = {"scripts/ci/run_from_zero_host.py":"ffc5b047889f4e425bc6422ed7a665b6f27538b3","scripts/ci/test_from_zero_host_ci.py":"b65dc8d135a97f5b7ff16cd63ba2f9e69a7f5c6d",".github/workflows/pon-confirmation-process-cost-diagnostic.yml":"58a43434cbd743bba9d4ff52555619508ccc1f88","docs/development/specs/pon/CONFIRMATION_PROCESS_COST_DIAGNOSTIC_V1.md":"78bab3c54046e8d0249ac3eda161876d341c7eef","docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md":"185345079602332d112ef707822be467e1a9b595","trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs":"209020b442d22d1b15542a71430138cfb51174ed"}
 
+PQ_V19_SUCCESSOR = 'config/pon/pq-current-source-successor-v19.json'
+PQ_V19_REVIEW = 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V19.json'
+PQ_V19_CHECK = 'scripts/ci/check_pq_current_source_successor_v19.py'
+PQ_V19_TEST = 'scripts/ci/test_pq_current_source_successor_v19.py'
+PQ_V19_PATHS = (PQ_V19_SUCCESSOR, PQ_V19_REVIEW, PQ_V19_CHECK, PQ_V19_TEST)
+PQ_V19_PREVIOUS = {"commit":"277feaf7e65620ce7a9f57bc1177176681fd96d7","tree":"22e3a3dc8db59ee06caea7d2d8db647854a2a265","manifest_blob":"284a1c3341cbb5ffcdf619110df28f6a3e003b0a","manifest_sha256":"d8ef0913ac11dfe4060062cefe79c159ca6edb1e27467352ce2c43db9fce10f2","review_blob":"d89fd2c15e9ddc7a0d4a422787bad7bd4f60d43c","review_sha256":"136c8a15a71b7fcf089241cf9659bad651900a421c081e01c955769b15f4a18c","current_delta_sha256":"ee9d8ed81060b21705d64424522fa6f9996bbb880538c4d9a6e03f6d7d7e120a","exact_entry_count":683}
+PQ_V19_ENTRY_COUNT = 685
+PQ_V19_DELTA_PATHS = frozenset([".github/workflows/pon-confirmation-process-cost-diagnostic.yml","docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md","scripts/ci/check_pq_current_source_successor_v19.py","scripts/ci/project_boundary.py","scripts/ci/test_from_zero_host_ci.py","scripts/ci/test_pq_current_source_successor_v19.py","scripts/ci/test_project_boundary.py","trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"])
+PQ_V19_EXACT_SOURCE_BLOBS = {".github/workflows/pon-confirmation-process-cost-diagnostic.yml":"c5fc2a7ce08f79c6633c212c295a8405676c9cce","scripts/ci/test_from_zero_host_ci.py":"69ca98e21afb1704f0ead04b8e0fdc6fd07fb4f3","docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md":"17cdb93746972d6d5d5c95a6bf8ef64dffcd5ee9","trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs":"e01903b4522cb183194a8b61561b1f8d6e0e0473"}
+
 PQ_V3_PREVIOUS = {
     'commit': 'f75653064f39ad954fff69477589c82ded9c86db',
     'tree': '0480ff44b29cea352cc5c528435a3a62d224a89b',
@@ -479,7 +489,13 @@ def require_pq_source_pins(mode, head):
     marker_pattern=rb'(?:config/pon/pq-current-source-successor-v|docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V|scripts/ci/(?:check|test)_pq_current_source_successor_v)([0-9]+)\.(?:json|py)'
     for path in entries:
         marker=re.fullmatch(marker_pattern,path)
-        fail_unless(marker is None or int(marker[1])<=18,'unsupported future publication marker')
+        fail_unless(marker is None or int(marker[1])<=19,'unsupported future publication marker')
+    current_v19 = any(path.encode() in entries for path in PQ_V19_PATHS)
+    if current_v19:
+        fail_unless(all(path.encode() in entries for path in PQ_V19_PATHS),
+                    'incomplete explicit v19 publication paths')
+        fail_unless(all(path.encode() in entries for path in PQ_V18_PATHS),
+                    'v19 previous v18 publication paths absent')
     current_v18 = any(path.encode() in entries for path in PQ_V18_PATHS)
     if current_v18:
         fail_unless(all(path.encode() in entries for path in PQ_V18_PATHS),
@@ -765,6 +781,18 @@ def require_pq_source_pins(mode, head):
         prior=json.loads(old_v17_manifest_raw,object_pairs_hook=unique)
         prior_review=json.loads(old_v17_review_raw,object_pairs_hook=unique)
         version,successor_path,review_path='v18',PQ_V18_SUCCESSOR,PQ_V18_REVIEW
+    if current_v19:
+        fail_unless(regular_oid(PQ_V18_SUCCESSOR)==PQ_V19_PREVIOUS['manifest_blob'] and
+                    regular_oid(PQ_V18_REVIEW)==PQ_V19_PREVIOUS['review_blob'],
+                    'v19 frozen previous v18 manifest/review differs')
+        old_v18_manifest_raw=git_bytes('cat-file','blob',regular_oid(PQ_V18_SUCCESSOR))
+        old_v18_review_raw=git_bytes('cat-file','blob',regular_oid(PQ_V18_REVIEW))
+        fail_unless(hashlib.sha256(old_v18_manifest_raw).hexdigest()==PQ_V19_PREVIOUS['manifest_sha256'] and
+                    hashlib.sha256(old_v18_review_raw).hexdigest()==PQ_V19_PREVIOUS['review_sha256'],
+                    'v19 frozen previous v18 raw identity differs')
+        prior=json.loads(old_v18_manifest_raw,object_pairs_hook=unique)
+        prior_review=json.loads(old_v18_review_raw,object_pairs_hook=unique)
+        version,successor_path,review_path='v19',PQ_V19_SUCCESSOR,PQ_V19_REVIEW
     if current_v3 or regular_oid(PQ_CORPUS) == PQ_PREDECESSOR or PQ_SUCCESSOR.encode() in entries:
         successor = read_json(successor_path)
         fail_unless(successor.get('schema') == 'trnm-pq-current-source-successor-'+version and
@@ -785,9 +813,9 @@ def require_pq_source_pins(mode, head):
         fail_unless(type(changes) is dict and type(new) is dict and type(rows) is dict and
                     set(changes) <= set(pins) and not set(new) & set(pins) and
                     set(rows) == set(changes) | set(new), 'invalid successor coverage')
-        if current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11 or current_v10:
+        if current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11 or current_v10:
             current = next(version for version, selected in (
-                (18, current_v18), (17, current_v17), (16, current_v16), (15, current_v15), (14, current_v14),
+                (19, current_v19), (18, current_v18), (17, current_v17), (16, current_v16), (15, current_v15), (14, current_v14),
                 (13, current_v13), (12, current_v12), (11, current_v11), (10, current_v10))
                 if selected)
             prior_identity,exact_count,exact_paths,exact_donors = {
@@ -800,6 +828,7 @@ def require_pq_source_pins(mode, head):
                 16:(PQ_V16_PREVIOUS,PQ_V16_ENTRY_COUNT,PQ_V16_DELTA_PATHS,PQ_V16_EXACT_SOURCE_BLOBS),
                 17:(PQ_V17_PREVIOUS,PQ_V17_ENTRY_COUNT,PQ_V17_DELTA_PATHS,PQ_V17_EXACT_SOURCE_BLOBS),
                 18:(PQ_V18_PREVIOUS,PQ_V18_ENTRY_COUNT,PQ_V18_DELTA_PATHS,PQ_V18_EXACT_SOURCE_BLOBS),
+                19:(PQ_V19_PREVIOUS,PQ_V19_ENTRY_COUNT,PQ_V19_DELTA_PATHS,PQ_V19_EXACT_SOURCE_BLOBS),
             }[current]
             fail_unless(set(successor)==set(prior)|{'previous_v'+str(current-1)} and
                         set(ledger)==set(prior_review), version+' unknown or missing metadata fields')
@@ -815,7 +844,7 @@ def require_pq_source_pins(mode, head):
                          5:PQ_V6_PREVIOUS,6:PQ_V7_PREVIOUS,7:PQ_V8_PREVIOUS,
                          8:PQ_V9_PREVIOUS,9:PQ_V10_PREVIOUS,10:PQ_V11_PREVIOUS,
                          11:PQ_V12_PREVIOUS,12:PQ_V13_PREVIOUS,13:PQ_V14_PREVIOUS,
-                         14:PQ_V15_PREVIOUS,15:PQ_V16_PREVIOUS,16:PQ_V17_PREVIOUS,17:PQ_V18_PREVIOUS}
+                         14:PQ_V15_PREVIOUS,15:PQ_V16_PREVIOUS,16:PQ_V17_PREVIOUS,17:PQ_V18_PREVIOUS,18:PQ_V19_PREVIOUS}
             fail_unless(all(successor.get('previous_v'+str(v))==envelopes[v]
                             for v in range(2,current)),
                         version+' previous frozen envelope identity differs')
@@ -847,7 +876,7 @@ def require_pq_source_pins(mode, head):
                         all(v is False for v in successor['qualification'].values()),
                         version+' qualification promotion refused')
             require_review_receipts(ledger,prior_review,delta,fail_unless)
-            if current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11:
+            if current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11:
                 executed='scripts/ci/project_boundary.py'
                 raw_executed=(ROOT/executed).read_bytes()
                 executed_oid=hashlib.sha1(b'blob '+str(len(raw_executed)).encode()+b'\0'+raw_executed).hexdigest()

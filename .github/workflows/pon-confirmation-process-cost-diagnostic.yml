@@ -50,7 +50,7 @@ jobs:
           printf 'TRNM_CI_RECEIPT_DIR=%s\n' "$TRNM_CI_RECEIPT_DIR" >> "$GITHUB_ENV"
           printf 'CARGO_HOME=%s/process-cost-cargo\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
           printf 'CARGO_TARGET_DIR=%s/process-cost-target\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
-          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$TRNM_CI_RECEIPT_DIR/source-before.json"
+          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$TRNM_CI_RECEIPT_DIR/source.json"
           bash scripts/project-preflight.sh --audit
           python3 scripts/ci/test_from_zero_host_ci.py
           python3 scripts/ci/test_from_zero_phase_cost.py
