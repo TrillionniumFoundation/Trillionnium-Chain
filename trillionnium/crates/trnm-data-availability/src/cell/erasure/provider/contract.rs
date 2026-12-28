@@ -42,6 +42,27 @@ pub struct CellRs46ShardContractV1 {
     manifest: CellManifestV1,
 }
 
+// A one-call observation of the inputs already checked by the constructor
+// or decoder. Never retained in a contract or shared with a later caller.
+struct CheckedLayout<'a> {
+    wire: &'a [u8],
+    binding: &'a CellRs46ChunkBindingV1,
+    codeword: CellDigestV1,
+    placement: &'a CellRs46PlacementPolicyV1,
+    placement_id: CellDigestV1,
+}
+
+impl CheckedLayout<'_> {
+    fn matches(&self, value: &CellRs46ShardContractV1) -> bool {
+        self.wire == value.codeword.encode().as_slice()
+            && self.binding == &value.binding
+            && self.codeword == value.owner.codeword
+            && self.placement == &value.placement
+            && self.placement_id == value.owner.placement
+            && value.placement.codeword == value.owner.codeword
+    }
+}
+
 impl CellRs46ShardContractV1 {
     pub fn from_verified_shard(
         owner: CellRs46ShardOwnerV1,
@@ -51,9 +72,16 @@ impl CellRs46ShardContractV1 {
         wire: &[u8],
     ) -> CellResultV1<Self> {
         validate_owner(&owner)?;
-        let codeword =
-            CellRs46CodewordV1::decode_pinned(&codeword.encode(), binding, owner.codeword)?;
+        let codeword_wire = codeword.encode();
+        let codeword = CellRs46CodewordV1::decode_pinned(&codeword_wire, binding, owner.codeword)?;
         placement.verify_pin(owner.placement, owner.codeword)?;
+        let checked = CheckedLayout {
+            wire: &codeword_wire,
+            binding,
+            codeword: owner.codeword,
+            placement,
+            placement_id: owner.placement,
+        };
         verify_shard(binding, &codeword, owner.slot, wire)?;
         let digest = Sha256::digest(wire).into();
         let manifest = CellManifestV1::new(
@@ -73,7 +101,7 @@ impl CellRs46ShardContractV1 {
             placement: placement.clone(),
             manifest,
         };
-        value.validate()?;
+        drop(value.checked_encoding(Some(checked))?);
         Ok(value)
     }
 
@@ -207,13 +235,14 @@ impl CellRs46ShardContractV1 {
             "RS46 provider descriptor trailing bytes",
         )?;
         let manifest = CellManifestV1::decode(&wire[position..])?;
+        let placement_id = placement.id()?;
         let owner = CellRs46ShardOwnerV1 {
             original_operation,
             provider_store,
             owner_generation,
             funding_operation,
             codeword: codeword_pin,
-            placement: placement.id()?,
+            placement: placement_id,
             slot,
             context: manifest.context().clone(),
             retain_from_height,
@@ -227,17 +256,26 @@ impl CellRs46ShardContractV1 {
             placement,
             manifest,
         };
-        value.validate()?;
-        require(
-            value.encode() == wire,
-            "RS46 provider descriptor canonical bytes",
-        )?;
+        // The policy ID was computed on this very placement before its
+        // move into the descriptor. The codeword relation is checked below.
+        let checked = CheckedLayout {
+            wire: &codeword_wire,
+            binding,
+            codeword: codeword_pin,
+            placement: &value.placement,
+            placement_id,
+        };
+        let encoded = value.checked_encoding(Some(checked))?;
+        require(encoded == wire, "RS46 provider descriptor canonical bytes")?;
         Ok(value)
     }
 
     pub(super) fn verify_pin(&self, expected: CellDigestV1) -> CellResultV1<()> {
-        self.validate()?;
-        require(self.operation() == expected, "RS46 provider operation pin")
+        let encoded = self.checked_encoding(None)?;
+        require(
+            operation_id(&encoded) == expected,
+            "RS46 provider operation pin",
+        )
     }
 
     pub(super) fn verify_wire(&self, wire: &[u8]) -> CellResultV1<CellRs46ShardV1> {
@@ -249,15 +287,18 @@ impl CellRs46ShardContractV1 {
         verify_shard(&self.binding, &self.codeword, self.owner.slot, wire)
     }
 
-    fn validate(&self) -> CellResultV1<()> {
+    fn checked_encoding(&self, checked: Option<CheckedLayout<'_>>) -> CellResultV1<Vec<u8>> {
         validate_owner(&self.owner)?;
-        CellRs46CodewordV1::decode_pinned(
-            &self.codeword.encode(),
-            &self.binding,
-            self.owner.codeword,
-        )?;
-        self.placement
-            .verify_pin(self.owner.placement, self.owner.codeword)?;
+        // Independent verification and any mismatch take the complete path.
+        if checked.is_none_or(|prior| !prior.matches(self)) {
+            CellRs46CodewordV1::decode_pinned(
+                &self.codeword.encode(),
+                &self.binding,
+                self.owner.codeword,
+            )?;
+            self.placement
+                .verify_pin(self.owner.placement, self.owner.codeword)?;
+        }
         self.manifest.validate()?;
         require(
             self.manifest.context() == &self.owner.context
@@ -267,10 +308,12 @@ impl CellRs46ShardContractV1 {
                 && self.manifest.chunks()[0].sha256 == self.manifest.payload_sha256(),
             "RS46 provider manifest binding",
         )?;
+        let encoded = self.encode();
         require(
-            self.encode().len() <= MAX_CELL_RS46_PROVIDER_DESCRIPTOR_BYTES_V1,
+            encoded.len() <= MAX_CELL_RS46_PROVIDER_DESCRIPTOR_BYTES_V1,
             "RS46 provider descriptor size",
-        )
+        )?;
+        Ok(encoded)
     }
 }
 
