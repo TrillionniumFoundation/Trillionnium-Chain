@@ -26,8 +26,8 @@ impl CellRetainedShardPlanV1 {
             wire.extend(chunk.manifest);
             wire.extend(chunk.index.to_be_bytes());
             for slot in &chunk.slots {
-                let bytes = slot.encode();
-                wire.extend(slot.operation());
+                let (bytes, operation) = slot.encode_with_operation();
+                wire.extend(operation);
                 wire.extend((bytes.len() as u32).to_be_bytes());
                 wire.extend(bytes);
             }
@@ -90,21 +90,24 @@ impl CellRetainedShardPlanV1 {
             chunk_count > 0 && chunk_count <= MAX_CELL_RETAINED_SHARD_CHUNKS_V1,
             "retained shard plan chunk count",
         )?;
+        // One local binding per immutable TCM1. Keep first-match lookup and
+        // preserve the final canonical ordering and complete-set checks.
+        let mut bindings = BTreeMap::new();
+        for original in &manifests {
+            check(deadline)?;
+            let id = original.id();
+            let pinned = CellRs46ManifestBindingV1::new(original, id, original.context())?;
+            bindings.entry(id).or_insert(pinned);
+        }
         let mut chunks = Vec::with_capacity(chunk_count);
         for _ in 0..chunk_count {
             check(deadline)?;
             let manifest = input.array()?;
             let index = u32::from_be_bytes(input.array()?);
-            let original = manifests
-                .iter()
-                .find(|entry| entry.id() == manifest)
-                .ok_or(CellErrorV1::Invalid("retained shard plan manifest absent"))?;
-            let binding = CellRs46ChunkBindingV1::from_pinned_manifest(
-                original,
-                manifest,
-                original.context(),
-                index,
-            )?;
+            let binding = bindings
+                .get(&manifest)
+                .ok_or(CellErrorV1::Invalid("retained shard plan manifest absent"))?
+                .chunk(index)?;
             let mut slots = Vec::with_capacity(6);
             for _ in 0..6 {
                 check(deadline)?;
@@ -124,6 +127,7 @@ impl CellRetainedShardPlanV1 {
                     .map_err(|_| CellErrorV1::Invalid("retained shard plan slots"))?,
             });
         }
+        drop(bindings);
         require(input.0.is_empty(), "retained shard plan trailing bytes")?;
         let value = Self {
             operation,

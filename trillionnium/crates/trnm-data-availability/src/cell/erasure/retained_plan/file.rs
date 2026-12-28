@@ -31,13 +31,15 @@ impl CellRetainedShardPlanFileV1 {
     ) -> CellResultV1<Self> {
         check(deadline)?;
         let plan = CellRetainedShardPlanV1::build(catalog, cache, request, deadline)?;
-        let expected = plan.commitment();
+        let wire = plan.encode();
+        let expected = commitment(&wire);
         let parent_path = parent_path(path)?;
         let parent = open_parent(&parent_path)?;
         check_parent(&parent_path, &parent)?;
         let mut file = open_file(path, true)?;
         check_file(path, &file)?;
-        file.write_all(&plan.encode())?;
+        file.write_all(&wire)?;
+        drop(wire);
         check(deadline)?;
         file.sync_all()?;
         parent.sync_all()?;

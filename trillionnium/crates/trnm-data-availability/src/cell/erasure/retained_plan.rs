@@ -17,7 +17,10 @@ use super::provider::{
     CellRs46ShardContractV1, CellRs46ShardOwnerV1, CellRs46ShardProviderConfigV1,
     CellRs46ShardProviderV1,
 };
-use super::{CellRs46ChunkBindingV1, CellRs46CodewordV1, CellRs46PlacementPolicyV1};
+use super::{
+    CellRs46ChunkBindingV1, CellRs46CodewordV1, CellRs46ManifestBindingV1,
+    CellRs46PlacementPolicyV1,
+};
 use crate::cell::{
     require, CellDigestV1, CellErrorV1, CellManifestV1, CellResultV1, CellStoreV1,
     CellVersionCatalogAnchorV3, CellVersionCommitmentV1, CellVersionRetentionStateV3,
@@ -308,14 +311,12 @@ impl CellRetainedShardPlanV1 {
         }
         let mut chunks = Vec::with_capacity(source.chunks);
         for manifest in &source.manifests {
+            check(deadline)?;
+            let pinned =
+                CellRs46ManifestBindingV1::new(manifest, manifest.id(), manifest.context())?;
             for (index, chunk) in manifest.chunks().iter().enumerate() {
                 check(deadline)?;
-                let binding = CellRs46ChunkBindingV1::from_pinned_manifest(
-                    manifest,
-                    manifest.id(),
-                    manifest.context(),
-                    index as u32,
-                )?;
+                let binding = pinned.chunk(index as u32)?;
                 let bytes = cache
                     .chunk_with_deadline(chunk.sha256, Some(deadline))?
                     .ok_or(CellErrorV1::Unavailable)?;
@@ -367,7 +368,7 @@ impl CellRetainedShardPlanV1 {
                 });
                 CellRs46ShardProviderV1::cache_shard_batch(&staged, cache, deadline)?;
                 chunks.push(CellRetainedShardChunkV1 {
-                    manifest: manifest.id(),
+                    manifest: pinned.manifest_id(),
                     index: index as u32,
                     slots,
                 });
@@ -432,6 +433,7 @@ impl CellRetainedShardPlanV1 {
                 "retained shard plan canonical manifests",
             )?;
             previous_manifest = Some(id);
+            let pinned = CellRs46ManifestBindingV1::new(manifest, id, manifest.context())?;
             for index in 0..manifest.chunks().len() {
                 check(deadline)?;
                 let chunk = self
@@ -442,20 +444,13 @@ impl CellRetainedShardPlanV1 {
                     chunk.manifest == id && chunk.index as usize == index,
                     "retained shard plan canonical chunk coverage",
                 )?;
-                let binding = CellRs46ChunkBindingV1::from_pinned_manifest(
-                    manifest,
-                    id,
-                    manifest.context(),
-                    index as u32,
-                )?;
+                let binding = pinned.chunk(index as u32)?;
                 let mut current_providers = Vec::with_capacity(6);
                 for (slot, contract) in chunk.slots.iter().enumerate() {
                     let owner = contract.owner();
-                    let actual = CellRs46ShardContractV1::decode_pinned(
-                        &contract.encode(),
-                        &binding,
-                        contract.operation(),
-                    )?;
+                    let (wire, operation) = contract.encode_with_operation();
+                    let actual =
+                        CellRs46ShardContractV1::decode_pinned(&wire, &binding, operation)?;
                     require(
                         actual == *contract
                             && owner.original_operation == self.operation
@@ -464,7 +459,7 @@ impl CellRetainedShardPlanV1 {
                             && owner.retain_from_height == self.from
                             && owner.retain_until_height == self.until
                             && identities.insert(owner.funding_operation)
-                            && identities.insert(contract.operation())
+                            && identities.insert(operation)
                             && contract.codeword() == chunk.slots[0].codeword()
                             && contract.placement() == chunk.slots[0].placement(),
                         "retained shard plan original slot binding",

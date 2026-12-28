@@ -101,6 +101,14 @@ impl CellRs46ShardContractV1 {
         operation_id(&self.encode())
     }
 
+    /// Bind the operation to exactly the canonical bytes being consumed.
+    /// The caller cannot supply replacement bytes or an alternate encoding.
+    pub(in crate::cell::erasure) fn encode_with_operation(&self) -> (Vec<u8>, CellDigestV1) {
+        let wire = self.encode();
+        let operation = operation_id(&wire);
+        (wire, operation)
+    }
+
     pub fn retention_contract(&self) -> CellRetentionContractV1 {
         CellRetentionContractV1 {
             operation: self.operation(),

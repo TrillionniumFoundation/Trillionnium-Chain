@@ -256,3 +256,60 @@ fn retained_shard_plan_initial_128_profile_keeps_original_two_mib_wire_and_file_
         "retained shard plan file size",
     );
 }
+
+#[test]
+fn retained_shard_plan_reuses_only_local_immutable_encodings() {
+    let dir = tempfile::tempdir().unwrap();
+    let source = capacity_cache(&dir.path().join("original.sqlite"));
+    let contract = complete_contract(&source, 9);
+    let mut catalog =
+        CellVersionRetentionStoreV3::create(&dir.path().join("catalog"), config(1024)).unwrap();
+    acknowledge(&mut catalog, &contract, &source);
+    drop(source);
+    let output = dir.path().join("bound.crp1");
+    let cold = capacity_cache(&dir.path().join("cold.sqlite"));
+    let prepared = capacity_request(&catalog, 10);
+    let file =
+        CellRetainedShardPlanFileV1::create(&output, &mut catalog, &cold, prepared, deadline())
+            .unwrap();
+    let wire = fs::read(&output).unwrap();
+    let pin = plan_digest(&wire);
+    assert_eq!(file.commitment(), pin);
+    assert_eq!(file.plan().commitment(), pin);
+    assert_eq!(file.plan().encode(), wire);
+    let decoded = CellRetainedShardPlanV1::decode_pinned(&wire, pin, deadline()).unwrap();
+    assert_eq!(&decoded, file.plan());
+    assert_eq!(decoded.chunks().len(), 10);
+    for chunk in decoded.chunks() {
+        let original = contract
+            .version
+            .manifests()
+            .iter()
+            .find(|m| m.id() == chunk.manifest())
+            .unwrap();
+        let direct = crate::cell::CellRs46ChunkBindingV1::from_pinned_manifest(
+            original,
+            original.id(),
+            original.context(),
+            chunk.chunk_index(),
+        )
+        .unwrap();
+        assert_eq!(chunk.binding(), &direct);
+        for slot in chunk.slots() {
+            let checked = crate::cell::CellRs46ShardContractV1::decode_pinned(
+                &slot.encode(),
+                &direct,
+                slot.operation(),
+            )
+            .unwrap();
+            assert_eq!(&checked, slot);
+            cold.verify_complete(slot.manifest()).unwrap();
+        }
+    }
+    drop(file);
+    let reopened = CellRetainedShardPlanFileV1::open(&output, pin, deadline()).unwrap();
+    assert_eq!(
+        reopened.read_current(&catalog, 11, deadline()).unwrap(),
+        decoded
+    );
+}
