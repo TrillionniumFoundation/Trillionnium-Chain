@@ -1450,18 +1450,55 @@ fn growth_rejoin_and_fresh_receiver_replay_retained_prefix_then_follow() {
 
 #[test]
 fn growth_rejoin_releases_each_shared_packet_at_the_held_byte_boundary() {
-    let (data, _) = growth_limited_service_capture();
+    let (data, _) = growth_limited_service_capture(GrowthServiceOrder::PrefixFirst);
     println!("PON_GROWTH_LIMITED_QUEUE {data}");
 }
 
 #[test]
 fn growth_rejoin_records_local_service_windows_for_both_receivers() {
-    let (queue, timing) = growth_limited_service_capture();
+    let (queue, timing) = growth_limited_service_capture(GrowthServiceOrder::PrefixFirst);
     let record = json!({"schema":"growth-local-service-v1","queue":queue,"timing":timing});
     println!("PON_GROWTH_LOCAL_SERVICE {record}");
 }
 
-fn growth_limited_service_capture() -> (serde_json::Value, serde_json::Value) {
+#[test]
+fn growth_rejoin_alternates_after_initial_publications() {
+    let (prefix, old_time) = growth_limited_service_capture(GrowthServiceOrder::PrefixFirst);
+    let (turns, new_time) = growth_limited_service_capture(GrowthServiceOrder::Alternate);
+    for key in ["schema", "limit", "packets", "releases", "views"] {
+        assert_eq!(prefix[key], turns[key]);
+    }
+    assert_ne!(prefix["cuts"], turns["cuts"]);
+    let deliveries = |timing: &serde_json::Value, who: &str| {
+        timing["received"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|row| row[0] == who)
+            .map(|row| [row[1].clone(), row[2].clone(), row[3].clone()])
+            .collect::<Vec<_>>()
+    };
+    for receiver in ["A", "B"] {
+        let old = deliveries(&old_time, receiver);
+        assert_eq!(old.len(), 55);
+        assert_eq!(old, deliveries(&new_time, receiver));
+    }
+    let data = json!({
+        "schema":"growth-local-turns-v1",
+        "prefix":{"queue":prefix,"timing":old_time},
+        "alternate":{"queue":turns,"timing":new_time}
+    });
+    println!("PON_GROWTH_LOCAL_TURNS {data}");
+}
+
+enum GrowthServiceOrder {
+    PrefixFirst,
+    Alternate,
+}
+
+fn growth_limited_service_capture(
+    order: GrowthServiceOrder,
+) -> (serde_json::Value, serde_json::Value) {
     use std::collections::VecDeque;
     use std::rc::Rc;
     type Queue = VecDeque<Rc<(u64, Hash, Vec<u8>)>>;
@@ -1578,12 +1615,23 @@ fn growth_limited_service_capture() -> (serde_json::Value, serde_json::Value) {
     assert_eq!(held(&queue)[1], LIMIT);
     let mut cuts = vec![cut("-", &queue, &source, &returning, &fresh)];
     let mut releases = Vec::new();
+    let mut next_a = left.1 + 1;
     for height in 1..=55_u64 {
         let now = queue.back().unwrap().0;
         let front = queue.front().unwrap();
-        if height > 37 {
-            let event = receive("A", &mut returning, front, now);
-            assert_eq!(event[0], height);
+        // Keep all three initial publications and every receiver's explicit
+        // observation inputs identical. After that, A may read ahead in the
+        // retained queue, but B still determines when the front can be dropped.
+        let take_a = match order {
+            GrowthServiceOrder::PrefixFirst => next_a == height,
+            GrowthServiceOrder::Alternate => height > 3 && next_a <= 55,
+        };
+        if take_a {
+            let index = usize::try_from(next_a.checked_sub(height).unwrap()).unwrap();
+            let frame = queue.get(index).unwrap();
+            let event = receive("A", &mut returning, frame, now);
+            assert_eq!(event[0], next_a);
+            next_a += 1;
             cuts.push(cut("A", &queue, &source, &returning, &fresh));
         }
         let event = receive("B", &mut fresh, front, now);
@@ -1620,6 +1668,7 @@ fn growth_limited_service_capture() -> (serde_json::Value, serde_json::Value) {
             cuts.push(cut("S", &queue, &source, &returning, &fresh));
         }
     }
+    assert_eq!(next_a, 56);
     assert!(queue.is_empty());
     let included = inputs[30].0;
     let tip = inputs[54].0;
