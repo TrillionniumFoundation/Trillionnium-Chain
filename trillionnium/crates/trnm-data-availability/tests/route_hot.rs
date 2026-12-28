@@ -538,12 +538,13 @@ fn transfer(
     pins: &Pins,
     slots: [u8; 4],
     discover: bool,
+    client_path: &Path,
 ) -> (Vec<Vec<u8>>, Traffic) {
     let paths = slots.map(|i| prepare(root, dir, &pins.shards[i as usize]));
     let sockets = slots.map(|_| listen());
     let peers = sockets.each_ref().map(address);
     assert_eq!(peers.into_iter().collect::<BTreeSet<_>>().len(), 4);
-    let client = cache(&dir.join("client.sqlite"));
+    let client = cache(client_path);
     assert_eq!(client.cache_usage().unwrap().chunk_rows, 0);
     let shutdown = AtomicBool::new(false);
     thread::scope(|scope| {
@@ -687,14 +688,27 @@ fn transfer(
 fn recover(root: &Path, pins: &Pins, role: usize, slots: [u8; 4]) -> Release {
     let round_dir = tempfile::tempdir_in(root).unwrap();
     let dir = round_dir.path();
-    let (wires, traffic) = transfer(root, dir, pins, slots, false);
+    let (wires, traffic) = transfer(root, dir, pins, slots, false, &dir.join("client.sqlite"));
     assert_eq!(traffic.connections, 8);
     assert_eq!(traffic.control_request, 0);
     assert_eq!(traffic.announce_response, 0);
     assert_eq!(traffic.lookup_response, 0);
+    recover_from_inputs(dir, pins, role, slots, &wires, Some(&traffic))
+}
+
+fn recover_from_inputs(
+    dir: &Path,
+    pins: &Pins,
+    role: usize,
+    slots: [u8; 4],
+    wires: &[Vec<u8>],
+    traffic: Option<&Traffic>,
+) -> Release {
+    assert_eq!(wires.len(), slots.len());
+    let input_bytes = wires.iter().map(|w| w.len() as u64).sum::<u64>();
     let inputs: Vec<_> = slots
         .into_iter()
-        .zip(&wires)
+        .zip(wires)
         .map(|(index, wire)| CellRs46ShardInputV1 { index, wire })
         .collect();
     let version = pins.content.version();
@@ -711,13 +725,8 @@ fn recover(root: &Path, pins: &Pins, role: usize, slots: [u8; 4]) -> Release {
     assert_eq!(target.cache_usage().unwrap().chunk_rows, 0);
     let len = pins.model.size();
     let reconstruction = len + pins.shards.iter().map(|s| s.manifest().size()).sum::<u64>();
-    let mut budget = CellRs46RepairBudgetV1::new_with_cache(
-        deadline(),
-        1,
-        traffic.downloaded,
-        reconstruction,
-        2 * len,
-    );
+    let mut budget =
+        CellRs46RepairBudgetV1::new_with_cache(deadline(), 1, input_bytes, reconstruction, 2 * len);
     let word = pins.shards[0].codeword();
     let repaired = word
         .repair_chunk_to_cache(
@@ -739,7 +748,7 @@ fn recover(root: &Path, pins: &Pins, role: usize, slots: [u8; 4]) -> Release {
     assert!(repaired.cache_readback_observed());
     let usage = budget.usage();
     assert_eq!(usage.attempts_committed, 1);
-    assert_eq!(usage.input_bytes_committed, traffic.downloaded);
+    assert_eq!(usage.input_bytes_committed, input_bytes);
     assert_eq!(usage.reconstruction_bytes_committed, reconstruction);
     assert_eq!(usage.cache_bytes_committed, 2 * len);
     for file in [&pins.model, &pins.environment] {
@@ -775,6 +784,10 @@ fn recover(root: &Path, pins: &Pins, role: usize, slots: [u8; 4]) -> Release {
     assert_eq!(bytes, repaired.source());
     let header_size = u64::from_le_bytes(bytes[..8].try_into().unwrap()) as usize;
     let release = Release::from_verified(role, &bytes[8 + header_size..]);
+    let Some(traffic) = traffic else {
+        return release;
+    };
+    assert_eq!(usage.input_bytes_committed, traffic.downloaded);
     println!(
         "ROUTE_LOAD {}",
         json!({
@@ -1283,7 +1296,7 @@ mod adopted {
         "8feba75faa83360341fe64459d74fb04de9643c4da5593141ecca4a4455528f893e9a190be28b8df5c8797062e5eed04adb94eed0c51fe7e07c0d8d54debc816",
         "954076e6bd3253ed7dd3d2166abc880c9959b81e4b3fef9094bc26bffa7c8168d8c2ba07eaec3f4f0a0a8e40dce7283397118acea660ac01306e4a166c7341ec",
     ];
-    const SCORES: [&str; 2] = [
+    pub(super) const SCORES: [&str; 2] = [
         "47b7f3fed2d96c2c4399f43aef0931fb0c6805dadfa6442f7a93d3f880107645",
         "27e5627577108980d69ba85a532c81dd94c0e3e46340bd2cb9ae10b749a87ff6",
     ];
@@ -1588,5 +1601,165 @@ fn route_reopens_each_four_of_six_subset_from_one_publication_per_version() {
             })
         );
         depot.close().unwrap();
+    }
+}
+
+// A cold reader receives descriptors and independent pins from the fixture
+// owner, never model bytes, served files or a pre-repaired target. The local
+// configuration and scoring oracle remain part of the public test binary.
+type ColdPins = (
+    usize,
+    String,
+    String,
+    CellDigestV1,
+    String,
+    [(CellDigestV1, String); 6],
+);
+
+fn cold_from_cached_shards(raw: &str) {
+    let (role, pin, tcv2, tensor_id, tmt1, descriptors): ColdPins =
+        serde_json::from_str(raw).unwrap();
+    let slots = [FIRST, NEXT][role];
+    let content = CellVersionContentV2::decode(&hex::decode(tcv2).unwrap()).unwrap();
+    assert_eq!(hex::encode(content.commitment()), pin);
+    let tensor = CellTensorContractV1::decode(&hex::decode(tmt1).unwrap()).unwrap();
+    assert_eq!(tensor.id(), tensor_id);
+    let version = content.version();
+    let manifest = |id: CellDigestV1| {
+        version
+            .manifests()
+            .iter()
+            .find(|m| m.id() == id)
+            .unwrap()
+            .clone()
+    };
+    let model = manifest(version.model().closure().files()[0].manifest);
+    let environment = manifest(version.environment().files()[0].manifest);
+    let binding =
+        CellRs46ChunkBindingV1::from_pinned_manifest(&model, model.id(), model.context(), 0)
+            .unwrap();
+    let shards = descriptors.map(|(operation, encoded)| {
+        CellRs46ShardContractV1::decode_pinned(&hex::decode(encoded).unwrap(), &binding, operation)
+            .unwrap()
+    });
+    let pins = Pins {
+        content,
+        model,
+        environment,
+        tensor,
+        shards,
+    };
+    let source = CellStoreV1::open_read_only(Path::new("client.sqlite")).unwrap();
+    let usage = source.cache_usage().unwrap();
+    assert_eq!((usage.chunk_rows, usage.manifest_rows), (4, 4));
+    assert!(source.manifest(pins.model.id()).unwrap().is_none());
+    assert!(source.chunk(pins.model.payload_sha256()).unwrap().is_none());
+    let wires = slots.map(|slot| {
+        let descriptor = &pins.shards[usize::from(slot)];
+        assert_eq!(descriptor.owner().slot, slot);
+        let expected = descriptor.manifest();
+        let file = source.manifest(expected.id()).unwrap().unwrap();
+        assert_eq!(&file, expected);
+        source.verify_complete(&file).unwrap();
+        assert_eq!(file.chunks().len(), 1);
+        source.chunk(file.chunks()[0].sha256).unwrap().unwrap()
+    });
+    drop(source);
+    let output = tempfile::tempdir().unwrap();
+    let active = recover_from_inputs(output.path(), &pins, role, slots, &wires, None);
+    let checked = verify_request(&active, role);
+    assert_eq!(checked.score_sha256, adopted::SCORES[role]);
+    println!(
+        "ROUTE_COLD {}",
+        json!({
+            "pid": std::process::id(),
+            "role": role, "slots": slots, "pin": pin,
+            "source_sha256": hex::encode(pins.model.payload_sha256()),
+            "cache_input_bytes": wires.iter().map(Vec::len).sum::<usize>(),
+            "rows": checked.predictions.len(), "score_sha256": checked.score_sha256,
+            "correct": checked.correct,
+        })
+    );
+}
+
+#[test]
+#[ignore = "two loopback transfers and two cold readers with only the consumer shard cache"]
+fn route_cold_reader_after_provider_shutdown() {
+    const META: &str = "TRNM_ROUTE_COLD_DESCRIPTOR_PINS";
+    assert_eq!(digest(FIXTURE), BLOB);
+    if let Ok(raw) = std::env::var(META) {
+        cold_from_cached_shards(&raw);
+        return;
+    }
+    for (role, slots) in [FIRST, NEXT].into_iter().enumerate() {
+        let saved = tempfile::tempdir().unwrap();
+        let database = saved.path().join("client.sqlite");
+        // Keep the cache and all its original SQLite sidecars in place.
+        let depot = tempfile::tempdir().unwrap();
+        let pins = originate(depot.path(), role, slots);
+        let meta: ColdPins = (
+            role,
+            hex::encode(pins.content.commitment()),
+            hex::encode(pins.content.encode()),
+            pins.tensor.id(),
+            hex::encode(pins.tensor.encode()),
+            pins.shards
+                .each_ref()
+                .map(|c| (c.operation(), hex::encode(c.encode()))),
+        );
+        let expected = hex::encode(pins.model.payload_sha256());
+        let (wires, traffic) = transfer(depot.path(), depot.path(), &pins, slots, false, &database);
+        assert_eq!(traffic.connections, 8);
+        assert_eq!(traffic.control_request, 0);
+        assert_eq!(traffic.lookup_response, 0);
+        assert_eq!(traffic.announce_response, 0);
+        assert_eq!(
+            traffic.downloaded,
+            wires.iter().map(|w| w.len() as u64).sum::<u64>()
+        );
+        drop(wires);
+        drop(pins);
+        // transfer joined all four servers. Delete every provider, staging
+        // cache and exported CRS1 file before launching the reader.
+        let gone = depot.path().to_owned();
+        depot.close().unwrap();
+        assert!(!gone.try_exists().unwrap());
+        let output = std::process::Command::new(std::env::current_exe().unwrap())
+            .args([
+                "route_cold_reader_after_provider_shutdown",
+                "--ignored",
+                "--exact",
+                "--nocapture",
+                "--test-threads=1",
+            ])
+            .current_dir(saved.path())
+            .env(META, serde_json::to_string(&meta).unwrap())
+            .output()
+            .unwrap();
+        let stdout = String::from_utf8(output.stdout).unwrap();
+        assert!(
+            output.status.success(),
+            "{stdout}\n{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert_eq!(
+            stdout
+                .matches("test result: ok. 1 passed; 0 failed")
+                .count(),
+            1
+        );
+        assert!(!stdout.contains("ROUTE_LOAD "));
+        let mut rows = stdout.lines().filter_map(|s| s.split_once("ROUTE_COLD "));
+        let (_, line) = rows.next().unwrap();
+        assert!(rows.next().is_none());
+        let row: serde_json::Value = serde_json::from_str(line).unwrap();
+        assert_ne!(row["pid"], std::process::id());
+        assert_eq!(row["role"], role);
+        assert_eq!(row["slots"], json!(slots));
+        assert_eq!(row["pin"], meta.1);
+        assert_eq!(row["source_sha256"], expected);
+        assert_eq!(row["cache_input_bytes"], traffic.downloaded);
+        assert_eq!(row["rows"], HISTORY + ARCHIVE);
+        println!("ROUTE_COLD {line}");
     }
 }
