@@ -199,3 +199,122 @@ fn final_callback_same_connection_write_cannot_return_a_stale_confirmation() {
 fn final_callback_foreign_commit_cannot_return_a_stale_confirmation() {
     callback_write_refuses(true);
 }
+
+// A single transfer can belong to two retained bodies. Independently predict
+// which inclusion is on the observed chain, and check both in one read.
+fn stable_inclusion_pair(
+    node: &Node,
+    queries: &[(Hash, Hash); 2],
+    active: (Hash, u64),
+    height: u64,
+    live: usize,
+    now: u64,
+) -> serde_json::Value {
+    assert_eq!(node.active().unwrap(), active);
+    let epoch = node.admission_state_epoch().unwrap();
+    let mut checkpoints = Vec::new();
+    let batch = node
+        .confirmations_with_progress(queries, now, &mut |checked| {
+            assert_eq!(node.active()?, active);
+            assert!(node.admission_state_epoch()? == epoch);
+            checkpoints.push(checked);
+            Ok(())
+        })
+        .unwrap();
+    assert_eq!(node.active().unwrap(), active);
+    assert!(node.admission_state_epoch().unwrap() == epoch);
+    assert_eq!(checkpoints.first(), Some(&0));
+    assert_eq!(checkpoints.last(), Some(&height));
+    assert_eq!(batch.ancestry_checked, height);
+    assert_eq!(batch.distinct_bodies_checked, 2);
+    assert_eq!(batch.observations.len(), 2);
+
+    // The devnet has constant work 2 up to this height. B4 precedes A1
+    // in the query array regardless of which branch is active.
+    for (i, row) in batch.observations.iter().enumerate() {
+        let (tx, block) = queries[i];
+        let included = [4_u64, 1][i];
+        let depth = (i == live).then_some(height - included);
+        assert_eq!(row.transaction, hex::encode(tx));
+        assert_eq!(row.included_block, hex::encode(block));
+        assert_eq!(row.included_height, included);
+        assert_eq!(row.observed_tip, hex::encode(active.0));
+        assert_eq!(row.observed_height, height);
+        assert_eq!(row.active_generation, active.1);
+        assert_eq!(row.observed_now, now);
+        assert_eq!(row.policy, "installed-depth-and-required-work");
+        assert_eq!(row.required_work_delta, format!("{:0128x}", 12_u64));
+        assert_eq!(row.depth, depth);
+        assert_eq!(row.work_delta, depth.map(|d| format!("{:0128x}", 2 * d)));
+        assert_eq!(row.reorged, i != live);
+        assert_eq!(row.confirmed, depth.is_some_and(|d| d >= 6));
+        assert!(!row.finalized && !row.execution_authority);
+        let scalar = node.confirmation(tx, block, now).unwrap();
+        assert_eq!(
+            serde_json::to_value(row).unwrap(),
+            serde_json::to_value(scalar).unwrap()
+        );
+    }
+    assert_eq!(node.active().unwrap(), active);
+    assert!(node.admission_state_epoch().unwrap() == epoch);
+    serde_json::to_value(batch).unwrap()
+}
+
+fn observe_two_inclusions(authenticated: bool) {
+    let (directory, mut node, ids, transaction) = fixture(authenticated);
+    let original = node.active().unwrap();
+    assert_eq!(original.0, ids[8]);
+    let miner = development_public(2).unwrap();
+    let transfer = node.packet(ids[1]).unwrap().transactions;
+    let mut branch = vec![ids[0]];
+    for height in 1..=8 {
+        let txs = if height == 4 {
+            transfer.clone()
+        } else {
+            vec![]
+        };
+        let parent = *branch.last().unwrap();
+        let packet = node
+            .make(parent, txs, miner, 1 + height * 10, 4096)
+            .unwrap();
+        branch.push(node.admit(&packet, 1000).unwrap());
+    }
+    let queries = [(transaction, branch[4]), (transaction, ids[1])];
+    assert_eq!(node.activate_observed(branch[8], 1000).unwrap(), ids[8]);
+    stable_inclusion_pair(&node, &queries, original, 8, 1, 1000);
+
+    // A new admission between observations advances the local storage
+    // epoch without changing the active generation until activation.
+    let prior = node.admission_state_epoch().unwrap();
+    let packet = node.make(branch[8], vec![], miner, 91, 4096).unwrap();
+    let ninth = node.admit(&packet, 1001).unwrap();
+    assert!(node.admission_state_epoch().unwrap().total_changes > prior.total_changes);
+    stable_inclusion_pair(&node, &queries, original, 8, 1, 1001);
+
+    assert_eq!(node.activate_observed(ninth, 1002).unwrap(), ninth);
+    let pending = (ninth, original.1 + 1);
+    stable_inclusion_pair(&node, &queries, pending, 9, 0, 1002);
+    let packet = node.make(ninth, vec![], miner, 101, 4096).unwrap();
+    let tenth = node.admit(&packet, 1003).unwrap();
+    assert_eq!(node.activate_observed(tenth, 1003).unwrap(), tenth);
+    let confirmed = (tenth, original.1 + 2);
+    let before = stable_inclusion_pair(&node, &queries, confirmed, 10, 0, 1003);
+
+    // Only compare the public observations across connections. A new
+    // SQLite handle has its own counters and needs a fresh local epoch.
+    let settings = node.settings().clone();
+    drop(node);
+    let reopened = open(directory.path(), settings, authenticated);
+    let after = stable_inclusion_pair(&reopened, &queries, confirmed, 10, 0, 1003);
+    assert_eq!(before, after);
+}
+
+#[test]
+fn legacy_batch_keeps_one_epoch_for_two_inclusions_across_activation() {
+    observe_two_inclusions(false);
+}
+
+#[test]
+fn authenticated_batch_keeps_one_epoch_for_two_inclusions_across_activation() {
+    observe_two_inclusions(true);
+}
