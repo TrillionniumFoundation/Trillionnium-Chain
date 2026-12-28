@@ -43,6 +43,18 @@ fn cache(path: &Path) -> CellStoreV1 {
 }
 
 fn make_contract(cache: &CellStoreV1, seed: u8) -> CellVersionRetentionContractV3 {
+    seed_contract(seed, |manifest, bytes| {
+        cache
+            .put_manifest(manifest.id(), &manifest.encode())
+            .unwrap();
+        cache.put_chunk(&manifest.chunks()[0], bytes).unwrap();
+    })
+}
+
+fn seed_contract(
+    seed: u8,
+    mut publish: impl FnMut(&CellManifestV1, &[u8]),
+) -> CellVersionRetentionContractV3 {
     let context = |runtime| CellContextV1 {
         family: "durable-version-owner".into(),
         base: [1; 32],
@@ -51,7 +63,7 @@ fn make_contract(cache: &CellStoreV1, seed: u8) -> CellVersionRetentionContractV
         layout: [4; 32],
         runtime,
     };
-    let make = |ctx: CellContextV1, byte: u8| {
+    let mut make = |ctx: CellContextV1, byte: u8| {
         let bytes = vec![byte; 17];
         let digest: CellDigestV1 = Sha256::digest(&bytes).into();
         let manifest = CellManifestV1::new(
@@ -65,10 +77,7 @@ fn make_contract(cache: &CellStoreV1, seed: u8) -> CellVersionRetentionContractV
             }],
         )
         .unwrap();
-        cache
-            .put_manifest(manifest.id(), &manifest.encode())
-            .unwrap();
-        cache.put_chunk(&manifest.chunks()[0], &bytes).unwrap();
+        publish(&manifest, &bytes);
         manifest
     };
     let env = make(context(identity(90, seed)), seed);
