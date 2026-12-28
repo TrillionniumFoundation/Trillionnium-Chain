@@ -2,6 +2,8 @@
 #![cfg(target_os = "linux")]
 mod common;
 mod frozen;
+mod inflight;
+mod selection;
 
 use codex_hepta_learning_artifacts::ArtifactKind;
 use codex_hepta_types::Digest32;
@@ -52,7 +54,7 @@ fn pen_transaction(
     op: u8,
     destination: &CellStoreV1,
     native: &[u8; 10664],
-) -> (u64, u64) {
+) -> ((u64, u64), frozen::HcsnPenPhaseV1) {
     let listeners: Vec<Option<TcpListener>> = cells
         .plan
         .transport()
@@ -154,7 +156,7 @@ fn pen_transaction(
         .verify_sealed_version(&readback, &model, &environment)
         .unwrap();
     assert_eq!(verify_exact_fds(&pair, &cells.plan), whole);
-    {
+    let received = {
         use std::io::Read;
         let bundle = pair.sealed_version().model().bundle();
         let mut file = bundle
@@ -230,10 +232,11 @@ fn pen_transaction(
             rows.finalize(),
             bare.finalize()
         );
-    }
+        recovered
+    };
     assert_eq!(owner.source_usage().current_queries, 27);
     assert_eq!(owner.source_usage().returned_sealed, 1);
-    (needed, downloaded)
+    ((needed, downloaded), received)
 }
 
 #[test]
@@ -250,6 +253,7 @@ fn pen_phase_native_on_ten_received_members() {
     let mut totals = vec![];
     let mut previous = None;
     let mut history = Vec::new();
+    let mut reader = inflight::Reader::new();
     for (op, env, native) in [
         (1u8, 0, parent_weights()),
         (2, 0, first_weights()),
@@ -270,12 +274,13 @@ fn pen_phase_native_on_ten_received_members() {
         previous = Some(item.head.witness.head_digest);
         assert_eq!(item.head.witness.generation.get(), u64::from(op));
         let target = CellStoreV1::open(&database, cache_config()).unwrap();
-        let current = pen_transaction(&cells, &registry, &item, op, &target, native);
+        let (current, received) = pen_transaction(&cells, &registry, &item, op, &target, native);
+        reader.publish(u64::from(op), received, native);
         totals.push(current);
         drop(target);
         if op == 3 {
             let independent = cells.empty_cache("independent.sqlite");
-            let cold = pen_transaction(&cells, &registry, &item, 12, &independent, native);
+            let (cold, _) = pen_transaction(&cells, &registry, &item, 12, &independent, native);
             assert_eq!(cold, (10, 10919));
         }
         history.push(item);
@@ -294,5 +299,8 @@ fn pen_phase_native_on_ten_received_members() {
         view.observation().receipt().head_digest,
         active.head.witness.head_digest
     );
+    reader.close();
     withdraw_and_reopen(&reopened, registry, active, &mut source, &history);
+    reader.check_closed();
+    println!("SELECT_DURABLE revoked=4 closed=1");
 }

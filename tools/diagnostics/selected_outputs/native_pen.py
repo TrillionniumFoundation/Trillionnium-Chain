@@ -94,6 +94,8 @@ def project(base, donor, loader, dest):
             "revoke.rs": withdrawal((tests / "durable_revocation.rs").read_text("utf8")).encode(),
             "main.rs": (stage.HERE / "pen_replay.rs").read_bytes(),
             "frozen.rs": code,
+            "selection.rs": (stage.HERE / "selection.rs").read_bytes(),
+            "inflight.rs": (stage.HERE / "inflight.rs").read_bytes(),
         }
         manifest = root / PROFILE
         before = manifest.read_bytes()
@@ -105,7 +107,7 @@ def project(base, donor, loader, dest):
             f.write(TARGET.encode())
         stage.need(manifest.read_bytes() == before + TARGET.encode(), "manifest readback")
         files = stage.inventory(root)
-        stage.need(len(files) == 268, "unexpected file count")
+        stage.need(len(files) == 270, "unexpected file count")
         result.update(replay_files=len(files), replay_sha256=stage.identity(files))
         dest.mkdir(mode=0o700)
         root.replace(dest)

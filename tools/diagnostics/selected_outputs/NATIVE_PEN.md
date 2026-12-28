@@ -22,7 +22,7 @@ cargo +1.96.0 test --manifest-path "$manifest" --offline --locked --test native_
 cargo +1.96.0 clippy --manifest-path "$manifest" --offline --locked --test native_pen --no-deps -- -D warnings
 ```
 
-The staging tool checks the loader, regenerates the 264-entry inputs, adds a separate target in the disposable tree and reports the identity of all 268 entries. The staging folder, copied loader and build artifacts must stay private. The model files are read at run time. There is no bundled loader, sample data, weight file, training command or automatic download.
+The staging tool checks the loader, regenerates the 264-entry inputs, adds a separate target in the disposable tree and reports the identity of all 270 entries. The staging folder, copied loader and build artifacts must stay private. The model files are read at run time. There is no bundled loader, sample data, weight file, training command or automatic download.
 
 ## Input and operation contracts
 
@@ -40,4 +40,32 @@ The receiver opens a single local store again for every release. Each release is
 
 Check for one passed test, five PEN_WIRE and five PEN_REPLAY records, and one REVOCATION record with count 4 and generation 5. A download count of zero still involves registry and verification work. Application tx and rx exclude lower-layer overhead. For each replay, bare hashes eight concatenated records of a class byte, little-endian spike count (u16) and ten little-endian binary32 scores. The independent read must match operation 3. Operation 4 must match operation 1.
 
-All four artifact IDs share the same dataset. The final step reuses the original authorized withdrawal and restart checks against the persisted records. This verifies local status readback. It does not erase cached files, supervise running inference, prove distributed availability or grant production authority.
+All four artifact IDs share the same dataset. The final step reuses the original authorized withdrawal and restart checks against the persisted records. This verifies local status readback. It does not erase cached files, prove distributed availability or grant production authority.
+
+## In-flight selections
+
+All four releases use a single process-local selector. Each model is constructed from the recovered sealed body and readout. The external harness checks the registry generation, predecessor, model and environment before the selector receives a value. An independent cold read is a control and is never installed.
+
+At a switch the harness pauses a real inference after four rows and runs a complete eight-row inference on the newly installed generation. It resumes the old batch after the new one finishes. Four SELECT_NEW records and three SELECT_HELD records must match the corresponding direct-load bytes. A fourth batch is paused during local closure. A new request is denied, the paused output is suppressed, and the harness waits for the readers to leave before submitting the durable withdrawal. It checks local closure again after the registry is reopened. A new process still needs an external admission check.
+
+The selector is for immutable in-memory payloads, a single ordered publisher and pure scoring callbacks. Do not put external effects in the callback. A failed registry transaction leaves the local gate closed. It cannot retract a result whose release decision already preceded closure. A receiver would need separate delivery and acknowledgement semantics. The reader limit bounds simultaneously admitted calls. It does not bound preloading memory, outputs retained by a caller or deallocation time.
+
+### Invariants and evidence
+
+The mutex orders installation, admission, output decision, closure and reader departure. Before the first install there is no active entry. Each successful install advances the generation by exactly one and replaces the active pointer without writing to any prior payload. A reader increments the count and clones exactly one pointer in a single critical section. All scoring uses that same immutable payload until the guard releases it. No switch changes the reserved generation. The guard decrements the count once. Closure is terminal, so a later admission or output decision observes the closed flag. After closure the count cannot increase. A true drain result means the count reached zero. No progress guarantee is made for a callback that does not return.
+
+Run these checks from this folder on a disposable machine with the pinned toolchain.
+
+```sh
+set -eu
+umask 077
+scratch=$(mktemp -d)
+for level in 0 3
+do
+    rustc +1.96.0 --edition=2024 --test -C "opt-level=$level" -D warnings selection_tests.rs -o "$scratch/check$level"
+    "$scratch/check$level" --test-threads=3
+done
+python3 -ISBO selection_model.py
+```
+
+The separate Python model counts interleavings of a five-event writer and three named readers with three events each. Rejected requests carry two padding events for a fixed schedule space. With two permits the exact count is 14! / (5! × 6³) = 3,363,360 schedules. Counts in the output are event multiplicities, not observed traffic proportions. The model checks capacity, generation range, terminal drainage and one outcome per request. It abstracts away mutex implementation, payload lifetime details, scheduling fairness, I/O and timeouts. The finite enumeration and the Rust tests provide separate evidence. Neither establishes a formal refinement from the compiled program to the model.
