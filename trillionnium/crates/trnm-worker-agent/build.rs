@@ -37,6 +37,10 @@ mod worker_waitid;
 #[path = "build_worker_pipe.rs"]
 mod worker_pipe;
 
+#[cfg(unix)]
+#[path = "build_worker_collector.rs"]
+mod worker_collector;
+
 fn configure_direct_clock() {
     const PROFILE: &str = "TRNM_WORKER_CLOCK_PROFILE";
     println!("cargo::rustc-check-cfg=cfg(worker_clock_hia)");
@@ -115,6 +119,17 @@ fn configure_direct_decisions() -> bool {
 }
 
 fn main() {
+    #[cfg(unix)]
+    worker_collector::configure();
+    #[cfg(not(unix))]
+    {
+        println!("cargo::rustc-check-cfg=cfg(worker_collector_hia)");
+        println!("cargo::rerun-if-env-changed=TRNM_WORKER_COLLECTOR_PROFILE");
+        assert!(
+            std::env::var_os("TRNM_WORKER_COLLECTOR_PROFILE").is_none(),
+            "native Worker collector profile requires Linux x86-64"
+        );
+    }
     let direct_task_lock = worker_task_lock_aarch64::configure_if_selected();
     println!("cargo::rustc-check-cfg=cfg(worker_ingress_snapshot_v1_hia)");
     #[cfg(unix)]

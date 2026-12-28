@@ -1,0 +1,128 @@
+{
+  "schema": "trnm.cloud-descendant-cleanup-host-diagnosis.v2",
+  "status": "CONFIRMED_CONFIG_PROC_CHILDREN_DISABLED",
+  "observations": {
+    "direct": {
+      "proc_snapshots": 22,
+      "live_task_children_reads": 22,
+      "children_read_errno": 2,
+      "stable_task_id_set": true,
+      "leader_nowait_observations": 19,
+      "all_leader_nowait_exact_exit42": true,
+      "leader_gone_after_consumption": true,
+      "postconsumption_echild": true,
+      "events": 48,
+      "raw_stdout": {
+        "path": "/home/agent/collector-owned-child-probe-v2/direct.stdout.raw",
+        "bytes": 21181,
+        "sha256": "b10110f50bb136878ea9c22a00372c6a1c8dc44901373a4dc887dc6c19b958ee",
+        "mode": 420
+      }
+    },
+    "threaded": {
+      "proc_snapshots": 22,
+      "live_task_children_reads": 44,
+      "children_read_errno": 2,
+      "stable_task_id_set": true,
+      "leader_nowait_observations": 19,
+      "all_leader_nowait_exact_exit42": true,
+      "leader_gone_after_consumption": true,
+      "postconsumption_echild": true,
+      "events": 48,
+      "raw_stdout": {
+        "path": "/home/agent/collector-owned-child-probe-v2/threaded.stdout.raw",
+        "bytes": 22789,
+        "sha256": "3da3a28945e07b5c019825171f4f7b160c68ae5b6f7061f58fc75cd777f31b07",
+        "mode": 420
+      }
+    },
+    "adoption": {
+      "proc_snapshots": 25,
+      "live_task_children_reads": 25,
+      "children_read_errno": 2,
+      "stable_task_id_set": true,
+      "leader_nowait_observations": 19,
+      "all_leader_nowait_exact_exit42": true,
+      "leader_gone_after_consumption": true,
+      "postconsumption_echild": true,
+      "events": 57,
+      "raw_stdout": {
+        "path": "/home/agent/collector-owned-child-probe-v2/adoption.stdout.raw",
+        "bytes": 30335,
+        "sha256": "c8d9d59c1725c732f1cd49780f7b42e6b2bf717ac5f86a2daebe142579983708",
+        "mode": 420
+      }
+    }
+  },
+  "totals": {
+    "proc_snapshots": 69,
+    "live_task_children_reads": 91,
+    "children_enoent": 91,
+    "leader_repeatable_nowait_observations": 57
+  },
+  "original_worker_source": {
+    "path": "/workspace/scratch/c5bbbc3c9c99/chain/trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+    "bytes": 34793,
+    "sha256": "101e78fd3d22995735788e2bef3f1e9fac810fda094c2c1dd7dd206af9114bf8",
+    "mode": 420
+  },
+  "source_conditions": {
+    "child_ids_enoent_sets_changed_tasks": {
+      "lines": "216-225",
+      "unchanged_source_observed": true
+    },
+    "closure_requires_leader_exited_and_not_found": {
+      "lines": "289-295,338-341",
+      "unchanged_source_observed": true
+    },
+    "deadline_remains_original": {
+      "lines": "283-286,334-345",
+      "unchanged_source_observed": true
+    }
+  },
+  "causal_conclusion": "Every stable live task lacks its children file. The original scan sets changed_tasks=true on ENOENT, initializes found from changed_tasks and therefore cannot satisfy leader_exited && !found. Repeating the scan on this interface continues until the original cleanup deadline.",
+  "not_a_waitid_failure": "57 leader NOWAIT observations across raw P_PID, raw P_PIDFD and libc P_PID preserve the same exited leader; consuming waits remove leader and actual adopted child; subsequent waits return ECHILD.",
+  "host_requirement": "Native Linux runtime with CONFIG_PROC_CHILDREN enabled and actual readable /proc/self/task/<every live tid>/children that shows the owned child PID. Verify proc stat, subreaper, pidfd, repeatable WNOWAIT and consuming wait behavior under the same runtime.",
+  "precise_kernel_or_procfs_configuration_reason": "The running kernel exposes /proc/config.gz, and its actual configuration contains # CONFIG_PROC_CHILDREN is not set. Upstream Linux v6.18 fs/proc/base.c registers the per-thread children file only when CONFIG_PROC_CHILDREN is defined. The disabled option explains the observed absent files; no kernel, mount or security setting was changed.",
+  "no_worker_source_test_deadline_or_global_setting_changed": true,
+  "full_test_suite_not_rerun": true,
+  "probe_result": {
+    "path": "/home/agent/collector-owned-child-probe-v2/result.json",
+    "bytes": 3733,
+    "sha256": "ae2c7eae448aab0e5f56ebee43dd32bf1068759708a2bd5bd011e2b403b17339",
+    "mode": 420
+  },
+  "directory_witness": {
+    "path": "/home/agent/collector-owned-child-probe-v2/proc-children-witness.json",
+    "bytes": 3195,
+    "sha256": "f992a2516ca0b0fddcdbfb96eb56cd54e8dfe7faecca2202f4617f660fcc7b85",
+    "mode": 420
+  },
+  "prior_compile_refusal": {
+    "path": "/home/agent/collector-owned-child-probe-v1/result.json",
+    "bytes": 1331,
+    "sha256": "be918b9e7ff0a4c82bc048b313ff054a28b5c49eb7b099690040f0fdea3fc3aa",
+    "mode": 420
+  },
+  "kernel_configuration": {
+    "path": "/home/agent/collector-owned-child-probe-v2/kernel-config-witness-v2.json",
+    "bytes": 704,
+    "sha256": "829380eccbeb7127e27efe5575924ace6ef9314484cdb1c9ee37b5dcbc7cf85f",
+    "mode": 420
+  },
+  "upstream_source": {
+    "url": "https://raw.githubusercontent.com/torvalds/linux/v6.18/fs/proc/base.c",
+    "tag": "v6.18",
+    "relevant_lines": "3484-3486",
+    "claim": "The per-thread children entry is conditionally registered under CONFIG_PROC_CHILDREN; current runtime configuration and interface absence were observed independently."
+  },
+  "revision": {
+    "predecessor": {
+      "path": "/home/agent/collector-owned-child-probe-v2/findings.json",
+      "bytes": 4447,
+      "sha256": "a2869a6e447690ef7d98f74f602a36372d2feaff3bae8a9be2350610f14133d0",
+      "mode": 420
+    },
+    "correction": "The first findings record prematurely said /proc/config.gz was unavailable. The already recorded directory witness actually showed it exists. This successor reads and binds the full kernel configuration, records CONFIG_PROC_CHILDREN disabled and preserves the original report."
+  }
+}

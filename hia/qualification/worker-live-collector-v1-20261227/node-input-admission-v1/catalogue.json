@@ -1,0 +1,47 @@
+{
+  "files": {
+    "arm23-dependency-review-r1.json": {
+      "bytes": 26983,
+      "mode": 420,
+      "sha256": "18a72d22832b30276089980ca6d56f4c785bba3c7098450ae0366636e420d30c"
+    },
+    "canonical-admission-native-r5.json": {
+      "bytes": 551755,
+      "mode": 420,
+      "sha256": "6c6296df66cb282e0286fa474f3362054b7aaeee70b23c09aeab1e6e4b1202f5"
+    },
+    "complete-admission-failed-r4.json": {
+      "bytes": 2700,
+      "mode": 420,
+      "sha256": "b7989d4ef86f4ada6f852d7ef4ce5361ec3d6169723e633d1f3de5b5cfdea6bf"
+    },
+    "hydration-native-r3.json": {
+      "bytes": 251152,
+      "mode": 420,
+      "sha256": "89df1e02853f3c780662dcfd83428c4b29f403792a24b85c4501bfe3a997329d"
+    },
+    "serial-fetch-failed-r2.json": {
+      "bytes": 11234,
+      "mode": 420,
+      "sha256": "2d4bfe996f6d216a1ce52dc8c8541e1487246f049585eb0e424143e6f61941e9"
+    },
+    "two-current-input-repair-r2.json": {
+      "bytes": 1152,
+      "mode": 420,
+      "sha256": "ae8a293af52e86900ea5eecb7711ef3d1a0e5d57bc42f1842c3b374330139586"
+    }
+  },
+  "native_emission_executed": false,
+  "native_jobs": {
+    "canonical_admission": "desktop:1a2bade7fdd-49c7-3abb",
+    "complete_admission_failed": "desktop:1a2bad3246f-49c7-3922",
+    "hydration": "desktop:1a2bac979a7-49c7-37f3",
+    "serial_fetch": "desktop:1a2babadf85-49c7-3609",
+    "two_current_input_repair": "desktop:1a2bade3959-49c7-3ab0"
+  },
+  "schema": "trnm.node-input-admission-retained-records.v1",
+  "scope": "Exact task-owned input hydration, failed admission, guarded current-byte repair, canonical-mode admission and read-only dependency review at the 5440-input phase preceding V58. No six-archive native production claim.",
+  "source_count_at_this_phase": 5440,
+  "subsequent_v58_source_name_count": 5446,
+  "whole_node_qualified": false
+}

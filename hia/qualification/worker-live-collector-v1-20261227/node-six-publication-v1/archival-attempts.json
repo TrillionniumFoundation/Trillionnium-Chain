@@ -1,0 +1,31 @@
+{
+  "actual_production_unchanged": true,
+  "attempts": [
+    {
+      "cause": "Not established by process status; retained exit137 without attributing an unobserved cause.",
+      "complete_capsule_claimed": false,
+      "exit_code": 137,
+      "partial_archive": {
+        "bytes": 3370014,
+        "sha256": "480497ef2240f84e25de4f1e11e80a781152e623e978368739f13abf5b487ec4"
+      },
+      "read_only_review_completed": true,
+      "source_or_production_mutation": false,
+      "status": "ARCHIVAL_PROCESS_TERMINATED"
+    },
+    {
+      "cause": "Not established by observed process status.",
+      "complete_capsule_claimed": false,
+      "exit_code": 137,
+      "partial_archive": {
+        "bytes": 3615643,
+        "mode": 420,
+        "sha256": "18586faf934c93f73b67a65f69f214b6ba15b94fcbc475c030b317fa53454566"
+      },
+      "source_or_production_mutation": false,
+      "status": "ARCHIVAL_PROCESS_TERMINATED"
+    }
+  ],
+  "read_only_review_passed": true,
+  "schema": "trnm.node-six.preserved-archival-attempts.v1"
+}

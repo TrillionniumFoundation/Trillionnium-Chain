@@ -1,0 +1,381 @@
+{
+  "arm_and_node_publication_pending": true,
+  "base": "e4ac30788ab2a9f9e3d7d42ef3dae6e65a05d2f9",
+  "files": {
+    "cargo.stderr.log": {
+      "bytes": 199,
+      "mode": 384,
+      "sha256": "092a069b6d5128014a698ddc13a15a26cb69cefdb4c16f02804dccc03255c74e"
+    },
+    "cargo.stdout.log": {
+      "bytes": 76435,
+      "mode": 384,
+      "sha256": "7a6e7e12e3d12774c707d8ed3e45254bf51b9d6ec1a53b80889af6bb943395eb"
+    },
+    "collector-static-result.json": {
+      "bytes": 16079,
+      "mode": 420,
+      "sha256": "a9006e398376f694f93dfc7f431f4751bcdfb3e6c855f659a49d7a09770eb2bf"
+    },
+    "collector-step.o": {
+      "bytes": 10960,
+      "mode": 420,
+      "sha256": "db38071abfad791fa82c54e178f30c6b4a39ae85431c46869d3fa4d8c5b80942"
+    },
+    "compiler-inputs.json": {
+      "bytes": 126356,
+      "mode": 384,
+      "sha256": "e37b1db2df81713e915fb0c89a4b6e19bcc558b257a5f9ed3e0b679a4aba180c"
+    },
+    "flush_bounded_runtime.elf": {
+      "bytes": 9243600,
+      "mode": 448,
+      "sha256": "7401189d5e9a2d8961bddc92cad0e453bd967bdeb2cc1d840c52a99c0395d34c"
+    },
+    "flush_bounded_runtime.readelf-dynamic.txt": {
+      "bytes": 1610,
+      "mode": 384,
+      "sha256": "8e7c96bac778d5ae08e1c3602229ea8a7b74fec0172f6ba4cbee2fb4728ba1ba"
+    },
+    "flush_bounded_runtime.readelf-versions.txt": {
+      "bytes": 4249,
+      "mode": 384,
+      "sha256": "3886b190aa51cce7f1b8dc11e6b6a3c9f07dac85ce3e6581c364767419de6fc5"
+    },
+    "physical-inputs.json": {
+      "bytes": 302660,
+      "mode": 420,
+      "sha256": "175abfce51ad8fc24d6ac3e0114eb532937fe4ac6b8cf64bc0f02c41a2b31523"
+    },
+    "private_submit_stdio.elf": {
+      "bytes": 11118288,
+      "mode": 448,
+      "sha256": "41b01f9fe2fe4ecd86ea03d6d3865de310d45987781f4cdfff1b1ed37bc4e0f1"
+    },
+    "private_submit_stdio.readelf-dynamic.txt": {
+      "bytes": 1616,
+      "mode": 384,
+      "sha256": "0b2fdea7b0b87ff3cc643455aeb7a076bd7610e4f0b41da2fee6554ce2faf496"
+    },
+    "private_submit_stdio.readelf-versions.txt": {
+      "bytes": 4231,
+      "mode": 384,
+      "sha256": "168c1dd4d976fcb4b5af1762833d2f279dc5b3c8b53674487c764596be4d6f8e"
+    },
+    "producer-result.json": {
+      "bytes": 17218,
+      "mode": 420,
+      "sha256": "4f5cbb79d3cbfc790345a90fc6ed6046e884879d9fa373cdff31c92e3e52eb57"
+    },
+    "result.json": {
+      "bytes": 7524,
+      "mode": 384,
+      "sha256": "28fea68c0f5176599b0b55602703c7ac18a645b33a3b98971156c5f09303a3a2"
+    },
+    "source-snapshot.json": {
+      "bytes": 759389,
+      "mode": 384,
+      "sha256": "42037f9e9095c71a8270f8e74eaafe8b1d06a0046f3bad8fe911a91aae5aee5c"
+    },
+    "toolchain.json": {
+      "bytes": 9328,
+      "mode": 384,
+      "sha256": "cffb7811be1cfd7f540d0a6b48c6ff678187a5e9af7f5f1517629a8590b828ba"
+    },
+    "unit.elf": {
+      "bytes": 37097104,
+      "mode": 448,
+      "sha256": "0c288ceca0a49d2195d040a46bdc2dee7ee0c5fa5fa9118d260d4eb01556b204"
+    },
+    "unit.readelf-dynamic.txt": {
+      "bytes": 1619,
+      "mode": 384,
+      "sha256": "6b6226d3ec5eac5edb9815ca1cf9079f30e0f3dd8f7b6ce8b2373135e75ad40a"
+    },
+    "unit.readelf-versions.txt": {
+      "bytes": 4558,
+      "mode": 384,
+      "sha256": "7bae43a4713b727bf089354aaab467828dd1fbc7970fe6f851da41323480d0b1"
+    },
+    "worker.elf": {
+      "bytes": 29646064,
+      "mode": 448,
+      "sha256": "9860b6ed2e1cef8ccdb588454958b16b474109a7d1eb0838223bcaa5e5321bb7"
+    },
+    "worker.readelf-dynamic.txt": {
+      "bytes": 1617,
+      "mode": 384,
+      "sha256": "95b7ea46118d3a31c2018143d74c10414edf5c2064d2166ca1135892d7fd957c"
+    },
+    "worker.readelf-versions.txt": {
+      "bytes": 4037,
+      "mode": 384,
+      "sha256": "a8aa352c001d501ef77b596adb5dd20e8c9813c12b70e63c97a4168afb93d425"
+    }
+  },
+  "profile": {
+    "argv": [
+      "cargo",
+      "+1.95.0",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "/home/alex/chain-hia-c5bb-collector-v1-20261227/trillionnium/Cargo.toml",
+      "-p",
+      "trnm-worker-agent",
+      "--all-targets",
+      "--no-run",
+      "--message-format=json",
+      "--features",
+      "worker-collector-candidate"
+    ],
+    "arm_and_node_publication_pending": true,
+    "artifacts": [
+      {
+        "artifact": {
+          "bytes": 11118288,
+          "mode": 448,
+          "sha256": "41b01f9fe2fe4ecd86ea03d6d3865de310d45987781f4cdfff1b1ed37bc4e0f1"
+        },
+        "cargo_artifact_fresh": false,
+        "category": "private_submit_stdio",
+        "compiled_path": "/home/alex/chain-hia-c5bb-qualification-r1/cargo-target/debug/deps/private_submit_stdio-b4bc645a19c70601",
+        "file": "private_submit_stdio.elf",
+        "glibc_versions": [
+          "GLIBC_2.2.5",
+          "GLIBC_2.3",
+          "GLIBC_2.3.4",
+          "GLIBC_2.4",
+          "GLIBC_2.9",
+          "GLIBC_2.14",
+          "GLIBC_2.15",
+          "GLIBC_2.16",
+          "GLIBC_2.17",
+          "GLIBC_2.18",
+          "GLIBC_2.25",
+          "GLIBC_2.28",
+          "GLIBC_2.29",
+          "GLIBC_2.30",
+          "GLIBC_2.32",
+          "GLIBC_2.33",
+          "GLIBC_2.34",
+          "GLIBC_2.39"
+        ],
+        "needed": [
+          "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+          "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+          "0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 2,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": true
+        },
+        "target": {
+          "crate_types": [
+            "bin"
+          ],
+          "doc": false,
+          "doctest": false,
+          "edition": "2021",
+          "kind": [
+            "test"
+          ],
+          "name": "private_submit_stdio",
+          "src_path": "/home/alex/chain-hia-c5bb-collector-v1-20261227/trillionnium/crates/trnm-worker-agent/tests/private_submit_stdio.rs",
+          "test": true
+        }
+      },
+      {
+        "artifact": {
+          "bytes": 29646064,
+          "mode": 448,
+          "sha256": "9860b6ed2e1cef8ccdb588454958b16b474109a7d1eb0838223bcaa5e5321bb7"
+        },
+        "cargo_artifact_fresh": false,
+        "category": "worker",
+        "compiled_path": "/home/alex/chain-hia-c5bb-qualification-r1/cargo-target/debug/trnm-worker-agent",
+        "file": "worker.elf",
+        "glibc_versions": [
+          "GLIBC_2.2.5",
+          "GLIBC_2.3",
+          "GLIBC_2.3.4",
+          "GLIBC_2.9",
+          "GLIBC_2.14",
+          "GLIBC_2.15",
+          "GLIBC_2.16",
+          "GLIBC_2.17",
+          "GLIBC_2.18",
+          "GLIBC_2.25",
+          "GLIBC_2.28",
+          "GLIBC_2.29",
+          "GLIBC_2.30",
+          "GLIBC_2.32",
+          "GLIBC_2.33",
+          "GLIBC_2.34",
+          "GLIBC_2.39"
+        ],
+        "needed": [
+          "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+          "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+          "0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 2,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "target": {
+          "crate_types": [
+            "bin"
+          ],
+          "doc": true,
+          "doctest": false,
+          "edition": "2021",
+          "kind": [
+            "bin"
+          ],
+          "name": "trnm-worker-agent",
+          "src_path": "/home/alex/chain-hia-c5bb-collector-v1-20261227/trillionnium/crates/trnm-worker-agent/src/main.rs",
+          "test": true
+        }
+      },
+      {
+        "artifact": {
+          "bytes": 9243600,
+          "mode": 448,
+          "sha256": "7401189d5e9a2d8961bddc92cad0e453bd967bdeb2cc1d840c52a99c0395d34c"
+        },
+        "cargo_artifact_fresh": false,
+        "category": "flush_bounded_runtime",
+        "compiled_path": "/home/alex/chain-hia-c5bb-qualification-r1/cargo-target/debug/deps/flush_bounded_runtime-6d4fd08adf904245",
+        "file": "flush_bounded_runtime.elf",
+        "glibc_versions": [
+          "GLIBC_2.2.5",
+          "GLIBC_2.3",
+          "GLIBC_2.3.4",
+          "GLIBC_2.4",
+          "GLIBC_2.9",
+          "GLIBC_2.14",
+          "GLIBC_2.15",
+          "GLIBC_2.16",
+          "GLIBC_2.17",
+          "GLIBC_2.18",
+          "GLIBC_2.25",
+          "GLIBC_2.28",
+          "GLIBC_2.29",
+          "GLIBC_2.30",
+          "GLIBC_2.32",
+          "GLIBC_2.33",
+          "GLIBC_2.34",
+          "GLIBC_2.39"
+        ],
+        "needed": [
+          "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+          "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+          "0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 2,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": true
+        },
+        "target": {
+          "crate_types": [
+            "bin"
+          ],
+          "doc": false,
+          "doctest": false,
+          "edition": "2021",
+          "kind": [
+            "test"
+          ],
+          "name": "flush_bounded_runtime",
+          "src_path": "/home/alex/chain-hia-c5bb-collector-v1-20261227/trillionnium/crates/trnm-worker-agent/tests/flush_bounded_runtime.rs",
+          "test": true
+        }
+      },
+      {
+        "artifact": {
+          "bytes": 37097104,
+          "mode": 448,
+          "sha256": "0c288ceca0a49d2195d040a46bdc2dee7ee0c5fa5fa9118d260d4eb01556b204"
+        },
+        "cargo_artifact_fresh": false,
+        "category": "unit",
+        "compiled_path": "/home/alex/chain-hia-c5bb-qualification-r1/cargo-target/debug/deps/trnm_worker_agent-792ccf318fbb40e2",
+        "file": "unit.elf",
+        "glibc_versions": [
+          "GLIBC_2.2.5",
+          "GLIBC_2.3",
+          "GLIBC_2.3.4",
+          "GLIBC_2.4",
+          "GLIBC_2.6",
+          "GLIBC_2.9",
+          "GLIBC_2.14",
+          "GLIBC_2.15",
+          "GLIBC_2.16",
+          "GLIBC_2.17",
+          "GLIBC_2.18",
+          "GLIBC_2.25",
+          "GLIBC_2.28",
+          "GLIBC_2.29",
+          "GLIBC_2.30",
+          "GLIBC_2.32",
+          "GLIBC_2.33",
+          "GLIBC_2.34",
+          "GLIBC_2.39"
+        ],
+        "needed": [
+          "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+          "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+          "0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]"
+        ],
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 2,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": true
+        },
+        "target": {
+          "crate_types": [
+            "bin"
+          ],
+          "doc": true,
+          "doctest": false,
+          "edition": "2021",
+          "kind": [
+            "bin"
+          ],
+          "name": "trnm-worker-agent",
+          "src_path": "/home/alex/chain-hia-c5bb-collector-v1-20261227/trillionnium/crates/trnm-worker-agent/src/main.rs",
+          "test": true
+        }
+      }
+    ],
+    "compiler_inputs_sha256": "e37b1db2df81713e915fb0c89a4b6e19bcc558b257a5f9ed3e0b679a4aba180c",
+    "executed_worker_tests": false,
+    "profile": "feature-only",
+    "repository_compiler_input_files": 119,
+    "returncode": 0,
+    "selected_profiles": {},
+    "source_bytes_and_modes_unchanged": true,
+    "source_snapshot_sha256": "42037f9e9095c71a8270f8e74eaafe8b1d06a0046f3bad8fe911a91aae5aee5c",
+    "timed_out": false,
+    "wall_seconds": 8.38212408000254
+  },
+  "runtime_cargo_bin_exe_path": "/home/alex/chain-hia-c5bb-qualification-r1/cargo-target/debug/trnm-worker-agent",
+  "runtime_tests_executed": false,
+  "rust_workspace_compile_path": "/home/alex/chain-hia-c5bb-collector-v1-20261227/trillionnium",
+  "source_bytes_and_modes_unchanged": true,
+  "source_snapshot_sha256": "42037f9e9095c71a8270f8e74eaafe8b1d06a0046f3bad8fe911a91aae5aee5c",
+  "status": "COMPILED_NOT_RUNTIME_QUALIFIED"
+}

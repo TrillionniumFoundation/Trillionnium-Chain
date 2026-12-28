@@ -1,0 +1,205 @@
+{
+  "actual_cargo_executed": false,
+  "added_dependencies": [
+    ".github/workflows/hia-current-cargo-graph-v58.yml",
+    "config/pon/hia-current-cargo-graph-v58.json",
+    "hia/qualification/current-cargo-graph-v56/historical-workflow.yml",
+    "hia/qualification/current-cargo-graph-v58/normalized-graphs.json.gz",
+    "scripts/ci/hia_exact_ci_graph_v58.py",
+    "scripts/ci/test_hia_exact_ci_graph_v58.py",
+    "tests/fuzz/README.md",
+    "trillionnium/crates/trnm-audit-events/README.md",
+    "trillionnium/crates/trnm-bench/README.md",
+    "trillionnium/crates/trnm-checkpoint-store/README.md",
+    "trillionnium/crates/trnm-checkpoint-types/README.md",
+    "trillionnium/crates/trnm-control-plane/README.md",
+    "trillionnium/crates/trnm-crypto-primitives/README.md",
+    "trillionnium/crates/trnm-data-availability/README.md",
+    "trillionnium/crates/trnm-escrow-vault/README.md",
+    "trillionnium/crates/trnm-executor/README.md",
+    "trillionnium/crates/trnm-governance-guard/README.md",
+    "trillionnium/crates/trnm-mempool/README.md",
+    "trillionnium/crates/trnm-mvcc-fee/README.md",
+    "trillionnium/crates/trnm-oracle/README.md",
+    "trillionnium/crates/trnm-peer-lease/README.md",
+    "trillionnium/crates/trnm-pon-node/README.md",
+    "trillionnium/crates/trnm-protocol/README.md",
+    "trillionnium/crates/trnm-release-bundle/README.md",
+    "trillionnium/crates/trnm-research-protocol/README.md",
+    "trillionnium/crates/trnm-service-settlement/README.md",
+    "trillionnium/crates/trnm-state-import/README.md",
+    "trillionnium/crates/trnm-task-kernel/README.md",
+    "trillionnium/crates/trnm-transport/README.md",
+    "trillionnium/crates/trnm-verification-profiles/README.md"
+  ],
+  "existing_unchanged_count": 24,
+  "full_v58_suite_executed": false,
+  "hydrated_missing_existing_files": [],
+  "native_node_emission_executed": false,
+  "new_readme_files_claimed": false,
+  "parent_roster": {
+    "bytes": 342349,
+    "sha256": "d938cc4a520abea54875fa332c62f54de92df8b5ebda2b52f5727a76653f940d"
+  },
+  "preexisting_e4ac_readme_sources": {
+    "tests/fuzz/README.md": {
+      "bytes": 4571,
+      "git_blob": "d1258b2fca1e97f14ad9151e20c557e90733df67",
+      "mode": 420,
+      "sha256": "b5808815128f1cc15a3171c7f2cbd2e4bb5d07aa186a53c1413c437147e0bd15"
+    },
+    "trillionnium/crates/trnm-audit-events/README.md": {
+      "bytes": 603,
+      "git_blob": "12e253220703a6af28de59eb985605381d1bc6ed",
+      "mode": 420,
+      "sha256": "4db2e094ea62f31c7b6213c2764b4921de1445c54241f728d996d00b678a9915"
+    },
+    "trillionnium/crates/trnm-bench/README.md": {
+      "bytes": 522,
+      "git_blob": "488a0299ba4ddb7a7e822a2ce2610595295a119f",
+      "mode": 420,
+      "sha256": "c4c9efe35795ecc6f4164c16cadd28f7221e7ad11f926d0280dc86c8f73cade5"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/README.md": {
+      "bytes": 6525,
+      "git_blob": "163a50d3049c9ea48c948ea0b395a1364abd25eb",
+      "mode": 420,
+      "sha256": "abcb74b9c5cf0ea7522984f48e679c6381d4ea5b15775f77b130a2343a08d2fd"
+    },
+    "trillionnium/crates/trnm-checkpoint-types/README.md": {
+      "bytes": 568,
+      "git_blob": "d72cd596735a58d4dc3f02664f4675c7faae5cba",
+      "mode": 420,
+      "sha256": "c69e4709de68be16237ef38c20016632c47f94ba10a1cb78c1e86be1f36d6423"
+    },
+    "trillionnium/crates/trnm-control-plane/README.md": {
+      "bytes": 546,
+      "git_blob": "380fb6069355878763b22e196b1288433c32e95a",
+      "mode": 420,
+      "sha256": "a2feec655e346279b012ade1b07f7e97c78c48ad3d572f747efeafbc147f0a8b"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/README.md": {
+      "bytes": 1384,
+      "git_blob": "29c4225db7485bfbfb208eea32d35fc97402b275",
+      "mode": 420,
+      "sha256": "3cdc046026f6cb54a4f01d2e94b60b277f14337de86a81f8ee380cae8794d822"
+    },
+    "trillionnium/crates/trnm-data-availability/README.md": {
+      "bytes": 5294,
+      "git_blob": "b573972e76a9436840d473e3020e5d41a8117fbb",
+      "mode": 420,
+      "sha256": "e816135ee0f025fb5196efaca75cb189592e25c3ece97f5ce8b0fc80ed5b393d"
+    },
+    "trillionnium/crates/trnm-escrow-vault/README.md": {
+      "bytes": 1869,
+      "git_blob": "b940713541327f67b54806e4b1d6286e4eb0c95f",
+      "mode": 420,
+      "sha256": "254aed7b16db719930ef344979151d49fb60afb809c99224eb5244fbf1a8bb49"
+    },
+    "trillionnium/crates/trnm-executor/README.md": {
+      "bytes": 531,
+      "git_blob": "630bfa4c91ed8932aeb6410173058c6e85689d3c",
+      "mode": 420,
+      "sha256": "0cdb0c6bbe910720ce4e5f3a04c0b1da49f016fa2ace0f354ab2b3cf1eb1701c"
+    },
+    "trillionnium/crates/trnm-governance-guard/README.md": {
+      "bytes": 1482,
+      "git_blob": "a865ad2989aa96dec74e9570abcaf85159877200",
+      "mode": 420,
+      "sha256": "060f59481aa78fb6e529f0ebe8bfc00f8e5a7db2572b4b3940bdd84b37e67beb"
+    },
+    "trillionnium/crates/trnm-mempool/README.md": {
+      "bytes": 547,
+      "git_blob": "bb91022607d5aa1edd42a884f1a952b0b7fac08b",
+      "mode": 420,
+      "sha256": "ac81de44b48fcbb492b9057cbbe91dc86273a610c9ecdd3d88ac443883fcec06"
+    },
+    "trillionnium/crates/trnm-mvcc-fee/README.md": {
+      "bytes": 1356,
+      "git_blob": "0b1b2ed118de2eaf265fb54cd923898864a00c1f",
+      "mode": 420,
+      "sha256": "d099484bb4778033581102a351a0ff6d2e16064f7ae6f96d34256fd14f1c59bf"
+    },
+    "trillionnium/crates/trnm-oracle/README.md": {
+      "bytes": 530,
+      "git_blob": "71b1928a5628b65a0a1e7c512404480cc73c4fd1",
+      "mode": 420,
+      "sha256": "4d83b778d1a3998f8e548f28528c1d18bff672e927c899d80b633eded9897d8c"
+    },
+    "trillionnium/crates/trnm-peer-lease/README.md": {
+      "bytes": 1198,
+      "git_blob": "8ef6b05c035003d41b550e9576e5ae3be6a4de6f",
+      "mode": 420,
+      "sha256": "3fc45a5a8a49c5171f2478a5064fb7d9aa0db9648608190660a9abfea926abc8"
+    },
+    "trillionnium/crates/trnm-pon-node/README.md": {
+      "bytes": 814,
+      "git_blob": "2aafd0685831945ec40159f8f9cfb9acf61950fb",
+      "mode": 420,
+      "sha256": "114d8ca8455c1ed490475e1285da98b251bfea0a0c7c2c8d9fa7ce023250bdd1"
+    },
+    "trillionnium/crates/trnm-protocol/README.md": {
+      "bytes": 915,
+      "git_blob": "26cc88f256eb3608ce3d5cf54a5cb67072833009",
+      "mode": 420,
+      "sha256": "743dd4c144287cd74dc91df613c829df11854cda988fd37642f27f43db45829d"
+    },
+    "trillionnium/crates/trnm-release-bundle/README.md": {
+      "bytes": 541,
+      "git_blob": "e09e3cfa25e09092a6c07b65ee7f017d8a6b7946",
+      "mode": 420,
+      "sha256": "8446f6eec10c187aa1bc565437d5f73a16bd62da3846bd4458de38aed0e3e5ea"
+    },
+    "trillionnium/crates/trnm-research-protocol/README.md": {
+      "bytes": 960,
+      "git_blob": "4ffac397b6dec2965a46bb121c34fbec8c3b1eb2",
+      "mode": 420,
+      "sha256": "cfd8d43390016e6514f6b6ce182df59b9e390734759c6f989ff07f49b933f524"
+    },
+    "trillionnium/crates/trnm-service-settlement/README.md": {
+      "bytes": 10626,
+      "git_blob": "58ad1d3e658bc563ebc964316b3f321320761981",
+      "mode": 420,
+      "sha256": "ac7dfce774ca7d00c6859aa617539c00fce60e1beae8ff8ff5408e4bc57588fb"
+    },
+    "trillionnium/crates/trnm-state-import/README.md": {
+      "bytes": 963,
+      "git_blob": "efb2bde777a9419b7a83b426e5b2d6e524bf4c0d",
+      "mode": 420,
+      "sha256": "68184fd1fe3e0b2b6065fcc5fbd5fe7d07cabb2f76965d037f49362103e89bdf"
+    },
+    "trillionnium/crates/trnm-task-kernel/README.md": {
+      "bytes": 743,
+      "git_blob": "bb6a03daf1d046caae67671f72039649391f3fad",
+      "mode": 420,
+      "sha256": "d8d4b499a671273942f23cb3148c794fdb2faa3027c097c36cc682c8a527520b"
+    },
+    "trillionnium/crates/trnm-transport/README.md": {
+      "bytes": 889,
+      "git_blob": "b6c75d425f55f2757bbc264e313b4aaf2806eb62",
+      "mode": 420,
+      "sha256": "c34b0de03038a47259b43d985130b205d873908ca1e9eb889146990fb5f5a99b"
+    },
+    "trillionnium/crates/trnm-verification-profiles/README.md": {
+      "bytes": 585,
+      "git_blob": "13522bb189b06dc40ecbfee77db119b0d5577778",
+      "mode": 420,
+      "sha256": "d191104dda6f7b9020d8780beaea468ab6242b6c6c798570fc1e2e695d4107e4"
+    }
+  },
+  "previous_source_count": 5440,
+  "schema": "trnm.node-v58-readme-closure-review.v1",
+  "scoped_control_record": "/home/agent/chain-c5bb-node-v58-readme-closure-r3-harness-failed.json",
+  "source_count": 5470,
+  "source_files": {
+    "hia/platform/node_integrated_source_v1/publish.py": {
+      "bytes": 20285,
+      "sha256": "dbea6461387edd6dcc6692fc9dd8ac5b0ffaad9915f591272f79b38a6e42400b"
+    },
+    "scripts/ci/test_hia_exact_ci_graph_v58.py": {
+      "bytes": 33744,
+      "sha256": "4bd309c3866f2ba3aa7df79d3fc38767fe60c06ea4e53315c86b29665d1bb784"
+    }
+  },
+  "status": "PASS_PREEXISTING_README24_AND_5470_SOURCE_ROSTER"
+}

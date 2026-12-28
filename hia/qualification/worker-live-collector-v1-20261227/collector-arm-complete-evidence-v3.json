@@ -1,0 +1,28 @@
+{
+  "actual_publication_source_inputs": 1571,
+  "archive": {
+    "bytes": 97381820,
+    "filename": "current-arm-complete-qualification-evidence-v3.tar.gz",
+    "mac_path": "/Users/qianqi/chain-hia-c5bb-arm-export-v2-20261227/current-arm-complete-qualification-evidence-v3.tar.gz",
+    "native_path": "/opt/trnm/exports/current-arm-v2/current-arm-complete-qualification-evidence-v3.tar.gz",
+    "sha256": "fc4ca3abb1063f22424ffb1d525aa546301031dcb775039e93868abfa21b8e17"
+  },
+  "archive_entries": 11604,
+  "current_source_records_with_readme": 1572,
+  "durable_job": {
+    "exit_code": 0,
+    "host": "mac",
+    "job_id": "1a2bac861dd-49c7-37c2"
+  },
+  "new_native_executions_inferred_from_archiving": false,
+  "plain_source_admission_inputs": 1538,
+  "prior_v2_archive_retained": true,
+  "prior_v2_source_catalog_was_smaller_than_final_publication_closure": true,
+  "raw_native_qualification_and_failure_observations_preserved": true,
+  "regular_files": 9473,
+  "schema": "trnm.worker-current-arm-complete-evidence-catalog.v3",
+  "status": "NATIVE_AND_MAC_ARCHIVE_VERIFIED",
+  "system_libraries_duplicated_in_archive": false,
+  "system_libraries_retained_in_native_container": true,
+  "whole_worker_qualified_by_archive": false
+}

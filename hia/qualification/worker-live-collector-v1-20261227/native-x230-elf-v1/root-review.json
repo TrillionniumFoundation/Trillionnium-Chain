@@ -1,0 +1,143 @@
+{
+  "all_six_identities_match_runtime_evidence": true,
+  "capsule": {
+    "bytes": 16685,
+    "filename": "collector-independent-elf-v1.tar.gz",
+    "sha256": "d9478410e3b8976e5853bd081d46102087a916f2f3d0f422967f45735fb778b1"
+  },
+  "feature_only_absence_elfs": 2,
+  "final_source_recompile_and_exact_elf_transition_required": true,
+  "new_runtime_execution_inferred": false,
+  "raw_members": {
+    "all-five-input-manifest.json": {
+      "bytes": 12581,
+      "sha256": "f33e19b08f0cd5107376aa54260ee3872d74765488dea910360f5e109559d16e"
+    },
+    "all-five-unit-selected.json": {
+      "bytes": 1852,
+      "sha256": "5e0b3d2389d2e4b7aed80521c8524dacfe5331622ec5a9012236cc8336095e39"
+    },
+    "all-five-unit.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all-five-unit.stdout.raw": {
+      "bytes": 1686,
+      "sha256": "3d3865609855d00beda898999791b3f4e1d687802ce6cfb549cb3005ef28ac0e"
+    },
+    "all-five-worker-selected.json": {
+      "bytes": 1850,
+      "sha256": "efe1f58123ac2920b0531950d8b55a5bcd2750e30126abd91338b42ea1c62a4e"
+    },
+    "all-five-worker.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "all-five-worker.stdout.raw": {
+      "bytes": 1684,
+      "sha256": "c003d23fd27671e82a0a550c1bb820b54e0b54eea4a4a950be7d07af87295e51"
+    },
+    "collector-independent-elf-driver-v1.py": {
+      "bytes": 7030,
+      "sha256": "a23705e8a7e71c4e4c6c98f273b267245e489210783aba65b983be25888ea703"
+    },
+    "collector-input-manifest.json": {
+      "bytes": 12277,
+      "sha256": "e5cf846259edefa9a2e220020fd18e5b450f1811e0f401364b3b4c40a5997ba0"
+    },
+    "collector-unit-selected.json": {
+      "bytes": 1854,
+      "sha256": "03a48d50228992e08bc684fc7db748c79257e55a6e3989ccd67a02e9eeaf9dd9"
+    },
+    "collector-unit.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "collector-unit.stdout.raw": {
+      "bytes": 1688,
+      "sha256": "b3daaceb9725164bf87ecfa45b2ef1381fdb20072a9ff3bf82d6930ebfee2b84"
+    },
+    "collector-worker-selected.json": {
+      "bytes": 1852,
+      "sha256": "843268a1c0143f289801c96a69c572991560f225afd9fb60e63b63c6b1b5c72c"
+    },
+    "collector-worker.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "collector-worker.stdout.raw": {
+      "bytes": 1686,
+      "sha256": "e1e0b633df3568213f4963b9964cb3230786321ba5d6f7f98e532efef923eaac"
+    },
+    "collector_verify_elf.py": {
+      "bytes": 7143,
+      "sha256": "325b799cb35b678054fe7d73fcb939cf4b77a6762d9be5c068b9dcd5b35d99dd"
+    },
+    "feature-only-input-manifest.json": {
+      "bytes": 12223,
+      "sha256": "8a8c5fbd1e7070b7951ec38195832ea794cf6854f7710b4800f3e1135630f04d"
+    },
+    "feature-only-unit-absence.json": {
+      "bytes": 983,
+      "sha256": "8f5e815c8fec6ea4d0ab4ed29c89532104652f06418cab44e5e0e50acbf2d1e4"
+    },
+    "feature-only-worker-absence.json": {
+      "bytes": 984,
+      "sha256": "aa5910c29c1e4da9f87d465156f3752a5eee313743013af7a876d0ec80544bce"
+    },
+    "inputs-after.json": {
+      "bytes": 2654,
+      "sha256": "fdd9f680898c67d839910170785e6395cd99d6765e0168be17dcdf8caeab411d"
+    },
+    "inputs-before.json": {
+      "bytes": 2654,
+      "sha256": "fdd9f680898c67d839910170785e6395cd99d6765e0168be17dcdf8caeab411d"
+    },
+    "result.json": {
+      "bytes": 12080,
+      "sha256": "2fca2510d52d550435c93b2005923e8dd33e3ee8f1d9d129551d56ce7c09649e"
+    }
+  },
+  "reader_first_attempt": {
+    "actual": "PASS_SELECTED_BYTES_AND_FEATURE_ABSENCE",
+    "expected": "PASS",
+    "files_installed_by_first_attempt": 0,
+    "source_or_raw_evidence_changed": false,
+    "status": "REFUSED_EXPECTED_STATUS_LITERAL_MISMATCH"
+  },
+  "same_helper_as_primary_source": true,
+  "schema": "trnm.collector-elf-independent-record-review.v1",
+  "selected": [
+    {
+      "full_hia_text_bytes": 10347,
+      "kind": "unit",
+      "profile": "collector",
+      "rust_bridge_symbols": 6,
+      "sha256": "623886d7bbbc5b217aeee864660bbf9a7c3951e61c3a9df33628b1ec326a512a"
+    },
+    {
+      "full_hia_text_bytes": 10347,
+      "kind": "worker",
+      "profile": "collector",
+      "rust_bridge_symbols": 6,
+      "sha256": "288f2467fb94481c0c7144be4103ee037c2c17d30a99703c602b5ba5f06efdfb"
+    },
+    {
+      "full_hia_text_bytes": 10347,
+      "kind": "unit",
+      "profile": "all-five",
+      "rust_bridge_symbols": 6,
+      "sha256": "9b508203b98a1461fbeb807ad79077c762e4d13b97c446b024968f342a40128d"
+    },
+    {
+      "full_hia_text_bytes": 10347,
+      "kind": "worker",
+      "profile": "all-five",
+      "rust_bridge_symbols": 6,
+      "sha256": "ba58a3488cc5afa2fee70ac681bcff1f052983c8713261fb039831b6a5865b22"
+    }
+  ],
+  "source_phase": "pre-ARM-and-Node-publication",
+  "status": "PASS_RECORDED_ELF_AND_RUNTIME_IDENTITY_REVIEW",
+  "whole_chain_native": false
+}

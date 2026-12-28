@@ -1,0 +1,20 @@
+{
+  "assertion": "receipts == report['verified_relative_receipts']",
+  "cause": "Retained production receipt list preserves the original producer dictionary traversal, while the review reparsed the sorted-key serialized manifest. Initialization and path receipt lists have different orders; all exact records, multiplicities and unique field paths are identical.",
+  "corrected_review": "Compare exact serialized receipt multisets and require unique field paths. No original producer, validator, source, artifact or receipt was changed.",
+  "exit_code": 1,
+  "native_execution_rerun": false,
+  "observed_counts": {
+    "database": 1,
+    "directory": 1,
+    "existing": 1,
+    "initialization": 123,
+    "owner": 1,
+    "path": 7
+  },
+  "reviewer": {
+    "bytes": 17234,
+    "sha256": "a1b6a3a89056bc25bb75ac8aab76f25e1fb381bc426e1739b4cf7776cb6417a0"
+  },
+  "status": "REVIEW_HARNESS_REFUSED_NO_PRODUCT_MUTATION"
+}

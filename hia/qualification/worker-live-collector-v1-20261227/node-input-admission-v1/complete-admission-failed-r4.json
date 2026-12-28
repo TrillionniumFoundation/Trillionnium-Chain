@@ -1,0 +1,86 @@
+{
+  "cargo_executed": false,
+  "commands": {
+    "actual-head": {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "90eacdadd1f6635ccc7e60fcda10a29efc5512826080bc56b099bac2f524f712"
+      }
+    },
+    "actual-index": {
+      "argv": [
+        "git",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 8210269,
+        "sha256": "4fa21d7838abe40a1dd7f0d9810b382bd8e854cb030e768dd4fc16171c0d1a27"
+      }
+    },
+    "preflight-before": {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 172,
+        "sha256": "e4d4abf2a549ee1f5b98c9471b91786054ff8bd26b32174a94c00eb2ac3fb153"
+      }
+    }
+  },
+  "error": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-c5bb-node-canonical-admission-r4.py\", line 115, in <module>\n    need(not result['source_byte_differences'], 'final primary source bytes differ; no modes changed')\n  File \"/home/qian-qi/chain-hia-c5bb-node-canonical-admission-r4.py\", line 24, in need\n    raise ValueError(message)\nValueError: final primary source bytes differ; no modes changed\n",
+  "mode_changes": {},
+  "native_emission_executed": false,
+  "schema": "trnm.node-final-canonical-admission.v4",
+  "source_byte_differences": {
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "actual": {
+        "bytes": 964107,
+        "mode": 384,
+        "sha256": "c2624057e48ef534619d48f2a44012b1a49656e249432af3f484a2de94ea12d7"
+      },
+      "expected": {
+        "bytes": 964107,
+        "mode": 420,
+        "sha256": "edabf9da301fd9fa198acbcc7636636a10c1db1ba048b8d7eaa3641246646606"
+      }
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_db_metadata_statx_selfhost.hex": {
+      "actual": {
+        "bytes": 0,
+        "mode": 384,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "bytes": 46793,
+        "mode": 420,
+        "sha256": "4c1df8801b6b4efd4d788f261d9527bf21bc554b750039964c3408d9f89e86e1"
+      }
+    }
+  },
+  "status": "FAIL",
+  "whole_node_qualified": false
+}

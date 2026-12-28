@@ -1,0 +1,100 @@
+// Generated from the source-bound live Worker collector build.
+pub const ARCHIVE_BYTES: u64 = 11216;
+pub const ARCHIVE_SHA256: &str = "0afc6898a76e387f9f61daa1612ea02e17b06a14cd1f2940c08f7776c57902b6";
+pub const MANIFEST_BYTES: u64 = 14406;
+pub const MANIFEST_SHA256: &str =
+    "e9fa9d3be4b60778be6d0c7a9db201754db6fa459b3e0f2932f9b9b08e4c0c12";
+pub const HEX_BYTES: u64 = 22433;
+pub const HEX_SHA256: &str = "6c2b5c2c67fbcaf5aa61b1cbb9455f8500d86919f33dfc8c04d438b5344dc5da";
+pub const SOURCES: &[(&str, u64, u32, &str)] = &[
+    (
+        "hia/components.json",
+        1100655,
+        420,
+        "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b",
+    ),
+    (
+        "hia/platform/worker_collector_v1/CONTRACT.md",
+        4182,
+        420,
+        "956013a33b158cefebd0349415e0899bb32894805811cb262c806364f6cf3710",
+    ),
+    (
+        "hia/platform/worker_collector_v1/static_build.py",
+        8234,
+        420,
+        "8176f1f64d16cf04002325be37406abaee574abac889375d774e01b45dfbf113",
+    ),
+    (
+        "hia/platform/worker_collector_v1/step.hepta",
+        10625,
+        420,
+        "5597cc49a4a6351594c69546308babc0fc68958012e6c82f25833690fc3e6aee",
+    ),
+    (
+        "hia/tests/c_worker_collector_live.c",
+        6029,
+        420,
+        "9fc69915402cd1bd21fcf4fb2e893b5c3e907ab4b7d2a04e78b3762ecf1f08a3",
+    ),
+    (
+        "hia/tests/test_worker_collector_live.py",
+        12272,
+        420,
+        "ee1d6e7ad9268cb5681b57b037448eeafc7fe08c061861ef77a474a3488faf91",
+    ),
+    (
+        "hia/toolchain.lock.json",
+        221,
+        420,
+        "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+    ),
+    (
+        "hia/tools/toolchain.py",
+        14370,
+        420,
+        "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63",
+    ),
+    (
+        "trillionnium/Cargo.lock",
+        42774,
+        420,
+        "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae",
+    ),
+    (
+        "trillionnium/Cargo.toml",
+        2366,
+        420,
+        "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d",
+    ),
+    (
+        "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+        2460,
+        420,
+        "34fb52455e6b5339169ec0a170e3c071f0437a22148c35746435a1ea81af8bf0",
+    ),
+    (
+        "trillionnium/crates/trnm-worker-agent/build.rs",
+        26086,
+        420,
+        "1ee00aecca2cf925697ab9222dda812ecf5d36917f77d700cb3de544149af716",
+    ),
+    (
+        "trillionnium/crates/trnm-worker-agent/build_worker_collector.rs",
+        4801,
+        420,
+        "399ac775e16dc1d86f9e9467e727d2428138f663e69219d76b7463ab881d1018",
+    ),
+    (
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_collector_hia.rs",
+        4554,
+        420,
+        "d442bb3dd54a8b513ed96618be1e417c46007674e9d67a54a7e0c19c2f3584c2",
+    ),
+    (
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+        34793,
+        420,
+        "101e78fd3d22995735788e2bef3f1e9fac810fda094c2c1dd7dd206af9114bf8",
+    ),
+];

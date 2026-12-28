@@ -1,0 +1,242 @@
+{
+  "schema": "trnm.node-six.transport-original-tool-observations.v1",
+  "records": {
+    "node-six-delta-start": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-c",
+          "python3 -B - <<'PY'\nimport hashlib,runpy\nfrom pathlib import Path\np=Path('/home/qian-qi/chain-hia-c5bb-node-six-delta-package-r1.py');raw=p.read_bytes()\nassert len(raw)==5345 and hashlib.sha256(raw).hexdigest()=='a15ec820319580f76111da164ca1b2260658e4bcc100e4a83d41158d67bc8e76'\nrunpy.run_path(str(p),run_name='__main__')\nPY"
+        ],
+        "created_unix_ms": 1798435383234,
+        "cwd": "/home/qian-qi/chain-hia-c5bb-collector-v1-20261227",
+        "env_keys": [
+          "LANG",
+          "LC_ALL",
+          "PYTHONDONTWRITEBYTECODE"
+        ],
+        "executable": "/bin/sh",
+        "execution_mode": "operator",
+        "host": "desktop",
+        "id": "1a2bb1a27c2-49c7-41e7",
+        "idempotency_key": "chain-c5bb-node-six-delta-capsule-r1-20261227",
+        "launch_error": "Remote launch outcome unavailable",
+        "launch_state": "launch_unknown",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb1a27c2-49c7-41e7",
+        "request_digest": "2b6330c82dcfebbe4e3b83c7e01488d744d3283a3dd720de70837c7c4b31f81a",
+        "request_fingerprint": 3126396202645449700,
+        "ssh_target": "desktop-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a2bb1a27c2-49c7-41e7"
+      },
+      "launch": {
+        "automatic_retry": false,
+        "job_id": "1a2bb1a27c2-49c7-41e7",
+        "outcome": "unknown",
+        "reconcile_via": "process_status",
+        "state": "launch_unknown",
+        "status_authoritative": false
+      },
+      "local_record_pending": false,
+      "reused": false
+    },
+    "node-six-delta-same-key-reconcile": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"python3 -B - <<'PY'\\nimport hashlib,runpy\\nfrom pathlib import Path\\np=Path('/home/qian-qi/chain-hia-c5bb-node-six-delta-package-r1.py');raw=p.read_bytes()\\nassert len(raw)==5345 and hashlib.sha256(raw).hexdigest()=='a15ec820319580f76111da164ca1b2260658e4bcc100e4a83d41158d67bc8e76'\\nrunpy.run_path(str(p),run_name='__main__')\\nPY\"\n    ],\n    \"created_unix_ms\": 1798435383234,\n    \"cwd\": \"/home/qian-qi/chain-hia-c5bb-collector-v1-20261227\",\n    \"env_keys\": [\n      \"LANG\",\n      \"LC_ALL\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2bb1a27c2-49c7-41e7\",\n    \"idempotency_key\": \"chain-c5bb-node-six-delta-capsule-r1-20261227\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb1a27c2-49c7-41e7\",\n    \"request_digest\": \"2b6330c82dcfebbe4e3b83c7e01488d744d3283a3dd720de70837c7c4b31f81a\",\n    \"request_fingerprint\": 3126396202645449662,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bb1a27c2-49c7-41e7\"\n  },\n  \"launch\": null,\n  \"retried_launch\": false,\n  \"reused\": true,\n  \"status\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a2bb1a27c2-49c7-41e7\",\n    \"outcome\": \"unknown\",\n    \"state\": \"status_unavailable\",\n    \"status_authoritative\": false\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "node-six-delta-launch-reconcile": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 408, in <module>\n  File \"<string>\", line 376, in observe_retirement\n  File \"<string>\", line 158, in _retirement_open_lock\nFileNotFoundError: [Errno 2] No such file or directory: 'launch.lock'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "node-six-delta-retire": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"future_original_launch_fenced\": null,\n  \"historical_execution_outcome\": \"unknown\",\n  \"job_id\": \"1a2bb1a27c2-49c7-41e7\",\n  \"original_request_must_not_be_replayed\": true,\n  \"outcome\": \"unknown\",\n  \"reconcile_via\": \"process_status or same-identity process_retire_unobserved\",\n  \"state\": \"retirement_unknown\",\n  \"status_authoritative\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "node-six-delta-retire-reconcile-2": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"future_original_launch_fenced\": null,\n  \"historical_execution_outcome\": \"unknown\",\n  \"job_id\": \"1a2bb1a27c2-49c7-41e7\",\n  \"original_request_must_not_be_replayed\": true,\n  \"outcome\": \"unknown\",\n  \"reconcile_via\": \"process_status or same-identity process_retire_unobserved\",\n  \"state\": \"retirement_unknown\",\n  \"status_authoritative\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "node-six-delta-retire-reconcile-3": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"future_original_launch_fenced\": null,\n  \"historical_execution_outcome\": \"unknown\",\n  \"job_id\": \"1a2bb1a27c2-49c7-41e7\",\n  \"original_request_must_not_be_replayed\": true,\n  \"outcome\": \"unknown\",\n  \"reconcile_via\": \"process_status or same-identity process_retire_unobserved\",\n  \"state\": \"retirement_unknown\",\n  \"status_authoritative\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "node-six-delta-no-mux-probe-start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-o\",\n      \"ControlMaster=no\",\n      \"-o\",\n      \"ControlPath=none\",\n      \"-o\",\n      \"BatchMode=yes\",\n      \"-o\",\n      \"ConnectTimeout=10\",\n      \"desktop-ts\",\n      \"python3\",\n      \"-B\",\n      \"-\"\n    ],\n    \"created_unix_ms\": 1798435698249,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/ssh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"mac\",\n    \"id\": \"1a2bb1ef649-49c7-4250\",\n    \"idempotency_key\": \"chain-c5bb-node-delta-readonly-no-mux-r1-20261227\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb1ef649-49c7-4250\",\n    \"request_digest\": \"54d47d20935f75dc8f166638bc20ddfd651098852a6cd1addf39dfc410688bbb\",\n    \"request_fingerprint\": 6112648173113538012,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bb1ef649-49c7-4250\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 92090,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a2bb1ef649-49c7-4250\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "node-six-delta-no-mux-probe-0": {
+      "at_unix_ms": 1798435702837,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2bb1ef649-49c7-4250",
+      "launch_nonce": "530c08749ed394da2653aab2866c9ea9",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 358,
+          "stored": 358
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "node-six-delta-no-mux-probe-1": {
+      "audit_recorded": true,
+      "job_id": "1a2bb1ef649-49c7-4250",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "7b0a2020226a6f625f6469726563746f72795f657869737473223a20747275652c0a2020226a6f625f6469726563746f72795f6d656d62657273223a205b0a20202020226c61756e63682e6c6f636b222c0a2020202022726571756573742e6a736f6e222c0a202020202272756e6e65722e7079220a20205d2c0a2020226f726967696e616c5f756e69745f6f62736572766174696f6e223a207b0a202020202272657475726e636f6465223a20302c0a2020202022737464657272223a2022222c0a20202020227374646f7574223a20224d61696e5049443d305c6e4c6f616453746174653d6e6f742d666f756e645c6e41637469766553746174653d696e6163746976655c6e53756253746174653d646561645c6e220a20207d2c0a2020226f776e65645f6f75747075745f6469726563746f72795f657869737473223a2066616c73652c0a202022736f757263655f6d75746174696f6e73223a2066616c73650a7d0a",
+        "eof": true,
+        "next_offset": 358,
+        "offset": 0,
+        "size": 358,
+        "text": "{\n  \"job_directory_exists\": true,\n  \"job_directory_members\": [\n    \"launch.lock\",\n    \"request.json\",\n    \"runner.py\"\n  ],\n  \"original_unit_observation\": {\n    \"returncode\": 0,\n    \"stderr\": \"\",\n    \"stdout\": \"MainPID=0\\nLoadState=not-found\\nActiveState=inactive\\nSubState=dead\\n\"\n  },\n  \"owned_output_directory_exists\": false,\n  \"source_mutations\": false\n}\n"
+      }
+    },
+    "node-mac-readonly-xz-start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "executable `python3` must be an absolute path without parent traversal"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "node-mac-readonly-xz-start-valid": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-\"\n    ],\n    \"created_unix_ms\": 1798436045522,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"mac\",\n    \"id\": \"1a2bb2442d2-49c7-42fe\",\n    \"idempotency_key\": \"chain-c5bb-node-readonly-xz-r1-20261227\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb2442d2-49c7-42fe\",\n    \"request_digest\": \"c276fbf1f20d375901e3d00516d1b00a80d04e39e0602f3efb1b230118721644\",\n    \"request_fingerprint\": 14012664307176519513,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bb2442d2-49c7-42fe\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 2709,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a2bb2442d2-49c7-42fe\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "node-mac-readonly-xz-poll-0": {
+      "at_unix_ms": 1798436075325,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2bb2442d2-49c7-42fe",
+      "launch_nonce": "898a9260d96a78db56b504316d4cfed4",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 517,
+          "stored": 517
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "node-mac-readonly-xz-poll-1": {
+      "audit_recorded": true,
+      "job_id": "1a2bb2442d2-49c7-42fe",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "7b226576656e74223a20224f524947494e414c5f4e415449564532335f5645524946494544222c20226368616e6765645f66696c6573223a2031322c20227265757365645f66696c6573223a20362c2022726561645f6f6e6c795f7472616e73706f72745f7365636f6e6473223a2032332e3936373035333137343937323533347d0a7b2261726368697665223a207b226279746573223a20313230323834382c2022736861323536223a202239393561353363313836616563643231373461343139326432653761373836613336363239306539613736643564653539363332396237386662643534643863227d2c2022636f6d706c6574655f65766964656e6365223a207b226279746573223a2035353239333632302c2022736861323536223a202262343737333937303862333661343932626165303331396238636232343866313231336239313565363039386538383265303861613164353933353434343434227d2c202266696c655f636f756e74223a2032302c2022736f757263655f6d61705f6964656e74697479223a207b226279746573223a203936393632362c2022736861323536223a202265316332633432303736316332386234353939653636313932663738363537313336376663343066356530396163656666656233313565356563363538336164227d2c2022737461747573223a202250415353227d0a",
+        "eof": true,
+        "next_offset": 517,
+        "offset": 0,
+        "size": 517,
+        "text": "{\"event\": \"ORIGINAL_NATIVE23_VERIFIED\", \"changed_files\": 12, \"reused_files\": 6, \"read_only_transport_seconds\": 23.967053174972534}\n{\"archive\": {\"bytes\": 1202848, \"sha256\": \"995a53c186aecd2174a4192d2e7a786a366290e9a76d5de596329b78fbd54d8c\"}, \"complete_evidence\": {\"bytes\": 55293620, \"sha256\": \"b47739708b36a492bae0319b8cb248f1213b915e6098e882e08aa1d593544444\"}, \"file_count\": 20, \"source_map_identity\": {\"bytes\": 969626, \"sha256\": \"e1c2c420761c28b4599e66192f786571367fc40f5e09aceffeb315e5ec6583ad\"}, \"status\": \"PASS\"}\n"
+      }
+    }
+  }
+}

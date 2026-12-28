@@ -1,0 +1,205 @@
+{
+  "cases": [
+    {
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "check",
+        "--manifest-path",
+        "/home/alex/chain-hia-c5bb-collector-v1-20261227/trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--no-default-features",
+        "-p",
+        "trnm-worker-agent",
+        "--target-dir",
+        "/home/alex/chain-hia-c5bb-qualification-r1/cargo-target",
+        "--features",
+        "worker-collector-candidate"
+      ],
+      "cwd": "/home/alex/chain-hia-c5bb-collector-v1-20261227",
+      "name": "positive-selected-admission",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 0,
+      "seconds": 3.220905448994017,
+      "stderr": {
+        "bytes": 310,
+        "path": "/home/alex/chain-hia-c5bb-qualification-r1/collector-negative-final-r1/positive-selected-admission/stderr.raw",
+        "sha256": "cd74195e2decb0320d012cdc0378e298c8345ebe98426c40e46d4633f0e454cd"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/alex/chain-hia-c5bb-qualification-r1/collector-negative-final-r1/positive-selected-admission/stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "check",
+        "--manifest-path",
+        "/home/alex/chain-hia-c5bb-collector-v1-20261227/trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--no-default-features",
+        "-p",
+        "trnm-worker-agent",
+        "--target-dir",
+        "/home/alex/chain-hia-c5bb-qualification-r1/cargo-target"
+      ],
+      "cwd": "/home/alex/chain-hia-c5bb-collector-v1-20261227",
+      "expected_diagnostic": "Worker collector profile requires --features worker-collector-candidate",
+      "name": "missing-feature",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "seconds": 0.4716770200029714,
+      "stderr": {
+        "bytes": 866,
+        "path": "/home/alex/chain-hia-c5bb-qualification-r1/collector-negative-final-r1/missing-feature/stderr.raw",
+        "sha256": "631d8aa6cfa222e4bc118db6ec9d2b488d93744669776885064af633b5d6940a"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/alex/chain-hia-c5bb-qualification-r1/collector-negative-final-r1/missing-feature/stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "check",
+        "--manifest-path",
+        "/home/alex/chain-hia-c5bb-collector-v1-20261227/trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--no-default-features",
+        "-p",
+        "trnm-worker-agent",
+        "--target-dir",
+        "/home/alex/chain-hia-c5bb-qualification-r1/cargo-target",
+        "--features",
+        "worker-collector-candidate"
+      ],
+      "cwd": "/home/alex/chain-hia-c5bb-collector-v1-20261227",
+      "expected_diagnostic": "unsupported Worker collector profile",
+      "name": "invalid-profile",
+      "passed": true,
+      "profile": "not-a-supported-profile",
+      "returncode": 101,
+      "seconds": 0.06993867400160525,
+      "stderr": {
+        "bytes": 922,
+        "path": "/home/alex/chain-hia-c5bb-qualification-r1/collector-negative-final-r1/invalid-profile/stderr.raw",
+        "sha256": "77e5b5947f371ab31f1a7ec031f8e4e4953011c72fa383ce266c5ea589f192bf"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/alex/chain-hia-c5bb-qualification-r1/collector-negative-final-r1/invalid-profile/stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "check",
+        "--manifest-path",
+        "/home/alex/chain-hia-c5bb-collector-v1-20261227/trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--no-default-features",
+        "-p",
+        "trnm-worker-agent",
+        "--target-dir",
+        "/home/alex/chain-hia-c5bb-qualification-r1/cargo-target",
+        "--features",
+        "worker-collector-candidate",
+        "--target",
+        "aarch64-unknown-linux-gnu"
+      ],
+      "cwd": "/home/alex/chain-hia-c5bb-collector-v1-20261227",
+      "expected_diagnostic": "Worker collector target",
+      "name": "unsupported-target",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "seconds": 11.262848217011197,
+      "stderr": {
+        "bytes": 2727,
+        "path": "/home/alex/chain-hia-c5bb-qualification-r1/collector-negative-final-r1/unsupported-target/stderr.raw",
+        "sha256": "e2db3e96c909f6294f4b444b7f8c8d8edc7d98eee2d9fce80703c71482c386fe"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/alex/chain-hia-c5bb-qualification-r1/collector-negative-final-r1/unsupported-target/stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "check",
+        "--manifest-path",
+        "/home/alex/chain-hia-c5bb-qualification-r1/collector-negative-final-r1/private-mutated-source/trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--no-default-features",
+        "-p",
+        "trnm-worker-agent",
+        "--target-dir",
+        "/home/alex/chain-hia-c5bb-qualification-r1/cargo-target",
+        "--features",
+        "worker-collector-candidate"
+      ],
+      "cwd": "/home/alex/chain-hia-c5bb-collector-v1-20261227",
+      "expected_diagnostic": "Worker collector source SHA256",
+      "mutation": {
+        "after": {
+          "bytes": 10625,
+          "sha256": "94cab9411dfef6af30b468278066a9f39c64b479e19a6bf3848bad05312f414b"
+        },
+        "before": {
+          "bytes": 10625,
+          "sha256": "5597cc49a4a6351594c69546308babc0fc68958012e6c82f25833690fc3e6aee"
+        },
+        "path": "hia/platform/worker_collector_v1/step.hepta"
+      },
+      "name": "source-mutation",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "seconds": 0.106845861999318,
+      "stderr": {
+        "bytes": 1579,
+        "path": "/home/alex/chain-hia-c5bb-qualification-r1/collector-negative-final-r1/source-mutation/stderr.raw",
+        "sha256": "2c98ceecc98fb0dfffa0e776839cc0a7ed40f0882ea13658a80f20b98cc976a5"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/alex/chain-hia-c5bb-qualification-r1/collector-negative-final-r1/source-mutation/stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    }
+  ],
+  "ordinary_worker_executed": false,
+  "schema": "trnm.collector-cargo-guard-review.v1",
+  "selected_source_unchanged": true,
+  "source_mutation_only_private_copy": true,
+  "status": "PASS",
+  "unsupported_target_executed": false
+}

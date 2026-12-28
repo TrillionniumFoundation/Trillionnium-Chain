@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "workflow_sha256": "ebc203282fa096a72f910e969da494f7878f014b43b09a06de8af59d767bd387",
+  "workflow_bytes": 5847,
+  "direct_input_counts": {
+    "worker_collector_v1": 15,
+    "worker_pipe_borrowed_v1": 13,
+    "worker_waitid_v1": 16,
+    "worker_pidfd_v1": 16,
+    "worker_group_signal_v1": 16
+  },
+  "distinct_inputs": 47,
+  "missing_push_triggers": [],
+  "excluded_by_sparse_rule": [],
+  "matrix": [
+    "default",
+    "feature-only",
+    "collector",
+    "all-five"
+  ],
+  "external_test_threads": 1,
+  "test_timeout_seconds": 1200,
+  "internal_test_concurrency_changed": false,
+  "retained_execution_contract": "hia/platform/worker_decisions/CLOCK_COMPOSITION.md#full-execution"
+}

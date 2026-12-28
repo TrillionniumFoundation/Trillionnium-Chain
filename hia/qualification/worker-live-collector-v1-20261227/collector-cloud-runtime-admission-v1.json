@@ -1,0 +1,23 @@
+{
+  "artifact_space_free_bytes": 4890931200,
+  "cpu_count": 9,
+  "elapsed_seconds": 0.06880508799986274,
+  "glibc": "2.41",
+  "host_pressure_metrics_available": false,
+  "kernel": "6.18.64",
+  "load_average": [
+    1.2001953125,
+    0.91357421875,
+    1.28662109375
+  ],
+  "machine": "x86_64",
+  "original_subreaper": 0,
+  "owned_pidfd_waitid_nowait_and_reap": true,
+  "owned_subreaper_set_and_restored": true,
+  "page_bytes": 4096,
+  "schema": "trnm.worker-native-cloud-runtime-admission.v1",
+  "soft_nofile": 16384,
+  "status": "PASS_RUNTIME_CAPABILITY_ADMISSION",
+  "system": "Linux",
+  "worker_test_execution": false
+}

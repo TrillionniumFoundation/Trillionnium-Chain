@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/default/unit.elf",
+    "--test-threads=1"
+  ],
+  "cwd": "/home/alex/chain-hia-c5bb-collector-v1-20261227/trillionnium/crates/trnm-worker-agent",
+  "executable": {
+    "bytes": 37093032,
+    "mode": 448,
+    "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/default/unit.elf",
+    "sha256": "5994278d5fa6a3fe577ada9fd83939b41df44864e6c8512e9a767b87acf1357b"
+  },
+  "executable_after": {
+    "bytes": 37093032,
+    "mode": 448,
+    "sha256": "5994278d5fa6a3fe577ada9fd83939b41df44864e6c8512e9a767b87acf1357b"
+  },
+  "name": "unit-complete",
+  "returncode": 0,
+  "seconds": 31.931885951082222,
+  "stderr": {
+    "bytes": 0,
+    "mode": 384,
+    "path": "/dev/shm/chain-hia-c5bb-worker-native-runtime-r1/default/unit-complete.stderr.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 44818,
+    "mode": 384,
+    "path": "/dev/shm/chain-hia-c5bb-worker-native-runtime-r1/default/unit-complete.stdout.raw",
+    "sha256": "44afb320d322565636819fef34f763cdb4fe75680172cbc590da726528087b3b"
+  },
+  "timed_out": false
+}

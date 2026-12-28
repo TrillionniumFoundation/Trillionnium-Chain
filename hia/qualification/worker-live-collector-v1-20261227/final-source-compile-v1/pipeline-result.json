@@ -1,0 +1,101 @@
+{
+  "controller": {
+    "bytes": 4292,
+    "sha256": "80ffd2e55074c679e1a636eaa6e4b73be1d311d2fc28071da3586a0963c1386d"
+  },
+  "seconds": 178.20184227199934,
+  "stages": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/alex/chain-hia-c5bb-qualification-r1/final_overlay_install_v1.py",
+        "--archive",
+        "/home/alex/chain-hia-c5bb-qualification-r1/final-primary-overlay-r1-source.tar.xz",
+        "--manifest",
+        "/home/alex/chain-hia-c5bb-qualification-r1/final-primary-overlay-r1-manifest.json",
+        "--manifest-sha256",
+        "20ef4d48c88a2da8ac17ce392a6d6fed8b5851a0ca36e43a6b33f6307fec319b",
+        "--admission",
+        "/home/alex/chain-hia-c5bb-qualification-r1/final-primary-overlay-admission-r2/result.json",
+        "--admission-sha256",
+        "456e944849850896e170fd3b495db6212e229583fb0add569fee3ebd489a8c17",
+        "--reviewed-transitions",
+        "/home/alex/chain-hia-c5bb-qualification-r1/final-overlay-reviewed-transitions-r1.json",
+        "--node-receipt",
+        "/home/alex/chain-hia-c5bb-qualification-r1/node-root-selected-install-adapter-r1.json",
+        "--node-receipt-sha256",
+        "372e62a6e83bb5522133d4d2594926bcb5f9ee940d8d245df15ebbf325dbc798",
+        "--node-transition",
+        "/home/alex/chain-hia-c5bb-qualification-r1/node-root-selected-transition-r1.json",
+        "--node-transition-sha256",
+        "2d2c560572be270162c9c6db08828acb43f37cddd930904e4fcc31aadfcdd09e",
+        "--output",
+        "/home/alex/chain-hia-c5bb-qualification-r1/final-primary-overlay-install-r1"
+      ],
+      "cwd": "/home/alex/chain-hia-c5bb-collector-v1-20261227",
+      "label": "guarded-install",
+      "returncode": 0,
+      "seconds": 36.97997106600087,
+      "timeout_seconds": 900
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/alex/chain-hia-c5bb-qualification-r1/pocket_worker_final_v1.py"
+      ],
+      "cwd": "/home/alex/chain-hia-c5bb-collector-v1-20261227",
+      "label": "four-profile-final-compile",
+      "returncode": 0,
+      "seconds": 123.92086518798897,
+      "timeout_seconds": 11000
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/alex/chain-hia-c5bb-collector-v1-20261227",
+      "label": "guard-preflight",
+      "returncode": 0,
+      "seconds": 0.06570521800313145,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 170,
+        "sha256": "da205219f845349477c654b1a0f19f8e51316d562c145cfe1205710113ed917b"
+      },
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/alex/chain-hia-c5bb-collector-v1-20261227/hia/qualification/worker-live-collector-v1-20261227/collector_negative_guards.py",
+        "--source-root",
+        "/home/alex/chain-hia-c5bb-collector-v1-20261227",
+        "--output",
+        "/home/alex/chain-hia-c5bb-qualification-r1/collector-negative-final-r1",
+        "--target-dir",
+        "/home/alex/chain-hia-c5bb-qualification-r1/cargo-target"
+      ],
+      "cwd": "/home/alex/chain-hia-c5bb-collector-v1-20261227",
+      "label": "actual-cargo-negative-guards",
+      "returncode": 0,
+      "seconds": 17.09543935499096,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 5711,
+        "sha256": "bb1c96edab26e3e05e65f2e7a57812be7ead216c7bd1a4bc7109c1fb0503e05f"
+      },
+      "timeout_seconds": 8400
+    }
+  ],
+  "status": "PASS_FINAL_SOURCE_COMPILATION_CLIPPY_FORMAT_AND_CARGO_GUARDS"
+}

@@ -1,0 +1,25 @@
+{
+  "status": "PASS_FOCUSED_PUBLICATION_HELPERS",
+  "native_production_executed": false,
+  "checks": [
+    "binding-roundtrip-and-union:ack_append",
+    "binding-roundtrip-and-union:ingress_flush_update",
+    "binding-roundtrip-and-union:journal_append_line_break",
+    "binding-roundtrip-and-union:journal_blank_record",
+    "binding-roundtrip-and-union:journal_byte_extent",
+    "binding-roundtrip-and-union:journal_record_capacity",
+    "binding-roundtrip-and-union:log_append",
+    "binding-roundtrip-and-union:shell_program",
+    "binding-roundtrip-and-union:task_lock",
+    "binding-roundtrip-and-union:worker_clock",
+    "binding-roundtrip-and-union:worker_decisions",
+    "binding-roundtrip-and-malformed-refusal:shell_leaf",
+    "binding-roundtrip-and-malformed-refusal:journal_read_framing",
+    "exact-install",
+    "concurrent-destination-refusal",
+    "source-drift-refusal",
+    "partial-install-own-byte-rollback"
+  ],
+  "source_count": 1626,
+  "generated_files": 44
+}

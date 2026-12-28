@@ -2,6 +2,10 @@
 use anyhow::Result;
 use std::{process::Output, time::Duration};
 
+#[cfg(all(feature = "worker-collector-candidate", worker_collector_hia))]
+#[path = "command_runtime_collector_hia.rs"]
+mod native_collector;
+
 #[cfg(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia))]
 #[path = "command_runtime_pipe_hia.rs"]
 mod native_pipe;
@@ -47,7 +51,14 @@ mod unix {
     use super::native_group_signal::kill_group as cleanup_group;
     #[cfg(all(feature = "worker-waitid-candidate", worker_waitid_hia))]
     use super::native_wait::{observe_leader, reap_adopted};
-    use super::{CLEANUP_BUDGET, MAX_OUTPUT_BYTES};
+    use super::CLEANUP_BUDGET;
+    #[cfg(not(all(
+        feature = "worker-pipe-drain-candidate",
+        worker_pipe_drain_hia,
+        feature = "worker-collector-candidate",
+        worker_collector_hia
+    )))]
+    use super::MAX_OUTPUT_BYTES;
     use anyhow::{Context, Result};
     #[cfg(not(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia)))]
     use rustix::fs::{fcntl_getfl, fcntl_setfl, OFlags};
@@ -58,11 +69,12 @@ mod unix {
     use rustix::process::{waitid, WaitId, WaitIdOptions};
     #[cfg(not(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia)))]
     use std::io::ErrorKind;
+    #[cfg(not(all(feature = "worker-collector-candidate", worker_collector_hia)))]
+    use std::thread;
     use std::{
         io::Read,
         os::{fd::AsFd, unix::process::CommandExt},
         process::{Command, Output, Stdio},
-        thread,
         time::{Duration, Instant},
     };
     use wait_timeout::ChildExt;
@@ -501,12 +513,12 @@ else:
     }
 
     #[cfg(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia))]
-    fn nonblocking(pipe: &impl AsFd) -> Result<()> {
+    pub(super) fn nonblocking(pipe: &impl AsFd) -> Result<()> {
         super::native_pipe::nonblocking(pipe)
     }
 
     #[cfg(not(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia)))]
-    fn nonblocking(pipe: &impl AsFd) -> Result<()> {
+    pub(super) fn nonblocking(pipe: &impl AsFd) -> Result<()> {
         fcntl_setfl(pipe, fcntl_getfl(pipe)? | OFlags::NONBLOCK)?;
         Ok(())
     }
@@ -514,7 +526,7 @@ else:
     // Fair bounded work per stream: a continuously writing stdout cannot starve
     // stderr or the deadline. There are no reader threads left blocked on EOF.
     #[cfg(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia))]
-    fn drain<R: Read + super::native_pipe::Pipe>(
+    pub(super) fn drain<R: Read + super::native_pipe::Pipe>(
         pipe: &mut Option<R>,
         bytes: &mut Vec<u8>,
         remaining: &mut usize,
@@ -523,7 +535,7 @@ else:
     }
 
     #[cfg(not(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia)))]
-    fn drain<R: Read>(
+    pub(super) fn drain<R: Read>(
         pipe: &mut Option<R>,
         bytes: &mut Vec<u8>,
         remaining: &mut usize,
@@ -563,6 +575,11 @@ else:
             WaitIdOptions::EXITED | WaitIdOptions::NOHANG | WaitIdOptions::NOWAIT,
         )
         .map(|status| status.is_some())
+    }
+
+    #[cfg(all(feature = "worker-collector-candidate", worker_collector_hia))]
+    pub(super) fn observe_collector_leader(pid: Pid) -> rustix::io::Result<bool> {
+        observe_leader(pid)
     }
 
     #[cfg(all(
@@ -625,6 +642,9 @@ else:
             .process_group(0)
             .spawn()?;
         let group = Pid::from_child(&child);
+        #[cfg(all(feature = "worker-collector-candidate", worker_collector_hia))]
+        let collected = super::native_collector::collect(&mut child, started, timeout, group);
+        #[cfg(not(all(feature = "worker-collector-candidate", worker_collector_hia)))]
         let collected = (|| -> Result<(Vec<u8>, Vec<u8>)> {
             let mut stdout = child.stdout.take();
             let mut stderr = child.stderr.take();

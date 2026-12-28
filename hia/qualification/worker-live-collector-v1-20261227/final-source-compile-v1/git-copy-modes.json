@@ -1,0 +1,59 @@
+{
+  "files": {
+    "hia/qualification/worker-live-collector-v1-20261227/final-source-cargo-guards-v1/result.json": {
+      "git_copy": {
+        "bytes": 7163,
+        "mode": 420,
+        "sha256": "c31d4a1f5250ef2716666d4e24286efa04cb5ef116a92e28894fd0d79b1fc0e5"
+      },
+      "native": {
+        "bytes": 7163,
+        "mode": 384,
+        "sha256": "c31d4a1f5250ef2716666d4e24286efa04cb5ef116a92e28894fd0d79b1fc0e5"
+      },
+      "native_path": "/home/alex/chain-hia-c5bb-qualification-r1/collector-negative-final-r1/result.json"
+    },
+    "hia/qualification/worker-live-collector-v1-20261227/final-source-compile-v1/pipeline-result.json": {
+      "git_copy": {
+        "bytes": 3709,
+        "mode": 420,
+        "sha256": "ac3ad4564cb742357f01ed5de58b3854e50be312ddb06fdb01208489144a3516"
+      },
+      "native": {
+        "bytes": 3709,
+        "mode": 420,
+        "sha256": "ac3ad4564cb742357f01ed5de58b3854e50be312ddb06fdb01208489144a3516"
+      },
+      "native_path": "/home/alex/chain-hia-c5bb-qualification-r1/final-source-pipeline-r1/result.json"
+    },
+    "hia/qualification/worker-live-collector-v1-20261227/final-source-compile-v1/result.json": {
+      "git_copy": {
+        "bytes": 126824,
+        "mode": 420,
+        "sha256": "57022a9e8d11f646b3fc7bcabd0634bed909237ab9f40eb4de07eeb318beda0c"
+      },
+      "native": {
+        "bytes": 126824,
+        "mode": 384,
+        "sha256": "57022a9e8d11f646b3fc7bcabd0634bed909237ab9f40eb4de07eeb318beda0c"
+      },
+      "native_path": "/home/alex/chain-hia-c5bb-qualification-r1/worker-four-profile-final-source-r2/result.json"
+    },
+    "hia/qualification/worker-live-collector-v1-20261227/final-source-compile-v1/source-snapshot.json": {
+      "git_copy": {
+        "bytes": 795248,
+        "mode": 420,
+        "sha256": "59c8267fa6199442bd6db1ceb62e34f8c2ce03f5a138824b680e8dd40e5f4bce"
+      },
+      "native": {
+        "bytes": 795248,
+        "mode": 384,
+        "sha256": "59c8267fa6199442bd6db1ceb62e34f8c2ce03f5a138824b680e8dd40e5f4bce"
+      },
+      "native_path": "/home/alex/chain-hia-c5bb-qualification-r1/worker-four-profile-final-source-r2/source-snapshot.json"
+    }
+  },
+  "schema": "trnm.final-source-observation-git-copy.v1",
+  "source_runtime_reexecuted": false,
+  "status": "PASS_EXACT_BYTES_WITH_CANONICAL_GIT_COPY_MODES"
+}

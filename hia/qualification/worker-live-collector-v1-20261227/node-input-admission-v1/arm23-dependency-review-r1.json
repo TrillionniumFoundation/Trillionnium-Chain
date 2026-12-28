@@ -1,0 +1,553 @@
+{
+  "arm_publication_count": 23,
+  "builder_files": {
+    "hia/platform/node_db_metadata_statx_v1/static_build.py": {
+      "bytes": 10781,
+      "sha256": "14e457d506e7028d6cdbab51398edddce4b776f6847b2c1ee5e72de25e505933"
+    },
+    "hia/platform/node_directory_joint27_v1/static_build.py": {
+      "bytes": 22472,
+      "sha256": "fddb6e32da183b281881f90bfd37b13a7115427775c0c4126e031236f4def8d4"
+    },
+    "hia/platform/node_directory_names29_v1/static_build.py": {
+      "bytes": 20243,
+      "sha256": "9db3a40df687e44f96c46e67b7eb31ce39f7051407cc222f690f8dde6e950612"
+    },
+    "hia/platform/node_directory_sync_v1/static_build.py": {
+      "bytes": 8797,
+      "sha256": "22abafe9b00e7b89728a54fa44c66b30be9c87b4c86f5b150beb170d1368b3fb"
+    },
+    "hia/platform/node_existing_owner_lock_v1/static_build.py": {
+      "bytes": 11181,
+      "sha256": "1650d6248bbfdd08b84d670ca35bcc391b83738136535f3a4205f6a457527961"
+    },
+    "hia/platform/node_init_cleanup_v1/static_build.py": {
+      "bytes": 12669,
+      "sha256": "506bb3b7ac801bcdd5a4847493deefa064d6d7da4375421d81889a2b368086e8"
+    },
+    "hia/platform/node_init_guard_validation_v1/static_build.py": {
+      "bytes": 12101,
+      "sha256": "7633227ea311dadcb6d196216d013f440bacd4e9a225c877de5fd6cfdca80aeb"
+    },
+    "hia/platform/node_init_io_v1/static_build.py": {
+      "bytes": 12457,
+      "sha256": "aa20692246eb5b688b1b0edfd81cfd4759c23b4548a36d5f0dfe2497991554d7"
+    },
+    "hia/platform/node_init_marker_validation_v1/static_build.py": {
+      "bytes": 11621,
+      "sha256": "37635db97c95cd2588cb6298e0d9620d047ec31784701eb7f8de5cd17581abdf"
+    },
+    "hia/platform/node_init_path_validation_v1/static_build.py": {
+      "bytes": 11866,
+      "sha256": "c5059a7c2de6eb6d1bcf0a820e47d0d75dbd3a259c6c85138b48e5a5263d2cd5"
+    },
+    "hia/platform/node_init_schema_validation_v1/static_build.py": {
+      "bytes": 12266,
+      "sha256": "517dd61e20a30189b4f980b90697ed06bc597ab3e053ed38afca6477bcbe3d37"
+    },
+    "hia/platform/node_marker_create_v1/static_build.py": {
+      "bytes": 16237,
+      "sha256": "125d8e033202bc0d01305213d969214c6932101b74dbb1e9384ccb5d3efe2aea"
+    },
+    "hia/platform/node_marker_metadata_statx_v1/static_build.py": {
+      "bytes": 15126,
+      "sha256": "cc7f9a54c881ebc960e7505eff4d85527a872af6af54d7e5d1190f50f7c0cb7e"
+    },
+    "hia/platform/node_marker_open_v1/static_build.py": {
+      "bytes": 15250,
+      "sha256": "06a9318d2853353408df2a646dc13aa83f434604576d814992348128e352dae5"
+    },
+    "hia/platform/node_owner_lock_v1/static_build.py": {
+      "bytes": 15834,
+      "sha256": "1ea742b8131ad995a984cab099d68b407d7a1efd8839dc5caa49f0efeee97fd3"
+    },
+    "hia/platform/node_owner_metadata_statx_v1/static_build.py": {
+      "bytes": 10823,
+      "sha256": "1a69264deeab9a62b5523ec7c79e84e4112858bd93a54c4873db4de66a455a54"
+    },
+    "hia/platform/node_path_exists_v1/static_build.py": {
+      "bytes": 16411,
+      "sha256": "b7d2c18862153145368319f9376b8343af61858c65593ad309cddefd4929527b"
+    },
+    "hia/platform/node_path_metadata_statx_v1/static_build.py": {
+      "bytes": 15821,
+      "sha256": "d52829d9c415e3f33d088443fea4aefe09c43aade92ad1217e4bfe42e7703817"
+    },
+    "hia/platform/node_path_primitives_v1/static_build.py": {
+      "bytes": 22688,
+      "sha256": "93b7c517e9470e2c94dcdb5988f09680a75c338c69d6d6fee6b828c4ca2eb9db"
+    }
+  },
+  "current_x64_worker_manifest_inputs": [
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ack_append_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ingress_flush_update_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_append_line_break_manifest.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_blank_record_manifest.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_byte_extent_manifest.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_record_capacity_manifest.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/log_append_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/shell_program_manifest.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/task_lock_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_clock_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_decisions_source.json"
+  ],
+  "declared_source_constants": {
+    "hia/platform/node_db_metadata_statx_v1/static_build.py": {
+      "SOURCES": [
+        "hia/platform/node_db_metadata_statx_v1/step.hepta",
+        "hia/platform/node_db_metadata_statx_v1/linux_x64.S",
+        "hia/platform/node_db_metadata_statx_v1/CONTRACT.md",
+        "hia/platform/node_db_metadata_statx_v1/static_build.py",
+        "hia/platform/node_init_io_v1/static_build.py",
+        "hia/tests/rust_node_db_metadata_statx_step.rs",
+        "hia/tests/rust_node_db_metadata_statx_filesystem.rs"
+      ]
+    },
+    "hia/platform/node_directory_joint27_v1/static_build.py": {
+      "DIRECTORY_SOURCES": [
+        "hia/platform/node_directory_permissions_v1/step.hepta",
+        "hia/platform/node_directory_permissions_v1/linux_x64.S",
+        "hia/platform/node_directory_permissions_v1/CONTRACT.md",
+        "hia/platform/node_directory_create_all_v1/step.hepta",
+        "hia/platform/node_directory_create_all_v1/linux_x64.S",
+        "hia/platform/node_directory_create_all_v1/CONTRACT.md",
+        "hia/platform/node_directory_metadata_statx_v1/step.hepta",
+        "hia/platform/node_directory_metadata_statx_v1/linux_x64.S",
+        "hia/platform/node_directory_metadata_statx_v1/CONTRACT.md",
+        "hia/platform/node_directory_joint27_v1/static_build.py"
+      ]
+    },
+    "hia/platform/node_directory_names29_v1/static_build.py": {
+      "NAMES_SOURCES": [
+        "hia/platform/node_directory_names_v1/step.hepta",
+        "hia/platform/node_directory_names_v1/linux_x64.S",
+        "hia/platform/node_directory_names_v1/CONTRACT.md",
+        "hia/platform/node_directory_names29_v1/static_build.py"
+      ]
+    },
+    "hia/platform/node_directory_sync_v1/static_build.py": {
+      "SOURCES": [
+        "hia/platform/node_directory_sync_v1/step.hepta",
+        "hia/platform/node_directory_sync_v1/linux_x64.S",
+        "hia/platform/node_directory_sync_v1/node_directory_sync.h",
+        "hia/platform/node_directory_sync_v1/CONTRACT.md",
+        "hia/platform/node_directory_sync_v1/static_build.py",
+        "hia/platform/node_directory_sync_v1/install_publication.py",
+        "hia/platform/node_directory_sync_v1/store_original.py",
+        "hia/platform/node_directory_sync_v1/store_inverse.json",
+        "hia/platform/node_directory_sync_v1/qualify.py",
+        "hia/platform/node_directory_sync_v1/qualify_node.py",
+        "hia/platform/node_directory_sync_v1/refresh_predecessor.py",
+        "hia/platform/node_init_cleanup_v1/step.hepta",
+        "hia/platform/node_init_io_v1/static_build.py",
+        "config/hia-migration-additions-v2.json",
+        "hia/tests/node_directory_sync_vectors.py",
+        "hia/tests/test_node_directory_sync_step.py",
+        "hia/tests/test_node_directory_sync_original.py",
+        "hia/tests/rust_node_directory_sync_boundary.rs",
+        "hia/tests/test_node_directory_sync_qualification.py"
+      ]
+    },
+    "hia/platform/node_existing_owner_lock_v1/static_build.py": {
+      "SOURCES": [
+        "hia/platform/node_existing_owner_lock_v1/step.hepta",
+        "hia/platform/node_existing_owner_lock_v1/linux_x64.S",
+        "hia/platform/node_existing_owner_lock_v1/CONTRACT.md",
+        "hia/platform/node_existing_owner_lock_v1/static_build.py",
+        "hia/platform/node_init_io_v1/static_build.py",
+        "hia/tests/rust_node_existing_owner_lock_step.rs",
+        "hia/tests/rust_node_existing_owner_lock_filesystem.rs",
+        "hia/tests/rust_node_existing_owner_lock_mock.rs",
+        "hia/tests/rust_node_existing_owner_lock_transport_faults.rs",
+        "hia/tests/node_existing_owner_lock_layout.c"
+      ]
+    },
+    "hia/platform/node_init_cleanup_v1/static_build.py": {
+      "CLEANUP_SOURCES": [
+        "hia/platform/node_init_cleanup_v1/step.hepta",
+        "hia/platform/node_init_cleanup_v1/linux_x64.S",
+        "hia/platform/node_init_cleanup_v1/node_init_cleanup.h",
+        "hia/platform/node_init_cleanup_v1/CONTRACT.md",
+        "hia/platform/node_init_cleanup_v1/static_build.py"
+      ]
+    },
+    "hia/platform/node_init_guard_validation_v1/static_build.py": {
+      "GUARD_SOURCES": [
+        "hia/platform/node_init_guard_validation_v1/validate.hepta",
+        "hia/platform/node_init_guard_validation_v1/CONTRACT.md",
+        "hia/platform/node_init_guard_validation_v1/static_build.py"
+      ]
+    },
+    "hia/platform/node_init_io_v1/static_build.py": {
+      "SOURCES": [
+        "hia/platform/node_init_io_v1/step.hepta",
+        "hia/platform/node_init_io_v1/borrowed_linux_x64.S",
+        "hia/platform/node_init_io_v1/node_init_io.h",
+        "hia/platform/node_init_io_v1/CONTRACT.md",
+        "hia/platform/node_init_io_v1/static_build.py",
+        "hia/platform/sqlite_node_init_marker_encode/encode.hepta"
+      ]
+    },
+    "hia/platform/node_init_marker_validation_v1/static_build.py": {
+      "MARKER_SOURCES": [
+        "hia/platform/node_init_marker_validation_v1/validate.hepta",
+        "hia/platform/node_init_marker_validation_v1/CONTRACT.md",
+        "hia/platform/node_init_marker_validation_v1/static_build.py"
+      ]
+    },
+    "hia/platform/node_init_path_validation_v1/static_build.py": {
+      "PATH_SOURCES": [
+        "hia/platform/node_init_path_validation_v1/validate.hepta",
+        "hia/platform/node_init_path_validation_v1/CONTRACT.md",
+        "hia/platform/node_init_path_validation_v1/static_build.py"
+      ]
+    },
+    "hia/platform/node_init_schema_validation_v1/static_build.py": {
+      "SCHEMA_SOURCES": [
+        "hia/platform/node_init_schema_validation_v1/validate.hepta",
+        "hia/platform/node_init_schema_validation_v1/CONTRACT.md",
+        "hia/platform/node_init_schema_validation_v1/static_build.py"
+      ]
+    },
+    "hia/platform/node_marker_create_v1/static_build.py": {
+      "CREATE_SOURCES": [
+        "hia/platform/node_marker_create_v1/step.hepta",
+        "hia/platform/node_marker_create_v1/linux_x64.S",
+        "hia/platform/node_marker_create_v1/CONTRACT.md",
+        "hia/platform/node_marker_create_v1/static_build.py"
+      ]
+    },
+    "hia/platform/node_marker_metadata_statx_v1/static_build.py": {
+      "METADATA_SOURCES": [
+        "hia/platform/node_marker_metadata_statx_v1/step.hepta",
+        "hia/platform/node_marker_metadata_statx_v1/linux_x64.S",
+        "hia/platform/node_marker_metadata_statx_v1/CONTRACT.md",
+        "hia/platform/node_marker_metadata_statx_v1/static_build.py"
+      ]
+    },
+    "hia/platform/node_marker_open_v1/static_build.py": {
+      "OPEN_SOURCES": [
+        "hia/platform/node_marker_open_v1/step.hepta",
+        "hia/platform/node_marker_open_v1/linux_x64.S",
+        "hia/platform/node_marker_open_v1/CONTRACT.md",
+        "hia/platform/node_marker_open_v1/static_build.py"
+      ]
+    },
+    "hia/platform/node_owner_lock_v1/static_build.py": {
+      "OWNER_LOCK_SOURCES": [
+        "hia/platform/node_owner_lock_v1/step.hepta",
+        "hia/platform/node_owner_lock_v1/linux_x64.S",
+        "hia/platform/node_owner_lock_v1/CONTRACT.md",
+        "hia/platform/node_owner_lock_v1/static_build.py"
+      ]
+    },
+    "hia/platform/node_owner_metadata_statx_v1/static_build.py": {
+      "SOURCES": [
+        "hia/platform/node_owner_metadata_statx_v1/step.hepta",
+        "hia/platform/node_owner_metadata_statx_v1/linux_x64.S",
+        "hia/platform/node_owner_metadata_statx_v1/CONTRACT.md",
+        "hia/platform/node_owner_metadata_statx_v1/static_build.py",
+        "hia/platform/node_init_io_v1/static_build.py",
+        "hia/tests/rust_node_owner_metadata_statx_step.rs",
+        "hia/tests/rust_node_owner_metadata_statx_filesystem.rs"
+      ]
+    },
+    "hia/platform/node_path_exists_v1/static_build.py": {
+      "EXISTS_SOURCES": [
+        "hia/platform/node_path_exists_v1/step.hepta",
+        "hia/platform/node_path_exists_v1/linux_x64.S",
+        "hia/platform/node_path_exists_v1/CONTRACT.md",
+        "hia/platform/node_path_exists_v1/static_build.py"
+      ]
+    },
+    "hia/platform/node_path_metadata_statx_v1/static_build.py": {
+      "PATH_METADATA_SOURCES": [
+        "hia/platform/node_path_metadata_statx_v1/step.hepta",
+        "hia/platform/node_path_metadata_statx_v1/linux_x64.S",
+        "hia/platform/node_path_metadata_statx_v1/CONTRACT.md",
+        "hia/platform/node_path_metadata_statx_v1/static_build.py"
+      ]
+    },
+    "hia/platform/node_path_primitives_v1/static_build.py": {
+      "LEAF_SOURCES": [
+        "hia/platform/node_canonicalize_suffix_v1/CONTRACT.md",
+        "hia/platform/node_canonicalize_suffix_v1/step.hepta",
+        "hia/platform/node_effective_access_v1/CONTRACT.md",
+        "hia/platform/node_effective_access_v1/linux_x64.S",
+        "hia/platform/node_effective_access_v1/step.hepta",
+        "hia/platform/node_getcwd_v1/CONTRACT.md",
+        "hia/platform/node_getcwd_v1/linux_x64.S",
+        "hia/platform/node_getcwd_v1/step.hepta",
+        "hia/platform/node_readlink_v1/CONTRACT.md",
+        "hia/platform/node_readlink_v1/linux_x64.S",
+        "hia/platform/node_readlink_v1/step.hepta",
+        "hia/tests/c_node_canonicalize_suffix_oracle.c",
+        "hia/tests/rust_node_canonicalize_suffix.rs",
+        "hia/tests/rust_node_effective_access_filesystem.rs",
+        "hia/tests/rust_node_effective_access_step.rs",
+        "hia/tests/rust_node_getcwd_filesystem.rs",
+        "hia/tests/rust_node_getcwd_step.rs",
+        "hia/tests/rust_node_readlink_filesystem.rs",
+        "hia/tests/rust_node_readlink_step.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_canonicalize_suffix.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_effective_access.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_getcwd.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_readlink.rs",
+        "hia/platform/node_canonicalize_v1/CONTRACT.md",
+        "hia/platform/node_canonicalize_v1/step.hepta",
+        "hia/tests/rust_node_canonicalize_filesystem.rs",
+        "hia/tests/rust_node_canonicalize_step.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_canonicalize.rs",
+        "hia/platform/node_getcwd_entries_v1/linux_x64.S",
+        "hia/platform/node_getcwd_entries_v1/step.hepta",
+        "hia/platform/node_getcwd_fallback_v1/CONTRACT.md",
+        "hia/platform/node_getcwd_fallback_v1/linux_x64.S",
+        "hia/platform/node_getcwd_fallback_v1/step.hepta",
+        "hia/tests/getcwd_reference/config.h",
+        "hia/tests/getcwd_reference/glibc_generic_getcwd.c",
+        "hia/tests/getcwd_reference/pathmax.h",
+        "hia/tests/rust_node_getcwd_fallback_filesystem.rs",
+        "hia/tests/rust_node_getcwd_fallback_step.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_getcwd_fallback.rs"
+      ],
+      "SOURCES": [
+        "hia/platform/node_canonicalize_suffix_v1/CONTRACT.md",
+        "hia/platform/node_canonicalize_suffix_v1/step.hepta",
+        "hia/platform/node_effective_access_v1/CONTRACT.md",
+        "hia/platform/node_effective_access_v1/linux_x64.S",
+        "hia/platform/node_effective_access_v1/step.hepta",
+        "hia/platform/node_getcwd_v1/CONTRACT.md",
+        "hia/platform/node_getcwd_v1/linux_x64.S",
+        "hia/platform/node_getcwd_v1/step.hepta",
+        "hia/platform/node_readlink_v1/CONTRACT.md",
+        "hia/platform/node_readlink_v1/linux_x64.S",
+        "hia/platform/node_readlink_v1/step.hepta",
+        "hia/tests/c_node_canonicalize_suffix_oracle.c",
+        "hia/tests/rust_node_canonicalize_suffix.rs",
+        "hia/tests/rust_node_effective_access_filesystem.rs",
+        "hia/tests/rust_node_effective_access_step.rs",
+        "hia/tests/rust_node_getcwd_filesystem.rs",
+        "hia/tests/rust_node_getcwd_step.rs",
+        "hia/tests/rust_node_readlink_filesystem.rs",
+        "hia/tests/rust_node_readlink_step.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_canonicalize_suffix.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_effective_access.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_getcwd.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_readlink.rs",
+        "hia/platform/node_canonicalize_v1/CONTRACT.md",
+        "hia/platform/node_canonicalize_v1/step.hepta",
+        "hia/tests/rust_node_canonicalize_filesystem.rs",
+        "hia/tests/rust_node_canonicalize_step.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_canonicalize.rs",
+        "hia/platform/node_getcwd_entries_v1/linux_x64.S",
+        "hia/platform/node_getcwd_entries_v1/step.hepta",
+        "hia/platform/node_getcwd_fallback_v1/CONTRACT.md",
+        "hia/platform/node_getcwd_fallback_v1/linux_x64.S",
+        "hia/platform/node_getcwd_fallback_v1/step.hepta",
+        "hia/tests/getcwd_reference/config.h",
+        "hia/tests/getcwd_reference/glibc_generic_getcwd.c",
+        "hia/tests/getcwd_reference/pathmax.h",
+        "hia/tests/rust_node_getcwd_fallback_filesystem.rs",
+        "hia/tests/rust_node_getcwd_fallback_step.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_getcwd_fallback.rs",
+        "hia/platform/node_path_primitives_v1/static_build.py",
+        "hia/platform/node_path_primitives_v1/CONTRACT.md",
+        "hia/platform/node_init_io_v1/static_build.py"
+      ]
+    }
+  },
+  "generated_arm_indirect_consumption_identified": false,
+  "immutable_parent_roster": {
+    "bytes": 342349,
+    "sha256": "d938cc4a520abea54875fa332c62f54de92df8b5ebda2b52f5727a76653f940d"
+  },
+  "native_compiler_input_names": [
+    "hia/platform/node_canonicalize_suffix_v1/step.hepta",
+    "hia/platform/node_canonicalize_v1/step.hepta",
+    "hia/platform/node_db_metadata_statx_v1/linux_x64.S",
+    "hia/platform/node_db_metadata_statx_v1/step.hepta",
+    "hia/platform/node_directory_create_all_v1/linux_x64.S",
+    "hia/platform/node_directory_create_all_v1/step.hepta",
+    "hia/platform/node_directory_metadata_statx_v1/linux_x64.S",
+    "hia/platform/node_directory_metadata_statx_v1/step.hepta",
+    "hia/platform/node_directory_names_v1/linux_x64.S",
+    "hia/platform/node_directory_names_v1/step.hepta",
+    "hia/platform/node_directory_permissions_v1/linux_x64.S",
+    "hia/platform/node_directory_permissions_v1/step.hepta",
+    "hia/platform/node_directory_sync_v1/linux_x64.S",
+    "hia/platform/node_directory_sync_v1/step.hepta",
+    "hia/platform/node_effective_access_v1/linux_x64.S",
+    "hia/platform/node_effective_access_v1/step.hepta",
+    "hia/platform/node_existing_owner_lock_v1/linux_x64.S",
+    "hia/platform/node_existing_owner_lock_v1/step.hepta",
+    "hia/platform/node_getcwd_entries_v1/linux_x64.S",
+    "hia/platform/node_getcwd_entries_v1/step.hepta",
+    "hia/platform/node_getcwd_fallback_v1/linux_x64.S",
+    "hia/platform/node_getcwd_fallback_v1/step.hepta",
+    "hia/platform/node_getcwd_v1/linux_x64.S",
+    "hia/platform/node_getcwd_v1/step.hepta",
+    "hia/platform/node_init_cleanup_v1/linux_x64.S",
+    "hia/platform/node_init_cleanup_v1/step.hepta",
+    "hia/platform/node_init_guard_validation_v1/validate.hepta",
+    "hia/platform/node_init_io_v1/borrowed_linux_x64.S",
+    "hia/platform/node_init_io_v1/step.hepta",
+    "hia/platform/node_init_marker_validation_v1/validate.hepta",
+    "hia/platform/node_init_path_validation_v1/validate.hepta",
+    "hia/platform/node_init_schema_validation_v1/validate.hepta",
+    "hia/platform/node_marker_create_v1/linux_x64.S",
+    "hia/platform/node_marker_create_v1/step.hepta",
+    "hia/platform/node_marker_metadata_statx_v1/linux_x64.S",
+    "hia/platform/node_marker_metadata_statx_v1/step.hepta",
+    "hia/platform/node_marker_open_v1/linux_x64.S",
+    "hia/platform/node_marker_open_v1/step.hepta",
+    "hia/platform/node_owner_lock_v1/linux_x64.S",
+    "hia/platform/node_owner_lock_v1/step.hepta",
+    "hia/platform/node_owner_metadata_statx_v1/linux_x64.S",
+    "hia/platform/node_owner_metadata_statx_v1/step.hepta",
+    "hia/platform/node_path_exists_v1/linux_x64.S",
+    "hia/platform/node_path_exists_v1/step.hepta",
+    "hia/platform/node_path_metadata_statx_v1/linux_x64.S",
+    "hia/platform/node_path_metadata_statx_v1/step.hepta",
+    "hia/platform/node_readlink_v1/linux_x64.S",
+    "hia/platform/node_readlink_v1/step.hepta",
+    "hia/platform/sqlite_node_init_marker_encode/encode.hepta"
+  ],
+  "native_emission_executed": false,
+  "node_arm_generated_intersection": [],
+  "node_source_count": 5440,
+  "reason": "The immutable Node parent roster plus explicit ADDITIONAL and the eleven current_profiles_v6 x64 Worker source manifests determines capture. These six x64 Node filesystem producers emit from declared Node HIA/component source and x64 assembly; validators consume fresh supplied archives/manifests and fixed Node reader source capsules. Caller Rust files are source-bound bytes, with no Cargo compilation or generated ARM binding evaluation in this publisher.",
+  "schema": "trnm.node-arm23-source-dependency-review.v1",
+  "scope": "Read-only producer/validator/import/explicit component closure inspection; native publication and syscall tracing not executed by this review.",
+  "six_producers": [
+    [
+      "initialization",
+      "node_directory_names29_v1",
+      "node_init_io",
+      "node_init_elf"
+    ],
+    [
+      "directory",
+      "node_directory_sync_v1",
+      "node_directory_sync",
+      "directory_archive"
+    ],
+    [
+      "database",
+      "node_db_metadata_statx_v1",
+      "node_db_metadata_statx",
+      "db_metadata_archive"
+    ],
+    [
+      "owner",
+      "node_owner_metadata_statx_v1",
+      "node_owner_metadata_statx",
+      "owner_metadata_archive"
+    ],
+    [
+      "path",
+      "node_path_primitives_v1",
+      "node_path_primitives",
+      "path_primitives_archive"
+    ],
+    [
+      "existing",
+      "node_existing_owner_lock_v1",
+      "node_existing_owner_lock",
+      "existing_owner_archive"
+    ]
+  ],
+  "source_map_identity": {
+    "bytes": 964837,
+    "sha256": "964b0593f3ccb006a8f716776f0a6ca1bf4aa907142e0857b4779a1abbb7a512"
+  },
+  "status": "PASS_SCOPED_SOURCE_DEPENDENCY_REVIEW",
+  "transitive_hepta_component_inputs": [
+    "hia/platform/node_canonicalize_suffix_v1/step.hepta",
+    "hia/platform/node_canonicalize_v1/step.hepta",
+    "hia/platform/node_db_metadata_statx_v1/step.hepta",
+    "hia/platform/node_directory_create_all_v1/step.hepta",
+    "hia/platform/node_directory_metadata_statx_v1/step.hepta",
+    "hia/platform/node_directory_names_v1/step.hepta",
+    "hia/platform/node_directory_permissions_v1/step.hepta",
+    "hia/platform/node_directory_sync_v1/step.hepta",
+    "hia/platform/node_effective_access_v1/step.hepta",
+    "hia/platform/node_existing_owner_lock_v1/step.hepta",
+    "hia/platform/node_getcwd_entries_v1/step.hepta",
+    "hia/platform/node_getcwd_fallback_v1/step.hepta",
+    "hia/platform/node_getcwd_v1/step.hepta",
+    "hia/platform/node_init_cleanup_v1/step.hepta",
+    "hia/platform/node_init_guard_validation_v1/validate.hepta",
+    "hia/platform/node_init_io_v1/step.hepta",
+    "hia/platform/node_init_marker_validation_v1/validate.hepta",
+    "hia/platform/node_init_path_validation_v1/validate.hepta",
+    "hia/platform/node_init_schema_validation_v1/validate.hepta",
+    "hia/platform/node_marker_create_v1/step.hepta",
+    "hia/platform/node_marker_metadata_statx_v1/step.hepta",
+    "hia/platform/node_marker_open_v1/step.hepta",
+    "hia/platform/node_owner_lock_v1/step.hepta",
+    "hia/platform/node_owner_metadata_statx_v1/step.hepta",
+    "hia/platform/node_path_exists_v1/step.hepta",
+    "hia/platform/node_path_metadata_statx_v1/step.hepta",
+    "hia/platform/node_readlink_v1/step.hepta",
+    "hia/platform/sqlite_node_init_marker_encode/encode.hepta"
+  ],
+  "validator_reader_files": {
+    "hia/platform/node_directory_joint27_v1/node_init_elf.py": {
+      "bytes": 29127,
+      "sha256": "7f6cdbe1995edb5e7cd931438580f2425a659ee4f18fb59f59084632c249ca15"
+    },
+    "hia/platform/node_init_schema_validation_v1/node_init_elf.py": {
+      "bytes": 41799,
+      "sha256": "2daa9f63cfc0b3f075cc5d3f6ed7148837118c6dd187b57659a92f498be4fa80"
+    },
+    "hia/platform/node_initialization_current_v1/db_metadata_archive.py": {
+      "bytes": 21944,
+      "sha256": "a14bd86360d31b02d3a1418c069ad969116114bb43cb3357ec01922250916080"
+    },
+    "hia/platform/node_initialization_current_v1/directory_archive.py": {
+      "bytes": 16395,
+      "sha256": "04e3c576b550343d2c3b28c9d384393650508e6c23cf134b3b985db06101f2b6"
+    },
+    "hia/platform/node_initialization_current_v1/existing_owner_archive.py": {
+      "bytes": 23281,
+      "sha256": "be0d1ee9fb8af15bea23ed2c985b8324a90d2a21383b9a1bb3510cec4ee3d6a9"
+    },
+    "hia/platform/node_initialization_current_v1/node_init_elf.py": {
+      "bytes": 25733,
+      "sha256": "55fa9032f4bc617f1342e8dfa1b12f092db5c01732985ac3d1799b9a500820aa"
+    },
+    "hia/platform/node_initialization_current_v1/owner_metadata_archive.py": {
+      "bytes": 22083,
+      "sha256": "3fc02f2d81a41de7c0d2c15d767b71cf2a900a40ee04ebbf9ea700869eb25945"
+    },
+    "hia/platform/node_initialization_current_v1/path_primitives_archive.py": {
+      "bytes": 55177,
+      "sha256": "c4d240d6c83b4b2b7c3e83fc6873f0f248685cfaed8e0e8f8cd8de06909e450b"
+    },
+    "hia/platform/node_marker_create_v1/node_init_elf.py": {
+      "bytes": 21821,
+      "sha256": "450fe2e4df803ebfbba0465366298a6c772abb69b540679625e07aa16775e32e"
+    },
+    "hia/platform/node_marker_metadata_statx_v1/node_init_elf.py": {
+      "bytes": 18475,
+      "sha256": "5510bae0d9ffb8f24c08ed76a0ccd4168b5ae4091adbc4441da2aa3872e7eb51"
+    },
+    "hia/platform/node_marker_open_v1/node_init_elf.py": {
+      "bytes": 18927,
+      "sha256": "54318fb01ea5870f8ae0250a90b214b431d5c84498f3f166b4e097e7875e4960"
+    },
+    "hia/platform/node_owner_lock_v1/node_init_elf.py": {
+      "bytes": 20717,
+      "sha256": "b58db2144ae0506596ade78406f7c8c8c841b7a39163dc1c86811f5f44110bdd"
+    },
+    "hia/platform/node_path_exists_v1/node_init_elf.py": {
+      "bytes": 22407,
+      "sha256": "ce5aaa7f7d4ca08856e7274bcc7562baa5fb84a39b4eeb0b075bc71fb86a54b3"
+    },
+    "hia/platform/node_path_metadata_statx_v1/node_init_elf.py": {
+      "bytes": 20187,
+      "sha256": "2d1a84c8b81308ebd049df13ccfa33e831888911c164b6278edf9fc1ea08219d"
+    }
+  },
+  "whole_node_qualified": false
+}

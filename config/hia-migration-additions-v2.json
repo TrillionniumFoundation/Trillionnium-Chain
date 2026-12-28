@@ -4979,6 +4979,21 @@
         "hia/platform/worker_journal_ingress_snapshot_aarch64_cargo_v1/README.md",
         "hia/platform/worker_journal_ingress_snapshot_aarch64_cargo_v1/cargo.py"
       ]
+    },
+    {
+      "id": "platform/worker-collector-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Opt-in Linux x86-64 ordinary Worker live collection continuation. Genuine HIA selects deadline refusal, stdout-before-stderr drains, NOWAIT leader observation, EINTR restart, terminal completion and bounded idle sleep from actual per-action results. Rust retains Instant, Vec, Child and descriptor ownership, original errors, the shared 8 MiB output budget and group/descendant cleanup. The original unselected collection loop remains available. This source registration does not assert complete Worker or Node qualification, cross-target acceptance, production activation or package retirement.",
+      "sources": [
+        "hia/platform/worker_collector_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_collector_v1/CONTRACT.md",
+        "hia/platform/worker_collector_v1/static_build.py",
+        "hia/tests/test_worker_collector_live.py",
+        "hia/tests/c_worker_collector_live.c"
+      ]
     }
   ],
   "production_activation": false,

@@ -1,7 +1,7 @@
 {
   "archive": {
-    "bytes": 56964,
-    "sha256": "c5ca4d8cc4faa6af9b736447d3c8e98ae472de24a2012711c7366fd98f5ddbe7"
+    "bytes": 57348,
+    "sha256": "5819322ddeb92e19cd9947e15c7201995106df948c2d72690f8430aa06266cff"
   },
   "direct_entry_sha256": "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8",
   "exports": [
@@ -18,8 +18,8 @@
   },
   "members": {
     "task-lock.o": {
-      "bytes": 56720,
-      "sha256": "228138d037049c3d06e045e1098d33985cdd4d85ce246bda1664939f4372f222"
+      "bytes": 57104,
+      "sha256": "a0104e51b10a9ea9f258d2eee5727f2096ca71151159111960b90bfd253e4449"
     }
   },
   "path_entry_contract": {
@@ -84,8 +84,8 @@
       "sha256": "0e65b3f3c2c3003af16f08efdc4b1d55b26a843eb92adc74ff96a3f1217d0298"
     },
     "bounded_receipt": {
-      "bytes": 11305,
-      "sha256": "03283631063cd38a8e35031e87322dcb9fcc9312adad75550245d70b20759197"
+      "bytes": 11251,
+      "sha256": "165441df2ee174d8c8f4f160c844384faa9d3a99b424ed15bbd954903db7b73d"
     },
     "complete_receipts_checked": true,
     "core_file": {
@@ -98,8 +98,8 @@
       "sha256": "591c5b039a3968f7b79d72d33cdfb1aeccdbabb5487a23b4a599f15cad47d346"
     },
     "current_receipt": {
-      "bytes": 34992,
-      "sha256": "bfd7c92384d6de88357fed813016bee25ff93b590b1309c93424b6228d571244"
+      "bytes": 34940,
+      "sha256": "fb1010db5901e20d126a24bcd792036c6afd76201f7f6fe39aa1991a1523c6b8"
     },
     "entry_contract": {
       "all_nonempty_pairs_with_a_mutable_range_must_be_disjoint": true,
@@ -929,12 +929,12 @@
       "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
     },
     "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
-      "bytes": 2428,
-      "sha256": "14595cd73d659c15457feafd8067462d630715d802b93d65a17bb16538021f31"
+      "bytes": 2460,
+      "sha256": "34fb52455e6b5339169ec0a170e3c071f0437a22148c35746435a1ea81af8bf0"
     },
     "trillionnium/crates/trnm-worker-agent/build.rs": {
-      "bytes": 25608,
-      "sha256": "6ce00890a66a90ca002a3b70dd28d77876b94a8ff3630e3ab859e7a579cae35d"
+      "bytes": 26086,
+      "sha256": "1ee00aecca2cf925697ab9222dda812ecf5d36917f77d700cb3de544149af716"
     },
     "trillionnium/crates/trnm-worker-agent/build_worker_task_lock_aarch64.rs": {
       "bytes": 4137,

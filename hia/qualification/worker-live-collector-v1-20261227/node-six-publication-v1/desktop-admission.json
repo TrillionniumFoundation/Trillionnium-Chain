@@ -1,0 +1,453 @@
+{
+  "approved_overlay_count": 32,
+  "arm23_unchanged": true,
+  "baseline_output_count": 18,
+  "canonical_modes_match_final_primary": true,
+  "cargo_executed": false,
+  "commands": {
+    "actual-head": {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "90eacdadd1f6635ccc7e60fcda10a29efc5512826080bc56b099bac2f524f712"
+      }
+    },
+    "actual-index": {
+      "argv": [
+        "git",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 8210269,
+        "sha256": "4fa21d7838abe40a1dd7f0d9810b382bd8e854cb030e768dd4fc16171c0d1a27"
+      }
+    },
+    "preflight-after": {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 172,
+        "sha256": "e4d4abf2a549ee1f5b98c9471b91786054ff8bd26b32174a94c00eb2ac3fb153"
+      }
+    },
+    "preflight-before": {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 172,
+        "sha256": "e4d4abf2a549ee1f5b98c9471b91786054ff8bd26b32174a94c00eb2ac3fb153"
+      }
+    }
+  },
+  "genuine_native_mode_pin_count": 46,
+  "genuinely_new_git_source_count": 6,
+  "mode_change_count": 24,
+  "native_emission_executed": false,
+  "preexisting_readme_dependency_count": 24,
+  "protected_worker_count": 1673,
+  "protected_worker_unchanged": true,
+  "retained_exact_readme_count": 0,
+  "schema": "trnm.node-v58-source-sync-admission.v1",
+  "source_bytes_match_final_primary": true,
+  "source_changes": {
+    ".github/workflows/hia-current-cargo-graph-v56.yml": {
+      "after": {
+        "bytes": 3912,
+        "mode": 420,
+        "sha256": "7a3eeb6084b69da7ee5fd5e98c46e45b9d4557ed83cb07e28ff526ed8eddb1da"
+      },
+      "before": {
+        "bytes": 7526,
+        "mode": 420,
+        "sha256": "c4726ff7802e4b90f2b4d24efb133b64d486c067dea6d606d057b307d361f979"
+      }
+    },
+    ".github/workflows/hia-current-cargo-graph-v58.yml": {
+      "after": {
+        "bytes": 5119,
+        "mode": 420,
+        "sha256": "a6d056db47bd822ab566d617f5076f25c88194501a6ff95c874aef98189451f1"
+      },
+      "before": null
+    },
+    "config/pon/hia-current-cargo-graph-v58.json": {
+      "after": {
+        "bytes": 434574,
+        "mode": 420,
+        "sha256": "a076e3ada4175edc6d6f8ef5d4e51b5b247b257f2c8e8aad115349e88f776b8c"
+      },
+      "before": null
+    },
+    "hia/platform/node_integrated_source_v1/publish.py": {
+      "after": {
+        "bytes": 20285,
+        "mode": 420,
+        "sha256": "dbea6461387edd6dcc6692fc9dd8ac5b0ffaad9915f591272f79b38a6e42400b"
+      },
+      "before": {
+        "bytes": 18638,
+        "mode": 420,
+        "sha256": "8e0f0993288c95a875fb4dbe23981ea5f491ea6368b6170ceddae7050d5c5d65"
+      }
+    },
+    "hia/qualification/current-cargo-graph-v56/historical-workflow.yml": {
+      "after": {
+        "bytes": 7526,
+        "mode": 420,
+        "sha256": "c4726ff7802e4b90f2b4d24efb133b64d486c067dea6d606d057b307d361f979"
+      },
+      "before": null
+    },
+    "hia/qualification/current-cargo-graph-v58/normalized-graphs.json.gz": {
+      "after": {
+        "bytes": 522473,
+        "mode": 420,
+        "sha256": "523205e4fa1e17bf9ab62832eebdbf4a4a351bb2c247a5a196adef1b9aea317b"
+      },
+      "before": null
+    },
+    "scripts/ci/hia_exact_ci_graph_v58.py": {
+      "after": {
+        "bytes": 43247,
+        "mode": 420,
+        "sha256": "4e3c0876ff2500654ce4da77c02729e4c58e5558541f3118cbb36b3e0a622d9f"
+      },
+      "before": null
+    },
+    "scripts/ci/test_hia_exact_ci_graph_v58.py": {
+      "after": {
+        "bytes": 33744,
+        "mode": 420,
+        "sha256": "4bd309c3866f2ba3aa7df79d3fc38767fe60c06ea4e53315c86b29665d1bb784"
+      },
+      "before": null
+    },
+    "tests/fuzz/README.md": {
+      "after": {
+        "bytes": 4571,
+        "mode": 420,
+        "sha256": "b5808815128f1cc15a3171c7f2cbd2e4bb5d07aa186a53c1413c437147e0bd15"
+      },
+      "before": {
+        "bytes": 4571,
+        "mode": 384,
+        "sha256": "b5808815128f1cc15a3171c7f2cbd2e4bb5d07aa186a53c1413c437147e0bd15"
+      }
+    },
+    "trillionnium/crates/trnm-audit-events/README.md": {
+      "after": {
+        "bytes": 603,
+        "mode": 420,
+        "sha256": "4db2e094ea62f31c7b6213c2764b4921de1445c54241f728d996d00b678a9915"
+      },
+      "before": {
+        "bytes": 603,
+        "mode": 384,
+        "sha256": "4db2e094ea62f31c7b6213c2764b4921de1445c54241f728d996d00b678a9915"
+      }
+    },
+    "trillionnium/crates/trnm-bench/README.md": {
+      "after": {
+        "bytes": 522,
+        "mode": 420,
+        "sha256": "c4c9efe35795ecc6f4164c16cadd28f7221e7ad11f926d0280dc86c8f73cade5"
+      },
+      "before": {
+        "bytes": 522,
+        "mode": 384,
+        "sha256": "c4c9efe35795ecc6f4164c16cadd28f7221e7ad11f926d0280dc86c8f73cade5"
+      }
+    },
+    "trillionnium/crates/trnm-checkpoint-store/README.md": {
+      "after": {
+        "bytes": 6525,
+        "mode": 420,
+        "sha256": "abcb74b9c5cf0ea7522984f48e679c6381d4ea5b15775f77b130a2343a08d2fd"
+      },
+      "before": {
+        "bytes": 6525,
+        "mode": 384,
+        "sha256": "abcb74b9c5cf0ea7522984f48e679c6381d4ea5b15775f77b130a2343a08d2fd"
+      }
+    },
+    "trillionnium/crates/trnm-checkpoint-types/README.md": {
+      "after": {
+        "bytes": 568,
+        "mode": 420,
+        "sha256": "c69e4709de68be16237ef38c20016632c47f94ba10a1cb78c1e86be1f36d6423"
+      },
+      "before": {
+        "bytes": 568,
+        "mode": 384,
+        "sha256": "c69e4709de68be16237ef38c20016632c47f94ba10a1cb78c1e86be1f36d6423"
+      }
+    },
+    "trillionnium/crates/trnm-control-plane/README.md": {
+      "after": {
+        "bytes": 546,
+        "mode": 420,
+        "sha256": "a2feec655e346279b012ade1b07f7e97c78c48ad3d572f747efeafbc147f0a8b"
+      },
+      "before": {
+        "bytes": 546,
+        "mode": 384,
+        "sha256": "a2feec655e346279b012ade1b07f7e97c78c48ad3d572f747efeafbc147f0a8b"
+      }
+    },
+    "trillionnium/crates/trnm-crypto-primitives/README.md": {
+      "after": {
+        "bytes": 1384,
+        "mode": 420,
+        "sha256": "3cdc046026f6cb54a4f01d2e94b60b277f14337de86a81f8ee380cae8794d822"
+      },
+      "before": {
+        "bytes": 1384,
+        "mode": 384,
+        "sha256": "3cdc046026f6cb54a4f01d2e94b60b277f14337de86a81f8ee380cae8794d822"
+      }
+    },
+    "trillionnium/crates/trnm-data-availability/README.md": {
+      "after": {
+        "bytes": 5294,
+        "mode": 420,
+        "sha256": "e816135ee0f025fb5196efaca75cb189592e25c3ece97f5ce8b0fc80ed5b393d"
+      },
+      "before": {
+        "bytes": 5294,
+        "mode": 384,
+        "sha256": "e816135ee0f025fb5196efaca75cb189592e25c3ece97f5ce8b0fc80ed5b393d"
+      }
+    },
+    "trillionnium/crates/trnm-escrow-vault/README.md": {
+      "after": {
+        "bytes": 1869,
+        "mode": 420,
+        "sha256": "254aed7b16db719930ef344979151d49fb60afb809c99224eb5244fbf1a8bb49"
+      },
+      "before": {
+        "bytes": 1869,
+        "mode": 384,
+        "sha256": "254aed7b16db719930ef344979151d49fb60afb809c99224eb5244fbf1a8bb49"
+      }
+    },
+    "trillionnium/crates/trnm-executor/README.md": {
+      "after": {
+        "bytes": 531,
+        "mode": 420,
+        "sha256": "0cdb0c6bbe910720ce4e5f3a04c0b1da49f016fa2ace0f354ab2b3cf1eb1701c"
+      },
+      "before": {
+        "bytes": 531,
+        "mode": 384,
+        "sha256": "0cdb0c6bbe910720ce4e5f3a04c0b1da49f016fa2ace0f354ab2b3cf1eb1701c"
+      }
+    },
+    "trillionnium/crates/trnm-governance-guard/README.md": {
+      "after": {
+        "bytes": 1482,
+        "mode": 420,
+        "sha256": "060f59481aa78fb6e529f0ebe8bfc00f8e5a7db2572b4b3940bdd84b37e67beb"
+      },
+      "before": {
+        "bytes": 1482,
+        "mode": 384,
+        "sha256": "060f59481aa78fb6e529f0ebe8bfc00f8e5a7db2572b4b3940bdd84b37e67beb"
+      }
+    },
+    "trillionnium/crates/trnm-mempool/README.md": {
+      "after": {
+        "bytes": 547,
+        "mode": 420,
+        "sha256": "ac81de44b48fcbb492b9057cbbe91dc86273a610c9ecdd3d88ac443883fcec06"
+      },
+      "before": {
+        "bytes": 547,
+        "mode": 384,
+        "sha256": "ac81de44b48fcbb492b9057cbbe91dc86273a610c9ecdd3d88ac443883fcec06"
+      }
+    },
+    "trillionnium/crates/trnm-mvcc-fee/README.md": {
+      "after": {
+        "bytes": 1356,
+        "mode": 420,
+        "sha256": "d099484bb4778033581102a351a0ff6d2e16064f7ae6f96d34256fd14f1c59bf"
+      },
+      "before": {
+        "bytes": 1356,
+        "mode": 384,
+        "sha256": "d099484bb4778033581102a351a0ff6d2e16064f7ae6f96d34256fd14f1c59bf"
+      }
+    },
+    "trillionnium/crates/trnm-oracle/README.md": {
+      "after": {
+        "bytes": 530,
+        "mode": 420,
+        "sha256": "4d83b778d1a3998f8e548f28528c1d18bff672e927c899d80b633eded9897d8c"
+      },
+      "before": {
+        "bytes": 530,
+        "mode": 384,
+        "sha256": "4d83b778d1a3998f8e548f28528c1d18bff672e927c899d80b633eded9897d8c"
+      }
+    },
+    "trillionnium/crates/trnm-peer-lease/README.md": {
+      "after": {
+        "bytes": 1198,
+        "mode": 420,
+        "sha256": "3fc45a5a8a49c5171f2478a5064fb7d9aa0db9648608190660a9abfea926abc8"
+      },
+      "before": {
+        "bytes": 1198,
+        "mode": 384,
+        "sha256": "3fc45a5a8a49c5171f2478a5064fb7d9aa0db9648608190660a9abfea926abc8"
+      }
+    },
+    "trillionnium/crates/trnm-pon-node/README.md": {
+      "after": {
+        "bytes": 814,
+        "mode": 420,
+        "sha256": "114d8ca8455c1ed490475e1285da98b251bfea0a0c7c2c8d9fa7ce023250bdd1"
+      },
+      "before": {
+        "bytes": 814,
+        "mode": 384,
+        "sha256": "114d8ca8455c1ed490475e1285da98b251bfea0a0c7c2c8d9fa7ce023250bdd1"
+      }
+    },
+    "trillionnium/crates/trnm-protocol/README.md": {
+      "after": {
+        "bytes": 915,
+        "mode": 420,
+        "sha256": "743dd4c144287cd74dc91df613c829df11854cda988fd37642f27f43db45829d"
+      },
+      "before": {
+        "bytes": 915,
+        "mode": 384,
+        "sha256": "743dd4c144287cd74dc91df613c829df11854cda988fd37642f27f43db45829d"
+      }
+    },
+    "trillionnium/crates/trnm-release-bundle/README.md": {
+      "after": {
+        "bytes": 541,
+        "mode": 420,
+        "sha256": "8446f6eec10c187aa1bc565437d5f73a16bd62da3846bd4458de38aed0e3e5ea"
+      },
+      "before": {
+        "bytes": 541,
+        "mode": 384,
+        "sha256": "8446f6eec10c187aa1bc565437d5f73a16bd62da3846bd4458de38aed0e3e5ea"
+      }
+    },
+    "trillionnium/crates/trnm-research-protocol/README.md": {
+      "after": {
+        "bytes": 960,
+        "mode": 420,
+        "sha256": "cfd8d43390016e6514f6b6ce182df59b9e390734759c6f989ff07f49b933f524"
+      },
+      "before": {
+        "bytes": 960,
+        "mode": 384,
+        "sha256": "cfd8d43390016e6514f6b6ce182df59b9e390734759c6f989ff07f49b933f524"
+      }
+    },
+    "trillionnium/crates/trnm-service-settlement/README.md": {
+      "after": {
+        "bytes": 10626,
+        "mode": 420,
+        "sha256": "ac7dfce774ca7d00c6859aa617539c00fce60e1beae8ff8ff5408e4bc57588fb"
+      },
+      "before": {
+        "bytes": 10626,
+        "mode": 384,
+        "sha256": "ac7dfce774ca7d00c6859aa617539c00fce60e1beae8ff8ff5408e4bc57588fb"
+      }
+    },
+    "trillionnium/crates/trnm-state-import/README.md": {
+      "after": {
+        "bytes": 963,
+        "mode": 420,
+        "sha256": "68184fd1fe3e0b2b6065fcc5fbd5fe7d07cabb2f76965d037f49362103e89bdf"
+      },
+      "before": {
+        "bytes": 963,
+        "mode": 384,
+        "sha256": "68184fd1fe3e0b2b6065fcc5fbd5fe7d07cabb2f76965d037f49362103e89bdf"
+      }
+    },
+    "trillionnium/crates/trnm-task-kernel/README.md": {
+      "after": {
+        "bytes": 743,
+        "mode": 420,
+        "sha256": "d8d4b499a671273942f23cb3148c794fdb2faa3027c097c36cc682c8a527520b"
+      },
+      "before": {
+        "bytes": 743,
+        "mode": 384,
+        "sha256": "d8d4b499a671273942f23cb3148c794fdb2faa3027c097c36cc682c8a527520b"
+      }
+    },
+    "trillionnium/crates/trnm-transport/README.md": {
+      "after": {
+        "bytes": 889,
+        "mode": 420,
+        "sha256": "c34b0de03038a47259b43d985130b205d873908ca1e9eb889146990fb5f5a99b"
+      },
+      "before": {
+        "bytes": 889,
+        "mode": 384,
+        "sha256": "c34b0de03038a47259b43d985130b205d873908ca1e9eb889146990fb5f5a99b"
+      }
+    },
+    "trillionnium/crates/trnm-verification-profiles/README.md": {
+      "after": {
+        "bytes": 585,
+        "mode": 420,
+        "sha256": "d191104dda6f7b9020d8780beaea468ab6242b6c6c798570fc1e2e695d4107e4"
+      },
+      "before": {
+        "bytes": 585,
+        "mode": 384,
+        "sha256": "d191104dda6f7b9020d8780beaea468ab6242b6c6c798570fc1e2e695d4107e4"
+      }
+    }
+  },
+  "source_count": 5470,
+  "source_map_identity": {
+    "bytes": 969626,
+    "sha256": "e1c2c420761c28b4599e66192f786571367fc40f5e09aceffeb315e5ec6583ad"
+  },
+  "status": "PASS_CANONICAL_CURRENT_NODE_INPUTS",
+  "whole_node_qualified": false
+}

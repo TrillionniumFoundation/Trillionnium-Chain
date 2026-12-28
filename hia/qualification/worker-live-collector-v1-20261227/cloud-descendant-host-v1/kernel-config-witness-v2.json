@@ -1,0 +1,21 @@
+{
+  "path": "/proc/config.gz",
+  "raw_bytes": 20774,
+  "raw_sha256": "bb03e5c286f7e6ea50f6fdd8de5ae10ac1718e1ff60ab471fd54ef00ca468e0d",
+  "decoded_bytes": 89937,
+  "decoded_sha256": "c324a2a3a3a7ad9256daaa90c653ca0596db7eab2ccee3254377b2f984ecb264",
+  "selected_configuration_lines": [
+    "CONFIG_NAMESPACES=y",
+    "CONFIG_PID_NS=y",
+    "# CONFIG_CHECKPOINT_RESTORE is not set",
+    "CONFIG_PROC_FS=y",
+    "CONFIG_PROC_PID_ARCH_STATUS=y",
+    "# CONFIG_PROC_CHILDREN is not set"
+  ],
+  "raw_file": {
+    "path": "/home/agent/collector-owned-child-probe-v2/kernel-config.gz",
+    "bytes": 20774,
+    "sha256": "bb03e5c286f7e6ea50f6fdd8de5ae10ac1718e1ff60ab471fd54ef00ca468e0d",
+    "mode": 420
+  }
+}

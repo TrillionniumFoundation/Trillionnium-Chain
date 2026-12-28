@@ -1,0 +1,100 @@
+{
+  "artifacts": {
+    "flush_bounded_runtime": {
+      "bytes": 9243584,
+      "mode": 448,
+      "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/all-five/flush_bounded_runtime.elf",
+      "sha256": "5deadecf3b772ea27a5405c3182bf2ba87bfb0d139a83db8ac5a8b277773ba53"
+    },
+    "private_submit_stdio": {
+      "bytes": 11118240,
+      "mode": 448,
+      "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/all-five/private_submit_stdio.elf",
+      "sha256": "8e5e90ff96f47ac9108d2b34a85632fcfe0c5de0ee3f992a68c2dbd5db7fcd67"
+    },
+    "unit": {
+      "bytes": 37805712,
+      "mode": 448,
+      "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/all-five/unit.elf",
+      "sha256": "9b508203b98a1461fbeb807ad79077c762e4d13b97c446b024968f342a40128d"
+    },
+    "worker": {
+      "bytes": 29792856,
+      "mode": 448,
+      "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/all-five/worker.elf",
+      "sha256": "ba58a3488cc5afa2fee70ac681bcff1f052983c8713261fb039831b6a5865b22"
+    }
+  },
+  "build_evidence": {
+    "capsule": {
+      "bytes": 10321124,
+      "path": "/home/qian/chain-hia-c5bb-qualification-r1/worker-all-five-final44-artifacts-r1.tar.xz",
+      "sha256": "cf8b09e4f9306c42f88624554e492a77ca037735b6d7015f09b749e0bd8ba905"
+    },
+    "compilation_seconds": 9.084662011999171,
+    "compiler_inputs": {
+      "bytes": 126356,
+      "mode": 384,
+      "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/all-five/compiler-inputs.json",
+      "sha256": "b488cbf4619d4831b3bf4d7199ec0f0c4690f2315b59120b9652429ed1816b06"
+    },
+    "dynamic_libraries": {
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": {
+        "bytes": 236616,
+        "mode": 493,
+        "sha256": "f71b2e91eeb83b69f3ab1b68cb85e1092fcf7c722782f26c4621e6b4d1e0c978"
+      },
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+        "bytes": 2125328,
+        "mode": 493,
+        "sha256": "18840a43bdeaf17ca5ff5d8f05c1faf72eba59697d0f272594fd35aa6d3a8e8a"
+      },
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+        "bytes": 183024,
+        "mode": 420,
+        "sha256": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f"
+      }
+    },
+    "loader_environment": {
+      "LD_AUDIT": null,
+      "LD_LIBRARY_PATH": null,
+      "LD_PRELOAD": null
+    },
+    "manifest": {
+      "bytes": 12581,
+      "mode": 384,
+      "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/all-five/manifest.json",
+      "sha256": "f33e19b08f0cd5107376aa54260ee3872d74765488dea910360f5e109559d16e"
+    },
+    "runtime_runner": {
+      "bytes": 9906,
+      "mode": 420,
+      "path": "/home/qian/chain-hia-c5bb-qualification-r1/run_complete_worker_runtime_r1.py",
+      "sha256": "0fb46571571b2fc8953b99f72e32deced257931b42bbe0a1bc81d8d6fe12c148"
+    },
+    "runtime_runner_origin_sha256": "282fb91a394db4f3439419b823e37d0b73f2f06465ee6b108351fa1183083c67"
+  },
+  "cargo_bin_exe": "/home/alex/chain-hia-c5bb-qualification-r1/cargo-target/debug/trnm-worker-agent",
+  "cwd": "/home/alex/chain-hia-c5bb-collector-v1-20261227/trillionnium/crates/trnm-worker-agent",
+  "mode_budget_seconds": 1200,
+  "previous_worker": {
+    "bytes": 29691184,
+    "mode": 448,
+    "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/collector/worker.elf",
+    "sha256": "288f2467fb94481c0c7144be4103ee037c2c17d30a99703c602b5ba5f06efdfb"
+  },
+  "profile": "all-five",
+  "runtime_environment": {
+    "TRNM_WORKER_COLLECTOR_PROFILE": "selfhost",
+    "TRNM_WORKER_GROUP_SIGNAL_PROFILE": "selfhost",
+    "TRNM_WORKER_PIDFD_PROFILE": "selfhost",
+    "TRNM_WORKER_PIPE_DRAIN_PROFILE": "selfhost",
+    "TRNM_WORKER_WAITID_PROFILE": "selfhost"
+  },
+  "schema": "trnm.worker-cloud-execution-request.v1",
+  "source_phase": {
+    "final_source_identity_recheck_required": true,
+    "label": "corrected x64 final44 before ARM23 and Node18 final sync",
+    "source_snapshot_sha256": "42037f9e9095c71a8270f8e74eaafe8b1d06a0046f3bad8fe911a91aae5aee5c"
+  }
+}

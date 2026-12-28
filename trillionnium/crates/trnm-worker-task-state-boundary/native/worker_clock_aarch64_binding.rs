@@ -4,7 +4,7 @@ pub const PROFILE: &str = "aarch64-direct";
 pub const TOOLCHAIN_COMMIT: &str = "62649f3b05e84ef1309837de52958ca6df8fb923";
 pub const OBJECT_COUNT: usize = 2;
 pub const MANIFEST_BYTES: usize = 25201;
-pub const MANIFEST_SHA256: &str = "d76f2b83488d5e8113e33ae4c424853c3b9820fce3327453c3abea340900f176";
+pub const MANIFEST_SHA256: &str = "93dc8de072be390efc27121c034eef0f10a2521a86cbe1322b4506eb4dffd32d";
 pub const ARCHIVE_HEX_BYTES: usize = 21579;
 pub const ARCHIVE_HEX_SHA256: &str = "bbb4a15e98d4563cc096417838838da9a18c9ae1513f882a49bfdbf2ec7da941";
 pub const ARCHIVE_BYTES: usize = 10678;
@@ -33,8 +33,8 @@ pub const SOURCES: &[(&str, usize, u32, &str)] = &[
     ("hia/tools/toolchain.py", 14370, 0o644, "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"),
     ("trillionnium/Cargo.lock", 42774, 0o644, "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"),
     ("trillionnium/Cargo.toml", 2366, 0o644, "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"),
-    ("trillionnium/crates/trnm-worker-agent/Cargo.toml", 2428, 0o644, "14595cd73d659c15457feafd8067462d630715d802b93d65a17bb16538021f31"),
-    ("trillionnium/crates/trnm-worker-agent/build.rs", 25608, 0o644, "6ce00890a66a90ca002a3b70dd28d77876b94a8ff3630e3ab859e7a579cae35d"),
+    ("trillionnium/crates/trnm-worker-agent/Cargo.toml", 2460, 0o644, "34fb52455e6b5339169ec0a170e3c071f0437a22148c35746435a1ea81af8bf0"),
+    ("trillionnium/crates/trnm-worker-agent/build.rs", 26086, 0o644, "1ee00aecca2cf925697ab9222dda812ecf5d36917f77d700cb3de544149af716"),
     ("trillionnium/crates/trnm-worker-agent/src/main.rs", 80037, 0o644, "1b0a416638d9858a7f2f92bee67fbd595c68bcfa0a495b1af838c9db9c14e18d"),
     ("trillionnium/crates/trnm-worker-agent/src/tests_clock.rs", 1289, 0o644, "133da75bc0bf89ca294f670c1f957cd50d6cf50c86e98b63047924ad0dd3e281"),
     ("trillionnium/crates/trnm-worker-agent/src/tests_numeric_config.rs", 4989, 0o644, "4ddcab60d5bb0d7f0a884df9343ee3b98dfb487f8373974d1449b3c5a5624c16"),

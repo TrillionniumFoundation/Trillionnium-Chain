@@ -7,8 +7,8 @@
   "fallback_used": false,
   "leaf": {
     "bounded_reference_receipt": {
-      "bytes": 10890,
-      "sha256": "8478cae311dcb7956376271cdc8453732e717f10d3ac80fafe199519f5b2f579"
+      "bytes": 10933,
+      "sha256": "2c8057df8eb8a9cd8f37d187729538372409ed4806f892ff23f11a6d701b64a1"
     },
     "native_owner": {
       "complete_function_partition": true,
@@ -399,8 +399,8 @@
       "sha256": "788ea589e7450cf710de773679da18c76e177c93c639190cfadaf7daeba48211"
     },
     "receipt": {
-      "bytes": 27693,
-      "sha256": "45b26e31d848aa511d6177374caecdd605950582b41207d5fe7d3b020baac869"
+      "bytes": 27736,
+      "sha256": "82695043fe5d5e4bb418e0018fd2e164d5f3968bea63b88c8d5d97a76349b2e9"
     },
     "source": "hia/src/worker_agent/shell_program.hepta",
     "source_identity": {
@@ -630,19 +630,19 @@
   "native_tests": [
     {
       "executable": {
-        "bytes": 6983040,
-        "sha256": "3f8caf7adcd2cec486f83dd0c3a7e19987ddc99eadfae9ab17b1c25f78e3d280"
+        "bytes": 6983024,
+        "sha256": "858f2d8e1f864f80458f5c6ecd180a1cdc24e09ff6f3a20890de8105c7a2804d"
       },
       "harness": "hia/tests/rust_worker_shell_program_native.rs",
       "stdout": {
         "bytes": 359,
-        "sha256": "b6fd0a8cbec76302d5dd9d922836a0596925efdcaf20ca2ff36dddf6cdbd89cf"
+        "sha256": "a8d575c346f3897ea5b39c73f798300a6c67751358fb310a30751543cc891d3e"
       }
     },
     {
       "executable": {
-        "bytes": 6978288,
-        "sha256": "f1d5bf091d6c92c3fe628e4a5ca350f537f118ebd74738fe62450d3694e4e83b"
+        "bytes": 6978296,
+        "sha256": "5dd8d8ecb8c354d348c1f22ee99d5d037605411f953d997c886211a0e01ead0b"
       },
       "harness": "hia/tests/rust_worker_shell_profiles_coexist.rs",
       "stdout": {
@@ -653,8 +653,8 @@
   ],
   "path_comparison_test_only": {
     "bounded_reference_receipt": {
-      "bytes": 10889,
-      "sha256": "b6acc4be08cf31beb4528e9b707f0c977daf73925aa40a4046ce8bad4bd2c034"
+      "bytes": 10932,
+      "sha256": "48dc01119325952e1f5cd90b4259ba3531cb76dac380e09b0cda2c6402af8d19"
     },
     "native_owner": {
       "complete_function_partition": true,
@@ -735,8 +735,8 @@
       "sha256": "77d1af612ebe6b7fc2844ee01323c2063f4e2198815d2997c8ea6ced5fbf2bdd"
     },
     "receipt": {
-      "bytes": 22316,
-      "sha256": "ef37025324982729c4794903e30734b44bd05445b01d0ae7feccb60f4778ea03"
+      "bytes": 22359,
+      "sha256": "5a7b6911227a898e5ffe17b6ab811b222bd2f367313ce4eaad30986123838b57"
     },
     "source": "hia/src/worker_agent/shell_program_classification.hepta",
     "source_identity": {
@@ -1084,14 +1084,14 @@
       "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
     },
     "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
-      "bytes": 2428,
+      "bytes": 2460,
       "mode": 420,
-      "sha256": "14595cd73d659c15457feafd8067462d630715d802b93d65a17bb16538021f31"
+      "sha256": "34fb52455e6b5339169ec0a170e3c071f0437a22148c35746435a1ea81af8bf0"
     },
     "trillionnium/crates/trnm-worker-agent/build.rs": {
-      "bytes": 25608,
+      "bytes": 26086,
       "mode": 420,
-      "sha256": "6ce00890a66a90ca002a3b70dd28d77876b94a8ff3630e3ab859e7a579cae35d"
+      "sha256": "1ee00aecca2cf925697ab9222dda812ecf5d36917f77d700cb3de544149af716"
     },
     "trillionnium/crates/trnm-worker-agent/src/main.rs": {
       "bytes": 80037,

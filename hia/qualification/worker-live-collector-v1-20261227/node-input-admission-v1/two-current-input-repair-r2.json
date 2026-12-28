@@ -1,0 +1,37 @@
+{
+  "cargo_executed": false,
+  "count": 2,
+  "native_emission_executed": false,
+  "prior_failure_preserved": true,
+  "protected_worker_paths_touched": 0,
+  "replaced": {
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "after": {
+        "bytes": 964107,
+        "mode": 420,
+        "sha256": "edabf9da301fd9fa198acbcc7636636a10c1db1ba048b8d7eaa3641246646606"
+      },
+      "before": {
+        "bytes": 964107,
+        "mode": 384,
+        "sha256": "c2624057e48ef534619d48f2a44012b1a49656e249432af3f484a2de94ea12d7"
+      },
+      "source_kind": "frozen current primary"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_db_metadata_statx_selfhost.hex": {
+      "after": {
+        "bytes": 46793,
+        "mode": 420,
+        "sha256": "4c1df8801b6b4efd4d788f261d9527bf21bc554b750039964c3408d9f89e86e1"
+      },
+      "before": {
+        "bytes": 0,
+        "mode": 384,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source_kind": "frozen current primary"
+    }
+  },
+  "schema": "trnm.node-frozen-two-input-repair.v2",
+  "status": "PASS_TWO_CURRENT_INPUTS_RESTORED"
+}

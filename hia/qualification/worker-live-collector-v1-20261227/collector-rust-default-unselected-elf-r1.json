@@ -1,0 +1,30 @@
+{
+  "actual_native_hia_text": {
+    "bytes": 10347,
+    "sha256": "bbc7d5e32ea7eefb8e0c6960afe457e6c16a400e63810531ae97a7b8682797c6"
+  },
+  "artifacts": {
+    "unit": {
+      "artifact": {
+        "bytes": 37093032,
+        "sha256": "5994278d5fa6a3fe577ada9fd83939b41df44864e6c8512e9a767b87acf1357b"
+      },
+      "complete_hia_text_occurrences": 0,
+      "defined_collector_entry_or_bridge": false
+    },
+    "worker": {
+      "artifact": {
+        "bytes": 29646008,
+        "sha256": "f386ff0b90e5dce9f01561dd82ef3e1993d781d3dfdd36d437d1fc863f2eb672"
+      },
+      "complete_hia_text_occurrences": 0,
+      "defined_collector_entry_or_bridge": false
+    }
+  },
+  "profile": "default",
+  "runtime_qualified": false,
+  "schema": "trnm.worker-collector-unselected-elf-control.v1",
+  "source_phase": "x64-final44-before-ARM23-and-Node18",
+  "source_selection_mutated": false,
+  "status": "PASS_NO_UNSELECTED_COLLECTOR_LINKAGE"
+}

@@ -1,0 +1,56 @@
+{
+  "changed_files": [
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json"
+  ],
+  "native_execution_on_published_metadata": false,
+  "published_inputs": {
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_binding.rs": {
+      "bytes": 40958,
+      "mode": 420,
+      "sha256": "e6c359070954ff6707610f1db7a6da4343c44fabef5ca5cdf3375e381c30b81f"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_direct.hex": {
+      "bytes": 745563,
+      "mode": 420,
+      "sha256": "98d4f3ffae657b4aa02b7a50ed577113d81d944171700dedc4efd96433155b6d"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_sections.ld": {
+      "bytes": 893,
+      "mode": 420,
+      "sha256": "eec0ca9548584ab91b14a32f9c170ba42d634fcf7ecb67856ee0b67e7e25a2b9"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json": {
+      "bytes": 65074,
+      "mode": 420,
+      "sha256": "cbacc0aceb0fd133026aa28cf51fed87404674eacd1f62b302b6f785ea1bfdbd"
+    }
+  },
+  "published_phase": "after-generated-carrier-publication",
+  "qualified_archive_and_linker_bytes_preserved": true,
+  "qualified_inputs": {
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_binding.rs": {
+      "bytes": 12112,
+      "mode": 420,
+      "sha256": "d85f704eae57ba2999584b7a689d1ad2560fe118f417a76f795a1e47517eb6f8"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_direct.hex": {
+      "bytes": 745563,
+      "mode": 420,
+      "sha256": "98d4f3ffae657b4aa02b7a50ed577113d81d944171700dedc4efd96433155b6d"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_sections.ld": {
+      "bytes": 893,
+      "mode": 420,
+      "sha256": "eec0ca9548584ab91b14a32f9c170ba42d634fcf7ecb67856ee0b67e7e25a2b9"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json": {
+      "bytes": 22310,
+      "mode": 420,
+      "sha256": "f5a68a0f12f69ff616bfed194051f5a09d8e408818ddf406f29c2baff1d9f6ed"
+    }
+  },
+  "qualified_phase": "before-generated-carrier-publication",
+  "qualified_source_maps_preserved": true,
+  "schema": "trnm.worker-current-arm-generated-dependency-transition.v1"
+}

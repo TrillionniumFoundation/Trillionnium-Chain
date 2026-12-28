@@ -1,0 +1,27 @@
+{
+  "complete_hia_text": {
+    "bytes": 10347,
+    "sha256": "bbc7d5e32ea7eefb8e0c6960afe457e6c16a400e63810531ae97a7b8682797c6"
+  },
+  "defined_collector_entries": [],
+  "defined_worker_collector_bridges": [],
+  "executable": {
+    "bytes": 37097104,
+    "mode": 448,
+    "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/feature-only/unit.elf",
+    "sha256": "0c288ceca0a49d2195d040a46bdc2dee7ee0c5fa5fa9118d260d4eb01556b204"
+  },
+  "full_hia_text_occurrences_in_file": 0,
+  "full_hia_text_occurrences_in_text": 0,
+  "native_execution_inferred": false,
+  "object": {
+    "bytes": 10960,
+    "mode": 420,
+    "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/feature-only/collector-step.o",
+    "sha256": "db38071abfad791fa82c54e178f30c6b4a39ae85431c46869d3fa4d8c5b80942"
+  },
+  "rust_symbol_count": 1094,
+  "schema": "trnm.collector-feature-only-absence.v1",
+  "status": "PASS_COLLECTOR_ABSENT",
+  "whole_worker_qualified": false
+}

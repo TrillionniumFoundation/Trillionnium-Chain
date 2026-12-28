@@ -1,0 +1,339 @@
+{
+  "added": {
+    ".github/workflows/cpq1-full-content.yml": {
+      "bytes": 9040,
+      "git_blob": "1ec780ecc562013a1e4d9f90eaed931acc5fded7",
+      "mode": 420,
+      "sha256": "50bb1d7e005aae32ee6c7c496b1ad19ba440c52b368008a5d5a2df950e4a6018"
+    },
+    ".github/workflows/hia-checkpoint-tile-quantize-native-arm-replay.yml": {
+      "bytes": 5315,
+      "git_blob": "a3e829c77ca4bbb10066787ff89fd1c16e089e11",
+      "mode": 420,
+      "sha256": "a222d78ba0353e01f660d256ac33da2d6a686e62036b59a723375385d28dfbcf"
+    },
+    ".github/workflows/hia-current-cargo-graph-v56.yml": {
+      "bytes": 7526,
+      "git_blob": "6756e3653fab6812d8a0b9aaee07c3aea826935b",
+      "mode": 420,
+      "sha256": "c4726ff7802e4b90f2b4d24efb133b64d486c067dea6d606d057b307d361f979"
+    },
+    ".github/workflows/hia-m00-market-reputation-archived-object-physical-arm64-push-v1.yml": {
+      "bytes": 5023,
+      "git_blob": "5c136e336cfe2d462f1bf5c487bfd1b124eef52e",
+      "mode": 420,
+      "sha256": "c10cb190a19d36d283845ee237c5042d165915c997c0aa1909aaae9e0c0415c2"
+    },
+    ".github/workflows/hia-m00-market-reputation-native-replay.yml": {
+      "bytes": 4509,
+      "git_blob": "9a21f317e2f852ebecc10c03b35cd08ed9dc63a0",
+      "mode": 420,
+      "sha256": "8901eb0abf9877172109b3ab2a25fe73c356950089c4b5390672a34d31b05cbc"
+    },
+    ".github/workflows/hia-m05-qos-native-replay.yml": {
+      "bytes": 4469,
+      "git_blob": "e0b13db828e14ce1fd710207082d5db1e330da60",
+      "mode": 420,
+      "sha256": "2d002d60cf9c10973ad7dbda1e613d893b05c4a6948c50bce7fdf5bc0dbadd57"
+    },
+    ".github/workflows/hia-request-status-scalar-native-arm-replay.yml": {
+      "bytes": 6950,
+      "git_blob": "f21800870539ca66e6567dd327c771c62897ba03",
+      "mode": 420,
+      "sha256": "03626e4fc376a035a0436c46ac65f28eea6cfe5c4a375c4de0fae301ce380fb3"
+    },
+    ".github/workflows/hia-socket-native-replay.yml": {
+      "bytes": 5275,
+      "git_blob": "01ecb47e77d2d2b5d946c644fff8c075360d1025",
+      "mode": 420,
+      "sha256": "2919014fd47e8bea4b37df285dd639bb0b3980f5957039318f83384beca1e2e5"
+    },
+    ".github/workflows/hia-socket-timeout-native-replay.yml": {
+      "bytes": 4555,
+      "git_blob": "c1396e7d7d0f2f3cd3ad7936a94f46204de1625f",
+      "mode": 420,
+      "sha256": "02b1db123708477ab0c2e063b37878f51ea6985a8fbbe395d1f53b4562695543"
+    },
+    ".github/workflows/hia-sqlite-reserve-growth-native-replay.yml": {
+      "bytes": 4328,
+      "git_blob": "7678120b25a05b7ca4f2e2e99d13503a118a6cdd",
+      "mode": 420,
+      "sha256": "9a077b52b886494151d6929dbe60491514a1111613f64dc73b2279e05094b5b6"
+    },
+    ".github/workflows/pon-baseline-diagnostic-readback.yml": {
+      "bytes": 31508,
+      "git_blob": "87b6edad4e5a828ee76ee983d1b911e827624ab2",
+      "mode": 420,
+      "sha256": "3c0b3fea715f7677d05ffd87d7c7948d3dfcff107dd123be017496b4198d0c10"
+    },
+    ".github/workflows/pon-branch-encoding-acceptance.yml": {
+      "bytes": 20763,
+      "git_blob": "1374661d5ee5059b10cb393576056937f35b3c44",
+      "mode": 420,
+      "sha256": "dd0e5a7c9f5224d86f784027c08b70c7aa1f0373ae6edc98c0e3f156c13c08ee"
+    }
+  },
+  "already_present": {},
+  "cargo_executed": false,
+  "commands": {
+    "actual-head": {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "90eacdadd1f6635ccc7e60fcda10a29efc5512826080bc56b099bac2f524f712"
+      }
+    },
+    "actual-tree": {
+      "argv": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "e4ac30788ab2a9f9e3d7d42ef3dae6e65a05d2f9"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 8383282,
+        "sha256": "19ac4137962f9759a958ebbe2ff6a4e8b1754f34823bc2a75c52d50cd8817bb3"
+      }
+    },
+    "blob-0": {
+      "argv": [
+        "git",
+        "cat-file",
+        "blob",
+        "1ec780ecc562013a1e4d9f90eaed931acc5fded7"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 9040,
+        "sha256": "50bb1d7e005aae32ee6c7c496b1ad19ba440c52b368008a5d5a2df950e4a6018"
+      }
+    },
+    "blob-1": {
+      "argv": [
+        "git",
+        "cat-file",
+        "blob",
+        "a3e829c77ca4bbb10066787ff89fd1c16e089e11"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 5315,
+        "sha256": "a222d78ba0353e01f660d256ac33da2d6a686e62036b59a723375385d28dfbcf"
+      }
+    },
+    "blob-10": {
+      "argv": [
+        "git",
+        "cat-file",
+        "blob",
+        "87b6edad4e5a828ee76ee983d1b911e827624ab2"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 31508,
+        "sha256": "3c0b3fea715f7677d05ffd87d7c7948d3dfcff107dd123be017496b4198d0c10"
+      }
+    },
+    "blob-11": {
+      "argv": [
+        "git",
+        "cat-file",
+        "blob",
+        "1374661d5ee5059b10cb393576056937f35b3c44"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 20763,
+        "sha256": "dd0e5a7c9f5224d86f784027c08b70c7aa1f0373ae6edc98c0e3f156c13c08ee"
+      }
+    },
+    "blob-2": {
+      "argv": [
+        "git",
+        "cat-file",
+        "blob",
+        "6756e3653fab6812d8a0b9aaee07c3aea826935b"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 7526,
+        "sha256": "c4726ff7802e4b90f2b4d24efb133b64d486c067dea6d606d057b307d361f979"
+      }
+    },
+    "blob-3": {
+      "argv": [
+        "git",
+        "cat-file",
+        "blob",
+        "5c136e336cfe2d462f1bf5c487bfd1b124eef52e"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 5023,
+        "sha256": "c10cb190a19d36d283845ee237c5042d165915c997c0aa1909aaae9e0c0415c2"
+      }
+    },
+    "blob-4": {
+      "argv": [
+        "git",
+        "cat-file",
+        "blob",
+        "9a21f317e2f852ebecc10c03b35cd08ed9dc63a0"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4509,
+        "sha256": "8901eb0abf9877172109b3ab2a25fe73c356950089c4b5390672a34d31b05cbc"
+      }
+    },
+    "blob-5": {
+      "argv": [
+        "git",
+        "cat-file",
+        "blob",
+        "e0b13db828e14ce1fd710207082d5db1e330da60"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4469,
+        "sha256": "2d002d60cf9c10973ad7dbda1e613d893b05c4a6948c50bce7fdf5bc0dbadd57"
+      }
+    },
+    "blob-6": {
+      "argv": [
+        "git",
+        "cat-file",
+        "blob",
+        "f21800870539ca66e6567dd327c771c62897ba03"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 6950,
+        "sha256": "03626e4fc376a035a0436c46ac65f28eea6cfe5c4a375c4de0fae301ce380fb3"
+      }
+    },
+    "blob-7": {
+      "argv": [
+        "git",
+        "cat-file",
+        "blob",
+        "01ecb47e77d2d2b5d946c644fff8c075360d1025"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 5275,
+        "sha256": "2919014fd47e8bea4b37df285dd639bb0b3980f5957039318f83384beca1e2e5"
+      }
+    },
+    "blob-8": {
+      "argv": [
+        "git",
+        "cat-file",
+        "blob",
+        "c1396e7d7d0f2f3cd3ad7936a94f46204de1625f"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4555,
+        "sha256": "02b1db123708477ab0c2e063b37878f51ea6985a8fbbe395d1f53b4562695543"
+      }
+    },
+    "blob-9": {
+      "argv": [
+        "git",
+        "cat-file",
+        "blob",
+        "7678120b25a05b7ca4f2e2e99d13503a118a6cdd"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4328,
+        "sha256": "9a077b52b886494151d6929dbe60491514a1111613f64dc73b2279e05094b5b6"
+      }
+    },
+    "preflight-before": {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 172,
+        "sha256": "e4d4abf2a549ee1f5b98c9471b91786054ff8bd26b32174a94c00eb2ac3fb153"
+      }
+    }
+  },
+  "error": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-c5bb-node-remaining-hydrate-r2.py\", line 98, in <module>\n    raw = command('blob-' + str(index), ['git', 'cat-file', 'blob', pin['git_blob']])\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/chain-hia-c5bb-node-remaining-hydrate-r2.py\", line 47, in command\n    observed = subprocess.run(argv, cwd=ROOT, capture_output=True, timeout=limit)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 550, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1209, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 2116, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/usr/lib/python3.12/subprocess.py\", line 1253, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['git', 'cat-file', 'blob', 'd5e3120c3db241df2a8f8683e8970dc5d10e5158']' timed out after 120 seconds\n",
+  "schema": "trnm.c5bb.node-remaining-hydration-admission.v2",
+  "six_native_archives_emitted": false,
+  "status": "FAIL",
+  "whole_node_qualified": false
+}

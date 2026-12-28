@@ -1,0 +1,127 @@
+name: HIA Worker live collector
+on:
+  push:
+    branches: [feature/chain-hia-native]
+    paths:
+      - .github/workflows/hia-worker-live-collector.yml
+      - hia/platform/worker_collector_v1/**
+      - hia/platform/worker_collector_source_v1/**
+      - hia/platform/worker_pipe_borrowed_v1/**
+      - hia/platform/worker_waitid_v1/**
+      - hia/platform/worker_pidfd_v1/**
+      - hia/platform/worker_group_signal_v1/**
+      - hia/tests/test_worker_collector_live.py
+      - hia/tests/c_worker_collector_live.c
+      - hia/tests/native_support.py
+      - hia/tools/toolchain.py
+      - hia/toolchain.lock.json
+      - hia/components.json
+      - trillionnium/crates/trnm-worker-agent/**
+      - trillionnium/Cargo.toml
+      - trillionnium/Cargo.lock
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hia-worker-live-collector-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  ordinary-worker:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [default, feature-only, collector, all-five]
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      CARGO_TERM_COLOR: never
+      LC_ALL: C
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: chain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /config/
+            /scripts/
+            /trillionnium/
+            /hia/
+            !/hia/qualification/
+            /docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /hepta/
+            /tools/
+            /tests/
+            /examples/hia_bootstrap/
+            /docs/*.json
+            /docs/*.md
+            /pyproject.toml
+            /setup.py
+      - name: Bind exact source and native toolchain
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(uname -sm)" = "Linux x86_64"
+          git switch --create feature/chain-hia-live-collector-check "$GITHUB_SHA"
+          bash scripts/project-preflight.sh
+          rustup toolchain install 1.95.0 --profile minimal --component clippy,rustfmt
+          mkdir -p "$RUNNER_TEMP/collector-observations"
+          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          printf 'HIA_NATIVE_COMPILER=%s/collector-bootstrap/native-compiler\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'HIA_NATIVE_COMPILER_SHA256=87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54\n' >> "$GITHUB_ENV"
+      - name: Reproduce the pinned native compiler and live HIA consumers
+        run: |
+          set -euo pipefail
+          python3 -B hia/tools/bootstrap.py --output "$RUNNER_TEMP/collector-bootstrap" | tee "$RUNNER_TEMP/collector-observations/bootstrap.json"
+          python3 -B -m unittest hia.tests.test_worker_collector_live -v 2>&1 | tee "$RUNNER_TEMP/collector-observations/native-tests.log"
+      - name: Select the explicit ordinary Worker profile
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          case "$PROFILE" in
+            default) printf 'WORKER_FEATURES=\n' >> "$GITHUB_ENV" ;;
+            feature-only) printf 'WORKER_FEATURES=worker-collector-candidate\n' >> "$GITHUB_ENV" ;;
+            collector)
+              printf 'WORKER_FEATURES=worker-collector-candidate\nTRNM_WORKER_COLLECTOR_PROFILE=selfhost\n' >> "$GITHUB_ENV" ;;
+            all-five)
+              printf 'WORKER_FEATURES=worker-collector-candidate,worker-pipe-drain-candidate,worker-waitid-candidate,worker-pidfd-candidate,worker-group-signal-candidate\n' >> "$GITHUB_ENV"
+              printf '%s\n' TRNM_WORKER_COLLECTOR_PROFILE=selfhost TRNM_WORKER_PIPE_DRAIN_PROFILE=selfhost TRNM_WORKER_WAITID_PROFILE=selfhost TRNM_WORKER_PIDFD_PROFILE=selfhost TRNM_WORKER_GROUP_SIGNAL_PROFILE=selfhost >> "$GITHUB_ENV" ;;
+            *) exit 2 ;;
+          esac
+      - name: Run the complete ordinary Worker crate and strict linting
+        run: |
+          set -euo pipefail
+          args=()
+          if test -n "$WORKER_FEATURES"; then args+=(--features "$WORKER_FEATURES"); fi
+          # Existing Worker qualification serializes outer tests; internal
+          # concurrency and all journal/process deadlines remain unchanged.
+          timeout 1200 cargo +1.95.0 test --manifest-path trillionnium/Cargo.toml --locked -p trnm-worker-agent --all-targets "${args[@]}" -- --test-threads=1 2>&1 | tee "$RUNNER_TEMP/collector-observations/worker-tests.log"
+          cargo +1.95.0 clippy --manifest-path trillionnium/Cargo.toml --locked -p trnm-worker-agent --all-targets "${args[@]}" -- -D warnings 2>&1 | tee "$RUNNER_TEMP/collector-observations/clippy.log"
+          git diff --exit-code
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: worker-live-collector-${{ matrix.profile }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/collector-observations/
+          if-no-files-found: error
+          retention-days: 7

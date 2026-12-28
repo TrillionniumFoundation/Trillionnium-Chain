@@ -22031,3 +22031,31 @@ original native reader tests, seven selected Cargo cases, exact source interval
 readback, and the current formatting checks are separate recorded results.
 Historical versioned source-correspondence documents retain their original
 identities. Only the current aggregate source pins advance with this source.
+
+
+## 2026-12-27 ordinary Worker live collector continuation
+
+The next implementation starts from canonical HIA commit
+`e4ac30788ab2a9f9e3d7d42ef3dae6e65a05d2f9`. The original ordinary Worker
+loop still selects collection order around its existing HIA pipe, waitid,
+pidfd and group-signal components. A genuine HIA continuation now owns that
+live phase selection through the explicit `worker-collector-candidate` feature
+and `TRNM_WORKER_COLLECTOR_PROFILE=selfhost` profile.
+
+Each native transition requests one actual operation. The caller supplies the
+result of that operation before the next native transition. Deadline checking
+precedes stdout and stderr drains; NOWAIT observation preserves the unreaped
+leader; EINTR returns directly to the next deadline check. Completion requires
+leader termination and both pipe EOFs. Idle sleep retains the original minimum
+of one millisecond and the saturating remaining deadline, including the full
+Rust Duration domain. The existing owners retain allocations, descriptors,
+process cleanup and error propagation.
+
+The current source, locked compiler, original Worker tests and source-bound
+static archive are the acceptance inputs. Independent native tests exercise
+real dual-stream processes, timeout and sleep, invalid ABI frames, and exact
+duration boundaries. The ordinary default and selected collector builds must
+use the same final source. Existing process profiles require fresh publication
+when their bound caller or Cargo inputs change. All nine global gates and all
+original package-retirement decisions remain open until their own conditions
+are satisfied. Executed outcomes are recorded separately from this work plan.

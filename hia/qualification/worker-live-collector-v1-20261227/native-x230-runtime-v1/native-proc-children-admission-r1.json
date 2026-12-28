@@ -1,0 +1,29 @@
+{
+  "observations": [
+    {
+      "child_live": true,
+      "children_bytes": "2624391 ",
+      "owned_child": 2624391,
+      "owned_child_visible": true,
+      "status": "PASS",
+      "task_live_after": true,
+      "task_live_before": true,
+      "thread": "main",
+      "tid": 2624386
+    },
+    {
+      "child_live": true,
+      "children_bytes": "2624393 ",
+      "owned_child": 2624393,
+      "owned_child_visible": true,
+      "status": "PASS",
+      "task_live_after": true,
+      "task_live_before": true,
+      "thread": "additional-live-thread",
+      "tid": 2624392
+    }
+  ],
+  "original_worker_tests_executed": false,
+  "schema": "trnm.worker-native-live-thread-children-admission.v1",
+  "status": "PASS"
+}

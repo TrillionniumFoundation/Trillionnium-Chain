@@ -1,0 +1,77 @@
+{
+  "all_tests_unfiltered": true,
+  "commands": [
+    {
+      "name": "unit-list",
+      "returncode": 0,
+      "seconds": 0.018347266001001117,
+      "summary": null
+    },
+    {
+      "name": "flush_bounded_runtime-list",
+      "returncode": 0,
+      "seconds": 0.00829581300058635,
+      "summary": null
+    },
+    {
+      "name": "private_submit_stdio-list",
+      "returncode": 0,
+      "seconds": 0.0027207990005990723,
+      "summary": null
+    },
+    {
+      "name": "unit-complete",
+      "returncode": 101,
+      "seconds": 82.59534982600053,
+      "summary": [
+        "FAILED",
+        "378",
+        "42",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "flush_bounded_runtime-complete",
+      "returncode": 101,
+      "seconds": 4.35625266399984,
+      "summary": [
+        "FAILED",
+        "4",
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "private_submit_stdio-complete",
+      "returncode": 0,
+      "seconds": 0.124372129999756,
+      "summary": [
+        "ok",
+        "5",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "durable_storage_qualified": false,
+  "failure_group": "original worker descendant cleanup deadline",
+  "internal_test_deadlines_and_concurrency_modified": false,
+  "journal_concurrency_passed": true,
+  "profile": "default",
+  "runtime_result": {
+    "bytes": 56198,
+    "path": "/home/agent/chain-c5bb-worker-cloud-runtime-v1/default/result.json",
+    "sha256": "dafd08e6d944211656c3652fe39671dff1076295f5373794afd8dbb27fcd6a4a"
+  },
+  "schema": "trnm.worker-cloud-complete-runtime.v1",
+  "seconds": 89.3954474480015,
+  "source_phase": "x64-final44-before-ARM23-and-Node18",
+  "status": "FAIL_ORIGINAL_WORKER_RUNTIME",
+  "total_tests": 430
+}

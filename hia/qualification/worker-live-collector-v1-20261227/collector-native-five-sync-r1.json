@@ -1,0 +1,94 @@
+{
+  "actual_source_count": 39,
+  "capsule": {
+    "identity": {
+      "bytes": 33814,
+      "sha256": "ac1967b1f151e42cc0898d545c43561073483538663989a8b66173527d3d3421"
+    },
+    "mode": 420,
+    "path": "/workspace/scratch/c5bbbc3c9c99/native-five-cfg-fix-r1.tar.gz"
+  },
+  "installed_files": {
+    "trillionnium/crates/trnm-worker-agent/native/worker_collector_archive.hex": {
+      "bytes": 22433,
+      "mode": 420,
+      "sha256": "6c2b5c2c67fbcaf5aa61b1cbb9455f8500d86919f33dfc8c04d438b5344dc5da"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_collector_binding.rs": {
+      "bytes": 3075,
+      "mode": 420,
+      "sha256": "206a7908c6518117b987a086c06a03dcac7305fcecf7059ff87c2cd9ebc0644c"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_collector_manifest.json": {
+      "bytes": 14406,
+      "mode": 420,
+      "sha256": "e9fa9d3be4b60778be6d0c7a9db201754db6fa459b3e0f2932f9b9b08e4c0c12"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_group_signal_archive.hex": {
+      "bytes": 19229,
+      "mode": 420,
+      "sha256": "9b1ab5d01ac2fb2f88581243174b91801836e0209f8ece7e50a107f39434948e"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_group_signal_binding.rs": {
+      "bytes": 3320,
+      "mode": 420,
+      "sha256": "68de49fb1e5ce7399e9ffcfa9aa6db52ffe0bf0c05c1ab240f4f6f0e6db2f139"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_group_signal_manifest.json": {
+      "bytes": 17643,
+      "mode": 420,
+      "sha256": "682cd1c05bc5e10663d5a7614eb52a959b91fd1fa1795b4059bacbe600063ccf"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_archive.hex": {
+      "bytes": 18181,
+      "mode": 420,
+      "sha256": "b7279f6f8625b9d7105dda8ef800053df09f99b299ca3c991a4e6c1791f798b7"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_binding.rs": {
+      "bytes": 3257,
+      "mode": 420,
+      "sha256": "309a7dfebe008b3cd61369761db89c275c85233a36add2b3a7e64a1299076197"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_manifest.json": {
+      "bytes": 17153,
+      "mode": 420,
+      "sha256": "981a2dcaa48577126ef02e9a58241b2e59d0a89d44c0add24d80ebcf5a1200ed"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_waitid_archive.hex": {
+      "bytes": 22737,
+      "mode": 420,
+      "sha256": "4ac854b8848541a198e859bbd6d425ddcbce5e103fea32633b6c48ed4a48c45e"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_waitid_binding.rs": {
+      "bytes": 3271,
+      "mode": 420,
+      "sha256": "52fb6a49f54a06658b82ead8592180cdcc19246fce75b5118ef4f5dd77799ae5"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_waitid_manifest.json": {
+      "bytes": 17224,
+      "mode": 420,
+      "sha256": "8e6a98d0e8435be9056832d5ed552ba293f7cdd087c83aca73ff6a483b636e5b"
+    }
+  },
+  "native_execution_repeated": false,
+  "preserved_final_fourteen_pipe_files": {
+    "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_archive.hex": {
+      "bytes": 38785,
+      "mode": 420,
+      "sha256": "cb05fad9b3e9cd2afc1c4afd917f8ff34bd8f92a208800952f6ee6d73e11c1ee"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_binding.rs": {
+      "bytes": 2820,
+      "mode": 420,
+      "sha256": "06ceedf3b5a033da90af4133a66883aa3e9ca87670eae3826ec3452ee96dcb37"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_manifest.json": {
+      "bytes": 16802,
+      "mode": 420,
+      "sha256": "f9d293e7ea072d795bc377741193b2e440734636e9ba5f7f76d934794bde0e02"
+    }
+  },
+  "schema": "trnm.collector-native-five-source-synchronization.v1",
+  "source_bytes_and_modes_unchanged": true,
+  "status": "PASS"
+}

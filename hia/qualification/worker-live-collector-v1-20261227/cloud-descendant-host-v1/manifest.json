@@ -1,0 +1,43 @@
+{
+  "schema": "trnm.cloud-descendant-diagnosis-publication.v1",
+  "files": {
+    "findings-v2.json": {
+      "bytes": 5833,
+      "sha256": "873f500b5756447bce3601260f164700ec8281b98246724e6bd888552c23a0a6",
+      "mode": 420
+    },
+    "probe.c": {
+      "bytes": 8617,
+      "sha256": "a2b8a502a16cecdd466be36ff6e53527fd9b18aa799fc621203c08e4e9aa3f3b",
+      "mode": 420
+    },
+    "probe-result.json": {
+      "bytes": 3733,
+      "sha256": "ae2c7eae448aab0e5f56ebee43dd32bf1068759708a2bd5bd011e2b403b17339",
+      "mode": 420
+    },
+    "proc-children-witness.json": {
+      "bytes": 3195,
+      "sha256": "f992a2516ca0b0fddcdbfb96eb56cd54e8dfe7faecca2202f4617f660fcc7b85",
+      "mode": 420
+    },
+    "kernel-config-witness-v2.json": {
+      "bytes": 704,
+      "sha256": "829380eccbeb7127e27efe5575924ace6ef9314484cdb1c9ee37b5dcbc7cf85f",
+      "mode": 420
+    },
+    "README.md": {
+      "bytes": 3217,
+      "sha256": "afb7567fb384a67c582794f918ad8b1178b3107263981eeb8d0a853db1659e58",
+      "mode": 420
+    },
+    "probe-evidence-v2.tar.gz": {
+      "bytes": 45117,
+      "sha256": "edf866abda090b3d3acbbab406a675661fa30d76e46c408fa21ea771b0573e89",
+      "mode": 420
+    }
+  },
+  "evidence_archive_includes_all_raw_outputs_sources_and_probe_elf": true,
+  "original_worker_sources_tests_and_deadlines_modified": false,
+  "whole_worker_qualified": false
+}

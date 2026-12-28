@@ -1,0 +1,92 @@
+{
+  "owner": 5,
+  "tid": 5,
+  "task_ids_before": [
+    "5"
+  ],
+  "task_directory_entries": [
+    "arch_status",
+    "attr",
+    "auxv",
+    "cgroup",
+    "clear_refs",
+    "cmdline",
+    "comm",
+    "cwd",
+    "environ",
+    "exe",
+    "fd",
+    "fdinfo",
+    "gid_map",
+    "io",
+    "limits",
+    "loginuid",
+    "maps",
+    "mem",
+    "mountinfo",
+    "mounts",
+    "net",
+    "ns",
+    "numa_maps",
+    "oom_adj",
+    "oom_score",
+    "oom_score_adj",
+    "pagemap",
+    "personality",
+    "projid_map",
+    "root",
+    "sched",
+    "schedstat",
+    "sessionid",
+    "setgroups",
+    "smaps",
+    "smaps_rollup",
+    "stack",
+    "stat",
+    "statm",
+    "status",
+    "syscall",
+    "uid_map",
+    "wchan"
+  ],
+  "paths": [
+    {
+      "path": "/proc/self/task/5/children",
+      "errno": 2,
+      "error": "[Errno 2] No such file or directory: '/proc/self/task/5/children'"
+    },
+    {
+      "path": "/proc/5/task/5/children",
+      "errno": 2,
+      "error": "[Errno 2] No such file or directory: '/proc/5/task/5/children'"
+    },
+    {
+      "path": "/proc/thread-self/children",
+      "errno": 2,
+      "error": "[Errno 2] No such file or directory: '/proc/thread-self/children'"
+    },
+    {
+      "path": "/proc/5/task/5/stat",
+      "bytes": 271,
+      "value": "5 (python3) R 2 1 1 0 -1 4194304 3242 0 0 0 8 1 0 0 20 0 1 0 1094618 29040640 2880 18446744073709551615 4041872 16211604 140728010059408 0 0 0 0 16781312 2 0 0 0 17 2 0 0 0 0 0 10485760 16211604 249364480 140728010062515 140728010062525 140728010062525 140728010067886 0\n",
+      "errno": 0
+    },
+    {
+      "path": "/proc/self/status",
+      "bytes": 1141,
+      "value": "Name:\tpython3\nUmask:\t0022\nState:\tR (running)\nTgid:\t5\nNgid:\t0\nPid:\t5\nPPid:\t2\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t \nNStgid:\t5\nNSpid:\t5\nNSpgid:\t1\nNSsid:\t1\nKthread:\t0\nVmPeak:\t   28360 kB\nVmSize:\t   28360 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   11616 kB\nVmRSS:\t   11616 kB\nRssAnon:\t    6868 kB\nRssFile:\t    4748 kB\nRssShmem:\t       0 kB\nVmData:\t    8276 kB\nVmStk:\t     136 kB\nVmExe:\t   11888 kB\nVmLib:\t    2460 kB\nVmPTE:\t      96 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/39792\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000000000002\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\talways enabled\nCpus_allowed:\t1ff\nCpus_allowed_list:\t0-8\nMems_allowed:\t00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t0\nnonvoluntary_ctxt_switches:\t1\n",
+      "errno": 0
+    }
+  ],
+  "relative_open_children": {
+    "errno": 2,
+    "error": "[Errno 2] No such file or directory: 'children'"
+  },
+  "task_ids_after": [
+    "5"
+  ],
+  "kernel_config_paths": {
+    "/proc/config.gz": true,
+    "/boot/config-6.18.64": false
+  }
+}

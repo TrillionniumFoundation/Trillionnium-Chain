@@ -1,0 +1,78 @@
+{
+  "dynamic_libraries_unchanged": true,
+  "final_arm_node_source_identity_recheck_required": true,
+  "final_pressure": {
+    "competing_rust_jobs": [],
+    "io_pressure": "some avg10=0.01 avg60=0.09 avg300=0.06 total=2837805754\nfull avg10=0.01 avg60=0.09 avg300=0.06 total=2749964320",
+    "loadavg": "1.11 0.70 0.50 1/576 2627900"
+  },
+  "internal_deadlines_and_concurrency_modified": false,
+  "loader_environment": {
+    "LD_AUDIT": null,
+    "LD_LIBRARY_PATH": null,
+    "LD_PRELOAD": null
+  },
+  "mode_budget_seconds": 1200,
+  "outer_test_threads": 1,
+  "results": [
+    {
+      "profile": "default",
+      "result": {
+        "bytes": 58175,
+        "mode": 384,
+        "path": "/home/qian/chain-hia-c5bb-qualification-r1/native-runtime-results-r1/default/result.json",
+        "sha256": "7ee2e155d08ad66857e8703924e148556501dbc0e31bfcafa7d07ab99e846052"
+      },
+      "seconds": 34.945993729052134,
+      "status": "PASS_COMPLETE_ORIGINAL_WORKER_RUNTIME",
+      "total_tests": 430
+    },
+    {
+      "profile": "feature-only",
+      "result": {
+        "bytes": 58329,
+        "mode": 384,
+        "path": "/home/qian/chain-hia-c5bb-qualification-r1/native-runtime-results-r1/feature-only/result.json",
+        "sha256": "88737ebb1929b57951588609357990933b6265b7c4230416a6137955e06c40c0"
+      },
+      "seconds": 35.78452169103548,
+      "status": "PASS_COMPLETE_ORIGINAL_WORKER_RUNTIME",
+      "total_tests": 430
+    },
+    {
+      "profile": "collector",
+      "result": {
+        "bytes": 58286,
+        "mode": 384,
+        "path": "/home/qian/chain-hia-c5bb-qualification-r1/native-runtime-results-r1/collector/result.json",
+        "sha256": "8cff65d350a0f76427e0677fc40ce374a1f32310066277780398513902796780"
+      },
+      "seconds": 36.265656685922295,
+      "status": "PASS_COMPLETE_ORIGINAL_WORKER_RUNTIME",
+      "total_tests": 430
+    },
+    {
+      "profile": "all-five",
+      "result": {
+        "bytes": 60802,
+        "mode": 384,
+        "path": "/home/qian/chain-hia-c5bb-qualification-r1/native-runtime-results-r1/all-five/result.json",
+        "sha256": "0f01d4758c7faab9a605147e01dd160e9222f9583a037bf21fee9138d5465061"
+      },
+      "seconds": 36.05227500107139,
+      "status": "PASS_COMPLETE_ORIGINAL_WORKER_RUNTIME",
+      "total_tests": 453
+    }
+  ],
+  "runner": {
+    "bytes": 9906,
+    "mode": 420,
+    "path": "/home/qian/chain-hia-c5bb-qualification-r1/run_complete_worker_runtime_r1.py",
+    "sha256": "0fb46571571b2fc8953b99f72e32deced257931b42bbe0a1bc81d8d6fe12c148"
+  },
+  "runner_origin_sha256": "282fb91a394db4f3439419b823e37d0b73f2f06465ee6b108351fa1183083c67",
+  "same_runtime_assertions_as_reviewed_cloud_runner": true,
+  "schema": "trnm.worker-four-mode-native-x230.v1",
+  "source_snapshot_sha256": "42037f9e9095c71a8270f8e74eaafe8b1d06a0046f3bad8fe911a91aae5aee5c",
+  "status": "PASS"
+}

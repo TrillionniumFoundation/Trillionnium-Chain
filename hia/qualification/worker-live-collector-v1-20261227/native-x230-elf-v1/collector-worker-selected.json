@@ -1,0 +1,51 @@
+{
+  "complete_hia_text": {
+    "bytes": 10347,
+    "sha256": "bbc7d5e32ea7eefb8e0c6960afe457e6c16a400e63810531ae97a7b8682797c6"
+  },
+  "consumer_kind": "rust-worker",
+  "entry": {
+    "info": 18,
+    "name": "trnm_worker_collector_step_hia_v1",
+    "section": 16,
+    "size": 78,
+    "value": 2027088
+  },
+  "exact_occurrences": 1,
+  "executable": {
+    "bytes": 29691184,
+    "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/collector/worker.elf",
+    "sha256": "288f2467fb94481c0c7144be4103ee037c2c17d30a99703c602b5ba5f06efdfb"
+  },
+  "linked_file_offset": 2022992,
+  "linked_virtual_address": 2027088,
+  "native_execution_inferred": false,
+  "object": {
+    "bytes": 10960,
+    "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/collector/collector-step.o",
+    "sha256": "db38071abfad791fa82c54e178f30c6b4a39ae85431c46869d3fa4d8c5b80942"
+  },
+  "rust_symbol_count": 686,
+  "rx_segment": [
+    1,
+    5,
+    963248,
+    967344,
+    967344,
+    2776048,
+    2776048,
+    4096
+  ],
+  "schema": "trnm.collector-linked-text-review.v1",
+  "status": "PASS",
+  "whole_worker_qualified": false,
+  "worker_bridge_symbol_count": 6,
+  "worker_bridge_symbols": [
+    "_ZN17trnm_worker_agent20command_runtime_exec16native_collector5Frame14observed_clock17h8059b1355e75aae6E",
+    "_ZN17trnm_worker_agent20command_runtime_exec16native_collector5Frame3new17hd0a313160e464dcfE",
+    "_ZN17trnm_worker_agent20command_runtime_exec16native_collector5Frame4step17h21e00c9685747ef1E",
+    "_ZN17trnm_worker_agent20command_runtime_exec16native_collector5Frame4step28_$u7b$$u7b$closure$u7d$$u7d$17ha30d8b11d10bf7b7E",
+    "_ZN17trnm_worker_agent20command_runtime_exec16native_collector5Frame4word17hb0dc1d1998b119dcE",
+    "_ZN17trnm_worker_agent20command_runtime_exec16native_collector7collect17h2e3d2f6cd0ba85fcE"
+  ]
+}

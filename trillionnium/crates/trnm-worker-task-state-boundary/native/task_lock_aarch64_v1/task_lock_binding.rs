@@ -13,14 +13,14 @@ pub const PATH_ENTRY_PROFILE: &str = "trnm.worker-task-lock.aarch64-rust-slice-e
 #[rustfmt::skip]
 pub const DIRECT_ENTRY_SHA256: &str = "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8";
 #[rustfmt::skip]
-pub const MANIFEST_SHA256: &str = "945bbe25676df6bd454cf31db08ba9ebba7692069707a579b7ca4e6a12a0be28";
+pub const MANIFEST_SHA256: &str = "5402f47f73eb1a8453d4bfed375ab2b50c1704b68f0c433269fde89e258a57ce";
 #[rustfmt::skip]
-pub const ARCHIVE_SHA256: &str = "c5ca4d8cc4faa6af9b736447d3c8e98ae472de24a2012711c7366fd98f5ddbe7";
+pub const ARCHIVE_SHA256: &str = "5819322ddeb92e19cd9947e15c7201995106df948c2d72690f8430aa06266cff";
 #[rustfmt::skip]
 pub const SCRIPT_PATH: &str = "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_sections.ld";
 #[rustfmt::skip]
 pub const SCRIPT_SHA256: &str = "f9ef7382ccca8a3e6235bc20d7ae21dff7c0da40f49b193722c5a8590cd74fd1";
-pub const ARCHIVE_BYTES: usize = 56964;
+pub const ARCHIVE_BYTES: usize = 57348;
 pub const SCRIPT_BYTES: usize = 445;
 pub const KERNEL_PAGE_BYTES: usize = 4096;
 pub const PATH_HAS_FIXED_BUSINESS_CAPACITY: bool = false;
@@ -80,8 +80,8 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("hia/tools/build_direct_target.py", 1559, "45883d9e93ce4d8e86af585465c35145812ed8d61ad6545108fd8240e3ffe417"),
     ("hia/tools/direct_target.py", 12500, "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8"),
     ("hia/tools/toolchain.py", 14370, "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"),
-    ("trillionnium/crates/trnm-worker-agent/Cargo.toml", 2428, "14595cd73d659c15457feafd8067462d630715d802b93d65a17bb16538021f31"),
-    ("trillionnium/crates/trnm-worker-agent/build.rs", 25608, "6ce00890a66a90ca002a3b70dd28d77876b94a8ff3630e3ab859e7a579cae35d"),
+    ("trillionnium/crates/trnm-worker-agent/Cargo.toml", 2460, "34fb52455e6b5339169ec0a170e3c071f0437a22148c35746435a1ea81af8bf0"),
+    ("trillionnium/crates/trnm-worker-agent/build.rs", 26086, "1ee00aecca2cf925697ab9222dda812ecf5d36917f77d700cb3de544149af716"),
     ("trillionnium/crates/trnm-worker-agent/build_worker_task_lock_aarch64.rs", 4137, "def4592d2889ca1cc240d71855546943213000957a8163721a43236596ceea48"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml", 581, "db6c3f49b48e944fd486bcfc9b106f1cb24fd4165f27318a4d0ff01a7104be99"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/build.rs", 11194, "afdc16632a18700abc8db693fe1c4bf0c00079d7f0deaac736ff7684adc9ecf2"),

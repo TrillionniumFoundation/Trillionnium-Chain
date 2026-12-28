@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_node_integrated_publication",
+    "-v"
+  ],
+  "native_node_emission_performed": false,
+  "returncode": 0,
+  "schema": "trnm.collector-node-publisher-existing-controls.v1",
+  "seconds": 7.210016896000525,
+  "status": "PASS",
+  "streams": {
+    "stderr": {
+      "bytes": 1137,
+      "path": "collector-node-publisher-focused-r1.stderr.log",
+      "sha256": "3b88b35c666f1c077ac26d724840d3a3d4ab58ce532a9b11cf5966067b2e86de"
+    },
+    "stdout": {
+      "bytes": 0,
+      "path": "collector-node-publisher-focused-r1.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "backup_created": false,
+  "cause": "external review used trillionnium/ prefix; actual retained capsule members start with publication/trillionnium/",
+  "failed_assertion": "len(arm_names) == 23",
+  "install_receipt_created": false,
+  "observed_exit_code": 1,
+  "source_script": {
+    "bytes": 6562,
+    "sha256": "bf06a36f694b4845f201f2016daec72973b71adb5b3a1bd35b8784dd07af145d"
+  },
+  "status": "REFUSED_BEFORE_PRIMARY_MUTATION"
+}

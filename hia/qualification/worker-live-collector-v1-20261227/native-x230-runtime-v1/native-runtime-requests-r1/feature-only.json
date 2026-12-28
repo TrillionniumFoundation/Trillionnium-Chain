@@ -1,0 +1,94 @@
+{
+  "artifacts": {
+    "flush_bounded_runtime": {
+      "bytes": 9243600,
+      "mode": 448,
+      "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/feature-only/flush_bounded_runtime.elf",
+      "sha256": "7401189d5e9a2d8961bddc92cad0e453bd967bdeb2cc1d840c52a99c0395d34c"
+    },
+    "private_submit_stdio": {
+      "bytes": 11118288,
+      "mode": 448,
+      "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/feature-only/private_submit_stdio.elf",
+      "sha256": "41b01f9fe2fe4ecd86ea03d6d3865de310d45987781f4cdfff1b1ed37bc4e0f1"
+    },
+    "unit": {
+      "bytes": 37097104,
+      "mode": 448,
+      "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/feature-only/unit.elf",
+      "sha256": "0c288ceca0a49d2195d040a46bdc2dee7ee0c5fa5fa9118d260d4eb01556b204"
+    },
+    "worker": {
+      "bytes": 29646064,
+      "mode": 448,
+      "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/feature-only/worker.elf",
+      "sha256": "9860b6ed2e1cef8ccdb588454958b16b474109a7d1eb0838223bcaa5e5321bb7"
+    }
+  },
+  "build_evidence": {
+    "capsule": {
+      "bytes": 10156508,
+      "path": "/home/qian/chain-hia-c5bb-qualification-r1/worker-feature-only-final44-artifacts-r1.tar.xz",
+      "sha256": "e383c095b9887906b3d889af7740663a4c1ad0f3b8d25e0a4ef80384e6fa3b96"
+    },
+    "compilation_seconds": 8.38212408000254,
+    "compiler_inputs": {
+      "bytes": 126356,
+      "mode": 384,
+      "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/feature-only/compiler-inputs.json",
+      "sha256": "e37b1db2df81713e915fb0c89a4b6e19bcc558b257a5f9ed3e0b679a4aba180c"
+    },
+    "dynamic_libraries": {
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": {
+        "bytes": 236616,
+        "mode": 493,
+        "sha256": "f71b2e91eeb83b69f3ab1b68cb85e1092fcf7c722782f26c4621e6b4d1e0c978"
+      },
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+        "bytes": 2125328,
+        "mode": 493,
+        "sha256": "18840a43bdeaf17ca5ff5d8f05c1faf72eba59697d0f272594fd35aa6d3a8e8a"
+      },
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+        "bytes": 183024,
+        "mode": 420,
+        "sha256": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f"
+      }
+    },
+    "loader_environment": {
+      "LD_AUDIT": null,
+      "LD_LIBRARY_PATH": null,
+      "LD_PRELOAD": null
+    },
+    "manifest": {
+      "bytes": 12223,
+      "mode": 384,
+      "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/feature-only/manifest.json",
+      "sha256": "8a8c5fbd1e7070b7951ec38195832ea794cf6854f7710b4800f3e1135630f04d"
+    },
+    "runtime_runner": {
+      "bytes": 9906,
+      "mode": 420,
+      "path": "/home/qian/chain-hia-c5bb-qualification-r1/run_complete_worker_runtime_r1.py",
+      "sha256": "0fb46571571b2fc8953b99f72e32deced257931b42bbe0a1bc81d8d6fe12c148"
+    },
+    "runtime_runner_origin_sha256": "282fb91a394db4f3439419b823e37d0b73f2f06465ee6b108351fa1183083c67"
+  },
+  "cargo_bin_exe": "/home/alex/chain-hia-c5bb-qualification-r1/cargo-target/debug/trnm-worker-agent",
+  "cwd": "/home/alex/chain-hia-c5bb-collector-v1-20261227/trillionnium/crates/trnm-worker-agent",
+  "mode_budget_seconds": 1200,
+  "previous_worker": {
+    "bytes": 29646008,
+    "mode": 448,
+    "path": "/home/qian/chain-hia-c5bb-qualification-r1/four-mode-artifacts-r1/default/worker.elf",
+    "sha256": "f386ff0b90e5dce9f01561dd82ef3e1993d781d3dfdd36d437d1fc863f2eb672"
+  },
+  "profile": "feature-only",
+  "runtime_environment": {},
+  "schema": "trnm.worker-cloud-execution-request.v1",
+  "source_phase": {
+    "final_source_identity_recheck_required": true,
+    "label": "corrected x64 final44 before ARM23 and Node18 final sync",
+    "source_snapshot_sha256": "42037f9e9095c71a8270f8e74eaafe8b1d06a0046f3bad8fe911a91aae5aee5c"
+  }
+}

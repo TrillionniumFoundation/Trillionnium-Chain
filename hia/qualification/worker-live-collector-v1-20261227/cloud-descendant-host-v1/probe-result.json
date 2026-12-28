@@ -1,0 +1,115 @@
+{
+  "schema": "trnm.owned-child-waitid-proc-probe.v1",
+  "source": {
+    "path": "/home/agent/collector-owned-child-probe-v2/probe.c",
+    "bytes": 8617,
+    "sha256": "a2b8a502a16cecdd466be36ff6e53527fd9b18aa799fc621203c08e4e9aa3f3b"
+  },
+  "uname": [
+    "Linux",
+    "703e77d438bc",
+    "6.18.64",
+    "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "x86_64"
+  ],
+  "pagesize": 4096,
+  "commands": [
+    {
+      "name": "compile",
+      "argv": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "/home/agent/collector-owned-child-probe-v2/probe.c",
+        "-o",
+        "/home/agent/collector-owned-child-probe-v2/probe.elf"
+      ],
+      "returncode": 0,
+      "seconds": 0.2798496649993467,
+      "stdout": {
+        "path": "/home/agent/collector-owned-child-probe-v2/compile.stdout.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/agent/collector-owned-child-probe-v2/compile.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "direct",
+      "argv": [
+        "/home/agent/collector-owned-child-probe-v2/probe.elf",
+        "direct"
+      ],
+      "returncode": 0,
+      "seconds": 0.005176414999368717,
+      "stdout": {
+        "path": "/home/agent/collector-owned-child-probe-v2/direct.stdout.raw",
+        "bytes": 21181,
+        "sha256": "b10110f50bb136878ea9c22a00372c6a1c8dc44901373a4dc887dc6c19b958ee"
+      },
+      "stderr": {
+        "path": "/home/agent/collector-owned-child-probe-v2/direct.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "threaded",
+      "argv": [
+        "/home/agent/collector-owned-child-probe-v2/probe.elf",
+        "threaded"
+      ],
+      "returncode": 0,
+      "seconds": 0.003818367000349099,
+      "stdout": {
+        "path": "/home/agent/collector-owned-child-probe-v2/threaded.stdout.raw",
+        "bytes": 22789,
+        "sha256": "3da3a28945e07b5c019825171f4f7b160c68ae5b6f7061f58fc75cd777f31b07"
+      },
+      "stderr": {
+        "path": "/home/agent/collector-owned-child-probe-v2/threaded.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "adoption",
+      "argv": [
+        "/home/agent/collector-owned-child-probe-v2/probe.elf",
+        "adoption"
+      ],
+      "returncode": 0,
+      "seconds": 0.013062871999864,
+      "stdout": {
+        "path": "/home/agent/collector-owned-child-probe-v2/adoption.stdout.raw",
+        "bytes": 30335,
+        "sha256": "c8d9d59c1725c732f1cd49780f7b42e6b2bf717ac5f86a2daebe142579983708"
+      },
+      "stderr": {
+        "path": "/home/agent/collector-owned-child-probe-v2/adoption.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "kernel_and_security_configuration_changed": false,
+  "worker_sources_tests_deadlines_changed": false,
+  "prior_compile_refusal": {
+    "path": "/home/agent/collector-owned-child-probe-v1/result.json",
+    "bytes": 1331,
+    "sha256": "be918b9e7ff0a4c82bc048b313ff054a28b5c49eb7b099690040f0fdea3fc3aa"
+  },
+  "probe_fix": "Increase proc path buffer to accommodate any dirent name; no warning suppression",
+  "executable": {
+    "path": "/home/agent/collector-owned-child-probe-v2/probe.elf",
+    "bytes": 21760,
+    "sha256": "b017d4ef04c5d26f2c2030a0f6beb01386534d6c20924b4f8f8a5fc63b30bd41"
+  }
+}
