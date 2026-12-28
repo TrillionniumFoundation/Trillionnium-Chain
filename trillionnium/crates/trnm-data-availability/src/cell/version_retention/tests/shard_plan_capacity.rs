@@ -1489,3 +1489,253 @@ fn retained_shard_plan_resume_111_of_128_after_cold_reopen() {
     assert!(!source_path.exists());
     eprintln!("RESUME111_DONE reused={reused} changes={changes} manifests=770 chunks=896 bytes={size} pin={pin:02x?}");
 }
+
+// A single cold attempt, a separate admission and a third readback. The client
+// retains the original fixture input outside the cache before calling create.
+#[cfg(unix)]
+mod process41 {
+    use super::*;
+    use serde_json::{json, Value};
+    use std::os::unix::fs::DirBuilderExt;
+    use std::process::id;
+
+    const N: usize = 128;
+
+    fn location() -> std::path::PathBuf {
+        let dir = std::path::PathBuf::from(std::env::var_os("TRNM_RETENTION41_DIR").unwrap());
+        assert!(dir.is_absolute());
+        dir
+    }
+
+    // Same executable and deterministic test fixture only. This fingerprint
+    // includes every funding identity. It has no meaning on the wire.
+    fn fingerprint(request: &CellRetainedShardPlanRequestV1) -> Vec<u8> {
+        Sha256::digest(format!("{request:?}").as_bytes()).to_vec()
+    }
+
+    fn reopen(
+        dir: &Path,
+    ) -> (
+        CellVersionRetentionStoreV3,
+        CellRetainedShardPlanRequestV1,
+        Value,
+    ) {
+        let input: Value =
+            serde_json::from_str(&std::env::var("TRNM_RETENTION41_INPUT").unwrap()).unwrap();
+        assert_ne!(input["pid"], json!(id()));
+        let bytes: Vec<u8> = serde_json::from_value(input["anchor"].clone()).unwrap();
+        let anchor = CellVersionCatalogAnchorV3::decode(&bytes).unwrap();
+        assert_eq!(anchor.encode(), bytes);
+        assert!(!dir.join("source.sqlite").try_exists().unwrap());
+        let catalog =
+            CellVersionRetentionStoreV3::open(&dir.join("catalog"), config(1024), anchor).unwrap();
+        let original = capacity_request(&catalog, N);
+        assert_eq!(original.expected_catalog, anchor);
+        assert_eq!(json!(fingerprint(&original)), input["request"]);
+        (catalog, original, input)
+    }
+
+    #[test]
+    #[ignore = "standalone persistent fixture, requires a new directory"]
+    fn cold() {
+        let dir = location();
+        fs::DirBuilder::new().mode(0o700).create(&dir).unwrap();
+        let path = dir.join("source.sqlite");
+        let source = capacity_cache(&path);
+        let contract = complete_contract(&source, N - 1);
+        let root = dir.join("catalog");
+        let mut catalog = CellVersionRetentionStoreV3::create(&root, config(1024)).unwrap();
+        acknowledge(&mut catalog, &contract, &source);
+        let anchor = catalog.anchor(deadline()).unwrap();
+        drop(source);
+        drop(catalog);
+        fs::remove_file(path).unwrap();
+        let mut catalog = CellVersionRetentionStoreV3::open(&root, config(1024), anchor).unwrap();
+        let empty = capacity_cache(&dir.join("empty.sqlite"));
+        let usage = empty.cache_usage().unwrap();
+        assert_eq!(
+            (usage.manifest_rows, usage.chunk_rows, usage.logical_bytes),
+            (0, 0, 0)
+        );
+        let original = capacity_request(&catalog, N);
+        assert_eq!(original.expected_catalog, anchor);
+        let output = dir.join("complete.crp1");
+        assert!(!output.try_exists().unwrap());
+        eprintln!(
+            "R41_INPUT {}",
+            json!({
+                "pid": id(), "anchor": anchor.encode(), "request": fingerprint(&original),
+                "version": contract.version.commitment().to_vec()
+            })
+        );
+        let until = deadline();
+        let result =
+            CellRetainedShardPlanFileV1::create(&output, &mut catalog, &empty, original, until);
+        let stop = Instant::now();
+        let elapsed = stop
+            .duration_since(until - Duration::from_secs(10))
+            .as_nanos();
+        eprintln!(
+            "R41_COLD {}",
+            json!({
+                "pid": id(), "ok": result.is_ok(), "elapsed_ns": elapsed, "expired": stop >= until,
+                "error": result.as_ref().err().map(|e| format!("{e:?}")),
+                "output": output.try_exists().unwrap()
+            })
+        );
+        // Retain the exact failure in this process, even if another admission succeeds.
+        let file = result.unwrap();
+        assert_eq!(file.commitment(), direct_capacity_pin(N).1);
+        assert_eq!(
+            file.plan().roots()[0].version(),
+            contract.version.commitment()
+        );
+        assert_eq!(catalog.anchor(deadline()).unwrap(), anchor);
+    }
+
+    #[test]
+    #[ignore = "inspect the actual unpublished cold cache and optionally admit one request"]
+    fn resume() {
+        let dir = location();
+        let (mut catalog, original, _) = reopen(&dir);
+        let anchor = original.expected_catalog;
+        let cache = dir.join("empty.sqlite");
+        let output = dir.join("complete.crp1");
+        assert!(!output.try_exists().unwrap());
+        let reader = CellStoreV1::open_read_only(&cache).unwrap();
+        let usage = reader.cache_usage().unwrap();
+        let start = Instant::now();
+        let observed = CellRetainedShardPlanV1::cached_codeword_prefix(
+            &mut catalog,
+            &reader,
+            original.clone(),
+            deadline(),
+        );
+        let elapsed = start.elapsed().as_nanos();
+        eprintln!(
+            "R41_PREFIX {}",
+            json!({
+                "pid": id(), "groups": observed.as_ref().ok(), "elapsed_ns": elapsed,
+                "error": observed.as_ref().err().map(|e| format!("{e:?}")),
+                "manifests": usage.manifest_rows, "chunks": usage.chunk_rows, "logical": usage.logical_bytes
+            })
+        );
+        assert_eq!(usage, reader.cache_usage().unwrap());
+        assert_eq!(catalog.anchor(deadline()).unwrap(), anchor);
+        assert!(!output.try_exists().unwrap());
+        drop(reader);
+        let prefix = match observed {
+            Err(CellErrorV1::Unavailable) => {
+                // The source set can be incomplete. It has no measurable prefix.
+                assert!(usage.manifest_rows <= 2 && usage.chunk_rows <= N as u64);
+                assert!(usage.manifest_rows < 2 || usage.chunk_rows < N as u64);
+                return;
+            }
+            result => result.unwrap(),
+        };
+        assert!(prefix <= N);
+        let shards = (prefix * 6) as u64;
+        assert_eq!(
+            (usage.manifest_rows, usage.chunk_rows),
+            (2 + shards, N as u64 + shards)
+        );
+        if prefix == 0 || std::env::var("TRNM_RETENTION41_ADMIT").as_deref() != Ok("once") {
+            return;
+        }
+        // The prefix never enters the API. Recheck every source and group in
+        // this new request with the unmodified deadline and funding matrix.
+        let writer = capacity_cache(&cache);
+        assert_eq!(writer.cache_usage().unwrap(), usage);
+        let before = writer.resume_test_changes().unwrap();
+        let until = deadline();
+        let result = CellRetainedShardPlanFileV1::resume_from_cached_sources(
+            &output,
+            &mut catalog,
+            &writer,
+            original,
+            until,
+        );
+        let stop = Instant::now();
+        let elapsed = stop
+            .duration_since(until - Duration::from_secs(10))
+            .as_nanos();
+        eprintln!(
+            "R41_RESUME {}",
+            json!({
+                "pid": id(), "ok": result.is_ok(), "elapsed_ns": elapsed, "expired": stop >= until,
+                "error": result.as_ref().err().map(|e| format!("{e:?}")),
+                "output": output.try_exists().unwrap()
+            })
+        );
+        let (file, reused) = result.unwrap();
+        let changes = writer.resume_test_changes().unwrap() - before;
+        assert_eq!((reused, changes), (prefix, ((N - prefix) * 24) as i64));
+        let complete = writer.cache_usage().unwrap();
+        assert_eq!((complete.manifest_rows, complete.chunk_rows), (770, 896));
+        assert_eq!(file.commitment(), direct_capacity_pin(N).1);
+        assert_eq!(catalog.anchor(deadline()).unwrap(), anchor);
+        eprintln!(
+            "R41_DONE {}",
+            json!({"pid": id(), "reused": reused, "changes": changes,
+            "logical": complete.logical_bytes})
+        );
+    }
+
+    #[test]
+    #[ignore = "independent original-request readback of an existing file"]
+    fn readback() {
+        let dir = location();
+        let (mut catalog, original, input) = reopen(&dir);
+        let reader = CellStoreV1::open_read_only(&dir.join("empty.sqlite")).unwrap();
+        let usage = reader.cache_usage().unwrap();
+        assert_eq!((usage.manifest_rows, usage.chunk_rows), (770, 896));
+        let output = dir.join("complete.crp1");
+        let file = CellRetainedShardPlanFileV1::open_from_cached_request(
+            &output,
+            &mut catalog,
+            &reader,
+            original.clone(),
+            11,
+            deadline(),
+        )
+        .unwrap();
+        let plan = file.read_current(&catalog, 11, deadline()).unwrap();
+        let (size, pin) = direct_capacity_pin(N);
+        let wire = fs::read(output).unwrap();
+        assert_eq!(size, wire.len());
+        assert!(size <= MAX_CELL_RETAINED_SHARD_PLAN_BYTES_V1);
+        assert_eq!(plan_digest(&wire), pin);
+        assert_eq!(file.commitment(), pin);
+        assert_eq!(file.plan().encode(), wire);
+        assert_eq!(plan.encode(), wire);
+        assert_eq!(plan.catalog_anchor(), original.expected_catalog);
+        assert_eq!(plan.operation(), original.operation);
+        assert_eq!(plan.roots().len(), 1);
+        assert_eq!(json!(plan.roots()[0].version().to_vec()), input["version"]);
+        assert_eq!(plan.manifests().len(), 2);
+        assert_eq!(plan.chunks().len(), N);
+        for manifest in plan.manifests() {
+            reader.verify_complete(manifest).unwrap();
+        }
+        for (index, chunk) in plan.chunks().iter().enumerate() {
+            assert_eq!(chunk.slots().len(), 6);
+            for (slot, contract) in chunk.slots().iter().enumerate() {
+                assert_eq!(
+                    contract.owner().funding_operation,
+                    original.funding_operations[index][slot]
+                );
+                reader.verify_complete(contract.manifest()).unwrap();
+            }
+        }
+        assert_eq!(
+            catalog.anchor(deadline()).unwrap(),
+            original.expected_catalog
+        );
+        assert_eq!(reader.cache_usage().unwrap(), usage);
+        eprintln!(
+            "R41_READBACK {}",
+            json!({"pid": id(), "bytes": size, "pin": pin,
+            "funding": N * 6, "logical": usage.logical_bytes})
+        );
+    }
+}
