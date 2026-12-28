@@ -501,6 +501,68 @@ impl Node {
         self.growth_guard()?;
         Ok((parent.checkpoint, proof, observation))
     }
+    /// Read the complete PNP2 suffix (after, expected_active.0] in parent-first
+    /// order under a single growth read snapshot. The second active field is
+    /// the generation, not the chain height. An up-to-date cursor yields no packets.
+    /// Caller bounds cover packet count and total encoded lengths, not heap or CPU.
+    /// This only reads retained data. Recipients must still explicitly admit and
+    /// activate with their own observation time and applicable policy.
+    pub fn growth_active_suffix(
+        &self,
+        expected_active: (Hash, u64),
+        after: Hash,
+        max_packets: usize,
+        max_encoded_bytes: usize,
+    ) -> Result<Vec<GrowthPacket>> {
+        self.growth_guard()?;
+        let read = self.db.unchecked_transaction()?;
+        self.growth_guard()?;
+        self.ready()?;
+        let changes = self.db.total_changes();
+        ensure(self.active()? == expected_active, "STALE_VIEW")?;
+        let mut current = expected_active.0;
+        let count = self
+            .record(current)?
+            .height
+            .checked_sub(self.record(after)?.height)
+            .ok_or("GROWTH_ANCESTRY")?;
+        let count = usize::try_from(count).map_err(|_| "PACKET_LIMIT")?;
+        ensure(count <= max_packets, "PACKET_LIMIT")?;
+        let mut remaining = max_encoded_bytes;
+        let mut packets = Vec::new();
+        for _ in 0..count {
+            let link = self.growth_evaluation_header_link(current)?;
+            let length: usize = self.db.query_row(
+                "SELECT length(packet) FROM blocks WHERE id=?",
+                [current.as_slice()],
+                |row| row.get(0),
+            )?;
+            ensure(length <= limits::MAX_PACKET_BYTES, "GROWTH_PACKET_LENGTH")?;
+            remaining = remaining.checked_sub(length).ok_or("PACKET_LIMIT")?;
+            let packet = self.growth_load_packet(current)?;
+            ensure(
+                packet.header.ledger.height == link.record.height
+                    && packet.header.ledger.parent == link.header.parent
+                    && packet.encode()?.len() == length,
+                "GROWTH_HEADER_RECORD",
+            )
+            .map_err(Error::local_integrity)?;
+            current = link.header.parent;
+            packets.push(packet);
+        }
+        ensure(current == after, "GROWTH_ANCESTRY")?;
+        ensure(self.active()? == expected_active, "STALE_VIEW")?;
+        ensure(
+            self.db.total_changes() == changes,
+            "GROWTH_OBSERVATION_WRITE",
+        )
+        .map_err(Error::local_integrity)?;
+        self.growth_guard()?;
+        read.rollback()?;
+        self.growth_guard()?;
+        packets.reverse();
+        Ok(packets)
+    }
     pub fn growth_packet(&self, id: Hash) -> Result<GrowthPacket> {
         self.growth_guard()?;
         let packet = self.growth_load_packet(id)?;

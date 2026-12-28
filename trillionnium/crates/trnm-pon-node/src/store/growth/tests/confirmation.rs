@@ -1860,18 +1860,28 @@ fn growth_restart_phase(root: &std::path::Path, phase: &str) -> serde_json::Valu
         assert!(!checkpoint.exists());
         assert!((51..=55).all(|h| !root.join(format!("packet-{h}")).exists()));
     }
+    if rebuild && !save {
+        let writes = source.db.total_changes();
+        let count = usize::try_from(top - b_head.1).unwrap();
+        let suffix = source
+            .growth_active_suffix((tip, top), b_head.0, count, 49_777 * count)
+            .unwrap();
+        assert_eq!(suffix.len(), count);
+        for packet in suffix {
+            let now = packet.header.ledger.timestamp;
+            let wire = packet.encode().unwrap().into_boxed_slice().into_vec();
+            q.push_back((now, packet.id().unwrap(), wire));
+        }
+        assert_eq!(source.db.total_changes(), writes);
+    }
     let mut retained = Vec::new();
     for h in b_head.1 + 1..=top {
         let path = root.join(format!("packet-{h}"));
         let id = at(h);
         let stored = source.growth_packet(id).unwrap();
         let timestamp = stored.header.ledger.timestamp;
-        if !save {
-            let bytes = if rebuild {
-                stored.encode().unwrap()
-            } else {
-                fs::read(&path).unwrap()
-            };
+        if !save && !rebuild {
+            let bytes = fs::read(&path).unwrap();
             q.push_back((timestamp, id, bytes.into_boxed_slice().into_vec()));
         }
         let f = &q[usize::try_from(h - b_head.1 - 1).unwrap()];
@@ -2071,4 +2081,48 @@ fn growth_restart_run(test: &str, rebuild: bool) {
         "save":save, "resume":resume
     });
     println!("PON_GROWTH_PROCESS_RESTART {data}");
+}
+
+#[test]
+fn growth_active_suffix_reads_height_independently_of_generation() {
+    let dir = tempfile::tempdir().unwrap();
+    let cfg = settings();
+    let open = || Node::open_with_permanent_account_growth_v2(dir.path(), cfg.clone()).unwrap();
+    let mut source = open();
+    let genesis = cfg.genesis();
+    let mut tip = genesis;
+    let mut ids = Vec::new();
+    let mut wires = Vec::new();
+    for _ in 0..3 {
+        let packet = make(&source, tip, vec![]);
+        wires.push(packet.encode().unwrap());
+        tip = source.admit_growth(&packet, 100_000).unwrap();
+        ids.push(tip);
+    }
+    assert_eq!(source.activate_observed(tip, 100_000).unwrap(), tip);
+    let read = |node: &Node| {
+        let active = node.active().unwrap();
+        assert_eq!(active, (tip, 1));
+        assert_eq!(node.record(tip).unwrap().height, 3);
+        let before = rows(&node.db);
+        let writes = node.db.total_changes();
+        for i in 0..=ids.len() {
+            let cursor = if i == 0 { genesis } else { ids[i - 1] };
+            let expected = &wires[i..];
+            let bytes = expected.iter().map(Vec::len).sum();
+            let packets = node
+                .growth_active_suffix(active, cursor, expected.len(), bytes)
+                .unwrap();
+            assert_eq!(packets.len(), expected.len());
+            for (packet, wire) in packets.iter().zip(expected) {
+                assert_eq!(&packet.encode().unwrap(), wire);
+            }
+        }
+        assert_eq!(node.active().unwrap(), active);
+        assert_eq!(node.db.total_changes(), writes);
+        assert_eq!(rows(&node.db), before);
+    };
+    read(&source);
+    drop(source);
+    read(&open());
 }
