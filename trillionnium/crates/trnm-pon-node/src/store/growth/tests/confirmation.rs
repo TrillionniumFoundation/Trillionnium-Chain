@@ -3119,3 +3119,169 @@ fn growth_confirmation_distinguishes_two_inclusions_of_one_payment() {
         json!({"initial":initial,"samples":[first,moved,confirmed,pending,restored,repeated]});
     println!("GROWTH_PAYMENT_INCLUSIONS_V1 {result}");
 }
+
+// Compare completed callbacks and native results on each side of two SQL page boundaries.
+#[test]
+#[ignore = "explicit development comparison of PNH1 pages and the PGH2 ancestor walk"]
+fn growth_confirmation_matches_legacy_across_header_pages() {
+    use serde_json::{json, Value};
+    use std::sync::atomic::AtomicU64;
+
+    const NOW: u64 = 100_000;
+    const WIDTH: u64 = crate::store::HISTORY_HEADER_BATCH;
+
+    fn read(node: &Node, growth: bool, h: u64, ordered: &[(Hash, Hash)]) -> Value {
+        let active = node.active().unwrap();
+        let writes = node.db.total_changes();
+        let mut queries = ordered.to_vec();
+        queries.rotate_left(1); // Two different transactions in block 1 straddle the other queries.
+        let mut ends = Vec::new();
+        let ancestors = AtomicU64::new(0);
+        let bodies = AtomicUsize::new(0);
+        let before = node.history_read_counters();
+        let batch = if growth {
+            node.growth_confirmations_with_progress(&queries, NOW, &|point| {
+                match point {
+                    GrowthProgress::ConfirmationAncestor { index } => {
+                        assert_eq!(ancestors.fetch_add(1, Ordering::SeqCst), index);
+                    }
+                    GrowthProgress::ConfirmationBody { index } => {
+                        assert_eq!(bodies.fetch_add(1, Ordering::SeqCst), index);
+                    }
+                    _ => {}
+                }
+                Ok(())
+            })
+        } else {
+            node.confirmations_with_progress(&queries, NOW, &mut |checked| {
+                if checked > 0 {
+                    ends.push(checked);
+                }
+                Ok(())
+            })
+        }
+        .unwrap();
+        let after = node.history_read_counters();
+        let pages = after.header_link_queries - before.header_link_queries;
+        let bytes = after.header_trace_bytes - before.header_trace_bytes;
+        if growth {
+            assert_eq!(ancestors.load(Ordering::SeqCst), h + 1); // Includes EOF.
+            assert_eq!(bodies.load(Ordering::SeqCst), batch.distinct_bodies_checked);
+        } else {
+            assert_eq!(pages, h.div_ceil(WIDTH));
+            assert_eq!(
+                bytes,
+                h * (node.settings().packet_header_length() as u64 + 32)
+            );
+            assert_eq!(
+                ends,
+                (1..=pages).map(|i| (i * WIDTH).min(h)).collect::<Vec<_>>()
+            );
+        }
+        assert_eq!(batch.ancestry_checked, h);
+        assert_eq!(batch.distinct_bodies_checked + 1, queries.len());
+        assert_eq!(batch.observations.len(), queries.len());
+        for (row, (tx, block)) in batch.observations.iter().zip(&queries) {
+            assert_eq!(row.transaction, hex::encode(tx));
+            assert_eq!(row.included_block, hex::encode(block));
+            assert_eq!(row.included_height, node.record(*block).unwrap().height);
+            assert_eq!(row.observed_tip, hex::encode(active.0));
+            assert_eq!(row.active_generation, active.1);
+            assert_eq!(row.observed_height, h);
+            assert_eq!(row.depth, Some(h - row.included_height));
+            assert_eq!(row.observed_now, NOW);
+            assert!(!row.reorged && !row.finalized && !row.execution_authority);
+        }
+        assert_eq!(
+            json!(batch),
+            json!(node.confirmations(&queries, NOW).unwrap())
+        );
+        assert_eq!(node.active().unwrap(), active);
+        assert_eq!(node.db.total_changes(), writes);
+        json!({"batch":batch, "ends":ends, "header_link_queries":pages, "header_trace_bytes":bytes,
+               "ancestor_callbacks":ancestors.load(Ordering::SeqCst),"body_callbacks":bodies.load(Ordering::SeqCst)})
+    }
+
+    fn history(growth: bool) -> Vec<Value> {
+        let dir = tempfile::tempdir().unwrap();
+        let cfg = if growth { settings() } else { base_settings() };
+        let open = || {
+            if growth {
+                Node::open_with_permanent_account_growth_v2(dir.path(), cfg.clone()).unwrap()
+            } else {
+                Node::open(dir.path(), cfg.clone(), 1).unwrap()
+            }
+        };
+        let mut node = open();
+        let mut tip = cfg.genesis();
+        let mut queries = Vec::new();
+        let mut result = Vec::new();
+        let pay = |from, nonce| transfer(&cfg, from, nonce, public(100 + from), 1000);
+        for h in 1..=129 {
+            let txs = match h {
+                1 => vec![pay(0, 1), pay(1, 1)],
+                2 => vec![pay(2, 1)],
+                58 => vec![pay(0, 2)],
+                59 => vec![pay(1, 2)],
+                64 => vec![pay(0, 3)],
+                65 => vec![pay(1, 3)],
+                66 => vec![pay(2, 2)],
+                _ => vec![],
+            };
+            let ids: Vec<_> = txs.iter().map(|tx| hash(b"tx-id", &[tx])).collect();
+            tip = if growth {
+                let packet = make(&node, tip, txs);
+                node.admit_growth(&packet, NOW).unwrap()
+            } else {
+                let packet = node
+                    .make_consensus_maintenance(tip, txs, public(3), 1 + 10 * h, 4096)
+                    .unwrap();
+                node.admit(&packet, NOW).unwrap()
+            };
+            assert_eq!(node.activate_observed(tip, NOW).unwrap(), tip);
+            queries.extend(ids.into_iter().map(|tx| (tx, tip)));
+            if matches!(h,63..=65 | 128..=129) {
+                result.push(read(&node, growth, h, &queries));
+            }
+        }
+        drop(node);
+        let cold = read(&open(), growth, 129, &queries);
+        assert_eq!(result.last(), Some(&cold));
+        result.push(cold);
+        result
+    }
+
+    let pnh = history(false);
+    let pgh = history(true);
+    assert_eq!(pnh.len(), 6);
+    assert_eq!(pgh.len(), 6);
+    for (a, b) in pnh.iter().zip(&pgh) {
+        let mut a = a["batch"].clone();
+        let mut b = b["batch"].clone();
+        for (x, y) in a["observations"]
+            .as_array_mut()
+            .unwrap()
+            .iter_mut()
+            .zip(b["observations"].as_array_mut().unwrap())
+        {
+            for key in [
+                "transaction",
+                "included_block",
+                "observed_tip",
+                "network",
+                "parameters",
+                "genesis",
+            ] {
+                assert_ne!(
+                    x.as_object_mut().unwrap().remove(key).unwrap(),
+                    y.as_object_mut().unwrap().remove(key).unwrap()
+                );
+            }
+        }
+        assert_eq!(a, b);
+    }
+    println!(
+        "GROWTH_CONFIRMATION_PAGES_V1 {}",
+        json!({"pnh1":pnh,"pgh2":pgh})
+    );
+}
