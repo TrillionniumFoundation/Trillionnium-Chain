@@ -20,9 +20,15 @@ pub struct CellRetainedShardPlanFileV1 {
 
 // A read-local pair only. The first observation is always fully decoded.
 // No bytes survive a read_current call or become part of the file owner.
-struct PlanRead {
+pub(super) struct PlanRead {
     plan: CellRetainedShardPlanV1,
     wire: Vec<u8>,
+}
+
+impl PlanRead {
+    pub(super) fn plan(&self) -> &CellRetainedShardPlanV1 {
+        &self.plan
+    }
 }
 
 impl CellRetainedShardPlanFileV1 {
@@ -195,9 +201,12 @@ impl CellRetainedShardPlanFileV1 {
         deadline: Instant,
     ) -> CellResultV1<CellRetainedShardPlanV1> {
         let first = self.observe(deadline, None)?;
-        first
-            .plan
-            .verify_current_catalog(catalog, current_height, deadline)?;
+        CellRetainedShardPlanV1::verify_observation(
+            CatalogPlan::Decoded(&first),
+            catalog,
+            current_height,
+            deadline,
+        )?;
         Ok(self.observe(deadline, Some(first))?.plan)
     }
 }

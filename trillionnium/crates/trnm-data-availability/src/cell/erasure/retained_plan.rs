@@ -116,6 +116,14 @@ pub struct CellRetainedShardPlanV1 {
     chunks: Vec<CellRetainedShardChunkV1>,
 }
 
+// Only the physical reader can construct a PlanRead. It already decoded,
+// validated and checked canonical bytes on this observation. No cached
+// descriptor or external caller can substitute for that read.
+enum CatalogPlan<'a> {
+    Independent(&'a CellRetainedShardPlanV1),
+    Decoded(&'a file::PlanRead),
+}
+
 struct SourceView {
     anchor: CellVersionCatalogAnchorV3,
     retained: CellVersionCommitmentV1,
@@ -166,28 +174,48 @@ impl CellRetainedShardPlanV1 {
         current_height: u64,
         deadline: Instant,
     ) -> CellResultV1<()> {
+        Self::verify_observation(
+            CatalogPlan::Independent(self),
+            catalog,
+            current_height,
+            deadline,
+        )
+    }
+
+    fn verify_observation(
+        observation: CatalogPlan<'_>,
+        catalog: &CellVersionRetentionStoreV3,
+        current_height: u64,
+        deadline: Instant,
+    ) -> CellResultV1<()> {
         check(deadline)?;
-        self.validate(deadline)?;
+        let plan = match observation {
+            CatalogPlan::Independent(plan) => {
+                plan.validate(deadline)?;
+                plan
+            }
+            CatalogPlan::Decoded(read) => read.plan(),
+        };
         require(
-            self.from <= current_height
-                && current_height < self.until
-                && catalog.store_id() == self.store,
+            plan.from <= current_height
+                && current_height < plan.until
+                && catalog.store_id() == plan.store,
             "retained shard plan current owner/window",
         )?;
-        let actual = source_view(catalog, self.from, self.until, deadline)?;
+        let actual = source_view(catalog, plan.from, plan.until, deadline)?;
         require(
-            actual.anchor == self.catalog
-                && actual.retained == self.retained
-                && actual.roots == self.roots
-                && actual.manifests == self.manifests
-                && actual.chunks == self.chunks.len(),
+            actual.anchor == plan.catalog
+                && actual.retained == plan.retained
+                && actual.roots == plan.roots
+                && actual.manifests == plan.manifests
+                && actual.chunks == plan.chunks.len(),
             "retained shard plan complete catalog changed",
         )?;
         require(
-            !actual.original_identities.contains(&self.operation),
+            !actual.original_identities.contains(&plan.operation),
             "retained shard plan original identity alias",
         )?;
-        for slot in self.chunks.iter().flat_map(|chunk| &chunk.slots) {
+        for slot in plan.chunks.iter().flat_map(|chunk| &chunk.slots) {
             require(
                 !actual
                     .original_identities
