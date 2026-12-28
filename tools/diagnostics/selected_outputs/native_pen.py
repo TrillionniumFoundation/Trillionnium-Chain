@@ -40,8 +40,8 @@ def common(text):
         weights.extend_from_slice(header);
         weights.extend_from_slice(&native[8..8704]);
 """ + text[j:]
-    text = change(text, "(1..8).collect()", "(1..9).collect()")
-    text = change(text, "bindings().len(), 9", "bindings().len(), 10")
+    text = change(text, "(1..8).collect()", "(1..10).collect()")
+    text = change(text, "bindings().len(), 9", "bindings().len(), 11")
     anchor = "        let model_closure = CellReleaseClosureV1::new"
     text = change(text, anchor, """        let head = crate::HEAD_HEADER;
         let mut update = (head.len()as u64).to_le_bytes().to_vec();
@@ -49,6 +49,9 @@ def common(text):
         update.extend_from_slice(&native[8704..]);
         files.push(insert_file(&store,&mut manifests,&ctx,&update,
                                "zz-head.safetensors",CellFileRoleV1::Adapter,vec![]));
+        let policy = crate::tail_v1::descriptor(Digest32::of_bytes(native).into_array());
+        files.push(insert_file(&store,&mut manifests,&ctx,&policy,
+                               "zzz-tail.htc",CellFileRoleV1::Configuration,vec![]));
 """ + anchor)
     return change(text, "CellFileRoleV1::Base,\n                CellFileRoleV1::Configuration,",
                   "CellFileRoleV1::Base,\n                CellFileRoleV1::Adapter,\n"
@@ -81,7 +84,7 @@ def withdrawal(text):
 """
 
 
-def project(base, donor, loader, dest):
+def project(base, donor, loader, calibration, dest):
     stage.need(not dest.exists() and not dest.is_symlink(), "fresh private output required")
     code = loader.read_bytes()
     stage.need(stage.digest(code) == LOADER_SHA, "unexpected local loader")
@@ -100,6 +103,11 @@ def project(base, donor, loader, dest):
             "selection.rs": (stage.HERE / "selection.rs").read_bytes(),
             "inflight.rs": (stage.HERE / "inflight.rs").read_bytes(),
         }
+        for name, pin in [("tail_v1.rs", "1e3e97af30a5493dd9bd5950b81834cec2562147ac2677942fe64c1b5965c88d"),
+                          ("tail_v1_tests.rs", "51e78f2d89821e298ee4d56db2af195c9d1158bf382c24d0c0e5a46036c18671")]:
+            data = (calibration / name).read_bytes()
+            stage.need(stage.digest(data) == pin, "unexpected local calibration module")
+            content[name] = data
         manifest = root / PROFILE
         before = manifest.read_bytes()
         for name, data in content.items():
@@ -110,7 +118,7 @@ def project(base, donor, loader, dest):
             f.write(TARGET.encode())
         stage.need(manifest.read_bytes() == before + TARGET.encode(), "manifest readback")
         files = stage.inventory(root)
-        stage.need(len(files) == 271, "unexpected file count")
+        stage.need(len(files) == 273, "unexpected file count")
         result.update(replay_files=len(files), replay_sha256=stage.identity(files))
         dest.mkdir(mode=0o700)
         root.replace(dest)
@@ -120,7 +128,7 @@ def project(base, donor, loader, dest):
 if __name__ == "__main__":
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
-    for arg in ("base", "donor", "loader", "output"):
+    for arg in ("base", "donor", "loader", "calibration", "output"):
         parser.add_argument(arg, type=Path)
     args = parser.parse_args()
-    print(json.dumps(project(args.base, args.donor, args.loader, args.output), sort_keys=True))
+    print(json.dumps(project(args.base, args.donor, args.loader, args.calibration, args.output), sort_keys=True))

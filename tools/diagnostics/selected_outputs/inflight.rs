@@ -10,15 +10,23 @@ use std::time::Duration;
 
 const LIMIT: Duration = Duration::from_secs(30);
 
-fn batch(model: &HcsnPenPhaseV1, midpoint: impl FnOnce()) -> Vec<u8> {
+pub struct Loaded {
+    pub raw: HcsnPenPhaseV1,
+    pub tail: crate::tail_v1::TailV1,
+}
+
+fn batch(model: &Loaded, midpoint: impl FnOnce()) -> Vec<u8> {
     let rows = &examples()[12..];
-    let mut output = Vec::with_capacity(344);
+    let mut output = Vec::with_capacity(984);
     let mut half = |part: &[u8]| {
         for row in part.chunks_exact(61) {
-            let y = model.predict(&row[2..18]).unwrap();
+            let y = model.raw.predict(&row[2..18]).unwrap();
             output.push(y.class());
             output.extend_from_slice(&y.spike_count.to_le_bytes());
             for z in y.logits {
+                output.extend_from_slice(&z.to_le_bytes());
+            }
+            for z in model.tail.apply(y.logits).unwrap() {
                 output.extend_from_slice(&z.to_le_bytes());
             }
         }
@@ -26,17 +34,41 @@ fn batch(model: &HcsnPenPhaseV1, midpoint: impl FnOnce()) -> Vec<u8> {
     half(&rows[..244]);
     midpoint();
     half(&rows[244..]);
-    assert_eq!(output.len(), 344);
+    assert_eq!(output.len(), 984);
     output
 }
 
 fn reference(native: &[u8; 10664]) -> Vec<u8> {
     let direct = HcsnPenPhaseV1::load(native, Digest32::of_bytes(native)).unwrap();
-    batch(&direct, || {})
+    // Independent formula. Select the third-largest value in descending order.
+    let mut out = Vec::with_capacity(984);
+    for row in examples()[12..].chunks_exact(61) {
+        let y = direct.predict(&row[2..18]).unwrap();
+        out.push(y.class());
+        out.extend_from_slice(&y.spike_count.to_le_bytes());
+        for score in y.logits {
+            out.extend_from_slice(&score.to_le_bytes());
+        }
+        let mut sorted = y.logits;
+        sorted.sort_by(|a, b| b.total_cmp(a));
+        let third = f64::from(sorted[2]);
+        for score in y.logits {
+            let x = f64::from(score);
+            let reduction = if x >= third {
+                0.0
+            } else if third - x >= 1.0 {
+                1.0
+            } else {
+                third - x
+            };
+            out.extend_from_slice(&(x - reduction).to_le_bytes());
+        }
+    }
+    out
 }
 
 pub struct Reader {
-    slot: Selection<HcsnPenPhaseV1>,
+    slot: Selection<Loaded>,
     previous: Option<Vec<u8>>,
 }
 
@@ -48,7 +80,7 @@ impl Reader {
         }
     }
 
-    pub fn publish(&mut self, generation: u64, loaded: HcsnPenPhaseV1, native: &[u8; 10664]) {
+    pub fn publish(&mut self, generation: u64, loaded: Loaded, native: &[u8; 10664]) {
         let expected = reference(native);
         let slot = &self.slot;
         let switch = || {
@@ -57,7 +89,7 @@ impl Reader {
             assert_eq!(new.generation, generation);
             assert_eq!(new.value, expected);
             println!(
-                "SELECT_NEW generation={generation} bare={:x}",
+                "SELECT_NEW generation={generation} combined={:x}",
                 Sha256::digest(&new.value)
             );
         };
@@ -81,7 +113,7 @@ impl Reader {
                 assert_eq!(held.generation + 1, generation);
                 assert_eq!(&held.value, old);
                 println!(
-                    "SELECT_HELD generation={} after={generation} bare={:x}",
+                    "SELECT_HELD generation={} after={generation} combined={:x}",
                     held.generation,
                     Sha256::digest(&held.value)
                 );

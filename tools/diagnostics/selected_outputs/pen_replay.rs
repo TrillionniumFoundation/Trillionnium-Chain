@@ -5,6 +5,7 @@ mod frozen;
 mod inflight;
 mod reopen;
 mod selection;
+mod tail_v1;
 
 use codex_hepta_learning_artifacts::ArtifactKind;
 use codex_hepta_types::Digest32;
@@ -55,7 +56,7 @@ fn pen_transaction(
     op: u8,
     destination: &CellStoreV1,
     native: &[u8; 10664],
-) -> ((u64, u64), frozen::HcsnPenPhaseV1) {
+) -> ((u64, u64), inflight::Loaded) {
     let listeners: Vec<Option<TcpListener>> = cells
         .plan
         .transport()
@@ -109,6 +110,7 @@ fn pen_transaction(
     assert_eq!(owner.source_usage().current_queries, 3);
     let mut downloaded = 0;
     for (index, address) in addresses.iter().enumerate() {
+        let before = owner.source_usage().current_queries;
         let report = owner
             .fetch_member_parallel(destination, index, peers(address.as_slice()))
             .unwrap();
@@ -117,6 +119,7 @@ fn pen_transaction(
             usize::from(address.is_some())
         );
         assert_eq!(report.fetch.cached_chunks, usize::from(address.is_none()));
+        assert_eq!(owner.source_usage().current_queries, before + 2);
         downloaded += report.fetch.downloaded_bytes;
         assert_eq!(owner.deadline(), cells.deadline);
     }
@@ -184,6 +187,13 @@ fn pen_transaction(
         assert_eq!(model.as_slice(), native.as_slice());
         let pin = Digest32::of_bytes(native);
         let recovered = frozen::HcsnPenPhaseV1::load(&model, pin).unwrap();
+        let mut policy_file = bundle
+            .file("zzz-tail.htc", CellFileRoleV1::Configuration)
+            .unwrap();
+        let mut policy = Vec::new();
+        policy_file.read_to_end(&mut policy).unwrap();
+        let tail = tail_v1::TailV1::bind(&policy, model.len(), pin.into_array()).unwrap();
+        assert_eq!(tail.model_sha256(), pin.into_array());
         let direct = frozen::HcsnPenPhaseV1::load(native, pin).unwrap();
         assert_eq!(&examples()[..8], b"HCPRAW01");
         assert_eq!(u32::from_le_bytes(examples()[8..12].try_into().unwrap()), 8);
@@ -195,6 +205,7 @@ fn pen_transaction(
             Sha256::digest(&contents),
             Sha256::digest(&suffix)
         );
+        let mut adjusted = Sha256::new();
         let mut scores = Sha256::new();
         let mut bare = Sha256::new();
         let mut rows = Sha256::new();
@@ -210,6 +221,10 @@ fn pen_transaction(
             assert_eq!(old.spike_count, y.spike_count);
             assert_eq!(reference.spike_count, y.spike_count);
             assert_eq!(reference.class(), y.class());
+            let calibrated = tail.apply(y.logits).unwrap();
+            for z in calibrated {
+                adjusted.update(z.to_le_bytes());
+            }
             rows.update(&row[..2]);
             rows.update([y.class()]);
             bare.update([y.class()]);
@@ -233,16 +248,30 @@ fn pen_transaction(
             rows.finalize(),
             bare.finalize()
         );
-        recovered
+        println!(
+            "PEN_TAIL op={op} descriptor={:x} calibrated={:x}",
+            Sha256::digest(&policy),
+            adjusted.finalize()
+        );
+        inflight::Loaded {
+            raw: recovered,
+            tail,
+        }
     };
-    assert_eq!(owner.source_usage().current_queries, 27);
+    // Three admission queries, two per member (including cached ones),
+    // then four to check the complete and sealed views.
+    assert_eq!(owner.source_usage().current_queries, 3 + 2 * 11 + 4);
+    println!(
+        "PEN_QUERIES op={op} current={}",
+        owner.source_usage().current_queries
+    );
     assert_eq!(owner.source_usage().returned_sealed, 1);
     ((needed, downloaded), received)
 }
 
 #[test]
 #[cfg(target_os = "linux")]
-fn pen_phase_native_on_ten_received_members() {
+fn pen_phase_calibrated_on_eleven_received_members() {
     assert_eq!(parent_weights()[..8704], first_weights()[..8704]);
     assert_ne!(parent_weights()[8704..], first_weights()[8704..]);
     assert_eq!(parent_weights()[..8704], second_weights()[..8704]);
@@ -282,13 +311,13 @@ fn pen_phase_native_on_ten_received_members() {
         if op == 3 {
             let independent = cells.empty_cache("independent.sqlite");
             let (cold, _) = pen_transaction(&cells, &registry, &item, 12, &independent, native);
-            assert_eq!(cold, (10, 10919));
+            assert_eq!(cold, (11, 10959));
         }
         history.push(item);
     }
-    assert_eq!(totals[0], (10, 10919));
-    assert_eq!(totals[1], (1, 2032));
-    assert_eq!(totals[2], (1, 2032));
+    assert_eq!(totals[0], (11, 10959));
+    assert_eq!(totals[1], (2, 2072));
+    assert_eq!(totals[2], (2, 2072));
     assert_eq!(totals[3], (0, 0));
     let active = history.pop().unwrap();
     let final_model = Cells::from_pen(false, 0, parent_weights());
