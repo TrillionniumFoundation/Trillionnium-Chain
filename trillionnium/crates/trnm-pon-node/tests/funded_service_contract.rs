@@ -878,3 +878,260 @@ fn closed_task_payment_and_confirmation_share_one_active_prefix() {
         }
     }
 }
+
+// Historical readback on the isolated development owner. The caller supplies
+// only the task id and one logical observation time, never a payment or row.
+fn confirmed_service_history(
+    node: &Node,
+    task: Hash,
+    now: u64,
+) -> Result<Value, Box<dyn std::error::Error>> {
+    use serde_json::json;
+    use trnm_protocol::funded_service_task_v1::{DECISION_BYTES, RESERVATION_BYTES};
+
+    let source = NativeFundingSourceV1::Task(task);
+    let current = node.native_funding_observation(source)?;
+    let anchor = current.anchor;
+    if !(1..=32).contains(&anchor.height) {
+        return Err("outside the bounded development history".into());
+    }
+    let mut cursor = anchor.genesis;
+    let mut height = 0;
+    let mut pages = 0;
+    let mut events = Vec::new();
+    while cursor != anchor.block {
+        let page = node.history(anchor.block, cursor, 16)?;
+        if page.is_empty() {
+            return Err("no contiguous history".into());
+        }
+        pages += 1;
+        for packet in page {
+            height += 1;
+            if packet.header.parent != cursor
+                || packet.header.height != height
+                || height > anchor.height
+            {
+                return Err("history cursor mismatch".into());
+            }
+            cursor = packet.id()?;
+            for raw in packet.transactions {
+                let tx = Envelope::decode(&raw).map_err(|e| format!("{e:?}"))?;
+                let relevant = match (tx.tag, tx.payload.len()) {
+                    (2, RESERVATION_BYTES) => {
+                        FundedServiceReservationV1::decode(&tx.payload)
+                            .map_err(|e| format!("{e:?}"))?
+                            .task
+                            == task
+                    }
+                    (5, DECISION_BYTES) => {
+                        FundedServiceDecisionV1::decode(&tx.payload)
+                            .map_err(|e| format!("{e:?}"))?
+                            .task
+                            == task
+                    }
+                    (3..=5, _) => tx.payload.starts_with(&task),
+                    _ => false,
+                };
+                if relevant {
+                    events.push((cursor, height, tx));
+                }
+            }
+        }
+    }
+    let [(_, reserved, reserve_tx), (_, received, receipt_tx), (_, settled, final_tx)] =
+        events.as_slice()
+    else {
+        return Err("expected one reservation, receipt and payment".into());
+    };
+    if height != anchor.height
+        || !(reserved < received && received < settled)
+        || [reserve_tx.tag, receipt_tx.tag, final_tx.tag] != [2, 4, 5]
+    {
+        return Err("unsupported service lifecycle".into());
+    }
+    let key = format!("task:{}", hex::encode(task));
+    let mut queries = Vec::new();
+    let mut snapshots = Vec::new();
+    let mut records = Vec::new();
+    for (block, h, tx) in &events {
+        queries.push((tx.id().map_err(|e| format!("{e:?}"))?, *block));
+        let state = node.state_at(*block)?;
+        let row = state.get(&key).ok_or("missing historical task")?;
+        let record: ServiceContractRecordV1 = serde_json::from_value(row[RECORD_FIELD].clone())?;
+        snapshots.push(json!([h, row["status"], row["remaining"]]));
+        records.push(record);
+    }
+    let contract = &records[0];
+    let terms = &contract.terms;
+    let output = records[1].delivered_output.ok_or("missing delivery")?;
+    let resolution = records[2].resolution.as_ref().ok_or("missing resolution")?;
+    let reservation =
+        FundedServiceReservationV1::decode(&reserve_tx.payload).map_err(|e| format!("{e:?}"))?;
+    let payload = [task.as_slice(), output.as_slice()].concat();
+    let decision_matches = match resolution.kind {
+        ServiceResolutionKindV1::CustomerAccepted => {
+            final_tx.sender == contract.payer && final_tx.payload == payload
+        }
+        ServiceResolutionKindV1::ArbitratorPaid => {
+            let decision =
+                FundedServiceDecisionV1::decode(&final_tx.payload).map_err(|e| format!("{e:?}"))?;
+            final_tx.sender == terms.arbitrator
+                && decision.task == task
+                && decision.contract_digest == contract.contract_digest
+                && decision.output == output
+                && decision.verdict == FundedServiceVerdictV1::PayProvider
+                && resolution.evidence == Some(decision.evidence)
+        }
+        _ => false,
+    };
+    if !decision_matches
+        || reservation.contract != *terms
+        || receipt_tx.payload != payload
+        || contract.contract_digest
+            != terms.digest(anchor.network, anchor.parameters, reserve_tx.sender)
+        || terms.task_id(
+            anchor.network,
+            anchor.parameters,
+            reserve_tx.sender,
+            reserve_tx.nonce,
+        ) != task
+        || records.iter().any(|record| {
+            record.contract_digest != contract.contract_digest
+                || record.network != anchor.network
+                || record.parameters != anchor.parameters
+                || record.payer != reserve_tx.sender
+                || record.reservation_nonce != reserve_tx.nonce
+                || record.reserved_at != *reserved
+                || record.terms != *terms
+        })
+        || receipt_tx.sender != terms.provider
+        || records[1].receipt_height != Some(*received)
+        || records[2].receipt_height != Some(*received)
+        || records[2].delivered_output != Some(output)
+        || resolution.actor != final_tx.sender
+        || resolution.nonce != final_tx.nonce
+        || resolution.height != *settled
+        || records[0].receipt_height.is_some()
+        || records[0].resolution.is_some()
+        || records[1].resolution.is_some()
+        || snapshots
+            != [
+                json!([reserved, "reserved", terms.budget]),
+                json!([received, "receipt", terms.budget]),
+                json!([settled, "settled", 0]),
+            ]
+    {
+        return Err("task lifecycle or identity mismatch".into());
+    }
+    let payment = node.native_payment_observation(&NativePaymentQueryV1 {
+        source,
+        subject: output,
+        beneficiary: terms.provider,
+        operation: queries[2].0,
+        maximum_gross_units: terms.budget,
+    })?;
+    let batch = node.confirmations(&queries, now)?;
+    let after = node.native_funding_observation(source)?;
+    if payment.anchor != anchor
+        || payment.source != source
+        || payment.subject != output
+        || payment.operation != queries[2].0
+        || payment.beneficiary != terms.provider
+        || payment.gross_escrow_debit != terms.budget
+        || payment.beneficiary_credit != terms.budget
+        || after.anchor != anchor
+        || after.row != current.row
+        || batch.observations.len() != events.len()
+    {
+        return Err("inconsistent payment or active view".into());
+    }
+    for ((seen, (tx, block)), (_, h, _)) in batch.observations.iter().zip(&queries).zip(&events) {
+        if seen.observed_tip != hex::encode(anchor.block)
+            || seen.active_generation != anchor.generation
+            || seen.observed_height != anchor.height
+            || seen.network != hex::encode(anchor.network)
+            || seen.genesis != hex::encode(anchor.genesis)
+            || seen.parameters != hex::encode(anchor.parameters)
+            || seen.observed_now != now
+            || seen.transaction != hex::encode(tx)
+            || seen.included_block != hex::encode(block)
+            || seen.included_height != *h
+            || !seen.confirmed
+            || seen.reorged
+            || seen.finalized
+            || seen.execution_authority
+        {
+            return Err("requested confirmed history not established".into());
+        }
+    }
+    Ok(json!({
+        "historical_only": true, "current_task_present": current.row.is_some(),
+        "task": hex::encode(task), "terms": hex::encode(contract.contract_digest),
+        "subject": hex::encode(output), "beneficiary": hex::encode(payment.beneficiary),
+        "resolution": resolution.kind, "payment_operation": hex::encode(payment.operation),
+        "gross": payment.gross_escrow_debit, "credit": payment.beneficiary_credit,
+        "pages": pages, "states": snapshots, "observations": batch.observations,
+        "ancestor_count": batch.ancestry_checked, "body_count": batch.distinct_bodies_checked
+    }))
+}
+
+#[test]
+#[ignore = "isolated paid history readback after active task cleanup"]
+fn confirmed_paid_history_follows_the_active_prefix_across_pages_and_reopen() {
+    use serde_json::json;
+
+    for backend in [Backend::Legacy, Backend::Authenticated] {
+        for arbitration in [false, true] {
+            let directory = tempfile::tempdir().unwrap();
+            let mut node = open(directory.path(), backend);
+            let cfg = node.settings().clone();
+            let terms = contract();
+            let (task, reserved) = reserve(&mut node, &terms);
+            let output = [40; 32];
+            let payload = [task.as_slice(), output.as_slice()].concat();
+            let receipt = signed(&cfg, 1, 1, 4, payload.clone());
+            let delivered = mine(&mut node, reserved, vec![receipt]);
+            let decision = if arbitration {
+                verdict(
+                    &cfg,
+                    &terms,
+                    task,
+                    output,
+                    FundedServiceVerdictV1::PayProvider,
+                    1,
+                )
+            } else {
+                signed(&cfg, 0, 2, 5, payload)
+            };
+            let mut tip = mine(&mut node, delivered, vec![decision]);
+            for height in 4..=23 {
+                tip = mine(&mut node, tip, vec![]);
+                if matches!(height, 9 | 17 | 23) {
+                    let before = node.read_active().unwrap();
+                    let read = |n: &Node, phase: &str| {
+                        let result = confirmed_service_history(n, task, CLOCK).unwrap();
+                        assert_eq!(n.read_active().unwrap(), before);
+                        assert_eq!(result["current_task_present"], false);
+                        assert_eq!(result["pages"], if height == 9 { 1 } else { 2 });
+                        assert_eq!(result["ancestor_count"], height);
+                        assert_eq!(result["body_count"], 3);
+                        assert_eq!(
+                            result["states"],
+                            json!([
+                                [1, "reserved", BUDGET],
+                                [2, "receipt", BUDGET],
+                                [3, "settled", 0]
+                            ])
+                        );
+                        println!("B03_HISTORY_V1 {backend:?} {phase} {result}");
+                        result
+                    };
+                    let prior = read(&node, "active");
+                    drop(node);
+                    node = open(directory.path(), backend);
+                    assert_eq!(read(&node, "reopen"), prior);
+                }
+            }
+        }
+    }
+}
