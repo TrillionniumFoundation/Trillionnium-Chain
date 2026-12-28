@@ -2998,3 +2998,124 @@ fn growth_batch_confirmation_is_stable_across_all_pending_suffix_lengths() {
         }
     }
 }
+
+// The same payment may appear at different heights on two retained branches.
+// Membership and confirmation refer to an inclusion, while the active account
+// history must contain that payment exactly once.
+#[test]
+#[ignore = "explicit development check of a transfer included on both branches"]
+fn growth_confirmation_distinguishes_two_inclusions_of_one_payment() {
+    let cfg = settings();
+    let dir = tempfile::tempdir().unwrap();
+    let open = || Node::open_with_permanent_account_growth_v2(dir.path(), cfg.clone()).unwrap();
+    let mut node = open();
+    let now = 100_000;
+    let shared_packet = make(&node, cfg.genesis(), vec![]);
+    let shared = admit(&mut node, &shared_packet);
+    let sender = public(0);
+    let receiver = public(100);
+    let balance = |node: &Node, tip, owner| {
+        node.growth_account(tip, owner)
+            .unwrap()
+            .map_or(0, |a| a.balance)
+    };
+    let initial = [
+        balance(&node, shared, sender),
+        balance(&node, shared, receiver),
+    ];
+    assert_eq!(node.next_nonces(&[sender]).unwrap(), vec![1]);
+    let payment = transfer(&cfg, 0, 1, receiver, 1000);
+    let tx = hash(b"tx-id", &[&payment]);
+    let extend = |node: &mut Node, mut parent: Hash, end: u64, inclusion: u64| {
+        for h in node.record(parent).unwrap().height + 1..=end {
+            let txs = if h == inclusion {
+                vec![payment.clone()]
+            } else {
+                vec![]
+            };
+            let packet = make(node, parent, txs);
+            parent = node.admit_growth(&packet, now).unwrap();
+        }
+        parent
+    };
+    let a2 = extend(&mut node, shared, 2, 2);
+    let a8 = extend(&mut node, a2, 8, 2);
+    assert_eq!(node.activate_observed(a8, now).unwrap(), a8);
+    let b4 = extend(&mut node, shared, 4, 4);
+    let b9 = extend(&mut node, b4, 9, 4);
+    let queries = [(tx, a2), (tx, b4)];
+    let debited = balance(&node, a2, sender);
+    assert!(initial[0].checked_sub(debited).unwrap() >= 1000);
+    let read = |node: &Node, tip: Hash, generation: u64, active: usize, height: u64| {
+        let writes = node.db.total_changes();
+        assert_eq!(node.active().unwrap(), (tip, generation));
+        let nonces = node.next_nonces(&[sender]).unwrap();
+        let balances = [balance(node, tip, sender), balance(node, tip, receiver)];
+        assert_eq!(nonces, vec![2]);
+        assert_eq!(balances, [debited, initial[1] + 1000]);
+        let batch = node.confirmations(&queries, now).unwrap();
+        let reverse = node.confirmations(&[queries[1], queries[0]], now).unwrap();
+        assert_eq!(batch.ancestry_checked, height);
+        assert_eq!(batch.distinct_bodies_checked, 2);
+        assert_eq!(batch.observations.len(), 2);
+        assert_eq!(reverse.observations.len(), 2);
+        let mut index = Vec::new();
+        for (i, row) in batch.observations.iter().enumerate() {
+            let block = queries[i].1;
+            let packet = node.growth_packet(block).unwrap();
+            assert_eq!(
+                packet.transactions.as_slice(),
+                std::slice::from_ref(&payment)
+            );
+            let exact = node.growth_exact_packet_observation(&packet).unwrap();
+            let included = [2, 4][i];
+            let depth = (i == active).then_some(height - included);
+            assert_eq!(row.transaction, hex::encode(tx));
+            assert_eq!(row.included_block, hex::encode(block));
+            assert_eq!(row.included_height, included);
+            assert_eq!(row.observed_tip, hex::encode(tip));
+            assert_eq!(row.observed_height, height);
+            assert_eq!(row.active_generation, generation);
+            assert_eq!(row.observed_now, now);
+            assert_eq!(row.depth, depth);
+            assert_eq!(row.reorged, i != active);
+            assert_eq!(row.work_delta.is_some(), i == active);
+            assert_eq!(row.confirmed, depth.is_some_and(|d| d >= 6));
+            assert!(!row.execution_authority && !row.finalized);
+            assert_eq!(exact["generation"], generation);
+            assert_eq!(exact["stored_exact"], true);
+            assert_eq!(exact["active_chain_member"], i == active);
+            assert_eq!(exact["active_depth"], json!(depth));
+            assert_eq!(exact["active_work_depth_hex"], json!(row.work_delta));
+            assert_eq!(json!(row), json!(reverse.observations[1 - i]));
+            index.push(json!([
+                exact["stored_exact"],
+                exact["generation"],
+                exact["active_chain_member"],
+                exact["active_depth"],
+                exact["active_work_depth_hex"]
+            ]));
+        }
+        assert_eq!(node.active().unwrap(), (tip, generation));
+        assert_eq!(node.db.total_changes(), writes);
+        json!({"batch":batch,"index":index,"reverse":reverse.observations,"balances":balances,"nonces":nonces})
+    };
+    let first = read(&node, a8, 2, 0, 8);
+    assert_eq!(node.recover().unwrap(), b9);
+    let moved = read(&node, b9, 3, 1, 9);
+    let b10 = extend(&mut node, b9, 10, 4);
+    assert_eq!(node.activate_observed(b10, now).unwrap(), b10);
+    let confirmed = read(&node, b10, 4, 1, 10);
+    let a11 = extend(&mut node, a8, 11, 2);
+    let pending = read(&node, b10, 4, 1, 10);
+    assert_eq!(pending, confirmed);
+    drop(node);
+    let node = open();
+    let restored = read(&node, a11, 5, 0, 11);
+    drop(node);
+    let repeated = read(&open(), a11, 5, 0, 11);
+    assert_eq!(restored, repeated);
+    let result =
+        json!({"initial":initial,"samples":[first,moved,confirmed,pending,restored,repeated]});
+    println!("GROWTH_PAYMENT_INCLUSIONS_V1 {result}");
+}
