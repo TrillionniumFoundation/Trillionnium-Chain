@@ -681,3 +681,204 @@ fn growth_clock_batch_tracks_explicit_and_cold_recovery_across_branches() {
     });
     println!("PON_GROWTH_CLOCK_SWITCH {record}");
 }
+
+#[test]
+fn growth_task_confirmation_after_explicit_and_cold_recovery_agrees() {
+    let cfg = settings();
+    let skew = cfg.limit("future_skew_seconds").unwrap();
+    let now = 1080_u64.checked_sub(skew).unwrap();
+    let dir_a = tempfile::tempdir().unwrap();
+    let dir_b = tempfile::tempdir().unwrap();
+    let open = |dir: &tempfile::TempDir| {
+        Node::open_with_permanent_account_growth_v2(dir.path(), cfg.clone()).unwrap()
+    };
+    let mut a = open(&dir_a);
+    let mut b = open(&dir_b);
+    let mut packets = Vec::new();
+    let mut deliver = |a: &mut Node, b: &mut Node, packet: &GrowthPacket| {
+        let id = packet.id().unwrap();
+        let h = &packet.header.ledger;
+        for node in [a, b] {
+            let active = node.active().unwrap();
+            assert_eq!(node.admit_growth(packet, now).unwrap(), id);
+            assert_eq!(node.active().unwrap(), active);
+        }
+        packets.push(json!({
+            "id": hex::encode(id), "parent": hex::encode(h.parent),
+            "height": h.height, "timestamp": h.timestamp
+        }));
+        id
+    };
+    let make_at = |node: &Node, parent, txs, height: u64| {
+        node.make_growth_consensus_maintenance(parent, txs, public(3), 990 + 10 * height, 4096)
+            .unwrap()
+    };
+    let task = hash(
+        b"task-instance-v3",
+        &[
+            &cfg.network(),
+            &cfg.parameters(),
+            &public(0),
+            &1u64.to_le_bytes(),
+            &public(1),
+            &12_345u64.to_le_bytes(),
+            &6u64.to_le_bytes(),
+        ],
+    );
+    let key = format!("task:{}", hex::encode(task));
+    let mut payload = task.to_vec();
+    payload.extend(public(1));
+    payload.extend(12_345u64.to_le_bytes());
+    payload.extend(6u64.to_le_bytes());
+    let lock = signed(&cfg, 0, 1, 2, payload);
+    let first = make_at(&a, cfg.genesis(), vec![lock], 1);
+    let shared = deliver(&mut a, &mut b, &first);
+    for node in [&mut a, &mut b] {
+        assert_eq!(node.activate_observed(shared, now).unwrap(), shared);
+        let initial = node.growth_current_working().unwrap();
+        assert_eq!(initial.working[&key]["remaining"], 12_345);
+        assert_eq!(initial.commitment.escrow_balance, 12_345);
+    }
+    let initial_provider = a
+        .growth_account(shared, public(1))
+        .unwrap()
+        .unwrap()
+        .balance;
+    let locked_owner = a
+        .growth_account(shared, public(0))
+        .unwrap()
+        .unwrap()
+        .balance;
+    let mut receipt = task.to_vec();
+    receipt.extend([71u8; 32]);
+    let submit = signed(&cfg, 1, 1, 4, receipt.clone());
+    let accept = signed(&cfg, 0, 2, 5, receipt);
+    let second = make_at(&a, shared, vec![submit, accept], 2);
+    let settled = deliver(&mut a, &mut b, &second);
+    let queries = [
+        (hash(b"tx-id", &[&first.transactions[0]]), shared),
+        (hash(b"tx-id", &[&second.transactions[0]]), settled),
+        (hash(b"tx-id", &[&second.transactions[1]]), settled),
+    ];
+    let read = |node: &Node, tip: Hash, height: u64, generation: u64, status_block: Hash| {
+        let before = rows(&node.db);
+        let paid = height != 9;
+        let active = node.growth_current_working().unwrap();
+        assert_eq!((active.block, active.generation), (tip, generation));
+        assert_eq!(active.height, height);
+        // Mandatory cleanup retires zero-remaining rows after the deadline.
+        // A historical outcome survives without authorizing a new settlement.
+        let historical = node.growth_working(status_block).unwrap();
+        let status = &historical[&key]["status"];
+        assert_eq!(historical[&key]["remaining"], 0);
+        assert_eq!(historical[&key]["deadline"], 6);
+        if height == 2 {
+            assert_eq!(active.working[&key], historical[&key]);
+        } else {
+            assert!(!active.working.contains_key(&key));
+        }
+        assert_eq!(status, if paid { "settled" } else { "expired" });
+        assert_eq!(active.commitment.escrow_balance, 0);
+        let provider = node.growth_account(tip, public(1)).unwrap().unwrap();
+        let owner = node.growth_account(tip, public(0)).unwrap().unwrap();
+        if paid {
+            assert!(provider.balance > initial_provider);
+        } else {
+            assert_eq!(provider.balance, initial_provider);
+            assert!(owner.balance > locked_owner);
+        }
+        let nonces = node.next_nonces(&[public(0), public(1)]).unwrap();
+        assert_eq!(nonces, if paid { vec![3, 2] } else { vec![2, 1] });
+        node.check_observed_history(tip, now).unwrap();
+        let batch = node.confirmations(&queries, now).unwrap();
+        assert_eq!(batch.ancestry_checked, height);
+        assert_eq!(batch.distinct_bodies_checked, 2);
+        assert_eq!(batch.observations.len(), 3);
+        for (i, row) in batch.observations.iter().enumerate() {
+            let present = i == 0 || paid;
+            assert_eq!(row.transaction, hex::encode(queries[i].0));
+            assert_eq!(row.included_block, hex::encode(queries[i].1));
+            assert_eq!(row.observed_tip, hex::encode(tip));
+            assert_eq!(row.active_generation, generation);
+            assert_eq!(row.observed_now, now);
+            assert_eq!(row.reorged, !present);
+            assert_eq!(row.confirmed, present && height >= 8);
+            assert!(!row.finalized && !row.execution_authority);
+        }
+        let exact = node.growth_exact_packet_observation(&second).unwrap();
+        assert_eq!(exact["stored_exact"], true);
+        assert_eq!(exact["active_chain_member"], paid);
+        assert_eq!(exact["generation"], generation);
+        assert_eq!(exact["active_depth"], json!(batch.observations[2].depth));
+        assert_eq!(
+            exact["active_work_depth_hex"],
+            json!(batch.observations[2].work_delta)
+        );
+        if height == 2 {
+            assert_eq!(exact["accepted_task"]["task_id"], hex::encode(task));
+            assert_eq!(
+                exact["accepted_task"]["accept_tx_id"],
+                batch.observations[2].transaction
+            );
+        }
+        if height > 6 {
+            assert!(exact["accepted_task"].is_null());
+        }
+        for flag in [
+            "confirmation_authority",
+            "finality_authority",
+            "execution_authority",
+            "production_activation",
+        ] {
+            assert_eq!(exact[flag], false);
+        }
+        assert_eq!(node.active().unwrap(), (tip, generation));
+        assert_eq!(rows(&node.db), before);
+        json!({
+            "batch": batch, "historical_status": status, "status_block": hex::encode(status_block),
+            "current_task": active.working.get(&key), "escrow": active.commitment.escrow_balance,
+            "owner_balance": owner.balance, "provider_balance": provider.balance, "next_nonces": nonces, "exact": exact
+        })
+    };
+    let both = |a: &Node, b: &Node, tip, height, generation, status_block| {
+        let left = read(a, tip, height, generation, status_block);
+        let right = read(b, tip, height, generation, status_block);
+        assert_eq!(left, right);
+        [left, right]
+    };
+    for node in [&mut a, &mut b] {
+        assert_eq!(node.activate_observed(settled, now).unwrap(), settled);
+    }
+    let pending = both(&a, &b, settled, 2, 2, settled);
+    let mut tip = settled;
+    for height in 3..=8 {
+        let packet = make_at(&a, tip, vec![], height);
+        tip = deliver(&mut a, &mut b, &packet);
+    }
+    for node in [&mut a, &mut b] {
+        assert_eq!(node.activate_observed(tip, now).unwrap(), tip);
+    }
+    let confirmed = both(&a, &b, tip, 8, 3, settled);
+    let mut expiry = shared;
+    let mut refund = None;
+    for height in 2..=9 {
+        let packet = make_at(&a, expiry, vec![], height);
+        expiry = deliver(&mut a, &mut b, &packet);
+        if height == 6 {
+            refund = Some(expiry);
+        }
+    }
+    assert_eq!(both(&a, &b, tip, 8, 3, settled), confirmed);
+    a.check_observed_history(expiry, now).unwrap();
+    b.check_observed_history(expiry, now).unwrap();
+    assert_eq!(a.recover().unwrap(), expiry);
+    drop(b);
+    let b = open(&dir_b);
+    let expired = both(&a, &b, expiry, 9, 4, refund.unwrap());
+    let record = json!({
+        "schema": "growth-task-recovery-v1", "skew": skew, "now": now, "packets": packets,
+        "task": hex::encode(task), "initial_provider": initial_provider,
+        "locked_owner": locked_owner, "samples": [pending, confirmed, expired]
+    });
+    println!("PON_GROWTH_TASK_RECOVERY {record}");
+}
