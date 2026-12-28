@@ -1993,11 +1993,12 @@ mod tests {
         let directory = private_tempdir();
         let log = directory.path().join("checkpoint.log");
         let socket = directory.path().join("checkpoint.sock");
+        // Provision the durable journal before measuring thread startup. The
+        // registration fsyncs do not exercise the Unix request path.
+        let authority = ExternalCheckpointAuthorityV2::register_new(log).unwrap();
         let (ready_tx, ready_rx) = mpsc::channel();
-        let log_for_thread = log.clone();
         let socket_for_thread = socket.clone();
         thread::spawn(move || {
-            let authority = ExternalCheckpointAuthorityV2::register_new(log_for_thread).unwrap();
             ready_tx.send(()).unwrap();
             authority.serve_unix(socket_for_thread).unwrap();
         });
@@ -2008,9 +2009,14 @@ mod tests {
             thread::sleep(Duration::from_millis(5));
         }
         let mut client = UnixExternalCheckpointStoreV2::new(&socket).unwrap();
+        // The socket pathname is visible before the ownership lease has
+        // been persisted. Require an actual reply from the admitted owner
+        // before starting the separately timed durable write.
+        assert_eq!(client.journal_checkpoint_v1().unwrap().record_count(), 0);
         let first = checkpoint(0, [0; 32]);
         client.compare_and_advance(None, first).unwrap();
         assert_eq!(client.load([1; 32]).unwrap(), Some(first));
+        assert_eq!(client.journal_checkpoint_v1().unwrap().record_count(), 1);
     }
 
     #[test]
