@@ -148,6 +148,14 @@ impl Rendezvous {
         providers: &[SocketAddr],
         before_initialize: impl FnOnce() + Send + 'static,
     ) -> Self {
+        Self::start_observed(path, providers, before_initialize, None)
+    }
+    fn start_observed(
+        path: &Path,
+        providers: &[SocketAddr],
+        before_initialize: impl FnOnce() + Send + 'static,
+        timing: Option<super::timing_probe::Token>,
+    ) -> Self {
         // Only setup waits on this original finite allowance. Drop/join stays
         // synchronous; readiness cannot bound later serving-thread scheduling.
         let setup_deadline = Instant::now() + limits().overall_timeout;
@@ -161,6 +169,7 @@ impl Rendezvous {
         let (ready, accepting) = mpsc::sync_channel(1);
         let handle = thread::spawn(move || {
             before_initialize();
+            let _scope = timing.map(|token| token.install("server", Some(0)));
             super::transport::serve_cell_rendezvous_with_ready(
                 &listener,
                 &owned,
@@ -395,15 +404,29 @@ fn tcp_bootstrap_discovers_unconfigured_providers_and_repairs_after_origin_exit(
 
 #[test]
 fn discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets() {
+    // Drop capture last, after the server joins and the caller scope closes,
+    // including on assertion failure. The existing probe buffers both threads.
+    let capture = std::env::var_os("TRNM_TRACE_DISCOVERY_BUDGET")
+        .filter(|value| value == "1")
+        .map(|_| super::timing_probe::Capture::new());
+    let _caller = capture
+        .as_ref()
+        .map(|trace| trace.token().install("caller", None));
     let temp = tempfile::tempdir().unwrap();
     let (_origin, manifest, _bytes, path) = fixture(temp.path());
     let provider = Peer::start(&path);
-    let bootstrap = Rendezvous::start(&temp.path().join("rendezvous"), &[provider.address]);
+    let bootstrap = Rendezvous::start_observed(
+        &temp.path().join("rendezvous"),
+        &[provider.address],
+        || {},
+        capture.as_ref().map(super::timing_probe::Capture::token),
+    );
     let addresses = policy(&[provider.address, bootstrap.address]);
     let pin = request(manifest.id());
     let value = record(pin, provider.address, 10, 1, wall_now().unwrap().as_secs());
     announce_cell_provider(&value, bootstrap.address, &addresses, limits(), deadline()).unwrap();
     for bytes_only in [false, true] {
+        super::timing_probe::mark("budget_case", None, u64::from(bytes_only));
         let name = if bytes_only { "byte" } else { "connection" };
         let directory = CellProviderDirectoryV1::open(
             &temp.path().join(format!("directory-{name}")),
@@ -424,19 +447,19 @@ fn discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets
             bootstraps: vec![bootstrap.address],
             addresses: addresses.clone(),
         };
-        let result = fetch_discovered_cell_to_file(
-            &store,
-            &directory,
-            &options,
-            bounded,
-            deadline(),
-            &output,
+        let original = deadline();
+        let result = cell_discovery_timing!(
+            "budget_fetch",
+            original,
+            fetch_discovered_cell_to_file(&store, &directory, &options, bounded, original, &output)
         );
         assert!(
             result.is_err(),
             "a fresh fetch budget would incorrectly publish bytes"
         );
-        assert_eq!(directory.usage().unwrap().retained_identities, 1);
+        let retained = directory.usage().unwrap().retained_identities;
+        super::timing_probe::mark("budget_retained", None, retained);
+        assert_eq!(retained, 1);
         assert!(!output.exists());
         assert!(store.manifest(manifest.id()).unwrap().is_none());
         if bytes_only {
