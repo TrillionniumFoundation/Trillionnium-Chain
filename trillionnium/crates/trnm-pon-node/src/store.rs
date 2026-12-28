@@ -7101,22 +7101,20 @@ impl Node {
         progress(lookup.sql_lookups + 1)?;
         // Query the scalar length before materializing a possibly damaged BLOB.
         let maximum = 1_048_576;
-        let length: Option<usize> = self.db.query_row(
-            "SELECT length(packet) FROM blocks WHERE id=?",
-            [id.as_slice()],
-            |r| r.get(0),
-        )?;
+        let length: Option<usize> = self
+            .db
+            .prepare_cached("SELECT length(packet) FROM blocks WHERE id=?")?
+            .query_row([id.as_slice()], |r| r.get(0))?;
         ensure(
             length.is_some_and(|n| n > 0 && n <= maximum),
             "PUBLIC_HISTORY_BYTES",
         )
         .map_err(Error::local_integrity)?;
         progress(lookup.sql_lookups + 2)?;
-        let raw: Vec<u8> = self.db.query_row(
-            "SELECT packet FROM blocks WHERE id=? AND length(packet)<=?",
-            params![id.as_slice(), maximum],
-            |r| r.get(0),
-        )?;
+        let raw: Vec<u8> = self
+            .db
+            .prepare_cached("SELECT packet FROM blocks WHERE id=? AND length(packet)<=?")?
+            .query_row(params![id.as_slice(), maximum], |r| r.get(0))?;
         let packet =
             Packet::decode_for_settings(&raw, &self.settings).map_err(Error::local_integrity)?;
         ensure(
