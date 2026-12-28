@@ -16038,3 +16038,81 @@ history server still reaches its original 1800-second lifetime before all
 These failures, incomplete costs and missing original materials are open;
 source correspondence does not promote historical qualification,
 cryptographic acceptance, reward authority or production activation.
+
+
+### 2026-12-27: original confirmation process cost wiring and finite V18 diagnostic
+
+The four-second confirmation failures and the original 1800-second history
+lifetime failure remain unresolved. This continuation makes an existing optional
+process-cost observation reach the actual hosted native child and gives it a
+strict source/report readback; it does not change the work, resource limits,
+acceptance predicates or deadlines.
+
+The [Host controller](../../scripts/ci/run_from_zero_host.py) forwards only the
+exact TRNM_CONFIRMATION_PHASE_PROCESS_COST=1 diagnostic to the existing original
+five-test runner or existing fresh-service runner. Absence preserves the old
+default and receipt shape. Other values, unrelated commands, a missing actual
+child marker or a changed child marker are refused. The generic environment
+allowlist, exact native selectors, checked-in parent unit, actual calling-thread
+membership checks, fresh resource checks and ordinary failure exits are retained.
+The [seven new controls](../../scripts/ci/test_from_zero_host_ci.py) compare the
+entire original service argv after removing the one explicit diagnostic argument.
+
+The [preregistered specification](specs/pon/CONFIRMATION_PROCESS_COST_DIAGNOSTIC_V1.md)
+and [finite workflow](../../.github/workflows/pon-confirmation-process-cost-diagnostic.yml)
+select two fresh Ubuntu 24.04 jobs, one disabled and one enabled. Each job runs
+one complete original five-test campaign with the original 0.25 CPU parent,
+2 GiB memory, pids.max=256, zero burst/swap and four-second confirmation window.
+The jobs can use different hardware, so they are not a paired speed comparison.
+There is no scheduler, manual dispatch or automatic retry. Every original failure,
+timeout, cancellation, skip and missing record remains a separate retained result.
+
+The readback binds preparation/execution source, the retained ELF and report,
+the controller request and actual child environment. It verifies the report
+again after reading the existing observations. Missing or reversed CPU clocks
+remain unavailable. A whole-phase process envelope includes joined work and
+cleanup but excludes child processes and final report serialization; it is not
+an exact four-second cost or an allocation among successful work units. All
+business, activation, resource-fairness and independent-qualification authority
+flags remain false. Complete training cost, useful-work rewards and a runtime
+performance improvement are not established.
+
+Actual precommit validation retained these distinct outcomes:
+
+- On desktop Linux, the unchanged full Host suite passed 96 methods with zero
+  skips; the existing phase-cost reader passed six methods with zero skips.
+  The four final business-source hashes equal the frozen preregistration.
+- The complete Mac Host run retained its Linux-only /proc, pidfd, ELF and
+  temporary-directory group-ownership failures. The seven new portable controls
+  and the six existing cost-reader methods passed on Mac.
+- Seven readback controls used the archived original synthetic native artifact.
+  Its original failed business result remained false. Missing enabled markers,
+  wrong source, changed report, markers without measurements, inconsistent
+  preparation source and a wrong controller schema were all refused.
+- Initial sparse-import and exported-input failures remain retained. The actual
+  published Git bytes of missing dependencies were restored without changing
+  the tests. No native campaign or fixed Host service was started by these
+  functional regressions. The new workflow has not been executed at source
+  preparation time.
+
+The frozen four-file business patch has SHA256
+c1953a007a2fc19f60d96f972ece2f63daeb3f796c9eb3ea9699268aae33e93c.
+The Linux evidence archive, including prior failed attempts, has SHA256
+1b039a78422d46ba75c9ead594e056fcdd75eec9b2b6bf676500303a68f0f419.
+Precommit receipts use tested_source_commit=null and identify the V17 base plus
+the exact overlay; they are not retrospectively relabelled as an execution on S.
+
+V18 extends the exact published V17 metadata child
+dff42661ea5b12c2e3dc17c5418c1f2bec6e9e3e with ten ordinary source paths and
+six newly covered rows, for exactly 683 reviewed current paths. The six include
+the existing Host/controller test files, which were previously outside this
+source ledger, and four newly added files. The
+[source checker](../../scripts/ci/check_pq_current_source_successor_v18.py) and
+[its refusal controls](../../scripts/ci/test_pq_current_source_successor_v18.py)
+retain all 32 raw V2-V17 metadata envelopes and all 64 old package-file bytes.
+Only the future V18 manifest raises the exact native/config inventory from 1694
+to 1695 entries; the new workflow is included in the explicit source coverage.
+A direct ordinary source checkpoint S and a direct two-file metadata child C
+are required before publication. No historical evidence digest is updated, no
+public projection replaces a private original, and no cryptographic, provider,
+historical or production qualification is promoted.

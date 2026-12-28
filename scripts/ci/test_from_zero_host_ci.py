@@ -45,6 +45,104 @@ def errors(value, reference=None):
                                 cwd=str(host.ROOT), reference=reference)
 
 
+
+class PhaseProcessCostOptInControls(unittest.TestCase):
+    @staticmethod
+    def command(script='scripts/ci/run_from_zero_native.py'):
+        return ['python3', script, '--out', '/tmp/phase-process-cost-output']
+
+    def test_unset_diagnostic_does_not_expand_the_generic_environment_allowlist(self):
+        self.assertEqual(host.phase_process_cost_environment(self.command(), {}), {})
+        self.assertNotIn(host.PHASE_PROCESS_COST_ENV, host.ENVIRONMENT)
+        self.assertEqual(host.environment_arguments({host.PHASE_PROCESS_COST_ENV: '1'}), [])
+
+    def test_exact_opt_in_preserves_every_original_service_argument(self):
+        for runner in sorted(host.PHASE_PROCESS_COST_RUNNERS):
+            command = self.command(runner)
+            environment = {'PATH': '/original/bin', 'GITHUB_TOKEN': 'synthetic-not-a-token'}
+            arguments = ('trnm-from-zero-1-1-cost-55.service', Path('/tmp/receipt'),
+                         command, 1001, 1002)
+            baseline = host.service_command(*arguments, environment)
+            enabled = host.service_command(*arguments, {
+                **environment, host.PHASE_PROCESS_COST_ENV: '1'})
+            marker = '--setenv=' + host.PHASE_PROCESS_COST_ENV + '=1'
+            with self.subTest(runner=runner):
+                self.assertEqual(enabled.count(marker), 1)
+                self.assertEqual([item for item in enabled if item != marker], baseline)
+                self.assertEqual(enabled[-4:], command)
+                self.assertFalse(any('GITHUB_TOKEN' in item for item in enabled))
+                self.assertFalse(any('CPUQuota=' in item or 'MemoryMax=' in item for item in enabled))
+
+    def test_noncanonical_values_cannot_silently_disable_the_requested_measurement(self):
+        for value in ('', '0', 'true', '01', '1\n', ' 1', None, 1, True, ['1']):
+            with self.subTest(value=value), self.assertRaisesRegex(
+                    ValueError, 'PHASE_PROCESS_COST_OPT_IN_VALUE'):
+                host.phase_process_cost_environment(
+                    self.command(), {host.PHASE_PROCESS_COST_ENV: value})
+
+    def test_unrelated_runners_and_changed_argv_cannot_borrow_the_opt_in(self):
+        for runner in (history.SCRIPT, host.diagnostic.SCRIPT, architecture.SCRIPT,
+                       host.sp27.SCRIPT, host.sp27_strata.SCRIPT):
+            with self.subTest(runner=runner), self.assertRaisesRegex(
+                    ValueError, 'PHASE_PROCESS_COST_ORIGINAL_RUNNER'):
+                host.phase_process_cost_environment(
+                    self.command(runner), {host.PHASE_PROCESS_COST_ENV: '1'})
+        for command in (self.command() + ['--skip'], [*self.command()[:3], 'relative']):
+            with self.subTest(command=command), self.assertRaises(ValueError):
+                host.phase_process_cost_environment(command, {host.PHASE_PROCESS_COST_ENV: '1'})
+
+    def test_invalid_opt_in_is_rejected_before_host_lock_or_provisioning(self):
+        with patch.dict(os.environ, {host.PHASE_PROCESS_COST_ENV: '0'}, clear=True), \
+                patch.object(host.lease, 'parent_lock') as lock, \
+                patch.object(host, 'outer_owned') as owned, \
+                patch.object(host.subprocess, 'run') as run:
+            with self.assertRaisesRegex(ValueError, 'PHASE_PROCESS_COST_OPT_IN_VALUE'):
+                host.outer(self.command())
+            lock.assert_not_called()
+            owned.assert_not_called()
+            run.assert_not_called()
+
+    def test_child_environment_must_equal_the_explicit_requested_observation(self):
+        expected = {host.PHASE_PROCESS_COST_ENV: '1'}
+        host.require_phase_process_cost_child(expected, {'phase_process_cost_environment': expected})
+        host.require_phase_process_cost_child({}, {})
+        for child in ({}, {'phase_process_cost_environment': {}},
+                      {'phase_process_cost_environment': {host.PHASE_PROCESS_COST_ENV: '0'}},
+                      {'phase_process_cost_environment': {**expected, 'OTHER': '1'}},
+                      {'phase_process_cost_environment': None}, []):
+            with self.subTest(child=child), self.assertRaisesRegex(
+                    ValueError, 'PHASE_PROCESS_COST_CHILD_ENVIRONMENT'):
+                host.require_phase_process_cost_child(expected, child)
+        with self.assertRaisesRegex(ValueError, 'PHASE_PROCESS_COST_CHILD_ENVIRONMENT'):
+            host.require_phase_process_cost_child({}, {'phase_process_cost_environment': expected})
+
+    def test_child_native_failure_and_actual_host_refusal_remain_failures(self):
+        for valid_host in (True, False):
+            sample = synthetic_sample()
+            if not valid_host:
+                sample['thread_cgroup'] = '0::/user.slice/unqualified.service'
+            with self.subTest(valid_host=valid_host), tempfile.TemporaryDirectory() as temporary, \
+                    patch.dict(os.environ, {host.PHASE_PROCESS_COST_ENV: '1'}, clear=True), \
+                    patch.object(host, 'capture', return_value=sample), \
+                    patch.object(host.subprocess, 'run',
+                                 return_value=subprocess.CompletedProcess([], 7)) as run:
+                code = host.inside(Path(temporary), sample['service'], 1001, 1001, self.command())
+                saved = json.loads((Path(temporary) / 'child-result.json').read_text())
+                self.assertEqual(saved['phase_process_cost_environment'],
+                                 {host.PHASE_PROCESS_COST_ENV: '1'})
+                self.assertIs(saved['consensus_or_model_authority'], False)
+                if valid_host:
+                    self.assertEqual(code, 7)
+                    self.assertEqual(saved['native_child_exit'], 7)
+                    self.assertEqual(saved['host_errors'], [])
+                    run.assert_called_once_with(self.command(), cwd=host.ROOT)
+                else:
+                    self.assertEqual(code, 1)
+                    self.assertIsNone(saved['native_child_exit'])
+                    self.assertTrue(saved['host_errors'])
+                    run.assert_not_called()
+
+
 class OriginalHostControls(unittest.TestCase):
     @staticmethod
     def pristine_properties():
