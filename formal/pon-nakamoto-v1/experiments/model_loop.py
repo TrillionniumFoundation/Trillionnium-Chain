@@ -12,7 +12,7 @@ import numpy as np
 from contract_wire import *
 from ledger import *
 from evaluation import assess,select_reference,freeze_plan
-from evaluation_bundle import (control_models, freeze_bundle, verify_bundle, evaluate_bundle,
+from evaluation_bundle import (control_models, freeze_bundle, verify_bundle, evaluate_bundle, paired_correctness,
     write_new, read_bounded, partition_manifest, MAX_TASK_BYTES, MAX_BUNDLE_BYTES)
 DIM=257;CLASSES=['M00','M04','M10'];SCALE=1024
 
@@ -107,10 +107,16 @@ def worker(args):
         candidate_raw=read_bounded(args.model,65536)
         require(H('artifact',candidate_raw).hex()==bundle['candidate_artifact'],'REFERENCE_MODEL')
         calibration=json.loads(read_bounded(args.calibration,MAX_TASK_BYTES),object_pairs_hook=unique)
-        result=evaluate_bundle(bundle_raw,args.bundle_hash,tasks,args.partition,calibration_rows=calibration)
+        paired = getattr(args, 'paired_rows', False)
+        result = evaluate_bundle(bundle_raw, args.bundle_hash, tasks, args.partition,
+                                 calibration_rows=calibration, include_comparisons=paired)
+        if paired:
+            result, comparisons = result
         m=bundle['candidate'];pred=np.asarray(result['predictions']);base=predict(m,x,mode='base');correct=pred==y
         whole=dict(result['primary'],score=result['primary']['exploratory_score'])
         marginal=[dict(value,score=value['exploratory_score'])for value in result['marginal']]
+        experts = [predict(m, x, mode='expert', expert=i) for i in range(3)]
+        merge = predict(m, x, mode='merge')
         value={'schema':'controlled-source-evaluation-v3','task_commitment':H('tasks',canonical(tasks)).hex(),
           'model_artifact':bundle['candidate_artifact'],'evaluation_bundle':args.bundle_hash,
           'evaluation_partition':args.partition,'value_claim':result['value_claim'],'samples':len(y),'composed_correct':int(correct.sum()),
@@ -119,10 +125,17 @@ def worker(args):
           'strong_reference_artifact':result['reference_artifact'],
           'strong_reference_correct':result['control_correct'][bundle['selected']],
           'control_correct':result['control_correct'],
-          'expert_correct':[int((predict(m,x,mode='expert',expert=i)==y).sum())for i in range(3)],
-          'simple_merge_correct':int((predict(m,x,mode='merge')==y).sum()),'marginal':marginal,
+          'expert_correct':[int((expert==y).sum()) for expert in experts],
+          'simple_merge_correct':int((merge==y).sum()),'marginal':marginal,
           'predictions':pred.tolist(),'duration_seconds':time.perf_counter()-start,
           'independent_administration':False,'public_reward_eligible':False}
+        if paired:
+            comparisons.update(base=base.tolist(), merge=merge.tolist())
+            comparisons.update({f'expert_{i}': expert.tolist() for i, expert in enumerate(experts)})
+            pairs = paired_correctness(tasks, result, bundle['control_artifacts'], comparisons)
+            write_new(str(args.out) + '.paired.json', canonical(pairs))
+            write_new(args.out, (json.dumps(value, indent=2) + '\n').encode())
+            return
     Path(args.out).write_text(json.dumps(value,indent=2)+'\n')
 
 def run(source,out):
@@ -180,6 +193,14 @@ def run(source,out):
     print(json.dumps({'evaluation_bundle':bundle_hash,'task_counts':report['task_counts'],'results':{s:{k:v for k,v in d.items()if k not in {'predictions'}}for s,d in results.items()},'artifact':report['models'],'elapsed':report['end_to_end_seconds']}),flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--mode',choices=['run','train','evaluate','infer'],default='run');p.add_argument('--source');p.add_argument('--out',required=True);p.add_argument('--tasks');p.add_argument('--base');p.add_argument('--model');p.add_argument('--reference');p.add_argument('--evaluation-bundle');p.add_argument('--bundle-hash');p.add_argument('--partition');p.add_argument('--calibration');p.add_argument('--node',type=int,default=0);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--mode',choices=['run','train','evaluate','infer'],default='run');p.add_argument('--source');p.add_argument('--out',required=True);p.add_argument('--tasks');p.add_argument('--base');p.add_argument('--model');p.add_argument('--reference');p.add_argument('--evaluation-bundle');p.add_argument('--bundle-hash');p.add_argument('--partition');p.add_argument('--calibration');p.add_argument('--node',type=int,default=0)
+    p.add_argument('--paired-rows', action='store_true',
+                   help='also write <out>.paired.json for a frozen public evaluation')
+    a = p.parse_args()
+    if a.paired_rows:
+        if a.mode != 'evaluate':
+            p.error('--paired-rows requires --mode evaluate')
+        if Path(a.out).exists() or Path(a.out + '.paired.json').exists():
+            p.error('paired evaluation requires unused output names')
     if a.mode=='run':run(a.source,a.out)
     else:worker(a)

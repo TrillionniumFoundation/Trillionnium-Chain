@@ -209,8 +209,64 @@ class FrozenEvaluationTests(unittest.TestCase):
         self.assertEqual(predict_rows(material['mean_merge'],data),predict(candidate,x,mode='merge').tolist())
 
 
+class PairedCorrectnessTests(unittest.TestCase):
+    """Only the projection is exercised here. No training, inference or approval."""
+
+    def setUp(self):
+        self.tasks = rows('evaluation', 3)
+        self.tasks[0]['file'] = self.tasks[2]['file'] = 'z.rs'
+        self.tasks[1]['file'] = 'a.rs'
+        self.artifacts = {name: H('fixture-control', name.encode()).hex() for name in CONTROL_ORDER}
+        self.result = dict(bundle='aa'*32, partition='evaluation', candidate='bb'*32,
+                           selected_reference='best_single',
+                           reference_artifact=self.artifacts['best_single'],
+                           tasks_digest=partition_manifest(self.tasks)['tasks_digest'],
+                           predictions=[1, 0, 1])
+        names = (*CONTROL_ORDER, 'without_0', 'without_1', 'without_2',
+                 'base', 'expert_0', 'expert_1', 'expert_2', 'merge')
+        self.columns = {name: [0, 1, 0] for name in reversed(names)}
+        self.columns['expert_1'] = [1, 1, 0]
+
+    def project(self):
+        return paired_correctness(self.tasks, self.result, self.artifacts, self.columns)
+
+    def test_order_groups_projection_and_control_identity(self):
+        record = self.project()
+        self.assertEqual(record['schema'], 'pon-paired-correctness-v1')
+        self.assertEqual(record['control_artifacts'], self.artifacts)
+        self.assertEqual(record['columns'][:5], ['candidate', *CONTROL_ORDER])
+        self.assertEqual(record['selected_reference'], 'best_single')
+        self.assertEqual([r[:2] for r in record['rows']],
+                         [[task['id'], g] for task, g in zip(self.tasks, [1, 0, 1])])
+        self.assertEqual([r[2][0] for r in record['rows']], [True, False, True])
+        index = record['columns'].index('expert_1')
+        self.assertEqual([r[2][index] for r in record['rows']], [True, True, False])
+        self.assertTrue(all(len(r) == 3 and len(r[2]) == 13 and
+                            all(type(v) is bool for v in r[2]) for r in record['rows']))
+        self.assertNotIn(b'.rs', canonical(record))
+        self.assertNotIn(self.tasks[0]['source_content_sha256'].encode(), canonical(record))
+
+    def test_task_order_is_frozen(self):
+        self.tasks.reverse()
+        with self.assertRaisesRegex(ValueError, 'EVALUATION_TASKS'):
+            self.project()
+
+    def test_every_column_must_be_complete(self):
+        self.columns['expert_1'].pop()
+        with self.assertRaisesRegex(ValueError, 'SAMPLE_ALIGNMENT'):
+            self.project()
+        del self.columns['expert_1']
+        with self.assertRaisesRegex(ValueError, 'PAIRED_COLUMNS'):
+            self.project()
+
+    def test_reference_is_bound(self):
+        self.result['selected_reference'] = 'current'
+        with self.assertRaisesRegex(ValueError, 'PAIRED_REFERENCE'):
+            self.project()
+
+
 class EvaluationWorkerTests(unittest.TestCase):
-    def invoke(self, mutate=None, legacy=False):
+    def invoke(self, mutate=None, legacy=False, paired=False):
         import subprocess,sys
         current=model(0);candidate=model(1)
         partitions={name:rows(name)for name in ['train','calibration','evaluation']}
@@ -228,9 +284,37 @@ class EvaluationWorkerTests(unittest.TestCase):
                 '--tasks',str(root/'tasks.json'),'--model',str(root/'model.json'),'--out',str(root/'result.json')]
             if legacy:command+=['--reference',str(root/'old-reference.json')]
             else:command+=['--evaluation-bundle',str(root/'bundle.json'),'--bundle-hash',digest,'--partition','evaluation','--calibration',str(root/'calibration.json')]
+            if paired:
+                command.append('--paired-rows')
             process=subprocess.run(command,capture_output=True,text=True,timeout=30)
+            extra = root / 'result.json.paired.json'
+            if paired and process.returncode == 0:
+                encoded = extra.read_bytes()
+                record = json.loads(encoded)
+                self.assertEqual(encoded, canonical(record))
+                self.assertEqual(record['bundle'], digest)
+                self.assertEqual(record['control_artifacts'], json.loads(raw)['control_artifacts'])
+                self.assertEqual(record['selected_reference'], 'current')
+                self.assertEqual([r[0] for r in record['rows']], [r['id'] for r in partitions['evaluation']])
+                for _, _, hits in record['rows']:
+                    self.assertEqual(hits, [True] + [False]*4 + [True]*8)
+            else:
+                self.assertFalse(extra.exists())
             result=json.loads((root/'result.json').read_text())if(root/'result.json').exists()else None
             return process,result,digest
+    def test_paired_rows_leave_the_original_gate_and_result_unchanged(self):
+        process, original, digest = self.invoke()
+        self.assertEqual(process.returncode, 0, process.stderr)
+        process, paired, other = self.invoke(paired=True)
+        self.assertEqual(process.returncode, 0, process.stderr)
+        self.assertEqual(other, digest)
+        for result in (original, paired):
+            del result['duration_seconds']
+        self.assertEqual(original, paired)
+        process, _, _ = self.invoke(legacy=True, paired=True)
+        self.assertNotEqual(process.returncode, 0)
+        self.assertIn('FROZEN_BUNDLE_REQUIRED', process.stderr)
+
     def test_normal_evaluation_worker_consumes_exact_bundle(self):
         process,result,digest=self.invoke()
         self.assertEqual(process.returncode,0,process.stderr)

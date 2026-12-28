@@ -207,7 +207,8 @@ def verify_calibration(bundle, rows):
             exact==bundle['control_macro_scores'],'CALIBRATION_RESULT')
 
 
-def evaluate_bundle(raw, expected_digest, rows, partition, *, calibration_rows, expected_parent=None):
+def evaluate_bundle(raw, expected_digest, rows, partition, *, calibration_rows,
+                    expected_parent=None, include_comparisons=False):
     bundle = verify_bundle(raw, expected_digest, expected_parent=expected_parent)
     require(partition not in {'train', 'calibration'} and partition in bundle['partitions'], 'EVALUATION_PARTITION')
     require(partition_manifest(rows) == bundle['partitions'][partition], 'EVALUATION_TASKS')
@@ -216,10 +217,14 @@ def evaluate_bundle(raw, expected_digest, rows, partition, *, calibration_rows, 
     controls = {name: predict_rows(model, rows) for name, model in bundle['controls'].items()}
     primary = assess(rows, predicted, controls[bundle['selected']])
     marginal = []
+    ablations = {}
     for index in range(3):
         reduced = copy.deepcopy(bundle['candidate'])
         reduced['deltas'][index] = [[0] * 257 for _ in range(3)]
-        marginal.append(assess(rows, predicted, predict_rows(reduced, rows)))
+        predictions = predict_rows(reduced, rows)
+        marginal.append(assess(rows, predicted, predictions))
+        if include_comparisons:
+            ablations[f'without_{index}'] = predictions
     accuracy = macro_accuracy(rows, predicted)
     reference_accuracy = macro_accuracy(rows, controls[bundle['selected']])
     def fraction(value):
@@ -244,7 +249,7 @@ def evaluate_bundle(raw, expected_digest, rows, partition, *, calibration_rows, 
                  'calibration_prediction_rows': len(calibration_rows)*len(CONTROL_ORDER)},
              'excluded_claims': ['prospective-generalization','general-circuit-optimality',
                                  'fresh-consensus-work','training-provenance','public-reward-authority']}
-    return {'schema': 'pon-frozen-evaluation-result-v3', 'bundle': expected_digest,
+    result = {'schema': 'pon-frozen-evaluation-result-v3', 'bundle': expected_digest,
             'value_claim': claim,
             'candidate': bundle['candidate_artifact'], 'parent': bundle['parent_artifact'],
             'partition': partition, 'tasks_digest': bundle['partitions'][partition]['tasks_digest'],
@@ -252,6 +257,41 @@ def evaluate_bundle(raw, expected_digest, rows, partition, *, calibration_rows, 
             'primary': primary, 'marginal': marginal, 'predictions': predicted,
             'control_correct': {name: sum(p == r['label'] for p, r in zip(pred, rows)) for name, pred in controls.items()},
             'public_reward_eligible': False, 'ordinary_hepta_entry': False, 'independent_accepted': False}
+
+    if include_comparisons:
+        return result, {**controls, **ablations}
+    return result
+
+
+def paired_correctness(rows, result, control_artifacts, comparisons):
+    """Project one verified evaluation in its original order, without inputs or labels."""
+    columns = ('candidate', *CONTROL_ORDER, 'without_0', 'without_1', 'without_2',
+               'base', 'expert_0', 'expert_1', 'expert_2', 'merge')
+    require(set(comparisons) == set(columns[1:]), 'PAIRED_COLUMNS')
+    require(set(control_artifacts) == set(CONTROL_ORDER), 'CONTROL_SET')
+    selected = result['selected_reference']
+    require(selected in CONTROL_ORDER and result['reference_artifact'] == control_artifacts[selected],
+            'PAIRED_REFERENCE')
+    manifest = partition_manifest(rows)
+    require(manifest['tasks_digest'] == result['tasks_digest'], 'EVALUATION_TASKS')
+    require(result['partition'] in {'evaluation', 'evaluation_a', 'evaluation_b', 'consumer'},
+            'EVALUATION_PARTITION')
+    vectors = [result['predictions'], *(comparisons[name] for name in columns[1:])]
+    groups = _aligned(rows, *vectors)
+    # Ordinals use the frozen manifest order. Never emit file names or arbitrary group text.
+    ordinals = [None] * len(rows)
+    for ordinal, group in enumerate(manifest['groups']):
+        for i in groups[group]:
+            ordinals[i] = ordinal
+    return {
+        'schema': 'pon-paired-correctness-v1', 'bundle': digest_text(result['bundle']),
+        'partition': result['partition'], 'tasks_digest': manifest['tasks_digest'],
+        'candidate': digest_text(result['candidate']), 'selected_reference': selected,
+        'control_artifacts': {name: digest_text(control_artifacts[name]) for name in CONTROL_ORDER},
+        'columns': list(columns),
+        'rows': [[r['id'], ordinals[i], [v[i] == r['label'] for v in vectors]]
+                 for i, r in enumerate(rows)],
+    }
 
 
 def write_new(path, raw):
