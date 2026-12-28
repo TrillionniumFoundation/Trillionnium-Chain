@@ -1588,3 +1588,179 @@ fn physical_ack_and_recovered_tensor_plan_do_not_admit_hash_correct_invalid_dtyp
     ));
     assert!(!output.exists());
 }
+
+#[test]
+fn batched_physical_reservations_reuse_a_prior_member_and_match_single_commits() {
+    let directory = tempfile::tempdir().unwrap();
+    let (source, duty) = fixture(directory.path());
+    let cfg = config(12_288);
+    let run = |batched: bool| {
+        let path = directory
+            .path()
+            .join(if batched { "group" } else { "single" });
+        let mut store = CellReleaseRetentionStoreV2::create(&path, cfg.clone()).unwrap();
+        let first = store
+            .retention
+            .reserve_until(duty.objects[0].clone(), deadline())
+            .unwrap();
+        let pending = if batched {
+            store.reserve_release_batched(duty.clone(), deadline())
+        } else {
+            store.reserve_release(duty.clone(), deadline())
+        }
+        .unwrap();
+        assert_eq!(pending.objects[0], first);
+        assert!(!pending.acknowledged);
+        assert!(pending
+            .objects
+            .iter()
+            .all(|x| x.initial_copy_bytes_committed == 0
+                && x.repair_bytes_committed == 0
+                && !x.acknowledged
+                && !x.retired));
+        let before = physical_rows(&path);
+        assert_eq!(before.len(), 3);
+        drop(store);
+        let mut store = CellReleaseRetentionStoreV2::open(&path, cfg.clone()).unwrap();
+        assert_eq!(
+            store
+                .reserve_release_batched(duty.clone(), deadline())
+                .unwrap(),
+            pending
+        );
+        assert_eq!(physical_rows(&path), before);
+        let ack = store
+            .acknowledge_release(duty.operation, &source, deadline())
+            .unwrap();
+        assert!(ack.acknowledged);
+        assert!(ack.objects.iter().all(|x| x.acknowledged
+            && x.initial_copy_bytes_committed == x.payload_bytes
+            && x.repair_bytes_committed == 0));
+        let after = physical_rows(&path);
+        let arena = fs::read(path.join("objects/payload.arena")).unwrap();
+        drop(store);
+        let mut store = CellReleaseRetentionStoreV2::open(&path, cfg.clone()).unwrap();
+        assert_eq!(
+            store.verify_release(duty.operation, deadline()).unwrap(),
+            ack
+        );
+        assert_eq!(
+            store
+                .reserve_release_batched(duty.clone(), deadline())
+                .unwrap(),
+            ack
+        );
+        assert_eq!(physical_rows(&path), after);
+        (pending, ack, before, after, arena)
+    };
+    assert_eq!(run(false), run(true));
+}
+
+#[test]
+fn batched_physical_reservations_keep_eight_and_roll_back_an_incomplete_tail() {
+    let directory = tempfile::tempdir().unwrap();
+    let (source, first) = fixture(directory.path());
+    let cfg = config(10 * 4096);
+    let path = directory.path().join("archive");
+    let mut store = CellReleaseRetentionStoreV2::create(&path, cfg.clone()).unwrap();
+    store.reserve_release(first.clone(), deadline()).unwrap();
+    store
+        .acknowledge_release(first.operation, &source, deadline())
+        .unwrap();
+    store
+        .retire_release(first.operation, 30, deadline())
+        .unwrap();
+    // A retired root can still have occupied physical bytes. Leave one of the
+    // ten slots occupied and admit a complete new ten-object catalog intent.
+    for old in &first.objects[..2] {
+        store
+            .retire_object(old.operation, 30, None, deadline())
+            .unwrap();
+    }
+    let mut next = next_duty(&first);
+    next.retain_from_height = 31;
+    next.retain_until_height = 40;
+    next.repair_deadline_height = 39;
+    let context = first.root.closure().release().context().clone();
+    let mut files = first.root.closure().files().to_vec();
+    for i in 3_u8..10 {
+        let name = format!("weights-{i}.bin");
+        let input = directory.path().join(&name);
+        fs::write(&input, [i; 17]).unwrap();
+        let manifest = source.pack_file(&input, context.clone(), 16_384).unwrap();
+        files[1].dependencies.push(u16::from(i));
+        files.push(CellClosureFileV1 {
+            path: name,
+            role: CellFileRoleV1::Adapter,
+            manifest: manifest.id(),
+            payload_sha256: manifest.payload_sha256(),
+            payload_bytes: manifest.size(),
+            dependencies: vec![],
+        });
+        next.objects.push(CellRetentionContractV1 {
+            manifest,
+            ..first.objects[0].clone()
+        });
+    }
+    next.root = CellModelReleaseRootV1::new(
+        CellReleaseClosureV1::new(
+            context,
+            2,
+            first.root.closure().loader_profile(),
+            vec![1],
+            files,
+        )
+        .unwrap(),
+        vec![first.root.id()],
+    )
+    .unwrap();
+    next.objects.sort_by_key(|object| object.manifest.id());
+    for (i, object) in next.objects.iter_mut().enumerate() {
+        object.operation = [151 + i as u8; 32];
+        object.funding_operation = [171 + i as u8; 32];
+        object.retain_from_height = 31;
+        object.retain_until_height = 40;
+    }
+    next.validate(&cfg).unwrap();
+    assert!(matches!(
+        store.reserve_release_batched(next.clone(), deadline()),
+        Err(CellErrorV1::Invalid("retention capacity exhausted"))
+    ));
+    let rows = physical_rows(&path);
+    assert_eq!(rows.len(), first.objects.len() + 8);
+    for (index, object) in next.objects.iter().enumerate() {
+        assert_eq!(
+            rows.contains(&(object.operation.to_vec(), 0, 0, 0)),
+            index < 8
+        );
+    }
+    drop(store);
+    let mut store = CellReleaseRetentionStoreV2::open(&path, cfg.clone()).unwrap();
+    assert_eq!(store.contract(next.operation, deadline()).unwrap(), next);
+    assert_eq!(
+        required_row(&store.catalog, &cfg, next.operation)
+            .unwrap()
+            .status,
+        0
+    );
+    assert_eq!(physical_rows(&path), rows);
+    assert!(matches!(
+        store.retire_object(next.objects[0].operation, 50, None, deadline()),
+        Err(CellErrorV1::Invalid(
+            "archive object reachable from live duty"
+        ))
+    ));
+    store
+        .retire_object(first.objects[2].operation, 31, None, deadline())
+        .unwrap();
+    let pending = store
+        .reserve_release_batched(next.clone(), deadline())
+        .unwrap();
+    assert_eq!(pending.objects.len(), 10);
+    assert!(!pending.acknowledged);
+    assert_eq!(physical_rows(&path).len(), first.objects.len() + 10);
+    assert_eq!(
+        store.reserve_release(next.clone(), deadline()).unwrap(),
+        pending
+    );
+}

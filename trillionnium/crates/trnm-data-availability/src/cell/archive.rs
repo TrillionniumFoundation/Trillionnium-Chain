@@ -416,6 +416,27 @@ impl CellReleaseRetentionStoreV2 {
         contract: CellReleaseRetentionContractV2,
         deadline: Instant,
     ) -> CellResultV1<CellReleaseRetentionReadbackV2> {
+        self.reserve_release_mode::<false>(contract, deadline)
+    }
+
+    /// Opt in to reserving up to eight physical members per transaction.
+    /// The complete catalog intent is still committed separately first.
+    /// On failure a committed group survives, but a rolled-back group adds
+    /// no members. Retry only the original contract under fresh admission.
+    /// Funding, ACKs, repairs and retirement retain their original owners.
+    pub fn reserve_release_batched(
+        &mut self,
+        contract: CellReleaseRetentionContractV2,
+        deadline: Instant,
+    ) -> CellResultV1<CellReleaseRetentionReadbackV2> {
+        self.reserve_release_mode::<true>(contract, deadline)
+    }
+
+    fn reserve_release_mode<const BATCHED: bool>(
+        &mut self,
+        contract: CellReleaseRetentionContractV2,
+        deadline: Instant,
+    ) -> CellResultV1<CellReleaseRetentionReadbackV2> {
         self.check(deadline)?;
         contract.validate(&self.config)?;
         check_deadline(deadline)?;
@@ -509,13 +530,22 @@ impl CellReleaseRetentionStoreV2 {
             durable.contract == contract && durable.status != 2,
             "archive intent readback",
         )?;
-        let mut objects = Vec::with_capacity(contract.objects.len());
-        for object in &contract.objects {
-            check_deadline(deadline)?;
-            let readback = self.retention.reserve_until(object.clone(), deadline)?;
-            require(!readback.retired, "archive physical object retired")?;
-            objects.push(readback);
-        }
+        let objects = if BATCHED {
+            self.retention.reserve_catalog_objects_batched(
+                &contract.objects,
+                deadline,
+                "archive physical object retired",
+            )?
+        } else {
+            let mut objects = Vec::with_capacity(contract.objects.len());
+            for object in &contract.objects {
+                check_deadline(deadline)?;
+                let readback = self.retention.reserve_until(object.clone(), deadline)?;
+                require(!readback.retired, "archive physical object retired")?;
+                objects.push(readback);
+            }
+            objects
+        };
         let result = self.readback(&durable, objects)?;
         check_deadline(deadline)?;
         Ok(result)

@@ -557,6 +557,29 @@ impl CellVersionRetentionStoreV3 {
         expected: CellVersionCatalogAnchorV3,
         deadline: Instant,
     ) -> CellResultV1<CellVersionRetentionReadbackV3> {
+        self.reserve_version_mode::<false>(contract, expected, deadline)
+    }
+
+    /// Opt in to reserving up to eight physical members per transaction.
+    /// The complete catalog intent is still committed separately first.
+    /// On failure a committed group survives, but a rolled-back group adds
+    /// no members. Retry only the original contract under fresh admission.
+    /// Funding, ACKs, repairs and retirement retain their original owners.
+    pub fn reserve_version_batched(
+        &mut self,
+        contract: CellVersionRetentionContractV3,
+        expected: CellVersionCatalogAnchorV3,
+        deadline: Instant,
+    ) -> CellResultV1<CellVersionRetentionReadbackV3> {
+        self.reserve_version_mode::<true>(contract, expected, deadline)
+    }
+
+    fn reserve_version_mode<const BATCHED: bool>(
+        &mut self,
+        contract: CellVersionRetentionContractV3,
+        expected: CellVersionCatalogAnchorV3,
+        deadline: Instant,
+    ) -> CellResultV1<CellVersionRetentionReadbackV3> {
         self.check(deadline)?;
         contract.validate(&self.config)?;
         let minimum = self.observed.get();
@@ -616,16 +639,25 @@ impl CellVersionRetentionStoreV3 {
             durable.contract == contract && durable.status != 2,
             "version retention intent readback",
         )?;
-        let mut objects = Vec::with_capacity(contract.objects.len());
-        for object in &contract.objects {
-            check_deadline(deadline)?;
-            let readback = self.retention.reserve_until(object.clone(), deadline)?;
-            require(
-                !readback.retired,
+        let objects = if BATCHED {
+            self.retention.reserve_catalog_objects_batched(
+                &contract.objects,
+                deadline,
                 "version retention physical object retired",
-            )?;
-            objects.push(readback);
-        }
+            )?
+        } else {
+            let mut objects = Vec::with_capacity(contract.objects.len());
+            for object in &contract.objects {
+                check_deadline(deadline)?;
+                let readback = self.retention.reserve_until(object.clone(), deadline)?;
+                require(
+                    !readback.retired,
+                    "version retention physical object retired",
+                )?;
+                objects.push(readback);
+            }
+            objects
+        };
         let result = self.readback(durable, current.anchor, objects)?;
         check_deadline(deadline)?;
         Ok(result)

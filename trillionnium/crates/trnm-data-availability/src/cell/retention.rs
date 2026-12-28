@@ -343,67 +343,137 @@ impl CellRetentionStoreV1 {
             &mut self.connection,
             &mut control,
             |transaction, control| {
-                validate_schema(transaction)?;
-                control.check()?;
-                if let Some(row) = Self::row_from(transaction, &self.config, contract.operation)? {
-                    require(row.contract == contract, "retention operation changed")?;
-                    control.check()?;
-                    return Ok(row);
-                }
-                let rows =
-                    Self::audit_layout_from(transaction, &self.config, &mut || control.check())?;
-                require(
-                    rows.len() < self.config.maximum_obligations as usize,
-                    "retention record capacity",
-                )?;
-                require(
-                    rows.iter()
-                        .all(|row| row.contract.funding_operation != contract.funding_operation),
-                    "retention funding alias",
-                )?;
-                let reserved = aligned(contract.manifest.size())?;
-                let mut offset = 0_u64;
-                for previous in rows.iter().filter(|row| row.status != 2) {
-                    control.check()?;
-                    if offset + reserved <= previous.offset {
-                        break;
-                    }
-                    offset = previous.offset + previous.reserved;
-                }
-                require(
-                    offset
-                        .checked_add(reserved)
-                        .is_some_and(|end| end <= self.config.capacity_bytes),
-                    "retention capacity exhausted",
-                )?;
-                let row = Row {
-                    contract,
-                    offset,
-                    reserved,
-                    status: 0,
-                    initial_bytes: 0,
-                    repair_bytes: 0,
-                };
-                Self::write_row_on_connection_controlled(
-                    transaction,
-                    &self.config,
-                    &row,
-                    true,
-                    control,
-                )?;
-                Ok(row)
+                Self::reserve_on_writer(transaction, &self.config, contract, control)
             },
         )?;
+        self.reservation_readback(&row, &mut control)
+    }
+
+    fn reserve_on_writer(
+        transaction: &Connection,
+        config: &CellRetentionConfigV1,
+        contract: CellRetentionContractV1,
+        control: &mut OperationControl<'_, impl FnMut() -> CellResultV1<()>>,
+    ) -> CellResultV1<Row> {
+        validate_schema(transaction)?;
+        control.check()?;
+        if let Some(row) = Self::row_from(transaction, config, contract.operation)? {
+            require(row.contract == contract, "retention operation changed")?;
+            control.check()?;
+            return Ok(row);
+        }
+        let rows = Self::audit_layout_from(transaction, config, &mut || control.check())?;
+        require(
+            rows.len() < config.maximum_obligations as usize,
+            "retention record capacity",
+        )?;
+        require(
+            rows.iter()
+                .all(|row| row.contract.funding_operation != contract.funding_operation),
+            "retention funding alias",
+        )?;
+        let reserved = aligned(contract.manifest.size())?;
+        let mut offset = 0_u64;
+        for previous in rows.iter().filter(|row| row.status != 2) {
+            control.check()?;
+            if offset + reserved <= previous.offset {
+                break;
+            }
+            offset = previous.offset + previous.reserved;
+        }
+        require(
+            offset
+                .checked_add(reserved)
+                .is_some_and(|end| end <= config.capacity_bytes),
+            "retention capacity exhausted",
+        )?;
+        let row = Row {
+            contract,
+            offset,
+            reserved,
+            status: 0,
+            initial_bytes: 0,
+            repair_bytes: 0,
+        };
+        Self::write_row_on_connection_controlled(transaction, config, &row, true, control)?;
+        Ok(row)
+    }
+
+    fn reservation_readback(
+        &self,
+        row: &Row,
+        control: &mut OperationControl<'_, impl FnMut() -> CellResultV1<()>>,
+    ) -> CellResultV1<CellRetentionReadbackV1> {
         control.check()?;
         validate_schema(&self.connection)?;
         let durable = self.required_row(row.contract.operation)?;
         require(
-            row_checksum(&durable) == row_checksum(&row),
+            row_checksum(&durable) == row_checksum(row),
             "retention reservation readback",
         )?;
         let result = self.readback(&durable)?;
         control.check()?;
         Ok(result)
+    }
+
+    /// Only after a complete, immutable catalog intent was committed and reread.
+    /// Each group is independently durable. An error leaves the catalog in
+    /// force and requires exact replay, even if the commit result is unknown.
+    pub(super) fn reserve_catalog_objects_batched(
+        &mut self,
+        contracts: &[CellRetentionContractV1],
+        deadline: Instant,
+        retired: &'static str,
+    ) -> CellResultV1<Vec<CellRetentionReadbackV1>> {
+        // Metadata only. No payload writes, ACKs or copy charges are grouped.
+        const MAX_RESERVATIONS: usize = 8;
+        let mut checkpoint = || Ok(());
+        let mut control = OperationControl {
+            deadline,
+            checkpoint: &mut checkpoint,
+            stopped: false,
+        };
+        control.check()?;
+        require(
+            !contracts.is_empty() && contracts.len() <= self.config.maximum_obligations as usize,
+            "retention record capacity",
+        )?;
+        let mut objects = Vec::with_capacity(contracts.len());
+        for group in contracts.chunks(MAX_RESERVATIONS) {
+            for contract in group {
+                control.check()?;
+                validate_contract(contract, &self.config)?;
+                self.check_arena_controlled(&mut control)?;
+            }
+            let rows = write_transaction_controlled(
+                &mut self.connection,
+                &mut control,
+                |transaction, control| {
+                    let mut rows = Vec::with_capacity(group.len());
+                    for contract in group {
+                        control.check()?;
+                        // Recompute first fit against this writer's current
+                        // layout, including all earlier inserts in the group.
+                        let row = Self::reserve_on_writer(
+                            transaction,
+                            &self.config,
+                            contract.clone(),
+                            control,
+                        )?;
+                        require(row.status != 2, retired)?;
+                        rows.push(row);
+                    }
+                    Ok(rows)
+                },
+            )?;
+            for row in rows {
+                let object = self.reservation_readback(&row, &mut control)?;
+                require(!object.retired, retired)?;
+                objects.push(object);
+            }
+        }
+        control.check()?;
+        Ok(objects)
     }
 
     /// Read-only admission for a complete new catalog intent. Reject a set

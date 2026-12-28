@@ -1029,3 +1029,88 @@ fn complete_owner_ordered_audit_matches_point_readback_after_reopen() {
     let reopened = CellVersionRetentionStoreV3::open(&path, config(8), anchor).unwrap();
     verify(&reopened);
 }
+
+#[test]
+fn batched_physical_reservations_keep_anchors_funding_and_retirement() {
+    let dir = tempfile::tempdir().unwrap();
+    let source = cache(&dir.path().join("cache.sqlite"));
+    let contract = make_contract(&source, 35);
+    let cfg = config(2);
+    let run = |batched: bool| {
+        let path = dir.path().join(if batched { "group" } else { "single" });
+        let mut store = CellVersionRetentionStoreV3::create(&path, cfg.clone()).unwrap();
+        let initial = store.anchor(deadline()).unwrap();
+        let pending = if batched {
+            store.reserve_version_batched(contract.clone(), initial, deadline())
+        } else {
+            store.reserve_version(contract.clone(), initial, deadline())
+        }
+        .unwrap();
+        assert_eq!(pending.anchor.generation(), 1);
+        assert!(!pending.acknowledged);
+        assert_eq!(pending.objects.len(), 2);
+        assert_eq!(
+            store
+                .inventory(20, deadline())
+                .unwrap()
+                .usage
+                .initial_copy_bytes_committed,
+            0
+        );
+        drop(store);
+        let mut store =
+            CellVersionRetentionStoreV3::open(&path, cfg.clone(), pending.anchor).unwrap();
+        assert_eq!(
+            store
+                .reserve_version_batched(contract.clone(), initial, deadline())
+                .unwrap(),
+            pending
+        );
+        let ack = store
+            .acknowledge_version(contract.operation, &source, deadline())
+            .unwrap();
+        assert!(ack.acknowledged);
+        assert_eq!(ack.anchor.generation(), 2);
+        let usage = store.inventory(20, deadline()).unwrap().usage;
+        assert_eq!(usage.initial_copy_bytes_committed, 34);
+        assert_eq!(usage.repair_bytes_committed, 0);
+        drop(store);
+        let mut store = CellVersionRetentionStoreV3::open(&path, cfg.clone(), ack.anchor).unwrap();
+        assert_eq!(
+            store
+                .verify_version(contract.operation, deadline())
+                .unwrap(),
+            ack
+        );
+        assert_eq!(
+            store
+                .reserve_version_batched(contract.clone(), initial, deadline())
+                .unwrap(),
+            ack
+        );
+        assert_eq!(store.inventory(20, deadline()).unwrap().usage, usage);
+        store
+            .retire_version(contract.operation, 150, deadline())
+            .unwrap();
+        let last = store.anchor(deadline()).unwrap();
+        assert_eq!(last.generation(), 3);
+        assert_invalid(
+            store.reserve_version_batched(contract.clone(), initial, deadline()),
+            "version retention original operation changed/retired",
+        );
+        assert_eq!(store.anchor(deadline()).unwrap(), last);
+        for object in &contract.objects {
+            assert!(
+                store
+                    .retire_object(object.operation, 150, None, deadline())
+                    .unwrap()
+                    .retired
+            );
+        }
+        let done = store.inventory(150, deadline()).unwrap().usage;
+        assert_eq!(done.occupied_bytes, 0);
+        assert_eq!(done.historical_objects, 2);
+        (pending, ack, usage, last, done)
+    };
+    assert_eq!(run(false), run(true));
+}
