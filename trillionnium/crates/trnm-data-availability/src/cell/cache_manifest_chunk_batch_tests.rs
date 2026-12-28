@@ -329,3 +329,187 @@ fn single_chunk_batch_expired_empty_and_input_bounds_do_not_write() {
     assert_eq!(cache.cache_usage().unwrap(), before);
     assert_limits(&path, config());
 }
+
+fn pack_context() -> CellContextV1 {
+    CellManifestV1::decode(&material(1, 1).1)
+        .unwrap()
+        .context()
+        .clone()
+}
+
+#[test]
+fn batched_pack_matches_original_manifest_and_cold_bytes() {
+    let dir = tempfile::tempdir().unwrap();
+    let input = dir.path().join("input.bin");
+    let original = CellStoreV1::open(&dir.path().join("original.sqlite"), config()).unwrap();
+    let path = dir.path().join("group.sqlite");
+    let max = MAX_CHUNK_BYTES as usize;
+    for (size, width) in [
+        (1, 16_384),
+        (16_384, 16_384),
+        (8 * 16_384, 16_384),
+        (8 * 16_384 + 32, 16_384),
+        (17 * 16_384 + 7, 16_384),
+        (max, MAX_CHUNK_BYTES),
+        (max + 1, MAX_CHUNK_BYTES),
+        (max + 7, MAX_CHUNK_BYTES / 4),
+    ] {
+        let mut data = vec![0x53; size];
+        for (i, group) in data.chunks_mut(width as usize).enumerate() {
+            group[0] = (i % 5) as u8;
+        }
+        fs::write(&input, &data).unwrap();
+        let expected = original.pack_file(&input, pack_context(), width).unwrap();
+        let cache = CellStoreV1::open(&path, config()).unwrap();
+        let actual = cache
+            .pack_file_batched(&input, pack_context(), width)
+            .unwrap();
+        assert_eq!(actual.encode(), expected.encode());
+        let before = cache.cache_usage().unwrap();
+        assert_eq!(before, original.cache_usage().unwrap());
+        assert_eq!(
+            cache
+                .pack_file_batched(&input, pack_context(), width)
+                .unwrap(),
+            actual
+        );
+        assert_eq!(cache.cache_usage().unwrap(), before);
+        drop(cache);
+        let cold = CellStoreV1::open(&path, config()).unwrap();
+        assert_eq!(cold.manifest(actual.id()).unwrap(), Some(expected));
+        cold.verify_complete(&actual).unwrap();
+        let output = dir.path().join(format!("out-{size}-{width}.bin"));
+        cold.materialize(&actual, &output).unwrap();
+        assert_eq!(fs::read(&output).unwrap(), data);
+        assert_limits(&path, config());
+    }
+}
+
+#[test]
+fn batched_pack_preserves_only_complete_groups_on_quota_refusal() {
+    let dir = tempfile::tempdir().unwrap();
+    let input = dir.path().join("input.bin");
+    let path = dir.path().join("quota-group.sqlite");
+    let mut finite = config();
+    finite.max_chunk_rows = 9;
+    let cache = CellStoreV1::open(&path, finite).unwrap();
+    let data: Vec<u8> = (0..10)
+        .flat_map(|x| std::iter::repeat_n(x, 16_384))
+        .collect();
+    fs::write(&input, &data).unwrap();
+    assert!(matches!(
+        cache.pack_file_batched(&input, pack_context(), 16_384),
+        Err(CellErrorV1::CacheQuotaExceeded)
+    ));
+    drop(cache);
+    let cold = CellStoreV1::open(&path, finite).unwrap();
+    let usage = cold.cache_usage().unwrap();
+    assert_eq!(usage.chunk_rows, 8);
+    assert_eq!(usage.manifest_rows, 0);
+    for (index, payload) in data.chunks(16_384).enumerate() {
+        let row = cold.chunk(Sha256::digest(payload).into()).unwrap();
+        assert_eq!(row.as_deref(), (index < 8).then_some(payload));
+    }
+    assert_limits(&path, finite);
+}
+
+#[test]
+fn batched_pack_one_chunk_shares_the_manifest_commit() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("quota-one.sqlite");
+    let mut finite = config();
+    finite.max_manifest_rows = 1;
+    let input = dir.path().join("one.bin");
+    let cache = CellStoreV1::open(&path, finite).unwrap();
+    fs::write(&input, [1_u8; 32]).unwrap();
+    let first = cache
+        .pack_file_batched(&input, pack_context(), 16_384)
+        .unwrap();
+    let before = cache.cache_usage().unwrap();
+    fs::write(&input, [2_u8; 32]).unwrap();
+    assert!(matches!(
+        cache.pack_file_batched(&input, pack_context(), 16_384),
+        Err(CellErrorV1::CacheQuotaExceeded)
+    ));
+    drop(cache);
+    let cold = CellStoreV1::open(&path, finite).unwrap();
+    assert_eq!(cold.cache_usage().unwrap(), before);
+    cold.verify_complete(&first).unwrap();
+    assert!(cold
+        .chunk(Sha256::digest([2_u8; 32]).into())
+        .unwrap()
+        .is_none());
+    assert_limits(&path, finite);
+}
+
+#[test]
+fn batched_pack_payload_quota_rolls_back_the_new_manifest() {
+    let dir = tempfile::tempdir().unwrap();
+    let input = dir.path().join("one.bin");
+    let path = dir.path().join("payload-quota.sqlite");
+    let (pin, wire, data) = material(7, 32);
+    fs::write(&input, &data).unwrap();
+    let mut finite = config();
+    finite.max_logical_bytes = wire.len() as u64 + 32;
+    let cache = CellStoreV1::open(&path, finite).unwrap();
+    let before = cache.cache_usage().unwrap();
+    assert!(matches!(
+        cache.pack_file_batched(&input, pack_context(), MAX_CHUNK_BYTES),
+        Err(CellErrorV1::CacheQuotaExceeded)
+    ));
+    drop(cache);
+    let cold = CellStoreV1::open(&path, finite).unwrap();
+    assert_eq!(cold.cache_usage().unwrap(), before);
+    assert!(cold.manifest(pin).unwrap().is_none());
+    assert!(cold.chunk(Sha256::digest(&data).into()).unwrap().is_none());
+    // The manifest alone fits exactly. It was the payload that exhausted quota.
+    assert_eq!(cold.put_manifest(pin, &wire).unwrap().id(), pin);
+    assert_eq!(
+        cold.cache_usage().unwrap().logical_bytes,
+        finite.max_logical_bytes
+    );
+    assert_limits(&path, finite);
+}
+
+#[test]
+fn batched_pack_final_manifest_refusal_keeps_complete_groups_with_repeats() {
+    let dir = tempfile::tempdir().unwrap();
+    let input = dir.path().join("ten.bin");
+    let path = dir.path().join("manifest-refusal.sqlite");
+    let mut finite = config();
+    finite.max_manifest_rows = 1;
+    finite.max_chunk_rows = 5;
+    let (pin, wire, _) = material(1, 32);
+    let cache = CellStoreV1::open(&path, finite).unwrap();
+    cache.put_manifest(pin, &wire).unwrap();
+    // Chunk 8 repeats chunk 0 across a group boundary. The second group
+    // also adds a new chunk at index 9 before publication of the manifest.
+    let order = [0_u8, 1, 2, 3, 0, 1, 2, 3, 0, 4];
+    let data: Vec<u8> = order
+        .into_iter()
+        .flat_map(|v| std::iter::repeat_n(v, 16_384))
+        .collect();
+    fs::write(&input, &data).unwrap();
+    let reference = CellStoreV1::open(&dir.path().join("expected.sqlite"), config()).unwrap();
+    let expected = reference.pack_file(&input, pack_context(), 16_384).unwrap();
+    assert_eq!(expected.chunks().len(), order.len());
+    assert!(matches!(
+        cache.pack_file_batched(&input, pack_context(), 16_384),
+        Err(CellErrorV1::CacheQuotaExceeded)
+    ));
+    drop(cache);
+    let cold = CellStoreV1::open(&path, finite).unwrap();
+    let usage = cold.cache_usage().unwrap();
+    assert_eq!(usage.chunk_rows, 5);
+    assert_eq!(usage.manifest_rows, 1);
+    assert_eq!(
+        usage.logical_bytes,
+        wire.len() as u64 + 32 + 5 * (16_384 + 32)
+    );
+    assert!(cold.manifest(expected.id()).unwrap().is_none());
+    assert_eq!(cold.manifest(pin).unwrap().unwrap().encode(), wire);
+    for (chunk, payload) in expected.chunks().iter().zip(data.chunks(16_384)) {
+        assert_eq!(cold.chunk(chunk.sha256).unwrap().as_deref(), Some(payload));
+    }
+    assert_limits(&path, finite);
+}

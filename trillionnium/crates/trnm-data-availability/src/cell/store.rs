@@ -512,18 +512,17 @@ impl CellStoreV1 {
         })
     }
 
-    pub fn pack_file(
-        &self,
+    fn open_pack_input(
         path: &Path,
-        context: CellContextV1,
+        context: &CellContextV1,
         chunk_bytes: u32,
-    ) -> CellResultV1<CellManifestV1> {
+    ) -> CellResultV1<(File, fs::Metadata)> {
         context.validate()?;
         require(
             (16_384..=MAX_CHUNK_BYTES).contains(&chunk_bytes) && chunk_bytes.is_power_of_two(),
             "chunk size",
         )?;
-        let mut file = File::open(path)?;
+        let file = File::open(path)?;
         let metadata = file.metadata()?;
         require(
             metadata.is_file() && (1..=MAX_CELL_BYTES).contains(&metadata.len()),
@@ -533,6 +532,71 @@ impl CellStoreV1 {
             metadata.len().div_ceil(u64::from(chunk_bytes)) <= 16_384,
             "chunk count",
         )?;
+        Ok((file, metadata))
+    }
+
+    /// Pack the same canonical bytes with bounded group commits. Each read
+    /// holds at most one maximum-sized payload and eight chunks, before writer
+    /// admission. Completed batches can remain after a later refusal. A single
+    /// chunk and its manifest share one commit. Call pack_file for the original
+    /// per-chunk publication order and partial-progress behavior.
+    pub fn pack_file_batched(
+        &self,
+        path: &Path,
+        context: CellContextV1,
+        chunk_bytes: u32,
+    ) -> CellResultV1<CellManifestV1> {
+        let (mut file, metadata) = Self::open_pack_input(path, &context, chunk_bytes)?;
+        let length = metadata.len();
+        let width = chunk_bytes as usize;
+        let window = (width * MAX_CHUNK_COMMIT_BATCH).min(MAX_CHUNK_BYTES as usize);
+        let mut bytes = vec![0; length.min(window as u64) as usize];
+        let single = length <= u64::from(chunk_bytes);
+        let mut total = 0_u64;
+        let mut full = Sha256::new();
+        let mut chunks = Vec::new();
+        while total < length {
+            // Both limits and width are powers of two. Only the final group
+            // can have a short member. No file I/O occurs under the writer.
+            let count = (length - total).min(window as u64) as usize;
+            let group = &mut bytes[..count];
+            file.read_exact(group)?;
+            full.update(&*group);
+            let first = chunks.len();
+            for data in group.chunks(width) {
+                chunks.push(CellChunkV1 {
+                    size: data.len() as u32,
+                    sha256: Sha256::digest(data).into(),
+                });
+            }
+            total += count as u64;
+            if !single {
+                let entries: Vec<_> = chunks[first..].iter().zip(group.chunks(width)).collect();
+                self.put_chunk_batch_with_deadline(&entries, None)?;
+            }
+        }
+        require(file.read(&mut [0; 1])? == 0, "input grew during pack")?;
+        let manifest =
+            CellManifestV1::new(context, total, full.finalize().into(), chunk_bytes, chunks)?;
+        let wire = manifest.encode();
+        if single {
+            self.put_manifest_chunk_batch_with_deadline(
+                &[(manifest.id(), wire.as_slice(), bytes.as_slice())],
+                None,
+            )?;
+            Ok(manifest)
+        } else {
+            self.put_manifest(manifest.id(), &wire)
+        }
+    }
+
+    pub fn pack_file(
+        &self,
+        path: &Path,
+        context: CellContextV1,
+        chunk_bytes: u32,
+    ) -> CellResultV1<CellManifestV1> {
+        let (mut file, metadata) = Self::open_pack_input(path, &context, chunk_bytes)?;
         let mut total = 0_u64;
         let mut full = Sha256::new();
         let mut chunks = Vec::new();
