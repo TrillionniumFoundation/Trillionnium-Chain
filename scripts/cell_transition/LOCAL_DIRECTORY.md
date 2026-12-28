@@ -39,3 +39,38 @@ exercise independent operators, entry bootstrap, churn, TTL refresh,
 general DHT interoperability or network service quality. The optional
 fixture has no address argument, external node discovery or real model
 input. Keep it inside the supplied driver.
+
+## Content-key selection
+
+Replace --directory with --content to exercise the same native roles
+with fewer registrations. The publishers retain a single announcement
+per (provider, exact content) in the fixed release pair after checking
+the full info hash and manifest identity. The Rust example still creates
+the same number of local TCP listeners.
+
+ContentSelector receives a directory view keyed only by the lookup bytes.
+It rotates through sorted returned ports without provider, release or
+member coordinates. The harness compares the returned set to the local
+announcements before use. Only after selection does the observer look
+up which version and index owned each selected listener. At shutdown
+it matches the expected transfers to each native provider's actual
+multiset of served version/member coordinates. A socket's address is
+local and ephemeral. Provider labels in individual rows can vary across
+runs. A request need not use all suppliers.
+
+The rosters now advertise 10, 7, 7 and 6 endpoints. The same 11 reads
+require 37 noncached connections. Three two-provider rosters each
+cold-read release B using three shared A members, with one at a changed
+index. The newer version has its own independently fixed plan and pin.
+The offline A rollback still needs no active providers. Compare all
+non-routing read fields to the control. The native DHT counter is separate
+and remains zero. Only the closed Python fixture emits directory datagrams.
+
+The same isolated Linux requirements and limitations apply. These
+ports and release pins are all synthetic. No public network, production
+resolver, cross-operator custody or authority is introduced. For the
+offline encoding and selector cases run
+
+```sh
+python3 -IB scripts/cell_transition/test_fixture_directory.py
+```

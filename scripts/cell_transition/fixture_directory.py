@@ -70,12 +70,41 @@ def _key(binding):
     return info[:20]
 
 
-def replay(releases, inventory):
+class ContentSelector:
+    """Select a port from one fixture directory view. No provider or version labels."""
+    def __init__(self, entries):
+        self.ports = {key: tuple(sorted(values)) for key, values in entries.items()}
+        self.next = Counter()
+
+    def select(self, binding):
+        key = _key(binding)
+        options = self.ports[key]
+        at = self.next[key]
+        self.next[key] += 1
+        return options[at % len(options)]
+
+
+def _coalesce(releases, inventory):
+    """Publisher side, keep one listener per provider and exact shared content."""
+    out, full = {}, {}
+    for (g, i, peer), port in sorted(inventory.items()):
+        binding = releases[g]["bindings"][i]
+        key = _key(binding)
+        identity = (binding["info_hash"], binding["manifest"])
+        _need(full.setdefault(key, identity) == identity, "fixture content identity")
+        out.setdefault((peer, key), ((g, i, peer), port))
+    return dict(out.values())
+
+
+def replay(releases, inventory, content=False):
     """Resolve all members of the fixed local release pair before the TCP transfers."""
     _need([name for _, name in socket.if_nameindex()] == ["lo"], "isolated interface")
     _need(len(releases) == 2 and all(len(r["bindings"]) == 4 for r in releases), "fixture pair")
     hashes = {(g, i): _key(b) for g, r in enumerate(releases) for i, b in enumerate(r["bindings"])}
     count = Counter()
+    if content:
+        count["original_listeners"] = len(inventory)
+        inventory = _coalesce(releases, inventory)
     with ExitStack() as stack:
         def endpoint():
             sock = stack.enter_context(socket.socket(socket.AF_INET, socket.SOCK_DGRAM))
@@ -175,4 +204,6 @@ def replay(releases, inventory):
                 _need(hashes[role[:2]] == key, "content association")
                 routes[role] = port
         _need(routes == inventory, "full inventory")
+        if content:
+            return ContentSelector(found), dict(count)
         return routes, dict(count)

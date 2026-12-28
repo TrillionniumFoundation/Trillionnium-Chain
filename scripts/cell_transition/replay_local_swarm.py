@@ -1,4 +1,5 @@
 """Run the synthetic example with no outside routes, model release or execution."""
+from collections import Counter
 from contextlib import ExitStack, contextmanager
 import json
 import os
@@ -25,7 +26,7 @@ def require(condition, label):
         raise ValueError(label)
 
 
-def isolated(binary, directory=False):
+def isolated(binary, directory=None):
     """Expose only the example, the public fixtures and a disposable filesystem."""
     require(sys.platform == "linux", "Linux required")
     with TemporaryDirectory() as tmp:
@@ -47,7 +48,7 @@ def isolated(binary, directory=False):
             cmd += ["--ro-bind", str(HERE.parents[1] / rel), str(Path("/fixture") / rel)]
         subprocess.run(cmd + ["--", "/usr/bin/python3", "-ISB",
                                "/fixture/scripts/cell_transition/" + Path(__file__).name,
-                               "--inside-directory" if directory else "--inside"],
+                               "--inside-" + directory if directory else "--inside"],
                        check=True, timeout=125)
 
 
@@ -99,17 +100,23 @@ def providers(root, releases, roster):
             for g, i, port in row["inventory"]:
                 ports[g, i, peer] = port
         require(len(ports) == len(set(ports.values())), "separate listeners")
-        yield ports, consumers
+        expected = []
+        yield ports, consumers, expected
         services = []
         for p in peers.values():
             request(p, "STOP")
-            services.extend(response(p)["usage"])
+            report = response(p)
+            services.extend(report["usage"])
+            if expected:
+                actual = Counter(map(tuple, report["served"]))
+                require(actual == Counter((g, i) for g, i, who in expected if p is peers[who]),
+                        "publisher read accounting")
         for sent, received in (("tx", "rx"), ("rx", "tx"), ("connections", "connections")):
             require(sum(row[sent] for row in services) == sum(row[received] for row in consumers),
                     "bidirectional socket accounting")
 
 
-def exercise(root, directory=False):
+def exercise(root, directory=None):
     sys.path.insert(0, str(HERE))
     from journal import Journal
     from test_cell_transition import fixture, VECTOR
@@ -133,17 +140,22 @@ def exercise(root, directory=False):
     receipts = []
 
     discovery = []
+    by_content = directory == "content"
 
     @contextmanager
     def present(roster):
-        with providers(root, releases, roster) as (observed, consumers):
+        with providers(root, releases, roster) as (observed, consumers, requests):
             if directory:
                 from fixture_directory import replay
-                resolved, report = replay(releases, observed)
+                resolved, report = replay(releases, observed, content=by_content)
                 discovery.append(dict(roster=list(roster), **report))
             else:
                 resolved = observed
-            yield resolved, consumers
+            reverse = {port: role for role, port in observed.items()}
+            yield resolved, consumers, reverse, requests
+            if by_content:
+                discovery[-1]["observed_members"] = len(requests)
+                discovery[-1]["observed_ports"] = len(set(requests))
 
     def fetch(name, version, *, reuse=False, hold=False, offline=False):
         """Use an explicit owner for each member. A cached member needs no socket."""
@@ -151,21 +163,34 @@ def exercise(root, directory=False):
         if not (reuse or offline):
             folder.mkdir()
         route, selected = [], set()
+        reused = reordered = 0
         for i, item in enumerate(releases[version]["bindings"]):
             cached = reuse and any(b["manifest"] == item["manifest"] for b in releases[0]["bindings"])
             if cached or offline:
                 route.append(0)
+                continue
+            if by_content:
+                route.append(ports.select(item))
                 continue
             choices = sorted(p for g, j, p in ports if (g, j) == (version, i))
             preferred = ([2, 0, 1, 0] if version == 0 else [2, 1, 0, 0])[i]
             peer = preferred if preferred in choices else choices[-1]
             selected.add(peer)
             route.append(ports[version, i, peer])
+        # Only the test observer uses inventory labels, after all ports were selected.
+        if by_content:
+            for i, port in enumerate(route):
+                if port:
+                    g, j, peer = reverse[port]
+                    requests.append((g, j, peer))
+                    selected.add(peer)
+                    reused += int(g != version)
+                    reordered += int(j != i)
         job = dict(op="consume", spec=releases[version], ordinal=len(receipts) + 1,
                    readonly=offline, hold=hold, export=name == "primary", ports=route)
         receipts.append(None)
         index = len(receipts) - 1
-        if not (reuse or offline):
+        if not (reuse or offline or by_content):
             require(selected == set(roster), "all planned providers contribute")
 
         def validate(row):
@@ -182,6 +207,8 @@ def exercise(root, directory=False):
                 consumers.append(row["usage"])
             receipts[index] = dict(request=name, version=version, providers=sorted(selected),
                                    downloaded=downloaded, cached=cached, **row["usage"])
+            if by_content:
+                receipts[index].update(other_generation=reused, other_index=reordered)
         if hold:
             return child(folder, **job), validate
         validate(once(folder, **job))
@@ -203,7 +230,7 @@ def exercise(root, directory=False):
         path.rmdir()
 
     roster = (0, 1, 2)
-    with present(roster) as (ports, consumers):
+    with present(roster) as (ports, consumers, reverse, requests):
         fetch("primary", 0)
         switch(0, 0)
         with journal.read() as retained:
@@ -226,7 +253,7 @@ def exercise(root, directory=False):
         require(active.revision == 3 and dict(active.files) == old, "rollback under a new revision")
     for omitted in (0, 1, 2):
         roster = tuple(p for p in range(3) if p != omitted)
-        with present(roster) as (ports, consumers):
+        with present(roster) as (ports, consumers, reverse, requests):
             for version in (0, 1):
                 fetch(f"pair-without-{omitted}-{version}", version)
     if directory:
@@ -238,14 +265,14 @@ def exercise(root, directory=False):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "--directory":
-        isolated(Path(sys.argv[2]).resolve(strict=True), directory=True)
+    if len(sys.argv) == 3 and sys.argv[1] in ("--directory", "--content"):
+        isolated(Path(sys.argv[2]).resolve(strict=True), directory=sys.argv[1][2:])
     elif len(sys.argv) != 2:
-        raise SystemExit("supply [--directory] and the cell_local_swarm example path")
-    elif sys.argv[1] in ("--inside", "--inside-directory"):
+        raise SystemExit("supply [--directory|--content] and the cell_local_swarm example path")
+    elif sys.argv[1] in ("--inside", "--inside-directory", "--inside-content"):
         require(int(Path("/fixture/netns").read_text()) != os.stat("/proc/self/ns/net").st_ino,
                 "new network namespace required")
         with TemporaryDirectory(dir="/tmp") as work:
-            exercise(Path(work), directory=sys.argv[1] == "--inside-directory")
+            exercise(Path(work), directory=sys.argv[1].partition("--inside-")[2] or None)
     else:
         isolated(Path(sys.argv[1]).resolve(strict=True))
