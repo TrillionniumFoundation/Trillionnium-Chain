@@ -571,3 +571,113 @@ fn growth_reopen_preserves_batch_at_observed_boundary() {
     });
     println!("PON_GROWTH_REOPEN {record}");
 }
+
+#[test]
+fn growth_clock_batch_tracks_explicit_and_cold_recovery_across_branches() {
+    let cfg = settings();
+    let skew = cfg.limit("future_skew_seconds").unwrap();
+    let dir = tempfile::tempdir().unwrap();
+    let open = || Node::open_with_permanent_account_growth_v2(dir.path(), cfg.clone()).unwrap();
+    let mut node = open();
+    let genesis = cfg.genesis();
+    let txs = [
+        transfer(&cfg, 0, 1, public(100), 1000),
+        transfer(&cfg, 1, 1, public(101), 1000),
+    ];
+    let mut admissions = Vec::new();
+    let mut append = |node: &mut Node, parent: Hash, branch: usize, timestamp: u64| {
+        let transactions = if parent == genesis {
+            vec![txs[branch].clone()]
+        } else {
+            Vec::new()
+        };
+        let miner = public([3, 4][branch]);
+        let packet = node
+            .make_growth_consensus_maintenance(parent, transactions, miner, timestamp, 4096)
+            .unwrap();
+        let header = &packet.header.ledger;
+        let now = header.timestamp.checked_sub(skew).unwrap();
+        let active = node.active().unwrap();
+        let id = node.admit_growth(&packet, now).unwrap();
+        assert_eq!(id, packet.id().unwrap());
+        assert_eq!(node.active().unwrap(), active);
+        admissions.push(json!({
+            "id": hex::encode(id), "parent": hex::encode(header.parent), "height": header.height,
+            "timestamp": header.timestamp, "now": now, "generation": active.1
+        }));
+        (id, now)
+    };
+
+    let a1 = append(&mut node, genesis, 0, 1000);
+    let mut a = a1;
+    for timestamp in [1010, 1020, 1030, 1040, 1050, 1060] {
+        a = append(&mut node, a.0, 0, timestamp);
+    }
+    assert_eq!(node.activate_observed(a.0, a.1).unwrap(), a.0);
+    let b1 = append(&mut node, genesis, 1, 1060);
+    assert_eq!(a.1, b1.1);
+    let queries = [
+        (hash(b"tx-id", &[&txs[0]]), a1.0),
+        (hash(b"tx-id", &[&txs[1]]), b1.0),
+    ];
+    let read = |node: &Node, tip: Hash, generation: u64, now: u64| {
+        let (height, events) = match generation {
+            1 => (7, (7, 7)),
+            2 => (8, (22, 15)),
+            3 => (9, (39, 17)),
+            _ => unreachable!(),
+        };
+        let stored = rows(&node.db);
+        assert_eq!(node.active().unwrap(), (tip, generation));
+        node.check_observed_history(tip, now).unwrap();
+        let batch = node.confirmations(&queries, now).unwrap();
+        assert_eq!(batch.ancestry_checked, height);
+        assert_eq!(batch.distinct_bodies_checked, 2);
+        assert_eq!(batch.observations.len(), 2);
+        for (index, &(tx, block)) in queries.iter().enumerate() {
+            let row = &batch.observations[index];
+            let present = index == usize::from(generation == 2);
+            assert_eq!(row.transaction, hex::encode(tx));
+            assert_eq!(row.included_block, hex::encode(block));
+            assert_eq!(row.included_height, 1);
+            assert_eq!(row.observed_tip, hex::encode(tip));
+            assert_eq!(row.observed_height, height);
+            assert_eq!(row.observed_now, now);
+            assert_eq!(row.active_generation, generation);
+            assert_eq!(row.depth, present.then_some(height - 1));
+            assert_eq!(row.work_delta.is_some(), present);
+            assert_eq!(row.confirmed, present);
+            assert_eq!(row.reorged, !present);
+            assert!(!row.finalized && !row.execution_authority);
+        }
+        let journal = collected_cold_journal(node).unwrap();
+        assert_eq!(journal, events);
+        assert_eq!(node.active().unwrap(), (tip, generation));
+        assert_eq!(rows(&node.db), stored);
+        json!({"batch": batch, "journal": journal})
+    };
+
+    let first = read(&node, a.0, 1, a.1);
+    let mut b = b1;
+    for timestamp in [1070, 1080, 1090, 1100, 1110, 1120, 1130] {
+        b = append(&mut node, b.0, 1, timestamp);
+    }
+    // Bracket both clockless recovery calls with fresh observations at the same input.
+    let before_explicit = read(&node, a.0, 1, b.1);
+    node.check_observed_history(b.0, b.1).unwrap();
+    assert_eq!(node.recover().unwrap(), b.0);
+    let after_explicit = read(&node, b.0, 2, b.1);
+    for timestamp in [1140, 1150] {
+        a = append(&mut node, a.0, 0, timestamp);
+    }
+    let before_cold = read(&node, b.0, 2, a.1);
+    node.check_observed_history(a.0, a.1).unwrap();
+    drop(node);
+    let node = open();
+    let after_cold = read(&node, a.0, 3, a.1);
+    let record = json!({
+        "schema": "local-growth-clock-switch-v1", "skew": skew, "admissions": admissions,
+        "samples": [first, before_explicit, after_explicit, before_cold, after_cold]
+    });
+    println!("PON_GROWTH_CLOCK_SWITCH {record}");
+}
