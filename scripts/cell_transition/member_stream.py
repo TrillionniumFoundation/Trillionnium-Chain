@@ -209,6 +209,10 @@ def _receive_slice(pair, release, serial, pin, i, size, a, n, exchange):
         binary += len(q) + len(reply)
         lines += _encoded(len(q)) + _encoded(len(reply))
     value = bytearray(n)
+    if gap == 2 and a == 0 and n == size and n % 2 == 0:
+        value[0::2] = lanes[0]
+        value[1::2] = lanes[1]
+        return bytes(value), calls, stripes, binary, lines
     for pos in range(a, a+n):
         d, k = pos % 2, pos//2
         if d == gap:
