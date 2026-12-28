@@ -284,7 +284,7 @@ fn publish(root: &Path, contract: &CellRs46ShardContractV1, wire: &[u8]) {
     assert_eq!(stored.shard().encode(), wire);
 }
 
-fn originate(root: &Path, role: usize, slots: [u8; 4]) -> Pins {
+fn originate<const N: usize>(root: &Path, role: usize, slots: [u8; N]) -> Pins {
     let dir = tempfile::tempdir_in(root).unwrap();
     let store = cache(&dir.path().join("origin.sqlite"));
     let pack = |name: &str, data: &[u8], runtime| {
@@ -1519,5 +1519,74 @@ mod adopted {
                 "same_process_reopen": true, "production_activation": false,
             })
         );
+    }
+}
+
+// All two-provider absences, once per representation. The origin store is
+// already gone. Move only the four serving arenas into a fresh root, leaving
+// the other two outside the recovery workspace. Each round creates a new
+// consumer cache, reopens its materialized model and recomputes every score.
+// Six fixture slots on one machine do not attest to operator independence.
+#[test]
+#[ignore = "30 loopback transfers with newly opened provider arenas and empty consumer caches"]
+fn route_reopens_each_four_of_six_subset_from_one_publication_per_version() {
+    const ALL: [u8; 6] = [0, 1, 2, 3, 4, 5];
+    assert_eq!(digest(FIXTURE), BLOB);
+    for role in 0..2 {
+        let depot = tempfile::tempdir().unwrap();
+        let pins = originate(depot.path(), role, ALL);
+        let mut covered = BTreeSet::new();
+        let mut reads = [0_usize; 6];
+        let mut reference = None;
+        for left in ALL {
+            for right in (left + 1)..6 {
+                let mut selected = ALL.into_iter().filter(|&s| s != left && s != right);
+                let online = std::array::from_fn(|_| selected.next().unwrap());
+                assert!(selected.next().is_none());
+                assert!(covered.insert(online));
+                let workspace = tempfile::tempdir_in(depot.path()).unwrap();
+                let active = workspace.path();
+                for slot in online {
+                    fs::rename(arena(depot.path(), slot), arena(active, slot)).unwrap();
+                }
+                assert_eq!(fs::read_dir(active).unwrap().count(), 4);
+                for slot in [left, right] {
+                    assert!(!arena(active, slot).try_exists().unwrap());
+                    assert!(arena(depot.path(), slot).try_exists().unwrap());
+                }
+                let release = recover(active, &pins, role, online);
+                let observed = verify_request(&release, role);
+                if let Some(previous) = &reference {
+                    assert_eq!(previous, &observed);
+                } else {
+                    reference = Some(observed);
+                }
+                for slot in online {
+                    fs::rename(arena(active, slot), arena(depot.path(), slot)).unwrap();
+                    reads[usize::from(slot)] += 1;
+                }
+                workspace.close().unwrap();
+            }
+        }
+        assert_eq!(covered.len(), 15);
+        assert_eq!(reads, [10; 6]);
+        let checked = reference.unwrap();
+        println!(
+            "ROUTE_SUBSETS {}",
+            json!({
+                "role": role,
+                "slots_per_transfer": 4,
+                "publications": 1,
+                "distinct_subsets": covered.len(),
+                "reads_by_provider": reads,
+                "rows_per_subset": HISTORY + ARCHIVE,
+                "correct_per_subset": checked.correct,
+                "score_sha256": checked.score_sha256,
+                "wan": false,
+                "independent_operators": false,
+                "production_activation": false,
+            })
+        );
+        depot.close().unwrap();
     }
 }
