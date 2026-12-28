@@ -1465,6 +1465,34 @@ fn growth_rejoin_records_local_service_windows_for_both_receivers() {
 fn growth_rejoin_alternates_after_initial_publications() {
     let (prefix, old_time) = growth_limited_service_capture(GrowthServiceOrder::PrefixFirst);
     let (turns, new_time) = growth_limited_service_capture(GrowthServiceOrder::Alternate);
+    growth_compare_receiver_inputs(&prefix, &turns, &old_time, &new_time);
+    let data = json!({
+        "schema":"growth-local-turns-v1",
+        "prefix":{"queue":prefix,"timing":old_time},
+        "alternate":{"queue":turns,"timing":new_time}
+    });
+    println!("PON_GROWTH_LOCAL_TURNS {data}");
+}
+
+#[test]
+fn growth_rejoin_spaces_returning_reads_between_fresh_deliveries() {
+    let (turns, old_time) = growth_limited_service_capture(GrowthServiceOrder::Alternate);
+    let (spaced, new_time) = growth_limited_service_capture(GrowthServiceOrder::Spaced);
+    growth_compare_receiver_inputs(&turns, &spaced, &old_time, &new_time);
+    let data = json!({
+        "schema":"growth-spaced-service-v1",
+        "alternate":{"queue":turns,"timing":old_time},
+        "spaced":{"queue":spaced,"timing":new_time}
+    });
+    println!("PON_GROWTH_SPACED_SERVICE {data}");
+}
+
+fn growth_compare_receiver_inputs(
+    prefix: &serde_json::Value,
+    turns: &serde_json::Value,
+    old_time: &serde_json::Value,
+    new_time: &serde_json::Value,
+) {
     for key in ["schema", "limit", "packets", "releases", "views"] {
         assert_eq!(prefix[key], turns[key]);
     }
@@ -1479,21 +1507,16 @@ fn growth_rejoin_alternates_after_initial_publications() {
             .collect::<Vec<_>>()
     };
     for receiver in ["A", "B"] {
-        let old = deliveries(&old_time, receiver);
+        let old = deliveries(old_time, receiver);
         assert_eq!(old.len(), 55);
-        assert_eq!(old, deliveries(&new_time, receiver));
+        assert_eq!(old, deliveries(new_time, receiver));
     }
-    let data = json!({
-        "schema":"growth-local-turns-v1",
-        "prefix":{"queue":prefix,"timing":old_time},
-        "alternate":{"queue":turns,"timing":new_time}
-    });
-    println!("PON_GROWTH_LOCAL_TURNS {data}");
 }
 
 enum GrowthServiceOrder {
     PrefixFirst,
     Alternate,
+    Spaced,
 }
 
 fn growth_limited_service_capture(
@@ -1625,6 +1648,14 @@ fn growth_limited_service_capture(
         let take_a = match order {
             GrowthServiceOrder::PrefixFirst => next_a == height,
             GrowthServiceOrder::Alternate => height > 3 && next_a <= 55,
+            GrowthServiceOrder::Spaced => {
+                // Fixed B completion heights for this 55-packet fixture only.
+                // Scheduling never changes the supplied clock or the queue cap.
+                const AFTER_B: [u64; 18] = [
+                    4, 13, 19, 24, 30, 35, 40, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
+                ];
+                AFTER_B.contains(&(height - 1))
+            }
         };
         if take_a {
             let index = usize::try_from(next_a.checked_sub(height).unwrap()).unwrap();
