@@ -2319,3 +2319,233 @@ fn growth_run_own_cursors(test: &str, prefix: bool) {
         println!("PON_GROWTH_OWN_CURSORS {report}");
     }
 }
+
+fn growth_pipe_snapshot(node: &Node, now: u64) -> serde_json::Value {
+    let (id, generation) = node.active().unwrap();
+    let height = node.record(id).unwrap().height;
+    let cfg = settings();
+    if height == 0 {
+        assert_eq!((id, generation), (cfg.genesis(), 0));
+        return json!({"height":0,"generation":0,"block":hex::encode(id)});
+    }
+    let member = hash(b"tx-id", &[&transfer(&cfg, 0, 1, public(100), 1000)]);
+    let mut included = id;
+    for _ in 31..height {
+        included = node.record(included).unwrap().parent.unwrap();
+    }
+    let view = node.confirmation(member, included, now).unwrap();
+    assert_eq!(view.confirmed, height >= 52);
+    assert_eq!(view.active_generation, generation);
+    assert!(!view.finalized && !view.execution_authority && !view.reorged);
+    let ledger = growth_reward_history_row(node, id);
+    json!({"height":height,"generation":generation,"block":hex::encode(id),
+        "ledger":ledger,"view":view})
+}
+
+fn growth_pipe_receive(receiver: &mut Node, take: usize) {
+    use std::io::{Read, Write};
+    fn field<const N: usize>(input: &mut &[u8]) -> [u8; N] {
+        let mut b = [0; N];
+        input.read_exact(&mut b).unwrap();
+        b
+    }
+    let active = receiver.active().unwrap();
+    let request = format!("GROWTH_PIPE_REQUEST {} {take}\n", hex::encode(active.0));
+    print!("{request}");
+    std::io::stdout().flush().unwrap();
+
+    // This framing belongs only to the local test. stdin contains no harness output.
+    let bound = 60 + take * (4 + limits::MAX_PACKET_BYTES);
+    let mut wire = Vec::new();
+    let bytes = std::io::stdin()
+        .take(u64::try_from(bound + 1).unwrap())
+        .read_to_end(&mut wire)
+        .unwrap();
+    assert!(bytes <= bound);
+    let mut input = wire.as_slice();
+    let tip: Hash = field(&mut input);
+    let generation = u64::from_be_bytes(field(&mut input));
+    let top = u64::from_be_bytes(field(&mut input));
+    let now = u64::from_be_bytes(field(&mut input));
+    let count = u32::from_be_bytes(field(&mut input));
+    assert_eq!(usize::try_from(count).unwrap(), take);
+    let before = growth_pipe_snapshot(receiver, now);
+    let mut admitted = active.0;
+    let mut packets = Vec::new();
+    for _ in 0..count {
+        let n = usize::try_from(u32::from_be_bytes(field(&mut input))).unwrap();
+        assert!(n <= limits::MAX_PACKET_BYTES);
+        let (body, rest) = input.split_at(n);
+        input = rest;
+        let packet = GrowthPacket::decode(body).unwrap();
+        assert_eq!(packet.header.ledger.parent, admitted);
+        assert_eq!(packet.encode().unwrap(), body);
+        admitted = receiver.admit_growth(&packet, now).unwrap();
+        assert_eq!(admitted, packet.id().unwrap());
+        assert_eq!(
+            receiver.growth_packet(admitted).unwrap().encode().unwrap(),
+            body
+        );
+        assert_eq!(receiver.active().unwrap(), active);
+        packets.push((packet.header.ledger.height, hex::encode(admitted), n));
+    }
+    assert!(input.is_empty());
+    if take > 0 {
+        assert_eq!(receiver.activate_observed(admitted, now).unwrap(), admitted);
+        assert_eq!(receiver.active().unwrap(), (admitted, active.1 + 1));
+    } else {
+        assert_eq!(receiver.active().unwrap(), active);
+        assert_eq!(active.0, tip);
+    }
+    let after = growth_pipe_snapshot(receiver, now);
+    let row = json!({"pid":std::process::id(),"source":[hex::encode(tip),generation,top],
+        "now":now,"before":before,"packets":packets,"taken":take,"after":after,
+        "read_bytes":bytes,"request_bytes":request.len()});
+    println!("GROWTH_PIPE_RESULT {row}");
+}
+
+fn growth_pipe_send(source: &Node, destination: &Path, take: usize) -> serde_json::Value {
+    use std::io::{BufRead, BufReader, Read, Write};
+    use std::process::{Command, Stdio};
+    const TEST: &str = "store::growth::tests::confirmation::growth_prefix_crosses_process_pipes_and_restores_each_receiver";
+    let mut child = Command::new(std::env::current_exe().unwrap())
+        .args(["--exact", TEST, "--test-threads=1", "--nocapture"])
+        .env("TRNM_TEST_PIPE_RECEIVER", destination)
+        .env("TRNM_TEST_PIPE_TAKE", take.to_string())
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let mut reader = BufReader::new(child.stdout.take().unwrap());
+    let mut line = String::new();
+    let mut stdout_bytes = 0;
+    let (cursor, request_bytes) = loop {
+        line.clear();
+        let n = reader.read_line(&mut line).unwrap();
+        assert_ne!(n, 0);
+        stdout_bytes += n;
+        if let Some((_, request)) = line.split_once("GROWTH_PIPE_REQUEST ") {
+            let (key, requested) = request.trim_end().split_once(' ').unwrap();
+            assert_eq!(requested.parse::<usize>().unwrap(), take);
+            let cursor: Hash = hex::decode(key).unwrap().try_into().unwrap();
+            break (cursor, "GROWTH_PIPE_REQUEST ".len() + request.len());
+        }
+    };
+    let pinned = source.active().unwrap();
+    let top = source.record(pinned.0).unwrap().height;
+    let now = source
+        .growth_packet(pinned.0)
+        .unwrap()
+        .header
+        .ledger
+        .timestamp;
+    assert_eq!(top, 55);
+    let changes = source.db.total_changes();
+    let packets = source
+        .growth_active_prefix(pinned, cursor, 55, take, take * limits::MAX_PACKET_BYTES)
+        .unwrap();
+    assert_eq!(source.db.total_changes(), changes);
+    assert_eq!(packets.len(), take);
+    let mut wire = Vec::new();
+    wire.extend_from_slice(&pinned.0);
+    for field in [pinned.1, top, now] {
+        wire.extend_from_slice(&field.to_be_bytes());
+    }
+    wire.extend_from_slice(&u32::try_from(take).unwrap().to_be_bytes());
+    let mut sent = Vec::new();
+    let mut last = cursor;
+    for packet in packets {
+        assert_eq!(packet.header.ledger.parent, last);
+        last = packet.id().unwrap();
+        let body = packet.encode().unwrap();
+        wire.extend_from_slice(&u32::try_from(body.len()).unwrap().to_be_bytes());
+        wire.extend_from_slice(&body);
+        sent.push((packet.header.ledger.height, hex::encode(last), body.len()));
+    }
+    let mut sink = child.stdin.take().unwrap();
+    sink.write_all(&wire).unwrap();
+    drop(sink);
+    let mut stdout = String::new();
+    stdout_bytes += reader.read_to_string(&mut stdout).unwrap();
+    assert!(child.wait().unwrap().success());
+    assert_eq!(
+        stdout
+            .matches("test result: ok. 1 passed; 0 failed")
+            .count(),
+        1
+    );
+    let mut results = stdout
+        .lines()
+        .filter_map(|s| s.split_once("GROWTH_PIPE_RESULT "));
+    let (_, payload) = results.next().unwrap();
+    assert!(results.next().is_none());
+    let row: serde_json::Value = serde_json::from_str(payload).unwrap();
+    assert_eq!(row["pid"], child.id());
+    assert_eq!(row["request_bytes"], request_bytes);
+    assert_eq!(row["read_bytes"], wire.len());
+    assert_eq!(row["before"]["block"], hex::encode(cursor));
+    assert_eq!(row["packets"], json!(sent));
+    assert_eq!(
+        row["after"]["ledger"],
+        growth_reward_history_row(source, last)
+    );
+    assert_eq!(source.active().unwrap(), pinned);
+    json!({"written_bytes":wire.len(),"child_stdout_bytes":stdout_bytes,
+           "result_json_bytes":payload.len(),"record":row})
+}
+
+#[test]
+fn growth_prefix_crosses_process_pipes_and_restores_each_receiver() {
+    let cfg = settings();
+    let open =
+        |path: &Path| Node::open_with_permanent_account_growth_v2(path, cfg.clone()).unwrap();
+    if let Some(path) = std::env::var_os("TRNM_TEST_PIPE_RECEIVER") {
+        let take = std::env::var("TRNM_TEST_PIPE_TAKE")
+            .unwrap()
+            .parse::<usize>()
+            .unwrap();
+        growth_pipe_receive(&mut open(Path::new(&path)), take);
+        return;
+    }
+    let origin = tempfile::tempdir().unwrap();
+    let dirs = [tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap()];
+    let mut source = open(origin.path());
+    let tx = transfer(&cfg, 0, 1, public(100), 1000);
+    let mut tip = cfg.genesis();
+    for height in 1..=55 {
+        let (now, packet) = growth_receiver_fixture_packet(&source, tip, height, &tx);
+        tip = source.admit_growth(&packet, now).unwrap();
+        assert_eq!(source.activate_observed(tip, now).unwrap(), tip);
+    }
+    let mut heads = [None, None];
+    let mut stages = Vec::new();
+    let mut workers = BTreeSet::from([std::process::id()]);
+    for (who, take) in [(0, 45), (1, 38), (1, 14), (0, 10), (1, 3), (0, 0), (1, 0)] {
+        if stages.len() == 3 {
+            let before = source.active().unwrap();
+            drop(source);
+            source = open(origin.path());
+            assert_eq!(source.active().unwrap(), before);
+        }
+        let mut stage = growth_pipe_send(&source, dirs[who].path(), take);
+        let label = ["A", "B"][who];
+        stage["receiver"] = json!(label);
+        let row = &stage["record"];
+        assert!(workers.insert(u32::try_from(row["pid"].as_u64().unwrap()).unwrap()));
+        if let Some(previous) = heads[who].replace(row["after"].clone()) {
+            assert_eq!(row["before"], previous);
+        } else {
+            assert_eq!(row["before"]["height"], 0);
+        }
+        stages.push(stage);
+    }
+    let [a, b] = heads.map(Option::unwrap);
+    assert_eq!(a["ledger"], b["ledger"]);
+    assert_eq!(a["generation"], 2);
+    assert_eq!(b["generation"], 3);
+    assert_eq!(a["block"], hex::encode(tip));
+    assert_eq!(a["block"], b["block"]);
+    let report =
+        json!({"schema":"growth-process-pipe-v1","parent_pid":std::process::id(),"stages":stages});
+    println!("PON_GROWTH_PIPE {report}");
+}
