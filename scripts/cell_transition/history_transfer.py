@@ -4,6 +4,7 @@ This is an offline estimate. It neither obtains bytes nor changes the archive.
 """
 from cell_transition import _project, require
 from transfer_selector import LEAF, select
+from transfer_quote import quote
 
 
 def _width(members):
@@ -35,7 +36,8 @@ def _known(history, prior):
     return known
 
 
-def plan(history, prior, target, queries, *, fee=0, probability=None, interval=(0, 1)):
+def plan(history, prior, target, queries, *, fee=0, probability=None, interval=(0, 1),
+         include_bands=True):
     """Estimate cold transport with no previously held leaves or cached mappings.
 
     The caller supplies the approved prefix and target as (wire, pin) pairs.
@@ -62,7 +64,11 @@ def plan(history, prior, target, queries, *, fee=0, probability=None, interval=(
                 missing.add(part)
     spec = dict(width=width, sizes=[m.size for m in members],
                 ranges=ranges, complete=complete)
-    result = select(spec, fee=fee, probability=probability, interval=interval)
+    if include_bands:
+        result = select(spec, fee=fee, probability=probability, interval=interval)
+    else:
+        require(probability is not None, "point estimates require a probability")
+        result = quote(spec, probability, fee=fee)
     return dict(pin=pin.hex(), prefix=len(prior), locators=[x.hex() for x in locators],
                 effective_width=width, retained_positions=len(complete),
                 full_new_parts=len(missing), full_new_bytes=sum(k.size for k in missing),

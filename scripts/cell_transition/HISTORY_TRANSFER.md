@@ -56,3 +56,34 @@ There is no discovery, transfer, availability vote or version switch here.
 A partial result cannot be passed to an execution consumer. Source authority,
 transport integrity checks, complete readback and activation policy remain
 with the existing owners.
+
+## Single-probability path
+
+For one known probability, call `plan(..., probability="1/2", include_bands=False)`.
+The output skips only the `bands` field in `transport`. The default retains
+the complete envelope and the interval-regret option. For a numeric layout
+alone, use `transfer_quote.quote(data, probability, fee=0, retain=True)`.
+
+Fix a prefix of the piece order. Its mapping requirement is one of none,
+deferred, or immediate. Combining it with another piece takes the maximum
+in this order. The terminal cost is the corresponding one-time bundle
+charge, zero when already cached. For each earlier position and each
+prefix state, minimize the sum of the current piece's cost and the suffix
+cost for the combined state. All suffixes with the same incoming state
+have the same feasible choices. By backward induction this recurrence
+finds a minimum over the original action set, including either placement
+of the shared bundle. Integer comparisons use the numerator and denominator
+of the caller's probability. Ties use the original endpoint and raw cost
+order, then the first differing action. Each option at a position has a
+distinct label, so one backpointer per state suffices.
+
+For N pieces the recurrence visits 3N states, each with a bounded number
+of choices. It records O(N) backpointers. This count excludes layout
+expansion, leaf set operations, prefix readback and integer bit complexity.
+It assumes independent unpaid pieces and the same shared mapping price
+as the full selector. An uncertain probability still needs the envelope
+or the interval solver.
+
+```sh
+python3 -BO -m unittest test_transfer_quote test_history_transfer
+```
