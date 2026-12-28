@@ -106,6 +106,46 @@ class FileJournal(unittest.TestCase):
         self.assertEqual(self.history(), [(1, None, self.a[1]), (2, self.a[1], self.b[1]),
                                           (3, self.b[1], self.a[1])])
 
+    def test_only_new_chunks_are_written(self):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.executescript("""
+                CREATE TABLE writes (direction TEXT, bytes INTEGER);
+                CREATE TRIGGER insert_count AFTER INSERT ON tcj1_chunks
+                BEGIN INSERT INTO writes VALUES('in', NEW.size); END;
+                CREATE TRIGGER delete_count AFTER DELETE ON tcj1_chunks
+                BEGIN INSERT INTO writes VALUES('out', OLD.size); END;
+                CREATE TRIGGER update_count AFTER UPDATE ON tcj1_chunks
+                BEGIN INSERT INTO writes VALUES('changed', NEW.size); END;
+            """)
+        self.writer.switch(1, *self.b)
+        self.confirm(2, self.b)
+        with closing(sqlite3.connect(self.path)) as db:
+            results = db.execute("SELECT direction,count(*),sum(bytes) FROM writes "
+                                 "GROUP BY direction ORDER BY direction").fetchall()
+            self.assertEqual(results, [("in", 3, SIZE), ("out", 3, SIZE)])
+        metadata = fixture(84, 4)
+        self.writer.switch(2, metadata[0], metadata[1], self.fail)
+        self.confirm(3, metadata)
+        with closing(sqlite3.connect(self.path)) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM writes").fetchone(), (6,))
+
+    def test_shared_bytes_rechecked_with_writer_lock(self):
+        first = True
+
+        def fetch(key):
+            nonlocal first
+            if first:
+                first = False
+                with closing(sqlite3.connect(self.path)) as db, db:
+                    db.execute("UPDATE tcj1_chunks SET payload=zeroblob(size) WHERE size=16384")
+            return self.b[2](key)
+
+        with self.assertRaisesRegex(ValueError, "changed reusable"):
+            self.writer.switch(1, *self.b[:2], fetch)
+        self.assertEqual(self.history(), [(1, None, self.a[1])])
+        with self.assertRaisesRegex(ValueError, "chunk readback"):
+            self.reopen(1, self.a[1])
+
     def test_stale_anchor_and_wrong_namespace(self):
         with self.assertRaisesRegex(ValueError, "stale"):
             self.reopen(1, self.b[1])

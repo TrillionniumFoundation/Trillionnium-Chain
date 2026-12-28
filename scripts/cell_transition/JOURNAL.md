@@ -40,8 +40,9 @@ The writer first verifies its anchored snapshot, checks the logical byte
 budget over the old and new key union, then fetches and verifies the complete
 target outside the SQLite writer transaction. It uses BEGIN IMMEDIATE to
 serialize writers and rechecks the expected revision and pin under that lock.
-One transaction appends the history row and replaces the active wire and all
-current chunk records. A competing writer starting with the same anchor
+Within the transaction each shared row is compared to the verified bytes.
+The writer removes retired keys, inserts only new keys, checks the resulting
+count, and updates the active wire and history in that same transaction. A competing writer starting with the same anchor
 cannot pass that comparison after the first commits. Keep a separate handle
 per writer. A stale handle must be reopened with an approved anchor.
 
@@ -57,7 +58,7 @@ a filesystem restore or supply independent authorization.
 Receipt fields match [paired next-use accounting](PAIRED_USE.md), including
 the immediately preceding local pin. Fetched bytes count newly requested
 payload bytes. Payload readback counts the ordered target scan. The previous
-snapshot scan, full database rewrite and later reopen checks are additional
+snapshot scan, shared row comparisons and later reopen checks are additional
 costs. The union budget excludes retained reader copies, metadata, SQLite
 pages, database growth, temporary journal space and allocator overhead.
 History checking is linear in revisions. This prototype does not implement a
@@ -74,7 +75,7 @@ python3 -B -m unittest discover -s scripts/cell_transition -p 'test_journal.py' 
 python3 -B -O -m unittest discover -s scripts/cell_transition -p 'test_journal.py' -v
 ```
 
-The ten tests use temporary on-disk files. They cover verified reopening,
+The twelve tests use temporary on-disk files. They cover verified reopening,
 rollback as a new revision, namespace and anchor checks, changed metadata,
 changed chunk bytes, history continuity, failed staging, a SQL abort, and two
 writers synchronized after observing the same starting revision. Two of the
@@ -83,3 +84,10 @@ after the SQLite commit. They reopen the same file and check all active bytes.
 The first also requires a remaining rollback journal and a successful retry.
 These tests exercise process exit with local SQLite, without simulating disk
 power loss, filesystem corruption recovery or durable external approval.
+
+The row-count test uses temporary triggers to measure logical writes. One
+new file replaces 3 of 12 rows (32,769 payload bytes). The 9 shared rows
+are compared and kept. A metadata-only change does not mutate chunk rows.
+This does not measure page writes, filesystem latency or energy. A separate
+test changes a shared row during staging and checks that publication refuses
+to advance. The caller must recover the affected storage before reuse.

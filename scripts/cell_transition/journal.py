@@ -136,6 +136,8 @@ class Journal:
         members = _project(wire, pin)
         target = _keys(members)
         missing = target - resident.keys()
+        reusable = target & resident.keys()
+        retired = resident.keys() - target
         peak = sum(k.size for k in resident.keys() | target)
         require(peak <= self._budget, "live union exceeds budget")
         for member in members:
@@ -147,10 +149,20 @@ class Journal:
                           sum(m.size for m in members), peak, anchor[1])
         with self._transaction(write=True) as db:
             _check_head(db, anchor)
+            # The following rows will survive the commit. Recheck their
+            # actual content against the verified bytes under the writer lock.
+            for k in reusable:
+                same = db.execute("SELECT 1 FROM tcj1_chunks "
+                                  "WHERE size=? AND legacy=? AND content=? AND payload=?",
+                                  (k.size, k.legacy, k.content, resident[k])).fetchone()
+                require(same == (1,), "changed reusable chunk")
             db.execute("INSERT INTO tcj1_history VALUES(?,?,?)", (revision, anchor[1], pin))
-            db.execute("DELETE FROM tcj1_chunks")
+            db.executemany("DELETE FROM tcj1_chunks WHERE size=? AND legacy=? AND content=?",
+                           ((k.size, k.legacy, k.content) for k in retired))
             db.executemany("INSERT INTO tcj1_chunks VALUES(?,?,?,?)",
-                           ((k.size, k.legacy, k.content, resident[k]) for k in target))
+                           ((k.size, k.legacy, k.content, resident[k]) for k in missing))
+            require(db.execute("SELECT count(*) FROM tcj1_chunks").fetchone() == (len(target),),
+                    "unexpected staged chunk count")
             db.execute("DELETE FROM tcj1_active")
             db.execute("INSERT INTO tcj1_active VALUES(1,?,?)", (revision, wire))
         self._anchor = revision, pin
