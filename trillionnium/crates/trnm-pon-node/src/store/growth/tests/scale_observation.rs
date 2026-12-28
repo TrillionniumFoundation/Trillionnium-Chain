@@ -727,3 +727,85 @@ fn native_growth_v2_fixed_owner_account_history_scale_observation() {
         }),
     );
 }
+
+// An existing payment group may be submitted in one or two blocks. Compare
+// the users' observations only. The histories, roots and event counts differ.
+#[test]
+fn native_growth_v2_ordered_payments_match_after_grouping_and_reopen() {
+    let mut source = base_settings();
+    let dormant = public(999);
+    let old = source.initial.insert(
+        format!("account:{}", hex::encode(dormant)),
+        json!({"balance":0,"nonce":7}),
+    );
+    assert!(old.is_none());
+    let initial = archive::accounts(&source.initial).unwrap().len() as u64;
+    let config = source
+        .with_permanent_account_growth_v2("native-growth-payments-grouping-v1")
+        .unwrap();
+    let genesis = config.genesis();
+    let recipients: Vec<_> = (0..32).map(|n| public(40_000 + n)).collect();
+    let mut requests: Vec<_> = recipients
+        .iter()
+        .enumerate()
+        .map(|(i, &owner)| transfer(&config, 0, i as u64 + 1, owner, 100_000))
+        .collect();
+    requests.push(transfer(&config, 0, 33, dormant, 200_000));
+    let byte_fee = config.limit("byte_fee_units").unwrap();
+    let fees: u64 = requests
+        .iter()
+        .map(|tx| config.app.fees[1] + tx.len() as u64 * byte_fee)
+        .sum();
+    let mut owners = vec![public(0), dormant];
+    owners.extend_from_slice(&recipients);
+
+    let apply = |widths: &[usize]| {
+        let dir = tempfile::tempdir().unwrap();
+        let mut node =
+            Node::open_with_permanent_account_growth_v2(dir.path(), config.clone()).unwrap();
+        let sender = node.growth_account(genesis, public(0)).unwrap().unwrap();
+        let mut state = config.initial.clone();
+        let mut cursor = 0;
+        let mut tip = genesis;
+        for &width in widths {
+            let end = cursor + width;
+            let packet = make(&node, tip, requests[cursor..end].to_vec());
+            let bytes = packet.encode().unwrap();
+            let received = GrowthPacket::decode(&bytes).unwrap();
+            state = reference(&config, &state, &received);
+            tip = admit(&mut node, &received);
+            assert_reference(&node, tip, &state);
+            assert_eq!(node.growth_packet(tip).unwrap().encode().unwrap(), bytes);
+            assert_eq!(
+                node.growth_observe(tip).unwrap().permanent_accounts,
+                initial + end.min(recipients.len()) as u64
+            );
+            cursor = end;
+        }
+        assert_eq!(cursor, requests.len());
+        let active = (tip, widths.len() as u64);
+        assert_eq!(node.active().unwrap(), active);
+        let next = node.next_nonces(&owners).unwrap();
+        assert_eq!(&next[..2], &[34, 8]);
+        assert_eq!(&next[2..], &[1; 32]);
+        drop(node);
+
+        let reader =
+            Node::open_with_permanent_account_growth_v2(dir.path(), config.clone()).unwrap();
+        assert_eq!(reader.active().unwrap(), active);
+        assert_reference(&reader, tip, &state);
+        assert_eq!(reader.next_nonces(&owners).unwrap(), next);
+        let users: Vec<_> = owners
+            .iter()
+            .map(|&owner| reader.growth_account(tip, owner).unwrap().unwrap())
+            .collect();
+        assert_eq!(users[0].balance, sender.balance - 3_400_000 - fees);
+        assert_eq!(users[0].nonce, 33);
+        assert_eq!((users[1].balance, users[1].nonce), (200_000, 7));
+        for recipient in &users[2..] {
+            assert_eq!((recipient.balance, recipient.nonce), (100_000, 0));
+        }
+        users
+    };
+    assert_eq!(apply(&[33]), apply(&[16, 17]));
+}
