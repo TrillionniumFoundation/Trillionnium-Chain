@@ -169,6 +169,46 @@ class MatrixV2CommandTests(unittest.TestCase):
         self.assertEqual(self.invoke(report, '--require-local-acceptance'), 2)
 
 
+class RetainedFileTests(unittest.TestCase):
+    def test_only_pinned_history_accepts_redactions(self):
+        seen = set()
+        for package in (
+                'pon-contract-authority-v1',
+                'pon-native-session-v1',
+                'pon-native-node-v1',
+                'pon-closed-round-v1',
+        ):
+            path = cost.ROOT / 'evidence' / package / 'work-cost'
+            manifest = cost.load(path / 'manifest.json')
+            binding = cost.verify_cost_files(path, manifest, False)
+            self.assertIsNotNone(binding)
+            seen.add(cost.digest((path / 'manifest.json').read_bytes()))
+            self.assertEqual(cost.load(path / 'execution.json')['source_commit'], binding[0])
+            with self.assertRaises(ValueError):
+                cost.verify_cost_files(path, manifest, True)
+            with tempfile.TemporaryDirectory() as d:
+                folder = Path(d)
+                for name in ['manifest.json', *manifest['files']]:
+                    (folder / name).write_bytes((path / name).read_bytes())
+                for name in manifest['files']:
+                    raw = (folder / name).read_bytes()
+                    (folder / name).write_bytes(raw + b' ')
+                    with self.assertRaises(ValueError):
+                        cost.verify_cost_files(folder, manifest, False)
+                    (folder / name).write_bytes(raw)
+                # Even a whitespace-only manifest change loses eligibility.
+                (folder / 'manifest.json').write_bytes((path / 'manifest.json').read_bytes() + b' ')
+                with self.assertRaises(ValueError):
+                    cost.verify_cost_files(folder, manifest, False)
+                changed = copy.deepcopy(manifest)
+                for name in changed['files']:
+                    changed['files'][name] = cost.digest((folder / name).read_bytes())
+                (folder / 'manifest.json').write_bytes(encoded(changed))
+                with self.assertRaisesRegex(ValueError, 'retained package was rebound'):
+                    cost.verify(folder, require_current=False)
+        self.assertEqual(seen, set(cost.RETAINED_COSTS))
+
+
 class CostEvidenceVerificationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix='pon-cost-receipt-test-')

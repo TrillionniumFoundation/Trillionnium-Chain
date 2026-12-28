@@ -107,5 +107,58 @@ def audit(root):
                 production_activation=False, independent_accepted=False)
 
 
+def audit_costs(root):
+    """Some work-cost subpackages are outside the enclosing campaign manifest."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from pon_work_cost_report import RETAINED_COSTS, verify_cost_files
+    git = ['git', '--no-replace-objects']
+    need(subprocess.check_output(git + ['rev-parse', ORIGINAL + '^{tree}'], cwd=root,
+                                 text=True).strip() == TREE, 'original tree')
+    seen = set()
+    rows = []
+    with subprocess.Popen(git + ['cat-file', '--batch'], cwd=root,
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                          stderr=subprocess.DEVNULL) as batch:
+        for p in ('pon-contract-authority-v1', 'pon-native-node-v1',
+                  'pon-native-session-v1', 'pon-closed-round-v1'):
+            rel = Path('evidence') / p / 'work-cost'
+            folder = root / rel
+            raw = original(batch, rel / 'manifest.json')
+            need((folder / 'manifest.json').read_bytes() == raw, 'cost manifest changed')
+            manifest = json.loads(raw)
+            seen.add(sha(raw))
+            binding = verify_cost_files(folder, manifest, False)
+            need(binding is not None, 'cost projection is missing')
+            replacements = 0
+            for name, historical in manifest['files'].items():
+                old = original(batch, rel / name)
+                new = (folder / name).read_bytes()
+                need(sha(old) == historical, 'original cost file')
+                if name in binding[2]:
+                    parts = LOCAL.split(old)
+                    need(len(parts) == 2 and parts == PUBLIC.split(new)
+                         and b'/home/' not in new, 'unexpected cost artifact change')
+                    replacements += 1
+                else:
+                    need(old == new, 'unexpected cost delta')
+                if name == 'execution.json':
+                    src, pub = json.loads(old), json.loads(new)
+                    need(src['source_commit'] == binding[0] == pub['source_commit'],
+                         'cost source identity')
+                    need(len(src['command']) == len(pub['command']) == 1 and
+                         Path(src['command'][0]).name == 'pon_adversarial_cost',
+                         'cost command identity')
+                    if name in binding[2]:
+                        need(pub['command'][0] == binding[1], 'cost token identity')
+            rows.append(dict(package=p, manifest=sha(raw), members=len(manifest['files']),
+                             changed=replacements))
+        batch.stdin.close()
+        need(not batch.stdout.read(1) and batch.wait() == 0, 'original read')
+    need(seen == set(RETAINED_COSTS), 'cost inventory')
+    need(sum(x['changed'] for x in rows) == 6, 'cost changes')
+    return dict(original=ORIGINAL, tree=TREE, campaigns=rows, production_activation=False)
+
+
 if __name__ == '__main__':
-    print(json.dumps(audit(Path(sys.argv[1]).resolve()), sort_keys=True, indent=2))
+    function = audit_costs if sys.argv[2:] == ['--cost'] else audit
+    print(json.dumps(function(Path(sys.argv[1]).resolve()), sort_keys=True, indent=2))

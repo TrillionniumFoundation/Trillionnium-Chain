@@ -179,14 +179,66 @@ def collect(out: Path) -> dict[str, Any]:
     return {'out': str(out), 'measured_commit': head, 'binary_sha256': binary_hash, 'summary': summary}
 
 
+# Accepted only during read-only historical verification. Manifest digests
+# pin the original file set, including every pre-redaction digest. The literal
+# public bytes for each affected file are separately pinned, as checked by
+# scripts/ci/audit_artifact_projection.py --cost on all four subpackages.
+RETAINED_COSTS = {
+    # pon-contract-authority-v1
+    'e029536c2abe72eafe104cc146ae96f8bdc199bcc7578475cb1f2cea6db88744': (
+        'dbb1c989342639c4c04366a0d12bc3ecb4760e04',
+        'pon_adversarial_cost',
+        {
+            'build.log': '837786082e7cf93ed242a9f4f4effa8d80e2965762d270c58ee31d3554efea56',
+        },
+    ),
+    # pon-native-session-v1
+    'f4d2cad7c9c48725655a4cfaaccadc5c1e1a5c6ca93ef3f586bb9ccabce5678a': (
+        '1a512c613951af5640dac06cc663392d08927e00',
+        '/redacted/host-path-00002617',
+        {
+            'build.log': '85dbc53e53d04c6b9f0d4eaf2f33f4df23c0aed61d5ac651bd2f0b7823c51938',
+            'execution.json': '8d8f59d7f741c6a1be8d3923fb86b8b35e8b3bccafa8bde3ff39910b12fa115e',
+        },
+    ),
+    # pon-native-node-v1
+    'eaa0df5a6de077d9532f8ebb70be4d2e9323c755330cf0edd48e898013310f12': (
+        'b34561d1ade376512a34fed3fd78938ed2431ecd',
+        'pon_adversarial_cost',
+        {
+            'build.log': 'd9ab93d0bfa9d8647ae687bcac4fe10754e45ec620769f30051261b26f188169',
+        },
+    ),
+    # pon-closed-round-v1
+    'af7c42f352c899bcbb802af1641af179cda15704c4291f3dbbc530872b6398f6': (
+        'faf144086067f9b0a301a2b46760164d80fec04e',
+        '/redacted/host-path-00003409',
+        {
+            'build.log': '59886809ab39bd33f2fcb27965d64525c5d0dbc97464ac523cd60938da43c047',
+            'execution.json': 'de8f73e5f006d9717290ad8bf7482f5c4b1e7e0ec5ea1f3423dbc23422467a45',
+        },
+    ),
+}
+
+
+def verify_cost_files(out, manifest, require_current):
+    measured = manifest['files']
+    key = digest(safe(out, 'manifest.json').read_bytes())
+    binding = None if require_current else RETAINED_COSTS.get(key)
+    expected = measured if binding is None else {**measured, **binding[2]}
+    require(set(expected) == set(measured), 'retained file inventory')
+    for name, fingerprint in expected.items():
+        require(digest(safe(out, name).read_bytes()) == fingerprint, 'changed retained artifact ' + name)
+    return binding
+
+
 def verify(out: Path, require_current: bool = True) -> dict[str, Any]:
     out = out.resolve()
     manifest = load(safe(out, 'manifest.json'))
     require(manifest['schema'] == 'pon-native-cost-files-v1', 'manifest schema')
     required = {'build.log', 'native-work.json', 'native-stderr.log', 'summary.json', 'execution.json'}
     require(set(manifest['files']) == required, 'missing or extra collection artifact')
-    for name, expected in manifest['files'].items():
-        require(digest(safe(out, name).read_bytes()) == expected, 'changed retained artifact ' + name)
+    binding = verify_cost_files(out, manifest, require_current)
     record = load(out / 'execution.json')
     require(record['schema'] == 'pon-native-cost-execution-v1' and
             record['source_clean_before_and_after'] is True, 'execution scope')
@@ -200,8 +252,17 @@ def verify(out: Path, require_current: bool = True) -> dict[str, Any]:
     require(re.fullmatch('[0-9a-f]{40}', commit), 'bad source identity')
     require(git('rev-parse', commit + '^{tree}') == record['source_tree'], 'wrong source tree')
     require(record['build_command'] == BUILD_COMMAND, 'unexpected native build command')
-    require(isinstance(record['command'], list) and len(record['command']) == 1 and
-            Path(record['command'][0]).name == 'pon_adversarial_cost', 'unexpected native cost command')
+    command = record['command']
+    require(isinstance(command, list) and len(command) == 1 and isinstance(command[0], str),
+            'unexpected native cost command')
+    if not require_current and commit in {entry[0] for entry in RETAINED_COSTS.values()}:
+        require(binding is not None, 'retained package was rebound')
+    if binding is not None:
+        require(commit == binding[0], 'unexpected retained source')
+    if binding is not None and 'execution.json' in binding[2]:
+        require(command[0] == binding[1], 'unexpected retained command')
+    else:
+        require(Path(command[0]).name == 'pon_adversarial_cost', 'unexpected native cost command')
     require(type(record['process_wall_ns']) is int and record['process_wall_ns'] > 0, 'invalid process timing')
     measured_inventory = source_inventory(set(git('ls-tree', '-r', '--name-only', commit).splitlines()))
     require(set(record['source_files_sha256']) == measured_inventory, 'incomplete measured source inventory')
