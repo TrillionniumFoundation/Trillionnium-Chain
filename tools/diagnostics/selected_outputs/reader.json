@@ -1,0 +1,279 @@
+{
+ "trillionnium/crates/trnm-data-availability/src/cell.rs": [
+  "8cba7034e52ee97b8dd766746e8cf8e2478d908a250b9a708763347d1ddf666b",
+  "203ae3b473a4372adb4bb16ff4f8f13c461ca0d30a4fbd153d01722184683b48",
+  [
+   [
+    19,
+    20,
+    ""
+   ],
+   [
+    32,
+    34,
+    ""
+   ],
+   [
+    167,
+    175,
+    ""
+   ]
+  ]
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs": [
+  "edfae2999c7a2a0a264b8531802c032d7ea9da71dda2abdfe23a95f0932a179d",
+  "8e79f0e1f5c291faed892ac567c597763243670cd462ebf9111f13cb7cac59cb",
+  [
+   [
+    273,
+    277,
+    "            match stream.read(&mut bytes[filled..filled + allowance]) {\n"
+   ],
+   [
+    321,
+    325,
+    "            match stream.write(&bytes[written..written + allowance]) {\n"
+   ]
+  ]
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht.rs": [
+  "48112d9fb7897166782af87ff7669697d686b87234c853eec8b2ea876cff0edd",
+  "48112d9fb7897166782af87ff7669697d686b87234c853eec8b2ea876cff0edd",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs": [
+  "890a501009946a8821b1397a0bb39ef7306adb6c48283c648f1a7548fedf9532",
+  "890a501009946a8821b1397a0bb39ef7306adb6c48283c648f1a7548fedf9532",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_legacy_controls.rs": [
+  "3f886446df9d48ce17e62035e1865154d7302956be9adac6862939755790c1f6",
+  "3f886446df9d48ce17e62035e1865154d7302956be9adac6862939755790c1f6",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs": [
+  "59621e7c8c58b3950e494c9cff465c9966da63ee060fdb3cafc91cc67f266b47",
+  "59621e7c8c58b3950e494c9cff465c9966da63ee060fdb3cafc91cc67f266b47",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs": [
+  "1bcfee9c423c50434926d14b24df2b8ebc87f9d03101d942ecab080d467f591b",
+  "a2102a6bdbc6784edddc753dcead73729edeeda274fc5af7dc97340dea831a88",
+  [
+   [
+    112,
+    116,
+    "        match stream.write(&self.bytes[self.written..self.written + allowance]) {\n"
+   ],
+   [
+    139,
+    140,
+    "    match stream.read(&mut bytes[..allowance]) {\n"
+   ]
+  ]
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs": [
+  "955b825585214c30ced2b4baa7baf8cff683f16c72b5298bfcc9f7c3e5258598",
+  "955b825585214c30ced2b4baa7baf8cff683f16c72b5298bfcc9f7c3e5258598",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3.rs": [
+  "03e956897859d1d14f6d4ab70e51afdd66fec2d3f0f8bc854f886600eaf480f3",
+  "03e956897859d1d14f6d4ab70e51afdd66fec2d3f0f8bc854f886600eaf480f3",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests.rs": [
+  "695a4b1c2e11493b9106670e07cf77f1a51aef70fa72ca5f517c1c75a737bbf7",
+  "695a4b1c2e11493b9106670e07cf77f1a51aef70fa72ca5f517c1c75a737bbf7",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests/controls.rs": [
+  "5858dbefe38a64d969337a361f2f35192eb9cc88c2f7328f3f3d0bed9cdf068d",
+  "5858dbefe38a64d969337a361f2f35192eb9cc88c2f7328f3f3d0bed9cdf068d",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/loader_inputs.rs": [
+  "5dec94429e77d4ec68b394eec35af91d96986bcd611a62e835f53b58117d7c28",
+  "5dec94429e77d4ec68b394eec35af91d96986bcd611a62e835f53b58117d7c28",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/members.rs": [
+  "4eb53fb1dc58e2304572a69a7a41adb2a9755bf0b0c840da6a77670a8808002b",
+  "4eb53fb1dc58e2304572a69a7a41adb2a9755bf0b0c840da6a77670a8808002b",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs": [
+  "50617aaa1e2fe976f57ed7f4a23addbd96f27a312567f63e1a0152e5c1d0e81b",
+  "50617aaa1e2fe976f57ed7f4a23addbd96f27a312567f63e1a0152e5c1d0e81b",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source.rs": [
+  "8be6889de9adc9224829d31019596aa82b7e1beba93cff59ac84a811a2b45813",
+  "8be6889de9adc9224829d31019596aa82b7e1beba93cff59ac84a811a2b45813",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source/partial.rs": [
+  "3a72718a85af97c6812441a6bf16d9186d98741e0d843303968797b638d224cd",
+  "3a72718a85af97c6812441a6bf16d9186d98741e0d843303968797b638d224cd",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs": [
+  "84e4318c724c697f3b8d787eed1a4063e25a563f32de7f14c41a2803fe738a14",
+  "84e4318c724c697f3b8d787eed1a4063e25a563f32de7f14c41a2803fe738a14",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs": [
+  "9b6a2bf9c477fd3a7d6d866eb615e9b7de42853e2c7ddc9bbbaea0b9432c57c1",
+  "24065749ceea3ea5665dc067a0d0a2d0be2d46d79d6a3d63c436216e090e99b8",
+  [
+   [
+    183,
+    184,
+    ""
+   ],
+   [
+    262,
+    263,
+    ""
+   ],
+   [
+    366,
+    370,
+    "        binding.verify_storage_chunk_until(index as u32, &bytes, Some(session.deadline()))?;\n"
+   ],
+   [
+    371,
+    375,
+    "        store.put_chunk_with_deadline(chunk, &bytes, Some(session.deadline()))?;\n"
+   ],
+   [
+    393,
+    401,
+    "    let mut stream = TcpStream::connect_timeout(\n        &peer,\n        deadline\n            .saturating_duration_since(Instant::now())\n            .max(Duration::from_micros(1)),\n"
+   ],
+   [
+    569,
+    570,
+    ""
+   ],
+   [
+    571,
+    572,
+    "        self.source_view()\n            .load_chunk(index, source, deadline, &mut None)\n"
+   ]
+  ]
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/bounded_source.rs": [
+  "f3ec492aa4b271bb95d96214881d5f88b3b04ac89a59bcf6e734008e2c250fa1",
+  "f3ec492aa4b271bb95d96214881d5f88b3b04ac89a59bcf6e734008e2c250fa1",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs": [
+  "8b00f2b81b26e7fbdde751a48cb30f3eeee3b62b0737a1ec6669b20e223878d1",
+  "cffbb2d00f7d4f7bbd02eb89dbd90aa88c1dd4dc845e655150c3c6b9f1f22a37",
+  [
+   [
+    734,
+    743,
+    "                        verify_pinned_storage_chunk(\n                            binding,\n                            content,\n                            chunk.index as usize,\n                            &chunk.bytes,\n                            session.deadline(),\n"
+   ],
+   [
+    751,
+    758,
+    "                            store.put_chunk_with_deadline(\n                                &binding.manifest().chunks()[chunk.index as usize],\n                                &chunk.bytes,\n                                Some(session.deadline()),\n"
+   ],
+   [
+    805,
+    814,
+    "                store.put_chunk_batch_with_deadline(&chunks, Some(session.deadline()))?;\n"
+   ],
+   [
+    873,
+    877,
+    "            std::thread::sleep(Duration::from_millis(1));\n"
+   ]
+  ]
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/idle_wait.rs": [
+  "390ed073efaace9ce0ffd0ffd82b35cee2434c68dce023c02742ed4556e5bcf0",
+  "390ed073efaace9ce0ffd0ffd82b35cee2434c68dce023c02742ed4556e5bcf0",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/idle_wait/tests.rs": [
+  "6c5a06a0d233ebadbd090c0bbfc772dd04f39cf27a59c7711bb586a92d25d278",
+  "6c5a06a0d233ebadbd090c0bbfc772dd04f39cf27a59c7711bb586a92d25d278",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/members.rs": [
+  "dfc59dcd640fa737c400e39dc106ae9826eae361f4872b28ee49ef5fb837ed83",
+  "dfc59dcd640fa737c400e39dc106ae9826eae361f4872b28ee49ef5fb837ed83",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/round_robin.rs": [
+  "22f7c0dc4d03f1a8fd65c8bace0d0e34ceb4970c26b10a66a2f6a861695bab8f",
+  "b0c65fe43de4f8b83d773cf3fec463093b31432bc2ee7901b0300d8e33a94442",
+  [
+   [
+    238,
+    247,
+    "                        verify_pinned_storage_chunk(\n                            self.binding,\n                            self.content,\n                            chunk.index as usize,\n                            &chunk.bytes,\n                            self.session.deadline(),\n"
+   ]
+  ]
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs": [
+  "00d2941048efa0277b80e6d4358818ada4da1116c6557eb2defbd66aa0966bdd",
+  "65bd9a189c981bb9548b40b239c46303642287bbb659448ca2b31cf0de984d37",
+  [
+   [
+    101,
+    102,
+    "        match connect(&socket, &address) {\n"
+   ]
+  ]
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/staging.rs": [
+  "a4a981912034797896877a51b5b654e883e16e429be301ffdcce7c0bb3fcbf03",
+  "a4a981912034797896877a51b5b654e883e16e429be301ffdcce7c0bb3fcbf03",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/timing_tests.rs": [
+  "c7574e23b03136d15e78b0af2851cf422604cf2b1637c958437923fd642a380c",
+  "c7574e23b03136d15e78b0af2851cf422604cf2b1637c958437923fd642a380c",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/partial.rs": [
+  "2ccdf2ea4df7ed40d496aac9dc9865d1cf400c046b13630f2b225ad7be5c3c32",
+  "2ccdf2ea4df7ed40d496aac9dc9865d1cf400c046b13630f2b225ad7be5c3c32",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/partial/tests.rs": [
+  "0a70f3ef9e83618ec1c21d17f2ebf042239845b5757e609443ec2d5dc1ca2bcd",
+  "0a70f3ef9e83618ec1c21d17f2ebf042239845b5757e609443ec2d5dc1ca2bcd",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source.rs": [
+  "84f72ad453ce69b5e6a025287f0fab7d1f8af283d69b6ef9f65b8f1428148b74",
+  "84f72ad453ce69b5e6a025287f0fab7d1f8af283d69b6ef9f65b8f1428148b74",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source/owner.rs": [
+  "47a626739ef5a1106ee01fda6671b26700a72f6c61e4063bcbd915f731b15592",
+  "47a626739ef5a1106ee01fda6671b26700a72f6c61e4063bcbd915f731b15592",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source/tests.rs": [
+  "aad3b3c0db18d0156c603947cff9f7ef15c942ef1b28f85d88d0a16791380102",
+  "aad3b3c0db18d0156c603947cff9f7ef15c942ef1b28f85d88d0a16791380102",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/window.rs": [
+  "d42ff898c3591f7e919d99e62f4702e7f0d77e002b513f4c3790c82a0b1bb25e",
+  "d42ff898c3591f7e919d99e62f4702e7f0d77e002b513f4c3790c82a0b1bb25e",
+  []
+ ],
+ "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs": [
+  "34a0af3447bf09a13f61e734127c266addaf1a621993371521bc4a52c4fa04bd",
+  "34a0af3447bf09a13f61e734127c266addaf1a621993371521bc4a52c4fa04bd",
+  []
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "integrations/hepta-selected-cell-current-source-v1/Cargo.lock": [
+  "2e1c07884d6af5e55b66aee3572c601a22ae5d8ae5406c349eea6baf66201fe2",
+  "74c886c1ae10312f31f8113669fc9c7707d8deae63015c0a91c8e79550906378",
+  [
+   [
+    44,
+    45,
+    ""
+   ],
+   [
+    233,
+    234,
+    ""
+   ],
+   [
+    507,
+    508,
+    "version = \"0.1.1\"\n"
+   ],
+   [
+    509,
+    510,
+    "checksum = \"add6b9d92e496f16f4526d68ff29da1483aba4b119baeab8bed3b9e3544a6f3d\"\n"
+   ],
+   [
+    614,
+    615,
+    " \"thiserror 2.0.21\",\n"
+   ],
+   [
+    788,
+    791,
+    ""
+   ],
+   [
+    847,
+    847,
+    "version = \"1.0.69\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52\"\ndependencies = [\n \"thiserror-impl 1.0.69\",\n]\n\n[[package]]\nname = \"thiserror\"\n"
+   ],
+   [
+    851,
+    852,
+    " \"thiserror-impl 2.0.21\",\n]\n\n[[package]]\nname = \"thiserror-impl\"\nversion = \"1.0.69\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1\"\ndependencies = [\n \"proc-macro2\",\n \"quote\",\n \"syn 2.0.117\",\n"
+   ],
+   [
+    947,
+    948,
+    " \"thiserror 1.0.69\",\n"
+   ]
+  ]
+ ],
+ "integrations/hepta-selected-cell-current-source-v1/Cargo.toml": [
+  "a738c7c9a07c3a68fbed9c80d7ea07bfecf269e842f8d150992d35f3f2918057",
+  "b65ee32dab2b658b8fd83db1d462f0facace87dbcdf421384064a073949ad74f",
+  [
+   [
+    49,
+    51,
+    "chain_source = \"660e56ddb933c9a30740599d86ea932d07dc6f5e\"\nhepta_source = \"ed09c45b3ad5c20c489be452b21d6a8b6a81eab0\"\n"
+   ],
+   [
+    55,
+    55,
+    "hepta_base = \"a09f6a410113eea200c5d4651d1c61d8dc7e0fea\"\nchain_reader_donor = \"4951454836c9330acec7e2984802baefb2d41f34\"\nchain_reader_projection_sha256 = \"95ba62ee1bfbc39a74eaf211df0814b54f7d7764ec188a2352716486bcf6f589\"\nisolated_lock_sha256 = \"74c886c1ae10312f31f8113669fc9c7707d8deae63015c0a91c8e79550906378\"\n"
+   ]
+  ]
+ ],
+ "integrations/hepta-selected-cell-source-v1/tests/common/mod.rs": [
+  "f461b0e478b2c2ee4a072386d227c906f23e2d49b6556e4db02636b1a57a76d8",
+  "afa04ff17fe6df456cf8de79f26334f8d25ca85248e8fa4ef37837a6b02983c0",
+  [
+   [
+    373,
+    373,
+    "        Self::with_first_weight(large_auxiliary, environment_variant, 1.25)\n    }\n\n    pub fn with_first_weight(\n        large_auxiliary: bool,\n        environment_variant: u8,\n        first_weight: f32,\n    ) -> Self {\n"
+   ],
+   [
+    398,
+    399,
+    "        weights.extend_from_slice(&first_weight.to_le_bytes());\n"
+   ],
+   [
+    691,
+    691,
+    "\n// A fixed two-float development fixture. Consume the verified descriptor's\n// exact sealed FD using a pinned selection. No deployment or scoring authority.\n#[cfg(target_os = \"linux\")]\npub fn sealed_output(\n    cells: &Cells,\n    owner: &mut SelectedCellSourceOwnerV1<'_>,\n    published: &Published,\n) -> f32 {\n    let readback = owner.verify_complete(&cells.store).unwrap();\n    assert_eq!(\n        readback.observation().receipt().head_digest,\n        published.head.witness.head_digest\n    );\n    assert_eq!(\n        readback.observation().raw_descriptor_digest(),\n        published.manifest.content_digest\n    );\n    assert_eq!(\n        readback.observation().plan_commitment(),\n        cells.plan.commitment()\n    );\n\n    let resident = prepare_resident(cells, &cells.store);\n    let limits = CellSealedLoaderLimitsV1 {\n        max_snapshot_bytes: 1 << 20,\n        max_files: 16,\n    };\n    let cancelled = AtomicBool::new(false);\n    let seal = |declared: &CellLoaderContextV1| {\n        resident\n            .seal_declared_loader(declared, limits, cells.deadline, &cancelled)\n            .unwrap()\n    };\n    let model = seal(&cells.model);\n    let environment = seal(&cells.environment);\n    let pair = owner\n        .verify_sealed_version(&readback, &model, &environment)\n        .unwrap();\n    assert_eq!(\n        verify_exact_fds(&pair, &cells.plan),\n        cells.plan.transport().payload_bytes()\n    );\n    let bundle = pair.sealed_version().model().bundle();\n    let mut weights = bundle\n        .file(\"base.safetensors\", CellFileRoleV1::Base)\n        .unwrap();\n    let mut bytes = Vec::new();\n    weights.read_to_end(&mut bytes).unwrap();\n    let header = br#\"{\"weight\":{\"dtype\":\"F32\",\"shape\":[2],\"data_offsets\":[0,8]}}\"#;\n    assert_eq!(bytes.len(), 16 + header.len());\n    assert_eq!(&bytes[..8], &(header.len() as u64).to_le_bytes());\n    assert_eq!(&bytes[8..8 + header.len()], header);\n    let body = &bytes[8 + header.len()..];\n    let x = f32::from_le_bytes(body[..4].try_into().unwrap());\n    let y = f32::from_le_bytes(body[4..].try_into().unwrap());\n    4.0 * x + y\n}\n\n// Both versions are published through the same registry. The caller chooses\n// whether to close the writer before opening the second selection.\n#[cfg(target_os = \"linux\")]\npub fn publish_pair(first: &Cells, second: &Cells) -> (HeptaFixture, Published, Published) {\n    let mut publisher = HeptaFixture::new(None);\n    let a = publisher.publish(\"release-first\", &first.descriptor());\n    let mut old = first.owner([81; 32], 16, 2);\n    publisher.admit(&mut old, &a).unwrap();\n    let x = sealed_output(first, &mut old, &a);\n    assert_eq!(x.to_bits(), 3f32.to_bits());\n\n    let b = publisher.publish_generation(\n        \"release-next\",\n        &second.descriptor(),\n        ArtifactKind::ExternalAdapter,\n        selected_cell_source_compatibility_v1(),\n        2,\n    );\n    assert_eq!(\n        b.head.witness.predecessor_head_digest,\n        a.head.witness.head_digest\n    );\n    assert_eq!(b.head.witness.generation.get(), 2);\n    assert_eq!(b.selection.artifact_generation.get(), 2);\n    assert_ne!(a.manifest.content_digest, b.manifest.content_digest);\n    assert_ne!(first.plan.commitment(), second.plan.commitment());\n\n    assert_eq!(old.source_usage().returned_sealed, 1);\n    assert_eq!(old.readback_usage().unwrap().attempts, 1);\n    (publisher, a, b)\n}\n"
+   ]
+  ]
+ ],
+ "integrations/hepta-selected-cell-source-v1/tests/current_source.rs": [
+  "5c75f6bbfdd42dec3047f64ce49e0e47bbef93e675091a160968cc5ed1085b42",
+  "92ae88b4f9cc169da26b13f5fb0783d2a6279d95bcd180cdd7d073d881d334a7",
+  [
+   [
+    71,
+    71,
+    "\n#[cfg(target_os = \"linux\")]\n#[test]\nfn two_published_versions_reopen_and_evaluate_their_sealed_weight_files() {\n    use common::{publish_pair, sealed_output};\n    // Change only the environment, only the first weight, then both.\n    for (runtime, weight, expected) in [(1, 1.25, 3f32), (0, 2.5, 8f32), (1, 2.5, 8f32)] {\n        let first = Cells::new(false, 0);\n        let second = Cells::with_first_weight(false, runtime, weight);\n        let (publisher, _, b) = publish_pair(&first, &second);\n        let config = publisher.config(&b);\n        let guard = publisher.directory;\n        drop(publisher.owner);\n\n        let mut new = second.owner([82; 32], 16, 1);\n        new.admit_source(\n            config,\n            b.selection.clone(),\n            File::open(&b.snapshot).unwrap(),\n            File::open(&b.payload).unwrap(),\n        )\n        .unwrap();\n        let y = sealed_output(&second, &mut new, &b);\n        assert_eq!(y.to_bits(), expected.to_bits());\n        assert_eq!(new.source_usage().returned_readbacks, 1);\n        assert_eq!(new.source_usage().returned_sealed, 1);\n        assert_eq!(new.readback_usage().unwrap().attempts, 1);\n        assert!(!new.is_closed());\n\n        drop(guard);\n    }\n}\n"
+   ]
+  ]
+ ],
+ "integrations/hepta-selected-cell-source-v1/tests/durable_revocation.rs": [
+  "eaf83f8188001c2bd1597d96213d0411870071fb6350875604e67e8ccc595e02",
+  "5ec46503e5e150f0aa5fbcb6038ddea42c414ab83ac6c982da1dd8c0ed3113ae",
+  [
+   [
+    21,
+    21,
+    "    withdraw_and_reopen(&cells, publisher, published, &mut source, None);\n}\n\n#[cfg(target_os = \"linux\")]\n#[test]\nfn two_releases_from_one_dataset_persist_the_same_withdrawal() {\n    let first = Cells::new(false, 0);\n    let second = Cells::with_first_weight(false, 1, 2.5);\n    let (publisher, a, b) = common::publish_pair(&first, &second);\n    let mut source = second.owner([82; 32], 16, 2);\n    publisher.admit(&mut source, &b).unwrap();\n    let y = common::sealed_output(&second, &mut source, &b);\n    assert_eq!(y.to_bits(), 8f32.to_bits());\n    assert_eq!(source.source_usage().returned_sealed, 1);\n    withdraw_and_reopen(&second, publisher, b, &mut source, Some(&a));\n}\n\nfn withdraw_and_reopen(\n    cells: &Cells,\n    publisher: HeptaFixture,\n    published: common::Published,\n    source: &mut trnm_hepta_selected_cell_source_v1::SelectedCellSourceOwnerV1<'_>,\n    previous: Option<&common::Published>,\n) {\n"
+   ],
+   [
+    138,
+    146,
+    "    let persisted = reader.current_registry_view(now()).unwrap();\n    let after = reopened.current_registry_view(now()).unwrap();\n    assert_eq!(persisted.receipt(), after.receipt());\n    for release in previous.into_iter().chain(std::iter::once(&published)) {\n        let id = &release.manifest.artifact_id;\n        assert_eq!(persisted.registry().state(id), Some(ArtifactState::Revoked));\n        assert_eq!(after.registry().state(id), Some(ArtifactState::Revoked));\n        assert!(!after.registry().is_eligible(id));\n    }\n"
+   ]
+  ]
+ ]
+}
