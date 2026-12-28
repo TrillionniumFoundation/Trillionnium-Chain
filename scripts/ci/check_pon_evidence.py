@@ -52,7 +52,18 @@ def validate(root,evidence=None):
     require(s['production_activation']is False and len(s['not_accepted'])>=5,'remaining blockers erased')
     return {'evidence_files':len(manifest['files']),'source_bindings':len(manifest['source_files_sha256']),'implementation_commit':manifest['implementation_commit'],'consistency':'verified-historical','archive_commit':archive,'matches_current_source':current_match,'independent_accepted':False,'production_activation':False}
 if __name__=='__main__':
-    root=Path(__file__).resolve().parents[2];report=validate(root)
+    root=Path(__file__).resolve().parents[2]
+    try:
+        report=validate(root)
+    except ValueError as exc:
+        if str(exc).startswith(('evidence digest mismatch ', 'missing/escaping evidence path')):
+            try:
+                from pon_evidence_failure import retain_failure
+                retain_failure(root)
+            except Exception as diagnostic:
+                import sys
+                print('PoN failure diagnostics unavailable: ' + type(diagnostic).__name__, file=sys.stderr)
+        raise
     manifest=json.loads((root/'evidence/pon-v1/manifest.json').read_text())
     tracked=set(subprocess.check_output(['git','ls-files'],cwd=root,text=True).splitlines())
     required={'evidence/pon-v1/'+name for name in manifest['files']}
