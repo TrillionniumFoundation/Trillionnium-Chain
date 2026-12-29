@@ -7,6 +7,8 @@ use crate::cell::{
 use std::{cell::Cell, fs, path::PathBuf};
 
 mod retention;
+#[cfg(unix)]
+mod selected_files;
 
 thread_local! {
     static BEFORE_COMMIT: Cell<bool> = const { Cell::new(false) };
