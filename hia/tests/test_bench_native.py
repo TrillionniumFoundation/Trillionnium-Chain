@@ -20,6 +20,7 @@ import unittest
 from unittest.mock import patch
 
 from hia.platform.bench.build import BenchBuild, COMPONENTS
+from hia.tests.bench_oracle_artifacts import ORACLE_TARGET, oracle_artifacts
 from hia.tests.native_support import NativeModule
 from hia.tests.test_executor_schedule import (
     Config, Tx, RAW_WORKER, decoded_output, graph_violations, schedule_reference, sizes,
@@ -131,47 +132,37 @@ def build_original(directory):
     env = clean_environment()
     manifest = ROOT / "trillionnium/Cargo.toml"
     target = directory / "original-target"
+    command = ["cargo", "metadata", "--locked", "--offline", "--format-version=1",
+               "--manifest-path", str(manifest), "--filter-platform", ORACLE_TARGET]
+    metadata_result = run_original_command(directory, "original-metadata", command, env, 30)
+    metadata = json.loads(metadata_result.stdout)
     command = ["cargo", "build", "--manifest-path", str(manifest), "--target-dir", str(target),
-               "--locked", "--offline", "-p", "trnm-bench", "--message-format=json"]
+               "--target", ORACLE_TARGET, "--locked", "--offline", "-p", "trnm-bench", "--message-format=json"]
     result = run_original_command(directory, "original-build", command, env, 240)
-    dependencies = {}
-    executables = []
-    wanted = {"sha2", "clap", "trnm_executor", "trnm_types"}
-    for line in result.stdout.splitlines():
-        row = json.loads(line)
-        if row.get("reason") != "compiler-artifact":
-            continue
-        if (row["target"]["name"] == "trnm-bench" and "bin" in row["target"]["kind"]
-                and row.get("executable")):
-            executables.append(Path(row["executable"]))
-        if row["target"]["name"] not in wanted:
-            continue
-        name = row["target"]["name"]
-        if name == "sha2" and "0.10." not in row["package_id"]:
-            continue
-        paths = [Path(p) for p in row["filenames"] if p.endswith(".rlib")]
-        if len(paths) != 1 or name in dependencies and dependencies[name] != paths[0]:
-            raise AssertionError("ambiguous actual original dependency")
-        dependencies[name] = paths[0]
-    if set(dependencies) != wanted:
-        raise AssertionError("missing original bench dependency")
-    if len(executables) != 1:
-        raise AssertionError("ambiguous actual original Bench CLI artifact")
+    cli, dependencies, dependency_domains = oracle_artifacts(result.stdout, target, manifest.parent, metadata)
+    search_paths = sorted({str(Path(row["path"]).parent) for domain in dependency_domains.values()
+                           for row in domain.values()})
     output = directory / "bench-original"
-    command = ["rustc", "--edition=2021", "--deny=warnings", str(REFERENCE), "-o", str(output)]
+    command = ["rustc", "--edition=2021", "--deny=warnings", "--target", ORACLE_TARGET,
+               str(REFERENCE), "-o", str(output)]
     for name, path in sorted(dependencies.items()):
         command.extend(["--extern", name + "=" + str(path)])
-    for path in sorted({p.parent for p in dependencies.values()}):
-        command.extend(["-L", "dependency=" + str(path)])
+    for path in search_paths:
+        command.extend(["-L", "dependency=" + path])
     env.update(TRNM_BENCH_SOURCE=str(ORIGINAL), CARGO_MANIFEST_DIR=str(ORIGINAL.parent.parent))
     run_original_command(directory, "original-adapter", command, env, 90)
+    if oracle_artifacts(result.stdout, target, manifest.parent, metadata) != (cli, dependencies, dependency_domains):
+        raise AssertionError("Original Bench dependencies changed during include! build")
     if before != ORIGINAL.read_bytes():
         raise AssertionError("original Bench source changed during include! build")
     return output, {"source_sha256": hashlib.sha256(before).hexdigest(),
                     "adapter_source_sha256": digest(REFERENCE), "binary_sha256": digest(output),
                     "dependencies": {name: {"path": str(path), "sha256": digest(path)}
                                      for name, path in dependencies.items()},
-                    "cli": {"path": str(executables[0]), "sha256": digest(executables[0]),
+                    "dependency_search_paths": search_paths, "dependency_domains": dependency_domains,
+                    "cargo_metadata_sha256": hashlib.sha256(metadata_result.stdout).hexdigest(),
+                    "cargo_target": ORACLE_TARGET,
+                    "cli": {"path": str(cli), "sha256": digest(cli),
                             "selected_from_actual_cargo_artifact": True},
                     "original_source_transformed": False}
 

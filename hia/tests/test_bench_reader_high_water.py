@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import stat
 import struct
 import subprocess
 import sys
@@ -17,8 +18,12 @@ from datetime import datetime, timezone
 import tomllib
 import unittest
 
-from hia.platform.bench.main_build import build
+from hia.platform.bench_packed_v1.build import build
 from hia.platform.build import new_output, sealed_executable
+from hia.tests.bench_oracle_artifacts import (
+    ORACLE_TARGET as LOCKED_ORACLE_TARGET,
+    oracle_artifacts as locked_oracle_artifacts,
+)
 from hia.tests.native_support import NativeModule
 from hia.tests.test_bench_main import replay_fixture, stdout_observation
 from hia.tests.test_bench_native import REFERENCE, request, run_original_command, txs_from_frame
@@ -66,17 +71,244 @@ def identity_tree(path):
             for p in path.rglob("*") if p.is_file() and not p.is_symlink()}
 
 
+ORACLE_TARGET = "x86_64-unknown-linux-gnu"
+ORACLE_BASELINE_HEAD = "56eb81595334cead1980e5efc7a1370cd2175728"
+ORACLE_BASELINE_TREE = "1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6"
+ORACLE_BASELINE_SOURCES = {
+    str(LIB): SOURCE_SHA,
+    str(MAIN): "2b86a40fe84f6082b09d50f820e0dffb264018aaf15b42e8b77830424aa8aeb3",
+    str(LOCK): "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae",
+}
+ORACLE_HOST_MACROS = {
+    "clap_derive": "registry+https://github.com/rust-lang/crates.io-index#clap_derive@4.6.7",
+    "curve25519_dalek_derive": "registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek-derive@0.1.1",
+    "serde_derive": "registry+https://github.com/rust-lang/crates.io-index#serde_derive@1.0.229",
+}
+
+
+def oracle_library(path, parent, name, extension=".rlib"):
+    """Read exactly one Cargo library in its explicit host/target domain."""
+    path, parent = Path(path), Path(parent)
+    if (extension not in (".rlib", ".so") or not path.is_absolute()
+            or path.parent != parent or path.resolve(strict=True) != path
+            or parent.resolve(strict=True) != parent
+            or any(value.is_symlink() for value in (path, *path.parents))
+            or not path.name.startswith("lib" + name + "-") or path.suffix != extension):
+        raise ValueError("Unowned corrected-oracle library")
+    suffix = path.name[len("lib" + name + "-"):-len(extension)]
+    if len(suffix) != 16 or any(value not in "0123456789abcdef" for value in suffix):
+        raise ValueError("Noncanonical corrected-oracle library")
+    before = path.stat()
+    if (not stat.S_ISREG(before.st_mode) or before.st_nlink != 1
+            or before.st_uid != os.geteuid() or not 0 < before.st_size <= 128 << 20):
+        raise ValueError("Linked or oversized corrected-oracle library")
+    key = lambda value: (value.st_dev, value.st_ino, value.st_mode, value.st_nlink, value.st_uid, value.st_gid,
+                         value.st_size, value.st_mtime_ns, value.st_ctime_ns)
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as stream:
+        if key(os.fstat(stream.fileno())) != key(before):
+            raise ValueError("Corrected-oracle library replaced before read")
+        raw = stream.read((128 << 20) + 1)
+        if len(raw) != before.st_size or key(os.fstat(stream.fileno())) != key(before):
+            raise ValueError("Corrected-oracle library changed during read")
+    if key(path.stat()) != key(before):
+        raise ValueError("Corrected-oracle library replaced after read")
+    return {"bytes": len(raw), "sha256": sha(raw)}
+
+
+def oracle_artifacts(stdout, target):
+    """Keep target dependencies separate from the explicitly owned host build."""
+    wanted = {"sha2", "clap", "trnm_executor", "trnm_types"}
+    target = Path(target)
+    if not target.is_absolute() or target.resolve(strict=True) != target or target.is_symlink():
+        raise ValueError("Noncanonical corrected-oracle target root")
+    roots = {"target": target / ORACLE_TARGET / "debug/deps", "host": target / "debug/deps"}
+    dependencies = {"target": {}, "host": {}}
+    records, cli = {"target": {}, "host": {}, "host_proc_macro": {}}, []
+    for line in stdout.splitlines():
+        entry = json.loads(line)
+        if entry.get("reason") != "compiler-artifact":
+            continue
+        name = entry["target"]["name"]
+        if "proc-macro" in entry["target"]["kind"]:
+            if (name not in ORACLE_HOST_MACROS or entry["package_id"] != ORACLE_HOST_MACROS[name]
+                    or entry["target"]["kind"] != ["proc-macro"]
+                    or entry["target"]["crate_types"] != ["proc-macro"]
+                    or len(entry["filenames"]) != 1):
+                raise ValueError("Unexpected corrected-oracle host proc macro")
+            library = Path(entry["filenames"][0])
+            identity = oracle_library(library, roots["host"], name, ".so")
+            record = {"path": str(library), "package_id": entry["package_id"],
+                      "features": entry["features"], "profile": entry["profile"],
+                      "target": entry["target"], **identity}
+            if name in records["host_proc_macro"] and records["host_proc_macro"][name] != record:
+                raise ValueError("Ambiguous corrected-oracle host proc macro")
+            records["host_proc_macro"][name] = record
+            continue
+        if name == "trnm-bench" and "bin" in entry["target"]["kind"] and entry.get("executable"):
+            executable = Path(entry["executable"])
+            expected = target / ORACLE_TARGET / "debug/trnm-bench"
+            if (executable != expected or executable.resolve(strict=True) != executable
+                    or any(value.is_symlink() for value in (executable, *executable.parents))
+                    or not executable.is_file()):
+                raise ValueError("Unowned corrected-oracle executable")
+            cli.append(executable)
+        if name not in wanted or (name == "sha2" and "0.10." not in entry["package_id"]):
+            continue
+        libs = [Path(value) for value in entry["filenames"] if value.endswith(".rlib")]
+        if len(libs) != 1:
+            raise ValueError("Ambiguous or unowned corrected-oracle dependency")
+        domains = [domain for domain, root in roots.items() if libs[0].parent == root]
+        if len(domains) != 1:
+            raise ValueError("Ambiguous or unowned corrected-oracle dependency")
+        domain = domains[0]
+        if domain == "host" and name != "sha2":
+            raise ValueError("Unexpected corrected-oracle host build dependency")
+        owned = dependencies[domain]
+        if name in owned and owned[name] != libs[0]:
+            raise ValueError("Ambiguous or unowned corrected-oracle dependency")
+        identity = oracle_library(libs[0], roots[domain], name)
+        record = {"path": str(libs[0]), "package_id": entry["package_id"],
+                  "features": entry["features"], "profile": entry["profile"],
+                  "target": entry["target"], **identity}
+        if name in records[domain] and records[domain][name] != record:
+            raise ValueError("Changed duplicate corrected-oracle artifact")
+        owned[name] = libs[0]
+        records[domain][name] = record
+    if (len(cli) != 1 or set(dependencies["target"]) != wanted
+            or set(dependencies["host"]) != {"sha2"}
+            or set(records["host_proc_macro"]) != set(ORACLE_HOST_MACROS)
+            or records["target"]["sha2"]["package_id"] != records["host"]["sha2"]["package_id"]
+            or records["target"]["sha2"]["features"] != records["host"]["sha2"]["features"]):
+        raise ValueError("Expected actual locked corrected Cargo host and target artifacts")
+    return cli[0], dependencies["target"], records
+
+
+def oracle_history():
+    """Read the fixed pre-native Rust baseline through actual Git objects."""
+    def git(*args):
+        return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=ROOT, timeout=30)
+    identity = git("show", "-s", "--format=%H %T", ORACLE_BASELINE_HEAD).decode().strip()
+    if identity != ORACLE_BASELINE_HEAD + " " + ORACLE_BASELINE_TREE:
+        raise ValueError("Corrected-oracle historical commit/tree differs")
+    sources = {str(path): sha(git("show", ORACLE_BASELINE_HEAD + ":trillionnium/" + str(path)))
+               for path in (LIB, MAIN, LOCK)}
+    if sources != ORACLE_BASELINE_SOURCES:
+        raise ValueError("Corrected-oracle original historical sources differ")
+    return {"head": ORACLE_BASELINE_HEAD, "tree": ORACLE_BASELINE_TREE, "source_files": sources}
+
+
+ORACLE_SUBTREE_ARCHIVE_SCHEMA = "trnm.bench-oracle-true-subtree-archive.v1"
+ORACLE_SUBTREE_OID = "be32ff2352bcd43f48298909b72bc95cf825742a"
+ORACLE_SUBTREE_ROSTER_SHA256 = "ab65ac9f3cffb2fa1883546b5069a4edf3ca6543cb6d79c286c14ebee9641846"
+ORACLE_SUBTREE_ROSTER_BYTES = 296617
+ORACLE_SUBTREE_FILE_COUNT = 2274
+ORACLE_SUBTREE_DIRECTORY_COUNT = 346
+ORACLE_SUBTREE_TAR_MODES = {'100644': 436}
+ORACLE_SUBTREE_DIRECTORY_MODE = 509
+
+
+def oracle_subtree_members_v1(raw, expected):
+    """Check every regular archive member against an exact Git tree roster."""
+    if type(raw) is not bytes or not 0 < len(raw) <= 128 << 20 or type(expected) is not dict:
+        raise ValueError("Unbounded or invalid corrected-oracle subtree archive")
+    directories = set()
+    for name, row in expected.items():
+        parts = name.split("/")
+        if (not name.startswith("trillionnium/") or any(x in ("", ".", "..") for x in parts)
+                or type(row) is not dict or set(row) != {"mode", "blob"}
+                or row["mode"] not in ORACLE_SUBTREE_TAR_MODES
+                or type(row["blob"]) is not str or len(row["blob"]) != 40
+                or any(x not in "0123456789abcdef" for x in row["blob"])):
+            raise ValueError("Invalid corrected-oracle exact subtree entry")
+        directories.update("/".join(parts[:i]) for i in range(1, len(parts)))
+    seen, files, actual_directories = set(), {}, set()
+    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:") as archive:
+        for member in archive:
+            name = member.name.rstrip("/") if member.isdir() else member.name
+            if name in seen:
+                raise ValueError("Duplicate corrected-oracle archive member")
+            seen.add(name)
+            if member.isdir():
+                if name not in directories or member.mode != ORACLE_SUBTREE_DIRECTORY_MODE:
+                    raise ValueError("Unexpected corrected-oracle archive directory")
+                actual_directories.add(name)
+                continue
+            if (not member.isfile() or name not in expected
+                    or member.mode != ORACLE_SUBTREE_TAR_MODES[expected[name]["mode"]]):
+                raise ValueError("Linked, unknown or changed-mode corrected-oracle archive member")
+            stream = archive.extractfile(member)
+            if stream is None:
+                raise ValueError("Unreadable corrected-oracle archive member")
+            with stream:
+                data = stream.read()
+            if (len(data) != member.size or hashlib.sha1(
+                    b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+                    != expected[name]["blob"]):
+                raise ValueError("Corrected-oracle archive differs from its exact Git blob")
+            files[name] = {"git_blob": expected[name]["blob"], "git_mode": expected[name]["mode"],
+                           "bytes": len(data), "sha256": sha(data), "tar_mode": member.mode}
+    if set(files) != set(expected) or actual_directories != directories:
+        raise ValueError("Missing corrected-oracle archive member")
+    return {"file_count": len(files), "directory_count": len(directories),
+            "member_map_sha256": sha((json.dumps(files, sort_keys=True, separators=(",", ":"))
+                                      + "\n").encode())}
+
+
+def oracle_subtree_archive_v1(historical):
+    """Use the genuine Rust subtree; whole-commit cache-tree prefetch is broader."""
+    if historical != {"head": ORACLE_BASELINE_HEAD, "tree": ORACLE_BASELINE_TREE,
+                      "source_files": ORACLE_BASELINE_SOURCES}:
+        raise ValueError("Corrected-oracle archive historical binding differs")
+    command = ["git", "--no-replace-objects", "ls-tree", ORACLE_BASELINE_HEAD, "--", "trillionnium"]
+    entry = subprocess.check_output(command, cwd=ROOT, timeout=30)
+    if entry != ("040000 tree " + ORACLE_SUBTREE_OID + "\ttrillionnium\n").encode():
+        raise ValueError("Corrected-oracle historical subtree differs")
+    command = ["git", "--no-replace-objects", "ls-tree", "-r", "-z",
+               ORACLE_BASELINE_HEAD, "--", "trillionnium"]
+    roster = subprocess.check_output(command, cwd=ROOT, timeout=30)
+    if len(roster) != ORACLE_SUBTREE_ROSTER_BYTES or sha(roster) != ORACLE_SUBTREE_ROSTER_SHA256:
+        raise ValueError("Corrected-oracle exact historical file roster differs")
+    expected = {}
+    for record in roster.split(b"\0"):
+        if not record:
+            continue
+        entry, path = record.split(b"\t", 1)
+        mode, kind, blob = entry.decode().split()
+        name = path.decode()
+        if kind != "blob" or name in expected:
+            raise ValueError("Invalid corrected-oracle exact historical file roster")
+        expected[name] = {"mode": mode, "blob": blob}
+    if len(expected) != ORACLE_SUBTREE_FILE_COUNT:
+        raise ValueError("Corrected-oracle historical file denominator differs")
+    command = ["git", "--no-replace-objects", "archive", "--format=tar",
+               "--prefix=trillionnium/", ORACLE_BASELINE_HEAD + ":trillionnium"]
+    tracked = subprocess.check_output(command, cwd=ROOT, timeout=30)
+    members = oracle_subtree_members_v1(tracked, expected)
+    if (members["file_count"] != ORACLE_SUBTREE_FILE_COUNT
+            or members["directory_count"] != ORACLE_SUBTREE_DIRECTORY_COUNT):
+        raise ValueError("Corrected-oracle historical archive denominator differs")
+    binding = {"schema": ORACLE_SUBTREE_ARCHIVE_SCHEMA, "head": ORACLE_BASELINE_HEAD,
+               "tree": ORACLE_BASELINE_TREE, "subtree": ORACLE_SUBTREE_OID,
+               "roster_sha256": sha(roster), "archive_sha256": sha(tracked),
+               "archive_timeout_seconds": 30, "whole_commit_tar_byte_identity_asserted": False,
+               "metadata_scope": "subtree mtime and PAX are not whole-commit metadata",
+               **members}
+    return tracked, binding
+
+
 def cargo_oracle(directory, private, target):
     anchor = private / "trillionnium"
-    exact = ["git", "archive", "--format=tar", "HEAD", "trillionnium"]
-    tracked = subprocess.check_output(exact, cwd=ROOT, timeout=30)
+    historical = oracle_history()
+    tracked, archive_binding = oracle_subtree_archive_v1(historical)
     with tarfile.open(fileobj=io.BytesIO(tracked), mode="r:") as archive:
         if any(not (row.isdir() or row.isfile()) for row in archive):
             raise ValueError("Linked or special file in isolated Cargo source")
         archive.extractall(private, filter="data")
     before = identity_tree(anchor)
     real = ROOT / "trillionnium"
-    originals = {str(p): sha((real / p).read_bytes()) for p in (LIB, MAIN, LOCK)}
+    current_sources = {str(p): sha((real / p).read_bytes()) for p in (LIB, MAIN, LOCK)}
+    originals = historical["source_files"]
     if any(before[k] != v for k, v in originals.items()):
         raise ValueError("Isolated original source or lock differs")
     local_lib = anchor / LIB
@@ -92,46 +324,59 @@ def cargo_oracle(directory, private, target):
         version = subprocess.check_output([tool, "--version"], env=env, text=True, timeout=10)
         if version.split()[:2] != [tool, pin]:
             raise ValueError(f"Expected pinned {tool} {pin}")
+    verbose = subprocess.check_output(["rustc", "--version", "--verbose"], env=env, text=True, timeout=10)
+    if "host: " + ORACLE_TARGET + "\n" not in verbose or "release: " + pin + "\n" not in verbose:
+        raise ValueError("Expected pinned corrected-oracle Rust host")
+    if LOCKED_ORACLE_TARGET != ORACLE_TARGET:
+        raise ValueError("Locked and retained corrected-oracle targets differ")
+    command = ["cargo", "metadata", "--locked", "--offline", "--format-version=1",
+               "--manifest-path", str(anchor / "Cargo.toml"), "--filter-platform", ORACLE_TARGET]
+    metadata_result = run_original_command(directory, "corrected-oracle-metadata", command, env, 30)
+    metadata = json.loads(metadata_result.stdout)
     command = ["cargo", "build", "--locked", "--offline", "--manifest-path", str(anchor / "Cargo.toml"),
-               "--target-dir", str(target), "-p", "trnm-bench", "--message-format=json"]
+               "--target-dir", str(target), "--target", ORACLE_TARGET,
+               "-p", "trnm-bench", "--message-format=json"]
     result = run_original_command(directory, "corrected-oracle-cargo", command, env, 240)
-    cli = []
-    deps = {}
-    wanted = {"sha2", "clap", "trnm_executor", "trnm_types"}
-    for line in result.stdout.splitlines():
-        entry = json.loads(line)
-        if entry.get("reason") != "compiler-artifact":
-            continue
-        name = entry["target"]["name"]
-        if name == "trnm-bench" and "bin" in entry["target"]["kind"] and entry.get("executable"):
-            cli.append(Path(entry["executable"]))
-        if name not in wanted or (name == "sha2" and "0.10." not in entry["package_id"]):
-            continue
-        libs = [Path(x) for x in entry["filenames"] if x.endswith(".rlib")]
-        if len(libs) != 1 or not libs[0].is_relative_to(target) or (name in deps and deps[name] != libs[0]):
-            raise ValueError("Ambiguous or unowned corrected-oracle dependency")
-        deps[name] = libs[0]
-    if len(cli) != 1 or not cli[0].is_relative_to(target) or set(deps) != wanted:
-        raise ValueError("Expected actual locked corrected Cargo artifacts")
+    cli, deps, dependency_domains = oracle_artifacts(result.stdout, target)
+    locked_cli, locked_deps, locked_domains = locked_oracle_artifacts(
+        result.stdout, target, anchor, metadata)
+    if (locked_cli, locked_deps, locked_domains) != (
+            cli, deps, {name: dependency_domains[name] for name in ("target", "host")}):
+        raise ValueError("Locked metadata and retained artifact domains differ")
     adapter = private / "corrected-adapter"
-    command = ["rustc", "--edition=2021", "--deny=warnings", str(REFERENCE), "-o", str(adapter)]
+    command = ["rustc", "--edition=2021", "--deny=warnings", "--target", ORACLE_TARGET,
+               str(REFERENCE), "-o", str(adapter)]
     for name, path in sorted(deps.items()):
         command += ["--extern", name + "=" + str(path)]
-    for path in sorted({lib.parent for lib in deps.values()}):
+    search_paths = ({lib.parent for lib in deps.values()}
+                    | {Path(row["path"]).parent for row in dependency_domains["host_proc_macro"].values()})
+    for path in sorted(search_paths):
         command += ["-L", "dependency=" + str(path)]
     env.update(TRNM_BENCH_SOURCE=str(anchor / MAIN), CARGO_MANIFEST_DIR=str((anchor / MAIN).parents[1]))
     run_original_command(directory, "corrected-oracle-adapter", command, env, 90)
-    if identity_tree(anchor) != expected or {str(p): sha((real / p).read_bytes()) for p in (LIB, MAIN, LOCK)} != originals:
+    if oracle_artifacts(result.stdout, target) != (cli, deps, dependency_domains):
+        raise ValueError("Corrected-oracle dependency domains changed during adapter compilation")
+    if locked_oracle_artifacts(result.stdout, target, anchor, metadata) != (
+            locked_cli, locked_deps, locked_domains):
+        raise ValueError("Locked corrected-oracle dependencies changed during adapter compilation")
+    if (identity_tree(anchor) != expected or oracle_history() != historical
+            or {str(p): sha((real / p).read_bytes()) for p in (LIB, MAIN, LOCK)} != current_sources):
         raise ValueError("Tracked Rust source/lock or private oracle changed during build")
     receipt = {"semantics": SEMANTICS, "test_only": True, "tracked_original_untouched": True,
-               "snapshot_sha256": sha(tracked), "source_git_head": subprocess.check_output(
+               "snapshot_sha256": sha(tracked), "archive_binding": archive_binding,
+               "source_git_head": subprocess.check_output(
                    ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, timeout=10).strip(),
                "original_sources": originals, "corrected_executor_sha256": sha(corrected),
-               "reader_map_updates": 4, "rustc_and_cargo_pin": pin, "cli_sha256": sha(cli[0].read_bytes()),
+               "oracle_baseline": {key: historical[key] for key in ("head", "tree")},
+               "current_sources": current_sources,
+               "reader_map_updates": 4, "rustc_and_cargo_pin": pin, "cli_sha256": sha(cli.read_bytes()),
+               "cargo_target": ORACLE_TARGET, "rustc_verbose": verbose,
+               "cargo_metadata_sha256": sha(metadata_result.stdout),
+               "dependency_domains": dependency_domains,
                "adapter_sha256": sha(adapter.read_bytes()),
                "dependency_sha256": {name: sha(file.read_bytes()) for name, file in deps.items()}}
     (directory / "oracle-identity.json").write_text(json.dumps(receipt, indent=2) + "\n")
-    return anchor, cli[0], adapter
+    return anchor, cli, adapter
 
 
 LARGE_CALL = r"""

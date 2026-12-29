@@ -2490,8 +2490,8 @@ class ComponentReadback(unittest.TestCase):
         latest = {g: part.descriptor(ids, g, current)["selected_tests"] for g in part.WORKER_GROUPS}
         workers = latest["general-worker"]
         self.assertTrue(workers)
-        self.assertEqual(workers, sorted(i for i in ids if i.split(".")[2].startswith("test_worker_")))
-        self.assertEqual({i.split(".")[2] for i in workers},
+        self.assertEqual(workers, part.worker_owner_identifiers(root, ids))
+        self.assertEqual(part.worker_owner_entry_modules(root, workers),
                          {p.stem for p in (root / "hia/tests").glob("test_worker_*.py")})
         self.assertEqual(sorted(latest["general-c"] + workers), after["general-c"])
         self.assertEqual(sorted(i for group in latest.values() for i in group), sorted(ids))

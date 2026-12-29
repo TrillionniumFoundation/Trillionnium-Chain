@@ -1,0 +1,235 @@
+name: Current V63 unsigned Release V7 with original and current native suites
+"on":
+  push:
+    branches: ["feature/chain-hia-**"]
+    paths:
+      - .github/workflows/hia-release-unsigned-current-graph-v7.yml
+      - .github/workflows/hia-current-cargo-graph-v56.yml
+      - hia/**
+      - trillionnium/**
+      - scripts/ci/**
+      - config/**
+      - scripts/project-preflight.sh
+      - PROJECT_BOUNDARY.json
+      - PROJECT_ID
+  pull_request:
+    paths:
+      - .github/workflows/hia-release-unsigned-current-graph-v7.yml
+      - .github/workflows/hia-current-cargo-graph-v56.yml
+      - hia/**
+      - trillionnium/**
+      - scripts/ci/**
+      - config/**
+      - scripts/project-preflight.sh
+      - PROJECT_BOUNDARY.json
+      - PROJECT_ID
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: current-v63-release-v7-${{ github.sha }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  current-release-unsigned-v7:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_HEAD: ${{ github.sha }}
+      BASELINE_HEAD: bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48
+      TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT: ${{ github.workspace }}/chain-c1
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONNOUSERSITE: "1"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      LC_ALL: C
+    steps:
+      - name: Bind fresh runtime and evidence directories
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          umask 022
+          release_evidence="$RUNNER_TEMP/release-unsigned-current-v7-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test ! -e "$release_evidence"
+          mkdir -m 0700 "$release_evidence"
+          printf '%s\n' "$GITHUB_SHA" > "$release_evidence/trigger-head.txt"
+          {
+            printf 'EVIDENCE=%s/release-unsigned-current-v7-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'INPUT_RUNTIME=%s/release-unsigned-current-v7-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_ENV"
+      - name: Checkout exact current producer and complete original gate source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout the genuine C1 source graph baseline
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Trillionnium-Chain
+          ref: bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48
+          path: chain-c1
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout genuine frozen HIA donor
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Trillionnium-Chain
+          ref: d7624f818394c5d365f5d610dbd125396aa3cf7d
+          path: unsigned-hia-donor
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout genuine unchanged V4 source controls
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Trillionnium-Chain
+          ref: 61e9e73113653c23fc53e6dba5e8bd68a1a08577
+          path: unsigned-v4-controls
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout genuine public pinned Hepta source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples/hia_bootstrap
+            docs
+      - name: Verify real source commits and original preflight
+        run: |
+          set -euo pipefail
+          test -d "$EVIDENCE"
+          {
+            test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+            test -z "$(git status --porcelain --untracked-files=all)"
+            git merge-base --is-ancestor "$BASELINE_HEAD" "$EXPECTED_HEAD"
+            git switch --create feature/chain-hia-release-v7-ci "$EXPECTED_HEAD"
+            bash scripts/project-preflight.sh --dev
+            test "$(git -C "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" rev-parse HEAD)" = "$BASELINE_HEAD"
+            test "$(git -C "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" rev-parse 'HEAD^{tree}')" = 7dcbaee45bb3e432ceb4c96816874d952a24fba4
+            git -C "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" switch --create feature/chain-hia-release-v7-baseline-ci "$BASELINE_HEAD"
+            test "$(git -C "$GITHUB_WORKSPACE/unsigned-hia-donor" rev-parse HEAD)" = d7624f818394c5d365f5d610dbd125396aa3cf7d
+            test "$(git -C "$GITHUB_WORKSPACE/unsigned-v4-controls" rev-parse HEAD)" = 61e9e73113653c23fc53e6dba5e8bd68a1a08577
+            test "$(git -C "$GITHUB_WORKSPACE/hia-toolchain" rev-parse HEAD)" = f33d8da316de8fdf27b504371f1a5310997ff548
+            git rev-parse HEAD 'HEAD^{tree}'
+          } > "$EVIDENCE/source-admission.stdout.raw" 2> "$EVIDENCE/source-admission.stderr.raw"
+      - name: Check and materialize declared current and C1 permissions
+        run: |
+          set -euo pipefail
+          check_and_apply() {
+            local source_root="$1" version="$2" label="$3" result
+            local helper="$source_root/scripts/ci/checkout_source_permissions_${version}.py"
+            set +e
+            python3 -I -B -S "$helper" --root "$source_root" --output "$EVIDENCE/$label-mode-raw" --check > "$EVIDENCE/$label-mode-raw.stdout.raw" 2> "$EVIDENCE/$label-mode-raw.stderr.raw"
+            result=$?
+            set -e
+            printf '%s\n' "$result" > "$EVIDENCE/$label-mode-raw.exit-code"
+            case "$result" in 0|3) ;; *) return "$result" ;; esac
+            python3 -I -B -S "$helper" --root "$source_root" --output "$EVIDENCE/$label-mode-apply" --apply > "$EVIDENCE/$label-mode-apply.stdout.raw" 2> "$EVIDENCE/$label-mode-apply.stderr.raw"
+            python3 -I -B -S "$helper" --root "$source_root" --output "$EVIDENCE/$label-mode-checked" --check > "$EVIDENCE/$label-mode-checked.stdout.raw" 2> "$EVIDENCE/$label-mode-checked.stderr.raw"
+          }
+          check_and_apply "$PWD" v2 current
+          check_and_apply "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" v1 c1
+      - name: Verify current publications and genuine C1 publications
+        run: |
+          set -euo pipefail
+          python3 -I -B -S scripts/ci/verify_checked_checkout_publications_v2.py \
+            --root "$PWD" --head "$EXPECTED_HEAD" --baseline-root "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" --output "$EVIDENCE/current-publication-readers" \
+            > "$EVIDENCE/current-publication-readers.stdout.raw" 2> "$EVIDENCE/current-publication-readers.stderr.raw"
+          python3 -I -B -S "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT/scripts/ci/verify_checked_checkout_publications_v1.py" \
+            --root "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" --head "$BASELINE_HEAD" --output "$EVIDENCE/c1-publication-readers" \
+            > "$EVIDENCE/c1-publication-readers.stdout.raw" 2> "$EVIDENCE/c1-publication-readers.stderr.raw"
+      - name: Prepare exact Rust, registry and compiler for V63 inputs v9
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_v63.py prepare \
+            --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
+            --expected-head "$EXPECTED_HEAD" --baseline-root "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" \
+            --output "$EVIDENCE/inputs" --inputs "$INPUT_RUNTIME" \
+            > "$EVIDENCE/prepare.stdout.raw" 2> "$EVIDENCE/prepare.stderr.raw"
+      - name: Run genuine source controls and committed V63 graph controls
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json, os, subprocess, sys, time
+          from pathlib import Path
+          from scripts.ci import hia_exact_ci_inputs_v63 as inputs
+          root = Path.cwd()
+          evidence = Path(os.environ["EVIDENCE"])
+          baseline = Path(os.environ["TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT"])
+          original = Path(os.environ["GITHUB_WORKSPACE"]) / "unsigned-v4-controls"
+          report, environment = inputs.load_inputs(evidence / "inputs/inputs.json", root, os.environ["EXPECTED_HEAD"])
+          environment = dict(os.environ, **environment)
+          environment["PYTHONPATH"] = str(root / "scripts/ci") + os.pathsep + str(root)
+          original_environment = dict(environment, PYTHONPATH=str(original / "scripts/ci") + os.pathsep + str(original))
+          cargo_home = environment["CARGO_HOME"]
+          controls = evidence / "source-controls"
+          controls.mkdir()
+          commands = [
+              ("original-v4", [sys.executable, "-B", str(original / "scripts/ci/test_hia_release_unsigned_full_v4.py"), "-v"], original, original_environment),
+              ("canonical-python", [sys.executable, "-B", "scripts/ci/test_hia_exact_ci_python.py", "-v"], root, environment),
+              ("v63-eighteen", [sys.executable, "-B", "scripts/ci/test_hia_exact_ci_graph_v63.py", "--root", str(root), "--historical-root", str(baseline), "--cargo-home", cargo_home, "--head", os.environ["EXPECTED_HEAD"], "--metadata-output", str(controls / "v63")], root, environment),
+              ("v42-four-identities", [sys.executable, "-B", "-m", "unittest", "test_hia_exact_ci_graph_v42.MetadataIdentityRows", "-v"], root, environment),
+              ("release-v7", [sys.executable, "-B", "scripts/ci/test_hia_release_unsigned_current_v7.py", "-v"], root, environment),
+          ]
+          for label, argv, cwd, env in commands:
+              started = time.monotonic()
+              with (controls / (label + ".stdout.raw")).open("xb") as stdout, (controls / (label + ".stderr.raw")).open("xb") as stderr:
+                  result = subprocess.run(argv, cwd=cwd, env=env, stdout=stdout, stderr=stderr)
+              receipt = {"argv": argv, "cwd": str(cwd), "returncode": result.returncode, "elapsed_seconds": time.monotonic() - started}
+              (controls / (label + ".command.json")).write_text(json.dumps(receipt, sort_keys=True, indent=2) + "\n")
+              if result.returncode:
+                  raise SystemExit(result.returncode)
+          PY
+      - name: Execute complete original and current Release with both native backends
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/run_current_profile_v63_release_unsigned_current_v7.py \
+            --root "$PWD" --expected-head "$EXPECTED_HEAD" \
+            --baseline-root "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" \
+            --donor "$GITHUB_WORKSPACE/unsigned-hia-donor" \
+            --inputs-json "$EVIDENCE/inputs/inputs.json" --output "$EVIDENCE/release" \
+            > "$EVIDENCE/release.stdout.raw" 2> "$EVIDENCE/release.stderr.raw"
+      - name: Recheck exact current and historical source interval
+        if: always()
+        run: |
+          set -euo pipefail
+          {
+            test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+            git diff --exit-code
+            test -z "$(git status --porcelain --untracked-files=all)"
+            test "$(git -C "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" rev-parse HEAD)" = "$BASELINE_HEAD"
+            git -C "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" diff --exit-code
+            test -z "$(git -C "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" status --porcelain --untracked-files=all)"
+            python3 -I -B -S scripts/ci/checkout_source_permissions_v2.py --root "$PWD" --output "$EVIDENCE/current-mode-after" --check
+            python3 -I -B -S "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT/scripts/ci/checkout_source_permissions_v1.py" --root "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" --output "$EVIDENCE/c1-mode-after" --check
+          } > "$EVIDENCE/source-after.stdout.raw" 2> "$EVIDENCE/source-after.stderr.raw"
+      - name: Package retained success and failure observations
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_v63.py archive --output "$EVIDENCE" \
+            > "$EVIDENCE.archive.stdout.raw" 2> "$EVIDENCE.archive.stderr.raw"
+      - name: Retain exact-source native qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: current-v63-release-v7-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.EVIDENCE }}.tar.gz
+            ${{ env.EVIDENCE }}.tar.gz.sha256
+            ${{ env.EVIDENCE }}/
+            ${{ env.EVIDENCE }}.archive.stdout.raw
+            ${{ env.EVIDENCE }}.archive.stderr.raw
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

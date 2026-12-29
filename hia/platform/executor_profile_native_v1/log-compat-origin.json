@@ -1,0 +1,29 @@
+{
+  "domain": "Positive normal ratios of nonzero u64 integers, including wrapping attribution shares greater than one.",
+  "evaluation": "Explicit round-to-nearest-even software fused multiply-add follows the qualified Linux x86-64 FMA operation order.",
+  "license": "MIT",
+  "parameters": {
+    "log_poly1_order": 12,
+    "log_poly_order": 6,
+    "log_table_bits": 7
+  },
+  "schema": "trnm.executor-profile-logarithm-origin.v1",
+  "shared_bench_math_modified": false,
+  "upstream": {
+    "data": {
+      "blob": "96a098d42c160e9d8713e565e35bf8901183528d",
+      "sha256": "c456f0a42424f3dd0cf12240154ba9b207fba9116216a8554c5e20ade08f26b5",
+      "url": "https://github.com/ARM-software/optimized-routines/blob/ce035f0976e602a5017909bd0f959e5b07b1ac30/math/log_data.c"
+    },
+    "license": {
+      "blob": "2543b82ed92d0bdc5f3fdfa5047144db3c7e9014",
+      "sha256": "decaa9a8c5474b7234118bf8cc83968d6fcfff049c3e498f9674fda09be417dc",
+      "url": "https://github.com/ARM-software/optimized-routines/blob/ce035f0976e602a5017909bd0f959e5b07b1ac30/LICENSE"
+    },
+    "log": {
+      "blob": "d3b7bc60747c2ace661ed1885669b1ab763e4dd2",
+      "sha256": "77c51aafaf59a7e41d9051c43bcfa8925cb6084e9bc1ca27c624fbbdf92e2c58",
+      "url": "https://github.com/ARM-software/optimized-routines/blob/ce035f0976e602a5017909bd0f959e5b07b1ac30/math/log.c"
+    }
+  }
+}

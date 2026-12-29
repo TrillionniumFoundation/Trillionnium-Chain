@@ -985,3 +985,41 @@ def assert_artifact_role_escape(case, root, version):
                    "profile": {"test": False}, "features": features}
             with case.assertRaisesRegex(ValueError, "^Node artifact leaves its dedicated target directory$"):
                 common.artifact_event(source, [row], metadata, mode, "ordinary", ordinary)
+
+
+# Explicit current Marker fixture extension. The complete original 14/15
+# provider above is retained as an exact prefix and in its original-source
+# capsule. All existing 14/15 calls still execute their original functions.
+# The independently pinned V2 helper owns only the added version17 route.
+_original_private_modules_v15 = private_modules
+_original_artifact_role_environments_v15 = assert_artifact_role_environments
+_original_artifact_overwrite_isolation_v15 = assert_artifact_overwrite_isolation
+_original_artifact_role_escape_v15 = assert_artifact_role_escape
+
+
+def private_modules(root, version):
+    if type(version) is int and version == 17:
+        from hia.tests import node_init_qualification_fixtures_v2 as current
+        return current.private_modules(root, version)
+    return _original_private_modules_v15(root, version)
+
+
+def assert_artifact_role_environments(case, root, version):
+    if type(version) is int and version == 17:
+        from hia.tests import node_init_qualification_fixtures_v2 as current
+        return current.assert_artifact_role_environments(case, root, version)
+    return _original_artifact_role_environments_v15(case, root, version)
+
+
+def assert_artifact_overwrite_isolation(case, root, version):
+    if type(version) is int and version == 17:
+        from hia.tests import node_init_qualification_fixtures_v2 as current
+        return current.assert_artifact_overwrite_isolation(case, root, version)
+    return _original_artifact_overwrite_isolation_v15(case, root, version)
+
+
+def assert_artifact_role_escape(case, root, version):
+    if type(version) is int and version == 17:
+        from hia.tests import node_init_qualification_fixtures_v2 as current
+        return current.assert_artifact_role_escape(case, root, version)
+    return _original_artifact_role_escape_v15(case, root, version)

@@ -10,6 +10,9 @@ pub use schedule_native::{
     auto_adaptive_decision, build_parallel_groups_profile_with_strategy, detect_conflict,
 };
 
+#[cfg(feature = "hia-profile-native")]
+mod profile_native;
+
 #[cfg(test)]
 #[path = "tests/hot_bucket_tests.rs"]
 mod hot_bucket_tests;
@@ -47,6 +50,7 @@ pub struct GroupingProfile {
     pub stage_rw_hits: usize,
 }
 
+#[cfg(not(feature = "hia-profile-native"))]
 #[inline]
 fn ratio_usize(numerator: usize, denominator: usize) -> f64 {
     if denominator == 0 {
@@ -56,6 +60,7 @@ fn ratio_usize(numerator: usize, denominator: usize) -> f64 {
     }
 }
 
+#[cfg(not(feature = "hia-profile-native"))]
 impl GroupingProfile {
     #[inline]
     pub fn conflict_checks_per_tx(&self) -> f64 {

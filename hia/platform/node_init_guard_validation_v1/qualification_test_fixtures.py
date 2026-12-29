@@ -49,10 +49,7 @@ PINS = {
 ORDER = ("store_original", "store_chain", "source_census", "node_init_elf",
          "qualification_common", "qualify", "qualification_controller")
 HISTORICAL_HELPER = "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py"
-HISTORICAL_PIN = {
-    "bytes": 17196,
-    "sha256": "4e82c9b03da72f9701376249e9c958d26dcf121434a034076a3b8c8735f67e83"
-}
+HISTORICAL_PIN = {'bytes': 17196, 'sha256': '6f0cd80f62ca1cf13890e8c132ec80dac4c2845b9985c3c47253e65ccf033f5c'}
 LOCK = threading.RLock()
 
 def identity(raw):

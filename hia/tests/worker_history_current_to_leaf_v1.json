@@ -1,0 +1,75 @@
+{
+  "leaf_commit": "fb533828c6ea15e9711baea9df7b2a43748490c7",
+  "leaf_tree": "fc734d01b51d0d0423bc7ce84b8b2b191ca05120",
+  "schema": "trnm.worker-history.current-to-leaf.v1",
+  "sources": {
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+      "current": {
+        "bytes": 80037,
+        "sha256": "1b0a416638d9858a7f2f92bee67fbd595c68bcfa0a495b1af838c9db9c14e18d"
+      },
+      "inverse": [
+        {
+          "current": "#[cfg(any(not(any(worker_decisions_hia, worker_clock_hia)), test))]\n",
+          "leaf": "#[cfg(any(not(worker_decisions_hia), test))]\n",
+          "start": 158,
+          "stop": 226
+        },
+        {
+          "current": "#[cfg(worker_ingress_snapshot_v1_hia)]\nmod ingress_snapshot_consumer_v1;\n",
+          "leaf": "",
+          "start": 511,
+          "stop": 584
+        },
+        {
+          "current": "    #[cfg(any(worker_decisions_hia, worker_clock_hia))]\n",
+          "leaf": "    #[cfg(worker_decisions_hia)]\n",
+          "start": 7996,
+          "stop": 8052
+        },
+        {
+          "current": "    #[cfg(not(any(worker_decisions_hia, worker_clock_hia)))]\n",
+          "leaf": "    #[cfg(not(worker_decisions_hia))]\n",
+          "start": 8121,
+          "stop": 8182
+        },
+        {
+          "current": "#[cfg(any(not(any(worker_decisions_hia, worker_clock_hia)), test))]\n",
+          "leaf": "#[cfg(any(not(worker_decisions_hia), test))]\n",
+          "start": 8223,
+          "stop": 8291
+        },
+        {
+          "current": "#[cfg(worker_ingress_snapshot_v1_hia)]\npub(crate) use ingress_snapshot_consumer_v1::load_ingress_snapshot;\n\n#[cfg(not(worker_ingress_snapshot_v1_hia))]\n",
+          "leaf": "",
+          "start": 11421,
+          "stop": 11573
+        }
+      ],
+      "leaf": {
+        "bytes": 79720,
+        "sha256": "b29b64f8cbc42fa5b163c02989d0c7f8c7bf264d34d55ffd82b2df69852fe4ef"
+      },
+      "leaf_git_blob": "3afbdb98eb999dd430f7595d77754bb03734248c"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs": {
+      "current": {
+        "bytes": 6206,
+        "sha256": "bbe4320733698d7da6083c63bb40b79992b3d82cb112bdb13f81aad609f81261"
+      },
+      "inverse": [
+        {
+          "current": "\n#[cfg(worker_ingress_snapshot_v1_hia)]\n#[path = \"../../../../hia/platform/worker_journal_ingress_snapshot_v3/rust_boundary.rs\"]\npub mod ingress_snapshot;\n",
+          "leaf": "",
+          "start": 1865,
+          "stop": 2020
+        }
+      ],
+      "leaf": {
+        "bytes": 6051,
+        "sha256": "ecbd6844186225c8cc757d16e1e7dc0db8f2a75dc7915c46ec572c3a5c2db9cd"
+      },
+      "leaf_git_blob": "a6bbc3dc36e9176e152225e06c2c5dc33d85c210"
+    }
+  }
+}

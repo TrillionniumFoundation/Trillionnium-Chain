@@ -1,4 +1,4 @@
-name: HIA exact current Cargo graph V62 successor
+name: HIA exact current Cargo graph V63 successor
 on:
   pull_request:
     types: [opened, reopened, synchronize]
@@ -124,14 +124,88 @@ on:
       - scripts/ci/hia_current_execution_scope_v48.py
       - scripts/ci/hia_current_execution_scope_v48.json
       - scripts/ci/join_generation_current_consumers_v48.py
+      - .github/workflows/hia-current-cargo-graph-v63.yml
+      - scripts/ci/hia_exact_ci_graph_v63.py
+      - scripts/ci/test_hia_exact_ci_graph_v63.py
+      - config/pon/hia-current-cargo-graph-v63.json
+      - hia/qualification/current-cargo-graph-v63/**
+      - scripts/ci/hia_exact_c1_baseline_v63.py
+      - scripts/ci/hia_selected_consumer_graph_v63.py
+      - scripts/ci/hia_exact_current_graph_v63.py
+      - scripts/ci/hia_exact_ci_inputs_v63.py
+      - scripts/ci/checkout_source_permissions_v1.py
+      - config/hia/checkout-source-modes-v1.json
+      - scripts/ci/tests/test_checkout_source_permissions_v1.py
+      - scripts/ci/verify_checked_checkout_publications_v1.py
+      - .github/workflows/hia-checked-checkout-modes-v1.yml
+      - hia/platform/executor_profile_native_v1/**
+      - hia/src/bench/**
+      - hia/platform/bench_profile_epoch_text_v1/**
+      - hia/platform/bench_profile_report_v1/**
+      - .github/workflows/generation-witness-owned-transport-current-v4.yml
+      - .github/workflows/hia-bench-corrected-evidence.yml
+      - .github/workflows/hia-executor-profile-native-v1.yml
+      - .github/workflows/hia-release-unsigned-current-graph-v7.yml
+      - config/pon/pq-cross-branch-corpus-v1.json
+      - hia/platform/bench_packed_v1/CONTRACT.md
+      - hia/platform/bench_packed_v1/build.py
+      - hia/platform/bench_packed_v1/emitter.hepta
+      - hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py
+      - hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py
+      - hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py
+      - hia/platform/release_unsigned_current_graph_v7/README.md
+      - hia/platform/release_unsigned_current_graph_v7/__init__.py
+      - hia/platform/release_unsigned_current_graph_v7/contract.py
+      - hia/platform/release_unsigned_current_graph_v7/current.py
+      - hia/platform/release_unsigned_current_graph_v7/source-transition.json
+      - hia/platform/worker_proc_children_callable_v1/CONTRACT.md
+      - hia/platform/worker_proc_children_callable_v1/binding.rs
+      - hia/platform/worker_proc_children_callable_v1/static_build.py
+      - hia/platform/worker_proc_children_callable_v1/worker_proc_children.h
+      - hia/qualification/bench-oracle-artifacts-20261228-8497/README.md
+      - hia/qualification/bench-oracle-artifacts-20261228-8497/original-validation-evidence.json
+      - hia/qualification/bench-oracle-artifacts-20261228-8497/resolver-18-tests.stderr.txt
+      - hia/qualification/bench-oracle-artifacts-20261228-8497/validation-evidence.json
+      - hia/qualification/bootstrap-dependency-admission-20261228-8497/README.md
+      - hia/qualification/bootstrap-dependency-admission-20261228-8497/bootstrap-30-tests.stderr.txt
+      - hia/qualification/bootstrap-dependency-admission-20261228-8497/bootstrap-optimized.stderr.txt
+      - hia/qualification/worker-proc-children-callable-20261228-8497/README.md
+      - hia/qualification/worker-proc-children-callable-20261228-8497/proc_children_migration.stderr
+      - hia/qualification/worker-proc-children-callable-20261228-8497/proc_children_native_build.json
+      - hia/qualification/worker-proc-children-callable-20261228-8497/proc_children_rust_observation.json
+      - hia/qualification/worker-proc-children-callable-20261228-8497/project-boundary.stderr.txt
+      - hia/tools/bench_corrected_evidence.py
+      - hia/tools/bench_packed_evidence_v2.py
+      - hia/tools/component_partition.py
+      - scripts/ci/run_current_profile_v63_release_unsigned_current_v7.py
+      - scripts/ci/run_generation_witness_owned_transport_current_v4.py
+      - scripts/ci/test_bench_oracle_artifacts.py
+      - scripts/ci/test_bench_packed_evidence_v2.py
+      - scripts/ci/test_generation_witness_owned_transport_current_v4.py
+      - scripts/ci/test_hia_release_unsigned_current_v7.py
+      - scripts/ci/test_hia_workflow_bootstrap.py
+      - trillionnium/crates/trnm-bench/native/profile_epoch_text_selfhost.hex
+      - trillionnium/crates/trnm-bench/native/profile_report_combined_blog_v3_selfhost.hex
+      - trillionnium/crates/trnm-bench/native/profile_report_ln3_v2_selfhost.hex
+      - trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex
+      - trillionnium/crates/trnm-bench/native/profile_report_structural_lf_v4_selfhost.hex
+      - trillionnium/crates/trnm-executor/build_profile_native.rs
+      - trillionnium/crates/trnm-types/build_request_status.rs
+      - hia/platform/executor_profile_source_v1/**
+      - hia/platform/executor_profile_arm_source_v1/**
+      - hia/platform/node_integrated_source_v5/**
+      - trillionnium/crates/trnm-sqlite-io-boundary/native/**
+      - trillionnium/crates/trnm-transport/native/**
+      - trillionnium/crates/trnm-worker-agent/native/**
+      - trillionnium/crates/trnm-worker-task-state-boundary/native/**
 permissions:
   contents: read
 concurrency:
-  group: hia-current-cargo-graph-v62-${{ github.event.pull_request.head.sha }}-${{ github.event.pull_request.base.sha }}-${{ github.sha }}
+  group: hia-current-cargo-graph-v63-${{ github.event.pull_request.head.sha }}-${{ github.event.pull_request.base.sha }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   exact-metadata:
     if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event.pull_request.number == 949 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/chain-hia-native'
-    uses: ./.github/workflows/hia-current-cargo-graph-v62.yml
+    uses: ./.github/workflows/hia-current-cargo-graph-v63.yml
     with:
       head_sha: ${{ github.event.pull_request.head.sha }}

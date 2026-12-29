@@ -31487,6 +31487,63 @@
         "source": "src/oracle/values.hepta"
       }
     ],
+    "src/executor/profile.hepta": [
+      {
+        "functions": [
+          "bprof_sat",
+          "bprof_lead",
+          "bprof_dominant",
+          "bprof_entropy_term"
+        ],
+        "source": "src/bench/profile.hepta"
+      },
+      {
+        "functions": [
+          "bench_read",
+          "bench_get",
+          "bench_put"
+        ],
+        "source": "src/bench/workload.hepta"
+      },
+      {
+        "functions": [
+          "bench_ln",
+          "blog_phase",
+          "blog_atanh",
+          "blog_fraction",
+          "blog_copy",
+          "blog_fixed_mul",
+          "blog_small_mul",
+          "blog_div_small",
+          "blog_combine",
+          "blog_nonzero",
+          "blog_bits",
+          "blog_getbit",
+          "blog_sticky",
+          "blog_round"
+        ],
+        "source": "src/bench/logarithm.hepta"
+      },
+      {
+        "functions": [
+          "fp64_read",
+          "fp64_put",
+          "fp64_valid",
+          "fp64_jam",
+          "fp64_mantissa",
+          "fp64_exponent",
+          "fp64_pack",
+          "fp64_from_u64",
+          "fp64_add",
+          "fp64_product_low",
+          "fp64_product_high",
+          "fp64_mul",
+          "fp64_div",
+          "fp64_ratio"
+        ],
+        "source": "src/math/binary64.hepta"
+      }
+    ],
     "src/executor/schedule.hepta": [
       {
         "functions": [

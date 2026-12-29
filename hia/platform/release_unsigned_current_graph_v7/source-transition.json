@@ -1,0 +1,192 @@
+{
+  "schema": "trnm.release-unsigned-v7-source-transition.v1",
+  "baseline_commit": "bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48",
+  "baseline_tree": "7dcbaee45bb3e432ceb4c96816874d952a24fba4",
+  "derived_files": {
+    "scripts/ci/run_current_profile_v63_release_unsigned_current_v7.py": {
+      "source": "scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py",
+      "source_identity": {
+        "bytes": 24448,
+        "sha256": "5cecb04507f9cb01c6c8198b6643614226e19aaa72e602023124b57920e1a085"
+      },
+      "edits": [
+        {
+          "old": "Fresh unsigned source pair with genuine V42 admission and complete retained native suites.",
+          "new": "Fresh unsigned source pair with genuine C1/V63 admission and complete retained native suites.",
+          "count": 1
+        },
+        {
+          "old": "release_unsigned_v6_canonical_python",
+          "new": "release_unsigned_v7_canonical_python",
+          "count": 1
+        },
+        {
+          "old": "release_unsigned_current_graph_v6",
+          "new": "release_unsigned_current_graph_v7",
+          "count": 2
+        },
+        {
+          "old": "release_unsigned_v6_original_suite",
+          "new": "release_unsigned_v7_original_suite",
+          "count": 1
+        },
+        {
+          "old": "    donor = Path(args.donor).resolve(strict=True)\n",
+          "new": "    donor = Path(args.donor).resolve(strict=True)\n    baseline = Path(args.baseline_root).resolve(strict=True)\n",
+          "count": 1
+        },
+        {
+          "old": "for path in (root, donor)):",
+          "new": "for path in (root, donor, baseline)):",
+          "count": 1
+        },
+        {
+          "old": "outside both source checkouts",
+          "new": "outside all three source checkouts",
+          "count": 1
+        },
+        {
+          "old": "V6 current graph contract",
+          "new": "V7 current graph contract",
+          "count": 1
+        },
+        {
+          "old": "V6 current builder",
+          "new": "V7 current builder",
+          "count": 1
+        },
+        {
+          "old": "trnm.hia-current-profile.release-unsigned-current-v6.v42",
+          "new": "trnm.hia-current-profile.release-unsigned-current-v7.v63",
+          "count": 1
+        },
+        {
+          "old": "        \"hia_donor_commit\": c.DONOR, \"original_reference_commit\": c.ORIGINAL,\n",
+          "new": "        \"hia_donor_commit\": c.DONOR, \"original_reference_commit\": c.ORIGINAL,\n        \"graph_baseline_root\": str(baseline), \"graph_baseline_commit\": c.BASELINE_COMMIT,\n        \"graph_baseline_tree\": c.BASELINE_TREE,\n",
+          "count": 1
+        },
+        {
+          "old": "    current_reader = graph = graph_authority = metadata_command_before = None",
+          "new": "    graph = metadata_command_before = None",
+          "count": 1
+        },
+        {
+          "old": "        current_reader = c.current_input_reader(root, args.expected_head)\n        graph, graph_authority = c.producer_graph(root, args.expected_head, current_reader)",
+          "new": "        graph = c.producer_graph(root, args.expected_head, baseline)",
+          "count": 1
+        },
+        {
+          "old": "inputs_json, root, args.expected_head, current_reader, graph",
+          "new": "inputs_json, root, args.expected_head, graph",
+          "count": 2
+        },
+        {
+          "old": "root, metadata, output / \"registry\", env, graph, graph_authority",
+          "new": "root, metadata, output / \"registry\", env, graph",
+          "count": 2
+        },
+        {
+          "old": "root, output, metadata, env, stage, c, graph, graph_authority",
+          "new": "root, output, metadata, env, stage, c, graph",
+          "count": 1
+        },
+        {
+          "old": "Executing V6 qualifier",
+          "new": "Executing V7 qualifier",
+          "count": 1
+        },
+        {
+          "old": "        if graph is not None and current_reader is not None:",
+          "new": "        if graph is not None:",
+          "count": 1
+        },
+        {
+          "old": "                reader = c.current_input_reader(root, args.expected_head)\n                after, authority = c.producer_graph(root, args.expected_head, reader)",
+          "new": "                after = c.revalidate_current_graph(root, args.expected_head, graph, baseline)",
+          "count": 1
+        },
+        {
+          "old": "c.validate_current_metadata(root, after, metadata, env, authority)",
+          "new": "c.validate_current_metadata(root, after, metadata, env)",
+          "count": 1
+        },
+        {
+          "old": "        if prepared is not None and current_reader is not None:",
+          "new": "        if prepared is not None:",
+          "count": 1
+        },
+        {
+          "old": "    parser.add_argument(\"--donor\", type=Path, required=True)\n",
+          "new": "    parser.add_argument(\"--donor\", type=Path, required=True)\n    parser.add_argument(\"--baseline-root\", type=Path, required=True)\n",
+          "count": 1
+        },
+        {
+          "old": "not any(inputs_json.is_relative_to(path) for path in (root, donor))",
+          "new": "not any(inputs_json.is_relative_to(path) for path in (root, donor, baseline))",
+          "count": 1
+        }
+      ]
+    },
+    "hia/platform/release_unsigned_current_graph_v7/current.py": {
+      "source": "hia/platform/release_unsigned_current_graph_v6/current.py",
+      "source_identity": {
+        "bytes": 19213,
+        "sha256": "c03a7a81fb9bdedf638086bfcd7ac110cdcd68746f80d48ec4797ba7586fbe4e"
+      },
+      "edits": [
+        {
+          "old": "Build the complete V42-admitted current Release",
+          "new": "Build the complete V63-admitted current Release",
+          "count": 1
+        },
+        {
+          "old": "def build_and_test(root, output, metadata, env, stage, c, graph, authority):",
+          "new": "def build_and_test(root, output, metadata, env, stage, c, graph):",
+          "count": 1
+        },
+        {
+          "old": "c.validate_current_metadata(root, graph, metadata, env, authority)",
+          "new": "c.validate_current_metadata(root, graph, metadata, env)",
+          "count": 1
+        },
+        {
+          "old": "graph[\"workspace_members\"] == 29",
+          "new": "graph[\"workspace_members\"] == 30",
+          "count": 1
+        },
+        {
+          "old": "trnm.release-unsigned-actual-current-crate.v6",
+          "new": "trnm.release-unsigned-actual-current-crate.v7",
+          "count": 2
+        },
+        {
+          "old": "trnm.release-unsigned-actual-current-comparison.v6",
+          "new": "trnm.release-unsigned-actual-current-comparison.v7",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "contract_context_changes": [
+    "Fresh committed inputs v9 and the complete V63 descriptor replace the V42 context adapter.",
+    "The genuine independent C1 commit and tree are mandatory; the unsigned HIA donor and original Rust domains remain separate.",
+    "Graph and metadata authority is rebuilt through the original V63 input APIs on every admission; no external authority object is accepted.",
+    "The exact typed metadata receipt includes full source/default graph identities, all twelve graph roles, four selected consumers and all official archive pins.",
+    "Raw metadata command validation, legacy native helpers and the full original registry source/archive checks remain mandatory."
+  ],
+  "required_unchanged_obligations": [
+    "Every native/current stage call and deadline",
+    "Full original crate reference, complete original suite and original differential",
+    "Full actual current suite and current comparison",
+    "Frozen V1-V6 source bytes",
+    "Exact metadata command argv/cwd/tool/raw stream/status binding",
+    "All original/current/native final interval checks"
+  ],
+  "scope": {
+    "old_qualification_relabelled": false,
+    "native_execution_claimed": false,
+    "current_metadata_executed": false,
+    "whole_chain_complete": false,
+    "production_activation": false
+  }
+}

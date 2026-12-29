@@ -23,6 +23,7 @@ COMPLETION = "trnm.hia.bench-corrected-completion.v1"
 BOUND_INPUTS = (
     ".github/workflows/hia-bench-corrected-evidence.yml",
     "hia/tests/test_bench_reader_high_water.py", "hia/tests/rust_bench_reference.rs",
+    "hia/tests/bench_oracle_artifacts.py",
     "hia/tools/bench_corrected_evidence.py", "hia/tools/component_partition.py",
     "hia/platform/bench/main_build.py", "hia/platform/bench/main_emitter.hepta",
     "hia/src/bench/main_cli.hepta", "hia/src/executor/schedule.hepta", "hia/src/bench/workload.hepta",

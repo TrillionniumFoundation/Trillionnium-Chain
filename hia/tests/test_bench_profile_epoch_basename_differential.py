@@ -100,3 +100,48 @@ def main():
     print(json.dumps(report,sort_keys=True))
 
 if __name__=="__main__":main()
+
+
+# Exact discovery bridge; the original CLI above remains byte-for-byte intact.
+if __name__ != "__main__":
+    import copy as _copy
+    import unittest as _unittest
+
+    class BenchProfileEpochBasenameDifferential(_unittest.TestCase):
+        @classmethod
+        def setUpClass(cls):
+            from hia.tests import bench_epoch_basename_unittest_v1 as bridge
+            cls.bridge = bridge
+            cls.values = corpus()
+            cls.receipt = bridge.execute_original_cli(Path(__file__), cls.values)
+
+        def test_original_cli_runs_both_real_native_backends(self):
+            self.assertEqual(self.receipt["status"], "PASS_REAL_ORIGINAL_CLI_BOTH_NATIVE_BACKENDS")
+            self.bridge.validate_report(self.receipt["differential"], self.values,
+                                        self.receipt["artifacts"])
+            self.assertEqual(set(self.receipt["builds"]), {"direct", "selfhost"})
+
+        def test_exact_original_cli_prefix_and_discovery_suffix_are_bound(self):
+            raw = Path(__file__).read_bytes()
+            self.bridge.checked_cli(raw)
+            for invalid in (b"\n" + raw, raw + b"\n", raw.replace(b"def corpus():", b"def changed_corpus():", 1)):
+                with self.subTest(bytes=len(invalid)), self.assertRaises(ValueError):
+                    self.bridge.checked_cli(invalid)
+
+        def test_real_report_refuses_missing_duplicate_or_relabelled_observations(self):
+            changes = (
+                lambda value: value["backends"].pop("direct"),
+                lambda value: value["backends"].__setitem__("foreign", value["backends"]["direct"]),
+                lambda value: value["backends"]["direct"].__setitem__("matched", value["cases"] - 1),
+                lambda value: value["backends"]["selfhost"].__setitem__("abi_refusals", 0),
+                lambda value: value["backends"]["direct"].__setitem__("artifact_sha256", "0" * 64),
+                lambda value: value.__setitem__("cases", True),
+                lambda value: value.__setitem__("original_executable_sha256", "0" * 64),
+                lambda value: value.__setitem__("original_input_sha256", "0" * 64),
+                lambda value: value.__setitem__("production_activation", True),
+            )
+            for index, change in enumerate(changes):
+                value = _copy.deepcopy(self.receipt["differential"])
+                change(value)
+                with self.subTest(mutation=index), self.assertRaises(ValueError):
+                    self.bridge.validate_report(value, self.values, self.receipt["artifacts"])

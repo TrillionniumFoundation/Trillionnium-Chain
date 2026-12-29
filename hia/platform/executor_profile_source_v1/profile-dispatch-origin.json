@@ -1,0 +1,122 @@
+{
+  "absent_in_m06": {
+    "trillionnium/crates/trnm-executor/build_profile_native.rs": {
+      "bytes": 11654,
+      "sha256": "e62a27839f6c4cfc1cf16c57b767c3847d64f586c611a68b2be7f1e9872e8aea"
+    },
+    "trillionnium/crates/trnm-executor/src/profile_native.rs": {
+      "bytes": 15323,
+      "sha256": "e820e0bfa9eb59892edf0b0eaa1c6ab6f7c7a7a306d1dbaa3f39baad0ad54953"
+    }
+  },
+  "files": {
+    "trillionnium/crates/trnm-executor/Cargo.toml": {
+      "current": {
+        "bytes": 245,
+        "sha256": "eaea1352acf33afeae352d41e04f12acd92654b9da0b8f2f44dd0281b993f6d1"
+      },
+      "hunks": [
+        {
+          "current": "hia-profile-native = []\n",
+          "current_end": 170,
+          "current_start": 146,
+          "prior": "",
+          "prior_end": 146,
+          "prior_start": 146
+        }
+      ],
+      "prior": {
+        "bytes": 221,
+        "sha256": "c32767124ddaf8701758bd6faf1e4716abbe677f98f19b2a7f337cb4dd67dba1"
+      }
+    },
+    "trillionnium/crates/trnm-executor/build.rs": {
+      "current": {
+        "bytes": 156,
+        "sha256": "867f37095cea0555ebf736b82c51c2c2921640ae4a33d2e693c99c267e11190b"
+      },
+      "hunks": [
+        {
+          "current": "#[path = \"build_profile_native.rs\"]\nmod profile;\n",
+          "current_end": 49,
+          "current_start": 0,
+          "prior": "",
+          "prior_end": 0,
+          "prior_start": 0
+        },
+        {
+          "current": "    profile::run();\n",
+          "current_end": 154,
+          "current_start": 134,
+          "prior": "",
+          "prior_end": 85,
+          "prior_start": 85
+        }
+      ],
+      "prior": {
+        "bytes": 87,
+        "sha256": "0800ad940a686fe03526d58dd50e5db57ee2f137eab5fb535470d54bdb2a46a6"
+      }
+    },
+    "trillionnium/crates/trnm-executor/src/lib.rs": {
+      "current": {
+        "bytes": 262201,
+        "sha256": "f041b3233f4a458753e27c80e1832e3d3127a406ceb6115be0c29ff75ab2a991"
+      },
+      "hunks": [
+        {
+          "current": "\n#[cfg(feature = \"hia-profile-native\")]\nmod profile_native;\n",
+          "current_end": 433,
+          "current_start": 373,
+          "prior": "",
+          "prior_end": 373,
+          "prior_start": 373
+        },
+        {
+          "current": "#[cfg(not(feature = \"hia-profile-native\"))]\n",
+          "current_end": 1385,
+          "current_start": 1341,
+          "prior": "",
+          "prior_end": 1281,
+          "prior_start": 1281
+        },
+        {
+          "current": "#[cfg(not(feature = \"hia-profile-native\"))]\n",
+          "current_end": 1607,
+          "current_start": 1563,
+          "prior": "",
+          "prior_end": 1459,
+          "prior_start": 1459
+        }
+      ],
+      "prior": {
+        "bytes": 262053,
+        "sha256": "76eae803d93de0ce1bc7a30633797c42d0cc8945e98ab0c5aedd49bc4714ccc2"
+      }
+    }
+  },
+  "ordinary_report": {
+    "bytes": 139791,
+    "mode": "0600",
+    "sha256": "dd71310a26457a47d8572ad6b0ed5861a134c96ec7313ff00f436ef89e0555e7"
+  },
+  "previous_contract": {
+    "bytes": 10282,
+    "path": "hia/platform/executor_schedule_source_v1/source-transition.json",
+    "sha256": "36277b9ad5844eca7614ab4a362a065687a8c563a41c3f6c26a9f154b2342f2a"
+  },
+  "previous_history": {
+    "bytes": 9777,
+    "path": "hia/platform/executor_schedule_source_v1/source_history.py",
+    "sha256": "b2493e83320a1b8d8948fc54d98c8ffab4a2504b6bd301a473052a53f82c6faa"
+  },
+  "profile_publication_manifest": {
+    "bytes": 4778,
+    "mode": "0644",
+    "sha256": "12fbf25f058b73d79d9929097400d868ed9d31d3a7bfb0851ec1088bd01f7c61"
+  },
+  "real_historical_commit": "56eb81595334cead1980e5efc7a1370cd2175728",
+  "real_historical_tree": "1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6",
+  "schema": "trnm.executor-profile-source-transition.v1",
+  "scope": "Finite Profile dispatch inverse to the physically verified M06 source; no fictitious M06 commit."
+}

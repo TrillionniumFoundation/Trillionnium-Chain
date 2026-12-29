@@ -1,0 +1,230 @@
+name: HIA current V63 Witness owned transport
+"on":
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/chain-hia-native
+      - feature/chain-hia-native-integration-6e614e15bc40
+    paths:
+      - .github/workflows/generation-witness-owned-transport-current-v4.yml
+      - hia/**
+      - trillionnium/**
+      - scripts/ci/**
+      - scripts/project-preflight.sh
+      - config/**
+      - PROJECT_BOUNDARY.json
+      - PROJECT_ID
+      - AGENTS.md
+permissions:
+  contents: read
+concurrency:
+  group: hia-current-v63-witness-${{ github.sha }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  current-owned-typed-witness-v4:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && (github.ref == 'refs/heads/feature/chain-hia-native' || github.ref == 'refs/heads/feature/chain-hia-native-integration-6e614e15bc40')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_HEAD: ${{ github.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONNOUSERSITE: "1"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      GIT_TERMINAL_PROMPT: "0"
+      TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT: ${{ github.workspace }}/c1-baseline
+    steps:
+      - name: Bind fresh runtime and evidence directories
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          {
+            printf 'EVIDENCE=%s/generation-witness-current-v4-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'INPUT_RUNTIME=%s/generation-witness-current-v4-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_ENV"
+      - name: Checkout exact current producer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact source and retain original preflight
+        run: |
+          set -euo pipefail
+          umask 022
+          test ! -e "$EVIDENCE"
+          mkdir -m 700 "$EVIDENCE"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          git merge-base --is-ancestor bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48 "$EXPECTED_HEAD"
+          producer_tree="$(git rev-parse 'HEAD^{tree}')"
+          git switch --create feature/chain-hia-witness-v4-ci "$EXPECTED_HEAD"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$producer_tree"
+          bash scripts/project-preflight.sh --dev > "$EVIDENCE/preflight.stdout.raw" 2> "$EVIDENCE/preflight.stderr.raw"
+      - name: Checkout separate genuine C1 graph baseline
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48
+          path: c1-baseline
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind C1 baseline and its genuine historical blob domain
+        run: |
+          set -euo pipefail
+          test "$(git -C "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" rev-parse HEAD)" = bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48
+          test "$(git -C "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" rev-parse 'HEAD^{tree}')" = 7dcbaee45bb3e432ceb4c96816874d952a24fba4
+          test -z "$(git -C "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" status --porcelain)"
+          test "$(git rev-parse '56eb81595334cead1980e5efc7a1370cd2175728^{tree}')" = 1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6
+      - name: Materialize and verify exact declared source permissions
+        run: |
+          set -euo pipefail
+          for role in producer baseline; do
+            checkout="$PWD"
+            mode_reader=checkout_source_permissions_v2.py
+            if test "$role" = baseline; then
+              checkout="$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT"
+              mode_reader=checkout_source_permissions_v1.py
+            fi
+            set +e
+            python3 -I -B -S "$checkout/scripts/ci/$mode_reader" --root "$checkout" --output "$EVIDENCE/$role-raw-modes" --check > "$EVIDENCE/$role-raw-modes.stdout.raw" 2> "$EVIDENCE/$role-raw-modes.stderr.raw"
+            result=$?
+            set -e
+            printf '%s\n' "$result" > "$EVIDENCE/$role-raw-modes.exit-code"
+            case "$result" in 0|3) ;; *) exit "$result" ;; esac
+            python3 -I -B -S "$checkout/scripts/ci/$mode_reader" --root "$checkout" --output "$EVIDENCE/$role-apply-modes" --apply > "$EVIDENCE/$role-apply-modes.stdout.raw" 2> "$EVIDENCE/$role-apply-modes.stderr.raw"
+            python3 -I -B -S "$checkout/scripts/ci/$mode_reader" --root "$checkout" --output "$EVIDENCE/$role-checked-modes" --check > "$EVIDENCE/$role-checked-modes.stdout.raw" 2> "$EVIDENCE/$role-checked-modes.stderr.raw"
+          done
+      - name: Checkout separate genuine original Witness source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 44741f8fbd3315f1a2abdc567d715149cbdac898
+          path: witness-original
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.githooks/
+            /.github/
+            /config/
+            /scripts/
+            /tests/
+            /trillionnium/
+            /formal/pon-nakamoto-v1/vectors/consensus-arithmetic-v1.json
+            /formal/pon-nakamoto-v1/vectors/consensus-domain-v2.json
+            /hia/
+            !/hia/qualification/
+            /hia/qualification/compiler-binding.json
+            /hia/qualification/compiler-cold.json
+            /hia/qualification/compiler-cold-full.json.xz
+      - name: Verify the genuine original source identity and branch
+        working-directory: witness-original
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 44741f8fbd3315f1a2abdc567d715149cbdac898
+          test "$(git rev-parse HEAD:trillionnium)" = 590c080d68b458b7cfc574ed368bb7bfc271a63c
+          test -z "$(git status --porcelain)"
+          git switch --create feature/chain-hia-native 44741f8fbd3315f1a2abdc567d715149cbdac898
+          bash scripts/project-preflight.sh --dev
+      - name: Checkout genuine pinned Hepta source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples/hia_bootstrap
+            docs
+      - name: Prepare exact V9 inputs and genuine V63 source graph
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_v63.py prepare \
+            --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
+            --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
+            --inputs "$INPUT_RUNTIME" --baseline-root "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT"
+      - name: Execute actual graph controls and Witness receipt controls
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          root = Path.cwd()
+          sys.path.insert(0, str(root / "scripts/ci"))
+          import hia_exact_ci_inputs_v63 as inputs
+          evidence = Path(os.environ["EVIDENCE"])
+          prepared, env = inputs.load_inputs(evidence / "inputs/inputs.json", root, os.environ["EXPECTED_HEAD"])
+          baseline = Path(os.environ["TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT"])
+          commands = []
+          for label, checkout in (("baseline", baseline), ("current", root)):
+              for domain in ("trillionnium", "tests/fuzz"):
+                  commands.append((label + "-" + domain.replace("/", "-") + "-locked-fetch",
+                      [prepared["tools"]["cargo"]["path"], "fetch", "--locked", "--manifest-path",
+                       str(checkout / domain / "Cargo.toml")], {**env, "CARGO_NET_OFFLINE": "false"}, 900))
+          commands.extend([
+              ("graph-controls", [sys.executable, "-B", "scripts/ci/test_hia_exact_ci_graph_v63.py",
+               "--root", str(root), "--historical-root", str(baseline), "--cargo-home", env["CARGO_HOME"],
+               "--head", os.environ["EXPECTED_HEAD"], "--metadata-output", str(evidence / "graph-controls")], env, 1200),
+              ("original-metadata-identity", [sys.executable, "-B", "-m", "unittest",
+               "test_hia_exact_ci_graph_v42.MetadataIdentityRows", "-v"],
+               {**env, "PYTHONPATH": str(root / "scripts/ci")}, 120),
+              ("witness-controls", [sys.executable, "-B",
+               "scripts/ci/test_generation_witness_owned_transport_current_v4.py", "-v"], env, 120),
+          ])
+          for label, command, scoped, timeout in commands:
+              with (evidence / (label + ".stdout.raw")).open("xb") as stdout, (evidence / (label + ".stderr.raw")).open("xb") as stderr:
+                  result = subprocess.run(command, cwd=root, env=scoped, stdout=stdout, stderr=stderr, timeout=timeout)
+              (evidence / (label + ".exit-code")).write_text(str(result.returncode) + "\n")
+              if result.returncode:
+                  raise SystemExit(result.returncode)
+          inputs.load_inputs(evidence / "inputs/inputs.json", root, os.environ["EXPECTED_HEAD"])
+          PY
+      - name: Execute fresh ordinary and fourteen-error Unix owners with original Witness
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/run_generation_witness_owned_transport_current_v4.py \
+            --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
+            --original-root "$GITHUB_WORKSPACE/witness-original" \
+            --output "$EVIDENCE/owned-typed-unix"
+      - name: Recheck actual producer and original source interval
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          root = Path.cwd()
+          sys.path.insert(0, str(root / "scripts/ci"))
+          import hia_exact_ci_inputs_v63 as inputs
+          evidence = Path(os.environ["EVIDENCE"])
+          after = inputs.source_snapshot(root, os.environ["EXPECTED_HEAD"])
+          inputs.save(evidence / "source-scope-after.json", after)
+          before = json.loads((evidence / "inputs/source-before.json").read_bytes())
+          inputs.require(before == after, "Actual producer changed across current Witness workflow")
+          inputs.load_inputs(evidence / "inputs/inputs.json", root, os.environ["EXPECTED_HEAD"])
+          PY
+      - name: Package retained success and failure observations
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_v63.py archive --output "$EVIDENCE"
+      - name: Retain complete exact-source qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: current-v63-generation-witness-v4-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.EVIDENCE }}.tar.gz
+            ${{ env.EVIDENCE }}.tar.gz.sha256
+            ${{ env.EVIDENCE }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

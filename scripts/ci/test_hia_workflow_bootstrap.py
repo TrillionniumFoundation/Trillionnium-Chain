@@ -25,6 +25,143 @@ WORKFLOW_MAX_BYTES = 490_000
 ORIGINAL_RUST_PREP = "scripts/ci/build_original_rust_component_policies.sh"
 CORE_RUST_PREP = "scripts/ci/build_original_rust_core_policies.sh"
 STATE_RUST_PREP = "scripts/ci/build_original_rust_state_policies.sh"
+# The original inline helper bytes are retained from the actual committed
+# extraction, rather than required to equal its later serde157 successor.
+# These literals are covered by qualify.sources() through this test module.
+POLICY_HELPER_HISTORY = {
+    "commit": "80aa0e0b54cf24f3862326341fdc16c6ad1c4d33",
+    "tree": "afefb435a532fd498a6dd4d4481d80c26f257b79",
+}
+POLICY_DEPENDENCY = "scripts/ci/current_rust_policy_dependency_v2.py"
+POLICY_DEPENDENCY_PIN = (3290, "af097b33180be2432c5cad2fbedd1e42693f69fe8bedab8a2fd1b0ef3223eeed")
+HISTORICAL_POLICY_PINS = {
+    CORE_RUST_PREP: (4121, "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631"),
+    STATE_RUST_PREP: (3045, "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355"),
+}
+CURRENT_POLICY_PINS = {
+    CORE_RUST_PREP: (3504, "50eafb94c9b58aa0d2794f9ad322c5a852fe1f658d73b17b4dfe86bfad3bed26"),
+    STATE_RUST_PREP: (2670, "d3b0a0fff89c551f490915085ee62e1bd6a91d4e263e9ce7f6e78516119ea303"),
+}
+POLICY_ORIGINAL_INLINE = {
+    CORE_RUST_PREP: br"""set -euo pipefail
+rustc --version
+rustc --edition=2021 -O hia/tests/rust_reference.rs -o "$RUNNER_TEMP/trnm-hia-rust-reference"
+rustc --edition=2021 --test hia/tests/rust_reference.rs -o "$RUNNER_TEMP/trnm-rust-original-tests"
+"$RUNNER_TEMP/trnm-rust-original-tests"
+cargo build --locked --manifest-path trillionnium/Cargo.toml -p trnm-protocol -p trnm-checkpoint-types -p trnm-crypto-primitives -p trnm-mvcc-fee -p trnm-types --target-dir "$RUNNER_TEMP/original-rust-values" --message-format=json | tee "$RUNNER_TEMP/original-rust-build.jsonl"
+python3 - "$RUNNER_TEMP/original-rust-build.jsonl" "$RUNNER_TEMP" <<'PYCODE'
+import json, os, pathlib, subprocess, sys
+events = [json.loads(line) for line in pathlib.Path(sys.argv[1]).read_text().splitlines() if line.startswith('{')]
+serde = [row for row in events if row.get('reason') == 'compiler-artifact' and row['target']['name'] == 'serde_json']
+if len(serde) != 1:
+    raise SystemExit('one actual locked serde_json artifact required')
+if not serde[0]['package_id'].endswith('serde_json@1.0.149'):
+    raise SystemExit('unexpected serde_json package_id: ' + serde[0]['package_id'])
+if set(serde[0]['features']) != {'default', 'std'}:
+    raise SystemExit('unexpected serde_json features: ' + repr(serde[0]['features']))
+rlibs = [name for name in serde[0]['filenames'] if name.endswith('.rlib')]
+if len(rlibs) != 1:
+    raise SystemExit('one original serde_json rlib required')
+sha2 = [row for row in events if row.get('reason') == 'compiler-artifact'
+        and row['target']['name'] == 'sha2' and row['package_id'].endswith('sha2@0.10.9')]
+if len(sha2) != 1:
+    raise SystemExit('one locked sha2 0.10.9 artifact required for the original control-plane crate')
+sha2_rlibs = [name for name in sha2[0]['filenames'] if name.endswith('.rlib')]
+if len(sha2_rlibs) != 1:
+    raise SystemExit('one original sha2 rlib required')
+types = [row for row in events if row.get('reason') == 'compiler-artifact'
+         and row['target']['name'] == 'trnm_types']
+if len(types) != 1 or types[0]['features'] != []:
+    raise SystemExit('one unchanged original trnm-types dependency profile required')
+types_rlibs = [name for name in types[0]['filenames'] if name.endswith('.rlib')]
+if len(types_rlibs) != 1:
+    raise SystemExit('one original trnm-types rlib required')
+with open(os.environ['GITHUB_ENV'], 'a') as out:
+    out.write('HIA_CONTROL_PLANE_SHA2=' + sha2_rlibs[0] + '\n')
+    out.write('TRNM_HIA_RUST_TYPES_RLIB=' + types_rlibs[0] + '\n')
+target = pathlib.Path(sys.argv[2]) / 'original-rust-values/debug'
+subprocess.run(['rustc', '--edition=2021', '-O', 'hia/tests/rust_state_reference.rs', '--extern', 'trnm_mvcc_fee=' + str(target / 'libtrnm_mvcc_fee.rlib'), '--extern', 'serde_json=' + rlibs[0], '-L', 'dependency=' + str(target / 'deps'), '-o', str(pathlib.Path(sys.argv[2]) / 'trnm-rust-state')], check=True)
+PYCODE
+rustc --edition=2021 -O hia/tests/rust_protocol_reference.rs --extern trnm_protocol="$RUNNER_TEMP/original-rust-values/debug/libtrnm_protocol.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-protocol"
+rustc --edition=2021 -O hia/tests/rust_checkpoint_reference.rs --extern trnm_checkpoint_types="$RUNNER_TEMP/original-rust-values/debug/libtrnm_checkpoint_types.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-checkpoint"
+rustc --edition=2021 -O hia/tests/rust_crypto_reference.rs --extern trnm_crypto_primitives="$RUNNER_TEMP/original-rust-values/debug/libtrnm_crypto_primitives.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-crypto"
+printf 'TRNM_HIA_RUST_REFERENCE=%s/trnm-hia-rust-reference\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+printf 'TRNM_HIA_RUST_PROTOCOL_REFERENCE=%s/trnm-rust-protocol\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+printf 'TRNM_HIA_RUST_CHECKPOINT_REFERENCE=%s/trnm-rust-checkpoint\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+printf 'TRNM_HIA_RUST_CRYPTO_REFERENCE=%s/trnm-rust-crypto\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+printf 'TRNM_HIA_RUST_STATE_REFERENCE=%s/trnm-rust-state\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+""",
+    STATE_RUST_PREP: br"""set -euo pipefail
+rustc --version
+rustc --edition=2021 -O hia/tests/rust_reference.rs -o "$RUNNER_TEMP/trnm-hia-rust-reference"
+rustc --edition=2021 --test hia/tests/rust_reference.rs -o "$RUNNER_TEMP/trnm-rust-original-tests"
+"$RUNNER_TEMP/trnm-rust-original-tests"
+cargo build --locked --manifest-path trillionnium/Cargo.toml -p trnm-protocol -p trnm-checkpoint-types -p trnm-crypto-primitives -p trnm-mvcc-fee --target-dir "$RUNNER_TEMP/original-rust-values" --message-format=json | tee "$RUNNER_TEMP/original-rust-build.jsonl"
+python3 - "$RUNNER_TEMP/original-rust-build.jsonl" "$RUNNER_TEMP" <<'PYCODE'
+import json, pathlib, subprocess, sys
+events = [json.loads(line) for line in pathlib.Path(sys.argv[1]).read_text().splitlines() if line.startswith('{')]
+serde = [row for row in events if row.get('reason') == 'compiler-artifact' and row['target']['name'] == 'serde_json']
+if len(serde) != 1:
+    raise SystemExit('one actual locked serde_json artifact required')
+if not serde[0]['package_id'].endswith('serde_json@1.0.149'):
+    raise SystemExit('unexpected serde_json package_id: ' + serde[0]['package_id'])
+if set(serde[0]['features']) != {'default', 'std'}:
+    raise SystemExit('unexpected serde_json features: ' + repr(serde[0]['features']))
+rlibs = [name for name in serde[0]['filenames'] if name.endswith('.rlib')]
+if len(rlibs) != 1:
+    raise SystemExit('one original serde_json rlib required')
+target = pathlib.Path(sys.argv[2]) / 'original-rust-values/debug'
+subprocess.run(['rustc', '--edition=2021', '-O', 'hia/tests/rust_state_reference.rs', '--extern', 'trnm_mvcc_fee=' + str(target / 'libtrnm_mvcc_fee.rlib'), '--extern', 'serde_json=' + rlibs[0], '-L', 'dependency=' + str(target / 'deps'), '-o', str(pathlib.Path(sys.argv[2]) / 'trnm-rust-state')], check=True)
+PYCODE
+rustc --edition=2021 -O hia/tests/rust_protocol_reference.rs --extern trnm_protocol="$RUNNER_TEMP/original-rust-values/debug/libtrnm_protocol.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-protocol"
+rustc --edition=2021 -O hia/tests/rust_checkpoint_reference.rs --extern trnm_checkpoint_types="$RUNNER_TEMP/original-rust-values/debug/libtrnm_checkpoint_types.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-checkpoint"
+rustc --edition=2021 -O hia/tests/rust_crypto_reference.rs --extern trnm_crypto_primitives="$RUNNER_TEMP/original-rust-values/debug/libtrnm_crypto_primitives.rlib" -L dependency="$RUNNER_TEMP/original-rust-values/debug/deps" -o "$RUNNER_TEMP/trnm-rust-crypto"
+printf 'TRNM_HIA_RUST_REFERENCE=%s/trnm-hia-rust-reference\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+printf 'TRNM_HIA_RUST_PROTOCOL_REFERENCE=%s/trnm-rust-protocol\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+printf 'TRNM_HIA_RUST_CHECKPOINT_REFERENCE=%s/trnm-rust-checkpoint\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+printf 'TRNM_HIA_RUST_CRYPTO_REFERENCE=%s/trnm-rust-crypto\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+printf 'TRNM_HIA_RUST_STATE_REFERENCE=%s/trnm-rust-state\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+""",
+}
+POLICY_EVENT_LINE = "events = [json.loads(line) for line in pathlib.Path(sys.argv[1]).read_text().splitlines() if line.startswith('{')]\n".encode()
+POLICY_IMPORT_LINE = "from scripts.ci.current_rust_policy_dependency_v2 import admit_serde_artifact, admit_default_types\n".encode()
+POLICY_ORIGINAL_SERDE = br"""if len(serde) != 1:
+    raise SystemExit('one actual locked serde_json artifact required')
+if not serde[0]['package_id'].endswith('serde_json@1.0.149'):
+    raise SystemExit('unexpected serde_json package_id: ' + serde[0]['package_id'])
+if set(serde[0]['features']) != {'default', 'std'}:
+    raise SystemExit('unexpected serde_json features: ' + repr(serde[0]['features']))
+rlibs = [name for name in serde[0]['filenames'] if name.endswith('.rlib')]
+if len(rlibs) != 1:
+    raise SystemExit('one original serde_json rlib required')
+"""
+POLICY_CURRENT_SERDE = "rlibs = [admit_serde_artifact(pathlib.Path.cwd(), serde)]\n".encode()
+POLICY_ORIGINAL_TYPES = br"""if len(types) != 1 or types[0]['features'] != []:
+    raise SystemExit('one unchanged original trnm-types dependency profile required')
+types_rlibs = [name for name in types[0]['filenames'] if name.endswith('.rlib')]
+if len(types_rlibs) != 1:
+    raise SystemExit('one original trnm-types rlib required')
+"""
+POLICY_CURRENT_TYPES = "types_rlibs = [admit_default_types(pathlib.Path.cwd(), types)]\n".encode()
+
+
+def exact_policy_successor(helper, historical):
+    if helper not in HISTORICAL_POLICY_PINS:
+        raise AssertionError("unreviewed policy helper")
+    if (len(historical), hashlib.sha256(historical).hexdigest()) != HISTORICAL_POLICY_PINS[helper]:
+        raise AssertionError("original inline policy bytes changed")
+    replacements = [(POLICY_EVENT_LINE, POLICY_EVENT_LINE + POLICY_IMPORT_LINE),
+                    (POLICY_ORIGINAL_SERDE, POLICY_CURRENT_SERDE)]
+    if helper == CORE_RUST_PREP:
+        replacements.append((POLICY_ORIGINAL_TYPES, POLICY_CURRENT_TYPES))
+    current = historical
+    for before, after in replacements:
+        if current.count(before) != 1:
+            raise AssertionError("reviewed policy replacement extent differs")
+        current = current.replace(before, after, 1)
+    return current
+
+
 CORE_RUST_PREP_JOBS = {
     "native-components-oracle", "native-components-crypto-types", "native-components-ml-dsa",
     "native-components-pq-tuf", "native-components-pq-release", "native-components-root-v3",
@@ -470,12 +607,33 @@ class BootstrapGuards(unittest.TestCase):
             with self.subTest(change_sha256=hashlib.sha256(changed.encode()).hexdigest()), self.assertRaises(AssertionError):
                 self._assert_relay_locked_fetch(changed)
 
+    def _assert_policy_successor(self, helper, historical, current, dependency, source_inputs):
+        self.assertIn(helper, CURRENT_POLICY_PINS)
+        self.assertEqual((len(historical), hashlib.sha256(historical).hexdigest()),
+                         HISTORICAL_POLICY_PINS[helper])
+        self.assertEqual(current, exact_policy_successor(helper, historical),
+                         "Only the reviewed serde/default-types delegation may differ from the original inline")
+        self.assertEqual((len(current), hashlib.sha256(current).hexdigest()), CURRENT_POLICY_PINS[helper])
+        self.assertEqual((len(dependency), hashlib.sha256(dependency).hexdigest()), POLICY_DEPENDENCY_PIN)
+        self.assertEqual(source_inputs.get(helper), CURRENT_POLICY_PINS[helper][1],
+                         "Current policy helper must remain in the actual qualification source closure")
+        self.assertEqual(source_inputs.get(POLICY_DEPENDENCY), POLICY_DEPENDENCY_PIN[1],
+                         "The delegated finite lock admission must be independently source-bound")
+        name = "scripts/ci/test_hia_workflow_bootstrap.py"
+        self.assertEqual(source_inputs.get(name), hashlib.sha256((ROOT / name).read_bytes()).hexdigest(),
+                         "Retained inline bytes and the exact transition must remain source-bound")
+        for raw in (historical, current):
+            self.assertTrue(raw.startswith(b"set -euo pipefail\n"))
+            self.assertNotIn(b"trnm-research-protocol", raw)
+
     def test_new_policy_helpers_preserve_the_exact_original_inline_bytes(self):
         from hia.tools import qualify
         source_inputs = qualify.sources()
+        dependency = (ROOT / POLICY_DEPENDENCY).read_bytes()
+        for helper in (CORE_RUST_PREP, STATE_RUST_PREP):
+            self._assert_policy_successor(helper, POLICY_ORIGINAL_INLINE[helper],
+                                          (ROOT / helper).read_bytes(), dependency, source_inputs)
         for helper, length, digest in (
-            (CORE_RUST_PREP, 4121, "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631"),
-            (STATE_RUST_PREP, 3045, "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355"),
             (POOL_BOOTSTRAP_HELPER, 749, "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"),
             (ORIGINAL_RUST_INSTALL_HELPER, 636, "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"),
         ):
@@ -487,13 +645,92 @@ class BootstrapGuards(unittest.TestCase):
             self.assertTrue(raw.startswith(b"set -euo pipefail\n"))
             self.assertNotIn(b"trnm-research-protocol", raw)
         self.assertNotEqual((ROOT / CORE_RUST_PREP).read_bytes(), (ROOT / STATE_RUST_PREP).read_bytes())
-        # Bind the new current staged admission tests and exact profile shell
-        # helper as real source bytes; keep all historical policy pins above.
+        # The original pins remain historical. Current qualification binds both
+        # exact successors, their dependency reader and the unchanged auth inputs.
         for helper in ("scripts/ci/test_node_authenticated_ingress_ready_ci.py",
                        "scripts/ci/native_all_features_profiles.sh"):
             self.assertEqual(source_inputs.get(helper),
                              hashlib.sha256((ROOT / helper).read_bytes()).hexdigest(),
                              "Current auth qualification input must be explicitly source-bound")
+
+    def test_policy_successor_refuses_unreviewed_history_current_and_dependency(self):
+        from hia.tools import qualify
+        source_inputs = qualify.sources()
+        dependency = (ROOT / POLICY_DEPENDENCY).read_bytes()
+        for helper in (CORE_RUST_PREP, STATE_RUST_PREP):
+            historical = POLICY_ORIGINAL_INLINE[helper]
+            current = (ROOT / helper).read_bytes()
+            self._assert_policy_successor(helper, historical, current, dependency, source_inputs)
+            variants = (
+                ("history-extra", historical + b"\n", current, dependency, source_inputs),
+                ("history-version", historical.replace(b"serde_json@1.0.149", b"serde_json@1.0.148"),
+                 current, dependency, source_inputs),
+                ("current-rollback", historical, historical, dependency, source_inputs),
+                ("current-extra", historical, current + b"\n", dependency, source_inputs),
+                ("current-unlocked", historical, current.replace(b" --locked ", b" "), dependency, source_inputs),
+                ("current-pipefail", historical, current.replace(b"set -euo pipefail", b"set -eu"),
+                 dependency, source_inputs),
+                ("current-delegate", historical, current.replace(b"admit_serde_artifact", b"unreviewed_artifact"),
+                 dependency, source_inputs),
+                ("dependency-version", historical, current,
+                 dependency.replace(b"1.0.157", b"1.0.158"), source_inputs),
+                ("dependency-extra", historical, current, dependency + b"\n", source_inputs),
+            )
+            for label, old, now, imported, bound in variants:
+                with self.subTest(helper=helper, change=label), self.assertRaises(AssertionError):
+                    self._assert_policy_successor(helper, old, now, imported, bound)
+            for missing in (helper, POLICY_DEPENDENCY, "scripts/ci/test_hia_workflow_bootstrap.py"):
+                bound = dict(source_inputs)
+                bound.pop(missing)
+                with self.subTest(helper=helper, missing=missing), self.assertRaises(AssertionError):
+                    self._assert_policy_successor(helper, historical, current, dependency, bound)
+            bound = dict(source_inputs)
+            bound[helper] = "0" * 64
+            with self.subTest(helper=helper, source_pin="wrong"), self.assertRaises(AssertionError):
+                self._assert_policy_successor(helper, historical, current, dependency, bound)
+        with self.assertRaises(AssertionError):
+            exact_policy_successor("scripts/ci/unreviewed_policy.sh", POLICY_ORIGINAL_INLINE[CORE_RUST_PREP])
+
+    def test_policy_dependency_retains_finite_lock_routes_and_refuses_unbound_locks(self):
+        from scripts.ci import current_rust_policy_dependency_v2 as dependency
+        raw = (ROOT / POLICY_DEPENDENCY).read_bytes()
+        self.assertEqual((len(raw), hashlib.sha256(raw).hexdigest()), POLICY_DEPENDENCY_PIN)
+        assignments = {}
+        for node in ast.parse(raw).body:
+            if (isinstance(node, ast.Assign) and len(node.targets) == 1
+                    and isinstance(node.targets[0], ast.Name)
+                    and node.targets[0].id in ("LOCKS", "SOURCE")):
+                self.assertNotIn(node.targets[0].id, assignments)
+                assignments[node.targets[0].id] = ast.literal_eval(node.value)
+        self.assertEqual(assignments, {
+            "LOCKS": {
+                "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2":
+                    ("1.0.149", "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86"),
+                "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae":
+                    ("1.0.157", "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"),
+            },
+            "SOURCE": "registry+https://github.com/rust-lang/crates.io-index",
+        })
+        # Refusals execute the actual pinned reader. No accepted lock identity,
+        # registry archive, Cargo output or positive dependency result is mocked.
+        with tempfile.TemporaryDirectory(prefix="policy finite lock controls ") as temporary:
+            root = Path(temporary)
+            folder = root / "trillionnium"
+            folder.mkdir()
+            lock = folder / "Cargo.lock"
+            with self.subTest(lock="missing"), self.assertRaises(ValueError):
+                dependency.selected_serde(root)
+            lock.mkdir()
+            with self.subTest(lock="directory"), self.assertRaises(ValueError):
+                dependency.selected_serde(root)
+            lock.rmdir()
+            lock.write_bytes(b"version = 3\n")
+            with self.subTest(lock="unreviewed"), self.assertRaises(ValueError):
+                dependency.selected_serde(root)
+            lock.unlink()
+            lock.symlink_to(ROOT / "trillionnium/Cargo.lock")
+            with self.subTest(lock="alias"), self.assertRaises(ValueError):
+                dependency.selected_serde(root)
 
     def test_extracted_policy_helpers_stop_on_compiler_and_piped_cargo_failure(self):
         # These executables test shell control flow only, never native execution.
@@ -1514,6 +1751,120 @@ class BootstrapGuards(unittest.TestCase):
                      "compiler_sha256": COMPILER_SHA256},
                     python_args=["-OO"], succeed=True,
                 )
+
+
+    def _assert_extracted_policy_helper(self, helper, raw, source_inputs):
+        """Admit the exact serde157 successor without erasing its original pin."""
+        original = raw
+        if helper in (CORE_RUST_PREP, STATE_RUST_PREP):
+            # fd0842de3cbf6b04e358a8203ba4d3976275126a replaced only these
+            # dependency checks. Invert that finite change, then verify the
+            # original a52e61554eb19a0b28df0bf1db9d40d2c12e6c2c bytes below.
+            dependency_import = (
+                b"from scripts.ci.current_rust_policy_dependency_v2 import "
+                b"admit_serde_artifact, admit_default_types\n"
+            )
+            current_serde = b"rlibs = [admit_serde_artifact(pathlib.Path.cwd(), serde)]\n"
+            original_serde = (
+                b"if len(serde) != 1:\n"
+                b"    raise SystemExit('one actual locked serde_json artifact required')\n"
+                b"if not serde[0]['package_id'].endswith('serde_json@1.0.149'):\n"
+                b"    raise SystemExit('unexpected serde_json package_id: ' + serde[0]['package_id'])\n"
+                b"if set(serde[0]['features']) != {'default', 'std'}:\n"
+                b"    raise SystemExit('unexpected serde_json features: ' + repr(serde[0]['features']))\n"
+                b"rlibs = [name for name in serde[0]['filenames'] if name.endswith('.rlib')]\n"
+                b"if len(rlibs) != 1:\n"
+                b"    raise SystemExit('one original serde_json rlib required')\n"
+            )
+            self.assertEqual(original.count(dependency_import), 1)
+            self.assertEqual(original.count(current_serde), 1)
+            original = original.replace(dependency_import, b"", 1)
+            original = original.replace(current_serde, original_serde, 1)
+            current_types = b"types_rlibs = [admit_default_types(pathlib.Path.cwd(), types)]\n"
+            if helper == CORE_RUST_PREP:
+                original_types = (
+                    b"if len(types) != 1 or types[0]['features'] != []:\n"
+                    b"    raise SystemExit('one unchanged original trnm-types dependency profile required')\n"
+                    b"types_rlibs = [name for name in types[0]['filenames'] if name.endswith('.rlib')]\n"
+                    b"if len(types_rlibs) != 1:\n"
+                    b"    raise SystemExit('one original trnm-types rlib required')\n"
+                )
+                self.assertEqual(original.count(current_types), 1)
+                original = original.replace(current_types, original_types, 1)
+            else:
+                self.assertNotIn(current_types, original)
+        historical = {
+            CORE_RUST_PREP: (4121, "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631"),
+            STATE_RUST_PREP: (3045, "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355"),
+            POOL_BOOTSTRAP_HELPER: (749, "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"),
+            ORIGINAL_RUST_INSTALL_HELPER: (636, "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"),
+        }
+        length, digest = historical[helper]
+        self.assertEqual(len(original), length)
+        self.assertEqual(hashlib.sha256(original).hexdigest(), digest)
+        self.assertEqual(source_inputs.get(helper), hashlib.sha256(raw).hexdigest(),
+                         "Physical current helper must remain in the qualification source closure")
+        self.assertTrue(raw.startswith(b"set -euo pipefail\n"))
+        self.assertNotIn(b"trnm-research-protocol", raw)
+
+    def _assert_current_policy_dependency_source(self, raw, source_inputs):
+        helper = "scripts/ci/current_rust_policy_dependency_v2.py"
+        # Exact fd0842de successor: reviewed lock/checksum, actual registry
+        # archive, artifact features/dep-info and original default-only types.
+        digest = "af097b33180be2432c5cad2fbedd1e42693f69fe8bedab8a2fd1b0ef3223eeed"
+        self.assertEqual(len(raw), 3290)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
+        self.assertEqual(source_inputs.get(helper), digest,
+                         "The called dependency admission must be a physical source input")
+
+    def test_remote_policy_helpers_and_dependency_preserve_exact_sources(self):
+        from hia.tools import qualify
+        source_inputs = qualify.sources()
+        for helper in (CORE_RUST_PREP, STATE_RUST_PREP,
+                       POOL_BOOTSTRAP_HELPER, ORIGINAL_RUST_INSTALL_HELPER):
+            raw = (ROOT / helper).read_bytes()
+            self._assert_extracted_policy_helper(helper, raw, source_inputs)
+            for changed in (raw.replace(b"--locked", b"", 1), raw + b"\n"):
+                if changed == raw:
+                    continue
+                with self.subTest(helper=helper, changed=hashlib.sha256(changed).hexdigest()):
+                    with self.assertRaises(AssertionError):
+                        self._assert_extracted_policy_helper(
+                            helper, changed, {**source_inputs, helper: hashlib.sha256(changed).hexdigest()})
+            if helper in (CORE_RUST_PREP, STATE_RUST_PREP):
+                for token in (
+                    b"from scripts.ci.current_rust_policy_dependency_v2 import admit_serde_artifact, admit_default_types\n",
+                    b"rlibs = [admit_serde_artifact(pathlib.Path.cwd(), serde)]\n",
+                    *([b"types_rlibs = [admit_default_types(pathlib.Path.cwd(), types)]\n"]
+                      if helper == CORE_RUST_PREP else []),
+                ):
+                    for changed in (raw.replace(token, b"", 1), raw.replace(token, token + token, 1)):
+                        with self.subTest(helper=helper, changed=hashlib.sha256(changed).hexdigest()):
+                            with self.assertRaises(AssertionError):
+                                self._assert_extracted_policy_helper(
+                                    helper, changed, {**source_inputs, helper: hashlib.sha256(changed).hexdigest()})
+            with self.subTest(helper=helper, missing_source=True), self.assertRaises(AssertionError):
+                self._assert_extracted_policy_helper(helper, raw, {})
+
+        dependency_helper = "scripts/ci/current_rust_policy_dependency_v2.py"
+        dependency_raw = (ROOT / dependency_helper).read_bytes()
+        self._assert_current_policy_dependency_source(dependency_raw, source_inputs)
+        with self.assertRaises(AssertionError):
+            self._assert_current_policy_dependency_source(dependency_raw, {})
+        changed = dependency_raw.replace(b"selected_serde(root)\n", b"None\n", 1)
+        self.assertNotEqual(changed, dependency_raw)
+        with self.assertRaises(AssertionError):
+            self._assert_current_policy_dependency_source(
+                changed, {dependency_helper: hashlib.sha256(changed).hexdigest()})
+
+        self.assertNotEqual((ROOT / CORE_RUST_PREP).read_bytes(), (ROOT / STATE_RUST_PREP).read_bytes())
+        # Bind the new current staged admission tests and exact profile shell
+        # helper as real source bytes; keep all historical policy pins above.
+        for helper in ("scripts/ci/test_node_authenticated_ingress_ready_ci.py",
+                       "scripts/ci/native_all_features_profiles.sh"):
+            self.assertEqual(source_inputs.get(helper),
+                             hashlib.sha256((ROOT / helper).read_bytes()).hexdigest(),
+                             "Current auth qualification input must be explicitly source-bound")
 
 
 if __name__ == "__main__":

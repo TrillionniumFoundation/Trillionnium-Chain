@@ -304,6 +304,8 @@ RUNTIME_MARGIN_MODULES = {
         "test_node_resource_profile",
         "test_node_resource_request",
         "test_node_resource_snapshot_fold",
+        "test_node_resource_snapshot_fold_live_pair_current_v2",
+        "test_node_resource_snapshot_historical_source_v2",
         "test_node_resource_vector",
         "test_node_settings",
         "test_node_settings_memory",
@@ -408,11 +410,25 @@ def same(left, right):
     return canonical(left) == canonical(right)
 
 
+def worker_owner_identifiers(root, identifiers):
+    from hia.tests.worker_history_roster_v1 import worker_owner_identifiers as current
+    return current(root, identifiers)
+
+
+def worker_owner_entry_modules(root, identifiers):
+    from hia.tests.worker_history_roster_v1 import worker_owner_entry_modules as current
+    return current(root, identifiers)
+
+
 def group_for(identifier, plan=LEGACY_PLAN):
     groups_for(plan)
     need(type(identifier) is str and identifier.startswith("hia.tests.")
          and all(part.isidentifier() for part in identifier.split(".")),
          "Noncanonical component test identity")
+    from hia.tests.worker_history_roster_v1 import historical_partition_identity as worker_identity
+    historical_worker = worker_identity(identifier)
+    if historical_worker is not None:
+        return group_for(historical_worker, plan)
     from hia.tools.node_history_binding_current_route_v2 import historical_partition_identity
     prior=historical_partition_identity(identifier)
     if prior is not None:
@@ -595,14 +611,29 @@ def descriptor(identifiers, group, plan=LEGACY_PLAN):
 
 
 def flatten(suite):
+    need(isinstance(suite, unittest.TestSuite), "Unexpected discovered suite object")
+    if type(suite) is not unittest.TestSuite:
+        from hia.tests.worker_history_partition_v1 import expand_verified_suite
+        yield from expand_verified_suite(suite)
+        return
+    observed = 0
     for item in suite:
         if isinstance(item, unittest.TestSuite):
-            yield from flatten(item)
+            for case in flatten(item):
+                observed += 1
+                yield case
         else:
             need(isinstance(item, unittest.TestCase), "Unexpected discovered test object")
             need(type(item).__module__ != "unittest.loader",
                  "Failed test import cannot be removed by partitioning")
+            count = item.countTestCases()
+            need(type(count) is int and count == 1,
+                 "Discovered case denominator differs from its identity")
+            observed += 1
             yield item
+    declared = suite.countTestCases()
+    need(type(declared) is int and declared == observed,
+         "Discovered suite denominator differs from its actual identities")
 
 
 def select_suite(suite, group="all", plan=LEGACY_PLAN):

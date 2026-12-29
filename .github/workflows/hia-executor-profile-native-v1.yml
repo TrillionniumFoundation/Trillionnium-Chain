@@ -1,0 +1,229 @@
+name: HIA ordinary executor Profile50
+on:
+  push:
+    branches: [feature/chain-hia-native]
+    paths:
+      - .github/workflows/hia-executor-profile-native-v1.yml
+      - hia/**
+      - trillionnium/**
+      - config/**
+      - scripts/ci/**
+      - scripts/project-preflight.sh
+      - docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md
+      - rust-toolchain.toml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hia-executor-profile-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  ordinary-profile:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      RUSTUP_TOOLCHAIN: "1.95.0"
+      CARGO_BUILD_JOBS: "2"
+      LC_ALL: C
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Bind committed source and exact compiler
+        run: |
+          set -euo pipefail
+          umask 022
+          evidence="$RUNNER_TEMP/executor-profile-observations"
+          hia_cargo_home="$RUNNER_TEMP/executor-profile-cargo"
+          mkdir -p "$evidence" "$hia_cargo_home"
+          printf 'CARGO_HOME=%s\n' "$hia_cargo_home" >> "$GITHUB_ENV"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(uname -sm)" = "Linux x86_64"
+          git switch --create feature/chain-hia-profile-check "$GITHUB_SHA"
+          bash scripts/project-preflight.sh > "$evidence/preflight.stdout.raw" 2> "$evidence/preflight.stderr.raw"
+          rustup toolchain install 1.95.0 --profile minimal --component clippy --component rustfmt
+          hia_rustc="$(rustup which --toolchain 1.95.0 rustc)"
+          test -x "$hia_rustc"
+          printf 'RUSTC=%s\n' "$hia_rustc" >> "$GITHUB_ENV"
+          printf '%s\n' "$(dirname "$hia_rustc")" >> "$GITHUB_PATH"
+          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          printf 'HIA_NATIVE_COMPILER=%s/executor-profile-bootstrap/native-compiler\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'HIA_NATIVE_COMPILER_SHA256=87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54\n' >> "$GITHUB_ENV"
+          "$hia_rustc" --version --verbose > "$evidence/rust-version.txt"
+          git rev-parse HEAD HEAD^{tree} > "$evidence/committed-source.txt"
+      - name: Reproduce the pinned native compiler
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/executor-profile-observations"
+          set +e
+          python3 -B hia/tools/bootstrap.py --output "$RUNNER_TEMP/executor-profile-bootstrap" \
+            > "$evidence/bootstrap.stdout.raw" 2> "$evidence/bootstrap.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$evidence/bootstrap.exit-code"
+          test "$result" -eq 0
+      - name: Fetch the exact locked dependency graph
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/executor-profile-observations"
+          set +e
+          cargo fetch --locked --manifest-path trillionnium/Cargo.toml \
+            > "$evidence/fetch.stdout.raw" 2> "$evidence/fetch.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$evidence/fetch.exit-code"
+          test "$result" -eq 0
+      - name: Execute original differential and six native ABI consumers
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/executor-profile-observations"
+          set +e
+          python3 -B -m hia.platform.executor_profile_native_v1.qualify \
+            --output "$evidence/standalone" \
+            > "$evidence/standalone.stdout.raw" 2> "$evidence/standalone.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$evidence/standalone.exit-code"
+          cat "$evidence/standalone.stdout.raw" "$evidence/standalone.stderr.raw"
+          test "$result" -eq 0
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=all)"
+      - name: Execute fifty ordinary methods under all four Rust configurations
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/executor-profile-observations"
+          set +e
+          python3 -B -m hia.platform.executor_profile_native_v1.qualify_ordinary \
+            --output "$evidence/ordinary" \
+            > "$evidence/ordinary.stdout.raw" 2> "$evidence/ordinary.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$evidence/ordinary.exit-code"
+          cat "$evidence/ordinary.stdout.raw" "$evidence/ordinary.stderr.raw"
+          test "$result" -eq 0
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=all)"
+      - name: Execute four actual Bench CLI images and 252 profile cases
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/executor-profile-observations"
+          set +e
+          python3 -B -m hia.platform.executor_profile_native_v1.qualify_bench \
+            --output "$evidence/bench-cli" \
+            > "$evidence/bench-cli.stdout.raw" 2> "$evidence/bench-cli.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$evidence/bench-cli.exit-code"
+          cat "$evidence/bench-cli.stdout.raw" "$evidence/bench-cli.stderr.raw"
+          test "$result" -eq 0
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=all)"
+      - name: Retain the actual native and ordinary Profile images
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import stat
+
+          evidence = Path(os.environ["RUNNER_TEMP"]) / "executor-profile-observations"
+          evidence.mkdir(exist_ok=True)
+          selected = {}
+          reports = []
+          for phase in ("standalone", "ordinary"):
+              report = evidence / phase / "result.json"
+              if not report.is_file():
+                  continue
+              raw = report.read_bytes()
+              value = json.loads(raw)
+              reports.append({"phase": phase, "status": value.get("status"),
+                              "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()})
+              previous = len(selected)
+              def collect(node):
+                  if isinstance(node, dict):
+                      required = {"path", "bytes", "sha256", "complete_native_text",
+                                  "exact_occurrences", "rx", "nx_stack", "relro", "bind_now"}
+                      if required <= node.keys():
+                          assert node["exact_occurrences"] == 1
+                          assert all(node[k] is True for k in ("rx", "nx_stack", "relro", "bind_now"))
+                          path = Path(node["path"])
+                          assert path.resolve(strict=True) == path and path.is_relative_to(evidence / phase)
+                          entry = {k: node[k] for k in required}
+                          assert str(path) not in selected or selected[str(path)] == entry
+                          selected[str(path)] = entry
+                      for child in node.values():
+                          collect(child)
+                  elif isinstance(node, list):
+                      for child in node:
+                          collect(child)
+              collect(value)
+              if phase == "standalone" and "actual_consumer_count" in value:
+                  assert value["actual_consumer_count"] == len(selected) - previous == 6
+              if phase == "ordinary" and value.get("ordinary_executor_selected") is True:
+                  assert value["actual_configurations"] == 4 and len(selected) - previous == 8
+          assert len(selected) <= 14
+          destination = evidence / "qualified-executables"
+          destination.mkdir(exist_ok=True)
+          retained = []
+          for index, (name, entry) in enumerate(sorted(selected.items())):
+              path = Path(name)
+              before = path.lstat()
+              assert stat.S_ISREG(before.st_mode) and before.st_nlink == 1
+              assert 0 < before.st_size <= 64 * 1024 * 1024
+              data = path.read_bytes()
+              after = path.lstat()
+              key = lambda s: (s.st_dev, s.st_ino, s.st_mode, s.st_nlink,
+                               s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+              assert key(before) == key(after)
+              digest = hashlib.sha256(data).hexdigest()
+              assert len(data) == entry["bytes"] and digest == entry["sha256"]
+              saved = destination / (str(index) + "-" + digest + ".elf")
+              with saved.open("xb") as stream:
+                  stream.write(data)
+              saved.chmod(0o644)
+              retained.append({"path": saved.name, "original_path": name,
+                               "bytes": len(data), "sha256": digest,
+                               "complete_native_text": entry["complete_native_text"]})
+          (destination / "manifest.json").write_text(
+              json.dumps({"reports": reports, "images": retained}, sort_keys=True, indent=2) + "\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ordinary-executor-profile-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/executor-profile-observations/
+            !${{ runner.temp }}/executor-profile-observations/standalone/cargo-original/
+            !${{ runner.temp }}/executor-profile-observations/ordinary/cargo-original/
+            !${{ runner.temp }}/executor-profile-observations/ordinary/cargo-debug/
+            !${{ runner.temp }}/executor-profile-observations/ordinary/cargo-debug-wrapping/
+            !${{ runner.temp }}/executor-profile-observations/ordinary/cargo-release/
+            !${{ runner.temp }}/executor-profile-observations/ordinary/cargo-release-checked/
+            !${{ runner.temp }}/executor-profile-observations/ordinary/cargo-default/
+            !${{ runner.temp }}/executor-profile-observations/ordinary/cargo-profile-only/
+            !${{ runner.temp }}/executor-profile-observations/ordinary/cargo-refusal-*/
+            !${{ runner.temp }}/executor-profile-observations/bench-cli/cargo-default/
+            !${{ runner.temp }}/executor-profile-observations/bench-cli/cargo-profile-only/
+            !${{ runner.temp }}/executor-profile-observations/bench-cli/cargo-schedule-only/
+            !${{ runner.temp }}/executor-profile-observations/bench-cli/cargo-both/
+          if-no-files-found: error
+          retention-days: 7

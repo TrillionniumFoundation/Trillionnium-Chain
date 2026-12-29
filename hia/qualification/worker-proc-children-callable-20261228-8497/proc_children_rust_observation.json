@@ -1,0 +1,241 @@
+{
+  "abi_fault_cases": 10,
+  "actual_original_loop": true,
+  "actual_standard_error_details_equal": true,
+  "archive": {
+    "bytes": 55030,
+    "sha256": "6ac2935e5cd07495d191b5299415db355dc1ca2c754c15a731da3ec067be04a5"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "name": "rustc-version",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 36,
+        "sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148"
+      }
+    },
+    {
+      "argv": [
+        "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-Dwarnings",
+        "/home/alex/chain-proc-children-callable-849732b02e3e-r1/caller.rs",
+        "-L",
+        "/home/alex/chain-proc-children-callable-849732b02e3e-r1",
+        "-l",
+        "static=trnm_worker_proc_children_hia",
+        "-o",
+        "/home/alex/chain-proc-children-callable-849732b02e3e-r1/rust-caller"
+      ],
+      "exit_code": 0,
+      "name": "compile-native-caller",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-DTRNM_PROC_CHILDREN_FAULT_PROVIDER",
+        "-I",
+        "/home/alex/chain-proc-children-callable-849732b02e3e-r1",
+        "-c",
+        "/home/alex/chain-proc-children-callable-849732b02e3e-r1/c_worker_proc_children_callable.c",
+        "-o",
+        "/home/alex/chain-proc-children-callable-849732b02e3e-r1/children_faults.o"
+      ],
+      "exit_code": 0,
+      "name": "compile-fault-provider",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-Dwarnings",
+        "/home/alex/chain-proc-children-callable-849732b02e3e-r1/caller.rs",
+        "-C",
+        "link-arg=/home/alex/chain-proc-children-callable-849732b02e3e-r1/children_faults.o",
+        "-o",
+        "/home/alex/chain-proc-children-callable-849732b02e3e-r1/rust-fault-caller"
+      ],
+      "exit_code": 0,
+      "name": "compile-fault-caller",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-callable-849732b02e3e-r1/rust-caller",
+        "original"
+      ],
+      "exit_code": 0,
+      "name": "corpus-original",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1357201,
+        "sha256": "01a25023482bd414d4701881edffe133fe138ad2df9c15388efcdb39831d6788"
+      }
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-callable-849732b02e3e-r1/rust-caller",
+        "native"
+      ],
+      "exit_code": 0,
+      "name": "corpus-native",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1357201,
+        "sha256": "01a25023482bd414d4701881edffe133fe138ad2df9c15388efcdb39831d6788"
+      }
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-callable-849732b02e3e-r1/rust-caller",
+        "original"
+      ],
+      "exit_code": 0,
+      "name": "physical-original",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 116,
+        "sha256": "8a458cdaa55c1cfc562afbfd7837d6a753f54694ea05822cf68291c06856e02d"
+      }
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-callable-849732b02e3e-r1/rust-caller",
+        "native"
+      ],
+      "exit_code": 0,
+      "name": "physical-native",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 116,
+        "sha256": "8a458cdaa55c1cfc562afbfd7837d6a753f54694ea05822cf68291c06856e02d"
+      }
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-callable-849732b02e3e-r1/rust-caller",
+        "native"
+      ],
+      "exit_code": 0,
+      "name": "native-input-bound",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 168,
+        "sha256": "59b485fccb85b6a13f97455c22be16292aab91a2af86447febae5e368702a225"
+      }
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-callable-849732b02e3e-r1/rust-fault-caller",
+        "native"
+      ],
+      "exit_code": 0,
+      "name": "native-abi-faults",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 990,
+        "sha256": "ef4f16495cbca177a37058732cccd8c1151f03657682a48c3c162c55290dd431"
+      }
+    }
+  ],
+  "corpus_cases": 189,
+  "input_extent_cases": 2,
+  "ordinary_worker_selected": false,
+  "physical_cases": 3,
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "schema": "trnm.worker-proc-children-callable-rust-observation.v1",
+  "sources": {
+    "binding.rs": {
+      "bytes": 3669,
+      "sha256": "f2ef62e96cd49e820a9f97696b150aaf66aa0e3430623ea07835b96b13837fb6"
+    },
+    "c_worker_proc_children_callable.c": {
+      "bytes": 7318,
+      "sha256": "7d7b666c4ca90329393e496abbb575032340567b33b9f6d4e29dbb5127dbe7e9"
+    },
+    "caller.rs": {
+      "bytes": 6978,
+      "sha256": "045af8f48827fa744682d30f6c17914efd1ec5fdc7db68efff9e03507dd90070"
+    },
+    "corpus.frames": {
+      "bytes": 5333480,
+      "sha256": "c997e78969103e94761e39aed46f1f903eb9b0114ae6ce9d5f7388157bf1df94"
+    },
+    "corpus.json": {
+      "bytes": 25453,
+      "sha256": "80bda909334b820e9105a3a5fbd93bdb2cad129f57ee2c1a1b9ca99d4da59e90"
+    },
+    "libtrnm_worker_proc_children_hia.a": {
+      "bytes": 55030,
+      "sha256": "6ac2935e5cd07495d191b5299415db355dc1ca2c754c15a731da3ec067be04a5"
+    },
+    "static-build.json": {
+      "bytes": 9001,
+      "sha256": "30a04efe8a2451c728dc61f4b1605975c0ac6eaf30ba23ba587928712f82353c"
+    },
+    "validate.py": {
+      "bytes": 6347,
+      "sha256": "6baae8a3094cbbf6eae9a101126cd63dfd2d1565c06ff36a10a51da340fe127c"
+    },
+    "worker_proc_children.h": {
+      "bytes": 649,
+      "sha256": "4efdaf88ced0db14c1e152cff32cef6f07dd83efff86dd4de4091d64709d29d0"
+    }
+  },
+  "status": "PASS",
+  "whole_worker_qualified": false
+}

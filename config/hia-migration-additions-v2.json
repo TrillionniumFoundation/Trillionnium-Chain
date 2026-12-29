@@ -883,6 +883,15 @@
       "trillionnium/crates/trnm-executor/src/schedule_native.rs",
       "trillionnium/crates/trnm-executor/native/executor_schedule_selfhost.manifest",
       "trillionnium/crates/trnm-executor/native/executor_schedule_selfhost.hex"
+    ],
+    "worker-agent/proc-children": [
+      "hia/platform/worker_proc_children_callable_v1/CONTRACT.md",
+      "hia/platform/worker_proc_children_callable_v1/static_build.py",
+      "hia/platform/worker_proc_children_callable_v1/binding.rs",
+      "hia/platform/worker_proc_children_callable_v1/worker_proc_children.h",
+      "hia/tests/test_worker_proc_children_callable.py",
+      "hia/tests/c_worker_proc_children_callable.c",
+      "hia/tests/rust_worker_proc_children_callable.rs"
     ]
   },
   "native_foundations": [
@@ -5132,6 +5141,56 @@
         "trillionnium/crates/trnm-pon-node/tests/pool_mining.rs",
         "trillionnium/crates/trnm-pon-node/tests/public_pool_cli.rs",
         "trillionnium/crates/trnm-pon-node/tests/public_pool_v3.rs"
+      ]
+    },
+    {
+      "id": "executor/profile-native-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Fifty ordinary public GroupingProfile derived methods through the pinned 48-function Selfhost byte ABI. HIA owns complete integer and binary64 metric evaluation, including signed wrapping entropy and the recorded GNU-FMA logarithm compatibility path. The ordinary Rust boundary retains public fields, signatures, and the crate's actual checked/wrapping overflow setting. Qualified on the recorded Linux x86_64 glibc 2.43, libm identity and round mode; other math environments need independent actual qualification. Four actual Cargo configurations and complete original-source parity are separate from standalone six-consumer ABI evidence. Ordinary Bench selection, cross-target activation, whole-chain completion and package retirement remain separate.",
+      "sources": [
+        "hia/src/executor/profile.hepta"
+      ],
+      "tests": [
+        "hia/platform/executor_profile_native_v1/README.md",
+        "hia/platform/executor_profile_native_v1/abi.h",
+        "hia/platform/executor_profile_native_v1/bridge.rs",
+        "hia/platform/executor_profile_native_v1/build.py",
+        "hia/platform/executor_profile_native_v1/c_consumer.c",
+        "hia/platform/executor_profile_native_v1/log-compat-origin.json",
+        "hia/platform/executor_profile_native_v1/oracle.rs",
+        "hia/platform/executor_profile_native_v1/original_oracle.py",
+        "hia/platform/executor_profile_native_v1/publish.py",
+        "hia/platform/executor_profile_native_v1/qualify.py",
+        "hia/platform/executor_profile_native_v1/qualify_ordinary.py",
+        "hia/platform/executor_profile_native_v1/rust_consumer.rs",
+        "hia/platform/executor_profile_native_v1/upstream-log-MIT.txt",
+        "hia/tests/test_executor_profile_native.py",
+        "hia/tests/test_executor_profile_native_publication.py",
+        "hia/tests/test_migration_external_executor_profile_witness_paths.py",
+        "trillionnium/crates/trnm-executor/Cargo.toml",
+        "trillionnium/crates/trnm-executor/build.rs",
+        "trillionnium/crates/trnm-executor/build_profile_native.rs",
+        "trillionnium/crates/trnm-executor/native/executor_profile_selfhost.hex",
+        "trillionnium/crates/trnm-executor/native/executor_profile_selfhost.manifest",
+        "trillionnium/crates/trnm-executor/src/lib.rs",
+        "trillionnium/crates/trnm-executor/src/profile_native.rs"
+      ]
+    },
+    {
+      "id": "bench/packed-construction-native-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Explicit source-bound Linux x86-64 packed constructor that reconstructs the original adapter and nine runtime machine components. Preserves the eleven original bmp_emit helpers and tr_put, with bounded frame validation and expansion. Standalone constructor qualification and complete Bench differential execution retain their own source intervals and records.",
+      "sources": [
+        "hia/platform/bench_packed_v1/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/bench_packed_v1/CONTRACT.md",
+        "hia/platform/bench_packed_v1/build.py",
+        "hia/tests/test_bench_packed_construction.py",
+        "hia/tests/test_bench_reader_high_water.py",
+        "hia/tools/bench_packed_evidence_v2.py"
       ]
     }
   ],

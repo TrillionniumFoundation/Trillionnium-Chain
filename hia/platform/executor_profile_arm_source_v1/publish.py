@@ -1,0 +1,236 @@
+"""Complete nine-carrier ARM source envelopes for the Profile epoch.
+
+All nine carriers receive a new envelope. Original native receipts and C1
+machine bytes remain intact; no preserved-six shortcut is used.
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import os
+from pathlib import Path
+import platform
+import sys
+import traceback
+
+from hia.platform.executor_profile_source_v1 import publish as core
+from hia.platform.executor_schedule_arm_source_v1 import publish as retained
+
+ROOT = core.ROOT
+PREFIX = "hia/platform/executor_profile_arm_source_v1/"
+SELF = PREFIX + "publish.py"
+OWN = (SELF, PREFIX + "README.md", "hia/tests/test_executor_profile_arm_source_publication.py")
+LOADED = Path(__file__).read_bytes()
+ARM = retained.arm
+OUTPUTS = ARM.OUTPUTS
+need, encoded, identity = core.need, core.encoded, core.identity
+
+
+def snapshot(root, head, baseline_root):
+    root = Path(root)
+    need(Path(__file__).resolve() == root / SELF, "ARM epoch publisher loaded outside current root")
+    view = core.admission(root, head, baseline_root, SELF, LOADED)
+    baseline = core.baseline_snapshot("arm", baseline_root)
+    need(set(baseline["verification"]["outputs"]) == set(OUTPUTS), "complete genuine C1 ARM roster required")
+    selected = core.current_inputs(root)
+    extra = core.extra_names(root, selected) | set(OWN)
+    extra = set(core.closed_names(root, extra, OUTPUTS))
+    names = core.closed_names(root, set(baseline["verification"]["sources"]) | extra, OUTPUTS)
+    captured = core.capture(root, names)
+    core.committed_files(root, head, captured)
+    for publication in selected.values():
+        need(all(captured[name] == row for name, row in publication["captured"].items()),
+             "current caller changed during complete ARM source capture")
+    need(not any(name.startswith(ARM.NODE_NATIVE) for name in captured),
+         "Node publication cannot be an ARM production input")
+    return view, baseline, captured, extra
+
+
+def render_files(baseline, captured, extra):
+    group_sources = core.portable(captured)
+    files = {name: baseline["captured"][name][0] for name in OUTPUTS}
+    seen = set()
+    for carrier in ARM.ORDER:
+        prefix, manifest_leaf, archive_leaf, binding_leaf, *scripts = ARM.PROFILES[carrier]
+        manifest = prefix + manifest_leaf
+        before_raw = baseline["captured"][manifest][0]
+        before = core.canonical_json(before_raw)
+        projected = copy.deepcopy(before)
+        source_names = set(before["sources"]) | set(extra)
+        sources, dependencies, projected_sources = {}, {}, {}
+        for name in sorted(source_names):
+            core.relative(name)
+            if name in OUTPUTS:
+                need(name in seen, "generated ARM input must precede its actual consumer")
+                body, mode = files[name], baseline["captured"][name][1]["mode"]
+                row = {**identity(body), "mode": mode}
+                dependencies[name] = row
+            else:
+                need(name in captured, "uncaptured current ARM source")
+                body, record = captured[name]; mode = record["mode"]
+                row = group_sources[name]
+            sources[name] = row
+            projected_sources[name] = ARM.source_row(carrier, body, mode)
+        projected["sources"] = projected_sources
+        if carrier == "log":
+            ack_prefix, ack_leaf, unused_archive, unused_binding, *unused_scripts = ARM.PROFILES["ack"]
+            ack_name = ack_prefix + ack_leaf
+            ack_before = core.canonical_json(baseline["captured"][ack_name][0])
+            projected["shared_ack"].update(
+                manifest=identity(files[ack_name]), archive=ack_before["archive"],
+                reader=ack_before["reader"], linker_script=ack_before["linker_script"])
+            dependencies[ack_name] = {**identity(files[ack_name]), "mode": 0o644}
+        native_names = {prefix + archive_leaf, *(prefix + name for name in scripts)}
+        native = {name: {**identity(files[name]), "mode": baseline["captured"][name][1]["mode"]}
+                  for name in sorted(native_names)}
+        value = core.envelope(
+            "arm", carrier, core.manifest_reference(baseline, manifest), sources, group_sources,
+            native, dependencies, {"path": SELF, **group_sources[SELF]})
+        raw, projection_raw = encoded(value), encoded(projected)
+        typed = ARM.typed(carrier, projected, projection_raw, files)
+        files[manifest] = raw
+        files[prefix + binding_leaf] = core.header(core.manifest_constants(typed, projection_raw, raw), SELF)
+        seen.update(prefix + leaf for leaf in ARM.PROFILES[carrier][1:])
+    need(set(files) == set(OUTPUTS) and len(files) == 30 and len(ARM.ORDER) == 9,
+         "complete nine-carrier thirty-file ARM publication required")
+    for name in files:
+        if name.endswith((".hex", ".ld")):
+            need(files[name] == baseline["captured"][name][0], "current ARM machine bytes changed")
+    return files
+
+
+def verify_existing(root, head, baseline_root):
+    root = Path(root)
+    view, baseline, captured, extra = snapshot(root, head, baseline_root)
+    observed = core.capture(root, OUTPUTS)
+    expected = render_files(baseline, captured, extra)
+    need(all(raw == expected[name] and row["mode"] == baseline["captured"][name][1]["mode"] == 0o644
+             for name, (raw, row) in observed.items()),
+         "current ARM envelope, generated dependency, archive or typed binding differs")
+    core.committed_files(root, head, observed)
+    core.unchanged(root, captured); core.unchanged(root, observed); core.baseline_unchanged(baseline)
+    core.history.verify_view(root, head, baseline_root, view)
+    return {
+        "sources": core.identities(core.portable(captured)),
+        "source_modes": {name: row["mode"] for name, row in core.portable(captured).items()},
+        "outputs": core.identities(core.portable(observed)),
+        "output_modes": {name: row["mode"] for name, row in core.portable(observed).items()},
+        "carrier_count": 9, "file_count": 30, "regenerated_source_envelopes": list(ARM.ORDER),
+        "preserved_old_source_envelopes": 0, "source_epoch": core.history.CONTRACT_IDENTITY,
+        "ordinary_current_arm_worker_executed": False,
+        "profile_aarch64_implementation_qualified": False, "whole_chain_native": False,
+        "native_execution_repeated_by_this_verifier": False,
+        "committed_sources_verified": True, "committed_outputs_verified": True,
+    }
+
+
+def build(root, head, baseline_root, output, compiler, rust_bin, platform_object, journal_image,
+          *, workers=2, install=False):
+    root = core.history.canonical_root(root); baseline_root = core.history.canonical_root(baseline_root)
+    need(platform.system() == "Linux" and platform.machine() == "aarch64",
+         "actual native Linux AArch64 production required")
+    need(type(workers) is int and workers in (1, 2), "one or two original native ARM workers required")
+    output = core.fresh(output, root, baseline_root)
+    report = {
+        "schema": "trnm.executor-profile-current-arm-publication.v1", "status": "FAIL", "installed": False,
+        "ordinary_current_arm_worker_executed": False, "profile_aarch64_implementation_qualified": False,
+        "whole_chain_native": False, "production_activation": False, "current_native_emission_claimed": False,
+    }
+    try:
+        view, baseline, captured, extra = snapshot(root, head, baseline_root)
+        previous = core.capture(root, OUTPUTS)
+        compiler, rust_bin, platform_object, journal_image = (
+            Path(path).resolve(strict=True) for path in (compiler, rust_bin, platform_object, journal_image))
+        platform_before = core.read(platform_object.parent, platform_object.name)
+        journal_before = core.read(journal_image.parent, journal_image.name)
+        need(identity(platform_before[0]) == ARM.task_owner.PLATFORM
+             and identity(journal_before[0]) == ARM.task_owner.JOURNAL,
+             "exact genuine Task platform and journal fixtures required")
+        core.put(output, "source-contract.json", encoded(view))
+        core.put(output, "current-inputs.json", encoded({name: row for name, (_, row) in captured.items()}))
+        core.put(output, "baseline-inputs.json",
+                 encoded({name: row for name, (_, row) in baseline["captured"].items()}))
+        environment = dict(os.environ, PATH=str(rust_bin) + ":/usr/bin:/bin",
+                           PYTHONDONTWRITEBYTECODE="1", LC_ALL="C", CARGO_BUILD_JOBS="2",
+                           CARGO_NET_OFFLINE="true")
+        environment.pop("PYTHONPATH", None); environment.pop("PYTHONHOME", None)
+        native = output / "genuine-c1-native-nine"
+        program = (
+            "import pathlib,sys; sys.path.insert(0,sys.argv[1]); "
+            "from hia.platform.worker_proc_arm_source_v1 import publish as p; "
+            "assert pathlib.Path(p.__file__).resolve()==pathlib.Path(sys.argv[1])/"
+            "'hia/platform/worker_proc_arm_source_v1/publish.py'; "
+            "p.build(pathlib.Path(sys.argv[2]),pathlib.Path(sys.argv[3]),pathlib.Path(sys.argv[4]),"
+            "pathlib.Path(sys.argv[5]),pathlib.Path(sys.argv[6]),workers=int(sys.argv[7]),install=False)"
+        )
+        command, unused = core.command(output, "genuine-c1-nine-arm",
+            [sys.executable, "-I", "-B", "-c", program, baseline_root, native, compiler, rust_bin,
+             platform_object, journal_image, workers], cwd=baseline_root,
+            environment=environment, timeout=14400)
+        native_raw, unused = core.read(native, "result.json")
+        result = core.canonical_json(native_raw)
+        need(result["status"] == "NINE_ARM_CARRIERS_PRODUCED_WITH_EXACT_PROC_SOURCE_TRANSITION"
+             and result["installed"] is False and result["carrier_count"] == 9 and result["file_count"] == 30
+             and result["nine_fresh_native_reports"] is True and result["source_interval_unchanged"] is True
+             and result["original_producers_or_readers_changed"] is False
+             and result["native_archive_bytes_unchanged"] is True and set(result["files"]) == set(OUTPUTS),
+             "all nine genuine native ARM carriers and retained original refusal gates required")
+        produced = core.capture(native / "publication", OUTPUTS)
+        need(core.identities(core.portable(produced)) == result["files"],
+             "actual full-nine native production readback differs")
+        for name in produced:
+            if name.endswith((".hex", ".ld")):
+                need(produced[name][0] == baseline["captured"][name][0],
+                     "fresh complete ARM native file differs from genuine C1")
+        core.baseline_unchanged(baseline); core.unchanged(root, captured); core.unchanged(root, previous)
+        core.history.verify_view(root, head, baseline_root, view)
+        need(core.read(platform_object.parent, platform_object.name) == platform_before
+             and core.read(journal_image.parent, journal_image.name) == journal_before,
+             "Task native fixtures changed during actual production")
+        files = render_files(baseline, captured, extra)
+        for name, raw in files.items():
+            core.put(output / "publication", name, raw, 0o644)
+        if install:
+            verified = core.install_files(root, files, previous, captured,
+                                          lambda: core._candidate_readback(root, files, baseline, captured))
+            need(verified["outputs"] == {name: identity(raw) for name, raw in files.items()},
+                 "complete current nine-carrier transactional verification differs")
+        core.unchanged(root, captured); core.baseline_unchanged(baseline)
+        core.history.verify_view(root, head, baseline_root, view)
+        report.update(
+            status="NINE_GENUINE_NATIVE_ARM_ARCHIVES_CURRENT_PROFILE_SOURCES_BOUND", installed=install,
+            actual_emitted_carriers=9, complete_file_count=30, source_count=len(captured),
+            source_map=core.portable(captured), source_interval_unchanged=True, baseline_interval_unchanged=True,
+            committed_sources_verified=True, committed_outputs_verified=False,
+            files={name: identity(raw) for name, raw in sorted(files.items())},
+            genuine_c1_native_production={"path": str(native / "result.json"), **identity(native_raw)},
+            command=command, actual_native_metadata_retained_external=True,
+            published_native_manifest_origin="actual committed C1",
+            source_epoch=core.history.CONTRACT_IDENTITY,
+        )
+        return report
+    except BaseException:
+        report["error"] = traceback.format_exc()
+        raise
+    finally:
+        core.put(output, "result.json", encoded(report))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("root", "baseline-root", "output", "compiler", "rust-bin", "platform-object", "journal-image"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--head", required=True)
+    parser.add_argument("--workers", type=int, choices=(1, 2), default=2)
+    parser.add_argument("--install", action="store_true")
+    args = parser.parse_args()
+    result = build(args.root, args.head, args.baseline_root, args.output, args.compiler,
+                   args.rust_bin, args.platform_object, args.journal_image,
+                   workers=args.workers, install=args.install)
+    print(json.dumps({"status": result["status"], "files": result["complete_file_count"],
+                      "sources": result["source_count"], "installed": result["installed"]}))
+
+
+if __name__ == "__main__":
+    main()

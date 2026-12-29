@@ -184,7 +184,9 @@ class BenchEnvironmentTests(unittest.TestCase):
         env = clean_environment()
         env["TRNM_EXECUTOR_SOURCE"] = str(EXECUTOR)
         command = ["rustc", "--edition=2021", "--deny=warnings", str(REFERENCE), "-o", str(cls.original),
-                   "--extern", "trnm_types=" + str(types), "-L", "dependency=" + str(types.parent)]
+                   "--extern", "trnm_types=" + str(types)]
+        for directory in cls.bench_identity["dependency_search_paths"]:
+            command += ["-L", "dependency=" + directory]
         result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, timeout=90)
         (cls.directory / "environment-rustc.stdout.raw").write_bytes(result.stdout)
         (cls.directory / "environment-rustc.stderr.raw").write_bytes(result.stderr)
