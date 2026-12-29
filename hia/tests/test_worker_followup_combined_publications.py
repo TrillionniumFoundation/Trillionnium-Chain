@@ -1,0 +1,368 @@
+"""Combined roots and retained native production controls; no native qualification."""
+from __future__ import annotations
+import ast,copy,hashlib,json,os,re,shutil,subprocess,tempfile,types,unittest
+from pathlib import Path
+from hia.platform.executor_profile_source_v1 import publish as original_core
+from hia.platform.node_integrated_source_v4 import publish as original_node
+ROOT=Path(__file__).resolve().parents[2]
+PREFIX="hia/platform/worker_followup_combined_profile_source_v1/"
+OLD_PREFIX="hia/platform/worker_subreaper_merged_profile_source_v1/"
+D_HEAD="73dd84052af66917fa35d9e193fc95a748272200"
+D_TREE="38c23052dad9aa621c67b777946bfa5b6c8c141f"
+BRANCHES=("bounded_root","arm_child_root","subreaper_parent_root","node_parent_root")
+def encoded(v):return (json.dumps(v,sort_keys=True,indent=2,allow_nan=False)+"\n").encode()
+def need(ok,message):
+ if not ok:raise ValueError(message)
+def identity(raw):return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+def functions(raw):return {n.name:n for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef)}
+def source(name):return (ROOT/PREFIX/name).read_bytes()
+def old_source(name):
+ root=Path(os.environ.get("HIA_COMBINED_NATIVE_ORIGINAL_ROOT",str(ROOT)))
+ env={k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
+ env.update(GIT_NO_REPLACE_OBJECTS="1",GIT_NO_LAZY_FETCH="1",GIT_OPTIONAL_LOCKS="0",GIT_TERMINAL_PROMPT="0")
+ def git(*args):return subprocess.run(["git","--no-replace-objects","--no-lazy-fetch","-C",str(root),*args],env=env,capture_output=True,check=True,timeout=60).stdout
+ need(git("rev-parse",D_HEAD+"^{tree}").decode().strip()==D_TREE,"actual original D tree")
+ return git("show",D_HEAD+":"+OLD_PREFIX+name)
+def definitions(name,extra=None):
+ path=ROOT/PREFIX/name
+ scope={"__file__":str(path),"__name__":"finite_combined_control","Path":Path,
+        "json":json,"copy":copy,"need":need,"identity":identity,"encoded":encoded,
+        "ROOT":ROOT,"PREFIX":PREFIX,"SELF":PREFIX+name}
+ scope.update(extra or {})
+ exec(compile(ast.Module(body=list(functions(path.read_bytes()).values()),type_ignores=[]),str(path),"exec",dont_inherit=True),scope)
+ return scope
+def history_fixture():
+ path=Path(os.environ.get("HIA_COMBINED_HISTORY_SOURCE",str(ROOT/PREFIX/"source_history.py")))
+ fs=functions(path.read_bytes());names=("canonical","independent_roots","execution_binding","contract_binding","verify_record")
+ scope={"Path":Path,"copy":copy,"re":re,"os":os,"need":need,"encoded":encoded,
+ "HISTORICAL_ORDER":("baseline","source_parent","incoming","publication_parent","subreaper"),"ROLE_ORDER":("T","S","D","N")}
+ exec(compile(ast.Module(body=[fs[n] for n in names],type_ignores=[]),str(path),"exec",dont_inherit=True),scope)
+ scope.update(VIEW_SCHEMA="fixture-view",CONTRACT_IDENTITY=identity(b"fixture-contract"),
+  ANCHORS={"D":{"commit":D_HEAD,"tree":D_TREE}},
+  CALLERS=tuple("trillionnium/crates/trnm-worker-agent/"+n for n in ("Cargo.toml","build.rs","src/command_runtime_exec.rs")))
+ return scope
+def publisher_fixture():
+ h=history_fixture()
+ p=definitions("publish.py",{"history":types.SimpleNamespace(**h),"BRANCH_KEYS":BRANCHES,
+  "portable":original_core.portable,"core":types.SimpleNamespace(fresh=lambda target,*roots:target)})
+ return p,h
+def observation(h):
+ receipt={"argv":["/usr/bin/python3","-I","-B","-S","-X","pycache_prefix=/tmp/trnm-combined-history-pycache-abcdefgh","-c","original","/tmp/D",D_HEAD,"/tmp/C1","/tmp/F","/tmp/E","/tmp/P","/tmp/V"],
+ "cwd":"/tmp/D","returncode":0,"stdout":identity(b"fixture"),"stderr":identity(b""),
+ "native_execution_repeated":False,"isolated_bytecode_cache":dict.fromkeys(("created_fresh","empty_before","empty_after","removed_after"),True)}
+ rows={n:{"bytes":1,"sha256":identity(b"x")["sha256"],"mode":0o644} for n in h["CALLERS"]}
+ ordinary={"base_commit":"92bb1ffc7bae2567ec53fc2da89fb618e920a473","base_tree":"e80f77025317dffda2c9063089aa94f8569b5d76","current":copy.deepcopy(rows),
+ "default_operation_bodies_unchanged":True,"original_deadline_placement_unchanged":True,"ordinary_runtime_qualified":False}
+ actual={"root":"/tmp/current","expected_head":"c"*40,"transition_identity":h["CONTRACT_IDENTITY"],
+ "committed_source_verified":True,"all_four_source_ancestors_verified":True,"file_projection_performed":False,
+ "historical_executions":[copy.deepcopy(receipt),copy.deepcopy(receipt)],"current_sources":rows,
+ "genuine_D_source_contract":{"expected_head":D_HEAD,"source_tree":D_TREE,"committed_source_verified":True,"file_projection_performed":False,"ordinary_source_relation":ordinary}}
+ return {"actual_source_contract_observation":actual,"view":{"schema":h["VIEW_SCHEMA"],"source_contract":h["contract_binding"](actual),"historical_root":"/tmp/C1","file_projection_performed":False}}
+node=types.SimpleNamespace(**definitions("node.py",{"core":original_core,"retained":original_node,"GROUPS":original_node.prior.GROUPS}))
+
+
+T_NAMES=tuple(["AGENTS.md","config/portability-inventory-v1.json","docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md","hia/components.json","hia/platform/worker_bounded_read_consumer_v1/CONTRACT.md","hia/platform/worker_bounded_read_consumer_v1/__init__.py","hia/platform/worker_bounded_read_consumer_v1/publish.py","hia/platform/worker_bounded_read_consumer_v1/qualify.py","hia/platform/worker_bounded_read_exact_v1/CONTRACT.md","hia/platform/worker_bounded_read_exact_v1/__init__.py","hia/platform/worker_bounded_read_exact_v1/adapter.rs","hia/platform/worker_bounded_read_exact_v1/fixtures/Cargo.toml.in","hia/platform/worker_bounded_read_exact_v1/fixtures/allocation.rs","hia/platform/worker_bounded_read_exact_v1/fixtures/build.rs","hia/platform/worker_bounded_read_exact_v1/fixtures/observations.c","hia/platform/worker_bounded_read_exact_v1/fixtures/original.rs","hia/platform/worker_bounded_read_exact_v1/fixtures/tests.rs","hia/platform/worker_bounded_read_exact_v1/linux_x64.S","hia/platform/worker_bounded_read_exact_v1/native_build.py","hia/platform/worker_bounded_read_exact_v1/qualify.py","hia/platform/worker_bounded_read_exact_v1/step.hepta","hia/tests/test_worker_bounded_read_consumer.py","hia/tests/test_worker_bounded_read_exact_source.py","hia/toolchain.lock.json","hia/tools/toolchain.py","rust-toolchain.toml","scripts/project-preflight.sh","trillionnium/Cargo.lock","trillionnium/Cargo.toml","trillionnium/crates/trnm-worker-agent/Cargo.toml","trillionnium/crates/trnm-worker-agent/build.rs","trillionnium/crates/trnm-worker-agent/build_worker_bounded_read.rs","trillionnium/crates/trnm-worker-agent/src/command_runtime_bounded_read_hia.rs","trillionnium/crates/trnm-worker-agent/src/command_runtime_bounded_read_tests.rs","trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs","trillionnium/crates/trnm-worker-agent/src/main.rs"])
+def additional_fixture():
+ history_path=Path(os.environ.get("HIA_COMBINED_HISTORY_SOURCE",str(ROOT/PREFIX/"source_history.py")))
+ actual=functions(history_path.read_bytes())
+ assignments={t.id:n.value for n in ast.parse(history_path.read_bytes()).body if isinstance(n,ast.Assign) for t in n.targets if isinstance(t,ast.Name)}
+ contract_path=Path(os.environ.get("HIA_COMBINED_SOURCE_TRANSITION",str(ROOT/PREFIX/"source-transition.json")))
+ raw=contract_path.read_bytes()
+ need(identity(raw)==ast.literal_eval(assignments["CONTRACT_IDENTITY"]),"actual source epoch fixture bytes")
+ contract=json.loads(raw)
+ s_names=tuple(sorted(set(contract["source_rules"])|set(contract["own_paths"])))
+ s_modes={n:(contract["source_rules"][n]["current"]["mode"] if n in contract["source_rules"] and contract["source_rules"][n]["current"] is not None else 0o644) for n in s_names}
+ t_modes={n:(0o755 if n=="scripts/project-preflight.sh" else 0o644) for n in T_NAMES}
+ archive={"bytes":27300,"sha256":"e83ba5d137e7200c0154771fe8d305cc6157bd9ab5257530279dc3d7a4a02bfb"}
+ base="trillionnium/crates/trnm-worker-agent/native/"
+ t=types.SimpleNamespace(SOURCES=T_NAMES,SOURCE_MODES=t_modes,OUTPUTS=(base+"worker_bounded_read_exact_selfhost.manifest",base+"worker_bounded_read_exact_selfhost.hex"),ARCHIVE=archive)
+ s=types.SimpleNamespace(SOURCES=s_names,SOURCE_MODES=s_modes,OUTPUTS=(base+"worker_proc_children_aarch64_combined_direct.manifest",base+"worker_proc_children_aarch64_combined_direct.hex"))
+ p=definitions("publish.py",{"bounded":t,"arm_child":s,"pin_shape":original_core.pin_shape,"identities":original_core.identities})
+ def rows(module):
+  return {n:{**identity(n.encode()),"mode":module.SOURCE_MODES.get(n,0o644)} for n in (*module.SOURCES,*module.OUTPUTS)}
+ tr,sr=rows(t),rows(s);head="a"*40
+ ti={"source":{"head":head,"tree":"b"*40,"index":identity(b"index"),"flags":identity(b"flags"),"sources":copy.deepcopy(tr)},
+  "archive":archive.copy(),"outputs":original_core.identities({n:tr[n] for n in t.OUTPUTS})}
+ si={"head":head,"sources":original_core.identities({n:sr[n] for n in s.SOURCES}),"source_modes":s_modes.copy(),
+  "outputs":original_core.identities({n:sr[n] for n in s.OUTPUTS}),"output_modes":dict.fromkeys(s.OUTPUTS,0o644),
+  "native":{"archive":identity(b"explicit native data fixture")},"committed_sources_verified":True,
+  "committed_outputs_verified":True,"native_execution_repeated_by_this_verifier":False,"ordinary_worker_execution_claimed":False}
+ return p,head,t,s,tr,sr,ti,si,contract
+
+class CombinedNativeRoutingControls(unittest.TestCase):
+ def test_every_public_native_signature_and_call_requires_four_branch_roots(self):
+  public={"publish.py":("fresh","admission","snapshot","verify_existing","build"),
+   "arm.py":("snapshot","verify_existing","build"),"node.py":("current_dependencies","snapshot","verify_existing","build"),
+   "subreaper.py":("snapshot","verify_existing","build"),"qualify_subreaper.py":("arguments","run")}
+  calls={"admission","snapshot","current_dependencies","fresh","build","arguments","core.admission","core.fresh",
+   "core.verify_existing","arm_epoch.verify_existing","subreaper_epoch.verify_existing","qualification.arguments",
+   "history.independent_roots","history.prepare_record","history.verify_record","core.history.verify_record"}
+  for file,names in public.items():
+   fs=functions(source(file))
+   for name in names:
+    args=fs[name].args;defaults={a.arg:d for a,d in zip(args.kwonlyargs,args.kw_defaults)}
+    self.assertTrue(set(BRANCHES)<=set(defaults),(file,name))
+    self.assertTrue(all(defaults[k] is None for k in BRANCHES))
+   for fn in fs.values():
+    for n in ast.walk(fn):
+     if not isinstance(n,ast.Call) or ast.unparse(n.func) not in calls or any(isinstance(a,ast.Starred) for a in n.args):continue
+     if file=="publish.py" and fn.name=="fresh" and ast.unparse(n.func)=="core.fresh":
+      original=[c for c in ast.walk(functions(old_source(file))["fresh"]) if isinstance(c,ast.Call) and ast.unparse(c.func)=="core.fresh"]
+      self.assertEqual(len(original),1)
+      class CurrentRootKeys(ast.NodeTransformer):
+       def visit_Subscript(self,item):
+        item=self.generic_visit(item)
+        if isinstance(item.value,ast.Name) and item.value.id=="roots" and isinstance(item.slice,ast.Constant) and type(item.slice.value) is int and item.slice.value in (0,1):item.slice=ast.Constant(value=("current","baseline")[item.slice.value])
+        return item
+      expected=CurrentRootKeys().visit(copy.deepcopy(original[0]))
+      self.assertEqual(ast.dump(n,include_attributes=False),ast.dump(expected,include_attributes=False))
+      continue
+     actual={k.arg:ast.unparse(k.value) for k in n.keywords if k.arg in BRANCHES}
+     prefix="args." if fn.name=="main" else ""
+     self.assertEqual(actual,{k:prefix+k for k in BRANCHES},(file,fn.name,ast.unparse(n.func)))
+ def test_original_machine_renderer_and_callback_functions_are_retained(self):
+  selected={"publish.py":("current_source_modes","current_publication","current_inputs","extra_names","envelope","render_files"),
+   "arm.py":("render_files",),"node.py":("rust_binding","render_files","rust_binding_v2","render_files_v2","same_sources"),
+   "subreaper.py":("render_files",),"qualify_subreaper.py":("compile_pidfd_fixture",)}
+  for file,names in selected.items():
+   before,after=functions(old_source(file)),functions(source(file))
+   for name in names:self.assertEqual(ast.dump(before[name],include_attributes=False),ast.dump(after[name],include_attributes=False),(file,name))
+ def test_actual_original_native_commands_and_all_budgets_are_retained(self):
+  for file in ("publish.py","arm.py","node.py","qualify_subreaper.py"):
+   name="run" if file=="qualify_subreaper.py" else "build"
+   def commands(raw):
+    return [ast.dump(n,include_attributes=False) for n in ast.walk(functions(raw)[name]) if isinstance(n,ast.Call)
+     and ast.unparse(n.func) in {"command","core.command","execute","original.prepare_dependencies","original.constructor.build","original.compile_fixtures","original.run_concurrency","original.run_typed","compile_pidfd_fixture"}]
+   self.assertEqual(commands(old_source(file)),commands(source(file)),file)
+ def test_node_current_routes_are_v2_and_subreaper_uses_new_physical_admission(self):
+  fs=functions(source("node.py"))
+  for name in ("build","verify_existing"):
+   calls={ast.unparse(n.func) for n in ast.walk(fs[name]) if isinstance(n,ast.Call)}
+   self.assertIn("render_files_v2",calls);self.assertNotIn("render_files",calls)
+  for file in ("subreaper.py","qualify_subreaper.py"):
+   calls={ast.unparse(n.func) for n in ast.walk(ast.parse(source(file))) if isinstance(n,ast.Call)}
+   self.assertNotIn("retained._verify_candidate",calls);self.assertNotIn("source_contract.verify",calls)
+  raw=source("arm.py").decode();self.assertNotIn("history.BASELINE_",raw)
+  self.assertIn('core.history.HISTORICAL_ROOTS["baseline"]["commit"]',raw)
+  self.assertIn('core.history.HISTORICAL_ROOTS["baseline"]["tree"]',raw)
+ def test_context_forwards_every_root_and_rejects_aliases_and_overrides(self):
+  p,h=publisher_fixture()
+  with tempfile.TemporaryDirectory(prefix="trnm-combined-roots-") as temp:
+   roots=tuple(Path(temp)/str(i) for i in range(10))
+   for root in roots:root.mkdir()
+   kw=dict(zip(BRANCHES,roots[6:]))
+   ctx=p["context_arguments"](roots[0],"c"*40,*roots[1:6],**kw)
+   self.assertEqual(p["context_call"](lambda *a,**k:(a,k),ctx,"output",workers=2),(ctx[:7]+("output",),{**kw,"workers":2}))
+   with self.assertRaises(ValueError):p["context_call"](lambda *a,**k:None,ctx,bounded_root=roots[6])
+   with self.assertRaises(ValueError):p["context_arguments"](roots[0],"c"*40,*roots[1:6],**{**kw,"bounded_root":roots[0]})
+   nested=roots[0]/"nested";nested.mkdir()
+   with self.assertRaises(ValueError):p["context_arguments"](roots[0],"c"*40,*roots[1:6],**{**kw,"bounded_root":nested})
+ def test_native_output_is_refused_inside_all_ten_roots(self):
+  p,h=publisher_fixture()
+  with tempfile.TemporaryDirectory(prefix="trnm-combined-roots-") as temp:
+   roots=tuple(Path(temp)/str(i) for i in range(10))
+   for root in roots:root.mkdir()
+   kw=dict(zip(BRANCHES,roots[6:]))
+   for root in roots:
+    with self.subTest(root=root),self.assertRaises(ValueError):p["fresh"](root/"output",roots[0],*roots[1:6],**kw)
+   target=Path(temp)/"external";self.assertEqual(p["fresh"](target,roots[0],*roots[1:6],**kw),target)
+
+ def test_complete_observation_and_typed_source_interval_are_required(self):
+  p,h=publisher_fixture();r=observation(h)
+  self.assertEqual(p["record_contract"](r),r["view"]["source_contract"])
+  h["prepare_record"]=lambda *a,**k:copy.deepcopy(r)
+  self.assertEqual(h["verify_record"](record=r),r)
+  for key,value in (("committed_source_verified",1),("all_four_source_ancestors_verified",1)):
+   bad=copy.deepcopy(r);bad["actual_source_contract_observation"][key]=value
+   bad["view"]["source_contract"]=h["contract_binding"](bad["actual_source_contract_observation"])
+   with self.subTest(key=key),self.assertRaises(ValueError):p["record_contract"](bad)
+  for key,value in (("physical",{"st_ino":37}),("source_tree","d"*40)):
+   bad=copy.deepcopy(r);bad["actual_source_contract_observation"][key]=value
+   bad["view"]["source_contract"]=h["contract_binding"](bad["actual_source_contract_observation"])
+   h["prepare_record"]=lambda *a,_bad=bad,**k:copy.deepcopy(_bad)
+   with self.subTest(key=key),self.assertRaises(ValueError):h["verify_record"](record=r)
+ def test_ordinary_relation_binds_genuine_D_and_exact_current_callers(self):
+  p,h=publisher_fixture();r=observation(h);ctx=(Path("/tmp/current"),"c"*40)
+  captured={name:(b"x",{"bytes":1,"sha256":identity(b"x")["sha256"],"mode":0o644}) for name in h["CALLERS"]}
+  good=p["ordinary_relationship"](ctx,r,captured)
+  self.assertEqual(good["genuine_D_commit"],D_HEAD);self.assertFalse(good["ordinary_runtime_qualified"])
+  self.assertFalse(good["old_D_physical_guard_executed_on_current"])
+  changed=copy.deepcopy(captured);changed[h["CALLERS"][0]][1]["sha256"]="e"*64
+  with self.assertRaises(ValueError):p["ordinary_relationship"](ctx,r,changed)
+  for key,value in (("base_commit","f"*40),("ordinary_runtime_qualified",0),("default_operation_bodies_unchanged",1)):
+   bad=copy.deepcopy(r);bad["actual_source_contract_observation"]["genuine_D_source_contract"]["ordinary_source_relation"][key]=value
+   bad["view"]["source_contract"]=h["contract_binding"](bad["actual_source_contract_observation"])
+   with self.subTest(key=key),self.assertRaises(ValueError):p["ordinary_relationship"](ctx,bad,captured)
+
+
+class CombinedNodeRustBindingControls(unittest.TestCase):
+    manifest = b'{"serializer_fixture":true}\n'
+    archive = b"serializer-only archive bytes; no native execution\n"
+    sources = {
+        "hia/platform/worker_followup_combined_profile_source_v1/node.py":
+            {"bytes": 17, "sha256": "a" * 64, "mode": 0o644},
+        "hia/tests/test_worker_followup_combined_publications.py":
+            {"bytes": 23, "sha256": "b" * 64, "mode": 0o644},
+    }
+
+    def binding(self, group, sources=None):
+        return node.rust_binding_v2(
+            group, self.manifest, self.archive.hex().encode() + b"\n",
+            self.sources if sources is None else sources,
+        )
+
+    def test_exact_single_constant_transition_in_all_six_groups(self):
+        self.assertEqual(len(node.GROUPS), 6)
+        digest = hashlib.sha256(self.archive).hexdigest()
+        old = ('pub const ARCHIVE_SHA256: &str =\n    "' + digest + '";').encode()
+        new = ('pub const ARCHIVE_SHA256: &str = "' + digest + '";').encode()
+        for group, _, _, _ in node.GROUPS:
+            with self.subTest(group=group):
+                previous = node.rust_binding(
+                    group, self.manifest, self.archive.hex().encode() + b"\n", self.sources
+                )
+                current = self.binding(group)
+                self.assertEqual(previous.count(old), 1)
+                self.assertEqual(current.count(new), 1)
+                self.assertEqual(current, previous.replace(old, new, 1))
+                self.assertEqual(current.replace(new, old, 1), previous)
+
+    def test_all_abi_values_and_complete_source_rows_preserved(self):
+        for group, _, _, _ in node.GROUPS:
+            with self.subTest(group=group):
+                raw = self.binding(group).decode("ascii")
+                for name, body in (
+                    ("MANIFEST", self.manifest),
+                    ("ARCHIVE", self.archive),
+                    ("ARCHIVE_HEX", self.archive.hex().encode() + b"\n"),
+                ):
+                    self.assertIn(f"pub const {name}_BYTES: usize = {len(body)};", raw)
+                    match = re.search(
+                        rf'pub const {name}_SHA256: &str =\s*"([0-9a-f]{{64}})";',
+                        raw,
+                    )
+                    self.assertIsNotNone(match)
+                    self.assertEqual(match.group(1), hashlib.sha256(body).hexdigest())
+                for path, pin in self.sources.items():
+                    self.assertEqual(raw.count('"' + path + '"'), 1)
+                    self.assertIn('"' + pin["sha256"] + '"', raw)
+                self.assertEqual("pub const TOOLCHAIN_COMMIT:" in raw, group == "initialization")
+
+    def test_input_source_order_is_canonical(self):
+        reverse = dict(reversed(tuple(self.sources.items())))
+        for group, _, _, _ in node.GROUPS:
+            with self.subTest(group=group):
+                self.assertEqual(self.binding(group), self.binding(group, reverse))
+
+    def test_unknown_group_is_refused(self):
+        with self.assertRaises(ValueError):
+            self.binding("unowned-archive")
+
+    def test_invalid_source_path_and_identity_are_refused(self):
+        group = node.GROUPS[0][0]
+        for value in (
+            {"../escape.rs": {"bytes": 1, "sha256": "a" * 64, "mode": 0o644}},
+            {"/absolute.rs": {"bytes": 1, "sha256": "a" * 64, "mode": 0o644}},
+            {"hia/tests/fixture.rs": {"bytes": True, "sha256": "a" * 64, "mode": 0o644}},
+            {"hia/tests/fixture.rs": {"bytes": 1, "sha256": "A" * 64, "mode": 0o644}},
+            {"hia/tests/fixture.rs": {"bytes": 1, "sha256": "a" * 64, "mode": "0644"}},
+            {"hia/tests/fixture.rs": {"bytes": 1, "sha256": "a" * 64, "mode": 0o1000}},
+        ):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.binding(group, value)
+
+    def test_original_rustfmt_accepts_all_six_current_bindings(self):
+        tool = shutil.which("rustfmt")
+        self.assertIsNotNone(tool, "the qualified Rust toolchain must provide rustfmt")
+        version = subprocess.run(
+            [tool, "--version"], check=False, capture_output=True, timeout=60
+        )
+        self.assertEqual(version.returncode, 0, version.stderr.decode(errors="replace"))
+        with tempfile.TemporaryDirectory(prefix="trnm-node-binding-format-") as temporary:
+            paths = []
+            for group, _, _, _ in node.GROUPS:
+                path = Path(temporary) / (group + ".rs")
+                path.write_bytes(self.binding(group))
+                paths.append(str(path))
+            checked = subprocess.run(
+                [tool, "--edition", "2021", "--config", "skip_children=true", "--check", *paths],
+                check=False, capture_output=True, timeout=120,
+            )
+            self.assertEqual(
+                checked.returncode, 0,
+                (checked.stdout + checked.stderr).decode(errors="replace"),
+            )
+
+
+
+class CombinedUpstreamPublicationControls(unittest.TestCase):
+ def test_all_current_native_snapshots_use_the_explicit_T_S_dependencies(self):
+  for file,name,target in (("publish.py","snapshot","current_inputs_v2"),("arm.py","snapshot","core.current_inputs_v2"),("node.py","current_dependencies","core.current_inputs_v2")):
+   calls={ast.unparse(n.func) for n in ast.walk(functions(source(file))[name]) if isinstance(n,ast.Call)}
+   self.assertIn(target,calls);self.assertNotIn(target.replace("_v2",""),calls)
+  raw=source("publish.py").decode()
+  for needle in ('bounded.verify_existing(root, head)','context_call(arm_child.verify_existing, context)',
+                 'bounded.capture(root, head, True)','module.SOURCE_EPOCH','set(history.SOURCE_NAMES) | set(history.OWN)'):
+   self.assertIn(needle,raw)
+  for role in ("bounded_read","aarch64_child"):
+   self.assertIn('upstream.additional_publication("'+role+'", context)',source("coexist.py").decode())
+
+ def test_complete_actual_source_denominators_and_two_product_protocols(self):
+  p,head,t,s,tr,sr,ti,si,contract=additional_fixture()
+  self.assertEqual(len(t.SOURCES),36);self.assertEqual(len(s.SOURCES),255)
+  for role,result,rows,module in (("bounded_read",ti,tr,t),("aarch64_child",si,sr,s)):
+   got=p["additional_publication_rows"](role,result,head,rows)
+   self.assertEqual(set(got["sources"]),set(module.SOURCES))
+   self.assertEqual(set(got["outputs"]),set(module.OUTPUTS))
+   for name in module.OUTPUTS:
+    self.assertNotIn(name,contract["source_rules"])
+    self.assertNotIn(name,contract["own_paths"])
+
+ def test_T_complete_outputs_head_and_integer_modes_are_required(self):
+  p,head,t,s,tr,sr,ti,si,_=additional_fixture()
+  edits=(lambda v:v["outputs"].pop(t.OUTPUTS[0]),
+   lambda v:v["source"].update(head="b"*40),
+   lambda v:v["source"]["sources"].pop(t.SOURCES[0]),
+   lambda v:v["source"]["sources"][t.SOURCES[0]].update(mode=True),
+   lambda v:v["source"]["sources"][t.SOURCES[0]].update(mode="0644"),
+   lambda v:v["archive"].update(bytes=True))
+  for edit in edits:
+   value=copy.deepcopy(ti);edit(value)
+   with self.assertRaises(ValueError):p["additional_publication_rows"]("bounded_read",value,head,tr)
+
+ def test_S_complete_sources_modes_products_and_static_scope_are_required(self):
+  p,head,t,s,tr,sr,ti,si,_=additional_fixture()
+  edits=(lambda v:v["sources"].pop(s.SOURCES[0]),
+   lambda v:v["source_modes"].pop(s.SOURCES[0]),
+   lambda v:v["outputs"].pop(s.OUTPUTS[0]),
+   lambda v:v["output_modes"].update({s.OUTPUTS[0]:"0644"}),
+   lambda v:v["source_modes"].update({s.SOURCES[0]:True}),
+   lambda v:v.update(committed_sources_verified=1),
+   lambda v:v.update(committed_outputs_verified=False),
+   lambda v:v.update(native_execution_repeated_by_this_verifier=True),
+   lambda v:v.update(ordinary_worker_execution_claimed=True),
+   lambda v:v.update(head="b"*40))
+  for edit in edits:
+   value=copy.deepcopy(si);edit(value)
+   with self.assertRaises(ValueError):p["additional_publication_rows"]("aarch64_child",value,head,sr)
+
+ def test_new_dependency_calls_keep_all_old_roles_and_do_not_swallow_failure(self):
+  p,head,t,s,tr,sr,ti,si,_=additional_fixture()
+  old={"existing":{"source":"untouched"}};called=[]
+  p["context_keywords"]=lambda context:{}
+  p["current_inputs"]=lambda root:copy.deepcopy(old)
+  def new(role,context):
+   called.append((role,context));return {"role":role}
+  p["additional_publication"]=new
+  context=(Path("/actual/future"),head)
+  value=p["current_inputs_v2"](context)
+  self.assertEqual(value["existing"],old["existing"])
+  self.assertEqual(called,[("bounded_read",context),("aarch64_child",context)])
+  self.assertEqual(set(value),{"existing","bounded_read","aarch64_child"})
+  def reject(*args):raise ValueError("original provider refusal")
+  p["additional_publication"]=reject
+  with self.assertRaisesRegex(ValueError,"original provider refusal"):p["current_inputs_v2"](context)
+
+
+if __name__ == "__main__":
+    unittest.main()

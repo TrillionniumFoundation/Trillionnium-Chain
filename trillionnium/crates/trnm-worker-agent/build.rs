@@ -4,7 +4,7 @@ mod worker_bounded_read;
 #[path = "build_worker_subreaper.rs"]
 mod worker_subreaper;
 
-#[path = "build_worker_proc_children_aarch64.rs"]
+#[path = "build_worker_proc_children_aarch64_combined.rs"]
 mod worker_proc_children_aarch64;
 
 #[path = "build_worker_proc_children.rs"]

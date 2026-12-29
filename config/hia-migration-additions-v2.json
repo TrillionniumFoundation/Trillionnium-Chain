@@ -5245,6 +5245,25 @@
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_subreaper_hia.rs"
       ]
+    },
+    {
+      "id": "platform/worker-bounded-read-exact-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Exact HIA bounded-read state transitions and the opt-in ordinary Worker adapter retain the original read limits, IO error and allocation behavior. This additive source registration binds the actual T implementation and its existing source, native and ordinary callers. Current combined native and ordinary execution, other targets, activation and retirement require their own actual qualification; this registration grants none of them.",
+      "sources": [
+        "hia/platform/worker_bounded_read_exact_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_bounded_read_exact_v1/CONTRACT.md",
+        "hia/platform/worker_bounded_read_exact_v1/adapter.rs",
+        "hia/platform/worker_bounded_read_exact_v1/native_build.py",
+        "hia/platform/worker_bounded_read_exact_v1/qualify.py",
+        "hia/platform/worker_bounded_read_consumer_v1/publish.py",
+        "hia/platform/worker_bounded_read_consumer_v1/qualify.py",
+        "hia/tests/test_worker_bounded_read_exact_source.py",
+        "hia/tests/test_worker_bounded_read_consumer.py"
+      ]
     }
   ],
   "production_activation": false,
