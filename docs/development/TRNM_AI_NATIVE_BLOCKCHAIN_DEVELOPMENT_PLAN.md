@@ -22307,3 +22307,67 @@ The earlier complete Node attempt passed both main-library suites, each with 155
 The [Profile source epoch](../../hia/platform/executor_profile_source_v1/README.md) binds three Rust files through six exact hunks, two newly introduced Rust files, one component include entry and 24 unchanged historical producers or guards. Its 11 data and actual-source controls passed against independent C1, including an actual unchanged Schedule source-contract execution in that tree. Its two formal committed-source controls, including rejection of numeric aliases for receipt booleans, require the real subsequent code commit. The historical view creates no projected source files.
 
 The integrated publication requires each publisher's complete actual input roster and artifact readback. Native production precedes V63 graph validation and the downstream checkout-mode consumers. Current and historical publication domains, native executions, complete Node runs and architecture-specific observations retain their separate scopes.
+
+### Ordinary descendant-owner subreaper: native consumer
+
+The `worker-subreaper-candidate` feature with
+`TRNM_WORKER_SUBREAPER_PROFILE=selfhost` selects the versioned
+[ordinary subreaper consumer](../../hia/platform/worker_subreaper_consumer_v1/CONTRACT.md)
+at `unix::descendant_owner::install`. The original Rust installation body and
+command deadline placement remain available unchanged. The selected path keeps
+one process-level HIA image and its Once state, including cached SET failures,
+fork inheritance, property checks, pidfd ownership and wait behavior.
+
+The new Rust boundary returns native failure states on the original call stack.
+It releases each exclusive native result before constructing the original
+typed error or panic. Eighteen differential cases cover success, syscall and
+directory failures, cached state, fork and caught-panic continuation on the
+recorded Linux x86_64 ABI. The current libc and loader are explicitly bound to
+their actual bytes and loaded memory; the earlier shared-foundation libc
+authority is unchanged and its original refusal remains retained.
+
+When the existing pidfd feature is also selected, a fixed callback invokes the
+unchanged `native_pidfd::open_owned` adapter and transfers its owned descriptor
+once. The callback slot is initialized while the image is writable and then
+made immutable with the executable mapping. The fixed call-site proof covers
+integer registers, stack alignment, the actual continuation and errno return;
+it does not claim a general syscall ABI replacement. Its 4102 recorded vectors
+and the original pidfd archive exercise the actual ownership boundary.
+
+The final native image is 40960 bytes with SHA256
+`e50758cddb89b92be9123ad4a1b31255f6befc583d571efda43695e449e49cea`.
+The complete native qualification passes nine concurrency/state cases,
+eighteen original typed-boundary cases and twenty pidfd-selected cases.
+Its sixteen-thread case keeps every returning thread alive at a barrier before
+checking each released mapping. The earlier immediate address-reuse observation
+and its four-run, 64-handle diagnostic remain separate evidence; the corrected
+observation retains the original `mincore(-1, ENOMEM)` assertion.
+
+The permanent
+[ordinary qualification entry](../../hia/platform/worker_subreaper_consumer_v1/qualify_ordinary.py)
+runs the original serial Cargo gate and retains its 2400-second execution and
+900-second artifact-compilation limits. The final ordinary run passes all
+445 default tests, 447 subreaper-selected tests and 448 child-plus-subreaper
+tests, with no failures, ignored tests or filters in those all-target runs.
+The six individually selected owner configurations pass 34 identity,
+33 collector, 37 pipe-drain, 40 pidfd, 39 waitid and 39 group-signal tests.
+The all-six owner configuration passes 57 tests; these seven owner runs
+explicitly retain the `command_runtime_exec::` filter and its 405 excluded
+tests per run. Four strict Clippy configurations and sixteen complete ELF
+artifacts pass their original source, selected-image and child-symbol checks.
+
+That execution records an unchanged interval of 13691 materialized sources.
+The retained ordinary report has SHA256
+`a6a8e2c5574adbbb4d398ffb10537347d121c124263f658d3ddb90f3d901c86c`.
+The earlier tmpfs EDQUOT failure and subsequent immutable Cargo-cache refusal
+remain preserved. The successful run uses a new private Cargo target and an
+owned ext4 temporary directory, with the original assertions and source bytes.
+Migration registration adds one native foundation and exactly five ordinary
+caller witnesses; the original inventory checker, 43 publication/registration
+controls and workspace formatting pass.
+
+This finite consumer preserves the existing shared foundation and records its
+own exact libc/loader scope. It does not retire the original Rust implementation
+or establish whole-Worker, whole-M10, cross-target or whole-chain acceptance.
+The later development-plan append and mechanical source-pin update are outside
+the actual subreaper, child-list, five-carrier and identity producer input sets.
