@@ -40,6 +40,91 @@ def component_fixture(role):
     return value, source
 
 
+class CurrentLockSuccessorTests(unittest.TestCase):
+    def test_actual_current_lock_recovers_both_exact_committed_predecessors(self):
+        raw = scope.ordinary(scope.ROOT, "trillionnium/Cargo.lock")
+        observed = scope.admit_current_lock(raw)
+        self.assertEqual(observed, {
+            "current": {"bytes": 42774, "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"},
+            "serde149": {"bytes": 42774, "sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"},
+            "v48_2": {"bytes": 42602, "sha256": "478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119"},
+        })
+        transition = scope.declared_scope()["current_source_transition"]
+        self.assertEqual(transition["schema"], "trnm.generation-current-source-transition.v48.3")
+        self.assertEqual(transition["reviewed_predecessor"], "4229fe6c84ea6d956cb37425062fd5313daf7d1c")
+
+    def test_changed_lock_cannot_be_admitted_by_a_coherently_rehashed_current_pin(self):
+        raw = scope.ordinary(scope.ROOT, "trillionnium/Cargo.lock")
+        bridge = b' "trnm-pq-public-verify-bridge",\n'
+        mutants = (
+            raw.replace(bridge, b"", 1),
+            raw.replace(bridge, bridge * 2, 1),
+            raw.replace(b'version = "1.0.157"', b'version = "1.0.158"', 1),
+            raw.replace(b'name = "trnm-mempool"', b'name = "trnm-mempool-other"', 1),
+            raw.replace(b' "sha2 0.10.9",\n', b' "sha2 0.10.8",\n', 1),
+            raw + b"\n# unrelated change\n",
+        )
+        for index, mutant in enumerate(mutants):
+            self.assertNotEqual(mutant, raw)
+            with self.subTest(index=index), patch.object(scope, "CURRENT_LOCK_IDENTITY", scope.identity(mutant)):
+                with self.assertRaises(ValueError):
+                    scope.admit_current_lock(mutant)
+
+    def test_complete_prior_transition_is_immutable_and_cannot_select_current_execution(self):
+        historical = scope.document()
+        for prior in (scope.PREVIOUS_SOURCE_TRANSITION, scope.PRIOR_SOURCE_TRANSITION):
+            with patch.object(scope, "CURRENT_SOURCE_TRANSITION", prior), self.assertRaises(ValueError):
+                scope.current_source_authority(historical)
+        changed = copy.deepcopy(scope.PRIOR_SOURCE_TRANSITION)
+        changed["updates"]["cargo_authority_sha256"]["trillionnium/Cargo.lock"]["current"]["sha256"] = "0" * 64
+        with patch.object(scope, "PRIOR_SOURCE_TRANSITION", changed), self.assertRaises(ValueError):
+            scope.current_source_authority(historical)
+
+    def test_capture_rechecks_lock_lineage_even_when_the_source_snapshot_matches_a_mutant(self):
+        ordinary = scope.ordinary
+        name = "trillionnium/Cargo.lock"
+        mutant = ordinary(scope.ROOT, name) + b"\n# unreviewed source\n"
+        transition = copy.deepcopy(scope.CURRENT_SOURCE_TRANSITION)
+        transition["updates"]["cargo_authority_sha256"][name]["current"] = scope.identity(mutant)
+
+        def changed_source(root, relative):
+            return mutant if relative == name else ordinary(root, relative)
+
+        with patch.object(scope, "CURRENT_LOCK_IDENTITY", scope.identity(mutant)), \
+                patch.object(scope, "CURRENT_SOURCE_TRANSITION", transition), \
+                patch.object(scope, "ordinary", side_effect=changed_source):
+            source = source_fixture()
+            self.assertEqual(source["sources"][name], scope.identity(mutant))
+            with self.assertRaisesRegex(ValueError, "Original serde149 lock bytes differ"):
+                scope.capture(source)
+
+
+    def test_workspace_and_node_manifests_recover_complete_original_bytes(self):
+        observed = scope.admit_current_manifests()
+        self.assertEqual(set(observed), {"trillionnium/Cargo.toml",
+                                        "trillionnium/crates/trnm-pon-node/Cargo.toml"})
+        for name, row in observed.items():
+            self.assertEqual(row["current"], scope.identity(scope.ordinary(scope.ROOT, name)))
+            self.assertEqual(row["previous"], scope.PRIOR_MANIFEST_IDENTITIES[name])
+
+    def test_manifest_inverse_rejects_coherent_pin_changes_and_missing_insertions(self):
+        ordinary = scope.ordinary
+        for name, additions in scope.MANIFEST_INSERTIONS.items():
+            raw = ordinary(scope.ROOT, name)
+            mutants = (raw + b"\n# unrelated edit\n",
+                       raw.replace(additions[0], b"", 1),
+                       raw.replace(additions[0], additions[0] * 2, 1))
+            for index, mutant in enumerate(mutants):
+                pins = copy.deepcopy(scope.CURRENT_MANIFEST_IDENTITIES)
+                pins[name] = scope.identity(mutant)
+                def changed_source(root, relative):
+                    return mutant if relative == name else ordinary(root, relative)
+                with self.subTest(path=name, index=index), \
+                        patch.object(scope, "CURRENT_MANIFEST_IDENTITIES", pins), \
+                        patch.object(scope, "ordinary", side_effect=changed_source), self.assertRaises(ValueError):
+                    scope.admit_current_manifests()
+
+
 class ActualSourceScope(unittest.TestCase):
     def test_actual_source_declares_all_four_common_components_without_qualification(self):
         value = scope.capture(source_fixture())
@@ -101,7 +186,8 @@ class ActualSourceScope(unittest.TestCase):
         updates = transition["updates"]
         self.assertEqual(set(updates), {"cargo_authority_sha256", "source_sha256"})
         self.assertEqual(set(updates["cargo_authority_sha256"]),
-                         {"trillionnium/Cargo.lock", "trillionnium/crates/trnm-pon-node/Cargo.toml"})
+                         {"trillionnium/Cargo.lock", "trillionnium/Cargo.toml",
+                          "trillionnium/crates/trnm-pon-node/Cargo.toml"})
         self.assertEqual(set(updates["source_sha256"]), {"hia/components.json"})
         for group, rows in updates.items():
             self.assertEqual(set(current[group]), set(historical[group]))

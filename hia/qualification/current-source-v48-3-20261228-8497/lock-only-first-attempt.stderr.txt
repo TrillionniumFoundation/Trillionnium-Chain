@@ -1,0 +1,36 @@
+E...F.............................
+======================================================================
+ERROR: test_actual_source_declares_all_four_common_components_without_qualification (__main__.ActualSourceScope.test_actual_source_declares_all_four_common_components_without_qualification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trillionnium-chain-849732b02e3e/scripts/ci/test_hia_current_execution_scope_v48.py", line 104, in test_actual_source_declares_all_four_common_components_without_qualification
+    value = scope.capture(source_fixture())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/trillionnium-chain-849732b02e3e/scripts/ci/hia_current_execution_scope_v48.py", line 369, in capture
+    exact(identity(ordinary(root, relative)), expected,
+  File "/tmp/trillionnium-chain-849732b02e3e/scripts/ci/hia_current_execution_scope_v48.py", line 155, in exact
+    require(json.dumps(actual, sort_keys=True, allow_nan=False) ==
+  File "/tmp/trillionnium-chain-849732b02e3e/scripts/ci/hia_current_execution_scope_v48.py", line 151, in require
+    raise ValueError(message)
+ValueError: A V48 execution or unchanged authority source changed: trillionnium/Cargo.toml
+
+======================================================================
+FAIL: test_current_node_and_registry_authority_extends_but_does_not_relabel_v48 (__main__.ActualSourceScope.test_current_node_and_registry_authority_extends_but_does_not_relabel_v48)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trillionnium-chain-849732b02e3e/scripts/ci/test_hia_current_execution_scope_v48.py", line 172, in test_current_node_and_registry_authority_extends_but_does_not_relabel_v48
+    self.assertEqual(row["current"], scope.identity(scope.ordinary(scope.ROOT, name)))
+AssertionError: {'bytes': 4055, 'sha256': '2bf04b495bf0fe3ff346578d[37 chars]4ac'} != {'bytes': 5359, 'sha256': '218c690ce4c93ae1e28fd1d9[37 chars]ea3'}
+- {'bytes': 4055,
+?           --
+
++ {'bytes': 5359,
+?            + +
+
+-  'sha256': '2bf04b495bf0fe3ff346578de3b7bd773ab2ef8d4f42ce66f706ced29fcae4ac'}
++  'sha256': '218c690ce4c93ae1e28fd1d97e1f069315540394a164cceadc26b53081f11ea3'}
+
+----------------------------------------------------------------------
+Ran 34 tests in 14.565s
+
+FAILED (failures=1, errors=1)

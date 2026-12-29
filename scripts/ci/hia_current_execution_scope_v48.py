@@ -47,7 +47,7 @@ PREVIOUS_SOURCE_TRANSITION = {
 
 # V48.2 admits only the reviewed combined lock/Node declarations; V48.1 and
 # historical native results do not qualify this new source interval.
-CURRENT_SOURCE_TRANSITION = {'schema': 'trnm.generation-current-source-transition.v48.2',
+PRIOR_SOURCE_TRANSITION = {'schema': 'trnm.generation-current-source-transition.v48.2',
  'reviewed_predecessor': '0d688de9eac96a1a43cc4fa487612199d4ce5d45',
  'historical_authority_sha256': '8b1d8c5ad16e496daecba1289eb369678a6648e04c69b6597ad977edcf437509',
  'prior_transition_sha256': 'e9b54ab23ee1597854a73360aaa6e83390635f822286477fa00be1351c7565c1',
@@ -64,6 +64,86 @@ CURRENT_SOURCE_TRANSITION = {'schema': 'trnm.generation-current-source-transitio
                                                                     'sha256': '6bcaf57af03d9dd4beb0e559f50b99c2cd08f495d89732276a9ae855ba827247'},
                                                        'current': {'bytes': 1100655,
                                                                    'sha256': '94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b'}}}}}
+
+# The two exact committed lock successors add the ordinary bridge/mempool
+# dependency edges and then update only serde_json. Retain the complete V48.2
+# authority and recover its lock bytes before admitting a current execution.
+PRIOR_TRANSITION_SHA256 = "5cb310749fb96ff77c721da6846fdc20311e99173e2574b7356fed39c9b9a845"
+CURRENT_LOCK_IDENTITY = {
+    "bytes": 42774, "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae",
+}
+SERDE149_LOCK_IDENTITY = {
+    "bytes": 42774, "sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2",
+}
+CURRENT_SOURCE_TRANSITION = json.loads(json.dumps(PRIOR_SOURCE_TRANSITION))
+CURRENT_SOURCE_TRANSITION.update({
+    "schema": "trnm.generation-current-source-transition.v48.3",
+    "reviewed_predecessor": "4229fe6c84ea6d956cb37425062fd5313daf7d1c",
+    "prior_transition_sha256": PRIOR_TRANSITION_SHA256,
+})
+CURRENT_SOURCE_TRANSITION["updates"]["cargo_authority_sha256"]["trillionnium/Cargo.lock"]["current"] = (
+    dict(CURRENT_LOCK_IDENTITY))
+
+CURRENT_MANIFEST_IDENTITIES = {
+    'trillionnium/Cargo.toml': {
+        "bytes": 2366,
+        "sha256": '8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d',
+    },
+    'trillionnium/crates/trnm-pon-node/Cargo.toml': {
+        "bytes": 5359,
+        "sha256": '218c690ce4c93ae1e28fd1d97e1f069315540394a164cceadc26b53081f11ea3',
+    },
+}
+PRIOR_MANIFEST_IDENTITIES = {
+    'trillionnium/Cargo.toml': {
+        "bytes": 2325,
+        "sha256": '839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9',
+    },
+    'trillionnium/crates/trnm-pon-node/Cargo.toml': {
+        "bytes": 4055,
+        "sha256": '2bf04b495bf0fe3ff346578de3b7bd773ab2ef8d4f42ce66f706ced29fcae4ac',
+    },
+}
+MANIFEST_INSERTIONS = {
+    'trillionnium/Cargo.toml': (
+        (
+            b'  "crates/trnm-pq-public-verify-bridge",\n'
+        ),
+    ),
+    'trillionnium/crates/trnm-pon-node/Cargo.toml': (
+        (
+            b'# Explicit read-only M05 QoS snapshot; queue, seen and authority stay original.\n'
+            b'hia-mempool-qos-native = ["trnm-mempool/hia-mempool-qos-native"]\n'
+            b'# Explicit ordered batch and admission-cache decisions; Node retains M06 and SQL.\n'
+            b'hia-mempool-durable-native = ["trnm-mempool/hia-mempool-durable-native"]\n'
+        ),
+        (
+            b'# Separately selected Linux x86-64 borrowed ordinary socket setup only.\n'
+            b'hia-socket-nonblocking-native = ["trnm-transport/hia-socket-nonblocking-native"]\n'
+            b'# Explicit borrowed ordinary TCP_NODELAY setup; no owner/authority transfer.\n'
+            b'hia-socket-nodelay-native = ["trnm-transport/hia-socket-nodelay-native"]\n'
+            b'hia-socket-peer-addr-native = ["trnm-transport/hia-socket-peer-addr-native"]\n'
+            b'# Explicit borrowed fixed Duration/None socket timeout, distinct absolute framing.\n'
+            b'hia-socket-timeout-native = ["trnm-transport/hia-socket-timeout-native"]\n'
+            b'# Explicit borrowed TCP frame HIA state machine; original Rust profile remains default.\n'
+            b'hia-tcp-frame-io-native = ["trnm-sqlite-io-boundary/hia-tcp-frame-io-native"]\n'
+        ),
+        (
+            b'# Explicit selected reservation decision; original SQLite receipt owner retained.\n'
+            b'hia-sqlite-reserve-growth-native = ["trnm-sqlite-io-boundary/hia-sqlite-reserve-growth-native"]\n'
+        ),
+        (
+            b'# Explicit research-only checked history arithmetic; no native admission switch.\n'
+            b'hia-research-schedule-precheck-native = []\n'
+        ),
+    ),
+}
+CURRENT_SOURCE_TRANSITION["updates"]["cargo_authority_sha256"]["trillionnium/Cargo.toml"] = {
+    "previous": dict(PRIOR_MANIFEST_IDENTITIES["trillionnium/Cargo.toml"]),
+    "current": dict(CURRENT_MANIFEST_IDENTITIES["trillionnium/Cargo.toml"]),
+}
+CURRENT_SOURCE_TRANSITION["updates"]["cargo_authority_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"]["current"] = dict(
+    CURRENT_MANIFEST_IDENTITIES["trillionnium/crates/trnm-pon-node/Cargo.toml"])
 
 SCHEMA = "trnm.generation-current-execution-scope.v48"
 REPORT_SCHEMA = "trnm.generation-current-consumers-public-ci.v48"
@@ -225,6 +305,60 @@ def historical_routing(value, root=ROOT):
     return recorded
 
 
+def admit_current_lock(raw):
+    """Reverse only the two committed lock successors and verify both parents."""
+    exact(identity(raw), CURRENT_LOCK_IDENTITY, "Current V48 lock identity differs")
+
+    def replace_once(source, current, previous):
+        require(source.count(current) == 1, "Current V48 lock successor is missing or ambiguous")
+        return source.replace(current, previous, 1)
+
+    serde = replace_once(
+        raw,
+        b'name = "serde_json"\nversion = "1.0.157"\n'
+        b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+        b'checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"\n',
+        b'name = "serde_json"\nversion = "1.0.149"\n'
+        b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+        b'checksum = "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86"\n',
+    )
+    exact(identity(serde), SERDE149_LOCK_IDENTITY, "Original serde149 lock bytes differ")
+    previous = replace_once(
+        serde,
+        b' "sha2 0.10.9",\n "trnm-pq-public-verify-bridge",\n "trnm-protocol",\n',
+        b' "sha2 0.10.9",\n "trnm-protocol",\n',
+    )
+    previous = replace_once(
+        previous,
+        b'name = "trnm-mempool"\nversion = "0.1.0"\ndependencies = [\n "sha2 0.10.9",\n]\n',
+        b'name = "trnm-mempool"\nversion = "0.1.0"\n',
+    )
+    previous = replace_once(
+        previous,
+        b'[[package]]\nname = "trnm-pq-public-verify-bridge"\nversion = "0.1.0"\n'
+        b'dependencies = [\n "sha2 0.10.9",\n]\n\n',
+        b'',
+    )
+    original = PRIOR_SOURCE_TRANSITION["updates"]["cargo_authority_sha256"]["trillionnium/Cargo.lock"]["current"]
+    exact(identity(previous), original, "Original V48.2 lock bytes differ")
+    return {"current": identity(raw), "serde149": identity(serde), "v48_2": identity(previous)}
+
+
+def admit_current_manifests(root=ROOT):
+    """Recover each complete prior manifest by removing exact additive blocks."""
+    observed = {}
+    for name, additions in MANIFEST_INSERTIONS.items():
+        raw = ordinary(root, name)
+        exact(identity(raw), CURRENT_MANIFEST_IDENTITIES[name], "Current V48 manifest identity differs: " + name)
+        previous = raw
+        for addition in additions:
+            require(previous.count(addition) == 1, "Current V48 manifest insertion is missing or ambiguous: " + name)
+            previous = previous.replace(addition, b"", 1)
+        exact(identity(previous), PRIOR_MANIFEST_IDENTITIES[name], "Original V48.2 manifest bytes differ: " + name)
+        observed[name] = {"current": identity(raw), "previous": identity(previous)}
+    return observed
+
+
 def current_source_authority(value):
     """Derive an exact current interval from the unchanged historical document."""
     transition = json.loads(json.dumps(CURRENT_SOURCE_TRANSITION))
@@ -232,11 +366,17 @@ def current_source_authority(value):
         "historical_authority_sha256", "historical_execution_qualifies_current",
         "prior_transition_sha256", "reviewed_predecessor", "schema", "updates",
     ], "Current source transition fields changed")
-    exact(transition["schema"], "trnm.generation-current-source-transition.v48.2",
+    exact(transition["schema"], "trnm.generation-current-source-transition.v48.3",
           "Current source transition namespace changed")
-    exact(transition["reviewed_predecessor"], "0d688de9eac96a1a43cc4fa487612199d4ce5d45",
+    exact(transition["reviewed_predecessor"], "4229fe6c84ea6d956cb37425062fd5313daf7d1c",
           "Current source transition predecessor changed")
     exact(transition["prior_transition_sha256"],
+          hashlib.sha256(json.dumps(PRIOR_SOURCE_TRANSITION, sort_keys=True,
+                                    separators=(",", ":")).encode()).hexdigest(),
+          "Current source transition lost the prior V48.2 authority")
+    exact(transition["prior_transition_sha256"], PRIOR_TRANSITION_SHA256,
+          "Retained V48.2 transition bytes changed")
+    exact(PRIOR_SOURCE_TRANSITION["prior_transition_sha256"],
           hashlib.sha256(json.dumps(PREVIOUS_SOURCE_TRANSITION, sort_keys=True,
                                     separators=(",", ":")).encode()).hexdigest(),
           "Current source transition lost the prior V48.1 authority")
@@ -244,8 +384,14 @@ def current_source_authority(value):
           "Current source transition lost the historical authority")
     exact(transition["historical_execution_qualifies_current"], False,
           "Historical sources cannot qualify current execution")
+    exact(PRIOR_MANIFEST_IDENTITIES["trillionnium/Cargo.toml"],
+          value["cargo_authority_sha256"]["trillionnium/Cargo.toml"],
+          "Workspace manifest inverse lost the original authority")
+    exact(PRIOR_MANIFEST_IDENTITIES["trillionnium/crates/trnm-pon-node/Cargo.toml"],
+          PRIOR_SOURCE_TRANSITION["updates"]["cargo_authority_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"]["current"],
+          "Node manifest inverse lost the prior V48.2 authority")
     admitted = {
-        "cargo_authority_sha256": {"trillionnium/Cargo.lock",
+        "cargo_authority_sha256": {"trillionnium/Cargo.lock", "trillionnium/Cargo.toml",
                                    "trillionnium/crates/trnm-pon-node/Cargo.toml"},
         "source_sha256": {"hia/components.json"},
     }
@@ -299,6 +445,8 @@ def capture(source, root=ROOT):
     scope = declared_scope(root)
     require(type(source) is dict and type(source.get("sources")) is dict,
             "V48 scope needs the actual triggering source snapshot")
+    admit_current_lock(ordinary(root, "trillionnium/Cargo.lock"))
+    admit_current_manifests(root)
     for group in ("cargo_authority_sha256", "retained_execution_sources", "source_sha256", "reader_sources"):
         for relative, expected in scope[group].items():
             exact(identity(ordinary(root, relative)), expected,
