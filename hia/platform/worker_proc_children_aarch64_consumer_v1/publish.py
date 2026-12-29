@@ -45,7 +45,7 @@ CHILD_SCAN_SHA256 = "0d5cb1268dbd2f82bb2f970f78a244b0734cac9ef40133d72c4119f3820
 OWNERSHIP_SHA256 = "19e624a2ea720fab35ff56942cd9e8202f5dbc82c99474ddc112eb0245a448d3"
 SELECTOR_PINS = {
     CRATE + "build.rs": "24fc67c8037da62ce1dbaf7c4670d45117fca5da3a8dba17935bbee5cd584079",
-    LOADER: "3bb4b64e62bf820f3b2608778108c15f046f5e0f38df251f43b7e30770c0c373",
+    LOADER: "1095df0dd63a36a0b7e8051f45311e9d0c93cd747ac07767450ec9ee7aed54e5",
     CRATE + "build_worker_proc_children.rs": "626bca500dea48e32960045cb72191b5a17b3a614208f4dabffadda923eb9fc5",
     "hia/platform/worker_proc_children_consumer_v1/binding.rs":
         "131d3784ce78cfe8e15f3413ff1b87f2cecbcf53133667fc93d6d080338f351d",
