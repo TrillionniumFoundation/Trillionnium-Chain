@@ -104,3 +104,45 @@ The first record for each size describes the version. It is followed by
   comparison. The last value also includes local preparation. Times are
   relative monotonic nanoseconds. Overlapping request intervals show
   concurrent outstanding work on loopback.
+
+## Two approved local versions
+
+The optional modes take exactly two regular files and their independently
+approved lowercase SHA-256 values. They accept three through eleven pieces
+per file under the same 16 KiB profile. The two files may share complete
+pieces. Within a file this example requires distinct leaves. Keep the
+inputs immutable on the same machine and run inside an isolated loopback
+network namespace. All trial directories must be new and private.
+
+```sh
+"$CARGO_TARGET_DIR/debug/examples/piece_ledger" "$ROUND" \
+  --local-pair "$FIRST" "$FIRST_SHA" "$SECOND" "$SECOND_SHA" > pair.jsonl
+"$CARGO_TARGET_DIR/debug/examples/piece_ledger" "$REOPEN" \
+  --reopen-pair "$FIRST" "$FIRST_SHA" "$SECOND" "$SECOND_SHA" \
+  "$ROUND/accepted.db" > reopened.jsonl
+```
+
+The paired mode measures all six orders of N, L and P. N uses a single
+complete native seed. L and P use three complementary stores with the
+original five-piece and two-piece shared limits. Every group visits cold
+version 1, independent cold version 2, version 2 on the first store,
+version 1 again and version 2 again. Each visit closes and reopens the
+receiving database. Full-file digests do not replace the pinned per-piece
+and final version checks.
+
+A cache hit is keyed by complete content and validated against the target
+position and version before the request plan is formed. A shorter existing
+piece never covers a prefix of a longer requested piece. Only contacted
+peers incur setup charges. The full bitfield size still follows the complete
+target manifest. Previously verified bytes enter the ledger as committed.
+They use no new receive credits. Fully cached visits need no peers, so the
+custom ledger is absent. The original generated mode also reports `cached`
+and `retained`, with empty and zero values on a fresh destination.
+
+Both commands leave `v1.bin` and `v2.bin` in their respective directories.
+The first preserves the last P receiver as `accepted.db`. The second opens
+only that receiver for readback, verifies each version independently and
+materializes both files from the receiver. It also requires the approved
+input files to reconstruct the expected test declarations and check byte
+equality. It never starts a server. The two outputs are readback artifacts,
+with no deployment, runtime activation or claim about model quality.
