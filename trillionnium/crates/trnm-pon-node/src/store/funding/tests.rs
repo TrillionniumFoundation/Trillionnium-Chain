@@ -776,16 +776,124 @@ fn native_payment_bridge_quota_exact_consumer_authorized_operations_and_native_f
 
 #[test]
 fn native_payment_bridge_evaluated_release_claim_and_individual_reward_maturity() {
+    exercise_evaluated_release(false, None);
+}
+
+#[test]
+#[ignore = "explicit first release claim after reopening a mature development ledger"]
+fn first_release_claim_after_mature_reopen_reconciles_balance_and_reward() {
+    exercise_evaluated_release(true, None);
+}
+
+// Every child creates a fresh Node handle. The parent waits for successful
+// process exit before starting the next reader or writer in that directory.
+#[test]
+#[ignore = "isolated development ledger, four distinct processes per backend"]
+fn first_release_claim_replays_across_distinct_processes() {
+    use std::process::{Command, Stdio};
+    const SELECTOR: &str =
+        "store::funding::tests::first_release_claim_replays_across_distinct_processes";
+    const PHASE: &str = "TRNM_TEST_RELEASE_PROCESS_PHASE";
+    const BACKEND: &str = "TRNM_TEST_RELEASE_PROCESS_BACKEND";
+    let backends = [
+        StateBackend::Legacy,
+        StateBackend::AuthenticatedV1,
+        StateBackend::PermanentAccountGrowthV2,
+    ];
+    if let Ok(phase) = std::env::var(PHASE) {
+        let name = std::env::var(BACKEND).unwrap();
+        let backend = backends
+            .into_iter()
+            .find(|b| format!("{b:?}") == name)
+            .unwrap();
+        assert!(matches!(
+            phase.as_str(),
+            "prepare" | "read" | "claim" | "verify"
+        ));
+        exercise_evaluated_release(true, Some((backend, phase.as_str())));
+        return;
+    }
+    let launcher = std::process::id();
+    for backend in backends {
+        let dir = tempfile::tempdir().unwrap();
+        let mut pids = std::collections::BTreeSet::from([launcher]);
+        let mut steps: Vec<serde_json::Value> = Vec::new();
+        for phase in ["prepare", "read", "claim", "verify"] {
+            let mut run = Command::new(std::env::current_exe().unwrap());
+            run.current_dir(dir.path())
+                .args([
+                    "--exact",
+                    SELECTOR,
+                    "--ignored",
+                    "--nocapture",
+                    "--test-threads=1",
+                ])
+                .env(PHASE, phase)
+                .env(BACKEND, format!("{backend:?}"))
+                .stdout(Stdio::piped());
+            if phase == "verify" {
+                // Only a historical lookup identifier, never a balance or claim result.
+                run.env(
+                    REWARD_LOOKUP,
+                    steps[0]["binding"]["reward"].as_str().unwrap(),
+                );
+            }
+            let child = run.spawn().unwrap();
+            let pid = child.id();
+            assert!(pids.insert(pid));
+            let output = child.wait_with_output().unwrap();
+            let log = String::from_utf8(output.stdout).unwrap();
+            assert!(
+                output.status.success() && log.contains("test result: ok. 1 passed;"),
+                "{log}"
+            );
+            let mut lines = log
+                .lines()
+                .filter_map(|s| s.split_once("B11_RELEASE_STEP ").map(|p| p.1));
+            let step: serde_json::Value = serde_json::from_str(lines.next().unwrap()).unwrap();
+            assert!(lines.next().is_none());
+            assert_eq!(step["pid"], pid);
+            assert_eq!(step["phase"], phase);
+            assert_eq!(step["binding"]["backend"], format!("{backend:?}"));
+            if let Some(previous) = steps.last() {
+                assert_eq!(previous["binding"], step["binding"]);
+                assert_eq!(previous["after"], step["before"]);
+            }
+            steps.push(step);
+        }
+        assert_eq!(steps[2]["payment"], steps[3]["payment"]);
+        println!(
+            "B11_RELEASE_PROCESSES_V1 {}",
+            json!({"launcher":launcher,"steps":steps})
+        );
+    }
+}
+
+const REWARD_LOOKUP: &str = "TRNM_TEST_RELEASE_REWARD_LOOKUP";
+
+fn exercise_evaluated_release(
+    reopen_before_first_claim: bool,
+    process: Option<(StateBackend, &str)>,
+) {
     use trnm_mvcc_fee::public_evaluation as evaluation;
     // The public evaluation policy here is explicitly attested development data.
     // This tests native payment authority, not empirical model improvement.
-    for backend in [
+    'backends: for backend in [
         StateBackend::Legacy,
         StateBackend::AuthenticatedV1,
         StateBackend::PermanentAccountGrowthV2,
     ] {
-        let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("node");
+        if process.is_some_and(|(chosen, _)| chosen != backend) {
+            continue;
+        }
+        let dir = process.is_none().then(|| tempfile::tempdir().unwrap());
+        let path = dir
+            .as_ref()
+            .map_or_else(|| std::env::current_dir().unwrap(), |d| d.path().to_owned())
+            .join("node");
+        if let Some((_, phase)) = process {
+            assert_eq!(path.exists(), phase != "prepare");
+        }
         let mut node = open(&path, backend);
         let settings = node.settings.clone();
         let genesis = settings.genesis();
@@ -840,6 +948,10 @@ fn native_payment_bridge_evaluated_release_claim_and_individual_reward_maturity(
             operation: transaction_id(&claim),
             maximum_gross_units: amount,
         };
+        if let Some((_, phase @ ("read" | "claim" | "verify"))) = process {
+            release_process_step(&mut node, &query, &claim, phase);
+            continue;
+        }
         let reward = hash(b"reward", &[&genesis, &1u64.to_le_bytes(), &public(3)]);
         let mut reward_query = NativePaymentQueryV1 {
             source: NativeFundingSourceV1::Reward(reward),
@@ -899,10 +1011,22 @@ fn native_payment_bridge_evaluated_release_claim_and_individual_reward_maturity(
                     payload.extend(10u64.to_le_bytes());
                     vec![signed(&settings, 3, 3, 8, payload)]
                 }
+                76 if process.is_some() => {
+                    mine(&mut node, tip, vec![]);
+                    release_process_step(&mut node, &query, &claim, "prepare");
+                    continue 'backends;
+                }
+                76 if reopen_before_first_claim => {
+                    claim_on_reopened_release(node, &path, tip, &query, &claim);
+                    continue 'backends;
+                }
                 76 => vec![claim.clone()],
                 _ => vec![],
             };
             tip = mine(&mut node, tip, transactions);
+            if reopen_before_first_claim {
+                continue;
+            }
             if height == 1 {
                 let observed = node.observe_funding(reward_query.source).unwrap();
                 let row = observed.row.unwrap();
@@ -973,6 +1097,219 @@ fn native_payment_bridge_evaluated_release_claim_and_individual_reward_maturity(
             reward_query.maximum_gross_units
         );
     }
+}
+
+// The allocation beneficiary also receives the block reward. Read both effects
+// at the same active tip so neither can be mistaken for the net account change.
+fn claim_on_reopened_release(
+    mut node: Node,
+    path: &Path,
+    tip: Hash,
+    query: &NativePaymentQueryV1,
+    claim: &[u8],
+) {
+    let backend = node.state_backend;
+    let owner = query.beneficiary;
+    let NativeFundingSourceV1::Release(release) = query.source else {
+        unreachable!()
+    };
+    let snapshot = |node: &Node| release_snapshot(node, query);
+    let at_maturity = mine(&mut node, tip, vec![]);
+    let before = snapshot(&node);
+    assert_eq!(before.0.block, at_maturity);
+    assert_eq!(before.0.height, 76);
+    assert_eq!(before.1["maturity"], before.0.height);
+    assert_eq!(before.1["remaining"], query.maximum_gross_units);
+    assert_eq!(before.1["claims"], json!({}));
+    drop(node);
+    let mut node = open(path, backend);
+    let reopened = snapshot(&node);
+    assert_eq!(reopened, before);
+
+    let height = reopened.0.height + 1;
+    let reward_query = due_release_reward(&node, owner, height);
+    let reward = reward_query.operation;
+    let fee = exact_fee(&node.settings, claim);
+    assert_eq!(transaction_id(claim), query.operation);
+    let block = mine(&mut node, at_maturity, vec![claim.to_vec()]);
+    let after = snapshot(&node);
+    assert_eq!(after.0.block, block);
+    assert_eq!(after.0.height, height);
+    assert_eq!(after.0.generation, reopened.0.generation + 1);
+    assert_eq!(after.1["remaining"], 0);
+    assert_eq!(after.1["claims"].as_object().unwrap().len(), 1);
+    assert_eq!(
+        after.1["claims"][hex::encode(query.subject)],
+        query.maximum_gross_units
+    );
+    assert_eq!(after.3, reopened.3 + 1);
+    let read_payments = |node: &Node| {
+        (
+            exact_release_credit(node, query, after.0),
+            exact_release_credit(node, &reward_query, after.0),
+        )
+    };
+    let payments = read_payments(&node);
+    assert_eq!(
+        after.2 + fee,
+        reopened.2 + payments.0.beneficiary_credit + payments.1.beneficiary_credit
+    );
+    drop(node);
+    let node = open(path, backend);
+    let cold = snapshot(&node);
+    assert_eq!(cold, after);
+    assert_eq!(read_payments(&node), payments);
+    assert_eq!(snapshot(&node), cold);
+    let view = release_view;
+    let observation = json!({
+        "backend":format!("{backend:?}"), "network":hex::encode(after.0.network),
+        "parameters":hex::encode(after.0.parameters), "genesis":hex::encode(after.0.genesis),
+        "release":hex::encode(release), "subject":hex::encode(query.subject),
+        "owner":hex::encode(owner), "operation":hex::encode(query.operation),
+        "reward":hex::encode(reward), "maturity":before.1["maturity"], "fee":fee,
+        "gross":payments.0.gross_escrow_debit, "credit":payments.0.beneficiary_credit,
+        "reward_credit":payments.1.beneficiary_credit,
+        "before":view(&before), "reopened":view(&reopened), "after":view(&after), "cold":view(&cold)
+    });
+    println!("B11_RELEASE_REOPEN_V1 {observation}");
+}
+
+type ReleaseSnapshot = (NativeBudgetAnchorV1, serde_json::Value, u64, u64);
+fn release_snapshot(node: &Node, query: &NativePaymentQueryV1) -> ReleaseSnapshot {
+    let owner = query.beneficiary;
+    let backend = node.state_backend;
+    let observed = node.native_funding_observation(query.source).unwrap();
+    let anchor = observed.anchor;
+    assert_eq!(observed.source, query.source);
+    assert_eq!(node.active().unwrap(), (anchor.block, anchor.generation));
+    let nonce = if backend == StateBackend::PermanentAccountGrowthV2 {
+        node.growth_account(anchor.block, owner)
+            .unwrap()
+            .unwrap()
+            .nonce
+    } else {
+        working(node)[&format!("account:{}", hex::encode(owner))]["nonce"]
+            .as_u64()
+            .unwrap()
+    };
+    (anchor, observed.row.unwrap(), balance(node, owner), nonce)
+}
+fn due_release_reward(node: &Node, owner: Hash, height: u64) -> NativePaymentQueryV1 {
+    let state = working(node);
+    let due: Vec<_> = state
+        .iter()
+        .filter(|(key, row)| key.starts_with("reward:") && row["maturity"] == height)
+        .collect();
+    assert_eq!(due.len(), 1);
+    let (key, row) = due[0];
+    assert_eq!(row["owner"], hex::encode(owner));
+    let reward: Hash = hex::decode(key.strip_prefix("reward:").unwrap())
+        .unwrap()
+        .try_into()
+        .unwrap();
+    NativePaymentQueryV1 {
+        source: NativeFundingSourceV1::Reward(reward),
+        subject: reward,
+        operation: reward,
+        beneficiary: owner,
+        maximum_gross_units: row["amount"].as_u64().unwrap(),
+    }
+}
+fn exact_release_credit(
+    node: &Node,
+    q: &NativePaymentQueryV1,
+    anchor: NativeBudgetAnchorV1,
+) -> NativePaymentObservationV1 {
+    let p = node.native_payment_observation(q).unwrap();
+    assert_eq!(p.anchor, anchor);
+    assert_eq!(p.source, q.source);
+    assert_eq!(p.subject, q.subject);
+    assert_eq!(p.operation, q.operation);
+    assert_eq!(p.beneficiary, q.beneficiary);
+    assert_eq!(p.gross_escrow_debit, q.maximum_gross_units);
+    assert_eq!(p.beneficiary_credit, p.gross_escrow_debit);
+    p
+}
+fn release_view((anchor, row, amount, nonce): &ReleaseSnapshot) -> serde_json::Value {
+    json!({
+        "height":anchor.height, "generation":anchor.generation,
+        "tip":hex::encode(anchor.block), "root":hex::encode(anchor.state_root),
+        "balance":amount, "nonce":nonce, "remaining":row["remaining"], "claims":row["claims"]
+    })
+}
+
+fn release_process_step(node: &mut Node, query: &NativePaymentQueryV1, claim: &[u8], phase: &str) {
+    let NativeFundingSourceV1::Release(release) = query.source else {
+        unreachable!()
+    };
+    let writes = node.db.total_changes();
+    let before = release_snapshot(node, query);
+    let owner = query.beneficiary;
+    let fee = exact_fee(&node.settings, claim);
+    assert_eq!(query.operation, transaction_id(claim));
+    assert_eq!(before.1["maturity"], 76);
+    let reward_query = if phase == "verify" {
+        let id: Hash = hex::decode(std::env::var(REWARD_LOOKUP).unwrap())
+            .unwrap()
+            .try_into()
+            .unwrap();
+        NativePaymentQueryV1 {
+            source: NativeFundingSourceV1::Reward(id),
+            subject: id,
+            operation: id,
+            beneficiary: owner,
+            maximum_gross_units: node.settings.limit("block_subsidy_units").unwrap(),
+        }
+    } else {
+        assert_eq!(before.0.height, 76);
+        assert_eq!(before.1["remaining"], query.maximum_gross_units);
+        assert_eq!(before.1["claims"], json!({}));
+        due_release_reward(node, owner, 77)
+    };
+    if phase == "claim" {
+        mine(node, before.0.block, vec![claim.to_vec()]);
+    }
+    let after = release_snapshot(node, query);
+    let payment = if matches!(phase, "claim" | "verify") {
+        assert_eq!(after.0.height, 77);
+        assert_eq!(after.1["remaining"], 0);
+        assert_eq!(after.1["claims"].as_object().unwrap().len(), 1);
+        assert_eq!(
+            after.1["claims"][hex::encode(query.subject)],
+            query.maximum_gross_units
+        );
+        let paid = exact_release_credit(node, query, after.0);
+        let reward = exact_release_credit(node, &reward_query, after.0);
+        if phase == "claim" {
+            assert_eq!(after.0.generation, before.0.generation + 1);
+            assert_eq!(after.3, before.3 + 1);
+            assert_eq!(
+                after.2 + fee,
+                before.2 + paid.beneficiary_credit + reward.beneficiary_credit
+            );
+        }
+        Some(
+            json!({"gross":paid.gross_escrow_debit,"credit":paid.beneficiary_credit,
+             "reward_credit":reward.beneficiary_credit,"fee":fee}),
+        )
+    } else {
+        None
+    };
+    if phase != "claim" {
+        assert_eq!(before, after);
+        assert_eq!(node.db.total_changes(), writes);
+    }
+    assert_eq!(release_snapshot(node, query), after);
+    let binding = json!({"backend":format!("{:?}",node.state_backend),"network":hex::encode(after.0.network),
+        "genesis":hex::encode(after.0.genesis),"parameters":hex::encode(after.0.parameters),
+        "release":hex::encode(release),"subject":hex::encode(query.subject),"owner":hex::encode(owner),
+        "operation":hex::encode(query.operation),"reward":hex::encode(reward_query.operation),
+        "maturity":before.1["maturity"]});
+    println!(
+        "B11_RELEASE_STEP {}",
+        json!({"phase":phase,"pid":std::process::id(),
+        "binding":binding,"before":release_view(&before),"after":release_view(&after),"payment":payment})
+    );
 }
 
 #[test]
