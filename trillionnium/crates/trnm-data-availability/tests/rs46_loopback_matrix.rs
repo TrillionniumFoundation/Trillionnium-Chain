@@ -51,11 +51,13 @@ fn context(runtime: [u8; 32]) -> CellContextV1 {
     }
 }
 
-fn payload() -> Vec<u8> {
+fn payload(edit: u8) -> Vec<u8> {
     let header = br#"{"weights":{"dtype":"F32","shape":[257],"data_offsets":[0,1028]}}"#;
     let mut bytes = (header.len() as u64).to_le_bytes().to_vec();
     bytes.extend(header);
-    bytes.extend((0..257).flat_map(|i| (i as f32 * 0.125).to_le_bytes()));
+    bytes.extend((0..257).flat_map(|i| {
+        (i as f32 * 0.125 + if i == 256 { f32::from(edit) } else { 0.0 }).to_le_bytes()
+    }));
     bytes
 }
 
@@ -107,6 +109,8 @@ fn closure(
 }
 
 struct Pins {
+    edit: u8,
+    generation: u8,
     content: CellVersionContentV2,
     model: CellManifestV1,
     environment: CellManifestV1,
@@ -143,6 +147,10 @@ fn publish(root: &Path, contract: &CellRs46ShardContractV1, wire: &[u8]) {
 }
 
 fn originate(root: &Path) -> Pins {
+    versioned(root, 2, 0)
+}
+
+fn versioned(root: &Path, generation: u8, edit: u8) -> Pins {
     let dir = tempfile::tempdir_in(root).unwrap();
     let store = cache(&dir.path().join("origin.sqlite"));
     let pack = |name: &str, data: &[u8], runtime| {
@@ -157,10 +165,15 @@ fn originate(root: &Path) -> Pins {
         CellFileRoleV1::Configuration,
         1,
     );
-    let bytes = payload();
+    let bytes = payload(edit);
     let model = pack("model.safetensors", &bytes, env.id());
     assert_eq!(model.chunks().len(), 1);
-    let base = closure(&model, "base/model.safetensors", CellFileRoleV1::Base, 2);
+    let base = closure(
+        &model,
+        "base/model.safetensors",
+        CellFileRoleV1::Base,
+        generation,
+    );
     let release = CellModelReleaseRootV1::new(base, vec![]).unwrap();
     let tensor = CellTensorContractV1::new(
         release.id(),
@@ -231,6 +244,8 @@ fn originate(root: &Path) -> Pins {
     drop(store);
     dir.close().unwrap();
     Pins {
+        edit,
+        generation,
         content,
         model,
         environment,
@@ -407,6 +422,36 @@ struct Traffic {
     connections: u64,
 }
 
+#[derive(Clone, Copy)]
+enum RowSource<'a> {
+    Fresh,
+    Seed(u8),
+    Reopen(&'a Path),
+}
+
+// The mask is derived from this version's manifests, never from past slot
+// numbers. Fetch, decode and full reconstruction below still check the rows.
+fn retained_rows(path: &Path, pins: &Pins, slots: [u8; 4]) -> (u8, u64) {
+    let db = cache(path);
+    let rows = db.cache_usage().unwrap().chunk_rows;
+    let mut mask = 0;
+    for slot in slots {
+        let expected = pins.shards[slot as usize].manifest();
+        if let Some(stored) = db.manifest(expected.id()).unwrap() {
+            assert_eq!(&stored, expected);
+            let wire = db.chunk(expected.chunks()[0].sha256).unwrap().unwrap();
+            let row = CellRs46ShardV1::decode(&wire).unwrap();
+            assert_eq!(row.index(), slot);
+            assert_eq!(
+                row.id(),
+                pins.shards[slot as usize].codeword().shard_ids()[slot as usize]
+            );
+            mask |= 1 << slot;
+        }
+    }
+    (mask, rows)
+}
+
 fn transfer(
     root: &Path,
     dir: &Path,
@@ -414,19 +459,26 @@ fn transfer(
     slots: [u8; 4],
     discover: bool,
     paired: bool,
-    warm: Option<u8>,
+    source: RowSource<'_>,
 ) -> (Vec<Vec<u8>>, Traffic) {
-    let client_path = dir.join("client.sqlite");
-    let cached = warm.unwrap_or_default();
+    let client_path = match source {
+        RowSource::Reopen(path) => path.to_path_buf(),
+        _ => dir.join("client.sqlite"),
+    };
+    let (cached, prior) = match source {
+        RowSource::Fresh => (0, 0),
+        RowSource::Seed(mask) => (mask, u64::from(mask.count_ones())),
+        RowSource::Reopen(_) => retained_rows(&client_path, pins, slots),
+    };
     let local_count = u64::from(cached.count_ones());
     let missing = 4 - local_count;
     // The owner arenas supply a local cache before any listener opens.
     // The mask is scoped to these four eligible rows of this codeword.
-    let routes = if warm.is_some() {
+    let routes = if !matches!(source, RowSource::Fresh) {
         let eligible = slots.iter().fold(0u8, |a, &i| a | (1 << i));
         assert_eq!(cached & !eligible, 0);
         for &i in &slots {
-            if cached & (1 << i) != 0 {
+            if matches!(source, RowSource::Seed(_)) && cached & (1 << i) != 0 {
                 prepare(root, &client_path, &pins.shards[i as usize]);
             }
         }
@@ -477,7 +529,7 @@ fn transfer(
     let peers: Vec<_> = sockets.iter().map(address).collect();
     assert_eq!(peers.iter().copied().collect::<BTreeSet<_>>().len(), count);
     let client = cache(&client_path);
-    assert_eq!(client.cache_usage().unwrap().chunk_rows, local_count);
+    assert_eq!(client.cache_usage().unwrap().chunk_rows, prior);
     let shutdown = AtomicBool::new(false);
     thread::scope(|scope| {
         let _stop = Stop(&shutdown);
@@ -633,7 +685,7 @@ fn transfer(
                 missing
             );
         }
-        assert_eq!(client.cache_usage().unwrap().chunk_rows, 4);
+        assert_eq!(client.cache_usage().unwrap().chunk_rows, prior + missing);
         assert!(client.manifest(pins.model.id()).unwrap().is_none());
         assert!(client.chunk(pins.model.payload_sha256()).unwrap().is_none());
         assert_eq!(traffic.connections, missing * if discover { 4 } else { 2 });
@@ -648,11 +700,11 @@ fn round(
     slots: [u8; 4],
     discovery: bool,
     paired: bool,
-    warm: Option<u8>,
+    source: RowSource<'_>,
 ) {
     let round_dir = tempfile::tempdir_in(root).unwrap();
     let dir = round_dir.path();
-    let (wires, traffic) = transfer(root, dir, pins, slots, discovery, paired, warm);
+    let (wires, traffic) = transfer(root, dir, pins, slots, discovery, paired, source);
     let inputs: Vec<_> = slots
         .into_iter()
         .zip(&wires)
@@ -737,18 +789,19 @@ fn round(
     assert_eq!(verified.payload_sha256, pins.model.payload_sha256());
     let bytes = fs::read(output).unwrap();
     assert_eq!(bytes, repaired.source());
-    assert_eq!(bytes, payload());
+    assert_eq!(bytes, payload(pins.edit));
     let header_size = u64::from_le_bytes(bytes[..8].try_into().unwrap()) as usize;
     let data = &bytes[8 + header_size..];
     assert_eq!(data.len(), 257 * 4);
     for (i, float) in data.chunks_exact(4).enumerate() {
         assert_eq!(
             f32::from_le_bytes(float.try_into().unwrap()),
-            i as f32 * 0.125
+            i as f32 * 0.125 + if i == 256 { f32::from(pins.edit) } else { 0.0 }
         );
     }
     // Only the first two cold rounds introduce an additional arena.
     let replacement_slot = match slots {
+        _ if matches!(source, RowSource::Reopen(_)) => None,
         FIRST => Some(1_u8),
         NEXT => Some(3_u8),
         _ => None,
@@ -763,6 +816,20 @@ fn round(
             .unwrap();
         assert_eq!(replacement.id(), word.shard_ids()[slot as usize]);
         publish(root, &pins.shards[slot as usize], &replacement.encode());
+    }
+    if let RowSource::Reopen(path) = source {
+        let (mask, rows) = retained_rows(path, pins, slots);
+        assert_eq!(mask, slots.iter().fold(0u8, |v, &i| v | (1 << i)));
+        println!(
+            "RS46_SWITCH {}",
+            json!({
+                "generation":pins.generation,"edit":pins.edit,"stored_rows":rows,
+                "codeword":hex::encode(word.id()),"model_release":hex::encode(version.model().id()),
+                "source_sha256":hex::encode(verified.payload_sha256),
+                "manifest":hex::encode(pins.model.id()), "cache_before":traffic.cached,
+                "root_offline":!arena(root,0).exists(),
+            })
+        );
     }
     println!(
         "RS46_LOOPBACK {}",
@@ -801,13 +868,13 @@ fn exercise(discover: bool, paired: bool) {
     let path = root.path();
     let pins = originate(path);
     assert!(!arena(path, 1).exists() && !arena(path, 3).exists());
-    round(path, &pins, FIRST, discover, paired, None);
+    round(path, &pins, FIRST, discover, paired, RowSource::Fresh);
     // The first round's stores and sockets have now gone out of scope.
     // Move the retired arena outside its lookup path before the cold run.
     fs::rename(arena(path, 0), path.join("retired")).unwrap();
     assert!(!arena(path, 0).exists() && !arena(path, 3).exists());
     assert!(arena(path, 1).is_dir());
-    round(path, &pins, NEXT, discover, paired, None);
+    round(path, &pins, NEXT, discover, paired, RowSource::Fresh);
     assert!(arena(path, 3).is_dir());
     fs::rename(path.join("retired"), arena(path, 0)).unwrap();
 
@@ -829,7 +896,7 @@ fn exercise(discover: bool, paired: bool) {
                 fs::rename(arena(path, excluded), arena(offline.path(), excluded)).unwrap();
                 assert!(!arena(path, excluded).exists());
             }
-            round(path, &pins, slots, discover, paired, None);
+            round(path, &pins, slots, discover, paired, RowSource::Fresh);
             assert!(complete.insert(slots));
             for excluded in [a, b] {
                 fs::rename(arena(offline.path(), excluded), arena(path, excluded)).unwrap();
@@ -868,12 +935,72 @@ fn cached_pair_keeps_full_repair_charge_and_only_fetches_misses() {
             let dir = tempfile::tempdir().unwrap();
             let root = dir.path();
             let pins = originate(root);
-            round(root, &pins, FIRST, discover, true, Some(mask));
+            round(root, &pins, FIRST, discover, true, RowSource::Seed(mask));
             assert!(arena(root, 1).is_dir());
             if mask == 0 {
                 break;
             }
             mask = (mask - 1) & eligible;
+        }
+    }
+}
+
+#[test]
+fn switch_model_release_and_reopen_verified_rows() {
+    for discover in [false, true] {
+        for edits in [[0u8, 1, 0], [0, 1, 2]] {
+            let d = tempfile::tempdir().unwrap();
+            let client = d.path().join("persistent.sqlite");
+            let owners = edits.map(|_| tempfile::tempdir_in(d.path()).unwrap());
+            let releases: [Pins; 3] =
+                std::array::from_fn(|i| versioned(owners[i].path(), 2 + i as u8, edits[i]));
+            for i in 0..3 {
+                for j in 0..i {
+                    let a = &releases[i];
+                    let b = &releases[j];
+                    assert!(a.content.commitment() != b.content.commitment());
+                    assert_eq!(a.environment.id(), b.environment.id());
+                    assert_eq!(a.model.id() == b.model.id(), edits[i] == edits[j]);
+                    assert_eq!(
+                        a.shards[0].codeword().id() == b.shards[0].codeword().id(),
+                        edits[i] == edits[j]
+                    );
+                    for slot in FIRST {
+                        assert_eq!(
+                            a.shards[slot as usize].manifest().id()
+                                == b.shards[slot as usize].manifest().id(),
+                            edits[i] == edits[j]
+                        );
+                    }
+                }
+            }
+            let mut seen = BTreeSet::new();
+            for index in [0usize, 1, 2, 1, 0, 2, 0, 1] {
+                let root = owners[index].path();
+                let pins = &releases[index];
+                let first = seen.insert(pins.edit);
+                // Every previously fetched content must be usable with all
+                // of its arenas absent, even under a new release commitment.
+                if !first && arena(root, 0).is_dir() {
+                    for slot in FIRST {
+                        fs::rename(arena(root, slot), root.join(format!("offline-{slot}")))
+                            .unwrap();
+                    }
+                }
+                assert!(FIRST.iter().all(|&s| arena(root, s).exists() == first));
+                let (before, _) = retained_rows(&client, pins, FIRST);
+                assert_eq!(before.count_ones(), if first { 0 } else { 4 });
+                round(
+                    root,
+                    pins,
+                    FIRST,
+                    discover,
+                    true,
+                    RowSource::Reopen(&client),
+                );
+                let (_, rows) = retained_rows(&client, pins, FIRST);
+                assert_eq!(rows, 4 * seen.len() as u64);
+            }
         }
     }
 }
