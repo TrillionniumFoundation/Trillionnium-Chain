@@ -1,0 +1,45 @@
+--- a/trillionnium/crates/trnm-pon-node/examples/continuous_pipeline.rs
++++ b/trillionnium/crates/trnm-pon-node/examples/continuous_pipeline.rs
+@@ -174,0 +175,7 @@
++// Preserve the default serde_json map ordering used by the reference progress file.
++#[derive(Serialize)]
++struct PipelineProgress<'a> {
++    pending_confirmation_blocks: usize,
++    records: &'a [Value],
++}
++
+@@ -474,3 +481,4 @@
+-                serde_json::to_vec(
+-                    &json!({"records":records,"pending_confirmation_blocks":pending.len()}),
+-                )?,
++                serde_json::to_vec(&PipelineProgress {
++                    pending_confirmation_blocks: pending.len(),
++                    records: &records,
++                })?,
+@@ -974,0 +983,26 @@
++    }
++}
++
++#[cfg(test)]
++#[test]
++fn borrowed_progress_bytes_match_original() {
++    let mut records = Vec::new();
++    for n in 0..=8 {
++        let pending = n.min(6);
++        if n != 0 {
++            records.push(json!({
++                "height": n,
++                "members": [true, false, null, {"quoted": "a\"b"}],
++                "empty": [],
++                "count": u64::MAX,
++            }));
++        }
++        let reference = json!({"records": records, "pending_confirmation_blocks": pending});
++        let candidate = PipelineProgress {
++            pending_confirmation_blocks: pending,
++            records: &records,
++        };
++        assert_eq!(
++            serde_json::to_vec(&candidate).unwrap(),
++            serde_json::to_vec(&reference).unwrap()
++        );

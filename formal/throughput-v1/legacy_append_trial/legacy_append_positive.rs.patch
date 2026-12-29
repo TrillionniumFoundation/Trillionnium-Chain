@@ -1,0 +1,104 @@
+--- /dev/null
++++ b/trillionnium/crates/trnm-pon-node/tests/legacy_append_positive.rs
+@@ -0,0 +1,101 @@
++//! Independent positive regression for the valueless native development profile.
++//! A retained owner and a fresh owner receive the same authorized direct append.
++use tempfile::tempdir;
++use trnm_crypto_primitives::{sign_hex, signing_key_from_hex};
++use trnm_pon_node::{development_public, Node, Result, Settings};
++use trnm_protocol::pon_wire::{hash, Envelope};
++
++fn ordinary_transfers(
++    node: &Node,
++    settings: &Settings,
++    height: u64,
++    growth: bool,
++) -> Result<Vec<Vec<u8>>> {
++    let senders = (0..4).map(development_public).collect::<Result<Vec<_>>>()?;
++    let next = node.next_nonces(&senders)?;
++    let mut txs = Vec::new();
++    for (index, (&sender, nonce)) in senders.iter().zip(next).enumerate() {
++        let ordinal = (index as u64).to_le_bytes();
++        let suffix = if growth { height } else { 0 };
++        let mut payload = hash(
++            b"legacy-append-receiver-test-v1",
++            &[&ordinal, &suffix.to_le_bytes()],
++        )
++        .to_vec();
++        payload.extend(1u64.to_le_bytes());
++        let mut tx = Envelope {
++            network: settings.network(),
++            sender,
++            nonce,
++            expiry: 10000,
++            fee_limit: 1_000_000,
++            tag: 1,
++            payload,
++            signature: [0; 64],
++        };
++        let seed = hash(b"DEV-ONLY-KEY", &[&ordinal]);
++        let key = signing_key_from_hex(&hex::encode(seed)).map_err(|_| "KEY")?;
++        tx.signature = hex::decode(sign_hex(&key, &tx.signing_digest().map_err(|_| "SIGNING")?))
++            .map_err(|_| "SIGNATURE")?
++            .try_into()
++            .map_err(|_| "SIGNATURE")?;
++        txs.push(tx.encode().map_err(|_| "ENCODE")?);
++    }
++    assert_eq!(txs.len(), 4);
++    Ok(txs)
++}
++
++fn retained_and_fresh(growth: bool) -> Result<()> {
++    let a = tempdir()?;
++    let b = tempdir()?;
++    let settings =
++        Settings::development_with_evaluation_policy(Some(1), "closed-round-all-eligible-min-v1")?;
++    let mut retained = Node::open(a.path(), settings.clone(), 1)?;
++    let mut parent = settings.genesis();
++    for h in 1..=6 {
++        let transactions = if h <= 4 {
++            ordinary_transfers(&retained, &settings, h, growth)?
++        } else {
++            Vec::new()
++        };
++        let packet = retained.make(
++            parent,
++            transactions,
++            development_public(3)?,
++            1 + h * 10,
++            4096,
++        )?;
++        let id = packet.id()?;
++        let mut fresh = Node::open(b.path(), settings.clone(), 1)?;
++        for node in [&mut retained, &mut fresh] {
++            assert_eq!(node.admit(&packet, 100_000)?, id);
++            assert_eq!(node.activate_observed(id, 100_000)?, id);
++            let (tip, generation, actual) = node.read_active()?;
++            assert_eq!((tip, generation), (id, h));
++            assert_eq!(settings.state_root(&actual)?, packet.header.state);
++            assert_eq!(node.packet(id)?.encode()?, packet.encode()?);
++        }
++        assert_eq!(retained.read_active()?, fresh.read_active()?);
++        assert_eq!(retained.stats()?, fresh.stats()?);
++        assert_eq!(fresh.stats()?["production_activation"], false);
++        parent = id;
++    }
++    let expected = retained.read_active()?;
++    drop(retained);
++    for path in [a.path(), b.path()] {
++        let booted = Node::open(path, settings.clone(), 1)?;
++        assert_eq!(booted.read_active()?, expected);
++        assert_eq!(booted.stats()?["events"], 6);
++    }
++    Ok(())
++}
++
++#[test]
++fn legacy_append_repeated_recipients_match_configured_root_and_restart() -> Result<()> {
++    retained_and_fresh(false)
++}
++
++#[test]
++fn legacy_append_new_recipients_match_configured_root_and_restart() -> Result<()> {
++    retained_and_fresh(true)
++}

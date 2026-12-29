@@ -1,0 +1,63 @@
+--- a/trillionnium/crates/trnm-pon-node/src/store.rs
++++ b/trillionnium/crates/trnm-pon-node/src/store.rs
+@@ -1366,0 +1367,12 @@
++// A direct append starts from the configured root path. Preserve its account
++// checks before using the same complete-input arithmetic as Legacy admission.
++// Existing callers keep their original choice, including staging preservation.
++enum PersistedRoot<'a> {
++    Existing(Option<&'a pon_commitment::FullRootArithmetic>),
++    DirectAppend(&'a pon_commitment::FullRootArithmetic),
++}
++impl<'a> From<Option<&'a pon_commitment::FullRootArithmetic>> for PersistedRoot<'a> {
++    fn from(value: Option<&'a pon_commitment::FullRootArithmetic>) -> Self {
++        Self::Existing(value)
++    }
++}
+@@ -2999 +3011 @@
+-    fn check_persisted_state_with_root_arithmetic(
++    fn check_persisted_state_with_root_arithmetic<'a>(
+@@ -3005 +3017 @@
+-        arithmetic: Option<&pon_commitment::FullRootArithmetic>,
++        arithmetic: impl Into<PersistedRoot<'a>>,
+@@ -3017,2 +3028,0 @@
+-        } else if let Some(arithmetic) = arithmetic {
+-            arithmetic.root(state)?
+@@ -3020 +3030,11 @@
+-            self.settings.state_root(state)?
++            match arithmetic.into() {
++                PersistedRoot::Existing(Some(arithmetic)) => arithmetic.root(state)?,
++                PersistedRoot::Existing(None) => self.settings.state_root(state)?,
++                PersistedRoot::DirectAppend(arithmetic) => {
++                    // Preserve root_for_config's complete profile and State checks.
++                    // Eligibility excludes the distinct Growth root and PQ profiles.
++                    self.settings.app.check_account_profile()?;
++                    pq_accounts_v2::validate_state(state, &self.settings.app)?;
++                    arithmetic.root(state)?
++                }
++            }
+@@ -3074 +3094 @@
+-    fn check_active_before_commit_with_root_role(
++    fn check_active_before_commit_with_root_role<'a>(
+@@ -3078 +3098 @@
+-        arithmetic: Option<&pon_commitment::FullRootArithmetic>,
++        arithmetic: impl Into<PersistedRoot<'a>>,
+@@ -3099 +3119 @@
+-        // Other active tips and every non-reorg caller keep their old policy.
++        // Other active tips use the complete root role selected by their caller.
+@@ -3101 +3121 @@
+-            None
++            PersistedRoot::Existing(None)
+@@ -3103 +3123 @@
+-            arithmetic
++            arithmetic.into()
+@@ -6130,3 +6150,7 @@
+-                let arithmetic = reorg
+-                    .then(|| self.legacy_persisted_root_arithmetic())
+-                    .flatten();
++                let arithmetic = match commit_site {
++                    native_authenticated::SqlCommitSite::Atomic => self
++                        .legacy_persisted_root_arithmetic()
++                        .map_or(PersistedRoot::Existing(None), PersistedRoot::DirectAppend),
++                    _ if reorg => PersistedRoot::Existing(self.legacy_persisted_root_arithmetic()),
++                    _ => PersistedRoot::Existing(None),
++                };
