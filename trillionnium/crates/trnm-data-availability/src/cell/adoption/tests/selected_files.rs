@@ -11,6 +11,8 @@ use std::{
     os::unix::fs::{FileExt, MetadataExt},
 };
 
+mod process;
+
 fn identity(file: &File) -> (u64, u64) {
     assert_eq!(fcntl_getfl(file).unwrap() & OFlags::ACCMODE, OFlags::RDONLY);
     let meta = file.metadata().unwrap();
