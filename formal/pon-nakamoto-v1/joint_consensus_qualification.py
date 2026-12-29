@@ -35,7 +35,7 @@ REVIEWED_NATIVE_COMMIT = "2d9baf313e54e49a4507c5057578e89ddbe7a1b6"
 # Source consistency does not authenticate provenance or grant qualification.
 # REVIEWED_NATIVE_COMMIT remains the historical anchor. This independent literal
 # binds the current 23-path map; changing it still requires code review.
-REVIEWED_SOURCE_MAP_SHA256 = "2ce507ced592853029b5e3655c395437ecca8ee038f8ac834b8421501584888c"
+REVIEWED_SOURCE_MAP_SHA256 = "7cb0406170627d8829d66808a2a5ba23d69e6a69bde60be4965c2fca47969a34"
 
 # Deliberately a named scope, not a claim to cover every dependency or entrypoint.
 # Omission/addition requires code review; no CLI automatically repins a source.
