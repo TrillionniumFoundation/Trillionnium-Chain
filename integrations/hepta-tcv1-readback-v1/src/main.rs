@@ -61,7 +61,51 @@ fn group_entries(
         .collect()
 }
 
-fn observe(raw: &[u8], expected: &str, stage: &Path) -> Result<Value> {
+type Job<'a> = (std::path::PathBuf, &'a CellManifestV1);
+
+fn assign(sizes: &[u64], lanes: usize) -> Vec<Vec<usize>> {
+    let mut order: Vec<_> = (0..sizes.len()).collect();
+    order.sort_by_key(|&i| std::cmp::Reverse(sizes[i]));
+    let mut groups = vec![Vec::new(); lanes];
+    let mut loads = vec![0u128; lanes];
+    for i in order {
+        let lane = (0..lanes)
+            .min_by_key(|&j| loads[j])
+            .expect("positive worker count");
+        loads[lane] += u128::from(sizes[i]);
+        groups[lane].push(i);
+    }
+    groups
+}
+
+fn verify_members(jobs: &[Job<'_>], workers: usize) -> Result<()> {
+    let check = |i: usize| -> Result<()> {
+        let (path, manifest) = &jobs[i];
+        read_member(File::open(path)?, manifest)?;
+        Ok(())
+    };
+    if workers == 1 {
+        return (0..jobs.len()).try_for_each(check);
+    }
+    let sizes: Vec<_> = jobs.iter().map(|(_, m)| m.size()).collect();
+    std::thread::scope(|scope| -> Result<()> {
+        let mut handles = Vec::new();
+        for lane in assign(&sizes, workers.min(jobs.len())) {
+            let handle = std::thread::Builder::new().spawn_scoped(scope, move || {
+                lane.into_iter()
+                    .try_for_each(check)
+                    .map_err(|e| e.to_string())
+            })?;
+            handles.push(handle);
+        }
+        for task in handles {
+            task.join().map_err(|_| "worker panic")??;
+        }
+        Ok(())
+    })
+}
+
+fn observe(raw: &[u8], expected: &str, stage: &Path, workers: usize) -> Result<Value> {
     let version = CellVersionManifestV1::decode(raw)?;
     let commitment = version.commitment();
     let actual = format!(
@@ -74,6 +118,7 @@ fn observe(raw: &[u8], expected: &str, stage: &Path) -> Result<Value> {
     }
     let manifests: BTreeMap<_, _> = version.manifests().iter().map(|m| (m.id(), m)).collect();
     let mut index = BTreeMap::new();
+    let mut jobs = Vec::new();
     let mut names = BTreeSet::new();
     let mut bytes = 0u64;
     let mut chunks = 0u64;
@@ -89,10 +134,10 @@ fn observe(raw: &[u8], expected: &str, stage: &Path) -> Result<Value> {
             if !meta.is_file() || meta.len() != manifest.size() {
                 return Err("expected staged regular member of declared size".into());
             }
-            let payload = read_member(File::open(path)?, manifest)?;
+            jobs.push((path, *manifest));
             let entry = CasArtifactRefV1 {
                 artifact_id: StableId::new(format!("artifact:tcm1:{}", digest_hex(f.manifest)))?,
-                content_digest: payload,
+                content_digest: Digest32::from_array(manifest.payload_sha256()),
                 manifest_digest: Digest32::of_bytes(&manifest.encode()),
                 compatibility_digest: Digest32::of_bytes(PROFILE.as_bytes()),
                 encoded_size_bytes: manifest.size(),
@@ -111,6 +156,7 @@ fn observe(raw: &[u8], expected: &str, stage: &Path) -> Result<Value> {
     if !names.is_empty() || index.len() != manifests.len() {
         return Err("incomplete coverage".into());
     }
+    verify_members(&jobs, workers)?;
     let raw_digest = Digest32::of_bytes(raw);
     let entries: Vec<_> = index.into_values().collect();
     let manifests = group_entries(raw_digest, &entries)?;
@@ -137,9 +183,19 @@ fn observe(raw: &[u8], expected: &str, stage: &Path) -> Result<Value> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
-    let [pin, path, stage] = args.as_slice() else {
-        return Err("usage: hepta-tcv1-readback OWNER_COMMITMENT_HEX VERSION.tcv STAGE".into());
+    let [pin, path, stage, extra @ ..] = args.as_slice() else {
+        return Err(
+            "usage: hepta-tcv1-readback OWNER_COMMITMENT_HEX VERSION.tcv STAGE [WORKERS]".into(),
+        );
     };
+    let workers = match extra {
+        [] => 1,
+        [n] => n.to_str().ok_or("worker count")?.parse::<usize>()?,
+        _ => return Err("too many arguments".into()),
+    };
+    if !(1..=4).contains(&workers) {
+        return Err("choose 1 through 4 workers".into());
+    }
     let mut raw = Vec::new();
     File::open(path)?
         .take(MAX_CELL_VERSION_BYTES_V1 as u64 + 1)
@@ -148,6 +204,7 @@ fn main() -> Result<()> {
         &raw,
         pin.to_str().ok_or("commitment encoding")?,
         Path::new(stage),
+        workers,
     )?;
     println!("{report}");
     Ok(())
@@ -156,6 +213,28 @@ fn main() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_member_is_assigned_once_with_bounded_largest_load() {
+        for n in 1..=64 {
+            let sizes: Vec<_> = (0..n).map(|i| 1 + (i * 37) % 23).collect();
+            for lanes in 1..=4 {
+                let groups = assign(&sizes, lanes);
+                let mut order: Vec<_> = groups.iter().flatten().copied().collect();
+                order.sort_unstable();
+                assert_eq!(order, (0..sizes.len()).collect::<Vec<_>>());
+                let peak = groups
+                    .iter()
+                    .map(|g| g.iter().map(|&i| sizes[i]).sum::<u64>())
+                    .max()
+                    .unwrap();
+                let w = lanes as u64;
+                assert!(
+                    w * peak <= sizes.iter().sum::<u64>() + (w - 1) * sizes.iter().max().unwrap()
+                );
+            }
+        }
+    }
 
     #[test]
     fn native_groups_preserve_the_entire_ordered_sequence() -> Result<()> {

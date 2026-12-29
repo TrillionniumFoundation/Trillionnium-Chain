@@ -33,3 +33,18 @@ The [reader](src/main.rs) checks the canonical version and commitment, uses the 
 Each distinct TCM1 ID becomes an artifact ID prefixed with artifact:tcm1:. The content digest covers the exact received payload. The manifest digest covers the canonical raw TCM1 bytes. The compatibility digest identifies this readback profile, not device capability. The declared byte count is the verified payload size. A TCM1 ID also includes the Chain domain prefix, so it is distinct from the raw manifest digest.
 
 In increasing TCM1 ID order, partition the entries into consecutive groups of at most 16. Their manifest IDs contain the SHA-256 of the entire TCV1, zero-based ordinal and group count. Construct and validate every group with the original Hepta API. The printed group summaries are observations only. Retain the complete ordered group list and the original TCV1 commitment together. A group on its own conveys no completeness or suitability. This profile does not establish availability beyond the observed read, a future snapshot, or a full DecisionCell successor. It makes no post-quantum claim.
+
+## Bounded parallel reading
+
+An optional fourth argument selects one through four workers. Omit it to use the original input order with a single reader. For larger counts the planner sorts physical files by decreasing declared length, with stable ties, then assigns each file to the least loaded lane. Every file is read once. All checks must finish before group construction. A worker error prevents the report from being issued. Group order depends only on the declared manifest IDs. The command does not change fetch policy, cache admission, membership or any verification rule.
+
+Let W be the requested lane count, B the sum of the lengths, and P the largest file. The largest lane load is at most (B + (W − 1)P)/W. Consider the last file of size p assigned to that lane. Its previous load is at most the average of the loads at the time, at most (B − p)/W. Add p and use p ≤ P. If files are fewer than workers, the maximum is P directly. This bound applies to assigned bytes. Wall time also depends on scheduling, device bandwidth, local memory and per-file overhead. At most W files are open for simultaneous content checking. Each worker allocates one buffer sized to the declared chunk width of its current file.
+
+Run the same case with each worker count and compare the complete stdout bytes. For example, in a fresh local temporary directory set OUTPUT to a new file prefix.
+
+    for workers in 1 2 3 4; do
+        "$CARGO_TARGET_DIR/debug/hepta-tcv1-readback" "$OWNER_COMMITMENT" "$TCV1" "$STAGE" "$workers" > "$OUTPUT.$workers"
+        cmp "$OUTPUT.1" "$OUTPUT.$workers"
+    done
+
+The default stays at one. Measure both completion and resource consumption on the deployment host before choosing a different value.
