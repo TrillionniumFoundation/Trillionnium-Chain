@@ -27,9 +27,10 @@ Retain complete emitted code and the actual caller ELF. Compare the literal orig
 ## Reproduce on the committed source
 
 The qualifier binds its actual Git root, full commit, complete source roster,
-logical index, flags and physical source identities. Fourteen real Git and
-filesystem controls cover hidden changes, aliases, missing inputs, modes and
-source replacement. Its caller fixture retains the literal original function.
+logical index, flags and physical source identities. Fifteen real Git and
+filesystem controls cover hidden changes, aliases, missing inputs, modes,
+source replacement and a timestamp-valid stale bytecode cache. The native
+builder compiles the captured toolchain source bytes at their actual path. Its caller fixture retains the literal original function.
 Thirteen native/original methods and strict Clippy run from fresh external
 directories. Ten allocation subprocesses retain both streams and their status.
 

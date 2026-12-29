@@ -199,9 +199,9 @@ def run(root, head, compiler, rust_bin, output):
         command("source-controls", [sys.executable, "-I", "-B",
                 root / "hia/tests/test_worker_bounded_read_exact_source.py"], timeout=180)
         control_output = read(output / "source-controls.stderr.raw")[0]
-        require(re.findall(rb"(?m)^Ran (\d+) tests? in ", control_output) == [b"14"]
+        require(re.findall(rb"(?m)^Ran (\d+) tests? in ", control_output) == [b"15"]
                 and b"\nOK\n" in control_output and b"skipped=" not in control_output,
-                "all fourteen source controls")
+                "all fifteen source controls")
         command("native-build", [sys.executable, "-I", "-B", root / PREFIX / "native_build.py",
                 "--output", output / "native", "--compiler", compiler], timeout=900)
         native = json.loads(read(output / "native/result.json")[0])
@@ -278,7 +278,7 @@ def run(root, head, compiler, rust_bin, output):
                       source_after=capture(root, head), source_interval_unchanged=True,
                       fixture_before=fixture_before, fixture_after=fixture_after,
                       original_function=identity(body), tests_run=13, failures=0, skipped=0,
-                      source_controls=14, allocation_child_evidence=children,
+                      source_controls=15, allocation_child_evidence=children,
                       complete_hia_text={**identity(text), "occurrences": 1},
                       actual_test_elf={"path": str(executable), **executable_before},
                       retained_elf={"path": str(retained), **read(retained, 512 << 20)[1]},

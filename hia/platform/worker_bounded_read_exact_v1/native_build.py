@@ -14,6 +14,12 @@ def read(p):
  keys=("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")
  assert all(getattr(s,k)==getattr(t,k) for k in keys)
  return b,{**identity(b),"physical":[getattr(t,k) for k in keys]}
+def load_captured_toolchain(captured):
+ path=ROOT/"hia/tools/toolchain.py"
+ spec=importlib.util.spec_from_file_location("bounded_read_toolchain",path)
+ module=importlib.util.module_from_spec(spec)
+ exec(compile(captured["hia/tools/toolchain.py"][0],str(path),"exec"),module.__dict__)
+ return module
 def build(out,compiler):
  out=Path(out);assert out.is_absolute() and out.resolve()==out and not out.exists()
  assert not out.is_relative_to(ROOT);out.mkdir(mode=0o700)
@@ -32,8 +38,7 @@ def build(out,compiler):
   assert p.returncode==0,(args,p.stderr)
   return p.stdout
  try:
-  spec=importlib.util.spec_from_file_location("bounded_read_toolchain",ROOT/"hia/tools/toolchain.py")
-  module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+  module=load_captured_toolchain(captured)
   before=out/"step.original.o";after=out/"worker-bounded-read-step.o";transport=out/"worker-bounded-read-transport.o"
   emission,core=module.build_native(ROOT/(PREFIX+"step.hepta"),before,kind="object",byte_exports=("f0",),backend="selfhost",compiler=compiler,compiler_sha256=COMPILER)
   claims=emission["claims"]

@@ -2,6 +2,7 @@
 from pathlib import Path
 import importlib.util
 import os
+import py_compile
 import shutil
 import subprocess
 import sys
@@ -13,7 +14,7 @@ PREFIX = "hia/platform/worker_bounded_read_exact_v1/"
 def load(path, name):
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    exec(compile(Path(path).read_bytes(), str(path), "exec"), module.__dict__)
     return module
 def git(root, *args):
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
@@ -121,5 +122,28 @@ class SourceAdmission(unittest.TestCase):
         self.assertEqual(git(self.root, "status", "--porcelain"), b"")
         with self.assertRaises(ValueError):
             self.module.unchanged(self.root, self.head, before)
+    def test_15_captured_source_executes_despite_valid_stale_bytecode(self):
+        native = load(self.root / PREFIX / "native_build.py", "_bounded_native_bootstrap_fixture")
+        path = self.root / "hia/tools/toolchain.py"
+        original = b'MARKER = "CACHED"\n'
+        current = b'MARKER = "SOURCE"\n'
+        self.assertEqual(len(original), len(current))
+        path.write_bytes(original)
+        os.utime(path, (1700000000, 1700000000))
+        cache = Path(importlib.util.cache_from_source(str(path)))
+        cache.parent.mkdir(exist_ok=True)
+        py_compile.compile(str(path), cfile=str(cache), doraise=True,
+                           invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
+        path.write_bytes(current)
+        os.utime(path, (1700000000, 1700000000))
+        ordinary_spec = importlib.util.spec_from_file_location("_bounded_fixture_cached_control", path)
+        ordinary = importlib.util.module_from_spec(ordinary_spec)
+        ordinary_spec.loader.exec_module(ordinary)
+        self.assertEqual(ordinary.MARKER, "CACHED")
+        source = native.read(path)
+        compiled = native.load_captured_toolchain({"hia/tools/toolchain.py": source})
+        self.assertEqual(compiled.MARKER, "SOURCE")
+        self.assertEqual(Path(compiled.__file__), path)
+        self.assertEqual(native.read(path), source)
 if __name__ == "__main__":
     unittest.main(verbosity=2)
