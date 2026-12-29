@@ -11,8 +11,8 @@
   "collector_current_source_binding": {
     "collector": {
       "actual_emission_result": {
-        "bytes": 18092,
-        "sha256": "3108741177873dbee63de85008880a9deb2642cf43bef29e7df4f9c77c3e7a5b"
+        "bytes": 16488,
+        "sha256": "3162a5e67be9f628e373c18dd7a766253f83003898a597c69af867879a32c01d"
       },
       "archive": {
         "bytes": 11216,
@@ -39,8 +39,8 @@
     "historical_evidence_is_current_worker_qualification": false,
     "original_readers_and_producers_changed": false,
     "physical_current_source_map": {
-      "bytes": 297034,
-      "sha256": "54bee73b0ccafe32e08b70313aeed9246d5fd3cbe12fc05a1021cb8998413147"
+      "bytes": 297035,
+      "sha256": "f9dc27da35dfd67ef4d3a862eeab7ea805bd407d51d635109e55f0a0bc46058a"
     },
     "publisher": {
       "bytes": 16076,
@@ -49,11 +49,11 @@
     },
     "retained_actual_manifest": {
       "bytes": 288712,
-      "sha256": "a30aae287a7a6ed008d1c1e9f53b01a22d6b87608d42ad4cebab733f74cb5a05"
+      "sha256": "7b25144536a4c45a2474fe0d61cee11a8833ae57c6c4f7e2858b30d220c655a5"
     },
     "retained_actual_source_map": {
       "bytes": 273374,
-      "sha256": "c751f6c1d3161ca3a3861efa60aa77f29a5869e3c8d067464eb8d746e0800aa9"
+      "sha256": "0e237c516521edb23cc684443924663028ccee069bc0bf5ed89efd60883c26d4"
     },
     "retained_native_archive_bytes_unchanged": true,
     "schema": "trnm.worker-collector-current-source.v1"
@@ -67,7 +67,7 @@
     "all_native_archive_bytes_unchanged": true,
     "current_inputs": {
       "bytes": 273374,
-      "sha256": "c751f6c1d3161ca3a3861efa60aa77f29a5869e3c8d067464eb8d746e0800aa9"
+      "sha256": "0e237c516521edb23cc684443924663028ccee069bc0bf5ed89efd60883c26d4"
     },
     "historical_result_is_current_worker_qualification": false,
     "inverse_contract": {
@@ -92,38 +92,67 @@
     "bytes": 117688,
     "sha256": "8d9befb7b01b572e69a026bd49f93b62eddc1fb202dd815272c4e4bc2ec69df1"
   },
-  "proc_current_source_binding": {
+  "proc_children_current_source_binding": {
     "aarch64_execution_claimed": false,
     "actual_prior_view_manifest": {
-      "bytes": 315237,
-      "sha256": "78c7f0596f988b174e7a2417a772056b6e4880be13801b4b9c51055ef9b68e1e"
+      "bytes": 315238,
+      "sha256": "f6a6e298c5d039659bc263180ab3137e6acb3306c6c2b1c19197429e23e9c632"
     },
     "actual_prior_view_production_result": {
       "bytes": 17219,
-      "sha256": "36c44dc3812a10aef2bdd95ff42555120fa101dc6c0769348ec7da4b9309f432"
+      "sha256": "588c772c8178d217ab297aba90a3c11a52bed8ea9c73c86f198ffe5d0f5e6fcd"
     },
     "actual_prior_view_source_map": {
-      "bytes": 297034,
-      "sha256": "54bee73b0ccafe32e08b70313aeed9246d5fd3cbe12fc05a1021cb8998413147"
+      "bytes": 297035,
+      "sha256": "f9dc27da35dfd67ef4d3a862eeab7ea805bd407d51d635109e55f0a0bc46058a"
     },
     "inverse_contract": {
-      "bytes": 5972,
-      "path": "hia/platform/worker_proc_source_v1/source-transition.json",
-      "sha256": "61f632e3f372e32f141071b0c48054aa870e7443b5f649b6dc78a3a5964ab911"
+      "bytes": 3919,
+      "path": "hia/platform/worker_proc_children_source_v1/source-transition.json",
+      "sha256": "08a7b71706a616542b65e138c448489ee2db1bd7ccf25467f16ed5db47392a87"
     },
     "native_archive_bytes_unchanged": true,
     "ordinary_worker_execution_claimed": false,
     "original_producer_guards_changed": false,
     "physical_current_source_map": {
-      "bytes": 297034,
-      "sha256": "8682c84d2e7dc5ec0f2b543b6d209bafb71d1826bc3ed506de02895dd4157b6a"
+      "bytes": 301508,
+      "sha256": "d02d29c2e670d42103964d04900f13053defe37fb1cb71dcf9c68afc2bb57813"
     },
+    "predecessor_proc_source_binding": null,
     "publisher": {
-      "bytes": 26527,
+      "bytes": 27626,
       "path": "hia/platform/worker_proc_source_v1/publish.py",
-      "sha256": "ccac41d5dc6ec911981d854bd44326010d3d4536b539134598da55daba799a75"
+      "sha256": "9d38a3408e88587c4609b46c1d8e788f636f7c15d2ae32f45ff8a43c4bf836f7"
     },
-    "schema": "trnm.worker-proc-current-source.v1",
+    "schema": "trnm.worker-proc-children-current-source.v1",
+    "source_history": {
+      "children_contract": {
+        "bytes": 3919,
+        "path": "hia/platform/worker_proc_children_source_v1/source-transition.json",
+        "sha256": "08a7b71706a616542b65e138c448489ee2db1bd7ccf25467f16ed5db47392a87"
+      },
+      "children_predecessor_commit": "c27883a1f33f76c5dfde82d4743d051f853a0f67",
+      "children_predecessor_tree": "42bd9e0f56f2ca832bf68b1794f1e4f9a5a28e50",
+      "historical_results_used_as_current_qualification": false,
+      "historical_source_parent_commit": "350b9d52cbe33ebdfe728065b0b261e37e7850a3",
+      "historical_source_parent_tree": "a99e011b83f73024c5cde2a7d7b5837afddc0ecd",
+      "identity_contract": {
+        "bytes": 5972,
+        "path": "hia/platform/worker_proc_source_v1/source-transition.json",
+        "sha256": "61f632e3f372e32f141071b0c48054aa870e7443b5f649b6dc78a3a5964ab911"
+      },
+      "identity_validator": {
+        "bytes": 6602,
+        "path": "hia/platform/worker_proc_source_v1/source_history.py",
+        "sha256": "cedca080b95ebae613b30276c5ad055c376419eaa6d407e008ba03779c891068"
+      },
+      "inverse_order": [
+        "children-to-identity",
+        "identity-to-retained-owner"
+      ],
+      "original_identity_contract_changed": false,
+      "schema": "trnm.worker-proc-children-source-chain.v1"
+    },
     "source_parent_commit": "350b9d52cbe33ebdfe728065b0b261e37e7850a3"
   },
   "publication_namespace": "trnm.worker-six-profiles-current.v6",
@@ -147,12 +176,16 @@
   "self_hosted": true,
   "sources": {
     ".github/workflows/hia-current-cargo-graph-v56.yml": {
-      "bytes": 5700,
-      "sha256": "6f5fc794a19d5c34474f477736df8f48150fbe23a379b5c2134274f510cbb6c5"
+      "bytes": 6811,
+      "sha256": "4b55ce200465158a5b1e053111b27ce9dd45d8653e9e5cec59e5e3d1f82d5e9f"
     },
     ".github/workflows/hia-current-cargo-graph-v61.yml": {
       "bytes": 7051,
       "sha256": "f93ff1e5b1edaf4e97461ba4ab169dc48eb894a4dfdf31b4fb5a3cef0d45a93e"
+    },
+    ".github/workflows/hia-worker-proc-children-v1.yml": {
+      "bytes": 3896,
+      "sha256": "319af7e7b74459c07f4a6f19364529f4cb63e496becef13060936d8ce006a826"
     },
     ".github/workflows/hia-worker-proc-identity-v1.yml": {
       "bytes": 3896,
@@ -167,24 +200,24 @@
       "sha256": "67555b51a147a066d333e4290feac768b851affb9ba970973f1555061b8fc9c9"
     },
     "config/hia-migration-additions-v2.json": {
-      "bytes": 396925,
-      "sha256": "4c112edef5d579bd82febd3b79ffa928e80ec9f36db6b7f2ffb3e2017431be5d"
+      "bytes": 399006,
+      "sha256": "11d348b1b5288dd25786acc4994d92d6dc9ff309b674252f098a881a29599df5"
     },
     "config/pon/hia-current-cargo-graph-v61.json": {
       "bytes": 497258,
       "sha256": "4c47f739a785aa958b0712474666390217b2675ead29ff06d0d5a1db5a4883d5"
     },
     "config/pon/pq-cross-branch-corpus-v1.json": {
-      "bytes": 964107,
-      "sha256": "419470d9e91bccf9303cfbb4874087f6bc49e75c09f3f27f7a7fa17c471a9e49"
+      "bytes": 981424,
+      "sha256": "092519779d83324a3790c325cffa0fc10de9e13ddcd8802414b347dde0e2b680"
     },
     "config/portability-inventory-v1.json": {
       "bytes": 32224,
       "sha256": "c26906589c569bcacb0c1a64c94d2a42bb069e2fc65296bf69c0dcacaf1238bb"
     },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-      "bytes": 1978494,
-      "sha256": "18f559f7e5e0af0bea41bf4f45ef0260741bf7dbff7df15d3807e80fd2b15932"
+      "bytes": 1991899,
+      "sha256": "385984e4f8c833ffbab059f90efcb446fa2a7c4ed5c2b27385fdc95b8d7da1d8"
     },
     "hia/components.json": {
       "bytes": 1100655,
@@ -215,12 +248,12 @@
       "sha256": "33386d3e3b0e7a97a09cb978389c1077f6f87b26d99b6a8045bbd18e0a5d6691"
     },
     "hia/platform/bench/main_build.py": {
-      "bytes": 20825,
-      "sha256": "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3"
+      "bytes": 21076,
+      "sha256": "50aa213d6786909c544c0a0d8f24722422831d28bbf65b4a62acb7cd7b25d10e"
     },
     "hia/platform/bench/main_emitter.hepta": {
-      "bytes": 88019,
-      "sha256": "4902c93649a580906930f20a6a6ee600e149d29213302d27d93048dd8d3b2410"
+      "bytes": 88020,
+      "sha256": "de5fd364eac0c06eadc832b6366b668cf874430dfa65ecd4aa8441279c778e9d"
     },
     "hia/platform/bench/startup_emitter.hepta": {
       "bytes": 11002,
@@ -782,6 +815,10 @@
       "bytes": 113474,
       "sha256": "61b809ed0de04b914f9bde237a9dffcf0ba8b12080b5aa04344da7292965067a"
     },
+    "hia/platform/model_state_owner/authoring/structured_ssa.py": {
+      "bytes": 12447,
+      "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+    },
     "hia/platform/model_state_owner/controller.hepta": {
       "bytes": 228445,
       "sha256": "52e4b8ecc193a36018e04a2b104f914de19de993615ccb887669b2a6abb94183"
@@ -883,12 +920,12 @@
       "sha256": "615b50616a8c6031f4f8a089211d7c0ba5f19bf439b7ba662df98eb769a9753d"
     },
     "hia/platform/node_integrated_source_v3/README.md": {
-      "bytes": 5614,
-      "sha256": "dc2a837a2a626f76424a32fd28a400c478a70dd945dd362805b9e84f08c277b8"
+      "bytes": 6453,
+      "sha256": "56806f34fb8098d74258c323557608c0fb39c4210f0b287f23359766f854a43f"
     },
     "hia/platform/node_integrated_source_v3/publish.py": {
-      "bytes": 15127,
-      "sha256": "a4e87f18e6f655033d6aea2e075dae7e6f9c5e1a9a76fe6977ef007e1c42190f"
+      "bytes": 15709,
+      "sha256": "42e61620cc2a89264f70f34bd5fa4a98b6c0ea628ee4c8b5d342d3e263f32e69"
     },
     "hia/platform/node_owner/context.hepta": {
       "bytes": 12059,
@@ -2347,12 +2384,56 @@
       "sha256": "63453085070c43689f91fc07c0a0a670aad619705ccda5c8c6b1db3c5b5ebc42"
     },
     "hia/platform/worker_proc_arm_source_v1/CONTRACT.md": {
-      "bytes": 9562,
-      "sha256": "d5568f61af220b1fbaaf6584a034350e361fb446bcf9433c231ab5c3fc98e437"
+      "bytes": 12878,
+      "sha256": "e715a7539cebd3ca9653c415e454a34592538aea551c464fe736bd092881ae3f"
     },
     "hia/platform/worker_proc_arm_source_v1/publish.py": {
-      "bytes": 67793,
-      "sha256": "7af74076f3f280a626b0ab6d146ec48b4fe609e40a8cbd5af2ce60dec8df8c9d"
+      "bytes": 75796,
+      "sha256": "2059f8ea0a33ef87cfd56d41758a23a51848961eb0d10d11669f6213028f8b64"
+    },
+    "hia/platform/worker_proc_children_callable_v1/CONTRACT.md": {
+      "bytes": 5594,
+      "sha256": "5825a48e7001c5f7350dca9ae80d8de0cc5e9ed134b00bd9d0edd3f98a8ed4bb"
+    },
+    "hia/platform/worker_proc_children_callable_v1/binding.rs": {
+      "bytes": 3671,
+      "sha256": "131d3784ce78cfe8e15f3413ff1b87f2cecbcf53133667fc93d6d080338f351d"
+    },
+    "hia/platform/worker_proc_children_callable_v1/static_build.py": {
+      "bytes": 15368,
+      "sha256": "c2ab6fd4b3ac0bc3854edc86de3f29efe3d79e084b72fe4652d64c38307d3d8c"
+    },
+    "hia/platform/worker_proc_children_callable_v1/worker_proc_children.h": {
+      "bytes": 649,
+      "sha256": "4efdaf88ced0db14c1e152cff32cef6f07dd83efff86dd4de4091d64709d29d0"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md": {
+      "bytes": 7076,
+      "sha256": "9573f6411c99a42a39a91d6287fc43c6b90e90d9f66cba6f62f39f2c2741a8be"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/publish.py": {
+      "bytes": 17099,
+      "sha256": "558e394c6fee0e5233d88bb709ff50f93596d512744faf20023c4899f2fcea33"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/qualify.py": {
+      "bytes": 33234,
+      "sha256": "2d5e20964b52df20729be0fdd1f69208f408ff79c602659e39078d7e0efeb962"
+    },
+    "hia/platform/worker_proc_children_source_v1/CONTRACT.md": {
+      "bytes": 4577,
+      "sha256": "63adb5900ce7a6968630311307cdf79320176ac57cde8b165857a3e21ee53c1b"
+    },
+    "hia/platform/worker_proc_children_source_v1/arm-source-additions.json": {
+      "bytes": 18106,
+      "sha256": "dbf59d1416a57a60cd271e97042460251da9ed553fddba5feb5a4816aa6ad961"
+    },
+    "hia/platform/worker_proc_children_source_v1/source-transition.json": {
+      "bytes": 3919,
+      "sha256": "08a7b71706a616542b65e138c448489ee2db1bd7ccf25467f16ed5db47392a87"
+    },
+    "hia/platform/worker_proc_children_source_v1/source_history.py": {
+      "bytes": 9668,
+      "sha256": "6fc66f98f1977bb2123824936f3ca1e977f44de605d8814a386c4bc3079a6d0e"
     },
     "hia/platform/worker_proc_identity/authoring/generate_emitter.py": {
       "bytes": 9375,
@@ -2391,12 +2472,12 @@
       "sha256": "850b17603d92a061164dd91c5d320f08ddf40ca9ed59bc36d56033ac9038da88"
     },
     "hia/platform/worker_proc_source_v1/README.md": {
-      "bytes": 4852,
-      "sha256": "bb60fbadb34aeeb5d322b22984d2510da633a279c4d8a732df83d5d6a2b841e3"
+      "bytes": 5814,
+      "sha256": "786a6cdc8a21ea47db9c50512906b3bc0a593f231adc59f7ca4fd73bd3785e13"
     },
     "hia/platform/worker_proc_source_v1/publish.py": {
-      "bytes": 26527,
-      "sha256": "ccac41d5dc6ec911981d854bd44326010d3d4536b539134598da55daba799a75"
+      "bytes": 27626,
+      "sha256": "9d38a3408e88587c4609b46c1d8e788f636f7c15d2ae32f45ff8a43c4bf836f7"
     },
     "hia/platform/worker_proc_source_v1/source-transition.json": {
       "bytes": 5972,
@@ -5238,6 +5319,10 @@
       "bytes": 3980,
       "sha256": "397e5e0388008a8398b38cd742ed99ada7522cfbb0145b288557e5a4683012d1"
     },
+    "hia/src/worker_agent/authoring/generate_proc_children.py": {
+      "bytes": 2269,
+      "sha256": "1e02e4cf0c83eb0d07264606f7b002462d09c949a64b2446ba3786fe24e2041e"
+    },
     "hia/src/worker_agent/automatic_submission_record.hepta": {
       "bytes": 41597,
       "sha256": "99cd3ed8876b09366f21cd78db4142e3be750c7fd47f16aeb40643abcd447356"
@@ -5466,6 +5551,10 @@
       "bytes": 6029,
       "sha256": "9fc69915402cd1bd21fcf4fb2e893b5c3e907ab4b7d2a04e78b3762ecf1f08a3"
     },
+    "hia/tests/c_worker_proc_children_callable.c": {
+      "bytes": 7318,
+      "sha256": "7d7b666c4ca90329393e496abbb575032340567b33b9f6d4e29dbb5127dbe7e9"
+    },
     "hia/tests/c_worker_proc_identity_callable.c": {
       "bytes": 5801,
       "sha256": "17ae57c2c04e449c2d2d081866785c47a63297ad8717754ba7d6e78fdb062304"
@@ -5534,6 +5623,14 @@
       "bytes": 9048,
       "sha256": "fff7251cad13f5c9d7c0fd03465d50852ba08f01646743ef840afd3224752160"
     },
+    "hia/tests/rust_worker_proc_children.rs": {
+      "bytes": 1813,
+      "sha256": "233d4677ff09278dbba3045b5f765a94d2a67ea9261bd2c9d4c85000078a8b39"
+    },
+    "hia/tests/rust_worker_proc_children_callable.rs": {
+      "bytes": 3208,
+      "sha256": "4f9089f8c6bcb56e4a778580f2253354fc2bcf45ee5f08c1c7a59e0a49641c35"
+    },
     "hia/tests/rust_worker_proc_identity.rs": {
       "bytes": 2588,
       "sha256": "5c07a0a32c958fdef531ae405c9aa23c406a670cb8f63f9dbd83a44575ab95b6"
@@ -5567,8 +5664,8 @@
       "sha256": "5a01fbcf805f140f4af11439a28a7df3030209e2a44b5d467a4cab34d1f906df"
     },
     "hia/tests/test_node_integrated_publication_v3.py": {
-      "bytes": 11653,
-      "sha256": "44279f044833dd7cc7966b5bbaf1fdaa0c654f28f619b78fd5a6f8f8028b321a"
+      "bytes": 12254,
+      "sha256": "3335e67196a984fd4cffd816b542af2aff5e3f6b3486f594d21470d0170563ec"
     },
     "hia/tests/test_worker_audit_active_composition.py": {
       "bytes": 3974,
@@ -5839,8 +5936,24 @@
       "sha256": "400dcc3abb49bc081c1383583ac5d4a3467316b4dfd860694f9b495b1678882b"
     },
     "hia/tests/test_worker_proc_arm_source_publication.py": {
-      "bytes": 18508,
-      "sha256": "d78a1c974766368e0976f80156db1ea9fa499cfc5810c58e7aa41aa05277159f"
+      "bytes": 28558,
+      "sha256": "66cf23028fced56335d735dfa12aab3ec921cff1b7692ec9b605a97e1adf88cc"
+    },
+    "hia/tests/test_worker_proc_children.py": {
+      "bytes": 19442,
+      "sha256": "7d4b98d8330848f49b5c8d4164266fcaaf838c28a140bca458e61dcef9698401"
+    },
+    "hia/tests/test_worker_proc_children_callable.py": {
+      "bytes": 14977,
+      "sha256": "15f149806336158e5d36ee19da962100ecf87fc97a26327e07b3ebd764974ed3"
+    },
+    "hia/tests/test_worker_proc_children_consumer.py": {
+      "bytes": 11742,
+      "sha256": "b7f3663f81de6eb83f0be823dd90077c732e330541a845c4792864e35e1133ea"
+    },
+    "hia/tests/test_worker_proc_children_source_history.py": {
+      "bytes": 13965,
+      "sha256": "377475c688033d8cafdd3ccc8094783b4785db2c662bc38cf684f52c28ce93c6"
     },
     "hia/tests/test_worker_proc_identity.py": {
       "bytes": 12015,
@@ -5855,8 +5968,8 @@
       "sha256": "71d5afe18bcb75066f30983b6162bc194a9df3128876cc86cf223241498d49c8"
     },
     "hia/tests/test_worker_proc_source_publication.py": {
-      "bytes": 6503,
-      "sha256": "f83cd93ceb8427b08bf6e5ab86f3220f6ae4cd30c58603c3d06206fc684531f9"
+      "bytes": 7037,
+      "sha256": "25a9382a6c7656dbb9aa5272b78279fbbe185c704961fd01a2958dc413f33456"
     },
     "hia/tests/test_worker_profiles_successor_v2.py": {
       "bytes": 948,
@@ -6083,8 +6196,8 @@
       "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
     },
     "hia/tools/check_migration.py": {
-      "bytes": 20350,
-      "sha256": "207a7d202bcf634ad48516c00ba4da307e5f93b2ef3c223068398e9c0ed89fbf"
+      "bytes": 21099,
+      "sha256": "a2820d90fcbb6709ed9a624b52e644307ec20b9d095b1af238d306e6e4f51cf7"
     },
     "hia/tools/generate_worker_automatic_submission_replay.py": {
       "bytes": 24438,
@@ -6247,12 +6360,12 @@
       "sha256": "a3942387f7cb4271a23fb96861cde1502c653143026c43221c7bdc64b8ab85e2"
     },
     "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
-      "bytes": 2496,
-      "sha256": "ecf18c6748dfec82cabb02adbd688077bddc92cb17905c1d42264987763a2ded"
+      "bytes": 2532,
+      "sha256": "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028"
     },
     "trillionnium/crates/trnm-worker-agent/build.rs": {
-      "bytes": 26194,
-      "sha256": "3e299a405a733efd7e174df4a006e3788d38cd38216c6a0cda1f95b81087013b"
+      "bytes": 26302,
+      "sha256": "d2de58a3bd14688b22bedc3afa82febd2e6c111a90a1cf5308a3747a0ab5c436"
     },
     "trillionnium/crates/trnm-worker-agent/build_worker_collector.rs": {
       "bytes": 4801,
@@ -6270,6 +6383,10 @@
       "bytes": 4743,
       "sha256": "85ca29325fb6d2667d634f6f9d30ea4343b62cb1e28f4a315f4103682ae3be35"
     },
+    "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs": {
+      "bytes": 9319,
+      "sha256": "3e7f1e2b072335865e307d64ca8c3a9bbabc2ca11a9c71b55fb9196c2094309c"
+    },
     "trillionnium/crates/trnm-worker-agent/build_worker_proc_identity.rs": {
       "bytes": 9267,
       "sha256": "b35bc70b38801724a1bd8cb39bc399f9b21654afb9ea17e278a6029768fc665b"
@@ -6278,13 +6395,21 @@
       "bytes": 4693,
       "sha256": "716d654bf797d6455d66ab1e6e4bf3d1439156cb20d5a5e42dcc8508cab4549b"
     },
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.hex": {
+      "bytes": 110060,
+      "sha256": "02ce5c3e91128ef1fcc57471df47af38e2e8bfb70bf8f735032d2274b0ea69b6"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.manifest": {
+      "bytes": 4176,
+      "sha256": "9a78923f78806d51a0a2210b95ef5fbeb13bd007f265a7cbec3efc267f365ea8"
+    },
     "trillionnium/crates/trnm-worker-agent/native/worker_proc_identity_selfhost.hex": {
       "bytes": 43420,
       "sha256": "c3f803df05d5f9955edeb495416e6857e0e6f30c717897aeb189d81c6415784d"
     },
     "trillionnium/crates/trnm-worker-agent/native/worker_proc_identity_selfhost.manifest": {
       "bytes": 4057,
-      "sha256": "63605f63c3bfe9bc28712217819ae95d147552318e4b17983f490e70ca2a0c7c"
+      "sha256": "28ab7ba56d5121c1a72788f3e1feeb78dbe7d5b49e5535b3bc48fe740e12d130"
     },
     "trillionnium/crates/trnm-worker-agent/src/assigned.rs": {
       "bytes": 13232,
@@ -6299,8 +6424,8 @@
       "sha256": "d442bb3dd54a8b513ed96618be1e417c46007674e9d67a54a7e0c19c2f3584c2"
     },
     "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
-      "bytes": 35887,
-      "sha256": "721c7d8bed340ca750c0d8a39d673b1fb0799a8b36554136f56631ab423a2e58"
+      "bytes": 36569,
+      "sha256": "3213d2fea4214951de125d025283e53d378d0303009c0526384ed660dc32454a"
     },
     "trillionnium/crates/trnm-worker-agent/src/command_runtime_group_signal_hia.rs": {
       "bytes": 2793,
@@ -6329,6 +6454,14 @@
     "trillionnium/crates/trnm-worker-agent/src/command_runtime_pipe_hia_tests.rs": {
       "bytes": 7703,
       "sha256": "07f0df60dfde1fe5a8797d4f13fd16a4eeb18601e08d56468f7d57758b1ed793"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs": {
+      "bytes": 3062,
+      "sha256": "06060ce022d17b5718acacd14760eec7214921f4a869ab1af78ca4ca5e60de9f"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs": {
+      "bytes": 10329,
+      "sha256": "a38f83a4353383ea37d80484cbc4500295bde1b6f1e962d30e55210c683d3846"
     },
     "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_hia.rs": {
       "bytes": 3154,

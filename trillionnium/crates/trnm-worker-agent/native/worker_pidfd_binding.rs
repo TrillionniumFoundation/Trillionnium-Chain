@@ -1,9 +1,9 @@
 // Generated from the source-bound owned Worker pidfd build.
 pub const ARCHIVE_BYTES: u64 = 9090;
 pub const ARCHIVE_SHA256: &str = "6a97c92ae154050f5fb71cf4519f7150830da09d2a93f4f805459b8d814558b3";
-pub const MANIFEST_BYTES: u64 = 17609;
+pub const MANIFEST_BYTES: u64 = 17239;
 pub const MANIFEST_SHA256: &str =
-    "10238821c57d5f22400761741f477ecd7d1bf9b8f0ede25b7fa19cae0a6e2949";
+    "779b7984e894686cdfbd013c7dadc5615c85fed12c963434a266f3451250c920";
 pub const HEX_BYTES: u64 = 18181;
 pub const HEX_SHA256: &str = "b7279f6f8625b9d7105dda8ef800053df09f99b299ca3c991a4e6c1791f798b7";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
