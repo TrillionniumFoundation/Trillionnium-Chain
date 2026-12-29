@@ -285,3 +285,120 @@ fn admitted_legacy_checkpoint_cannot_drop_unhandled_work_state_for_migration() {
     assert_eq!(reopened.active().unwrap(), active);
     assert_eq!(reopened.state_at(checkpoint).unwrap(), state);
 }
+
+// Recover the anchored account's full packet history after its key rotation.
+// Only the fixture supplies the common trust inputs, never a source database.
+#[test]
+#[ignore = "explicit local NPQ6 migration and historical packet replay"]
+fn anchored_npq6_history_replays_across_rotation_and_reward_maturity() {
+    use trnm_pon_node::Packet;
+    let f = Fixture::new();
+    let origin = tempfile::tempdir().unwrap();
+    let replica = tempfile::tempdir().unwrap();
+    let open = |path: &std::path::Path| {
+        Node::open_with_pq_network(path, f.settings.clone(), 1, &f.policy).unwrap()
+    };
+    let mut source = open(origin.path());
+    let owner = row("account", OWNER);
+    let provider = row("account", PROVIDER);
+    let auth = row("pq-auth-v2", OWNER);
+    let task = row("task", TASK);
+    let reward = row("reward", REWARD);
+    let mut expected = Vec::new();
+    let genesis = f.settings.genesis();
+    assert_eq!(source.state_at(genesis).unwrap(), f.initial);
+    for height in 1_u64..=7 {
+        let rows = match height {
+            1 => vec![f.claim(AccountProfile::ApplicationV6)],
+            2 => {
+                let state = source.state_at(source.active().unwrap().0).unwrap();
+                let payload = [
+                    2_u64.to_be_bytes().as_slice(),
+                    &pq::authority_digest(&state, OWNER, &f.cfg).unwrap(),
+                ]
+                .concat();
+                vec![signed(
+                    AccountProfile::ApplicationV6,
+                    &f.common(9, 1),
+                    wire::ROTATE,
+                    &payload,
+                    &[(&f.next, 3, 1, false), (&f.rotated, 4, 2, true)],
+                )]
+            }
+            3 => vec![f.command(&f.rotated, 2, 10, 3, &TASK)],
+            _ => vec![],
+        };
+        let state = f.append(&mut source, rows.clone());
+        let id = source.active().unwrap().0;
+        let packet = source.packet(id).unwrap();
+        assert_eq!(packet.transactions, rows);
+        assert!(rows.iter().all(|tx| tx.starts_with(b"NPQ6")));
+        let raw = packet.encode_for_settings(&f.settings).unwrap();
+        assert!(raw.starts_with(b"PQP6\x06"));
+        assert_eq!(state[&owner]["nonce"], 7 + height.min(3));
+        assert_eq!(state[&auth]["generation"], height.min(2));
+        assert_eq!(
+            state[&task]["status"],
+            if height < 3 { "reserved" } else { "cancelled" }
+        );
+        assert_eq!(state.contains_key(&reward), height < 7);
+        assert_eq!(
+            state[&provider]["balance"],
+            if height < 7 { 10_000_000 } else { 10_000_123 }
+        );
+        assert_eq!(state[&row("pq-import-v2", PROVIDER)]["claimed"], false);
+        expected.push((id, raw, state));
+    }
+    let tip = source.active().unwrap().0;
+    drop(source);
+
+    let source = open(origin.path());
+    let mut offset = 0_usize;
+    for size in [1, 2, 4] {
+        let mut receiver = open(replica.path());
+        let cursor = receiver.active().unwrap().0;
+        assert_eq!(
+            cursor,
+            if offset == 0 {
+                genesis
+            } else {
+                expected[offset - 1].0
+            }
+        );
+        let page = source.history(tip, cursor, size).unwrap();
+        assert_eq!(page.len(), size);
+        for packet in page {
+            let (id, raw, state) = &expected[offset];
+            let bytes = packet.encode_for_settings(&f.settings).unwrap();
+            assert_eq!(&bytes, raw);
+            let decoded = Packet::decode_for_settings(&bytes, &f.settings).unwrap();
+            let admitted = receiver.admit(&decoded, 2000).unwrap();
+            assert_eq!(admitted, *id);
+            receiver.activate(admitted).unwrap();
+            assert_eq!(receiver.active().unwrap().0, *id);
+            assert_eq!(&receiver.state_at(*id).unwrap(), state);
+            offset += 1;
+        }
+    }
+    assert_eq!(offset, expected.len());
+    let receiver = open(replica.path());
+    assert_eq!(receiver.active().unwrap(), source.active().unwrap());
+    assert_eq!(receiver.state_at(genesis).unwrap(), f.initial);
+    let history = receiver.history(tip, genesis, 7).unwrap();
+    assert_eq!(history.len(), expected.len());
+    for (n, (packet, (id, raw, state))) in history.iter().zip(&expected).enumerate() {
+        assert_eq!(&packet.encode_for_settings(&f.settings).unwrap(), raw);
+        assert_eq!(&receiver.state_at(*id).unwrap(), state);
+        println!(
+            "NPQ6_PAGE height={} tx={} bytes={} nonce={} gen={} task={} reward={} provider={}",
+            n + 1,
+            packet.transactions.len(),
+            raw.len(),
+            state[&owner]["nonce"],
+            state[&auth]["generation"],
+            state[&task]["status"].as_str().unwrap(),
+            state.contains_key(&reward),
+            state[&provider]["balance"]
+        );
+    }
+}
