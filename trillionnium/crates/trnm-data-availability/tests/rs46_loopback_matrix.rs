@@ -395,6 +395,8 @@ impl Directory {
 #[derive(Default)]
 struct Traffic {
     listeners: usize,
+    local: u64,
+    cached: u8,
     data_response: u64,
     lookup_response: u64,
     announce_response: u64,
@@ -412,25 +414,70 @@ fn transfer(
     slots: [u8; 4],
     discover: bool,
     paired: bool,
+    warm: Option<u8>,
 ) -> (Vec<Vec<u8>>, Traffic) {
-    let routes = endpoints(slots, paired);
-    let count = if paired { 2 } else { 4 };
+    let client_path = dir.join("client.sqlite");
+    let cached = warm.unwrap_or_default();
+    let local_count = u64::from(cached.count_ones());
+    let missing = 4 - local_count;
+    // The owner arenas supply a local cache before any listener opens.
+    // The mask is scoped to these four eligible rows of this codeword.
+    let routes = if warm.is_some() {
+        let eligible = slots.iter().fold(0u8, |a, &i| a | (1 << i));
+        assert_eq!(cached & !eligible, 0);
+        for &i in &slots {
+            if cached & (1 << i) != 0 {
+                prepare(root, &client_path, &pins.shards[i as usize]);
+            }
+        }
+        let ids = [[1; 32], [2; 32]];
+        let local = [3; 32];
+        let plan =
+            CellRecoveryPlacementV1::plan_rs46_pair_with_cache(ids, [eligible; 2], local, cached)
+                .unwrap()
+                .unwrap();
+        assert_eq!(plan.map(|r| r.part), slots.map(CellRecoveryPartV1::Rs46));
+        plan.map(|r| {
+            if r.provider_id == local {
+                None
+            } else {
+                let side = ids.iter().position(|&id| id == r.provider_id).unwrap();
+                // With one missing row only the second source is active.
+                Some(if missing == 1 {
+                    assert_eq!(side, 1);
+                    0
+                } else {
+                    side
+                })
+            }
+        })
+    } else {
+        endpoints(slots, paired).map(Some)
+    };
+    let count = if paired { missing.min(2) as usize } else { 4 };
     let paths: Vec<_> = (0..count)
         .map(|i| dir.join(format!("serve-{i}.sqlite")))
         .collect();
+    let mut rows = vec![0u64; count];
     for (slot, route) in slots.into_iter().zip(routes) {
-        prepare(root, &paths[route], &pins.shards[slot as usize]);
+        assert_eq!(route.is_none(), cached & (1 << slot) != 0);
+        if let Some(i) = route {
+            prepare(root, &paths[i], &pins.shards[slot as usize]);
+            rows[i] += 1;
+        }
     }
-    let rows = if paired { 2 } else { 1 };
-    for path in &paths {
+    assert_eq!(rows.iter().sum::<u64>(), missing);
+    for (path, &n) in paths.iter().zip(&rows) {
+        assert!((1..=2).contains(&n));
         let usage = cache(path).cache_usage().unwrap();
-        assert_eq!((usage.chunk_rows, usage.manifest_rows), (rows, rows));
+        assert_eq!(usage.chunk_rows, n);
+        assert_eq!(usage.manifest_rows, n);
     }
     let sockets: Vec<_> = (0..count).map(|_| listen()).collect();
     let peers: Vec<_> = sockets.iter().map(address).collect();
     assert_eq!(peers.iter().copied().collect::<BTreeSet<_>>().len(), count);
-    let client = cache(&dir.join("client.sqlite"));
-    assert_eq!(client.cache_usage().unwrap().chunk_rows, 0);
+    let client = cache(&client_path);
+    assert_eq!(client.cache_usage().unwrap().chunk_rows, local_count);
     let shutdown = AtomicBool::new(false);
     thread::scope(|scope| {
         let _stop = Stop(&shutdown);
@@ -438,7 +485,8 @@ fn transfer(
         let servers = sockets
             .iter()
             .zip(paths.iter())
-            .map(|(listener, path)| {
+            .zip(rows.iter())
+            .map(|((listener, path), &n)| {
                 let (ready, start) = mpsc::sync_channel(1);
                 let server = scope.spawn(move || {
                     serve_cells_bounded_with_ready(
@@ -449,7 +497,7 @@ fn transfer(
                             request_timeout: Duration::from_millis(200),
                             overall_timeout: Duration::from_secs(30),
                             max_workers: 2,
-                            max_connections: if paired { 4 } else { 2 },
+                            max_connections: 2 * n,
                             max_response_bytes: 4 * CAP,
                         },
                         &|| {
@@ -464,7 +512,7 @@ fn transfer(
             })
             .collect::<Vec<_>>();
 
-        let directory = discover.then(|| {
+        let directory = (discover && missing > 0).then(|| {
             let listener = listen();
             let bootstrap = address(&listener);
             let mut ports = peers.iter().map(|p| p.port()).collect::<Vec<_>>();
@@ -491,13 +539,13 @@ fn transfer(
                     CellRendezvousLimitsV1 {
                         request_timeout: Duration::from_millis(250),
                         lifetime: Duration::from_secs(30),
-                        max_connections: 8,
+                        max_connections: 2 * missing,
                     },
                 )
                 .unwrap();
-                assert_eq!(report.connections, 8);
+                assert_eq!(report.connections, 2 * missing);
                 assert_eq!(report.rejected_requests, 0);
-                assert_eq!(rendezvous.usage().unwrap().retained_identities, 4);
+                assert_eq!(rendezvous.usage().unwrap().retained_identities, missing);
             });
             (
                 Directory {
@@ -511,14 +559,26 @@ fn transfer(
         });
         let mut traffic = Traffic {
             listeners: count,
+            cached,
             ..Traffic::default()
         };
         let mut responses = vec![0u64; count];
         let mut wires = Vec::new();
         for (slot, route) in slots.into_iter().zip(routes) {
-            let peer = peers[route];
             let contract = &pins.shards[slot as usize];
             let expected = contract.manifest();
+            let Some(route) = route else {
+                assert!(client.manifest(expected.id()).unwrap().is_some());
+                let bytes = client.chunk(expected.chunks()[0].sha256).unwrap().unwrap();
+                assert_eq!(bytes.len() as u64, expected.size());
+                let shard = CellRs46ShardV1::decode(&bytes).unwrap();
+                assert_eq!(shard.index(), slot);
+                assert_eq!(shard.id(), contract.codeword().shard_ids()[slot as usize]);
+                traffic.local += bytes.len() as u64;
+                wires.push(bytes);
+                continue;
+            };
+            let peer = peers[route];
             let out = dir.join(format!("{slot}.crs1"));
             assert!(client.manifest(expected.id()).unwrap().is_none());
             let (manifest, fetched, ack, lookup) = match &directory {
@@ -556,9 +616,9 @@ fn transfer(
             assert_eq!(actual, wire);
             wires.push(wire);
         }
-        for (server, response) in servers.into_iter().zip(responses) {
+        for ((server, response), n) in servers.into_iter().zip(responses).zip(rows) {
             let served = server.join().unwrap();
-            let expected = if paired { 4 } else { 2 };
+            let expected = 2 * n;
             assert_eq!(served.completed_requests, expected);
             assert_eq!(served.accepted_connections, expected);
             assert_eq!(served.overloaded_connections, 0);
@@ -568,19 +628,31 @@ fn transfer(
         }
         if let Some((directory, server)) = directory {
             server.join().unwrap();
-            assert_eq!(directory.client.usage().unwrap().retained_identities, 4);
+            assert_eq!(
+                directory.client.usage().unwrap().retained_identities,
+                missing
+            );
         }
         assert_eq!(client.cache_usage().unwrap().chunk_rows, 4);
         assert!(client.manifest(pins.model.id()).unwrap().is_none());
         assert!(client.chunk(pins.model.payload_sha256()).unwrap().is_none());
+        assert_eq!(traffic.connections, missing * if discover { 4 } else { 2 });
+        assert_eq!(traffic.downloaded + traffic.local, 1428);
         (wires, traffic)
     })
 }
 
-fn round(root: &Path, pins: &Pins, slots: [u8; 4], discovery: bool, paired: bool) {
+fn round(
+    root: &Path,
+    pins: &Pins,
+    slots: [u8; 4],
+    discovery: bool,
+    paired: bool,
+    warm: Option<u8>,
+) {
     let round_dir = tempfile::tempdir_in(root).unwrap();
     let dir = round_dir.path();
-    let (wires, traffic) = transfer(root, dir, pins, slots, discovery, paired);
+    let (wires, traffic) = transfer(root, dir, pins, slots, discovery, paired, warm);
     let inputs: Vec<_> = slots
         .into_iter()
         .zip(&wires)
@@ -603,7 +675,7 @@ fn round(root: &Path, pins: &Pins, slots: [u8; 4], discovery: bool, paired: bool
     let mut budget = CellRs46RepairBudgetV1::new_with_cache(
         deadline(),
         1,
-        traffic.downloaded,
+        traffic.downloaded + traffic.local,
         reconstruction,
         2 * len,
     );
@@ -628,7 +700,10 @@ fn round(root: &Path, pins: &Pins, slots: [u8; 4], discovery: bool, paired: bool
     assert!(repaired.cache_readback_observed());
     let usage = budget.usage();
     assert_eq!(usage.attempts_committed, 1);
-    assert_eq!(usage.input_bytes_committed, traffic.downloaded);
+    assert_eq!(
+        usage.input_bytes_committed,
+        traffic.downloaded + traffic.local
+    );
     assert_eq!(usage.reconstruction_bytes_committed, reconstruction);
     assert_eq!(usage.cache_bytes_committed, 2 * len);
     for file in [&pins.model, &pins.environment] {
@@ -701,6 +776,9 @@ fn round(root: &Path, pins: &Pins, slots: [u8; 4], discovery: bool, paired: bool
             "distinct_data_listeners": traffic.listeners,
             "connections": traffic.connections,
             "crs1_bytes": traffic.downloaded,
+            "local_crs1_bytes": traffic.local,
+            "cached_mask": traffic.cached,
+            "repair_input_bytes": usage.input_bytes_committed,
             "manifest_bytes": traffic.manifest,
             "data_response_bytes": traffic.data_response,
             "lookup_response_bytes": traffic.lookup_response,
@@ -723,13 +801,13 @@ fn exercise(discover: bool, paired: bool) {
     let path = root.path();
     let pins = originate(path);
     assert!(!arena(path, 1).exists() && !arena(path, 3).exists());
-    round(path, &pins, FIRST, discover, paired);
+    round(path, &pins, FIRST, discover, paired, None);
     // The first round's stores and sockets have now gone out of scope.
     // Move the retired arena outside its lookup path before the cold run.
     fs::rename(arena(path, 0), path.join("retired")).unwrap();
     assert!(!arena(path, 0).exists() && !arena(path, 3).exists());
     assert!(arena(path, 1).is_dir());
-    round(path, &pins, NEXT, discover, paired);
+    round(path, &pins, NEXT, discover, paired, None);
     assert!(arena(path, 3).is_dir());
     fs::rename(path.join("retired"), arena(path, 0)).unwrap();
 
@@ -751,7 +829,7 @@ fn exercise(discover: bool, paired: bool) {
                 fs::rename(arena(path, excluded), arena(offline.path(), excluded)).unwrap();
                 assert!(!arena(path, excluded).exists());
             }
-            round(path, &pins, slots, discover, paired);
+            round(path, &pins, slots, discover, paired, None);
             assert!(complete.insert(slots));
             for excluded in [a, b] {
                 fs::rename(arena(offline.path(), excluded), arena(path, excluded)).unwrap();
@@ -779,4 +857,23 @@ fn configured_rs46_pair_across_all_two_erasures() {
 #[test]
 fn discovered_rs46_pair_across_all_two_erasures() {
     exercise(true, true);
+}
+
+#[test]
+fn cached_pair_keeps_full_repair_charge_and_only_fetches_misses() {
+    let eligible = FIRST.iter().fold(0u8, |a, &i| a | (1 << i));
+    for discover in [false, true] {
+        let mut mask = eligible;
+        loop {
+            let dir = tempfile::tempdir().unwrap();
+            let root = dir.path();
+            let pins = originate(root);
+            round(root, &pins, FIRST, discover, true, Some(mask));
+            assert!(arena(root, 1).is_dir());
+            if mask == 0 {
+                break;
+            }
+            mask = (mask - 1) & eligible;
+        }
+    }
 }
