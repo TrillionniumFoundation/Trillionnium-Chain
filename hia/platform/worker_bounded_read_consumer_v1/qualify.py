@@ -396,7 +396,7 @@ def loader_controls(default_executable, selected_executable, root, output, rustc
              and dp["mode"] & 0o111 and sp["mode"] & 0o111,
              "two distinct executable ELF build scripts")
         _, rp = read(rustc, 512 << 20, True)
-        wrong_rustc = Path("/bin/false").resolve(strict=True)
+        wrong_rustc = rustc.with_name("rustfmt").resolve(strict=True)
         _, wp = read(wrong_rustc, 512 << 20, True)
         need(rp["mode"] & 0o111 and wp["mode"] & 0o111, "actual executable tools")
         actual = {}
