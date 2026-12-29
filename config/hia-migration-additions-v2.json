@@ -5220,6 +5220,31 @@
         "hia/tests/test_bench_reader_high_water.py",
         "hia/tools/bench_packed_evidence_v2.py"
       ]
+    },
+    {
+      "id": "platform/worker-subreaper-consumer-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Opt-in ordinary Linux x86-64 Worker descendant setup preserves process-wide Once success/failure caching, real SET/GET, proc identity and task directory checks, self pidfd and waitid refusal semantics. The HIA-emitted 40960-byte image retains one private state page and per-call result ownership. A versioned close-failure return boundary releases its result before the original typed Rust panic; same-process catch/retry and fork inheritance have independent differential evidence. Admission binds exact reviewed libc and loader bytes. The original install/shared foundations and their libc refusals remain unchanged. Full Worker/Node replacement, other libc/target qualification, activation and retirement are not accepted by this registration.",
+      "sources": [
+        "hia/platform/worker_subreaper_consumer_v1/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_subreaper_consumer_v1/constructor.py",
+        "hia/platform/worker_subreaper_consumer_v1/controls.py",
+        "hia/platform/worker_subreaper_consumer_v1/oracle.py",
+        "hia/platform/worker_subreaper_consumer_v1/qualify.py",
+        "hia/platform/worker_subreaper_consumer_v1/rust_boundary.rs",
+        "hia/platform/worker_subreaper_consumer_v1/verification.py",
+        "hia/platform/worker_subreaper_consumer_v1/binding.rs",
+        "hia/tests/test_worker_subreaper_consumer.py",
+        "hia/tests/test_migration_external_worker_subreaper_witness_paths.py",
+        "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+        "trillionnium/crates/trnm-worker-agent/build.rs",
+        "trillionnium/crates/trnm-worker-agent/build_worker_subreaper.rs",
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_subreaper_hia.rs"
+      ]
     }
   ],
   "production_activation": false,

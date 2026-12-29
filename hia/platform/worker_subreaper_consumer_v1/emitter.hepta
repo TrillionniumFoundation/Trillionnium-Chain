@@ -1,0 +1,1354 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_subreaper_consumer_image_v1
+
+fn f0(request:readbuf,image:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(request:readbuf,image:mutbuf,scratch:mutbuf)
+  length:usize = buffer.len(request)
+  expected:usize = const() {"value":40968}
+  valid:bool = compare.eq(length,expected)
+  branch valid capacity(request,image) refuse()
+block capacity(capacity_request:readbuf,capacity_image:mutbuf)
+  capacity_length:usize = buffer.len(capacity_image)
+  capacity_expected:usize = const() {"value":40960}
+  capacity_valid:bool = compare.ge(capacity_length,capacity_expected)
+  branch capacity_valid check_tag_0(capacity_request,capacity_image) refuse()
+block check_tag_0(check_tag_0_request:readbuf,check_tag_0_image:mutbuf)
+  check_tag_0_at:usize = const() {"value":0}
+  check_tag_0_expected:u8 = const() {"value":87}
+  check_tag_0_actual:u8 = buffer.load(check_tag_0_request,check_tag_0_at)
+  check_tag_0_valid:bool = compare.eq(check_tag_0_actual,check_tag_0_expected)
+  branch check_tag_0_valid check_1(check_tag_0_request,check_tag_0_image) refuse()
+block check_1(check_1_request:readbuf,check_1_image:mutbuf)
+  check_1_at:usize = const() {"value":1}
+  check_1_expected:u8 = const() {"value":83}
+  check_1_actual:u8 = buffer.load(check_1_request,check_1_at)
+  check_1_valid:bool = compare.eq(check_1_actual,check_1_expected)
+  branch check_1_valid check_2(check_1_request,check_1_image) refuse()
+block check_2(check_2_request:readbuf,check_2_image:mutbuf)
+  check_2_at:usize = const() {"value":2}
+  check_2_expected:u8 = const() {"value":67}
+  check_2_actual:u8 = buffer.load(check_2_request,check_2_at)
+  check_2_valid:bool = compare.eq(check_2_actual,check_2_expected)
+  branch check_2_valid check_3(check_2_request,check_2_image) refuse()
+block check_3(check_3_request:readbuf,check_3_image:mutbuf)
+  check_3_at:usize = const() {"value":3}
+  check_3_expected:u8 = const() {"value":79}
+  check_3_actual:u8 = buffer.load(check_3_request,check_3_at)
+  check_3_valid:bool = compare.eq(check_3_actual,check_3_expected)
+  branch check_3_valid check_4(check_3_request,check_3_image) refuse()
+block check_4(check_4_request:readbuf,check_4_image:mutbuf)
+  check_4_at:usize = const() {"value":4}
+  check_4_expected:u8 = const() {"value":73}
+  check_4_actual:u8 = buffer.load(check_4_request,check_4_at)
+  check_4_valid:bool = compare.eq(check_4_actual,check_4_expected)
+  branch check_4_valid check_5(check_4_request,check_4_image) refuse()
+block check_5(check_5_request:readbuf,check_5_image:mutbuf)
+  check_5_at:usize = const() {"value":5}
+  check_5_expected:u8 = const() {"value":77}
+  check_5_actual:u8 = buffer.load(check_5_request,check_5_at)
+  check_5_valid:bool = compare.eq(check_5_actual,check_5_expected)
+  branch check_5_valid check_6(check_5_request,check_5_image) refuse()
+block check_6(check_6_request:readbuf,check_6_image:mutbuf)
+  check_6_at:usize = const() {"value":6}
+  check_6_expected:u8 = const() {"value":71}
+  check_6_actual:u8 = buffer.load(check_6_request,check_6_at)
+  check_6_valid:bool = compare.eq(check_6_actual,check_6_expected)
+  branch check_6_valid check_7(check_6_request,check_6_image) refuse()
+block check_7(check_7_request:readbuf,check_7_image:mutbuf)
+  check_7_at:usize = const() {"value":7}
+  check_7_expected:u8 = const() {"value":49}
+  check_7_actual:u8 = buffer.load(check_7_request,check_7_at)
+  check_7_valid:bool = compare.eq(check_7_actual,check_7_expected)
+  branch check_7_valid check_8(check_7_request,check_7_image) refuse()
+block check_8(check_8_request:readbuf,check_8_image:mutbuf)
+  check_8_at:usize = const() {"value":818}
+  check_8_expected:u8 = const() {"value":87}
+  check_8_actual:u8 = buffer.load(check_8_request,check_8_at)
+  check_8_valid:bool = compare.eq(check_8_actual,check_8_expected)
+  branch check_8_valid check_9(check_8_request,check_8_image) refuse()
+block check_9(check_9_request:readbuf,check_9_image:mutbuf)
+  check_9_at:usize = const() {"value":819}
+  check_9_expected:u8 = const() {"value":83}
+  check_9_actual:u8 = buffer.load(check_9_request,check_9_at)
+  check_9_valid:bool = compare.eq(check_9_actual,check_9_expected)
+  branch check_9_valid check_10(check_9_request,check_9_image) refuse()
+block check_10(check_10_request:readbuf,check_10_image:mutbuf)
+  check_10_at:usize = const() {"value":820}
+  check_10_expected:u8 = const() {"value":72}
+  check_10_actual:u8 = buffer.load(check_10_request,check_10_at)
+  check_10_valid:bool = compare.eq(check_10_actual,check_10_expected)
+  branch check_10_valid check_11(check_10_request,check_10_image) refuse()
+block check_11(check_11_request:readbuf,check_11_image:mutbuf)
+  check_11_at:usize = const() {"value":821}
+  check_11_expected:u8 = const() {"value":67}
+  check_11_actual:u8 = buffer.load(check_11_request,check_11_at)
+  check_11_valid:bool = compare.eq(check_11_actual,check_11_expected)
+  branch check_11_valid check_12(check_11_request,check_11_image) refuse()
+block check_12(check_12_request:readbuf,check_12_image:mutbuf)
+  check_12_at:usize = const() {"value":822}
+  check_12_expected:u8 = const() {"value":48}
+  check_12_actual:u8 = buffer.load(check_12_request,check_12_at)
+  check_12_valid:bool = compare.eq(check_12_actual,check_12_expected)
+  branch check_12_valid check_13(check_12_request,check_12_image) refuse()
+block check_13(check_13_request:readbuf,check_13_image:mutbuf)
+  check_13_at:usize = const() {"value":823}
+  check_13_expected:u8 = const() {"value":48}
+  check_13_actual:u8 = buffer.load(check_13_request,check_13_at)
+  check_13_valid:bool = compare.eq(check_13_actual,check_13_expected)
+  branch check_13_valid check_14(check_13_request,check_13_image) refuse()
+block check_14(check_14_request:readbuf,check_14_image:mutbuf)
+  check_14_at:usize = const() {"value":824}
+  check_14_expected:u8 = const() {"value":48}
+  check_14_actual:u8 = buffer.load(check_14_request,check_14_at)
+  check_14_valid:bool = compare.eq(check_14_actual,check_14_expected)
+  branch check_14_valid check_15(check_14_request,check_14_image) refuse()
+block check_15(check_15_request:readbuf,check_15_image:mutbuf)
+  check_15_at:usize = const() {"value":825}
+  check_15_expected:u8 = const() {"value":49}
+  check_15_actual:u8 = buffer.load(check_15_request,check_15_at)
+  check_15_valid:bool = compare.eq(check_15_actual,check_15_expected)
+  branch check_15_valid check_16(check_15_request,check_15_image) refuse()
+block check_16(check_16_request:readbuf,check_16_image:mutbuf)
+  check_16_at:usize = const() {"value":1788}
+  check_16_expected:u8 = const() {"value":87}
+  check_16_actual:u8 = buffer.load(check_16_request,check_16_at)
+  check_16_valid:bool = compare.eq(check_16_actual,check_16_expected)
+  branch check_16_valid check_17(check_16_request,check_16_image) refuse()
+block check_17(check_17_request:readbuf,check_17_image:mutbuf)
+  check_17_at:usize = const() {"value":1789}
+  check_17_expected:u8 = const() {"value":83}
+  check_17_actual:u8 = buffer.load(check_17_request,check_17_at)
+  check_17_valid:bool = compare.eq(check_17_actual,check_17_expected)
+  branch check_17_valid check_18(check_17_request,check_17_image) refuse()
+block check_18(check_18_request:readbuf,check_18_image:mutbuf)
+  check_18_at:usize = const() {"value":1790}
+  check_18_expected:u8 = const() {"value":72}
+  check_18_actual:u8 = buffer.load(check_18_request,check_18_at)
+  check_18_valid:bool = compare.eq(check_18_actual,check_18_expected)
+  branch check_18_valid check_19(check_18_request,check_18_image) refuse()
+block check_19(check_19_request:readbuf,check_19_image:mutbuf)
+  check_19_at:usize = const() {"value":1791}
+  check_19_expected:u8 = const() {"value":67}
+  check_19_actual:u8 = buffer.load(check_19_request,check_19_at)
+  check_19_valid:bool = compare.eq(check_19_actual,check_19_expected)
+  branch check_19_valid check_20(check_19_request,check_19_image) refuse()
+block check_20(check_20_request:readbuf,check_20_image:mutbuf)
+  check_20_at:usize = const() {"value":1792}
+  check_20_expected:u8 = const() {"value":48}
+  check_20_actual:u8 = buffer.load(check_20_request,check_20_at)
+  check_20_valid:bool = compare.eq(check_20_actual,check_20_expected)
+  branch check_20_valid check_21(check_20_request,check_20_image) refuse()
+block check_21(check_21_request:readbuf,check_21_image:mutbuf)
+  check_21_at:usize = const() {"value":1793}
+  check_21_expected:u8 = const() {"value":48}
+  check_21_actual:u8 = buffer.load(check_21_request,check_21_at)
+  check_21_valid:bool = compare.eq(check_21_actual,check_21_expected)
+  branch check_21_valid check_22(check_21_request,check_21_image) refuse()
+block check_22(check_22_request:readbuf,check_22_image:mutbuf)
+  check_22_at:usize = const() {"value":1794}
+  check_22_expected:u8 = const() {"value":48}
+  check_22_actual:u8 = buffer.load(check_22_request,check_22_at)
+  check_22_valid:bool = compare.eq(check_22_actual,check_22_expected)
+  branch check_22_valid check_23(check_22_request,check_22_image) refuse()
+block check_23(check_23_request:readbuf,check_23_image:mutbuf)
+  check_23_at:usize = const() {"value":1795}
+  check_23_expected:u8 = const() {"value":49}
+  check_23_actual:u8 = buffer.load(check_23_request,check_23_at)
+  check_23_valid:bool = compare.eq(check_23_actual,check_23_expected)
+  branch check_23_valid check_24(check_23_request,check_23_image) refuse()
+block check_24(check_24_request:readbuf,check_24_image:mutbuf)
+  check_24_at:usize = const() {"value":2043}
+  check_24_expected:u8 = const() {"value":87}
+  check_24_actual:u8 = buffer.load(check_24_request,check_24_at)
+  check_24_valid:bool = compare.eq(check_24_actual,check_24_expected)
+  branch check_24_valid check_25(check_24_request,check_24_image) refuse()
+block check_25(check_25_request:readbuf,check_25_image:mutbuf)
+  check_25_at:usize = const() {"value":2044}
+  check_25_expected:u8 = const() {"value":83}
+  check_25_actual:u8 = buffer.load(check_25_request,check_25_at)
+  check_25_valid:bool = compare.eq(check_25_actual,check_25_expected)
+  branch check_25_valid check_26(check_25_request,check_25_image) refuse()
+block check_26(check_26_request:readbuf,check_26_image:mutbuf)
+  check_26_at:usize = const() {"value":2045}
+  check_26_expected:u8 = const() {"value":72}
+  check_26_actual:u8 = buffer.load(check_26_request,check_26_at)
+  check_26_valid:bool = compare.eq(check_26_actual,check_26_expected)
+  branch check_26_valid check_27(check_26_request,check_26_image) refuse()
+block check_27(check_27_request:readbuf,check_27_image:mutbuf)
+  check_27_at:usize = const() {"value":2046}
+  check_27_expected:u8 = const() {"value":67}
+  check_27_actual:u8 = buffer.load(check_27_request,check_27_at)
+  check_27_valid:bool = compare.eq(check_27_actual,check_27_expected)
+  branch check_27_valid check_28(check_27_request,check_27_image) refuse()
+block check_28(check_28_request:readbuf,check_28_image:mutbuf)
+  check_28_at:usize = const() {"value":2047}
+  check_28_expected:u8 = const() {"value":48}
+  check_28_actual:u8 = buffer.load(check_28_request,check_28_at)
+  check_28_valid:bool = compare.eq(check_28_actual,check_28_expected)
+  branch check_28_valid check_29(check_28_request,check_28_image) refuse()
+block check_29(check_29_request:readbuf,check_29_image:mutbuf)
+  check_29_at:usize = const() {"value":2048}
+  check_29_expected:u8 = const() {"value":48}
+  check_29_actual:u8 = buffer.load(check_29_request,check_29_at)
+  check_29_valid:bool = compare.eq(check_29_actual,check_29_expected)
+  branch check_29_valid check_30(check_29_request,check_29_image) refuse()
+block check_30(check_30_request:readbuf,check_30_image:mutbuf)
+  check_30_at:usize = const() {"value":2049}
+  check_30_expected:u8 = const() {"value":48}
+  check_30_actual:u8 = buffer.load(check_30_request,check_30_at)
+  check_30_valid:bool = compare.eq(check_30_actual,check_30_expected)
+  branch check_30_valid check_31(check_30_request,check_30_image) refuse()
+block check_31(check_31_request:readbuf,check_31_image:mutbuf)
+  check_31_at:usize = const() {"value":2050}
+  check_31_expected:u8 = const() {"value":49}
+  check_31_actual:u8 = buffer.load(check_31_request,check_31_at)
+  check_31_valid:bool = compare.eq(check_31_actual,check_31_expected)
+  branch check_31_valid check_32(check_31_request,check_31_image) refuse()
+block check_32(check_32_request:readbuf,check_32_image:mutbuf)
+  check_32_at:usize = const() {"value":2312}
+  check_32_expected:u8 = const() {"value":0}
+  check_32_actual:u8 = buffer.load(check_32_request,check_32_at)
+  check_32_valid:bool = compare.eq(check_32_actual,check_32_expected)
+  branch check_32_valid check_33(check_32_request,check_32_image) refuse()
+block check_33(check_33_request:readbuf,check_33_image:mutbuf)
+  check_33_at:usize = const() {"value":2313}
+  check_33_expected:u8 = const() {"value":0}
+  check_33_actual:u8 = buffer.load(check_33_request,check_33_at)
+  check_33_valid:bool = compare.eq(check_33_actual,check_33_expected)
+  branch check_33_valid check_34(check_33_request,check_33_image) refuse()
+block check_34(check_34_request:readbuf,check_34_image:mutbuf)
+  check_34_at:usize = const() {"value":2314}
+  check_34_expected:u8 = const() {"value":0}
+  check_34_actual:u8 = buffer.load(check_34_request,check_34_at)
+  check_34_valid:bool = compare.eq(check_34_actual,check_34_expected)
+  branch check_34_valid check_35(check_34_request,check_34_image) refuse()
+block check_35(check_35_request:readbuf,check_35_image:mutbuf)
+  check_35_at:usize = const() {"value":2315}
+  check_35_expected:u8 = const() {"value":0}
+  check_35_actual:u8 = buffer.load(check_35_request,check_35_at)
+  check_35_valid:bool = compare.eq(check_35_actual,check_35_expected)
+  branch check_35_valid check_36(check_35_request,check_35_image) refuse()
+block check_36(check_36_request:readbuf,check_36_image:mutbuf)
+  check_36_at:usize = const() {"value":2316}
+  check_36_expected:u8 = const() {"value":0}
+  check_36_actual:u8 = buffer.load(check_36_request,check_36_at)
+  check_36_valid:bool = compare.eq(check_36_actual,check_36_expected)
+  branch check_36_valid check_37(check_36_request,check_36_image) refuse()
+block check_37(check_37_request:readbuf,check_37_image:mutbuf)
+  check_37_at:usize = const() {"value":2317}
+  check_37_expected:u8 = const() {"value":0}
+  check_37_actual:u8 = buffer.load(check_37_request,check_37_at)
+  check_37_valid:bool = compare.eq(check_37_actual,check_37_expected)
+  branch check_37_valid check_38(check_37_request,check_37_image) refuse()
+block check_38(check_38_request:readbuf,check_38_image:mutbuf)
+  check_38_at:usize = const() {"value":2318}
+  check_38_expected:u8 = const() {"value":0}
+  check_38_actual:u8 = buffer.load(check_38_request,check_38_at)
+  check_38_valid:bool = compare.eq(check_38_actual,check_38_expected)
+  branch check_38_valid check_39(check_38_request,check_38_image) refuse()
+block check_39(check_39_request:readbuf,check_39_image:mutbuf)
+  check_39_at:usize = const() {"value":2319}
+  check_39_expected:u8 = const() {"value":0}
+  check_39_actual:u8 = buffer.load(check_39_request,check_39_at)
+  check_39_valid:bool = compare.eq(check_39_actual,check_39_expected)
+  branch check_39_valid check_40(check_39_request,check_39_image) refuse()
+block check_40(check_40_request:readbuf,check_40_image:mutbuf)
+  check_40_at:usize = const() {"value":2320}
+  check_40_expected:u8 = const() {"value":0}
+  check_40_actual:u8 = buffer.load(check_40_request,check_40_at)
+  check_40_valid:bool = compare.eq(check_40_actual,check_40_expected)
+  branch check_40_valid check_41(check_40_request,check_40_image) refuse()
+block check_41(check_41_request:readbuf,check_41_image:mutbuf)
+  check_41_at:usize = const() {"value":2321}
+  check_41_expected:u8 = const() {"value":0}
+  check_41_actual:u8 = buffer.load(check_41_request,check_41_at)
+  check_41_valid:bool = compare.eq(check_41_actual,check_41_expected)
+  branch check_41_valid check_42(check_41_request,check_41_image) refuse()
+block check_42(check_42_request:readbuf,check_42_image:mutbuf)
+  check_42_at:usize = const() {"value":2322}
+  check_42_expected:u8 = const() {"value":0}
+  check_42_actual:u8 = buffer.load(check_42_request,check_42_at)
+  check_42_valid:bool = compare.eq(check_42_actual,check_42_expected)
+  branch check_42_valid check_43(check_42_request,check_42_image) refuse()
+block check_43(check_43_request:readbuf,check_43_image:mutbuf)
+  check_43_at:usize = const() {"value":2323}
+  check_43_expected:u8 = const() {"value":0}
+  check_43_actual:u8 = buffer.load(check_43_request,check_43_at)
+  check_43_valid:bool = compare.eq(check_43_actual,check_43_expected)
+  branch check_43_valid check_44(check_43_request,check_43_image) refuse()
+block check_44(check_44_request:readbuf,check_44_image:mutbuf)
+  check_44_at:usize = const() {"value":2324}
+  check_44_expected:u8 = const() {"value":0}
+  check_44_actual:u8 = buffer.load(check_44_request,check_44_at)
+  check_44_valid:bool = compare.eq(check_44_actual,check_44_expected)
+  branch check_44_valid check_45(check_44_request,check_44_image) refuse()
+block check_45(check_45_request:readbuf,check_45_image:mutbuf)
+  check_45_at:usize = const() {"value":2325}
+  check_45_expected:u8 = const() {"value":0}
+  check_45_actual:u8 = buffer.load(check_45_request,check_45_at)
+  check_45_valid:bool = compare.eq(check_45_actual,check_45_expected)
+  branch check_45_valid check_46(check_45_request,check_45_image) refuse()
+block check_46(check_46_request:readbuf,check_46_image:mutbuf)
+  check_46_at:usize = const() {"value":2326}
+  check_46_expected:u8 = const() {"value":0}
+  check_46_actual:u8 = buffer.load(check_46_request,check_46_at)
+  check_46_valid:bool = compare.eq(check_46_actual,check_46_expected)
+  branch check_46_valid check_47(check_46_request,check_46_image) refuse()
+block check_47(check_47_request:readbuf,check_47_image:mutbuf)
+  check_47_at:usize = const() {"value":2327}
+  check_47_expected:u8 = const() {"value":0}
+  check_47_actual:u8 = buffer.load(check_47_request,check_47_at)
+  check_47_valid:bool = compare.eq(check_47_actual,check_47_expected)
+  branch check_47_valid check_48(check_47_request,check_47_image) refuse()
+block check_48(check_48_request:readbuf,check_48_image:mutbuf)
+  check_48_at:usize = const() {"value":2328}
+  check_48_expected:u8 = const() {"value":0}
+  check_48_actual:u8 = buffer.load(check_48_request,check_48_at)
+  check_48_valid:bool = compare.eq(check_48_actual,check_48_expected)
+  branch check_48_valid check_49(check_48_request,check_48_image) refuse()
+block check_49(check_49_request:readbuf,check_49_image:mutbuf)
+  check_49_at:usize = const() {"value":2329}
+  check_49_expected:u8 = const() {"value":0}
+  check_49_actual:u8 = buffer.load(check_49_request,check_49_at)
+  check_49_valid:bool = compare.eq(check_49_actual,check_49_expected)
+  branch check_49_valid check_50(check_49_request,check_49_image) refuse()
+block check_50(check_50_request:readbuf,check_50_image:mutbuf)
+  check_50_at:usize = const() {"value":2330}
+  check_50_expected:u8 = const() {"value":0}
+  check_50_actual:u8 = buffer.load(check_50_request,check_50_at)
+  check_50_valid:bool = compare.eq(check_50_actual,check_50_expected)
+  branch check_50_valid check_51(check_50_request,check_50_image) refuse()
+block check_51(check_51_request:readbuf,check_51_image:mutbuf)
+  check_51_at:usize = const() {"value":2331}
+  check_51_expected:u8 = const() {"value":0}
+  check_51_actual:u8 = buffer.load(check_51_request,check_51_at)
+  check_51_valid:bool = compare.eq(check_51_actual,check_51_expected)
+  branch check_51_valid check_52(check_51_request,check_51_image) refuse()
+block check_52(check_52_request:readbuf,check_52_image:mutbuf)
+  check_52_at:usize = const() {"value":2332}
+  check_52_expected:u8 = const() {"value":0}
+  check_52_actual:u8 = buffer.load(check_52_request,check_52_at)
+  check_52_valid:bool = compare.eq(check_52_actual,check_52_expected)
+  branch check_52_valid check_53(check_52_request,check_52_image) refuse()
+block check_53(check_53_request:readbuf,check_53_image:mutbuf)
+  check_53_at:usize = const() {"value":2333}
+  check_53_expected:u8 = const() {"value":0}
+  check_53_actual:u8 = buffer.load(check_53_request,check_53_at)
+  check_53_valid:bool = compare.eq(check_53_actual,check_53_expected)
+  branch check_53_valid check_54(check_53_request,check_53_image) refuse()
+block check_54(check_54_request:readbuf,check_54_image:mutbuf)
+  check_54_at:usize = const() {"value":2334}
+  check_54_expected:u8 = const() {"value":0}
+  check_54_actual:u8 = buffer.load(check_54_request,check_54_at)
+  check_54_valid:bool = compare.eq(check_54_actual,check_54_expected)
+  branch check_54_valid check_55(check_54_request,check_54_image) refuse()
+block check_55(check_55_request:readbuf,check_55_image:mutbuf)
+  check_55_at:usize = const() {"value":2335}
+  check_55_expected:u8 = const() {"value":0}
+  check_55_actual:u8 = buffer.load(check_55_request,check_55_at)
+  check_55_valid:bool = compare.eq(check_55_actual,check_55_expected)
+  branch check_55_valid check_56(check_55_request,check_55_image) refuse()
+block check_56(check_56_request:readbuf,check_56_image:mutbuf)
+  check_56_at:usize = const() {"value":2336}
+  check_56_expected:u8 = const() {"value":0}
+  check_56_actual:u8 = buffer.load(check_56_request,check_56_at)
+  check_56_valid:bool = compare.eq(check_56_actual,check_56_expected)
+  branch check_56_valid check_57(check_56_request,check_56_image) refuse()
+block check_57(check_57_request:readbuf,check_57_image:mutbuf)
+  check_57_at:usize = const() {"value":2337}
+  check_57_expected:u8 = const() {"value":0}
+  check_57_actual:u8 = buffer.load(check_57_request,check_57_at)
+  check_57_valid:bool = compare.eq(check_57_actual,check_57_expected)
+  branch check_57_valid check_58(check_57_request,check_57_image) refuse()
+block check_58(check_58_request:readbuf,check_58_image:mutbuf)
+  check_58_at:usize = const() {"value":2338}
+  check_58_expected:u8 = const() {"value":0}
+  check_58_actual:u8 = buffer.load(check_58_request,check_58_at)
+  check_58_valid:bool = compare.eq(check_58_actual,check_58_expected)
+  branch check_58_valid check_59(check_58_request,check_58_image) refuse()
+block check_59(check_59_request:readbuf,check_59_image:mutbuf)
+  check_59_at:usize = const() {"value":2339}
+  check_59_expected:u8 = const() {"value":0}
+  check_59_actual:u8 = buffer.load(check_59_request,check_59_at)
+  check_59_valid:bool = compare.eq(check_59_actual,check_59_expected)
+  branch check_59_valid check_60(check_59_request,check_59_image) refuse()
+block check_60(check_60_request:readbuf,check_60_image:mutbuf)
+  check_60_at:usize = const() {"value":2340}
+  check_60_expected:u8 = const() {"value":0}
+  check_60_actual:u8 = buffer.load(check_60_request,check_60_at)
+  check_60_valid:bool = compare.eq(check_60_actual,check_60_expected)
+  branch check_60_valid check_61(check_60_request,check_60_image) refuse()
+block check_61(check_61_request:readbuf,check_61_image:mutbuf)
+  check_61_at:usize = const() {"value":2341}
+  check_61_expected:u8 = const() {"value":0}
+  check_61_actual:u8 = buffer.load(check_61_request,check_61_at)
+  check_61_valid:bool = compare.eq(check_61_actual,check_61_expected)
+  branch check_61_valid check_62(check_61_request,check_61_image) refuse()
+block check_62(check_62_request:readbuf,check_62_image:mutbuf)
+  check_62_at:usize = const() {"value":2342}
+  check_62_expected:u8 = const() {"value":0}
+  check_62_actual:u8 = buffer.load(check_62_request,check_62_at)
+  check_62_valid:bool = compare.eq(check_62_actual,check_62_expected)
+  branch check_62_valid check_63(check_62_request,check_62_image) refuse()
+block check_63(check_63_request:readbuf,check_63_image:mutbuf)
+  check_63_at:usize = const() {"value":2343}
+  check_63_expected:u8 = const() {"value":0}
+  check_63_actual:u8 = buffer.load(check_63_request,check_63_at)
+  check_63_valid:bool = compare.eq(check_63_actual,check_63_expected)
+  branch check_63_valid check_64(check_63_request,check_63_image) refuse()
+block check_64(check_64_request:readbuf,check_64_image:mutbuf)
+  check_64_at:usize = const() {"value":2344}
+  check_64_expected:u8 = const() {"value":0}
+  check_64_actual:u8 = buffer.load(check_64_request,check_64_at)
+  check_64_valid:bool = compare.eq(check_64_actual,check_64_expected)
+  branch check_64_valid check_65(check_64_request,check_64_image) refuse()
+block check_65(check_65_request:readbuf,check_65_image:mutbuf)
+  check_65_at:usize = const() {"value":2345}
+  check_65_expected:u8 = const() {"value":0}
+  check_65_actual:u8 = buffer.load(check_65_request,check_65_at)
+  check_65_valid:bool = compare.eq(check_65_actual,check_65_expected)
+  branch check_65_valid check_66(check_65_request,check_65_image) refuse()
+block check_66(check_66_request:readbuf,check_66_image:mutbuf)
+  check_66_at:usize = const() {"value":2346}
+  check_66_expected:u8 = const() {"value":0}
+  check_66_actual:u8 = buffer.load(check_66_request,check_66_at)
+  check_66_valid:bool = compare.eq(check_66_actual,check_66_expected)
+  branch check_66_valid check_67(check_66_request,check_66_image) refuse()
+block check_67(check_67_request:readbuf,check_67_image:mutbuf)
+  check_67_at:usize = const() {"value":2347}
+  check_67_expected:u8 = const() {"value":0}
+  check_67_actual:u8 = buffer.load(check_67_request,check_67_at)
+  check_67_valid:bool = compare.eq(check_67_actual,check_67_expected)
+  branch check_67_valid check_68(check_67_request,check_67_image) refuse()
+block check_68(check_68_request:readbuf,check_68_image:mutbuf)
+  check_68_at:usize = const() {"value":2348}
+  check_68_expected:u8 = const() {"value":0}
+  check_68_actual:u8 = buffer.load(check_68_request,check_68_at)
+  check_68_valid:bool = compare.eq(check_68_actual,check_68_expected)
+  branch check_68_valid check_69(check_68_request,check_68_image) refuse()
+block check_69(check_69_request:readbuf,check_69_image:mutbuf)
+  check_69_at:usize = const() {"value":2349}
+  check_69_expected:u8 = const() {"value":0}
+  check_69_actual:u8 = buffer.load(check_69_request,check_69_at)
+  check_69_valid:bool = compare.eq(check_69_actual,check_69_expected)
+  branch check_69_valid check_70(check_69_request,check_69_image) refuse()
+block check_70(check_70_request:readbuf,check_70_image:mutbuf)
+  check_70_at:usize = const() {"value":2350}
+  check_70_expected:u8 = const() {"value":0}
+  check_70_actual:u8 = buffer.load(check_70_request,check_70_at)
+  check_70_valid:bool = compare.eq(check_70_actual,check_70_expected)
+  branch check_70_valid check_71(check_70_request,check_70_image) refuse()
+block check_71(check_71_request:readbuf,check_71_image:mutbuf)
+  check_71_at:usize = const() {"value":2351}
+  check_71_expected:u8 = const() {"value":0}
+  check_71_actual:u8 = buffer.load(check_71_request,check_71_at)
+  check_71_valid:bool = compare.eq(check_71_actual,check_71_expected)
+  branch check_71_valid check_72(check_71_request,check_71_image) refuse()
+block check_72(check_72_request:readbuf,check_72_image:mutbuf)
+  check_72_at:usize = const() {"value":2352}
+  check_72_expected:u8 = const() {"value":0}
+  check_72_actual:u8 = buffer.load(check_72_request,check_72_at)
+  check_72_valid:bool = compare.eq(check_72_actual,check_72_expected)
+  branch check_72_valid check_73(check_72_request,check_72_image) refuse()
+block check_73(check_73_request:readbuf,check_73_image:mutbuf)
+  check_73_at:usize = const() {"value":2353}
+  check_73_expected:u8 = const() {"value":0}
+  check_73_actual:u8 = buffer.load(check_73_request,check_73_at)
+  check_73_valid:bool = compare.eq(check_73_actual,check_73_expected)
+  branch check_73_valid check_74(check_73_request,check_73_image) refuse()
+block check_74(check_74_request:readbuf,check_74_image:mutbuf)
+  check_74_at:usize = const() {"value":2354}
+  check_74_expected:u8 = const() {"value":0}
+  check_74_actual:u8 = buffer.load(check_74_request,check_74_at)
+  check_74_valid:bool = compare.eq(check_74_actual,check_74_expected)
+  branch check_74_valid check_75(check_74_request,check_74_image) refuse()
+block check_75(check_75_request:readbuf,check_75_image:mutbuf)
+  check_75_at:usize = const() {"value":2355}
+  check_75_expected:u8 = const() {"value":0}
+  check_75_actual:u8 = buffer.load(check_75_request,check_75_at)
+  check_75_valid:bool = compare.eq(check_75_actual,check_75_expected)
+  branch check_75_valid check_76(check_75_request,check_75_image) refuse()
+block check_76(check_76_request:readbuf,check_76_image:mutbuf)
+  check_76_at:usize = const() {"value":2356}
+  check_76_expected:u8 = const() {"value":0}
+  check_76_actual:u8 = buffer.load(check_76_request,check_76_at)
+  check_76_valid:bool = compare.eq(check_76_actual,check_76_expected)
+  branch check_76_valid check_77(check_76_request,check_76_image) refuse()
+block check_77(check_77_request:readbuf,check_77_image:mutbuf)
+  check_77_at:usize = const() {"value":2357}
+  check_77_expected:u8 = const() {"value":0}
+  check_77_actual:u8 = buffer.load(check_77_request,check_77_at)
+  check_77_valid:bool = compare.eq(check_77_actual,check_77_expected)
+  branch check_77_valid check_78(check_77_request,check_77_image) refuse()
+block check_78(check_78_request:readbuf,check_78_image:mutbuf)
+  check_78_at:usize = const() {"value":2358}
+  check_78_expected:u8 = const() {"value":0}
+  check_78_actual:u8 = buffer.load(check_78_request,check_78_at)
+  check_78_valid:bool = compare.eq(check_78_actual,check_78_expected)
+  branch check_78_valid check_79(check_78_request,check_78_image) refuse()
+block check_79(check_79_request:readbuf,check_79_image:mutbuf)
+  check_79_at:usize = const() {"value":2504}
+  check_79_expected:u8 = const() {"value":0}
+  check_79_actual:u8 = buffer.load(check_79_request,check_79_at)
+  check_79_valid:bool = compare.eq(check_79_actual,check_79_expected)
+  branch check_79_valid check_80(check_79_request,check_79_image) refuse()
+block check_80(check_80_request:readbuf,check_80_image:mutbuf)
+  check_80_at:usize = const() {"value":2505}
+  check_80_expected:u8 = const() {"value":0}
+  check_80_actual:u8 = buffer.load(check_80_request,check_80_at)
+  check_80_valid:bool = compare.eq(check_80_actual,check_80_expected)
+  branch check_80_valid check_81(check_80_request,check_80_image) refuse()
+block check_81(check_81_request:readbuf,check_81_image:mutbuf)
+  check_81_at:usize = const() {"value":2506}
+  check_81_expected:u8 = const() {"value":0}
+  check_81_actual:u8 = buffer.load(check_81_request,check_81_at)
+  check_81_valid:bool = compare.eq(check_81_actual,check_81_expected)
+  branch check_81_valid check_82(check_81_request,check_81_image) refuse()
+block check_82(check_82_request:readbuf,check_82_image:mutbuf)
+  check_82_at:usize = const() {"value":2507}
+  check_82_expected:u8 = const() {"value":0}
+  check_82_actual:u8 = buffer.load(check_82_request,check_82_at)
+  check_82_valid:bool = compare.eq(check_82_actual,check_82_expected)
+  branch check_82_valid check_83(check_82_request,check_82_image) refuse()
+block check_83(check_83_request:readbuf,check_83_image:mutbuf)
+  check_83_at:usize = const() {"value":2508}
+  check_83_expected:u8 = const() {"value":0}
+  check_83_actual:u8 = buffer.load(check_83_request,check_83_at)
+  check_83_valid:bool = compare.eq(check_83_actual,check_83_expected)
+  branch check_83_valid check_84(check_83_request,check_83_image) refuse()
+block check_84(check_84_request:readbuf,check_84_image:mutbuf)
+  check_84_at:usize = const() {"value":2509}
+  check_84_expected:u8 = const() {"value":0}
+  check_84_actual:u8 = buffer.load(check_84_request,check_84_at)
+  check_84_valid:bool = compare.eq(check_84_actual,check_84_expected)
+  branch check_84_valid check_85(check_84_request,check_84_image) refuse()
+block check_85(check_85_request:readbuf,check_85_image:mutbuf)
+  check_85_at:usize = const() {"value":2510}
+  check_85_expected:u8 = const() {"value":0}
+  check_85_actual:u8 = buffer.load(check_85_request,check_85_at)
+  check_85_valid:bool = compare.eq(check_85_actual,check_85_expected)
+  branch check_85_valid check_86(check_85_request,check_85_image) refuse()
+block check_86(check_86_request:readbuf,check_86_image:mutbuf)
+  check_86_at:usize = const() {"value":2511}
+  check_86_expected:u8 = const() {"value":0}
+  check_86_actual:u8 = buffer.load(check_86_request,check_86_at)
+  check_86_valid:bool = compare.eq(check_86_actual,check_86_expected)
+  branch check_86_valid check_87(check_86_request,check_86_image) refuse()
+block check_87(check_87_request:readbuf,check_87_image:mutbuf)
+  check_87_at:usize = const() {"value":2568}
+  check_87_expected:u8 = const() {"value":0}
+  check_87_actual:u8 = buffer.load(check_87_request,check_87_at)
+  check_87_valid:bool = compare.eq(check_87_actual,check_87_expected)
+  branch check_87_valid check_88(check_87_request,check_87_image) refuse()
+block check_88(check_88_request:readbuf,check_88_image:mutbuf)
+  check_88_at:usize = const() {"value":2569}
+  check_88_expected:u8 = const() {"value":0}
+  check_88_actual:u8 = buffer.load(check_88_request,check_88_at)
+  check_88_valid:bool = compare.eq(check_88_actual,check_88_expected)
+  branch check_88_valid check_89(check_88_request,check_88_image) refuse()
+block check_89(check_89_request:readbuf,check_89_image:mutbuf)
+  check_89_at:usize = const() {"value":2570}
+  check_89_expected:u8 = const() {"value":0}
+  check_89_actual:u8 = buffer.load(check_89_request,check_89_at)
+  check_89_valid:bool = compare.eq(check_89_actual,check_89_expected)
+  branch check_89_valid check_90(check_89_request,check_89_image) refuse()
+block check_90(check_90_request:readbuf,check_90_image:mutbuf)
+  check_90_at:usize = const() {"value":2571}
+  check_90_expected:u8 = const() {"value":0}
+  check_90_actual:u8 = buffer.load(check_90_request,check_90_at)
+  check_90_valid:bool = compare.eq(check_90_actual,check_90_expected)
+  branch check_90_valid check_91(check_90_request,check_90_image) refuse()
+block check_91(check_91_request:readbuf,check_91_image:mutbuf)
+  check_91_at:usize = const() {"value":2572}
+  check_91_expected:u8 = const() {"value":0}
+  check_91_actual:u8 = buffer.load(check_91_request,check_91_at)
+  check_91_valid:bool = compare.eq(check_91_actual,check_91_expected)
+  branch check_91_valid check_92(check_91_request,check_91_image) refuse()
+block check_92(check_92_request:readbuf,check_92_image:mutbuf)
+  check_92_at:usize = const() {"value":2573}
+  check_92_expected:u8 = const() {"value":0}
+  check_92_actual:u8 = buffer.load(check_92_request,check_92_at)
+  check_92_valid:bool = compare.eq(check_92_actual,check_92_expected)
+  branch check_92_valid check_93(check_92_request,check_92_image) refuse()
+block check_93(check_93_request:readbuf,check_93_image:mutbuf)
+  check_93_at:usize = const() {"value":2574}
+  check_93_expected:u8 = const() {"value":0}
+  check_93_actual:u8 = buffer.load(check_93_request,check_93_at)
+  check_93_valid:bool = compare.eq(check_93_actual,check_93_expected)
+  branch check_93_valid check_94(check_93_request,check_93_image) refuse()
+block check_94(check_94_request:readbuf,check_94_image:mutbuf)
+  check_94_at:usize = const() {"value":2575}
+  check_94_expected:u8 = const() {"value":0}
+  check_94_actual:u8 = buffer.load(check_94_request,check_94_at)
+  check_94_valid:bool = compare.eq(check_94_actual,check_94_expected)
+  branch check_94_valid check_95(check_94_request,check_94_image) refuse()
+block check_95(check_95_request:readbuf,check_95_image:mutbuf)
+  check_95_at:usize = const() {"value":2576}
+  check_95_expected:u8 = const() {"value":0}
+  check_95_actual:u8 = buffer.load(check_95_request,check_95_at)
+  check_95_valid:bool = compare.eq(check_95_actual,check_95_expected)
+  branch check_95_valid check_96(check_95_request,check_95_image) refuse()
+block check_96(check_96_request:readbuf,check_96_image:mutbuf)
+  check_96_at:usize = const() {"value":2577}
+  check_96_expected:u8 = const() {"value":0}
+  check_96_actual:u8 = buffer.load(check_96_request,check_96_at)
+  check_96_valid:bool = compare.eq(check_96_actual,check_96_expected)
+  branch check_96_valid check_97(check_96_request,check_96_image) refuse()
+block check_97(check_97_request:readbuf,check_97_image:mutbuf)
+  check_97_at:usize = const() {"value":2578}
+  check_97_expected:u8 = const() {"value":0}
+  check_97_actual:u8 = buffer.load(check_97_request,check_97_at)
+  check_97_valid:bool = compare.eq(check_97_actual,check_97_expected)
+  branch check_97_valid check_98(check_97_request,check_97_image) refuse()
+block check_98(check_98_request:readbuf,check_98_image:mutbuf)
+  check_98_at:usize = const() {"value":2579}
+  check_98_expected:u8 = const() {"value":0}
+  check_98_actual:u8 = buffer.load(check_98_request,check_98_at)
+  check_98_valid:bool = compare.eq(check_98_actual,check_98_expected)
+  branch check_98_valid check_99(check_98_request,check_98_image) refuse()
+block check_99(check_99_request:readbuf,check_99_image:mutbuf)
+  check_99_at:usize = const() {"value":2580}
+  check_99_expected:u8 = const() {"value":0}
+  check_99_actual:u8 = buffer.load(check_99_request,check_99_at)
+  check_99_valid:bool = compare.eq(check_99_actual,check_99_expected)
+  branch check_99_valid check_100(check_99_request,check_99_image) refuse()
+block check_100(check_100_request:readbuf,check_100_image:mutbuf)
+  check_100_at:usize = const() {"value":2581}
+  check_100_expected:u8 = const() {"value":0}
+  check_100_actual:u8 = buffer.load(check_100_request,check_100_at)
+  check_100_valid:bool = compare.eq(check_100_actual,check_100_expected)
+  branch check_100_valid check_101(check_100_request,check_100_image) refuse()
+block check_101(check_101_request:readbuf,check_101_image:mutbuf)
+  check_101_at:usize = const() {"value":2582}
+  check_101_expected:u8 = const() {"value":0}
+  check_101_actual:u8 = buffer.load(check_101_request,check_101_at)
+  check_101_valid:bool = compare.eq(check_101_actual,check_101_expected)
+  branch check_101_valid check_102(check_101_request,check_101_image) refuse()
+block check_102(check_102_request:readbuf,check_102_image:mutbuf)
+  check_102_at:usize = const() {"value":2583}
+  check_102_expected:u8 = const() {"value":0}
+  check_102_actual:u8 = buffer.load(check_102_request,check_102_at)
+  check_102_valid:bool = compare.eq(check_102_actual,check_102_expected)
+  branch check_102_valid check_103(check_102_request,check_102_image) refuse()
+block check_103(check_103_request:readbuf,check_103_image:mutbuf)
+  check_103_at:usize = const() {"value":2584}
+  check_103_expected:u8 = const() {"value":0}
+  check_103_actual:u8 = buffer.load(check_103_request,check_103_at)
+  check_103_valid:bool = compare.eq(check_103_actual,check_103_expected)
+  branch check_103_valid check_104(check_103_request,check_103_image) refuse()
+block check_104(check_104_request:readbuf,check_104_image:mutbuf)
+  check_104_at:usize = const() {"value":2585}
+  check_104_expected:u8 = const() {"value":0}
+  check_104_actual:u8 = buffer.load(check_104_request,check_104_at)
+  check_104_valid:bool = compare.eq(check_104_actual,check_104_expected)
+  branch check_104_valid check_105(check_104_request,check_104_image) refuse()
+block check_105(check_105_request:readbuf,check_105_image:mutbuf)
+  check_105_at:usize = const() {"value":2586}
+  check_105_expected:u8 = const() {"value":0}
+  check_105_actual:u8 = buffer.load(check_105_request,check_105_at)
+  check_105_valid:bool = compare.eq(check_105_actual,check_105_expected)
+  branch check_105_valid check_106(check_105_request,check_105_image) refuse()
+block check_106(check_106_request:readbuf,check_106_image:mutbuf)
+  check_106_at:usize = const() {"value":2587}
+  check_106_expected:u8 = const() {"value":0}
+  check_106_actual:u8 = buffer.load(check_106_request,check_106_at)
+  check_106_valid:bool = compare.eq(check_106_actual,check_106_expected)
+  branch check_106_valid check_107(check_106_request,check_106_image) refuse()
+block check_107(check_107_request:readbuf,check_107_image:mutbuf)
+  check_107_at:usize = const() {"value":2588}
+  check_107_expected:u8 = const() {"value":0}
+  check_107_actual:u8 = buffer.load(check_107_request,check_107_at)
+  check_107_valid:bool = compare.eq(check_107_actual,check_107_expected)
+  branch check_107_valid check_108(check_107_request,check_107_image) refuse()
+block check_108(check_108_request:readbuf,check_108_image:mutbuf)
+  check_108_at:usize = const() {"value":2589}
+  check_108_expected:u8 = const() {"value":0}
+  check_108_actual:u8 = buffer.load(check_108_request,check_108_at)
+  check_108_valid:bool = compare.eq(check_108_actual,check_108_expected)
+  branch check_108_valid check_109(check_108_request,check_108_image) refuse()
+block check_109(check_109_request:readbuf,check_109_image:mutbuf)
+  check_109_at:usize = const() {"value":2590}
+  check_109_expected:u8 = const() {"value":0}
+  check_109_actual:u8 = buffer.load(check_109_request,check_109_at)
+  check_109_valid:bool = compare.eq(check_109_actual,check_109_expected)
+  branch check_109_valid check_110(check_109_request,check_109_image) refuse()
+block check_110(check_110_request:readbuf,check_110_image:mutbuf)
+  check_110_at:usize = const() {"value":2591}
+  check_110_expected:u8 = const() {"value":0}
+  check_110_actual:u8 = buffer.load(check_110_request,check_110_at)
+  check_110_valid:bool = compare.eq(check_110_actual,check_110_expected)
+  branch check_110_valid check_111(check_110_request,check_110_image) refuse()
+block check_111(check_111_request:readbuf,check_111_image:mutbuf)
+  check_111_at:usize = const() {"value":2592}
+  check_111_expected:u8 = const() {"value":0}
+  check_111_actual:u8 = buffer.load(check_111_request,check_111_at)
+  check_111_valid:bool = compare.eq(check_111_actual,check_111_expected)
+  branch check_111_valid check_112(check_111_request,check_111_image) refuse()
+block check_112(check_112_request:readbuf,check_112_image:mutbuf)
+  check_112_at:usize = const() {"value":2593}
+  check_112_expected:u8 = const() {"value":0}
+  check_112_actual:u8 = buffer.load(check_112_request,check_112_at)
+  check_112_valid:bool = compare.eq(check_112_actual,check_112_expected)
+  branch check_112_valid check_113(check_112_request,check_112_image) refuse()
+block check_113(check_113_request:readbuf,check_113_image:mutbuf)
+  check_113_at:usize = const() {"value":2594}
+  check_113_expected:u8 = const() {"value":0}
+  check_113_actual:u8 = buffer.load(check_113_request,check_113_at)
+  check_113_valid:bool = compare.eq(check_113_actual,check_113_expected)
+  branch check_113_valid check_114(check_113_request,check_113_image) refuse()
+block check_114(check_114_request:readbuf,check_114_image:mutbuf)
+  check_114_at:usize = const() {"value":2595}
+  check_114_expected:u8 = const() {"value":0}
+  check_114_actual:u8 = buffer.load(check_114_request,check_114_at)
+  check_114_valid:bool = compare.eq(check_114_actual,check_114_expected)
+  branch check_114_valid check_115(check_114_request,check_114_image) refuse()
+block check_115(check_115_request:readbuf,check_115_image:mutbuf)
+  check_115_at:usize = const() {"value":2596}
+  check_115_expected:u8 = const() {"value":0}
+  check_115_actual:u8 = buffer.load(check_115_request,check_115_at)
+  check_115_valid:bool = compare.eq(check_115_actual,check_115_expected)
+  branch check_115_valid check_116(check_115_request,check_115_image) refuse()
+block check_116(check_116_request:readbuf,check_116_image:mutbuf)
+  check_116_at:usize = const() {"value":2597}
+  check_116_expected:u8 = const() {"value":0}
+  check_116_actual:u8 = buffer.load(check_116_request,check_116_at)
+  check_116_valid:bool = compare.eq(check_116_actual,check_116_expected)
+  branch check_116_valid check_117(check_116_request,check_116_image) refuse()
+block check_117(check_117_request:readbuf,check_117_image:mutbuf)
+  check_117_at:usize = const() {"value":2598}
+  check_117_expected:u8 = const() {"value":0}
+  check_117_actual:u8 = buffer.load(check_117_request,check_117_at)
+  check_117_valid:bool = compare.eq(check_117_actual,check_117_expected)
+  branch check_117_valid check_118(check_117_request,check_117_image) refuse()
+block check_118(check_118_request:readbuf,check_118_image:mutbuf)
+  check_118_at:usize = const() {"value":2599}
+  check_118_expected:u8 = const() {"value":0}
+  check_118_actual:u8 = buffer.load(check_118_request,check_118_at)
+  check_118_valid:bool = compare.eq(check_118_actual,check_118_expected)
+  branch check_118_valid check_119(check_118_request,check_118_image) refuse()
+block check_119(check_119_request:readbuf,check_119_image:mutbuf)
+  check_119_at:usize = const() {"value":2600}
+  check_119_expected:u8 = const() {"value":0}
+  check_119_actual:u8 = buffer.load(check_119_request,check_119_at)
+  check_119_valid:bool = compare.eq(check_119_actual,check_119_expected)
+  branch check_119_valid check_120(check_119_request,check_119_image) refuse()
+block check_120(check_120_request:readbuf,check_120_image:mutbuf)
+  check_120_at:usize = const() {"value":2601}
+  check_120_expected:u8 = const() {"value":0}
+  check_120_actual:u8 = buffer.load(check_120_request,check_120_at)
+  check_120_valid:bool = compare.eq(check_120_actual,check_120_expected)
+  branch check_120_valid check_121(check_120_request,check_120_image) refuse()
+block check_121(check_121_request:readbuf,check_121_image:mutbuf)
+  check_121_at:usize = const() {"value":2602}
+  check_121_expected:u8 = const() {"value":0}
+  check_121_actual:u8 = buffer.load(check_121_request,check_121_at)
+  check_121_valid:bool = compare.eq(check_121_actual,check_121_expected)
+  branch check_121_valid check_122(check_121_request,check_121_image) refuse()
+block check_122(check_122_request:readbuf,check_122_image:mutbuf)
+  check_122_at:usize = const() {"value":2603}
+  check_122_expected:u8 = const() {"value":0}
+  check_122_actual:u8 = buffer.load(check_122_request,check_122_at)
+  check_122_valid:bool = compare.eq(check_122_actual,check_122_expected)
+  branch check_122_valid check_123(check_122_request,check_122_image) refuse()
+block check_123(check_123_request:readbuf,check_123_image:mutbuf)
+  check_123_at:usize = const() {"value":2604}
+  check_123_expected:u8 = const() {"value":0}
+  check_123_actual:u8 = buffer.load(check_123_request,check_123_at)
+  check_123_valid:bool = compare.eq(check_123_actual,check_123_expected)
+  branch check_123_valid check_124(check_123_request,check_123_image) refuse()
+block check_124(check_124_request:readbuf,check_124_image:mutbuf)
+  check_124_at:usize = const() {"value":2605}
+  check_124_expected:u8 = const() {"value":0}
+  check_124_actual:u8 = buffer.load(check_124_request,check_124_at)
+  check_124_valid:bool = compare.eq(check_124_actual,check_124_expected)
+  branch check_124_valid check_125(check_124_request,check_124_image) refuse()
+block check_125(check_125_request:readbuf,check_125_image:mutbuf)
+  check_125_at:usize = const() {"value":2606}
+  check_125_expected:u8 = const() {"value":0}
+  check_125_actual:u8 = buffer.load(check_125_request,check_125_at)
+  check_125_valid:bool = compare.eq(check_125_actual,check_125_expected)
+  branch check_125_valid check_126(check_125_request,check_125_image) refuse()
+block check_126(check_126_request:readbuf,check_126_image:mutbuf)
+  check_126_at:usize = const() {"value":2607}
+  check_126_expected:u8 = const() {"value":0}
+  check_126_actual:u8 = buffer.load(check_126_request,check_126_at)
+  check_126_valid:bool = compare.eq(check_126_actual,check_126_expected)
+  branch check_126_valid check_127(check_126_request,check_126_image) refuse()
+block check_127(check_127_request:readbuf,check_127_image:mutbuf)
+  check_127_at:usize = const() {"value":2608}
+  check_127_expected:u8 = const() {"value":0}
+  check_127_actual:u8 = buffer.load(check_127_request,check_127_at)
+  check_127_valid:bool = compare.eq(check_127_actual,check_127_expected)
+  branch check_127_valid check_128(check_127_request,check_127_image) refuse()
+block check_128(check_128_request:readbuf,check_128_image:mutbuf)
+  check_128_at:usize = const() {"value":2609}
+  check_128_expected:u8 = const() {"value":0}
+  check_128_actual:u8 = buffer.load(check_128_request,check_128_at)
+  check_128_valid:bool = compare.eq(check_128_actual,check_128_expected)
+  branch check_128_valid check_129(check_128_request,check_128_image) refuse()
+block check_129(check_129_request:readbuf,check_129_image:mutbuf)
+  check_129_at:usize = const() {"value":2610}
+  check_129_expected:u8 = const() {"value":0}
+  check_129_actual:u8 = buffer.load(check_129_request,check_129_at)
+  check_129_valid:bool = compare.eq(check_129_actual,check_129_expected)
+  branch check_129_valid check_130(check_129_request,check_129_image) refuse()
+block check_130(check_130_request:readbuf,check_130_image:mutbuf)
+  check_130_at:usize = const() {"value":2611}
+  check_130_expected:u8 = const() {"value":0}
+  check_130_actual:u8 = buffer.load(check_130_request,check_130_at)
+  check_130_valid:bool = compare.eq(check_130_actual,check_130_expected)
+  branch check_130_valid check_131(check_130_request,check_130_image) refuse()
+block check_131(check_131_request:readbuf,check_131_image:mutbuf)
+  check_131_at:usize = const() {"value":2612}
+  check_131_expected:u8 = const() {"value":0}
+  check_131_actual:u8 = buffer.load(check_131_request,check_131_at)
+  check_131_valid:bool = compare.eq(check_131_actual,check_131_expected)
+  branch check_131_valid check_132(check_131_request,check_131_image) refuse()
+block check_132(check_132_request:readbuf,check_132_image:mutbuf)
+  check_132_at:usize = const() {"value":2613}
+  check_132_expected:u8 = const() {"value":0}
+  check_132_actual:u8 = buffer.load(check_132_request,check_132_at)
+  check_132_valid:bool = compare.eq(check_132_actual,check_132_expected)
+  branch check_132_valid check_133(check_132_request,check_132_image) refuse()
+block check_133(check_133_request:readbuf,check_133_image:mutbuf)
+  check_133_at:usize = const() {"value":2614}
+  check_133_expected:u8 = const() {"value":0}
+  check_133_actual:u8 = buffer.load(check_133_request,check_133_at)
+  check_133_valid:bool = compare.eq(check_133_actual,check_133_expected)
+  branch check_133_valid check_134(check_133_request,check_133_image) refuse()
+block check_134(check_134_request:readbuf,check_134_image:mutbuf)
+  check_134_at:usize = const() {"value":2615}
+  check_134_expected:u8 = const() {"value":0}
+  check_134_actual:u8 = buffer.load(check_134_request,check_134_at)
+  check_134_valid:bool = compare.eq(check_134_actual,check_134_expected)
+  branch check_134_valid check_135(check_134_request,check_134_image) refuse()
+block check_135(check_135_request:readbuf,check_135_image:mutbuf)
+  check_135_at:usize = const() {"value":2616}
+  check_135_expected:u8 = const() {"value":0}
+  check_135_actual:u8 = buffer.load(check_135_request,check_135_at)
+  check_135_valid:bool = compare.eq(check_135_actual,check_135_expected)
+  branch check_135_valid check_136(check_135_request,check_135_image) refuse()
+block check_136(check_136_request:readbuf,check_136_image:mutbuf)
+  check_136_at:usize = const() {"value":2617}
+  check_136_expected:u8 = const() {"value":0}
+  check_136_actual:u8 = buffer.load(check_136_request,check_136_at)
+  check_136_valid:bool = compare.eq(check_136_actual,check_136_expected)
+  branch check_136_valid check_137(check_136_request,check_136_image) refuse()
+block check_137(check_137_request:readbuf,check_137_image:mutbuf)
+  check_137_at:usize = const() {"value":5189}
+  check_137_expected:u8 = const() {"value":184}
+  check_137_actual:u8 = buffer.load(check_137_request,check_137_at)
+  check_137_valid:bool = compare.eq(check_137_actual,check_137_expected)
+  branch check_137_valid check_138(check_137_request,check_137_image) refuse()
+block check_138(check_138_request:readbuf,check_138_image:mutbuf)
+  check_138_at:usize = const() {"value":5190}
+  check_138_expected:u8 = const() {"value":178}
+  check_138_actual:u8 = buffer.load(check_138_request,check_138_at)
+  check_138_valid:bool = compare.eq(check_138_actual,check_138_expected)
+  branch check_138_valid check_139(check_138_request,check_138_image) refuse()
+block check_139(check_139_request:readbuf,check_139_image:mutbuf)
+  check_139_at:usize = const() {"value":5191}
+  check_139_expected:u8 = const() {"value":1}
+  check_139_actual:u8 = buffer.load(check_139_request,check_139_at)
+  check_139_valid:bool = compare.eq(check_139_actual,check_139_expected)
+  branch check_139_valid check_140(check_139_request,check_139_image) refuse()
+block check_140(check_140_request:readbuf,check_140_image:mutbuf)
+  check_140_at:usize = const() {"value":5192}
+  check_140_expected:u8 = const() {"value":0}
+  check_140_actual:u8 = buffer.load(check_140_request,check_140_at)
+  check_140_valid:bool = compare.eq(check_140_actual,check_140_expected)
+  branch check_140_valid check_141(check_140_request,check_140_image) refuse()
+block check_141(check_141_request:readbuf,check_141_image:mutbuf)
+  check_141_at:usize = const() {"value":5193}
+  check_141_expected:u8 = const() {"value":0}
+  check_141_actual:u8 = buffer.load(check_141_request,check_141_at)
+  check_141_valid:bool = compare.eq(check_141_actual,check_141_expected)
+  branch check_141_valid check_142(check_141_request,check_141_image) refuse()
+block check_142(check_142_request:readbuf,check_142_image:mutbuf)
+  check_142_at:usize = const() {"value":5194}
+  check_142_expected:u8 = const() {"value":15}
+  check_142_actual:u8 = buffer.load(check_142_request,check_142_at)
+  check_142_valid:bool = compare.eq(check_142_actual,check_142_expected)
+  branch check_142_valid check_143(check_142_request,check_142_image) refuse()
+block check_143(check_143_request:readbuf,check_143_image:mutbuf)
+  check_143_at:usize = const() {"value":5195}
+  check_143_expected:u8 = const() {"value":5}
+  check_143_actual:u8 = buffer.load(check_143_request,check_143_at)
+  check_143_valid:bool = compare.eq(check_143_actual,check_143_expected)
+  branch check_143_valid check_144(check_143_request,check_143_image) refuse()
+block check_144(check_144_request:readbuf,check_144_image:mutbuf)
+  check_144_at:usize = const() {"value":6200}
+  check_144_expected:u8 = const() {"value":191}
+  check_144_actual:u8 = buffer.load(check_144_request,check_144_at)
+  check_144_valid:bool = compare.eq(check_144_actual,check_144_expected)
+  branch check_144_valid check_145(check_144_request,check_144_image) refuse()
+block check_145(check_145_request:readbuf,check_145_image:mutbuf)
+  check_145_at:usize = const() {"value":6201}
+  check_145_expected:u8 = const() {"value":101}
+  check_145_actual:u8 = buffer.load(check_145_request,check_145_at)
+  check_145_valid:bool = compare.eq(check_145_actual,check_145_expected)
+  branch check_145_valid check_146(check_145_request,check_145_image) refuse()
+block check_146(check_146_request:readbuf,check_146_image:mutbuf)
+  check_146_at:usize = const() {"value":6202}
+  check_146_expected:u8 = const() {"value":0}
+  check_146_actual:u8 = buffer.load(check_146_request,check_146_at)
+  check_146_valid:bool = compare.eq(check_146_actual,check_146_expected)
+  branch check_146_valid check_147(check_146_request,check_146_image) refuse()
+block check_147(check_147_request:readbuf,check_147_image:mutbuf)
+  check_147_at:usize = const() {"value":6203}
+  check_147_expected:u8 = const() {"value":0}
+  check_147_actual:u8 = buffer.load(check_147_request,check_147_at)
+  check_147_valid:bool = compare.eq(check_147_actual,check_147_expected)
+  branch check_147_valid check_148(check_147_request,check_147_image) refuse()
+block check_148(check_148_request:readbuf,check_148_image:mutbuf)
+  check_148_at:usize = const() {"value":6204}
+  check_148_expected:u8 = const() {"value":0}
+  check_148_actual:u8 = buffer.load(check_148_request,check_148_at)
+  check_148_valid:bool = compare.eq(check_148_actual,check_148_expected)
+  branch check_148_valid begin_copy(check_148_request,check_148_image) refuse()
+block begin_copy(begin_copy_request:readbuf,begin_copy_image:mutbuf)
+  begin_copy_zero:u64 = const() {"value":0}
+  jump copy(begin_copy_request,begin_copy_image,begin_copy_zero)
+block copy(copy_request:readbuf,copy_image:mutbuf,copy_index:u64)
+  copy_total:u64 = const() {"value":40960}
+  copy_complete:bool = compare.eq(copy_index,copy_total)
+  branch copy_complete patch(copy_image) byte(copy_request,copy_image,copy_index)
+block byte(byte_request:readbuf,byte_image:mutbuf,byte_index:u64)
+  byte_header:u64 = const() {"value":8}
+  byte_source:u64 = int.add.wrap(byte_index,byte_header)
+  byte_source_at:usize = int.cast(byte_source) {"mode":"wrap"}
+  byte_target_at:usize = int.cast(byte_index) {"mode":"wrap"}
+  byte_value:u8 = buffer.load(byte_request,byte_source_at)
+  _ = buffer.store(byte_image,byte_target_at,byte_value)
+  byte_one:u64 = const() {"value":1}
+  byte_next:u64 = int.add.wrap(byte_index,byte_one)
+  jump copy(byte_request,byte_image,byte_next)
+block patch(patch_image:mutbuf)
+  patch_at_0:usize = const() {"value":810}
+  patch_value_0:u8 = const() {"value":87}
+  _ = buffer.store(patch_image,patch_at_0,patch_value_0)
+  patch_at_1:usize = const() {"value":811}
+  patch_value_1:u8 = const() {"value":83}
+  _ = buffer.store(patch_image,patch_at_1,patch_value_1)
+  patch_at_2:usize = const() {"value":812}
+  patch_value_2:u8 = const() {"value":67}
+  _ = buffer.store(patch_image,patch_at_2,patch_value_2)
+  patch_at_3:usize = const() {"value":813}
+  patch_value_3:u8 = const() {"value":79}
+  _ = buffer.store(patch_image,patch_at_3,patch_value_3)
+  patch_at_4:usize = const() {"value":814}
+  patch_value_4:u8 = const() {"value":48}
+  _ = buffer.store(patch_image,patch_at_4,patch_value_4)
+  patch_at_5:usize = const() {"value":815}
+  patch_value_5:u8 = const() {"value":48}
+  _ = buffer.store(patch_image,patch_at_5,patch_value_5)
+  patch_at_6:usize = const() {"value":816}
+  patch_value_6:u8 = const() {"value":48}
+  _ = buffer.store(patch_image,patch_at_6,patch_value_6)
+  patch_at_7:usize = const() {"value":817}
+  patch_value_7:u8 = const() {"value":49}
+  _ = buffer.store(patch_image,patch_at_7,patch_value_7)
+  patch_at_8:usize = const() {"value":1780}
+  patch_value_8:u8 = const() {"value":87}
+  _ = buffer.store(patch_image,patch_at_8,patch_value_8)
+  patch_at_9:usize = const() {"value":1781}
+  patch_value_9:u8 = const() {"value":83}
+  _ = buffer.store(patch_image,patch_at_9,patch_value_9)
+  patch_at_10:usize = const() {"value":1782}
+  patch_value_10:u8 = const() {"value":67}
+  _ = buffer.store(patch_image,patch_at_10,patch_value_10)
+  patch_at_11:usize = const() {"value":1783}
+  patch_value_11:u8 = const() {"value":79}
+  _ = buffer.store(patch_image,patch_at_11,patch_value_11)
+  patch_at_12:usize = const() {"value":1784}
+  patch_value_12:u8 = const() {"value":48}
+  _ = buffer.store(patch_image,patch_at_12,patch_value_12)
+  patch_at_13:usize = const() {"value":1785}
+  patch_value_13:u8 = const() {"value":48}
+  _ = buffer.store(patch_image,patch_at_13,patch_value_13)
+  patch_at_14:usize = const() {"value":1786}
+  patch_value_14:u8 = const() {"value":48}
+  _ = buffer.store(patch_image,patch_at_14,patch_value_14)
+  patch_at_15:usize = const() {"value":1787}
+  patch_value_15:u8 = const() {"value":49}
+  _ = buffer.store(patch_image,patch_at_15,patch_value_15)
+  patch_at_16:usize = const() {"value":2035}
+  patch_value_16:u8 = const() {"value":87}
+  _ = buffer.store(patch_image,patch_at_16,patch_value_16)
+  patch_at_17:usize = const() {"value":2036}
+  patch_value_17:u8 = const() {"value":83}
+  _ = buffer.store(patch_image,patch_at_17,patch_value_17)
+  patch_at_18:usize = const() {"value":2037}
+  patch_value_18:u8 = const() {"value":67}
+  _ = buffer.store(patch_image,patch_at_18,patch_value_18)
+  patch_at_19:usize = const() {"value":2038}
+  patch_value_19:u8 = const() {"value":79}
+  _ = buffer.store(patch_image,patch_at_19,patch_value_19)
+  patch_at_20:usize = const() {"value":2039}
+  patch_value_20:u8 = const() {"value":48}
+  _ = buffer.store(patch_image,patch_at_20,patch_value_20)
+  patch_at_21:usize = const() {"value":2040}
+  patch_value_21:u8 = const() {"value":48}
+  _ = buffer.store(patch_image,patch_at_21,patch_value_21)
+  patch_at_22:usize = const() {"value":2041}
+  patch_value_22:u8 = const() {"value":48}
+  _ = buffer.store(patch_image,patch_at_22,patch_value_22)
+  patch_at_23:usize = const() {"value":2042}
+  patch_value_23:u8 = const() {"value":49}
+  _ = buffer.store(patch_image,patch_at_23,patch_value_23)
+  patch_at_24:usize = const() {"value":2304}
+  patch_value_24:u8 = const() {"value":247}
+  _ = buffer.store(patch_image,patch_at_24,patch_value_24)
+  patch_at_25:usize = const() {"value":2305}
+  patch_value_25:u8 = const() {"value":216}
+  _ = buffer.store(patch_image,patch_at_25,patch_value_25)
+  patch_at_26:usize = const() {"value":2306}
+  patch_value_26:u8 = const() {"value":65}
+  _ = buffer.store(patch_image,patch_at_26,patch_value_26)
+  patch_at_27:usize = const() {"value":2307}
+  patch_value_27:u8 = const() {"value":137}
+  _ = buffer.store(patch_image,patch_at_27,patch_value_27)
+  patch_at_28:usize = const() {"value":2308}
+  patch_value_28:u8 = const() {"value":132}
+  _ = buffer.store(patch_image,patch_at_28,patch_value_28)
+  patch_at_29:usize = const() {"value":2309}
+  patch_value_29:u8 = const() {"value":36}
+  _ = buffer.store(patch_image,patch_at_29,patch_value_29)
+  patch_at_30:usize = const() {"value":2310}
+  patch_value_30:u8 = const() {"value":20}
+  _ = buffer.store(patch_image,patch_at_30,patch_value_30)
+  patch_at_31:usize = const() {"value":2311}
+  patch_value_31:u8 = const() {"value":3}
+  _ = buffer.store(patch_image,patch_at_31,patch_value_31)
+  patch_at_32:usize = const() {"value":2312}
+  patch_value_32:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_32,patch_value_32)
+  patch_at_33:usize = const() {"value":2313}
+  patch_value_33:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_33,patch_value_33)
+  patch_at_34:usize = const() {"value":2314}
+  patch_value_34:u8 = const() {"value":65}
+  _ = buffer.store(patch_image,patch_at_34,patch_value_34)
+  patch_at_35:usize = const() {"value":2315}
+  patch_value_35:u8 = const() {"value":199}
+  _ = buffer.store(patch_image,patch_at_35,patch_value_35)
+  patch_at_36:usize = const() {"value":2316}
+  patch_value_36:u8 = const() {"value":132}
+  _ = buffer.store(patch_image,patch_at_36,patch_value_36)
+  patch_at_37:usize = const() {"value":2317}
+  patch_value_37:u8 = const() {"value":36}
+  _ = buffer.store(patch_image,patch_at_37,patch_value_37)
+  patch_at_38:usize = const() {"value":2318}
+  patch_value_38:u8 = const() {"value":12}
+  _ = buffer.store(patch_image,patch_at_38,patch_value_38)
+  patch_at_39:usize = const() {"value":2319}
+  patch_value_39:u8 = const() {"value":3}
+  _ = buffer.store(patch_image,patch_at_39,patch_value_39)
+  patch_at_40:usize = const() {"value":2320}
+  patch_value_40:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_40,patch_value_40)
+  patch_at_41:usize = const() {"value":2321}
+  patch_value_41:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_41,patch_value_41)
+  patch_at_42:usize = const() {"value":2322}
+  patch_value_42:u8 = const() {"value":1}
+  _ = buffer.store(patch_image,patch_at_42,patch_value_42)
+  patch_at_43:usize = const() {"value":2323}
+  patch_value_43:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_43,patch_value_43)
+  patch_at_44:usize = const() {"value":2324}
+  patch_value_44:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_44,patch_value_44)
+  patch_at_45:usize = const() {"value":2325}
+  patch_value_45:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_45,patch_value_45)
+  patch_at_46:usize = const() {"value":2326}
+  patch_value_46:u8 = const() {"value":65}
+  _ = buffer.store(patch_image,patch_at_46,patch_value_46)
+  patch_at_47:usize = const() {"value":2327}
+  patch_value_47:u8 = const() {"value":199}
+  _ = buffer.store(patch_image,patch_at_47,patch_value_47)
+  patch_at_48:usize = const() {"value":2328}
+  patch_value_48:u8 = const() {"value":132}
+  _ = buffer.store(patch_image,patch_at_48,patch_value_48)
+  patch_at_49:usize = const() {"value":2329}
+  patch_value_49:u8 = const() {"value":36}
+  _ = buffer.store(patch_image,patch_at_49,patch_value_49)
+  patch_at_50:usize = const() {"value":2330}
+  patch_value_50:u8 = const() {"value":16}
+  _ = buffer.store(patch_image,patch_at_50,patch_value_50)
+  patch_at_51:usize = const() {"value":2331}
+  patch_value_51:u8 = const() {"value":3}
+  _ = buffer.store(patch_image,patch_at_51,patch_value_51)
+  patch_at_52:usize = const() {"value":2332}
+  patch_value_52:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_52,patch_value_52)
+  patch_at_53:usize = const() {"value":2333}
+  patch_value_53:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_53,patch_value_53)
+  patch_at_54:usize = const() {"value":2334}
+  patch_value_54:u8 = const() {"value":9}
+  _ = buffer.store(patch_image,patch_at_54,patch_value_54)
+  patch_at_55:usize = const() {"value":2335}
+  patch_value_55:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_55,patch_value_55)
+  patch_at_56:usize = const() {"value":2336}
+  patch_value_56:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_56,patch_value_56)
+  patch_at_57:usize = const() {"value":2337}
+  patch_value_57:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_57,patch_value_57)
+  patch_at_58:usize = const() {"value":2338}
+  patch_value_58:u8 = const() {"value":65}
+  _ = buffer.store(patch_image,patch_at_58,patch_value_58)
+  patch_at_59:usize = const() {"value":2339}
+  patch_value_59:u8 = const() {"value":199}
+  _ = buffer.store(patch_image,patch_at_59,patch_value_59)
+  patch_at_60:usize = const() {"value":2340}
+  patch_value_60:u8 = const() {"value":132}
+  _ = buffer.store(patch_image,patch_at_60,patch_value_60)
+  patch_at_61:usize = const() {"value":2341}
+  patch_value_61:u8 = const() {"value":36}
+  _ = buffer.store(patch_image,patch_at_61,patch_value_61)
+  patch_at_62:usize = const() {"value":2342}
+  patch_value_62:u8 = const() {"value":84}
+  _ = buffer.store(patch_image,patch_at_62,patch_value_62)
+  patch_at_63:usize = const() {"value":2343}
+  patch_value_63:u8 = const() {"value":3}
+  _ = buffer.store(patch_image,patch_at_63,patch_value_63)
+  patch_at_64:usize = const() {"value":2344}
+  patch_value_64:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_64,patch_value_64)
+  patch_at_65:usize = const() {"value":2345}
+  patch_value_65:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_65,patch_value_65)
+  patch_at_66:usize = const() {"value":2346}
+  patch_value_66:u8 = const() {"value":1}
+  _ = buffer.store(patch_image,patch_at_66,patch_value_66)
+  patch_at_67:usize = const() {"value":2347}
+  patch_value_67:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_67,patch_value_67)
+  patch_at_68:usize = const() {"value":2348}
+  patch_value_68:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_68,patch_value_68)
+  patch_at_69:usize = const() {"value":2349}
+  patch_value_69:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_69,patch_value_69)
+  patch_at_70:usize = const() {"value":2350}
+  patch_value_70:u8 = const() {"value":195}
+  _ = buffer.store(patch_image,patch_at_70,patch_value_70)
+  patch_at_71:usize = const() {"value":2496}
+  patch_value_71:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_71,patch_value_71)
+  patch_at_72:usize = const() {"value":2497}
+  patch_value_72:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_72,patch_value_72)
+  patch_at_73:usize = const() {"value":2498}
+  patch_value_73:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_73,patch_value_73)
+  patch_at_74:usize = const() {"value":2499}
+  patch_value_74:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_74,patch_value_74)
+  patch_at_75:usize = const() {"value":2500}
+  patch_value_75:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_75,patch_value_75)
+  patch_at_76:usize = const() {"value":2501}
+  patch_value_76:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_76,patch_value_76)
+  patch_at_77:usize = const() {"value":2502}
+  patch_value_77:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_77,patch_value_77)
+  patch_at_78:usize = const() {"value":2503}
+  patch_value_78:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_78,patch_value_78)
+  patch_at_79:usize = const() {"value":2560}
+  patch_value_79:u8 = const() {"value":76}
+  _ = buffer.store(patch_image,patch_at_79,patch_value_79)
+  patch_at_80:usize = const() {"value":2561}
+  patch_value_80:u8 = const() {"value":139}
+  _ = buffer.store(patch_image,patch_at_80,patch_value_80)
+  patch_at_81:usize = const() {"value":2562}
+  patch_value_81:u8 = const() {"value":29}
+  _ = buffer.store(patch_image,patch_at_81,patch_value_81)
+  patch_at_82:usize = const() {"value":2563}
+  patch_value_82:u8 = const() {"value":185}
+  _ = buffer.store(patch_image,patch_at_82,patch_value_82)
+  patch_at_83:usize = const() {"value":2564}
+  patch_value_83:u8 = const() {"value":255}
+  _ = buffer.store(patch_image,patch_at_83,patch_value_83)
+  patch_at_84:usize = const() {"value":2565}
+  patch_value_84:u8 = const() {"value":255}
+  _ = buffer.store(patch_image,patch_at_84,patch_value_84)
+  patch_at_85:usize = const() {"value":2566}
+  patch_value_85:u8 = const() {"value":255}
+  _ = buffer.store(patch_image,patch_at_85,patch_value_85)
+  patch_at_86:usize = const() {"value":2567}
+  patch_value_86:u8 = const() {"value":77}
+  _ = buffer.store(patch_image,patch_at_86,patch_value_86)
+  patch_at_87:usize = const() {"value":2568}
+  patch_value_87:u8 = const() {"value":133}
+  _ = buffer.store(patch_image,patch_at_87,patch_value_87)
+  patch_at_88:usize = const() {"value":2569}
+  patch_value_88:u8 = const() {"value":219}
+  _ = buffer.store(patch_image,patch_at_88,patch_value_88)
+  patch_at_89:usize = const() {"value":2570}
+  patch_value_89:u8 = const() {"value":117}
+  _ = buffer.store(patch_image,patch_at_89,patch_value_89)
+  patch_at_90:usize = const() {"value":2571}
+  patch_value_90:u8 = const() {"value":8}
+  _ = buffer.store(patch_image,patch_at_90,patch_value_90)
+  patch_at_91:usize = const() {"value":2572}
+  patch_value_91:u8 = const() {"value":184}
+  _ = buffer.store(patch_image,patch_at_91,patch_value_91)
+  patch_at_92:usize = const() {"value":2573}
+  patch_value_92:u8 = const() {"value":178}
+  _ = buffer.store(patch_image,patch_at_92,patch_value_92)
+  patch_at_93:usize = const() {"value":2574}
+  patch_value_93:u8 = const() {"value":1}
+  _ = buffer.store(patch_image,patch_at_93,patch_value_93)
+  patch_at_94:usize = const() {"value":2575}
+  patch_value_94:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_94,patch_value_94)
+  patch_at_95:usize = const() {"value":2576}
+  patch_value_95:u8 = const() {"value":0}
+  _ = buffer.store(patch_image,patch_at_95,patch_value_95)
+  patch_at_96:usize = const() {"value":2577}
+  patch_value_96:u8 = const() {"value":15}
+  _ = buffer.store(patch_image,patch_at_96,patch_value_96)
+  patch_at_97:usize = const() {"value":2578}
+  patch_value_97:u8 = const() {"value":5}
+  _ = buffer.store(patch_image,patch_at_97,patch_value_97)
+  patch_at_98:usize = const() {"value":2579}
+  patch_value_98:u8 = const() {"value":195}
+  _ = buffer.store(patch_image,patch_at_98,patch_value_98)
+  patch_at_99:usize = const() {"value":2580}
+  patch_value_99:u8 = const() {"value":87}
+  _ = buffer.store(patch_image,patch_at_99,patch_value_99)
+  patch_at_100:usize = const() {"value":2581}
+  patch_value_100:u8 = const() {"value":86}
+  _ = buffer.store(patch_image,patch_at_100,patch_value_100)
+  patch_at_101:usize = const() {"value":2582}
+  patch_value_101:u8 = const() {"value":82}
+  _ = buffer.store(patch_image,patch_at_101,patch_value_101)
+  patch_at_102:usize = const() {"value":2583}
+  patch_value_102:u8 = const() {"value":65}
+  _ = buffer.store(patch_image,patch_at_102,patch_value_102)
+  patch_at_103:usize = const() {"value":2584}
+  patch_value_103:u8 = const() {"value":80}
+  _ = buffer.store(patch_image,patch_at_103,patch_value_103)
+  patch_at_104:usize = const() {"value":2585}
+  patch_value_104:u8 = const() {"value":65}
+  _ = buffer.store(patch_image,patch_at_104,patch_value_104)
+  patch_at_105:usize = const() {"value":2586}
+  patch_value_105:u8 = const() {"value":81}
+  _ = buffer.store(patch_image,patch_at_105,patch_value_105)
+  patch_at_106:usize = const() {"value":2587}
+  patch_value_106:u8 = const() {"value":65}
+  _ = buffer.store(patch_image,patch_at_106,patch_value_106)
+  patch_at_107:usize = const() {"value":2588}
+  patch_value_107:u8 = const() {"value":82}
+  _ = buffer.store(patch_image,patch_at_107,patch_value_107)
+  patch_at_108:usize = const() {"value":2589}
+  patch_value_108:u8 = const() {"value":72}
+  _ = buffer.store(patch_image,patch_at_108,patch_value_108)
+  patch_at_109:usize = const() {"value":2590}
+  patch_value_109:u8 = const() {"value":131}
+  _ = buffer.store(patch_image,patch_at_109,patch_value_109)
+  patch_at_110:usize = const() {"value":2591}
+  patch_value_110:u8 = const() {"value":236}
+  _ = buffer.store(patch_image,patch_at_110,patch_value_110)
+  patch_at_111:usize = const() {"value":2592}
+  patch_value_111:u8 = const() {"value":8}
+  _ = buffer.store(patch_image,patch_at_111,patch_value_111)
+  patch_at_112:usize = const() {"value":2593}
+  patch_value_112:u8 = const() {"value":65}
+  _ = buffer.store(patch_image,patch_at_112,patch_value_112)
+  patch_at_113:usize = const() {"value":2594}
+  patch_value_113:u8 = const() {"value":255}
+  _ = buffer.store(patch_image,patch_at_113,patch_value_113)
+  patch_at_114:usize = const() {"value":2595}
+  patch_value_114:u8 = const() {"value":211}
+  _ = buffer.store(patch_image,patch_at_114,patch_value_114)
+  patch_at_115:usize = const() {"value":2596}
+  patch_value_115:u8 = const() {"value":72}
+  _ = buffer.store(patch_image,patch_at_115,patch_value_115)
+  patch_at_116:usize = const() {"value":2597}
+  patch_value_116:u8 = const() {"value":131}
+  _ = buffer.store(patch_image,patch_at_116,patch_value_116)
+  patch_at_117:usize = const() {"value":2598}
+  patch_value_117:u8 = const() {"value":196}
+  _ = buffer.store(patch_image,patch_at_117,patch_value_117)
+  patch_at_118:usize = const() {"value":2599}
+  patch_value_118:u8 = const() {"value":8}
+  _ = buffer.store(patch_image,patch_at_118,patch_value_118)
+  patch_at_119:usize = const() {"value":2600}
+  patch_value_119:u8 = const() {"value":65}
+  _ = buffer.store(patch_image,patch_at_119,patch_value_119)
+  patch_at_120:usize = const() {"value":2601}
+  patch_value_120:u8 = const() {"value":90}
+  _ = buffer.store(patch_image,patch_at_120,patch_value_120)
+  patch_at_121:usize = const() {"value":2602}
+  patch_value_121:u8 = const() {"value":65}
+  _ = buffer.store(patch_image,patch_at_121,patch_value_121)
+  patch_at_122:usize = const() {"value":2603}
+  patch_value_122:u8 = const() {"value":89}
+  _ = buffer.store(patch_image,patch_at_122,patch_value_122)
+  patch_at_123:usize = const() {"value":2604}
+  patch_value_123:u8 = const() {"value":65}
+  _ = buffer.store(patch_image,patch_at_123,patch_value_123)
+  patch_at_124:usize = const() {"value":2605}
+  patch_value_124:u8 = const() {"value":88}
+  _ = buffer.store(patch_image,patch_at_124,patch_value_124)
+  patch_at_125:usize = const() {"value":2606}
+  patch_value_125:u8 = const() {"value":90}
+  _ = buffer.store(patch_image,patch_at_125,patch_value_125)
+  patch_at_126:usize = const() {"value":2607}
+  patch_value_126:u8 = const() {"value":94}
+  _ = buffer.store(patch_image,patch_at_126,patch_value_126)
+  patch_at_127:usize = const() {"value":2608}
+  patch_value_127:u8 = const() {"value":95}
+  _ = buffer.store(patch_image,patch_at_127,patch_value_127)
+  patch_at_128:usize = const() {"value":2609}
+  patch_value_128:u8 = const() {"value":195}
+  _ = buffer.store(patch_image,patch_at_128,patch_value_128)
+  patch_at_129:usize = const() {"value":5181}
+  patch_value_129:u8 = const() {"value":232}
+  _ = buffer.store(patch_image,patch_at_129,patch_value_129)
+  patch_at_130:usize = const() {"value":5182}
+  patch_value_130:u8 = const() {"value":190}
+  _ = buffer.store(patch_image,patch_at_130,patch_value_130)
+  patch_at_131:usize = const() {"value":5183}
+  patch_value_131:u8 = const() {"value":245}
+  _ = buffer.store(patch_image,patch_at_131,patch_value_131)
+  patch_at_132:usize = const() {"value":5184}
+  patch_value_132:u8 = const() {"value":255}
+  _ = buffer.store(patch_image,patch_at_132,patch_value_132)
+  patch_at_133:usize = const() {"value":5185}
+  patch_value_133:u8 = const() {"value":255}
+  _ = buffer.store(patch_image,patch_at_133,patch_value_133)
+  patch_at_134:usize = const() {"value":5186}
+  patch_value_134:u8 = const() {"value":144}
+  _ = buffer.store(patch_image,patch_at_134,patch_value_134)
+  patch_at_135:usize = const() {"value":5187}
+  patch_value_135:u8 = const() {"value":144}
+  _ = buffer.store(patch_image,patch_at_135,patch_value_135)
+  patch_at_136:usize = const() {"value":6192}
+  patch_value_136:u8 = const() {"value":233}
+  _ = buffer.store(patch_image,patch_at_136,patch_value_136)
+  patch_at_137:usize = const() {"value":6193}
+  patch_value_137:u8 = const() {"value":203}
+  _ = buffer.store(patch_image,patch_at_137,patch_value_137)
+  patch_at_138:usize = const() {"value":6194}
+  patch_value_138:u8 = const() {"value":240}
+  _ = buffer.store(patch_image,patch_at_138,patch_value_138)
+  patch_at_139:usize = const() {"value":6195}
+  patch_value_139:u8 = const() {"value":255}
+  _ = buffer.store(patch_image,patch_at_139,patch_value_139)
+  patch_at_140:usize = const() {"value":6196}
+  patch_value_140:u8 = const() {"value":255}
+  _ = buffer.store(patch_image,patch_at_140,patch_value_140)
+  patch_size:u32 = const() {"value":40960}
+  ret(patch_size)
+block refuse()
+  refuse_code:u32 = const() {"value":4294967294}
+  ret(refuse_code)
+end

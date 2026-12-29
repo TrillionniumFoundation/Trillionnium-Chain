@@ -33,6 +33,27 @@ def _worker_children_relation(root):
     return module
 
 
+_WORKER_SUBREAPER_HELPER_ID = {'bytes': 26279, 'sha256': 'd00ab6b1b5e364e8c66bca83b2ba0b54dbcf9064245d4e057ceaaeb1321f9abf'}
+
+
+def _worker_subreaper_relation(root):
+    path = Path(root) / 'hia/tools/worker_subreaper_merged_migration_v1.py'
+    before = path.lstat()
+    state = lambda value: (value.st_dev, value.st_ino, value.st_mode, value.st_nlink,
+                           value.st_size, value.st_uid, value.st_gid,
+                           value.st_mtime_ns, value.st_ctime_ns)
+    raw = path.read_bytes()
+    if (path.resolve(strict=True) != path or not path.is_file()
+            or before.st_nlink != 1 or state(path.lstat()) != state(before)
+            or {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+            != _WORKER_SUBREAPER_HELPER_ID):
+        raise ValueError('Worker subreaper migration helper identity differs')
+    module = types.ModuleType('_trnm_worker_subreaper_merged_migration_v1')
+    module.__file__ = str(path)
+    exec(compile(raw, str(path), 'exec'), module.__dict__)
+    return module
+
+
 def migration_inventory(root=ROOT):
     """Compose additive ownership while preserving the frozen v1 source bytes."""
     base_path = "config/hia-migration-v1.json"
@@ -60,7 +81,7 @@ def migration_inventory(root=ROOT):
             or extra["whole_chain_native"] is not False
             or extra["production_activation"] is not False):
         raise ValueError("Invalid additive migration contract")
-    _worker_children_relation(root).validate_relation(root, extra)
+    _worker_subreaper_relation(root).validate_relation(root, extra)
     records = inventory["components"] + inventory["native_foundations"]
     by_id = {row["id"]: row for row in records}
     callers = extra["caller_extensions"]
@@ -246,13 +267,26 @@ _EXECUTOR_PROFILE_TEST_WITNESSES = {
 }
 
 
+# Exact incoming subreaper caller authority.
+_WORKER_SUBREAPER_TEST_WITNESSES = {
+    'platform/worker-subreaper-consumer-v1': frozenset({
+        'trillionnium/crates/trnm-worker-agent/Cargo.toml',
+        'trillionnium/crates/trnm-worker-agent/build.rs',
+        'trillionnium/crates/trnm-worker-agent/build_worker_subreaper.rs',
+        'trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs',
+        'trillionnium/crates/trnm-worker-agent/src/command_runtime_subreaper_hia.rs',
+    }),
+}
+
+
 def external_test_witnesses(records):
     """Validate exact owner-bound caller authorities, never native-source exemptions."""
     present = {row["id"] for row in records}
     authorities = {**_NODE_TEST_WITNESSES, **_WORKER_PROCESS_IO_TEST_WITNESSES,
                    **_MEMPOOL_DURABLE_TEST_WITNESSES, **_WORKER_PROC_IDENTITY_TEST_WITNESSES,
                    **_EXECUTOR_SCHEDULE_TEST_WITNESSES, **_EXECUTOR_PROFILE_TEST_WITNESSES,
-                   **_worker_children_relation(ROOT).external_witnesses()}
+                   **_worker_children_relation(ROOT).external_witnesses(),
+                   **_WORKER_SUBREAPER_TEST_WITNESSES}
     expected = {(owner, path) for owner, paths in authorities.items()
                 if owner in present for path in paths}
     observed = set()
