@@ -1,0 +1,413 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_bounded_read_exact_v1
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  n:usize = buffer.len(i)
+  expected:usize = const() {"value":96}
+  valid:bool = compare.eq(n,expected)
+  branch valid validate(i,o) invalid()
+block validate(validate_i:readbuf,validate_o:mutbuf)
+  validate_no:bool = const() {"value":false}
+  validate_code:u32 = call(validate_i,validate_o,validate_no) {"function":"xr_decide"}
+  validate_zero:u32 = const() {"value":0}
+  validate_valid:bool = compare.eq(validate_code,validate_zero)
+  branch validate_valid capacity(validate_i,validate_o) invalid()
+block capacity(capacity_i:readbuf,capacity_o:mutbuf)
+  capacity_n:usize = buffer.len(capacity_o)
+  capacity_needed:usize = const() {"value":64}
+  capacity_valid:bool = compare.ge(capacity_n,capacity_needed)
+  branch capacity_valid publish(capacity_i,capacity_o) short()
+block publish(publish_i:readbuf,publish_o:mutbuf)
+  publish_yes:bool = const() {"value":true}
+  publish_code:u32 = call(publish_i,publish_o,publish_yes) {"function":"xr_decide"}
+  ret(publish_code)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+
+fn xr_decide(i:readbuf,o:mutbuf,emit:bool) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,emit:bool)
+  at_magic:usize = const() {"value":0}
+  width_magic:usize = const() {"value":4}
+  magic:u64 = call(i,at_magic,width_magic) {"function":"xr_read_word"}
+  at_phase:usize = const() {"value":4}
+  width_phase:usize = const() {"value":4}
+  phase:u64 = call(i,at_phase,width_phase) {"function":"xr_read_word"}
+  at_total:usize = const() {"value":8}
+  width_total:usize = const() {"value":8}
+  total:u64 = call(i,at_total,width_total) {"function":"xr_read_word"}
+  at_cap:usize = const() {"value":16}
+  width_cap:usize = const() {"value":8}
+  cap:u64 = call(i,at_cap,width_cap) {"function":"xr_read_word"}
+  at_raw:usize = const() {"value":24}
+  width_raw:usize = const() {"value":8}
+  raw:u64 = call(i,at_raw,width_raw) {"function":"xr_read_word"}
+  at_req:usize = const() {"value":32}
+  width_req:usize = const() {"value":8}
+  req:u64 = call(i,at_req,width_req) {"function":"xr_read_word"}
+  at_planned:usize = const() {"value":40}
+  width_planned:usize = const() {"value":8}
+  planned:u64 = call(i,at_planned,width_planned) {"function":"xr_read_word"}
+  at_maxread:usize = const() {"value":48}
+  width_maxread:usize = const() {"value":8}
+  maxread:u64 = call(i,at_maxread,width_maxread) {"function":"xr_read_word"}
+  at_shorts:usize = const() {"value":56}
+  width_shorts:usize = const() {"value":8}
+  shorts:u64 = call(i,at_shorts,width_shorts) {"function":"xr_read_word"}
+  at_r0:usize = const() {"value":64}
+  width_r0:usize = const() {"value":8}
+  r0:u64 = call(i,at_r0,width_r0) {"function":"xr_read_word"}
+  at_r1:usize = const() {"value":72}
+  width_r1:usize = const() {"value":8}
+  r1:u64 = call(i,at_r1,width_r1) {"function":"xr_read_word"}
+  at_r2:usize = const() {"value":80}
+  width_r2:usize = const() {"value":8}
+  r2:u64 = call(i,at_r2,width_r2) {"function":"xr_read_word"}
+  at_r3:usize = const() {"value":88}
+  width_r3:usize = const() {"value":8}
+  r3:u64 = call(i,at_r3,width_r3) {"function":"xr_read_word"}
+  want:u64 = const() {"value":843338306}
+  zero:u64 = const() {"value":0}
+  five:u64 = const() {"value":5}
+  budget:u64 = const() {"value":1048577}
+  isizemax:u64 = const() {"value":9223372036854775807}
+  a:bool = compare.eq(magic,want)
+  b:bool = compare.le(phase,five)
+  c:bool = compare.le(total,budget)
+  d:bool = compare.ge(cap,total)
+  e:bool = compare.le(cap,isizemax)
+  f:bool = compare.gt(maxread,zero)
+  g:bool = compare.le(shorts,total)
+  h:bool = compare.eq(r0,zero)
+  j:bool = compare.eq(r1,zero)
+  k:bool = compare.eq(r2,zero)
+  l:bool = compare.eq(r3,zero)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  gh:bool = bool.and(g,h)
+  jk:bool = bool.and(j,k)
+  abcd:bool = bool.and(ab,cd)
+  efgh:bool = bool.and(ef,gh)
+  jkl:bool = bool.and(jk,l)
+  abcdefgh:bool = bool.and(abcd,efgh)
+  valid:bool = bool.and(abcdefgh,jkl)
+  branch valid route(o,emit,phase,total,cap,raw,req,planned,maxread,shorts) invalid()
+block route(route_o:mutbuf,route_emit:bool,route_phase:u64,route_total:u64,route_cap:u64,route_raw:u64,route_req:u64,route_planned:u64,route_maxread:u64,route_shorts:u64)
+  route_one:u64 = const() {"value":1}
+  route_four:u64 = const() {"value":4}
+  route_probe:bool = compare.eq(route_phase,route_one)
+  route_vector:bool = compare.eq(route_phase,route_four)
+  route_reply:bool = bool.or(route_probe,route_vector)
+  branch route_reply response(route_o,route_emit,route_probe,route_total,route_cap,route_raw,route_req,route_planned,route_maxread,route_shorts) acknowledge(route_o,route_emit,route_phase,route_total,route_cap,route_raw,route_req,route_planned,route_maxread,route_shorts)
+block response(response_o:mutbuf,response_emit:bool,response_probe:bool,response_total:u64,response_cap:u64,response_raw:u64,response_req:u64,response_planned:u64,response_maxread:u64,response_shorts:u64)
+  response_code:u32 = call(response_o,response_emit,response_probe,response_total,response_cap,response_raw,response_req,response_planned,response_maxread,response_shorts) {"function":"xr_reply"}
+  ret(response_code)
+block acknowledge(acknowledge_o:mutbuf,acknowledge_emit:bool,acknowledge_phase:u64,acknowledge_total:u64,acknowledge_cap:u64,acknowledge_raw:u64,acknowledge_req:u64,acknowledge_planned:u64,acknowledge_maxread:u64,acknowledge_shorts:u64)
+  acknowledge_zero:u64 = const() {"value":0}
+  acknowledge_a:bool = compare.eq(acknowledge_raw,acknowledge_zero)
+  acknowledge_b:bool = compare.eq(acknowledge_req,acknowledge_zero)
+  acknowledge_c:bool = compare.eq(acknowledge_planned,acknowledge_zero)
+  acknowledge_ab:bool = bool.and(acknowledge_a,acknowledge_b)
+  acknowledge_valid:bool = bool.and(acknowledge_ab,acknowledge_c)
+  branch acknowledge_valid phase_check(acknowledge_o,acknowledge_emit,acknowledge_phase,acknowledge_total,acknowledge_cap,acknowledge_maxread,acknowledge_shorts) invalid()
+block phase_check(phase_check_o:mutbuf,phase_check_emit:bool,phase_check_phase:u64,phase_check_total:u64,phase_check_cap:u64,phase_check_maxread:u64,phase_check_shorts:u64)
+  phase_check_zero:u64 = const() {"value":0}
+  phase_check_start:bool = compare.eq(phase_check_phase,phase_check_zero)
+  branch phase_check_start initial(phase_check_o,phase_check_emit,phase_check_total,phase_check_cap,phase_check_maxread,phase_check_shorts) appended(phase_check_o,phase_check_emit,phase_check_phase,phase_check_total,phase_check_cap,phase_check_maxread,phase_check_shorts)
+block initial(initial_o:mutbuf,initial_emit:bool,initial_total:u64,initial_cap:u64,initial_maxread:u64,initial_shorts:u64)
+  initial_zero:u64 = const() {"value":0}
+  initial_initialmax:u64 = const() {"value":8192}
+  initial_a:bool = compare.eq(initial_total,initial_zero)
+  initial_b:bool = compare.eq(initial_cap,initial_zero)
+  initial_c:bool = compare.eq(initial_maxread,initial_initialmax)
+  initial_d:bool = compare.eq(initial_shorts,initial_zero)
+  initial_ab:bool = bool.and(initial_a,initial_b)
+  initial_cd:bool = bool.and(initial_c,initial_d)
+  initial_valid:bool = bool.and(initial_ab,initial_cd)
+  branch initial_valid initial_read(initial_o,initial_emit) invalid()
+block initial_read(initial_read_o:mutbuf,initial_read_emit:bool)
+  initial_read_one:u64 = const() {"value":1}
+  initial_read_zero:u64 = const() {"value":0}
+  initial_read_amount:u64 = const() {"value":32}
+  initial_read_maxread:u64 = const() {"value":8192}
+  initial_read_code:u32 = call(initial_read_o,initial_read_emit,initial_read_one,initial_read_zero,initial_read_amount,initial_read_amount,initial_read_maxread,initial_read_zero,initial_read_one) {"function":"xr_publish"}
+  ret(initial_read_code)
+block appended(appended_o:mutbuf,appended_emit:bool,appended_phase:u64,appended_total:u64,appended_cap:u64,appended_maxread:u64,appended_shorts:u64)
+  appended_zero:u64 = const() {"value":0}
+  appended_valid:bool = compare.gt(appended_total,appended_zero)
+  branch appended_valid ack_route(appended_o,appended_emit,appended_phase,appended_total,appended_cap,appended_maxread,appended_shorts) invalid()
+block ack_route(ack_route_o:mutbuf,ack_route_emit:bool,ack_route_phase:u64,ack_route_total:u64,ack_route_cap:u64,ack_route_maxread:u64,ack_route_shorts:u64)
+  ack_route_two:u64 = const() {"value":2}
+  ack_route_probe:bool = compare.eq(ack_route_phase,ack_route_two)
+  branch ack_route_probe probe_ack(ack_route_o,ack_route_emit,ack_route_total,ack_route_cap,ack_route_maxread,ack_route_shorts) reserve_route(ack_route_o,ack_route_emit,ack_route_phase,ack_route_total,ack_route_cap,ack_route_maxread,ack_route_shorts)
+block probe_ack(probe_ack_o:mutbuf,probe_ack_emit:bool,probe_ack_total:u64,probe_ack_cap:u64,probe_ack_maxread:u64,probe_ack_shorts:u64)
+  probe_ack_amount:u64 = const() {"value":32}
+  probe_ack_initialmax:u64 = const() {"value":8192}
+  probe_ack_zero:u64 = const() {"value":0}
+  probe_ack_a:bool = compare.le(probe_ack_total,probe_ack_amount)
+  probe_ack_b:bool = compare.eq(probe_ack_maxread,probe_ack_initialmax)
+  probe_ack_c:bool = compare.eq(probe_ack_shorts,probe_ack_zero)
+  probe_ack_ab:bool = bool.and(probe_ack_a,probe_ack_b)
+  probe_ack_valid:bool = bool.and(probe_ack_ab,probe_ack_c)
+  branch probe_ack_valid ready(probe_ack_o,probe_ack_emit,probe_ack_total,probe_ack_cap,probe_ack_maxread,probe_ack_shorts) invalid()
+block reserve_route(reserve_route_o:mutbuf,reserve_route_emit:bool,reserve_route_phase:u64,reserve_route_total:u64,reserve_route_cap:u64,reserve_route_maxread:u64,reserve_route_shorts:u64)
+  reserve_route_three:u64 = const() {"value":3}
+  reserve_route_reserve:bool = compare.eq(reserve_route_phase,reserve_route_three)
+  branch reserve_route_reserve reserved(reserve_route_o,reserve_route_emit,reserve_route_total,reserve_route_cap,reserve_route_maxread,reserve_route_shorts) ready(reserve_route_o,reserve_route_emit,reserve_route_total,reserve_route_cap,reserve_route_maxread,reserve_route_shorts)
+block reserved(reserved_o:mutbuf,reserved_emit:bool,reserved_total:u64,reserved_cap:u64,reserved_maxread:u64,reserved_shorts:u64)
+  reserved_spare:u64 = int.sub.wrap(reserved_cap,reserved_total)
+  reserved_amount:u64 = const() {"value":32}
+  reserved_valid:bool = compare.ge(reserved_spare,reserved_amount)
+  branch reserved_valid ready(reserved_o,reserved_emit,reserved_total,reserved_cap,reserved_maxread,reserved_shorts) invalid()
+block ready(ready_o:mutbuf,ready_emit:bool,ready_total:u64,ready_cap:u64,ready_maxread:u64,ready_shorts:u64)
+  ready_code:u32 = call(ready_o,ready_emit,ready_total,ready_cap,ready_maxread,ready_shorts) {"function":"xr_ready"}
+  ret(ready_code)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+end
+
+fn xr_ready(o:mutbuf,emit:bool,total:u64,cap:u64,maxread:u64,shorts:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,emit:bool,total:u64,cap:u64,maxread:u64,shorts:u64)
+  full:bool = compare.eq(total,cap)
+  branch full reserve(o,emit,total,maxread,shorts) available(o,emit,total,cap,maxread,shorts)
+block reserve(reserve_o:mutbuf,reserve_emit:bool,reserve_total:u64,reserve_maxread:u64,reserve_shorts:u64)
+  reserve_action:u64 = const() {"value":3}
+  reserve_amount:u64 = const() {"value":32}
+  reserve_zero:u64 = const() {"value":0}
+  reserve_code:u32 = call(reserve_o,reserve_emit,reserve_action,reserve_total,reserve_amount,reserve_zero,reserve_maxread,reserve_shorts,reserve_action) {"function":"xr_publish"}
+  ret(reserve_code)
+block available(available_o:mutbuf,available_emit:bool,available_total:u64,available_cap:u64,available_maxread:u64,available_shorts:u64)
+  available_budget:u64 = const() {"value":1048577}
+  available_done:bool = compare.eq(available_total,available_budget)
+  branch available_done limit(available_o,available_emit,available_total,available_maxread,available_shorts) plan(available_o,available_emit,available_total,available_cap,available_maxread,available_shorts)
+block limit(limit_o:mutbuf,limit_emit:bool,limit_total:u64,limit_maxread:u64,limit_shorts:u64)
+  limit_action:u64 = const() {"value":7}
+  limit_zero:u64 = const() {"value":0}
+  limit_code:u32 = call(limit_o,limit_emit,limit_action,limit_total,limit_zero,limit_zero,limit_maxread,limit_shorts,limit_zero) {"function":"xr_publish"}
+  ret(limit_code)
+block plan(plan_o:mutbuf,plan_emit:bool,plan_total:u64,plan_cap:u64,plan_maxread:u64,plan_shorts:u64)
+  plan_spare:u64 = int.sub.wrap(plan_cap,plan_total)
+  plan_smaller:bool = compare.lt(plan_spare,plan_maxread)
+  branch plan_smaller bound(plan_o,plan_emit,plan_total,plan_spare,plan_maxread,plan_shorts) bound(plan_o,plan_emit,plan_total,plan_maxread,plan_maxread,plan_shorts)
+block bound(bound_o:mutbuf,bound_emit:bool,bound_total:u64,bound_planned:u64,bound_maxread:u64,bound_shorts:u64)
+  bound_budget:u64 = const() {"value":1048577}
+  bound_left:u64 = int.sub.wrap(bound_budget,bound_total)
+  bound_smaller:bool = compare.lt(bound_left,bound_planned)
+  branch bound_smaller read(bound_o,bound_emit,bound_total,bound_left,bound_planned,bound_maxread,bound_shorts) read(bound_o,bound_emit,bound_total,bound_planned,bound_planned,bound_maxread,bound_shorts)
+block read(read_o:mutbuf,read_emit:bool,read_total:u64,read_amount:u64,read_planned:u64,read_maxread:u64,read_shorts:u64)
+  read_action:u64 = const() {"value":4}
+  read_code:u32 = call(read_o,read_emit,read_action,read_total,read_amount,read_planned,read_maxread,read_shorts,read_action) {"function":"xr_publish"}
+  ret(read_code)
+end
+
+fn xr_reply(o:mutbuf,emit:bool,probe:bool,total:u64,cap:u64,raw:u64,req:u64,planned:u64,maxread:u64,shorts:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,emit:bool,probe:bool,total:u64,cap:u64,raw:u64,req:u64,planned:u64,maxread:u64,shorts:u64)
+  branch probe probe_check(o,emit,total,cap,raw,req,planned,maxread,shorts) vector_check(o,emit,total,cap,raw,req,planned,maxread,shorts)
+block probe_check(probe_check_o:mutbuf,probe_check_emit:bool,probe_check_total:u64,probe_check_cap:u64,probe_check_raw:u64,probe_check_req:u64,probe_check_planned:u64,probe_check_maxread:u64,probe_check_shorts:u64)
+  probe_check_zero:u64 = const() {"value":0}
+  probe_check_size:u64 = const() {"value":32}
+  probe_check_startmax:u64 = const() {"value":8192}
+  probe_check_a:bool = compare.eq(probe_check_total,probe_check_zero)
+  probe_check_b:bool = compare.eq(probe_check_cap,probe_check_zero)
+  probe_check_c:bool = compare.eq(probe_check_req,probe_check_size)
+  probe_check_d:bool = compare.eq(probe_check_planned,probe_check_size)
+  probe_check_e:bool = compare.eq(probe_check_maxread,probe_check_startmax)
+  probe_check_f:bool = compare.eq(probe_check_shorts,probe_check_zero)
+  probe_check_ab:bool = bool.and(probe_check_a,probe_check_b)
+  probe_check_cd:bool = bool.and(probe_check_c,probe_check_d)
+  probe_check_ef:bool = bool.and(probe_check_e,probe_check_f)
+  probe_check_abcd:bool = bool.and(probe_check_ab,probe_check_cd)
+  probe_check_valid:bool = bool.and(probe_check_abcd,probe_check_ef)
+  probe_check_yes:bool = const() {"value":true}
+  branch probe_check_valid classify(probe_check_o,probe_check_emit,probe_check_yes,probe_check_total,probe_check_cap,probe_check_raw,probe_check_req,probe_check_planned,probe_check_maxread,probe_check_shorts) invalid()
+block vector_check(vector_check_o:mutbuf,vector_check_emit:bool,vector_check_total:u64,vector_check_cap:u64,vector_check_raw:u64,vector_check_req:u64,vector_check_planned:u64,vector_check_maxread:u64,vector_check_shorts:u64)
+  vector_check_zero:u64 = const() {"value":0}
+  vector_check_budget:u64 = const() {"value":1048577}
+  vector_check_a:bool = compare.gt(vector_check_total,vector_check_zero)
+  vector_check_b:bool = compare.lt(vector_check_total,vector_check_budget)
+  vector_check_c:bool = compare.gt(vector_check_cap,vector_check_total)
+  vector_check_ab:bool = bool.and(vector_check_a,vector_check_b)
+  vector_check_valid:bool = bool.and(vector_check_ab,vector_check_c)
+  branch vector_check_valid expected_plan(vector_check_o,vector_check_emit,vector_check_total,vector_check_cap,vector_check_raw,vector_check_req,vector_check_planned,vector_check_maxread,vector_check_shorts) invalid()
+block expected_plan(expected_plan_o:mutbuf,expected_plan_emit:bool,expected_plan_total:u64,expected_plan_cap:u64,expected_plan_raw:u64,expected_plan_req:u64,expected_plan_planned:u64,expected_plan_maxread:u64,expected_plan_shorts:u64)
+  expected_plan_spare:u64 = int.sub.wrap(expected_plan_cap,expected_plan_total)
+  expected_plan_small:bool = compare.lt(expected_plan_spare,expected_plan_maxread)
+  branch expected_plan_small check_plan(expected_plan_o,expected_plan_emit,expected_plan_total,expected_plan_cap,expected_plan_raw,expected_plan_req,expected_plan_planned,expected_plan_maxread,expected_plan_shorts,expected_plan_spare) check_plan(expected_plan_o,expected_plan_emit,expected_plan_total,expected_plan_cap,expected_plan_raw,expected_plan_req,expected_plan_planned,expected_plan_maxread,expected_plan_shorts,expected_plan_maxread)
+block check_plan(check_plan_o:mutbuf,check_plan_emit:bool,check_plan_total:u64,check_plan_cap:u64,check_plan_raw:u64,check_plan_req:u64,check_plan_planned:u64,check_plan_maxread:u64,check_plan_shorts:u64,check_plan_expected:u64)
+  check_plan_valid:bool = compare.eq(check_plan_planned,check_plan_expected)
+  branch check_plan_valid expected_request(check_plan_o,check_plan_emit,check_plan_total,check_plan_cap,check_plan_raw,check_plan_req,check_plan_planned,check_plan_maxread,check_plan_shorts) invalid()
+block expected_request(expected_request_o:mutbuf,expected_request_emit:bool,expected_request_total:u64,expected_request_cap:u64,expected_request_raw:u64,expected_request_req:u64,expected_request_planned:u64,expected_request_maxread:u64,expected_request_shorts:u64)
+  expected_request_budget:u64 = const() {"value":1048577}
+  expected_request_left:u64 = int.sub.wrap(expected_request_budget,expected_request_total)
+  expected_request_small:bool = compare.lt(expected_request_left,expected_request_planned)
+  branch expected_request_small check_request(expected_request_o,expected_request_emit,expected_request_total,expected_request_cap,expected_request_raw,expected_request_req,expected_request_planned,expected_request_maxread,expected_request_shorts,expected_request_left) check_request(expected_request_o,expected_request_emit,expected_request_total,expected_request_cap,expected_request_raw,expected_request_req,expected_request_planned,expected_request_maxread,expected_request_shorts,expected_request_planned)
+block check_request(check_request_o:mutbuf,check_request_emit:bool,check_request_total:u64,check_request_cap:u64,check_request_raw:u64,check_request_req:u64,check_request_planned:u64,check_request_maxread:u64,check_request_shorts:u64,check_request_expected:u64)
+  check_request_valid:bool = compare.eq(check_request_req,check_request_expected)
+  check_request_no:bool = const() {"value":false}
+  branch check_request_valid classify(check_request_o,check_request_emit,check_request_no,check_request_total,check_request_cap,check_request_raw,check_request_req,check_request_planned,check_request_maxread,check_request_shorts) invalid()
+block classify(classify_o:mutbuf,classify_emit:bool,classify_probe:bool,classify_total:u64,classify_cap:u64,classify_raw:u64,classify_req:u64,classify_planned:u64,classify_maxread:u64,classify_shorts:u64)
+  classify_largest:u64 = const() {"value":9223372036854775807}
+  classify_positive:bool = compare.le(classify_raw,classify_largest)
+  branch classify_positive positive_reply(classify_o,classify_emit,classify_probe,classify_total,classify_raw,classify_req,classify_planned,classify_maxread,classify_shorts) negative(classify_o,classify_emit,classify_probe,classify_total,classify_cap,classify_raw,classify_req,classify_planned,classify_maxread,classify_shorts)
+block positive_reply(positive_reply_o:mutbuf,positive_reply_emit:bool,positive_reply_probe:bool,positive_reply_total:u64,positive_reply_raw:u64,positive_reply_req:u64,positive_reply_planned:u64,positive_reply_maxread:u64,positive_reply_shorts:u64)
+  positive_reply_valid:bool = compare.le(positive_reply_raw,positive_reply_req)
+  branch positive_reply_valid eof_check(positive_reply_o,positive_reply_emit,positive_reply_probe,positive_reply_total,positive_reply_raw,positive_reply_planned,positive_reply_maxread,positive_reply_shorts) invalid()
+block eof_check(eof_check_o:mutbuf,eof_check_emit:bool,eof_check_probe:bool,eof_check_total:u64,eof_check_raw:u64,eof_check_planned:u64,eof_check_maxread:u64,eof_check_shorts:u64)
+  eof_check_zero:u64 = const() {"value":0}
+  eof_check_eof:bool = compare.eq(eof_check_raw,eof_check_zero)
+  branch eof_check_eof done(eof_check_o,eof_check_emit,eof_check_total,eof_check_maxread,eof_check_shorts) append_route(eof_check_o,eof_check_emit,eof_check_probe,eof_check_total,eof_check_raw,eof_check_planned,eof_check_maxread,eof_check_shorts)
+block done(done_o:mutbuf,done_emit:bool,done_total:u64,done_maxread:u64,done_shorts:u64)
+  done_zero:u64 = const() {"value":0}
+  done_code:u32 = call(done_o,done_emit,done_zero,done_total,done_zero,done_zero,done_maxread,done_shorts,done_zero) {"function":"xr_publish"}
+  ret(done_code)
+block append_route(append_route_o:mutbuf,append_route_emit:bool,append_route_probe:bool,append_route_total:u64,append_route_raw:u64,append_route_planned:u64,append_route_maxread:u64,append_route_shorts:u64)
+  branch append_route_probe append_probe(append_route_o,append_route_emit,append_route_raw,append_route_maxread,append_route_shorts) append_vector(append_route_o,append_route_emit,append_route_total,append_route_raw,append_route_planned,append_route_maxread,append_route_shorts)
+block append_probe(append_probe_o:mutbuf,append_probe_emit:bool,append_probe_raw:u64,append_probe_maxread:u64,append_probe_shorts:u64)
+  append_probe_two:u64 = const() {"value":2}
+  append_probe_zero:u64 = const() {"value":0}
+  append_probe_code:u32 = call(append_probe_o,append_probe_emit,append_probe_two,append_probe_raw,append_probe_raw,append_probe_zero,append_probe_maxread,append_probe_shorts,append_probe_two) {"function":"xr_publish"}
+  ret(append_probe_code)
+block append_vector(append_vector_o:mutbuf,append_vector_emit:bool,append_vector_total:u64,append_vector_raw:u64,append_vector_planned:u64,append_vector_maxread:u64,append_vector_shorts:u64)
+  append_vector_code:u32 = call(append_vector_o,append_vector_emit,append_vector_total,append_vector_raw,append_vector_planned,append_vector_maxread,append_vector_shorts) {"function":"xr_vector_progress"}
+  ret(append_vector_code)
+block negative(negative_o:mutbuf,negative_emit:bool,negative_probe:bool,negative_total:u64,negative_cap:u64,negative_raw:u64,negative_req:u64,negative_planned:u64,negative_maxread:u64,negative_shorts:u64)
+  negative_minimum:u64 = const() {"value":18446744073709547521}
+  negative_valid:bool = compare.ge(negative_raw,negative_minimum)
+  branch negative_valid errno(negative_o,negative_emit,negative_probe,negative_total,negative_cap,negative_raw,negative_req,negative_planned,negative_maxread,negative_shorts) invalid()
+block errno(errno_o:mutbuf,errno_emit:bool,errno_probe:bool,errno_total:u64,errno_cap:u64,errno_raw:u64,errno_req:u64,errno_planned:u64,errno_maxread:u64,errno_shorts:u64)
+  errno_zero:u64 = const() {"value":0}
+  errno_four:u64 = const() {"value":4}
+  errno_error:u64 = int.sub.wrap(errno_zero,errno_raw)
+  errno_retry:bool = compare.eq(errno_error,errno_four)
+  branch errno_retry retry_route(errno_o,errno_emit,errno_probe,errno_total,errno_req,errno_planned,errno_maxread,errno_shorts) fail(errno_o,errno_emit,errno_total,errno_error,errno_maxread,errno_shorts)
+block retry_route(retry_route_o:mutbuf,retry_route_emit:bool,retry_route_probe:bool,retry_route_total:u64,retry_route_req:u64,retry_route_planned:u64,retry_route_maxread:u64,retry_route_shorts:u64)
+  branch retry_route_probe retry_probe(retry_route_o,retry_route_emit,retry_route_total,retry_route_req,retry_route_planned,retry_route_maxread,retry_route_shorts) retry_vector(retry_route_o,retry_route_emit,retry_route_total,retry_route_req,retry_route_planned,retry_route_maxread,retry_route_shorts)
+block retry_probe(retry_probe_o:mutbuf,retry_probe_emit:bool,retry_probe_total:u64,retry_probe_req:u64,retry_probe_planned:u64,retry_probe_maxread:u64,retry_probe_shorts:u64)
+  retry_probe_one:u64 = const() {"value":1}
+  retry_probe_code:u32 = call(retry_probe_o,retry_probe_emit,retry_probe_one,retry_probe_total,retry_probe_req,retry_probe_planned,retry_probe_maxread,retry_probe_shorts,retry_probe_one) {"function":"xr_publish"}
+  ret(retry_probe_code)
+block retry_vector(retry_vector_o:mutbuf,retry_vector_emit:bool,retry_vector_total:u64,retry_vector_req:u64,retry_vector_planned:u64,retry_vector_maxread:u64,retry_vector_shorts:u64)
+  retry_vector_four:u64 = const() {"value":4}
+  retry_vector_code:u32 = call(retry_vector_o,retry_vector_emit,retry_vector_four,retry_vector_total,retry_vector_req,retry_vector_planned,retry_vector_maxread,retry_vector_shorts,retry_vector_four) {"function":"xr_publish"}
+  ret(retry_vector_code)
+block fail(fail_o:mutbuf,fail_emit:bool,fail_total:u64,fail_error:u64,fail_maxread:u64,fail_shorts:u64)
+  fail_six:u64 = const() {"value":6}
+  fail_zero:u64 = const() {"value":0}
+  fail_code:u32 = call(fail_o,fail_emit,fail_six,fail_total,fail_error,fail_zero,fail_maxread,fail_shorts,fail_zero) {"function":"xr_publish"}
+  ret(fail_code)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+end
+
+fn xr_vector_progress(o:mutbuf,emit:bool,total:u64,raw:u64,planned:u64,maxread:u64,shorts:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,emit:bool,total:u64,raw:u64,planned:u64,maxread:u64,shorts:u64)
+  after:u64 = int.add.wrap(total,raw)
+  short:bool = compare.lt(raw,planned)
+  branch short short_read(o,emit,after,raw,planned,maxread,shorts) full_read(o,emit,after,raw,planned,maxread)
+block short_read(short_read_o:mutbuf,short_read_emit:bool,short_read_total:u64,short_read_raw:u64,short_read_planned:u64,short_read_maxread:u64,short_read_shorts:u64)
+  short_read_one:u64 = const() {"value":1}
+  short_read_after:u64 = int.add.wrap(short_read_shorts,short_read_one)
+  short_read_uncap:bool = compare.gt(short_read_after,short_read_one)
+  short_read_largest:u64 = const() {"value":18446744073709551615}
+  branch short_read_uncap publish(short_read_o,short_read_emit,short_read_total,short_read_raw,short_read_largest,short_read_after) publish(short_read_o,short_read_emit,short_read_total,short_read_raw,short_read_maxread,short_read_after)
+block full_read(full_read_o:mutbuf,full_read_emit:bool,full_read_total:u64,full_read_raw:u64,full_read_planned:u64,full_read_maxread:u64)
+  full_read_grow:bool = compare.ge(full_read_planned,full_read_maxread)
+  full_read_zero:u64 = const() {"value":0}
+  branch full_read_grow saturate(full_read_o,full_read_emit,full_read_total,full_read_raw,full_read_maxread) publish(full_read_o,full_read_emit,full_read_total,full_read_raw,full_read_maxread,full_read_zero)
+block saturate(saturate_o:mutbuf,saturate_emit:bool,saturate_total:u64,saturate_raw:u64,saturate_maxread:u64)
+  saturate_threshold:u64 = const() {"value":9223372036854775807}
+  saturate_saturates:bool = compare.gt(saturate_maxread,saturate_threshold)
+  saturate_largest:u64 = const() {"value":18446744073709551615}
+  saturate_zero:u64 = const() {"value":0}
+  branch saturate_saturates publish(saturate_o,saturate_emit,saturate_total,saturate_raw,saturate_largest,saturate_zero) double(saturate_o,saturate_emit,saturate_total,saturate_raw,saturate_maxread)
+block double(double_o:mutbuf,double_emit:bool,double_total:u64,double_raw:u64,double_maxread:u64)
+  double_two:u64 = const() {"value":2}
+  double_after:u64 = int.mul.wrap(double_maxread,double_two)
+  double_zero:u64 = const() {"value":0}
+  jump publish(double_o,double_emit,double_total,double_raw,double_after,double_zero)
+block publish(publish_o:mutbuf,publish_emit:bool,publish_total:u64,publish_raw:u64,publish_maxread:u64,publish_shorts:u64)
+  publish_five:u64 = const() {"value":5}
+  publish_zero:u64 = const() {"value":0}
+  publish_code:u32 = call(publish_o,publish_emit,publish_five,publish_total,publish_raw,publish_zero,publish_maxread,publish_shorts,publish_five) {"function":"xr_publish"}
+  ret(publish_code)
+end
+
+fn xr_publish(o:mutbuf,emit:bool,action:u64,total:u64,detail:u64,planned:u64,maxread:u64,shorts:u64,next:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,emit:bool,action:u64,total:u64,detail:u64,planned:u64,maxread:u64,shorts:u64,next:u64)
+  branch emit write(o,action,total,detail,planned,maxread,shorts,next) done()
+block write(write_o:mutbuf,write_action:u64,write_total:u64,write_detail:u64,write_planned:u64,write_maxread:u64,write_shorts:u64,write_next:u64)
+  write_at_action:usize = const() {"value":0}
+  write_written_action:u32 = call(write_o,write_at_action,write_action) {"function":"xr_write_word"}
+  write_at_total:usize = const() {"value":8}
+  write_written_total:u32 = call(write_o,write_at_total,write_total) {"function":"xr_write_word"}
+  write_at_detail:usize = const() {"value":16}
+  write_written_detail:u32 = call(write_o,write_at_detail,write_detail) {"function":"xr_write_word"}
+  write_at_planned:usize = const() {"value":24}
+  write_written_planned:u32 = call(write_o,write_at_planned,write_planned) {"function":"xr_write_word"}
+  write_at_maxread:usize = const() {"value":32}
+  write_written_maxread:u32 = call(write_o,write_at_maxread,write_maxread) {"function":"xr_write_word"}
+  write_at_shorts:usize = const() {"value":40}
+  write_written_shorts:u32 = call(write_o,write_at_shorts,write_shorts) {"function":"xr_write_word"}
+  write_at_next:usize = const() {"value":48}
+  write_written_next:u32 = call(write_o,write_at_next,write_next) {"function":"xr_write_word"}
+  write_zero:u64 = const() {"value":0}
+  write_at_reserved:usize = const() {"value":56}
+  write_written_reserved:u32 = call(write_o,write_at_reserved,write_zero) {"function":"xr_write_word"}
+  jump done()
+block done()
+  done_code:u32 = const() {"value":0}
+  ret(done_code)
+end
+
+fn xr_read_word(i:readbuf,at:usize,width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize,width:usize)
+  b0_zero:u64 = const() {"value":0}
+  b0_one:u64 = const() {"value":1}
+  jump byte(i,at,width,b0_zero,b0_one)
+block byte(byte_b1_bi:readbuf,byte_b1_ba:usize,byte_b1_bw:usize,byte_b1_bv:u64,byte_b1_bm:u64)
+  byte_b1_octet:u8 = buffer.load(byte_b1_bi,byte_b1_ba)
+  byte_b1_value:u64 = int.cast(byte_b1_octet) {"mode":"wrap"}
+  byte_b1_part:u64 = int.mul.wrap(byte_b1_value,byte_b1_bm)
+  byte_b1_next:u64 = int.add.wrap(byte_b1_bv,byte_b1_part)
+  byte_b1_single:usize = const() {"value":1}
+  byte_b1_remaining:usize = int.sub.wrap(byte_b1_bw,byte_b1_single)
+  byte_b1_finished:bool = compare.eq(byte_b1_bw,byte_b1_single)
+  branch byte_b1_finished done(byte_b1_next) again(byte_b1_bi,byte_b1_ba,byte_b1_remaining,byte_b1_next,byte_b1_bm)
+block again(again_b2_ai:readbuf,again_b2_aa:usize,again_b2_aw:usize,again_b2_av:u64,again_b2_am:u64)
+  again_b2_step:usize = const() {"value":1}
+  again_b2_base:u64 = const() {"value":256}
+  again_b2_after:usize = int.add.wrap(again_b2_aa,again_b2_step)
+  again_b2_multiplier:u64 = int.mul.wrap(again_b2_am,again_b2_base)
+  jump byte(again_b2_ai,again_b2_after,again_b2_aw,again_b2_av,again_b2_multiplier)
+block done(done_b3_result:u64)
+  ret(done_b3_result)
+end
+
+
+fn xr_write_word(o:mutbuf,at:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,at:usize,value:u64)
+  b0_width:usize = const() {"value":8}
+  jump byte(o,at,value,b0_width)
+block byte(byte_b1_bo:mutbuf,byte_b1_ba:usize,byte_b1_bv:u64,byte_b1_bw:usize)
+  byte_b1_octet:u8 = int.cast(byte_b1_bv) {"mode":"wrap"}
+  _ = buffer.store(byte_b1_bo,byte_b1_ba,byte_b1_octet)
+  byte_b1_single:usize = const() {"value":1}
+  byte_b1_finished:bool = compare.eq(byte_b1_bw,byte_b1_single)
+  branch byte_b1_finished done() again(byte_b1_bo,byte_b1_ba,byte_b1_bv,byte_b1_bw)
+block again(again_b2_ao:mutbuf,again_b2_aa:usize,again_b2_av:u64,again_b2_aw:usize)
+  again_b2_one:usize = const() {"value":1}
+  again_b2_base:u64 = const() {"value":256}
+  again_b2_after:usize = int.add.wrap(again_b2_aa,again_b2_one)
+  again_b2_rest:u64 = int.div.checked(again_b2_av,again_b2_base)
+  again_b2_remaining:usize = int.sub.wrap(again_b2_aw,again_b2_one)
+  jump byte(again_b2_ao,again_b2_after,again_b2_rest,again_b2_remaining)
+block done()
+  done_b3_success:u32 = const() {"value":0}
+  ret(done_b3_success)
+end

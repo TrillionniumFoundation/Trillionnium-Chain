@@ -1,0 +1,10 @@
+[package]
+name = "bounded-read-exact-io-qualification"
+version = "0.1.0"
+edition = "2021"
+build = "build.rs"
+
+[workspace]
+
+[dependencies]
+anyhow = "=1.0.103"
