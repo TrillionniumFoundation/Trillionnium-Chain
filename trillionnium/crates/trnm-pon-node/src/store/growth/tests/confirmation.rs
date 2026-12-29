@@ -3914,3 +3914,107 @@ fn growth_receiver_grid_and_both_recovery_entries() {
     }
     assert_eq!((runs, edges.len()), (60, 127));
 }
+
+// Record the ingress second independently from the end of confirmation.
+// The optional edge alignment schedules the caller only. The callback does not wait.
+#[test]
+#[ignore = "explicit development observation at local second boundaries"]
+fn growth_confirmation_reports_ingress_second_through_recovery() {
+    use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+    let cfg = settings();
+    let dir = tempfile::tempdir().unwrap();
+    let open = || {
+        Node::open_with_permanent_account_growth_v2_and_workers(dir.path(), cfg.clone(), 1).unwrap()
+    };
+    let mut receiver = open();
+    let mut tip = cfg.genesis();
+    let mut queries = Vec::new();
+    for i in 0..7 {
+        let txs = match i {
+            0 => vec![transfer(&cfg, 0, 1, public(100), 1000)],
+            1 => vec![transfer(&cfg, 1, 1, public(101), 1000)],
+            _ => vec![],
+        };
+        let packet = make(&receiver, tip, txs);
+        let block = receiver
+            .admit_growth(&packet, crate::ingress::now().unwrap())
+            .unwrap();
+        if i < 2 {
+            queries.push((hash(b"tx-id", &[&packet.transactions[0]]), block));
+        }
+        assert_eq!(
+            receiver
+                .activate_observed(block, crate::ingress::now().unwrap())
+                .unwrap(),
+            block
+        );
+        tip = block;
+    }
+    let epoch = Instant::now();
+    let mono = || u64::try_from(epoch.elapsed().as_nanos()).unwrap();
+    let stamp = || {
+        let lo = mono();
+        let wall = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
+        [lo, u64::try_from(wall.as_nanos()).unwrap(), mono()]
+    };
+    let baseline = receiver.confirmations(&queries, 100_000).unwrap();
+    let phase_read = |node: &Node, phase: &str| {
+        let calibration: Vec<_> = (0..64).map(|_| stamp()).collect();
+        let active = node.active().unwrap();
+        let writes = node.db.total_changes();
+        assert_eq!(active, (tip, 7));
+        for lead in [0_u64, 2_000_000, 500_000] {
+            let events = Mutex::new(Vec::new());
+            if lead > 0 {
+                let wait = 1_000_000_000 - stamp()[1] % 1_000_000_000;
+                std::thread::sleep(Duration::from_nanos(wait.saturating_sub(lead)));
+            }
+            let lo = mono();
+            let sec = crate::ingress::now().unwrap();
+            let hi = mono();
+            let batch = node
+                .growth_confirmations_with_progress(&queries, sec, &|point| {
+                    let (label, index) = match point {
+                        GrowthProgress::BeforeObservation => ("entry", 0),
+                        GrowthProgress::ConfirmationBody { index } => {
+                            ("body", u64::try_from(index).unwrap())
+                        }
+                        GrowthProgress::ConfirmationAncestor { index } => ("ancestor", index),
+                        GrowthProgress::ObservationReady => ("ready", 0),
+                        _ => return Ok(()),
+                    };
+                    events.lock().unwrap().push((label, index, stamp()));
+                    Ok(())
+                })
+                .unwrap();
+            let returned = stamp();
+            let events = events.into_inner().unwrap();
+            assert_eq!(events.len(), 12);
+            assert_eq!(events[0].0, "entry");
+            assert_eq!(events[11].0, "ready");
+            assert_eq!(batch.ancestry_checked, 7);
+            assert_eq!(batch.distinct_bodies_checked, 2);
+            assert_eq!(batch.observations.len(), 2);
+            assert_eq!(node.active().unwrap(), active);
+            assert_eq!(node.db.total_changes(), writes);
+            assert!(node.db.is_autocommit());
+            let mut normalized = json!(batch);
+            for (i, row) in batch.observations.iter().enumerate() {
+                assert_eq!(row.observed_now, sec);
+                assert_eq!(row.confirmed, i == 0);
+                assert!(!row.finalized && !row.execution_authority && !row.reorged);
+                normalized["observations"][i]["observed_now"] = json!(100_000);
+            }
+            assert_eq!(normalized, json!(baseline));
+            let row = json!({"phase":phase, "lead":lead,"calibration":calibration,
+                "ingress":[lo,sec,hi],"events":events,"returned":returned,"batch":batch,"baseline":baseline});
+            println!("GROWTH_INGRESS_TRACE {row}");
+        }
+    };
+    phase_read(&receiver, "active");
+    drop(receiver);
+    let mut restored = open();
+    phase_read(&restored, "reopened");
+    assert_eq!(restored.recover().unwrap(), tip);
+    phase_read(&restored, "recovered");
+}
