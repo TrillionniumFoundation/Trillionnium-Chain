@@ -62,3 +62,21 @@ Build the [complete-version tool](../../scripts/fetch_cell_version.md) and the r
 One publisher holds the 10,664-byte model. The other holds a 125-byte description of the expected host interface. The Python encoder fixes all 1,300 TCV1 bytes before native packing. In each pass the client checks both loader policies and the native reader checks both files. The final export is copied from the offline read after both publishers have exited. Its SHA-256 must equal 2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74. Use only complete successful outputs. Transport counters can vary.
 
 The environment is a data-only description. The parent and other context values are local experiment tags. They do not establish update lineage, host installation, authority, training, scalar accuracy or portability of the original evaluator. Peer addresses are explicitly supplied. Both publishers are on the same computer.
+
+## Readout-only update with retained parent data
+
+[stage_pen_update.py](stage_pen_update.py) accepts the same original model, a separate test candidate and its independent SHA-256 pin. It tests data transfer only. Use a trusted locally produced HCSNPD01 candidate with unchanged first 8,704 bytes and a different 1,960-byte final layer. The candidate remains unapproved throughout.
+
+1. Reproduce the original generation-two TMR1 from the frozen file. Repackage the unchanged original into two ordered Base fragments in a new generation-three TMR1. The readout depends on the prefix. The environment is an independent, fixed data-only host description.
+2. Create generation four with the same prefix and a new final layer. Verify both consecutive direct parent roots with the native prepare-model-root command and check their canonical bytes independently. A local generation describes a file plan. Repackaging alone does not represent training.
+3. Use three explicitly assigned local publishers, one per member. From an empty store, fetch generation three. Switch to generation four with the same cache and verify that exactly 1,960 payload bytes are downloaded. Count manifests and framing separately. Both model TCM1 identities change with the declared parent even though one payload is unchanged.
+4. Stop all publishers and materialize generation four and then generation three without network requests. Check the native readback and compare both concatenations to independent local inputs. Export the offline candidate only after all checks.
+
+In addition to the variables above, set CHILD to the local candidate and CHILD_SHA256 to its independently fixed lowercase hex digest. Use a new destination.
+
+    destination="$(mktemp -d)"
+    python3 -B stage_pen_update.py "$BIN/trnm-cell" "$BIN/fetch_cell_version" "$READER" \
+      "$HEPTA/codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin" \
+      "$CHILD" "$CHILD_SHA256" "$destination/updated.bin"
+
+The 1,960-byte result presupposes a receiver already holding the split parent. A receiver with only the monolithic original must separately acquire or prepare the split representation. The operator supplies all three versions locally. Version metadata distribution, publisher identity, numerical validity of changed weights, training benefit, default selection and rollback rights are outside this exercise. Reopening the previous data does not rewind an owner decision.
