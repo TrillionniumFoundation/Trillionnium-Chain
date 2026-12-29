@@ -44,6 +44,7 @@ NEW_INPUTS=(
  "hia/platform/worker_proc_children_merged_profile_source_v1/node.py",
  "hia/platform/worker_proc_children_merged_profile_source_v1/README.md",
  "hia/tests/test_worker_proc_children_merged_profile_source.py",
+ "hia/tests/test_node_merged_rust_binding.py",
  "config/hia-migration-additions-v2.json","config/hia-migration-worker-children-merged-v1.json",
  "config/hia-migration-worker-children-v1.json","hia/tests/test_worker_children_merged_migration_v1.py",
  "hia/tools/check_migration.py","hia/tools/worker_children_merged_migration_v1.py","hia/tools/worker_children_migration_v1.py",
