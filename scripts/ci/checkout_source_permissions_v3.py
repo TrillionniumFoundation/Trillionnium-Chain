@@ -15,7 +15,7 @@ import subprocess
 import sys
 import time
 
-MANIFEST_SHA256 = "d68f695b9340c221bbdef47a94836b19b0fffd493ed00d724adf1931d887f85e"
+MANIFEST_SHA256 = "570f9e9db581fe9a4a77b4222c0e325f69c142642742a5995682cdafcbdeb9f4"
 BASE_COMMIT = "bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48"
 BASE_TREE = "7dcbaee45bb3e432ceb4c96816874d952a24fba4"
 MANIFEST_NAME = "checkout-source-modes-v3.json"
