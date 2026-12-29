@@ -297,6 +297,41 @@ impl CellVersionContentV2 {
         session: &mut CellContentReadSessionV2,
         checkpoint: &mut impl FnMut() -> CellResultV1<()>,
     ) -> CellResultV1<VerifiedCellVersionContentV2<'a>> {
+        self.checked_read(store, expected, content_pin, session, checkpoint, None)
+    }
+
+    /// Retain the exact bytes of a complete verified scan for a small model.
+    /// The cap (at most 16 MiB) covers payload bytes only. Original session limits,
+    /// cumulative reservations and cooperative cancellation still apply. A failed
+    /// scan exposes no bytes. The caller owns deployment policy and lifetime.
+    pub fn verify_cached_buffered_controlled<'a>(
+        &'a self,
+        store: &CellStoreV1,
+        expected: &CellVersionLoaderContextV1<'_>,
+        content_pin: CellContentDigestV2,
+        session: &mut CellContentReadSessionV2,
+        max_buffered_bytes: u64,
+        checkpoint: &mut impl FnMut() -> CellResultV1<()>,
+    ) -> CellResultV1<VerifiedCellVersionContentV2<'a>> {
+        self.checked_read(
+            store,
+            expected,
+            content_pin,
+            session,
+            checkpoint,
+            Some(max_buffered_bytes),
+        )
+    }
+
+    fn checked_read<'a>(
+        &'a self,
+        store: &CellStoreV1,
+        expected: &CellVersionLoaderContextV1<'_>,
+        content_pin: CellContentDigestV2,
+        session: &mut CellContentReadSessionV2,
+        checkpoint: &mut impl FnMut() -> CellResultV1<()>,
+        buffer_limit: Option<u64>,
+    ) -> CellResultV1<VerifiedCellVersionContentV2<'a>> {
         content_checkpoint(session.deadline(), checkpoint)?;
         self.validate()?;
         self.version.verify_for_loader(expected)?;
@@ -307,12 +342,28 @@ impl CellVersionContentV2 {
         content_checkpoint(session.deadline(), checkpoint)?;
         session.reserve(&self.version)?;
         content_checkpoint(session.deadline(), checkpoint)?;
-        let actual = scan_controlled(&self.version, store, session.deadline(), checkpoint)?;
+        let mut buffered = Vec::new();
+        if let Some(limit) = buffer_limit {
+            let mut left = limit.min(16 * 1024 * 1024);
+            for m in self.version.manifests() {
+                left = left
+                    .checked_sub(m.size())
+                    .ok_or(CellErrorV1::Invalid("content buffer limit"))?;
+            }
+        }
+        let actual = scan_controlled(
+            &self.version,
+            store,
+            session.deadline(),
+            checkpoint,
+            buffer_limit.map(|_| &mut buffered),
+        )?;
         require(actual == self.contents, "content actual byte commitments")?;
         content_checkpoint(session.deadline(), checkpoint)?;
         Ok(VerifiedCellVersionContentV2 {
             content: self,
             usage: session.usage(),
+            buffered,
         })
     }
 
@@ -469,15 +520,29 @@ impl<'a, 'model, 'environment> VerifiedCellSealedVersionContentV2<'a, 'model, 'e
     }
 }
 
+type RetainedPayloads = Vec<(CellDigestV1, Vec<u8>)>;
+
 /// Only actual complete byte verification constructs this observation.
 pub struct VerifiedCellVersionContentV2<'a> {
     content: &'a CellVersionContentV2,
     usage: CellContentReadUsageV2,
+    buffered: RetainedPayloads,
 }
 impl<'a> VerifiedCellVersionContentV2<'a> {
     pub fn content(&self) -> &'a CellVersionContentV2 {
         self.content
     }
+
+    /// Exact payload in manifest order inside this verified observation.
+    /// Returns None for non-buffering scans or a manifest outside this version.
+    pub fn buffered_payload(&self, manifest: CellDigestV1) -> Option<&[u8]> {
+        let i = self
+            .buffered
+            .binary_search_by_key(&manifest, |v| v.0)
+            .ok()?;
+        Some(&self.buffered[i].1)
+    }
+
     pub fn usage(&self) -> CellContentReadUsageV2 {
         self.usage
     }
@@ -496,7 +561,7 @@ fn scan(
     store: &CellStoreV1,
     deadline: Instant,
 ) -> CellResultV1<Vec<CellFileContentV2>> {
-    scan_controlled(version, store, deadline, &mut || Ok(()))
+    scan_controlled(version, store, deadline, &mut || Ok(()), None)
 }
 
 fn scan_controlled(
@@ -504,6 +569,7 @@ fn scan_controlled(
     store: &CellStoreV1,
     deadline: Instant,
     checkpoint: &mut impl FnMut() -> CellResultV1<()>,
+    mut buffered: Option<&mut RetainedPayloads>,
 ) -> CellResultV1<Vec<CellFileContentV2>> {
     let mut contents = Vec::with_capacity(version.manifests().len());
     for declared in version.manifests() {
@@ -513,6 +579,14 @@ fn scan_controlled(
             .ok_or(CellErrorV1::Unavailable)?;
         content_checkpoint(deadline, checkpoint)?;
         require(actual == *declared, "content actual manifest")?;
+        let mut payload = Vec::new();
+        if buffered.is_some() {
+            let n = usize::try_from(declared.size())
+                .map_err(|_| CellErrorV1::Invalid("content buffer width"))?;
+            payload
+                .try_reserve_exact(n)
+                .map_err(|_| CellErrorV1::Unavailable)?;
+        }
         let mut whole = Sha512::new();
         whole.update(b"TRNM/Cell/PayloadContent/v2\0");
         whole.update(declared.size().to_be_bytes());
@@ -531,12 +605,18 @@ fn scan_controlled(
             chunks_sha512.push(chunk_digest(&bytes));
             whole.update(&bytes);
             legacy.update(&bytes);
+            if buffered.is_some() {
+                payload.extend_from_slice(&bytes);
+            }
             content_checkpoint(deadline, checkpoint)?;
         }
         require(
             <[u8; 32]>::from(legacy.finalize()) == declared.payload_sha256(),
             "content legacy full payload",
         )?;
+        if let Some(output) = buffered.as_deref_mut() {
+            output.push((declared.id(), payload));
+        }
         contents.push(CellFileContentV2 {
             manifest: declared.id(),
             payload_sha512: whole.finalize().into(),
@@ -574,3 +654,65 @@ impl<'a> Input<'a> {
 
 #[cfg(test)]
 pub(super) mod tests;
+
+#[cfg(test)]
+mod buffered_tests {
+    use super::*;
+    use crate::cell::{version::tests::owner, CellFileRoleV1};
+
+    #[test]
+    fn buffered_read_matches_all_declared_payloads_and_charges_once() {
+        let (_dir, store, c) = tests::captured();
+        let v = c.version();
+        let m = owner(v.model().closure(), CellFileRoleV1::Base);
+        let e = owner(v.environment(), CellFileRoleV1::Configuration);
+        let expected = CellVersionLoaderContextV1 {
+            commitment: v.commitment(),
+            model: &m,
+            environment: &e,
+        };
+        let bytes: u64 = v.manifests().iter().map(|f| f.size()).sum();
+        let mut session = tests::session(3);
+        let mut ticks = 0;
+        let observed = c
+            .verify_cached_buffered_controlled(
+                &store,
+                &expected,
+                c.commitment(),
+                &mut session,
+                bytes,
+                &mut || {
+                    ticks += 1;
+                    Ok(())
+                },
+            )
+            .unwrap();
+        assert!(ticks > v.manifests().len());
+        assert_eq!(observed.usage().attempted_scans, 1);
+        assert_eq!(observed.usage().reserved_payload_bytes, bytes);
+        let plain = c
+            .verify_cached(&store, &expected, c.commitment(), &mut session)
+            .unwrap();
+        assert_eq!(plain.usage().reserved_payload_bytes, 2 * bytes);
+        for f in v.manifests() {
+            let mut direct = Vec::new();
+            for chunk in f.chunks() {
+                direct.extend(store.chunk(chunk.sha256).unwrap().unwrap());
+            }
+            assert_eq!(observed.buffered_payload(f.id()), Some(direct.as_slice()));
+            assert_eq!(plain.buffered_payload(f.id()), None);
+        }
+        assert!(c
+            .verify_cached_buffered_controlled(
+                &store,
+                &expected,
+                c.commitment(),
+                &mut session,
+                bytes - 1,
+                &mut || Ok(()),
+            )
+            .is_err());
+        assert_eq!(session.usage().attempted_scans, 3);
+        assert_eq!(session.usage().reserved_payload_bytes, 3 * bytes);
+    }
+}
