@@ -48,3 +48,17 @@ Run the same case with each worker count and compare the complete stdout bytes. 
     done
 
 The default stays at one. Measure both completion and resource consumption on the deployment host before choosing a different value.
+
+## Frozen scalar model transfer
+
+[stage_pen.py](stage_pen.py) exercises two local publishers, an empty receiver and an offline reopen. Obtain the [frozen PenDigits model](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/26b5b860643ba82f8ce475b364257d4a92e355b2/codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.md) from the same Hepta checkout. The example requires the original HCSNPD01 bytes. It includes no labels, test rows or predictions.
+
+Build the [complete-version tool](../../scripts/fetch_cell_version.md) and the readback binary above. Set BIN to the directory with trnm-cell and fetch_cell_version, READER to the absolute path of hepta-tcv1-readback and HEPTA to the Hepta checkout. Run from this directory with a private output parent.
+
+    destination="$(mktemp -d)"
+    python3 -B stage_pen.py "$BIN/trnm-cell" "$BIN/fetch_cell_version" "$READER" \
+      "$HEPTA/codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin" "$destination/received.bin"
+
+One publisher holds the 10,664-byte model. The other holds a 125-byte description of the expected host interface. The Python encoder fixes all 1,300 TCV1 bytes before native packing. In each pass the client checks both loader policies and the native reader checks both files. The final export is copied from the offline read after both publishers have exited. Its SHA-256 must equal 2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74. Use only complete successful outputs. Transport counters can vary.
+
+The environment is a data-only description. The parent and other context values are local experiment tags. They do not establish update lineage, host installation, authority, training, scalar accuracy or portability of the original evaluator. Peer addresses are explicitly supplied. Both publishers are on the same computer.
