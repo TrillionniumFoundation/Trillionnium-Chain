@@ -1,0 +1,348 @@
+{
+  "schema": "trnm.children-source-recovery-edits.v1",
+  "base": "c27883a1f33f76c5dfde82d4743d051f853a0f67",
+  "operations": [
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "from . import source_history as history\n",
+      "new_text": "from hia.platform.worker_proc_children_consumer_v1 import publish as children\nfrom hia.platform.worker_proc_children_source_v1 import source_history as history\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "WORKER = \"trillionnium/crates/trnm-worker-agent/native/\"\n",
+      "new_text": "WORKER = \"trillionnium/crates/trnm-worker-agent/native/\"\nFIELD = \"proc_children_current_source_binding\"\nLEGACY_FIELD = \"proc_current_source_binding\"\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "    SELF, PREFIX + \"source_history.py\", history.CONTRACT, PREFIX + \"README.md\",\n",
+      "new_text": "    SELF, PREFIX + \"source_history.py\", history.CONTRACT, PREFIX + \"README.md\",\n    *history.SOURCES,\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "    need(ROOT == original.ROOT == proc.ROOT == history.ROOT == checked.ROOT,\n",
+      "new_text": "    need(ROOT == original.ROOT == proc.ROOT == children.ROOT == history.ROOT == checked.ROOT,\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "    selected = proc.verify_existing()\n",
+      "new_text": "    selected = {\"identity\": proc.verify_existing(), \"children\": children.verify_existing()}\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "    names = set(previous) | set(EXTRA) | set(selected[\"sources\"])\n    names.update(selected[\"outputs\"])\n",
+      "new_text": "    names = set(previous) | set(EXTRA)\n    for publication in selected.values():\n        names.update(publication[\"sources\"])\n        names.update(publication[\"outputs\"])\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "    need(all(identity(captured[name][0]) == pin for name, pin in selected[\"sources\"].items())\n         and all(identity(captured[name][0]) == pin for name, pin in selected[\"outputs\"].items()),\n         \"ordinary proc publication changed during source capture\")\n",
+      "new_text": "    need(all(identity(captured[name][0]) == pin for publication in selected.values()\n             for kind in (\"sources\", \"outputs\") for name, pin in publication[kind].items()),\n         \"ordinary identity or children publication changed during source capture\")\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "def rebound(before, raw, physical, transition_pin, production_pin):\n",
+      "new_text": "def rebound(before, raw, physical, transition, production_pin):\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "    need(\"proc_current_source_binding\" not in value,\n",
+      "new_text": "    need(FIELD not in value,\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "    need(set(before[\"sources\"]) <= set(physical), \"complete prior source names were reduced\")\n",
+      "new_text": "    need(set(before[\"sources\"]) <= set(physical), \"complete prior source names were reduced\")\n    previous = before.get(LEGACY_FIELD)\n    need(previous is None or isinstance(previous, dict)\n         and previous.get(\"schema\") == \"trnm.worker-proc-current-source.v1\",\n         \"unreviewed identity predecessor proof\")\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "    value[\"proc_current_source_binding\"] = {\n        \"schema\": \"trnm.worker-proc-current-source.v1\",\n",
+      "new_text": "    value[FIELD] = {\n        \"schema\": \"trnm.worker-proc-children-current-source.v1\",\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "        \"inverse_contract\": {\"path\": history.CONTRACT, **transition_pin},\n",
+      "new_text": "        \"inverse_contract\": {\"path\": history.CONTRACT, **identity(encoded(transition[\"children\"]))},\n        \"source_history\": history.proof(transition),\n        \"predecessor_proc_source_binding\": identity(encoded(previous)) if previous is not None else None,\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "def assemble_retained(contract, files, physical, transition_pin, production_pin):\n",
+      "new_text": "def assemble_retained(contract, files, physical, transition, production_pin):\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "        value = rebound(before, raw, physical, transition_pin, production_pin)\n",
+      "new_text": "        value = rebound(before, raw, physical, transition, production_pin)\n",
+      "count": 2
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "        proof = manifest[\"proc_current_source_binding\"]\n",
+      "new_text": "        proof = manifest[FIELD]\n        previous = manifest.get(LEGACY_FIELD)\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "            \"schema\": \"trnm.worker-proc-current-source.v1\",\n",
+      "new_text": "            \"schema\": \"trnm.worker-proc-children-current-source.v1\",\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "            \"inverse_contract\": {\"path\": history.CONTRACT, **identity(captured[history.CONTRACT][0])},\n",
+      "new_text": "            \"inverse_contract\": {\"path\": history.CONTRACT, **identity(captured[history.CONTRACT][0])},\n            \"source_history\": history.proof(transition),\n            \"predecessor_proc_source_binding\": identity(encoded(previous)) if previous is not None else None,\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "    need(proc.verify_existing() == selected and history.contract() == transition,\n",
+      "new_text": "    need({\"identity\": proc.verify_existing(), \"children\": children.verify_existing()} == selected\n         and history.contract() == transition,\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "    result = {\"schema\": \"trnm.worker-proc-current-publication.v1\", \"status\": \"FAIL\", \"installed\": False,\n",
+      "new_text": "    result = {\"schema\": \"trnm.worker-proc-children-current-publication.v1\", \"status\": \"FAIL\", \"installed\": False,\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "        assemble_retained(contract, files, physical, identity(captured[history.CONTRACT][0]), identity(production_raw))\n",
+      "new_text": "        assemble_retained(contract, files, physical, transition, identity(production_raw))\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "        need(proc.verify_existing() == selected and history.contract() == transition\n",
+      "new_text": "        need({\"identity\": proc.verify_existing(), \"children\": children.verify_existing()} == selected\n             and history.contract() == transition\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "old_text": "                      parent_tree=history.PARENT_TREE, toolchain=toolchain_pin,\n",
+      "new_text": "                      parent_tree=history.PARENT_TREE, source_history=history.proof(transition),\n                      toolchain=toolchain_pin,\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "from hia.platform.worker_proc_identity_consumer_v1 import publish as proc\n",
+      "new_text": "from hia.platform.worker_proc_identity_consumer_v1 import publish as proc\nfrom hia.platform.worker_proc_children_consumer_v1 import publish as children\nfrom hia.platform.worker_proc_children_source_v1 import source_history as history\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "FIELD = \"worker_proc_current_source_binding\"\n",
+      "new_text": "FIELD = \"worker_proc_children_current_source_binding\"\nLEGACY_FIELD = \"worker_proc_current_source_binding\"\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "    names = set(OWN) | set(proc.source_names(root)) | {\n",
+      "new_text": "    names = set(OWN) | set(proc.source_names(root)) | set(children.source_names(root)) | set(history.SOURCES) | {\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "    names.update(proc.NATIVE + path for path in proc.OUTPUTS)\n",
+      "new_text": "    names.update(proc.NATIVE + path for path in proc.OUTPUTS)\n    names.update(children.NATIVE + path for path in children.OUTPUTS)\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "def check_source_roster(profile, sources):\n    \"\"\"Admit only the independent, complete reviewed source-name union.\"\"\"\n    names = sorted(name(path) for path in sources)\n    need(profile in SOURCE_ROSTERS and len(names) == len(set(names))\n         and {**identity(encoded(names)), \"count\": len(names)} == SOURCE_ROSTERS[profile],\n         \"complete independent ARM source-name roster differs: \" + profile)\n",
+      "new_text": "def check_source_roster(profile, sources):\n    \"\"\"Require the unchanged old roster plus the finite reviewed children additions.\"\"\"\n    names = sorted(name(path) for path in sources)\n    additions = history.arm_additions(ROOT, SOURCE_ROSTERS)\n    need(profile in additions and set(additions[profile]).issubset(names),\n         \"complete independent ARM children source additions differ: \" + profile)\n    retained_names = sorted(set(names) - set(additions[profile]))\n    need(profile in SOURCE_ROSTERS and len(names) == len(set(names))\n         and {**identity(encoded(retained_names)), \"count\": len(retained_names)} == SOURCE_ROSTERS[profile],\n         \"complete independent ARM source-name roster differs: \" + profile)\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "                 and previous_successor.get(\"schema\") == \"trnm.worker-proc-current-arm-source.v1\",\n                 \"unqualified prior ARM successor metadata\")\n",
+      "new_text": "                 and previous_successor.get(\"schema\") == \"trnm.worker-proc-children-current-arm-source.v1\",\n                 \"unqualified prior ARM successor metadata\")\n        identity_successor = original.get(LEGACY_FIELD)\n        if identity_successor is not None:\n            need(isinstance(identity_successor, dict) and identity_successor == prior.get(LEGACY_FIELD)\n                 and identity_successor.get(\"schema\") == \"trnm.worker-proc-current-arm-source.v1\",\n                 \"unqualified original identity ARM metadata\")\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "            predecessor_proc_source_binding=(identity(encoded(previous_successor))\n                                             if previous_successor is not None else None),\n",
+      "new_text": "            predecessor_proc_source_binding=(identity(encoded(identity_successor))\n                                             if identity_successor is not None else None),\n            predecessor_children_source_binding=(identity(encoded(previous_successor))\n                                                 if previous_successor is not None else None),\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "    from hia.platform.worker_proc_source_v1 import source_history as history\n",
+      "new_text": "",
+      "count": 2
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "    proc.verify_existing(root)\n",
+      "new_text": "    proc.verify_existing(root)\n    children.verify_existing(root)\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "        need(proof[\"schema\"] == \"trnm.worker-proc-current-arm-source.v1\"\n",
+      "new_text": "        need(proof[\"schema\"] == \"trnm.worker-proc-children-current-arm-source.v1\"\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "             and proof[\"source_execution_view\"] == \"exact-retained-three-owner-files\"\n",
+      "new_text": "             and proof[\"source_history\"] == history.proof(contract)\n             and proof[\"source_execution_view\"] == \"exact-two-stage-three-owner-files\"\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "             and proof[\"proc_identity_arm_implementation_qualified\"] is False\n",
+      "new_text": "             and proof[\"proc_identity_arm_implementation_qualified\"] is False\n             and proof[\"proc_children_arm_implementation_qualified\"] is False\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "    need(ROOT == retained.ROOT == closure.ROOT == proc.ROOT, \"different physical source roots\")\n",
+      "new_text": "    need(ROOT == retained.ROOT == closure.ROOT == proc.ROOT == children.ROOT == history.ROOT,\n         \"different physical source roots\")\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "    proc.verify_existing(ROOT)\n",
+      "new_text": "    proc.verify_existing(ROOT)\n    children.verify_existing(ROOT)\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "    report = {\"schema\": \"trnm.worker-proc-current-arm-publication.v1\", \"status\": \"FAIL\",\n",
+      "new_text": "    report = {\"schema\": \"trnm.worker-proc-children-current-arm-publication.v1\", \"status\": \"FAIL\",\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "              \"proc_identity_arm_implementation_qualified\": False, \"production_activation\": False,\n",
+      "new_text": "              \"proc_identity_arm_implementation_qualified\": False, \"production_activation\": False,\n              \"proc_children_arm_implementation_qualified\": False,\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "        proof = {\"schema\": \"trnm.worker-proc-current-arm-source.v1\",\n                 \"exact_owner_transition\": identity(encoded(contract)),\n",
+      "new_text": "        proof = {\"schema\": \"trnm.worker-proc-children-current-arm-source.v1\",\n                 \"exact_owner_transition\": identity(encoded(contract)),\n                 \"source_history\": history.proof(contract),\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "                 \"source_execution_view\": \"exact-retained-three-owner-files\",\n",
+      "new_text": "                 \"source_execution_view\": \"exact-two-stage-three-owner-files\",\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "old_text": "                 \"proc_identity_arm_implementation_qualified\": False,\n",
+      "new_text": "                 \"proc_identity_arm_implementation_qualified\": False,\n                 \"proc_children_arm_implementation_qualified\": False,\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/node_integrated_source_v3/publish.py",
+      "old_text": "from hia.platform.worker_proc_identity_consumer_v1 import publish as proc\n",
+      "new_text": "from hia.platform.worker_proc_identity_consumer_v1 import publish as proc\nfrom hia.platform.worker_proc_children_consumer_v1 import publish as children\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/node_integrated_source_v3/publish.py",
+      "old_text": "    SELF, PREFIX + \"README.md\", \"hia/tests/test_node_integrated_publication_v3.py\",\n",
+      "new_text": "    SELF, PREFIX + \"README.md\", \"hia/tests/test_node_integrated_publication_v3.py\",\n    \"hia/platform/node_current_snapshot_v1/qualification_controller.py\",\n    \"hia/platform/node_current_snapshot_v1/README.md\",\n    \"hia/tests/test_node_current_snapshot_qualification.py\",\n    \"hia/tests/node_init_current_test_fixtures.py\",\n    \"hia/tests/test_node_init_current_test_fixtures.py\",\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/node_integrated_source_v3/publish.py",
+      "old_text": "    publications = (worker.verify_existing(root), proc.verify_existing(root), arm.verify_existing(root))\n",
+      "new_text": "    publications = (worker.verify_existing(root), proc.verify_existing(root), arm.verify_existing(root),\n                    children.verify_existing(root))\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/node_integrated_source_v3/publish.py",
+      "old_text": "                    \"all nine retained ARM native carriers required\")\n",
+      "new_text": "                    \"all nine retained ARM native carriers required\")\n    durable.require(len(publications[3][\"outputs\"]) == 2,\n                    \"complete ordinary children source-bound publication required\")\n",
+      "count": 1
+    },
+    {
+      "path": "hia/platform/node_integrated_source_v3/publish.py",
+      "old_text": "== history[\"original_publishers\"][producer],\n",
+      "new_text": "== history[\"identity\"][\"original_publishers\"][producer],\n",
+      "count": 1
+    },
+    {
+      "path": "hia/tests/test_node_integrated_publication_v3.py",
+      "old_text": "    def controlled_source_names(self, *, arm_count=9, parent=()):\n",
+      "new_text": "    def controlled_source_names(self, *, arm_count=9, children_count=2, parent=()):\n",
+      "count": 1
+    },
+    {
+      "path": "hia/tests/test_node_integrated_publication_v3.py",
+      "old_text": "        proc = {\"sources\": {\"proc.py\": {}}, \"outputs\": {\"proc.manifest\": {}, \"proc.hex\": {}}}\n",
+      "new_text": "        proc = {\"sources\": {\"proc.py\": {}}, \"outputs\": {\"proc.manifest\": {}, \"proc.hex\": {}}}\n        children = {\"sources\": {\"children.py\": {}},\n                    \"outputs\": {f\"children-{i}\": {} for i in range(children_count)}}\n",
+      "count": 1
+    },
+    {
+      "path": "hia/tests/test_node_integrated_publication_v3.py",
+      "old_text": "                patch.object(publish.proc, \"verify_existing\", return_value=proc), \\\n",
+      "new_text": "                patch.object(publish.proc, \"verify_existing\", return_value=proc), \\\n                patch.object(publish.children, \"verify_existing\", return_value=children), \\\n",
+      "count": 1
+    },
+    {
+      "path": "hia/tests/test_node_integrated_publication_v3.py",
+      "old_text": "    def test_old_producers_and_transition_are_not_weakened(self):\n        value = publish.worker.history.contract()\n",
+      "new_text": "    def test_children_publication_cannot_be_omitted_or_partial(self):\n        self.assertIn(\"children.py\", self.controlled_source_names())\n        for count in (0, 1, 3):\n            with self.subTest(outputs=count), self.assertRaisesRegex(ValueError, \"ordinary children\"):\n                self.controlled_source_names(children_count=count)\n\n    def test_old_producers_and_transition_are_not_weakened(self):\n        value = publish.worker.history.contract()[\"identity\"]\n",
+      "count": 1
+    },
+    {
+      "path": "hia/tests/test_worker_proc_source_publication.py",
+      "old_text": "from hia.platform.worker_proc_source_v1 import publish, source_history as history\n",
+      "new_text": "from hia.platform.worker_proc_source_v1 import publish, source_history as history\nfrom hia.platform.worker_proc_children_source_v1 import source_history as children_history\n",
+      "count": 1
+    },
+    {
+      "path": "hia/tests/test_worker_proc_source_publication.py",
+      "old_text": "class WorkerProcSourcePublication(unittest.TestCase):\n",
+      "new_text": "class WorkerProcSourcePublication(unittest.TestCase):\n    @classmethod\n    def setUpClass(cls):\n        cls.historical_view = children_history.identity_view(publish.ROOT)\n        cls.history_root = cls.historical_view.__enter__()\n        cls.addClassCleanup(cls.historical_view.__exit__, None, None, None)\n\n",
+      "count": 1
+    },
+    {
+      "path": "hia/tests/test_worker_proc_source_publication.py",
+      "old_text": "history.contract()",
+      "new_text": "history.contract(self.history_root)",
+      "count": 5
+    },
+    {
+      "path": "hia/tests/test_worker_proc_source_publication.py",
+      "old_text": "publish.ROOT / name",
+      "new_text": "self.history_root / name",
+      "count": 3
+    },
+    {
+      "path": "hia/tests/test_worker_proc_source_publication.py",
+      "old_text": "history.blob(publish.ROOT, name)",
+      "new_text": "history.blob(self.history_root, name)",
+      "count": 1
+    },
+    {
+      "path": "hia/tests/test_worker_proc_source_publication.py",
+      "old_text": "Path(path) == publish.ROOT / selected",
+      "new_text": "Path(path) == self.history_root / selected",
+      "count": 1
+    },
+    {
+      "path": "hia/tests/test_worker_proc_source_publication.py",
+      "old_text": "        self.assertTrue(set(publish.proc.SOURCES) <= set(value[\"sources\"]))\n",
+      "new_text": "        self.assertTrue(set(publish.proc.SOURCES) <= set(value[\"sources\"]))\n        self.assertTrue(set(publish.children.SOURCES) <= set(value[\"sources\"]))\n",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "base": "fc7f1d1edb381d1f3d66325324102891c5e6b662",
+  "changed_pins": {
+    "config/hia-migration-additions-v2.json": {
+      "current": {
+        "bytes": 399006,
+        "git_blob": "969105c8a21a9f5a174b7b96d13a56ecd0549fe5",
+        "sha256": "11d348b1b5288dd25786acc4994d92d6dc9ff309b674252f098a881a29599df5"
+      },
+      "previous": {
+        "bytes": 398344,
+        "git_blob": "5acd6c9d9dcbf2c63d0d91e3c3be1da4389d9943",
+        "sha256": "7e869ad4538803ec9c8cd2da7b73ba8933445607f973b10add4988e0d84ed133"
+      }
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "current": {
+        "bytes": 1986701,
+        "git_blob": "7b7df05e9af491553e59343c240725217aaef475",
+        "sha256": "18e79fa4afe0c6a5dbd6fde82bc2b227fee31a1cedd760ec9891383e91ff58e9"
+      },
+      "previous": {
+        "bytes": 1983120,
+        "git_blob": "514f9b04f3e1364fc4407e0661e52fbd71a0daf3",
+        "sha256": "b6b63f0312f49d530c5f13be4ef0a3917b5283c63c195b8a1531ede0a656f7bc"
+      }
+    }
+  },
+  "native_qualification_claim": false,
+  "new_corpus": {
+    "bytes": 977749,
+    "git_blob": "d567b90c4d15dab32eaa14e8aa445b2bec78e3d2",
+    "sha256": "a5cc08ae0be0c55042158fab46cb3ca554b9499bde14bed8e28ae80da5e9d109"
+  },
+  "required_paths_unchanged": 3782,
+  "status": "PASS",
+  "transition": "current_source_transition_20261228_v26",
+  "unchanged_pins": 3876
+}

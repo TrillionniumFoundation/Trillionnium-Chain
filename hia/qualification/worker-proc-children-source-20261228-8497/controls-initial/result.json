@@ -1,0 +1,168 @@
+{
+  "commands": [
+    {
+      "command": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "elapsed_seconds": 0.061803404008969665,
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 155,
+        "sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_proc_children_source_history",
+        "hia.tests.test_worker_proc_arm_source_publication",
+        "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_exact_current_and_actual_parent_roundtrip",
+        "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_unrelated_current_bytes_are_not_projected",
+        "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_literal_offsets_and_hunk_roster_fail_closed",
+        "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_unknown_inverse_and_duplicate_json_key_refused",
+        "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_changed_contract_or_original_entrypoint_is_refused",
+        "hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_all_nine_arm_carriers_are_required",
+        "hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_generated_node_output_cannot_become_a_source",
+        "hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_children_publication_cannot_be_omitted_or_partial",
+        "hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_old_producers_and_transition_are_not_weakened",
+        "hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_output_refusal_precedes_native_execution"
+      ],
+      "elapsed_seconds": 4.080367996008135,
+      "exit_code": 1,
+      "stderr": {
+        "bytes": 9942,
+        "sha256": "9af3e4e9fa8f692b19a01a531049de8bb7ec036575aa47ef823fb3f5d219f692"
+      },
+      "stdout": {
+        "bytes": 130,
+        "sha256": "406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692"
+      },
+      "tests_run": 44,
+      "unittest_seconds": 3.633
+    }
+  ],
+  "eighteen_carrier_republication_qualified": false,
+  "head": "c27883a1f33f76c5dfde82d4743d051f853a0f67",
+  "node_native_republication_qualified": false,
+  "physical_arm_execution_qualified": false,
+  "root": "/home/alex/chain-hia-worker-children-source-849732-recovery-source-r1",
+  "schema": "trnm.worker-proc-children-source-recovery-qualification.v1",
+  "source_files": {
+    "hia/platform/node_integrated_source_v2/publish.py": {
+      "bytes": 7847,
+      "mode": 420,
+      "sha256": "615b50616a8c6031f4f8a089211d7c0ba5f19bf439b7ba662df98eb769a9753d"
+    },
+    "hia/platform/node_integrated_source_v3/README.md": {
+      "bytes": 6453,
+      "mode": 384,
+      "sha256": "56806f34fb8098d74258c323557608c0fb39c4210f0b287f23359766f854a43f"
+    },
+    "hia/platform/node_integrated_source_v3/publish.py": {
+      "bytes": 15709,
+      "mode": 384,
+      "sha256": "42e61620cc2a89264f70f34bd5fa4a98b6c0ea628ee4c8b5d342d3e263f32e69"
+    },
+    "hia/platform/worker_proc_arm_source_v1/CONTRACT.md": {
+      "bytes": 10869,
+      "mode": 384,
+      "sha256": "b59093945eb8ad37585f86e8162a34a2cfe80c6f2b9362eaa0f70c56669f1e12"
+    },
+    "hia/platform/worker_proc_arm_source_v1/publish.py": {
+      "bytes": 69342,
+      "mode": 384,
+      "sha256": "06df5b5cf85f075e4fd0771b5d0f56df3ede0039e9a9935a9c7c3040cc7d60b7"
+    },
+    "hia/platform/worker_proc_children_source_v1/CONTRACT.md": {
+      "bytes": 4577,
+      "mode": 384,
+      "sha256": "63adb5900ce7a6968630311307cdf79320176ac57cde8b165857a3e21ee53c1b"
+    },
+    "hia/platform/worker_proc_children_source_v1/arm-source-additions.json": {
+      "bytes": 18106,
+      "mode": 384,
+      "sha256": "dbf59d1416a57a60cd271e97042460251da9ed553fddba5feb5a4816aa6ad961"
+    },
+    "hia/platform/worker_proc_children_source_v1/source-transition.json": {
+      "bytes": 3919,
+      "mode": 384,
+      "sha256": "08a7b71706a616542b65e138c448489ee2db1bd7ccf25467f16ed5db47392a87"
+    },
+    "hia/platform/worker_proc_children_source_v1/source_history.py": {
+      "bytes": 9668,
+      "mode": 384,
+      "sha256": "6fc66f98f1977bb2123824936f3ca1e977f44de605d8814a386c4bc3079a6d0e"
+    },
+    "hia/platform/worker_proc_source_v1/README.md": {
+      "bytes": 5814,
+      "mode": 384,
+      "sha256": "786a6cdc8a21ea47db9c50512906b3bc0a593f231adc59f7ca4fd73bd3785e13"
+    },
+    "hia/platform/worker_proc_source_v1/publish.py": {
+      "bytes": 27626,
+      "mode": 384,
+      "sha256": "9d38a3408e88587c4609b46c1d8e788f636f7c15d2ae32f45ff8a43c4bf836f7"
+    },
+    "hia/platform/worker_proc_source_v1/source-transition.json": {
+      "bytes": 5972,
+      "mode": 420,
+      "sha256": "61f632e3f372e32f141071b0c48054aa870e7443b5f649b6dc78a3a5964ab911"
+    },
+    "hia/platform/worker_proc_source_v1/source_history.py": {
+      "bytes": 6602,
+      "mode": 420,
+      "sha256": "cedca080b95ebae613b30276c5ad055c376419eaa6d407e008ba03779c891068"
+    },
+    "hia/tests/test_node_integrated_publication_v3.py": {
+      "bytes": 12254,
+      "mode": 384,
+      "sha256": "3335e67196a984fd4cffd816b542af2aff5e3f6b3486f594d21470d0170563ec"
+    },
+    "hia/tests/test_worker_proc_children_source_history.py": {
+      "bytes": 13965,
+      "mode": 384,
+      "sha256": "377475c688033d8cafdd3ccc8094783b4785db2c662bc38cf684f52c28ce93c6"
+    },
+    "hia/tests/test_worker_proc_source_publication.py": {
+      "bytes": 7037,
+      "mode": 384,
+      "sha256": "25a9382a6c7656dbb9aa5272b78279fbbe185c704961fd01a2958dc413f33456"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 2532,
+      "mode": 420,
+      "sha256": "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028"
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "bytes": 26302,
+      "mode": 420,
+      "sha256": "d2de58a3bd14688b22bedc3afa82febd2e6c111a90a1cf5308a3747a0ab5c436"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+      "bytes": 36569,
+      "mode": 420,
+      "sha256": "3213d2fea4214951de125d025283e53d378d0303009c0526384ed660dc32454a"
+    }
+  },
+  "source_interval_unchanged": true,
+  "source_patch": {
+    "bytes": 89129,
+    "sha256": "2c95f5447bc801305fd75ea4d4fb57c4a011528f15c79cb0349d8524d5ed403d"
+  },
+  "status": "FAIL",
+  "test_groups": {
+    "arm_original_controls": 18,
+    "identity_original": 5,
+    "new_source": 16,
+    "node_source": 5
+  }
+}

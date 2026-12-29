@@ -1,8 +1,33 @@
 # Current ARM carriers after ordinary Worker proc selection
 
+## Children source continuation
+
+The current entrypoint uses the explicit
+[two-stage children source contract](../worker_proc_children_source_v1/CONTRACT.md).
+Only the three reviewed owner files are projected: children to the real c278
+identity-only bytes, then the unchanged identity v1 validator to the original
+phase2 bytes. Both original v1 source files remain byte-identical.
+
+Current records use `trnm.worker-proc-children-current-arm-source.v1` under
+`worker_proc_children_current_source_binding`; original identity records are
+preserved under their existing field. Both ordinary identity and children
+publications must verify against the physical source. The finite
+[source additions](../worker_proc_children_source_v1/arm-source-additions.json)
+add 27 paths for eight profiles and 26 for Decisions. Subtracting exactly those
+paths must recover every original independent source-roster pin below. No
+original roster is rehashed or shortened.
+
+All original nine-carrier, 30-file, nine-report, additional flush/snapshot,
+native-command and physical ARM execution requirements remain in force.
+Source proofs keep ordinary ARM Worker execution and ARM proc children
+implementation qualification false. This source continuation supplies no
+physical ARM result.
+
+## Retained native requirements
+
 This publisher retains the original nine ARM producers and their native
 validators. It uses the strict shared
-`worker_proc_source_v1.source_history` contract to prepare an independent
+`worker_proc_children_source_v1.source_history` contract to prepare an independent
 source view. Only the complete Worker Cargo manifest, build script and
 `command_runtime_exec.rs` may differ from the physical source. The shared
 contract checks exact current and prior bytes, fixed offsets, both directions,

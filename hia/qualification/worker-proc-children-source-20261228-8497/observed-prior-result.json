@@ -1,0 +1,64 @@
+{
+  "schema": "trnm.worker-proc-children-source-offline-recovery.v1",
+  "storage_status": "Preserved observed tool metadata, not a new execution or a verified copy of unavailable local files.",
+  "base": "7579bf2a9191106b502e1d18b4ecc6c103243f6e",
+  "predecessor": "c27883a1f33f76c5dfde82d4743d051f853a0f67",
+  "predecessor_tree": "42bd9e0f56f2ca832bf68b1794f1e4f9a5a28e50",
+  "legacy_contract": {
+    "bytes": 5972,
+    "sha256": "61f632e3f372e32f141071b0c48054aa870e7443b5f649b6dc78a3a5964ab911"
+  },
+  "legacy_validator": {
+    "bytes": 6602,
+    "sha256": "cedca080b95ebae613b30276c5ad055c376419eaa6d407e008ba03779c891068"
+  },
+  "children_contract": {
+    "bytes": 3919,
+    "sha256": "08a7b71706a616542b65e138c448489ee2db1bd7ccf25467f16ed5db47392a87"
+  },
+  "arm_additions": {
+    "bytes": 18106,
+    "sha256": "dbf59d1416a57a60cd271e97042460251da9ed553fddba5feb5a4816aa6ad961"
+  },
+  "final_controls": {
+    "tests": 44,
+    "unittest_seconds": 15.445,
+    "elapsed_seconds": 16.925717182999506,
+    "returncode": 0,
+    "stderr": {
+      "bytes": 8714,
+      "sha256": "86c9a8cdbfa0e75123cb37df741f77ef3df6091cc9bab4fa03326749969c3a40"
+    },
+    "stdout": {
+      "bytes": 130,
+      "sha256": "406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692"
+    },
+    "groups": {
+      "new_source": 16,
+      "arm_original_controls": 18,
+      "identity_original": 5,
+      "node_source": 5
+    },
+    "physical_arm_execution_qualified": false,
+    "eighteen_carrier_republication_qualified": false,
+    "node_native_republication_qualified": false
+  },
+  "initial_node_v2_failure": {
+    "method": "hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_old_producers_and_transition_are_not_weakened",
+    "returncode": 1,
+    "expected": {
+      "bytes": 7847,
+      "sha256": "615b50616a8c6031f4f8a089211d7c0ba5f19bf439b7ba662df98eb769a9753d"
+    },
+    "observed": {
+      "bytes": 7956,
+      "sha256": "a41aa4e3678e65be1704749d3e27f05eaa7c3826be933901580e768564020fbc"
+    },
+    "stderr": {
+      "bytes": 1068,
+      "sha256": "24724a839c354e98f7303bc913bc094394535f5fd893cf253b4efb7fd914c831"
+    }
+  },
+  "file_count": 13,
+  "total_source_bytes": 205339
+}

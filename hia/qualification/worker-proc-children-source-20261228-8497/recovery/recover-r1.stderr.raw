@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/alex/chain-hia-worker-children-source-849732-recovery.py", line 184, in <module>
+    if __name__=="__main__":main()
+                            ~~~~^^
+  File "/home/alex/chain-hia-worker-children-source-849732-recovery.py", line 112, in main
+    raw=read(root/name)
+  File "/home/alex/chain-hia-worker-children-source-849732-recovery.py", line 74, in read
+    need(path.is_absolute() and path.resolve(strict=True) == path, "canonical recovery input required")
+                                ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 939, in resolve
+    return self.with_segments(os.path.realpath(self, strict=strict))
+                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 457, in realpath
+FileNotFoundError: [Errno 2] No such file or directory: '/home/alex/chain-hia-worker-children-source-849732-recovery-source-r1/hia/platform/node_integrated_source_v3'

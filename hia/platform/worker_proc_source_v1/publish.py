@@ -17,13 +17,16 @@ import traceback
 from hia.platform.mempool_durable_node_v1 import publish as checked
 from hia.platform.worker_collector_source_v1 import publish as original
 from hia.platform.worker_proc_identity_consumer_v1 import publish as proc
-from . import source_history as history
+from hia.platform.worker_proc_children_consumer_v1 import publish as children
+from hia.platform.worker_proc_children_source_v1 import source_history as history
 
 ROOT = Path(__file__).resolve().parents[3]
 PREFIX = "hia/platform/worker_proc_source_v1/"
 SELF = PREFIX + "publish.py"
 LOADED = Path(__file__).read_bytes()
 WORKER = "trillionnium/crates/trnm-worker-agent/native/"
+FIELD = "proc_children_current_source_binding"
+LEGACY_FIELD = "proc_current_source_binding"
 PHYSICAL = (
     ("collector", "worker_collector_v1", "worker_collector"),
     ("group_signal", "worker_group_signal_v1", "worker_group_signal"),
@@ -43,6 +46,7 @@ V61 = (
 )
 EXTRA = (
     SELF, PREFIX + "source_history.py", history.CONTRACT, PREFIX + "README.md",
+    *history.SOURCES,
     "hia/tests/test_worker_proc_source_publication.py",
     "hia/platform/node_integrated_source_v3/publish.py",
     "hia/platform/node_integrated_source_v3/README.md",
@@ -74,13 +78,15 @@ def output_names(contract):
 
 
 def snapshot():
-    need(ROOT == original.ROOT == proc.ROOT == history.ROOT == checked.ROOT,
+    need(ROOT == original.ROOT == proc.ROOT == children.ROOT == history.ROOT == checked.ROOT,
          "source publishers belong to different physical checkouts")
     transition = history.contract()
-    selected = proc.verify_existing()
+    selected = {"identity": proc.verify_existing(), "children": children.verify_existing()}
     contract, previous, prior, _ = original.snapshot()
-    names = set(previous) | set(EXTRA) | set(selected["sources"])
-    names.update(selected["outputs"])
+    names = set(previous) | set(EXTRA)
+    for publication in selected.values():
+        names.update(publication["sources"])
+        names.update(publication["outputs"])
     for _, module_name, _ in PHYSICAL:
         producer = importlib.import_module("hia.platform." + module_name + ".static_build")
         names.update(producer.REQUIRED)
@@ -92,9 +98,9 @@ def snapshot():
          "retained complete source union changed during capture")
     need(all(captured[name][0] == raw for name, raw in imported.items())
          and captured[SELF][0] == LOADED, "executing publisher or imported source changed")
-    need(all(identity(captured[name][0]) == pin for name, pin in selected["sources"].items())
-         and all(identity(captured[name][0]) == pin for name, pin in selected["outputs"].items()),
-         "ordinary proc publication changed during source capture")
+    need(all(identity(captured[name][0]) == pin for publication in selected.values()
+             for kind in ("sources", "outputs") for name, pin in publication[kind].items()),
+         "ordinary identity or children publication changed during source capture")
     return contract, transition, captured, prior, outputs, selected
 
 
@@ -179,17 +185,23 @@ def private_view(output, captured, baseline, transition):
     return view, expected
 
 
-def rebound(before, raw, physical, transition_pin, production_pin):
+def rebound(before, raw, physical, transition, production_pin):
     value = copy.deepcopy(before)
-    need("proc_current_source_binding" not in value,
+    need(FIELD not in value,
          "unchanged original emission unexpectedly claims this successor")
     need(set(before["sources"]) <= set(physical), "complete prior source names were reduced")
+    previous = before.get(LEGACY_FIELD)
+    need(previous is None or isinstance(previous, dict)
+         and previous.get("schema") == "trnm.worker-proc-current-source.v1",
+         "unreviewed identity predecessor proof")
     value["sources"] = physical
-    value["proc_current_source_binding"] = {
-        "schema": "trnm.worker-proc-current-source.v1",
+    value[FIELD] = {
+        "schema": "trnm.worker-proc-children-current-source.v1",
         "publisher": {"path": SELF, **physical[SELF]},
         "source_parent_commit": history.PARENT,
-        "inverse_contract": {"path": history.CONTRACT, **transition_pin},
+        "inverse_contract": {"path": history.CONTRACT, **identity(encoded(transition["children"]))},
+        "source_history": history.proof(transition),
+        "predecessor_proc_source_binding": identity(encoded(previous)) if previous is not None else None,
         "actual_prior_view_production_result": production_pin,
         "actual_prior_view_manifest": identity(raw),
         "actual_prior_view_source_map": identity(encoded(before["sources"])),
@@ -202,7 +214,7 @@ def rebound(before, raw, physical, transition_pin, production_pin):
     return value
 
 
-def assemble_retained(contract, files, physical, transition_pin, production_pin):
+def assemble_retained(contract, files, physical, transition, production_pin):
     retained = original.retained
     manifests = {}
     order = [name for name in sorted(contract["profiles"]) if name != "log_append"] + ["log_append"]
@@ -213,7 +225,7 @@ def assemble_retained(contract, files, physical, transition_pin, production_pin)
         raw = files[manifest_name]; before = history.exact_json(raw)
         need(identity(bytes.fromhex(files[retained.CURRENT + row["archive"]].decode()))
              == before["archive"] == row["archive_identity"], "retained native archive identity changed")
-        value = rebound(before, raw, physical, transition_pin, production_pin)
+        value = rebound(before, raw, physical, transition, production_pin)
         if profile == "log_append":
             shared = value["shared_ack"]
             shared["manifest"] = identity(files[retained.CURRENT + "ack_append_source.json"])
@@ -229,7 +241,7 @@ def assemble_retained(contract, files, physical, transition_pin, production_pin)
         manifest_name = directory + stem + "_manifest.json"
         binding_name = directory + stem + "_binding.rs"
         raw = files[manifest_name]; before = history.exact_json(raw)
-        value = rebound(before, raw, physical, transition_pin, production_pin)
+        value = rebound(before, raw, physical, transition, production_pin)
         current_raw = encoded(value)
         files[binding_name] = retained.basic_binding(files[binding_name], before, raw, value, current_raw)
         files[manifest_name] = current_raw
@@ -281,12 +293,15 @@ def verify_existing(root=ROOT):
     files = {name: read(ROOT / name)[0] for name in names}
     retained = original.retained
     def proof_matches(manifest):
-        proof = manifest["proc_current_source_binding"]
+        proof = manifest[FIELD]
+        previous = manifest.get(LEGACY_FIELD)
         expected = {
-            "schema": "trnm.worker-proc-current-source.v1",
+            "schema": "trnm.worker-proc-children-current-source.v1",
             "publisher": {"path": SELF, **sources[SELF]},
             "source_parent_commit": history.PARENT,
             "inverse_contract": {"path": history.CONTRACT, **identity(captured[history.CONTRACT][0])},
+            "source_history": history.proof(transition),
+            "predecessor_proc_source_binding": identity(encoded(previous)) if previous is not None else None,
             "physical_current_source_map": identity(encoded(sources)),
             "original_producer_guards_changed": False,
             "native_archive_bytes_unchanged": True,
@@ -337,7 +352,8 @@ def verify_existing(root=ROOT):
         need(files[binding_name] == physical_binding(parent_output(binding_name, names),
              history.exact_json(old), old, manifest, raw), "published physical binding differs")
     unchanged(captured)
-    need(proc.verify_existing() == selected and history.contract() == transition,
+    need({"identity": proc.verify_existing(), "children": children.verify_existing()} == selected
+         and history.contract() == transition,
          "source changed during publication verification")
     return {"sources": sources, "source_modes": {name: pin["mode"] for name, (_, pin) in captured.items()},
             "outputs": {name: identity(raw) for name, raw in sorted(files.items())},
@@ -365,7 +381,7 @@ def build(output, compiler, toolchain, *, workers=3, install=False):
     physical = {name: identity(raw) for name, (raw, _) in captured.items()}
     output.mkdir(parents=True, mode=0o700)
     commands = {}
-    result = {"schema": "trnm.worker-proc-current-publication.v1", "status": "FAIL", "installed": False,
+    result = {"schema": "trnm.worker-proc-children-current-publication.v1", "status": "FAIL", "installed": False,
               "ordinary_worker_execution_qualified": False, "whole_chain_native": False,
               "production_activation": False, "aarch64_archives_refreshed": False,
               "node_archives_refreshed": False, "prior_publications": prior, "commands": commands}
@@ -392,7 +408,7 @@ def build(output, compiler, toolchain, *, workers=3, install=False):
         files = {name: read(produced / "publication" / name)[0] for name in original_names}
         need(all(identity(raw) == production["files"][name] for name, raw in files.items()),
              "actual retained production readback differs")
-        assemble_retained(contract, files, physical, identity(captured[history.CONTRACT][0]), identity(production_raw))
+        assemble_retained(contract, files, physical, transition, identity(production_raw))
         physical_reports = {}
         with ThreadPoolExecutor(max_workers=workers) as pool:
             futures = {pool.submit(physical_producer, output, label, module, stem, compiler,
@@ -414,7 +430,8 @@ def build(output, compiler, toolchain, *, workers=3, install=False):
             if name.endswith(("_archive.hex", "_direct.hex", "_sections.ld")):
                 need(raw == baseline[name][0], "retained native product changed")
         unchanged(captured)
-        need(proc.verify_existing() == selected and history.contract() == transition
+        need({"identity": proc.verify_existing(), "children": children.verify_existing()} == selected
+             and history.contract() == transition
              and read(compiler)[0] == compiler_raw and proc.toolchain_identity() == toolchain_pin,
              "source transition, proc publication or toolchain changed")
         need(all(read(ROOT / name) == value for name, value in baseline.items()),
@@ -430,7 +447,8 @@ def build(output, compiler, toolchain, *, workers=3, install=False):
                       source_bytes_and_modes_unchanged=True, native_archives_byte_identical=True,
                       retained_actual_production=identity(production_raw), physical_producers=physical_reports,
                       private_inverse_paths=list(history.PATHS), parent_commit=history.PARENT,
-                      parent_tree=history.PARENT_TREE, toolchain=toolchain_pin,
+                      parent_tree=history.PARENT_TREE, source_history=history.proof(transition),
+                      toolchain=toolchain_pin,
                       native_host={"system": platform.system(), "machine": platform.machine()})
         return result
     except BaseException:

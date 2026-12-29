@@ -1,0 +1,65 @@
+{
+  "reason": "Original raw observation whitespace retained byte-for-byte in gzip; original Git whitespace gate remains unchanged.",
+  "records": [
+    {
+      "encoding": "gzip",
+      "logical_path": "hia/qualification/current-cargo-graph-v62/publication-20261228-8497/formal-ref-bundle-verify.stdout.raw",
+      "original_observation_bytes_unchanged": true,
+      "storage_path": "hia/qualification/current-cargo-graph-v62/publication-20261228-8497/formal-ref-bundle-verify.stdout.raw.gz",
+      "stored_bytes": 172,
+      "stored_sha256": "7555802cc34d208f5e376160c1434d9c212cfc021338d59beb95d77dcbee4e68",
+      "uncompressed_bytes": 221,
+      "uncompressed_sha256": "e99403abd2bad87d9a51180d33472c653e4c9a322b331363dea07872729e2d07"
+    },
+    {
+      "encoding": "gzip",
+      "logical_path": "hia/qualification/node-current-snapshot-20261228-8497/controller/git-object-read-fix/source.diff",
+      "original_observation_bytes_unchanged": true,
+      "storage_path": "hia/qualification/node-current-snapshot-20261228-8497/controller/git-object-read-fix/source.diff.gz",
+      "stored_bytes": 1146,
+      "stored_sha256": "113ce59c3ec9724a8f56b01478e47ebdc9ecba7bdb809b20176c79107a563584",
+      "uncompressed_bytes": 3667,
+      "uncompressed_sha256": "7df75b8c41082f8360f8ada333610c0725eb18c717001c43227639cb48dae31d"
+    },
+    {
+      "encoding": "gzip",
+      "logical_path": "hia/qualification/node-current-snapshot-20261228-8497/fixtures/successor-r3/revision-r2-to-r3.diff",
+      "original_observation_bytes_unchanged": true,
+      "storage_path": "hia/qualification/node-current-snapshot-20261228-8497/fixtures/successor-r3/revision-r2-to-r3.diff.gz",
+      "stored_bytes": 1086,
+      "stored_sha256": "97b07d2571fa82766bf17c5f7493394c91b0f42bc4e44e8f14433988fe3685e1",
+      "uncompressed_bytes": 3578,
+      "uncompressed_sha256": "01840e5bd7471a76a81e5a2e3a341858aee841a19ccc5b8fd3f5191c73b952cc"
+    },
+    {
+      "encoding": "gzip",
+      "logical_path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/v62-root-fast-forward-r1/bundle-verify.stdout.raw",
+      "original_observation_bytes_unchanged": true,
+      "storage_path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/v62-root-fast-forward-r1/bundle-verify.stdout.raw.gz",
+      "stored_bytes": 172,
+      "stored_sha256": "7555802cc34d208f5e376160c1434d9c212cfc021338d59beb95d77dcbee4e68",
+      "uncompressed_bytes": 221,
+      "uncompressed_sha256": "e99403abd2bad87d9a51180d33472c653e4c9a322b331363dea07872729e2d07"
+    },
+    {
+      "encoding": "gzip",
+      "logical_path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/worker-node-combined-controls-r1/stderr.raw",
+      "original_observation_bytes_unchanged": true,
+      "storage_path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/worker-node-combined-controls-r1/stderr.raw.gz",
+      "stored_bytes": 5258,
+      "stored_sha256": "49a024b7fef0c25e5394e3e853a24365d3c1d4f3e69df7f84f3958e515c1ab6f",
+      "uncompressed_bytes": 65632,
+      "uncompressed_sha256": "441cd91e8e5a2f839234912993da7cb9f496c52dcb4033518230cfe6dfbdbd4f"
+    },
+    {
+      "encoding": "gzip",
+      "logical_path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/worker-source-controls-after-hydration-r2/stderr.raw",
+      "original_observation_bytes_unchanged": true,
+      "storage_path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/worker-source-controls-after-hydration-r2/stderr.raw.gz",
+      "stored_bytes": 3209,
+      "stored_sha256": "0344558c2293f0a6078bdfa5cf6ace6582e462b20dcba37b9faa0fe2cfed6818",
+      "uncompressed_bytes": 33236,
+      "uncompressed_sha256": "d44affb4430f6648af17ea488cdd5f41533986a972cc3e58dcca725ea5bfd617"
+    }
+  ]
+}

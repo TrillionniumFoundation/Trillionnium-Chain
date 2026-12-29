@@ -1,0 +1,41 @@
+{
+  "difference_lines": [
+    "    \"hia/tests/node_init_current_test_fixtures.py\",\n",
+    "    \"hia/tests/test_node_init_current_test_fixtures.py\",\n"
+  ],
+  "exact_difference_bytes": 109,
+  "final_v3_result_claimed": false,
+  "historical_v2": {
+    "bytes": 7847,
+    "parent_commit": "350b9d52cbe33ebdfe728065b0b261e37e7850a3",
+    "sha256": "615b50616a8c6031f4f8a089211d7c0ba5f19bf439b7ba662df98eb769a9753d"
+  },
+  "isolated_files": {
+    "hia/platform/node_integrated_source_v2/publish.py": {
+      "bytes": 7956,
+      "sha256": "a41aa4e3678e65be1704749d3e27f05eaa7c3826be933901580e768564020fbc"
+    },
+    "hia/tests/node_init_current_test_fixtures.py": {
+      "bytes": 9794,
+      "sha256": "ffb42b2e0cb5b4b239b0309215c53a63489e207759c584b09e0f164cccafdbc4"
+    },
+    "hia/tests/test_node_init_current_test_fixtures.py": {
+      "bytes": 7492,
+      "sha256": "92649821fc80e7ca2068477d9299c6e8b4c697292d1b3fe5e5da74aa66318f76"
+    },
+    "hia/tests/test_node_init_marker_validation_qualification.py": {
+      "bytes": 28855,
+      "sha256": "f0c39667c7a35f7dfd8dc0e260bbe1fb7eb024b5bdc96ff6e7f99acfc93f5f57"
+    },
+    "hia/tests/test_node_init_path_validation_qualification.py": {
+      "bytes": 30023,
+      "sha256": "22859a4e0893884cff6ef06058b05f61b9035fcf7ef3e877e7a24cc377073072"
+    }
+  },
+  "isolated_source": "/home/qq/chain-node-current-849732-source-r1",
+  "running_snapshot_mutated": false,
+  "schema": "trnm.node-v2-preservation-scope.v1",
+  "shared_restoration_observed_before_executor_offline": true,
+  "source_head": "d48402bf3017f3d683ec403733c221fdede3f6e9",
+  "whole_node_qualified": false
+}

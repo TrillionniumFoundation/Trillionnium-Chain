@@ -22281,3 +22281,59 @@ exact committed-head native qualification. The final combined-source SHA must
 supply the original five V48 groups and independent join. The native context
 count remains zero in this delivery; whole-chain qualification, production
 activation and package-retirement decisions retain their existing status.
+
+### Current Worker child-list publication and Node snapshot integration (2026-12-28)
+
+The current Worker publication successor binds the ordinary child-list consumer
+to its actual source. It uses the exact three-caller transition through
+c27883a1f33f76c5dfde82d4743d051f853a0f67 and the original identity publication
+350b9d52cbe33ebdfe728065b0b261e37e7850a3. The historical validators and
+their full source pins remain authoritative in separate reversible source
+views. Current bindings use current physical bytes and modes. The original
+eighteen x64 producer groups and nine ARM producer groups retain their
+complete output rosters and native execution obligations.
+
+The integrated Node v3 source roster includes the current snapshot controller,
+its refusal controls, and the explicit retained Marker/Path fixture helper.
+The controller preserves the original forty-four product commands and twenty
+additional TCP commands, including the actual Cargo executables, all original
+ELF mutations, cold CLI reopen directions, store comparisons, and source and
+tool interval checks. The original four current build owners remain fixed.
+The current product run requires six fresh Node publications with all
+forty-nine members, a fresh TCP publication, and the complete current Worker
+publication prerequisites.
+
+The older source-only regressions use genuine historical Git objects in
+separate views without a Git directory. The Marker and Path suites retain
+all fifty-two original methods and their complete original source after
+reversing the explicit test import and registration. Their inert archives
+are reconstructed from the exact original object members and nested manifests;
+the calibration ELF is statically inspected and never executed. The old
+Path source is recovered from its retained full source diff. The old Cleanup
+source is reconstructed from a preserved identical archive-deduplication block
+and verified against both unchanged complete-file pins; no historical archive
+or commit containing that reconstructed variant is claimed.
+
+The new fixture and current controller disable Git replacement objects for
+historical reads. Actual isolated-repository controls exercise descendant-tree
+and blob replacements while retaining the replacement references. The
+upstream fixture suite passed all sixty-one methods; the current controller
+passed all thirteen focused controls. Integrated source controls run the
+original preproduction selection together with the complete retained suites,
+controller controls, and migration-caller controls. These source and static
+object controls are recorded separately from current native product execution.
+
+Five exact current source/control paths are added to each existing
+worker-agent/proc-children and platform/sqlite-node-init-marker-encode caller
+extension. Other caller sets, native inventory values, and retirement decisions
+retain their existing authority. The V62 source maps contain 606 distinct
+inputs; the 56 x64, 30 ARM, 18 Node, three TCP and three pipe outputs have no
+intersection with those inputs. Fresh producer runs therefore retain their
+separate source-bound publication role.
+
+The frozen source proceeds to original x64 and real Linux aarch64 publication,
+the complete current Node product gate, and the unchanged thirty-one V48
+execution contexts. The ordinary durable Node extended gate remains a
+separate original-profile run. The nine whole-chain gates and all twenty-six
+retained packages keep their existing acceptance conditions; this source
+integration does not retire the old stack or activate production.

@@ -1,0 +1,95 @@
+{
+  "boundary_and_format": {
+    "commands": [
+      {
+        "command": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "elapsed_seconds": 0.034228,
+        "name": "preflight",
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16",
+        "timeout_seconds": 300
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "scripts/ci/test_project_boundary.py"
+        ],
+        "elapsed_seconds": 3.942291,
+        "name": "project-boundary-tests",
+        "returncode": 0,
+        "stderr_sha256": "c3536c1b05632551841ff3aef9eb15bdf05d608be4ab466f18059ca5a25ecac1",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_seconds": 300
+      },
+      {
+        "command": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "--check"
+        ],
+        "elapsed_seconds": 9.593062,
+        "name": "original-format",
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_seconds": 300
+      }
+    ],
+    "source_files": 23,
+    "source_interval_equal": true,
+    "status": "PASS"
+  },
+  "historical_physical_inputs_materialized": 134,
+  "migration": {
+    "commands": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "hia.tools.check_migration"
+        ],
+        "elapsed_seconds": 0.397619,
+        "name": "migration-inventory",
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "a06d5a941d813caa614c0525c5918a24cd076286b98f5dd211226b5c66cbb4ff",
+        "timeout_seconds": 300
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "hia.tests.test_migration_inventory",
+          "-v"
+        ],
+        "elapsed_seconds": 0.082671,
+        "name": "migration-inventory-tests",
+        "returncode": 0,
+        "stderr_sha256": "2aa7a20445e83e7924c4ce19a7e5862387ef7b8a1b2bc4d8e02a8051b0badd73",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timeout_seconds": 300
+      }
+    ],
+    "head": "fc7f1d1edb381d1f3d66325324102891c5e6b662",
+    "index_unchanged": true,
+    "source_files": 23,
+    "source_interval_equal": true,
+    "status": "PASS"
+  },
+  "native_product_qualification_claim": false,
+  "schema": "trnm.current-source-precommit-gates.v1",
+  "source_controls": "integration-controls/final-source-controls-r4/result.json",
+  "source_controls_tests": 125,
+  "source_identity_inputs_stable": 23
+}

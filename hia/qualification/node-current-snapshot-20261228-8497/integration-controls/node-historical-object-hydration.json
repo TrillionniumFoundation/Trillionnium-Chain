@@ -1,0 +1,36 @@
+{
+  "carrier_files": {
+    "historical-source.pack": {
+      "bytes": 134998688,
+      "sha256": "ad5a90bbc54fdffe090fb9bd2692ba0da4238724970d91711c5c624c161e1182"
+    },
+    "object-ids.txt": {
+      "bytes": 736524,
+      "sha256": "54c3e843b056ccc1a419e8c37321368bc88d85799ed38240327117dda684e1c6"
+    },
+    "roster.json": {
+      "bytes": 5089939,
+      "sha256": "e8256456195cc390b6a085a37f2e052e5f97400ac33929fe4210acbfb3f92bc7"
+    }
+  },
+  "controller_identity": {
+    "bytes": 103819,
+    "sha256": "92995e4bb352bee1539d4948e608c80992b3e7c692dc5ee64df36471ea01b696"
+  },
+  "elapsed_seconds": 3.240342,
+  "head": "fab5b33ef9aebc5e76d6753523a9bc1364f1d282",
+  "head_unchanged": true,
+  "historical_commit": "9e081861ec1b6eccb6c6ff6fb828c2f2fb64dfa4",
+  "historical_tree": "b36de36ba8fb5cbf365f6596a0cc6e52294ab3c7",
+  "index_unchanged": true,
+  "native_qualification_claim": false,
+  "objects_verified": 17964,
+  "original_sparse_flags_unchanged": true,
+  "pack_result": "pack\t3c94aa141291710010d044f6774aa87dc003b382",
+  "root": "/home/qian-qi/trnm-root-849732-integration-r1",
+  "schema": "trnm.current-node-historical-object-hydration.v1",
+  "source_bytes_verified": 389020391,
+  "source_files_verified": 14335,
+  "status": "PASS",
+  "working_sources_modified": false
+}

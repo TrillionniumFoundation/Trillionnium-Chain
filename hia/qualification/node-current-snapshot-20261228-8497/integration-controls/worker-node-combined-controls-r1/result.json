@@ -1,0 +1,69 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_worker_proc_children_source_history",
+    "hia.tests.test_worker_proc_arm_source_publication",
+    "hia.tests.test_worker_proc_source_publication",
+    "hia.tests.test_node_integrated_publication_v3",
+    "hia.tests.test_node_current_snapshot_qualification",
+    "hia.tests.test_node_init_current_test_fixtures",
+    "hia.tests.test_node_init_marker_validation_qualification",
+    "hia.tests.test_node_init_path_validation_qualification",
+    "hia.tests.test_migration_external_worker_children_witness_paths"
+  ],
+  "root": "/home/qian-qi/trnm-root-849732-integration-r1",
+  "head": "fab5b33ef9aebc5e76d6753523a9bc1364f1d282",
+  "returncode": 1,
+  "elapsed_seconds": 7.983248234999337,
+  "source_interval": {
+    "hia/platform/node_integrated_source_v3/README.md": "56806f34fb8098d74258c323557608c0fb39c4210f0b287f23359766f854a43f",
+    "hia/platform/node_integrated_source_v3/publish.py": "42e61620cc2a89264f70f34bd5fa4a98b6c0ea628ee4c8b5d342d3e263f32e69",
+    "hia/platform/worker_proc_arm_source_v1/CONTRACT.md": "b59093945eb8ad37585f86e8162a34a2cfe80c6f2b9362eaa0f70c56669f1e12",
+    "hia/platform/worker_proc_arm_source_v1/publish.py": "06df5b5cf85f075e4fd0771b5d0f56df3ede0039e9a9935a9c7c3040cc7d60b7",
+    "hia/platform/worker_proc_children_source_v1/CONTRACT.md": "63adb5900ce7a6968630311307cdf79320176ac57cde8b165857a3e21ee53c1b",
+    "hia/platform/worker_proc_children_source_v1/arm-source-additions.json": "dbf59d1416a57a60cd271e97042460251da9ed553fddba5feb5a4816aa6ad961",
+    "hia/platform/worker_proc_children_source_v1/source-transition.json": "08a7b71706a616542b65e138c448489ee2db1bd7ccf25467f16ed5db47392a87",
+    "hia/platform/worker_proc_children_source_v1/source_history.py": "6fc66f98f1977bb2123824936f3ca1e977f44de605d8814a386c4bc3079a6d0e",
+    "hia/platform/worker_proc_source_v1/README.md": "786a6cdc8a21ea47db9c50512906b3bc0a593f231adc59f7ca4fd73bd3785e13",
+    "hia/platform/worker_proc_source_v1/publish.py": "9d38a3408e88587c4609b46c1d8e788f636f7c15d2ae32f45ff8a43c4bf836f7",
+    "hia/tests/test_node_integrated_publication_v3.py": "3335e67196a984fd4cffd816b542af2aff5e3f6b3486f594d21470d0170563ec",
+    "hia/tests/test_worker_proc_children_source_history.py": "377475c688033d8cafdd3ccc8094783b4785db2c662bc38cf684f52c28ce93c6",
+    "hia/tests/test_worker_proc_source_publication.py": "25a9382a6c7656dbb9aa5272b78279fbbe185c704961fd01a2958dc413f33456",
+    "hia/platform/node_current_snapshot_v1/qualification_controller.py": "92995e4bb352bee1539d4948e608c80992b3e7c692dc5ee64df36471ea01b696",
+    "hia/platform/node_current_snapshot_v1/README.md": "13597cc17e9497bc863c6e37dca80b01a3ab44bc9347c28680e7e38589f0d90a",
+    "hia/tests/test_node_current_snapshot_qualification.py": "9116c61f7cc2953f9e4cc459a8f9562cf3fee121cb76dd80c67210ecf5dc661d",
+    "hia/tests/node_init_current_test_fixtures.py": "ffb42b2e0cb5b4b239b0309215c53a63489e207759c584b09e0f164cccafdbc4",
+    "hia/tests/test_node_init_current_test_fixtures.py": "92649821fc80e7ca2068477d9299c6e8b4c697292d1b3fe5e5da74aa66318f76",
+    "hia/tests/test_node_init_marker_validation_qualification.py": "f0c39667c7a35f7dfd8dc0e260bbe1fb7eb024b5bdc96ff6e7f99acfc93f5f57",
+    "hia/tests/test_node_init_path_validation_qualification.py": "22859a4e0893884cff6ef06058b05f61b9035fcf7ef3e877e7a24cc377073072"
+  },
+  "source_interval_equal": true,
+  "inventory_additions": {
+    "worker-agent/proc-children": [
+      "hia/platform/worker_proc_children_source_v1/CONTRACT.md",
+      "hia/platform/worker_proc_children_source_v1/source_history.py",
+      "hia/platform/worker_proc_children_source_v1/source-transition.json",
+      "hia/platform/worker_proc_children_source_v1/arm-source-additions.json",
+      "hia/tests/test_worker_proc_children_source_history.py"
+    ],
+    "platform/sqlite-node-init-marker-encode": [
+      "hia/platform/node_current_snapshot_v1/qualification_controller.py",
+      "hia/platform/node_current_snapshot_v1/README.md",
+      "hia/tests/test_node_current_snapshot_qualification.py",
+      "hia/tests/node_init_current_test_fixtures.py",
+      "hia/tests/test_node_init_current_test_fixtures.py"
+    ]
+  },
+  "stdout": {
+    "bytes": 130,
+    "sha256": "406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692"
+  },
+  "stderr": {
+    "bytes": 65632,
+    "sha256": "441cd91e8e5a2f839234912993da7cb9f496c52dcb4033518230cfe6dfbdbd4f"
+  }
+}

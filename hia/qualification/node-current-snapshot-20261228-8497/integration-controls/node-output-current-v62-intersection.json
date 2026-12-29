@@ -1,0 +1,68 @@
+{
+  "native_emission": false,
+  "outputs": {
+    "node6": {
+      "current_v62_intersection": [],
+      "output_count": 18,
+      "outputs": [
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.hex",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.hex",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_db_metadata_statx_selfhost.hex",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_db_metadata_statx_selfhost.manifest.json",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_db_metadata_statx_binding.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_owner_metadata_statx_selfhost.hex",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_owner_metadata_statx_selfhost.manifest.json",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_owner_metadata_statx_binding.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_path_primitives_selfhost.hex",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_path_primitives_selfhost.manifest.json",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_path_primitives_binding.rs",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_existing_owner_lock_selfhost.hex",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_existing_owner_lock_selfhost.manifest.json",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/node_existing_owner_lock_binding.rs"
+      ]
+    },
+    "pipe": {
+      "current_v62_intersection": [],
+      "output_count": 3,
+      "outputs": [
+        "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_archive.hex",
+        "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_manifest.json",
+        "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_binding.rs"
+      ]
+    },
+    "tcp": {
+      "current_v62_intersection": [],
+      "output_count": 3,
+      "outputs": [
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_archive.hex",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_manifest.json",
+        "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_binding.rs"
+      ]
+    }
+  },
+  "pending_pin_intersection": [
+    {
+      "changed": true,
+      "current_git_blob": "969105c8a21a9f5a174b7b96d13a56ecd0549fe5",
+      "current_sha256": "11d348b1b5288dd25786acc4994d92d6dc9ff309b674252f098a881a29599df5",
+      "path": "config/hia-migration-additions-v2.json",
+      "pinned_git_blob": "5acd6c9d9dcbf2c63d0d91e3c3be1da4389d9943"
+    },
+    {
+      "changed": false,
+      "current_git_blob": "9e47184f58373b3579b8e2ad4aa8ac6da97e31da",
+      "current_sha256": "a4a6dac21105dbb5bc82c17a19a28c7111abc74c7c06a27c0e2a3467634a932f",
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "pinned_git_blob": "9e47184f58373b3579b8e2ad4aa8ac6da97e31da"
+    }
+  ],
+  "prior_diagnostic_compared_sha256_to_git_blob": true,
+  "schema": "trnm.node-output-current-v62-intersection.v1",
+  "source_mutation": false,
+  "v62_commit": "9cd0bf04164dc6b6c456da9c9c66d7dd56e105b2",
+  "v62_source_roster_paths": 606
+}

@@ -1,0 +1,168 @@
+{
+  "cargo_processes": 0,
+  "cleanup_historical_archive_found": false,
+  "cleanup_historical_commit_found": false,
+  "cleanup_origin": "reconstructed-from-retained-shared-source-block-and-verified-original-complete-pin",
+  "current_publication_qualified": false,
+  "files": [
+    {
+      "before": null,
+      "bytes": 44023,
+      "mode": 420,
+      "path": "hia/tests/node_init_current_test_fixtures.py",
+      "sha256": "244570a8d27bfa35c8d49099672367d37e89398d16b5009873e0b9920b0692f1"
+    },
+    {
+      "before": null,
+      "bytes": 16229,
+      "mode": 420,
+      "path": "hia/tests/test_node_init_current_test_fixtures.py",
+      "sha256": "e33aecde404a4bc5fffa85936b9b649bd28f4a92ceec6e30315994b0f3eebcff"
+    },
+    {
+      "before": {
+        "bytes": 28847,
+        "sha256": "81acef6749dabef30b161c0bfe350fa06b7954bdcc564e3248a70fc48010b878"
+      },
+      "bytes": 28904,
+      "mode": 420,
+      "path": "hia/tests/test_node_init_marker_validation_qualification.py",
+      "sha256": "4c098f73c71e90a440c059a457a3ab593540cc59aa2d1e5063106c500b5d514b"
+    },
+    {
+      "before": {
+        "bytes": 30238,
+        "sha256": "d5b2baae9b405aaf313bde70254195eae8a0c3ab4df3788ad51e480b9c137baf"
+      },
+      "bytes": 30072,
+      "mode": 420,
+      "path": "hia/tests/test_node_init_path_validation_qualification.py",
+      "sha256": "c35c7bd536288f7e2c26a8bfdeb7d1a7fdde2997a3accf745109b7a434349a46"
+    }
+  ],
+  "historical_objects_commit": "4e6de45cde63be5df266388683c2470d046eb5bd",
+  "historical_suites": [
+    {
+      "complete_reverse_verified": true,
+      "current": {
+        "bytes": 28904,
+        "sha256": "4c098f73c71e90a440c059a457a3ab593540cc59aa2d1e5063106c500b5d514b"
+      },
+      "original": {
+        "bytes": 28847,
+        "sha256": "81acef6749dabef30b161c0bfe350fa06b7954bdcc564e3248a70fc48010b878"
+      },
+      "original_artifact_methods": 3,
+      "original_core_methods": 23,
+      "path": "hia/tests/test_node_init_marker_validation_qualification.py",
+      "version": 17
+    },
+    {
+      "complete_reverse_verified": true,
+      "current": {
+        "bytes": 30072,
+        "sha256": "c35c7bd536288f7e2c26a8bfdeb7d1a7fdde2997a3accf745109b7a434349a46"
+      },
+      "original": {
+        "bytes": 30238,
+        "sha256": "d5b2baae9b405aaf313bde70254195eae8a0c3ab4df3788ad51e480b9c137baf"
+      },
+      "original_artifact_methods": 3,
+      "original_core_methods": 23,
+      "path": "hia/tests/test_node_init_path_validation_qualification.py",
+      "version": 18
+    }
+  ],
+  "native_entries_executed": 0,
+  "node_processes": 0,
+  "positive_fixture_views": [
+    {
+      "git_paths": 2472,
+      "interval": {
+        "bytes": 151,
+        "sha256": "78a1d8b48a0d1ca33c7ebc7b6cb276809ee45867560ddd724a5bdcbe432e08f5"
+      },
+      "native_entries_executed": 0,
+      "report": {
+        "bytes": 2822474,
+        "sha256": "7c8ffafece0fb75274223cb65b43596df05e732f8eff7d4d32f54f8587f55d2c"
+      },
+      "source_report": "/home/qq/chain-node-offline-backup-849732-r1/fixture-successor-r1/full-retained-tests-r7/tmp/node-retained-fixture-17-s7yu1o98/result.json",
+      "version": 17
+    },
+    {
+      "git_paths": 2472,
+      "interval": {
+        "bytes": 151,
+        "sha256": "78a1d8b48a0d1ca33c7ebc7b6cb276809ee45867560ddd724a5bdcbe432e08f5"
+      },
+      "native_entries_executed": 0,
+      "report": {
+        "bytes": 2829966,
+        "sha256": "485ce9a1ca815bfc744e408e64e9a8bcde3b7763ec63488332171670f1ea7251"
+      },
+      "source_report": "/home/qq/chain-node-offline-backup-849732-r1/fixture-successor-r1/full-retained-tests-r7/tmp/node-retained-fixture-18-cellrpde/result.json",
+      "version": 18
+    }
+  ],
+  "required_git_paths": 2472,
+  "revision": {
+    "changes": [
+      "Disable Git replacement objects explicitly in the new helper",
+      "Add an actual isolated-repository descendant-tree replacement refusal test",
+      "Normalize both new helper file modes to 0644 before the complete 61-test run"
+    ],
+    "existing_52_tests_unchanged": true,
+    "file_modes": [
+      {
+        "path": "hia/tests/node_init_current_test_fixtures.py",
+        "r2_mode": 432,
+        "r3_mode": 420
+      },
+      {
+        "path": "hia/tests/test_node_init_current_test_fixtures.py",
+        "r2_mode": 432,
+        "r3_mode": 420
+      },
+      {
+        "path": "hia/tests/test_node_init_marker_validation_qualification.py",
+        "r2_mode": 420,
+        "r3_mode": 420
+      },
+      {
+        "path": "hia/tests/test_node_init_path_validation_qualification.py",
+        "r2_mode": 420,
+        "r3_mode": 420
+      }
+    ],
+    "historical_git_inputs_unchanged": true,
+    "r2_package_sha256": "e24e999a398d783a193256aee4b3c81f1e1ac9d3343798478cae0ca26ed45c47"
+  },
+  "schema": "trnm.node-retained-fixture-successor-handoff.v1",
+  "scope": "historical-source-and-inert-object-regression-restoration-only",
+  "source_commit_unchanged": true,
+  "source_head": "d48402bf3017f3d683ec403733c221fdede3f6e9",
+  "source_index_unchanged": true,
+  "source_root": "/home/qq/chain-node-fixture-successor-849732-source-r1",
+  "status": "PASS",
+  "tests": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_node_init_current_test_fixtures",
+      "hia.tests.test_node_init_marker_validation_qualification",
+      "hia.tests.test_node_init_path_validation_qualification"
+    ],
+    "cwd": "/home/qq/chain-node-fixture-successor-849732-source-r1",
+    "elapsed_seconds": 7.163985755003523,
+    "errors": 0,
+    "failed": 0,
+    "passed": 61,
+    "returncode": 0,
+    "skipped": 0
+  },
+  "whole_node_qualified": false
+}

@@ -1,0 +1,79 @@
+{
+  "actual_metadata_process_count": 32,
+  "base": "fab5b33ef9aebc5e76d6753523a9bc1364f1d282",
+  "bundle": {
+    "advertised_ref": "refs/heads/feature/chain-hia-native",
+    "bundle": "/home/qian-qi/c48-849732-v62-delivery-fc7f-r1/fc7f1d1edb381d1f3d66325324102891c5e6b662-formal-ref.bundle",
+    "bundle_list_heads_exact": true,
+    "bundle_verified": true,
+    "bytes": 14198958,
+    "sha256": "5876a5a7860aae9c1d20718308dad2298f988b93248309ba8cb82a564a4bd622"
+  },
+  "commits": [
+    "9cd0bf04164dc6b6c456da9c9c66d7dd56e105b2",
+    "fc7f1d1edb381d1f3d66325324102891c5e6b662"
+  ],
+  "committed_markdown": {
+    "errors": 0,
+    "files": 2411,
+    "local_links": 12081
+  },
+  "current16": {
+    "actual_metadata_commands": 16,
+    "errors": 0,
+    "failures": 0,
+    "native_feature_combinations": 15,
+    "tests_run": 106
+  },
+  "current_source_before_after_equal": true,
+  "exact_head_qualification_complete": true,
+  "full_workspace_fmt_passed": true,
+  "head": "fc7f1d1edb381d1f3d66325324102891c5e6b662",
+  "native_contexts_executed": 0,
+  "native_execution_qualified": false,
+  "original_execution_denominators": {
+    "cargo_authorities": 8,
+    "feature_axes": 4,
+    "production_inputs": 69,
+    "unique_contexts": 31
+  },
+  "original_input_hydration": {
+    "exact_missing_blobs_closed": 36,
+    "report": "/home/qian-qi/c48-849732-v48-original-hydration-fc7f-r1/report.json",
+    "status": "PASS",
+    "two_original_archive_commands_passed": true
+  },
+  "original_pre_commit_and_pre_push_passed": true,
+  "post_commit_evidence": {
+    "archive": "/home/qian-qi/c48-849732-v62-delivery-fc7f-r1/fc7f-exact-head-observations.tar.gz",
+    "bytes": 12578622,
+    "file_count": 151,
+    "sha256": "2c6ab0ab3872c1d9a6e13386b3586483888642664242686189de2901104e01ef"
+  },
+  "production_activation": false,
+  "remote_push_performed": false,
+  "schema": "trnm.v62-current-v48-qualification-complete.v1",
+  "scope": "Current Cargo metadata, source custody, controls, formatting and committed Markdown; not native V48 qualification",
+  "status": "PASS",
+  "transport_observation": {
+    "new_formal_ref_receipt": "/home/qian-qi/c48-849732-v62-delivery-fc7f-r1/bundle-formal-ref.json",
+    "original_head_only_bundle_preserved": "/home/qian-qi/c48-849732-v62-delivery-fc7f-r1/fc7f1d1edb381d1f3d66325324102891c5e6b662.bundle",
+    "original_head_only_summary": "/home/qian-qi/c48-849732-v62-delivery-fc7f-r1/qualification-complete.json",
+    "original_transport_job": "1a2c0474b26-49c7-11f89",
+    "original_transport_rejection": "fatal: couldn't find remote ref refs/heads/feature/chain-hia-native",
+    "source_or_gate_changed": false
+  },
+  "tree": "3a51a1f460214d5635c5ab389291e422381705b2",
+  "v62_controls": {
+    "actual_metadata_commands": 8,
+    "errors": 0,
+    "failures": 0,
+    "methods": 16,
+    "skipped": 0
+  },
+  "v62_local_verifier": {
+    "actual_metadata_commands": 8,
+    "exact_committed_current_qualified": true
+  },
+  "wait_for_final_combined_source_before_native_groups": true
+}

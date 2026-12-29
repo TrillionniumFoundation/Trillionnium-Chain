@@ -1,0 +1,67 @@
+Updating fab5b33ef..fc7f1d1ed
+Fast-forward
+ .../scripts/ci/hia_current_execution_scope_v48.py  |   339 +
+ .../ci/join_generation_current_consumers_v48.py    |   750 ++
+ .../workflows/generation-current-consumers-v42.yml |    74 +-
+ .../workflows/generation-recovery-digests-v47.yml  |    74 +-
+ .github/workflows/hia-current-cargo-graph-v56.yml  |    26 +-
+ .github/workflows/hia-current-cargo-graph-v62.yml  |   146 +
+ config/pon/hia-current-cargo-graph-v62.json        | 11041 +++++++++++++++++++
+ config/pon/pq-cross-branch-corpus-v1.json          |   148 +-
+ .../TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md  |    39 +
+ .../current-cargo-graph-v62/README.md              |   141 +
+ .../candidate-controls.tar.gz                      |   Bin 0 -> 1561598 bytes
+ .../committed-mode-observation-followup.tar.gz     |   Bin 0 -> 9817356 bytes
+ .../current-cargo-graph-v62/delivery-scope.json    |    49 +
+ .../current-cargo-graph-v62/evidence-index.json    |  1685 +++
+ .../current-cargo-graph-v62/generation-fab5.tar.gz |   Bin 0 -> 1525693 bytes
+ .../historical-v61-dispatcher.yml                  |   115 +
+ .../normalized-graphs.json.gz                      |   Bin 0 -> 522749 bytes
+ .../precommit-source-gates.tar.gz                  |   Bin 0 -> 3076 bytes
+ .../preparation-failures.tar.gz                    |   Bin 0 -> 435739 bytes
+ .../current-cargo-graph-v62/source-controls.tar.gz |   Bin 0 -> 96100 bytes
+ scripts/ci/hia_current_cargo_graph_v48.py          |   211 +
+ .../ci/hia_current_execution_scope_current_v48.py  |   106 +
+ scripts/ci/hia_current_graph_compat_current_v48.py |   139 +
+ scripts/ci/hia_current_inputs_workflow_v48.py      |   225 +
+ scripts/ci/hia_current_v61_history_v1.py           |   358 +
+ scripts/ci/hia_current_workflow_v42.py             |     9 +-
+ scripts/ci/hia_exact_ci_graph_v62.py               |   624 ++
+ scripts/ci/hia_exact_ci_inputs_current_v48.py      |   311 +
+ .../ci/join_generation_current_consumers_v48.py    |    25 +-
+ scripts/ci/run_generation_current_consumers_v48.py |    23 +-
+ scripts/ci/test_hia_current_cargo_graph_v48.py     |   594 +
+ ...test_hia_current_execution_scope_current_v48.py |   133 +
+ scripts/ci/test_hia_current_v61_history_v1.py      |    81 +
+ scripts/ci/test_hia_exact_ci_graph_v62.py          |   624 ++
+ scripts/ci/test_hia_exact_ci_inputs_current_v48.py |   215 +
+ .../test_hia_generation_current_consumers_v48.py   |     6 +-
+ scripts/ci/test_hia_generation_current_join_v48.py |    43 +-
+ 37 files changed, 18297 insertions(+), 57 deletions(-)
+ create mode 100644 .github/workflow-history/current-cargo-v62/scripts/ci/hia_current_execution_scope_v48.py
+ create mode 100644 .github/workflow-history/current-cargo-v62/scripts/ci/join_generation_current_consumers_v48.py
+ create mode 100644 .github/workflows/hia-current-cargo-graph-v62.yml
+ create mode 100644 config/pon/hia-current-cargo-graph-v62.json
+ create mode 100644 hia/qualification/current-cargo-graph-v62/README.md
+ create mode 100644 hia/qualification/current-cargo-graph-v62/candidate-controls.tar.gz
+ create mode 100644 hia/qualification/current-cargo-graph-v62/committed-mode-observation-followup.tar.gz
+ create mode 100644 hia/qualification/current-cargo-graph-v62/delivery-scope.json
+ create mode 100644 hia/qualification/current-cargo-graph-v62/evidence-index.json
+ create mode 100644 hia/qualification/current-cargo-graph-v62/generation-fab5.tar.gz
+ create mode 100644 hia/qualification/current-cargo-graph-v62/historical-v61-dispatcher.yml
+ create mode 100644 hia/qualification/current-cargo-graph-v62/normalized-graphs.json.gz
+ create mode 100644 hia/qualification/current-cargo-graph-v62/precommit-source-gates.tar.gz
+ create mode 100644 hia/qualification/current-cargo-graph-v62/preparation-failures.tar.gz
+ create mode 100644 hia/qualification/current-cargo-graph-v62/source-controls.tar.gz
+ create mode 100644 scripts/ci/hia_current_cargo_graph_v48.py
+ create mode 100644 scripts/ci/hia_current_execution_scope_current_v48.py
+ create mode 100644 scripts/ci/hia_current_graph_compat_current_v48.py
+ create mode 100644 scripts/ci/hia_current_inputs_workflow_v48.py
+ create mode 100644 scripts/ci/hia_current_v61_history_v1.py
+ create mode 100644 scripts/ci/hia_exact_ci_graph_v62.py
+ create mode 100644 scripts/ci/hia_exact_ci_inputs_current_v48.py
+ create mode 100644 scripts/ci/test_hia_current_cargo_graph_v48.py
+ create mode 100644 scripts/ci/test_hia_current_execution_scope_current_v48.py
+ create mode 100644 scripts/ci/test_hia_current_v61_history_v1.py
+ create mode 100644 scripts/ci/test_hia_exact_ci_graph_v62.py
+ create mode 100644 scripts/ci/test_hia_exact_ci_inputs_current_v48.py

@@ -1,0 +1,167 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_worker_proc_children_source_history",
+    "hia.tests.test_worker_proc_arm_source_publication",
+    "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_exact_current_and_actual_parent_roundtrip",
+    "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_unrelated_current_bytes_are_not_projected",
+    "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_literal_offsets_and_hunk_roster_fail_closed",
+    "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_unknown_inverse_and_duplicate_json_key_refused",
+    "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_changed_contract_or_original_entrypoint_is_refused",
+    "hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_all_nine_arm_carriers_are_required",
+    "hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_generated_node_output_cannot_become_a_source",
+    "hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_children_publication_cannot_be_omitted_or_partial",
+    "hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_old_producers_and_transition_are_not_weakened",
+    "hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_output_refusal_precedes_native_execution",
+    "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_parent_physical_binding_roundtrip",
+    "hia.tests.test_node_current_snapshot_qualification",
+    "hia.tests.test_node_init_current_test_fixtures",
+    "hia.tests.test_migration_external_worker_children_witness_paths",
+    "hia.tests.test_node_init_marker_validation_qualification",
+    "hia.tests.test_node_init_path_validation_qualification"
+  ],
+  "current_native_product_qualified": false,
+  "elapsed_seconds": 15.00974,
+  "expected_tests": 125,
+  "head": "fc7f1d1edb381d1f3d66325324102891c5e6b662",
+  "native_production_performed": false,
+  "original_later_native_obligations_preserved": true,
+  "returncode": 0,
+  "root": "/home/qian-qi/trnm-root-849732-integration-r1",
+  "schema": "trnm.worker-node-current-source-controls.v1",
+  "source_file_count": 23,
+  "source_interval": {
+    "config/hia-migration-additions-v2.json": {
+      "bytes": 399006,
+      "mode": 420,
+      "sha256": "11d348b1b5288dd25786acc4994d92d6dc9ff309b674252f098a881a29599df5"
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "bytes": 977749,
+      "mode": 420,
+      "sha256": "a5cc08ae0be0c55042158fab46cb3ca554b9499bde14bed8e28ae80da5e9d109"
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "bytes": 1986701,
+      "mode": 420,
+      "sha256": "18e79fa4afe0c6a5dbd6fde82bc2b227fee31a1cedd760ec9891383e91ff58e9"
+    },
+    "hia/platform/node_current_snapshot_v1/README.md": {
+      "bytes": 6866,
+      "mode": 420,
+      "sha256": "13597cc17e9497bc863c6e37dca80b01a3ab44bc9347c28680e7e38589f0d90a"
+    },
+    "hia/platform/node_current_snapshot_v1/qualification_controller.py": {
+      "bytes": 103847,
+      "mode": 420,
+      "sha256": "9279764b6f3bcd4f9acb7ff2dabb80025ae27cb788c550784e8285bd48463cd5"
+    },
+    "hia/platform/node_integrated_source_v3/README.md": {
+      "bytes": 6453,
+      "mode": 420,
+      "sha256": "56806f34fb8098d74258c323557608c0fb39c4210f0b287f23359766f854a43f"
+    },
+    "hia/platform/node_integrated_source_v3/publish.py": {
+      "bytes": 15709,
+      "mode": 420,
+      "sha256": "42e61620cc2a89264f70f34bd5fa4a98b6c0ea628ee4c8b5d342d3e263f32e69"
+    },
+    "hia/platform/worker_proc_arm_source_v1/CONTRACT.md": {
+      "bytes": 10869,
+      "mode": 420,
+      "sha256": "b59093945eb8ad37585f86e8162a34a2cfe80c6f2b9362eaa0f70c56669f1e12"
+    },
+    "hia/platform/worker_proc_arm_source_v1/publish.py": {
+      "bytes": 69342,
+      "mode": 420,
+      "sha256": "06df5b5cf85f075e4fd0771b5d0f56df3ede0039e9a9935a9c7c3040cc7d60b7"
+    },
+    "hia/platform/worker_proc_children_source_v1/CONTRACT.md": {
+      "bytes": 4577,
+      "mode": 420,
+      "sha256": "63adb5900ce7a6968630311307cdf79320176ac57cde8b165857a3e21ee53c1b"
+    },
+    "hia/platform/worker_proc_children_source_v1/arm-source-additions.json": {
+      "bytes": 18106,
+      "mode": 420,
+      "sha256": "dbf59d1416a57a60cd271e97042460251da9ed553fddba5feb5a4816aa6ad961"
+    },
+    "hia/platform/worker_proc_children_source_v1/source-transition.json": {
+      "bytes": 3919,
+      "mode": 420,
+      "sha256": "08a7b71706a616542b65e138c448489ee2db1bd7ccf25467f16ed5db47392a87"
+    },
+    "hia/platform/worker_proc_children_source_v1/source_history.py": {
+      "bytes": 9668,
+      "mode": 420,
+      "sha256": "6fc66f98f1977bb2123824936f3ca1e977f44de605d8814a386c4bc3079a6d0e"
+    },
+    "hia/platform/worker_proc_source_v1/README.md": {
+      "bytes": 5814,
+      "mode": 420,
+      "sha256": "786a6cdc8a21ea47db9c50512906b3bc0a593f231adc59f7ca4fd73bd3785e13"
+    },
+    "hia/platform/worker_proc_source_v1/publish.py": {
+      "bytes": 27626,
+      "mode": 420,
+      "sha256": "9d38a3408e88587c4609b46c1d8e788f636f7c15d2ae32f45ff8a43c4bf836f7"
+    },
+    "hia/tests/node_init_current_test_fixtures.py": {
+      "bytes": 44023,
+      "mode": 420,
+      "sha256": "244570a8d27bfa35c8d49099672367d37e89398d16b5009873e0b9920b0692f1"
+    },
+    "hia/tests/test_node_current_snapshot_qualification.py": {
+      "bytes": 19972,
+      "mode": 420,
+      "sha256": "d6e351c7a0d5292fefb15e442857f48cce5940ad5d11cb43d32d0a4a16c1749a"
+    },
+    "hia/tests/test_node_init_current_test_fixtures.py": {
+      "bytes": 16229,
+      "mode": 420,
+      "sha256": "e33aecde404a4bc5fffa85936b9b649bd28f4a92ceec6e30315994b0f3eebcff"
+    },
+    "hia/tests/test_node_init_marker_validation_qualification.py": {
+      "bytes": 28904,
+      "mode": 420,
+      "sha256": "4c098f73c71e90a440c059a457a3ab593540cc59aa2d1e5063106c500b5d514b"
+    },
+    "hia/tests/test_node_init_path_validation_qualification.py": {
+      "bytes": 30072,
+      "mode": 420,
+      "sha256": "c35c7bd536288f7e2c26a8bfdeb7d1a7fdde2997a3accf745109b7a434349a46"
+    },
+    "hia/tests/test_node_integrated_publication_v3.py": {
+      "bytes": 12254,
+      "mode": 420,
+      "sha256": "3335e67196a984fd4cffd816b542af2aff5e3f6b3486f594d21470d0170563ec"
+    },
+    "hia/tests/test_worker_proc_children_source_history.py": {
+      "bytes": 13965,
+      "mode": 420,
+      "sha256": "377475c688033d8cafdd3ccc8094783b4785db2c662bc38cf684f52c28ce93c6"
+    },
+    "hia/tests/test_worker_proc_source_publication.py": {
+      "bytes": 7037,
+      "mode": 420,
+      "sha256": "25a9382a6c7656dbb9aa5272b78279fbbe185c704961fd01a2958dc413f33456"
+    }
+  },
+  "source_interval_equal": true,
+  "status": "PASS",
+  "stderr": {
+    "bytes": 26439,
+    "sha256": "fda1dd6e171bbfd354a5bfe3a40966f86c6038e9e8fbdaedcb5823536614f406"
+  },
+  "stdout": {
+    "bytes": 130,
+    "sha256": "406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692"
+  },
+  "tests": 125,
+  "timed_out": false,
+  "timeout_seconds": 300
+}

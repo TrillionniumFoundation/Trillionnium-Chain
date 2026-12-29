@@ -1,0 +1,673 @@
+[
+  {
+    "label": "migration134",
+    "job": {
+      "id": "1a2bfe08af6-49c7-10bc5",
+      "host": "pocket4",
+      "idempotency_key": "chain-worker-children-849732-migration134-r1",
+      "request_digest": "a91e062b5fb9b68300ee0d3db5a5f461558cba0174d797687a8bb4c36f83fd5e",
+      "args": [
+        "-c",
+        "python3 -B /home/alex/chain-hia-worker-children-source-849732-migration134.py"
+      ]
+    },
+    "terminal": {
+      "at_unix_ms": 1798515494849,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2bfe08af6-49c7-10bc5",
+      "launch_nonce": "3672e86e3524317a4f79ca2f4fcc89f7",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 694,
+          "stored": 694
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"archive\": {\"bytes\": 1194963, \"path\": \"/home/alex/chain-hia-worker-children-source-849732-migration134-r1/exact-current-files.tar.gz\", \"sha256\": \"f5c597419726213096b36f7c17e61bacc89eef2f55618ceefaf7f2690e7fd605\"}, \"matched\": 134, \"requested\": 134, \"required_head\": \"7579bf2a9191106b502e1d18b4ecc6c103243f6e\", \"required_tree\": \"b47fcd1b0d91e5e50204d40d9da7922b0c345b5f\", \"schema\": \"trnm.task-source-readonly-recovery.v1\", \"source_heads\": {\"/home/alex/chain-hia-bench-849732-source-r1\": \"c27883a1f33f76c5dfde82d4743d051f853a0f67\", \"/home/alex/chain-node-current-849732-source-r1\": \"d48402bf3017f3d683ec403733c221fdede3f6e9\"}, \"source_mutated\": false, \"unmatched\": [], \"unpacked_bytes\": 3257555}\n",
+    "stderr": ""
+  },
+  {
+    "label": "migration134-rog-delivery",
+    "job": {
+      "id": "1a2bfe4d4b5-49c7-10c41",
+      "host": "rog",
+      "idempotency_key": "chain-worker-children-849732-migration134-join-r1",
+      "request_digest": "2dc9c0743929664b53d7c56aad11d94b1148d508289ed9a409f8bbbb43221c78",
+      "args": [
+        "-c",
+        "python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json\np=Path('/home/qian-qi/chain-hia-worker-children-source-849732-migration134')\nparts=[Path(str(p)+'.part0'),Path(str(p)+'.part1')]\nraw=b''.join(x.read_bytes() for x in parts)\nassert len(raw)==1194963 and hashlib.sha256(raw).hexdigest()=='f5c597419726213096b36f7c17e61bacc89eef2f55618ceefaf7f2690e7fd605'\nmanifest=Path(str(p)+'-manifest.json').read_bytes()\nassert hashlib.sha256(manifest).hexdigest()=='c43413417f04822d00dfb171d72ef5b59dfdc26dfb05318c00a007bd75193077'\nout=Path(str(p)+'.tar.gz')\nwith out.open('xb') as f:f.write(raw)\nout.chmod(0o600)\nprint(json.dumps({'archive':str(out),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'manifest':str(p)+'-manifest.json','manifest_sha256':hashlib.sha256(manifest).hexdigest(),'matched':json.loads(manifest)['matched'],'source_mutated':False}))\nPY"
+      ]
+    },
+    "terminal": {
+      "at_unix_ms": 1798515775904,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2bfe4d4b5-49c7-10c41",
+      "launch_nonce": "9cbfa702b08e4300fe3d72f458c2a5d5",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 409,
+          "stored": 409
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"archive\": \"/home/qian-qi/chain-hia-worker-children-source-849732-migration134.tar.gz\", \"bytes\": 1194963, \"sha256\": \"f5c597419726213096b36f7c17e61bacc89eef2f55618ceefaf7f2690e7fd605\", \"manifest\": \"/home/qian-qi/chain-hia-worker-children-source-849732-migration134-manifest.json\", \"manifest_sha256\": \"c43413417f04822d00dfb171d72ef5b59dfdc26dfb05318c00a007bd75193077\", \"matched\": 134, \"source_mutated\": false}\n",
+    "stderr": ""
+  },
+  {
+    "label": "base-recovery-missing-paths",
+    "job": {
+      "id": "1a2bfe69ee8-49c7-10c7d",
+      "host": "pocket4",
+      "idempotency_key": "chain-worker-children-849732-setup-r1",
+      "request_digest": "826401cc13d60cae3807d5b289279942114cf960b0b3d606d7aa04a91649be8c",
+      "args": [
+        "-c",
+        "python3 -B /home/alex/chain-hia-worker-children-source-849732-setup-r1.py"
+      ]
+    },
+    "terminal": {
+      "at_unix_ms": 1798515896104,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 3,
+      "job_id": "1a2bfe69ee8-49c7-10c7d",
+      "launch_nonce": "91e73ade30949c5db8917fbb20218e21",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 68888,
+          "stored": 68888
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  {
+    "label": "preflight-development-branch-refusal",
+    "job": {
+      "id": "1a2bfe9215e-49c7-10cba",
+      "host": "pocket4",
+      "idempotency_key": "chain-worker-children-849732-hydrate-r1",
+      "request_digest": "ea893d4ba19adeaf70b5a8d7f4c7a827061e32b3e29fcb0cbc8d0f2e714cdb35",
+      "args": [
+        "-c",
+        "python3 -B /home/alex/chain-hia-worker-children-source-849732-hydrate-r1.py"
+      ]
+    },
+    "terminal": {
+      "at_unix_ms": 1798516066635,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a2bfe9215e-49c7-10cba",
+      "launch_nonce": "06b10621f9edebf2a3736cceb42d211c",
+      "log_bytes": {
+        "stderr": {
+          "seen": 677,
+          "stored": 677
+        },
+        "stdout": {
+          "seen": 306,
+          "stored": 306
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"command\": [\"git\", \"-c\", \"fetch.negotiationAlgorithm=noop\", \"fetch\", \"--no-tags\", \"--no-write-fetch-head\", \"--filter=blob:none\", \"origin\", \"--stdin\"], \"input_object_count\": 477, \"exit_code\": 0, \"elapsed_seconds\": 7.041187369002728, \"stderr_bytes\": 0, \"stdout_bytes\": 0, \"original_sources_changed\": false}\n",
+    "stderr": "project boundary failed: not an allowed development branch\nTraceback (most recent call last):\n  File \"/home/alex/chain-hia-worker-children-source-849732-hydrate-r1.py\", line 29, in <module>\n    subprocess.run([\"bash\",\"scripts/project-preflight.sh\"],cwd=root,env=env,check=True,timeout=120)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['bash', 'scripts/project-preflight.sh']' returned non-zero exit status 2.\n"
+  },
+  {
+    "label": "recovery-r1-missing-node-v3",
+    "job": {
+      "id": "1a2bfeca259-49c7-10d0b",
+      "host": "pocket4",
+      "idempotency_key": "chain-worker-children-849732-overlay-recover-r1",
+      "request_digest": "15cf37ece50733f4dcb6d8e343017f2e94c1280228475f2cf7624e5beaaaaea1",
+      "args": [
+        "-c",
+        "python3 -B /home/alex/chain-hia-worker-children-source-849732-overlay-recover-r1.py"
+      ]
+    },
+    "terminal": {
+      "at_unix_ms": 1798516304363,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a2bfeca259-49c7-10d0b",
+      "launch_nonce": "6e6df31c6c19603a3d58130ea95a1bb4",
+      "log_bytes": {
+        "stderr": {
+          "seen": 778,
+          "stored": 778
+        },
+        "stdout": {
+          "seen": 1060,
+          "stored": 1060
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 30, \"branch\": \"feature/chain-hia-native\", \"remote_policy_mutated\": false}\n{\"ordinary_source_files\": 106, \"ordinary_zip_sha256\": \"4cdbd1c9db96063dab9cc40c26543a7b357cd0b15abdffbe88615ccb7f0a419c\", \"hydrated_files\": 464}\n{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 30, \"branch\": \"feature/chain-hia-native\", \"remote_policy_mutated\": false}\n{\"command\": [\"python3\", \"-B\", \"/home/alex/chain-hia-worker-children-source-849732-recovery.py\", \"--source-root\", \"/home/alex/chain-hia-worker-children-source-849732-recovery-source-r1\", \"--output\", \"/home/alex/chain-hia-worker-children-source-849732-recovered-r1\", \"--materials-prefix\", \"/home/alex/chain-hia-worker-children-source-849732\"], \"exit_code\": 1, \"elapsed_seconds\": 0.4000968449981883, \"stdout\": {\"bytes\": 155, \"sha256\": \"0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16\"}, \"stderr\": {\"bytes\": 993, \"sha256\": \"c8437e5ac7cdd90987cdd021496b885f950cf43ffa9915bb29f7f021420da5b1\"}}\n",
+    "stderr": "Traceback (most recent call last):\n  File \"/home/alex/chain-hia-worker-children-source-849732-overlay-recover-r1.py\", line 34, in <module>\n    p.check_returncode()\n    ~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/subprocess.py\", line 509, in check_returncode\n    raise CalledProcessError(self.returncode, self.args, self.stdout,\n                             self.stderr)\nsubprocess.CalledProcessError: Command '['python3', '-B', '/home/alex/chain-hia-worker-children-source-849732-recovery.py', '--source-root', '/home/alex/chain-hia-worker-children-source-849732-recovery-source-r1', '--output', '/home/alex/chain-hia-worker-children-source-849732-recovered-r1', '--materials-prefix', '/home/alex/chain-hia-worker-children-source-849732']' returned non-zero exit status 1.\n"
+  },
+  {
+    "label": "recovery-r2-missing-arm-import",
+    "job": {
+      "id": "1a2bfee213d-49c7-10d4f",
+      "host": "pocket4",
+      "idempotency_key": "chain-worker-children-849732-recover-r2",
+      "request_digest": "e0df561a6b3ab5c034a06ce01a070f8ede51229faa7bccfc71b0a9a0f6a96672",
+      "args": [
+        "-c",
+        "python3 -B - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,os,subprocess,time\np=Path('/home/alex/chain-hia-worker-children-source-849732');r=Path(str(p)+'-recovery-source-r1')\nenv=dict(os.environ,GIT_OPTIONAL_LOCKS='0',GIT_NO_LAZY_FETCH='1',GIT_TERMINAL_PROMPT='0',PYTHONDONTWRITEBYTECODE='1')\nrows=[v for v in json.loads(Path(str(p)+'-missing-patch-paths-r1.json').read_bytes()) if not v['physical_exists']]\nsubprocess.run(['bash','scripts/project-preflight.sh'],cwd=r,env=env,check=True,timeout=120)\nsubprocess.run(['git','-c','fetch.negotiationAlgorithm=noop','fetch','--no-tags','--no-write-fetch-head','--filter=blob:none','origin','--stdin'],input=('\\n'.join(x['git_blob'] for x in rows)+'\\n').encode(),cwd=r,env=env,check=True,timeout=120)\nfor v in rows:\n raw=subprocess.run(['git','cat-file','blob',v['git_blob']],cwd=r,env=env,check=True,capture_output=True,timeout=30).stdout\n assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\\0'+raw).hexdigest()==v['git_blob'] and v['mode']=='100644'\n out=r/v['name'];assert not out.exists();out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(raw);out.chmod(0o644)\ncommand=['python3','-B',str(p)+'-recovery.py','--source-root',str(r),'--output',str(p)+'-recovered-r2','--materials-prefix',str(p)]\nt=time.monotonic();q=subprocess.run(command,cwd=r,env=env,capture_output=True,timeout=180)\nPath(str(p)+'-recover-r2.stdout.raw').write_bytes(q.stdout);Path(str(p)+'-recover-r2.stderr.raw').write_bytes(q.stderr)\nresult={'command':command,'exit_code':q.returncode,'elapsed_seconds':time.monotonic()-t,'stdout':{'bytes':len(q.stdout),'sha256':hashlib.sha256(q.stdout).hexdigest()},'stderr':{'bytes':len(q.stderr),'sha256':hashlib.sha256(q.stderr).hexdigest()},'restored_git_blobs':rows}\nPath(str(p)+'-recover-r2.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\\n');print(json.dumps(result),flush=True)\nq.check_returncode()\nPY"
+      ]
+    },
+    "terminal": {
+      "at_unix_ms": 1798516388920,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a2bfee213d-49c7-10d4f",
+      "launch_nonce": "ef8c507b8f91280510e90cd3be583f4a",
+      "log_bytes": {
+        "stderr": {
+          "seen": 663,
+          "stored": 663
+        },
+        "stdout": {
+          "seen": 1320,
+          "stored": 1320
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 30, \"branch\": \"feature/chain-hia-native\", \"remote_policy_mutated\": false}\n{\"command\": [\"python3\", \"-B\", \"/home/alex/chain-hia-worker-children-source-849732-recovery.py\", \"--source-root\", \"/home/alex/chain-hia-worker-children-source-849732-recovery-source-r1\", \"--output\", \"/home/alex/chain-hia-worker-children-source-849732-recovered-r2\", \"--materials-prefix\", \"/home/alex/chain-hia-worker-children-source-849732\"], \"exit_code\": 1, \"elapsed_seconds\": 0.4142139219911769, \"stdout\": {\"bytes\": 155, \"sha256\": \"0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16\"}, \"stderr\": {\"bytes\": 1321, \"sha256\": \"e945135cac1f249a995272b5952c2cc82db7966433d8b22c9053a032a8feb832\"}, \"restored_git_blobs\": [{\"git_blob\": \"2b5a0d75c75f7f0a9669a0c1e87661c3ffdb867e\", \"kind\": \"blob\", \"mode\": \"100644\", \"name\": \"hia/platform/node_integrated_source_v3/README.md\", \"physical_exists\": false}, {\"git_blob\": \"6f8f5e49254aa3164bc74901678a7b44cf724978\", \"kind\": \"blob\", \"mode\": \"100644\", \"name\": \"hia/platform/node_integrated_source_v3/publish.py\", \"physical_exists\": false}, {\"git_blob\": \"6e3681271080e77e5193b53adf8ecaee431b6e8d\", \"kind\": \"blob\", \"mode\": \"100644\", \"name\": \"hia/tests/test_node_integrated_publication_v3.py\", \"physical_exists\": false}]}\n",
+    "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 17, in <module>\n  File \"/usr/lib/python3.14/subprocess.py\", line 509, in check_returncode\n    raise CalledProcessError(self.returncode, self.args, self.stdout,\n                             self.stderr)\nsubprocess.CalledProcessError: Command '['python3', '-B', '/home/alex/chain-hia-worker-children-source-849732-recovery.py', '--source-root', '/home/alex/chain-hia-worker-children-source-849732-recovery-source-r1', '--output', '/home/alex/chain-hia-worker-children-source-849732-recovered-r2', '--materials-prefix', '/home/alex/chain-hia-worker-children-source-849732']' returned non-zero exit status 1.\n"
+  },
+  {
+    "label": "recovery-r3",
+    "job": {
+      "id": "1a2bfef0c19-49c7-10d76",
+      "host": "pocket4",
+      "idempotency_key": "chain-worker-children-849732-controls-setup-r1",
+      "request_digest": "107d1d7a4cd7e985d3bc3e7a79763f8c50b2e1e84f76a2ca1fa2e5761e484c46",
+      "args": [
+        "-c",
+        "python3 -B /home/alex/chain-hia-worker-children-source-849732-controls-setup-r1.py"
+      ]
+    },
+    "terminal": {
+      "at_unix_ms": 1798516466267,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2bfef0c19-49c7-10d76",
+      "launch_nonce": "313c48ec643cc4c5b625c0beb966a391",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 960,
+          "stored": 960
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 30, \"branch\": \"feature/chain-hia-native\", \"remote_policy_mutated\": false}\n{\"missing_dependency_count\": 4297, \"scoped_trees\": [\"hia/platform\", \"hia/tests\", \"trillionnium/crates/trnm-worker-agent/native\", \"trillionnium/crates/trnm-node/native\"]}\n{\"command\": [\"python3\", \"-B\", \"/home/alex/chain-hia-worker-children-source-849732-recovery.py\", \"--source-root\", \"/home/alex/chain-hia-worker-children-source-849732-recovery-source-r1\", \"--output\", \"/home/alex/chain-hia-worker-children-source-849732-recovered-r3\", \"--materials-prefix\", \"/home/alex/chain-hia-worker-children-source-849732\"], \"exit_code\": 0, \"elapsed_seconds\": 1.1603879100002814, \"stdout\": {\"bytes\": 3580, \"sha256\": \"1643e4d0f083cd32f1abf89a2a4b93d50303f22572584337dedd91422ce49369\"}, \"stderr\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"restored_dependencies\": 4297}\n",
+    "stderr": ""
+  },
+  {
+    "label": "apply-reviewed-patch",
+    "job": {
+      "id": "1a2bff023a5-49c7-10da7",
+      "host": "pocket4",
+      "idempotency_key": "chain-worker-children-849732-apply-reviewed-r1",
+      "request_digest": "c6332db18000fad37f6bb68f285a823a96954f8b8042d03506570614b2065140",
+      "args": [
+        "-c",
+        "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast,hashlib,json,os,subprocess\np=Path('/home/alex/chain-hia-worker-children-source-849732');r=Path(str(p)+'-recovery-source-r1');material=Path(str(p)+'-recovered-r3')\nenv=dict(os.environ,GIT_OPTIONAL_LOCKS='0',GIT_NO_LAZY_FETCH='1',GIT_TERMINAL_PROMPT='0',PYTHONDONTWRITEBYTECODE='1')\nsubprocess.run(['bash','scripts/project-preflight.sh'],cwd=r,env=env,check=True,timeout=120)\nm=json.loads((material/'manifest.json').read_bytes());assert len(m['files'])==13 and m['total_source_bytes']==205339\npatch=(material/'source.patch').read_bytes();assert hashlib.sha256(patch).hexdigest()==m['source_patch']['sha256']\nsubprocess.run(['git','apply','--check',str(material/'source.patch')],cwd=r,env=env,check=True,timeout=30)\nsubprocess.run(['git','apply',str(material/'source.patch')],cwd=r,env=env,check=True,timeout=30)\nfor name,want in m['files'].items():\n raw=(r/name).read_bytes();assert {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}==want\npreserved={}\nfor name,sha in [('hia/platform/worker_proc_source_v1/source-transition.json','61f632e3f372e32f141071b0c48054aa870e7443b5f649b6dc78a3a5964ab911'),('hia/platform/worker_proc_source_v1/source_history.py','cedca080b95ebae613b30276c5ad055c376419eaa6d407e008ba03779c891068'),('hia/platform/node_integrated_source_v2/publish.py','615b50616a8c6031f4f8a089211d7c0ba5f19bf439b7ba662df98eb769a9753d')]:\n raw=(r/name).read_bytes();assert hashlib.sha256(raw).hexdigest()==sha;preserved[name]={'bytes':len(raw),'sha256':sha}\nresult={'source_patch':m['source_patch'],'source_files':m['files'],'total_source_bytes':205339,'preserved':preserved,'branch':subprocess.check_output(['git','branch','--show-current'],cwd=r,text=True).strip()}\nPath(str(p)+'-applied-r1.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\\n')\nmethods={}\nfor name in ['test_worker_proc_children_source_history.py','test_worker_proc_arm_source_publication.py','test_worker_proc_source_publication.py','test_node_integrated_publication_v3.py']:\n t=ast.parse((r/'hia/tests'/name).read_text());methods[name]={c.name:[f.name for f in c.body if isinstance(f,(ast.FunctionDef,ast.AsyncFunctionDef)) and f.name.startswith('test_')] for c in t.body if isinstance(c,ast.ClassDef)}\nprint(json.dumps({'applied_source_bytes':205339,'file_count':13,'preserved':preserved,'test_methods':methods},sort_keys=True))\nsubprocess.run(['git','diff','--check','--',*m['files']],cwd=r,env=env,check=True,timeout=30)\nPY"
+      ]
+    },
+    "terminal": {
+      "at_unix_ms": 1798516517392,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2bff023a5-49c7-10da7",
+      "launch_nonce": "9e27671220b2215c21cbeaad9524af16",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 4461,
+          "stored": 4461
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 30, \"branch\": \"feature/chain-hia-native\", \"remote_policy_mutated\": false}\n{\"applied_source_bytes\": 205339, \"file_count\": 13, \"preserved\": {\"hia/platform/node_integrated_source_v2/publish.py\": {\"bytes\": 7847, \"sha256\": \"615b50616a8c6031f4f8a089211d7c0ba5f19bf439b7ba662df98eb769a9753d\"}, \"hia/platform/worker_proc_source_v1/source-transition.json\": {\"bytes\": 5972, \"sha256\": \"61f632e3f372e32f141071b0c48054aa870e7443b5f649b6dc78a3a5964ab911\"}, \"hia/platform/worker_proc_source_v1/source_history.py\": {\"bytes\": 6602, \"sha256\": \"cedca080b95ebae613b30276c5ad055c376419eaa6d407e008ba03779c891068\"}}, \"test_methods\": {\"test_node_integrated_publication_v3.py\": {\"IntegratedPublicationV3\": [\"test_safe_binding_domain_matches_unchanged_historical_renderers\", \"test_exact_upstream_pipe_is_bound_and_old_guard_still_refuses\", \"test_partial_pipe_and_every_node_or_tcp_output_are_refused\", \"test_pipe_requires_all_original_dependencies_and_their_actual_identity\", \"test_forged_pipe_manifest_dependency_is_refused_with_updated_identity\", \"test_pipe_archive_and_binding_cannot_expand_the_admitted_edge\", \"test_pipe_source_interval_mutation_is_refused\", \"test_source_identity_and_path_shapes_remain_strict\", \"test_complete_parent_and_three_current_publication_unions\", \"test_actual_six_archives_bind_the_complete_current_source\", \"test_all_nine_arm_carriers_are_required\", \"test_generated_node_output_cannot_become_a_source\", \"test_children_publication_cannot_be_omitted_or_partial\", \"test_old_producers_and_transition_are_not_weakened\", \"test_output_refusal_precedes_native_execution\"]}, \"test_worker_proc_arm_source_publication.py\": {\"ArmCurrentPublication\": [\"test_canonical_source_names\", \"test_duplicate_json_keys_refuse_at_any_depth\", \"test_fresh_external_output_and_lexical_parent_refusal\", \"test_output_inside_source_and_symlink_parent_refuse\", \"test_source_hardlinks_and_symlinks_refuse\", \"test_exact_original_archive_and_co_mutation_refusal\", \"test_all_nine_fixed_archives_reject_co_mutated_baselines\", \"test_installation_failure_restores_complete_thirty_file_roster\", \"test_exact_hex_encoding_and_manifest_encoding_identity\", \"test_real_source_unions_reject_deleted_rows_and_regenerated_bindings\", \"test_final_validation_failure_rolls_back_all_thirty_outputs\", \"test_rollback_restores_other_outputs_after_deleted_replaced_or_chmod_conflict\", \"test_timeout_reaps_descendant_that_ignores_sigterm\", \"test_exact_nine_legacy_reports_and_nine_carriers_thirty_outputs\", \"test_fixed_snapshot_layout_roundtrip_and_all_payloads\", \"test_snapshot_layout_refuses_mutated_headers_padding_payload_and_extent\", \"test_real_command_retains_failure_streams\", \"test_real_owned_timeout_is_reaped_and_retained\"]}, \"test_worker_proc_children_source_history.py\": {\"WorkerProcChildrenSourceHistory\": [\"test_actual_two_stage_git_roundtrip_and_exact_hunk_rosters\", \"test_unchanged_legacy_validator_still_refuses_physical_children\", \"test_temporary_identity_view_keeps_physical_source_and_head_unchanged\", \"test_unreviewed_current_owner_bytes_refuse\", \"test_changed_contracts_validator_and_original_publishers_refuse\", \"test_actual_predecessor_tree_and_ancestry_are_required\", \"test_actual_intermediate_git_blobs_cannot_be_substituted\", \"test_co_mutated_chain_or_reordered_stages_cannot_gain_admission\", \"test_intermediate_source_and_unknown_paths_are_not_current_children\", \"test_owner_mode_changes_and_linked_source_are_refused\", \"test_physical_source_interval_change_is_refused\", \"test_successor_proof_keeps_both_frozen_contracts_and_execution_scope\", \"test_x64_new_namespace_preserves_original_identity_proof\", \"test_x64_requires_both_ordinary_publications_before_original_production\", \"test_each_arm_addition_set_preserves_all_original_roster_pins\", \"test_arm_addition_contract_cannot_rebind_old_rosters\"]}, \"test_worker_proc_source_publication.py\": {\"WorkerProcSourcePublication\": [\"test_exact_current_and_actual_parent_roundtrip\", \"test_unrelated_current_bytes_are_not_projected\", \"test_literal_offsets_and_hunk_roster_fail_closed\", \"test_unknown_inverse_and_duplicate_json_key_refused\", \"test_changed_contract_or_original_entrypoint_is_refused\", \"test_complete_current_eighteen_carrier_publication\", \"test_parent_physical_binding_roundtrip\", \"test_changed_native_archive_does_not_gain_admission\", \"test_native_outputs_cannot_become_source_inputs\", \"test_invalid_output_is_refused_before_any_producer\"]}}}\n",
+    "stderr": ""
+  },
+  {
+    "label": "controls-r1-missing-inherited-sparse-flags",
+    "job": {
+      "id": "1a2bff0da2f-49c7-10dca",
+      "host": "pocket4",
+      "idempotency_key": "chain-worker-children-849732-qualify-r1",
+      "request_digest": "9aebd45ade249eb2f0a996010b6254f7e015960f1aa3191e450e3540eb170222",
+      "args": [
+        "-c",
+        "python3 -B /home/alex/chain-hia-worker-children-source-849732-qualify-r1.py"
+      ]
+    },
+    "terminal": {
+      "at_unix_ms": 1798516567376,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a2bff0da2f-49c7-10dca",
+      "launch_nonce": "501103783db18eef19352cd51cfae8c1",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 2100,
+          "stored": 2100
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"command\": [\"bash\", \"scripts/project-preflight.sh\"], \"exit_code\": 0, \"elapsed_seconds\": 0.061803404008969665, \"stdout\": {\"bytes\": 155, \"sha256\": \"0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16\"}, \"stderr\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}}\n{\"command\": [\"python3\", \"-B\", \"-m\", \"unittest\", \"-v\", \"hia.tests.test_worker_proc_children_source_history\", \"hia.tests.test_worker_proc_arm_source_publication\", \"hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_exact_current_and_actual_parent_roundtrip\", \"hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_unrelated_current_bytes_are_not_projected\", \"hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_literal_offsets_and_hunk_roster_fail_closed\", \"hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_unknown_inverse_and_duplicate_json_key_refused\", \"hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_changed_contract_or_original_entrypoint_is_refused\", \"hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_all_nine_arm_carriers_are_required\", \"hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_generated_node_output_cannot_become_a_source\", \"hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_children_publication_cannot_be_omitted_or_partial\", \"hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_old_producers_and_transition_are_not_weakened\", \"hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_output_refusal_precedes_native_execution\"], \"exit_code\": 1, \"elapsed_seconds\": 4.080367996008135, \"stdout\": {\"bytes\": 130, \"sha256\": \"406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692\"}, \"stderr\": {\"bytes\": 9942, \"sha256\": \"9af3e4e9fa8f692b19a01a531049de8bb7ec036575aa47ef823fb3f5d219f692\"}, \"tests_run\": 44, \"unittest_seconds\": 3.633}\n{\"result\": \"FAIL\", \"source_interval_unchanged\": true, \"tests_run\": 44}\n",
+    "stderr": ""
+  },
+  {
+    "label": "ast-preservation",
+    "job": {
+      "id": "1a2bff12964-49c7-10dda",
+      "host": "pocket4",
+      "idempotency_key": "chain-worker-children-849732-preservation-r1",
+      "request_digest": "351bc108062858957876dfb39bd13cbcc5dd6ae287bc539b88e6fd1a05df8d3e",
+      "args": [
+        "-c",
+        "python3 -B - <<'PY'\nfrom pathlib import Path\nimport ast,hashlib,json,os,subprocess\np=Path('/home/alex/chain-hia-worker-children-source-849732');r=Path(str(p)+'-recovery-source-r1')\nenv=dict(os.environ,GIT_OPTIONAL_LOCKS='0',GIT_NO_LAZY_FETCH='1',GIT_TERMINAL_PROMPT='0',PYTHONDONTWRITEBYTECODE='1')\nchecks={'hia/platform/worker_proc_source_v1/publish.py':['output_names','physical_producer','run_command','PHYSICAL','V61'],'hia/platform/worker_proc_arm_source_v1/publish.py':['native_reports','additional_products','ARCHIVES','ENCODINGS','SOURCE_ROSTERS','OUTPUTS','ORDER','PROFILES','REPORTS'],'hia/platform/node_integrated_source_v3/publish.py':['build']}\ndef nodes(raw):\n out={}\n for n in ast.parse(raw).body:\n  if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)):out[n.name]=ast.dump(n,include_attributes=False)\n  elif isinstance(n,ast.Assign):\n   for t in n.targets:\n    if isinstance(t,ast.Name):out[t.id]=ast.dump(n,include_attributes=False)\n return out\nresult={}\nfor name,required in checks.items():\n before=subprocess.run(['git','show','c27883a1f33f76c5dfde82d4743d051f853a0f67:'+name],cwd=r,env=env,check=True,capture_output=True,timeout=30).stdout\n after=(r/name).read_bytes();a,b=nodes(before),nodes(after)\n for key in required:assert key in a and key in b and a[key]==b[key],(name,key)\n result[name]={'preserved_ast_items':required,'modified_ast_items':sorted(k for k in a.keys()&b.keys() if a[k]!=b[k]),'before_sha256':hashlib.sha256(before).hexdigest(),'after_sha256':hashlib.sha256(after).hexdigest()}\nreport={'schema':'trnm.worker-proc-children-source-preservation.v1','result':'PASS','comparison_commit':'c27883a1f33f76c5dfde82d4743d051f853a0f67','checks':result}\nPath(str(p)+'-preservation-r1.json').write_text(json.dumps(report,sort_keys=True,indent=2)+'\\n');print(json.dumps(report,sort_keys=True))\nPY"
+      ]
+    },
+    "terminal": {
+      "at_unix_ms": 1798516583610,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2bff12964-49c7-10dda",
+      "launch_nonce": "78a89898b8685aeccb9fdde233952efa",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1397,
+          "stored": 1397
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"checks\": {\"hia/platform/node_integrated_source_v3/publish.py\": {\"after_sha256\": \"42e61620cc2a89264f70f34bd5fa4a98b6c0ea628ee4c8b5d342d3e263f32e69\", \"before_sha256\": \"a4e87f18e6f655033d6aea2e075dae7e6f9c5e1a9a76fe6977ef007e1c42190f\", \"modified_ast_items\": [\"ADDITIONAL\", \"pipe_upstream\", \"source_names\"], \"preserved_ast_items\": [\"build\"]}, \"hia/platform/worker_proc_arm_source_v1/publish.py\": {\"after_sha256\": \"06df5b5cf85f075e4fd0771b5d0f56df3ede0039e9a9935a9c7c3040cc7d60b7\", \"before_sha256\": \"7af74076f3f280a626b0ab6d146ec48b4fe609e40a8cbd5af2ce60dec8df8c9d\", \"modified_ast_items\": [\"FIELD\", \"build\", \"check_source_roster\", \"physical_inputs\", \"rebind\", \"verify_existing\"], \"preserved_ast_items\": [\"native_reports\", \"additional_products\", \"ARCHIVES\", \"ENCODINGS\", \"SOURCE_ROSTERS\", \"OUTPUTS\", \"ORDER\", \"PROFILES\", \"REPORTS\"]}, \"hia/platform/worker_proc_source_v1/publish.py\": {\"after_sha256\": \"9d38a3408e88587c4609b46c1d8e788f636f7c15d2ae32f45ff8a43c4bf836f7\", \"before_sha256\": \"ccac41d5dc6ec911981d854bd44326010d3d4536b539134598da55daba799a75\", \"modified_ast_items\": [\"EXTRA\", \"assemble_retained\", \"build\", \"rebound\", \"snapshot\", \"verify_existing\"], \"preserved_ast_items\": [\"output_names\", \"physical_producer\", \"run_command\", \"PHYSICAL\", \"V61\"]}}, \"comparison_commit\": \"c27883a1f33f76c5dfde82d4743d051f853a0f67\", \"result\": \"PASS\", \"schema\": \"trnm.worker-proc-children-source-preservation.v1\"}\n",
+    "stderr": ""
+  },
+  {
+    "label": "source-sparse-diagnosis",
+    "job": {
+      "id": "1a2bff2a265-49c7-10e30",
+      "host": "pocket4",
+      "idempotency_key": "chain-worker-children-849732-sparse-diagnosis-r1",
+      "request_digest": "befd11b4a039fe805131a629808ed88d48de3f9ee9a2469b481bb496d5fcc26d",
+      "args": [
+        "-c",
+        "python3 -B - <<'PY'\nfrom pathlib import Path\nimport json,os,subprocess\np=Path('/home/alex/chain-hia-worker-children-source-849732');r=Path(str(p)+'-recovery-source-r1');b=Path('/home/alex/chain-hia-bench-849732-source-r1')\nenv=dict(os.environ,GIT_OPTIONAL_LOCKS='0',GIT_NO_LAZY_FETCH='1',GIT_TERMINAL_PROMPT='0')\ndef git(root,*args):return subprocess.run(['git',*args],cwd=root,env=env,check=True,capture_output=True,timeout=60).stdout\nassert git(b,'rev-parse','HEAD').decode().strip()=='c27883a1f33f76c5dfde82d4743d051f853a0f67'\nflags={part[2:].decode():part[:1].decode() for part in git(b,'ls-files','-t','-z').split(b'\\0') if part}\nrows=[]\nfor x in git(r,'ls-files','--stage','-z').split(b'\\0'):\n if not x:continue\n meta,name=x.split(b'\\t',1);mode,oid,stage=meta.decode().split();name=name.decode();assert stage=='0'\n if not (r/name).exists():rows.append({'path':name,'mode':mode,'git_blob':oid,'inherited_source_flag':flags.get(name)})\nreport={'schema':'trnm.private-checkout-inherited-sparse-diagnosis.v1','current_head':git(r,'rev-parse','HEAD').decode().strip(),'source_checkout':str(b),'source_skip_count':sum(v=='S' for v in flags.values()),'missing_count':len(rows),'missing_inherited_sparse_count':sum(v['inherited_source_flag']=='S' for v in rows),'missing_not_inherited_sparse':[x for x in rows if x['inherited_source_flag']!='S'],'all_missing':rows}\nPath(str(p)+'-sparse-diagnosis-r1.json').write_text(json.dumps(report,sort_keys=True,indent=2)+'\\n');print(json.dumps({k:v for k,v in report.items() if k!='all_missing'},sort_keys=True))\nPY"
+      ]
+    },
+    "terminal": {
+      "at_unix_ms": 1798516680875,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2bff2a265-49c7-10e30",
+      "launch_nonce": "4b28bc0da830a4416be11557d743a54f",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 80779,
+          "stored": 80779
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  {
+    "label": "environment-write-tree-refusal",
+    "job": {
+      "id": "1a2bff3cd06-49c7-10e6e",
+      "host": "pocket4",
+      "idempotency_key": "chain-worker-children-849732-inherited-sparse-and-qualify-r2",
+      "request_digest": "d286205385f091c88704bc20721b7f46d251533a91f9b3831711c2110657efb1",
+      "args": [
+        "-c",
+        "python3 -B - <<'PY'\nimport subprocess\nsubprocess.run(['python3','-B','/home/alex/chain-hia-worker-children-source-849732-restore-inherited-sparse-r1.py'],check=True)\nsubprocess.run(['python3','-B','/home/alex/chain-hia-worker-children-source-849732-qualify-r2.py'],check=True)\nPY"
+      ]
+    },
+    "terminal": {
+      "at_unix_ms": 1798516759240,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a2bff3cd06-49c7-10e6e",
+      "launch_nonce": "dd4d978613681838fd20d20d7efdb8ba",
+      "log_bytes": {
+        "stderr": {
+          "seen": 1278,
+          "stored": 1278
+        },
+        "stdout": {
+          "seen": 155,
+          "stored": 155
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 30, \"branch\": \"feature/chain-hia-native\", \"remote_policy_mutated\": false}\n",
+    "stderr": "Traceback (most recent call last):\n  File \"/home/alex/chain-hia-worker-children-source-849732-restore-inherited-sparse-r1.py\", line 11, in <module>\n    assert git(root,\"write-tree\").decode().strip()==want_tree\n           ~~~^^^^^^^^^^^^^^^^^^^\n  File \"/home/alex/chain-hia-worker-children-source-849732-restore-inherited-sparse-r1.py\", line 7, in git\n    return subprocess.run([\"git\",*args],cwd=where,env=env,input=input,check=True,capture_output=True,timeout=120).stdout\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['git', 'write-tree']' returned non-zero exit status 128.\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n  File \"/usr/lib/python3.14/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['python3', '-B', '/home/alex/chain-hia-worker-children-source-849732-restore-inherited-sparse-r1.py']' returned non-zero exit status 1.\n"
+  },
+  {
+    "label": "controls-r2-pass",
+    "job": {
+      "id": "1a2bff4b104-49c7-10eb1",
+      "host": "pocket4",
+      "idempotency_key": "chain-worker-children-849732-restored-index-qualify-r2",
+      "request_digest": "4d7772aefda5bf1d0167661bad8d544b6fe1e96f30ae528285476169c8ac05da",
+      "args": [
+        "-c",
+        "python3 -B - <<'PY'\nfrom pathlib import Path\nimport subprocess,json,os\np=Path('/home/alex/chain-hia-worker-children-source-849732')\nr=Path(str(p)+'-recovery-source-r1')\nenv=dict(os.environ,GIT_NO_LAZY_FETCH='1',GIT_OPTIONAL_LOCKS='0',GIT_TERMINAL_PROMPT='0')\nq=subprocess.run(['git','write-tree'],cwd=r,env=env,capture_output=True,timeout=30)\nPath(str(p)+'-write-tree-missing-object.stderr.raw').write_bytes(q.stderr)\nPath(str(p)+'-write-tree-missing-object.json').write_text(json.dumps({'exit_code':q.returncode,'stderr':q.stderr.decode(errors='replace'),'only_private_environment_check':True},sort_keys=True,indent=2)+'\\n')\nprint(json.dumps({'write_tree_exit':q.returncode,'stderr':q.stderr.decode(errors='replace')}),flush=True)\nsubprocess.run(['python3','-B',str(p)+'-restore-inherited-sparse-r2.py'],check=True)\nsubprocess.run(['python3','-B',str(p)+'-qualify-r2.py'],check=True)\nPY"
+      ]
+    },
+    "terminal": {
+      "at_unix_ms": 1798516826047,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2bff4b104-49c7-10eb1",
+      "launch_nonce": "caaaa3ff8fe39ae6167ee203816e72b5",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 4267,
+          "stored": 4267
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"write_tree_exit\": 128, \"stderr\": \"warning: lazy fetching disabled; some objects may not be available\\nfatal: could not fetch 2148e91174f7b80ee88b60a193be8dd2648ec519 from promisor remote\\n\"}\n{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 30, \"branch\": \"feature/chain-hia-native\", \"remote_policy_mutated\": false}\n{\"backup\": {\"path\": \"/home/alex/chain-hia-worker-children-source-849732-index-before-inherited-sparse-r2\", \"sha256\": \"f6adf4934f8cccaf1b688fe5061dadee18bfa92fddb1194ee76a2705b939e9ea\"}, \"head\": \"c27883a1f33f76c5dfde82d4743d051f853a0f67\", \"index_entries_sha256\": \"59c84ce63e2d3bd8a09633ee36b03d0b84fc6b90d9fd160dc82805cb759c460d\", \"index_tree_after\": \"42bd9e0f56f2ca832bf68b1794f1e4f9a5a28e50\", \"index_tree_before\": \"42bd9e0f56f2ca832bf68b1794f1e4f9a5a28e50\", \"inherited_sparse_count\": 48389, \"inherited_sparse_source\": \"/home/alex/chain-hia-bench-849732-source-r1\", \"new_sparse_exclusions\": 0, \"other_checkouts_changed\": false, \"restored_original_non_sparse_count\": 489, \"schema\": \"trnm.private-checkout-inherited-sparse-restoration.v1\", \"source_or_test_code_changed\": false}\n{\"command\": [\"bash\", \"scripts/project-preflight.sh\"], \"exit_code\": 0, \"elapsed_seconds\": 0.06495909101795405, \"stdout\": {\"bytes\": 155, \"sha256\": \"0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16\"}, \"stderr\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}}\n{\"command\": [\"python3\", \"-B\", \"-m\", \"unittest\", \"-v\", \"hia.tests.test_worker_proc_children_source_history\", \"hia.tests.test_worker_proc_arm_source_publication\", \"hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_exact_current_and_actual_parent_roundtrip\", \"hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_unrelated_current_bytes_are_not_projected\", \"hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_literal_offsets_and_hunk_roster_fail_closed\", \"hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_unknown_inverse_and_duplicate_json_key_refused\", \"hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_changed_contract_or_original_entrypoint_is_refused\", \"hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_all_nine_arm_carriers_are_required\", \"hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_generated_node_output_cannot_become_a_source\", \"hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_children_publication_cannot_be_omitted_or_partial\", \"hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_old_producers_and_transition_are_not_weakened\", \"hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_output_refusal_precedes_native_execution\"], \"exit_code\": 0, \"elapsed_seconds\": 7.233412095025415, \"stdout\": {\"bytes\": 130, \"sha256\": \"406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692\"}, \"stderr\": {\"bytes\": 8713, \"sha256\": \"64460dee02925e26e22daf16675073ef402c6efd9f0aeea1e826f3bc2ce6375f\"}, \"tests_run\": 44, \"unittest_seconds\": 6.781}\n{\"command\": [\"git\", \"diff\", \"--check\", \"--\", \"hia/platform/node_integrated_source_v3/README.md\", \"hia/platform/node_integrated_source_v3/publish.py\", \"hia/platform/worker_proc_arm_source_v1/CONTRACT.md\", \"hia/platform/worker_proc_arm_source_v1/publish.py\", \"hia/platform/worker_proc_children_source_v1/CONTRACT.md\", \"hia/platform/worker_proc_children_source_v1/arm-source-additions.json\", \"hia/platform/worker_proc_children_source_v1/source-transition.json\", \"hia/platform/worker_proc_children_source_v1/source_history.py\", \"hia/platform/worker_proc_source_v1/README.md\", \"hia/platform/worker_proc_source_v1/publish.py\", \"hia/tests/test_node_integrated_publication_v3.py\", \"hia/tests/test_worker_proc_children_source_history.py\", \"hia/tests/test_worker_proc_source_publication.py\"], \"exit_code\": 0, \"elapsed_seconds\": 0.015997359005268663, \"stdout\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"stderr\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}}\n{\"result\": \"PASS\", \"source_interval_unchanged\": true, \"tests_run\": 44}\n",
+    "stderr": ""
+  }
+]

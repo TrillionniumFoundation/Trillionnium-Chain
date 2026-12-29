@@ -1,0 +1,70 @@
+{
+  "complete_previous_controller_restored_by_one_exact_environment_line": true,
+  "complete_previous_twelve_test_sources_retained": true,
+  "current_native_qualification_not_yet_run": true,
+  "files": [
+    {
+      "before": {
+        "bytes": 103819,
+        "sha256": "92995e4bb352bee1539d4948e608c80992b3e7c692dc5ee64df36471ea01b696"
+      },
+      "bytes": 103847,
+      "complete_inverse_verified": true,
+      "mode": 420,
+      "path": "hia/platform/node_current_snapshot_v1/qualification_controller.py",
+      "sha256": "9279764b6f3bcd4f9acb7ff2dabb80025ae27cb788c550784e8285bd48463cd5"
+    },
+    {
+      "before": {
+        "bytes": 17244,
+        "sha256": "9116c61f7cc2953f9e4cc459a8f9562cf3fee121cb76dd80c67210ecf5dc661d"
+      },
+      "bytes": 19972,
+      "complete_inverse_verified": true,
+      "mode": 420,
+      "path": "hia/tests/test_node_current_snapshot_qualification.py",
+      "sha256": "d6e351c7a0d5292fefb15e442857f48cce5940ad5d11cb43d32d0a4a16c1749a"
+    }
+  ],
+  "historical_52_tests_not_rerun_for_this_pure_change": true,
+  "old_4fa_product_modules_and_pins_unchanged": true,
+  "preflight_job": "ai395:1a2c040c24e-49c7-11e36",
+  "preflight_result": "PASS",
+  "retained_44_plus_20_command_bodies_and_roster_unchanged": true,
+  "retained_historical_52_tests_unchanged": true,
+  "schema": "trnm.node-current-controller.git-object-read-fix.v1",
+  "status": "PASS",
+  "tests": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_node_current_snapshot_qualification"
+    ],
+    "cwd": "/home/qq/chain-node-successor-recovery-849732-source-r1",
+    "elapsed_seconds": 0.5632834690040909,
+    "errors": 0,
+    "failed": 0,
+    "native_execution_claim": false,
+    "passed": 13,
+    "returncode": 0,
+    "skipped": 0,
+    "source_interval_unchanged": true,
+    "sources": {
+      "hia/platform/node_current_snapshot_v1/qualification_controller.py": {
+        "bytes": 103847,
+        "mode": 420,
+        "sha256": "9279764b6f3bcd4f9acb7ff2dabb80025ae27cb788c550784e8285bd48463cd5"
+      },
+      "hia/tests/test_node_current_snapshot_qualification.py": {
+        "bytes": 19972,
+        "mode": 420,
+        "sha256": "d6e351c7a0d5292fefb15e442857f48cce5940ad5d11cb43d32d0a4a16c1749a"
+      }
+    },
+    "whole_node_qualified": false
+  },
+  "whole_node_qualified": false
+}

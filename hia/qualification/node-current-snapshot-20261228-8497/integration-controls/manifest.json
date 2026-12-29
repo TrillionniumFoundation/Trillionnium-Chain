@@ -1,0 +1,66 @@
+{
+  "schema": "trnm.current-worker-node.integration-controls.v1",
+  "base": "fab5b33ef9aebc5e76d6753523a9bc1364f1d282",
+  "actual_preproduction_controls_passed": 68,
+  "initial_combined_run": {
+    "tests_run": 72,
+    "errors": 26,
+    "all_streams_retained": true
+  },
+  "full_native_publication_controls": "retained for actual fresh18/9/6 output; original stale-source refusal remains active",
+  "historical_marker_and_path_suites": "initial full-suite failures retained; explicit fixture repair is in progress",
+  "files": [
+    {
+      "path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/worker-node-combined-controls-r1/result.json",
+      "bytes": 4452,
+      "sha256": "ad04a252f72ba5dadb241cc6e0c7ab18938269f079d107dafa1f31c4bea73776"
+    },
+    {
+      "path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/worker-node-combined-controls-r1/stdout.raw",
+      "bytes": 130,
+      "sha256": "406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692"
+    },
+    {
+      "path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/worker-node-combined-controls-r1/stderr.raw",
+      "bytes": 65632,
+      "sha256": "441cd91e8e5a2f839234912993da7cb9f496c52dcb4033518230cfe6dfbdbd4f"
+    },
+    {
+      "path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/worker-source-controls-after-hydration-r2/result.json",
+      "bytes": 708,
+      "sha256": "543209736b69f9ca69aec06d606c81ff1f6aa1ebd7f8140178965abe32588a12"
+    },
+    {
+      "path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/worker-source-controls-after-hydration-r2/stdout.raw",
+      "bytes": 130,
+      "sha256": "406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692"
+    },
+    {
+      "path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/worker-source-controls-after-hydration-r2/stderr.raw",
+      "bytes": 33236,
+      "sha256": "d44affb4430f6648af17ea488cdd5f41533986a972cc3e58dcca725ea5bfd617"
+    },
+    {
+      "path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/worker-node-preproduction-controls-r3/result.json",
+      "bytes": 5074,
+      "sha256": "dcc28b4ff9afda0b020cdf866048baf63d4f4f2732bb43d5ac33ff0870d4ba24"
+    },
+    {
+      "path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/worker-node-preproduction-controls-r3/stdout.raw",
+      "bytes": 130,
+      "sha256": "406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692"
+    },
+    {
+      "path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/worker-node-preproduction-controls-r3/stderr.raw",
+      "bytes": 13812,
+      "sha256": "d6657f8f04b3eb8fec7bda5321a20be8914d3ca61025adc7091c953ff006b4de"
+    },
+    {
+      "path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/legacy-object-and-v61-hydration.json",
+      "bytes": 2357,
+      "sha256": "4cc26af57d47f98dff2a807a0c71715079c0c4c79384de7d4b43f05ec54ab63e"
+    }
+  ],
+  "native_execution_qualified": false,
+  "whole_chain_native": false
+}

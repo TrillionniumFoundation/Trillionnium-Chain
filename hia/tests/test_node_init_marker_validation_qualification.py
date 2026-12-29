@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 PLATFORM = ROOT / "hia/platform/node_init_marker_validation_v1"
-from hia.tests import node_init_test_fixtures as fixtures
+from hia.tests import node_init_current_test_fixtures as fixtures
 _HELPERS = fixtures.private_modules(ROOT, 17)
 elf = _HELPERS["node_init_elf"]
 common = _HELPERS["qualification_common"]
@@ -483,5 +483,7 @@ class NodeMarkerArtifactOutputIsolationTests(unittest.TestCase):
     def test_artifact_from_another_build_role_is_refused(self):
         fixtures.assert_artifact_role_escape(self, ROOT, 17)
 
+
+fixtures.install_private_fixture(globals(), 17)
 if __name__ == "__main__":
     unittest.main()

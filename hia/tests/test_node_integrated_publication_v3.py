@@ -146,14 +146,17 @@ class IntegratedPublicationV3(unittest.TestCase):
                 self.assertEqual(binding, publish.render(group, validator, raw, sources))
         self.assertEqual(members, 49)
 
-    def controlled_source_names(self, *, arm_count=9, parent=()):
+    def controlled_source_names(self, *, arm_count=9, children_count=2, parent=()):
         arm = importlib.import_module("hia.platform.worker_proc_arm_source_v1.publish")
         worker = {"sources": {"worker.py": {}}, "outputs": {f"x64-{i}": {} for i in range(56)}}
         proc = {"sources": {"proc.py": {}}, "outputs": {"proc.manifest": {}, "proc.hex": {}}}
+        children = {"sources": {"children.py": {}},
+                    "outputs": {f"children-{i}": {} for i in range(children_count)}}
         actual_arm = {"sources": {"arm.py": {}}, "outputs": {f"arm-{i}.hex": {} for i in range(arm_count)}}
         with patch.object(publish.predecessor, "source_names", return_value=parent), \
                 patch.object(publish.worker, "verify_existing", return_value=worker), \
                 patch.object(publish.proc, "verify_existing", return_value=proc), \
+                patch.object(publish.children, "verify_existing", return_value=children), \
                 patch.object(arm, "verify_existing", return_value=actual_arm):
             return publish.source_names()
 
@@ -168,8 +171,14 @@ class IntegratedPublicationV3(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cannot bind itself"):
             self.controlled_source_names(parent=(name,))
 
+    def test_children_publication_cannot_be_omitted_or_partial(self):
+        self.assertIn("children.py", self.controlled_source_names())
+        for count in (0, 1, 3):
+            with self.subTest(outputs=count), self.assertRaisesRegex(ValueError, "ordinary children"):
+                self.controlled_source_names(children_count=count)
+
     def test_old_producers_and_transition_are_not_weakened(self):
-        value = publish.worker.history.contract()
+        value = publish.worker.history.contract()["identity"]
         self.assertEqual(value["parent_commit"], "350b9d52cbe33ebdfe728065b0b261e37e7850a3")
         self.assertEqual(len(value["original_publishers"]), 10)
         for name in ("hia/platform/node_integrated_source_v1/publish.py",

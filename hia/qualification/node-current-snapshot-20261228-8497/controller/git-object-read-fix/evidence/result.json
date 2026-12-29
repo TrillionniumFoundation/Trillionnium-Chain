@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_node_current_snapshot_qualification"
+  ],
+  "cwd": "/home/qq/chain-node-successor-recovery-849732-source-r1",
+  "elapsed_seconds": 0.5632834690040909,
+  "native_execution_claim": false,
+  "returncode": 0,
+  "source_interval_unchanged": true,
+  "sources": {
+    "hia/platform/node_current_snapshot_v1/qualification_controller.py": {
+      "bytes": 103847,
+      "mode": 420,
+      "sha256": "9279764b6f3bcd4f9acb7ff2dabb80025ae27cb788c550784e8285bd48463cd5"
+    },
+    "hia/tests/test_node_current_snapshot_qualification.py": {
+      "bytes": 19972,
+      "mode": 420,
+      "sha256": "d6e351c7a0d5292fefb15e442857f48cce5940ad5d11cb43d32d0a4a16c1749a"
+    }
+  },
+  "whole_node_qualified": false
+}

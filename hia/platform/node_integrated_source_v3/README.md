@@ -3,9 +3,23 @@
 This successor invokes the six retained Node native producers against the
 complete physical source following ordinary Worker proc integration. It
 preserves the full `node_integrated_source_v2` input roster, then binds the
-verified 18-carrier x64 Worker publication, the two-file ordinary proc
-publication, and all nine retained ARM native carriers. Their actual source
+verified 18-carrier x64 Worker publication, both two-file ordinary identity and
+children publications, and all nine retained ARM native carriers. Their actual source
 unions and output identities enter the Node source map.
+
+The children publication must supply both outputs with all 32 source inputs.
+The x64 and ARM publications must carry the explicit
+[two-stage children source proof](../worker_proc_children_source_v1/CONTRACT.md).
+Their original producers, source rosters and native execution requirements
+remain authoritative. The unchanged v2 producer is not modified by this
+continuation.
+
+The independent current-snapshot qualification controller, its README and
+its tests, plus the current initialization fixture and fixture controls, are
+explicit source inputs to this v3 publication. The source map
+binds the controller that will inspect these exact six archives and 49 members.
+The existing Node/TCP output-cycle controls and complete original publication
+suite remain required. Stale upstream source bindings refuse publication.
 
 The nine ARM carriers are counted from actual native archive publications.
 The older seven-carrier publisher's nine qualification reports do not satisfy

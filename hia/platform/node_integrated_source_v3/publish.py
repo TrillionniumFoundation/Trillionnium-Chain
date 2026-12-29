@@ -13,12 +13,18 @@ from hia.platform.mempool_durable_node_v1 import publish as durable
 from hia.platform.node_integrated_source_v2 import publish as predecessor
 from hia.platform.worker_proc_source_v1 import publish as worker
 from hia.platform.worker_proc_identity_consumer_v1 import publish as proc
+from hia.platform.worker_proc_children_consumer_v1 import publish as children
 
 ROOT = prior.ROOT
 PREFIX = "hia/platform/node_integrated_source_v3/"
 SELF = PREFIX + "publish.py"
 ADDITIONAL = (
     SELF, PREFIX + "README.md", "hia/tests/test_node_integrated_publication_v3.py",
+    "hia/platform/node_current_snapshot_v1/qualification_controller.py",
+    "hia/platform/node_current_snapshot_v1/README.md",
+    "hia/tests/test_node_current_snapshot_qualification.py",
+    "hia/tests/node_init_current_test_fixtures.py",
+    "hia/tests/test_node_init_current_test_fixtures.py",
     *worker.EXTRA,
 )
 PIPE_PREFIX = "trillionnium/crates/trnm-worker-agent/"
@@ -46,11 +52,14 @@ def source_names(root=ROOT):
     arm = importlib.import_module("hia.platform.worker_proc_arm_source_v1.publish")
     durable.require(Path(arm.__file__).resolve() == root / "hia/platform/worker_proc_arm_source_v1/publish.py",
                     "ARM successor imported outside this source checkout")
-    publications = (worker.verify_existing(root), proc.verify_existing(root), arm.verify_existing(root))
+    publications = (worker.verify_existing(root), proc.verify_existing(root), arm.verify_existing(root),
+                    children.verify_existing(root))
     durable.require(len(publications[0]["outputs"]) == 56 and len(publications[1]["outputs"]) == 2,
                     "eighteen retained x64 carriers and the new proc publication required")
     durable.require(len([name for name in publications[2]["outputs"] if name.endswith(".hex")]) == 9,
                     "all nine retained ARM native carriers required")
+    durable.require(len(publications[3]["outputs"]) == 2,
+                    "complete ordinary children source-bound publication required")
     for publication in publications:
         durable.require(publication["sources"] and publication["outputs"], "complete current publication inputs required")
         names.update(publication["sources"])
@@ -76,7 +85,7 @@ def pipe_upstream(sources):
                     "upstream pipe source dependency roster differs")
     history = worker.history.contract()
     captured = {name: pipe.read(ROOT / name) for name in PIPE_INPUTS + PIPE_OUTPUTS}
-    durable.require(durable.identity(captured[producer][0]) == history["original_publishers"][producer],
+    durable.require(durable.identity(captured[producer][0]) == history["identity"]["original_publishers"][producer],
                     "retained upstream pipe producer changed")
     durable.require(all(durable.identity(raw) == sources[name]
                         for name, (raw, _) in captured.items()),

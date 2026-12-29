@@ -1,0 +1,11 @@
+--- isolated-d484-plus-five/hia/platform/node_integrated_source_v2/publish.py
++++ retained-historical-v2/hia/platform/node_integrated_source_v2/publish.py
+@@ -16,8 +16,6 @@
+ ADDITIONAL = (
+     SELF, PREFIX + "refresh.py", PREFIX + "README.md",
+     "hia/tests/test_node_integrated_publication_v2.py",
+-    "hia/tests/node_init_current_test_fixtures.py",
+-    "hia/tests/test_node_init_current_test_fixtures.py",
+     "hia/tools/check_migration.py", "hia/tests/test_migration_external_node_witness_paths.py",
+     "config/hia-migration-additions-v2.json",
+     "scripts/ci/hia_exact_ci_graph_v60.py", "scripts/ci/test_hia_exact_ci_graph_v60.py",

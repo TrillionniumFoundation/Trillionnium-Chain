@@ -21,6 +21,8 @@ import traceback
 from hia.platform.worker_collector_aarch64_v1 import publish as retained
 from hia.platform.worker_collector_aarch64_v1 import task as task_owner
 from hia.platform.worker_proc_identity_consumer_v1 import publish as proc
+from hia.platform.worker_proc_children_consumer_v1 import publish as children
+from hia.platform.worker_proc_children_source_v1 import source_history as history
 from hia.platform.worker_ingress_flush_update_aarch64_v1 import cargo as flush
 from hia.platform.worker_journal_ingress_snapshot_aarch64_cargo_v1 import cargo as snapshot
 from hia.platform.worker_profiles_dual_arch_v1 import rebind as closure
@@ -72,7 +74,8 @@ SOURCE_ROSTERS = {
     "task": {"bytes":12959,"count":224,"sha256":"c59bc531ab7069222857c2a556d1a13fecf93a1dac468f7688b3bfda808048fd"}
 }
 HEX_METADATA_PROFILES = ["ack","flush","log","snapshot"]
-FIELD = "worker_proc_current_source_binding"
+FIELD = "worker_proc_children_current_source_binding"
+LEGACY_FIELD = "worker_proc_current_source_binding"
 need, read, identity, put, encoded = (
     retained.need, retained.s.read, retained.s.identity, retained.s.put, retained.s.jb
 )
@@ -147,11 +150,12 @@ def unchanged(root, captured, *, except_names=()):
 
 def physical_inputs(root, captured):
     """Bind current proc inputs without making generated Node outputs ARM inputs."""
-    names = set(OWN) | set(proc.source_names(root)) | {
+    names = set(OWN) | set(proc.source_names(root)) | set(children.source_names(root)) | set(history.SOURCES) | {
         "hia/qualification/compiler-binding.json",
         "hia/tests/test_worker_proc_source_publication.py",
     }
     names.update(proc.NATIVE + path for path in proc.OUTPUTS)
+    names.update(children.NATIVE + path for path in children.OUTPUTS)
     shared = root / "hia/platform/worker_proc_source_v1"
     names.update(path.relative_to(root).as_posix() for path in shared.iterdir()
                  if path.is_file() and path.suffix in (".py", ".json", ".md"))
@@ -211,10 +215,14 @@ def verify_view(view, captured, contract, history, *, root=ROOT, except_names=()
 
 
 def check_source_roster(profile, sources):
-    """Admit only the independent, complete reviewed source-name union."""
+    """Require the unchanged old roster plus the finite reviewed children additions."""
     names = sorted(name(path) for path in sources)
+    additions = history.arm_additions(ROOT, SOURCE_ROSTERS)
+    need(profile in additions and set(additions[profile]).issubset(names),
+         "complete independent ARM children source additions differ: " + profile)
+    retained_names = sorted(set(names) - set(additions[profile]))
     need(profile in SOURCE_ROSTERS and len(names) == len(set(names))
-         and {**identity(encoded(names)), "count": len(names)} == SOURCE_ROSTERS[profile],
+         and {**identity(encoded(retained_names)), "count": len(retained_names)} == SOURCE_ROSTERS[profile],
          "complete independent ARM source-name roster differs: " + profile)
 
 
@@ -471,8 +479,13 @@ def rebind(production, baseline, captured, extra, proof, qualified_files, root=R
         previous_successor = original.get(FIELD)
         if previous_successor is not None:
             need(isinstance(previous_successor, dict) and previous_successor == prior.get(FIELD)
-                 and previous_successor.get("schema") == "trnm.worker-proc-current-arm-source.v1",
+                 and previous_successor.get("schema") == "trnm.worker-proc-children-current-arm-source.v1",
                  "unqualified prior ARM successor metadata")
+        identity_successor = original.get(LEGACY_FIELD)
+        if identity_successor is not None:
+            need(isinstance(identity_successor, dict) and identity_successor == prior.get(LEGACY_FIELD)
+                 and identity_successor.get("schema") == "trnm.worker-proc-current-arm-source.v1",
+                 "unqualified original identity ARM metadata")
         validate_archive(profile, original, files[prefix + encoded_name], baseline[prefix + encoded_name][0])
         sources = set(original["sources"]) | set(extra) | set(prior["sources"])
         check_source_roster(profile, sources)
@@ -494,8 +507,10 @@ def rebind(production, baseline, captured, extra, proof, qualified_files, root=R
         current[FIELD] = dict(proof, publisher={"path": HERE + "publish.py", **captured[HERE + "publish.py"]},
             actual_retained_manifest=identity(old_raw),
             actual_retained_source_map=identity(encoded(original["sources"])),
-            predecessor_proc_source_binding=(identity(encoded(previous_successor))
-                                             if previous_successor is not None else None),
+            predecessor_proc_source_binding=(identity(encoded(identity_successor))
+                                             if identity_successor is not None else None),
+            predecessor_children_source_binding=(identity(encoded(previous_successor))
+                                                 if previous_successor is not None else None),
             physical_current_source_map=identity(encoded(rows)))
         if profile == "log":
             ack_prefix, ack_manifest, *_ = PROFILES["ack"]
@@ -586,12 +601,12 @@ def install_files(root, files, baseline, captured, *, validate=None):
 
 def verify_existing(root=ROOT):
     """Validate installed bytes and their actual source union; do not reassert execution."""
-    from hia.platform.worker_proc_source_v1 import source_history as history
     root = Path(root)
     need(root.is_absolute() and root.resolve(strict=True) == root
          and root == ROOT == retained.ROOT == closure.ROOT, "canonical current ARM publication root")
     contract = history.contract(root)
     proc.verify_existing(root)
+    children.verify_existing(root)
     before = {path: read(root / path) for path in OUTPUTS}
     need(all(mode == 0o644 for unused, mode in before.values()), "canonical ARM publication modes")
     files = {path: raw for path, (raw, unused) in before.items()}
@@ -605,11 +620,13 @@ def verify_existing(root=ROOT):
         validate_archive(profile, value, files[prefix + encoded_name], files[prefix + encoded_name])
         check_source_roster(profile, value["sources"])
         proof = value[FIELD]
-        need(proof["schema"] == "trnm.worker-proc-current-arm-source.v1"
+        need(proof["schema"] == "trnm.worker-proc-children-current-arm-source.v1"
              and proof["exact_owner_transition"] == identity(encoded(contract))
-             and proof["source_execution_view"] == "exact-retained-three-owner-files"
+             and proof["source_history"] == history.proof(contract)
+             and proof["source_execution_view"] == "exact-two-stage-three-owner-files"
              and proof["ordinary_current_arm_worker_executed"] is False
              and proof["proc_identity_arm_implementation_qualified"] is False
+             and proof["proc_children_arm_implementation_qualified"] is False
              and proof["historical_results_used_as_current_qualification"] is False
              and proof["original_producers_or_readers_changed"] is False
              and proof["native_archive_bytes_unchanged"] is True
@@ -970,25 +987,27 @@ def additional_products(view, output, legacy, compiler, commands):
 
 
 def build(output, compiler, rust_bin, platform_object, journal_image, *, workers=2, install=False):
-    from hia.platform.worker_proc_source_v1 import source_history as history
     need(workers in (1, 2), "one or two native ARM producers required")
     environment = retained.s.native()
     retained.semantic.check_environment(ROOT, os.environ)
-    need(ROOT == retained.ROOT == closure.ROOT == proc.ROOT, "different physical source roots")
+    need(ROOT == retained.ROOT == closure.ROOT == proc.ROOT == children.ROOT == history.ROOT,
+         "different physical source roots")
     output = fresh(output)
     contract = history.contract(ROOT)
     captured = materialized_sources(ROOT)
     extra = physical_inputs(ROOT, captured)
     proc.verify_existing(ROOT)
+    children.verify_existing(ROOT)
     compiler, rust_bin = Path(compiler).resolve(strict=True), Path(rust_bin).resolve(strict=True)
     platform_object, journal_image = Path(platform_object).resolve(strict=True), Path(journal_image).resolve(strict=True)
     need(identity(read(platform_object)[0]) == task_owner.PLATFORM
          and identity(read(journal_image)[0]) == task_owner.JOURNAL, "exact retained Task fixture bytes required")
     baseline = {path: read(ROOT / path) for path in OUTPUTS}
     output.mkdir(parents=True, mode=0o700)
-    report = {"schema": "trnm.worker-proc-current-arm-publication.v1", "status": "FAIL",
+    report = {"schema": "trnm.worker-proc-children-current-arm-publication.v1", "status": "FAIL",
               "ordinary_arm_worker_executed": False, "whole_worker_qualified": False,
               "proc_identity_arm_implementation_qualified": False, "production_activation": False,
+              "proc_children_arm_implementation_qualified": False,
               "installed": False, "commands": [], "native_host": environment}
     env = dict(os.environ, PATH=str(rust_bin) + ":/usr/bin:/bin", PYTHONDONTWRITEBYTECODE="1",
                LC_ALL="C", CARGO_BUILD_JOBS="2", CARGO_NET_OFFLINE="true")
@@ -1018,15 +1037,17 @@ def build(output, compiler, rust_bin, platform_object, journal_image, *, workers
         for path, raw in original_files.items():
             put(combined / "publication" / path, raw, 0o644)
         qualified_files = {path: identity(raw) for path, raw in original_files.items()}
-        proof = {"schema": "trnm.worker-proc-current-arm-source.v1",
+        proof = {"schema": "trnm.worker-proc-children-current-arm-source.v1",
                  "exact_owner_transition": identity(encoded(contract)),
+                 "source_history": history.proof(contract),
                  "retained_view": identity(read(output / "retained-view.json")[0]),
                  "actual_native_publication": identity(read(production / "result.json")[0]),
                  "native_reports": {key: reference(path) for key, path in sorted(reports.items())},
                  "additional_native_reports": {key: reference(path) for key, path in sorted(additional_reports.items())},
-                 "source_execution_view": "exact-retained-three-owner-files",
+                 "source_execution_view": "exact-two-stage-three-owner-files",
                  "ordinary_current_arm_worker_executed": False,
                  "proc_identity_arm_implementation_qualified": False,
+                 "proc_children_arm_implementation_qualified": False,
                  "historical_results_used_as_current_qualification": False,
                  "original_producers_or_readers_changed": False,
                  "native_archive_bytes_unchanged": True}

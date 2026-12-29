@@ -1,0 +1,137 @@
+{
+  "artifact_functions": [
+    "assert_artifact_role_environments",
+    "_artifact_output_fixture",
+    "assert_artifact_overwrite_isolation",
+    "assert_artifact_role_escape"
+  ],
+  "bundle_manifest": {
+    "bytes": 5638,
+    "sha256": "274066cb5916f6cdf7acc19f0982fc1b1391e784a7b52fe965835954c0b494bc"
+  },
+  "changed_paths": [
+    "hia/tests/node_init_current_test_fixtures.py",
+    "hia/tests/test_node_init_current_test_fixtures.py",
+    "hia/tests/test_node_init_marker_validation_qualification.py",
+    "hia/tests/test_node_init_path_validation_qualification.py"
+  ],
+  "current_publication_qualified": false,
+  "helper": {
+    "bytes": 44023,
+    "sha256": "244570a8d27bfa35c8d49099672367d37e89398d16b5009873e0b9920b0692f1"
+  },
+  "legacy_artifact_provider": {
+    "bytes": 47535,
+    "sha256": "937de2d1a5b7370490461c3f3882e15602c14e7781868bf32bbf1931efcaf6ce"
+  },
+  "manual_checks": [
+    "wrapper calls original setUpClass exactly once and retains class cleanup interval refusal",
+    "real historical object bytes selected in original member order; original strict archive validator compares them",
+    "host ar/cc make only inert fixture products; no entry executable or Node/Cargo workload",
+    "original schema/guard/path source chain pins and full forward/reverse deltas remain enforced",
+    "historical view has no Git directory or fabricated HEAD; current/native qualification fields remain false"
+  ],
+  "native_entries_executed": 0,
+  "only_artifact_version_guards_adapted": 2,
+  "original_test_methods_total": 52,
+  "r2_findings_fixed_in_r3": [
+    "explicit replacement-object disable required in Git helper",
+    "two new file modes need standard0644 before canonical preparation"
+  ],
+  "real_original_commit": "d48402bf3017f3d683ec403733c221fdede3f6e9",
+  "schema": "trnm.node-fixture-independent-source-review.v1",
+  "scope": "original-methods-source-and-inert-object-fixture-review-only",
+  "status": "PASS",
+  "suite_checks": [
+    {
+      "all_method_bodies_unchanged": true,
+      "current": {
+        "bytes": 28904,
+        "sha256": "4c098f73c71e90a440c059a457a3ab593540cc59aa2d1e5063106c500b5d514b"
+      },
+      "exact_whole_source_reverse_equal_to_real_d484_blob": true,
+      "path": "hia/tests/test_node_init_marker_validation_qualification.py",
+      "published_original": {
+        "bytes": 28847,
+        "sha256": "81acef6749dabef30b161c0bfe350fa06b7954bdcc564e3248a70fc48010b878"
+      },
+      "refusal_assertion_count": 39,
+      "test_method_count": 26,
+      "test_methods": [
+        "NodeMarkerQualificationTests.test_plan_is_exact_benign_scope_and_cross_profile_reopen",
+        "NodeMarkerQualificationTests.test_clean_environment_drops_ambient_profiles_and_flags",
+        "NodeMarkerQualificationTests.test_original_roster_rejects_omission_duplicate_and_extra",
+        "NodeMarkerQualificationTests.test_real_libtest_interleaving_and_zero_test_refusal",
+        "NodeMarkerQualificationTests.test_process_cut_witnesses_must_be_complete_and_ordered",
+        "NodeMarkerQualificationTests.test_metadata_requires_both_package_feature_selections",
+        "NodeMarkerQualificationTests.test_metadata_refuses_unreviewed_build_helper_or_generation_native",
+        "NodeMarkerQualificationTests.test_actual_artifact_role_source_and_features_are_required",
+        "NodeMarkerQualificationTests.test_selected_build_needs_actual_archive_cfg_and_profile_metadata",
+        "NodeMarkerQualificationTests.test_frozen_archive_and_manifest_cannot_silently_shrink",
+        "NodeMarkerQualificationTests.test_real_selected_elf_full_text_and_eighteen_exact_controls",
+        "NodeMarkerQualificationTests.test_negative_control_rejects_unrelated_exception_and_false_success",
+        "NodeMarkerQualificationTests.test_strict_inverse_restores_whole_original_and_refuses_region_mutation",
+        "NodeMarkerQualificationTests.test_source_contract_refusal_precedes_any_process_launch",
+        "NodeMarkerQualificationTests.test_timeout_racing_zero_exit_is_recorded_as_failure",
+        "NodeMarkerQualificationTests.test_launch_failure_and_changed_command_streams_never_pass",
+        "NodeMarkerQualificationTests.test_declared_source_closure_retains_all_groups_and_rejects_cycles",
+        "NodeMarkerQualificationTests.test_status_full_schema_and_interval_equality_are_required",
+        "NodeMarkerQualificationTests.test_store_lifecycle_snapshot_refuses_remaining_marker_or_links",
+        "NodeMarkerQualificationTests.test_shared_module_export_and_complete_library_inverse_are_required",
+        "NodeMarkerQualificationTests.test_predecessors_and_two_transport_contracts_cannot_be_reduced",
+        "NodeMarkerQualificationTests.test_selected_inspection_requires_all_six_members",
+        "NodeMarkerQualificationTests.test_historical_source_pins_and_full_inverse_chain_remain_exact",
+        "NodeMarkerArtifactOutputIsolationTests.test_action_environments_match_plan_without_expanding_scope",
+        "NodeMarkerArtifactOutputIsolationTests.test_original_and_copied_artifacts_survive_integration_implicit_bin",
+        "NodeMarkerArtifactOutputIsolationTests.test_artifact_from_another_build_role_is_refused"
+      ],
+      "version": 17
+    },
+    {
+      "all_method_bodies_unchanged": true,
+      "current": {
+        "bytes": 30072,
+        "sha256": "c35c7bd536288f7e2c26a8bfdeb7d1a7fdde2997a3accf745109b7a434349a46"
+      },
+      "exact_whole_source_reverse_equal_to_real_d484_blob": true,
+      "path": "hia/tests/test_node_init_path_validation_qualification.py",
+      "published_original": {
+        "bytes": 30238,
+        "sha256": "d5b2baae9b405aaf313bde70254195eae8a0c3ab4df3788ad51e480b9c137baf"
+      },
+      "refusal_assertion_count": 39,
+      "test_method_count": 26,
+      "test_methods": [
+        "NodePathQualificationTests.test_plan_is_exact_benign_scope_and_cross_profile_reopen",
+        "NodePathQualificationTests.test_clean_environment_drops_ambient_profiles_and_flags",
+        "NodePathQualificationTests.test_original_roster_rejects_omission_duplicate_and_extra",
+        "NodePathQualificationTests.test_real_libtest_interleaving_and_zero_test_refusal",
+        "NodePathQualificationTests.test_process_cut_witnesses_must_be_complete_and_ordered",
+        "NodePathQualificationTests.test_metadata_requires_both_package_feature_selections",
+        "NodePathQualificationTests.test_metadata_refuses_unreviewed_build_helper_or_generation_native",
+        "NodePathQualificationTests.test_actual_artifact_role_source_and_features_are_required",
+        "NodePathQualificationTests.test_selected_build_needs_actual_archive_cfg_and_profile_metadata",
+        "NodePathQualificationTests.test_frozen_archive_and_manifest_cannot_silently_shrink",
+        "NodePathQualificationTests.test_real_selected_elf_full_text_and_twenty_exact_controls",
+        "NodePathQualificationTests.test_negative_control_rejects_unrelated_exception_and_false_success",
+        "NodePathQualificationTests.test_strict_inverse_restores_whole_original_and_refuses_region_mutation",
+        "NodePathQualificationTests.test_source_contract_refusal_precedes_any_process_launch",
+        "NodePathQualificationTests.test_timeout_racing_zero_exit_is_recorded_as_failure",
+        "NodePathQualificationTests.test_launch_failure_and_changed_command_streams_never_pass",
+        "NodePathQualificationTests.test_declared_source_closure_retains_all_groups_and_rejects_cycles",
+        "NodePathQualificationTests.test_status_full_schema_and_interval_equality_are_required",
+        "NodePathQualificationTests.test_store_lifecycle_snapshot_refuses_remaining_marker_or_links",
+        "NodePathQualificationTests.test_shared_module_export_and_complete_library_inverse_are_required",
+        "NodePathQualificationTests.test_predecessors_and_two_transport_contracts_cannot_be_reduced",
+        "NodePathQualificationTests.test_selected_inspection_requires_all_seven_members",
+        "NodePathQualificationTests.test_historical_source_pins_and_full_inverse_chain_remain_exact",
+        "NodePathArtifactOutputIsolationTests.test_action_environments_match_plan_without_expanding_scope",
+        "NodePathArtifactOutputIsolationTests.test_original_and_copied_artifacts_survive_integration_implicit_bin",
+        "NodePathArtifactOutputIsolationTests.test_artifact_from_another_build_role_is_refused"
+      ],
+      "version": 18
+    }
+  ],
+  "tests_executed_by_this_review": 0,
+  "versioned_provider_or_manifest_changed": false
+}
