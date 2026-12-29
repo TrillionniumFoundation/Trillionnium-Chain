@@ -1,0 +1,55 @@
+{
+  "unit": "synthetic item",
+  "clock": "synthetic single monotonic clock",
+  "counts": {
+    "complete": 3
+  },
+  "jobs": 3,
+  "completed_prefix_length": 3,
+  "completed_prefix_work": 3,
+  "completed_prefix_ends_ns": [
+    140,
+    140,
+    350
+  ],
+  "overtaken_within_prefix": 1,
+  "completed_stage_prefix_lengths": [
+    3,
+    3,
+    3
+  ],
+  "outstanding_obligations_peak_work": 2,
+  "obligations_still_unmet_work": 0,
+  "max_delay_ns_if_complete": 140,
+  "contracts": [
+    {
+      "name": "local reference",
+      "verdict": "sample-compatible",
+      "reasons": [],
+      "minimum_burst": "2",
+      "minimum_prefix_slack_ns": [
+        0,
+        0,
+        0
+      ],
+      "conditional_delay_ns": "220",
+      "conditional_outstanding_work": "64/25"
+    },
+    {
+      "name": "more demanding",
+      "verdict": "incompatible",
+      "reasons": [
+        "observed stage prefix exceeds slack"
+      ],
+      "minimum_burst": "2",
+      "minimum_prefix_slack_ns": [
+        "10",
+        0,
+        0
+      ],
+      "conditional_delay_ns": "210",
+      "conditional_outstanding_work": "63/25"
+    }
+  ],
+  "qualification": "finite local observations only"
+}

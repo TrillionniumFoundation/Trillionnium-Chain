@@ -1,0 +1,16 @@
+{
+  "schema": "local-prefix-v1",
+  "clock": "synthetic single monotonic clock",
+  "unit": "synthetic item",
+  "parents": [[], [], [0,1]],
+  "horizon_ns": 500,
+  "jobs": [
+    {"id": "A", "arrival_ns": 0, "weight": 1, "status": "complete", "ends_ns": [60,50,140]},
+    {"id": "B", "arrival_ns": 0, "weight": 1, "status": "complete", "ends_ns": [55,30,120]},
+    {"id": "C", "arrival_ns": 250, "weight": 1, "status": "complete", "ends_ns": [300,295,350]}
+  ],
+  "contracts": [
+    {"name": "local reference", "max_weight": 1, "burst": 2, "rate_per_second": 4000000, "cost_ns": [60,50,80], "slack_ns": [0,0,0]},
+    {"name": "more demanding", "max_weight": 1, "burst": 2, "rate_per_second": 4000000, "cost_ns": [50,50,80], "slack_ns": [0,0,0]}
+  ]
+}
