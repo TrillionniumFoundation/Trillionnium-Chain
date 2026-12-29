@@ -891,6 +891,8 @@ fn native_route_hot_after_rs46() {
 // The historical reader has no authority to issue a current-version receipt.
 #[cfg(unix)]
 mod adopted {
+    mod route_resume;
+
     use super::*;
     use std::{os::unix::fs::PermissionsExt, process::Command};
 
