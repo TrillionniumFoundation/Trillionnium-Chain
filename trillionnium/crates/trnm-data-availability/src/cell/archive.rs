@@ -441,14 +441,12 @@ impl CellReleaseRetentionStoreV2 {
         contract.validate(&self.config)?;
         check_deadline(deadline)?;
         write_catalog_until(&mut self.catalog, deadline, |tx| {
-            let ids = audit(tx, &self.config, deadline)?;
-            if let Some(prior) = read_row(tx, &self.config, contract.operation)? {
-                require(
-                    prior.contract == contract,
-                    "archive operation contract changed",
-                )?;
+            let before = audit_catalog(tx, &self.config, deadline, Some(&contract))?;
+            if let Some(prior) = before.target {
+                require(prior.same_contract, "archive operation contract changed")?;
                 require(prior.status != 2, "archive retired duty")?;
             } else {
+                let ids = before.ids;
                 require(
                     ids.len() < self.config.maximum_releases as usize,
                     "archive root capacity",
@@ -517,10 +515,11 @@ impl CellReleaseRetentionStoreV2 {
                     true,
                 )?;
             }
-            audit(tx, &self.config, deadline)?;
-            let durable = required_row(tx, &self.config, contract.operation)?;
+            let durable = audit_catalog(tx, &self.config, deadline, Some(&contract))?
+                .target
+                .ok_or(CellErrorV1::Invalid("archive unknown duty"))?;
             require(
-                durable.contract == contract && durable.status != 2,
+                durable.same_contract && durable.status != 2,
                 "archive intent readback",
             )
         })?;
@@ -1059,6 +1058,28 @@ fn audit(
     config: &CellReleaseRetentionConfigV2,
     deadline: Instant,
 ) -> CellResultV1<Vec<CellDigestV1>> {
+    Ok(audit_catalog(connection, config, deadline, None)?.ids)
+}
+
+struct AuditedDuty {
+    same_contract: bool,
+    status: u8,
+}
+
+struct CatalogAudit {
+    ids: Vec<CellDigestV1>,
+    target: Option<AuditedDuty>,
+}
+
+// A reservation can consume a matching row from this exact scan while
+// holding its IMMEDIATE transaction. Do not carry the result across a
+// mutation or commit. Ordinary audits never retain a target.
+fn audit_catalog(
+    connection: &Connection,
+    config: &CellReleaseRetentionConfigV2,
+    deadline: Instant,
+    expected: Option<&CellReleaseRetentionContractV2>,
+) -> CellResultV1<CatalogAudit> {
     check_deadline(deadline)?;
     let application: i64 =
         connection.pragma_query_value(None, "application_id", |row| row.get(0))?;
@@ -1102,12 +1123,19 @@ fn audit(
         connection.prepare("SELECT operation FROM release_duties ORDER BY operation")?;
     let mut query = statement.query([])?;
     let mut ids = Vec::with_capacity(count as usize);
+    let mut target = None;
     let mut object_terms = BTreeMap::new();
     let mut manifest_operations = BTreeMap::new();
     while let Some(row) = query.next()? {
         check_deadline(deadline)?;
         let id = digest(row.get(0)?)?;
         let duty = required_row(connection, config, id)?;
+        if let Some(contract) = expected.filter(|contract| contract.operation == id) {
+            target = Some(AuditedDuty {
+                same_contract: &duty.contract == contract,
+                status: duty.status,
+            });
+        }
         for object in duty.contract.objects {
             let commitment = object.commitment(config.retention.store_id);
             if let Some(previous) = object_terms.insert(object.operation, commitment) {
@@ -1130,7 +1158,7 @@ fn audit(
         ids.push(id);
     }
     check_deadline(deadline)?;
-    Ok(ids)
+    Ok(CatalogAudit { ids, target })
 }
 
 fn read_row(
@@ -1143,6 +1171,8 @@ fn read_row(
         [operation.as_slice()],
         |row| Ok((row.get::<_, Vec<u8>>(0)?, row.get::<_, Option<Vec<u8>>>(1)?, row.get::<_, u8>(2)?, row.get::<_, Vec<u8>>(3)?)),
     ).optional()?;
+    #[cfg(test)]
+    tests::observe_duty_lookup(connection.is_autocommit(), raw.is_some());
     let Some((funding, wire, status, checksum)) = raw else {
         return Ok(None);
     };

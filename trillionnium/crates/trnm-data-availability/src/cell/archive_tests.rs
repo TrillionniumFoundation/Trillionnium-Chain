@@ -1764,3 +1764,127 @@ fn batched_physical_reservations_keep_eight_and_roll_back_an_incomplete_tail() {
         pending
     );
 }
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+struct DutyLookups {
+    transactional: usize,
+    outside: usize,
+    hits: usize,
+}
+
+thread_local! {
+    static DUTY_LOOKUPS: std::cell::Cell<Option<DutyLookups>> = const { std::cell::Cell::new(None) };
+}
+
+pub(super) fn observe_duty_lookup(autocommit: bool, present: bool) {
+    if let Some(mut counts) = DUTY_LOOKUPS.get() {
+        counts.transactional += usize::from(!autocommit);
+        counts.outside += usize::from(autocommit);
+        counts.hits += usize::from(present);
+        DUTY_LOOKUPS.set(Some(counts));
+    }
+}
+
+#[test]
+fn reservation_reuses_only_the_current_catalog_audit() {
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("archive");
+    let (source, first) = fixture(directory.path());
+    let second = next_duty(&first);
+    let cfg = config(12_288);
+    let mut store = CellReleaseRetentionStoreV2::create(&path, cfg.clone()).unwrap();
+    // Only read_row point lookups are counted. The independent raw-wire
+    // readback in write_row and physical storage accesses are separate.
+    let reserve = |store: &mut CellReleaseRetentionStoreV2,
+                   duty: &CellReleaseRetentionContractV2,
+                   batched: bool,
+                   expected: DutyLookups,
+                   inserts: u64| {
+        let before = store.catalog.total_changes();
+        DUTY_LOOKUPS.set(Some(DutyLookups::default()));
+        let result = if batched {
+            store.reserve_release_batched(duty.clone(), deadline())
+        } else {
+            store.reserve_release(duty.clone(), deadline())
+        };
+        let observed = DUTY_LOOKUPS.take().unwrap();
+        let readback = result.unwrap();
+        assert_eq!(observed, expected);
+        assert_eq!(store.catalog.total_changes() - before, inserts);
+        assert_eq!(readback.operation, duty.operation);
+        assert_eq!(readback.contract_commitment, duty.commitment(&cfg).unwrap());
+        readback
+    };
+
+    // Both self.check calls still audit every row. After the second one
+    // the operation must also get its own post-commit read.
+    let initial = reserve(
+        &mut store,
+        &first,
+        false,
+        DutyLookups {
+            transactional: 1,
+            outside: 2,
+            hits: 3,
+        },
+        1,
+    );
+    assert!(!initial.acknowledged);
+    let original = physical_rows(&path);
+    assert_eq!(original.len(), 3);
+    drop(store);
+    let mut store = CellReleaseRetentionStoreV2::open(&path, cfg.clone()).unwrap();
+    let pending = reserve(
+        &mut store,
+        &first,
+        true,
+        DutyLookups {
+            transactional: 2,
+            outside: 3,
+            hits: 5,
+        },
+        0,
+    );
+    assert_eq!(pending, initial);
+    assert_eq!(physical_rows(&path), original);
+
+    // The second operation shares the first one's objects. Keep the
+    // additional per-history terms check for new reservations.
+    let added = reserve(
+        &mut store,
+        &second,
+        false,
+        DutyLookups {
+            transactional: 4,
+            outside: 4,
+            hits: 8,
+        },
+        1,
+    );
+    assert!(!added.acknowledged);
+    assert_eq!(physical_rows(&path), original);
+    let ack = store
+        .acknowledge_release(first.operation, &source, deadline())
+        .unwrap();
+    assert!(ack.acknowledged);
+    drop(store);
+    let mut store = CellReleaseRetentionStoreV2::open(&path, cfg.clone()).unwrap();
+    let before = physical_rows(&path);
+    let confirmed = reserve(
+        &mut store,
+        &first,
+        true,
+        DutyLookups {
+            transactional: 4,
+            outside: 5,
+            hits: 9,
+        },
+        0,
+    );
+    assert_eq!(confirmed, ack);
+    assert_eq!(physical_rows(&path), before);
+    assert_eq!(
+        store.verify_release(first.operation, deadline()).unwrap(),
+        ack
+    );
+}
