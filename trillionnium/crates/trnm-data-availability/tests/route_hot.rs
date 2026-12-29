@@ -891,6 +891,7 @@ fn native_route_hot_after_rs46() {
 // The historical reader has no authority to issue a current-version receipt.
 #[cfg(unix)]
 mod adopted {
+    mod route_delta;
     mod route_resume;
 
     use super::*;
@@ -1855,7 +1856,7 @@ mod adopted {
 
     // Only the writer creates model bytes. The next process begins with two
     // pinned CTS1 files, the cache, the journal and the owner's recovery floor.
-    fn rollback_process(root: &Path, write: bool) {
+    fn rollback_process(root: &Path, write: bool, via_delta: bool) {
         let db = root.join("owner.sqlite");
         let disk = root.join("consumer.sqlite");
         let checkpoint = root.join("rollback.tas1");
@@ -1871,7 +1872,11 @@ mod adopted {
         };
         let releases = if write {
             let first = make_release(root, &store, None);
-            let next = make_release(root, &store, Some(&first));
+            let next = if via_delta {
+                route_delta::stage(root, &store, &first)
+            } else {
+                make_release(root, &store, Some(&first))
+            };
             [first, next]
         } else {
             std::array::from_fn(|i| {
@@ -1881,6 +1886,12 @@ mod adopted {
                 )
                 .unwrap()
             })
+        };
+        let store = if via_delta && write {
+            drop(store);
+            CellStoreV1::open_read_only(&disk).unwrap()
+        } else {
+            store
         };
         let [a, b] = releases.each_ref().map(|r| r.version().commitment());
         let policy = policy(&releases[0]);
@@ -2015,13 +2026,33 @@ mod adopted {
 
     #[test]
     fn cached_route_replays_rollback_after_writer_exit() {
-        const PHASE: &str = "TRNM_ROUTE_ROLLBACK_PHASE";
+        restart_rollback(
+            "TRNM_ROUTE_ROLLBACK_PHASE",
+            "adopted::cached_route_replays_rollback_after_writer_exit",
+            false,
+        );
+    }
+
+    #[test]
+    fn tcx1_route_fetches_one_changed_tensor_and_replays_rollback() {
+        restart_rollback(
+            "TRNM_ROUTE_TCX1_PHASE",
+            "adopted::tcx1_route_fetches_one_changed_tensor_and_replays_rollback",
+            true,
+        );
+    }
+
+    fn restart_rollback(phase_var: &str, selector: &str, via_delta: bool) {
         assert_eq!(digest(FIXTURE), BLOB);
         assert_eq!(digest(training(0)), BASE);
         assert_eq!(digest(training(1)), FIT);
-        if let Ok(phase) = std::env::var(PHASE) {
+        if let Ok(phase) = std::env::var(phase_var) {
             assert!(matches!(phase.as_str(), "write" | "read"));
-            rollback_process(&std::env::current_dir().unwrap(), phase == "write");
+            rollback_process(
+                &std::env::current_dir().unwrap(),
+                phase == "write",
+                via_delta,
+            );
             return;
         }
         let dir = tempfile::tempdir().unwrap();
@@ -2029,13 +2060,8 @@ mod adopted {
         let mut rows = Vec::new();
         for phase in ["write", "read"] {
             let child = Command::new(std::env::current_exe().unwrap())
-                .args([
-                    "adopted::cached_route_replays_rollback_after_writer_exit",
-                    "--exact",
-                    "--nocapture",
-                    "--test-threads=1",
-                ])
-                .env(PHASE, phase)
+                .args([selector, "--exact", "--nocapture", "--test-threads=1"])
+                .env(phase_var, phase)
                 .current_dir(dir.path())
                 .stdout(std::process::Stdio::piped())
                 .stderr(std::process::Stdio::piped())
@@ -2062,6 +2088,16 @@ mod adopted {
             assert!(lines.next().is_none());
             assert_eq!(row["pid"], pid);
             assert_eq!(row["writer"], phase == "write");
+            if via_delta && phase == "write" {
+                let (_, traffic) = stdout
+                    .lines()
+                    .find_map(|s| s.split_once("TCX1_BYTES "))
+                    .unwrap();
+                let report: serde_json::Value = serde_json::from_str(traffic).unwrap();
+                assert_eq!(report["connections"], 1);
+                assert_eq!(report["cached_after_shutdown"], 2);
+                println!("TCX1_TRANSFER {report}");
+            }
             assert_eq!(
                 row["tas1"],
                 hex::encode(fs::read(dir.path().join("rollback.tas1")).unwrap())
