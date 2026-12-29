@@ -22,7 +22,7 @@ from hia.platform.mempool_durable_node_v1 import publish as durable
 ROOT = core.ROOT
 PREFIX = "hia/platform/worker_subreaper_merged_profile_source_v1/"
 SELF = PREFIX + "node.py"
-OWN = (SELF, PREFIX + "README.md", "hia/tests/test_worker_subreaper_merged_profile_source.py")
+OWN = (SELF, PREFIX + "README.md", "hia/tests/test_worker_subreaper_merged_profile_source.py", "hia/tests/test_subreaper_merged_rust_binding.py")
 LOADED = Path(__file__).read_bytes()
 OUTPUTS = retained.NODE_OUTPUTS
 GROUPS = retained.prior.GROUPS
@@ -130,11 +130,33 @@ def render_files(baseline, captured):
     return files
 
 
+def rust_binding_v2(group, raw, archive_hex, sources):
+    """Emit the current canonical Rust format while retaining the v1 serializer."""
+    previous = rust_binding(group, raw, archive_hex, sources)
+    digest = identity(bytes.fromhex(archive_hex.decode("ascii")))["sha256"]
+    old = ('pub const ARCHIVE_SHA256: &str =\n    "' + digest + '";').encode("ascii")
+    current = ('pub const ARCHIVE_SHA256: &str = "' + digest + '";').encode("ascii")
+    need(previous.count(old) == 1,
+         "exact retained archive SHA256 constant required before canonical formatting")
+    return previous.replace(old, current, 1)
+
+def render_files_v2(baseline, captured):
+    """Generate the full current publication with canonical typed Rust bindings."""
+    files = render_files(baseline, captured)
+    sources = core.portable(captured)
+    for group, unused_module, stem, unused_validator in GROUPS:
+        manifest = retained.prior.NATIVE + stem + "_selfhost.manifest.json"
+        archive = retained.prior.NATIVE + stem + "_selfhost.hex"
+        binding = retained.prior.NATIVE + stem + "_binding.rs"
+        files[binding] = rust_binding_v2(group, files[manifest], files[archive], sources)
+    return files
+
+
 def verify_existing(root, head, baseline_root, source_parent_root, incoming_root, publication_parent_root, subreaper_root):
     root = Path(root)
     view, baseline, captured = snapshot(root, head, baseline_root, source_parent_root, incoming_root, publication_parent_root, subreaper_root)
     observed = core.capture(root, OUTPUTS)
-    expected = render_files(baseline, captured)
+    expected = render_files_v2(baseline, captured)
     need(all(raw == expected[name] and row["mode"] == baseline["captured"][name][1]["mode"]
              for name, (raw, row) in observed.items()),
          "current Node source envelope, complete archive or typed binding differs")
@@ -215,7 +237,7 @@ def build(root, head, baseline_root, source_parent_root, incoming_root, publicat
         core.history.verify_view(root, head, baseline_root, source_parent_root, incoming_root, publication_parent_root, subreaper_root, view)
         need(core.read(compiler.parent, compiler.name) == (compiler_raw, compiler_row),
              "Node compiler changed during genuine native production")
-        files = render_files(baseline, captured)
+        files = render_files_v2(baseline, captured)
         for name, raw in files.items():
             core.put(output / "publication", name, raw, previous[name][1]["mode"])
         if install:
