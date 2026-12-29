@@ -8,7 +8,7 @@ pub const PROFILE: &str = "aarch64-direct";
 #[rustfmt::skip]
 pub const TOOLCHAIN_COMMIT: &str = "62649f3b05e84ef1309837de52958ca6df8fb923";
 #[rustfmt::skip]
-pub const MANIFEST_SHA256: &str = "5b7f5d98064fbafe423154bcb53c214096eae9db014dfd6fe518412542532ffb";
+pub const MANIFEST_SHA256: &str = "dde72d821bab842f2e9609ffec7cec1232d09e385f37c687d8850ae045a37a40";
 #[rustfmt::skip]
 pub const ARCHIVE_SHA256: &str = "7717be7c478820b0e0f443a353f88ad4dd263df85998d410597ea4163e3f8f43";
 #[rustfmt::skip]
@@ -290,7 +290,7 @@ pub const SOURCES: &[(&str, usize, u32, &str)] = &[
     ("hia/platform/worker_proc_children_merged_profile_source_v1/README.md", 2706, 420, "04ad35eceee2b61a3558b713bd352ca595c74c0d4d5d929e0c00572051bab2ce"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/__init__.py", 69, 420, "b5592132d8982a0b227aa1a72cb509c0e2440d18a9cc6c687021c6efa2b1a98c"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/arm.py", 15524, 420, "9bc90542ac1b6437dafa23e1b60d39df1860adb4fec1a3dea2660394126021d3"),
-    ("hia/platform/worker_proc_children_merged_profile_source_v1/node.py", 14410, 420, "bffa026eb583f6b3e579589e48365658ce89f8b393954dcddbc3c02435ac9296"),
+    ("hia/platform/worker_proc_children_merged_profile_source_v1/node.py", 15673, 420, "b00be383ee0665b9617cf28388da768a17e1aa876d8045bc66bb2d1ee94b7980"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/publish.py", 18326, 420, "a7823d4ca97a9ae882beb1e5f8441a6d31a524365dbbafcff8e52402ba0c0b3c"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/source-transition.json", 19634, 420, "20e9e9c557bb6745e1bc19ed046d0a75755f84472e30af533d356307b258305b"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/source_history.py", 19209, 420, "c47da4c59de3cf1d2d9f88d2197a3bd65d15e5c7876ea1b3f829157c0eb5e0a0"),

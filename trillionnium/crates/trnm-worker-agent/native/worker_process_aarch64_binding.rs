@@ -3,7 +3,7 @@ pub const TARGET: &str = "aarch64-unknown-linux-gnu";
 pub const PROFILE: &str = "aarch64-direct";
 pub const OBJECT_COUNT: usize = 8;
 pub const MANIFEST_BYTES: u64 = 230309;
-pub const MANIFEST_SHA256: &str = "8dfb40cdb7d68a10d7511d85dc51d668f5fa6ce9d0ff88db7f5fb9e3d3d16d34";
+pub const MANIFEST_SHA256: &str = "7865834d00e0703e3baeafbee044a141b147c500ef89bb0cd7a0b949368c1017";
 pub const HEX_BYTES: u64 = 122133;
 pub const HEX_SHA256: &str = "ebccb4d3c25315b022c80bfd1dff96432bb6e2aaba1e4fc18a6e8c700c903bc3";
 pub const ARCHIVE_BYTES: u64 = 61066;
@@ -191,7 +191,7 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ("hia/platform/worker_proc_children_merged_profile_source_v1/README.md", 2706, 0o644, "04ad35eceee2b61a3558b713bd352ca595c74c0d4d5d929e0c00572051bab2ce"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/__init__.py", 69, 0o644, "b5592132d8982a0b227aa1a72cb509c0e2440d18a9cc6c687021c6efa2b1a98c"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/arm.py", 15524, 0o644, "9bc90542ac1b6437dafa23e1b60d39df1860adb4fec1a3dea2660394126021d3"),
-    ("hia/platform/worker_proc_children_merged_profile_source_v1/node.py", 14410, 0o644, "bffa026eb583f6b3e579589e48365658ce89f8b393954dcddbc3c02435ac9296"),
+    ("hia/platform/worker_proc_children_merged_profile_source_v1/node.py", 15673, 0o644, "b00be383ee0665b9617cf28388da768a17e1aa876d8045bc66bb2d1ee94b7980"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/publish.py", 18326, 0o644, "a7823d4ca97a9ae882beb1e5f8441a6d31a524365dbbafcff8e52402ba0c0b3c"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/source-transition.json", 19634, 0o644, "20e9e9c557bb6745e1bc19ed046d0a75755f84472e30af533d356307b258305b"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/source_history.py", 19209, 0o644, "c47da4c59de3cf1d2d9f88d2197a3bd65d15e5c7876ea1b3f829157c0eb5e0a0"),

@@ -13,7 +13,7 @@ pub const PATH_ENTRY_PROFILE: &str = "trnm.worker-task-lock.aarch64-rust-slice-e
 #[rustfmt::skip]
 pub const DIRECT_ENTRY_SHA256: &str = "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8";
 #[rustfmt::skip]
-pub const MANIFEST_SHA256: &str = "57b18da5e75a0cc27108e1aab0886465dd5753ea7bad015cb1fcfc38db37aead";
+pub const MANIFEST_SHA256: &str = "78521af4e518fecc62187ebf9e898a7037b59560c801023a27aa5b254d362e3e";
 #[rustfmt::skip]
 pub const ARCHIVE_SHA256: &str = "5819322ddeb92e19cd9947e15c7201995106df948c2d72690f8430aa06266cff";
 #[rustfmt::skip]
@@ -222,7 +222,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("hia/platform/worker_proc_children_merged_profile_source_v1/README.md", 2706, "04ad35eceee2b61a3558b713bd352ca595c74c0d4d5d929e0c00572051bab2ce"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/__init__.py", 69, "b5592132d8982a0b227aa1a72cb509c0e2440d18a9cc6c687021c6efa2b1a98c"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/arm.py", 15524, "9bc90542ac1b6437dafa23e1b60d39df1860adb4fec1a3dea2660394126021d3"),
-    ("hia/platform/worker_proc_children_merged_profile_source_v1/node.py", 14410, "bffa026eb583f6b3e579589e48365658ce89f8b393954dcddbc3c02435ac9296"),
+    ("hia/platform/worker_proc_children_merged_profile_source_v1/node.py", 15673, "b00be383ee0665b9617cf28388da768a17e1aa876d8045bc66bb2d1ee94b7980"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/publish.py", 18326, "a7823d4ca97a9ae882beb1e5f8441a6d31a524365dbbafcff8e52402ba0c0b3c"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/source-transition.json", 19634, "20e9e9c557bb6745e1bc19ed046d0a75755f84472e30af533d356307b258305b"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/source_history.py", 19209, "c47da4c59de3cf1d2d9f88d2197a3bd65d15e5c7876ea1b3f829157c0eb5e0a0"),

@@ -3,7 +3,7 @@ pub const SCHEMA: &str = "trnm.worker-ingress-snapshot-aarch64-static-binding.v1
 pub const TARGET: &str = "aarch64-unknown-linux-gnu";
 pub const PROFILE: &str = "aarch64-direct";
 pub const TOOLCHAIN_COMMIT: &str = "62649f3b05e84ef1309837de52958ca6df8fb923";
-pub const MANIFEST_SHA256: &str = "7e9835aee7ca33b63af4cf3bc434598102999f2bbc882fa2f4843e910ecbbd03";
+pub const MANIFEST_SHA256: &str = "f8f33eeac425e40e921fa7c173aebe5bd2de8f9f80ef98d3dbeebb703fda7744";
 pub const ARCHIVE_SHA256: &str = "9f2df35191deadf88534ed50a51665fed21cea612569f341bffeaa5d5ba3d277";
 pub const ARCHIVE_HEX_SHA256: &str = "55452fef2a5fc067328273c5ecc10aadd176233bdadad8d461a5a04704b393d3";
 pub const SCRIPT_SHA256: &str = "10809e3e68c90bc623e2218d00a9663f1a942a1541299996675b3efccc4d2659";
@@ -214,7 +214,7 @@ pub const SOURCES: &[(&str, usize, u32, &str)] = &[
     ("hia/platform/worker_proc_children_merged_profile_source_v1/README.md", 2706, 420, "04ad35eceee2b61a3558b713bd352ca595c74c0d4d5d929e0c00572051bab2ce"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/__init__.py", 69, 420, "b5592132d8982a0b227aa1a72cb509c0e2440d18a9cc6c687021c6efa2b1a98c"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/arm.py", 15524, 420, "9bc90542ac1b6437dafa23e1b60d39df1860adb4fec1a3dea2660394126021d3"),
-    ("hia/platform/worker_proc_children_merged_profile_source_v1/node.py", 14410, 420, "bffa026eb583f6b3e579589e48365658ce89f8b393954dcddbc3c02435ac9296"),
+    ("hia/platform/worker_proc_children_merged_profile_source_v1/node.py", 15673, 420, "b00be383ee0665b9617cf28388da768a17e1aa876d8045bc66bb2d1ee94b7980"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/publish.py", 18326, 420, "a7823d4ca97a9ae882beb1e5f8441a6d31a524365dbbafcff8e52402ba0c0b3c"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/source-transition.json", 19634, 420, "20e9e9c557bb6745e1bc19ed046d0a75755f84472e30af533d356307b258305b"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/source_history.py", 19209, 420, "c47da4c59de3cf1d2d9f88d2197a3bd65d15e5c7876ea1b3f829157c0eb5e0a0"),

@@ -8,7 +8,7 @@ pub const PROFILE: &str = "aarch64-direct";
 #[rustfmt::skip]
 pub const TOOLCHAIN_COMMIT: &str = "62649f3b05e84ef1309837de52958ca6df8fb923";
 #[rustfmt::skip]
-pub const MANIFEST_SHA256: &str = "22659aad9a3c314ccac06ca0d2bbc60df6a722aa09f4e2ef10a64cb7de7dfcc4";
+pub const MANIFEST_SHA256: &str = "c27e5327e7874fb07cb5cda01d97a60d6a2962323373e9c940e861223c4c096e";
 #[rustfmt::skip]
 pub const ARCHIVE_SHA256: &str = "3e6ab9aad0f8598191f8943e2ec53f6fe774d683953a63d01aa89f0e2df840f6";
 #[rustfmt::skip]
@@ -16,7 +16,7 @@ pub const ARCHIVE_HEX_SHA256: &str = "b41d95b2a0cb1519b5cb7d3ea6a6fa650dc0caaff4
 #[rustfmt::skip]
 pub const SHARED_ACK_ARCHIVE_SHA256: &str = "7717be7c478820b0e0f443a353f88ad4dd263df85998d410597ea4163e3f8f43";
 #[rustfmt::skip]
-pub const SHARED_ACK_MANIFEST_SHA256: &str = "5b7f5d98064fbafe423154bcb53c214096eae9db014dfd6fe518412542532ffb";
+pub const SHARED_ACK_MANIFEST_SHA256: &str = "dde72d821bab842f2e9609ffec7cec1232d09e385f37c687d8850ae045a37a40";
 #[rustfmt::skip]
 pub const SHARED_ACK_MANIFEST_PATH: &str = "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json";
 pub const MANIFEST_BYTES: usize = 200993;
@@ -292,7 +292,7 @@ pub const SOURCES: &[(&str, usize, u32, &str)] = &[
     ("hia/platform/worker_proc_children_merged_profile_source_v1/README.md", 2706, 420, "04ad35eceee2b61a3558b713bd352ca595c74c0d4d5d929e0c00572051bab2ce"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/__init__.py", 69, 420, "b5592132d8982a0b227aa1a72cb509c0e2440d18a9cc6c687021c6efa2b1a98c"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/arm.py", 15524, 420, "9bc90542ac1b6437dafa23e1b60d39df1860adb4fec1a3dea2660394126021d3"),
-    ("hia/platform/worker_proc_children_merged_profile_source_v1/node.py", 14410, 420, "bffa026eb583f6b3e579589e48365658ce89f8b393954dcddbc3c02435ac9296"),
+    ("hia/platform/worker_proc_children_merged_profile_source_v1/node.py", 15673, 420, "b00be383ee0665b9617cf28388da768a17e1aa876d8045bc66bb2d1ee94b7980"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/publish.py", 18326, 420, "a7823d4ca97a9ae882beb1e5f8441a6d31a524365dbbafcff8e52402ba0c0b3c"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/source-transition.json", 19634, 420, "20e9e9c557bb6745e1bc19ed046d0a75755f84472e30af533d356307b258305b"),
     ("hia/platform/worker_proc_children_merged_profile_source_v1/source_history.py", 19209, 420, "c47da4c59de3cf1d2d9f88d2197a3bd65d15e5c7876ea1b3f829157c0eb5e0a0"),
@@ -548,10 +548,10 @@ pub const SOURCES: &[(&str, usize, u32, &str)] = &[
     ("trillionnium/crates/trnm-worker-task-state-boundary/clock_build.rs", 8230, 420, "91f8ea8d3dc482ac3b19ab98e1c32cbed35d3603a0fde4f8037394f666e31e63"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/clock_direct_build.rs", 9006, 420, "c5d91ca79bcb2f0546c716b51261709177c46fa935abdab7fffd5a1c814e8a53"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/log_append_aarch64_build.rs", 12242, 420, "ac3f49bcd52b607476d8d52cb16a29f7d9a02bb6592711c6e837748ca1e46b8f"),
-    ("trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_binding.rs", 74501, 420, "70151d1862f2ae15ded53db48b35e0d92b28c548a5feb03cbb5af12dc6461ddb"),
+    ("trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_binding.rs", 74501, 420, "d5abd34318b9edc7e678eaa6bd9f3a0b6330f691c6c25f159c8ac15cc5fe2760"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_direct.hex", 745563, 420, "98d4f3ffae657b4aa02b7a50ed577113d81d944171700dedc4efd96433155b6d"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_sections.ld", 893, 420, "eec0ca9548584ab91b14a32f9c170ba42d634fcf7ecb67856ee0b67e7e25a2b9"),
-    ("trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json", 200966, 420, "5b7f5d98064fbafe423154bcb53c214096eae9db014dfd6fe518412542532ffb"),
+    ("trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json", 200966, 420, "dde72d821bab842f2e9609ffec7cec1232d09e385f37c687d8850ae045a37a40"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/ack_append.rs", 9240, 420, "78ed03d0caaec217b5684c1c109d94c2d52b4cd5f8013245f8cbe5f49944c574"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/clock.rs", 6072, 420, "fdd55927fd7dceed97bfbff7b4d9e8327b92d6f7c524150845519d4757e22937"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs", 6206, 420, "bbe4320733698d7da6083c63bb40b79992b3d82cb112bdb13f81aad609f81261"),
