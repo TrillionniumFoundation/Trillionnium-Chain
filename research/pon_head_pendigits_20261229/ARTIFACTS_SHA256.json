@@ -3,18 +3,23 @@
   "actual_execution_chain_commit": "15e3a72ce4e84a7940a307abb69a6e4441e26bfa",
   "actual_execution_chain_tree": "ba143e8727429c254a6eb2b638638204c989a0ce",
   "candidate_adoption_authorized": false,
+  "documentation_only_correction": true,
   "files": {
     "research/pon_head_pendigits_20261229/COORDINATE_DOMAIN_CONTROL.json": {
       "bytes": 425,
       "sha256": "0bc331bd3802d4d190f36677d89ba2dc74c91cec74f3bf77a1531ff821d908aa"
+    },
+    "research/pon_head_pendigits_20261229/COST_NUMERIC_ERRATA_V1.md": {
+      "bytes": 3749,
+      "sha256": "1f852f8f5de79fc0b92e59c000ef5b908cb07b75f2722f792dfe76e0167a5a52"
     },
     "research/pon_head_pendigits_20261229/CPU_ROUTE_AMENDMENT.json": {
       "bytes": 906,
       "sha256": "dc036be6c5ed838a1d50f5c4c7992330c96b41b7dd134e9e03a985e37284d044"
     },
     "research/pon_head_pendigits_20261229/METHOD_ZH.md": {
-      "bytes": 13188,
-      "sha256": "9c3c64fa8799710e862a78a56ed329cbbd8cc3972dfd6efb751b16bbe8dfcdb6"
+      "bytes": 14281,
+      "sha256": "293cced22e8b29b08845fc64f06ace76dbcc091cfe4b1d4224461a7dc6dc10b2"
     },
     "research/pon_head_pendigits_20261229/PENDIGITS_RESEARCH_PLAN.json": {
       "bytes": 1463,
@@ -45,10 +50,24 @@
     "bytes": 2631214,
     "sha256": "bfde67f0fabbfbdc34c2359baffd46661c12d00ea5030d228921ac0ba246d7d1"
   },
+  "previous_index": {
+    "bytes": 2277,
+    "commit": "8e224e99318a87ae4d51fc0ff77a823da7e1e3b6",
+    "git_blob_sha": "f14178361df5cdef6e60c83475ed0d4c88ca2904",
+    "path": "research/pon_head_pendigits_20261229/ARTIFACTS_SHA256.json",
+    "sha256": "1eb352bafa1cef6c1b5ff6402fe4f09fb9a67cf1bf564ea788432f0856277aca"
+  },
+  "previous_method": {
+    "bytes": 13188,
+    "commit": "8e224e99318a87ae4d51fc0ff77a823da7e1e3b6",
+    "git_blob_sha": "d9d96c16c30e11dad626ff3a6294a66e99b352df",
+    "path": "research/pon_head_pendigits_20261229/METHOD_ZH.md",
+    "sha256": "9c3c64fa8799710e862a78a56ed329cbbd8cc3972dfd6efb751b16bbe8dfcdb6"
+  },
   "production_activation": false,
   "public_benchmark_archive": {
     "bytes": 4009332,
     "sha256": "5756d4fcda8c3f0533023ae256e2995371db90d3e2a2d24f2e380e52bbece4e5"
   },
-  "schema": "trnm-pendigits-public-source-and-observation-index-v1"
+  "schema": "trnm-pendigits-public-source-and-observation-index-v2"
 }
