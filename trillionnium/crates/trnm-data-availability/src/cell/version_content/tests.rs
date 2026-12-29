@@ -560,3 +560,94 @@ fn local_replicas_reopen_from_distinct_initial_rows() {
     }
     assert_eq!((count, insufficient), (33, 5));
 }
+
+#[test]
+#[ignore = "writes and reopens one fresh cache for every four-row CRS1 selection"]
+fn every_four_row_choice_reopens_the_same_payload() {
+    use crate::cell::{CellCacheConfigV4, CellRs46ManifestBindingV1, CellRs46ShardV1};
+    let (_dir, source, content) = captured();
+    let model = owner(content.version().model().closure(), CellFileRoleV1::Base);
+    let environment = owner(
+        content.version().environment(),
+        CellFileRoleV1::Configuration,
+    );
+    let expected = CellVersionLoaderContextV1 {
+        commitment: content.version().commitment(),
+        model: &model,
+        environment: &environment,
+    };
+    let pinned = content
+        .pin_for_owner(&expected, content.commitment())
+        .unwrap();
+
+    let mut inputs = Vec::new();
+    for m in content.version().manifests() {
+        pinned.verify_manifest(m).unwrap();
+        let binding = CellRs46ManifestBindingV1::new(m, m.id(), m.context()).unwrap();
+        for (ordinal, chunk) in m.chunks().iter().enumerate() {
+            let value = source.chunk(chunk.sha256).unwrap().unwrap();
+            pinned.verify_chunk(m.id(), ordinal, &value).unwrap();
+            let pin = binding.chunk(ordinal as u32).unwrap();
+            let words = pin.encode_chunk(&value).unwrap().map(|part| part.encode());
+            inputs.push((m.id(), ordinal, chunk, pin, words));
+        }
+    }
+    assert_eq!(inputs.len(), 12);
+    drop(source);
+
+    let mut recovered = 0;
+    for mask in (0u8..64).filter(|v| v.count_ones() == 4) {
+        let indices: Vec<usize> = (0..6).filter(|i| mask & (1u8 << i) != 0).collect();
+        let home = tempfile::tempdir().unwrap();
+        let path = home.path().join("selection.sqlite");
+        let dst = CellStoreV1::open(
+            &path,
+            CellCacheConfigV4 {
+                max_database_bytes: 64 << 20,
+                max_logical_bytes: 32 << 20,
+                max_chunk_rows: 128,
+                max_manifest_rows: 64,
+            },
+        )
+        .unwrap();
+        for m in content.version().manifests() {
+            assert_eq!(&dst.put_manifest(m.id(), &m.encode()).unwrap(), m);
+        }
+        let mut sent = Sha256::new();
+        let mut payload = Sha256::new();
+        let mut bytes = 0;
+        for (id, ordinal, chunk, pin, words) in &inputs {
+            let mut parts = Vec::with_capacity(4);
+            for &idx in &indices {
+                let wire = &words[idx];
+                sent.update(wire);
+                bytes += wire.len();
+                parts.push(CellRs46ShardV1::decode(wire).unwrap());
+            }
+            let value = pin.recover_chunk(&parts).unwrap();
+            pinned.verify_chunk(*id, *ordinal, &value).unwrap();
+            payload.update(&value);
+            dst.put_chunk(chunk, &value).unwrap();
+        }
+        assert_eq!(bytes, 134976);
+        drop(dst);
+        let cold = CellStoreV1::open_read_only(&path).unwrap();
+        let checked = content
+            .verify_cached(&cold, &expected, content.commitment(), &mut session(1))
+            .unwrap();
+        assert_eq!(checked.content(), &content);
+        assert_eq!(
+            checked.usage(),
+            CellContentReadUsageV2 {
+                attempted_scans: 1,
+                reserved_payload_bytes: 131076,
+                reserved_chunks: 12,
+            }
+        );
+        let record = serde_json::json!({"indices":indices,"read":bytes,
+              "wire":hex::encode(sent.finalize()),"payload":hex::encode(payload.finalize())});
+        eprintln!("CRS1_ALL_FOURS {record}");
+        recovered += 1;
+    }
+    assert_eq!(recovered, 15);
+}
