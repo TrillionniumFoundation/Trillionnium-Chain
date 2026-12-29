@@ -130,8 +130,12 @@ impl CellProviderDirectoryV1 {
         db.pragma_update(None, "max_page_count", MAX_PAGES)?;
         db.pragma_update(None, "cache_size", -2048)?;
         db.pragma_update(None, "mmap_size", 0)?;
-        validate_schema(&db)?;
-        let (_, revision) = metadata(&db, context)?;
+        // Use one read snapshot for the final open checks. All connection
+        // settings and any initialization commit precede this transaction.
+        let readback = db.transaction()?;
+        validate_schema(&readback)?;
+        let (_, revision) = metadata(&readback, context)?;
+        readback.commit()?;
         check_identity(&path, &identity)?;
         Ok(Self {
             context,
@@ -509,13 +513,16 @@ fn manifest_rows(
         })
         .collect()
 }
+// Keep only compiled SELECTs for row, metadata and schema reads. Each
+// invocation binds its own values and steps against the current snapshot.
+// PRAGMAs stay uncached and every post-commit read uses a new transaction.
 type RawStored = (Vec<u8>, Vec<u8>, Vec<u8>, Vec<u8>, Vec<u8>);
 fn stored(
     db: &Connection,
     manifest: CellDigestV1,
     owner: CellDigestV1,
 ) -> CellResultV1<Option<Stored>> {
-    let raw:Option<RawStored>=db.query_row("SELECT substr(sequence,1,9),substr(wire,1,336),substr(digest,1,33),substr(source,1,18),substr(prefix,1,18) FROM discovery_providers_v1 WHERE manifest=?1 AND owner=?2",params![manifest.as_slice(),owner.as_slice()],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
+    let raw:Option<RawStored>=db.prepare_cached("SELECT substr(sequence,1,9),substr(wire,1,336),substr(digest,1,33),substr(source,1,18),substr(prefix,1,18) FROM discovery_providers_v1 WHERE manifest=?1 AND owner=?2")?.query_row(params![manifest.as_slice(),owner.as_slice()],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
     raw.map(|(sequence, wire, digest, source, prefix)| {
         let out = Stored {
             sequence: u64::from_be_bytes(fixed(sequence)?),
@@ -547,7 +554,7 @@ fn fixed<const N: usize>(bytes: Vec<u8>) -> CellResultV1<[u8; N]> {
         .map_err(|_| CellErrorV1::Invalid("discovery stored field length"))
 }
 fn metadata(db: &Connection, context: CellDiscoveryContextV1) -> CellResultV1<(u64, u64)> {
-    let (actual,clock,revision):(Vec<u8>,Vec<u8>,Vec<u8>)=db.query_row("SELECT substr(context,1,129),substr(clock,1,9),substr(revision,1,9) FROM discovery_meta_v1 WHERE singleton=1",[],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?)))?;
+    let (actual,clock,revision):(Vec<u8>,Vec<u8>,Vec<u8>)=db.prepare_cached("SELECT substr(context,1,129),substr(clock,1,9),substr(revision,1,9) FROM discovery_meta_v1 WHERE singleton=1")?.query_row([],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?)))?;
     require(actual == context.encode(), "discovery persisted namespace")?;
     Ok((
         u64::from_be_bytes(fixed(clock)?),
@@ -577,7 +584,7 @@ fn validate_schema(db: &Connection) -> CellResultV1<()> {
             && pages <= MAX_PAGES,
         "discovery live namespace/resource mode",
     )?;
-    let mut query=db.prepare("SELECT type,substr(name,1,64),substr(tbl_name,1,64),substr(sql,1,2048) FROM sqlite_schema ORDER BY name LIMIT 4")?;
+    let mut query=db.prepare_cached("SELECT type,substr(name,1,64),substr(tbl_name,1,64),substr(sql,1,2048) FROM sqlite_schema ORDER BY name LIMIT 4")?;
     let actual = query
         .query_map([], |r| {
             Ok((
@@ -782,4 +789,75 @@ mod same_clock_tests {
             .unwrap();
         assert_eq!(rows, [first]);
     }
+}
+
+#[cfg(all(test, unix))]
+#[test]
+fn first_publication_rebinds_reads_and_reopens_without_metadata_writes() {
+    let root = tempfile::tempdir().unwrap();
+    let path = root.path().join("directory");
+    let (directory, first, next, now) = deadline_fixture::fixture(&path);
+    let request = first.statement.request;
+    let context = request.context;
+    let key = SigningKey::from_bytes(&[88; 32]);
+    let second = CellProviderRecordV1::sign(
+        CellProviderStatementV1 {
+            request: CellDiscoveryRequestV1 {
+                manifest: [89; 32],
+                ..request
+            },
+            owner: key.verifying_key().to_bytes(),
+            endpoint: first.statement.endpoint,
+            sequence: 1,
+            issued_unix_seconds: now,
+            expires_unix_seconds: now + 240,
+        },
+        &key,
+    )
+    .unwrap();
+    let publish = |d: &CellProviderDirectoryV1, record: &CellProviderRecordV1| {
+        record.verify_signature().unwrap();
+        let deadline = Instant::now() + Duration::from_secs(10);
+        d.accept_verified(record, record.statement.endpoint.ip(), now, deadline)
+            .unwrap();
+    };
+    let check = |d: &CellProviderDirectoryV1, revision: u64, rows: &[&CellProviderRecordV1]| {
+        let state = d.state.lock().unwrap();
+        assert!(state.db.is_autocommit());
+        assert_eq!(state.observed_revision, revision);
+        validate_schema(&state.db).unwrap();
+        let sync: u64 = state
+            .db
+            .pragma_query_value(None, "synchronous", |r| r.get(0))
+            .unwrap();
+        assert_eq!(sync, 2);
+        let fresh = Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_ONLY).unwrap();
+        for db in [&state.db, &fresh] {
+            assert_eq!(metadata(db, context).unwrap(), (now, revision));
+            for &expected in rows {
+                let pin = &expected.statement;
+                let row = stored(db, pin.request.manifest, pin.owner)
+                    .unwrap()
+                    .unwrap();
+                assert_eq!(row.record().unwrap(), *expected);
+                assert_eq!(row.wire, expected.encode());
+            }
+        }
+    };
+    publish(&directory, &first);
+    check(&directory, 1, &[&first]);
+    publish(&directory, &second);
+    check(&directory, 2, &[&second, &first]);
+    drop(directory);
+
+    let reopened = CellProviderDirectoryV1::open(&path, context).unwrap();
+    check(&reopened, 2, &[&first, &second]);
+    assert_eq!(reopened.state.lock().unwrap().db.total_changes(), 0);
+    publish(&reopened, &next);
+    check(&reopened, 3, &[&next, &second]);
+    drop(reopened);
+
+    let final_owner = CellProviderDirectoryV1::open(&path, context).unwrap();
+    check(&final_owner, 3, &[&second, &next]);
+    assert_eq!(final_owner.state.lock().unwrap().db.total_changes(), 0);
 }
