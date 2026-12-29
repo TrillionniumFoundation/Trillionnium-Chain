@@ -1,9 +1,29 @@
-name: HIA exact current Cargo graph V61 successor
+name: HIA exact current Cargo graph V62 successor
 on:
   pull_request:
     types: [opened, reopened, synchronize]
     branches: [main]
     paths:
+      - .github/workflow-history/current-cargo-v62/**
+      - .github/workflows/hia-current-cargo-graph-v62.yml
+      - .github/workflows/hia-worker-proc-children-v1.yml
+      - config/pon/hia-current-cargo-graph-v62.json
+      - hia/platform/worker_proc_children_callable_v1/**
+      - hia/platform/worker_proc_children_consumer_v1/**
+      - hia/qualification/current-cargo-graph-v62/**
+      - hia/src/worker_agent/proc_children.hepta
+      - hia/tests/c_worker_proc_children_callable.c
+      - hia/tests/rust_worker_proc_children.rs
+      - hia/tests/rust_worker_proc_children_callable.rs
+      - hia/tests/test_worker_proc_children.py
+      - hia/tests/test_worker_proc_children_callable.py
+      - hia/tests/test_worker_proc_children_consumer.py
+      - scripts/ci/hia_current_v61_history_v1.py
+      - scripts/ci/hia_exact_ci_graph_v62.py
+      - scripts/ci/test_hia_current_v61_history_v1.py
+      - scripts/ci/test_hia_exact_ci_graph_v62.py
+      - trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs
+      - trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.*
       - .github/workflows/hia-current-cargo-graph-v61.yml
       - scripts/ci/hia_exact_ci_graph_v61.py
       - scripts/ci/test_hia_exact_ci_graph_v61.py
@@ -105,11 +125,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: hia-current-cargo-graph-v61-${{ github.event.pull_request.head.sha }}-${{ github.event.pull_request.base.sha }}-${{ github.sha }}
+  group: hia-current-cargo-graph-v62-${{ github.event.pull_request.head.sha }}-${{ github.event.pull_request.base.sha }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   exact-metadata:
     if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event.pull_request.number == 949 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/chain-hia-native'
-    uses: ./.github/workflows/hia-current-cargo-graph-v61.yml
+    uses: ./.github/workflows/hia-current-cargo-graph-v62.yml
     with:
       head_sha: ${{ github.event.pull_request.head.sha }}

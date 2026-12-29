@@ -4189,6 +4189,136 @@
     "unchanged_pinned_blob_count": 3876,
     "whole_chain_native_qualification": false
   },
+  "current_source_transition_20261228_v25": {
+    "added_pinned_blobs": {},
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      ".github/workflows/generation-current-consumers-v42.yml": {
+        "current": {
+          "bytes": 16616,
+          "git_blob": "09ceaaeb10dd5fe70e86bec3c0a75ed84f5ddc30",
+          "sha256": "927235ea01b6e961d3924ae1e593f4609f1750e10534455b943e854e2970900f"
+        },
+        "previous": {
+          "bytes": 11423,
+          "git_blob": "cc9807f10340c074c6d4861c15b5cd7a269574c3",
+          "sha256": "ece85f6542f0756a081ca8093eb2d2bb219c356e569bb44a12e7687063427f19"
+        }
+      },
+      ".github/workflows/generation-recovery-digests-v47.yml": {
+        "current": {
+          "bytes": 17215,
+          "git_blob": "c483548fbe57d2ca6456cc591f09a8b3b64b6031",
+          "sha256": "cf8d3b91ae733d0ad6955381ecfa13aa26c3b296a82d8065215220477ed7f6bc"
+        },
+        "previous": {
+          "bytes": 12022,
+          "git_blob": "42c9425262bb01af7046342c46f87c4500c4ec95",
+          "sha256": "ab5303392adbaf813fcbad06b8b927043e0526ecfcde2985da15077422b9e904"
+        }
+      },
+      ".github/workflows/hia-current-cargo-graph-v56.yml": {
+        "current": {
+          "bytes": 6811,
+          "git_blob": "1e3118a2791d0a9ba10efeac47cabe3f740a0a7f",
+          "sha256": "4b55ce200465158a5b1e053111b27ce9dd45d8653e9e5cec59e5e3d1f82d5e9f"
+        },
+        "previous": {
+          "bytes": 5700,
+          "git_blob": "73cb281527583ae0066b2339953234abfb9b4080",
+          "sha256": "6f5fc794a19d5c34474f477736df8f48150fbe23a379b5c2134274f510cbb6c5"
+        }
+      },
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "current": {
+          "bytes": 1983120,
+          "git_blob": "514f9b04f3e1364fc4407e0661e52fbd71a0daf3",
+          "sha256": "b6b63f0312f49d530c5f13be4ef0a3917b5283c63c195b8a1531ede0a656f7bc"
+        },
+        "previous": {
+          "bytes": 1980652,
+          "git_blob": "9e47184f58373b3579b8e2ad4aa8ac6da97e31da",
+          "sha256": "a4a6dac21105dbb5bc82c17a19a28c7111abc74c7c06a27c0e2a3467634a932f"
+        }
+      },
+      "scripts/ci/hia_current_workflow_v42.py": {
+        "current": {
+          "bytes": 42975,
+          "git_blob": "54ca6baed9321393f4e95f460b31db50b77c27fc",
+          "sha256": "a2a74435febc0723ca7a88110c77a056b9d23ca271e9c5cf69a0e825a7719e70"
+        },
+        "previous": {
+          "bytes": 42689,
+          "git_blob": "0e9c4731468d937e9995ac105771142e026adaf9",
+          "sha256": "60593b19fe057b537484ff0a5e3b406c1c2ee5eaa414cf57fb91fa13f6841362"
+        }
+      },
+      "scripts/ci/join_generation_current_consumers_v48.py": {
+        "current": {
+          "bytes": 49791,
+          "git_blob": "30440076c23483df780e1e6fd7c87d2ff809c1a9",
+          "sha256": "c87397bc61d03711770acc23ca1aa28dc387dfaf06dcbdd5dd99cd4e1b2d509c"
+        },
+        "previous": {
+          "bytes": 49112,
+          "git_blob": "803f7ab38d630b6130ad52c7c5bbe9f555772ae3",
+          "sha256": "247f278a4af9c282e7deaa2dc43330f7591575dd0d1568752f251503e6ec7e9c"
+        }
+      },
+      "scripts/ci/run_generation_current_consumers_v48.py": {
+        "current": {
+          "bytes": 68394,
+          "git_blob": "b0bc4d86ed0e885c7c8800db7208f30ad2f5dec1",
+          "sha256": "d15aebc15502563818f67da3f1fec85ceb088be7827726b361481f3b23dd7d0d"
+        },
+        "previous": {
+          "bytes": 68204,
+          "git_blob": "646334c893d559b5a33f7afb6d19570227068aee",
+          "sha256": "e61b245ae6e4800a594bd081b3f13f4f53b74df7048a56c05e9d2bb77465c637"
+        }
+      },
+      "scripts/ci/test_hia_generation_current_consumers_v48.py": {
+        "current": {
+          "bytes": 36775,
+          "git_blob": "4a277da22fc605c8da89259e321b787d142f2e8d",
+          "sha256": "81da976450979673edb62e2ba2f0a4d9f63aa64f2587022a1f10292797d1f0d9"
+        },
+        "previous": {
+          "bytes": 36745,
+          "git_blob": "645e8b670aa551bd4c43c060145776c6ef620a36",
+          "sha256": "9ac023563088a6f31161050d1f4e548601cb02c79e064098a7c1171863c9adcb"
+        }
+      },
+      "scripts/ci/test_hia_generation_current_join_v48.py": {
+        "current": {
+          "bytes": 41633,
+          "git_blob": "07da7fa07aa4b8d685e9b9ad39f522071fd93928",
+          "sha256": "cea4327025661048f0ac262cea565a87268e6e81d40c7d448658c23758e197e7"
+        },
+        "previous": {
+          "bytes": 40790,
+          "git_blob": "a7e5e5ffbefd331fc96ca661f45d572840fce6b7",
+          "sha256": "ce57b410729744b9cbfe4afd0a1b797fac131a18163abc2f0eecc9bd6a1235f0"
+        }
+      }
+    },
+    "exact_required_path_relocation": null,
+    "previous_corpus": {
+      "bytes": 970386,
+      "git_blob": "9ed398daf2f20bd185c85690dad50a704fda51fd",
+      "sha256": "c003a0b697c9449723157ca2b731120f8590fac5a37b90239254e6b991f6b23f"
+    },
+    "previous_required_path_count": 3782,
+    "previous_source_commit": "fab5b33ef9aebc5e76d6753523a9bc1364f1d282",
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "required_path_additions": [],
+    "required_path_count": 3782,
+    "schema": "trnm-pq-reviewed-current-source-transition-v3",
+    "scope": "Exact source identity continuation for the independent V62 Cargo/current V48 input routes and sole development plan. Historical evidence, assertions, required paths, unresolved blockers and activation/retirement states are preserved.",
+    "unchanged_pinned_blob_count": 3869,
+    "whole_chain_native_qualification": false
+  },
   "deadline_native_crypto_refinement": {
     "allow_legacy_fallback": false,
     "default_profile_migrated": false,
@@ -4364,13 +4494,13 @@
     ".github/workflows/generation-checkpoint-v22.yml": "f67abeb0d0daa643067b28ab477167f53727733b",
     ".github/workflows/generation-current-consumers-v40.yml": "2b0df7cb4f76330893de2dfc4bf5822b93a4ddb6",
     ".github/workflows/generation-current-consumers-v41.yml": "48ede0f12a6ff8ece11c76af41dff827811fe30e",
-    ".github/workflows/generation-current-consumers-v42.yml": "cc9807f10340c074c6d4861c15b5cd7a269574c3",
+    ".github/workflows/generation-current-consumers-v42.yml": "09ceaaeb10dd5fe70e86bec3c0a75ed84f5ddc30",
     ".github/workflows/generation-dispatch-consumer-v40.yml": "8c7dc28d8d3afb4cfea3da923a6d30eb708b7ba4",
     ".github/workflows/generation-native-current-v14.yml": "24676e5fd07c1eeec104d4a0100506f3b38567b8",
     ".github/workflows/generation-native-mutation-v29.yml": "c4dbf78577999c9786e66c6dcb443787240a6169",
     ".github/workflows/generation-optimized-native-mutation-v31.yml": "723b401ffa9af316721d8887453b709e2308a860",
     ".github/workflows/generation-physical-result-v23.yml": "cbd29c3140e7bfedb4a87b2e984eb04757a2f50e",
-    ".github/workflows/generation-recovery-digests-v47.yml": "42c9425262bb01af7046342c46f87c4500c4ec95",
+    ".github/workflows/generation-recovery-digests-v47.yml": "c483548fbe57d2ca6456cc591f09a8b3b64b6031",
     ".github/workflows/generation-sqlite-fenced-prepare-v21.yml": "eada9615ed2979d8e13479c4dcaed162bc8a383b",
     ".github/workflows/generation-sqlite-readback-owned-witness-v18.yml": "a4e8f298268a5a7e54996f445b05ba76419c505f",
     ".github/workflows/generation-sqlite-readback-recoverable-owner-v20.yml": "ea5d35316be9faee4fcea6925434fdcc9c97d7f3",
@@ -4387,7 +4517,7 @@
     ".github/workflows/generation-witness-owned-transport-v25.yml": "998af22c55e4792fb591bb9fd72571d6f986e395",
     ".github/workflows/generation-witness-request-v16.yml": "5788c29837345ac781444068f2a669ca7f13b979",
     ".github/workflows/hia-arm64-cache-capacity.yml": "cfba89ae35e1126ff5e51bb0e5b29ac79ecd3297",
-    ".github/workflows/hia-current-cargo-graph-v56.yml": "73cb281527583ae0066b2339953234abfb9b4080",
+    ".github/workflows/hia-current-cargo-graph-v56.yml": "1e3118a2791d0a9ba10efeac47cabe3f740a0a7f",
     ".github/workflows/hia-current-profiles-v42.yml": "77ab46ef87df7fcd096bc5b7c8bfbe20d6b02a07",
     ".github/workflows/pon-branch-encoding-acceptance.yml": "1374661d5ee5059b10cb393576056937f35b3c44",
     ".github/workflows/pon-history-stage-diagnostic.yml": "88b0ed45d65aff17d5cf5e0e14f7516efee24746",
@@ -4513,7 +4643,7 @@
     "docs/development/CURRENT_SNAPSHOT_V1.json": "8d763588f239ba41a58e2de4b4fc954109714930",
     "docs/development/INCENTIVE_LIABILITY_BOUNDARIES_20261112.md": "f35458d00efc7e373a395a0daadcd43fbee5394d",
     "docs/development/SOURCE_INCENTIVE_RESEARCH_CONTRACT_20261112.md": "402c845c07991a5111fc714c4491da9211279e50",
-    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "9e47184f58373b3579b8e2ad4aa8ac6da97e31da",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "514f9b04f3e1364fc4407e0661e52fbd71a0daf3",
     "docs/development/TRNM_PUBLIC_CALLER_GRANTS_R20_20261114.md": "eed255c9a0160788699087c4ddb92c67dd1d55f4",
     "docs/development/specs/pon/ADVERSARIAL_SYSTEM_REVIEW_20261217.md": "897ca3bb800c1effe09720111e1d82f3e65a3515",
     "docs/development/specs/pon/ADVERSARIAL_SYSTEM_REVIEW_20261218_ZH.md": "6a611ae7e820bc839021570ea08ea38f41b1a5f8",
@@ -6910,7 +7040,7 @@
     "scripts/ci/hia_current_profile_common_v48.py": "f096ccc2a670d8ef61e4ddeded6374322097b6c5",
     "scripts/ci/hia_current_profile_v42.py": "0ce187e01ee3de84d4ce353b0c2161bb90a4d2c5",
     "scripts/ci/hia_current_profiles_v42.json": "ab736efef6f7ac1fbf6d698b18425158be337614",
-    "scripts/ci/hia_current_workflow_v42.py": "0e9c4731468d937e9995ac105771142e026adaf9",
+    "scripts/ci/hia_current_workflow_v42.py": "54ca6baed9321393f4e95f460b31db50b77c27fc",
     "scripts/ci/hia_exact_ci_graph_v40.py": "4ce41c37682a7487c63e5fe5363058fbd62cc3db",
     "scripts/ci/hia_exact_ci_graph_v41.py": "aa1a9e825f6d14000e195c0cefd2fc579dfa9598",
     "scripts/ci/hia_exact_ci_graph_v42.py": "115c764b93c346cc763ce044926610fbedf3edd5",
@@ -6933,7 +7063,7 @@
     "scripts/ci/join_generation_current_consumers_v42.py": "efb65b090422aacb5d9c8a90dc34915bc73bc86e",
     "scripts/ci/join_generation_current_consumers_v45.py": "be2e4ccfb7b8de303a33debcd0d554eb47e55586",
     "scripts/ci/join_generation_current_consumers_v47.py": "e84258364dd3d354312dcd9ea0e583682b3fab07",
-    "scripts/ci/join_generation_current_consumers_v48.py": "803f7ab38d630b6130ad52c7c5bbe9f555772ae3",
+    "scripts/ci/join_generation_current_consumers_v48.py": "30440076c23483df780e1e6fd7c87d2ff809c1a9",
     "scripts/ci/model-runtime-cpu-requirements.txt": "c8577916ac4713c20a7ad813d26d9ffe983f221a",
     "scripts/ci/native_all_features_profiles.sh": "c2162b3bfa4e3edbf6c32d01023dae8b7a07e16a",
     "scripts/ci/pinned_native_process.py": "ea991c389e139c807e16fbc744177f5d00e5a595",
@@ -7009,7 +7139,7 @@
     "scripts/ci/run_generation_current_consumers_v42.py": "509267d814921c843ce000b4464ca5899ef44760",
     "scripts/ci/run_generation_current_consumers_v45.py": "caa0daea72b6210535e5641c0ef0e305f92d629b",
     "scripts/ci/run_generation_current_consumers_v47.py": "90eb7807da9a3e3c5b326bd9fa3f42ed319e479b",
-    "scripts/ci/run_generation_current_consumers_v48.py": "646334c893d559b5a33f7afb6d19570227068aee",
+    "scripts/ci/run_generation_current_consumers_v48.py": "b0bc4d86ed0e885c7c8800db7208f30ad2f5dec1",
     "scripts/ci/run_generation_dispatch_consumer_v40.py": "a3b77b3c84f0e9e125f1d5875d8f251c7320c65f",
     "scripts/ci/run_generation_witness_owned_transport_current_v2.py": "4c6c2a0d83d4f063724aaf301d98b32267ff7c57",
     "scripts/ci/run_generation_witness_owned_transport_current_v3.py": "de85694d8285f18f4cda48e6e3f18c1bee4aed07",
@@ -7084,12 +7214,12 @@
     "scripts/ci/test_hia_generation_current_consumers_v42.py": "1946f7ce98875392e74c77e4beb6db810496e916",
     "scripts/ci/test_hia_generation_current_consumers_v45.py": "0c2264e1d71c2d2179661e1a384e402d9f71412b",
     "scripts/ci/test_hia_generation_current_consumers_v47.py": "2dfc3a85b03dd0d94a78801397945948a4aa2180",
-    "scripts/ci/test_hia_generation_current_consumers_v48.py": "645e8b670aa551bd4c43c060145776c6ef620a36",
+    "scripts/ci/test_hia_generation_current_consumers_v48.py": "4a277da22fc605c8da89259e321b787d142f2e8d",
     "scripts/ci/test_hia_generation_current_join_v41.py": "97f5f3b1935e2a8f592ac6406356da486bd43394",
     "scripts/ci/test_hia_generation_current_join_v42.py": "b7970558c0bb6f2a87b9da4cdc484f0bed36c4f8",
     "scripts/ci/test_hia_generation_current_join_v45.py": "885e27128a2b2d1e2612f7f0fd22b7d78da58e9d",
     "scripts/ci/test_hia_generation_current_join_v47.py": "71b09bb16e90fa4b668e534f0cd911886c9b9f2b",
-    "scripts/ci/test_hia_generation_current_join_v48.py": "a7e5e5ffbefd331fc96ca661f45d572840fce6b7",
+    "scripts/ci/test_hia_generation_current_join_v48.py": "07da7fa07aa4b8d685e9b9ad39f522071fd93928",
     "scripts/ci/test_hia_generation_current_observation_v40.py": "8c28b25f2d8b7afa04e32873b75d8a0ce4ac5e8a",
     "scripts/ci/test_hia_generation_current_observation_v41.py": "e28c2e6d08c695c428805cf05e923b19615d7558",
     "scripts/ci/test_hia_generation_current_observation_v42.py": "7d2366663a7a5c08ddc54316bc4c6587db8352d1",

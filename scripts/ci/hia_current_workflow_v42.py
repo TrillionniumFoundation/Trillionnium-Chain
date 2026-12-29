@@ -16,6 +16,7 @@ import traceback
 
 import hia_current_profile_v42 as source
 import hia_workflow_source_scope_v42 as historical
+import hia_current_inputs_workflow_v48 as current_inputs
 
 ROOT = Path(__file__).resolve().parents[2]
 HELPER = "scripts/ci/hia_current_workflow_v42.py"
@@ -508,7 +509,8 @@ def current_consumers(root=ROOT):
     require(point is not None, "All actual current group evidence must be preserved")
     group = group[:point.start()] + current_source_step(phase="after") + group[point.start():]
     bodies["current-complete-generation-v42"] = group
-    return (header + "jobs:\n" + "".join(bodies.values())).encode()
+    current_inputs.assert_source(root)
+    return current_inputs.current_consumers((header + "jobs:\n" + "".join(bodies.values())).encode())
 
 
 
@@ -569,7 +571,8 @@ def current_digests(root=ROOT):
     require(point is not None, "G47 current groups lost retained failure evidence")
     group = group[:point.start()] + current_source_step(phase="after") + group[point.start():]
     bodies["current-recovery-digests-v47"] = group
-    return (header + "jobs:\n" + "".join(bodies.values())).encode()
+    current_inputs.assert_source(root)
+    return current_inputs.current_digests((header + "jobs:\n" + "".join(bodies.values())).encode())
 
 
 def validate(root=ROOT, *, actual_git=False):
@@ -622,6 +625,8 @@ def source_names(root=ROOT):
     for row in catalog["workflows"]:
         names.extend((row["path"], row["archive"]))
         names.extend(item["archive"] for item in row.get("historical_job_scopes", {}).values())
+    current_inputs.assert_source(root)
+    names.extend(current_inputs.SOURCE_NAMES)
     return tuple(dict.fromkeys(names))
 
 

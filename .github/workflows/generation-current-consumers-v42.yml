@@ -75,6 +75,39 @@ jobs:
             /hia/qualification/compiler-binding.json
             /hia/qualification/compiler-cold.json
             /hia/qualification/compiler-cold-full.json.xz
+            /hia/qualification/current-cargo-graph-v49/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v49/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v50/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v50/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v50/observation.json
+            /hia/qualification/current-cargo-graph-v51/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v51/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v51/observation.json
+            /hia/qualification/current-cargo-graph-v52/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v52/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v52/observation.json
+            /hia/qualification/current-cargo-graph-v53/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v53/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v53/observation.json
+            /hia/qualification/current-cargo-graph-v54/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v54/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v54/observation.json
+            /hia/qualification/current-cargo-graph-v55/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v55/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v55/observation.json
+            /hia/qualification/current-cargo-graph-v56/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v56/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v56/observation.json
+            /hia/qualification/current-cargo-graph-v57-bpro-inert-20261224/observation.json
+            /hia/qualification/current-cargo-graph-v58/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v60/README.md
+            /hia/qualification/current-cargo-graph-v60/historical-v58-dispatcher.yml
+            /hia/qualification/current-cargo-graph-v60/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v61/README.md
+            /hia/qualification/current-cargo-graph-v61/historical-v60-dispatcher.yml
+            /hia/qualification/current-cargo-graph-v61/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v62/historical-v61-dispatcher.yml
+            /hia/qualification/current-cargo-graph-v62/normalized-graphs.json.gz
       - name: Bind exact producer to the authorized local development branch
         run: |
           set -euo pipefail
@@ -104,10 +137,10 @@ jobs:
           set -euo pipefail
           python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head "$EXPECTED_HEAD" \
             --phase before --output "$EVIDENCE/source-scope-before.json"
-      - name: Prepare explicit V42 inputs and exact compiler fixed point
+      - name: Prepare current V48 inputs and exact compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_current_v48.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
@@ -132,8 +165,8 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          if test -f chain/scripts/ci/hia_exact_ci_inputs_v42.py; then
-            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          if test -f chain/scripts/ci/hia_exact_ci_inputs_current_v48.py; then
+            python3 -B chain/scripts/ci/hia_exact_ci_inputs_current_v48.py archive --output "$EVIDENCE"
           else
             python3 -B - <<'PY'
           import hashlib, os, pathlib, tarfile
@@ -199,6 +232,39 @@ jobs:
             /hia/qualification/compiler-binding.json
             /hia/qualification/compiler-cold.json
             /hia/qualification/compiler-cold-full.json.xz
+            /hia/qualification/current-cargo-graph-v49/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v49/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v50/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v50/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v50/observation.json
+            /hia/qualification/current-cargo-graph-v51/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v51/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v51/observation.json
+            /hia/qualification/current-cargo-graph-v52/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v52/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v52/observation.json
+            /hia/qualification/current-cargo-graph-v53/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v53/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v53/observation.json
+            /hia/qualification/current-cargo-graph-v54/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v54/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v54/observation.json
+            /hia/qualification/current-cargo-graph-v55/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v55/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v55/observation.json
+            /hia/qualification/current-cargo-graph-v56/historical-workflow.yml
+            /hia/qualification/current-cargo-graph-v56/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v56/observation.json
+            /hia/qualification/current-cargo-graph-v57-bpro-inert-20261224/observation.json
+            /hia/qualification/current-cargo-graph-v58/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v60/README.md
+            /hia/qualification/current-cargo-graph-v60/historical-v58-dispatcher.yml
+            /hia/qualification/current-cargo-graph-v60/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v61/README.md
+            /hia/qualification/current-cargo-graph-v61/historical-v60-dispatcher.yml
+            /hia/qualification/current-cargo-graph-v61/normalized-graphs.json.gz
+            /hia/qualification/current-cargo-graph-v62/historical-v61-dispatcher.yml
+            /hia/qualification/current-cargo-graph-v62/normalized-graphs.json.gz
       - name: Bind exact producer to the authorized local development branch
         run: |
           set -euo pipefail

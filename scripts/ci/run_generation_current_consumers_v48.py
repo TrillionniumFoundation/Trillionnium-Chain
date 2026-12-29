@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Qualify every current verify, dispatch, payment and settlement feature combination.
 
-This V48 execution scope keeps the V8/V42 Cargo authority and all 31 selections.
+This current V48 execution scope uses the V62 Cargo authority and all 31 selections.
 The common checked-bulk-fold profile requires GQ44 readback, GC45 checkpoint,
 and both V47 recovery digests. It preserves historical authorities and receipts.
 It executes complete M12, Node and boundary libraries and rechecks the selected coordinator
@@ -32,17 +32,17 @@ if __name__ == "__main__":
         raise RuntimeError("Canonical Python entry belongs to another producer")
     python_entry.reexec_canonical_python()
 
-import hia_current_execution_scope_v48 as execution_scope
-import hia_current_graph_compat_v42 as compat
-import hia_exact_ci_inputs_v42 as inputs
+import hia_current_execution_scope_current_v48 as execution_scope
+import hia_current_graph_compat_current_v48 as compat
+import hia_exact_ci_inputs_current_v48 as inputs
 import hia_registry_source_snapshot as registry
 import run_generation_dispatch_consumer_v40 as dispatch
 import run_generation_current_consumers_v40 as retained_current
 import run_generation_streaming_prepare_v32 as shared
 
-for module, name in ((execution_scope, "hia_current_execution_scope_v48.py"),
-                     (compat, "hia_current_graph_compat_v42.py"),
-                     (inputs, "hia_exact_ci_inputs_v42.py"),
+for module, name in ((execution_scope, "hia_current_execution_scope_current_v48.py"),
+                     (compat, "hia_current_graph_compat_current_v48.py"),
+                     (inputs, "hia_exact_ci_inputs_current_v48.py"),
                      (registry, "hia_registry_source_snapshot.py"),
                      (dispatch, "run_generation_dispatch_consumer_v40.py"),
                      (retained_current, "run_generation_current_consumers_v40.py"),
@@ -860,8 +860,8 @@ def qualify(input_receipt, expected_head, output, group="all", context_selection
         reader = compat.load_reader(ROOT, expected_head)
         prepared, env = reader.load_inputs(input_receipt, ROOT, expected_head)
         selected_inputs = compat.input_profile(prepared)
-        inputs.require(selected_inputs["input_schema"] == "trnm.hia-public-exact-ci-inputs.v8"
-                       and prepared["producer_graph"]["schema"] == "trnm.generation-settlement-producer-graph.v42",
+        inputs.require(selected_inputs["input_schema"] == "trnm.hia-public-exact-ci-inputs.current-v48-v62"
+                       and prepared["producer_graph"]["schema"] == "trnm.generation-current-producer-graph.v48-v62",
                        "Current generation qualification requires its exact V8/V42 source authority")
         compat.metadata_profile(prepared["producer_graph"], prepared["producer_metadata"])
         result["producer_inputs"] = {"receipt": ordinary(input_receipt), "schema": prepared["schema"],
@@ -897,6 +897,7 @@ def qualify(input_receipt, expected_head, output, group="all", context_selection
         cargo = Path(env["TRNM_HIA_RUSTC"]).with_name("cargo")
         inputs.run(output, "format", [cargo, "fmt", "--all", "--check"], cwd=ROOT / "trillionnium", env=env, timeout=180)
         for label, script in (("current-execution-scope-controls", "test_hia_current_execution_scope_v48.py"),
+                              ("current-input-scope-controls", "test_hia_current_execution_scope_current_v48.py"),
                               ("current-consumer-controls", "test_hia_generation_current_consumers_v48.py"),
                               ("current-join-controls", "test_hia_generation_current_join_v48.py"),
                               ("current-observation-controls", "test_hia_generation_current_observation_v48.py"),
@@ -907,8 +908,8 @@ def qualify(input_receipt, expected_head, output, group="all", context_selection
         inputs.run(output, "recovery-digest-source-controls", [sys.executable, "-B",
             ROOT / "hia/platform/generation_recovery_digests_v47/test_source_integrity.py"],
             cwd=ROOT, env=env, timeout=180)
-        inputs.run(output, "v42-graph-and-input-controls", [sys.executable, "-B",
-            CI_ROOT / "test_hia_exact_ci_graph_v42.py", "--metadata", "--result", output / "graph-controls.json"],
+        inputs.run(output, "current-graph-and-input-controls", [sys.executable, "-B",
+            CI_ROOT / "test_hia_current_cargo_graph_v48.py", "--metadata", "--result", output / "graph-controls.json"],
             cwd=ROOT, env=env, timeout=300)
         default_metadata = inputs.run(output, "current-default-metadata", [cargo, "metadata", "--locked", "--offline",
             "--format-version=1", "--manifest-path", ROOT / "trillionnium/Cargo.toml"],

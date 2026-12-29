@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refusal controls for the V42 evidence join; no native execution is simulated."""
+"""Refusal controls for the current V48 evidence join; no native execution is simulated."""
 from __future__ import annotations
 
 import ast
@@ -15,6 +15,10 @@ from unittest.mock import patch
 
 import join_generation_current_consumers_v48 as join
 import test_hia_generation_current_consumers_v48 as contexts
+
+class CurrentGraphAdmissionReached(RuntimeError):
+    """Synthetic command data stops before genuine current graph admission."""
+
 
 
 def groups():
@@ -41,15 +45,15 @@ def groups():
 
 
 class GroupAdmission(unittest.TestCase):
-    def test_only_the_actual_v8_and_v42_preparation_pair_is_admitted(self):
-        graph = {"schema": "trnm.generation-settlement-producer-graph.v42",
-                 "workspace_members": 29, "registry_packages": 162, "data_fixture_only": True}
-        prepared = {"status": "PASS", "schema": "trnm.hia-public-exact-ci-inputs.v8",
+    def test_only_the_current_v48_v62_preparation_pair_is_admitted(self):
+        graph = {"schema": "trnm.generation-current-producer-graph.v48-v62",
+                 "workspace_members": 30, "registry_packages": 162, "data_fixture_only": True}
+        prepared = {"status": "PASS", "schema": "trnm.hia-public-exact-ci-inputs.current-v48-v62",
                     "source_unchanged": True, "expected_head": "a" * 40, "root": "/actual/source",
-                    "rust_commit": join.inputs.RUST, "producer_graph": graph, "workspace_members": 29}
+                    "rust_commit": join.inputs.RUST, "producer_graph": graph, "workspace_members": 30}
         self.assertIs(join.admit_prepared(prepared, "a" * 40, "/actual/source", graph), prepared)
         self.assertIn("admit_prepared(prepared, head, root, graph)", inspect.getsource(join.validate_group))
-        for version in range(1, 8):
+        for version in range(1, 9):
             with self.subTest(version=version), self.assertRaises(ValueError):
                 join.admit_prepared({**prepared, "schema": "trnm.hia-public-exact-ci-inputs.v" + str(version)},
                                     "a" * 40, "/actual/source", graph)
@@ -483,9 +487,9 @@ class ArchiveAndCommandAdmission(unittest.TestCase):
     def metadata_evidence(self, *, controls_change=None, command_change=None, metadata_change=None):
         root, cargo = "/producer", {"path": "/tool/cargo", **join.identity(b"inert Cargo identity")}
         graph = {"baseline_commit": "b" * 40, "baseline_document_identities_sha256": "c" * 64,
-                 "workspace_members": 29, "registry_packages": 162}
-        source = {"sources": {"scripts/ci/test_hia_exact_ci_inputs_v42.py": join.identity(b"inert control source")}}
-        controls = {"schema": "trnm.v42.cargo-document-controls.v1", "status": "PASS", **graph,
+                 "workspace_members": 30, "registry_packages": 162}
+        source = {"sources": {"scripts/ci/test_hia_exact_ci_inputs_current_v48.py": join.identity(b"inert control source")}}
+        controls = {"schema": "trnm.current-v48.cargo-document-controls.v1", "status": "PASS", **graph,
                     "tests_run": 1, "failures": 0, "errors": 0, "input_provenance": "actual-git-baseline",
                     "actual_cargo_metadata_executed": True, "native_consumer_executed": False,
                     "public_qualified": False, "input_domain_controls": next(iter(source["sources"].values())),
@@ -525,12 +529,25 @@ class ArchiveAndCommandAdmission(unittest.TestCase):
         if controls_change:
             controls_change(controls)
         payloads["current/graph-controls.json"] = json.dumps(controls).encode()
+        payloads["inputs/inputs.json"] = json.dumps({
+            "env": {"CARGO_HOME": "/synthetic/cargo-home"},
+            "producer_metadata": {"data_fixture_only": True},
+        }).encode()
         return join.ArchiveEvidence(self.archive(payloads), self.stem), root, cargo, source, graph
 
-    def test_all_sixteen_metadata_commands_and_exact_feature_sets_are_replayed(self):
-        self.assertEqual(join.metadata_controls(*self.metadata_evidence()),
-                         {"actual_commands": 16, "native_feature_combinations": 15})
+    def test_sixteen_data_commands_reach_but_do_not_pass_current_graph_admission(self):
+        arguments = self.metadata_evidence()
+        with patch.object(join.current_graph, "validate_normalized_default",
+                          side_effect=CurrentGraphAdmissionReached) as gate:
+            with self.assertRaises(CurrentGraphAdmissionReached):
+                join.metadata_controls(*arguments)
+            gate.assert_called_once()
+        self.assertEqual(sum(name.endswith("/command.json") for name in arguments[0].files), 16)
         self.assertIn("metadata_controls(evidence, root, cargo, source, graph)", inspect.getsource(join.validate_group))
+
+    def test_partial_inert_command_data_cannot_pass_genuine_current_graph(self):
+        with self.assertRaises(ValueError):
+            join.metadata_controls(*self.metadata_evidence())
 
     def test_failed_missing_or_coerced_metadata_observations_are_refused(self):
         def missing_command(value):

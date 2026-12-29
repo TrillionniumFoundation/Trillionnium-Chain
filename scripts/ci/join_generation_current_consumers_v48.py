@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Join V48 execution-scope groups on the unchanged V42 Cargo graph.
+"""Join current V48 execution groups on the exact V62 Cargo graph.
 
 Archives remain immutable. A streaming pass checks every member against its
 inventory. A second reads each retained ELF and replays every selected native
@@ -26,8 +26,12 @@ if __name__ == "__main__":
     python_entry.reexec_canonical_python()
 
 import run_generation_current_consumers_v48 as runner
+import hia_current_cargo_graph_v48 as current_graph
 
 inputs, exact, ROOT = runner.inputs, runner.exact, runner.ROOT
+inputs.require(Path(current_graph.__file__).resolve(strict=True)
+               == ROOT / "scripts/ci/hia_current_cargo_graph_v48.py",
+               "Current graph normalization reader belongs to another producer")
 GROUP_KEYS = runner.GROUP_KEYS
 FALSE_FLAGS = ("current_complete_active_libraries_qualified",
     "current_verify_dispatch_payment_settlement_composition_qualified", "current_v48_common_readback_checkpoint_and_recovery_digests_qualified",
@@ -293,10 +297,10 @@ def compiled_dependencies(evidence, directory, paths, compiled, source, extra, r
 
 def admit_prepared(prepared, head, root, graph):
     inputs.require(type(prepared) is dict and prepared.get("status") == "PASS"
-                   and prepared.get("schema") == "trnm.hia-public-exact-ci-inputs.v8"
+                   and prepared.get("schema") == "trnm.hia-public-exact-ci-inputs.current-v48-v62"
                    and prepared.get("source_unchanged") is True and prepared.get("expected_head") == head
                    and prepared.get("root") == root and prepared.get("rust_commit") == inputs.RUST,
-                   "Exact current inputs.v8 preparation did not finish")
+                   "Exact current V48/V62 input preparation did not finish")
     runner.compat.input_profile(prepared, graph)
     return prepared
 
@@ -304,7 +308,7 @@ def admit_prepared(prepared, head, root, graph):
 def metadata_controls(evidence, root, cargo, source, graph):
     """Recheck all sixteen actual Cargo commands, not only their summary flag."""
     controls = evidence.json("current/graph-controls.json")
-    inputs.require(controls.get("schema") == "trnm.v42.cargo-document-controls.v1"
+    inputs.require(controls.get("schema") == "trnm.current-v48.cargo-document-controls.v1"
                    and controls.get("status") == "PASS"
                    and controls.get("input_provenance") == "actual-git-baseline"
                    and controls.get("actual_cargo_metadata_executed") is True
@@ -316,7 +320,7 @@ def metadata_controls(evidence, root, cargo, source, graph):
                    "Actual current Cargo metadata controls did not finish")
     for key in ("baseline_commit", "baseline_document_identities_sha256", "workspace_members", "registry_packages"):
         exact(controls[key], graph[key], "Metadata controls used another actual graph")
-    exact(controls["input_domain_controls"], source["sources"]["scripts/ci/test_hia_exact_ci_inputs_v42.py"],
+    exact(controls["input_domain_controls"], source["sources"]["scripts/ci/test_hia_exact_ci_inputs_current_v48.py"],
           "Actual input-domain control bytes differ from captured source")
     modes = [mode for mode in runner.MODES if mode != "default"]
     exact(sorted(controls["actual_native_feature_resolves"]), sorted(modes),
@@ -365,6 +369,11 @@ def metadata_controls(evidence, root, cargo, source, graph):
             exact(controls["actual_native_feature_resolves"][mode],
                   {"metadata": identity(raw), "features": observed, "actual_command": label},
                   "Native metadata summary differs from retained actual Cargo output")
+    prepared = evidence.json("inputs/inputs.json")
+    observed_default = current_graph.validate_normalized_default(
+        ROOT, graph, default, root + "/trillionnium", prepared["env"]["CARGO_HOME"])
+    exact(observed_default, prepared["producer_metadata"],
+          "Independently normalized complete default graph differs from prepared metadata")
     return {"actual_commands": 16, "native_feature_combinations": 15}
 
 
@@ -432,8 +441,8 @@ def validate_group(evidence, group, head, run_id, attempt, current_source, graph
     prepared = evidence.json("inputs/inputs.json")
     admit_prepared(prepared, head, root, graph)
     exact(evidence.files["inputs/inputs.json"], report["producer_inputs"]["receipt"], "Prepared receipt differs")
-    exact(prepared["producer_graph"], graph, "Prepared group graph differs from actual V42 authority")
-    exact(report["producer_inputs"]["graph"], graph, "Consumer group graph differs from actual V42 authority")
+    exact(prepared["producer_graph"], graph, "Prepared group graph differs from actual current V62 authority")
+    exact(report["producer_inputs"]["graph"], graph, "Consumer group graph differs from actual current V62 authority")
     runner.compat.input_profile(prepared)
     runner.compat.metadata_profile(graph, prepared["producer_metadata"])
     exact(report["actual_current_default_metadata"], prepared["producer_metadata"], "Default metadata changed")
@@ -704,7 +713,7 @@ def qualify(group_archives, expected_head, run_id, attempt, output):
         reader = runner.compat.load_reader(ROOT, expected_head)
         graph, authority = reader.producer_graph(ROOT, expected_head)
         runner.compat.require_authority(ROOT, graph, authority)
-        inputs.require(graph["schema"] == "trnm.generation-settlement-producer-graph.v42", "Expected current V42 graph")
+        inputs.require(graph["schema"] == "trnm.generation-current-producer-graph.v48-v62", "Expected exact current V48/V62 graph")
         exact(sorted(group_archives), sorted(GROUP_KEYS), "The exact five group archives are required")
         groups = {}
         for group, path in group_archives.items():

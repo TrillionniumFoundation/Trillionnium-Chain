@@ -547,7 +547,7 @@ class AdditiveCurrentRoute(unittest.TestCase):
 
     def test_new_workflow_keeps_exact_inputs_and_failure_archive_without_changing_old_admission(self):
         workflow = (runner.ROOT / ".github/workflows/generation-recovery-digests-v47.yml").read_text()
-        for expected in ("scripts/ci/hia_exact_ci_inputs_v42.py prepare", "scripts/ci/hia_exact_ci_inputs_v42.py archive",
+        for expected in ("scripts/ci/hia_exact_ci_inputs_current_v48.py prepare", "scripts/ci/hia_exact_ci_inputs_current_v48.py archive",
                          "scripts/ci/run_generation_current_consumers_v48.py \\", "timeout-minutes: 360",
                          "contents: read", "cancel-in-progress: false"):
             self.assertIn(expected, workflow)
@@ -567,8 +567,8 @@ class AdditiveCurrentRoute(unittest.TestCase):
                 self.assertNotIn(name + "=True", source)
                 self.assertNotIn('"' + name + '": True', source)
         self.assertIn("compat.load_reader(ROOT, expected_head)", source)
-        self.assertIn('"trnm.hia-public-exact-ci-inputs.v8"', source)
-        self.assertIn('"trnm.generation-settlement-producer-graph.v42"', source)
+        self.assertIn('"trnm.hia-public-exact-ci-inputs.current-v48-v62"', source)
+        self.assertIn('"trnm.generation-current-producer-graph.v48-v62"', source)
 
 
 if __name__ == "__main__":

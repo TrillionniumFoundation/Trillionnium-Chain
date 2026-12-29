@@ -22242,3 +22242,42 @@ The committed V61 graph separately records the one new empty Worker feature,
 its workspace-all activation and the unchanged fuzz dependency graphs. Actual
 ARM publication, extended composition and exact committed gates supply their
 own subsequent qualification observations.
+
+
+## 2026-12-28 — V62 current Cargo authority and V48 input continuation
+
+The ordinary Worker proc-children feature in committed source
+`fab5b33ef9aebc5e76d6753523a9bc1364f1d282` requires a separate current Cargo
+successor. V62 observes eight genuine locked/offline metadata commands against
+that current source and an independent exact
+`56eb81595334cead1980e5efc7a1370cd2175728` historical checkout. The complete
+workspace and fuzz graphs, 165 locked registry archives, tools, manifests,
+targets and selected imports are bound before and after the commands. The
+single empty Worker feature changes workspace all-features resolution only.
+The source maps bind all nine critical ordinary caller/build/native paths;
+they do not replace the separately recorded 109-input runtime qualification.
+
+V42, V58 and V61 keep their original bytes and authority. A finite historical
+view binds the 69 original inputs and the two exact scope/join aliases to
+56eb Git blobs and modes before executing the unchanged historical validators.
+The current V48 input, compatibility, scope and report domains are independent.
+Both actual current workflows select the new input reader and exact Cargo
+proof closure, while a full inverse preserves every previous workflow
+argument, timeout, group and archive. The active metadata dispatcher selects
+the V62 workflow on its original x86-64 and ARM64 native hosts.
+
+All 69 production inputs, eight Cargo authorities, 31 unique contexts and four
+feature axes remain required. The original runtime functions and context loop
+are unchanged. The join retains all 16 actual metadata commands and all 15
+feature combinations, then compares the complete normalized default graph to
+the current prepared source. No cached success or synthetic positive metadata
+is used. The current source/control suite passed 264 methods; all 16 V62
+candidate controls passed with their own eight actual metadata observations.
+Failed sparse, environment, cache-lock and control observations remain in the
+[qualification record](../../hia/qualification/current-cargo-graph-v62/README.md).
+
+These observations record generation and candidate source validation, not
+exact committed-head native qualification. The final combined-source SHA must
+supply the original five V48 groups and independent join. The native context
+count remains zero in this delivery; whole-chain qualification, production
+activation and package-retirement decisions retain their existing status.
