@@ -25,6 +25,7 @@ SOURCES = tuple(sorted([PREFIX + name for name in OWN] + [
     "hia/tests/test_worker_bounded_read_exact_source.py", "hia/tools/toolchain.py",
     "hia/toolchain.lock.json", "hia/components.json", CALLER,
     "trillionnium/Cargo.lock", "trillionnium/Cargo.toml", "rust-toolchain.toml"]))
+SOURCE_MODES = {name: (0o755 if name == "scripts/project-preflight.sh" else 0o644) for name in SOURCES}
 PHYSICAL = ("st_dev", "st_ino", "st_mode", "st_nlink", "st_uid", "st_gid",
             "st_size", "st_mtime_ns", "st_ctime_ns")
 RUST_COMMIT = "59807616e1fa2540724bfbac14d7976d7e4a3860"
@@ -85,7 +86,9 @@ def capture(root, head):
     for name in SOURCES:
         raw, row = read(root / name)
         oid = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
-        require(entries[name] == ["100644", "blob", oid] and row["mode"] == 0o644,
+        mode = SOURCE_MODES[name]
+        git_mode = "100755" if mode == 0o755 else "100644"
+        require(entries[name] == [git_mode, "blob", oid] and row["mode"] == mode,
                 "current source bytes or mode differ: " + name)
         rows[name] = row
     return {"head": head, "tree": git(root, "rev-parse", "HEAD^{tree}").decode().strip(),

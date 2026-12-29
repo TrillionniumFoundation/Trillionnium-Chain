@@ -35,7 +35,7 @@ class SourceAdmission(unittest.TestCase):
             destination = cls.base / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(source.read(ROOT / name)[0])
-            destination.chmod(0o644)
+            destination.chmod(source.SOURCE_MODES[name])
         git(cls.base, "init", "--quiet", "--initial-branch=fixture")
         git(cls.base, "config", "user.name", "Qualification Fixture")
         git(cls.base, "config", "user.email", "fixture@invalid.example")
