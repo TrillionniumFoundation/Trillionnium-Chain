@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/private/tmp/trnm-8497-publish-d48402bf/publish_exact.py", line 46, in <module>
+    blob = api(repo + "/git/blobs", {"content": item["content"], "encoding": "base64"})
+  File "/private/tmp/trnm-8497-publish-d48402bf/publish_exact.py", line 29, in api
+    raise RuntimeError(result.stderr)
+RuntimeError: gh: API rate limit exceeded for user ID 102159240. If you reach out to GitHub Support for help, please include the request ID C696:1ECFC:188530FD:25876D50:6B331A3F and timestamp 2026-12-29 02:26:07 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)

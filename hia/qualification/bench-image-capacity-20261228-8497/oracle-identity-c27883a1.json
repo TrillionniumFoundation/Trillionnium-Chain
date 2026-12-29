@@ -1,0 +1,188 @@
+{
+  "semantics": "reader-high-water-v1",
+  "test_only": true,
+  "tracked_original_untouched": true,
+  "snapshot_sha256": "02a9805466b8621f47a2d6b5b8db6f1fa9d40e054862045b48518d95fc68ca64",
+  "source_git_head": "c27883a1f33f76c5dfde82d4743d051f853a0f67",
+  "original_sources": {
+    "crates/trnm-executor/src/lib.rs": "d5cf48dfe4daa00bd739b39bd3dbbc2148f6bddf171eb0e356b0f1df434db5f4",
+    "crates/trnm-bench/src/main.rs": "2b86a40fe84f6082b09d50f820e0dffb264018aaf15b42e8b77830424aa8aeb3",
+    "Cargo.lock": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+  },
+  "corrected_executor_sha256": "394506dbf0b69285a78eeaefeb409dbc7f24fb1b2178ecf9073336f82f8c1090",
+  "reader_map_updates": 4,
+  "rustc_and_cargo_pin": "1.95.0",
+  "cli_sha256": "aa1e13254b0a7d444ec4b7f094e08c6b7552ac433b884038c56a063ca7b1b5f0",
+  "cargo_target": "x86_64-unknown-linux-gnu",
+  "cargo_metadata_sha256": "588d2ef2854ebba112761e307d3ab9dd77dca973d6cfa32ae855c68abed9420c",
+  "dependency_domains": {
+    "target": {
+      "sha2": {
+        "path": "/tmp/trnm-corrected-cargo-7ozxdwy7/x86_64-unknown-linux-gnu/debug/deps/libsha2-d6bda8943dc02615.rlib",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "sha2",
+          "src_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.10.9/src/lib.rs",
+          "edition": "2018",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "features": [
+          "default",
+          "std"
+        ],
+        "profile": {
+          "opt_level": "0",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "bytes": 1178348,
+        "sha256": "1e6109c22ec74696922d2a17ead8f3520c949d59424b3a46f77ebd2d4f3fbf18"
+      },
+      "trnm_types": {
+        "path": "/tmp/trnm-corrected-cargo-7ozxdwy7/x86_64-unknown-linux-gnu/debug/deps/libtrnm_types-fa3a81f0f511f8c3.rlib",
+        "package_id": "path+file:///home/alex/chain-hia-bench-849732-full4-c27883a1-r1/raw-capture/isolated-source/trillionnium/crates/trnm-types#0.1.0",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "trnm_types",
+          "src_path": "/home/alex/chain-hia-bench-849732-full4-c27883a1-r1/raw-capture/isolated-source/trillionnium/crates/trnm-types/src/lib.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "features": [
+          "default"
+        ],
+        "profile": {
+          "opt_level": "0",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "bytes": 6048450,
+        "sha256": "867e39a33cbc9bf390185b016a457f04fb98aa4b6674d8cfe5043c47961d705b"
+      },
+      "trnm_executor": {
+        "path": "/tmp/trnm-corrected-cargo-7ozxdwy7/x86_64-unknown-linux-gnu/debug/deps/libtrnm_executor-16b3e7c35a20f5bb.rlib",
+        "package_id": "path+file:///home/alex/chain-hia-bench-849732-full4-c27883a1-r1/raw-capture/isolated-source/trillionnium/crates/trnm-executor#0.1.0",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "trnm_executor",
+          "src_path": "/home/alex/chain-hia-bench-849732-full4-c27883a1-r1/raw-capture/isolated-source/trillionnium/crates/trnm-executor/src/lib.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "features": [],
+        "profile": {
+          "opt_level": "0",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "bytes": 4484036,
+        "sha256": "f68a8d59894e553cf8438564f765f2f4de3a4daa9afe9766363b7c94eed9dc67"
+      },
+      "clap": {
+        "path": "/tmp/trnm-corrected-cargo-7ozxdwy7/x86_64-unknown-linux-gnu/debug/deps/libclap-26ff945147a56ce9.rlib",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#clap@4.6.7",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "clap",
+          "src_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.7/src/lib.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "features": [
+          "color",
+          "default",
+          "derive",
+          "error-context",
+          "help",
+          "std",
+          "suggestions",
+          "usage"
+        ],
+        "profile": {
+          "opt_level": "0",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "bytes": 13754,
+        "sha256": "617b21b69329a3412e07e84a922d9a2ae3e8e1efda4343e911bd89ccf7ecd38c"
+      }
+    },
+    "host": {
+      "sha2": {
+        "path": "/tmp/trnm-corrected-cargo-7ozxdwy7/debug/deps/libsha2-738f3b245f20b183.rlib",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "sha2",
+          "src_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.10.9/src/lib.rs",
+          "edition": "2018",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "features": [
+          "default",
+          "std"
+        ],
+        "profile": {
+          "opt_level": "0",
+          "debuginfo": 2,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "bytes": 1178356,
+        "sha256": "d75edfe9a0ced02b67ed0f606810a6ed9fdede57c8ac3391534f8f0c894689d5"
+      }
+    }
+  },
+  "adapter_sha256": "0d76c90d783ea4c14552af4eb9a2434e0b2de1616b9e9ac5439cb6d8b2813707",
+  "dependency_sha256": {
+    "sha2": "1e6109c22ec74696922d2a17ead8f3520c949d59424b3a46f77ebd2d4f3fbf18",
+    "trnm_types": "867e39a33cbc9bf390185b016a457f04fb98aa4b6674d8cfe5043c47961d705b",
+    "trnm_executor": "f68a8d59894e553cf8438564f765f2f4de3a4daa9afe9766363b7c94eed9dc67",
+    "clap": "617b21b69329a3412e07e84a922d9a2ae3e8e1efda4343e911bd89ccf7ecd38c"
+  }
+}

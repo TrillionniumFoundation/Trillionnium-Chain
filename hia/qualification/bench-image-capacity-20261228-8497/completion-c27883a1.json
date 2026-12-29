@@ -1,0 +1,47 @@
+{
+  "attempt": null,
+  "finished": [
+    "hia.tests.test_bench_reader_high_water.BenchReaderHighWater.test_corrected_mode_scope_and_native_replay_clock_bound",
+    "hia.tests.test_bench_reader_high_water.BenchReaderHighWater.test_existing_elf_default_multiwriter_admission_remains_closed",
+    "hia.tests.test_bench_reader_high_water.BenchReaderHighWater.test_native_defaults_match_corrected_rust_graph_profile_and_replay",
+    "hia.tests.test_bench_reader_high_water.IndependentAccessGraphTests.test_membership_and_conflict_controls"
+  ],
+  "head": "c27883a1f33f76c5dfde82d4743d051f853a0f67",
+  "run_id": null,
+  "schema": "trnm.hia.bench-corrected-completion.v1",
+  "scope": "local-focused",
+  "source_files": {
+    ".github/workflows/hia-bench-corrected-evidence.yml": "12278f2f2b1bafaea679e5a34aa1d92815cccda81871d3a0a2d223b5d459f8e9",
+    "hia/platform/bench/main_build.py": "50aa213d6786909c544c0a0d8f24722422831d28bbf65b4a62acb7cd7b25d10e",
+    "hia/platform/bench/main_emitter.hepta": "de5fd364eac0c06eadc832b6366b668cf874430dfa65ecd4aa8441279c778e9d",
+    "hia/qualification/compiler-binding.json": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+    "hia/src/bench/digests.hepta": "066c0b91f42dadb34ca168f47bd3cdad5c2a935ddc8f4bdd5e5fa84555c673d3",
+    "hia/src/bench/environment.hepta": "dcb24e344a36313b431c8b61b0265f657d8a91850592e628d6f6b7ffc2330d1f",
+    "hia/src/bench/launcher_env.hepta": "e295c0bf2e5100db8fa95567a2d3658789af76d4e8df065342b415e8e4114dc0",
+    "hia/src/bench/main_cli.hepta": "943f6bc70471747811af5523c027ebdb82207e1da386a8a677999ab4c564de12",
+    "hia/src/bench/main_diagnostics.hepta": "fe824c9c908ab2e4b73e6d3ed41d48aea23a1c008db4dc6912f218bea455daf6",
+    "hia/src/bench/main_diagnostics.json": "d51d413378220f1377b5b0a6981e5b6f50b75288fe28753259775a0e653b28c4",
+    "hia/src/bench/profile.hepta": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f",
+    "hia/src/bench/repeat.hepta": "0c5bf5724fa028765b9135322ee0172c4e6bf24491529ad75191c3a478e70272",
+    "hia/src/bench/report.hepta": "f5716b3868209e8a47552f6dffaa35cb2603dd435c5d1b0a5c4044adc9521ae3",
+    "hia/src/bench/workload.hepta": "8f5a2b5c819521a4e4a53336e547f6648f278d95a561cef68470b387083f76a3",
+    "hia/src/executor/schedule.hepta": "39d6e93c12288e86f134e059e116215f3ecf622ac82dc160c309a3ed69c591ed",
+    "hia/tests/bench_oracle_artifacts.py": "004dbc3abee497f2723a025b32e211db0ad8f3f18f26384f35cfc151f487c13a",
+    "hia/tests/rust_bench_reference.rs": "7e7ca5964e76dc2111aadad5772fc131e5c5f0396cbc02ac8b208636db4d9021",
+    "hia/tests/test_bench_reader_high_water.py": "27384fd4275749b8a7b27546a3e41e888d5785872b957cfbb469b0b4916a7819",
+    "hia/tools/bench_corrected_evidence.py": "55b125a9bbc4cdf8a63982aace04561d5725d4574bbfbd467aa14e385e1d9207",
+    "hia/tools/component_partition.py": "ce0c8cb532ebda926fc4f83b1d5209c627adcac595ec738140f962bbdb5ec6ee",
+    "trillionnium/Cargo.lock": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae",
+    "trillionnium/crates/trnm-bench/src/main.rs": "2b86a40fe84f6082b09d50f820e0dffb264018aaf15b42e8b77830424aa8aeb3",
+    "trillionnium/crates/trnm-executor/src/lib.rs": "d5cf48dfe4daa00bd739b39bd3dbbc2148f6bddf171eb0e356b0f1df434db5f4"
+  },
+  "started": [
+    "hia.tests.test_bench_reader_high_water.BenchReaderHighWater.test_corrected_mode_scope_and_native_replay_clock_bound",
+    "hia.tests.test_bench_reader_high_water.BenchReaderHighWater.test_existing_elf_default_multiwriter_admission_remains_closed",
+    "hia.tests.test_bench_reader_high_water.BenchReaderHighWater.test_native_defaults_match_corrected_rust_graph_profile_and_replay",
+    "hia.tests.test_bench_reader_high_water.IndependentAccessGraphTests.test_membership_and_conflict_controls"
+  ],
+  "status": "PASS",
+  "test_count": 4,
+  "tree": "42bd9e0f56f2ca832bf68b1794f1e4f9a5a28e50"
+}

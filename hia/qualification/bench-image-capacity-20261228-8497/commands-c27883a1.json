@@ -1,0 +1,149 @@
+{
+  "GIT_NO_LAZY_FETCH": "1",
+  "artifact": {
+    "bytes": 6190766,
+    "path": "/home/alex/chain-hia-bench-849732-full4-c27883a1-r1/carrier/corrected-bench.zip",
+    "sha256": "e8ed4f331874c69b52b892cf0f2f597b8962d12afa75b5c8a891a8606d890f72"
+  },
+  "cargo_archive_validation": {
+    "all_tracked_blob_ids_match": true,
+    "file_count": 2274,
+    "sha256": "02a9805466b8621f47a2d6b5b8db6f1fa9d40e054862045b48518d95fc68ca64"
+  },
+  "checkout_status_after": "",
+  "commands": [
+    {
+      "command": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "elapsed_seconds": 0.064,
+      "exit_code": 0,
+      "label": "preflight",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stdout_path": "/home/alex/chain-hia-bench-849732-full4-c27883a1-r1/preflight.stdout.raw",
+      "stdout_sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16"
+    },
+    {
+      "command": [
+        "git",
+        "archive",
+        "--format=tar",
+        "HEAD",
+        "trillionnium"
+      ],
+      "elapsed_seconds": 0.465,
+      "exit_code": 0,
+      "label": "archive-snapshot",
+      "stderr_bytes": 97,
+      "stderr_sha256": "0700429694a8d4d75df1ddb72102f34fcffeca450639615a6f4f421595afd6fb",
+      "stdout_bytes": 123279360,
+      "stdout_path": "/home/alex/chain-hia-bench-849732-full4-c27883a1-r1/exact-cargo-source.tar",
+      "stdout_sha256": "02a9805466b8621f47a2d6b5b8db6f1fa9d40e054862045b48518d95fc68ca64"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "hia/tools/bench_corrected_evidence.py",
+        "run",
+        "--head",
+        "c27883a1f33f76c5dfde82d4743d051f853a0f67",
+        "--local-focused",
+        "--capture",
+        "/home/alex/chain-hia-bench-849732-full4-c27883a1-r1/raw-capture",
+        "--qualification",
+        "/home/alex/chain-hia-bench-849732-full4-c27883a1-r1/completion.json"
+      ],
+      "elapsed_seconds": 69.215,
+      "exit_code": 0,
+      "label": "run",
+      "stderr_bytes": 927,
+      "stderr_sha256": "d98f18b80117dc81ac17b227b062f2fbec711f064410b4f4a0135bf6501bea65",
+      "stdout_bytes": 3690,
+      "stdout_path": "/home/alex/chain-hia-bench-849732-full4-c27883a1-r1/run.stdout.raw",
+      "stdout_sha256": "09685c3418601b5e064d988bf73ca1d174a51dd5d6b114735d2b123686fe0895"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "hia/tools/bench_corrected_evidence.py",
+        "collect",
+        "--head",
+        "c27883a1f33f76c5dfde82d4743d051f853a0f67",
+        "--local-focused",
+        "--capture",
+        "/home/alex/chain-hia-bench-849732-full4-c27883a1-r1/raw-capture",
+        "--qualification",
+        "/home/alex/chain-hia-bench-849732-full4-c27883a1-r1/completion.json",
+        "--archive",
+        "/home/alex/chain-hia-bench-849732-full4-c27883a1-r1/carrier/corrected-bench.zip"
+      ],
+      "elapsed_seconds": 0.721,
+      "exit_code": 0,
+      "label": "collect",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 236,
+      "stdout_path": "/home/alex/chain-hia-bench-849732-full4-c27883a1-r1/collect.stdout.raw",
+      "stdout_sha256": "7c716f565fe11f73cadf787ee347bd951282983c176ae11f8a9e83bd269810ed"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "hia/tools/bench_corrected_evidence.py",
+        "verify",
+        "--head",
+        "c27883a1f33f76c5dfde82d4743d051f853a0f67",
+        "--tree",
+        "42bd9e0f56f2ca832bf68b1794f1e4f9a5a28e50",
+        "--local-focused",
+        "--qualification",
+        "/home/alex/chain-hia-bench-849732-full4-c27883a1-r1/completion.json",
+        "--archive",
+        "/home/alex/chain-hia-bench-849732-full4-c27883a1-r1/carrier/corrected-bench.zip"
+      ],
+      "elapsed_seconds": 0.415,
+      "exit_code": 0,
+      "label": "verify",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 236,
+      "stdout_path": "/home/alex/chain-hia-bench-849732-full4-c27883a1-r1/verify.stdout.raw",
+      "stdout_sha256": "7c716f565fe11f73cadf787ee347bd951282983c176ae11f8a9e83bd269810ed"
+    }
+  ],
+  "head": "c27883a1f33f76c5dfde82d4743d051f853a0f67",
+  "private_git_config": {
+    "backup_path": "/home/alex/chain-hia-bench-849732-full4-c27883a1-r1/private-git-config.before",
+    "before_sha256": "aa0ce622237c0477d149d017d971b7db177c7aef2ddec56225d8acb0e382d5f7",
+    "removed_prefetch_keys": [
+      "remote.origin.promisor",
+      "remote.origin.partialclonefilter"
+    ],
+    "restored_exactly": true,
+    "restored_sha256": "aa0ce622237c0477d149d017d971b7db177c7aef2ddec56225d8acb0e382d5f7",
+    "temporary_sha256": "782d01e5e4bfc963bc5120565a97e1d74ea807a9eec8ed7677a49cb301b61189"
+  },
+  "readback": {
+    "attempt": null,
+    "head": "c27883a1f33f76c5dfde82d4743d051f853a0f67",
+    "methods": 4,
+    "native_calls": 49,
+    "raw_members": 240,
+    "run_id": null,
+    "scope": "local-focused",
+    "status": "PASS",
+    "tree": "42bd9e0f56f2ca832bf68b1794f1e4f9a5a28e50"
+  },
+  "remote_git_mutations": false,
+  "schema": "trnm.hia.bench-local-command-evidence.v1",
+  "scope": "local-focused",
+  "status": "PASS",
+  "tree": "42bd9e0f56f2ca832bf68b1794f1e4f9a5a28e50",
+  "worker_runtime_tests": false
+}
