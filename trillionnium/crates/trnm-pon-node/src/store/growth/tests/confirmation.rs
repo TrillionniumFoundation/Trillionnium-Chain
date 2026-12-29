@@ -4018,3 +4018,194 @@ fn growth_confirmation_reports_ingress_second_through_recovery() {
     assert_eq!(restored.recover().unwrap(), tip);
     phase_read(&restored, "recovered");
 }
+
+// Compare immediate recover with recovery at open after the writer has exited.
+// No observation from the writer is passed to the next reader as an input.
+#[test]
+#[ignore = "explicit development comparison of store recovery in fresh processes"]
+fn pending_suffix_in_fresh_processes_matches_explicit_recovery() {
+    use std::fs;
+    use std::process::Command;
+    use std::time::Instant;
+
+    const CASE: &str = "store::growth::tests::confirmation::pending_suffix_in_fresh_processes_matches_explicit_recovery";
+    const ROOT: &str = "TRNM_TEST_SUFFIX_PROFILES";
+    const PHASE: &str = "TRNM_TEST_SUFFIX_PHASE";
+    if std::env::var_os(ROOT).is_none() {
+        let dir = tempfile::tempdir().unwrap();
+        for phase in ["prepare", "reopen", "repeat"] {
+            let result = Command::new(std::env::current_exe().unwrap())
+                .args([
+                    CASE,
+                    "--ignored",
+                    "--exact",
+                    "--nocapture",
+                    "--test-threads=1",
+                ])
+                .env(ROOT, dir.path())
+                .env(PHASE, phase)
+                .output()
+                .unwrap();
+            let stdout = String::from_utf8(result.stdout).unwrap();
+            assert!(
+                result.status.success(),
+                "{phase}: {stdout} {}",
+                String::from_utf8_lossy(&result.stderr)
+            );
+            assert!(stdout.contains("test result: ok. 1 passed;"));
+            let rows: Vec<_> = stdout
+                .lines()
+                .filter_map(|line| line.split_once("SUFFIX_FRESH_CHILD "))
+                .collect();
+            assert_eq!(rows.len(), if phase == "prepare" { 24 } else { 48 });
+            for (_, row) in rows {
+                println!("SUFFIX_FRESH {row}");
+            }
+        }
+        return;
+    }
+
+    let dir = std::path::PathBuf::from(std::env::var_os(ROOT).unwrap());
+    let phase = std::env::var(PHASE).unwrap();
+    assert!(matches!(phase.as_str(), "prepare" | "reopen" | "repeat"));
+    let prepare = phase == "prepare";
+    let start = Instant::now();
+    let stamp = || u64::try_from(start.elapsed().as_nanos()).unwrap();
+    for profile in ["legacy-v2", "authenticated-v1", "growth-v2"] {
+        let growth = profile == "growth-v2";
+        let cfg = if growth {
+            settings()
+        } else {
+            Settings::development(Some(1)).unwrap()
+        };
+        let open = |path: &std::path::Path| {
+            match profile {
+                "growth-v2" => {
+                    Node::open_with_permanent_account_growth_v2_and_workers(path, cfg.clone(), 1)
+                }
+                "authenticated-v1" => Node::open_with_authenticated_state(path, cfg.clone(), 1),
+                _ => Node::open(path, cfg.clone(), 1),
+            }
+            .unwrap()
+        };
+        let manifest = dir.join(format!("{profile}.json"));
+        let mut packets = Vec::new();
+        type Bindings = (Vec<Hash>, Vec<(Hash, Hash)>);
+        let (chain, queries): Bindings = if prepare {
+            let src = dir.join(format!("{profile}-source"));
+            fs::create_dir(&src).unwrap();
+            let mut sender = open(&src);
+            let mut chain = vec![cfg.genesis()];
+            let mut queries = Vec::new();
+            for i in 0..7 {
+                let txs = match i {
+                    0 => vec![transfer(&cfg, 0, 1, public(100), 1000)],
+                    1 => vec![transfer(&cfg, 1, 1, public(101), 1000)],
+                    _ => vec![],
+                };
+                let member = txs.first().map(|b| hash(b"tx-id", &[b]));
+                let logical = 2 + i as u64;
+                let (body, id) = if growth {
+                    let p = sender
+                        .make_growth_consensus_maintenance(chain[i], txs, public(3), logical, 4096)
+                        .unwrap();
+                    (
+                        p.encode().unwrap(),
+                        sender.admit_growth(&p, logical).unwrap(),
+                    )
+                } else {
+                    let p = sender
+                        .make(chain[i], txs, public(3), logical, 4096)
+                        .unwrap();
+                    (p.encode().unwrap(), sender.admit(&p, logical).unwrap())
+                };
+                assert_eq!(sender.activate_observed(id, logical).unwrap(), id);
+                if let Some(tx) = member {
+                    queries.push((tx, id));
+                }
+                packets.push(body);
+                chain.push(id);
+            }
+            fs::write(&manifest, serde_json::to_vec(&(&chain, &queries)).unwrap()).unwrap();
+            (chain, queries)
+        } else {
+            serde_json::from_slice(&fs::read(&manifest).unwrap()).unwrap()
+        };
+        assert_eq!(chain.len(), 8);
+        assert_eq!(queries.len(), 2);
+        for cut in 0..=7 {
+            for method in ["explicit", "cold"] {
+                let path = dir.join(format!("{profile}-{cut}-{method}"));
+                if prepare {
+                    fs::create_dir(&path).unwrap();
+                } else {
+                    assert!(path.is_dir());
+                }
+                let opening = stamp();
+                let mut node = open(&path);
+                let opened = stamp();
+                if prepare {
+                    for (i, body) in packets.iter().enumerate() {
+                        let now = crate::ingress::now().unwrap();
+                        let id = if growth {
+                            node.admit_growth(&GrowthPacket::decode(body).unwrap(), now)
+                        } else {
+                            node.admit(&crate::Packet::decode(body).unwrap(), now)
+                        }
+                        .unwrap();
+                        assert_eq!(id, chain[i + 1]);
+                        if i < cut {
+                            assert_eq!(
+                                node.activate_observed(id, crate::ingress::now().unwrap())
+                                    .unwrap(),
+                                id
+                            );
+                        }
+                    }
+                    assert_eq!(node.active().unwrap(), (chain[cut], cut as u64));
+                    if method == "cold" {
+                        continue;
+                    }
+                    assert_eq!(node.recover().unwrap(), chain[7]);
+                }
+                let recovered = stamp();
+                let generation = 7.min(cut + 1) as u64;
+                assert_eq!(node.active().unwrap(), (chain[7], generation));
+                let writes = node.db.total_changes();
+                let before = stamp();
+                let now = crate::ingress::now().unwrap();
+                let sampled = stamp();
+                let batch = node.confirmations(&queries, now).unwrap();
+                let after = stamp();
+                assert_eq!(batch.observations.len(), 2);
+                assert_eq!(batch.ancestry_checked, 7);
+                assert_eq!(batch.distinct_bodies_checked, 2);
+                for (i, row) in batch.observations.iter().enumerate() {
+                    assert_eq!(row.observed_tip, hex::encode(chain[7]));
+                    assert_eq!(row.observed_now, now);
+                    assert_eq!(row.active_generation, generation);
+                    assert_eq!(row.depth, Some(6 - i as u64));
+                    assert_eq!(row.confirmed, i == 0);
+                    assert!(!row.reorged && !row.execution_authority && !row.finalized);
+                }
+                assert_eq!(node.db.total_changes(), writes);
+                assert_eq!(node.active().unwrap(), (chain[7], generation));
+                let row = json!({"profile":profile,"phase":phase,"pid":std::process::id(),"cut":cut,
+                    "method":method,"now":now,"marks":[opening,opened,recovered,before,sampled,after],"batch":batch});
+                let mut view = json!(batch);
+                for v in view["observations"].as_array_mut().unwrap() {
+                    v["observed_now"] = json!(0);
+                }
+                let expected = dir.join(format!("{profile}-{cut}.json"));
+                if prepare {
+                    fs::write(expected, serde_json::to_vec(&view).unwrap()).unwrap();
+                } else {
+                    let prior: serde_json::Value =
+                        serde_json::from_slice(&fs::read(expected).unwrap()).unwrap();
+                    assert_eq!(view, prior);
+                }
+                println!("SUFFIX_FRESH_CHILD {row}");
+            }
+        }
+    }
+}
