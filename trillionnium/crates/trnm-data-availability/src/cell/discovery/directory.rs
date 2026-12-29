@@ -273,7 +273,7 @@ impl CellProviderDirectoryV1 {
                 "discovery clock/revision rollback",
             )?;
             check_deadline(deadline)?;
-            let prior = stored(
+            let prior = stored_with_record(
                 &tx,
                 record.statement.request.manifest,
                 record.statement.owner,
@@ -288,10 +288,9 @@ impl CellProviderDirectoryV1 {
             let digest = record.digest();
             let sequence = record.statement.sequence.to_be_bytes();
             check_deadline(deadline)?;
-            if let Some(prior) = &prior {
+            if let Some((prior, old)) = &prior {
                 origin = prior.source;
                 prefix = prior.prefix;
-                let old = prior.record()?;
                 require(
                     old.statement.request == record.statement.request,
                     "discovery immutable pin",
@@ -471,20 +470,20 @@ impl CellProviderDirectoryV1 {
             // A still-valid signed old wire is not the current high water. Read
             // every returned row through the same key/sequence/digest checks as a
             // publication; accepting wire alone would hide a partial SQL rewind.
+            // Only the first snapshot supplies returned records. The second
+            // still resolves and checks each row independently.
+            let mut records = Vec::new();
             let rows = cell_discovery_timing!(
                 "directory_rows",
                 deadline,
-                manifest_rows(&tx, request.manifest, deadline)
+                manifest_rows(&tx, request.manifest, deadline, Some(&mut records))
             )?;
-            let mut records = Vec::with_capacity(rows.len());
-            for (_, row) in &rows {
+            for record in &records {
                 check_deadline(deadline)?;
-                let record = row.record()?;
                 require(
                     record.statement.request.context == self.context,
                     "discovery stored namespace",
                 )?;
-                records.push(record);
             }
             check_deadline(deadline)?;
             // Always keep BEGIN IMMEDIATE, the original commit deadline and
@@ -532,7 +531,7 @@ impl CellProviderDirectoryV1 {
                     && cell_discovery_timing!(
                         "directory_readback_rows",
                         deadline,
-                        manifest_rows(&readback, request.manifest, deadline)
+                        manifest_rows(&readback, request.manifest, deadline, None)
                     )? == rows,
                 "discovery committed lookup readback",
             )?;
@@ -568,10 +567,11 @@ fn manifest_rows(
     db: &Connection,
     manifest: CellDigestV1,
     deadline: Instant,
+    mut output: Option<&mut Vec<CellProviderRecordV1>>,
 ) -> CellResultV1<Vec<(CellDigestV1, Stored)>> {
     check_deadline(deadline)?;
     let owners = {
-        let mut query=db.prepare("SELECT substr(owner,1,33) FROM discovery_providers_v1 WHERE manifest=?1 ORDER BY owner LIMIT 17")?;
+        let mut query=db.prepare_cached("SELECT substr(owner,1,33) FROM discovery_providers_v1 WHERE manifest=?1 ORDER BY owner LIMIT 17")?;
         let rows = query.query_map([manifest.as_slice()], |r| r.get::<_, Vec<u8>>(0))?;
         rows.collect::<Result<Vec<_>, _>>()?
     };
@@ -579,16 +579,20 @@ fn manifest_rows(
         owners.len() <= MAX_MANIFEST as usize,
         "discovery manifest capacity integrity",
     )?;
+    if let Some(out) = &mut output {
+        out.reserve_exact(owners.len());
+    }
     owners
         .into_iter()
         .map(|owner| {
             check_deadline(deadline)?;
             let owner = fixed(owner)?;
-            Ok((
-                owner,
-                stored(db, manifest, owner)?
-                    .ok_or(CellErrorV1::Invalid("discovery missing stored row"))?,
-            ))
+            let (row, record) = stored_with_record(db, manifest, owner)?
+                .ok_or(CellErrorV1::Invalid("discovery missing stored row"))?;
+            if let Some(out) = &mut output {
+                out.push(record);
+            }
+            Ok((owner, row))
         })
         .collect()
 }
@@ -601,6 +605,13 @@ fn stored(
     manifest: CellDigestV1,
     owner: CellDigestV1,
 ) -> CellResultV1<Option<Stored>> {
+    Ok(stored_with_record(db, manifest, owner)?.map(|(row, _)| row))
+}
+fn stored_with_record(
+    db: &Connection,
+    manifest: CellDigestV1,
+    owner: CellDigestV1,
+) -> CellResultV1<Option<(Stored, CellProviderRecordV1)>> {
     let raw:Option<RawStored>=db.prepare_cached("SELECT substr(sequence,1,9),substr(wire,1,336),substr(digest,1,33),substr(source,1,18),substr(prefix,1,18) FROM discovery_providers_v1 WHERE manifest=?1 AND owner=?2")?.query_row(params![manifest.as_slice(),owner.as_slice()],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?))).optional()?;
     raw.map(|(sequence, wire, digest, source, prefix)| {
         let out = Stored {
@@ -623,7 +634,7 @@ fn stored(
             ip_bytes(source) == out.source && source_prefix(source) == out.prefix,
             "discovery stored source prefix",
         )?;
-        Ok(out)
+        Ok((out, record))
     })
     .transpose()
 }
