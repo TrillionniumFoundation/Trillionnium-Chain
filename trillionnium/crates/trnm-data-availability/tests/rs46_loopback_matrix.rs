@@ -1153,3 +1153,166 @@ fn process_reopen_preserves_release_selection() {
         }
     }
 }
+
+// A local publish fixture. The selector holds the whole verified version,
+// not a set of separately updated file names. The caller owns the old handle
+// through a replacement, including when a later version reuses the same rows.
+#[cfg(unix)]
+fn offline_round(pins: &Pins, client: &Path) {
+    let root = tempfile::tempdir().unwrap();
+    assert_eq!(retained_rows(client, pins, FIRST).0, 53);
+    assert!(FIRST.iter().all(|&i| !arena(root.path(), i).exists()));
+    round(
+        root.path(),
+        pins,
+        FIRST,
+        false,
+        true,
+        RowSource::Reopen(client),
+    );
+}
+
+#[cfg(unix)]
+#[test]
+#[ignore = "started by open_selector_survives_pinned_release_switches"]
+fn isolated_selector_stage() {
+    use std::io::Write;
+    let [generation, edit, phase]: [u8; 3] =
+        serde_json::from_str(&std::env::var("TRNM_RS46_LOCAL_STAGE").unwrap()).unwrap();
+    assert!((2..=4).contains(&generation) && edit <= 2 && phase <= 4);
+    let client = Path::new("rows.sqlite");
+    assert!(client.is_file());
+    let root = tempfile::tempdir().unwrap();
+    let pins = fixture_pins(root.path(), generation, edit, phase < 4);
+    let (before, prior) = retained_rows(client, &pins, FIRST);
+    let expected = |n: usize| FIRST[..n].iter().fold(0u8, |bits, &s| bits | (1 << s));
+    assert_eq!(before, expected(phase.into()));
+    if phase < 4 {
+        let slot = FIRST[usize::from(phase)];
+        prepare(root.path(), client, &pins.shards[usize::from(slot)]);
+    } else {
+        offline_round(&pins, client);
+        let tmp = Path::new("staged.version");
+        let mut f = fs::File::create_new(tmp).unwrap();
+        f.write_all(&pins.content.encode()).unwrap();
+        f.sync_all().unwrap();
+        drop(f);
+        fs::rename(tmp, "active.version").unwrap();
+        fs::File::open(".").unwrap().sync_all().unwrap();
+    }
+    let (after, rows) = retained_rows(client, &pins, FIRST);
+    assert_eq!(after, expected(usize::from((phase + 1).min(4))));
+    assert_eq!(rows, prior + u64::from(phase < 4));
+    println!(
+        "RS46_STAGE {}",
+        json!({
+           "generation":generation,"edit":edit,"phase":phase,"pid":std::process::id(),
+           "before":before,"after":after,"prior":prior,"rows":rows,
+           "release":hex::encode(pins.content.version().model().id()),
+           "payload":hex::encode(pins.model.payload_sha256()),
+        })
+    );
+}
+
+#[cfg(unix)]
+fn run_selector_stage(dir: &Path, args: [u8; 3]) {
+    let child = std::process::Command::new(std::env::current_exe().unwrap())
+        .args([
+            "--ignored",
+            "--exact",
+            "isolated_selector_stage",
+            "--test-threads=1",
+            "--nocapture",
+        ])
+        .env(
+            "TRNM_RS46_LOCAL_STAGE",
+            serde_json::to_string(&args).unwrap(),
+        )
+        .current_dir(dir)
+        .output()
+        .unwrap();
+    assert!(
+        child.status.success(),
+        "{}",
+        String::from_utf8_lossy(&child.stderr)
+    );
+    let output = String::from_utf8(child.stdout).unwrap();
+    assert!(output.contains("test result: ok. 1 passed;"));
+    let mut step = 0;
+    let mut checked = 0;
+    for row in output.lines() {
+        if let Some((_, s)) = row.split_once("RS46_STAGE ") {
+            println!("RS46_STAGE {s}");
+            step += 1;
+        }
+        if let Some((_, s)) = row.split_once("RS46_SWITCH ") {
+            println!("RS46_READY {s}");
+            checked += 1;
+        }
+    }
+    assert_eq!(step, 1);
+    assert_eq!(checked, usize::from(args[2] == 4));
+}
+
+#[cfg(unix)]
+#[test]
+fn open_selector_survives_pinned_release_switches() {
+    use std::io::Read;
+    for edits in [[0u8, 1, 0], [0, 1, 2]] {
+        let d = tempfile::tempdir().unwrap();
+        let client = d.path().join("rows.sqlite");
+        let active = d.path().join("active.version");
+        drop(cache(&client));
+        let pins: [Pins; 3] =
+            std::array::from_fn(|i| fixture_pins(d.path(), 2 + i as u8, edits[i], false));
+        let mut seen = BTreeSet::new();
+        let mut old: Option<&Pins> = None;
+        for i in [0usize, 1, 2, 1, 0] {
+            let next = &pins[i];
+            let first = seen.insert(next.edit);
+            let mut prior = old.map(|p| {
+                assert_ne!(p.content.encode(), next.content.encode());
+                (
+                    fs::File::open(&active).unwrap(),
+                    observed_rows(&client, p, FIRST).0,
+                )
+            });
+            for phase in (if first { 0 } else { 4 })..=4 {
+                run_selector_stage(d.path(), [next.generation, next.edit, phase]);
+                if phase < 4 {
+                    if let Some(p) = old {
+                        assert_eq!(fs::read(&active).unwrap(), p.content.encode());
+                        assert_eq!(
+                            observed_rows(&client, p, FIRST).0,
+                            prior.as_ref().unwrap().1
+                        );
+                    } else {
+                        assert!(!active.exists());
+                    }
+                }
+            }
+            if let Some(p) = old {
+                let (f, rows) = prior.as_mut().unwrap();
+                let mut previous = Vec::new();
+                f.read_to_end(&mut previous).unwrap();
+                assert_eq!(previous, p.content.encode());
+                assert_eq!(&observed_rows(&client, p, FIRST).0, rows);
+                offline_round(p, &client);
+            }
+            assert_eq!(fs::read(&active).unwrap(), next.content.encode());
+            offline_round(next, &client);
+            let rows = retained_rows(&client, next, FIRST).1;
+            assert_eq!(rows, 4 * seen.len() as u64);
+            println!(
+                "RS46_SELECT {}",
+                json!({
+                    "edits":edits,"previous":old.map(|p|p.generation),"current":next.generation,
+                    "first":first,"rows":rows,"pid":std::process::id(),
+                    "release":hex::encode(next.content.version().model().id()),
+                    "payload":hex::encode(next.model.payload_sha256()),
+                })
+            );
+            old = Some(next);
+        }
+    }
+}
