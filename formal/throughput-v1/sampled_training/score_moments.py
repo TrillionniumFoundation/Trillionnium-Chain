@@ -59,6 +59,38 @@ class ScoreBatch:
         base = self._plan.rounding_error
         return base + self._n*(base + Fraction(1, 2*SCALE))/((self._n-1)*self._eta)
 
+    def bounds(self):
+        """Sharp coordinate ranges of complete Q32 estimates under the declared box.
+
+        This diagnostic does not finalize a partial batch. It assumes every observed
+        report faithfully summarizes its assigned rows. See SCORES.md for the proof.
+        """
+        z, blocks = self._batch.totals()
+        d, n, m = self._axes, self._n, self.missing
+        h, r = self._plan.max_abs, self._plan.max_weight
+        k = (n-1)*self._eta
+
+        def upper(j, sign):
+            a, b, c = (sign*blocks[j+i*d] for i in range(3))
+
+            def value(t):
+                # t missing weights at r, m-t at 1. Choose score endpoints
+                # according to the sign of n*w - (z + additional mass).
+                mass = t*r + (m-t)
+                ratio = (a + h*mass + n*(b + h*(t*r - (m-t)))/k)/(z + mass)
+                return ratio - (c + h*(2*t-m))/k
+
+            lo, hi = 0, m
+            while lo < hi:
+                mid = (lo+hi)//2
+                if value(mid+1) > value(mid):
+                    lo = mid+1
+                else:
+                    hi = mid
+            return value(lo)
+
+        return tuple((-upper(j, -1), upper(j, 1)) for j in range(d))
+
     def estimate(self):
         """Return A/Z + (N B/Z - C)/((N-1) eta) exactly for the quantized fields."""
         ratios = self._batch.estimate()

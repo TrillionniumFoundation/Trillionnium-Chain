@@ -131,6 +131,14 @@ class Batch:
     def missing(self):
         return sum(n for slot, n in enumerate(self.plan.sizes) if slot not in self._receipts)
 
+    def totals(self):
+        """Observed mass and vector sums in original units, without extrapolation."""
+        require(not self._conflict, "conflict outstanding")
+        mass = sum(item.mass for item in self._receipts.values())
+        block = tuple(Fraction(sum(item.weighted[j] for item in self._receipts.values()),
+                               SCALE*SCALE) for j in range(self.plan.axes))
+        return Fraction(mass, SCALE), block
+
     def bounds(self):
         """Tight coordinate bounds on all completions for the declared box in Q32."""
         require(not self._conflict, "conflict outstanding")
