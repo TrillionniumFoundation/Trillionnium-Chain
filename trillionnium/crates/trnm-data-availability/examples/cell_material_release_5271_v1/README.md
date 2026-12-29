@@ -121,3 +121,44 @@ entrypoint uses the newly populated Cell cache without an original-materials
 input argument. It makes no sandbox or filesystem isolation claim. Full wire
 counters and exact member payload observations establish actual network data
 transfer separately from these input-scope fields.
+
+## Explicit whole-member union profile
+
+The separately selected `partition-shard`, `serve-shard` and `fetch-union` modes
+use `smollm2-135m-base-lora-5271-complete-member-union-v1`. The historical
+single-source modes keep their endpoint domain, exact option sets and budgets.
+The new plan namespace is `trnm-cell-complete-member-union-plan-v1`, with version
+1, a run id, the existing control SHA-256, a receiver IPv4 address and exactly
+two source records. Each record supplies source id 0 or 1, its bind address and
+a sorted nonempty complete-member roster. Their disjoint union must be the same
+15 members. This finite profile rejects shared chunk identities across members
+instead of claiming disjoint physical shards for overlapping bytes.
+
+Each `partition-shard` operation creates a new CAS using only the assigned
+complete members from an existing read-only cache. It reads back written chunks
+and verifies exact row counts and absence of the complement. It neither removes
+nor modifies existing complete caches. `serve-shard` independently checks its
+actual cache and prepares assigned members before endpoint advertisement under
+the original source-work owner. Each source has a separate 30-second owner CPU
+allowance; aggregate costs must include both sources.
+
+`fetch-union` validates a separately pinned, canonical
+`trnm-cell-complete-member-union-endpoints-v1` object containing exactly two
+`trnm-cell-complete-member-union-source-ready-v1` records. Plan, control, run,
+source operation, source IP, member index, manifest and endpoint uniqueness must
+match before creating any receiver directory or dialing any socket. A single
+`CellBep52ReleaseContentSessionV3` handles all 15 members and complete readback,
+retaining 15 total connections, 360 seconds, ten-second request timeouts, the
+original wire/message and member-scan limits and one full readback.
+
+This profile is for two configured hosts of the same operator, with three data
+processes: two sources and a receiver co-located with one source. The report
+labels local TCP and private-LAN paths separately. It establishes no filesystem
+isolation, independent operator, durable lease, DHT discovery, within-member
+piece sharding, model inference or Hepta owner adoption. The existing `readback`
+mode can reopen the resulting cache after both source processes have exited.
+
+All three new modes require `--control`, `--control-sha256`, `--union-plan` and
+`--union-plan-sha256`. Partition also requires `--shard`, `--input-cache` and
+`--output`; serving requires `--shard`, `--root` and `--output`; fetching requires
+`--root`, `--endpoints` and `--endpoints-sha256`. Each option set is exact.

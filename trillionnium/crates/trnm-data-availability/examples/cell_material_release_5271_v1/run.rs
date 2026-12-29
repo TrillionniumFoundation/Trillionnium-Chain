@@ -1,7 +1,7 @@
 use super::*;
 use std::collections::BTreeSet;
 
-fn load(args: &BTreeMap<String, String>) -> Result<plan::Control> {
+pub(super) fn load(args: &BTreeMap<String, String>) -> Result<plan::Control> {
     plan::load(
         Path::new(&args["--control"]),
         pin(&args["--control-sha256"])?,
@@ -767,13 +767,32 @@ pub(super) fn fetch(args: &BTreeMap<String, String>, deadline: Instant) -> Resul
     Ok(result)
 }
 pub(super) fn fetch_complete(args: &BTreeMap<String, String>, deadline: Instant) -> Result<Value> {
-    let mut phases = Vec::new();
     let control = load(args)?;
-    // Validate both independent control pins and the complete endpoint domain
-    // before creating the receiver directory or opening a cache.
+    // The frozen single-source endpoint admission remains unchanged.
     let addresses = endpoints_mode(args, &control, true)?;
+    let task = operation(&args["--run"], control.sha, b"complete-receiver-v1")?;
+    fetch_complete_checked(
+        &control,
+        Path::new(&args["--root"]),
+        &addresses,
+        task,
+        deadline,
+        None,
+    )
+}
+
+// Both explicit profiles enter only after their own endpoint/roster admission.
+// One ContentSessionV3 remains alive across every member and complete readback.
+pub(super) fn fetch_complete_checked(
+    control: &plan::Control,
+    root: &Path,
+    addresses: &BTreeMap<usize, SocketAddr>,
+    task: [u8; 32],
+    deadline: Instant,
+    union_observation: Option<Value>,
+) -> Result<Value> {
+    let mut phases = Vec::new();
     check(deadline)?;
-    let root = Path::new(&args["--root"]);
     fresh_dir(root)?;
     let store = CellStoreV1::open(&root.join("receiver.sqlite"), config())?;
     let initial = store.cache_usage()?;
@@ -782,7 +801,6 @@ pub(super) fn fetch_complete(args: &BTreeMap<String, String>, deadline: Instant)
         "complete receiver requires an empty new application cache",
     )?;
     let release = &control.successor;
-    let task = operation(&args["--run"], control.sha, b"complete-receiver-v1")?;
     let mut owner = CellBep52ReleaseContentSessionV3::new(
         task,
         &release.plan,
@@ -890,7 +908,7 @@ pub(super) fn fetch_complete(args: &BTreeMap<String, String>, deadline: Instant)
         "complete receiver original deadline retained",
     )?;
     let usage = observed.readback_usage();
-    let result = json!({"event":"semantic_complete_fetch_complete","control_sha256":hex::encode(control.sha),
+    let mut result = json!({"event":"semantic_complete_fetch_complete","control_sha256":hex::encode(control.sha),
         "initial_chunk_rows":initial.chunk_rows,"initial_manifest_rows":initial.manifest_rows,
         "downloaded_bytes":downloaded,"downloaded_chunks":downloaded_chunks,
         "expected_complete_bytes":release.plan.transport().payload_bytes(),"members":members,
@@ -902,6 +920,10 @@ pub(super) fn fetch_complete(args: &BTreeMap<String, String>, deadline: Instant)
         "cold_scope":"fresh application CAS; operating system page cache is not controlled",
         "member_schedule":"sequential complete members; request window 16 within each member",
         "external_python_libraries_included_as_payload":false});
+    if let Some(observation) = union_observation {
+        result["event"] = json!("semantic_complete_member_union_fetch_complete");
+        result["member_union"] = observation;
+    }
     write_new(
         &root.join("completed.json"),
         &serde_json::to_vec_pretty(&result)?,

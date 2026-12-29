@@ -16,6 +16,8 @@ use std::{
 };
 use trnm_data_availability::cell::*;
 
+#[path = "member_union.rs"]
+mod member_union;
 #[path = "plan.rs"]
 mod plan;
 #[path = "run.rs"]
@@ -288,40 +290,63 @@ fn options() -> Result<(String, BTreeMap<String, String>)> {
             "unique named options",
         )?;
     }
-    let required: &[&str] =
-        match args[0].as_str() {
-            "prepare" => &["--materials", "--runtime", "--output"],
-            "warm" => &[
-                "--control",
-                "--control-sha256",
-                "--materials",
-                "--runtime",
-                "--output",
-            ],
-            "serve" | "serve-complete" => &[
-                "--control",
-                "--control-sha256",
-                "--root",
-                "--output",
-                "--bind",
-                "--peer",
-                "--run",
-            ],
-            "fetch" | "fetch-complete" => &[
-                "--control",
-                "--control-sha256",
-                "--root",
-                "--endpoints",
-                "--endpoints-sha256",
-                "--source",
-                "--run",
-            ],
-            "readback" => &["--control", "--control-sha256", "--root", "--output"],
-            _ => return Err(
-                "only prepare/warm/serve/fetch/serve-complete/fetch-complete/readback modes exist"
-                    .into(),
-            ),
-        };
+    let required: &[&str] = match args[0].as_str() {
+        "prepare" => &["--materials", "--runtime", "--output"],
+        "warm" => &[
+            "--control",
+            "--control-sha256",
+            "--materials",
+            "--runtime",
+            "--output",
+        ],
+        "serve" | "serve-complete" => &[
+            "--control",
+            "--control-sha256",
+            "--root",
+            "--output",
+            "--bind",
+            "--peer",
+            "--run",
+        ],
+        "fetch" | "fetch-complete" => &[
+            "--control",
+            "--control-sha256",
+            "--root",
+            "--endpoints",
+            "--endpoints-sha256",
+            "--source",
+            "--run",
+        ],
+        "readback" => &["--control", "--control-sha256", "--root", "--output"],
+        "partition-shard" => &[
+            "--control",
+            "--control-sha256",
+            "--union-plan",
+            "--union-plan-sha256",
+            "--shard",
+            "--input-cache",
+            "--output",
+        ],
+        "serve-shard" => &[
+            "--control",
+            "--control-sha256",
+            "--union-plan",
+            "--union-plan-sha256",
+            "--shard",
+            "--root",
+            "--output",
+        ],
+        "fetch-union" => &[
+            "--control",
+            "--control-sha256",
+            "--union-plan",
+            "--union-plan-sha256",
+            "--root",
+            "--endpoints",
+            "--endpoints-sha256",
+        ],
+        _ => return Err("only declared material-release modes exist".into()),
+    };
     ensure(
         options.len() == required.len() && required.iter().all(|key| options.contains_key(*key)),
         "exact mode option set",
@@ -340,14 +365,25 @@ pub(super) fn main() -> Result<()> {
         "serve-complete" => run::serve_complete(&args, deadline),
         "fetch-complete" => run::fetch_complete(&args, deadline),
         "readback" => run::readback(&args, deadline),
+        "partition-shard" => member_union::partition(&args, deadline),
+        "serve-shard" => member_union::serve(&args, deadline),
+        "fetch-union" => member_union::fetch(&args, deadline),
         _ => unreachable!(),
+    };
+    let observation_profile = if matches!(
+        mode.as_str(),
+        "partition-shard" | "serve-shard" | "fetch-union"
+    ) {
+        member_union::PROFILE
+    } else {
+        PROFILE
     };
     match result {
         Ok(mut value) => {
             check(deadline)?;
             value["wall_seconds"] = json!(started.elapsed().as_secs_f64());
             value["original_deadline_seconds"] = json!(OPERATION_SECONDS);
-            value["profile"] = json!(PROFILE);
+            value["profile"] = json!(observation_profile);
             value["model_execution"] = json!(false);
             value["durable_current_or_final_use"] = json!(false);
             emit(&value)
@@ -356,7 +392,7 @@ pub(super) fn main() -> Result<()> {
             emit(
                 &json!({"event":"material_release_failed","mode":mode,"error":error.to_string(),
             "wall_seconds":started.elapsed().as_secs_f64(),"original_deadline_seconds":OPERATION_SECONDS,
-            "profile":PROFILE,"model_execution":false,"durable_current_or_final_use":false}),
+            "profile":observation_profile,"model_execution":false,"durable_current_or_final_use":false}),
             )?;
             Err(error)
         }
