@@ -1,0 +1,212 @@
+{
+  "schema": "trnm-pinned-functional-reproduction-v1",
+  "source_commit": "1537e4bf38af4a87c8039b297b7e465dbbd2f37c",
+  "source_tree": "d6ddc2d2d66091b281ca8d35680da3eb006af250",
+  "source_scope": "listed finality modules, fixtures, tests and disabled-profile configuration only",
+  "host": "ChatGPT executor",
+  "production_acceptance": false,
+  "work_primitive_hardness_or_cryptanalysis": false,
+  "commands": [
+    {
+      "command": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 167652602,
+      "log": "candidate-finality-preflight.log",
+      "log_sha256": "020b06015cc1c620e0f37ad0a7155f044a84e2aa9f980107a60967d7ff259d0c"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "formal/release-finality-v2",
+        "-p",
+        "test_protocol.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 2703597349,
+      "log": "candidate-finality-protocol.log",
+      "log_sha256": "3602a3d7d3fe0c92e32ecc9b62b533367c815955e54f5e25c9a75497b6fb9909",
+      "tests": 41,
+      "reported_seconds": 2.482
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "formal/release-finality-v2",
+        "-p",
+        "test_strict_bindings.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 523226089,
+      "log": "candidate-finality-bindings.log",
+      "log_sha256": "e97af8f4035ab5aee1fef03b336e542fd41b1b1f442cad2a213bcf2ad7a21b74",
+      "tests": 14,
+      "reported_seconds": 0.279
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_finality_profile.py"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 166958190,
+      "log": "candidate-finality-profile.log",
+      "log_sha256": "9f13e6c98108b2a82e73a7c658df612a8027d68f74b8b18610d649a3e3846364"
+    }
+  ],
+  "source_files_before": [
+    {
+      "path": "config/finality-profile-v1.json",
+      "git_blob": "12959c4cd114bacdc82bd1bcbd26dd772b6604df"
+    },
+    {
+      "path": "config/release-finality-v2.json",
+      "git_blob": "f5e2d258433b98fcddbcaacdc70f5258d589c735"
+    },
+    {
+      "path": "formal/release-finality-v2/campaign_gate.py",
+      "git_blob": "b385da6848ac32b1631207aac26e17f0f448a793"
+    },
+    {
+      "path": "formal/release-finality-v2/check_existing_learning_owner.py",
+      "git_blob": "94022e91c18a1058d7f7497ad7bd83e5032d3eb3"
+    },
+    {
+      "path": "formal/release-finality-v2/control_domains.py",
+      "git_blob": "9974d777ac1de3df88cc26d3f1d93617e67827ef"
+    },
+    {
+      "path": "formal/release-finality-v2/control_separation.py",
+      "git_blob": "d687198ec41fe6b2670399e8de5afca820732e0c"
+    },
+    {
+      "path": "formal/release-finality-v2/protocol.py",
+      "git_blob": "a1f793a0105d82a0b9d288e7e13689ffe1c37789"
+    },
+    {
+      "path": "formal/release-finality-v2/run_conformance.py",
+      "git_blob": "23b1d18bd123f3e55acd78feb183d4dbd11f9357"
+    },
+    {
+      "path": "formal/release-finality-v2/test_campaign_gate.py",
+      "git_blob": "64a5125c62430f31ccd83e413bbeaa3f76b1ea4d"
+    },
+    {
+      "path": "formal/release-finality-v2/test_control_domains.py",
+      "git_blob": "62af13468d6664ef5ced364eef069a08099cfd49"
+    },
+    {
+      "path": "formal/release-finality-v2/test_control_separation.py",
+      "git_blob": "4cc9d5de28e4afda7e6a9a8f5d0fa7a7b59072c5"
+    },
+    {
+      "path": "formal/release-finality-v2/test_learning_control_join.py",
+      "git_blob": "96668febb83588deed1ea0b35d0974a0260791d3"
+    },
+    {
+      "path": "formal/release-finality-v2/test_protocol.py",
+      "git_blob": "894283333606c640bb171280526f782fa4898a9d"
+    },
+    {
+      "path": "formal/release-finality-v2/test_strict_bindings.py",
+      "git_blob": "9d643859b09676db55478c114d4dc7ffbbe72c81"
+    },
+    {
+      "path": "formal/release-finality-v2/verify_certificate.py",
+      "git_blob": "3558bde278c2dea7e55a9d9134cb959c1a01d5bb"
+    },
+    {
+      "path": "scripts/ci/test_finality_profile.py",
+      "git_blob": "39c130500af53597d95d90204453eb6970d91787"
+    }
+  ],
+  "source_files_after": [
+    {
+      "path": "config/finality-profile-v1.json",
+      "git_blob": "12959c4cd114bacdc82bd1bcbd26dd772b6604df"
+    },
+    {
+      "path": "config/release-finality-v2.json",
+      "git_blob": "f5e2d258433b98fcddbcaacdc70f5258d589c735"
+    },
+    {
+      "path": "formal/release-finality-v2/campaign_gate.py",
+      "git_blob": "b385da6848ac32b1631207aac26e17f0f448a793"
+    },
+    {
+      "path": "formal/release-finality-v2/check_existing_learning_owner.py",
+      "git_blob": "94022e91c18a1058d7f7497ad7bd83e5032d3eb3"
+    },
+    {
+      "path": "formal/release-finality-v2/control_domains.py",
+      "git_blob": "9974d777ac1de3df88cc26d3f1d93617e67827ef"
+    },
+    {
+      "path": "formal/release-finality-v2/control_separation.py",
+      "git_blob": "d687198ec41fe6b2670399e8de5afca820732e0c"
+    },
+    {
+      "path": "formal/release-finality-v2/protocol.py",
+      "git_blob": "a1f793a0105d82a0b9d288e7e13689ffe1c37789"
+    },
+    {
+      "path": "formal/release-finality-v2/run_conformance.py",
+      "git_blob": "23b1d18bd123f3e55acd78feb183d4dbd11f9357"
+    },
+    {
+      "path": "formal/release-finality-v2/test_campaign_gate.py",
+      "git_blob": "64a5125c62430f31ccd83e413bbeaa3f76b1ea4d"
+    },
+    {
+      "path": "formal/release-finality-v2/test_control_domains.py",
+      "git_blob": "62af13468d6664ef5ced364eef069a08099cfd49"
+    },
+    {
+      "path": "formal/release-finality-v2/test_control_separation.py",
+      "git_blob": "4cc9d5de28e4afda7e6a9a8f5d0fa7a7b59072c5"
+    },
+    {
+      "path": "formal/release-finality-v2/test_learning_control_join.py",
+      "git_blob": "96668febb83588deed1ea0b35d0974a0260791d3"
+    },
+    {
+      "path": "formal/release-finality-v2/test_protocol.py",
+      "git_blob": "894283333606c640bb171280526f782fa4898a9d"
+    },
+    {
+      "path": "formal/release-finality-v2/test_strict_bindings.py",
+      "git_blob": "9d643859b09676db55478c114d4dc7ffbbe72c81"
+    },
+    {
+      "path": "formal/release-finality-v2/verify_certificate.py",
+      "git_blob": "3558bde278c2dea7e55a9d9134cb959c1a01d5bb"
+    },
+    {
+      "path": "scripts/ci/test_finality_profile.py",
+      "git_blob": "39c130500af53597d95d90204453eb6970d91787"
+    }
+  ],
+  "source_files_unchanged": true,
+  "result": "PASS",
+  "limitations": [
+    "Not a full tracked-tree qualification",
+    "No native voting runtime or model-quality claim",
+    "No public WAN liveness, independent-operator or physical power-loss qualification"
+  ]
+}

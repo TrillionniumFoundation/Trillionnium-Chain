@@ -8,6 +8,10 @@
 is generated from the existing module/source/applicability registries and checked in CI.
 It distinguishes native development owners from ordinary product entrypoints and acceptance.
 
+The [2026-12-28 system audit](audit/20261228-system-audit/README.md) separates the
+observed main, current Rust integration candidate, exact hosted failures and newly
+reproduced functional checks. It is a dated evidence index, not a second plan.
+
 Retired consensus source, protocol trees, legacy appendices, launchers and workflows are
 deleted. Historical content remains only in Git. Native candidates and a real executable contract now accompany portable components;
 they are not a qualified production node. Production remains disabled.
