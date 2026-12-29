@@ -429,27 +429,30 @@ enum RowSource<'a> {
     Reopen(&'a Path),
 }
 
-// The mask is derived from this version's manifests, never from past slot
-// numbers. Fetch, decode and full reconstruction below still check the rows.
+fn observed_rows(path: &Path, pins: &Pins, slots: [u8; 4]) -> ([Option<Vec<u8>>; 6], u8, u64) {
+    let db = CellStoreV1::open_read_only(path).unwrap();
+    let requested = slots.map(|i| {
+        let c = &pins.shards[i as usize];
+        (c, c.operation())
+    });
+    let rows = CellRs46ShardProviderV1::read_cached_rows(
+        &db,
+        pins.shards[0].codeword().id(),
+        &requested,
+        1428,
+        deadline(),
+    )
+    .unwrap();
+    let mask = slots
+        .iter()
+        .filter(|&&i| rows[i as usize].is_some())
+        .fold(0u8, |v, &i| v | (1 << i));
+    (rows, mask, db.cache_usage().unwrap().chunk_rows)
+}
+
 fn retained_rows(path: &Path, pins: &Pins, slots: [u8; 4]) -> (u8, u64) {
-    let db = cache(path);
-    let rows = db.cache_usage().unwrap().chunk_rows;
-    let mut mask = 0;
-    for slot in slots {
-        let expected = pins.shards[slot as usize].manifest();
-        if let Some(stored) = db.manifest(expected.id()).unwrap() {
-            assert_eq!(&stored, expected);
-            let wire = db.chunk(expected.chunks()[0].sha256).unwrap().unwrap();
-            let row = CellRs46ShardV1::decode(&wire).unwrap();
-            assert_eq!(row.index(), slot);
-            assert_eq!(
-                row.id(),
-                pins.shards[slot as usize].codeword().shard_ids()[slot as usize]
-            );
-            mask |= 1 << slot;
-        }
-    }
-    (mask, rows)
+    let (_, mask, count) = observed_rows(path, pins, slots);
+    (mask, count)
 }
 
 fn transfer(
@@ -465,10 +468,20 @@ fn transfer(
         RowSource::Reopen(path) => path.to_path_buf(),
         _ => dir.join("client.sqlite"),
     };
-    let (cached, prior) = match source {
-        RowSource::Fresh => (0, 0),
-        RowSource::Seed(mask) => (mask, u64::from(mask.count_ones())),
-        RowSource::Reopen(_) => retained_rows(&client_path, pins, slots),
+    let (mut selected, cached, prior) = match source {
+        RowSource::Fresh => (std::array::from_fn(|_| None), 0, 0),
+        RowSource::Seed(mask) => {
+            drop(cache(&client_path));
+            for &slot in &slots {
+                if mask & (1 << slot) != 0 {
+                    prepare(root, &client_path, &pins.shards[slot as usize]);
+                }
+            }
+            let observed = observed_rows(&client_path, pins, slots);
+            assert_eq!(observed.1, mask);
+            observed
+        }
+        RowSource::Reopen(_) => observed_rows(&client_path, pins, slots),
     };
     let local_count = u64::from(cached.count_ones());
     let missing = 4 - local_count;
@@ -477,11 +490,6 @@ fn transfer(
     let routes = if !matches!(source, RowSource::Fresh) {
         let eligible = slots.iter().fold(0u8, |a, &i| a | (1 << i));
         assert_eq!(cached & !eligible, 0);
-        for &i in &slots {
-            if matches!(source, RowSource::Seed(_)) && cached & (1 << i) != 0 {
-                prepare(root, &client_path, &pins.shards[i as usize]);
-            }
-        }
         let ids = [[1; 32], [2; 32]];
         let local = [3; 32];
         let plan =
@@ -620,8 +628,7 @@ fn transfer(
             let contract = &pins.shards[slot as usize];
             let expected = contract.manifest();
             let Some(route) = route else {
-                assert!(client.manifest(expected.id()).unwrap().is_some());
-                let bytes = client.chunk(expected.chunks()[0].sha256).unwrap().unwrap();
+                let bytes = selected[slot as usize].take().unwrap();
                 assert_eq!(bytes.len() as u64, expected.size());
                 let shard = CellRs46ShardV1::decode(&bytes).unwrap();
                 assert_eq!(shard.index(), slot);
@@ -685,6 +692,7 @@ fn transfer(
                 missing
             );
         }
+        assert!(selected.iter().all(Option::is_none));
         assert_eq!(client.cache_usage().unwrap().chunk_rows, prior + missing);
         assert!(client.manifest(pins.model.id()).unwrap().is_none());
         assert!(client.chunk(pins.model.payload_sha256()).unwrap().is_none());
@@ -974,6 +982,7 @@ fn switch_model_release_and_reopen_verified_rows() {
                     }
                 }
             }
+            drop(cache(&client));
             let mut seen = BTreeSet::new();
             for index in [0usize, 1, 2, 1, 0, 2, 0, 1] {
                 let root = owners[index].path();
@@ -1003,4 +1012,44 @@ fn switch_model_release_and_reopen_verified_rows() {
             }
         }
     }
+}
+
+#[test]
+fn cached_rows_use_one_read_only_view_and_keep_owned_bytes() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path();
+    let a = originate(root);
+    let path = root.join("partial.sqlite");
+    let writer = cache(&path);
+    let requests = FIRST.map(|slot| {
+        let c = &a.shards[slot as usize];
+        (c, c.operation())
+    });
+    let word = a.shards[0].codeword().id();
+    let first = requests[0].0.manifest();
+    writer.put_manifest(first.id(), &first.encode()).unwrap();
+    drop(writer);
+    let db = CellStoreV1::open_read_only(&path).unwrap();
+    let read =
+        |budget, end| CellRs46ShardProviderV1::read_cached_rows(&db, word, &requests, budget, end);
+    assert!(read(1428, deadline()).unwrap().iter().all(Option::is_none));
+    assert!(read(1427, deadline()).is_err());
+    assert!(read(1428, Instant::now()).is_err());
+    drop(db);
+    prepare(root, &path, &a.shards[0]);
+    let (owned, mask, n) = observed_rows(&path, &a, FIRST);
+    assert_eq!((mask, n), (1, 1));
+    for slot in &FIRST[1..] {
+        prepare(root, &path, &a.shards[*slot as usize]);
+    }
+    let (all, mask, n) = observed_rows(&path, &a, FIRST);
+    assert_eq!((mask, n), (53, 4));
+    assert_eq!(all[0], owned[0]);
+    assert_eq!(owned.iter().flatten().count(), 1);
+    assert_eq!(all.iter().flatten().count(), 4);
+    for slot in FIRST {
+        let s = CellRs46ShardV1::decode(all[slot as usize].as_ref().unwrap()).unwrap();
+        assert_eq!(s.id(), a.shards[0].codeword().shard_ids()[slot as usize]);
+    }
+    println!("RS46_SNAPSHOT manifest_only=0 partial=1 complete=4 retained=1 budget=1428");
 }

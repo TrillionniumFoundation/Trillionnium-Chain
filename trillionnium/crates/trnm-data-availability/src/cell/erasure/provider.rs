@@ -165,6 +165,69 @@ impl CellRs46ShardProviderV1 {
         self.arena.store_id()
     }
 
+    /// Read up to six CRS1 wires for one codeword from a single read-only
+    /// SQLite snapshot. The caller supplies the operation pins in increasing
+    /// slot order. The limit reserves every requested wire, including misses.
+    /// An absent manifest or payload leaves its slot empty. Return owned bytes
+    /// so that later cache churn cannot change a selected input. This does
+    /// not acknowledge retention or authorize a release. Normal repair limits
+    /// and the final release check still apply to all selected wires.
+    pub fn read_cached_rows(
+        cache: &CellStoreV1,
+        expected_codeword: CellDigestV1,
+        requested: &[(&CellRs46ShardContractV1, CellDigestV1)],
+        maximum_wire_bytes: u64,
+        deadline: Instant,
+    ) -> CellResultV1<[Option<Vec<u8>>; CELL_RS46_TOTAL_SHARDS_V1]> {
+        check(deadline)?;
+        require(
+            (1..=CELL_RS46_TOTAL_SHARDS_V1).contains(&requested.len()),
+            "RS46 cache request size",
+        )?;
+        let mut last = None;
+        let mut remaining = maximum_wire_bytes;
+        for &(contract, operation) in requested {
+            check(deadline)?;
+            contract.verify_pin(operation)?;
+            let slot = contract.owner().slot;
+            require(
+                usize::from(slot) < CELL_RS46_TOTAL_SHARDS_V1
+                    && last.is_none_or(|before| before < slot),
+                "RS46 cache slot order",
+            )?;
+            require(
+                contract.codeword().id() == expected_codeword
+                    && contract.manifest().chunks().len() == 1,
+                "RS46 cache request binding",
+            )?;
+            remaining = remaining
+                .checked_sub(contract.manifest().size())
+                .ok_or(CellErrorV1::Invalid("RS46 cache wire limit"))?;
+            last = Some(slot);
+        }
+        let snapshot = cache.codeword_snapshot(deadline)?;
+        let mut rows = std::array::from_fn(|_| None);
+        for &(contract, _) in requested {
+            let expected = contract.manifest();
+            let Some(observed) = cache.manifest_with_deadline(expected.id(), Some(deadline))?
+            else {
+                continue;
+            };
+            require(&observed == expected, "RS46 cache manifest")?;
+            let Some(bytes) =
+                cache.chunk_with_deadline(expected.chunks()[0].sha256, Some(deadline))?
+            else {
+                continue;
+            };
+            contract.checked_wire(&bytes)?;
+            check(deadline)?;
+            rows[usize::from(contract.owner().slot)] = Some(bytes);
+        }
+        snapshot.commit()?;
+        check(deadline)?;
+        Ok(rows)
+    }
+
     /// Stage only the exact independently pinned CRS1 payload in an existing
     /// bounded CAS. This does not ACK physical retention or create a provider.
     pub fn cache_shard(
