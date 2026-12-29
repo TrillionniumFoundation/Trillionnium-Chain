@@ -94,7 +94,7 @@ def history_pages(source: Ledger, tip: bytes, after: bytes = GENESIS, *,
         if not count:
             yield _page(tip, after, [], after)
             return
-        rows, cursor, last = [], after, after
+        rows, cursor, last, content_bytes = [], after, after, 0
         for index in range(count):
             ancestry.seek(32 * (count - index - 1))
             bid = ancestry.read(32)
@@ -102,16 +102,27 @@ def history_pages(source: Ledger, tip: bytes, after: bytes = GENESIS, *,
             row = source.block(bid)
             item = {'header': _b64(row[3]), 'transactions': [_b64(tx) for tx in unpack_body(row[4])],
                     'proof': _b64(row[5])}
-            proposed = _page(tip, cursor, rows + [item], bid)
-            if rows and (len(rows) == blocks_per_page or len(proposed) > MAX_PAGE_BYTES):
-                yield _page(tip, cursor, rows, last)
-                cursor, rows = last, []
+            # Canonical JSON joins list items with exactly one comma. The empty
+            # envelope already includes [] and the current completion flag.
+            # Changing a cursor preserves its length (32-byte digest as hex).
+            envelope_bytes = len(_page(tip, cursor, [], bid))
+            item_bytes = len(canonical(item))
+            if rows and (len(rows) == blocks_per_page or
+                         envelope_bytes + content_bytes + 1 + item_bytes > MAX_PAGE_BYTES):
+                page = _page(tip, cursor, rows, last)
+                require(len(page) <= MAX_PAGE_BYTES, 'PAGE_BYTES')
+                yield page
+                del page
+                cursor, rows, content_bytes = last, [], 0
+            content_bytes += item_bytes + (1 if rows else 0)
+            require(envelope_bytes + content_bytes <= MAX_PAGE_BYTES, 'PAGE_BYTES')
             rows.append(item)
-            require(len(_page(tip, cursor, rows, bid)) <= MAX_PAGE_BYTES, 'PAGE_BYTES')
             last = bid
             if progress:
                 progress('export', index + 1)
-        yield _page(tip, cursor, rows, last)
+        page = _page(tip, cursor, rows, last)
+        require(len(page) <= MAX_PAGE_BYTES, 'PAGE_BYTES')
+        yield page
 
 
 def decode_page(raw: bytes, expected_tip: bytes, after: bytes) -> tuple[list[tuple], bytes, bool]:
