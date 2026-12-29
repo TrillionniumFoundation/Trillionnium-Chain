@@ -1,9 +1,9 @@
 // Generated from the source-bound borrowed TCP frame build.
 pub const ARCHIVE_BYTES: u64 = 17184;
 pub const ARCHIVE_SHA256: &str = "85bf32e3a529b12377d4eee4718210b330649b659341cb18b4296ad23c712ea2";
-pub const MANIFEST_BYTES: u64 = 19479;
+pub const MANIFEST_BYTES: u64 = 18457;
 pub const MANIFEST_SHA256: &str =
-    "d1a486c0079c5b8ea4149643923302802f973da5e2b269abfe8ffb3fc3bf819d";
+    "594e4380b4094f0beb9ed9ba8d60851ee31fd8c7f85504ff0e24687cd4015279";
 pub const HEX_BYTES: u64 = 34369;
 pub const HEX_SHA256: &str = "d3921c8fa94580132a1433fd664364a2657f6c301dcbd6703abf0547a3a2c244";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
