@@ -1,0 +1,38 @@
+
+running 33 tests
+test command_runtime_exec::native_proc_children::tests::conversion_keeps_standard_errors_visible_through_anyhow_context ... ok
+test command_runtime_exec::tests::real_llm_caller_parses_json_above_pipe_capacity ... ok
+test command_runtime_exec::tests::successful_leader_still_cleans_descendants_that_close_their_pipes ... ok
+test command_runtime_exec::tests::worker_deadline_includes_descendant_pipe_lifetime ... ok
+test command_runtime_exec::tests::worker_drains_both_streams_above_pipe_capacity ... ok
+test command_runtime_exec::tests::worker_rejects_aggregate_output_over_budget ... ok
+test command_runtime_exec::tests::worker_stdin_is_eof_and_nonzero_status_is_preserved ... ok
+test command_runtime_exec::tests::worker_timeout_kills_group_before_delayed_effect ... ok
+test command_runtime_exec::tests::worker_zero_deadline_refuses_before_spawn ... ok
+test command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::ordinary_children_scan_keeps_the_original_expired_deadline ... ok
+test command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::ordinary_children_scan_reads_live_unreaped_and_reaped_children ... ok
+test command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::ordinary_children_scan_unions_children_from_distinct_tasks ... ok
+test command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::original_children_reader_bound_and_not_found_precede_native_admission ... ok
+test command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::selected_children_accept_the_complete_original_mebibyte ... ok
+test command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::selected_children_numeric_error_restarts_the_complete_union ... ok
+test command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::selected_children_preserve_order_uniqueness_and_error_precedence ... ok
+test command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::selected_children_preserve_unicode_whitespace ... ok
+test command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::selected_children_utf8_error_is_not_retryable ... ok
+test command_runtime_exec::unix::descendant_owner::proc_selection_tests::original_proc_reader_bound_precedes_selected_parser_admission ... ok
+test command_runtime_exec::unix::descendant_owner::proc_selection_tests::selected_proc_identity_reads_the_actual_owned_process ... ok
+test command_runtime_exec::unix::descendant_owner::proc_selection_tests::selected_proc_integer_error_retries_one_complete_scan ... ok
+test command_runtime_exec::unix::descendant_owner::proc_selection_tests::selected_proc_invalid_utf8_owned_comm_keeps_standard_error_details ... ok
+test command_runtime_exec::unix::descendant_owner::proc_selection_tests::selected_proc_owned_child_and_unreaped_zombie_keep_exact_identity ... ok
+test command_runtime_exec::unix::descendant_owner::proc_selection_tests::selected_proc_parser_preserves_fields_and_error_precedence ... ok
+test command_runtime_exec::unix::descendant_owner::proc_selection_tests::selected_proc_parser_preserves_unicode_space_and_last_parenthesis ... ok
+test command_runtime_exec::unix::descendant_owner::proc_selection_tests::selected_proc_utf8_and_shape_errors_are_not_retryable ... ok
+test command_runtime_exec::unix::descendant_owner::tests::concurrent_groups_do_not_reap_an_unrelated_direct_child ... ok
+test command_runtime_exec::unix::descendant_owner::tests::malformed_proc_numeric_snapshot_retries_without_accepting_partial_ownership ... ok
+test command_runtime_exec::unix::descendant_owner::tests::proc_identity_uses_last_comm_parenthesis_and_exact_starttime ... ok
+test command_runtime_exec::unix::descendant_owner::tests::proc_snapshot_retry_preserves_wait_errors_permissions_and_deadline ... ok
+test command_runtime_exec::unix::descendant_owner::tests::successful_leader_reaps_two_ordinary_descendant_generations ... ok
+test command_runtime_exec::unix::descendant_owner::tests::vanished_pidfd_race_refuses_live_or_reused_process_identity ... ok
+test command_runtime_exec::unix::permission_failure_is_never_excused_for_a_live_child ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 405 filtered out; finished in 3.00s
+

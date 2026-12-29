@@ -1,13 +1,68 @@
 # Current ARM carriers after ordinary Worker proc selection
 
+## Children source continuation
+
+The current entrypoint uses the explicit
+[two-stage children source contract](../worker_proc_children_source_v1/CONTRACT.md).
+Only the three reviewed owner files are projected: children to the real c278
+identity-only bytes, then the unchanged identity v1 validator to the original
+phase2 bytes. Both original v1 source files remain byte-identical.
+
+Current records use `trnm.worker-proc-children-current-arm-source.v1` under
+`worker_proc_children_current_source_binding`; original identity records are
+preserved under their existing field. Both ordinary identity and children
+publications must verify against the physical source. The finite
+[source additions](../worker_proc_children_source_v1/arm-source-additions.json)
+add 27 paths for eight profiles and 26 for Decisions. Subtracting exactly those
+paths must recover every original independent source-roster pin below. No
+original roster is rehashed or shortened.
+
+All original nine-carrier, 30-file, nine-report, additional flush/snapshot,
+native-command and physical ARM execution requirements remain in force.
+Source proofs keep ordinary ARM Worker execution and ARM proc children
+implementation qualification false. This source continuation supplies no
+physical ARM result.
+
+## Retained native requirements
+
 This publisher retains the original nine ARM producers and their native
 validators. It uses the strict shared
-`worker_proc_source_v1.source_history` contract to prepare an independent
-source view. Only the complete Worker Cargo manifest, build script and
-`command_runtime_exec.rs` may differ from the physical source. The shared
+`worker_proc_children_source_v1.source_history` contract to prepare an independent
+source view. The complete Worker Cargo manifest, build script and
+`command_runtime_exec.rs` are the only source code files projected from the physical source.
+The exact 23 original publication inputs are recovered separately as described below. The shared
 contract checks exact current and prior bytes, fixed offsets, both directions,
 the real Git identities and the unchanged original producer entrypoints.
 An unfrozen or changed contract refuses production.
+
+## Exact retained publication inputs
+
+The retained owner code predates the identity successor's expanded source maps.
+Copying those current maps into the inverse owner view makes the unchanged
+seven-carrier publisher correctly reject a reduced prior source-name union.
+The view therefore recovers exactly its original 23 publication input files from
+the real source parent `350b9d52cbe33ebdfe728065b0b261e37e7850a3`
+(tree `a99e011b83f73024c5cde2a7d7b5837afddc0ecd`).
+This is input preparation for fresh production.
+
+Recovery checks the parent ancestry and tree, the complete 23-path allowlist,
+regular Git blob modes, every full Git blob identity, and every recovered
+byte and mode. All 30 physical publication files are captured independently
+before the view is prepared and must remain unchanged. The new
+`trnm.worker-retained-arm-publication-inputs.v1` receipt records that complete
+physical baseline and each recovered input's Git object and before/after pins.
+The enclosing `trnm.worker-proc-children-retained-arm-view.v2` receipt includes
+the unchanged three-owner inverse proof and the complete recovery receipt.
+Its full identity is bound by the existing final publication proof.
+
+A partial recovery, a changed physical baseline, the wrong parent generation,
+an undeclared output, or a changed recovery receipt refuses admission to native
+production. The original prior-source subset check remains unchanged. All nine
+native reports and both additional packages must still be produced afresh.
+Final rebinding uses the independently captured physical 30-file baseline;
+it retains the union of the actual fresh sources, current wrapper inputs and
+every physical predecessor source name. Recovered historical files are never
+counted as current native execution or as ordinary ARM Worker qualification.
 
 ## Execution and scope
 
@@ -48,9 +103,10 @@ the unchanged original-reference preparer.
 
 The private view uses the real source repository's immutable Git objects through
 a read-only object alternate. No new Git commit is manufactured. Every copied
-file retains its mode, and every file outside the three exact inverses is
-byte-identical. The retained seven-carrier publication may replace only its twenty-three generated
-files in that view. Flush and Snapshot generate seven more files in separate
+file retains its mode. Before native production, every file outside the three
+exact owner inverses and the 23 independently proved original publication
+inputs is byte-identical. The retained seven-carrier publication may replace
+only those twenty-three generated files in that view. Flush and Snapshot generate seven more files in separate
 external directories before the successor combines all thirty files. The physical source stays unchanged until the
 optional final installation.
 

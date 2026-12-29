@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_worker_proc_children_source_history",
+    "hia.tests.test_worker_proc_arm_source_publication",
+    "hia.tests.test_worker_proc_source_publication",
+    "hia.tests.test_node_integrated_publication_v3"
+  ],
+  "returncode": 1,
+  "elapsed_seconds": 15.764164305999657,
+  "stdout": {
+    "bytes": 130,
+    "sha256": "406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692"
+  },
+  "stderr": {
+    "bytes": 33236,
+    "sha256": "d44affb4430f6648af17ea488cdd5f41533986a972cc3e58dcca725ea5bfd617"
+  },
+  "node_marker_path_fixture_status": "separate original failure under repair; not covered by this rerun"
+}

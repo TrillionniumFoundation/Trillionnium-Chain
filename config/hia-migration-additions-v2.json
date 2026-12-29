@@ -289,7 +289,12 @@
       "hia/platform/node_init_schema_validation_v1/node_init_elf.py",
       "hia/platform/node_init_schema_validation_v1/qualification_controller.py",
       "hia/platform/node_init_schema_validation_v1/QUALIFICATION.md",
-      "hia/tests/test_node_init_schema_validation_qualification.py"
+      "hia/tests/test_node_init_schema_validation_qualification.py",
+      "hia/platform/node_current_snapshot_v1/qualification_controller.py",
+      "hia/platform/node_current_snapshot_v1/README.md",
+      "hia/tests/test_node_current_snapshot_qualification.py",
+      "hia/tests/node_init_current_test_fixtures.py",
+      "hia/tests/test_node_init_current_test_fixtures.py"
     ],
     "platform/transport-request-caller": [
       "hia/tests/test_genesis_node_serde_lock_profiles.py",
@@ -905,7 +910,16 @@
       "trillionnium/crates/trnm-worker-agent/src/main.rs",
       "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
       "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs",
-      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs"
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs",
+      "hia/tests/test_migration_external_worker_children_witness_paths.py",
+      "hia/platform/worker_proc_children_source_v1/CONTRACT.md",
+      "hia/platform/worker_proc_children_source_v1/source_history.py",
+      "hia/platform/worker_proc_children_source_v1/source-transition.json",
+      "hia/platform/worker_proc_children_source_v1/arm-source-additions.json",
+      "hia/tests/test_worker_proc_children_source_history.py"
+    ],
+    "bench/linux-no-profile-main": [
+      "hia/tests/test_bench_emitter_capacity.py"
     ]
   },
   "native_foundations": [

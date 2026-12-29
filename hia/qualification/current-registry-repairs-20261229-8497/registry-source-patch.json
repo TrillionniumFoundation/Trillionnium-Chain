@@ -1,0 +1,74 @@
+{
+  "base_head": "47c6cd96499f945985fa022f06e4b20816b1fdb7",
+  "files": {
+    "scripts/ci/hia_current_cargo_graph_v48.py": {
+      "after": {
+        "bytes": 11021,
+        "sha256": "1065a5e4b23c3dbbcd7048aeb6b28a9aebfcfef6f8c4d8f189f905739468b95c"
+      },
+      "before": {
+        "bytes": 10892,
+        "sha256": "c41f80fbe5c86bfda1df8f981f2e8fc6b31e1d324fe42d0ebb52bfcc609f2a50"
+      },
+      "mode": "0644"
+    },
+    "scripts/ci/hia_current_execution_scope_current_v48.py": {
+      "after": {
+        "bytes": 6202,
+        "sha256": "2afd3085dd8980af3a707ee867cf2292c893f7ef4dce8f24ab48b4a22fc91039"
+      },
+      "before": {
+        "bytes": 6073,
+        "sha256": "afca1d3fbf3cb7c7e1fff3ab35a76e87222309b3be06088b444a78912039a0a8"
+      },
+      "mode": "0644"
+    },
+    "scripts/ci/hia_registry_source_snapshot_current_v48.py": {
+      "after": {
+        "bytes": 13799,
+        "sha256": "a319b1b080405c043f720b86964795a83f82b0165257a1984d4c35137e393b9b"
+      },
+      "before": null,
+      "mode": "0644"
+    },
+    "scripts/ci/join_generation_current_consumers_v48.py": {
+      "after": {
+        "bytes": 49171,
+        "sha256": "3d983e08e79606a3d93be12910f7e93af309e1f158ca2f30c65f4b18c6e6cc8d"
+      },
+      "before": {
+        "bytes": 49791,
+        "sha256": "c87397bc61d03711770acc23ca1aa28dc387dfaf06dcbdd5dd99cd4e1b2d509c"
+      },
+      "mode": "0644"
+    },
+    "scripts/ci/run_generation_current_consumers_v48.py": {
+      "after": {
+        "bytes": 68538,
+        "sha256": "825fa42f002ce290bd27add24eed76841bcef14edd46c127db0b92dbd6e70adf"
+      },
+      "before": {
+        "bytes": 68394,
+        "sha256": "d15aebc15502563818f67da3f1fec85ceb088be7827726b361481f3b23dd7d0d"
+      },
+      "mode": "0644"
+    },
+    "scripts/ci/test_hia_registry_source_snapshot_current_v48.py": {
+      "after": {
+        "bytes": 15158,
+        "sha256": "ddd0640ff59a72beff42444c3949849f3a13c3be8f32ae2de8afc74fb410aa93"
+      },
+      "before": null,
+      "mode": "0644"
+    }
+  },
+  "native_executed": false,
+  "patch": {
+    "bytes": 35367,
+    "path": "/home/qian-qi/c48-849732-registry-successor-evidence-r1/current-registry-v48-v62.patch",
+    "sha256": "f3b6e4a2a64523755d2397e9475955c7c1828a4bf9fcd5f93b1514a5b1a1d6e3"
+  },
+  "patch_check_exit_code": 0,
+  "root": "/home/qian-qi/c48-849732-registry-successor-src-r1",
+  "status": "SIX_FILE_PATCH_APPLIES_TO_IMMUTABLE_47C6"
+}

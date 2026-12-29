@@ -1,5 +1,20 @@
 # Worker proc integration: current x64 source publication
 
+The current entrypoint uses the explicit
+[children source successor](../worker_proc_children_source_v1/CONTRACT.md).
+Its first inverse restores exact published c278 identity-only source with
+1/2/4 literal hunks; the unchanged v1 contract below then restores its original
+phase2 owner files with 1/2/5 hunks. The original `source_history.py` and
+`source-transition.json` remain byte-identical. Current publication proofs use
+`trnm.worker-proc-children-current-source.v1`, preserve any original identity
+proof and bind both contracts. A v1-only proof cannot qualify children source.
+
+Both ordinary identity and children source-bound publications must first be
+emitted by their actual producers and verified. The children carrier adds all
+32 declared inputs and its two output files to this complete source union.
+The 18 retained carriers, 56 outputs, original compiler commands, deadlines,
+archive identities and complete publication tests below remain required.
+
 This successor produces 18 retained x64 carriers after ordinary Worker process
 identity parsing gained an explicit native selection. It publishes 56 files.
 The source parent is the real Git commit

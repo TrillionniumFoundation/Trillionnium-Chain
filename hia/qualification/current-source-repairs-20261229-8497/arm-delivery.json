@@ -1,0 +1,60 @@
+{
+  "arm_tests_passed": 25,
+  "b091_arm_pass": false,
+  "canonical_root_modified": false,
+  "complete_invoked_test_count": 51,
+  "current_native_qualification_claimed": false,
+  "files": {
+    "hia/platform/worker_proc_arm_source_v1/CONTRACT.md": {
+      "after": {
+        "bytes": 12878,
+        "sha256": "e715a7539cebd3ca9653c415e454a34592538aea551c464fe736bd092881ae3f"
+      },
+      "before": {
+        "bytes": 10869,
+        "sha256": "b59093945eb8ad37585f86e8162a34a2cfe80c6f2b9362eaa0f70c56669f1e12"
+      },
+      "mode": 420
+    },
+    "hia/platform/worker_proc_arm_source_v1/publish.py": {
+      "after": {
+        "bytes": 75796,
+        "sha256": "2059f8ea0a33ef87cfd56d41758a23a51848961eb0d10d11669f6213028f8b64"
+      },
+      "before": {
+        "bytes": 69342,
+        "sha256": "06df5b5cf85f075e4fd0771b5d0f56df3ede0039e9a9935a9c7c3040cc7d60b7"
+      },
+      "mode": 420
+    },
+    "hia/tests/test_worker_proc_arm_source_publication.py": {
+      "after": {
+        "bytes": 28058,
+        "sha256": "b7bdc6ef6f7fdf5aabf22918e1250d5e5284efd84eda8000ddbcfb1873f82233"
+      },
+      "before": {
+        "bytes": 18508,
+        "sha256": "d78a1c974766368e0976f80156db1ea9fa499cfc5810c58e7aa41aa05277159f"
+      },
+      "mode": 420
+    }
+  },
+  "head": "b091e382c284f463fc8ba6d06188d8e619464af8",
+  "historical_results_used_as_current_qualification": false,
+  "native_parameter_or_timeout_changed": false,
+  "new_recovery_methods": 7,
+  "ordinary_arm_worker_qualified": false,
+  "original_arm_methods": 18,
+  "original_producers_or_readers_changed": false,
+  "passed_test_count": 50,
+  "patch": {
+    "bytes": 23061,
+    "sha256": "0bbf27b9774e29d3662ae20f1008bafe6242f28644268db08d65b3c21cd9be8c"
+  },
+  "pending_current_publication_test_count": 1,
+  "pending_reason": "Unchanged current-source reader refuses the old 18 outputs; exact new-source native 18 and 9 production is still required.",
+  "pending_test": "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_complete_current_eighteen_carrier_publication",
+  "schema": "trnm.arm-retained-input-repair-review.v1",
+  "source_tree": "b9828e92d91ba76abbf625bfbc95e5c9609c7ee4",
+  "status": "SOURCE_CONTROLS_PASS_CURRENT_NATIVE_PUBLICATION_PENDING"
+}

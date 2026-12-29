@@ -28,6 +28,10 @@ EMITTER = "platform/bench/main_emitter.hepta"
 DIAGNOSTIC_SOURCE = "src/bench/main_diagnostics.json"
 ADAPTER_SHA256 = "9ef5ba70dbc52a3a294a60a81ff0fe3cb79a406ac101c27f21c28dd94180f0ce"
 PREFIX, BASE = 4656, 0x400000
+# The explicit Selfhost emitter uses the existing 1 MiB output arena. Its
+# capacity includes the fixed ELF/machine prefix as well as the opaque payload.
+IMAGE_CAPACITY = 1 << 20
+PAYLOAD_CAPACITY = IMAGE_CAPACITY - PREFIX
 
 
 def exact_native_text(data):
@@ -203,8 +207,8 @@ def build(output: Path, *, bind_profile_output=False):
                           *addresses[6:8], position, len(catalog), addresses[8]) + b"".join(parts) + catalog
     if anchor:
         payload += anchor + b"\0"
-    if len(payload) > 950272:
-        raise ValueError("Native Bench ELF exceeds original filter packing capacity")
+    if len(payload) > PAYLOAD_CAPACITY:
+        raise ValueError("Native Bench ELF exceeds the 1 MiB image buffer")
     # The larger machine prefix selects the pinned object profile explicitly.
     # A disposable host process transports bytes to the emitted HIA emitter;
     # the packed Bench executable has no loader or host runtime.
@@ -230,13 +234,13 @@ entry.argtypes = [c.c_void_p,c.c_size_t] * 3
 entry.restype = c.c_uint32
 source = sys.stdin.buffer.read()
 raw = c.create_string_buffer(source)
-out = c.create_string_buffer(1 << 20)
+out = c.create_string_buffer(int(sys.argv[2]))
 scratch = c.create_string_buffer(1)
 n = entry(raw,len(source),out,len(out),scratch,len(scratch))
 if not 0 < n <= len(out): raise SystemExit(2)
 sys.stdout.buffer.write(out.raw[:n])
 """
-    result = subprocess.run([sys.executable,"-B","-c",runner,str(emitter_path)],
+    result = subprocess.run([sys.executable,"-B","-c",runner,str(emitter_path),str(IMAGE_CAPACITY)],
         input=payload, capture_output=True, env={"PATH": ""}, timeout=30)
     (emitter_case / "stdout.raw").write_bytes(result.stdout)
     (emitter_case / "stderr.raw").write_bytes(result.stderr)

@@ -1,0 +1,65 @@
+{
+  "anchor_bytes_including_nul": 93,
+  "catalog_bytes": 8036,
+  "components": [
+    {
+      "artifact": "/home/alex/chain-hia-bench-849732-full4-d48402bf-r3/raw-capture/corrected-bound/cli.o",
+      "native_text_bytes": 101855,
+      "native_text_sha256": "883cf686c6516867f59df420ad40a3f855b827f018e6435a7fd635b6ff28f426",
+      "source": "src/bench/main_cli.hepta"
+    },
+    {
+      "artifact": "/home/alex/chain-hia-bench-849732-full4-d48402bf-r3/raw-capture/corrected-bound/compile-workload/stdout.raw",
+      "native_text_bytes": 20630,
+      "native_text_sha256": "10db04d0799c59ecebfd181ebc1f917de2f0d4bfc90abed3c2c18d31528cc89b",
+      "source": "src/bench/workload.hepta"
+    },
+    {
+      "artifact": "/home/alex/chain-hia-bench-849732-full4-d48402bf-r3/raw-capture/corrected-bound/compile-schedule/stdout.raw",
+      "native_text_bytes": 183781,
+      "native_text_sha256": "6dfd3ca6bbb9ba368a1a780e81d7a48705384e5698da7a84eba71d4a06e40ae7",
+      "source": "src/executor/schedule.hepta"
+    },
+    {
+      "artifact": "/home/alex/chain-hia-bench-849732-full4-d48402bf-r3/raw-capture/corrected-bound/compile-digests/stdout.raw",
+      "native_text_bytes": 100112,
+      "native_text_sha256": "687af18815ac86391f6e7d5ca682d77a5fab41710da8181173155f8b38805e0e",
+      "source": "src/bench/digests.hepta"
+    },
+    {
+      "artifact": "/home/alex/chain-hia-bench-849732-full4-d48402bf-r3/raw-capture/corrected-bound/report.o",
+      "native_text_bytes": 282546,
+      "native_text_sha256": "fb8befe92d79948d23778640f374c83f82d6c197aeff918d69062654b9758242",
+      "source": "src/bench/report.hepta"
+    },
+    {
+      "artifact": "/home/alex/chain-hia-bench-849732-full4-d48402bf-r3/raw-capture/corrected-bound/compile-profile/stdout.raw",
+      "native_text_bytes": 92997,
+      "native_text_sha256": "bdc79f6909294ad1f28df5ac558cfee0dc2b6b9306e48ed10eb7e42209db71d3",
+      "source": "src/bench/profile.hepta"
+    },
+    {
+      "artifact": "/home/alex/chain-hia-bench-849732-full4-d48402bf-r3/raw-capture/corrected-bound/compile-environment/stdout.raw",
+      "native_text_bytes": 100483,
+      "native_text_sha256": "8bc18fbdabdc1d224ba8c7c19a56a3a940c4c0129414a385e96fada4d6b7f939",
+      "source": "src/bench/environment.hepta"
+    },
+    {
+      "artifact": "/home/alex/chain-hia-bench-849732-full4-d48402bf-r3/raw-capture/corrected-bound/diagnostics.o",
+      "native_text_bytes": 65740,
+      "native_text_sha256": "b990fcf2bee439737c382c372aec14413889a285f632be47d49cdfd8e33651e9",
+      "source": "src/bench/main_diagnostics.hepta"
+    },
+    {
+      "artifact": "/home/alex/chain-hia-bench-849732-full4-d48402bf-r3/raw-capture/corrected-bound/launcher_env.o",
+      "native_text_bytes": 2326,
+      "native_text_sha256": "a2e09936b970f6c9e64958bfc2cdd1836bd3fab42db371cf6ba82f520a949d48",
+      "source": "src/bench/launcher_env.hepta"
+    }
+  ],
+  "head": "d48402bf3017f3d683ec403733c221fdede3f6e9",
+  "header_bytes": 104,
+  "packing_capacity": 950272,
+  "payload_bytes": 958703,
+  "private_config_sha256": "aa0ce622237c0477d149d017d971b7db177c7aef2ddec56225d8acb0e382d5f7"
+}

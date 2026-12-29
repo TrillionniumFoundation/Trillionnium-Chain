@@ -1,0 +1,26 @@
+[
+  {
+    "group": "cargo_authority_sha256",
+    "path": "trillionnium/Cargo.toml",
+    "expected": {
+      "bytes": 2325,
+      "sha256": "839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9"
+    },
+    "actual": {
+      "bytes": 2366,
+      "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+    }
+  },
+  {
+    "group": "cargo_authority_sha256",
+    "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+    "expected": {
+      "bytes": 4055,
+      "sha256": "2bf04b495bf0fe3ff346578de3b7bd773ab2ef8d4f42ce66f706ced29fcae4ac"
+    },
+    "actual": {
+      "bytes": 5359,
+      "sha256": "218c690ce4c93ae1e28fd1d97e1f069315540394a164cceadc26b53081f11ea3"
+    }
+  }
+]

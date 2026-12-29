@@ -7,32 +7,39 @@ from unittest.mock import patch
 
 from hia.platform.mempool_durable_node_v1 import publish as checked
 from hia.platform.worker_proc_source_v1 import publish, source_history as history
+from hia.platform.worker_proc_children_source_v1 import source_history as children_history
 
 
 class WorkerProcSourcePublication(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.historical_view = children_history.identity_view(publish.ROOT)
+        cls.history_root = cls.historical_view.__enter__()
+        cls.addClassCleanup(cls.historical_view.__exit__, None, None, None)
+
     def test_exact_current_and_actual_parent_roundtrip(self):
-        value = history.contract()
+        value = history.contract(self.history_root)
         self.assertEqual(tuple(value["files"]), history.PATHS)
         self.assertEqual([len(row["hunks"]) for row in value["files"].values()], [1, 2, 5])
         for name, row in value["files"].items():
             with self.subTest(path=name):
-                current = checked.read_file(publish.ROOT / name)
-                prior = history.blob(publish.ROOT, name)
+                current = checked.read_file(self.history_root / name)
+                prior = history.blob(self.history_root, name)
                 self.assertEqual(history.inverse(name, current, value), prior)
                 self.assertEqual(history.project(prior, row, reverse=False), current)
 
     def test_unrelated_current_bytes_are_not_projected(self):
-        value = history.contract()
+        value = history.contract(self.history_root)
         for name, row in value["files"].items():
-            raw = checked.read_file(publish.ROOT / name)
+            raw = checked.read_file(self.history_root / name)
             for changed in (raw + b"\n", b" " + raw, raw[:-1]):
                 with self.subTest(path=name, size=len(changed)):
                     with self.assertRaisesRegex(ValueError, "complete current source identity"):
                         history.project(changed, row, reverse=True)
 
     def test_literal_offsets_and_hunk_roster_fail_closed(self):
-        for name, row in history.contract()["files"].items():
-            raw = checked.read_file(publish.ROOT / name)
+        for name, row in history.contract(self.history_root)["files"].items():
+            raw = checked.read_file(self.history_root / name)
             variants = [copy.deepcopy(row) for _ in range(6)]
             variants[0]["hunks"][0]["prior_end"] += 1
             variants[1]["hunks"][0]["current"] += " "
@@ -47,7 +54,7 @@ class WorkerProcSourcePublication(unittest.TestCase):
 
     def test_unknown_inverse_and_duplicate_json_key_refused(self):
         with self.assertRaisesRegex(ValueError, "unreviewed inverse path"):
-            history.inverse(history.PREFIX + "src/main.rs", b"unreviewed", history.contract())
+            history.inverse(history.PREFIX + "src/main.rs", b"unreviewed", history.contract(self.history_root))
         with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
             history.exact_json(b'{"key": 1, "key": 2}')
 
@@ -56,10 +63,10 @@ class WorkerProcSourcePublication(unittest.TestCase):
         for name in (history.CONTRACT, history.ORIGINALS[0]):
             def changed(path, *, selected=name):
                 raw = read(path)
-                return raw + b"\n" if Path(path) == publish.ROOT / selected else raw
+                return raw + b"\n" if Path(path) == self.history_root / selected else raw
             with self.subTest(path=name), patch.object(checked, "read_file", side_effect=changed):
                 with self.assertRaises(ValueError):
-                    history.contract()
+                    history.contract(self.history_root)
 
     def test_complete_current_eighteen_carrier_publication(self):
         value = publish.verify_existing()
@@ -68,6 +75,7 @@ class WorkerProcSourcePublication(unittest.TestCase):
         self.assertIs(value["ordinary_worker_execution_claimed"], False)
         self.assertTrue(set(publish.EXTRA) <= set(value["sources"]))
         self.assertTrue(set(publish.proc.SOURCES) <= set(value["sources"]))
+        self.assertTrue(set(publish.children.SOURCES) <= set(value["sources"]))
         self.assertFalse(set(value["sources"]).intersection(value["outputs"]))
 
     def test_parent_physical_binding_roundtrip(self):

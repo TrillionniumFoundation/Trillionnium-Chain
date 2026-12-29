@@ -1,0 +1,128 @@
+{
+  "files": {
+    "hia/platform/mempool_durable_batch_v1/consumer.rs": {
+      "bytes": 7971,
+      "git_oid": "ac223e575f3e621fe17e7e9baa51b99634138aca",
+      "mode": 420,
+      "sha256": "250c99a2b3425ec43beda41e6630447ff188553ced55342aad68a17b1a4dc014"
+    },
+    "hia/platform/mempool_durable_batch_v1/consumer_tests.rs": {
+      "bytes": 4903,
+      "git_oid": "f9977f5ee13512012e169c402543df5b28c268a9",
+      "mode": 420,
+      "sha256": "c729ed27076f76baab86b1f0060efb415566175e4c89259fa38268ef383aabf3"
+    },
+    "hia/platform/mempool_durable_batch_v1/original-binding.rs": {
+      "bytes": 607,
+      "git_oid": "e0289d5cfd7896ecd546a432554946774bc4dd91",
+      "mode": 420,
+      "sha256": "fa2b10236074255864f3bf6510c623beba90c3744f071d81a849dff15a8cc195"
+    },
+    "hia/platform/mempool_durable_batch_v1/original-limits.rs": {
+      "bytes": 151,
+      "git_oid": "c1d148bffb656d030a1e0bb94e867e878e674c35",
+      "mode": 420,
+      "sha256": "844cc8d9b721fcaeb83af9b67fac5fca31bdff8be754bf3bde3937370af32fd7"
+    },
+    "hia/platform/mempool_durable_batch_v1/original-selection.rs": {
+      "bytes": 515,
+      "git_oid": "9e5bce06261b68518cd65a2238f3c91dc906e340",
+      "mode": 420,
+      "sha256": "202206e37aaf16f65783dfa2eb6430f7bc57ea6b1e79b6aca69d9fd30a764415"
+    },
+    "hia/platform/mempool_terminal_gc_v1/bridge.rs": {
+      "bytes": 5656,
+      "git_oid": "5f82ebfa62c0c43ea994919dd8350efb47273e91",
+      "mode": 420,
+      "sha256": "7fe5e1e3763a89bf57c75887af1c3c436a8e7854448be752ddbe016e90ecf0de"
+    },
+    "hia/platform/mempool_terminal_gc_v1/rust_consumer.rs": {
+      "bytes": 2770,
+      "git_oid": "33492a7dcd626959f4487e5cf683465a5ffa16cc",
+      "mode": 420,
+      "sha256": "dbc92ba0c4bec716ec5e10298f128f8b2d3b2e76672af38ae12143e114e5b585"
+    },
+    "hia/platform/mempool_terminal_gc_v1/rust_fault_consumer.rs": {
+      "bytes": 2398,
+      "git_oid": "da30257e010b2c1deec0d1477a1e6b18ecb2339c",
+      "mode": 420,
+      "sha256": "9b49bcccaf17751bf01b170c6b81b9410f96e26f88e9ce617a4db3321eddd19b"
+    },
+    "hia/platform/worker_ingress_consumer_v1/adapter.rs": {
+      "bytes": 9732,
+      "git_oid": "98a562ada2f191054ca49dedad0d08ac1f870302",
+      "mode": 420,
+      "sha256": "d965791bdd1a87240cf2bb613502344f649090f5e94924af3bea4ee280594ccf"
+    },
+    "hia/platform/worker_ingress_consumer_v1/build.rs": {
+      "bytes": 15127,
+      "git_oid": "9a85d472a82aeaf019f6820bc02c4f2c9587f174",
+      "mode": 420,
+      "sha256": "8e3f36e67ec80652c387275a25506cf26049577fe2613f2de28f8d86c012bc74"
+    },
+    "hia/platform/worker_ingress_consumer_v1/regression_tests.rs": {
+      "bytes": 13423,
+      "git_oid": "88661555bda8eefc1f4c119e7964f7e51f715ec7",
+      "mode": 420,
+      "sha256": "1b3cc8fc7ad2011ae73b5371da1df1ccdb66285779fdc85967d02100f11b5b93"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/rust_boundary.rs": {
+      "bytes": 16840,
+      "git_oid": "71cf344f28009ab98e491754a726c4432096a0de",
+      "mode": 420,
+      "sha256": "7f91444c598b5b9287dd35c4ab63c0662c290f07ee85d32535209c2e1ce395aa"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/rust_boundary_tests.rs": {
+      "bytes": 15058,
+      "git_oid": "15bfa860afe1b0ed3e7fc9b835c81c4218f0a254",
+      "mode": 420,
+      "sha256": "776b2c54e0a3d5df5a4002eeeb9bc377a24dbbedbdae6bfdf7700aeb3d6873d3"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/serde_error.rs": {
+      "bytes": 16106,
+      "git_oid": "37a1c31a178b2577f66be6c8ddb4cb20236e13a3",
+      "mode": 420,
+      "sha256": "02445ece48788bdf48cb5941c051fac1864f9bceb89ccbf370a271dd28c68464"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v3/rust_boundary.rs": {
+      "bytes": 20934,
+      "git_oid": "4e3f83f9f4ae52e3f70de3021dccff0211affbcc",
+      "mode": 420,
+      "sha256": "98d4a8552a235b46f57437ac4b00a82fe80dfa1078e3054ff6fac05096a5f8bf"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v3/rust_regression_tests.rs": {
+      "bytes": 13989,
+      "git_oid": "4ecee48fae28d21fc408a36ca364613dd8f77716",
+      "mode": 420,
+      "sha256": "8cc1c6840542de8ae421480ab9c458946396400a6d8566f3219964e3f8d4ca4d"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v3/rust_utf8_tests.rs": {
+      "bytes": 12120,
+      "git_oid": "bbdf470c9e5265b5394679e91393922aea488cb3",
+      "mode": 420,
+      "sha256": "45e636fb448575e434a09d72634425b9a2404e5102c081b7e8e1eff121688ecf"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v3/utf8_error.rs": {
+      "bytes": 3261,
+      "git_oid": "0dad7c8bc77dd983c532de9647bbd4e4cce2eaf0",
+      "mode": 420,
+      "sha256": "1fec19519fcee7cd26ebabe052f601be9fdccda827f019b68ab4fa222a1896cc"
+    },
+    "tests/fuzz/fuzz_targets/support/work_certificate.rs": {
+      "bytes": 5559,
+      "git_oid": "a6f8add4f4cf1a45874dcb061b96475709934fb1",
+      "mode": 420,
+      "sha256": "2aa0c14985dbadcfd341da9d6a9a1658fad6bad48d6334ee8a49db0c22a85a60"
+    }
+  },
+  "head": "21fec679889e3505e44b7b876f63101969c3d925",
+  "prefixes": [
+    "hia/platform/mempool_durable_batch_v1/",
+    "hia/platform/mempool_terminal_gc_v1/",
+    "hia/platform/worker_ingress_consumer_v1/",
+    "hia/platform/worker_journal_ingress_snapshot_v2/",
+    "hia/platform/worker_journal_ingress_snapshot_v3/",
+    "tests/fuzz/fuzz_targets/support/"
+  ],
+  "source_interval_unchanged": true
+}

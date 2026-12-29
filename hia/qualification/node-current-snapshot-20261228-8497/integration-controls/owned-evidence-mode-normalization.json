@@ -1,0 +1,49 @@
+{
+  "index_unchanged": true,
+  "normalized_owned_evidence_files": [
+    {
+      "after": "0o644",
+      "before": "0o600",
+      "bytes": 3486,
+      "path": "hia/qualification/node-current-snapshot-20261228-8497/fixtures/history-search/github-path-commits.json",
+      "sha256": "2a398eeedc4f82e9420ea289974311a0609eca838d3a3efed4d73820fc427b05"
+    },
+    {
+      "after": "0o644",
+      "before": "0o600",
+      "bytes": 1158,
+      "path": "hia/qualification/node-current-snapshot-20261228-8497/fixtures/history-search/receipt.json",
+      "sha256": "88bc1a5fafea6fd9c390ad9c1fe567a728c807b218ceccd91eff4e724442f9f0"
+    },
+    {
+      "after": "0o644",
+      "before": "0o600",
+      "bytes": 377,
+      "path": "hia/qualification/node-current-snapshot-20261228-8497/fixtures/history-search/rog-object-search.json",
+      "sha256": "5de27d795d3cc0912ee6c0589ab9f9b3d09ef78042d88a0a907b83f4084ba857"
+    },
+    {
+      "after": "0o644",
+      "before": "0o600",
+      "bytes": 1282,
+      "path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/node-historical-object-hydration.json",
+      "sha256": "0a95572619b536aba5fd25b757346b8b2d2aa1baf1bc224711d5d5a6399b886c"
+    },
+    {
+      "after": "0o644",
+      "before": "0o600",
+      "bytes": 3627,
+      "path": "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/node-output-current-v62-intersection.json",
+      "sha256": "03a5384830554484a745990a0b53c969d8e2fc422012f9b365ddb7d040d8543c"
+    },
+    {
+      "after": "0o644",
+      "before": "0o600",
+      "bytes": 10051,
+      "path": "hia/qualification/worker-proc-children-source-20261228-8497/current-v62-output-cross.json",
+      "sha256": "19ceb7ee59d3fc08a6aed8336a5bfc338ad1abce41dc0bf3ab86afdecc4b2ad0"
+    }
+  ],
+  "original_observation_bytes_unchanged": true,
+  "status": "PASS"
+}

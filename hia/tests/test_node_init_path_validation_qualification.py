@@ -15,10 +15,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 PLATFORM = ROOT / "hia/platform/node_init_path_validation_v1"
-_FIXTURE_SPEC = importlib.util.spec_from_file_location("_node_path_test_fixtures",
-                                                    PLATFORM / "qualification_test_fixtures.py")
-fixtures = importlib.util.module_from_spec(_FIXTURE_SPEC)
-_FIXTURE_SPEC.loader.exec_module(fixtures)
+from hia.tests import node_init_current_test_fixtures as fixtures
 _HELPERS = fixtures.private_modules(ROOT, 18)
 elf = _HELPERS["node_init_elf"]
 common = _HELPERS["qualification_common"]
@@ -504,5 +501,7 @@ class NodePathArtifactOutputIsolationTests(unittest.TestCase):
     def test_artifact_from_another_build_role_is_refused(self):
         fixtures.assert_artifact_role_escape(self, ROOT, 18)
 
+
+fixtures.install_private_fixture(globals(), 18)
 if __name__ == "__main__":
     unittest.main()

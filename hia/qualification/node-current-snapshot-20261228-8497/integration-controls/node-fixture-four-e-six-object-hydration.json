@@ -1,0 +1,33 @@
+{
+  "carrier_files": {
+    "git-historical-fixture-inputs.pack": {
+      "bytes": 14324347,
+      "sha256": "2e4c11706c6e656eccc93fd4d35f5f0f6a9f8a453f44f68ed153116941847f2c"
+    },
+    "git-roster.json": {
+      "bytes": 1640229,
+      "sha256": "b8b3581ad134faa6e1b1909b3a75b4385165027d6156cebcd0af2fc118a0079a"
+    }
+  },
+  "elapsed_seconds": 1.075263,
+  "exporter_helper_identity": {
+    "bytes": 43972,
+    "sha256": "5777b4e765209d184d402a27dd2b74b8e11e6b10eac9027800425e3d91c0828c"
+  },
+  "head": "fab5b33ef9aebc5e76d6753523a9bc1364f1d282",
+  "head_unchanged": true,
+  "historical_commit": "4e6de45cde63be5df266388683c2470d046eb5bd",
+  "historical_tree": "7189199e05f0c77f0eff1fbcb9e39b7b7c4b80a8",
+  "index_unchanged": true,
+  "native_qualification_claim": false,
+  "objects_verified": 7976,
+  "original_sparse_flags_unchanged": true,
+  "pack_result": "pack\t9da547d5bef7c8233f16d1494f9b822cbd4798db",
+  "reconstructed_cleanup_added_to_git": false,
+  "root": "/home/qian-qi/trnm-root-849732-integration-r1",
+  "schema": "trnm.current-node-fixture-historical-object-hydration.v1",
+  "source_bytes_verified": 60593920,
+  "source_files_verified": 2472,
+  "status": "PASS",
+  "working_sources_modified": false
+}

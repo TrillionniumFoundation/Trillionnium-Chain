@@ -1,0 +1,2202 @@
+{
+  "actual_loader_controls": {
+    "accepted": 1,
+    "cases": [
+      {
+        "changed_bytes": {},
+        "expected_error": null,
+        "manifest": {
+          "bytes": 4176,
+          "sha256": "9a78923f78806d51a0a2210b95ef5fbeb13bd007f265a7cbec3efc267f365ea8"
+        },
+        "name": "accepted",
+        "outputs": {
+          "libtrnm_worker_proc_children_hia.a": {
+            "bytes": 55030,
+            "sha256": "6ac2935e5cd07495d191b5299415db355dc1ca2c754c15a731da3ec067be04a5"
+          }
+        }
+      },
+      {
+        "changed_bytes": {
+          "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+            "bytes": 36570,
+            "sha256": "184039a3383213db4e1cf5215a757dc665f7b26eba315e46854ac3b58c652841"
+          }
+        },
+        "expected_error": "Worker proc children source binding changed: trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+        "manifest": {
+          "bytes": 4176,
+          "sha256": "9a78923f78806d51a0a2210b95ef5fbeb13bd007f265a7cbec3efc267f365ea8"
+        },
+        "name": "source",
+        "outputs": {}
+      },
+      {
+        "changed_bytes": {
+          "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.manifest": {
+            "bytes": 4211,
+            "sha256": "61e6c8bbbe3d0967cb66bf8fcc8a472b7996c0331fb0acc3c886d02a9a275a32"
+          }
+        },
+        "expected_error": "noncanonical Worker proc children manifest line ending",
+        "manifest": {
+          "bytes": 4211,
+          "sha256": "61e6c8bbbe3d0967cb66bf8fcc8a472b7996c0331fb0acc3c886d02a9a275a32"
+        },
+        "name": "crlf",
+        "outputs": {}
+      },
+      {
+        "changed_bytes": {
+          "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.hex": {
+            "bytes": 110060,
+            "sha256": "6fd2a64529793fa08f92a794bafadb4c6f36af57fe25bbb56aa7936eba854082"
+          }
+        },
+        "expected_error": "noncanonical Worker proc children archive hex",
+        "manifest": {
+          "bytes": 4176,
+          "sha256": "9a78923f78806d51a0a2210b95ef5fbeb13bd007f265a7cbec3efc267f365ea8"
+        },
+        "name": "uppercase-hex",
+        "outputs": {}
+      },
+      {
+        "changed_bytes": {
+          "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.hex": {
+            "bytes": 110061,
+            "sha256": "e9ecaa476b1d519ba33cc327063fcc842c061ca8307dc2941fb8c6c136bda318"
+          }
+        },
+        "expected_error": "Worker proc children archive hex geometry",
+        "manifest": {
+          "bytes": 4176,
+          "sha256": "9a78923f78806d51a0a2210b95ef5fbeb13bd007f265a7cbec3efc267f365ea8"
+        },
+        "name": "hex-whitespace",
+        "outputs": {}
+      },
+      {
+        "changed_bytes": {
+          "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.hex": {
+            "bytes": 110060,
+            "sha256": "03e064a6d1821c716ba516d551c3cfaa870aed537e33aafd176cd98e61e82aaa"
+          }
+        },
+        "expected_error": "Worker proc children qualified archive identity changed",
+        "manifest": {
+          "bytes": 4176,
+          "sha256": "9a78923f78806d51a0a2210b95ef5fbeb13bd007f265a7cbec3efc267f365ea8"
+        },
+        "name": "archive-byte",
+        "outputs": {}
+      },
+      {
+        "changed_bytes": {
+          "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.hex": {
+            "bytes": 110060,
+            "sha256": "03e064a6d1821c716ba516d551c3cfaa870aed537e33aafd176cd98e61e82aaa"
+          },
+          "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.manifest": {
+            "bytes": 4176,
+            "sha256": "59d879d87906c076fbf5e35152d79d87503d7e0b03b4c5cc05fb7dfa5404a427"
+          }
+        },
+        "expected_error": "Worker proc children qualified archive identity changed",
+        "manifest": {
+          "bytes": 4176,
+          "sha256": "59d879d87906c076fbf5e35152d79d87503d7e0b03b4c5cc05fb7dfa5404a427"
+        },
+        "name": "self-consistent-archive",
+        "outputs": {}
+      },
+      {
+        "changed_bytes": {},
+        "expected_error": "Worker proc children source is nonregular, multiply linked or oversized",
+        "manifest": {
+          "bytes": 4176,
+          "sha256": "9a78923f78806d51a0a2210b95ef5fbeb13bd007f265a7cbec3efc267f365ea8"
+        },
+        "name": "hardlink",
+        "outputs": {}
+      },
+      {
+        "changed_bytes": {},
+        "expected_error": "noncanonical Worker proc children source",
+        "manifest": {
+          "bytes": 4176,
+          "sha256": "9a78923f78806d51a0a2210b95ef5fbeb13bd007f265a7cbec3efc267f365ea8"
+        },
+        "name": "symlink",
+        "outputs": {}
+      },
+      {
+        "changed_bytes": {},
+        "expected_error": "noncanonical Worker proc children source",
+        "manifest": {
+          "bytes": 4176,
+          "sha256": "9a78923f78806d51a0a2210b95ef5fbeb13bd007f265a7cbec3efc267f365ea8"
+        },
+        "name": "missing-source",
+        "outputs": {}
+      },
+      {
+        "changed_bytes": {
+          "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.manifest": {
+            "bytes": 4048,
+            "sha256": "e074894d03b6fb0228b02ee15a1fd255ecfe5a86594b63e0b4a9b0e059391db1"
+          }
+        },
+        "expected_error": "Worker proc children manifest roster differs",
+        "manifest": {
+          "bytes": 4048,
+          "sha256": "e074894d03b6fb0228b02ee15a1fd255ecfe5a86594b63e0b4a9b0e059391db1"
+        },
+        "name": "missing-row",
+        "outputs": {}
+      },
+      {
+        "changed_bytes": {
+          "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.manifest": {
+            "bytes": 4187,
+            "sha256": "dd933a4b553ab2de011a19d85f9c1b6df36dfb154a7df8206c3615450a0fa77e"
+          }
+        },
+        "expected_error": "Worker proc children manifest roster differs",
+        "manifest": {
+          "bytes": 4187,
+          "sha256": "dd933a4b553ab2de011a19d85f9c1b6df36dfb154a7df8206c3615450a0fa77e"
+        },
+        "name": "trailing-row",
+        "outputs": {}
+      },
+      {
+        "changed_bytes": {},
+        "expected_error": "Worker proc children host",
+        "manifest": {
+          "bytes": 4176,
+          "sha256": "9a78923f78806d51a0a2210b95ef5fbeb13bd007f265a7cbec3efc267f365ea8"
+        },
+        "name": "wrong-host",
+        "outputs": {}
+      },
+      {
+        "changed_bytes": {},
+        "expected_error": "Worker proc children target",
+        "manifest": {
+          "bytes": 4176,
+          "sha256": "9a78923f78806d51a0a2210b95ef5fbeb13bd007f265a7cbec3efc267f365ea8"
+        },
+        "name": "wrong-target",
+        "outputs": {}
+      }
+    ],
+    "every_refusal_output_empty": true,
+    "executable": {
+      "bytes": 4994112,
+      "cargo_hardlink_peer": "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-066f09fadd777d7c/build_script_build-066f09fadd777d7c",
+      "device": 66306,
+      "gid": 1000,
+      "inode": 72500130,
+      "links": 2,
+      "mode": 448,
+      "path": "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-066f09fadd777d7c/build-script-build",
+      "sha256": "f60be9a02adc30c00e67afcafcc5041bf28eee0a53411e6c0f2a456dbe9a88c7",
+      "uid": 1000
+    },
+    "origin": "actual selected Cargo compiler-artifact custom-build executable",
+    "refused": 13,
+    "text": {
+      "bytes": 464371,
+      "sha256": "9afec91c6a1c8819d7658521a93f31f48dd9f4411b7f398a8dc476d71ef44cfb"
+    }
+  },
+  "anyhow_after": {
+    "archive": {
+      "bytes": 48746,
+      "path": "/home/alex/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.103.crate",
+      "sha256": "2a4385e2e34eb35d6b3efe798b9eb88096925d87726c0798709bf56d9ed84af3"
+    },
+    "files": {
+      ".cargo_vcs_info.json": {
+        "bytes": 94,
+        "sha256": "a598186440568ac84b205f051cb24ab9ded8f1f677db2211ca49d50c61a899a6"
+      },
+      ".github/FUNDING.yml": {
+        "bytes": 16,
+        "sha256": "b017158736b3c9751a2d21edfce7fe61c8954e2fced8da8dd3013c2f3e295bd9"
+      },
+      ".github/workflows/ci.yml": {
+        "bytes": 3799,
+        "sha256": "40e9434834e8ba84207ef6a401da6b154fa4220a4847230284d6aae63d8a39ac"
+      },
+      ".gitignore": {
+        "bytes": 21,
+        "sha256": "07d64eb09a56c853b7853a47276799b38d7d6d25a4314b0c1abc10432c214e17"
+      },
+      "Cargo.lock": {
+        "bytes": 9056,
+        "sha256": "e8fdb820fb32cf9f0c96dea1eb733512ac281c1cb9d5939bbdf04bc85597830e"
+      },
+      "Cargo.toml": {
+        "bytes": 2608,
+        "sha256": "dc1557f23ac90829bc4cb26366aa1702934c8c2cdcc50ee95b6ea690d4cf786b"
+      },
+      "Cargo.toml.orig": {
+        "bytes": 1161,
+        "sha256": "044865ccd706e98e89534965744150deaf126d354b210bcd7766cf97be23d9ef"
+      },
+      "LICENSE-APACHE": {
+        "bytes": 9723,
+        "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      },
+      "LICENSE-MIT": {
+        "bytes": 1023,
+        "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      },
+      "README.md": {
+        "bytes": 6059,
+        "sha256": "86f5b88c45b2b9b7eefa0ad66c11918a607319cad683f01123ff38db68b4a49b"
+      },
+      "build.rs": {
+        "bytes": 6936,
+        "sha256": "89d1baedcff59822ed692d3a33f131c211a213bdec33c83f68b54110d9c64223"
+      },
+      "rust-toolchain.toml": {
+        "bytes": 38,
+        "sha256": "6bbb61302978c736b2da03e4fb40e3beab908f85d533ab46fd541e637b5f3e0f"
+      },
+      "src/backtrace.rs": {
+        "bytes": 979,
+        "sha256": "621ec5d9e2f31883d0384ae00fc536d1ea359da989d2e0d1be1ba03482c8f920"
+      },
+      "src/chain.rs": {
+        "bytes": 2723,
+        "sha256": "85af447405f075633fab186b7f1c94d7f33a36474f239c50a961b2d6197d5426"
+      },
+      "src/context.rs": {
+        "bytes": 4691,
+        "sha256": "8b106e43df7a66fbc3e85b87a4d7f8a780d43d3ee0cd1ae86c571950ecf07d13"
+      },
+      "src/ensure.rs": {
+        "bytes": 51113,
+        "sha256": "709524741c8f9365e01cb36fc2349a8724513de02cf9e253809a93af8d6a7b6e"
+      },
+      "src/error.rs": {
+        "bytes": 39200,
+        "sha256": "2a78ee4e5f8d6b4476c761f77473362b9ed12f5402e4701001e7d04d628ba030"
+      },
+      "src/fmt.rs": {
+        "bytes": 4233,
+        "sha256": "2cca8c7f3cab636fdb17433ca2b1fda0e8d28bb20d4647b87c991dacd8f06cdf"
+      },
+      "src/kind.rs": {
+        "bytes": 3230,
+        "sha256": "ddcabf15b3b47a4ef16ed361c45cc0cc82e7be90622995ff6c04b3fec78bb04f"
+      },
+      "src/lib.rs": {
+        "bytes": 21195,
+        "sha256": "8ec118032edc2cc0d7939713e13d067c0a510c4f5ee0df6a547d45195d1a7e26"
+      },
+      "src/macros.rs": {
+        "bytes": 7072,
+        "sha256": "696e6a8aac614525a29697aedc7561e98beccf3d43aed3ada1cc93daa99da8ba"
+      },
+      "src/nightly.rs": {
+        "bytes": 1563,
+        "sha256": "1c0aeadfcdbe22f8f807b185dec1a7448c378bddb37689714944b60473b58049"
+      },
+      "src/ptr.rs": {
+        "bytes": 3265,
+        "sha256": "a114639d26f4feca7e186106342334cdf2e2176f892149aa331ace72e5d81410"
+      },
+      "src/wrapper.rs": {
+        "bytes": 1964,
+        "sha256": "079218e1d8c9374f52311b1c7971f7fbdeba4d7af1b0749c0d535010f1232697"
+      },
+      "tests/common/mod.rs": {
+        "bytes": 271,
+        "sha256": "f9088c2d7afafa64ff730b629272045b776bfafc2f5957508242da630635f2e1"
+      },
+      "tests/compiletest.rs": {
+        "bytes": 214,
+        "sha256": "4e381aa8ca3eabb7ac14d1e0c3700b3223e47640547a6988cfa13ad68255f60f"
+      },
+      "tests/drop/mod.rs": {
+        "bytes": 1068,
+        "sha256": "08c3e553c1cc0d2dbd936fc45f4b5b1105057186affd6865e8d261e05f0f0646"
+      },
+      "tests/test_autotrait.rs": {
+        "bytes": 631,
+        "sha256": "ba9bc18416115cb48fd08675a3e7fc89584de7926dad6b2be6645dc13d5931df"
+      },
+      "tests/test_backtrace.rs": {
+        "bytes": 282,
+        "sha256": "60afdd7ee5850dc22625ff486fe41c47fd322db874a93c4871ddfed2bf603930"
+      },
+      "tests/test_boxed.rs": {
+        "bytes": 1059,
+        "sha256": "6b26db0e2eb72afe9af7352ea820837aab90f8d486294616dd5dc34c1b94038c"
+      },
+      "tests/test_chain.rs": {
+        "bytes": 2163,
+        "sha256": "3a8a8d7569913bd98c0e27c69d0bda35101e7fde7c056ed57cdd8ed018e4cbcb"
+      },
+      "tests/test_context.rs": {
+        "bytes": 4521,
+        "sha256": "a4cb7d9a6d488d902eb5ac516d2b5e4135f46caaa2d151580ed9ba83c2a90b57"
+      },
+      "tests/test_convert.rs": {
+        "bytes": 1149,
+        "sha256": "7e7a8b4772a427a911014ac4d1083f9519000e786177f898808980dd9bdfde61"
+      },
+      "tests/test_downcast.rs": {
+        "bytes": 3088,
+        "sha256": "797e69a72d125758c4c4897e5dc776d549d52cc9a6a633e0a33193f588a62b88"
+      },
+      "tests/test_ensure.rs": {
+        "bytes": 22400,
+        "sha256": "6ef8823153d6aba31dda8438b9e51984e6b7377d585addbaf87162b39d733cd9"
+      },
+      "tests/test_ffi.rs": {
+        "bytes": 426,
+        "sha256": "c6e6bf39e6b2cf9aacea12e3e4da4e1e1edb7fc906d231e5baf45812a08de3c4"
+      },
+      "tests/test_fmt.rs": {
+        "bytes": 1970,
+        "sha256": "0e49b48f08e4faaf03e2f202e1efc5250018876c4e1b01b8379d7a38ae8df870"
+      },
+      "tests/test_macros.rs": {
+        "bytes": 2300,
+        "sha256": "3eb6ec9024cf8812da48de35b733d5a69ed942907fb4e6c67ec471cd4bcef562"
+      },
+      "tests/test_repr.rs": {
+        "bytes": 614,
+        "sha256": "034dee888abd08741e11ac2e95ef4fcb2ab3943d0a76e8e976db404658e1a252"
+      },
+      "tests/test_source.rs": {
+        "bytes": 1380,
+        "sha256": "b80723cf635a4f8c4df21891b34bfab9ed2b2aa407e7a2f826d24e334cd5f88e"
+      },
+      "tests/ui/chained-comparison.rs": {
+        "bytes": 252,
+        "sha256": "6504b03d95b5acc232a7f4defc9f343b2be6733bf475fa0992e8e6545b912bd4"
+      },
+      "tests/ui/chained-comparison.stderr": {
+        "bytes": 300,
+        "sha256": "7f1d0a8c251b0ede2d30b3087ec157fc660945c97a642c4a5acf5a14ec58de34"
+      },
+      "tests/ui/empty-ensure.rs": {
+        "bytes": 85,
+        "sha256": "ab5bf37c846a0d689f26ce9257a27228411ed64154f9c950f1602d88a355d94b"
+      },
+      "tests/ui/empty-ensure.stderr": {
+        "bytes": 471,
+        "sha256": "315782f5f4246290fe190e3767b22c3dcaffaabc19c5ace0373537d53e765278"
+      },
+      "tests/ui/ensure-nonbool.rs": {
+        "bytes": 612,
+        "sha256": "7e57cb93fbcd82959b36586ed6bd2ad978b051fe5facd5274651fde6b1600905"
+      },
+      "tests/ui/ensure-nonbool.stderr": {
+        "bytes": 3906,
+        "sha256": "e3dfbaedd66fdfc524f8462305760c7978c4268ca7e1cd872d7ecde5d3b455bd"
+      },
+      "tests/ui/must-use.rs": {
+        "bytes": 177,
+        "sha256": "fb59860b43f673bf4a430a6036ba463e95028844d8dd4243cfe5ebc7f2be582f"
+      },
+      "tests/ui/must-use.stderr": {
+        "bytes": 432,
+        "sha256": "8b1cb7fca632396a22bb3a642f2df3ab62b3e9a87951e20fa40bdd548d002162"
+      },
+      "tests/ui/no-impl.rs": {
+        "bytes": 95,
+        "sha256": "fab6cbf2f6ea510b86f567dfb3b7c31250a9fd71ae5d110dbb9188be569ec593"
+      },
+      "tests/ui/no-impl.stderr": {
+        "bytes": 1543,
+        "sha256": "c472de95483aa234728c7f57039c88fc3456892838329976a75cd167c3c172c9"
+      },
+      "tests/ui/temporary-value.rs": {
+        "bytes": 72,
+        "sha256": "4dcc96271b2403e6372cf4cfc813445e5ce4365fc6e156b6bc38274098499a70"
+      },
+      "tests/ui/temporary-value.stderr": {
+        "bytes": 628,
+        "sha256": "7f99cd914d2d423d77274e1b859b5ad151cde8224e42687e50622c26118fd47f"
+      },
+      "tests/ui/wrong-interpolation.rs": {
+        "bytes": 84,
+        "sha256": "9c44d4674c2dccd27b9dedd03341346ec02d993b41793ee89b5755202e7e367e"
+      },
+      "tests/ui/wrong-interpolation.stderr": {
+        "bytes": 170,
+        "sha256": "301e60e2eb9401782c7dc0b3580613a4cb2aafd4cc8065734a630a62e1161aa5"
+      }
+    },
+    "source_root": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.103",
+    "version": "1.0.103"
+  },
+  "anyhow_before": {
+    "archive": {
+      "bytes": 48746,
+      "path": "/home/alex/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.103.crate",
+      "sha256": "2a4385e2e34eb35d6b3efe798b9eb88096925d87726c0798709bf56d9ed84af3"
+    },
+    "files": {
+      ".cargo_vcs_info.json": {
+        "bytes": 94,
+        "sha256": "a598186440568ac84b205f051cb24ab9ded8f1f677db2211ca49d50c61a899a6"
+      },
+      ".github/FUNDING.yml": {
+        "bytes": 16,
+        "sha256": "b017158736b3c9751a2d21edfce7fe61c8954e2fced8da8dd3013c2f3e295bd9"
+      },
+      ".github/workflows/ci.yml": {
+        "bytes": 3799,
+        "sha256": "40e9434834e8ba84207ef6a401da6b154fa4220a4847230284d6aae63d8a39ac"
+      },
+      ".gitignore": {
+        "bytes": 21,
+        "sha256": "07d64eb09a56c853b7853a47276799b38d7d6d25a4314b0c1abc10432c214e17"
+      },
+      "Cargo.lock": {
+        "bytes": 9056,
+        "sha256": "e8fdb820fb32cf9f0c96dea1eb733512ac281c1cb9d5939bbdf04bc85597830e"
+      },
+      "Cargo.toml": {
+        "bytes": 2608,
+        "sha256": "dc1557f23ac90829bc4cb26366aa1702934c8c2cdcc50ee95b6ea690d4cf786b"
+      },
+      "Cargo.toml.orig": {
+        "bytes": 1161,
+        "sha256": "044865ccd706e98e89534965744150deaf126d354b210bcd7766cf97be23d9ef"
+      },
+      "LICENSE-APACHE": {
+        "bytes": 9723,
+        "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+      },
+      "LICENSE-MIT": {
+        "bytes": 1023,
+        "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+      },
+      "README.md": {
+        "bytes": 6059,
+        "sha256": "86f5b88c45b2b9b7eefa0ad66c11918a607319cad683f01123ff38db68b4a49b"
+      },
+      "build.rs": {
+        "bytes": 6936,
+        "sha256": "89d1baedcff59822ed692d3a33f131c211a213bdec33c83f68b54110d9c64223"
+      },
+      "rust-toolchain.toml": {
+        "bytes": 38,
+        "sha256": "6bbb61302978c736b2da03e4fb40e3beab908f85d533ab46fd541e637b5f3e0f"
+      },
+      "src/backtrace.rs": {
+        "bytes": 979,
+        "sha256": "621ec5d9e2f31883d0384ae00fc536d1ea359da989d2e0d1be1ba03482c8f920"
+      },
+      "src/chain.rs": {
+        "bytes": 2723,
+        "sha256": "85af447405f075633fab186b7f1c94d7f33a36474f239c50a961b2d6197d5426"
+      },
+      "src/context.rs": {
+        "bytes": 4691,
+        "sha256": "8b106e43df7a66fbc3e85b87a4d7f8a780d43d3ee0cd1ae86c571950ecf07d13"
+      },
+      "src/ensure.rs": {
+        "bytes": 51113,
+        "sha256": "709524741c8f9365e01cb36fc2349a8724513de02cf9e253809a93af8d6a7b6e"
+      },
+      "src/error.rs": {
+        "bytes": 39200,
+        "sha256": "2a78ee4e5f8d6b4476c761f77473362b9ed12f5402e4701001e7d04d628ba030"
+      },
+      "src/fmt.rs": {
+        "bytes": 4233,
+        "sha256": "2cca8c7f3cab636fdb17433ca2b1fda0e8d28bb20d4647b87c991dacd8f06cdf"
+      },
+      "src/kind.rs": {
+        "bytes": 3230,
+        "sha256": "ddcabf15b3b47a4ef16ed361c45cc0cc82e7be90622995ff6c04b3fec78bb04f"
+      },
+      "src/lib.rs": {
+        "bytes": 21195,
+        "sha256": "8ec118032edc2cc0d7939713e13d067c0a510c4f5ee0df6a547d45195d1a7e26"
+      },
+      "src/macros.rs": {
+        "bytes": 7072,
+        "sha256": "696e6a8aac614525a29697aedc7561e98beccf3d43aed3ada1cc93daa99da8ba"
+      },
+      "src/nightly.rs": {
+        "bytes": 1563,
+        "sha256": "1c0aeadfcdbe22f8f807b185dec1a7448c378bddb37689714944b60473b58049"
+      },
+      "src/ptr.rs": {
+        "bytes": 3265,
+        "sha256": "a114639d26f4feca7e186106342334cdf2e2176f892149aa331ace72e5d81410"
+      },
+      "src/wrapper.rs": {
+        "bytes": 1964,
+        "sha256": "079218e1d8c9374f52311b1c7971f7fbdeba4d7af1b0749c0d535010f1232697"
+      },
+      "tests/common/mod.rs": {
+        "bytes": 271,
+        "sha256": "f9088c2d7afafa64ff730b629272045b776bfafc2f5957508242da630635f2e1"
+      },
+      "tests/compiletest.rs": {
+        "bytes": 214,
+        "sha256": "4e381aa8ca3eabb7ac14d1e0c3700b3223e47640547a6988cfa13ad68255f60f"
+      },
+      "tests/drop/mod.rs": {
+        "bytes": 1068,
+        "sha256": "08c3e553c1cc0d2dbd936fc45f4b5b1105057186affd6865e8d261e05f0f0646"
+      },
+      "tests/test_autotrait.rs": {
+        "bytes": 631,
+        "sha256": "ba9bc18416115cb48fd08675a3e7fc89584de7926dad6b2be6645dc13d5931df"
+      },
+      "tests/test_backtrace.rs": {
+        "bytes": 282,
+        "sha256": "60afdd7ee5850dc22625ff486fe41c47fd322db874a93c4871ddfed2bf603930"
+      },
+      "tests/test_boxed.rs": {
+        "bytes": 1059,
+        "sha256": "6b26db0e2eb72afe9af7352ea820837aab90f8d486294616dd5dc34c1b94038c"
+      },
+      "tests/test_chain.rs": {
+        "bytes": 2163,
+        "sha256": "3a8a8d7569913bd98c0e27c69d0bda35101e7fde7c056ed57cdd8ed018e4cbcb"
+      },
+      "tests/test_context.rs": {
+        "bytes": 4521,
+        "sha256": "a4cb7d9a6d488d902eb5ac516d2b5e4135f46caaa2d151580ed9ba83c2a90b57"
+      },
+      "tests/test_convert.rs": {
+        "bytes": 1149,
+        "sha256": "7e7a8b4772a427a911014ac4d1083f9519000e786177f898808980dd9bdfde61"
+      },
+      "tests/test_downcast.rs": {
+        "bytes": 3088,
+        "sha256": "797e69a72d125758c4c4897e5dc776d549d52cc9a6a633e0a33193f588a62b88"
+      },
+      "tests/test_ensure.rs": {
+        "bytes": 22400,
+        "sha256": "6ef8823153d6aba31dda8438b9e51984e6b7377d585addbaf87162b39d733cd9"
+      },
+      "tests/test_ffi.rs": {
+        "bytes": 426,
+        "sha256": "c6e6bf39e6b2cf9aacea12e3e4da4e1e1edb7fc906d231e5baf45812a08de3c4"
+      },
+      "tests/test_fmt.rs": {
+        "bytes": 1970,
+        "sha256": "0e49b48f08e4faaf03e2f202e1efc5250018876c4e1b01b8379d7a38ae8df870"
+      },
+      "tests/test_macros.rs": {
+        "bytes": 2300,
+        "sha256": "3eb6ec9024cf8812da48de35b733d5a69ed942907fb4e6c67ec471cd4bcef562"
+      },
+      "tests/test_repr.rs": {
+        "bytes": 614,
+        "sha256": "034dee888abd08741e11ac2e95ef4fcb2ab3943d0a76e8e976db404658e1a252"
+      },
+      "tests/test_source.rs": {
+        "bytes": 1380,
+        "sha256": "b80723cf635a4f8c4df21891b34bfab9ed2b2aa407e7a2f826d24e334cd5f88e"
+      },
+      "tests/ui/chained-comparison.rs": {
+        "bytes": 252,
+        "sha256": "6504b03d95b5acc232a7f4defc9f343b2be6733bf475fa0992e8e6545b912bd4"
+      },
+      "tests/ui/chained-comparison.stderr": {
+        "bytes": 300,
+        "sha256": "7f1d0a8c251b0ede2d30b3087ec157fc660945c97a642c4a5acf5a14ec58de34"
+      },
+      "tests/ui/empty-ensure.rs": {
+        "bytes": 85,
+        "sha256": "ab5bf37c846a0d689f26ce9257a27228411ed64154f9c950f1602d88a355d94b"
+      },
+      "tests/ui/empty-ensure.stderr": {
+        "bytes": 471,
+        "sha256": "315782f5f4246290fe190e3767b22c3dcaffaabc19c5ace0373537d53e765278"
+      },
+      "tests/ui/ensure-nonbool.rs": {
+        "bytes": 612,
+        "sha256": "7e57cb93fbcd82959b36586ed6bd2ad978b051fe5facd5274651fde6b1600905"
+      },
+      "tests/ui/ensure-nonbool.stderr": {
+        "bytes": 3906,
+        "sha256": "e3dfbaedd66fdfc524f8462305760c7978c4268ca7e1cd872d7ecde5d3b455bd"
+      },
+      "tests/ui/must-use.rs": {
+        "bytes": 177,
+        "sha256": "fb59860b43f673bf4a430a6036ba463e95028844d8dd4243cfe5ebc7f2be582f"
+      },
+      "tests/ui/must-use.stderr": {
+        "bytes": 432,
+        "sha256": "8b1cb7fca632396a22bb3a642f2df3ab62b3e9a87951e20fa40bdd548d002162"
+      },
+      "tests/ui/no-impl.rs": {
+        "bytes": 95,
+        "sha256": "fab6cbf2f6ea510b86f567dfb3b7c31250a9fd71ae5d110dbb9188be569ec593"
+      },
+      "tests/ui/no-impl.stderr": {
+        "bytes": 1543,
+        "sha256": "c472de95483aa234728c7f57039c88fc3456892838329976a75cd167c3c172c9"
+      },
+      "tests/ui/temporary-value.rs": {
+        "bytes": 72,
+        "sha256": "4dcc96271b2403e6372cf4cfc813445e5ce4365fc6e156b6bc38274098499a70"
+      },
+      "tests/ui/temporary-value.stderr": {
+        "bytes": 628,
+        "sha256": "7f99cd914d2d423d77274e1b859b5ad151cde8224e42687e50622c26118fd47f"
+      },
+      "tests/ui/wrong-interpolation.rs": {
+        "bytes": 84,
+        "sha256": "9c44d4674c2dccd27b9dedd03341346ec02d993b41793ee89b5755202e7e367e"
+      },
+      "tests/ui/wrong-interpolation.stderr": {
+        "bytes": 170,
+        "sha256": "301e60e2eb9401782c7dc0b3580613a4cb2aafd4cc8065734a630a62e1161aa5"
+      }
+    },
+    "source_root": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.103",
+    "version": "1.0.103"
+  },
+  "cargo_target_directory": "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2",
+      "elapsed_seconds": 0.05988599799457006,
+      "expected_error": null,
+      "extra_environment": {},
+      "name": "preflight",
+      "passed": true,
+      "profile": null,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "preflight.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 168,
+        "path": "preflight.stdout.raw",
+        "sha256": "67b972965dac812e4a1fc5d898d68567e36026270ab3ce57544a202cd302bdfd"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "--version"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2",
+      "elapsed_seconds": 0.004784710006788373,
+      "expected_error": null,
+      "extra_environment": {},
+      "name": "cargo-version",
+      "passed": true,
+      "profile": null,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "cargo-version.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 36,
+        "path": "cargo-version.stdout.raw",
+        "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "-Vv"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2",
+      "elapsed_seconds": 0.009372898988658562,
+      "expected_error": null,
+      "extra_environment": {},
+      "name": "rust-version",
+      "passed": true,
+      "profile": null,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "rust-version.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 196,
+        "path": "rust-version.stdout.raw",
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--print",
+        "sysroot"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2",
+      "elapsed_seconds": 0.010858966008527204,
+      "expected_error": null,
+      "extra_environment": {},
+      "name": "rust-sysroot",
+      "passed": true,
+      "profile": null,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "rust-sysroot.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 62,
+        "path": "rust-sysroot.stdout.raw",
+        "sha256": "7a6b042e2745ffa218c8f19f925a9a00433f76a8b93a89163a8ad5d69908ead1"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_proc_children_consumer"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2",
+      "elapsed_seconds": 0.8322915910102893,
+      "expected_error": null,
+      "extra_environment": {},
+      "name": "publication-controls",
+      "passed": true,
+      "profile": null,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 2157,
+        "path": "publication-controls.stderr.raw",
+        "sha256": "f361dbdb57b877ba9ffa7e472bec57081f3a4599f16972bb5e1dfa6989b0a1a4"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "publication-controls.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_proc_children_callable"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2",
+      "elapsed_seconds": 5.372210479021305,
+      "expected_error": null,
+      "extra_environment": {
+        "TRNM_PROC_CHILDREN_CALLABLE_EVIDENCE": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/standalone"
+      },
+      "name": "retained-callable-native",
+      "passed": true,
+      "profile": null,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 1750,
+        "path": "retained-callable-native.stderr.raw",
+        "sha256": "5ebbf4308a7a470798d2de8d162a95193b6a96574bd31a98add4243e3fd7b779"
+      },
+      "stdout": {
+        "bytes": 168,
+        "path": "retained-callable-native.stdout.raw",
+        "sha256": "67b972965dac812e4a1fc5d898d68567e36026270ab3ce57544a202cd302bdfd"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-worker-agent",
+        "--all-targets"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium",
+      "elapsed_seconds": 19.616548688994953,
+      "expected_error": null,
+      "extra_environment": {},
+      "name": "default-tests",
+      "passed": true,
+      "profile": null,
+      "required_passed_tests": [
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::selected_children_preserve_order_uniqueness_and_error_precedence",
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::selected_children_preserve_unicode_whitespace",
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::selected_children_accept_the_complete_original_mebibyte",
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::selected_children_numeric_error_restarts_the_complete_union",
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::selected_children_utf8_error_is_not_retryable",
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::ordinary_children_scan_reads_live_unreaped_and_reaped_children",
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::ordinary_children_scan_unions_children_from_distinct_tasks",
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::original_children_reader_bound_and_not_found_precede_native_admission",
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::ordinary_children_scan_keeps_the_original_expired_deadline"
+      ],
+      "returncode": 0,
+      "rust_execution": {
+        "failed": 0,
+        "filtered": 0,
+        "ignored": 0,
+        "measured": 0,
+        "named_test_count": 448,
+        "passed": 447,
+        "summary_count": 3
+      },
+      "stderr": {
+        "bytes": 673,
+        "path": "default-tests.stderr.raw",
+        "sha256": "8912ee077038128dd37c177affc44d67e3b60a44bb8005a52118f35a48e04eed"
+      },
+      "stdout": {
+        "bytes": 48294,
+        "path": "default-tests.stdout.raw",
+        "sha256": "383323e66400e14e18203e661f6e082eeb348a5d45e8fd5124f28f96d0a70a1d"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-worker-agent",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium",
+      "elapsed_seconds": 3.2982585249992553,
+      "expected_error": null,
+      "extra_environment": {},
+      "name": "default-clippy",
+      "passed": true,
+      "profile": null,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 213,
+        "path": "default-clippy.stderr.raw",
+        "sha256": "948cf377de7d7e5b6314803904f41bec2f0da3dc361cdecb1ec2563b021d3833"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "default-clippy.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-worker-agent",
+        "--bin",
+        "trnm-worker-agent",
+        "--message-format=json"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium",
+      "elapsed_seconds": 5.048421827988932,
+      "expected_error": null,
+      "extra_environment": {},
+      "name": "default-binary",
+      "passed": true,
+      "profile": null,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 463,
+        "path": "default-binary.stderr.raw",
+        "sha256": "e725f2e37aaf2d4e1069372cd785def8d0a3cbbd528fd24b096852c1bbc79c0e"
+      },
+      "stdout": {
+        "bytes": 72269,
+        "path": "default-binary.stdout.raw",
+        "sha256": "e00aab3785bcb59c68f1601715603389eed5069b3e93e9159f155d3796e0d9d0"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-worker-agent",
+        "--all-targets",
+        "--features",
+        "worker-proc-children-candidate"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium",
+      "elapsed_seconds": 13.957657486986136,
+      "expected_error": null,
+      "extra_environment": {},
+      "name": "selected-tests",
+      "passed": true,
+      "profile": "selfhost",
+      "required_passed_tests": [
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::selected_children_preserve_order_uniqueness_and_error_precedence",
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::selected_children_preserve_unicode_whitespace",
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::selected_children_accept_the_complete_original_mebibyte",
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::selected_children_numeric_error_restarts_the_complete_union",
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::selected_children_utf8_error_is_not_retryable",
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::ordinary_children_scan_reads_live_unreaped_and_reaped_children",
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::ordinary_children_scan_unions_children_from_distinct_tasks",
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::original_children_reader_bound_and_not_found_precede_native_admission",
+        "command_runtime_exec::unix::descendant_owner::proc_children_selection_tests::ordinary_children_scan_keeps_the_original_expired_deadline",
+        "command_runtime_exec::native_proc_children::tests::conversion_keeps_standard_errors_visible_through_anyhow_context"
+      ],
+      "returncode": 0,
+      "rust_execution": {
+        "failed": 0,
+        "filtered": 0,
+        "ignored": 0,
+        "measured": 0,
+        "named_test_count": 449,
+        "passed": 448,
+        "summary_count": 3
+      },
+      "stderr": {
+        "bytes": 532,
+        "path": "selected-tests.stderr.raw",
+        "sha256": "0e44c09dd26f0476d5831ea14c4016df769ceb5cafe01fee722da22818f0a024"
+      },
+      "stdout": {
+        "bytes": 48421,
+        "path": "selected-tests.stdout.raw",
+        "sha256": "bf06e298a7843e39717c3c2fa343b5efbeca31be8c63d0d5ac15dff56c68b280"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-worker-agent",
+        "--all-targets",
+        "--features",
+        "worker-proc-children-candidate",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium",
+      "elapsed_seconds": 0.13517503498587757,
+      "expected_error": null,
+      "extra_environment": {},
+      "name": "selected-clippy",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 72,
+        "path": "selected-clippy.stderr.raw",
+        "sha256": "c92508a29848820f033cd2ea015c85dde0953c88b07cc967ce34b7c08f610549"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "selected-clippy.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-worker-agent",
+        "--bin",
+        "trnm-worker-agent",
+        "--features",
+        "worker-proc-children-candidate",
+        "--message-format=json"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium",
+      "elapsed_seconds": 2.984666425996693,
+      "expected_error": null,
+      "extra_environment": {},
+      "name": "selected-binary",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 213,
+        "path": "selected-binary.stderr.raw",
+        "sha256": "9a9e9716fb24e7802e7ae0f8b8f9f07569d15db2802c9ef0ef8b0e0467c8c2d5"
+      },
+      "stdout": {
+        "bytes": 72513,
+        "path": "selected-binary.stdout.raw",
+        "sha256": "a262966025efaead0a9cbf22aa4f561a2e3e6c8bce40f6cc3f6ecd1fab1e5b68"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-066f09fadd777d7c/build-script-build"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/accepted/source/trillionnium/crates/trnm-worker-agent",
+      "elapsed_seconds": 0.0420980469789356,
+      "expected_error": null,
+      "extra_environment": {
+        "CARGO_MANIFEST_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/accepted/source/trillionnium/crates/trnm-worker-agent",
+        "HOST": "x86_64-unknown-linux-gnu",
+        "OUT_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/accepted/out",
+        "TARGET": "x86_64-unknown-linux-gnu"
+      },
+      "name": "loader-accepted",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "loader-accepted.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 9440,
+        "path": "loader-accepted.stdout.raw",
+        "sha256": "3a79268d7684df01cb254a85b38c2072711eb8bf3a132c47014bc3c1d67afbed"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-066f09fadd777d7c/build-script-build"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/source/source/trillionnium/crates/trnm-worker-agent",
+      "elapsed_seconds": 0.03513298500911333,
+      "expected_error": "Worker proc children source binding changed: trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+      "extra_environment": {
+        "CARGO_MANIFEST_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/source/source/trillionnium/crates/trnm-worker-agent",
+        "HOST": "x86_64-unknown-linux-gnu",
+        "OUT_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/source/out",
+        "TARGET": "x86_64-unknown-linux-gnu"
+      },
+      "name": "loader-source",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 631,
+        "path": "loader-source.stderr.raw",
+        "sha256": "0996f7140a63299e7bb757209bf42c2b918c9edc84e37763add85dbc7c5d54d9"
+      },
+      "stdout": {
+        "bytes": 5331,
+        "path": "loader-source.stdout.raw",
+        "sha256": "ae50167ba0f1446b4fe326aba832e529797df78bd720492de19936847b4a3380"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-066f09fadd777d7c/build-script-build"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/crlf/source/trillionnium/crates/trnm-worker-agent",
+      "elapsed_seconds": 0.0013887239911127836,
+      "expected_error": "noncanonical Worker proc children manifest line ending",
+      "extra_environment": {
+        "CARGO_MANIFEST_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/crlf/source/trillionnium/crates/trnm-worker-agent",
+        "HOST": "x86_64-unknown-linux-gnu",
+        "OUT_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/crlf/out",
+        "TARGET": "x86_64-unknown-linux-gnu"
+      },
+      "name": "loader-crlf",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 232,
+        "path": "loader-crlf.stderr.raw",
+        "sha256": "38d6ffcf130f36caa095e0261cf00e4357048ef01d85ae27322b4ceeb1915276"
+      },
+      "stdout": {
+        "bytes": 436,
+        "path": "loader-crlf.stdout.raw",
+        "sha256": "b182387c30b96104967b52ee6da8074c4bda9dd2c03f24ae85a8dc3aa327c9ae"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-066f09fadd777d7c/build-script-build"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/uppercase-hex/source/trillionnium/crates/trnm-worker-agent",
+      "elapsed_seconds": 0.0368269809987396,
+      "expected_error": "noncanonical Worker proc children archive hex",
+      "extra_environment": {
+        "CARGO_MANIFEST_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/uppercase-hex/source/trillionnium/crates/trnm-worker-agent",
+        "HOST": "x86_64-unknown-linux-gnu",
+        "OUT_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/uppercase-hex/out",
+        "TARGET": "x86_64-unknown-linux-gnu"
+      },
+      "name": "loader-uppercase-hex",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 224,
+        "path": "loader-uppercase-hex.stderr.raw",
+        "sha256": "b0ca3a02e1c9be6280b5825a92032b65aed969502af575be2d6efd55893413bb"
+      },
+      "stdout": {
+        "bytes": 6354,
+        "path": "loader-uppercase-hex.stdout.raw",
+        "sha256": "30ed222926593c2dd474844a6ff1818aa01f3566b711f638bc64d60de926dc91"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-066f09fadd777d7c/build-script-build"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/hex-whitespace/source/trillionnium/crates/trnm-worker-agent",
+      "elapsed_seconds": 0.03660421899985522,
+      "expected_error": "Worker proc children archive hex geometry",
+      "extra_environment": {
+        "CARGO_MANIFEST_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/hex-whitespace/source/trillionnium/crates/trnm-worker-agent",
+        "HOST": "x86_64-unknown-linux-gnu",
+        "OUT_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/hex-whitespace/out",
+        "TARGET": "x86_64-unknown-linux-gnu"
+      },
+      "name": "loader-hex-whitespace",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 283,
+        "path": "loader-hex-whitespace.stderr.raw",
+        "sha256": "cb17cf1e23099072c4150590b201179e5f505d0efdffa70562873fd2e6a3dae0"
+      },
+      "stdout": {
+        "bytes": 6388,
+        "path": "loader-hex-whitespace.stdout.raw",
+        "sha256": "9fcbb6c2799708840cf8a690c906688bddecac37b123610b71500631e602e02e"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-066f09fadd777d7c/build-script-build"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/archive-byte/source/trillionnium/crates/trnm-worker-agent",
+      "elapsed_seconds": 0.03926001099171117,
+      "expected_error": "Worker proc children qualified archive identity changed",
+      "extra_environment": {
+        "CARGO_MANIFEST_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/archive-byte/source/trillionnium/crates/trnm-worker-agent",
+        "HOST": "x86_64-unknown-linux-gnu",
+        "OUT_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/archive-byte/out",
+        "TARGET": "x86_64-unknown-linux-gnu"
+      },
+      "name": "loader-archive-byte",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 417,
+        "path": "loader-archive-byte.stderr.raw",
+        "sha256": "e63d4bfb26e12ee656c65498f826a8c3227a16396c125bc2d5c1d015c7b9efde"
+      },
+      "stdout": {
+        "bytes": 6320,
+        "path": "loader-archive-byte.stdout.raw",
+        "sha256": "9b3a1eca2b3c6404ed95bc33669d5cfb81fae1d1498ec8b3ba0d9c6ae4afc6f0"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-066f09fadd777d7c/build-script-build"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/self-consistent-archive/source/trillionnium/crates/trnm-worker-agent",
+      "elapsed_seconds": 0.0011492600024212152,
+      "expected_error": "Worker proc children qualified archive identity changed",
+      "extra_environment": {
+        "CARGO_MANIFEST_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/self-consistent-archive/source/trillionnium/crates/trnm-worker-agent",
+        "HOST": "x86_64-unknown-linux-gnu",
+        "OUT_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/self-consistent-archive/out",
+        "TARGET": "x86_64-unknown-linux-gnu"
+      },
+      "name": "loader-self-consistent-archive",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 445,
+        "path": "loader-self-consistent-archive.stderr.raw",
+        "sha256": "d783e15a30a9bb81a9e001409e104188cf4bf4ff1cc10f04a5fc1a80f4101926"
+      },
+      "stdout": {
+        "bytes": 455,
+        "path": "loader-self-consistent-archive.stdout.raw",
+        "sha256": "812a3265afbc9eb4761a47412a8b1e193ac2c54410329e143fb60a9e7821f6c5"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-066f09fadd777d7c/build-script-build"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/hardlink/source/trillionnium/crates/trnm-worker-agent",
+      "elapsed_seconds": 0.027728237997507676,
+      "expected_error": "Worker proc children source is nonregular, multiply linked or oversized",
+      "extra_environment": {
+        "CARGO_MANIFEST_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/hardlink/source/trillionnium/crates/trnm-worker-agent",
+        "HOST": "x86_64-unknown-linux-gnu",
+        "OUT_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/hardlink/out",
+        "TARGET": "x86_64-unknown-linux-gnu"
+      },
+      "name": "loader-hardlink",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 249,
+        "path": "loader-hardlink.stderr.raw",
+        "sha256": "ba9eb3e3b420c00f984b0c89e43621420cf0963f42f82a0a312032b68b6b1159"
+      },
+      "stdout": {
+        "bytes": 5391,
+        "path": "loader-hardlink.stdout.raw",
+        "sha256": "584c4d8cc11ca266f88de471b3493025123c36b8ea8f2f25147b2256a4fb0cdb"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-066f09fadd777d7c/build-script-build"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/symlink/source/trillionnium/crates/trnm-worker-agent",
+      "elapsed_seconds": 0.03425181400962174,
+      "expected_error": "noncanonical Worker proc children source",
+      "extra_environment": {
+        "CARGO_MANIFEST_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/symlink/source/trillionnium/crates/trnm-worker-agent",
+        "HOST": "x86_64-unknown-linux-gnu",
+        "OUT_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/symlink/out",
+        "TARGET": "x86_64-unknown-linux-gnu"
+      },
+      "name": "loader-symlink",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 558,
+        "path": "loader-symlink.stderr.raw",
+        "sha256": "0ebdfb1998e93bc7ecbdab14e30362c50f30989ace37472ea091fd118b29e58e"
+      },
+      "stdout": {
+        "bytes": 5361,
+        "path": "loader-symlink.stdout.raw",
+        "sha256": "52e54896d370f345b323477e0c1a92829b5ad26c0dce6ec551b748edd281b702"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-066f09fadd777d7c/build-script-build"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/missing-source/source/trillionnium/crates/trnm-worker-agent",
+      "elapsed_seconds": 0.02976218401454389,
+      "expected_error": "noncanonical Worker proc children source",
+      "extra_environment": {
+        "CARGO_MANIFEST_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/missing-source/source/trillionnium/crates/trnm-worker-agent",
+        "HOST": "x86_64-unknown-linux-gnu",
+        "OUT_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/missing-source/out",
+        "TARGET": "x86_64-unknown-linux-gnu"
+      },
+      "name": "loader-missing-source",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 455,
+        "path": "loader-missing-source.stderr.raw",
+        "sha256": "59e40a85b4a0a9993fa2a06fab733a441747b2956ced7fb6cc47d84b5fcfd231"
+      },
+      "stdout": {
+        "bytes": 5571,
+        "path": "loader-missing-source.stdout.raw",
+        "sha256": "505c45607e84005d5cfd1bf579b14373a59f7defad97cf00799a41871d8042e8"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-066f09fadd777d7c/build-script-build"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/missing-row/source/trillionnium/crates/trnm-worker-agent",
+      "elapsed_seconds": 0.0015145479992497712,
+      "expected_error": "Worker proc children manifest roster differs",
+      "extra_environment": {
+        "CARGO_MANIFEST_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/missing-row/source/trillionnium/crates/trnm-worker-agent",
+        "HOST": "x86_64-unknown-linux-gnu",
+        "OUT_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/missing-row/out",
+        "TARGET": "x86_64-unknown-linux-gnu"
+      },
+      "name": "loader-missing-row",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 278,
+        "path": "loader-missing-row.stderr.raw",
+        "sha256": "3cbf26d76051957473973948d538b081ac3cd06d867ecf35efe3cfb7ce13d5c9"
+      },
+      "stdout": {
+        "bytes": 443,
+        "path": "loader-missing-row.stdout.raw",
+        "sha256": "b403c422004f7076b891aebea0395f86558fd229dcb7359e5f05776c8e6537c2"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-066f09fadd777d7c/build-script-build"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/trailing-row/source/trillionnium/crates/trnm-worker-agent",
+      "elapsed_seconds": 0.0010899549815803766,
+      "expected_error": "Worker proc children manifest roster differs",
+      "extra_environment": {
+        "CARGO_MANIFEST_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/trailing-row/source/trillionnium/crates/trnm-worker-agent",
+        "HOST": "x86_64-unknown-linux-gnu",
+        "OUT_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/trailing-row/out",
+        "TARGET": "x86_64-unknown-linux-gnu"
+      },
+      "name": "loader-trailing-row",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 278,
+        "path": "loader-trailing-row.stderr.raw",
+        "sha256": "1500b39319299348d47a12a0d4d12ec8ccce5ec9d8a562591551f8a6af8d2cfa"
+      },
+      "stdout": {
+        "bytes": 444,
+        "path": "loader-trailing-row.stdout.raw",
+        "sha256": "aed04ad31921463aa65b359b885c4800e30c1ab0df00198d10bba0588d83ad3a"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-066f09fadd777d7c/build-script-build"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/wrong-host/source/trillionnium/crates/trnm-worker-agent",
+      "elapsed_seconds": 0.0013423850177787244,
+      "expected_error": "Worker proc children host",
+      "extra_environment": {
+        "CARGO_MANIFEST_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/wrong-host/source/trillionnium/crates/trnm-worker-agent",
+        "HOST": "aarch64-unknown-linux-gnu",
+        "OUT_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/wrong-host/out",
+        "TARGET": "x86_64-unknown-linux-gnu"
+      },
+      "name": "loader-wrong-host",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 316,
+        "path": "loader-wrong-host.stderr.raw",
+        "sha256": "fcfc2761583253078011d1fd9a9bd81ff338118fecf8b5b2650c077344ac8a6f"
+      },
+      "stdout": {
+        "bytes": 230,
+        "path": "loader-wrong-host.stdout.raw",
+        "sha256": "dc65e1e85b34e49543cc84e5bd0485a31a2bb0e2f35e02f9286600e3f53a73ef"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-066f09fadd777d7c/build-script-build"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/wrong-target/source/trillionnium/crates/trnm-worker-agent",
+      "elapsed_seconds": 0.0013973610184621066,
+      "expected_error": "Worker proc children target",
+      "extra_environment": {
+        "CARGO_MANIFEST_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/wrong-target/source/trillionnium/crates/trnm-worker-agent",
+        "HOST": "x86_64-unknown-linux-gnu",
+        "OUT_DIR": "/home/alex/chain-proc-children-consumer-qualification-849732b02e3e-r1/loader-fixtures/wrong-target/out",
+        "TARGET": "aarch64-unknown-linux-gnu"
+      },
+      "name": "loader-wrong-target",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 318,
+        "path": "loader-wrong-target.stderr.raw",
+        "sha256": "106377dcd3fdb8d1f04f920691975949bf68bdb9743d651fcb0b06d7c703d74b"
+      },
+      "stdout": {
+        "bytes": 230,
+        "path": "loader-wrong-target.stdout.raw",
+        "sha256": "dc65e1e85b34e49543cc84e5bd0485a31a2bb0e2f35e02f9286600e3f53a73ef"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "check",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-worker-agent",
+        "--features",
+        "worker-proc-children-candidate"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium",
+      "elapsed_seconds": 0.8937128039833624,
+      "expected_error": "worker-proc-children-candidate requires TRNM_WORKER_PROC_CHILDREN_PROFILE=selfhost without fallback",
+      "extra_environment": {},
+      "name": "feature-without-profile",
+      "passed": true,
+      "profile": null,
+      "returncode": 101,
+      "stderr": {
+        "bytes": 1323,
+        "path": "feature-without-profile.stderr.raw",
+        "sha256": "e79e99df7af12e25b14f51fb1cfa572b913998a4ea96594c387e8dd2f647638d"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "feature-without-profile.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "check",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-worker-agent"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium",
+      "elapsed_seconds": 0.5479114800109528,
+      "expected_error": "TRNM_WORKER_PROC_CHILDREN_PROFILE requires worker-proc-children-candidate",
+      "extra_environment": {},
+      "name": "profile-without-feature",
+      "passed": true,
+      "profile": "selfhost",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 1035,
+        "path": "profile-without-feature.stderr.raw",
+        "sha256": "d38178fb209faa85dd22ffd2fe779afa913f7d98cc79ed51e51872ec83d589fb"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "profile-without-feature.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "check",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-worker-agent",
+        "--features",
+        "worker-proc-children-candidate"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium",
+      "elapsed_seconds": 0.09550875198328868,
+      "expected_error": "worker-proc-children-candidate requires TRNM_WORKER_PROC_CHILDREN_PROFILE=selfhost without fallback",
+      "extra_environment": {},
+      "name": "unsupported-profile",
+      "passed": true,
+      "profile": "direct",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 1147,
+        "path": "unsupported-profile.stderr.raw",
+        "sha256": "372ff44e93f0e0163e0cc591e48c75fcbab21662e618231ee3817d52faf020c6"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "unsupported-profile.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "check",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-worker-agent",
+        "--features",
+        "worker-proc-children-candidate"
+      ],
+      "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium",
+      "elapsed_seconds": 0.0903265749802813,
+      "expected_error": "worker-proc-children-candidate requires TRNM_WORKER_PROC_CHILDREN_PROFILE=selfhost without fallback",
+      "extra_environment": {},
+      "name": "noncanonical-profile",
+      "passed": true,
+      "profile": "selfhost ",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 1150,
+        "path": "noncanonical-profile.stderr.raw",
+        "sha256": "f8128484ea278b70ce8585032abcef2e4cb28a528b1c61ee48978e39a18b0f0b"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "noncanonical-profile.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    }
+  ],
+  "compiler_library_path": "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+  "elapsed_seconds": 54.8896721029887,
+  "extended_composition_qualified": false,
+  "ordinary_worker_linkage": {
+    "default": {
+      "anyhow_artifact": {
+        "executable": null,
+        "features": [
+          "default",
+          "std"
+        ],
+        "filenames": [
+          "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/deps/libanyhow-e7c1d2086df2d66b.rlib",
+          "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/deps/libanyhow-e7c1d2086df2d66b.rmeta"
+        ],
+        "fresh": true,
+        "manifest_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.103/Cargo.toml",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.103",
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 2,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "reason": "compiler-artifact",
+        "target": {
+          "crate_types": [
+            "lib"
+          ],
+          "doc": true,
+          "doctest": true,
+          "edition": "2021",
+          "kind": [
+            "lib"
+          ],
+          "name": "anyhow",
+          "src_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.103/src/lib.rs",
+          "test": true
+        }
+      },
+      "binary": {
+        "bytes": 28282760,
+        "cargo_hardlink_peer": "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/deps/trnm_worker_agent-252c3687e861df05",
+        "device": 66306,
+        "gid": 1000,
+        "inode": 36363834,
+        "links": 2,
+        "mode": 448,
+        "path": "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/trnm-worker-agent",
+        "sha256": "99e414e5ceb8a48404c1f69ad5d3e44934e14d2097856ff978919685bafdf3b8",
+        "uid": 1000
+      },
+      "complete_native_text_present": false,
+      "native_text": {
+        "bytes": 54168,
+        "sha256": "5c518828ddb7bc0a7d257e22ab84f2082795899868242980c6b3ce4c6c050f6a"
+      },
+      "public_symbol_present": false,
+      "symbol": "trnm_worker_proc_children_hia_v1",
+      "symbol_text_offset": null,
+      "text": {
+        "bytes": 2787459,
+        "path": "default-worker.text.bin",
+        "sha256": "d233863858fc07e5ce4daa82b045dddfd7d1905a94b6836a493313e3aa1d8475"
+      }
+    },
+    "selected": {
+      "anyhow_artifact": {
+        "executable": null,
+        "features": [
+          "default",
+          "std"
+        ],
+        "filenames": [
+          "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/deps/libanyhow-e7c1d2086df2d66b.rlib",
+          "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/deps/libanyhow-e7c1d2086df2d66b.rmeta"
+        ],
+        "fresh": true,
+        "manifest_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.103/Cargo.toml",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.103",
+        "profile": {
+          "debug_assertions": true,
+          "debuginfo": 2,
+          "opt_level": "0",
+          "overflow_checks": true,
+          "test": false
+        },
+        "reason": "compiler-artifact",
+        "target": {
+          "crate_types": [
+            "lib"
+          ],
+          "doc": true,
+          "doctest": true,
+          "edition": "2021",
+          "kind": [
+            "lib"
+          ],
+          "name": "anyhow",
+          "src_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.103/src/lib.rs",
+          "test": true
+        }
+      },
+      "binary": {
+        "bytes": 28509960,
+        "cargo_hardlink_peer": "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/deps/trnm_worker_agent-06fe6591fc8262eb",
+        "device": 66306,
+        "gid": 1000,
+        "inode": 36364093,
+        "links": 2,
+        "mode": 448,
+        "path": "/home/alex/chain-proc-children-consumer-build-849732b02e3e-r1/debug/trnm-worker-agent",
+        "sha256": "e42f2471b7da9f45dccf4bd917c3577075c21c3617c7ff15f2461eff3c47ebdb",
+        "uid": 1000
+      },
+      "complete_native_text_present": true,
+      "native_text": {
+        "bytes": 54168,
+        "sha256": "5c518828ddb7bc0a7d257e22ab84f2082795899868242980c6b3ce4c6c050f6a"
+      },
+      "public_symbol_present": true,
+      "symbol": "trnm_worker_proc_children_hia_v1",
+      "symbol_text_offset": 1072272,
+      "text": {
+        "bytes": 2862739,
+        "path": "selected-worker.text.bin",
+        "sha256": "1e39ad34125cb12b6ddb4e4dc9e85c4e97ba633a1dc0dd73227ff8f996ae6a95"
+      }
+    }
+  },
+  "ordinary_worker_proc_children_qualified": true,
+  "physical_arm64_qualified": false,
+  "production_activation": false,
+  "profile_refusals": 4,
+  "rust_test_threads": 1,
+  "schema": "trnm.worker-proc-children-consumer.qualification.v1",
+  "source_after": {
+    "native": {
+      "archive": {
+        "bytes": 55030,
+        "sha256": "6ac2935e5cd07495d191b5299415db355dc1ca2c754c15a731da3ec067be04a5"
+      },
+      "member": "worker_proc_children.o",
+      "object": {
+        "bytes": 54776,
+        "sha256": "c7bd0e16d992f6af46b7f1ab3a5a990eb2947fed33441f6e7edf7a8a00d89fe4"
+      },
+      "relocations": 0,
+      "symbol": "trnm_worker_proc_children_hia_v1",
+      "text": {
+        "bytes": 54168,
+        "sha256": "5c518828ddb7bc0a7d257e22ab84f2082795899868242980c6b3ce4c6c050f6a"
+      },
+      "undefined_imports": []
+    },
+    "outputs": {
+      "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.hex": {
+        "bytes": 110060,
+        "sha256": "02ce5c3e91128ef1fcc57471df47af38e2e8bfb70bf8f735032d2274b0ea69b6"
+      },
+      "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.manifest": {
+        "bytes": 4176,
+        "sha256": "9a78923f78806d51a0a2210b95ef5fbeb13bd007f265a7cbec3efc267f365ea8"
+      }
+    },
+    "source_modes": {
+      ".github/workflows/hia-worker-proc-children-v1.yml": 420,
+      "hia/components.json": 420,
+      "hia/platform/worker_proc_children_callable_v1/CONTRACT.md": 420,
+      "hia/platform/worker_proc_children_callable_v1/binding.rs": 420,
+      "hia/platform/worker_proc_children_callable_v1/static_build.py": 420,
+      "hia/platform/worker_proc_children_callable_v1/worker_proc_children.h": 420,
+      "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md": 420,
+      "hia/platform/worker_proc_children_consumer_v1/publish.py": 420,
+      "hia/platform/worker_proc_children_consumer_v1/qualify.py": 420,
+      "hia/src/codec/json_primitives.hepta": 420,
+      "hia/src/worker_agent/audit_metadata_normalize.hepta": 420,
+      "hia/src/worker_agent/proc_children.hepta": 420,
+      "hia/src/worker_agent/proc_identity.hepta": 420,
+      "hia/tests/c_worker_proc_children_callable.c": 420,
+      "hia/tests/native_support.py": 420,
+      "hia/tests/rust_worker_proc_children.rs": 420,
+      "hia/tests/rust_worker_proc_children_callable.rs": 420,
+      "hia/tests/test_worker_proc_children.py": 420,
+      "hia/tests/test_worker_proc_children_callable.py": 420,
+      "hia/tests/test_worker_proc_children_consumer.py": 420,
+      "hia/toolchain.lock.json": 420,
+      "hia/tools/toolchain.py": 420,
+      "rust-toolchain.toml": 420,
+      "trillionnium/Cargo.lock": 420,
+      "trillionnium/Cargo.toml": 420,
+      "trillionnium/crates/trnm-worker-agent/Cargo.toml": 420,
+      "trillionnium/crates/trnm-worker-agent/build.rs": 420,
+      "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs": 420,
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": 420,
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs": 420,
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs": 420,
+      "trillionnium/crates/trnm-worker-agent/src/main.rs": 420
+    },
+    "sources": {
+      ".github/workflows/hia-worker-proc-children-v1.yml": {
+        "bytes": 3896,
+        "sha256": "319af7e7b74459c07f4a6f19364529f4cb63e496becef13060936d8ce006a826"
+      },
+      "hia/components.json": {
+        "bytes": 1100655,
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      },
+      "hia/platform/worker_proc_children_callable_v1/CONTRACT.md": {
+        "bytes": 5594,
+        "sha256": "5825a48e7001c5f7350dca9ae80d8de0cc5e9ed134b00bd9d0edd3f98a8ed4bb"
+      },
+      "hia/platform/worker_proc_children_callable_v1/binding.rs": {
+        "bytes": 3671,
+        "sha256": "131d3784ce78cfe8e15f3413ff1b87f2cecbcf53133667fc93d6d080338f351d"
+      },
+      "hia/platform/worker_proc_children_callable_v1/static_build.py": {
+        "bytes": 15368,
+        "sha256": "c2ab6fd4b3ac0bc3854edc86de3f29efe3d79e084b72fe4652d64c38307d3d8c"
+      },
+      "hia/platform/worker_proc_children_callable_v1/worker_proc_children.h": {
+        "bytes": 649,
+        "sha256": "4efdaf88ced0db14c1e152cff32cef6f07dd83efff86dd4de4091d64709d29d0"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md": {
+        "bytes": 7076,
+        "sha256": "9573f6411c99a42a39a91d6287fc43c6b90e90d9f66cba6f62f39f2c2741a8be"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/publish.py": {
+        "bytes": 17099,
+        "sha256": "558e394c6fee0e5233d88bb709ff50f93596d512744faf20023c4899f2fcea33"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/qualify.py": {
+        "bytes": 33234,
+        "sha256": "2d5e20964b52df20729be0fdd1f69208f408ff79c602659e39078d7e0efeb962"
+      },
+      "hia/src/codec/json_primitives.hepta": {
+        "bytes": 8258,
+        "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+      },
+      "hia/src/worker_agent/audit_metadata_normalize.hepta": {
+        "bytes": 10356,
+        "sha256": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9"
+      },
+      "hia/src/worker_agent/proc_children.hepta": {
+        "bytes": 25811,
+        "sha256": "012f78d32ffb208fde406f470386164661a1b12682a304185dc24148c35424e3"
+      },
+      "hia/src/worker_agent/proc_identity.hepta": {
+        "bytes": 9430,
+        "sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37"
+      },
+      "hia/tests/c_worker_proc_children_callable.c": {
+        "bytes": 7318,
+        "sha256": "7d7b666c4ca90329393e496abbb575032340567b33b9f6d4e29dbb5127dbe7e9"
+      },
+      "hia/tests/native_support.py": {
+        "bytes": 11826,
+        "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+      },
+      "hia/tests/rust_worker_proc_children.rs": {
+        "bytes": 1813,
+        "sha256": "233d4677ff09278dbba3045b5f765a94d2a67ea9261bd2c9d4c85000078a8b39"
+      },
+      "hia/tests/rust_worker_proc_children_callable.rs": {
+        "bytes": 3208,
+        "sha256": "4f9089f8c6bcb56e4a778580f2253354fc2bcf45ee5f08c1c7a59e0a49641c35"
+      },
+      "hia/tests/test_worker_proc_children.py": {
+        "bytes": 19442,
+        "sha256": "7d4b98d8330848f49b5c8d4164266fcaaf838c28a140bca458e61dcef9698401"
+      },
+      "hia/tests/test_worker_proc_children_callable.py": {
+        "bytes": 14977,
+        "sha256": "15f149806336158e5d36ee19da962100ecf87fc97a26327e07b3ebd764974ed3"
+      },
+      "hia/tests/test_worker_proc_children_consumer.py": {
+        "bytes": 11742,
+        "sha256": "b7f3663f81de6eb83f0be823dd90077c732e330541a845c4792864e35e1133ea"
+      },
+      "hia/toolchain.lock.json": {
+        "bytes": 221,
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "hia/tools/toolchain.py": {
+        "bytes": 14370,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "rust-toolchain.toml": {
+        "bytes": 86,
+        "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+      },
+      "trillionnium/Cargo.lock": {
+        "bytes": 42774,
+        "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+      },
+      "trillionnium/Cargo.toml": {
+        "bytes": 2366,
+        "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+      },
+      "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+        "bytes": 2532,
+        "sha256": "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028"
+      },
+      "trillionnium/crates/trnm-worker-agent/build.rs": {
+        "bytes": 26302,
+        "sha256": "d2de58a3bd14688b22bedc3afa82febd2e6c111a90a1cf5308a3747a0ab5c436"
+      },
+      "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs": {
+        "bytes": 9319,
+        "sha256": "3e7f1e2b072335865e307d64ca8c3a9bbabc2ca11a9c71b55fb9196c2094309c"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+        "bytes": 36569,
+        "sha256": "3213d2fea4214951de125d025283e53d378d0303009c0526384ed660dc32454a"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs": {
+        "bytes": 3062,
+        "sha256": "06060ce022d17b5718acacd14760eec7214921f4a869ab1af78ca4ca5e60de9f"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs": {
+        "bytes": 10329,
+        "sha256": "a38f83a4353383ea37d80484cbc4500295bde1b6f1e962d30e55210c683d3846"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+        "bytes": 80037,
+        "sha256": "1b0a416638d9858a7f2f92bee67fbd595c68bcfa0a495b1af838c9db9c14e18d"
+      }
+    }
+  },
+  "source_before": {
+    "native": {
+      "archive": {
+        "bytes": 55030,
+        "sha256": "6ac2935e5cd07495d191b5299415db355dc1ca2c754c15a731da3ec067be04a5"
+      },
+      "member": "worker_proc_children.o",
+      "object": {
+        "bytes": 54776,
+        "sha256": "c7bd0e16d992f6af46b7f1ab3a5a990eb2947fed33441f6e7edf7a8a00d89fe4"
+      },
+      "relocations": 0,
+      "symbol": "trnm_worker_proc_children_hia_v1",
+      "text": {
+        "bytes": 54168,
+        "sha256": "5c518828ddb7bc0a7d257e22ab84f2082795899868242980c6b3ce4c6c050f6a"
+      },
+      "undefined_imports": []
+    },
+    "outputs": {
+      "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.hex": {
+        "bytes": 110060,
+        "sha256": "02ce5c3e91128ef1fcc57471df47af38e2e8bfb70bf8f735032d2274b0ea69b6"
+      },
+      "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.manifest": {
+        "bytes": 4176,
+        "sha256": "9a78923f78806d51a0a2210b95ef5fbeb13bd007f265a7cbec3efc267f365ea8"
+      }
+    },
+    "source_modes": {
+      ".github/workflows/hia-worker-proc-children-v1.yml": 420,
+      "hia/components.json": 420,
+      "hia/platform/worker_proc_children_callable_v1/CONTRACT.md": 420,
+      "hia/platform/worker_proc_children_callable_v1/binding.rs": 420,
+      "hia/platform/worker_proc_children_callable_v1/static_build.py": 420,
+      "hia/platform/worker_proc_children_callable_v1/worker_proc_children.h": 420,
+      "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md": 420,
+      "hia/platform/worker_proc_children_consumer_v1/publish.py": 420,
+      "hia/platform/worker_proc_children_consumer_v1/qualify.py": 420,
+      "hia/src/codec/json_primitives.hepta": 420,
+      "hia/src/worker_agent/audit_metadata_normalize.hepta": 420,
+      "hia/src/worker_agent/proc_children.hepta": 420,
+      "hia/src/worker_agent/proc_identity.hepta": 420,
+      "hia/tests/c_worker_proc_children_callable.c": 420,
+      "hia/tests/native_support.py": 420,
+      "hia/tests/rust_worker_proc_children.rs": 420,
+      "hia/tests/rust_worker_proc_children_callable.rs": 420,
+      "hia/tests/test_worker_proc_children.py": 420,
+      "hia/tests/test_worker_proc_children_callable.py": 420,
+      "hia/tests/test_worker_proc_children_consumer.py": 420,
+      "hia/toolchain.lock.json": 420,
+      "hia/tools/toolchain.py": 420,
+      "rust-toolchain.toml": 420,
+      "trillionnium/Cargo.lock": 420,
+      "trillionnium/Cargo.toml": 420,
+      "trillionnium/crates/trnm-worker-agent/Cargo.toml": 420,
+      "trillionnium/crates/trnm-worker-agent/build.rs": 420,
+      "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs": 420,
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": 420,
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs": 420,
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs": 420,
+      "trillionnium/crates/trnm-worker-agent/src/main.rs": 420
+    },
+    "sources": {
+      ".github/workflows/hia-worker-proc-children-v1.yml": {
+        "bytes": 3896,
+        "sha256": "319af7e7b74459c07f4a6f19364529f4cb63e496becef13060936d8ce006a826"
+      },
+      "hia/components.json": {
+        "bytes": 1100655,
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      },
+      "hia/platform/worker_proc_children_callable_v1/CONTRACT.md": {
+        "bytes": 5594,
+        "sha256": "5825a48e7001c5f7350dca9ae80d8de0cc5e9ed134b00bd9d0edd3f98a8ed4bb"
+      },
+      "hia/platform/worker_proc_children_callable_v1/binding.rs": {
+        "bytes": 3671,
+        "sha256": "131d3784ce78cfe8e15f3413ff1b87f2cecbcf53133667fc93d6d080338f351d"
+      },
+      "hia/platform/worker_proc_children_callable_v1/static_build.py": {
+        "bytes": 15368,
+        "sha256": "c2ab6fd4b3ac0bc3854edc86de3f29efe3d79e084b72fe4652d64c38307d3d8c"
+      },
+      "hia/platform/worker_proc_children_callable_v1/worker_proc_children.h": {
+        "bytes": 649,
+        "sha256": "4efdaf88ced0db14c1e152cff32cef6f07dd83efff86dd4de4091d64709d29d0"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md": {
+        "bytes": 7076,
+        "sha256": "9573f6411c99a42a39a91d6287fc43c6b90e90d9f66cba6f62f39f2c2741a8be"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/publish.py": {
+        "bytes": 17099,
+        "sha256": "558e394c6fee0e5233d88bb709ff50f93596d512744faf20023c4899f2fcea33"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/qualify.py": {
+        "bytes": 33234,
+        "sha256": "2d5e20964b52df20729be0fdd1f69208f408ff79c602659e39078d7e0efeb962"
+      },
+      "hia/src/codec/json_primitives.hepta": {
+        "bytes": 8258,
+        "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+      },
+      "hia/src/worker_agent/audit_metadata_normalize.hepta": {
+        "bytes": 10356,
+        "sha256": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9"
+      },
+      "hia/src/worker_agent/proc_children.hepta": {
+        "bytes": 25811,
+        "sha256": "012f78d32ffb208fde406f470386164661a1b12682a304185dc24148c35424e3"
+      },
+      "hia/src/worker_agent/proc_identity.hepta": {
+        "bytes": 9430,
+        "sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37"
+      },
+      "hia/tests/c_worker_proc_children_callable.c": {
+        "bytes": 7318,
+        "sha256": "7d7b666c4ca90329393e496abbb575032340567b33b9f6d4e29dbb5127dbe7e9"
+      },
+      "hia/tests/native_support.py": {
+        "bytes": 11826,
+        "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+      },
+      "hia/tests/rust_worker_proc_children.rs": {
+        "bytes": 1813,
+        "sha256": "233d4677ff09278dbba3045b5f765a94d2a67ea9261bd2c9d4c85000078a8b39"
+      },
+      "hia/tests/rust_worker_proc_children_callable.rs": {
+        "bytes": 3208,
+        "sha256": "4f9089f8c6bcb56e4a778580f2253354fc2bcf45ee5f08c1c7a59e0a49641c35"
+      },
+      "hia/tests/test_worker_proc_children.py": {
+        "bytes": 19442,
+        "sha256": "7d4b98d8330848f49b5c8d4164266fcaaf838c28a140bca458e61dcef9698401"
+      },
+      "hia/tests/test_worker_proc_children_callable.py": {
+        "bytes": 14977,
+        "sha256": "15f149806336158e5d36ee19da962100ecf87fc97a26327e07b3ebd764974ed3"
+      },
+      "hia/tests/test_worker_proc_children_consumer.py": {
+        "bytes": 11742,
+        "sha256": "b7f3663f81de6eb83f0be823dd90077c732e330541a845c4792864e35e1133ea"
+      },
+      "hia/toolchain.lock.json": {
+        "bytes": 221,
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "hia/tools/toolchain.py": {
+        "bytes": 14370,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "rust-toolchain.toml": {
+        "bytes": 86,
+        "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+      },
+      "trillionnium/Cargo.lock": {
+        "bytes": 42774,
+        "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+      },
+      "trillionnium/Cargo.toml": {
+        "bytes": 2366,
+        "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+      },
+      "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+        "bytes": 2532,
+        "sha256": "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028"
+      },
+      "trillionnium/crates/trnm-worker-agent/build.rs": {
+        "bytes": 26302,
+        "sha256": "d2de58a3bd14688b22bedc3afa82febd2e6c111a90a1cf5308a3747a0ab5c436"
+      },
+      "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs": {
+        "bytes": 9319,
+        "sha256": "3e7f1e2b072335865e307d64ca8c3a9bbabc2ca11a9c71b55fb9196c2094309c"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+        "bytes": 36569,
+        "sha256": "3213d2fea4214951de125d025283e53d378d0303009c0526384ed660dc32454a"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs": {
+        "bytes": 3062,
+        "sha256": "06060ce022d17b5718acacd14760eec7214921f4a869ab1af78ca4ca5e60de9f"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs": {
+        "bytes": 10329,
+        "sha256": "a38f83a4353383ea37d80484cbc4500295bde1b6f1e962d30e55210c683d3846"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+        "bytes": 80037,
+        "sha256": "1b0a416638d9858a7f2f92bee67fbd595c68bcfa0a495b1af838c9db9c14e18d"
+      }
+    }
+  },
+  "source_unchanged": true,
+  "standalone_original_native_requalified": true,
+  "status": "PASS_ORDINARY_WORKER_PROC_CHILDREN_NATIVE",
+  "tools_after": {
+    "cargo": {
+      "bytes": 42185192,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 34912869,
+      "links": 1,
+      "mode": 448,
+      "path": "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66",
+      "uid": 1000
+    },
+    "driver": {
+      "bytes": 153621360,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 35307216,
+      "links": 1,
+      "mode": 384,
+      "path": "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/librustc_driver-6108105cd7e839cf.so",
+      "sha256": "ae69468875215df490fde685ec1f1b969743482ba7e0251f4074a222606a5484",
+      "uid": 1000
+    },
+    "rustc": {
+      "bytes": 644784,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 35307191,
+      "links": 1,
+      "mode": 448,
+      "path": "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6",
+      "uid": 1000
+    }
+  },
+  "tools_before": {
+    "cargo": {
+      "bytes": 42185192,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 34912869,
+      "links": 1,
+      "mode": 448,
+      "path": "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66",
+      "uid": 1000
+    },
+    "driver": {
+      "bytes": 153621360,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 35307216,
+      "links": 1,
+      "mode": 384,
+      "path": "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/librustc_driver-6108105cd7e839cf.so",
+      "sha256": "ae69468875215df490fde685ec1f1b969743482ba7e0251f4074a222606a5484",
+      "uid": 1000
+    },
+    "rustc": {
+      "bytes": 644784,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 35307191,
+      "links": 1,
+      "mode": 448,
+      "path": "/home/alex/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6",
+      "uid": 1000
+    }
+  },
+  "versions": {
+    "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n"
+  },
+  "whole_worker_qualified": false
+}

@@ -1,0 +1,67 @@
+{
+  "actual_installed_source_or_publication_paths": [
+    ".github/workflows/hia-worker-proc-children-v1.yml",
+    "hia/platform/worker_proc_children_callable_v1/binding.rs",
+    "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md",
+    "hia/platform/worker_proc_children_consumer_v1/publish.py",
+    "hia/platform/worker_proc_children_consumer_v1/qualify.py",
+    "hia/tests/test_worker_proc_children_consumer.py",
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+    "trillionnium/crates/trnm-worker-agent/build.rs",
+    "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs",
+    "trillionnium/crates/trnm-worker-agent/native/worker_collector_binding.rs",
+    "trillionnium/crates/trnm-worker-agent/native/worker_collector_manifest.json",
+    "trillionnium/crates/trnm-worker-agent/native/worker_group_signal_binding.rs",
+    "trillionnium/crates/trnm-worker-agent/native/worker_group_signal_manifest.json",
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_binding.rs",
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_manifest.json",
+    "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_binding.rs",
+    "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_manifest.json",
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.hex",
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.manifest",
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_identity_selfhost.manifest",
+    "trillionnium/crates/trnm-worker-agent/native/worker_waitid_binding.rs",
+    "trillionnium/crates/trnm-worker-agent/native/worker_waitid_manifest.json",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs"
+  ],
+  "all_actual_runtime_source_bytes_and_modes_unchanged": true,
+  "complete_combined_passed": 472,
+  "format_additional_exact_git_inputs": 19,
+  "format_all_check_passed": true,
+  "integration_root": "/home/qian-qi/trnm-root-849732-integration-r1",
+  "new_migration_controls_reconstructed_and_rerun": true,
+  "original_executor": "offline: exec-server HTTP 502; no unconfirmed staging retried",
+  "physical_arm64_qualified": false,
+  "prior_failure_records_retained": true,
+  "production_activation": false,
+  "schema": "trnm.worker-proc-children-recovered-integration.v1",
+  "source_commit": "7579bf2a9191106b502e1d18b4ecc6c103243f6e",
+  "source_objects_compared": 109,
+  "status": "PASS",
+  "transport_archives": {
+    "extended-evidence-offline-8497.zip": {
+      "bytes": 212410,
+      "sha256": "0f6966ac692477ba1f5953f4637e20d83dfb1da4b03c4c1a451442484a7c5490"
+    },
+    "format-evidence-offline-8497.zip": {
+      "bytes": 22027,
+      "sha256": "93fef65c09564160758b155d2b3d57a3dc6dbed28b6871ee5021d444321604fc"
+    },
+    "ordinary-inputs-offline-8497.zip": {
+      "bytes": 410956,
+      "sha256": "4cdbd1c9db96063dab9cc40c26543a7b357cd0b15abdffbe88615ccb7f0a419c"
+    },
+    "ordinary-qualification-offline-8497.json": {
+      "bytes": 87483,
+      "sha256": "5366647449aff04546acb3e9840e803d09da6970c55d60f8b92e34f57d0ec706"
+    },
+    "original-producer-receipts-offline-8497.zip": {
+      "bytes": 106497,
+      "sha256": "87be05b8a69b0601038d4788e6727e66e85c72cfe2bb919690b7ffc201dc5c55"
+    }
+  },
+  "whole_chain_native": false,
+  "whole_worker_qualified": false
+}

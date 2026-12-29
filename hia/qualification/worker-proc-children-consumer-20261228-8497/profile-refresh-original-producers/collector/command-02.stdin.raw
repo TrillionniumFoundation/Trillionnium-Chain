@@ -1,0 +1,250 @@
+hia-asm.v1 hepta.hia.program.v8 selfhost_elf
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  n:usize = buffer.len(i)
+  exact:usize = const() {"value":88}
+  valid:bool = compare.eq(n,exact)
+  branch valid capacity(i,o) invalid()
+block capacity(ci:readbuf,co:mutbuf)
+  size:usize = buffer.len(co)
+  minimum:usize = const() {"value":16}
+  enough:bool = compare.ge(size,minimum)
+  branch enough decide(ci,co) short()
+block decide(di:readbuf,do_:mutbuf)
+  result:u32 = call(di,do_) {"function":"collector_decide"}
+  ret(result)
+block invalid()
+  refused:u32 = const() {"value":4294967295}
+  ret(refused)
+block short()
+  insufficient:u32 = const() {"value":4294967294}
+  ret(insufficient)
+end
+fn collector_decide(i:readbuf,o:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  p24:usize = const() {"value":24}
+  p32:usize = const() {"value":32}
+  p40:usize = const() {"value":40}
+  p48:usize = const() {"value":48}
+  p56:usize = const() {"value":56}
+  p64:usize = const() {"value":64}
+  p72:usize = const() {"value":72}
+  p80:usize = const() {"value":80}
+  magic:u64 = call(i,p0,p8) {"function":"collector_read_word"}
+  phase:u64 = call(i,p8,p8) {"function":"collector_read_word"}
+  timeout_s:u64 = call(i,p16,p8) {"function":"collector_read_word"}
+  timeout_n:u64 = call(i,p24,p8) {"function":"collector_read_word"}
+  elapsed_s:u64 = call(i,p32,p8) {"function":"collector_read_word"}
+  elapsed_n:u64 = call(i,p40,p8) {"function":"collector_read_word"}
+  out_progress:u64 = call(i,p48,p8) {"function":"collector_read_word"}
+  err_progress:u64 = call(i,p56,p8) {"function":"collector_read_word"}
+  out_open:u64 = call(i,p64,p8) {"function":"collector_read_word"}
+  err_open:u64 = call(i,p72,p8) {"function":"collector_read_word"}
+  waited:u64 = call(i,p80,p8) {"function":"collector_read_word"}
+  expected:u64 = const() {"value":13845378114732887}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  last_phase:u64 = const() {"value":5}
+  billion:u64 = const() {"value":1000000000}
+  magic_ok:bool = compare.eq(magic,expected)
+  phase_ok:bool = compare.le(phase,last_phase)
+  timeout_n_ok:bool = compare.lt(timeout_n,billion)
+  elapsed_n_ok:bool = compare.lt(elapsed_n,billion)
+  timeout_bits:u64 = bit.or(timeout_s,timeout_n)
+  timeout_ok:bool = compare.gt(timeout_bits,zero)
+  op_ok:bool = compare.le(out_progress,one)
+  ep_ok:bool = compare.le(err_progress,one)
+  oo_ok:bool = compare.le(out_open,one)
+  eo_ok:bool = compare.le(err_open,one)
+  v0:bool = bool.and(magic_ok,phase_ok)
+  v1:bool = bool.and(v0,timeout_n_ok)
+  v2:bool = bool.and(v1,elapsed_n_ok)
+  v3:bool = bool.and(v2,timeout_ok)
+  v4:bool = bool.and(v3,op_ok)
+  v5:bool = bool.and(v4,ep_ok)
+  v6:bool = bool.and(v5,oo_ok)
+  valid:bool = bool.and(v6,eo_ok)
+  branch valid route(o,phase,timeout_s,timeout_n,elapsed_s,elapsed_n,out_progress,err_progress,out_open,err_open,waited) invalid()
+block route(ro:mutbuf,rp:u64,rts:u64,rtn:u64,res:u64,ren:u64,rop:u64,rep:u64,roo:u64,reo:u64,rw:u64)
+  initial:u64 = const() {"value":0}
+  deadline:bool = compare.eq(rp,initial)
+  branch deadline check_deadline(ro,rts,rtn,res,ren) after_deadline(ro,rp,rts,rtn,res,ren,rop,rep,roo,reo,rw)
+block after_deadline(ao:mutbuf,ap:u64,ats:u64,atn:u64,aes:u64,aen:u64,aop:u64,aep:u64,aoo:u64,aeo:u64,aw:u64)
+  wait_phase:u64 = const() {"value":3}
+  waiting:bool = compare.eq(ap,wait_phase)
+  branch waiting wait_result(ao,aop,aep,aoo,aeo,aw) after_wait(ao,ap,ats,atn,aes,aen)
+block after_wait(wo:mutbuf,wp:u64,wts:u64,wtn:u64,wes:u64,wen:u64)
+  sleep_phase:u64 = const() {"value":4}
+  sleeping:bool = compare.eq(wp,sleep_phase)
+  branch sleeping sleep_time(wo,wts,wtn,wes,wen) simple(wo,wp)
+block check_deadline(do_:mutbuf,dts:u64,dtn:u64,des:u64,den:u64)
+  expired:bool = call(dts,dtn,des,den) {"function":"collector_expired"}
+  timeout:u64 = const() {"value":1}
+  stdout:u64 = const() {"value":2}
+  zero_d:u64 = const() {"value":0}
+  chosen:u64 = select(expired,timeout,stdout)
+  deadline_code:u32 = call(do_,chosen,zero_d) {"function":"collector_publish"}
+  ret(deadline_code)
+block wait_result(vo:mutbuf,vop:u64,vep:u64,voo:u64,veo:u64,vw:u64)
+  wait_code:u32 = call(vo,vop,vep,voo,veo,vw) {"function":"collector_wait"}
+  ret(wait_code)
+block sleep_time(so:mutbuf,sts:u64,stn:u64,ses:u64,sen:u64)
+  nanos:u64 = call(sts,stn,ses,sen) {"function":"collector_sleep_ns"}
+  sleep_action:u64 = const() {"value":8}
+  sleep_code:u32 = call(so,sleep_action,nanos) {"function":"collector_publish"}
+  ret(sleep_code)
+block simple(po:mutbuf,pp:u64)
+  one_p:u64 = const() {"value":1}
+  two_p:u64 = const() {"value":2}
+  stderr_action:u64 = const() {"value":3}
+  wait_action:u64 = const() {"value":4}
+  clock_action:u64 = const() {"value":0}
+  first:bool = compare.eq(pp,one_p)
+  second:bool = compare.eq(pp,two_p)
+  later:u64 = select(second,wait_action,clock_action)
+  action:u64 = select(first,stderr_action,later)
+  simple_code:u32 = call(po,action,clock_action) {"function":"collector_publish"}
+  ret(simple_code)
+block invalid()
+  refused:u32 = const() {"value":4294967295}
+  ret(refused)
+end
+fn collector_wait(o:mutbuf,op:u64,ep:u64,oo:u64,eo:u64,w:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,op:u64,ep:u64,oo:u64,eo:u64,w:u64)
+  one:u64 = const() {"value":1}
+  success:bool = compare.le(w,one)
+  branch success terminal(o,op,ep,oo,eo,w) errno(o,w)
+block errno(eo_:mutbuf,ew:u64)
+  minimum:u64 = const() {"value":18446744073709547521}
+  canonical:bool = compare.ge(ew,minimum)
+  branch canonical classify(eo_,ew) invalid()
+block classify(co:mutbuf,cw:u64)
+  interrupted_value:u64 = const() {"value":18446744073709551612}
+  interrupted:bool = compare.eq(cw,interrupted_value)
+  branch interrupted restart(co) error(co,cw)
+block restart(ro:mutbuf)
+  zero_r:u64 = const() {"value":0}
+  restart_code:u32 = call(ro,zero_r,zero_r) {"function":"collector_publish"}
+  ret(restart_code)
+block error(fo:mutbuf,fw:u64)
+  zero_f:u64 = const() {"value":0}
+  failure:u64 = const() {"value":6}
+  detail:u64 = int.sub.wrap(zero_f,fw)
+  error_code:u32 = call(fo,failure,detail) {"function":"collector_publish"}
+  ret(error_code)
+block terminal(to:mutbuf,top:u64,tep:u64,too:u64,teo:u64,tw:u64)
+  zero_t:u64 = const() {"value":0}
+  one_t:u64 = const() {"value":1}
+  live:u64 = bit.or(too,teo)
+  closed:bool = compare.eq(live,zero_t)
+  exited:bool = compare.eq(tw,one_t)
+  done:bool = bool.and(closed,exited)
+  progressed:u64 = bit.or(top,tep)
+  progress:bool = compare.gt(progressed,zero_t)
+  complete:u64 = const() {"value":5}
+  sleep_clock:u64 = const() {"value":7}
+  ongoing:u64 = select(progress,zero_t,sleep_clock)
+  action:u64 = select(done,complete,ongoing)
+  terminal_code:u32 = call(to,action,zero_t) {"function":"collector_publish"}
+  ret(terminal_code)
+block invalid()
+  refused:u32 = const() {"value":4294967295}
+  ret(refused)
+end
+fn collector_expired(ts:u64,tn:u64,es:u64,en:u64) -> (bool) effects(trap) entry(entry)
+block entry(ts:u64,tn:u64,es:u64,en:u64)
+  later:bool = compare.gt(es,ts)
+  same:bool = compare.eq(es,ts)
+  nanos:bool = compare.ge(en,tn)
+  boundary:bool = bool.and(same,nanos)
+  expired:bool = bool.or(later,boundary)
+  ret(expired)
+end
+fn collector_sleep_ns(ts:u64,tn:u64,es:u64,en:u64) -> (u64) effects(trap) entry(entry)
+block entry(ts:u64,tn:u64,es:u64,en:u64)
+  expired:bool = call(ts,tn,es,en) {"function":"collector_expired"}
+  branch expired zero() live(ts,tn,es,en)
+block live(lts:u64,ltn:u64,les:u64,len_:u64)
+  same:bool = compare.eq(lts,les)
+  branch same same_second(ltn,len_) later_second(lts,ltn,les,len_)
+block same_second(stn:u64,sen:u64)
+  delta:u64 = int.sub.wrap(stn,sen)
+  jump bounded(delta)
+block later_second(ats:u64,atn:u64,aes:u64,aen:u64)
+  seconds:u64 = int.sub.wrap(ats,aes)
+  one:u64 = const() {"value":1}
+  near:bool = compare.eq(seconds,one)
+  branch near next_second(atn,aen) maximum()
+block next_second(ntn:u64,nen:u64)
+  billion:u64 = const() {"value":1000000000}
+  tail:u64 = int.sub.wrap(billion,nen)
+  remaining:u64 = int.add.wrap(tail,ntn)
+  jump bounded(remaining)
+block bounded(value:u64)
+  million:u64 = const() {"value":1000000}
+  short:bool = compare.lt(value,million)
+  result:u64 = select(short,value,million)
+  ret(result)
+block maximum()
+  max_sleep:u64 = const() {"value":1000000}
+  ret(max_sleep)
+block zero()
+  no_sleep:u64 = const() {"value":0}
+  ret(no_sleep)
+end
+fn collector_publish(o:mutbuf,action:u64,detail:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,action:u64,detail:u64)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  first:u32 = call(o,p0,action) {"function":"collector_write_word"}
+  second:u32 = call(o,p8,detail) {"function":"collector_write_word"}
+  zero:u32 = const() {"value":0}
+  ret(zero)
+end
+fn collector_read_word(i:readbuf,at:usize,width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize,width:usize)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  jump byte(i,at,width,zero,one)
+block byte(bi:readbuf,ba:usize,bw:usize,bv:u64,bm:u64)
+  octet:u8 = buffer.load(bi,ba)
+  value:u64 = int.cast(octet) {"mode":"wrap"}
+  part:u64 = int.mul.wrap(value,bm)
+  next:u64 = int.add.wrap(bv,part)
+  single:usize = const() {"value":1}
+  remaining:usize = int.sub.wrap(bw,single)
+  finished:bool = compare.eq(bw,single)
+  branch finished done(next) again(bi,ba,remaining,next,bm)
+block again(ai:readbuf,aa:usize,aw:usize,av:u64,am:u64)
+  step:usize = const() {"value":1}
+  base:u64 = const() {"value":256}
+  after:usize = int.add.wrap(aa,step)
+  multiplier:u64 = int.mul.wrap(am,base)
+  jump byte(ai,after,aw,av,multiplier)
+block done(result:u64)
+  ret(result)
+end
+fn collector_write_word(o:mutbuf,at:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,at:usize,value:u64)
+  width:usize = const() {"value":8}
+  jump byte(o,at,value,width)
+block byte(bo:mutbuf,ba:usize,bv:u64,bw:usize)
+  octet:u8 = int.cast(bv) {"mode":"wrap"}
+  _ = buffer.store(bo,ba,octet)
+  single:usize = const() {"value":1}
+  finished:bool = compare.eq(bw,single)
+  branch finished done() again(bo,ba,bv,bw)
+block again(ao:mutbuf,aa:usize,av:u64,aw:usize)
+  one:usize = const() {"value":1}
+  base:u64 = const() {"value":256}
+  after:usize = int.add.wrap(aa,one)
+  rest:u64 = int.div.checked(av,base)
+  remaining:usize = int.sub.wrap(aw,one)
+  jump byte(ao,after,rest,remaining)
+block done()
+  success:u32 = const() {"value":0}
+  ret(success)
+end

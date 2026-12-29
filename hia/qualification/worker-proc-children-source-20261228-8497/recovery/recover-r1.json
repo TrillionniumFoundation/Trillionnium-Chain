@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "/home/alex/chain-hia-worker-children-source-849732-recovery.py",
+    "--source-root",
+    "/home/alex/chain-hia-worker-children-source-849732-recovery-source-r1",
+    "--output",
+    "/home/alex/chain-hia-worker-children-source-849732-recovered-r1",
+    "--materials-prefix",
+    "/home/alex/chain-hia-worker-children-source-849732"
+  ],
+  "elapsed_seconds": 0.4000968449981883,
+  "exit_code": 1,
+  "stderr": {
+    "bytes": 993,
+    "sha256": "c8437e5ac7cdd90987cdd021496b885f950cf43ffa9915bb29f7f021420da5b1"
+  },
+  "stdout": {
+    "bytes": 155,
+    "sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16"
+  }
+}

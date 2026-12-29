@@ -1,0 +1,68 @@
+{
+  "bytes_changed": false,
+  "corrections": {
+    "trillionnium/crates/trnm-worker-agent/native/worker_collector_archive.hex": {
+      "after": 420,
+      "before": 384
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_collector_binding.rs": {
+      "after": 420,
+      "before": 384
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_collector_manifest.json": {
+      "after": 420,
+      "before": 384
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_group_signal_archive.hex": {
+      "after": 420,
+      "before": 384
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_group_signal_binding.rs": {
+      "after": 420,
+      "before": 384
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_group_signal_manifest.json": {
+      "after": 420,
+      "before": 384
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_archive.hex": {
+      "after": 420,
+      "before": 384
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_binding.rs": {
+      "after": 420,
+      "before": 384
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_manifest.json": {
+      "after": 420,
+      "before": 384
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_archive.hex": {
+      "after": 420,
+      "before": 384
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_binding.rs": {
+      "after": 420,
+      "before": 384
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_manifest.json": {
+      "after": 420,
+      "before": 384
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_waitid_archive.hex": {
+      "after": 420,
+      "before": 384
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_waitid_binding.rs": {
+      "after": 420,
+      "before": 384
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_waitid_manifest.json": {
+      "after": 420,
+      "before": 384
+    }
+  },
+  "failure": "canonical Git regular-file output mode required",
+  "original_failure_job": "1a2bfa39eea-49c7-fea9",
+  "schema": "trnm.worker-proc-children-transfer-modes.v1"
+}

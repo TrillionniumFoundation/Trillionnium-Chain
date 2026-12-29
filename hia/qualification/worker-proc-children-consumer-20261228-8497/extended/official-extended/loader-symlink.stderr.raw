@@ -1,0 +1,6 @@
+
+thread 'main' (818842) panicked at crates/trnm-worker-agent/build_worker_proc_children.rs:106:9:
+assertion `left == right` failed: noncanonical Worker proc children source
+  left: Some("/home/qian-qi/chain-proc-children-consumer-extended-849732b02e3e-r3/official-extended/loader-fixtures/symlink/linked-input")
+ right: Some("/home/qian-qi/chain-proc-children-consumer-extended-849732b02e3e-r3/official-extended/loader-fixtures/symlink/source/trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

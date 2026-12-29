@@ -1,5 +1,37 @@
 ## 2026-12-18 — Current G47 execution routing V48
 
+## 2026-12-28 ordinary Worker child-list native integration (8497)
+
+The child-list HIA callable is now selected in the ordinary Linux x86-64 Worker
+through an explicit feature/profile pair. The existing bounded proc reader,
+whole-scan retry, error downcasts, cleanup deadlines and pidfd ownership remain
+in the real caller. Its native archive remains byte-identical to the previously
+qualified 55,030-byte callable.
+
+| Verified work | Evidence |
+| --- | --- |
+| Six incrementally published batches | `1e7349fc`, `d48402bf`, `4229fe6c`, `21fec679`, `c27883a1`, `7579bf2a` |
+| Corrected Bench, all four original methods | 49 actual native calls; 240 retained members; exact published c278 source; local-focused scope |
+| Ordinary Worker default / selected | 447 / 448 passed; complete all-target suites; strict Clippy in both profiles |
+| All seven Worker features together | 472 passed; zero failed, ignored or filtered; complete all-target run |
+| Original extended qualifier | 37 passed command expectations; seven focused compositions retain their original 405 filtered tests |
+| Formatting | Original cargo fmt --all -- --check passes; 109 qualified objects and 19 exact formatting inputs stable |
+| Source ownership | 558 kernels, 328 foundations, 1,193 HIA sources; 30 Cargo packages; all 26 original packages retained |
+
+Complete actual streams, fixed compiler/archive identities, initial failures,
+source intervals and recovered integration receipts are in
+[ordinary Worker evidence](../../hia/qualification/worker-proc-children-consumer-20261228-8497/README.md).
+The exact source snapshots are recorded; retained local execution is not labelled
+as a completed public-CI or whole-chain run.
+
+Next integration obligations are the exact two-stage Worker source provenance
+for all eighteen x64 and nine ARM carriers, the current Node publication and
+complete default/selected Node execution, and the original V48 current-consumer
+groups. Node execution currently retains a physical disk-quota failure for
+investigation. All nine global release gates remain open; original package
+retirement, physical ARM64 and production activation remain unaccepted.
+
+
 The three active workflow entrances now use one V48 current-source contract.
 Their original V45 source pins rejected the completed G47 implementation;
 V48 preserves the exact ten published routing predecessors and admits the
@@ -22307,3 +22339,205 @@ The earlier complete Node attempt passed both main-library suites, each with 155
 The [Profile source epoch](../../hia/platform/executor_profile_source_v1/README.md) binds three Rust files through six exact hunks, two newly introduced Rust files, one component include entry and 24 unchanged historical producers or guards. Its 11 data and actual-source controls passed against independent C1, including an actual unchanged Schedule source-contract execution in that tree. Its two formal committed-source controls, including rejection of numeric aliases for receipt booleans, require the real subsequent code commit. The historical view creates no projected source files.
 
 The integrated publication requires each publisher's complete actual input roster and artifact readback. Native production precedes V63 graph validation and the downstream checkout-mode consumers. Current and historical publication domains, native executions, complete Node runs and architecture-specific observations retain their separate scopes.
+
+
+## 2026-12-28 — V62 current Cargo authority and V48 input continuation
+
+The ordinary Worker proc-children feature in committed source
+`fab5b33ef9aebc5e76d6753523a9bc1364f1d282` requires a separate current Cargo
+successor. V62 observes eight genuine locked/offline metadata commands against
+that current source and an independent exact
+`56eb81595334cead1980e5efc7a1370cd2175728` historical checkout. The complete
+workspace and fuzz graphs, 165 locked registry archives, tools, manifests,
+targets and selected imports are bound before and after the commands. The
+single empty Worker feature changes workspace all-features resolution only.
+The source maps bind all nine critical ordinary caller/build/native paths;
+they do not replace the separately recorded 109-input runtime qualification.
+
+V42, V58 and V61 keep their original bytes and authority. A finite historical
+view binds the 69 original inputs and the two exact scope/join aliases to
+56eb Git blobs and modes before executing the unchanged historical validators.
+The current V48 input, compatibility, scope and report domains are independent.
+Both actual current workflows select the new input reader and exact Cargo
+proof closure, while a full inverse preserves every previous workflow
+argument, timeout, group and archive. The active metadata dispatcher selects
+the V62 workflow on its original x86-64 and ARM64 native hosts.
+
+All 69 production inputs, eight Cargo authorities, 31 unique contexts and four
+feature axes remain required. The original runtime functions and context loop
+are unchanged. The join retains all 16 actual metadata commands and all 15
+feature combinations, then compares the complete normalized default graph to
+the current prepared source. No cached success or synthetic positive metadata
+is used. The current source/control suite passed 264 methods; all 16 V62
+candidate controls passed with their own eight actual metadata observations.
+Failed sparse, environment, cache-lock and control observations remain in the
+[qualification record](../../hia/qualification/current-cargo-graph-v62/README.md).
+
+These observations record generation and candidate source validation, not
+exact committed-head native qualification. The final combined-source SHA must
+supply the original five V48 groups and independent join. The native context
+count remains zero in this delivery; whole-chain qualification, production
+activation and package-retirement decisions retain their existing status.
+
+### Current Worker child-list publication and Node snapshot integration (2026-12-28)
+
+The current Worker publication successor binds the ordinary child-list consumer
+to its actual source. It uses the exact three-caller transition through
+c27883a1f33f76c5dfde82d4743d051f853a0f67 and the original identity publication
+350b9d52cbe33ebdfe728065b0b261e37e7850a3. The historical validators and
+their full source pins remain authoritative in separate reversible source
+views. Current bindings use current physical bytes and modes. The original
+eighteen x64 producer groups and nine ARM producer groups retain their
+complete output rosters and native execution obligations.
+
+The integrated Node v3 source roster includes the current snapshot controller,
+its refusal controls, and the explicit retained Marker/Path fixture helper.
+The controller preserves the original forty-four product commands and twenty
+additional TCP commands, including the actual Cargo executables, all original
+ELF mutations, cold CLI reopen directions, store comparisons, and source and
+tool interval checks. The original four current build owners remain fixed.
+The current product run requires six fresh Node publications with all
+forty-nine members, a fresh TCP publication, and the complete current Worker
+publication prerequisites.
+
+The older source-only regressions use genuine historical Git objects in
+separate views without a Git directory. The Marker and Path suites retain
+all fifty-two original methods and their complete original source after
+reversing the explicit test import and registration. Their inert archives
+are reconstructed from the exact original object members and nested manifests;
+the calibration ELF is statically inspected and never executed. The old
+Path source is recovered from its retained full source diff. The old Cleanup
+source is reconstructed from a preserved identical archive-deduplication block
+and verified against both unchanged complete-file pins; no historical archive
+or commit containing that reconstructed variant is claimed.
+
+The new fixture and current controller disable Git replacement objects for
+historical reads. Actual isolated-repository controls exercise descendant-tree
+and blob replacements while retaining the replacement references. The
+upstream fixture suite passed all sixty-one methods; the current controller
+passed all thirteen focused controls. Integrated source controls run the
+original preproduction selection together with the complete retained suites,
+controller controls, and migration-caller controls. These source and static
+object controls are recorded separately from current native product execution.
+
+Five exact current source/control paths are added to each existing
+worker-agent/proc-children and platform/sqlite-node-init-marker-encode caller
+extension. Other caller sets, native inventory values, and retirement decisions
+retain their existing authority. The V62 source maps contain 606 distinct
+inputs; the 56 x64, 30 ARM, 18 Node, three TCP and three pipe outputs have no
+intersection with those inputs. Fresh producer runs therefore retain their
+separate source-bound publication role.
+
+The frozen source proceeds to original x64 and real Linux aarch64 publication,
+the complete current Node product gate, and the unchanged thirty-one V48
+execution contexts. The ordinary durable Node extended gate remains a
+separate original-profile run. The nine whole-chain gates and all twenty-six
+retained packages keep their existing acceptance conditions; this source
+integration does not retire the old stack or activate production.
+
+### Current V48 reader capture and retained ARM input recovery (2026-12-29)
+
+Execution on b091e382c284f463fc8ba6d06188d8e619464af8 exposed two
+independent input failures. The original x64 publisher emitted its eighteen
+carrier groups and fifty-six outputs. The original ARM path refused expanded
+identity-publication predecessors at its retained subset check. The original
+V48 preparation installed its locked toolchain and Cargo inputs, then refused
+the current graph artifact because qualification gzip files are intentionally
+outside the retained snapshot source map. No V48 native context completed in
+those attempts. The complete failed observations remain available with this
+repair.
+
+The current reader adds one separate, mandatory
+current_cargo_reader_capture namespace. Its exact artifact is the committed
+V62 normalized-graphs.json.gz: complete bytes, SHA256, Git blob, full physical
+mode, unique ordinary file identity, and unchanged head before and after the
+read are required. The original snapshot keys, source maps, omission roster,
+Git bindings, runner, archive join, and 69 / 8 / 31 / 4 denominators remain
+unchanged. The independent extension is bound into the current execution
+scope and the complete before/after and archive comparisons.
+
+The ARM publisher reconstructs exactly twenty-three retained publication
+inputs from the real 350b9d52cbe33ebdfe728065b0b261e37e7850a3 commit
+and a99e011b83f73024c5cde2a7d7b5837afddc0ecd tree. It verifies ancestry,
+path, Git mode and full blob bytes, and restores those files only inside its
+private retained view using owned temporary files and atomic replacements.
+The thirty current physical inputs are read before and after recovery and
+remain unchanged. The original producers, nine fresh reports, subset guards,
+outer current-source union, and native execution budgets retain their
+authority. A partial restoration refuses further native work in that view.
+
+The merged source controls retain all original methods and add explicit
+alias, mode, wrong-head, changed-blob, reserved-namespace, partial-write,
+wrong-generation and inherited-input refusal cases. All seven source modules
+passed 304 test-method executions on the integrated source. The original
+migration inventory, inventory regressions, project-boundary regressions and
+complete workspace format check also passed. The physical sparse inputs were
+materialized from their exact committed identities; the initial missing-input
+and file-mode failures are preserved alongside the passing run. These results
+qualify the repair source and its controls.
+
+The new committed source must still complete a clean actual source capture,
+fresh eighteen-group x64 and nine-group ARM production, the complete
+fifty-one publication controls, and the original thirty-one V48 native
+contexts and independent join. Current Node qualification remains downstream
+of those fresh publication prerequisites. The nine whole-chain gates,
+twenty-six retained packages, production-activation flag and retirement
+conditions remain unchanged.
+
+### Current registry reader and ARM identity-fixture repair (2026-12-29)
+
+The original V48 entry on 47c6cd96499f945985fa022f06e4b20816b1fdb7
+refused the obsolete registry identity digest before any native context
+completed. The current successor now binds the complete immutable V62
+registry and active-package sets. It retains the original physical source
+audit operations and all existing runner/join fields, while adding a
+separate mandatory current registry domain. The legacy collector, old
+scope, native commands, budgets and 69 / 8 / 31 / 4 denominators are
+unchanged.
+
+The real registry has 162 locked identities and 157 active identities.
+Its one reviewed identity change is serde_json 1.0.149 to 1.0.157. Two
+actual observations enumerated all 11,350 source files and produced
+byte-identical complete receipts; the current join accepted both.
+All 171 source controls passed through their original script entry points.
+The root integration also passed all 25 ARM source controls, for 196
+passing method executions. The failed direct-import invocation and every
+original refused native entry remain available with the passing controls.
+
+Fresh production on 47c6 completed eighteen x64 and nine ARM groups.
+The subsequent combined publication control run passed fifty methods and
+failed one new fixture-selection method. That method had selected a
+children-only addition when it intended to test an identity-only
+inherited input. The repair selects the set from the real identity
+predecessor, verifies the original 227-name pin, and checks that it is
+contained in the current source roster and disjoint from children-only
+additions. The original production rejection conditions and old test
+bodies remain unchanged.
+
+The revised test is itself a bound publication input. The new committed
+source therefore requires fresh eighteen-group and nine-group production,
+the complete fifty-one controls, all thirty-one native contexts and their
+independent join. Prior source observations do not satisfy these current
+native obligations. The nine whole-chain gates, retained-package count,
+production-activation flag and retirement conditions stay unchanged.
+
+### Worker/Profile merge source relation (2026-12-28)
+
+This source merge joins the genuine Worker/Profile parent
+`b2db49104fc746e3af1fffae045edd2bee45eb9d` and integration parent
+`ef8b3d4c758e222b0cc156601f94078e5a90ef65`. The merged caller registry retains
+both parent rosters and admits 26 callers through a distinct source relation.
+The Worker child consumer records the complete 37-file caller closure.
+
+The merged publication namespace takes four independent real Git worktrees:
+the current merge, C1, the fixed Worker/Profile source parent, and the incoming
+integration parent. Historical readers execute at their original paths in their
+own worktrees. The V56/V62 bundles and the V48 execution-scope module and paired tests retain
+the Worker/Profile parent bytes; the incoming families remain available at the genuine incoming
+parent. The V64 successor is a separate current-domain integration step.
+
+This commit establishes the source relation. Its retained native products must
+be regenerated and checked against this new source commit before current merged
+native qualification is claimed. Worker, ARM, Node and full ordinary execution
+remain explicit downstream gates for the merged source. Original Rust retirement
+requirements and qualification flags remain unchanged.

@@ -74,4 +74,36 @@ mod tests {
             .downcast_ref::<callable::InvalidNativeChildren>()
             .is_some());
     }
+    #[test]
+    fn conversion_keeps_standard_errors_visible_through_anyhow_context() {
+        let invalid = std::hint::black_box([b'0', b' ', 0xe2, 0x82]);
+        let utf8 = std::str::from_utf8(&invalid).unwrap_err();
+        let error = into_anyhow(Box::new(utf8)).context("original child-list observation");
+        let actual = error.downcast_ref::<std::str::Utf8Error>().unwrap();
+        assert_eq!(actual.valid_up_to(), utf8.valid_up_to());
+        assert_eq!(actual.error_len(), utf8.error_len());
+
+        for literal in ["", "bad", "4294967296"] {
+            let original = literal.parse::<u32>().unwrap_err();
+            let error =
+                into_anyhow(Box::new(original.clone())).context("original child-list observation");
+            assert_eq!(
+                error
+                    .downcast_ref::<std::num::ParseIntError>()
+                    .unwrap()
+                    .kind(),
+                original.kind()
+            );
+            assert_eq!(error.chain().count(), 2);
+        }
+        let error = into_anyhow(Box::new(callable::InvalidNativeChildren));
+        assert!(error
+            .downcast_ref::<callable::InvalidNativeChildren>()
+            .is_some());
+        let error = into_anyhow("worker proc input limit".into());
+        assert_eq!(
+            error.downcast_ref::<&'static str>(),
+            Some(&"worker proc input limit")
+        );
+    }
 }

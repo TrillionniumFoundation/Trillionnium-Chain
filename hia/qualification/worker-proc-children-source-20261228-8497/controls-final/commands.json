@@ -1,0 +1,82 @@
+[
+  {
+    "command": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "elapsed_seconds": 0.06495909101795405,
+    "exit_code": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 155,
+      "sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_worker_proc_children_source_history",
+      "hia.tests.test_worker_proc_arm_source_publication",
+      "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_exact_current_and_actual_parent_roundtrip",
+      "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_unrelated_current_bytes_are_not_projected",
+      "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_literal_offsets_and_hunk_roster_fail_closed",
+      "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_unknown_inverse_and_duplicate_json_key_refused",
+      "hia.tests.test_worker_proc_source_publication.WorkerProcSourcePublication.test_changed_contract_or_original_entrypoint_is_refused",
+      "hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_all_nine_arm_carriers_are_required",
+      "hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_generated_node_output_cannot_become_a_source",
+      "hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_children_publication_cannot_be_omitted_or_partial",
+      "hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_old_producers_and_transition_are_not_weakened",
+      "hia.tests.test_node_integrated_publication_v3.IntegratedPublicationV3.test_output_refusal_precedes_native_execution"
+    ],
+    "elapsed_seconds": 7.233412095025415,
+    "exit_code": 0,
+    "stderr": {
+      "bytes": 8713,
+      "sha256": "64460dee02925e26e22daf16675073ef402c6efd9f0aeea1e826f3bc2ce6375f"
+    },
+    "stdout": {
+      "bytes": 130,
+      "sha256": "406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692"
+    },
+    "tests_run": 44,
+    "unittest_seconds": 6.781
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "--",
+      "hia/platform/node_integrated_source_v3/README.md",
+      "hia/platform/node_integrated_source_v3/publish.py",
+      "hia/platform/worker_proc_arm_source_v1/CONTRACT.md",
+      "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "hia/platform/worker_proc_children_source_v1/CONTRACT.md",
+      "hia/platform/worker_proc_children_source_v1/arm-source-additions.json",
+      "hia/platform/worker_proc_children_source_v1/source-transition.json",
+      "hia/platform/worker_proc_children_source_v1/source_history.py",
+      "hia/platform/worker_proc_source_v1/README.md",
+      "hia/platform/worker_proc_source_v1/publish.py",
+      "hia/tests/test_node_integrated_publication_v3.py",
+      "hia/tests/test_worker_proc_children_source_history.py",
+      "hia/tests/test_worker_proc_source_publication.py"
+    ],
+    "elapsed_seconds": 0.015997359005268663,
+    "exit_code": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+]

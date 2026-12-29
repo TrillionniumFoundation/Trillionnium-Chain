@@ -1,0 +1,63 @@
+{
+  "branch": "refs/heads/feature/chain-hia-native",
+  "client_report_preserved": {
+    "bytes": 5507,
+    "sha256": "af008c2435463fb6b40cc2c6c34edde41290b9d2d53c22aa59bae0fa1c2eb813",
+    "text": "{\n  \"before\": \"b091e382c284f463fc8ba6d06188d8e619464af8\",\n  \"branch\": \"refs/heads/feature/chain-hia-native\",\n  \"bundle_sha256\": \"0047f4d88ddfe7f7d8ecbe66565e89c2ff08f4c153da22b67f17a04d55a18ff1\",\n  \"channel\": \"HeptaRuntime main existing ProfHepta gh Git credential helper\",\n  \"commands\": [\n    {\n      \"command\": [\n        \"git\",\n        \"-c\",\n        \"credential.helper=\",\n        \"-c\",\n        \"credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential\",\n        \"ls-remote\",\n        \"--exit-code\",\n        \"https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\",\n        \"refs/heads/feature/chain-hia-native\"\n      ],\n      \"returncode\": 0,\n      \"stderr\": \"\",\n      \"stdout\": \"b091e382c284f463fc8ba6d06188d8e619464af8\\trefs/heads/feature/chain-hia-native\\n\"\n    },\n    {\n      \"command\": [\n        \"git\",\n        \"-c\",\n        \"credential.helper=\",\n        \"-c\",\n        \"credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential\",\n        \"rev-parse\",\n        \"--is-bare-repository\"\n      ],\n      \"returncode\": 0,\n      \"stderr\": \"\",\n      \"stdout\": \"true\\n\"\n    },\n    {\n      \"command\": [\n        \"git\",\n        \"-c\",\n        \"credential.helper=\",\n        \"-c\",\n        \"credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential\",\n        \"fetch\",\n        \"--no-tags\",\n        \"--depth=1\",\n        \"--filter=blob:none\",\n        \"https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\",\n        \"refs/heads/feature/chain-hia-native\"\n      ],\n      \"returncode\": 0,\n      \"stderr\": \"From https://github.com/TrillionniumFoundation/Trillionnium-Chain\\n * branch            feature/chain-hia-native -> FETCH_HEAD\\n\",\n      \"stdout\": \"\"\n    },\n    {\n      \"command\": [\n        \"git\",\n        \"-c\",\n        \"credential.helper=\",\n        \"-c\",\n        \"credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential\",\n        \"rev-parse\",\n        \"FETCH_HEAD\"\n      ],\n      \"returncode\": 0,\n      \"stderr\": \"\",\n      \"stdout\": \"b091e382c284f463fc8ba6d06188d8e619464af8\\n\"\n    },\n    {\n      \"command\": [\n        \"git\",\n        \"-c\",\n        \"credential.helper=\",\n        \"-c\",\n        \"credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential\",\n        \"bundle\",\n        \"verify\",\n        \"/private/tmp/trnm-8497-publish-d48402bf/47c6cd96499f945985fa022f06e4b20816b1fdb7-formal-ref.bundle\"\n      ],\n      \"returncode\": 0,\n      \"stderr\": \"/private/tmp/trnm-8497-publish-d48402bf/47c6cd96499f945985fa022f06e4b20816b1fdb7-formal-ref.bundle is okay\\n\",\n      \"stdout\": \"The bundle contains this ref:\\n47c6cd96499f945985fa022f06e4b20816b1fdb7 refs/heads/feature/chain-hia-native\\nThe bundle requires this ref:\\nb091e382c284f463fc8ba6d06188d8e619464af8 \\nThe bundle uses this hash algorithm: sha1\\n\"\n    },\n    {\n      \"command\": [\n        \"git\",\n        \"-c\",\n        \"credential.helper=\",\n        \"-c\",\n        \"credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential\",\n        \"fetch\",\n        \"--no-tags\",\n        \"/private/tmp/trnm-8497-publish-d48402bf/47c6cd96499f945985fa022f06e4b20816b1fdb7-formal-ref.bundle\",\n        \"refs/heads/feature/chain-hia-native:refs/heads/feature/chain-hia-native\"\n      ],\n      \"returncode\": 0,\n      \"stderr\": \"From /private/tmp/trnm-8497-publish-d48402bf/47c6cd96499f945985fa022f06e4b20816b1fdb7-formal-ref.bundle\\n   b091e38..47c6cd9  feature/chain-hia-native -> feature/chain-hia-native\\n\",\n      \"stdout\": \"\"\n    },\n    {\n      \"command\": [\n        \"git\",\n        \"-c\",\n        \"credential.helper=\",\n        \"-c\",\n        \"credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential\",\n        \"rev-parse\",\n        \"refs/heads/feature/chain-hia-native\"\n      ],\n      \"returncode\": 0,\n      \"stderr\": \"\",\n      \"stdout\": \"47c6cd96499f945985fa022f06e4b20816b1fdb7\\n\"\n    },\n    {\n      \"command\": [\n        \"git\",\n        \"-c\",\n        \"credential.helper=\",\n        \"-c\",\n        \"credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential\",\n        \"rev-parse\",\n        \"47c6cd96499f945985fa022f06e4b20816b1fdb7^{tree}\"\n      ],\n      \"returncode\": 0,\n      \"stderr\": \"\",\n      \"stdout\": \"aa4c6eae8298697c5fdfeea315db024794ec02ed\\n\"\n    },\n    {\n      \"command\": [\n        \"git\",\n        \"-c\",\n        \"credential.helper=\",\n        \"-c\",\n        \"credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential\",\n        \"merge-base\",\n        \"--is-ancestor\",\n        \"b091e382c284f463fc8ba6d06188d8e619464af8\",\n        \"47c6cd96499f945985fa022f06e4b20816b1fdb7\"\n      ],\n      \"returncode\": 0,\n      \"stderr\": \"\",\n      \"stdout\": \"\"\n    },\n    {\n      \"command\": [\n        \"git\",\n        \"-c\",\n        \"credential.helper=\",\n        \"-c\",\n        \"credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential\",\n        \"ls-remote\",\n        \"--exit-code\",\n        \"https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\",\n        \"refs/heads/feature/chain-hia-native\"\n      ],\n      \"returncode\": 0,\n      \"stderr\": \"\",\n      \"stdout\": \"b091e382c284f463fc8ba6d06188d8e619464af8\\trefs/heads/feature/chain-hia-native\\n\"\n    }\n  ],\n  \"expected_parent\": \"b091e382c284f463fc8ba6d06188d8e619464af8\",\n  \"force\": false,\n  \"repository\": \"https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\",\n  \"source_commit\": \"47c6cd96499f945985fa022f06e4b20816b1fdb7\",\n  \"source_tree\": \"aa4c6eae8298697c5fdfeea315db024794ec02ed\",\n  \"verified\": false\n}\n"
+  },
+  "client_timeout_stderr": "Traceback (most recent call last):\n  File \"/private/tmp/trnm-8497-publish-d48402bf/publish_git_bundle.py\", line 59, in <module>\n    run(git + [\"push\", \"--porcelain\", repository, head + \":\" + branch], cwd=root)\n  File \"/private/tmp/trnm-8497-publish-d48402bf/publish_git_bundle.py\", line 22, in run\n    result = subprocess.run(arguments, cwd=cwd, env=environment, capture_output=True,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 507, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1134, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1980, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1178, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['git', '-c', 'credential.helper=', '-c', 'credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential', 'push', '--porcelain', 'https://github.com/TrillionniumFoundation/Trillionnium-Chain.git', '47c6cd96499f945985fa022f06e4b20816b1fdb7:refs/heads/feature/chain-hia-native']' timed out after 180 seconds\nTraceback (most recent call last):\n  File \"<stdin>\", line 12, in <module>\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 528, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['python3', '/private/tmp/trnm-8497-publish-d48402bf/publish_git_bundle.py', '/private/tmp/trnm-8497-publish-d48402bf/47c6cd96499f945985fa022f06e4b20816b1fdb7-formal-ref.bundle', '0047f4d88ddfe7f7d8ecbe66565e89c2ff08f4c153da22b67f17a04d55a18ff1', 'b091e382c284f463fc8ba6d06188d8e619464af8', '47c6cd96499f945985fa022f06e4b20816b1fdb7', 'aa4c6eae8298697c5fdfeea315db024794ec02ed']' returned non-zero exit status 1.\n",
+  "head": "47c6cd96499f945985fa022f06e4b20816b1fdb7",
+  "independent_remote_verified": true,
+  "native_qualification_claimed": false,
+  "observed_at_utc": "2026-12-29T08:37:55.313Z",
+  "original_client_verified_false_preserved": true,
+  "parent": "b091e382c284f463fc8ba6d06188d8e619464af8",
+  "remote_commit": {
+    "author": {
+      "date": "2026-12-29T08:20:31Z",
+      "email": "tomasbraynt@gmail.com",
+      "name": "Tomasrgbsf"
+    },
+    "committer": {
+      "date": "2026-12-29T08:20:31Z",
+      "email": "tomasbraynt@gmail.com",
+      "name": "Tomasrgbsf"
+    },
+    "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/47c6cd96499f945985fa022f06e4b20816b1fdb7",
+    "message": "fix(hia): capture current graph and restore exact ARM retained inputs\n\nBind the committed V62 gzip in an independent current-reader namespace.\nRecover the real twenty-three ARM predecessor inputs only in the private\nview while retaining all thirty current inputs and original producers.\n\nPreserve original runners, archive checks, budgets, complete source unions\nand native obligations. Record 304 passing source controls, the original\nmigration, boundary and formatting gates, and complete failed observations.\n\nFresh committed-source native publication and retirement gates stay open.\n\nSigned-off-by: Tomasrgbsf <tomasbraynt@gmail.com>",
+    "node_id": "C_kwDOTty1_doAKDQ3YzZjZDk2NDk5Zjk0NTk4NWZhMDIyZjA2ZTRiMjA4MTZiMWZkYjc",
+    "parents": [
+      {
+        "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/b091e382c284f463fc8ba6d06188d8e619464af8",
+        "sha": "b091e382c284f463fc8ba6d06188d8e619464af8",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/b091e382c284f463fc8ba6d06188d8e619464af8"
+      }
+    ],
+    "sha": "47c6cd96499f945985fa022f06e4b20816b1fdb7",
+    "tree": {
+      "sha": "aa4c6eae8298697c5fdfeea315db024794ec02ed",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/trees/aa4c6eae8298697c5fdfeea315db024794ec02ed"
+    },
+    "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/47c6cd96499f945985fa022f06e4b20816b1fdb7",
+    "verification": {
+      "payload": null,
+      "reason": "unsigned",
+      "signature": null,
+      "verified": false,
+      "verified_at": null
+    }
+  },
+  "remote_ref": {
+    "node_id": "REF_kwDOTty1_doAI3JlZnMvaGVhZHMvZmVhdHVyZS9jaGFpbi1oaWEtbmF0aXZl",
+    "object": {
+      "sha": "47c6cd96499f945985fa022f06e4b20816b1fdb7",
+      "type": "commit",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/47c6cd96499f945985fa022f06e4b20816b1fdb7"
+    },
+    "ref": "refs/heads/feature/chain-hia-native",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/refs/heads/feature/chain-hia-native"
+  },
+  "repeat_push_performed": false,
+  "schema": "trnm.git-publication-independent-verification.v1",
+  "tree": "aa4c6eae8298697c5fdfeea315db024794ec02ed"
+}

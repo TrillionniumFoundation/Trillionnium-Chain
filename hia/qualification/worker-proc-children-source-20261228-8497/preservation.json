@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "hia/platform/node_integrated_source_v3/publish.py": {
+      "after_sha256": "42e61620cc2a89264f70f34bd5fa4a98b6c0ea628ee4c8b5d342d3e263f32e69",
+      "before_sha256": "a4e87f18e6f655033d6aea2e075dae7e6f9c5e1a9a76fe6977ef007e1c42190f",
+      "modified_ast_items": [
+        "ADDITIONAL",
+        "pipe_upstream",
+        "source_names"
+      ],
+      "preserved_ast_items": [
+        "build"
+      ]
+    },
+    "hia/platform/worker_proc_arm_source_v1/publish.py": {
+      "after_sha256": "06df5b5cf85f075e4fd0771b5d0f56df3ede0039e9a9935a9c7c3040cc7d60b7",
+      "before_sha256": "7af74076f3f280a626b0ab6d146ec48b4fe609e40a8cbd5af2ce60dec8df8c9d",
+      "modified_ast_items": [
+        "FIELD",
+        "build",
+        "check_source_roster",
+        "physical_inputs",
+        "rebind",
+        "verify_existing"
+      ],
+      "preserved_ast_items": [
+        "native_reports",
+        "additional_products",
+        "ARCHIVES",
+        "ENCODINGS",
+        "SOURCE_ROSTERS",
+        "OUTPUTS",
+        "ORDER",
+        "PROFILES",
+        "REPORTS"
+      ]
+    },
+    "hia/platform/worker_proc_source_v1/publish.py": {
+      "after_sha256": "9d38a3408e88587c4609b46c1d8e788f636f7c15d2ae32f45ff8a43c4bf836f7",
+      "before_sha256": "ccac41d5dc6ec911981d854bd44326010d3d4536b539134598da55daba799a75",
+      "modified_ast_items": [
+        "EXTRA",
+        "assemble_retained",
+        "build",
+        "rebound",
+        "snapshot",
+        "verify_existing"
+      ],
+      "preserved_ast_items": [
+        "output_names",
+        "physical_producer",
+        "run_command",
+        "PHYSICAL",
+        "V61"
+      ]
+    }
+  },
+  "comparison_commit": "c27883a1f33f76c5dfde82d4743d051f853a0f67",
+  "result": "PASS",
+  "schema": "trnm.worker-proc-children-source-preservation.v1"
+}

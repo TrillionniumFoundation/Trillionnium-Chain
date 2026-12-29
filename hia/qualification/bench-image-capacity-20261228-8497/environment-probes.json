@@ -1,0 +1,58 @@
+{
+  "schema": "trnm.hia.bench-image-capacity-environment.v1",
+  "source_head": "d48402bf3017f3d683ec403733c221fdede3f6e9",
+  "first_full4_job": "1a2bf844787-49c7-f70c",
+  "first_full4_exit": 1,
+  "unobserved_launch_job": "1a2bf8c9e16-49c7-f927",
+  "unobserved_launch_historical_outcome": "unknown",
+  "unobserved_launch_retirement": "unknown-launch-retirement.json",
+  "second_full4_job": "1a2bf90dfbb-49c7-fa30",
+  "second_full4_exit": 1,
+  "second_full4_native_class_setup": "failed: Native Bench ELF exceeds original filter packing capacity",
+  "second_full4_methods_run": 1,
+  "official_required_method_count": 4,
+  "cargo_inventory": {
+    "cargo_paths": 2274,
+    "git": "git version 2.53.0",
+    "head": "d48402bf3017f3d683ec403733c221fdede3f6e9",
+    "known_cargo_bytes": 105733224,
+    "missing_cargo_blob_count": 0,
+    "missing_cargo_blobs": [],
+    "unique_blob_count": 2216
+  },
+  "no_lazy_fetch_probe": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "bytes": 0,
+    "command": [
+      "git",
+      "archive",
+      "--format=tar",
+      "HEAD",
+      "trillionnium"
+    ],
+    "elapsed_seconds": 1.077,
+    "exit_code": 128,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "process_override_probe": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "bytes": 0,
+    "command": [
+      "git",
+      "archive",
+      "--format=tar",
+      "HEAD",
+      "trillionnium"
+    ],
+    "elapsed_seconds": 0.866,
+    "exit_code": 128,
+    "process_scoped_git_config": {
+      "remote.origin.promisor": "false"
+    },
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "private_git_config_restored_exactly": true,
+  "private_git_config_sha256": "aa0ce622237c0477d149d017d971b7db177c7aef2ddec56225d8acb0e382d5f7",
+  "whole_chain_qualification": false,
+  "worker_runtime_tests": false
+}

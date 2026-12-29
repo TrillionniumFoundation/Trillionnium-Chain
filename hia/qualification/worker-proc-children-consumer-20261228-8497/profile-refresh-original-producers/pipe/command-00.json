@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "-C",
+    "/home/alex/chain-hia-6e614e15bc40-toolchain",
+    "rev-parse",
+    "HEAD"
+  ],
+  "cwd": "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2",
+  "returncode": 0,
+  "stderr": {
+    "bytes": 0,
+    "mode": 420,
+    "path": "/home/alex/chain-proc-children-six-profile-refresh-849732b02e3e-r2/pipe/command-00.stderr.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 41,
+    "mode": 420,
+    "path": "/home/alex/chain-proc-children-six-profile-refresh-849732b02e3e-r2/pipe/command-00.stdout.raw",
+    "sha256": "5fb4f3497f0e7c05a15064dda1f4d8c90369da070cb70bab040b7b9099c6780b"
+  }
+}

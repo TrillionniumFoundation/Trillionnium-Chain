@@ -1,0 +1,44 @@
+error: invalid object 100755 2148e91174f7b80ee88b60a193be8dd2648ec519 for '.githooks/pre-commit'
+setUpClass (hia.tests.test_bench_reader_high_water.BenchReaderHighWater) ... ERROR
+Immediate component error: setUpClass (hia.tests.test_bench_reader_high_water.BenchReaderHighWater)
+Traceback (most recent call last):
+  File "/home/alex/chain-hia-bench-849732-source-r1/hia/tests/test_bench_reader_high_water.py", line 232, in setUpClass
+    cls.image, cls.image_receipt = build(cls.root / "corrected-bound", bind_profile_output=True)
+                                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/chain-hia-bench-849732-source-r1/hia/platform/bench/main_build.py", line 207, in build
+    raise ValueError("Native Bench ELF exceeds original filter packing capacity")
+ValueError: Native Bench ELF exceeds original filter packing capacity
+test_membership_and_conflict_controls (hia.tests.test_bench_reader_high_water.IndependentAccessGraphTests.test_membership_and_conflict_controls) ... ok
+
+======================================================================
+ERROR: setUpClass (hia.tests.test_bench_reader_high_water.BenchReaderHighWater)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alex/chain-hia-bench-849732-source-r1/hia/tests/test_bench_reader_high_water.py", line 232, in setUpClass
+    cls.image, cls.image_receipt = build(cls.root / "corrected-bound", bind_profile_output=True)
+                                   ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/chain-hia-bench-849732-source-r1/hia/platform/bench/main_build.py", line 207, in build
+    raise ValueError("Native Bench ELF exceeds original filter packing capacity")
+ValueError: Native Bench ELF exceeds original filter packing capacity
+
+----------------------------------------------------------------------
+Ran 1 test in 28.817s
+
+FAILED (errors=1)
+Traceback (most recent call last):
+  File "/home/alex/chain-hia-bench-849732-source-r1/hia/tools/bench_corrected_evidence.py", line 430, in <module>
+    main()
+    ~~~~^^
+  File "/home/alex/chain-hia-bench-849732-source-r1/hia/tools/bench_corrected_evidence.py", line 414, in main
+    result = execute_focused(args.capture, args.qualification, args.head, args.run_id,
+                             args.attempt, args.local_focused)
+  File "/home/alex/chain-hia-bench-849732-source-r1/hia/tools/bench_corrected_evidence.py", line 161, in execute_focused
+    need(result.wasSuccessful() and not result.skipped and result.testsRun == len(METHODS)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         and sorted(result.started_tests) == sorted(result.finished_tests) == sorted(METHODS)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         and checkout() == before, "actual focused qualification failed")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/chain-hia-bench-849732-source-r1/hia/tools/bench_corrected_evidence.py", line 64, in need
+    raise ValueError(detail)
+ValueError: actual focused qualification failed

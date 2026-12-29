@@ -1,0 +1,97 @@
+{
+  "complete_original_suites": {
+    "hia/tests/test_node_init_marker_validation_qualification.py": {
+      "bytes": 28847,
+      "sha256": "81acef6749dabef30b161c0bfe350fa06b7954bdcc564e3248a70fc48010b878"
+    },
+    "hia/tests/test_node_init_path_validation_qualification.py": {
+      "bytes": 30238,
+      "sha256": "d5b2baae9b405aaf313bde70254195eae8a0c3ab4df3788ad51e480b9c137baf"
+    }
+  },
+  "evidence": {
+    "hia/qualification/node-current-snapshot-20261228-8497/fixtures/initial-integration-sources.tar.gz": {
+      "bytes": 12894,
+      "sha256": "4365d2fed45e91f4156b8a37e562e820a1169e1c14a980cdc8baf535d3017314"
+    },
+    "hia/qualification/node-current-snapshot-20261228-8497/fixtures/successor-r2.tar.gz": {
+      "bytes": 1118147,
+      "sha256": "e24e999a398d783a193256aee4b3c81f1e1ac9d3343798478cae0ca26ed45c47"
+    },
+    "hia/qualification/node-current-snapshot-20261228-8497/fixtures/successor-r3.tar.gz": {
+      "bytes": 1120455,
+      "sha256": "e049a315a972a3a107f2c6186e88aaded00c643638a38293796e78cc90c3539b"
+    },
+    "hia/qualification/node-current-snapshot-20261228-8497/fixtures/successor-r3/README.md": {
+      "bytes": 3868,
+      "sha256": "5d5c2c1a6ea8d6e0aaa19fec8f047da162d2316eee8813127f383508fe9ae9e7"
+    },
+    "hia/qualification/node-current-snapshot-20261228-8497/fixtures/successor-r3/manifest.json": {
+      "bytes": 5638,
+      "sha256": "274066cb5916f6cdf7acc19f0982fc1b1391e784a7b52fe965835954c0b494bc"
+    },
+    "hia/qualification/node-current-snapshot-20261228-8497/fixtures/successor-r3/revision-r2-to-r3.diff": {
+      "bytes": 3578,
+      "sha256": "01840e5bd7471a76a81e5a2e3a341858aee841a19ccc5b8fd3f5191c73b952cc"
+    },
+    "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/node-fixture-four-e-six-object-hydration.json": {
+      "bytes": 1216,
+      "sha256": "6eeb52d3f8c201cd3890fbfb758fde8ab0577c28570254bcd75412f5c1daaebe"
+    }
+  },
+  "head": "fab5b33ef9aebc5e76d6753523a9bc1364f1d282",
+  "head_unchanged": true,
+  "index_unchanged": true,
+  "native_emission": false,
+  "original_methods_retained": 52,
+  "root": "/home/qian-qi/trnm-root-849732-integration-r1",
+  "schema": "trnm.node-fixture-successor.integration.v1",
+  "source_changes": {
+    "hia/tests/node_init_current_test_fixtures.py": {
+      "after": {
+        "bytes": 44023,
+        "sha256": "244570a8d27bfa35c8d49099672367d37e89398d16b5009873e0b9920b0692f1"
+      },
+      "before": {
+        "bytes": 9794,
+        "sha256": "ffb42b2e0cb5b4b239b0309215c53a63489e207759c584b09e0f164cccafdbc4"
+      },
+      "mode": 420
+    },
+    "hia/tests/test_node_init_current_test_fixtures.py": {
+      "after": {
+        "bytes": 16229,
+        "sha256": "e33aecde404a4bc5fffa85936b9b649bd28f4a92ceec6e30315994b0f3eebcff"
+      },
+      "before": {
+        "bytes": 7492,
+        "sha256": "92649821fc80e7ca2068477d9299c6e8b4c697292d1b3fe5e5da74aa66318f76"
+      },
+      "mode": 420
+    },
+    "hia/tests/test_node_init_marker_validation_qualification.py": {
+      "after": {
+        "bytes": 28904,
+        "sha256": "4c098f73c71e90a440c059a457a3ab593540cc59aa2d1e5063106c500b5d514b"
+      },
+      "before": {
+        "bytes": 28855,
+        "sha256": "f0c39667c7a35f7dfd8dc0e260bbe1fb7eb024b5bdc96ff6e7f99acfc93f5f57"
+      },
+      "mode": 420
+    },
+    "hia/tests/test_node_init_path_validation_qualification.py": {
+      "after": {
+        "bytes": 30072,
+        "sha256": "c35c7bd536288f7e2c26a8bfdeb7d1a7fdde2997a3accf745109b7a434349a46"
+      },
+      "before": {
+        "bytes": 30023,
+        "sha256": "22859a4e0893884cff6ef06058b05f61b9035fcf7ef3e877e7a24cc377073072"
+      },
+      "mode": 420
+    }
+  },
+  "status": "INSTALLED_NOT_INTEGRATION_QUALIFIED",
+  "upstream_fixture_controls_passed": 61
+}

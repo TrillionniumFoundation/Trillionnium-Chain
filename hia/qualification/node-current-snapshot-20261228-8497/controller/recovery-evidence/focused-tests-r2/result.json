@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_node_current_snapshot_qualification"
+  ],
+  "byte_equal_to_unavailable_offline_patch_claimed": false,
+  "files": {
+    "hia/platform/node_current_snapshot_v1/README.md": {
+      "bytes": 6866,
+      "sha256": "13597cc17e9497bc863c6e37dca80b01a3ab44bc9347c28680e7e38589f0d90a"
+    },
+    "hia/platform/node_current_snapshot_v1/qualification_controller.py": {
+      "bytes": 103819,
+      "sha256": "92995e4bb352bee1539d4948e608c80992b3e7c692dc5ee64df36471ea01b696"
+    },
+    "hia/tests/test_node_current_snapshot_qualification.py": {
+      "bytes": 17244,
+      "sha256": "9116c61f7cc2953f9e4cc459a8f9562cf3fee121cb76dd80c67210ecf5dc661d"
+    }
+  },
+  "native_product_execution_completed": false,
+  "returncode": 0,
+  "schema": "trnm.node-controller.focused-refusals.v1",
+  "source": "/home/qq/chain-node-successor-recovery-849732-source-r1",
+  "whole_node_qualified": false
+}

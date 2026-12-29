@@ -1,0 +1,80 @@
+setUpClass (hia.tests.test_bench_reader_high_water.BenchReaderHighWater) ... ERROR
+Immediate component error: setUpClass (hia.tests.test_bench_reader_high_water.BenchReaderHighWater)
+Traceback (most recent call last):
+  File "/home/alex/chain-hia-bench-849732-source-r1/hia/tests/test_bench_reader_high_water.py", line 226, in setUpClass
+    cls.anchor, cls.cli, cls.adapter = cargo_oracle(cls.root, private, target)
+                                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/chain-hia-bench-849732-source-r1/hia/tests/test_bench_reader_high_water.py", line 73, in cargo_oracle
+    tracked = subprocess.check_output(exact, cwd=ROOT, timeout=30)
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2154, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['git', 'archive', '--format=tar', 'HEAD', 'trillionnium']' timed out after 30 seconds
+test_membership_and_conflict_controls (hia.tests.test_bench_reader_high_water.IndependentAccessGraphTests.test_membership_and_conflict_controls) ... ok
+
+======================================================================
+ERROR: setUpClass (hia.tests.test_bench_reader_high_water.BenchReaderHighWater)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alex/chain-hia-bench-849732-source-r1/hia/tests/test_bench_reader_high_water.py", line 226, in setUpClass
+    cls.anchor, cls.cli, cls.adapter = cargo_oracle(cls.root, private, target)
+                                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/chain-hia-bench-849732-source-r1/hia/tests/test_bench_reader_high_water.py", line 73, in cargo_oracle
+    tracked = subprocess.check_output(exact, cwd=ROOT, timeout=30)
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2154, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['git', 'archive', '--format=tar', 'HEAD', 'trillionnium']' timed out after 30 seconds
+
+----------------------------------------------------------------------
+Ran 1 test in 30.012s
+
+FAILED (errors=1)
+Traceback (most recent call last):
+  File "/home/alex/chain-hia-bench-849732-source-r1/hia/tools/bench_corrected_evidence.py", line 430, in <module>
+    main()
+    ~~~~^^
+  File "/home/alex/chain-hia-bench-849732-source-r1/hia/tools/bench_corrected_evidence.py", line 414, in main
+    result = execute_focused(args.capture, args.qualification, args.head, args.run_id,
+                             args.attempt, args.local_focused)
+  File "/home/alex/chain-hia-bench-849732-source-r1/hia/tools/bench_corrected_evidence.py", line 161, in execute_focused
+    need(result.wasSuccessful() and not result.skipped and result.testsRun == len(METHODS)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         and sorted(result.started_tests) == sorted(result.finished_tests) == sorted(METHODS)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         and checkout() == before, "actual focused qualification failed")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/chain-hia-bench-849732-source-r1/hia/tools/bench_corrected_evidence.py", line 64, in need
+    raise ValueError(detail)
+ValueError: actual focused qualification failed
+fatal: early EOF

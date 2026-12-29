@@ -1,0 +1,22 @@
+{
+  "cleanup_26126_object_found": false,
+  "files": {
+    "hia/qualification/node-current-snapshot-20261228-8497/fixtures/history-search/github-path-commits.json": {
+      "bytes": 3486,
+      "sha256": "2a398eeedc4f82e9420ea289974311a0609eca838d3a3efed4d73820fc427b05"
+    },
+    "hia/qualification/node-current-snapshot-20261228-8497/fixtures/history-search/rog-object-search.json": {
+      "bytes": 377,
+      "sha256": "5de27d795d3cc0912ee6c0589ab9f9b3d09ef78042d88a0a907b83f4084ba857"
+    },
+    "hia/qualification/node-current-snapshot-20261228-8497/integration-controls/node-historical-object-hydration.json": {
+      "bytes": 1282,
+      "sha256": "0a95572619b536aba5fd25b757346b8b2d2aa1baf1bc224711d5d5a6399b886c"
+    }
+  },
+  "github_source_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/commits?path=hia%2Fplatform%2Fnode_init_cleanup_v1%2Fqualify.py&sha=feature%2Fchain-hia-native&per_page=100",
+  "historical_pack_import_verified": true,
+  "native_qualification_claim": false,
+  "observed_branch_head": "fab5b33ef9aebc5e76d6753523a9bc1364f1d282",
+  "schema": "trnm.node-historical-inputs.additional-evidence.v1"
+}

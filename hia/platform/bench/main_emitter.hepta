@@ -4,7 +4,7 @@ block entry(payload:readbuf,image:mutbuf,scratch:mutbuf)
   n:usize = buffer.len(payload)
   cap:usize = buffer.len(image)
   zero:usize = const() {"value":0}
-  limit:usize = const() {"value":950272}
+  limit:usize = const() {"value":1043920}
   prefix:usize = const() {"value":4656}
   nonempty:bool = compare.gt(n,zero)
   bounded:bool = compare.le(n,limit)

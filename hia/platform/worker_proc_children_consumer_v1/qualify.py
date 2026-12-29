@@ -33,8 +33,19 @@ ADAPTER_TESTS = tuple(TEST_PREFIX + name for name in (
     "selected_children_keep_expired_deadline_and_utf8_non_retryable",
     "selected_children_match_original_at_the_complete_one_mib_reader_bound",
     "selected_children_real_ordinary_scan_observes_live_unreaped_and_reaped_child",
+    "selected_children_preserve_order_uniqueness_and_error_precedence",
+    "selected_children_preserve_unicode_whitespace",
+    "selected_children_accept_the_complete_original_mebibyte",
+    "selected_children_numeric_error_restarts_the_complete_union",
+    "selected_children_utf8_error_is_not_retryable",
+    "ordinary_children_scan_reads_live_unreaped_and_reaped_children",
+    "ordinary_children_scan_unions_children_from_distinct_tasks",
+    "original_children_reader_bound_and_not_found_precede_native_admission",
+    "ordinary_children_scan_keeps_the_original_expired_deadline",
 ))
 CONVERSION_TEST = "command_runtime_exec::native_proc_children::tests::children_conversion_keeps_typed_errors_through_original_context"
+CONVERSION_TESTS = (CONVERSION_TEST,
+    "command_runtime_exec::native_proc_children::tests::conversion_keeps_standard_errors_visible_through_anyhow_context")
 
 
 
@@ -441,7 +452,7 @@ def extended_profiles(command, cargo):
     }
     cases = [(name.removeprefix("worker-").removesuffix("-candidate"), [name]) for name in profiles]
     cases.append(("all-five", list(profiles)))
-    required = (*ADAPTER_TESTS, CONVERSION_TEST)
+    required = (*ADAPTER_TESTS, *CONVERSION_TESTS)
     for label, names in cases:
         command("coexist-" + label, [cargo, "test", "--locked", "--offline", "-p", "trnm-worker-agent",
                 "--bin", "trnm-worker-agent", "--features", ",".join([FEATURE, *names]), "command_runtime_exec::"],
@@ -450,7 +461,18 @@ def extended_profiles(command, cargo):
     command("coexist-all-five-clippy", [cargo, "clippy", "--locked", "--offline", "-p", "trnm-worker-agent",
             "--all-targets", "--features", ",".join([FEATURE, *profiles]), "--", "-D", "warnings"],
             selected="selfhost", cwd=ROOT / "trillionnium", extra={value: "selfhost" for value in profiles.values()})
-    return {"cases": len(cases), "features": [FEATURE, *profiles], "all_five_strict_clippy": True,
+    six_profiles = {"worker-proc-identity-candidate": "TRNM_WORKER_PROC_IDENTITY_PROFILE", **profiles}
+    additional = [("proc-identity", ["worker-proc-identity-candidate"]), ("all-six", list(six_profiles))]
+    for label, names in additional:
+        command("coexist-" + label, [cargo, "test", "--locked", "--offline", "-p", "trnm-worker-agent",
+                "--bin", "trnm-worker-agent", "--features", ",".join([FEATURE, *names]), "command_runtime_exec::"],
+                selected="selfhost", cwd=ROOT / "trillionnium", required_passed=required,
+                extra={six_profiles[name]: "selfhost" for name in names})
+    command("coexist-all-six-clippy", [cargo, "clippy", "--locked", "--offline", "-p", "trnm-worker-agent",
+            "--all-targets", "--features", ",".join([FEATURE, *six_profiles]), "--", "-D", "warnings"],
+            selected="selfhost", cwd=ROOT / "trillionnium", extra={value: "selfhost" for value in six_profiles.values()})
+    return {"cases": len(cases) + len(additional), "features": [FEATURE, *six_profiles],
+            "all_five_strict_clippy": True, "all_six_strict_clippy": True,
             "v59_owned_process_features_imported": False, "physical_arm64_qualified": False}
 
 
@@ -490,7 +512,7 @@ def run(output, *, target=None, standalone=True, extended=False):
         anyhow = anyhow_inputs(cargo_home); report["anyhow_before"] = anyhow
         command("publication-controls", [sys.executable, "-B", "-m", "unittest", "-v",
                 "hia.tests.test_worker_proc_children_consumer"], timeout=120)
-        unittest_complete(out, "publication-controls", 15)
+        unittest_complete(out, "publication-controls", 16)
         if extended:
             command("coexist-publication-controls", [sys.executable, "-B", "-m", "unittest", "-v",
                     "hia.tests.test_worker_proc_children_coexist"], timeout=120)
@@ -508,7 +530,7 @@ def run(output, *, target=None, standalone=True, extended=False):
             label = "selected" if selected else "default"
             features = ["--features", FEATURE] if selected else []
             profile = "selfhost" if selected else None
-            required = (*ADAPTER_TESTS, CONVERSION_TEST) if selected else ADAPTER_TESTS
+            required = (*ADAPTER_TESTS, *CONVERSION_TESTS) if selected else ADAPTER_TESTS
             command(label + "-tests", [tools["cargo"], "test", "--locked", "--offline", "-p", "trnm-worker-agent",
                     "--all-targets", *features], selected=profile, cwd=ROOT / "trillionnium", required_passed=required)
             command(label + "-clippy", [tools["cargo"], "clippy", "--locked", "--offline", "-p", "trnm-worker-agent",

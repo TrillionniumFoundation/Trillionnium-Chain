@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_bench_emitter_capacity",
+    "scripts.ci.test_bench_oracle_artifacts",
+    "scripts.ci.test_bench_corrected_evidence",
+    "-v"
+  ],
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "elapsed_seconds": 5.305,
+  "exit_code": 0,
+  "full_four_method_qualification": false,
+  "native_case_count": 11,
+  "native_method_count": 2,
+  "schema": "trnm.hia.bench-image-capacity-controls.v1",
+  "stderr_sha256": "10d4a6a14c156824c3ce0d3f4e7d490ce52930705cc35b157bd881790f2d62dc",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "test_count": 20,
+  "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "working_head": "21fec679889e3505e44b7b876f63101969c3d925",
+  "working_source_sha256_after": {
+    ".github/workflows/hia-bench-corrected-evidence.yml": "12278f2f2b1bafaea679e5a34aa1d92815cccda81871d3a0a2d223b5d459f8e9",
+    "hia/platform/bench/main_build.py": "50aa213d6786909c544c0a0d8f24722422831d28bbf65b4a62acb7cd7b25d10e",
+    "hia/platform/bench/main_emitter.hepta": "de5fd364eac0c06eadc832b6366b668cf874430dfa65ecd4aa8441279c778e9d",
+    "hia/tests/test_bench_emitter_capacity.py": "3e3677c43e882463ebb4cc8330ff103ddf53643800896917bdd7d04bc461ffdb"
+  }
+}

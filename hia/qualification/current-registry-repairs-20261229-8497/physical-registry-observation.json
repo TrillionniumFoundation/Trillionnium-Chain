@@ -1,0 +1,198 @@
+{
+  "after": {
+    "active_registry_packages": 157,
+    "elapsed_seconds": 26.459402017000684,
+    "full_source_files": 11350,
+    "locked_registry_packages": 162,
+    "materialized_registry_packages": 162,
+    "receipt": {
+      "bytes": 2471644,
+      "mode": "0644",
+      "path": "/home/qian-qi/c48-849732-registry-successor-evidence-r1/actual-physical-r1/registry-after.json",
+      "sha256": "d90843a969d0d9015fbaff6a1dce917828ef600ba168b1808ae854dd2319ab13"
+    }
+  },
+  "base_head": "47c6cd96499f945985fa022f06e4b20816b1fdb7",
+  "before": {
+    "active_registry_packages": 157,
+    "elapsed_seconds": 28.68068602800122,
+    "full_source_files": 11350,
+    "locked_registry_packages": 162,
+    "materialized_registry_packages": 162,
+    "receipt": {
+      "bytes": 2471644,
+      "mode": "0644",
+      "path": "/home/qian-qi/c48-849732-registry-successor-evidence-r1/actual-physical-r1/registry-before.json",
+      "sha256": "d90843a969d0d9015fbaff6a1dce917828ef600ba168b1808ae854dd2319ab13"
+    }
+  },
+  "cargo_home": "/home/qian-qi/gci48-849732-4-a/cargo-home",
+  "commands": [
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--format-version=1",
+        "--manifest-path",
+        "/home/qian-qi/c48-849732-registry-successor-src-r1/trillionnium/Cargo.toml",
+        "--features",
+        "trnm-pon-node/hia-generation-verify-native,trnm-pon-node/hia-generation-dispatch-native,trnm-pon-node/hia-generation-payment-native,trnm-pon-node/hia-generation-settlement-native"
+      ],
+      "cwd": "/home/qian-qi/c48-849732-registry-successor-src-r1/trillionnium",
+      "elapsed_seconds": 0.12171441600003163,
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 0,
+        "mode": "0644",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 904233,
+        "mode": "0644",
+        "sha256": "45ac027059d254f342feac8c429af97211303a7d887a5d0b5a005170fd2fd7c9"
+      },
+      "timeout_seconds": 180
+    }
+  ],
+  "draft_source_after": {
+    "config/pon/hia-current-cargo-graph-v62.json": {
+      "bytes": 516672,
+      "mode": "0644",
+      "sha256": "7aeec1842999f5ae32d2836e423884dbdf2b181536a77bdd55b7df676843a467"
+    },
+    "hia/qualification/current-cargo-graph-v62/normalized-graphs.json.gz": {
+      "bytes": 522749,
+      "mode": "0644",
+      "sha256": "610729f4bd162bbef68fff3e802d3b3699daa1d41e850a6cf50c0516af92e107"
+    },
+    "scripts/ci/hia_current_cargo_graph_v48.py": {
+      "bytes": 11021,
+      "mode": "0644",
+      "sha256": "1065a5e4b23c3dbbcd7048aeb6b28a9aebfcfef6f8c4d8f189f905739468b95c"
+    },
+    "scripts/ci/hia_current_execution_scope_current_v48.py": {
+      "bytes": 6202,
+      "mode": "0644",
+      "sha256": "2afd3085dd8980af3a707ee867cf2292c893f7ef4dce8f24ab48b4a22fc91039"
+    },
+    "scripts/ci/hia_current_execution_scope_v48.py": {
+      "bytes": 27624,
+      "mode": "0644",
+      "sha256": "bb073df83a4fa95f7627d9668a602612910fe31dcee0561e5ef069734f08e65c"
+    },
+    "scripts/ci/hia_exact_ci_graph_v62.py": {
+      "bytes": 41643,
+      "mode": "0644",
+      "sha256": "e310ce9bf21517408499ee5a11968fed29b095368ef5162cbc1c457bea11937e"
+    },
+    "scripts/ci/hia_registry_source_snapshot.py": {
+      "bytes": 11631,
+      "mode": "0644",
+      "sha256": "e73cca2a099a8ae4b2738007131c2a6d1bf16e3604aca58d60d439495174a269"
+    },
+    "scripts/ci/hia_registry_source_snapshot_current_v48.py": {
+      "bytes": 13799,
+      "mode": "0644",
+      "sha256": "a319b1b080405c043f720b86964795a83f82b0165257a1984d4c35137e393b9b"
+    },
+    "scripts/ci/join_generation_current_consumers_v48.py": {
+      "bytes": 49171,
+      "mode": "0644",
+      "sha256": "3d983e08e79606a3d93be12910f7e93af309e1f158ca2f30c65f4b18c6e6cc8d"
+    },
+    "scripts/ci/run_generation_current_consumers_v48.py": {
+      "bytes": 68538,
+      "mode": "0644",
+      "sha256": "825fa42f002ce290bd27add24eed76841bcef14edd46c127db0b92dbd6e70adf"
+    },
+    "scripts/ci/test_hia_registry_source_snapshot_current_v48.py": {
+      "bytes": 15158,
+      "mode": "0644",
+      "sha256": "ddd0640ff59a72beff42444c3949849f3a13c3be8f32ae2de8afc74fb410aa93"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "mode": "0644",
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    }
+  },
+  "draft_source_before": {
+    "config/pon/hia-current-cargo-graph-v62.json": {
+      "bytes": 516672,
+      "mode": "0644",
+      "sha256": "7aeec1842999f5ae32d2836e423884dbdf2b181536a77bdd55b7df676843a467"
+    },
+    "hia/qualification/current-cargo-graph-v62/normalized-graphs.json.gz": {
+      "bytes": 522749,
+      "mode": "0644",
+      "sha256": "610729f4bd162bbef68fff3e802d3b3699daa1d41e850a6cf50c0516af92e107"
+    },
+    "scripts/ci/hia_current_cargo_graph_v48.py": {
+      "bytes": 11021,
+      "mode": "0644",
+      "sha256": "1065a5e4b23c3dbbcd7048aeb6b28a9aebfcfef6f8c4d8f189f905739468b95c"
+    },
+    "scripts/ci/hia_current_execution_scope_current_v48.py": {
+      "bytes": 6202,
+      "mode": "0644",
+      "sha256": "2afd3085dd8980af3a707ee867cf2292c893f7ef4dce8f24ab48b4a22fc91039"
+    },
+    "scripts/ci/hia_current_execution_scope_v48.py": {
+      "bytes": 27624,
+      "mode": "0644",
+      "sha256": "bb073df83a4fa95f7627d9668a602612910fe31dcee0561e5ef069734f08e65c"
+    },
+    "scripts/ci/hia_exact_ci_graph_v62.py": {
+      "bytes": 41643,
+      "mode": "0644",
+      "sha256": "e310ce9bf21517408499ee5a11968fed29b095368ef5162cbc1c457bea11937e"
+    },
+    "scripts/ci/hia_registry_source_snapshot.py": {
+      "bytes": 11631,
+      "mode": "0644",
+      "sha256": "e73cca2a099a8ae4b2738007131c2a6d1bf16e3604aca58d60d439495174a269"
+    },
+    "scripts/ci/hia_registry_source_snapshot_current_v48.py": {
+      "bytes": 13799,
+      "mode": "0644",
+      "sha256": "a319b1b080405c043f720b86964795a83f82b0165257a1984d4c35137e393b9b"
+    },
+    "scripts/ci/join_generation_current_consumers_v48.py": {
+      "bytes": 49171,
+      "mode": "0644",
+      "sha256": "3d983e08e79606a3d93be12910f7e93af309e1f158ca2f30c65f4b18c6e6cc8d"
+    },
+    "scripts/ci/run_generation_current_consumers_v48.py": {
+      "bytes": 68538,
+      "mode": "0644",
+      "sha256": "825fa42f002ce290bd27add24eed76841bcef14edd46c127db0b92dbd6e70adf"
+    },
+    "scripts/ci/test_hia_registry_source_snapshot_current_v48.py": {
+      "bytes": 15158,
+      "mode": "0644",
+      "sha256": "ddd0640ff59a72beff42444c3949849f3a13c3be8f32ae2de8afc74fb410aa93"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "mode": "0644",
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    }
+  },
+  "draft_source_interval_unchanged": true,
+  "exact_committed_current_qualified": false,
+  "join_domain": {
+    "bytes": 2429376,
+    "elapsed_seconds": 11.780441765000432,
+    "mode": "0644",
+    "path": "/home/qian-qi/c48-849732-registry-successor-evidence-r1/actual-physical-r1/joined-registry-domain.json",
+    "sha256": "5b57f605a8d68a762bee98112cc3b577d70555f0daf0d5b11c6da15a7526b25a"
+  },
+  "native_executed": false,
+  "registry_interval_unchanged": true,
+  "root": "/home/qian-qi/c48-849732-registry-successor-src-r1",
+  "schema": "trnm.current-v48-registry-successor.physical-control.v1",
+  "source_controls_are_native_qualification": false,
+  "status": "PASS_CURRENT_162_PHYSICAL_ARCHIVE_SOURCE_INTERVAL_AND_JOIN_DOMAIN"
+}

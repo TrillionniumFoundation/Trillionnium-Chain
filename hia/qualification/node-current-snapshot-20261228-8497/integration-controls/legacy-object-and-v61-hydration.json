@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "standard_pack_sha256": "2f77385d16f4f41b6d8337814a44b62f63f6542bac8fbe2d68cb432173388a4c",
+  "original_source_contract": {
+    "schema": "trnm.worker-proc-children-source-chain.v1",
+    "children_predecessor_commit": "c27883a1f33f76c5dfde82d4743d051f853a0f67",
+    "children_predecessor_tree": "42bd9e0f56f2ca832bf68b1794f1e4f9a5a28e50",
+    "historical_source_parent_commit": "350b9d52cbe33ebdfe728065b0b261e37e7850a3",
+    "historical_source_parent_tree": "a99e011b83f73024c5cde2a7d7b5837afddc0ecd",
+    "children_contract": {
+      "path": "hia/platform/worker_proc_children_source_v1/source-transition.json",
+      "bytes": 3919,
+      "sha256": "08a7b71706a616542b65e138c448489ee2db1bd7ccf25467f16ed5db47392a87"
+    },
+    "identity_contract": {
+      "bytes": 5972,
+      "path": "hia/platform/worker_proc_source_v1/source-transition.json",
+      "sha256": "61f632e3f372e32f141071b0c48054aa870e7443b5f649b6dc78a3a5964ab911"
+    },
+    "identity_validator": {
+      "bytes": 6602,
+      "path": "hia/platform/worker_proc_source_v1/source_history.py",
+      "sha256": "cedca080b95ebae613b30276c5ad055c376419eaa6d407e008ba03779c891068"
+    },
+    "inverse_order": [
+      "children-to-identity",
+      "identity-to-retained-owner"
+    ],
+    "original_identity_contract_changed": false,
+    "historical_results_used_as_current_qualification": false
+  },
+  "materialized_unchanged_current_v61_inputs": [
+    {
+      "path": "hia/qualification/current-cargo-graph-v61/README.md",
+      "git_blob": "8548b3368e20a8ea969da2bca084eda782944377",
+      "bytes": 17809,
+      "sha256": "29e21e8cc7990ebf89e9d8e54718075ac935fa0fe35681f20d8dac9c688ba281",
+      "mode": 420
+    },
+    {
+      "path": "hia/qualification/current-cargo-graph-v61/historical-v60-dispatcher.yml",
+      "git_blob": "b6ab9cd14f72a6e062302a26924ffcb371d1eeb5",
+      "bytes": 4515,
+      "sha256": "d7f7302144ed2bba083dc8534cfb51efdb25fe38b92475e7e3c3ddeddcc38722",
+      "mode": 420
+    },
+    {
+      "path": "hia/qualification/current-cargo-graph-v61/normalized-graphs.json.gz",
+      "git_blob": "e35b56a359e46b5c97239a2563c1776a52b13af6",
+      "bytes": 522696,
+      "sha256": "6584deaf4db697feeb0d95fa46b7a068be1ab525e4ecbac4d53461ed02bf2abd",
+      "mode": 420
+    }
+  ],
+  "git_index_and_head_unchanged": true,
+  "full_repository_fsck_claimed": false
+}

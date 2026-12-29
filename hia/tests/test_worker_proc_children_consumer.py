@@ -38,7 +38,7 @@ class OrdinaryProcPublication(unittest.TestCase):
             yield root
 
     def test_actual_publication_has_the_complete_machine_archive_and_sources(self):
-        self.assertEqual(len(p.SOURCES), 36)
+        self.assertEqual(len(p.SOURCES), 37)
         self.assertEqual(tuple(self.before["sources"]), p.SOURCES)
         self.assertEqual(p.inspect_archive(self.archive), self.before["native"])
         self.assertEqual(p.identity(self.archive), p.ARCHIVE)
@@ -47,6 +47,24 @@ class OrdinaryProcPublication(unittest.TestCase):
         self.assertEqual(p.manifest_bytes(self.before["sources"], self.archive), self.files[p.NATIVE + p.MANIFEST])
         with self.fixture() as root:
             self.assertEqual(p.verify_existing(root), self.before)
+
+    def test_original_scan_retry_deadline_and_pidfd_ownership_are_byte_bound(self):
+        raw = self.files[p.CALLER]
+        self.assertEqual(p.caller_contract(raw), {
+            "original_child_scan_sha256": p.CHILD_SCAN_SHA256,
+            "original_ownership_sha256": p.OWNERSHIP_SHA256})
+        changes = (
+            (b"children.extend(super::super::native_proc_children::parse(&bytes)?);", b"children.clear();"),
+            (b"changed_tasks = true;", b"changed_tasks = false;"),
+            (b"let (children, changed_tasks) = child_ids(deadline)?;", b"let (children, changed_tasks) = child_ids(Instant::now())?;"),
+            (b"error.downcast_ref::<std::num::ParseIntError>().is_some()", b"false"),
+            (b"identity(before.pid)? == Some(before)", b"true"),
+        )
+        for old, new in changes:
+            self.assertEqual(raw.count(old), 1)
+            with self.subTest(mutation=old), self.assertRaises(ValueError):
+                p.caller_contract(raw.replace(old, new))
+
 
     def test_loader_roster_refuses_missing_extra_reordered_and_nonliteral_inputs(self):
         raw = self.files[p.LOADER]

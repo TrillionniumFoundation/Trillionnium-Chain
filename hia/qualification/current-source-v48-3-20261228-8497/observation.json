@@ -1,0 +1,121 @@
+{
+  "schema": "trnm.current-source-v48.3.observation.v1",
+  "base": "4229fe6c84ea6d956cb37425062fd5313daf7d1c",
+  "sources": {
+    "scripts/ci/hia_current_execution_scope_v48.py": {
+      "bytes": 27624,
+      "sha256": "bb073df83a4fa95f7627d9668a602612910fe31dcee0561e5ef069734f08e65c"
+    },
+    "scripts/ci/test_hia_current_execution_scope_v48.py": {
+      "bytes": 45386,
+      "sha256": "d5413f3e8bcec69c22a87d3f22fe226c0e3c80cfd3d5420e61b793a371595510"
+    },
+    "scripts/ci/hia_current_execution_scope_v48.json": {
+      "bytes": 32614,
+      "sha256": "8b1d8c5ad16e496daecba1289eb369678a6648e04c69b6597ad977edcf437509"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2366,
+      "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 5359,
+      "sha256": "218c690ce4c93ae1e28fd1d97e1f069315540394a164cceadc26b53081f11ea3"
+    }
+  },
+  "source_interval_unchanged": true,
+  "runs": [
+    {
+      "suite": "test_hia_current_execution_scope_v48",
+      "exit_code": 0,
+      "seconds": 21.573386339001445
+    },
+    {
+      "suite": "test_hia_current_profiles_v42",
+      "exit_code": 0,
+      "seconds": 4.107073956001841
+    },
+    {
+      "suite": "test_hia_workflow_source_scope_v42",
+      "exit_code": 0,
+      "seconds": 7.977760375000798
+    }
+  ],
+  "original_v48_methods": [
+    "ActualSourceScope.test_actual_source_declares_all_four_common_components_without_qualification",
+    "ActualSourceScope.test_all_common_recovery_checkpoint_readback_and_boundary_tests_remain_required",
+    "ActualSourceScope.test_all_current_entrypoints_and_plain_profile_helpers_are_source_bound",
+    "ActualSourceScope.test_cargo_authority_feature_axes_and_all_contexts_are_unchanged",
+    "ActualSourceScope.test_current_node_and_registry_authority_extends_but_does_not_relabel_v48",
+    "ActualSourceScope.test_current_source_transition_refuses_unknown_or_unbound_authority",
+    "ActualSourceScope.test_every_previous_execution_authority_has_its_unchanged_bytes",
+    "ActualSourceScope.test_ignored_renamed_and_missing_real_test_declarations_are_refused",
+    "ActualSourceScope.test_incomplete_aliased_or_relabelled_routing_history_is_refused",
+    "ActualSourceScope.test_old_scope_missing_fields_and_boolean_coercions_are_refused",
+    "ActualSourceScope.test_omitted_or_changed_source_cannot_be_relabelled_as_current",
+    "ActualSourceScope.test_retained_adapters_resolve_current_scope_api_and_keep_separate_success",
+    "ActualSourceScope.test_retained_v45_authority_still_refuses_the_new_recovery_source",
+    "ActualSourceScope.test_unfrozen_authority_and_changed_document_are_refused",
+    "ActualSourceScope.test_v47_production_authority_and_every_historical_route_remain_exact",
+    "RecoveryCaseStreamReplay.test_all_3922_oracle_rows_are_replayed_without_claiming_execution",
+    "RecoveryCaseStreamReplay.test_coherently_rehashed_wrong_digest_case_count_order_and_extent_are_refused",
+    "RecoveryCaseStreamReplay.test_duplicate_fields_nonfinite_values_and_stale_raw_identities_are_refused",
+    "RecoveryDigestAdmission.test_actual_boundary_execution_and_both_recovery_entries_are_mandatory",
+    "RecoveryDigestAdmission.test_all_four_archive_artifacts_include_the_unmodified_receipt_bytes",
+    "RecoveryDigestAdmission.test_archive_cannot_omit_import_sources_or_repeat_refusal_controls",
+    "RecoveryDigestAdmission.test_build_and_machine_readback_cannot_be_relabelled_or_omitted",
+    "RecoveryDigestAdmission.test_exact_role_case_counts_and_complete_source_maps_are_mandatory",
+    "RecoveryDigestAdmission.test_partial_historical_and_overclaimed_component_metadata_is_refused",
+    "RequiredCommonExecution.test_component_success_needs_exact_current_schema_cases_and_true_interval_flags",
+    "RequiredCommonExecution.test_default_has_no_common_entries_and_each_selected_context_has_all_four",
+    "RequiredCommonExecution.test_join_rejects_old_v45_report_scope_status_and_overclaimed_flags",
+    "RequiredCommonExecution.test_missing_or_partial_common_elf_readback_cannot_complete_any_native_context",
+    "RequiredCommonExecution.test_original_profiles_unfiltered_commands_and_dep_info_reader_remain_exact",
+    "RequiredCommonExecution.test_partial_and_context_observations_never_claim_full_scope"
+  ],
+  "current_v48_methods": [
+    "ActualSourceScope.test_actual_source_declares_all_four_common_components_without_qualification",
+    "ActualSourceScope.test_all_common_recovery_checkpoint_readback_and_boundary_tests_remain_required",
+    "ActualSourceScope.test_all_current_entrypoints_and_plain_profile_helpers_are_source_bound",
+    "ActualSourceScope.test_cargo_authority_feature_axes_and_all_contexts_are_unchanged",
+    "ActualSourceScope.test_current_node_and_registry_authority_extends_but_does_not_relabel_v48",
+    "ActualSourceScope.test_current_source_transition_refuses_unknown_or_unbound_authority",
+    "ActualSourceScope.test_every_previous_execution_authority_has_its_unchanged_bytes",
+    "ActualSourceScope.test_ignored_renamed_and_missing_real_test_declarations_are_refused",
+    "ActualSourceScope.test_incomplete_aliased_or_relabelled_routing_history_is_refused",
+    "ActualSourceScope.test_old_scope_missing_fields_and_boolean_coercions_are_refused",
+    "ActualSourceScope.test_omitted_or_changed_source_cannot_be_relabelled_as_current",
+    "ActualSourceScope.test_retained_adapters_resolve_current_scope_api_and_keep_separate_success",
+    "ActualSourceScope.test_retained_v45_authority_still_refuses_the_new_recovery_source",
+    "ActualSourceScope.test_unfrozen_authority_and_changed_document_are_refused",
+    "ActualSourceScope.test_v47_production_authority_and_every_historical_route_remain_exact",
+    "CurrentLockSuccessorTests.test_actual_current_lock_recovers_both_exact_committed_predecessors",
+    "CurrentLockSuccessorTests.test_capture_rechecks_lock_lineage_even_when_the_source_snapshot_matches_a_mutant",
+    "CurrentLockSuccessorTests.test_changed_lock_cannot_be_admitted_by_a_coherently_rehashed_current_pin",
+    "CurrentLockSuccessorTests.test_complete_prior_transition_is_immutable_and_cannot_select_current_execution",
+    "CurrentLockSuccessorTests.test_manifest_inverse_rejects_coherent_pin_changes_and_missing_insertions",
+    "CurrentLockSuccessorTests.test_workspace_and_node_manifests_recover_complete_original_bytes",
+    "RecoveryCaseStreamReplay.test_all_3922_oracle_rows_are_replayed_without_claiming_execution",
+    "RecoveryCaseStreamReplay.test_coherently_rehashed_wrong_digest_case_count_order_and_extent_are_refused",
+    "RecoveryCaseStreamReplay.test_duplicate_fields_nonfinite_values_and_stale_raw_identities_are_refused",
+    "RecoveryDigestAdmission.test_actual_boundary_execution_and_both_recovery_entries_are_mandatory",
+    "RecoveryDigestAdmission.test_all_four_archive_artifacts_include_the_unmodified_receipt_bytes",
+    "RecoveryDigestAdmission.test_archive_cannot_omit_import_sources_or_repeat_refusal_controls",
+    "RecoveryDigestAdmission.test_build_and_machine_readback_cannot_be_relabelled_or_omitted",
+    "RecoveryDigestAdmission.test_exact_role_case_counts_and_complete_source_maps_are_mandatory",
+    "RecoveryDigestAdmission.test_partial_historical_and_overclaimed_component_metadata_is_refused",
+    "RequiredCommonExecution.test_component_success_needs_exact_current_schema_cases_and_true_interval_flags",
+    "RequiredCommonExecution.test_default_has_no_common_entries_and_each_selected_context_has_all_four",
+    "RequiredCommonExecution.test_join_rejects_old_v45_report_scope_status_and_overclaimed_flags",
+    "RequiredCommonExecution.test_missing_or_partial_common_elf_readback_cannot_complete_any_native_context",
+    "RequiredCommonExecution.test_original_profiles_unfiltered_commands_and_dep_info_reader_remain_exact",
+    "RequiredCommonExecution.test_partial_and_context_observations_never_claim_full_scope"
+  ],
+  "historical_native_execution_relabelled": false,
+  "whole_chain_native": false,
+  "production_activation": false
+}

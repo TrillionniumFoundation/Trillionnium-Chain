@@ -1,0 +1,49 @@
+{
+  "candidate_control_methods": 16,
+  "candidate_controls_real_metadata_commands": 8,
+  "candidate_errors": 0,
+  "candidate_failures": 0,
+  "candidate_skips": 0,
+  "exact_committed_current_qualified": false,
+  "generation_source_commit": "fab5b33ef9aebc5e76d6753523a9bc1364f1d282",
+  "genuine_generation_metadata_commands": 8,
+  "historical_commit": "56eb81595334cead1980e5efc7a1370cd2175728",
+  "historical_results_relabelled_current": false,
+  "historical_tree": "1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6",
+  "native_contexts_executed": 0,
+  "native_execution_qualified": false,
+  "old_v42_authority_changed": false,
+  "old_v58_authority_changed": false,
+  "old_v61_authority_changed": false,
+  "original_execution_denominators": {
+    "cargo_authorities": 8,
+    "feature_axes": 4,
+    "production_inputs": 69,
+    "unique_contexts": 31
+  },
+  "production_activation": false,
+  "schema": "trnm.v62-current-v48-delivery-scope.v1",
+  "selected_import_policies": {
+    "added": 17,
+    "changed": 2,
+    "unchanged": 47
+  },
+  "source_control_method_count": 264,
+  "source_control_methods": {
+    "current-consumer-controls": 39,
+    "current-execution-scope-controls": 36,
+    "current-graph-documents": 90,
+    "current-input-scope-controls": 13,
+    "current-join-controls": 36,
+    "current-observation-controls": 16,
+    "node-observation-controls": 5,
+    "observer-input-controls": 5,
+    "registry-source-controls": 15,
+    "v61-history-controls": 9
+  },
+  "source_documents": 34,
+  "source_readmes": 24,
+  "source_selected_imports": 66,
+  "source_target_paths": 482,
+  "whole_chain_native": false
+}

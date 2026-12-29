@@ -1,0 +1,168 @@
+{
+  "after": {
+    "hia/platform/worker_proc_arm_source_v1/CONTRACT.md": {
+      "bytes": 12878,
+      "mode": 420,
+      "sha256": "e715a7539cebd3ca9653c415e454a34592538aea551c464fe736bd092881ae3f"
+    },
+    "hia/platform/worker_proc_arm_source_v1/publish.py": {
+      "bytes": 75796,
+      "mode": 420,
+      "sha256": "2059f8ea0a33ef87cfd56d41758a23a51848961eb0d10d11669f6213028f8b64"
+    },
+    "hia/tests/test_worker_proc_arm_source_publication.py": {
+      "bytes": 28058,
+      "mode": 420,
+      "sha256": "b7bdc6ef6f7fdf5aabf22918e1250d5e5284efd84eda8000ddbcfb1873f82233"
+    },
+    "scripts/ci/hia_current_execution_scope_current_v48.py": {
+      "bytes": 6073,
+      "mode": 420,
+      "sha256": "afca1d3fbf3cb7c7e1fff3ab35a76e87222309b3be06088b444a78912039a0a8"
+    },
+    "scripts/ci/hia_current_graph_compat_current_v48.py": {
+      "bytes": 6336,
+      "mode": 420,
+      "sha256": "5d86180ea9dadb9ee3c65dd5cafc883e7d147b87f2d4d9840e31ef0b5288c589"
+    },
+    "scripts/ci/hia_exact_ci_inputs_current_v48.py": {
+      "bytes": 23742,
+      "mode": 420,
+      "sha256": "eaa0a826b5ff03c8dc0837006cfa0c2900e23d077f4098bb4ab74ca76750bccf"
+    },
+    "scripts/ci/test_hia_current_execution_scope_current_v48.py": {
+      "bytes": 13032,
+      "mode": 420,
+      "sha256": "8816fb2afb42f27d8d29faba2dcf8fb01db52189526c7e4ff8f2ad1adf04b1bf"
+    },
+    "scripts/ci/test_hia_exact_ci_inputs_current_v48.py": {
+      "bytes": 19305,
+      "mode": 420,
+      "sha256": "8af58f8253ec9054f59a902eceba90ec2bf6f575ccf222b708db62caeb779258"
+    }
+  },
+  "before": {
+    "hia/platform/worker_proc_arm_source_v1/CONTRACT.md": {
+      "bytes": 12878,
+      "mode": 384,
+      "sha256": "e715a7539cebd3ca9653c415e454a34592538aea551c464fe736bd092881ae3f"
+    },
+    "hia/platform/worker_proc_arm_source_v1/publish.py": {
+      "bytes": 75796,
+      "mode": 384,
+      "sha256": "2059f8ea0a33ef87cfd56d41758a23a51848961eb0d10d11669f6213028f8b64"
+    },
+    "hia/tests/test_worker_proc_arm_source_publication.py": {
+      "bytes": 28058,
+      "mode": 384,
+      "sha256": "b7bdc6ef6f7fdf5aabf22918e1250d5e5284efd84eda8000ddbcfb1873f82233"
+    },
+    "scripts/ci/hia_current_execution_scope_current_v48.py": {
+      "bytes": 6073,
+      "mode": 384,
+      "sha256": "afca1d3fbf3cb7c7e1fff3ab35a76e87222309b3be06088b444a78912039a0a8"
+    },
+    "scripts/ci/hia_current_graph_compat_current_v48.py": {
+      "bytes": 6336,
+      "mode": 384,
+      "sha256": "5d86180ea9dadb9ee3c65dd5cafc883e7d147b87f2d4d9840e31ef0b5288c589"
+    },
+    "scripts/ci/hia_exact_ci_inputs_current_v48.py": {
+      "bytes": 23742,
+      "mode": 384,
+      "sha256": "eaa0a826b5ff03c8dc0837006cfa0c2900e23d077f4098bb4ab74ca76750bccf"
+    },
+    "scripts/ci/test_hia_current_execution_scope_current_v48.py": {
+      "bytes": 13032,
+      "mode": 384,
+      "sha256": "8816fb2afb42f27d8d29faba2dcf8fb01db52189526c7e4ff8f2ad1adf04b1bf"
+    },
+    "scripts/ci/test_hia_exact_ci_inputs_current_v48.py": {
+      "bytes": 19305,
+      "mode": 384,
+      "sha256": "8af58f8253ec9054f59a902eceba90ec2bf6f575ccf222b708db62caeb779258"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "returncode": 0
+    }
+  ],
+  "native_executed": false,
+  "paths": [
+    "hia/platform/worker_proc_arm_source_v1/CONTRACT.md",
+    "hia/platform/worker_proc_arm_source_v1/publish.py",
+    "hia/tests/test_worker_proc_arm_source_publication.py",
+    "scripts/ci/hia_current_execution_scope_current_v48.py",
+    "scripts/ci/hia_current_graph_compat_current_v48.py",
+    "scripts/ci/hia_exact_ci_inputs_current_v48.py",
+    "scripts/ci/test_hia_current_execution_scope_current_v48.py",
+    "scripts/ci/test_hia_exact_ci_inputs_current_v48.py"
+  ],
+  "prior_failure": "current-source-fixes-integration-r1/result.json",
+  "status": "PASS_PATCH_INTEGRATION_SOURCE_ONLY"
+}

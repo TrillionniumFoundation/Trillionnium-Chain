@@ -1,0 +1,6 @@
+
+thread 'main' (818836) panicked at crates/trnm-worker-agent/build_worker_proc_children.rs:218:9:
+assertion `left == right` failed: Worker proc children qualified archive identity changed
+  left: "a38a8de5e95f5f968c961348127a0342f330a87703c86cfb629f6df7b9af0a46"
+ right: "6ac2935e5cd07495d191b5299415db355dc1ca2c754c15a731da3ec067be04a5"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

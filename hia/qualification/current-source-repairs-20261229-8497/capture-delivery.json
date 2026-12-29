@@ -1,0 +1,58 @@
+{
+  "actual_clean_source_capture_executed": false,
+  "base_head": "b091e382c284f463fc8ba6d06188d8e619464af8",
+  "evidence": "/home/qian-qi/c48-849732-reader-capture-controls-r2/result.json",
+  "files": [
+    {
+      "bytes": 6073,
+      "git_mode": "100644",
+      "path": "scripts/ci/hia_current_execution_scope_current_v48.py",
+      "sha256": "afca1d3fbf3cb7c7e1fff3ab35a76e87222309b3be06088b444a78912039a0a8"
+    },
+    {
+      "bytes": 6336,
+      "git_mode": "100644",
+      "path": "scripts/ci/hia_current_graph_compat_current_v48.py",
+      "sha256": "5d86180ea9dadb9ee3c65dd5cafc883e7d147b87f2d4d9840e31ef0b5288c589"
+    },
+    {
+      "bytes": 23742,
+      "git_mode": "100644",
+      "path": "scripts/ci/hia_exact_ci_inputs_current_v48.py",
+      "sha256": "eaa0a826b5ff03c8dc0837006cfa0c2900e23d077f4098bb4ab74ca76750bccf"
+    },
+    {
+      "bytes": 13032,
+      "git_mode": "100644",
+      "path": "scripts/ci/test_hia_current_execution_scope_current_v48.py",
+      "sha256": "8816fb2afb42f27d8d29faba2dcf8fb01db52189526c7e4ff8f2ad1adf04b1bf"
+    },
+    {
+      "bytes": 19305,
+      "git_mode": "100644",
+      "path": "scripts/ci/test_hia_exact_ci_inputs_current_v48.py",
+      "sha256": "8af58f8253ec9054f59a902eceba90ec2bf6f575ccf222b708db62caeb779258"
+    }
+  ],
+  "native_contexts_executed": 0,
+  "patch": {
+    "bytes": 28311,
+    "path": "/home/qian-qi/c48-849732-reader-capture-delivery-r1/reader-capture.patch",
+    "sha256": "9fcb560b4e475e37364b168791b7cf616393c3d56f3e9d89e9a5e41f9616303c"
+  },
+  "post_commit_actual_command": [
+    "python3",
+    "-B",
+    "scripts/ci/test_hia_exact_ci_inputs_current_v48.py",
+    "--actual-capture",
+    "-v"
+  ],
+  "preserved_first_controls_failure": "/home/qian-qi/c48-849732-reader-capture-controls-r1",
+  "schema": "trnm.current-v48-reader-capture-delivery.v1",
+  "source": "/home/qian-qi/c48-849732-reader-capture-src-r1",
+  "source_zip": {
+    "bytes": 20847,
+    "path": "/home/qian-qi/c48-849732-reader-capture-delivery-r1/reader-capture-files.zip",
+    "sha256": "e7cc5b564381a6ef92c82ae43e5798ff38a36b2452858aaa4cb5a034287484bb"
+  }
+}

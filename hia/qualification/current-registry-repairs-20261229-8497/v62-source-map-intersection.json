@@ -1,0 +1,28 @@
+{
+  "authority": "config/pon/hia-current-cargo-graph-v62.json",
+  "authority_identity": {
+    "bytes": 516672,
+    "git_blob": "97a68f950c9dc351c483be7dc29ee23fcf8e105c",
+    "sha256": "7aeec1842999f5ae32d2836e423884dbdf2b181536a77bdd55b7df676843a467"
+  },
+  "intersection": [],
+  "reviewed_paths": [
+    "config/pon/pq-cross-branch-corpus-v1.json",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "hia/tests/test_worker_proc_arm_source_publication.py",
+    "scripts/ci/hia_current_cargo_graph_v48.py",
+    "scripts/ci/hia_current_execution_scope_current_v48.py",
+    "scripts/ci/hia_registry_source_snapshot_current_v48.py",
+    "scripts/ci/join_generation_current_consumers_v48.py",
+    "scripts/ci/run_generation_current_consumers_v48.py",
+    "scripts/ci/test_hia_registry_source_snapshot_current_v48.py"
+  ],
+  "source_map_groups": {
+    "documents": 34,
+    "extra": 66,
+    "readmes": 24,
+    "targets": 482
+  },
+  "status": "PASS",
+  "unique_inputs": 606
+}

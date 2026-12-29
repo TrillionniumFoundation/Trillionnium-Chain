@@ -1,0 +1,440 @@
+{
+  "current_registry": {
+    "bytes": 404347,
+    "mode": 420,
+    "sha256": "7483a7b75133ab3a256652685928c9d780d8fbc81c06ea6e4af83f103113f4a8"
+  },
+  "current_sources": {
+    "hia/platform/node_current_snapshot_v1/README.md": {
+      "bytes": 6866,
+      "mode": 420,
+      "sha256": "13597cc17e9497bc863c6e37dca80b01a3ab44bc9347c28680e7e38589f0d90a"
+    },
+    "hia/platform/node_current_snapshot_v1/qualification_controller.py": {
+      "bytes": 103847,
+      "mode": 420,
+      "sha256": "9279764b6f3bcd4f9acb7ff2dabb80025ae27cb788c550784e8285bd48463cd5"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md": {
+      "bytes": 7851,
+      "mode": 420,
+      "sha256": "d42990918ada238a4dcbcc49951abbf179eb7f20f5fe7144f5ef09cbadf09d4e"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/binding.rs": {
+      "bytes": 3671,
+      "mode": 420,
+      "sha256": "131d3784ce78cfe8e15f3413ff1b87f2cecbcf53133667fc93d6d080338f351d"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/coexist.py": {
+      "bytes": 23175,
+      "mode": 420,
+      "sha256": "a5c31f36e2ecd07c15d550e321e8431d23384cec57bfc84a6a586a9b51317c96"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/publish.py": {
+      "bytes": 19165,
+      "mode": 420,
+      "sha256": "5c4e63fd2aa062723eb2686af4d4eb297798874b3ed7c999fa10ab93698c56bb"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/qualify.py": {
+      "bytes": 36146,
+      "mode": 420,
+      "sha256": "1f00ddcb91b3d27cd66660348c67018bb5d374d47ad50cecb2194eebbce0261e"
+    },
+    "hia/platform/worker_proc_children_source_v1/CONTRACT.md": {
+      "bytes": 4577,
+      "mode": 420,
+      "sha256": "63adb5900ce7a6968630311307cdf79320176ac57cde8b165857a3e21ee53c1b"
+    },
+    "hia/platform/worker_proc_children_source_v1/arm-source-additions.json": {
+      "bytes": 18106,
+      "mode": 420,
+      "sha256": "dbf59d1416a57a60cd271e97042460251da9ed553fddba5feb5a4816aa6ad961"
+    },
+    "hia/platform/worker_proc_children_source_v1/source-transition.json": {
+      "bytes": 3919,
+      "mode": 420,
+      "sha256": "08a7b71706a616542b65e138c448489ee2db1bd7ccf25467f16ed5db47392a87"
+    },
+    "hia/platform/worker_proc_children_source_v1/source_history.py": {
+      "bytes": 9668,
+      "mode": 420,
+      "sha256": "6fc66f98f1977bb2123824936f3ca1e977f44de605d8814a386c4bc3079a6d0e"
+    },
+    "hia/tests/node_init_current_test_fixtures.py": {
+      "bytes": 44023,
+      "mode": 420,
+      "sha256": "244570a8d27bfa35c8d49099672367d37e89398d16b5009873e0b9920b0692f1"
+    },
+    "hia/tests/test_bench_emitter_capacity.py": {
+      "bytes": 2539,
+      "mode": 420,
+      "sha256": "3e3677c43e882463ebb4cc8330ff103ddf53643800896917bdd7d04bc461ffdb"
+    },
+    "hia/tests/test_migration_external_worker_children_witness_paths.py": {
+      "bytes": 3467,
+      "mode": 420,
+      "sha256": "2ba159949c55c5b0ccc06db1b137c9342e7532c695fe8802cbf132474f8f7c67"
+    },
+    "hia/tests/test_node_current_snapshot_qualification.py": {
+      "bytes": 19972,
+      "mode": 420,
+      "sha256": "d6e351c7a0d5292fefb15e442857f48cce5940ad5d11cb43d32d0a4a16c1749a"
+    },
+    "hia/tests/test_node_init_current_test_fixtures.py": {
+      "bytes": 16229,
+      "mode": 420,
+      "sha256": "e33aecde404a4bc5fffa85936b9b649bd28f4a92ceec6e30315994b0f3eebcff"
+    },
+    "hia/tests/test_worker_proc_children_coexist.py": {
+      "bytes": 18978,
+      "mode": 420,
+      "sha256": "697cf41e4d932009839abd154b42799014003cbe1e92d147f456f03d21eb8514"
+    },
+    "hia/tests/test_worker_proc_children_consumer.py": {
+      "bytes": 21431,
+      "mode": 420,
+      "sha256": "f50d1912524c930b01678035c75062c1424c7c9850dda16d873f53542a174282"
+    },
+    "hia/tests/test_worker_proc_children_source_history.py": {
+      "bytes": 13965,
+      "mode": 420,
+      "sha256": "377475c688033d8cafdd3ccc8094783b4785db2c662bc38cf684f52c28ce93c6"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 2532,
+      "mode": 420,
+      "sha256": "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028"
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "bytes": 26302,
+      "mode": 420,
+      "sha256": "33839853045f59c9629a5e4a1eadea97e23ea6b47942e3cc49bf963555e3fa88"
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs": {
+      "bytes": 9695,
+      "mode": 420,
+      "sha256": "626bca500dea48e32960045cb72191b5a17b3a614208f4dabffadda923eb9fc5"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+      "bytes": 36524,
+      "mode": 420,
+      "sha256": "bd2c795172ac56fc13e924d9cbaac571bff299f903bd88c4c500f079323d1885"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs": {
+      "bytes": 4173,
+      "mode": 420,
+      "sha256": "0a037ad2a4e08235547c177e44a133318efa3c8dc16947a2974c503b63e4ad80"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs": {
+      "bytes": 18999,
+      "mode": 420,
+      "sha256": "add985c8d8f886706e02550123c2cd327cda881b152b260da87fb4da84ae7045"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+      "bytes": 80037,
+      "mode": 420,
+      "sha256": "1b0a416638d9858a7f2f92bee67fbd595c68bcfa0a495b1af838c9db9c14e18d"
+    }
+  },
+  "parent_registries": {
+    "base": {
+      "bytes": 397416,
+      "git_blob": "3a84c2f939257738c8163c028fd50ea8a775d583",
+      "git_mode": "100644",
+      "sha256": "df0cca462fbb03bf33a2e3bfe96404ab9c254080eb8e330c960ac17682b660ca"
+    },
+    "incoming": {
+      "bytes": 399006,
+      "git_blob": "969105c8a21a9f5a174b7b96d13a56ecd0549fe5",
+      "git_mode": "100644",
+      "sha256": "11d348b1b5288dd25786acc4994d92d6dc9ff309b674252f098a881a29599df5"
+    },
+    "profile": {
+      "bytes": 403516,
+      "git_blob": "e74337127bfe7692aed7086a2c2f2f66e73f1b2c",
+      "git_mode": "100644",
+      "sha256": "e6617a4bd6b6958d8da741aede2637bdff257fd6acf17eb07f2358d14f4cab78"
+    }
+  },
+  "parent_sources": {
+    "incoming": {
+      "hia/platform/node_current_snapshot_v1/README.md": {
+        "bytes": 6866,
+        "git_blob": "2a26b0e10e21aa3c062bbd351f44e5242ee9c719",
+        "git_mode": "100644",
+        "sha256": "13597cc17e9497bc863c6e37dca80b01a3ab44bc9347c28680e7e38589f0d90a"
+      },
+      "hia/platform/node_current_snapshot_v1/qualification_controller.py": {
+        "bytes": 103847,
+        "git_blob": "d6f09764cb01f4b0db637e8cb36106f14f2f9c13",
+        "git_mode": "100644",
+        "sha256": "9279764b6f3bcd4f9acb7ff2dabb80025ae27cb788c550784e8285bd48463cd5"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md": {
+        "bytes": 7076,
+        "git_blob": "6b58a719305e388a91cf9d45810ebbb11478b742",
+        "git_mode": "100644",
+        "sha256": "9573f6411c99a42a39a91d6287fc43c6b90e90d9f66cba6f62f39f2c2741a8be"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/binding.rs": null,
+      "hia/platform/worker_proc_children_consumer_v1/coexist.py": null,
+      "hia/platform/worker_proc_children_consumer_v1/publish.py": {
+        "bytes": 17099,
+        "git_blob": "0dd924df4d61a91d9dbb3b076dd83fafc3b6fb8e",
+        "git_mode": "100644",
+        "sha256": "558e394c6fee0e5233d88bb709ff50f93596d512744faf20023c4899f2fcea33"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/qualify.py": {
+        "bytes": 33234,
+        "git_blob": "4997af6258ee8ec31cec5e57d37344b9d0031f41",
+        "git_mode": "100644",
+        "sha256": "2d5e20964b52df20729be0fdd1f69208f408ff79c602659e39078d7e0efeb962"
+      },
+      "hia/platform/worker_proc_children_source_v1/CONTRACT.md": {
+        "bytes": 4577,
+        "git_blob": "bb21e4d9ba580ea0a5801e296729a383ac52c06d",
+        "git_mode": "100644",
+        "sha256": "63adb5900ce7a6968630311307cdf79320176ac57cde8b165857a3e21ee53c1b"
+      },
+      "hia/platform/worker_proc_children_source_v1/arm-source-additions.json": {
+        "bytes": 18106,
+        "git_blob": "79094dff0a3ac9a42d6f05caeb849da1bc69a2ac",
+        "git_mode": "100644",
+        "sha256": "dbf59d1416a57a60cd271e97042460251da9ed553fddba5feb5a4816aa6ad961"
+      },
+      "hia/platform/worker_proc_children_source_v1/source-transition.json": {
+        "bytes": 3919,
+        "git_blob": "d2a968695d71462fd0faf3bdeb063f585c167d7e",
+        "git_mode": "100644",
+        "sha256": "08a7b71706a616542b65e138c448489ee2db1bd7ccf25467f16ed5db47392a87"
+      },
+      "hia/platform/worker_proc_children_source_v1/source_history.py": {
+        "bytes": 9668,
+        "git_blob": "d3bf4ff91a3b9fdf47b0b297aced58c01e9437d3",
+        "git_mode": "100644",
+        "sha256": "6fc66f98f1977bb2123824936f3ca1e977f44de605d8814a386c4bc3079a6d0e"
+      },
+      "hia/tests/node_init_current_test_fixtures.py": {
+        "bytes": 44023,
+        "git_blob": "ca05e361e9416aba48efbcbaf8f337d9ded0fe77",
+        "git_mode": "100644",
+        "sha256": "244570a8d27bfa35c8d49099672367d37e89398d16b5009873e0b9920b0692f1"
+      },
+      "hia/tests/test_bench_emitter_capacity.py": {
+        "bytes": 2539,
+        "git_blob": "67fb247867991684b42b5a01716928ffbb97a04f",
+        "git_mode": "100644",
+        "sha256": "3e3677c43e882463ebb4cc8330ff103ddf53643800896917bdd7d04bc461ffdb"
+      },
+      "hia/tests/test_migration_external_worker_children_witness_paths.py": {
+        "bytes": 3467,
+        "git_blob": "570cd32c88dc721ca76bfddd8cf9d2ee08e74a35",
+        "git_mode": "100644",
+        "sha256": "2ba159949c55c5b0ccc06db1b137c9342e7532c695fe8802cbf132474f8f7c67"
+      },
+      "hia/tests/test_node_current_snapshot_qualification.py": {
+        "bytes": 19972,
+        "git_blob": "cb06b8fbd988897e98e2fdcea95aa63725a05860",
+        "git_mode": "100644",
+        "sha256": "d6e351c7a0d5292fefb15e442857f48cce5940ad5d11cb43d32d0a4a16c1749a"
+      },
+      "hia/tests/test_node_init_current_test_fixtures.py": {
+        "bytes": 16229,
+        "git_blob": "ce214692d2672511bc8706927d3ef46e42403ad2",
+        "git_mode": "100644",
+        "sha256": "e33aecde404a4bc5fffa85936b9b649bd28f4a92ceec6e30315994b0f3eebcff"
+      },
+      "hia/tests/test_worker_proc_children_coexist.py": null,
+      "hia/tests/test_worker_proc_children_consumer.py": {
+        "bytes": 11742,
+        "git_blob": "7bb14c762d0e7b5545912bb1721cba236fb7ed5e",
+        "git_mode": "100644",
+        "sha256": "b7f3663f81de6eb83f0be823dd90077c732e330541a845c4792864e35e1133ea"
+      },
+      "hia/tests/test_worker_proc_children_source_history.py": {
+        "bytes": 13965,
+        "git_blob": "37ca0d7b4a3f813417ebb89cda15017bdc0123ad",
+        "git_mode": "100644",
+        "sha256": "377475c688033d8cafdd3ccc8094783b4785db2c662bc38cf684f52c28ce93c6"
+      },
+      "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+        "bytes": 2532,
+        "git_blob": "ddcbfc52a7ae20d2c64e1a3e24c717827ca101fa",
+        "git_mode": "100644",
+        "sha256": "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028"
+      },
+      "trillionnium/crates/trnm-worker-agent/build.rs": {
+        "bytes": 26302,
+        "git_blob": "c9a3d3b5c1fa1a0839c55b48cb03032bd11f31ef",
+        "git_mode": "100644",
+        "sha256": "d2de58a3bd14688b22bedc3afa82febd2e6c111a90a1cf5308a3747a0ab5c436"
+      },
+      "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs": {
+        "bytes": 9319,
+        "git_blob": "695e29db6aa936892dce602dfa7e6ea468d16d73",
+        "git_mode": "100644",
+        "sha256": "3e7f1e2b072335865e307d64ca8c3a9bbabc2ca11a9c71b55fb9196c2094309c"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+        "bytes": 36569,
+        "git_blob": "4f60457259b4eea9a8df5271ae36f468b8180df0",
+        "git_mode": "100644",
+        "sha256": "3213d2fea4214951de125d025283e53d378d0303009c0526384ed660dc32454a"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs": {
+        "bytes": 3062,
+        "git_blob": "6899ca21b1c5dbc8ae1d044c94678a19fc636614",
+        "git_mode": "100644",
+        "sha256": "06060ce022d17b5718acacd14760eec7214921f4a869ab1af78ca4ca5e60de9f"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs": {
+        "bytes": 10329,
+        "git_blob": "303aa82ef30ba465354d49c1c90115b2dfdf3432",
+        "git_mode": "100644",
+        "sha256": "a38f83a4353383ea37d80484cbc4500295bde1b6f1e962d30e55210c683d3846"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+        "bytes": 80037,
+        "git_blob": "dda481aef9584dbb6ccab4eac55857eb7b31192f",
+        "git_mode": "100644",
+        "sha256": "1b0a416638d9858a7f2f92bee67fbd595c68bcfa0a495b1af838c9db9c14e18d"
+      }
+    },
+    "profile": {
+      "hia/platform/node_current_snapshot_v1/README.md": null,
+      "hia/platform/node_current_snapshot_v1/qualification_controller.py": null,
+      "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md": {
+        "bytes": 4911,
+        "git_blob": "ca424a15b0be5b5e5f0a911ea8cf3fc072fc3c4c",
+        "git_mode": "100644",
+        "sha256": "1da397072cc0b7a607bf3cd5ce946c3cee5ab5575f5f7739c575cb0cfe7ea5c8"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/binding.rs": {
+        "bytes": 3671,
+        "git_blob": "4c90eb1a6da43abbb48a2e8f640573e17e7be6a5",
+        "git_mode": "100644",
+        "sha256": "131d3784ce78cfe8e15f3413ff1b87f2cecbcf53133667fc93d6d080338f351d"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/coexist.py": {
+        "bytes": 23175,
+        "git_blob": "0c4a8d5eff88eeb08d5a72c965c559f5574b1ddb",
+        "git_mode": "100644",
+        "sha256": "a5c31f36e2ecd07c15d550e321e8431d23384cec57bfc84a6a586a9b51317c96"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/publish.py": {
+        "bytes": 17097,
+        "git_blob": "6f0bfd4c0c0bdc767a6ba88911abd738419c47ab",
+        "git_mode": "100644",
+        "sha256": "8b273c6103502af9923ece263130ef2daeded5e07d514550ca10e8419cd989b3"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/qualify.py": {
+        "bytes": 34368,
+        "git_blob": "9be5f2944e6edb8e2ba98c273dea2e9de5ac1014",
+        "git_mode": "100644",
+        "sha256": "d5d36eef68e06e51fcdd4fd9b39d5e53c87a5d929bb8cb928e2df3bae74d4ff8"
+      },
+      "hia/platform/worker_proc_children_source_v1/CONTRACT.md": null,
+      "hia/platform/worker_proc_children_source_v1/arm-source-additions.json": null,
+      "hia/platform/worker_proc_children_source_v1/source-transition.json": null,
+      "hia/platform/worker_proc_children_source_v1/source_history.py": null,
+      "hia/tests/node_init_current_test_fixtures.py": null,
+      "hia/tests/test_bench_emitter_capacity.py": null,
+      "hia/tests/test_migration_external_worker_children_witness_paths.py": null,
+      "hia/tests/test_node_current_snapshot_qualification.py": null,
+      "hia/tests/test_node_init_current_test_fixtures.py": null,
+      "hia/tests/test_worker_proc_children_coexist.py": {
+        "bytes": 18978,
+        "git_blob": "4c1aedec81ce05367e2b3ef1236e4e75f10ff8d8",
+        "git_mode": "100644",
+        "sha256": "697cf41e4d932009839abd154b42799014003cbe1e92d147f456f03d21eb8514"
+      },
+      "hia/tests/test_worker_proc_children_consumer.py": {
+        "bytes": 20427,
+        "git_blob": "43e693b1d988ddf00433179466ae2d8665d893da",
+        "git_mode": "100644",
+        "sha256": "2f23401d6e2f93b334145e7944f07ca2fe0512ea79057a0e844e30b0796d19fd"
+      },
+      "hia/tests/test_worker_proc_children_source_history.py": null,
+      "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+        "bytes": 2532,
+        "git_blob": "ddcbfc52a7ae20d2c64e1a3e24c717827ca101fa",
+        "git_mode": "100644",
+        "sha256": "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028"
+      },
+      "trillionnium/crates/trnm-worker-agent/build.rs": {
+        "bytes": 26302,
+        "git_blob": "0a934bc8d4d0003f7adfbeb5934edc44c579f166",
+        "git_mode": "100644",
+        "sha256": "33839853045f59c9629a5e4a1eadea97e23ea6b47942e3cc49bf963555e3fa88"
+      },
+      "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs": {
+        "bytes": 9634,
+        "git_blob": "af20cd452b2b0e7e75bf3b3167cdca472e7bfabc",
+        "git_mode": "100644",
+        "sha256": "700dd54df962408d42fe2a47e1b7e8688b14f3d77bfcd7195ed29f102185a451"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+        "bytes": 36524,
+        "git_blob": "8bc94b03c4fe8e217201ea45cffc798a2ded7c3b",
+        "git_mode": "100644",
+        "sha256": "bd2c795172ac56fc13e924d9cbaac571bff299f903bd88c4c500f079323d1885"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs": {
+        "bytes": 2766,
+        "git_blob": "ed03d3ace6676b701b9aadd2d3c46850fcfcb232",
+        "git_mode": "100644",
+        "sha256": "e469a31926ce836bd36ca971d00698a20484346867c5be7196f0e286a3658b9b"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs": {
+        "bytes": 9258,
+        "git_blob": "dc6af53381e8c905d05c71ad898fa525b0c4a825",
+        "git_mode": "100644",
+        "sha256": "d5f21068267bb12729941015f6b9624480e8d97f775e59d848fda13cad0caab0"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+        "bytes": 80037,
+        "git_blob": "dda481aef9584dbb6ccab4eac55857eb7b31192f",
+        "git_mode": "100644",
+        "sha256": "1b0a416638d9858a7f2f92bee67fbd595c68bcfa0a495b1af838c9db9c14e18d"
+      }
+    }
+  },
+  "preserved_readers": {
+    "config/hia-migration-worker-children-v1.json": {
+      "bytes": 6436,
+      "mode": 420,
+      "sha256": "c74a2099a456583b2948bfe30141d02eab40901522b081031f45738dc07e1500"
+    },
+    "hia/tools/worker_children_migration_v1.py": {
+      "bytes": 9964,
+      "mode": 420,
+      "sha256": "83d6c054afc966e46058c56f0a89344faa44a57ceb560147c6bff0d390469916"
+    }
+  },
+  "references": {
+    "base": {
+      "commit": "4229fe6c84ea6d956cb37425062fd5313daf7d1c",
+      "tree": "6f4bff0b959e5eb67768af7292c4d82012f9185c"
+    },
+    "incoming": {
+      "commit": "e982b70904538c1a05288a9573e9b429de08ec61",
+      "tree": "1cfc22d98da5755ba02611ffc25a6c93de2eb2e8"
+    },
+    "profile": {
+      "commit": "e3df13b16f500c026d48d50a564e1cd9de4ab142",
+      "tree": "a84d8a973dae62423c0f2734e057f2bc3cd7d552"
+    }
+  },
+  "schema": "trnm.hia.migration.worker-children-merged.v1",
+  "scope": {
+    "historical_readers_changed": false,
+    "native_foundation_count_change": 0,
+    "native_source_count_change": 0,
+    "node_integration_complete": false,
+    "ordinary_worker_execution_qualified": false,
+    "production_activation": false,
+    "retired_package_count_change": 0,
+    "source_registration_only": true,
+    "whole_chain_native": false
+  }
+}

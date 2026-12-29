@@ -1,0 +1,46 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "/home/alex/chain-hia-worker-children-source-849732-recovery.py",
+    "--source-root",
+    "/home/alex/chain-hia-worker-children-source-849732-recovery-source-r1",
+    "--output",
+    "/home/alex/chain-hia-worker-children-source-849732-recovered-r2",
+    "--materials-prefix",
+    "/home/alex/chain-hia-worker-children-source-849732"
+  ],
+  "elapsed_seconds": 0.4142139219911769,
+  "exit_code": 1,
+  "restored_git_blobs": [
+    {
+      "git_blob": "2b5a0d75c75f7f0a9669a0c1e87661c3ffdb867e",
+      "kind": "blob",
+      "mode": "100644",
+      "name": "hia/platform/node_integrated_source_v3/README.md",
+      "physical_exists": false
+    },
+    {
+      "git_blob": "6f8f5e49254aa3164bc74901678a7b44cf724978",
+      "kind": "blob",
+      "mode": "100644",
+      "name": "hia/platform/node_integrated_source_v3/publish.py",
+      "physical_exists": false
+    },
+    {
+      "git_blob": "6e3681271080e77e5193b53adf8ecaee431b6e8d",
+      "kind": "blob",
+      "mode": "100644",
+      "name": "hia/tests/test_node_integrated_publication_v3.py",
+      "physical_exists": false
+    }
+  ],
+  "stderr": {
+    "bytes": 1321,
+    "sha256": "e945135cac1f249a995272b5952c2cc82db7966433d8b22c9053a032a8feb832"
+  },
+  "stdout": {
+    "bytes": 155,
+    "sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16"
+  }
+}

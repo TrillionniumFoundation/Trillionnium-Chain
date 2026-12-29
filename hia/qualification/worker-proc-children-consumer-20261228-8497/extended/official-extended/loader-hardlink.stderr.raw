@@ -1,0 +1,4 @@
+
+thread 'main' (818839) panicked at crates/trnm-worker-agent/build_worker_proc_children.rs:112:9:
+Worker proc children source is nonregular, multiply linked or oversized
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

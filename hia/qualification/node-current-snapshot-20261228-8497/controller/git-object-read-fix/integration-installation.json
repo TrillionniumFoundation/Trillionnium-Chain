@@ -1,0 +1,67 @@
+{
+  "complete_inverse_verified": true,
+  "evidence": {
+    "hia/qualification/node-current-snapshot-20261228-8497/controller/git-object-read-fix/README.md": {
+      "bytes": 1699,
+      "sha256": "795217ee552951b801349dd893944588fcfbd6fa63c74666345e7eb2659d71d8"
+    },
+    "hia/qualification/node-current-snapshot-20261228-8497/controller/git-object-read-fix/evidence/result.json": {
+      "bytes": 791,
+      "sha256": "f32741b1b20d1698a9d9fca719ef8cc943e4c0f7f1d522ef60a87fdb12e1af2f"
+    },
+    "hia/qualification/node-current-snapshot-20261228-8497/controller/git-object-read-fix/evidence/stderr.raw": {
+      "bytes": 2990,
+      "sha256": "88764629c65266b036f6c39886c372811b17c642ac07d93c639fcef80297726f"
+    },
+    "hia/qualification/node-current-snapshot-20261228-8497/controller/git-object-read-fix/evidence/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/node-current-snapshot-20261228-8497/controller/git-object-read-fix/handoff.tar.gz": {
+      "bytes": 36182,
+      "sha256": "f33add6121ae8bc0c5815539ef73bd4987d459718778475bfc8df757f10499ca"
+    },
+    "hia/qualification/node-current-snapshot-20261228-8497/controller/git-object-read-fix/manifest.json": {
+      "bytes": 2354,
+      "sha256": "d7e4afe9668a3aa4a1dbec9104ee564f9b6643d3d8be392dd5981d5469ee5e2c"
+    },
+    "hia/qualification/node-current-snapshot-20261228-8497/controller/git-object-read-fix/source.diff": {
+      "bytes": 3667,
+      "sha256": "7df75b8c41082f8360f8ada333610c0725eb18c717001c43227639cb48dae31d"
+    },
+    "hia/qualification/node-current-snapshot-20261228-8497/fixtures/successor-r3/independent-review.json": {
+      "bytes": 8481,
+      "sha256": "470a04523c389cf5dde3b39cfe03b0a63f68987c167816a551df37fd11d0ad09"
+    }
+  },
+  "index_unchanged": true,
+  "native_qualification_claim": false,
+  "original_core_and_64_commands_unchanged": true,
+  "schema": "trnm.current-node-git-object-read-fix.integration.v1",
+  "source_changes": {
+    "hia/platform/node_current_snapshot_v1/qualification_controller.py": {
+      "after": {
+        "bytes": 103847,
+        "sha256": "9279764b6f3bcd4f9acb7ff2dabb80025ae27cb788c550784e8285bd48463cd5"
+      },
+      "before": {
+        "bytes": 103819,
+        "sha256": "92995e4bb352bee1539d4948e608c80992b3e7c692dc5ee64df36471ea01b696"
+      },
+      "mode": 420
+    },
+    "hia/tests/test_node_current_snapshot_qualification.py": {
+      "after": {
+        "bytes": 19972,
+        "sha256": "d6e351c7a0d5292fefb15e442857f48cce5940ad5d11cb43d32d0a4a16c1749a"
+      },
+      "before": {
+        "bytes": 17244,
+        "sha256": "9116c61f7cc2953f9e4cc459a8f9562cf3fee121cb76dd80c67210ecf5dc661d"
+      },
+      "mode": 420
+    }
+  },
+  "source_controls_passed_upstream": 13,
+  "status": "INSTALLED_NOT_INTEGRATION_QUALIFIED"
+}

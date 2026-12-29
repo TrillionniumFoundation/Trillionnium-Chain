@@ -1,0 +1,109 @@
+{
+  "files": {
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "current": {
+        "bytes": 2532,
+        "sha256": "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028"
+      },
+      "hunks": [
+        {
+          "current": "worker-proc-children-candidate = []\n",
+          "current_end": 581,
+          "current_start": 545,
+          "prior": "",
+          "prior_end": 545,
+          "prior_start": 545
+        }
+      ],
+      "prior": {
+        "bytes": 2496,
+        "sha256": "ecf18c6748dfec82cabb02adbd688077bddc92cb17905c1d42264987763a2ded"
+      }
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "current": {
+        "bytes": 26302,
+        "sha256": "d2de58a3bd14688b22bedc3afa82febd2e6c111a90a1cf5308a3747a0ab5c436"
+      },
+      "hunks": [
+        {
+          "current": "\n#[path = \"build_worker_proc_children.rs\"]\nmod worker_proc_children;\n",
+          "current_end": 137,
+          "current_start": 68,
+          "prior": "",
+          "prior_end": 68,
+          "prior_start": 68
+        },
+        {
+          "current": "    worker_proc_children::configure();\n",
+          "current_end": 4163,
+          "current_start": 4124,
+          "prior": "",
+          "prior_end": 4055,
+          "prior_start": 4055
+        }
+      ],
+      "prior": {
+        "bytes": 26194,
+        "sha256": "3e299a405a733efd7e174df4a006e3788d38cd38216c6a0cda1f95b81087013b"
+      }
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+      "current": {
+        "bytes": 36569,
+        "sha256": "3213d2fea4214951de125d025283e53d378d0303009c0526384ed660dc32454a"
+      },
+      "hunks": [
+        {
+          "current": "\n#[cfg(all(feature = \"worker-proc-children-candidate\", worker_proc_children_hia))]\n#[path = \"command_runtime_proc_children_hia.rs\"]\nmod native_proc_children;\n",
+          "current_end": 458,
+          "current_start": 300,
+          "prior": "",
+          "prior_end": 300,
+          "prior_start": 300
+        },
+        {
+          "current": "                #[cfg(not(all(\n                    feature = \"worker-proc-children-candidate\",\n                    worker_proc_children_hia\n                )))]\n",
+          "current_end": 10383,
+          "current_start": 10222,
+          "prior": "",
+          "prior_end": 10064,
+          "prior_start": 10064
+        },
+        {
+          "current": "                }\n                #[cfg(all(feature = \"worker-proc-children-candidate\", worker_proc_children_hia))]\n                {\n                    children.extend(super::super::native_proc_children::parse(&bytes)?);\n",
+          "current_end": 10738,
+          "current_start": 10515,
+          "prior": "",
+          "prior_end": 10196,
+          "prior_start": 10196
+        },
+        {
+          "current": "        }\n\n        #[cfg(test)]\n        mod proc_children_selection_tests {\n            include!(\"command_runtime_proc_children_tests.rs\");\n",
+          "current_end": 16736,
+          "current_start": 16596,
+          "prior": "",
+          "prior_end": 16054,
+          "prior_start": 16054
+        }
+      ],
+      "prior": {
+        "bytes": 35887,
+        "sha256": "721c7d8bed340ca750c0d8a39d673b1fb0799a8b36554136f56631ab423a2e58"
+      }
+    }
+  },
+  "historical_contract": {
+    "bytes": 5972,
+    "path": "hia/platform/worker_proc_source_v1/source-transition.json",
+    "sha256": "61f632e3f372e32f141071b0c48054aa870e7443b5f649b6dc78a3a5964ab911"
+  },
+  "historical_validator": {
+    "bytes": 6602,
+    "path": "hia/platform/worker_proc_source_v1/source_history.py",
+    "sha256": "cedca080b95ebae613b30276c5ad055c376419eaa6d407e008ba03779c891068"
+  },
+  "predecessor_commit": "c27883a1f33f76c5dfde82d4743d051f853a0f67",
+  "predecessor_tree": "42bd9e0f56f2ca832bf68b1794f1e4f9a5a28e50",
+  "schema": "trnm.worker-proc-children-source-transition.v1"
+}

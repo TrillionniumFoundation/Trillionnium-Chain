@@ -1,0 +1,48 @@
+{
+  "commands": [
+    {
+      "command": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "elapsed_seconds": 0.034228,
+      "name": "preflight",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16",
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_project_boundary.py"
+      ],
+      "elapsed_seconds": 3.942291,
+      "name": "project-boundary-tests",
+      "returncode": 0,
+      "stderr_sha256": "c3536c1b05632551841ff3aef9eb15bdf05d608be4ab466f18059ca5a25ecac1",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--check"
+      ],
+      "elapsed_seconds": 9.593062,
+      "name": "original-format",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 300
+    }
+  ],
+  "source_files": 23,
+  "source_interval_equal": true,
+  "status": "PASS"
+}

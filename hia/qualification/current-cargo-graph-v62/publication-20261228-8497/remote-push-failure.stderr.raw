@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/private/tmp/trnm-8497-publish-d48402bf/publish_git_bundle.py", line 54, in <module>
+    run(git + ["fetch", "--no-tags", bundle, branch + ":" + branch], cwd=root)
+  File "/private/tmp/trnm-8497-publish-d48402bf/publish_git_bundle.py", line 27, in run
+    raise RuntimeError("command failed: " + " ".join(arguments) + "\n" + result.stderr)
+RuntimeError: command failed: git -c credential.helper= -c credential.https://github.com.helper=!/opt/homebrew/bin/gh auth git-credential fetch --no-tags /private/tmp/trnm-8497-publish-d48402bf/fc7f1d1edb381d1f3d66325324102891c5e6b662.bundle refs/heads/feature/chain-hia-native:refs/heads/feature/chain-hia-native
+fatal: couldn't find remote ref refs/heads/feature/chain-hia-native
+
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '/private/tmp/trnm-8497-publish-d48402bf/publish_git_bundle.py', '/private/tmp/trnm-8497-publish-d48402bf/fc7f1d1edb381d1f3d66325324102891c5e6b662.bundle', '96fbdc17e8a063c3aae8b88a06db8d4ec805e39fb88cf826fea8fd09a7a73aed', 'fab5b33ef9aebc5e76d6753523a9bc1364f1d282', 'fc7f1d1edb381d1f3d66325324102891c5e6b662', '3a51a1f460214d5635c5ab389291e422381705b2']' returned non-zero exit status 1.

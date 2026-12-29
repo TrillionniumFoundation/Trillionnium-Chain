@@ -46,6 +46,7 @@ mod selected {
         "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
 
     const SOURCES: &[&str] = &[
+        ".github/workflows/hia-worker-proc-children-v1.yml",
         "hia/components.json",
         "hia/platform/worker_proc_children_callable_v1/CONTRACT.md",
         "hia/platform/worker_proc_children_callable_v1/binding.rs",

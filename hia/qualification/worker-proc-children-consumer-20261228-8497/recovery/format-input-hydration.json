@@ -1,0 +1,135 @@
+[
+  {
+    "path": "hia/platform/mempool_durable_batch_v1/consumer.rs",
+    "created": false,
+    "bytes": 7971,
+    "mode": 420,
+    "sha256": "250c99a2b3425ec43beda41e6630447ff188553ced55342aad68a17b1a4dc014"
+  },
+  {
+    "path": "hia/platform/mempool_durable_batch_v1/consumer_tests.rs",
+    "created": false,
+    "bytes": 4903,
+    "mode": 420,
+    "sha256": "c729ed27076f76baab86b1f0060efb415566175e4c89259fa38268ef383aabf3"
+  },
+  {
+    "path": "hia/platform/mempool_durable_batch_v1/original-binding.rs",
+    "created": false,
+    "bytes": 607,
+    "mode": 420,
+    "sha256": "fa2b10236074255864f3bf6510c623beba90c3744f071d81a849dff15a8cc195"
+  },
+  {
+    "path": "hia/platform/mempool_durable_batch_v1/original-limits.rs",
+    "created": false,
+    "bytes": 151,
+    "mode": 420,
+    "sha256": "844cc8d9b721fcaeb83af9b67fac5fca31bdff8be754bf3bde3937370af32fd7"
+  },
+  {
+    "path": "hia/platform/mempool_durable_batch_v1/original-selection.rs",
+    "created": false,
+    "bytes": 515,
+    "mode": 420,
+    "sha256": "202206e37aaf16f65783dfa2eb6430f7bc57ea6b1e79b6aca69d9fd30a764415"
+  },
+  {
+    "path": "hia/platform/mempool_terminal_gc_v1/bridge.rs",
+    "created": false,
+    "bytes": 5656,
+    "mode": 420,
+    "sha256": "7fe5e1e3763a89bf57c75887af1c3c436a8e7854448be752ddbe016e90ecf0de"
+  },
+  {
+    "path": "hia/platform/mempool_terminal_gc_v1/rust_consumer.rs",
+    "created": false,
+    "bytes": 2770,
+    "mode": 420,
+    "sha256": "dbc92ba0c4bec716ec5e10298f128f8b2d3b2e76672af38ae12143e114e5b585"
+  },
+  {
+    "path": "hia/platform/mempool_terminal_gc_v1/rust_fault_consumer.rs",
+    "created": false,
+    "bytes": 2398,
+    "mode": 420,
+    "sha256": "9b49bcccaf17751bf01b170c6b81b9410f96e26f88e9ce617a4db3321eddd19b"
+  },
+  {
+    "path": "hia/platform/worker_ingress_consumer_v1/adapter.rs",
+    "created": false,
+    "bytes": 9732,
+    "mode": 420,
+    "sha256": "d965791bdd1a87240cf2bb613502344f649090f5e94924af3bea4ee280594ccf"
+  },
+  {
+    "path": "hia/platform/worker_ingress_consumer_v1/build.rs",
+    "created": false,
+    "bytes": 15127,
+    "mode": 420,
+    "sha256": "8e3f36e67ec80652c387275a25506cf26049577fe2613f2de28f8d86c012bc74"
+  },
+  {
+    "path": "hia/platform/worker_ingress_consumer_v1/regression_tests.rs",
+    "created": false,
+    "bytes": 13423,
+    "mode": 420,
+    "sha256": "1b3cc8fc7ad2011ae73b5371da1df1ccdb66285779fdc85967d02100f11b5b93"
+  },
+  {
+    "path": "hia/platform/worker_journal_ingress_snapshot_v2/rust_boundary.rs",
+    "created": false,
+    "bytes": 16840,
+    "mode": 420,
+    "sha256": "7f91444c598b5b9287dd35c4ab63c0662c290f07ee85d32535209c2e1ce395aa"
+  },
+  {
+    "path": "hia/platform/worker_journal_ingress_snapshot_v2/rust_boundary_tests.rs",
+    "created": false,
+    "bytes": 15058,
+    "mode": 420,
+    "sha256": "776b2c54e0a3d5df5a4002eeeb9bc377a24dbbedbdae6bfdf7700aeb3d6873d3"
+  },
+  {
+    "path": "hia/platform/worker_journal_ingress_snapshot_v2/serde_error.rs",
+    "created": false,
+    "bytes": 16106,
+    "mode": 420,
+    "sha256": "02445ece48788bdf48cb5941c051fac1864f9bceb89ccbf370a271dd28c68464"
+  },
+  {
+    "path": "hia/platform/worker_journal_ingress_snapshot_v3/rust_boundary.rs",
+    "created": false,
+    "bytes": 20934,
+    "mode": 420,
+    "sha256": "98d4a8552a235b46f57437ac4b00a82fe80dfa1078e3054ff6fac05096a5f8bf"
+  },
+  {
+    "path": "hia/platform/worker_journal_ingress_snapshot_v3/rust_regression_tests.rs",
+    "created": false,
+    "bytes": 13989,
+    "mode": 420,
+    "sha256": "8cc1c6840542de8ae421480ab9c458946396400a6d8566f3219964e3f8d4ca4d"
+  },
+  {
+    "path": "hia/platform/worker_journal_ingress_snapshot_v3/rust_utf8_tests.rs",
+    "created": false,
+    "bytes": 12120,
+    "mode": 420,
+    "sha256": "45e636fb448575e434a09d72634425b9a2404e5102c081b7e8e1eff121688ecf"
+  },
+  {
+    "path": "hia/platform/worker_journal_ingress_snapshot_v3/utf8_error.rs",
+    "created": false,
+    "bytes": 3261,
+    "mode": 420,
+    "sha256": "1fec19519fcee7cd26ebabe052f601be9fdccda827f019b68ab4fa222a1896cc"
+  },
+  {
+    "path": "tests/fuzz/fuzz_targets/support/work_certificate.rs",
+    "created": false,
+    "bytes": 5559,
+    "mode": 420,
+    "sha256": "2aa0c14985dbadcfd341da9d6a9a1658fad6bad48d6334ee8a49db0c22a85a60"
+  }
+]

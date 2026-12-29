@@ -26,7 +26,10 @@ OUTPUTS = (MANIFEST, HEX)
 COMPILER = {"bytes": 673903, "sha256": native.COMPILER_SHA256}
 ARCHIVE = {"bytes": 55030, "sha256": "6ac2935e5cd07495d191b5299415db355dc1ca2c754c15a731da3ec067be04a5"}
 TOOLCHAIN = "f33d8da316de8fdf27b504371f1a5310997ff548"
+CHILD_SCAN_SHA256 = "0d5cb1268dbd2f82bb2f970f78a244b0734cac9ef40133d72c4119f38201b6a1"
+OWNERSHIP_SHA256 = "19e624a2ea720fab35ff56942cd9e8202f5dbc82c99474ddc112eb0245a448d3"
 SOURCES = tuple(sorted(set(native.ROSTER) | {
+    ".github/workflows/hia-worker-proc-children-v1.yml",
     PREFIX + "publish.py", PREFIX + "qualify.py", PREFIX + "CONTRACT.md", PREFIX + "binding.rs",
     PREFIX + "coexist.py", "hia/tests/test_worker_proc_children_coexist.py",
     "hia/tests/test_worker_proc_children_consumer.py",
@@ -86,7 +89,7 @@ def loader_sources(raw):
     require(re.fullmatch(r'(?:\s*"[a-zA-Z0-9_./-]+"\s*,)*\s*', text) is not None,
             "loader source roster contains nonliteral tokens")
     names = tuple(relative(name) for name in re.findall(r'"([^"]+)"', text))
-    require(names == SOURCES and len(names) == 36, "exact sorted 36-input loader roster required")
+    require(names == SOURCES and len(names) == 37, "exact sorted 37-input loader roster required")
     require(not set(names).intersection(NATIVE + name for name in OUTPUTS), "publication cannot bind itself")
     return names
 
@@ -95,7 +98,33 @@ def source_names(root=ROOT):
     root = Path(root)
     names = loader_sources(read_file(root / LOADER))
     require(set(native.source_map(root)) <= set(names), "retained callable input was omitted")
+    caller_contract(read_file(root / CALLER))
     return names
+
+
+def caller_contract(raw):
+    """Retain exact task-scan, whole-scan retry, deadline and pidfd ownership code."""
+    scans = re.findall(rb"(?ms)^        fn child_ids\(deadline: Instant\) -> Result<\(BTreeSet<u32>, bool\)> \{\n.*?^        \}\n", raw)
+    require(len(scans) == 1, "one ordinary child-list scan required")
+    original_cfg = (b'                #[cfg(not(all(\n'
+                    b'                    feature = "worker-proc-children-candidate",\n'
+                    b'                    worker_proc_children_hia\n'
+                    b'                )))]\n')
+    selected = (b'                #[cfg(all(feature = "worker-proc-children-candidate", worker_proc_children_hia))]\n'
+                b'                children.extend(super::super::native_proc_children::parse(&bytes)?);\n')
+    require(scans[0].count(original_cfg) == scans[0].count(selected) == 1,
+            "exact selected native call and original cfg required")
+    restored = scans[0].replace(original_cfg, b"").replace(selected, b"")
+    require(identity(restored)["sha256"] == CHILD_SCAN_SHA256,
+            "original child scan, reader, NotFound or deadline handling changed")
+    owners = []
+    for name in ("vanished_after_pidfd_srch", "retry_malformed_proc_numbers", "reap", "reap_one_complete_scan"):
+        found = re.findall(rb"(?ms)^        (?:pub\(super\) )?fn " + name.encode() + rb"\(.*?^        \}\n", raw)
+        require(len(found) == 1, "one original ownership function required: " + name)
+        owners.append(found[0])
+    require(identity(b"".join(owners))["sha256"] == OWNERSHIP_SHA256,
+            "original complete-scan retry, deadline or pidfd ownership changed")
+    return {"original_child_scan_sha256": CHILD_SCAN_SHA256, "original_ownership_sha256": OWNERSHIP_SHA256}
 
 
 def capture(root, names):

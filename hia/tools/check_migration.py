@@ -10,13 +10,13 @@ import types
 ROOT = Path(__file__).resolve().parents[2]
 
 _WORKER_CHILDREN_HELPER_ID = {
-    "bytes": 9964,
-    "sha256": "83d6c054afc966e46058c56f0a89344faa44a57ceb560147c6bff0d390469916",
+    "bytes": 15961,
+    "sha256": "4b8fd9960a6b2431a1f6b16cecabe419632e4033910965b08a383d73f401446c",
 }
 
 
 def _worker_children_relation(root):
-    path = Path(root) / "hia/tools/worker_children_migration_v1.py"
+    path = Path(root) / "hia/tools/worker_children_merged_migration_v1.py"
     before = path.lstat()
     state = lambda value: (value.st_dev, value.st_ino, value.st_mode, value.st_nlink,
                            value.st_size, value.st_uid, value.st_gid,
@@ -27,7 +27,7 @@ def _worker_children_relation(root):
             or {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
             != _WORKER_CHILDREN_HELPER_ID):
         raise ValueError("Worker child-list migration helper identity differs")
-    module = types.ModuleType("_trnm_worker_children_migration_v1")
+    module = types.ModuleType("_trnm_worker_children_merged_migration_v1")
     module.__file__ = str(path)
     exec(compile(raw, str(path), "exec"), module.__dict__)
     return module

@@ -82,7 +82,7 @@ jobs:
       - name: Read back the exact isolated corrected-Bench ZIP
         run: |
           set -euo pipefail
-          python3 -B -m unittest scripts.ci.test_bench_corrected_evidence scripts.ci.test_bench_packed_evidence_v2 scripts.ci.test_bench_oracle_artifacts -v
+          python3 -B -m unittest scripts.ci.test_bench_corrected_evidence scripts.ci.test_bench_packed_evidence_v2 scripts.ci.test_bench_oracle_artifacts hia.tests.test_bench_emitter_capacity -v
           base="$RUNNER_TEMP/hia-bench-corrected"
           python3 -B hia/tools/bench_packed_evidence_v2.py verify \
             --head "$TRNM_EXPECTED_SOURCE_SHA" --tree "$(git rev-parse HEAD^{tree})" \

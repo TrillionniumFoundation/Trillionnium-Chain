@@ -1,0 +1,373 @@
+{
+  "compiler": {
+    "bytes": 673903,
+    "path": "/home/alex/chain-hia-bench-849732-bootstrap-r1/native-compiler",
+    "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "installed": true,
+  "native": {
+    "archive": {
+      "bytes": 21710,
+      "sha256": "f886ac1792b80bdeb60d5cec836a8534c45812c777b29e07601867b4921ea24e"
+    },
+    "member": "worker_proc_identity.o",
+    "object": {
+      "bytes": 21456,
+      "sha256": "938166574a193a61c5c409b6a9b26f892ff490ac26c4cc4c4c438692e5fb39f8"
+    },
+    "relocations": 0,
+    "symbol": "trnm_worker_proc_identity_hia_v1",
+    "text": {
+      "bytes": 20846,
+      "sha256": "574267128700674b15b99cd2afbc137040fc8823992449023433a4281453fbe3"
+    },
+    "undefined_imports": []
+  },
+  "ordinary_worker_selected": false,
+  "original_builder_receipt": {
+    "bytes": 8897,
+    "path": "native/result.json",
+    "sha256": "30859f0071d1b0a0a296385f28d80f7d003cf4084422fa6fc3c876d7865c155a"
+  },
+  "outputs": {
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_identity_selfhost.hex": {
+      "bytes": 43420,
+      "sha256": "c3f803df05d5f9955edeb495416e6857e0e6f30c717897aeb189d81c6415784d"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_proc_identity_selfhost.manifest": {
+      "bytes": 4057,
+      "sha256": "28ab7ba56d5121c1a72788f3e1feeb78dbe7d5b49e5535b3bc48fe740e12d130"
+    }
+  },
+  "preflight": {
+    "returncode": 0
+  },
+  "production_activation": false,
+  "profile": "selfhost",
+  "schema": "trnm.worker-proc-identity-consumer.publication.v1",
+  "source_after": {
+    ".github/workflows/hia-worker-proc-identity-v1.yml": {
+      "bytes": 3896,
+      "sha256": "b39eff1dbfbff69d2a31e89f867124fd0f9f1bb585e8bcf63e073eafeb9b2e21"
+    },
+    "hia/components.json": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/worker_proc_identity_callable_v1/CONTRACT.md": {
+      "bytes": 5309,
+      "sha256": "adebc50cbce6aef293fd48ef9ecba8f3390330f3eddf819c49af651922f29202"
+    },
+    "hia/platform/worker_proc_identity_callable_v1/binding.rs": {
+      "bytes": 2818,
+      "sha256": "e8d53924ab1edb640fd21e5a73e5dd34c2f0120658223c4a1b4373318c936219"
+    },
+    "hia/platform/worker_proc_identity_callable_v1/static_build.py": {
+      "bytes": 12041,
+      "sha256": "259eb41d35784109de894f7d0d684f553ed968bce9f0c38f08ce428e388d2f56"
+    },
+    "hia/platform/worker_proc_identity_callable_v1/worker_proc_identity.h": {
+      "bytes": 568,
+      "sha256": "fa6a59cd63b2d1a1b74365785a7d0c175d42365f62d4ad7c6fb8a0b33ebd0028"
+    },
+    "hia/platform/worker_proc_identity_consumer_v1/CONTRACT.md": {
+      "bytes": 6263,
+      "sha256": "374e3097f6a2a2503dd500999bf22a72d0bfddfb8ef66e0c333be82b6c0d8f8d"
+    },
+    "hia/platform/worker_proc_identity_consumer_v1/publish.py": {
+      "bytes": 15006,
+      "sha256": "20711ed70413a11d22cc09bc51690fd60ef886eee481c2ff34828ffa3d8ed60c"
+    },
+    "hia/platform/worker_proc_identity_consumer_v1/qualify.py": {
+      "bytes": 33099,
+      "sha256": "850b17603d92a061164dd91c5d320f08ddf40ca9ed59bc36d56033ac9038da88"
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/worker_agent/audit_metadata_normalize.hepta": {
+      "bytes": 10356,
+      "sha256": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9"
+    },
+    "hia/src/worker_agent/proc_identity.hepta": {
+      "bytes": 9430,
+      "sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37"
+    },
+    "hia/tests/c_worker_proc_identity_callable.c": {
+      "bytes": 5801,
+      "sha256": "17ae57c2c04e449c2d2d081866785c47a63297ad8717754ba7d6e78fdb062304"
+    },
+    "hia/tests/native_support.py": {
+      "bytes": 11826,
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+    },
+    "hia/tests/rust_worker_proc_identity.rs": {
+      "bytes": 2588,
+      "sha256": "5c07a0a32c958fdef531ae405c9aa23c406a670cb8f63f9dbd83a44575ab95b6"
+    },
+    "hia/tests/rust_worker_proc_identity_callable.rs": {
+      "bytes": 4088,
+      "sha256": "bd455dcf5f14a688585498ec4ef4be294a9d072acd62a1c92b05b36c038a6e00"
+    },
+    "hia/tests/test_worker_proc_identity.py": {
+      "bytes": 12015,
+      "sha256": "5456f24e78e10c5ad2cb7de2d7ea5073fd0ac77bff52d70c165cb71683c1a9a0"
+    },
+    "hia/tests/test_worker_proc_identity_callable.py": {
+      "bytes": 13978,
+      "sha256": "232de4c06d0cfe486beac22225dc5ecd9d52f6e41f94cfb0a6714493b3485c86"
+    },
+    "hia/tests/test_worker_proc_identity_consumer.py": {
+      "bytes": 10739,
+      "sha256": "71d5afe18bcb75066f30983b6162bc194a9df3128876cc86cf223241498d49c8"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2366,
+      "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 2532,
+      "sha256": "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028"
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "bytes": 26302,
+      "sha256": "d2de58a3bd14688b22bedc3afa82febd2e6c111a90a1cf5308a3747a0ab5c436"
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_proc_identity.rs": {
+      "bytes": 9267,
+      "sha256": "b35bc70b38801724a1bd8cb39bc399f9b21654afb9ea17e278a6029768fc665b"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+      "bytes": 36569,
+      "sha256": "3213d2fea4214951de125d025283e53d378d0303009c0526384ed660dc32454a"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_hia.rs": {
+      "bytes": 3154,
+      "sha256": "150b7d6f85acf72eb75529e9494c02abd168cd17e665257dbfab205fc8694d26"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_tests.rs": {
+      "bytes": 10979,
+      "sha256": "0316f8920ac510bc16db3ec312f26eaae2b09750edd27485b237e9a6ddc19023"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+      "bytes": 80037,
+      "sha256": "1b0a416638d9858a7f2f92bee67fbd595c68bcfa0a495b1af838c9db9c14e18d"
+    }
+  },
+  "source_before": {
+    ".github/workflows/hia-worker-proc-identity-v1.yml": {
+      "bytes": 3896,
+      "sha256": "b39eff1dbfbff69d2a31e89f867124fd0f9f1bb585e8bcf63e073eafeb9b2e21"
+    },
+    "hia/components.json": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/worker_proc_identity_callable_v1/CONTRACT.md": {
+      "bytes": 5309,
+      "sha256": "adebc50cbce6aef293fd48ef9ecba8f3390330f3eddf819c49af651922f29202"
+    },
+    "hia/platform/worker_proc_identity_callable_v1/binding.rs": {
+      "bytes": 2818,
+      "sha256": "e8d53924ab1edb640fd21e5a73e5dd34c2f0120658223c4a1b4373318c936219"
+    },
+    "hia/platform/worker_proc_identity_callable_v1/static_build.py": {
+      "bytes": 12041,
+      "sha256": "259eb41d35784109de894f7d0d684f553ed968bce9f0c38f08ce428e388d2f56"
+    },
+    "hia/platform/worker_proc_identity_callable_v1/worker_proc_identity.h": {
+      "bytes": 568,
+      "sha256": "fa6a59cd63b2d1a1b74365785a7d0c175d42365f62d4ad7c6fb8a0b33ebd0028"
+    },
+    "hia/platform/worker_proc_identity_consumer_v1/CONTRACT.md": {
+      "bytes": 6263,
+      "sha256": "374e3097f6a2a2503dd500999bf22a72d0bfddfb8ef66e0c333be82b6c0d8f8d"
+    },
+    "hia/platform/worker_proc_identity_consumer_v1/publish.py": {
+      "bytes": 15006,
+      "sha256": "20711ed70413a11d22cc09bc51690fd60ef886eee481c2ff34828ffa3d8ed60c"
+    },
+    "hia/platform/worker_proc_identity_consumer_v1/qualify.py": {
+      "bytes": 33099,
+      "sha256": "850b17603d92a061164dd91c5d320f08ddf40ca9ed59bc36d56033ac9038da88"
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/worker_agent/audit_metadata_normalize.hepta": {
+      "bytes": 10356,
+      "sha256": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9"
+    },
+    "hia/src/worker_agent/proc_identity.hepta": {
+      "bytes": 9430,
+      "sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37"
+    },
+    "hia/tests/c_worker_proc_identity_callable.c": {
+      "bytes": 5801,
+      "sha256": "17ae57c2c04e449c2d2d081866785c47a63297ad8717754ba7d6e78fdb062304"
+    },
+    "hia/tests/native_support.py": {
+      "bytes": 11826,
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+    },
+    "hia/tests/rust_worker_proc_identity.rs": {
+      "bytes": 2588,
+      "sha256": "5c07a0a32c958fdef531ae405c9aa23c406a670cb8f63f9dbd83a44575ab95b6"
+    },
+    "hia/tests/rust_worker_proc_identity_callable.rs": {
+      "bytes": 4088,
+      "sha256": "bd455dcf5f14a688585498ec4ef4be294a9d072acd62a1c92b05b36c038a6e00"
+    },
+    "hia/tests/test_worker_proc_identity.py": {
+      "bytes": 12015,
+      "sha256": "5456f24e78e10c5ad2cb7de2d7ea5073fd0ac77bff52d70c165cb71683c1a9a0"
+    },
+    "hia/tests/test_worker_proc_identity_callable.py": {
+      "bytes": 13978,
+      "sha256": "232de4c06d0cfe486beac22225dc5ecd9d52f6e41f94cfb0a6714493b3485c86"
+    },
+    "hia/tests/test_worker_proc_identity_consumer.py": {
+      "bytes": 10739,
+      "sha256": "71d5afe18bcb75066f30983b6162bc194a9df3128876cc86cf223241498d49c8"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2366,
+      "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 2532,
+      "sha256": "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028"
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "bytes": 26302,
+      "sha256": "d2de58a3bd14688b22bedc3afa82febd2e6c111a90a1cf5308a3747a0ab5c436"
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_proc_identity.rs": {
+      "bytes": 9267,
+      "sha256": "b35bc70b38801724a1bd8cb39bc399f9b21654afb9ea17e278a6029768fc665b"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+      "bytes": 36569,
+      "sha256": "3213d2fea4214951de125d025283e53d378d0303009c0526384ed660dc32454a"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_hia.rs": {
+      "bytes": 3154,
+      "sha256": "150b7d6f85acf72eb75529e9494c02abd168cd17e665257dbfab205fc8694d26"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_tests.rs": {
+      "bytes": 10979,
+      "sha256": "0316f8920ac510bc16db3ec312f26eaae2b09750edd27485b237e9a6ddc19023"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+      "bytes": 80037,
+      "sha256": "1b0a416638d9858a7f2f92bee67fbd595c68bcfa0a495b1af838c9db9c14e18d"
+    }
+  },
+  "source_modes_after": {
+    ".github/workflows/hia-worker-proc-identity-v1.yml": 420,
+    "hia/components.json": 420,
+    "hia/platform/worker_proc_identity_callable_v1/CONTRACT.md": 420,
+    "hia/platform/worker_proc_identity_callable_v1/binding.rs": 420,
+    "hia/platform/worker_proc_identity_callable_v1/static_build.py": 420,
+    "hia/platform/worker_proc_identity_callable_v1/worker_proc_identity.h": 420,
+    "hia/platform/worker_proc_identity_consumer_v1/CONTRACT.md": 420,
+    "hia/platform/worker_proc_identity_consumer_v1/publish.py": 420,
+    "hia/platform/worker_proc_identity_consumer_v1/qualify.py": 420,
+    "hia/src/codec/json_primitives.hepta": 420,
+    "hia/src/worker_agent/audit_metadata_normalize.hepta": 420,
+    "hia/src/worker_agent/proc_identity.hepta": 420,
+    "hia/tests/c_worker_proc_identity_callable.c": 420,
+    "hia/tests/native_support.py": 420,
+    "hia/tests/rust_worker_proc_identity.rs": 420,
+    "hia/tests/rust_worker_proc_identity_callable.rs": 420,
+    "hia/tests/test_worker_proc_identity.py": 420,
+    "hia/tests/test_worker_proc_identity_callable.py": 420,
+    "hia/tests/test_worker_proc_identity_consumer.py": 420,
+    "hia/toolchain.lock.json": 420,
+    "hia/tools/toolchain.py": 420,
+    "rust-toolchain.toml": 420,
+    "trillionnium/Cargo.lock": 420,
+    "trillionnium/Cargo.toml": 420,
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": 420,
+    "trillionnium/crates/trnm-worker-agent/build.rs": 420,
+    "trillionnium/crates/trnm-worker-agent/build_worker_proc_identity.rs": 420,
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": 420,
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_hia.rs": 420,
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_tests.rs": 420,
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": 420
+  },
+  "source_modes_before": {
+    ".github/workflows/hia-worker-proc-identity-v1.yml": 420,
+    "hia/components.json": 420,
+    "hia/platform/worker_proc_identity_callable_v1/CONTRACT.md": 420,
+    "hia/platform/worker_proc_identity_callable_v1/binding.rs": 420,
+    "hia/platform/worker_proc_identity_callable_v1/static_build.py": 420,
+    "hia/platform/worker_proc_identity_callable_v1/worker_proc_identity.h": 420,
+    "hia/platform/worker_proc_identity_consumer_v1/CONTRACT.md": 420,
+    "hia/platform/worker_proc_identity_consumer_v1/publish.py": 420,
+    "hia/platform/worker_proc_identity_consumer_v1/qualify.py": 420,
+    "hia/src/codec/json_primitives.hepta": 420,
+    "hia/src/worker_agent/audit_metadata_normalize.hepta": 420,
+    "hia/src/worker_agent/proc_identity.hepta": 420,
+    "hia/tests/c_worker_proc_identity_callable.c": 420,
+    "hia/tests/native_support.py": 420,
+    "hia/tests/rust_worker_proc_identity.rs": 420,
+    "hia/tests/rust_worker_proc_identity_callable.rs": 420,
+    "hia/tests/test_worker_proc_identity.py": 420,
+    "hia/tests/test_worker_proc_identity_callable.py": 420,
+    "hia/tests/test_worker_proc_identity_consumer.py": 420,
+    "hia/toolchain.lock.json": 420,
+    "hia/tools/toolchain.py": 420,
+    "rust-toolchain.toml": 420,
+    "trillionnium/Cargo.lock": 420,
+    "trillionnium/Cargo.toml": 420,
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": 420,
+    "trillionnium/crates/trnm-worker-agent/build.rs": 420,
+    "trillionnium/crates/trnm-worker-agent/build_worker_proc_identity.rs": 420,
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": 420,
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_hia.rs": 420,
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_tests.rs": 420,
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": 420
+  },
+  "status": "EMITTED_AND_VALIDATED_PROC_IDENTITY_ARCHIVE",
+  "toolchain": {
+    "commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "path": "/home/alex/chain-hia-6e614e15bc40-toolchain",
+    "tracked_clean": true
+  },
+  "whole_worker_qualified": false
+}
