@@ -7374,8 +7374,8 @@
   "baseline_tree": "7dcbaee45bb3e432ceb4c96816874d952a24fba4",
   "carrier": "shell_program",
   "complete_group_source_map": {
-    "bytes": 340824,
-    "sha256": "7305f6a31a9667cdbb750b3942290dbc5ca59459c282101ac9f8dcd51e7d4ea8"
+    "bytes": 341020,
+    "sha256": "7641c24dd59c611139d80e6d5111feb29addafefa1fb887c543df76ad6a43e68"
   },
   "generated_dependencies": {},
   "group": "worker",
@@ -7736,14 +7736,19 @@
       "sha256": "1ffbded7c1676f51e57d932a816b91b12261589b3d833659339ccbf155711a3c"
     },
     "hia/platform/executor_profile_arm_source_v1/README.md": {
-      "bytes": 2357,
+      "bytes": 3602,
       "mode": 420,
-      "sha256": "cfd56435d51266baef92a4c1aa33c32c4768abeec7bef50c5fd926af900d34a3"
+      "sha256": "7f0e8437a421bc1645bbd0d895b2ec82754b63c4df34356e81897030fd1aa6fe"
+    },
+    "hia/platform/executor_profile_arm_source_v1/native_components.py": {
+      "bytes": 44779,
+      "mode": 420,
+      "sha256": "8299f690b59b0cff7e791c72532c1187e551269697ae628ac7be8614b3fc0f4f"
     },
     "hia/platform/executor_profile_arm_source_v1/publish.py": {
-      "bytes": 13696,
+      "bytes": 14856,
       "mode": 420,
-      "sha256": "2e71e962c5d6fdc3c6da56a5ce49e8fe4fb1daccbf1f033150256c867d21c513"
+      "sha256": "16d48a7214a0da416864debfda6daadf918201a2e32bb99fedc4c7a751e99ed7"
     },
     "hia/platform/executor_profile_native_v1/README.md": {
       "bytes": 11039,
@@ -14416,9 +14421,9 @@
       "sha256": "c54777071154c0ade586aaee1253c713b1df6c18023ca82423f279f1b7fcc64f"
     },
     "hia/tests/test_executor_profile_arm_source_publication.py": {
-      "bytes": 3731,
+      "bytes": 11684,
       "mode": 420,
-      "sha256": "ba818998bf934167464d83c72ad96ee1d8eef29d554f8ded56489f90f4fed3e8"
+      "sha256": "4fe689e0bd4d7a75d782808d9ee8102feb95e023a10c846c2dbff2c6cf2366b5"
     },
     "hia/tests/test_executor_profile_native.py": {
       "bytes": 9376,

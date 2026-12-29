@@ -11,7 +11,7 @@ pub const TOOLCHAIN_REVISION: &str = "f33d8da316de8fdf27b504371f1a5310997ff548";
 #[rustfmt::skip]
 pub const COMPILER_SHA256: &str = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
 #[rustfmt::skip]
-pub const MANIFEST_SHA256: &str = "35d7f87c17acdd7683efe9ca7fe6f0ea595ffdd2c008f3c290d99e32ff2f9fae";
+pub const MANIFEST_SHA256: &str = "20fcfdbe5a0de7c594b6b12ce69c3c31ceedd947b810800c94d9f538fd2f038d";
 #[rustfmt::skip]
 pub const ARCHIVE_SHA256: &str = "8a2e8a394f8a26fe9929775785bfe1be6382434aeaa879855a54f6275fe945ce";
 #[rustfmt::skip]
@@ -96,8 +96,9 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("hia/platform/execution_state/map.hepta", 57270, "1905d74d1026970b1bcc322acc53ac4f575090e1707a7ecc99d1231de7119f8e"),
     ("hia/platform/execution_state/owner.hepta", 103769, "34f62a2f639a21fec3969e14ac5d8c251f94e7a0d4656016bb3073baf56e9e62"),
     ("hia/platform/execution_state/value.hepta", 82614, "1ffbded7c1676f51e57d932a816b91b12261589b3d833659339ccbf155711a3c"),
-    ("hia/platform/executor_profile_arm_source_v1/README.md", 2357, "cfd56435d51266baef92a4c1aa33c32c4768abeec7bef50c5fd926af900d34a3"),
-    ("hia/platform/executor_profile_arm_source_v1/publish.py", 13696, "2e71e962c5d6fdc3c6da56a5ce49e8fe4fb1daccbf1f033150256c867d21c513"),
+    ("hia/platform/executor_profile_arm_source_v1/README.md", 3602, "7f0e8437a421bc1645bbd0d895b2ec82754b63c4df34356e81897030fd1aa6fe"),
+    ("hia/platform/executor_profile_arm_source_v1/native_components.py", 44779, "8299f690b59b0cff7e791c72532c1187e551269697ae628ac7be8614b3fc0f4f"),
+    ("hia/platform/executor_profile_arm_source_v1/publish.py", 14856, "16d48a7214a0da416864debfda6daadf918201a2e32bb99fedc4c7a751e99ed7"),
     ("hia/platform/executor_profile_native_v1/README.md", 11039, "d782c851e9984ff9cca34426ce141dd5908b678b642809d787a2c70771fd2b80"),
     ("hia/platform/executor_profile_native_v1/abi.h", 1624, "db277ca37cf89ac8b4d73dc1bca3c7ca429d93234e3b5d92edcb7987488f9cd4"),
     ("hia/platform/executor_profile_native_v1/bridge.rs", 2006, "f84aae1ac2f45d8420c5eb1495860d45f86dc8a001b32136ecd222265be16ae3"),
@@ -1432,7 +1433,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("hia/tests/rust_worker_shell_program_boundary.rs", 2339, "163cdae046ec9ec452c1540d455d877ee75565a31fd9cb6caa8d7005dc7001ae"),
     ("hia/tests/rust_worker_shell_program_native.rs", 5833, "cbedc9e0bfd8ee6bd133e8290d2b5cdc75777cb6968a045c3eaf32bbd09a15b2"),
     ("hia/tests/test_elf_object_storage.py", 6014, "c54777071154c0ade586aaee1253c713b1df6c18023ca82423f279f1b7fcc64f"),
-    ("hia/tests/test_executor_profile_arm_source_publication.py", 3731, "ba818998bf934167464d83c72ad96ee1d8eef29d554f8ded56489f90f4fed3e8"),
+    ("hia/tests/test_executor_profile_arm_source_publication.py", 11684, "4fe689e0bd4d7a75d782808d9ee8102feb95e023a10c846c2dbff2c6cf2366b5"),
     ("hia/tests/test_executor_profile_native.py", 9376, "bcbeaf42452f7df7e2ae9496bdba55cddb86d3a1f8e9c36335c6dd2231e637f9"),
     ("hia/tests/test_executor_profile_native_publication.py", 11686, "f0a78933e97fc48ea33890dac03237e5d000d1b2f96eb3f267dd767364756ae7"),
     ("hia/tests/test_executor_profile_source_epoch.py", 8963, "2cea0975497735cdfec4502ce05f3d05ae4e32d0fded2c53fd4ffaa6d325903c"),
