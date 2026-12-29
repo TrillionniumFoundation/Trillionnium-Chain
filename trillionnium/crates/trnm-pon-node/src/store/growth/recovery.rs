@@ -358,15 +358,21 @@ impl Node {
             )? == 1,
             "STORAGE_WRITE",
         )?;
-        for (index, (key, before, after)) in executed.deltas.iter().enumerate() {
-            progress(GrowthProgress::AdmissionDeltaWrite { index })?;
-            ensure(
-                tx.execute(
-                    "INSERT INTO deltas VALUES(?,?,?,?)",
-                    params![id.as_slice(), key, before, after],
-                )? == 1,
-                "STORAGE_WRITE",
-            )?;
+        {
+            // Prepare only after the first progress check, and drop the
+            // statement before applying the account changes in this transaction.
+            let mut insert = None;
+            for (index, (key, before, after)) in executed.deltas.iter().enumerate() {
+                progress(GrowthProgress::AdmissionDeltaWrite { index })?;
+                let statement = match &mut insert {
+                    Some(statement) => statement,
+                    slot @ None => slot.insert(tx.prepare("INSERT INTO deltas VALUES(?,?,?,?)")?),
+                };
+                ensure(
+                    statement.execute(params![id.as_slice(), key, before, after])? == 1,
+                    "STORAGE_WRITE",
+                )?;
+            }
         }
         let accounts = native_store::apply_growth(
             &tx,
