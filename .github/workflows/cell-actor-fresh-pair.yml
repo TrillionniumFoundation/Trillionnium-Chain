@@ -40,7 +40,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           bash scripts/project-preflight.sh --audit
-          echo "45764bed91de3547fed8531eaacb42a51d273403f3bf205f4d00aef400d1ae4b  scripts/ci/cell_bridge_pair/actor_ci.py" | sha256sum -c -
+          echo "40811e1f254644dfa2eeaa8d2acab7baf75c271fb0bd0b824407c8e383aafa53  scripts/ci/cell_bridge_pair/actor_ci.py" | sha256sum -c -
       - name: Prepare the two fixed test executables
         shell: bash
         run: |

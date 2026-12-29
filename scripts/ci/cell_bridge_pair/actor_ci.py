@@ -186,6 +186,32 @@ def fetch(repo,env,ref):
             *READER_BLOBS.values(),timeout=300,emit='seven public Chain inputs')
 
 
+def report_paths(work, target):
+    # Nextest's default store is relative to the workspace. The Cargo output
+    # directory is explicitly separate on this runner.
+    return {'workspace': work/'target/nextest/local/junit.xml',
+            'cargo': target/'nextest/local/junit.xml'}
+
+
+def fresh_junit(paths, destination):
+    found=[key for key,path in paths.items() if path.is_file()]
+    need(len(found)==1,'missing or multiple fresh JUnit files')
+    key=found[0]
+    src=paths[key]
+    need(not destination.exists() and not src.is_symlink() and
+         not any(d.is_symlink() for d in list(src.parents)[:3]),'JUnit path')
+    need(0<src.stat().st_size<=4*1024**2,'JUnit size')
+    src.rename(destination)
+    if key=='workspace':
+        # The pre-run snapshot requires a pristine checkout. Remove only
+        # empty generated directories. Keep unrelated files visible to Git.
+        for directory in list(src.parents)[:3]:
+            if any(directory.iterdir()):
+                break
+            directory.rmdir()
+    return key,destination.read_bytes()
+
+
 def verify_native(log,xml):
     need(len(log)<=64*1024**2 and len(xml)<=4*1024**2,'output size')
     text=log.decode()
@@ -249,8 +275,14 @@ def hosted(temp,env,toolbin):
     need('commit-hash: '+NEXT in run(work,env,'cargo','nextest','--version').decode(),'Nextest version')
     run(work,env,'cargo','fetch','--locked','--target',HOST,timeout=1200,emit='fetch locked dependencies')
     env.update(CARGO_NET_OFFLINE='true',HEPTA_GENERATION_LEARNING_READBACK_STDOUT='1')
+    paths=report_paths(work,temp/'target')
+    need(not (work/'target').exists() and
+         all(not p.exists() and not p.is_symlink() for p in paths.values()),'earlier target or JUnit')
     log=run(work,env,'just','test',*ARGS,timeout=5400,emit='execute five original actors')
-    actor=verify_native(log,(temp/'target/nextest/local/junit.xml').read_bytes())
+    origin,xml=fresh_junit(paths,temp/'actor-junit.xml')
+    print(json.dumps(dict(junit_location=origin,junit_bytes=len(xml))),file=sys.stderr,flush=True)
+    actor=verify_native(log,xml)
+    actor['junit_location']=origin
     after=snapshot(repo,env,entries)
     need(before==after,'Hepta changes')
     parsed=capture_and_read(reader,env,log)
