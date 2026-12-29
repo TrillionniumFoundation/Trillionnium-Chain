@@ -351,32 +351,70 @@ impl CellRecoveryPlacementV1 {
         providers: [CellDigestV1; 2],
         available: [u8; 2],
     ) -> CellResultV1<Option<[Self; 4]>> {
+        Self::choose_pair(providers, available, [0; 32], 0)
+    }
+
+    /// Include locally verified rows of the same pinned chunk.
+    ///
+    /// The local cache has its own nonzero ID, distinct from both network
+    /// providers. Its label in the result means read locally, never dial it.
+    /// The caller must verify actual bytes against the original pin before
+    /// use, both for local and remote rows. No I/O or budget changes occur.
+    ///
+    /// Minimize the number of network frames first, then the larger sender
+    /// count. For an odd split prefer fewer frames on the first provider.
+    /// Rows are returned in strict decoding order. None means fewer than
+    /// four distinct rows are available from the three masks together.
+    pub fn plan_rs46_pair_with_cache(
+        providers: [CellDigestV1; 2],
+        available: [u8; 2],
+        local_id: CellDigestV1,
+        cached: u8,
+    ) -> CellResultV1<Option<[Self; 4]>> {
+        require(
+            local_id != [0; 32] && !providers.contains(&local_id),
+            "recovery pair cache identity",
+        )?;
+        Self::choose_pair(providers, available, local_id, cached)
+    }
+
+    fn choose_pair(
+        providers: [CellDigestV1; 2],
+        available: [u8; 2],
+        local_id: CellDigestV1,
+        cached: u8,
+    ) -> CellResultV1<Option<[Self; 4]>> {
         require(
             providers[0] != [0; 32] && providers[0] < providers[1],
             "recovery pair provider order",
         )?;
-        let [left, right] = available;
-        require((left | right) & !SHARD_BITS == 0, "recovery pair mask")?;
-        if (left | right).count_ones() < 4 {
+        let [a, b] = available;
+        require((a | b | cached) & !SHARD_BITS == 0, "recovery pair mask")?;
+        if (a | b | cached).count_ones() < 4 {
             return Ok(None);
         }
-
-        // Reserve rows unique to the first sender before taking shared rows.
-        // For any feasible split this leaves enough rows on the second sender.
-        let minimum_left = 4_u32.saturating_sub(right.count_ones());
-        let maximum_left = left.count_ones().min(4);
-        let left_count = 2_u32.clamp(minimum_left, maximum_left);
+        let local = lowest_rows(cached, 4);
+        let need = 4 - local.count_ones();
+        let [left, right] = available.map(|mask| mask & !cached);
+        let minimum_left = need.saturating_sub(right.count_ones());
+        let maximum_left = left.count_ones().min(need);
+        let left_count = (need / 2).clamp(minimum_left, maximum_left);
+        // Use unique rows before consuming shared capacity.
         let first = lowest_rows(left & !right, left_count);
         let first = first | lowest_rows(left & right, left_count - first.count_ones());
-        let second = lowest_rows(right & !first, 4 - left_count);
-        let mut pending = first | second;
+        let second = lowest_rows(right & !first, need - left_count);
+        let mut pending = local | first | second;
         require(pending.count_ones() == 4, "recovery pair selection")?;
         let rows = std::array::from_fn(|_| {
             let index = pending.trailing_zeros() as u8;
             pending &= pending - 1;
             let source = usize::from(second & (1 << index) != 0);
             Self {
-                provider_id: providers[source],
+                provider_id: if local & (1 << index) != 0 {
+                    local_id
+                } else {
+                    providers[source]
+                },
                 part: CellRecoveryPartV1::Rs46(index),
             }
         });

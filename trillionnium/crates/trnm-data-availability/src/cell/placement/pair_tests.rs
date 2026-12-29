@@ -89,6 +89,37 @@ fn two_store_choices_reopen_pinned_chunk_bytes() {
     }
     assert_eq!(inputs.len(), 12);
     drop(source);
+    // Warm-row selection consumes the same encoded frames and decoder.
+    // Counts are payload attribution, not observations from a socket.
+    let mut fees = [0usize; 2];
+    for cached in 0u8..64 {
+        let rows = CellRecoveryPlacementV1::plan_rs46_pair_with_cache(
+            IDS,
+            [0b010101, 0b101010],
+            [3; 32],
+            cached,
+        )
+        .unwrap()
+        .unwrap();
+        for (id, ordinal, pin, frames) in &inputs {
+            let mut shards = Vec::new();
+            for p in rows {
+                let CellRecoveryPartV1::Rs46(i) = p.part else {
+                    panic!("expected shard")
+                };
+                let bytes = &frames[i as usize];
+                let local = p.provider_id == [3; 32];
+                assert_eq!(local, cached & (1 << i) != 0);
+                fees[usize::from(local)] += bytes.len();
+                shards.push(CellRs46ShardV1::decode(bytes).unwrap());
+            }
+            let bytes = pin.recover_chunk(&shards).unwrap();
+            pinned.verify_chunk(*id, *ordinal, &bytes).unwrap();
+        }
+    }
+    assert_eq!(fees, [72 * 33744, 184 * 33744]);
+    eprintln!("WARM_RECOVERY 64 12 {fees:?}");
+
     let mut count = 0;
     let mut seen = std::collections::BTreeSet::new();
     for group in [
@@ -138,4 +169,58 @@ fn two_store_choices_reopen_pinned_chunk_bytes() {
     assert_eq!(seen.len(), 15);
     assert_eq!(count, 198);
     eprintln!("PAIR_REPLAY {count} {} {}", seen.len(), inputs.len());
+}
+
+#[test]
+fn cached_pair_all_masks_match_independent_assignment_counts() {
+    use sha2::{Digest, Sha256};
+    let mut digest = Sha256::new();
+    let local = [3; 32];
+    let mut groups = [[0u32; 6]; 7];
+    for cached in 0_u8..64 {
+        for a in 0_u8..64 {
+            for b in 0_u8..64 {
+                let plan =
+                    CellRecoveryPlacementV1::plan_rs46_pair_with_cache(IDS, [a, b], local, cached)
+                        .unwrap();
+                let group = &mut groups[cached.count_ones() as usize];
+                if cached == 0 {
+                    assert_eq!(
+                        plan,
+                        CellRecoveryPlacementV1::plan_rs46_pair(IDS, [a, b]).unwrap()
+                    );
+                }
+                let Some(plan) = plan else {
+                    assert!((cached | a | b).count_ones() < 4);
+                    group[5] += 1;
+                    digest.update([255u8; 3]);
+                    continue;
+                };
+                assert!(plan.windows(2).all(|p| p[0].part < p[1].part));
+                let mut counts = [0u8; 3];
+                for item in plan {
+                    let source = [local, IDS[0], IDS[1]]
+                        .iter()
+                        .position(|&k| k == item.provider_id)
+                        .unwrap();
+                    let CellRecoveryPartV1::Rs46(index) = item.part else {
+                        panic!("expected a shard")
+                    };
+                    assert!(index < 6);
+                    assert_ne!([cached, a, b][source] & (1 << index), 0);
+                    counts[source] += 1;
+                }
+                let [hits, x, y] = counts;
+                assert_eq!(hits, cached.count_ones().min(4) as u8);
+                group[(x + y) as usize] += 1;
+                digest.update([x + y, x.max(y), x]);
+            }
+        }
+    }
+    let hash = hex::encode(digest.finalize());
+    assert_eq!(
+        hash,
+        "4c3f74b9de647f7d36db00e878401f2f997623ba9d4d0ce89dd0f5f6d4b32b08"
+    );
+    eprintln!("WARM_MASKS {hash} {groups:?}");
 }
