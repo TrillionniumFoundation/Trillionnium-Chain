@@ -1,0 +1,30 @@
+[package]
+name = "trnm-hepta-tcv1-readback-v1"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95"
+license = "MIT"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "hepta-tcv1-readback"
+path = "src/main.rs"
+
+[dependencies]
+trnm-data-availability = { path = "../../trillionnium/crates/trnm-data-availability" }
+codex-hepta-learning-artifacts = { path = "../../../hepta-private-ci/codex-rs/hepta-learning-artifacts" }
+codex-hepta-types = { path = "../../../hepta-private-ci/codex-rs/hepta-types" }
+serde_json = "1"
+
+[patch.crates-io]
+getrandom = { path = "../../../hepta-private-ci/codex-rs/third_party/getrandom-0.2.17" }
+
+[package.metadata.trnm]
+profile = "hepta-tcv1-readback-v1"
+chain_source = "660e56ddb933c9a30740599d86ea932d07dc6f5e"
+hepta_source = "26b5b860643ba82f8ce475b364257d4a92e355b2"
+production_activation = false
+consensus_authority = false
+final_use_authority = false
