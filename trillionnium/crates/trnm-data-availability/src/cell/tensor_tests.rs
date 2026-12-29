@@ -696,3 +696,149 @@ fn tensor_streams_whole_payload_in_bounded_chunks_and_expired_calls_read_nothing
     ));
     assert_eq!(reader.total_read, 0);
 }
+
+#[test]
+fn verified_f32_selections_follow_request_order_in_one_scan() {
+    // The two-byte scalar puts a F32 value across a 64 KiB block boundary.
+    let header = r#"{"a":{"dtype":"F32","shape":[50000],"data_offsets":[200002,400002]},"m":{"dtype":"F16","shape":[],"data_offsets":[200000,200002]},"z":{"dtype":"F32","shape":[50000],"data_offsets":[0,200000]}}"#;
+    let z = (0..50_000).flat_map(|i| (i as f32 + 0.25).to_le_bytes());
+    let a = (0..50_000).flat_map(|i| (-(i as f32) - 0.5).to_le_bytes());
+    let data: Vec<u8> = z.chain([0, 0]).chain(a).collect();
+    let raw = container(header, &data);
+    let spec = |name: &str, dtype, shape| CellTensorSpecV1 {
+        name: name.into(),
+        dtype,
+        shape,
+    };
+    let (root, contract) = admitted(
+        &raw,
+        vec![
+            spec("a", CellTensorDTypeV1::F32, vec![50_000]),
+            spec("m", CellTensorDTypeV1::F16, vec![]),
+            spec("z", CellTensorDTypeV1::F32, vec![50_000]),
+        ],
+    );
+    let model = CellTensorModelManifestV1::new(root, contract).unwrap();
+    let size = raw.len();
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("selected.safetensors");
+    fs::write(&path, raw).unwrap();
+    let open = || FragmentedReader {
+        bytes: fs::File::open(&path).unwrap(),
+        largest_request: 0,
+        total_read: 0,
+    };
+    let requests = [
+        ("a", 15_000..31_384),
+        ("z", 33_616..50_000),
+        ("a", 0..16_384),
+        ("z", 0..16_384),
+    ];
+    let mut reference = open();
+    let end = deadline();
+    let mut expected = Vec::new();
+    for (name, range) in &requests {
+        let bits: Vec<_> = model
+            .verified_f32_batch(model.id(), 0, name, range.clone(), &mut reference, end)
+            .unwrap()
+            .map(f32::to_bits)
+            .collect();
+        assert!(range.clone().zip(&bits).all(|(i, bits)| {
+            let value = if *name == "z" {
+                i as f32 + 0.25
+            } else {
+                -(i as f32) - 0.5
+            };
+            *bits == value.to_bits()
+        }));
+        expected.push(bits);
+    }
+    let mut reader = open();
+    let batches = model
+        .verified_f32_selections(model.id(), 0, &requests, &mut reader, end)
+        .unwrap();
+    assert_eq!(reference.total_read, requests.len() * size);
+    assert_eq!(reader.total_read, size);
+    assert_eq!(reader.stream_position().unwrap(), size as u64);
+    assert!(reader.largest_request <= 64 * 1024);
+    assert_eq!(batches.retained_bytes(), 256 * 1024);
+    assert_eq!(batches.reserved_bytes(), batches.retained_bytes());
+    assert_eq!(batches.batches().len(), requests.len());
+    println!(
+        "F32_SELECT names=2 batches={} separate={} combined={} retained={} reserved={} largest={}",
+        requests.len(),
+        reference.total_read,
+        reader.total_read,
+        batches.retained_bytes(),
+        batches.reserved_bytes(),
+        reader.largest_request
+    );
+    drop(reader);
+    for (values, reference) in batches.batches().zip(expected) {
+        assert_eq!(values.len(), reference.len());
+        assert!(values.map(f32::to_bits).eq(reference));
+    }
+}
+
+#[test]
+fn verified_f32_selections_preserve_repeated_and_scalar_requests() {
+    let raw = container(
+        r#"{"p":{"dtype":"F32","shape":[3],"data_offsets":[4,16]},"q":{"dtype":"F32","shape":[],"data_offsets":[0,4]}}"#,
+        &[9.5f32, 0.0, -0.0, 1.5]
+            .into_iter()
+            .flat_map(f32::to_le_bytes)
+            .collect::<Vec<_>>(),
+    );
+    let (root, contract) = admitted(
+        &raw,
+        vec![
+            CellTensorSpecV1 {
+                name: "p".into(),
+                dtype: CellTensorDTypeV1::F32,
+                shape: vec![3],
+            },
+            CellTensorSpecV1 {
+                name: "q".into(),
+                dtype: CellTensorDTypeV1::F32,
+                shape: vec![],
+            },
+        ],
+    );
+    let model = CellTensorModelManifestV1::new(root, contract).unwrap();
+    let choices = [("p", 0..1), ("p", 1..3), ("q", 0..1), ("p", 0..3)];
+    let mut cases = 0;
+    let end = deadline();
+    for width in 1..=CellTensorModelManifestV1::MAX_F32_BATCHES {
+        for mut code in 0..choices.len().pow(width as u32) {
+            let requests: Vec<_> = (0..width)
+                .map(|_| {
+                    let entry = choices[code % choices.len()].clone();
+                    code /= choices.len();
+                    entry
+                })
+                .collect();
+            let mut reader = Cursor::new(&raw);
+            let batches = model
+                .verified_f32_selections(model.id(), 0, &requests, &mut reader, end)
+                .unwrap();
+            assert_eq!(batches.batches().len(), width);
+            let mut size = 0;
+            for (values, (name, range)) in batches.batches().zip(requests) {
+                let all: &[f32] = if name == "q" {
+                    &[9.5]
+                } else {
+                    &[0.0, -0.0, 1.5]
+                };
+                let data = &all[range.start as usize..range.end as usize];
+                assert!(values
+                    .map(f32::to_bits)
+                    .eq(data.iter().copied().map(f32::to_bits)));
+                size += data.len() * 4;
+            }
+            assert_eq!(batches.retained_bytes(), size);
+            cases += 1;
+        }
+    }
+    assert_eq!(cases, 340);
+    println!("F32_SELECT_ORDER cases={cases}");
+}

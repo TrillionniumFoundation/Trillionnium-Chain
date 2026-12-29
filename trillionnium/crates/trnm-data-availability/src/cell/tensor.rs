@@ -138,9 +138,49 @@ pub(super) struct VerifiedTensorFileLayout {
 // Kept private to the model reader. This buffer can contain partial data
 // during verification. It cannot publish values or invoke a consumer.
 struct PendingF32<'a> {
+    selections: Vec<PendingF32Selection<'a>>,
+    bytes: Vec<u8>,
+}
+
+struct PendingF32Selection<'a> {
     name: &'a str,
     elements: std::ops::Range<u64>,
-    bytes: Vec<u8>,
+    destination: usize,
+    window: std::ops::Range<u64>,
+    copied: usize,
+}
+
+impl PendingF32<'_> {
+    fn select(
+        &mut self,
+        name: &str,
+        dtype: CellTensorDTypeV1,
+        start: u64,
+        end: u64,
+    ) -> CellResultV1<()> {
+        for entry in self.selections.iter_mut().filter(|s| s.name == name) {
+            require(
+                dtype == CellTensorDTypeV1::F32 && entry.elements.end <= (end - start) / 4,
+                "tensor F32 batch range",
+            )?;
+            entry.window = start + entry.elements.start * 4..start + entry.elements.end * 4;
+        }
+        Ok(())
+    }
+
+    fn capture(&mut self, position: u64, data: &[u8]) {
+        for entry in &mut self.selections {
+            let lo = entry.window.start.max(position);
+            let hi = entry.window.end.min(position + data.len() as u64);
+            if lo < hi {
+                let dst = entry.destination + (lo - entry.window.start) as usize;
+                let count = (hi - lo) as usize;
+                let src = (lo - position) as usize;
+                self.bytes[dst..dst + count].copy_from_slice(&data[src..src + count]);
+                entry.copied += count;
+            }
+        }
+    }
 }
 
 impl CellTensorContractV1 {
@@ -436,7 +476,6 @@ impl CellTensorContractV1 {
         } else {
             Vec::new()
         };
-        let mut window = 0..0;
         for (expected, (name, actual)) in spec.tensors.iter().zip(&decoded.tensors) {
             require(
                 &expected.name == name
@@ -449,14 +488,8 @@ impl CellTensorContractV1 {
                 start < end && end <= data_bytes && end - start == expected.byte_length()?,
                 "tensor data range",
             )?;
-            if let Some(selected) = batch.as_ref().filter(|b| b.name == name) {
-                require(
-                    expected.dtype == CellTensorDTypeV1::F32
-                        && selected.elements.end <= (end - start) / 4,
-                    "tensor F32 batch range",
-                )?;
-                // Both endpoints lie in the validated data interval.
-                window = start + selected.elements.start * 4..start + selected.elements.end * 4;
+            if let Some(pending) = batch.as_mut() {
+                pending.select(name, expected.dtype, start, end)?;
             }
             intervals.push((start, end));
             if RETAIN_LAYOUT {
@@ -471,7 +504,9 @@ impl CellTensorContractV1 {
         }
         require(covered == data_bytes, "tensor trailing data")?;
         require(
-            batch.is_none() || !window.is_empty(),
+            batch
+                .as_ref()
+                .is_none_or(|p| p.selections.iter().all(|entry| !entry.window.is_empty())),
             "tensor undeclared name",
         )?;
         let mut hash = Sha256::new();
@@ -487,14 +522,7 @@ impl CellTensorContractV1 {
             read_exact_until(reader, &mut buffer[..length], deadline)?;
             hash.update(&buffer[..length]);
             if let Some(pending) = batch.as_mut() {
-                let position = data_bytes - remaining;
-                let lo = window.start.max(position);
-                let hi = window.end.min(position + length as u64);
-                if lo < hi {
-                    pending.bytes.extend_from_slice(
-                        &buffer[(lo - position) as usize..(hi - position) as usize],
-                    );
-                }
+                pending.capture(data_bytes - remaining, &buffer[..length]);
             }
             remaining -= length as u64;
         }
@@ -533,7 +561,7 @@ impl CellTensorContractV1 {
     }
 }
 
-/// Adjacent batches captured from one fully verified dense F32 file.
+/// Requested batches captured from one fully verified dense file.
 /// This value holds data only. The caller keeps the original use guards.
 #[derive(Debug)]
 pub struct CellVerifiedF32BatchesV1 {
@@ -615,21 +643,16 @@ impl CellTensorModelManifestV1 {
         reader: &mut R,
         deadline: Instant,
     ) -> CellResultV1<impl ExactSizeIterator<Item = f32> + 'static> {
-        let bytes = self.capture_f32_ranges(
-            pinned,
-            file_index,
-            name,
-            std::slice::from_ref(&elements),
-            reader,
-            deadline,
-        )?;
+        let bytes = self
+            .verified_f32_selections(pinned, file_index, &[(name, elements)], reader, deadline)?
+            .bytes;
         Ok((0..bytes.len() / 4).map(move |i| {
             let offset = i * 4;
             f32::from_le_bytes(bytes[offset..offset + 4].try_into().unwrap())
         }))
     }
 
-    /// Maximum number of adjacent ranges in a single verified read.
+    /// Maximum number of ranges in a single verified read.
     pub const MAX_F32_BATCHES: usize = 4;
 
     /// Capture one to four adjacent nonempty ranges in the same flat F32 tensor.
@@ -646,48 +669,64 @@ impl CellTensorModelManifestV1 {
         reader: &mut R,
         deadline: Instant,
     ) -> CellResultV1<CellVerifiedF32BatchesV1> {
-        let bytes = self.capture_f32_ranges(pinned, file_index, name, ranges, reader, deadline)?;
-        let ends = ranges
-            .iter()
-            .map(|range| (range.end - ranges[0].start) as usize * 4)
-            .collect();
-        check_deadline(deadline)?;
-        Ok(CellVerifiedF32BatchesV1 { bytes, ends })
-    }
-
-    fn capture_f32_ranges<R: Read + Seek>(
-        &self,
-        pinned: CellDigestV1,
-        file_index: u16,
-        name: &str,
-        ranges: &[std::ops::Range<u64>],
-        reader: &mut R,
-        deadline: Instant,
-    ) -> CellResultV1<Vec<u8>> {
         check_deadline(deadline)?;
         require(
             (1..=Self::MAX_F32_BATCHES).contains(&ranges.len()),
             "tensor F32 batch count",
         )?;
-        let start = ranges[0].start;
-        let mut stop = start;
-        for range in ranges {
-            require(range.start == stop, "tensor F32 batch adjacency")?;
+        require(
+            ranges.windows(2).all(|pair| pair[0].end == pair[1].start),
+            "tensor F32 batch adjacency",
+        )?;
+        let requests: Vec<_> = ranges.iter().cloned().map(|r| (name, r)).collect();
+        self.verified_f32_selections(pinned, file_index, &requests, reader, deadline)
+    }
+
+    /// Read up to four flat F32 ranges from named tensors in the same file.
+    /// Output order follows the requests, even across gaps, repeated names,
+    /// overlapping ranges or a different on-disk order. Each repeated value
+    /// counts toward the same 256 KiB staging limit.
+    ///
+    /// As for [Self::verified_f32_batch], keep the reader stable and retain
+    /// all use guards. The original deadline covers a single full-file scan.
+    /// No batch is exposed before all selections and the file digest verify.
+    pub fn verified_f32_selections<R: Read + Seek>(
+        &self,
+        pinned: CellDigestV1,
+        file_index: u16,
+        requests: &[(&str, std::ops::Range<u64>)],
+        reader: &mut R,
+        deadline: Instant,
+    ) -> CellResultV1<CellVerifiedF32BatchesV1> {
+        check_deadline(deadline)?;
+        require(
+            (1..=Self::MAX_F32_BATCHES).contains(&requests.len()),
+            "tensor F32 batch count",
+        )?;
+        let mut selections = Vec::with_capacity(requests.len());
+        let mut ends = Vec::with_capacity(requests.len());
+        let mut size = 0;
+        for (name, range) in requests {
+            let count = range.end.saturating_sub(range.start);
             require(
-                (1..=Self::MAX_F32_BATCH_ELEMENTS).contains(&range.end.saturating_sub(range.start)),
+                (1..=Self::MAX_F32_BATCH_ELEMENTS).contains(&count),
                 "tensor F32 batch length",
             )?;
-            stop = range.end;
+            selections.push(PendingF32Selection {
+                name,
+                elements: range.clone(),
+                destination: size,
+                window: 0..0,
+                copied: 0,
+            });
+            size += count as usize * 4;
+            ends.push(size);
         }
-        let elements = start..stop;
-        // The sum of at most four adjacent bounded ranges fits in 65,536 elements.
-        let count = stop - start;
         self.validate()?;
         require(self.id() == pinned, "tensor model manifest pin")?;
         let mut pending = PendingF32 {
-            name,
-            elements,
-            bytes: Vec::with_capacity(count as usize * 4),
+            selections,
+            bytes: vec![0; size],
         };
         self.contract.verify_reader_impl::<false, _>(
             &self.root,
@@ -697,13 +736,19 @@ impl CellTensorModelManifestV1 {
             deadline,
             Some(&mut pending),
         )?;
-        let bytes = pending.bytes;
         require(
-            bytes.len() == count as usize * 4,
+            pending
+                .selections
+                .iter()
+                .zip(&ends)
+                .all(|(entry, end)| entry.destination + entry.copied == *end),
             "tensor F32 batch coverage",
         )?;
         check_deadline(deadline)?;
-        Ok(bytes)
+        Ok(CellVerifiedF32BatchesV1 {
+            bytes: pending.bytes,
+            ends,
+        })
     }
 
     /// Verify a dense file against a TMA1 pin and iterate the named F32
