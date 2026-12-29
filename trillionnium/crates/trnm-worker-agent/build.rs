@@ -1,3 +1,6 @@
+#[path = "build_worker_task_directory.rs"]
+mod worker_task_directory;
+
 #[path = "build_worker_bounded_read.rs"]
 mod worker_bounded_read;
 
@@ -134,6 +137,7 @@ fn configure_direct_decisions() -> bool {
 }
 
 fn main() {
+    worker_task_directory::configure();
     worker_bounded_read::configure();
     worker_subreaper::configure();
     if !worker_proc_children_aarch64::configure_if_selected() {
