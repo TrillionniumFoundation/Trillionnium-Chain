@@ -43,6 +43,46 @@ pub struct CellProviderDirectoryUsageV1 {
 enum LookupClock {
     Advance,
     ReuseConfirmed,
+    ClientFollowUp(u64),
+}
+
+// Binds pure follow-up reads to one request and its original absolute deadline.
+// This carries no rows, lease or network budget across operations.
+pub(super) struct ClientReads<'a> {
+    directory: &'a CellProviderDirectoryV1,
+    request: CellDiscoveryRequestV1,
+    deadline: Instant,
+    revision: u64,
+}
+
+impl ClientReads<'_> {
+    pub(super) fn records(&mut self, now: u64) -> CellResultV1<Vec<CellProviderRecordV1>> {
+        let (rows, revision) = self.directory.lookup(
+            self.request,
+            now,
+            self.deadline,
+            LookupClock::ClientFollowUp(self.revision),
+        )?;
+        self.revision = revision;
+        Ok(rows)
+    }
+
+    pub(super) fn accept_verified(
+        &mut self,
+        record: &CellProviderRecordV1,
+        source: IpAddr,
+        now: u64,
+        expiry: Instant,
+    ) -> CellResultV1<()> {
+        require(
+            record.statement.request == self.request,
+            "discovery immutable pin",
+        )?;
+        self.revision =
+            self.directory
+                .accept_revision(record, source, now, self.deadline.min(expiry))?;
+        Ok(())
+    }
 }
 
 struct State {
@@ -190,6 +230,17 @@ impl CellProviderDirectoryV1 {
         now: u64,
         deadline: Instant,
     ) -> CellResultV1<()> {
+        self.accept_revision(record, source, now, deadline)
+            .map(|_| ())
+    }
+
+    fn accept_revision(
+        &self,
+        record: &CellProviderRecordV1,
+        source: IpAddr,
+        now: u64,
+        deadline: Instant,
+    ) -> CellResultV1<u64> {
         check_deadline(deadline)?;
         record.shape()?;
         record.live_at(now)?;
@@ -336,7 +387,24 @@ impl CellProviderDirectoryV1 {
             cell_discovery_timing!("directory_readback_commit", deadline, readback.commit())?;
             self.identity()?;
             *observed_revision = next;
-            check_deadline(deadline)
+            check_deadline(deadline)?;
+            Ok(next)
+        })
+    }
+
+    pub(super) fn begin_client_reads(
+        &self,
+        request: CellDiscoveryRequestV1,
+        now: u64,
+        deadline: Instant,
+    ) -> CellResultV1<ClientReads<'_>> {
+        // Always advance at the start. Local rows never supply a candidate.
+        let (_, revision) = self.lookup(request, now, deadline, LookupClock::Advance)?;
+        Ok(ClientReads {
+            directory: self,
+            request,
+            deadline,
+            revision,
         })
     }
 
@@ -347,9 +415,10 @@ impl CellProviderDirectoryV1 {
         deadline: Instant,
     ) -> CellResultV1<Vec<CellProviderRecordV1>> {
         self.lookup(request, now, deadline, LookupClock::Advance)
+            .map(|(rows, _)| rows)
     }
 
-    // Only a server reply may reuse an already durable seconds-level floor.
+    // A server reply may reuse an already durable seconds-level floor.
     // Its revision tracks durable updates, not a count of requests served.
     // A client acceptance, publication or new wall second always uses the CAS.
     pub(super) fn records_for_reply(
@@ -359,6 +428,7 @@ impl CellProviderDirectoryV1 {
         deadline: Instant,
     ) -> CellResultV1<Vec<CellProviderRecordV1>> {
         self.lookup(request, now, deadline, LookupClock::ReuseConfirmed)
+            .map(|(rows, _)| rows)
     }
 
     fn lookup(
@@ -367,7 +437,7 @@ impl CellProviderDirectoryV1 {
         now: u64,
         deadline: Instant,
         policy: LookupClock,
-    ) -> CellResultV1<Vec<CellProviderRecordV1>> {
+    ) -> CellResultV1<(Vec<CellProviderRecordV1>, u64)> {
         check_deadline(deadline)?;
         self.identity()?;
         request.validate()?;
@@ -421,7 +491,12 @@ impl CellProviderDirectoryV1 {
             // the independent post-commit snapshot. Only skip the metadata
             // write when this owner already observed exactly this revision.
             // A late commit, uninitialized floor or overflow must not bypass CAS.
-            let next = if matches!(policy, LookupClock::ReuseConfirmed)
+            let reusable = match policy {
+                LookupClock::Advance => false,
+                LookupClock::ReuseConfirmed => true,
+                LookupClock::ClientFollowUp(confirmed) => confirmed == revision,
+            };
+            let next = if reusable
                 && now == clock
                 && revision == minimum
                 && (1..u64::MAX).contains(&revision)
@@ -466,7 +541,7 @@ impl CellProviderDirectoryV1 {
             self.identity()?;
             *observed_revision = next;
             check_deadline(deadline)?;
-            Ok(records)
+            Ok((records, next))
         })
     }
 }
@@ -731,7 +806,7 @@ mod same_clock_tests {
         lookup(&directory, now, &first);
         assert_eq!(state(&directory), before);
         assert_eq!(fs::read(&path).unwrap(), raw);
-        // Client reads and all publications retain the original revision CAS.
+        // Standalone reads and all publications retain the original revision CAS.
         directory.records(request, now, deadline()).unwrap();
         assert_eq!(state(&directory), (now, 2, before.2 + 1));
         directory
@@ -865,6 +940,9 @@ fn first_publication_rebinds_reads_and_reopens_without_metadata_writes() {
     check(&final_owner, 3, &[&second, &next]);
     assert_eq!(final_owner.state.lock().unwrap().db.total_changes(), 0);
 }
+
+#[cfg(all(test, unix))]
+mod client_read_tests;
 
 #[cfg(all(test, unix))]
 mod late_commit_tests {

@@ -207,7 +207,8 @@ pub(super) fn discover(
     // and cannot manufacture a candidate when no bootstrap supplies one.
     #[cfg(all(test, unix))]
     super::timing_probe::service(None);
-    directory.records(options.request, wall_now()?.as_secs(), transport.overall)?;
+    let mut reads =
+        directory.begin_client_reads(options.request, wall_now()?.as_secs(), transport.overall)?;
     for _round in 0..2 {
         // A reply's first eight identities must not occupy the durable
         // manifest quota before later sources can compete. Buffer only this
@@ -255,7 +256,7 @@ pub(super) fn discover(
             let wall = wall_now()?;
             #[cfg(all(test, unix))]
             super::timing_probe::service(Some(source));
-            directory.records(options.request, wall.as_secs(), transport.overall)?;
+            reads.records(wall.as_secs())?;
             replies.push((source, *bootstrap, wire, received_at, wall));
         }
         for slot in 0..MAX_DISCOVERED_PROVIDERS {
@@ -330,7 +331,7 @@ pub(super) fn discover(
                 }
                 #[cfg(all(test, unix))]
                 super::timing_probe::service(Some(*source));
-                match directory.accept_verified(
+                match reads.accept_verified(
                     &record,
                     bootstrap.ip(),
                     wall.as_secs(),
@@ -404,8 +405,13 @@ pub(super) fn discover(
     super::timing_probe::service(None);
     let sampled_at = Instant::now();
     let wall = wall_now()?;
-    let current: BTreeMap<_, _> = directory
-        .records(options.request, wall.as_secs(), transport.overall)?
+    // Unsuccessful rounds retain their original final clock advancement.
+    let rows = if observed.is_empty() {
+        directory.records(options.request, wall.as_secs(), transport.overall)?
+    } else {
+        reads.records(wall.as_secs())?
+    };
+    let current: BTreeMap<_, _> = rows
         .into_iter()
         .map(|record| (record.statement.owner, record))
         .collect();

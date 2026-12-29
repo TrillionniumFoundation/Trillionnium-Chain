@@ -113,10 +113,11 @@ macro_rules! declare_tests {
             next: &Record,
             now: u64,
         ) {
-            invoke(directory, next, now, Operation::Publish, normal_deadline()).unwrap();
+            invoke(directory, next, now, Operation::Publish, normal_deadline())
+                .expect("released retry publication");
             let records = directory
                 .records(next.statement().request, now, normal_deadline())
-                .unwrap();
+                .expect("released retry lookup");
             assert_eq!(records.len(), 1);
             assert_eq!(records[0].statement().sequence, 2);
             let current = snapshot(directory);

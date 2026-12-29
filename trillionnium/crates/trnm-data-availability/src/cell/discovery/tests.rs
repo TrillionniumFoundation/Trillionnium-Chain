@@ -1479,3 +1479,71 @@ fn provider_identity_survives_budget_refusal_and_consumer_process_restart() {
         }
     }
 }
+
+#[test]
+fn reopened_rendezvous_serves_a_durable_record_to_a_fresh_tcp_client() {
+    // Scope is discovery against a pre-existing directory, not network publication or fetch.
+    let trace = super::timing_probe::Capture::new();
+    let _scope = trace.token().install("caller", None);
+    let temp = tempfile::tempdir().unwrap();
+    let path = temp.path().join("rendezvous");
+    let client_path = temp.path().join("consumer");
+    let endpoint = TcpListener::bind("127.0.0.1:0").unwrap();
+    let advertised = endpoint.local_addr().unwrap();
+    let directory = CellProviderDirectoryV1::open(&client_path, context()).unwrap();
+    let writer = CellProviderDirectoryV1::open(&path, context()).unwrap();
+    let now = wall_now().unwrap().as_secs();
+    let pin = request([33; 32]);
+    let value = record(pin, advertised, 12, 1, now);
+    value.verify_at(pin, now, &policy(&[advertised])).unwrap();
+    accept(&writer, &value, loopback(), now).expect("persist original directory row");
+    drop(writer);
+    let bootstrap = Rendezvous::start_observed(&path, &[advertised], || {}, Some(trace.token()));
+    let options = CellDiscoveryOptionsV1 {
+        request: pin,
+        bootstraps: vec![bootstrap.address],
+        addresses: policy(&[advertised, bootstrap.address]),
+    };
+    assert_eq!(directory.usage().unwrap().retained_identities, 0);
+    assert_eq!(bootstrap.directory.usage().unwrap().retained_identities, 1);
+    let requests = AtomicU64::new(limits().max_connections);
+    let responses = ResponseBudget::new(limits().max_response_bytes);
+    let mut observed = CellDiscoveryObservationV1::default();
+    let transport = RequestContext {
+        cancelled: None,
+        timeout: limits().request_timeout,
+        overall: deadline(),
+        requests_left: &requests,
+        responses: &responses,
+    };
+    let result = transport::discover(&directory, &options, &transport, &mut observed);
+    let (peers, expiry) = result.expect("live TCP discovery against reopened directory");
+    assert!(expiry <= transport.overall);
+    assert_eq!(peers, [advertised]);
+    assert_eq!(
+        requests.load(Ordering::Relaxed),
+        limits().max_connections - 1
+    );
+    assert_eq!(observed.connection_attempts, 1);
+    assert_eq!(observed.record_validation_attempts, 1);
+    assert_eq!(observed.received_response_bytes, 345);
+    assert_eq!(observed.rejected_bootstraps, 0);
+    assert_eq!(observed.rejected_records, 0);
+    let server = bootstrap.stop();
+    assert_eq!(server.connections, 1);
+    assert_eq!(server.rejected_requests, 0);
+    assert_eq!(server.record_validation_attempts, 1);
+    drop(directory);
+    let fresh = CellProviderDirectoryV1::open(&client_path, context()).unwrap();
+    assert_eq!(fresh.usage().unwrap().retained_identities, 1);
+    let snapshot =
+        Connection::open_with_flags(&client_path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)
+            .unwrap();
+    let (wire, revision): (Vec<u8>, Vec<u8>) = snapshot.query_row(
+        "SELECT wire, revision FROM discovery_providers_v1 CROSS JOIN discovery_meta_v1 WHERE singleton=1",
+        [], |r| Ok((r.get(0)?,r.get(1)?))).unwrap();
+    assert_eq!(wire, value.encode());
+    let revision = u64::from_be_bytes(revision.try_into().unwrap());
+    assert!((2..=4).contains(&revision));
+    eprintln!("cell_client_read confirmed_revision={revision}");
+}

@@ -293,6 +293,16 @@ cannot silently replace a newer wire while leaving newer high-water columns.
 The in-memory observed revision advances only after successful committed
 readback. Failed post-COMMIT checks do not roll back durable high water.
 
+In the classic CDP1 client, each operation starts with a fresh metadata CAS.
+Subsequent pure reads on receipt and reconciliation of a nonempty observed
+set may reuse the same durable clock second and revision confirmed by this
+operation. The owner must still observe that exact revision in the immediate
+transaction. A new second, an intervening revision or a missing confirmation
+requires a metadata CAS. Backward observations are rejected. Each admission
+(including an exact duplicate) and publication retains its own durable CAS.
+The revision counts durable updates. No cached row supplies a candidate,
+and each lookup keeps the independent post-commit checks and original deadline.
+
 The owner uses FULL synchronous mode, DELETE journaling and at most 4,096 main
 database pages of 4,096 bytes (16 MiB). `usage()` reports identity count, retained
 wire bytes, current main-DB page bytes and that main-DB maximum. This is not a
