@@ -275,6 +275,30 @@ def relations(root, baseline_root):
             "ordinary_worker_execution_qualified": False, "whole_chain_native": False}
 
 
+def verify_current_modes(value):
+    """Preserve genuine C1 inherited modes; new relation inputs remain 0644."""
+    need(type(value) is dict and type(value.get("current_sources")) is dict
+         and bool(value["current_sources"]) and type(value.get("baseline_sources")) is dict
+         and bool(value["baseline_sources"])
+         and type(value.get("prior_profile_relation")) is dict,
+         "complete actual current and genuine C1 mode domains required")
+    current, baseline = value["current_sources"], value["baseline_sources"]
+    need(baseline == value["prior_profile_relation"].get("baseline_sources")
+         and set(baseline) <= set(current),
+         "complete unchanged genuine C1 inherited mode roster required")
+    for name, row in baseline.items():
+        need(type(row) is dict and type(row.get("mode")) is str
+             and row["mode"] in ("0600", "0644"),
+             "exact non-executable genuine C1 source mode required: " + name)
+    expected = {}
+    for name, row in current.items():
+        mode = baseline[name]["mode"] if name in baseline else "0644"
+        need(type(row) is dict and type(row.get("mode")) is str and row["mode"] == mode,
+             "actual inherited or new current source mode differs: " + name)
+        expected[name] = mode
+    return expected
+
+
 def contract(root, head, baseline_root):
     """Bind the complete finite relation to actual HEAD and both source ancestries."""
     root, baseline = canonical_root(root), canonical_root(baseline_root)
@@ -285,10 +309,10 @@ def contract(root, head, baseline_root):
     result = relations(root, baseline)
     need(result["observed_head"] == head, "source HEAD changed before committed checks")
     _same_prior_interval(original, result["interval"]["current"], result["interval"]["baseline"])
+    verify_current_modes(result)
     for name, pin in result["current_sources"].items():
         actual = blob(root, head, name)
-        need(identity(actual) == {key: pin[key] for key in ("bytes", "sha256")}
-             and pin["mode"] == "0644",
+        need(identity(actual) == {key: pin[key] for key in ("bytes", "sha256")},
              "current input is not the exact committed source: " + name)
     _, current_after = profile._capture(root, result["current_sources"])
     _, baseline_after = profile._capture(baseline, result["baseline_sources"])

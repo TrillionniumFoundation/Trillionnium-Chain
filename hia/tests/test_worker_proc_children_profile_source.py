@@ -235,5 +235,71 @@ class ChildPublicationModeControls(unittest.TestCase):
         self.publish.unchanged(ROOT, actual["captured"])
 
 
+
+class CommittedSourceModeControls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.actual = history.relations(ROOT, baseline())
+
+    def test_three_inherited_private_leaves_keep_genuine_c1_modes_and_git_bytes(self):
+        modes = history.verify_current_modes(self.actual)
+        private = {name for name, mode in modes.items() if mode == "0600"}
+        self.assertEqual(private, {
+            "hia/platform/mempool_durable_node_v1/publish.py",
+            "hia/platform/node_integrated_source_v1/publish.py",
+            "hia/platform/node_integrated_source_v2/publish.py",
+        })
+        self.assertEqual(set(modes), set(self.actual["current_sources"]))
+        head = history.git(ROOT, "rev-parse", "HEAD").decode().strip()
+        for name in private:
+            with self.subTest(source=name):
+                current = (ROOT / name).read_bytes()
+                self.assertEqual(current, (baseline() / name).read_bytes())
+                self.assertEqual(current, history.blob(ROOT, head, name))
+                self.assertEqual(self.actual["baseline_sources"][name]["mode"], "0600")
+        for name in set(modes) - set(self.actual["baseline_sources"]):
+            with self.subTest(new_source=name):
+                self.assertEqual(modes[name], "0644")
+        for root, key in ((ROOT, "current"), (baseline(), "baseline")):
+            unused, physical = history.profile._capture(root, self.actual["interval"][key])
+            self.assertEqual(physical, self.actual["interval"][key])
+
+    def test_each_inherited_and_new_source_mode_mutation_is_refused(self):
+        for name, row in self.actual["current_sources"].items():
+            changed = copy.deepcopy(self.actual)
+            changed["current_sources"][name]["mode"] = (
+                "0644" if row["mode"] == "0600" else "0600")
+            with self.subTest(source=name), self.assertRaises(ValueError):
+                history.verify_current_modes(changed)
+
+    def test_missing_mode_roster_and_numeric_or_executable_modes_are_refused(self):
+        original = self.actual
+        first = next(iter(original["baseline_sources"]))
+        changed = copy.deepcopy(original)
+        del changed["baseline_sources"][first]
+        with self.assertRaises(ValueError):
+            history.verify_current_modes(changed)
+        changed = copy.deepcopy(original)
+        del changed["current_sources"][first]
+        with self.assertRaises(ValueError):
+            history.verify_current_modes(changed)
+        for name in (first, history.MODULE):
+            for replacement in (None, True, 384, 420, "600", "644", "0660", "0755", "1600"):
+                changed = copy.deepcopy(original)
+                changed["current_sources"][name]["mode"] = replacement
+                with self.subTest(source=name, mode=replacement), self.assertRaises(ValueError):
+                    history.verify_current_modes(changed)
+            changed = copy.deepcopy(original)
+            del changed["current_sources"][name]["mode"]
+            with self.subTest(missing_mode=name), self.assertRaises(ValueError):
+                history.verify_current_modes(changed)
+        for replacement in (None, True, 384, "600", "0660", "0755"):
+            changed = copy.deepcopy(original)
+            changed["baseline_sources"][first]["mode"] = replacement
+            changed["prior_profile_relation"]["baseline_sources"][first]["mode"] = replacement
+            with self.subTest(baseline_mode=replacement), self.assertRaises(ValueError):
+                history.verify_current_modes(changed)
+
+
 if __name__ == "__main__":
     unittest.main()
