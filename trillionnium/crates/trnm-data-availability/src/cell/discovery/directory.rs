@@ -311,6 +311,8 @@ impl CellProviderDirectoryV1 {
             self.identity()?;
             wait.before_sql(&tx)?;
             cell_discovery_timing!("directory_write_commit", deadline, tx.commit())?;
+            #[cfg(all(test, unix))]
+            late_commit_tests::after_commit(deadline);
             // The durable high water remains committed on a failed post-COMMIT
             // check. Retry reconciles it; no caller receives a fabricated ACK.
             self.identity()?;
@@ -442,6 +444,8 @@ impl CellProviderDirectoryV1 {
             self.identity()?;
             wait.before_sql(&tx)?;
             cell_discovery_timing!("directory_write_commit", deadline, tx.commit())?;
+            #[cfg(all(test, unix))]
+            late_commit_tests::after_commit(deadline);
             self.identity()?;
             wait.before_sql(db)?;
             let readback =
@@ -860,4 +864,117 @@ fn first_publication_rebinds_reads_and_reopens_without_metadata_writes() {
     let final_owner = CellProviderDirectoryV1::open(&path, context).unwrap();
     check(&final_owner, 3, &[&second, &next]);
     assert_eq!(final_owner.state.lock().unwrap().db.total_changes(), 0);
+}
+
+#[cfg(all(test, unix))]
+mod late_commit_tests {
+    use super::*;
+
+    thread_local! {
+        static EXPIRE: std::cell::Cell<Option<Instant>> = const { std::cell::Cell::new(None) };
+    }
+
+    // Only the calling test thread can opt in, for one explicit deadline.
+    // Hold the return from a real COMMIT until the original budget expires.
+    pub(super) fn after_commit(deadline: Instant) {
+        EXPIRE.with(|armed| {
+            if let Some(expected) = armed.take() {
+                assert_eq!(expected, deadline);
+                std::thread::sleep(deadline.saturating_duration_since(Instant::now()));
+            }
+        });
+    }
+
+    #[test]
+    #[ignore = "uses four real elapsed deadlines and independent SQLite snapshots"]
+    fn late_commit_preserves_the_row_and_reconciles_before_clock_reuse() {
+        for publish in [true, false] {
+            for reopen in [false, true] {
+                let root = tempfile::tempdir().unwrap();
+                let path = root.path().join("directory");
+                let (mut directory, first, second, now) = deadline_fixture::fixture(&path);
+                let request = first.statement.request;
+                let source = first.statement.endpoint.ip();
+                let fresh = || Instant::now() + Duration::from_secs(10);
+                first.verify_signature().unwrap();
+                second.verify_signature().unwrap();
+                directory
+                    .accept_verified(&first, source, now, fresh())
+                    .unwrap();
+
+                let check = |d: &CellProviderDirectoryV1,
+                             seen,
+                             clock,
+                             revision,
+                             row: &CellProviderRecordV1| {
+                    let state = d.state.lock().unwrap();
+                    assert_eq!(state.observed_revision, seen);
+                    assert!(state.db.is_autocommit());
+                    let timeout: u64 = state
+                        .db
+                        .pragma_query_value(None, "busy_timeout", |r| r.get(0))
+                        .unwrap();
+                    assert_eq!(timeout, 100);
+                    let mut reader =
+                        Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_ONLY)
+                            .unwrap();
+                    let read = reader.transaction().unwrap();
+                    assert_eq!(metadata(&read, request.context).unwrap(), (clock, revision));
+                    let stored = stored(&read, request.manifest, first.statement.owner)
+                        .unwrap()
+                        .unwrap();
+                    assert_eq!(stored.wire, row.encode());
+                    assert_eq!(stored.record().unwrap(), *row);
+                    read.commit().unwrap();
+                };
+                check(&directory, 1, now, 1, &first);
+
+                let deadline = Instant::now() + Duration::from_secs(2);
+                EXPIRE.with(|armed| assert!(armed.replace(Some(deadline)).is_none()));
+                let late = if publish {
+                    directory.accept_verified(&second, source, now + 1, deadline)
+                } else {
+                    directory
+                        .records_for_reply(request, now + 1, deadline)
+                        .map(|_| ())
+                };
+                EXPIRE.with(|armed| assert!(armed.get().is_none(), "COMMIT was not reached"));
+                assert!(matches!(
+                    late,
+                    Err(CellErrorV1::Invalid("discovery absolute deadline"))
+                ));
+                assert!(Instant::now() >= deadline);
+                let expected = if publish { &second } else { &first };
+                check(&directory, 1, now + 1, 2, expected);
+
+                if reopen {
+                    drop(directory);
+                    directory = CellProviderDirectoryV1::open(&path, request.context).unwrap();
+                    check(&directory, 2, now + 1, 2, expected);
+                }
+                // Reopening confirmed revision 2. The retained owner still sees
+                // revision 1 and must reconcile, even with the same wall second.
+                let revision = if reopen { 2 } else { 3 };
+                let rows = directory
+                    .records_for_reply(request, now + 1, fresh())
+                    .unwrap();
+                assert_eq!(rows, std::slice::from_ref(expected));
+                check(&directory, revision, now + 1, revision, expected);
+                let before = directory.state.lock().unwrap().db.total_changes();
+                let rows = directory
+                    .records_for_reply(request, now + 1, fresh())
+                    .unwrap();
+                assert_eq!(rows, std::slice::from_ref(expected));
+                assert_eq!(directory.state.lock().unwrap().db.total_changes(), before);
+                directory
+                    .accept_verified(&second, source, now + 1, fresh())
+                    .unwrap();
+                check(&directory, revision + 1, now + 1, revision + 1, &second);
+                drop(directory);
+                let last = CellProviderDirectoryV1::open(&path, request.context).unwrap();
+                check(&last, revision + 1, now + 1, revision + 1, &second);
+                eprintln!("DISCOVERY_LATE publish={publish} reopen={reopen} durable=2 reconciled={revision} final={}", revision+1);
+            }
+        }
+    }
 }
