@@ -171,6 +171,66 @@ class ProfileSourceEnvelopeDataControls(unittest.TestCase):
         self.transaction(run)
 
 
+
+class ProfileCurrentReaderModeControls(unittest.TestCase):
+    def readers(self):
+        return (
+            (p.scheduler, p.scheduler.OUTPUTS, str),
+            (p.profile_native, p.profile_native.OUTPUTS, str),
+            (p.proc, tuple(p.proc.NATIVE + name for name in p.proc.OUTPUTS), int),
+        )
+
+    def test_three_actual_original_readers_and_complete_physical_capture(self):
+        for module, outputs, value_type in self.readers():
+            with self.subTest(reader=module.__name__):
+                original_file = Path(module.__file__).resolve().relative_to(p.ROOT).as_posix()
+                original_before = p.read(p.ROOT, original_file)
+                actual = module.verify_existing(p.ROOT)
+                self.assertTrue(actual["sources"])
+                self.assertEqual(set(actual["source_modes"]), set(actual["sources"]))
+                self.assertTrue(all(type(value) is value_type
+                                    for value in actual["source_modes"].values()))
+                captured = p.capture(p.ROOT, set(actual["sources"]) | set(outputs))
+                p.current_source_modes(module.__name__, actual, p.portable(captured))
+                selected = p.current_publication(module, p.ROOT, outputs)
+                self.assertEqual(selected["sources"], actual["sources"])
+                self.assertEqual(selected["outputs"], actual["outputs"])
+                self.assertEqual(selected["captured"], captured)
+                p.unchanged(p.ROOT, captured)
+                self.assertEqual(p.read(p.ROOT, original_file), original_before)
+
+    def test_actual_reader_mode_maps_reject_unknown_missing_extra_and_coercions(self):
+        for module, unused_outputs, value_type in self.readers():
+            actual = module.verify_existing(p.ROOT)
+            captured = p.capture(p.ROOT, actual["sources"])
+            rows = p.portable(captured)
+            first = sorted(actual["sources"])[0]
+            physical = rows[first]["mode"]
+            invalid = (True, False, None, float(physical), "644", "0o644",
+                       format(physical ^ 0o040, "04o"), physical if value_type is str
+                       else format(physical, "04o"), physical ^ 0o040)
+            for value in invalid:
+                changed = copy.deepcopy(actual)
+                changed["source_modes"][first] = value
+                with self.subTest(reader=module.__name__, value=value), self.assertRaises(ValueError):
+                    p.current_source_modes(module.__name__, changed, rows)
+            for kind in ("field-missing", "entry-missing", "entry-extra", "wrong-container"):
+                changed = copy.deepcopy(actual)
+                if kind == "field-missing":
+                    del changed["source_modes"]
+                elif kind == "entry-missing":
+                    del changed["source_modes"][first]
+                elif kind == "entry-extra":
+                    changed["source_modes"]["fixture/undeclared-source"] = actual["source_modes"][first]
+                else:
+                    changed["source_modes"] = list(changed["source_modes"].items())
+                with self.subTest(reader=module.__name__, kind=kind), self.assertRaises(ValueError):
+                    p.current_source_modes(module.__name__, changed, rows)
+            for unknown in ("unknown.publisher", True, None):
+                with self.subTest(reader=module.__name__, unknown=unknown), self.assertRaises(ValueError):
+                    p.current_source_modes(unknown, actual, rows)
+            p.unchanged(p.ROOT, captured)
+
 class ProfileWorkerCommittedTemplateControls(unittest.TestCase):
     def test_all_eighteen_genuine_c1_templates_and_fifty_six_outputs(self):
         roster = p.history.blob(p.ROOT, p.history.BASELINE_COMMIT, p.legacy.retained.ROSTER)

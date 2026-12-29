@@ -308,6 +308,35 @@ def _candidate_readback(root, files, baseline, captured):
     return {"outputs": identities(portable(observed)), "committed_outputs_verified": False,
             "candidate_readback_only": True}
 
+def current_source_modes(module_name, result, rows):
+    """Validate each unchanged upstream reader's exact mode representation."""
+    protocols = {
+        "hia.platform.executor_schedule_native_v1.publish": "octal4",
+        "hia.platform.executor_profile_native_v1.publish": "octal4",
+        "hia.platform.worker_proc_identity_consumer_v1.publish": "integer",
+        "hia.platform.mempool_durable_node_v1.publish": "absent",
+    }
+    need(type(module_name) is str and module_name in protocols,
+         "unknown current publication mode protocol")
+    protocol = protocols[module_name]
+    if protocol == "absent":
+        need("source_modes" not in result, "unexpected current publication mode map")
+        return
+    modes = result.get("source_modes")
+    need(type(modes) is dict and set(modes) == set(result["sources"]),
+         "complete exact current publication mode map required")
+    for name, value in modes.items():
+        physical = rows[name]["mode"]
+        need(type(physical) is int and 0 <= physical <= 0o777,
+             "exact physical source mode required")
+        if protocol == "octal4":
+            need(type(value) is str and value == format(physical, "04o"),
+                 "current publication octal source mode differs")
+        else:
+            need(type(value) is int and value == physical,
+                 "current publication integer source mode differs")
+
+
 def current_publication(module, root, output_names):
     need(Path(module.__file__).resolve().is_relative_to(root), "publication loaded outside current root")
     result = module.verify_existing(root)
@@ -322,10 +351,7 @@ def current_publication(module, root, output_names):
         need(set(result["outputs"]) == set(output_names)
              and identities({name: rows[name] for name in output_names}) == result["outputs"],
              "current publication output map differs")
-    if "source_modes" in result:
-        need(set(result["source_modes"]) == set(result["sources"])
-             and all(result["source_modes"][name] == rows[name]["mode"] for name in result["sources"]),
-             "current publication physical modes differ")
+    current_source_modes(module.__name__, result, rows)
     return {"sources": result["sources"], "outputs": identities({name: rows[name] for name in output_names}),
             "captured": captured}
 
