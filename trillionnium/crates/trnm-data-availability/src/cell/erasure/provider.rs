@@ -27,6 +27,8 @@ use crate::cell::{
     CellStoreV1,
 };
 
+use crate::cell::store::{MAX_CODEWORD_BYTES, MAX_CODEWORD_CELLS};
+
 mod admission;
 mod contract;
 mod observation;
@@ -767,6 +769,90 @@ impl CellRs46ShardProviderV1 {
             .map(|((_, _, wire), (pinned, manifest))| (*pinned, manifest.as_slice(), *wire))
             .collect();
         cache.stage30(&entries, Some(deadline))?;
+        check(deadline)
+    }
+}
+
+// Coalesce only small, complete, prevalidated codewords. No flush from Drop.
+// A refusal can discard the in-memory suffix, never a partial SQLite group.
+#[derive(Default)]
+pub(super) struct SmallCodewords {
+    entries: Vec<(CellDigestV1, Vec<u8>, Vec<u8>)>,
+    bytes: usize,
+}
+
+impl SmallCodewords {
+    pub(super) fn flush(&mut self, cache: &CellStoreV1, deadline: Instant) -> CellResultV1<()> {
+        if self.entries.is_empty() {
+            return Ok(());
+        }
+        check(deadline)?;
+        let cells: Vec<_> = self
+            .entries
+            .iter()
+            .map(|(key, header, data)| (*key, header.as_slice(), data.as_slice()))
+            .collect();
+        // If the entire window may not fit, retain per-word progress as on
+        // the original path. No retry after a failed or uncertain commit.
+        if cells.len() > CELL_RS46_TOTAL_SHARDS_V1
+            && cache.has_codeword_headroom(cells.len(), self.bytes, deadline)?
+        {
+            cache.put_small_codewords(&cells, deadline)?;
+        } else {
+            for word in cells.chunks_exact(CELL_RS46_TOTAL_SHARDS_V1) {
+                cache.put_single_chunk_manifests_with_deadline(word, deadline)?;
+                check(deadline)?;
+            }
+        }
+        self.entries.clear();
+        self.bytes = 0;
+        check(deadline)
+    }
+
+    pub(super) fn stage(
+        &mut self,
+        contracts: &[CellRs46ShardContractV1; CELL_RS46_TOTAL_SHARDS_V1],
+        wires: [Vec<u8>; CELL_RS46_TOTAL_SHARDS_V1],
+        cache: &CellStoreV1,
+        deadline: Instant,
+    ) -> CellResultV1<()> {
+        check(deadline)?;
+        let word: [_; CELL_RS46_TOTAL_SHARDS_V1] = std::array::from_fn(|i| {
+            let contract = &contracts[i];
+            (contract, contract.operation(), wires[i].as_slice())
+        });
+        let headers = CellRs46ShardProviderV1::checked_cache_manifests(&word, deadline)?;
+        let bytes = headers
+            .iter()
+            .zip(&wires)
+            .try_fold(0_usize, |n, ((_, header), wire)| {
+                n.checked_add(header.len())
+                    .and_then(|v| v.checked_add(wire.len()))
+                    .ok_or(CellErrorV1::Invalid("codeword window overflow"))
+            })?;
+        let cap = MAX_CODEWORD_BYTES;
+        if bytes > cap - self.bytes {
+            self.flush(cache, deadline)?;
+        }
+        if bytes > cap {
+            let entries: Vec<_> = headers
+                .iter()
+                .zip(&wires)
+                .map(|((id, header), data)| (*id, header.as_slice(), data.as_slice()))
+                .collect();
+            cache.put_single_chunk_manifests_with_deadline(&entries, deadline)?;
+            return check(deadline);
+        }
+        self.entries.extend(
+            headers
+                .into_iter()
+                .zip(wires)
+                .map(|((id, header), body)| (id, header, body)),
+        );
+        self.bytes += bytes;
+        if self.entries.len() == MAX_CODEWORD_CELLS {
+            self.flush(cache, deadline)?;
+        }
         check(deadline)
     }
 }

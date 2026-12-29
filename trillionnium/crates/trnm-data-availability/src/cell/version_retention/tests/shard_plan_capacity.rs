@@ -1739,3 +1739,57 @@ mod process41 {
         );
     }
 }
+
+#[test]
+fn retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen() {
+    let dir = tempfile::tempdir().unwrap();
+    let source = capacity_cache(&dir.path().join("source.sqlite"));
+    let contract = complete_contract_with(&source, 9, CapacitySource::RetainedBatches);
+    let root = dir.path().join("catalog");
+    let settings = config(1024);
+    let mut catalog = CellVersionRetentionStoreV3::create(&root, settings.clone()).unwrap();
+    acknowledge(&mut catalog, &contract, &source);
+    drop(source);
+    let request = capacity_request(&catalog, 10);
+    let anchor = request.expected_catalog;
+    let output = dir.path().join("unpublished.crp1");
+    // After an eight-word commit, eleven remaining slots hold one more
+    // complete word. Keep that prefix even though the final pair is refused.
+    let path = dir.path().join("partial.sqlite");
+    let limits = CellCacheConfigV4 {
+        max_database_bytes: 64 << 20,
+        max_logical_bytes: 32 << 20,
+        max_chunk_rows: 10 + 48 + 11,
+        max_manifest_rows: 1024,
+    };
+    let writer = CellStoreV1::open(&path, limits).unwrap();
+    for _ in 0..2 {
+        assert!(matches!(
+            CellRetainedShardPlanFileV1::create(
+                &output,
+                &mut catalog,
+                &writer,
+                request.clone(),
+                deadline()
+            ),
+            Err(CellErrorV1::CacheQuotaExceeded)
+        ));
+        assert!(!output.exists());
+        let usage = writer.cache_usage().unwrap();
+        assert_eq!((usage.manifest_rows, usage.chunk_rows), (56, 64));
+        assert_eq!(catalog.anchor(deadline()).unwrap(), anchor);
+    }
+    drop(writer);
+    drop(catalog);
+    let mut catalog = CellVersionRetentionStoreV3::open(&root, settings, anchor).unwrap();
+    let reader = CellStoreV1::open_read_only(&path).unwrap();
+    let before = reader.cache_usage().unwrap();
+    assert_eq!(
+        CellRetainedShardPlanV1::cached_codeword_prefix(&mut catalog, &reader, request, deadline())
+            .unwrap(),
+        9
+    );
+    assert_eq!(reader.cache_usage().unwrap(), before);
+    assert_eq!(catalog.anchor(deadline()).unwrap(), anchor);
+    assert!(!output.exists());
+}

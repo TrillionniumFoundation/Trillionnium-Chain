@@ -14,6 +14,13 @@ use super::{
     CellManifestV1, CellReleaseManifestV1, CellResultV1, MAX_CELL_BYTES, MAX_CHUNK_BYTES,
 };
 
+// Bounds on queued CRS1 wires plus their manifest bytes, independent of
+// the original source chunk limit. A larger individual word stays on the
+// existing one-word path.
+use super::erasure::CELL_RS46_TOTAL_SHARDS_V1;
+pub(super) const MAX_CODEWORD_CELLS: usize = 8 * CELL_RS46_TOTAL_SHARDS_V1;
+pub(super) const MAX_CODEWORD_BYTES: usize = 1 << 20;
+
 static OUTPUT_SEQUENCE: AtomicU64 = AtomicU64::new(0);
 
 mod discard;
@@ -545,6 +552,69 @@ impl CellStoreV1 {
         deadline: Option<Instant>,
     ) -> CellResultV1<bool> {
         let manifests = Self::checked_single_chunk_cells(cells, deadline)?;
+        self.write_checked_cells::<REUSE>(cells, &manifests, deadline)
+    }
+
+    // Scheduling hint only. Quota triggers remain authoritative on each
+    // write. Charge two 32-byte keys per cell, assuming no cache hits.
+    pub(super) fn has_codeword_headroom(
+        &self,
+        rows: usize,
+        bytes: usize,
+        deadline: Instant,
+    ) -> CellResultV1<bool> {
+        check_data_deadline(Some(deadline))?;
+        require(
+            rows <= MAX_CODEWORD_CELLS && bytes <= MAX_CODEWORD_BYTES,
+            "codeword headroom bounds",
+        )?;
+        let fits = self.connection.query_row(
+            "SELECT max_chunks - chunk_rows >= ?1 AND max_manifests - manifest_rows >= ?1
+                AND max_bytes - used_bytes >= ?2 FROM cell_cache_quota_v4 WHERE singleton = 1",
+            params![rows as u64, (bytes + rows * 64) as u64],
+            |row| row.get(0),
+        )?;
+        check_data_deadline(Some(deadline))?;
+        Ok(fits)
+    }
+
+    // Independent of the existing maximum of eight source chunks. Only
+    // already received, complete six-shard groups enter this local CAS path.
+    pub(super) fn put_small_codewords(
+        &self,
+        cells: &[(CellDigestV1, &[u8], &[u8])],
+        deadline: Instant,
+    ) -> CellResultV1<()> {
+        check_data_deadline(Some(deadline))?;
+        require(
+            !cells.is_empty()
+                && cells.len() <= MAX_CODEWORD_CELLS
+                && cells.len().is_multiple_of(CELL_RS46_TOTAL_SHARDS_V1),
+            "codeword window groups",
+        )?;
+        let bytes = cells
+            .iter()
+            .try_fold(0_usize, |n, (_, manifest, payload)| {
+                n.checked_add(manifest.len())
+                    .and_then(|v| v.checked_add(payload.len()))
+                    .ok_or(CellErrorV1::Invalid("codeword window overflow"))
+            })?;
+        require(bytes <= MAX_CODEWORD_BYTES, "codeword window bytes")?;
+        let mut manifests = Vec::with_capacity(cells.len());
+        for word in cells.chunks_exact(CELL_RS46_TOTAL_SHARDS_V1) {
+            manifests.extend(Self::checked_single_chunk_cells(word, Some(deadline))?);
+        }
+        self.write_checked_cells::<false>(cells, &manifests, Some(deadline))
+            .map(|_| ())
+    }
+
+    fn write_checked_cells<const REUSE: bool>(
+        &self,
+        cells: &[(CellDigestV1, &[u8], &[u8])],
+        manifests: &[CellManifestV1],
+        deadline: Option<Instant>,
+    ) -> CellResultV1<bool> {
+        require(cells.len() == manifests.len(), "checked cache cell count")?;
         self.write_with_deadline(deadline, |transaction| {
             if REUSE {
                 let mut equal = transaction.prepare_cached(
@@ -552,7 +622,7 @@ impl CellStoreV1 {
                      WHERE m.id = ?1 AND c.hash = ?2 AND m.wire = ?3 AND c.bytes = ?4)",
                 )?;
                 let mut all = true;
-                for ((pinned, wire, payload), manifest) in cells.iter().zip(&manifests) {
+                for ((pinned, wire, payload), manifest) in cells.iter().zip(manifests) {
                     check_data_deadline(deadline)?;
                     let same: bool = equal.query_row(
                         params![
@@ -580,7 +650,7 @@ impl CellStoreV1 {
                 "INSERT INTO cell_chunks_v1(hash, bytes) VALUES (?1, ?2)
                  ON CONFLICT(hash) DO UPDATE SET bytes = excluded.bytes",
             )?;
-            for ((pinned, wire, payload), manifest) in cells.iter().zip(&manifests) {
+            for ((pinned, wire, payload), manifest) in cells.iter().zip(manifests) {
                 check_data_deadline(deadline)?;
                 require(
                     write_manifest.execute(params![pinned.as_slice(), wire])? == 1,

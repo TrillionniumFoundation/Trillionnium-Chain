@@ -381,6 +381,10 @@ impl CellRetainedShardPlanV1 {
             None
         };
         let mut confirmed = 0;
+        // Cold preparation alone may combine complete codewords. On error
+        // only a prefix of whole windows is durable. Observation and resume
+        // still inspect each complete group independently.
+        let mut pending = super::provider::SmallCodewords::default();
         let mut chunks = Vec::with_capacity(source.chunks);
         for manifest in &source.manifests {
             check(deadline)?;
@@ -441,24 +445,25 @@ impl CellRetainedShardPlanV1 {
                 let slots: [CellRs46ShardContractV1; 6] = slots
                     .try_into()
                     .map_err(|_| CellErrorV1::Invalid("retained shard plan slots"))?;
-                let staged = std::array::from_fn(|slot| {
-                    let contract = &slots[slot];
-                    (contract, contract.operation(), wires[slot].as_slice())
-                });
-                if OBSERVE {
-                    if confirmed == chunks.len()
-                        && CellRs46ShardProviderV1::cached_shard_batch_matches(
-                            &staged, cache, deadline,
-                        )?
+                if !OBSERVE && !RESUME {
+                    pending.stage(&slots, wires, cache, deadline)?;
+                } else {
+                    let staged = std::array::from_fn(|slot| {
+                        let contract = &slots[slot];
+                        (contract, contract.operation(), wires[slot].as_slice())
+                    });
+                    if OBSERVE {
+                        if confirmed == chunks.len()
+                            && CellRs46ShardProviderV1::cached_shard_batch_matches(
+                                &staged, cache, deadline,
+                            )?
+                        {
+                            confirmed += 1;
+                        }
+                    } else if CellRs46ShardProviderV1::resume_shard_batch(&staged, cache, deadline)?
                     {
                         confirmed += 1;
                     }
-                } else if RESUME {
-                    if CellRs46ShardProviderV1::resume_shard_batch(&staged, cache, deadline)? {
-                        confirmed += 1;
-                    }
-                } else {
-                    CellRs46ShardProviderV1::cache_shard_batch(&staged, cache, deadline)?;
                 }
                 chunks.push(CellRetainedShardChunkV1 {
                     manifest: pinned.manifest_id(),
@@ -467,6 +472,7 @@ impl CellRetainedShardPlanV1 {
                 });
             }
         }
+        pending.flush(cache, deadline)?;
         if let Some(view) = snapshot {
             view.commit()?;
             check(deadline)?;

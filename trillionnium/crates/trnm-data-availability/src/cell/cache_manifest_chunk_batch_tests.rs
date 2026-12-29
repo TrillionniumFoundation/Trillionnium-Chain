@@ -696,3 +696,91 @@ fn single_and_repeated_chunk_layouts_resume_and_materialize_the_same_payload() {
     assert_eq!(reader.resume_test_changes().unwrap(), 0);
     assert_limits(&path, config());
 }
+
+#[test]
+fn codeword_window_reopens_after_quota_refusal_and_idempotent_rewrite() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("words.sqlite");
+    let materials: Vec<_> = (1..=60).map(|v| material(v, 1024)).collect();
+    let cells = references(&materials);
+    let mut finite = config();
+    finite.max_chunk_rows = 59;
+    let cache = CellStoreV1::open(&path, finite).unwrap();
+    let first = &cells[..48];
+    assert_eq!(first.len(), MAX_CODEWORD_CELLS);
+    let size: usize = first.iter().map(|(_, h, b)| h.len() + b.len()).sum();
+    assert!(cache
+        .has_codeword_headroom(first.len(), size, deadline())
+        .unwrap());
+    cache.put_small_codewords(first, deadline()).unwrap();
+    let before = usage(&materials[..48]);
+    assert_eq!(cache.cache_usage().unwrap(), before);
+    assert!(!cache
+        .has_codeword_headroom(12, size / 4, deadline())
+        .unwrap());
+    // The final pair exceeds quota. A direct window commit leaves no
+    // prefix of either of these two words, even after a cold reopen.
+    assert!(matches!(
+        cache.put_small_codewords(&cells[48..], deadline()),
+        Err(CellErrorV1::CacheQuotaExceeded)
+    ));
+    drop(cache);
+    let cache = CellStoreV1::open(&path, finite).unwrap();
+    assert_eq!(cache.cache_usage().unwrap(), before);
+    cache.put_small_codewords(first, deadline()).unwrap();
+    assert_eq!(cache.cache_usage().unwrap(), before);
+    drop(cache);
+    let reader = CellStoreV1::open_read_only(&path).unwrap();
+    assert_present(&reader, &materials[..48]);
+    for (id, header, _) in &materials[48..] {
+        let digest = CellManifestV1::decode(header).unwrap().chunks()[0].sha256;
+        assert!(reader.manifest(*id).unwrap().is_none());
+        assert!(reader.chunk(digest).unwrap().is_none());
+    }
+    assert_eq!(reader.cache_usage().unwrap(), before);
+    assert_limits(&path, finite);
+}
+
+#[test]
+fn codeword_window_enforces_full_groups_combined_bytes_and_original_deadline() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("exact.sqlite");
+    let mut words: Vec<_> = (1..=11).map(|v| material(v, 1024)).collect();
+    let head: usize = words.iter().map(|(_, h, b)| h.len() + b.len()).sum();
+    let size = MAX_CODEWORD_BYTES - head - words[0].1.len();
+    words.push(material(12, size + 1));
+    let finite = CellCacheConfigV4 {
+        max_logical_bytes: (MAX_CODEWORD_BYTES + 64 * 12) as u64,
+        ..config()
+    };
+    let cache = CellStoreV1::open(&path, finite).unwrap();
+    let before = cache.resume_test_changes().unwrap();
+    let refs = references(&words);
+    assert!(matches!(
+        cache.put_small_codewords(&refs, deadline()),
+        Err(CellErrorV1::Invalid("codeword window bytes"))
+    ));
+    assert!(cache.put_small_codewords(&[], deadline()).is_err());
+    assert!(cache.put_small_codewords(&refs[..7], deadline()).is_err());
+    assert!(cache
+        .put_small_codewords(&[refs[0]; 54], deadline())
+        .is_err());
+    assert!(cache
+        .put_small_codewords(&refs[..6], Instant::now() - Duration::from_millis(1))
+        .is_err());
+    assert_eq!(cache.resume_test_changes().unwrap(), before);
+    words[11] = material(12, size);
+    assert_eq!(usage(&words).logical_bytes, finite.max_logical_bytes);
+    assert!(cache
+        .has_codeword_headroom(12, MAX_CODEWORD_BYTES, deadline())
+        .unwrap());
+    cache
+        .put_small_codewords(&references(&words), deadline())
+        .unwrap();
+    assert!(!cache.has_codeword_headroom(6, 1, deadline()).unwrap());
+    drop(cache);
+    let reader = CellStoreV1::open_read_only(&path).unwrap();
+    assert_eq!(reader.cache_usage().unwrap(), usage(&words));
+    assert_present(&reader, &words);
+    assert_limits(&path, finite);
+}
