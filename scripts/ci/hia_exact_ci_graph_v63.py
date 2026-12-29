@@ -27,7 +27,7 @@ import hia_selected_consumer_graph_v63 as selected
 
 SCHEMA = "trnm.current-cargo-graph-observation.v63"
 AUTHORITY = "config/pon/hia-current-cargo-graph-v63.json"
-AUTHORITY_SHA = "UNFROZEN_ACTUAL_TWELVE_GRAPH_CAPTURE_REQUIRED"
+AUTHORITY_SHA = "29ea4c4250d9341ce691d5067c05c79775224f345a8cdf5b68452d2125774320"
 GRAPHS = "hia/qualification/current-cargo-graph-v63/normalized-graphs.json.gz"
 OLD, OLD_TREE = baseline.C1, baseline.C1_TREE
 DISPATCHER = baseline.DISPATCH_ORIGINAL
