@@ -22580,3 +22580,35 @@ fresh merged native publications and complete graph observations. The
 remain required. Witness and unsigned-release successor entrypoints are
 being integrated separately; no global rewrite or Rust-retirement gate is
 closed by this source-only batch.
+
+### Merged child publication, Witness V5 and unsigned Release V8
+
+The original child producer executed against committed source
+05a892135c00d23d1a7a0daf80eeec4c3f29d3c4 and preserved all 37 inputs.
+It emitted and verified the complete 55,030-byte native archive. The
+110,060-byte machine-code publication is unchanged; this batch installs
+only the newly emitted manifest containing the complete current source
+identities.
+
+Witness V5 preserves its original execution helpers and 2400-second
+budget while admitting the complete V64 graph. Both workflow programs and
+their generated child controls use committed source bootstrap and fresh
+verified imports. Successful controls leave the context normally before
+exiting, so the final source-interval check runs.
+
+Unsigned Release V8 keeps the original seven execution stages and budgets,
+binds the four genuine historical roots, and passes the five prepared
+Graph environment aliases to every current control command. Its original
+24 data controls and committed positive case remain; three additional
+controls exercise the actual environment expressions and missing aliases.
+The graph source roster includes all eleven new downstream files, and
+checkout publication readers forbid all 32 downstream runtime edges.
+The unfrozen-authority refusal test now isolates and restores its fixture,
+so the same test remains valid after actual authority freezing.
+
+Required integration controls are 38 Graph, 20 generation admission,
+twelve publication readers, sixteen Witness, and 27 Release controls.
+Complete merged Worker, ARM and Node publication and execution, actual
+V64 metadata and authority freezing, the 56 filesystem controls, and
+hosted execution remain open. The original child metadata rejection and
+all earlier source-control failures remain retained as observations.

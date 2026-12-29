@@ -69,7 +69,12 @@ class ExplicitSourceDomain(unittest.TestCase):
      with self.assertRaises(ValueError):g.source_scope(self.histories)
   finally:g.NEW_INPUTS=saved
  def test_unfrozen_candidate_cannot_claim_committed_authority(self):
-  with self.assertRaisesRegex(ValueError,"unfrozen"):g._document(P("/this/path/must/not/be/read"))
+  saved=g.AUTHORITY_SHA
+  try:
+   g.AUTHORITY_SHA="UNFROZEN"
+   with self.assertRaisesRegex(ValueError,"unfrozen"):g._document(P("/this/path/must/not/be/read"))
+  finally:g.AUTHORITY_SHA=saved
+  self.assertEqual(g.AUTHORITY_SHA,saved)
  def test_no_boolean_coercion_or_duplicate_keys(self):
   self.assertFalse(g.same({"metadata_commands":12},{"metadata_commands":12.0}))
   self.assertFalse(g.same({"native":False},{"native":0}))

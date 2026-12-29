@@ -80,3 +80,8 @@ whole-chain completion require their own actual results.
 ## Explicit downstream generation and Node64 sources
 
 The current source map also binds the separate generation V64 consumer scope, runner, join, metadata gate, controls, workflow and documentation. Their native execution remains a separate qualification from this twelve-role graph observation. The five Node64 successor files and the explicit merged ARM source control are included as current sources. None of the six mode-v3 consumer files enters the graph capture input map; mode-v3 checks actual published authorities after their independent production.
+
+The finite current policy source union also includes the separate Witness V5
+and unsigned Release V8 consumers. Their complete original native stages and
+budgets remain independent execution obligations. V64 records these committed
+consumer sources; a graph observation does not qualify either native route.

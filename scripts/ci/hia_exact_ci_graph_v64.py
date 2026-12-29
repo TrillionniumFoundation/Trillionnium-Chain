@@ -69,6 +69,17 @@ NEW_INPUTS=(
  "scripts/ci/test_hia_generation_current_admission_v64.py",
  ".github/workflows/generation-current-consumers-v64.yml",
  "scripts/ci/README-hia-current-execution-v64.md",
+ "scripts/ci/run_generation_witness_owned_transport_current_v5.py",
+ "scripts/ci/test_generation_witness_owned_transport_current_v5.py",
+ ".github/workflows/generation-witness-owned-transport-current-v5.yml",
+ "hia/platform/release_unsigned_current_graph_v8/__init__.py",
+ "hia/platform/release_unsigned_current_graph_v8/contract.py",
+ "hia/platform/release_unsigned_current_graph_v8/current.py",
+ "hia/platform/release_unsigned_current_graph_v8/source-transition.json",
+ "hia/platform/release_unsigned_current_graph_v8/README.md",
+ "scripts/ci/run_current_profile_v64_release_unsigned_current_v8.py",
+ "scripts/ci/test_hia_release_unsigned_current_v8.py",
+ ".github/workflows/hia-release-unsigned-current-graph-v8.yml",
 )
 DOWNSTREAM_MODE_PATHS=frozenset((
  "scripts/ci/checkout_source_permissions_v3.py","config/hia/checkout-source-modes-v3.json",

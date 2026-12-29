@@ -187,7 +187,7 @@ class CurrentPublicationReaderControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"differs from before observation"):M.checked_import_results(bad,current,*historical)
 
     def test_all_thirteen_downstream_runtime_edges_are_refused(self):
-        self.assertEqual(len(M.DOWNSTREAM_RUNTIME_SOURCES),21)
+        self.assertEqual(len(M.DOWNSTREAM_RUNTIME_SOURCES),32)
         for name in M.DOWNSTREAM_RUNTIME_SOURCES:
             with self.subTest(path=name),self.assertRaisesRegex(ValueError,"upstream publication binds downstream ordinary"):
                 M.producer_dag("node6",{"sources":{name:{}}})

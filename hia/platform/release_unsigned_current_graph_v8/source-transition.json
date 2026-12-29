@@ -1,0 +1,161 @@
+{
+  "schema": "trnm.release-unsigned-v8-source-transition.v1",
+  "baseline_commit": "bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48",
+  "baseline_tree": "7dcbaee45bb3e432ceb4c96816874d952a24fba4",
+  "source_parent_commit": "b2db49104fc746e3af1fffae045edd2bee45eb9d",
+  "source_parent_tree": "64163625ddc886cb2c3fd95b36838887ec7174d2",
+  "incoming_commit": "ef8b3d4c758e222b0cc156601f94078e5a90ef65",
+  "incoming_tree": "bf32eda9cc5a185c8bc6ba7a595b228594a102cf",
+  "phase2_commit": "56eb81595334cead1980e5efc7a1370cd2175728",
+  "phase2_tree": "1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6",
+  "retained_v7_sources": {
+    ".github/workflows/hia-release-unsigned-current-graph-v7.yml": {
+      "bytes": 13103,
+      "sha256": "31d581b17fd0bd82f484482892a99204f3affc11e6d3d404e74ab062ecb814c7"
+    },
+    "scripts/ci/run_current_profile_v63_release_unsigned_current_v7.py": {
+      "bytes": 24390,
+      "sha256": "429c6f5dd1b7865e23b80c8922587b88103c840a75260140dbd9bd4b3c4df556"
+    },
+    "hia/platform/release_unsigned_current_graph_v7/contract.py": {
+      "bytes": 27279,
+      "sha256": "325df86238967f82dbc925e0b9895d9dfea140883bff7b1671f8181fde6f5e17"
+    },
+    "hia/platform/release_unsigned_current_graph_v7/source-transition.json": {
+      "bytes": 8053,
+      "sha256": "da13f7207172965989194af042aaa36138c3b6e11325168d5844c31dacb2bff1"
+    },
+    "hia/platform/release_unsigned_current_graph_v7/current.py": {
+      "bytes": 19191,
+      "sha256": "a8d96aab923851870eebfff36c6b09608ec60d16b1b89ed9eec2be7654e5ea68"
+    },
+    "hia/platform/release_unsigned_current_graph_v7/README.md": {
+      "bytes": 3318,
+      "sha256": "bf5aac78ef3ab9e39cd52a386470afcd24b59ff802ab57f0a6b5097f11094b5f"
+    },
+    "hia/platform/release_unsigned_current_graph_v7/__init__.py": {
+      "bytes": 67,
+      "sha256": "16813e3f95158705403821b7c8864d62e88372cc8694a5e69c42a904de7f5667"
+    },
+    "scripts/ci/test_hia_release_unsigned_current_v7.py": {
+      "bytes": 17540,
+      "sha256": "238b9c82dd00af929b84dd395e92a71fb33d6c20373fa90828d42006287e9f86"
+    }
+  },
+  "derived_files": {
+    "scripts/ci/run_current_profile_v64_release_unsigned_current_v8.py": {
+      "source": "scripts/ci/run_current_profile_v63_release_unsigned_current_v7.py",
+      "source_identity": {
+        "bytes": 24390,
+        "sha256": "429c6f5dd1b7865e23b80c8922587b88103c840a75260140dbd9bd4b3c4df556"
+      },
+      "edits": [
+        {
+          "old": "genuine C1/V63 admission",
+          "new": "genuine C1/F/E/phase2 V64 admission",
+          "count": 1
+        },
+        {
+          "old": "release_unsigned_current_graph_v7",
+          "new": "release_unsigned_current_graph_v8",
+          "count": 2
+        },
+        {
+          "old": "release_unsigned_v7_",
+          "new": "release_unsigned_v8_",
+          "count": 2
+        },
+        {
+          "old": "V7",
+          "new": "V8",
+          "count": 3
+        },
+        {
+          "old": "release-unsigned-current-v7.v63",
+          "new": "release-unsigned-current-v8.v64",
+          "count": 1
+        },
+        {
+          "old": "ROOT = Path(__file__).resolve().parents[2]",
+          "new": "ROOT = Path(__file__).resolve().parents[2]\nCI_ROOT = ROOT / \"scripts/ci\"",
+          "count": 1
+        },
+        {
+          "old": "from hia.platform.release_unsigned_current_graph_v8 import current\n\n# These parameterized original suite helpers retain their original definitions.\n# Neither their globals nor their source-root policy is modified.\noriginal_suite_path = ROOT / \"scripts/ci/hia_release_unsigned_full_v2.py\"\noriginal_suite_raw = original_suite_path.read_bytes()\nif len(original_suite_raw) != 25810 or hashlib.sha256(original_suite_raw).hexdigest() != (\n        \"9b17a0cc71b9ed2b958e11b9cad6cb649fc6e4d081a47b7ce05edf40e1e5173f\"):\n    raise ValueError(\"Unchanged original V2 suite source required\")\nv2_driver = types.ModuleType(\"release_unsigned_v8_original_suite\")\nv2_driver.__file__ = str(original_suite_path)\nv2_driver.__package__ = \"\"\nexec(compile(original_suite_raw, str(original_suite_path), \"exec\", dont_inherit=True),\n     v2_driver.__dict__)\n",
+          "new": "# Repository modules are loaded only inside the verified import interval.\n",
+          "count": 1
+        },
+        {
+          "old": "def qualify(args):",
+          "new": "def _qualify(args):",
+          "count": 1
+        },
+        {
+          "old": "    baseline = Path(args.baseline_root).resolve(strict=True)\n",
+          "new": "    baseline = Path(args.baseline_root).resolve(strict=True)\n    source_parent = Path(args.source_parent_root).resolve(strict=True)\n    incoming = Path(args.incoming_root).resolve(strict=True)\n    phase2 = Path(args.phase2_root).resolve(strict=True)\n",
+          "count": 1
+        },
+        {
+          "old": "for path in (root, donor, baseline)",
+          "new": "for path in (root, donor, baseline, source_parent, incoming, phase2)",
+          "count": 2
+        },
+        {
+          "old": "all three source checkouts",
+          "new": "all genuine source checkouts",
+          "count": 1
+        },
+        {
+          "old": "    c = importlib.import_module(\"hia.platform.release_unsigned_current_graph_v8.contract\")",
+          "new": "    c = importlib.import_module(\"hia.platform.release_unsigned_current_graph_v8.contract\")\n    current = importlib.import_module(\"hia.platform.release_unsigned_current_graph_v8.current\")\n    # These parameterized original suite helpers retain their original definitions.\n    # Neither their globals nor their source-root policy is modified.\n    original_suite_path = ROOT / \"scripts/ci/hia_release_unsigned_full_v2.py\"\n    original_suite_raw = original_suite_path.read_bytes()\n    if len(original_suite_raw) != 25810 or hashlib.sha256(original_suite_raw).hexdigest() != (\n            \"9b17a0cc71b9ed2b958e11b9cad6cb649fc6e4d081a47b7ce05edf40e1e5173f\"):\n        raise ValueError(\"Unchanged original V2 suite source required\")\n    v2_driver = types.ModuleType(\"release_unsigned_v8_original_suite\")\n    v2_driver.__file__ = str(original_suite_path)\n    v2_driver.__package__ = \"\"\n    exec(compile(original_suite_raw, str(original_suite_path), \"exec\", dont_inherit=True),\n         v2_driver.__dict__)\n",
+          "count": 1
+        },
+        {
+          "old": "\"graph_baseline_tree\": c.BASELINE_TREE,",
+          "new": "\"graph_baseline_tree\": c.BASELINE_TREE,\n        \"graph_source_parent_root\": str(source_parent), \"graph_incoming_root\": str(incoming),\n        \"graph_phase2_root\": str(phase2), \"verified_import_interval\": False,",
+          "count": 1
+        },
+        {
+          "old": "c.producer_graph(root, args.expected_head, baseline)",
+          "new": "c.producer_graph(root, args.expected_head, baseline, source_parent, incoming, phase2)",
+          "count": 1
+        },
+        {
+          "old": "c.revalidate_current_graph(root, args.expected_head, graph, baseline)",
+          "new": "c.revalidate_current_graph(root, args.expected_head, graph, baseline, source_parent, incoming, phase2)",
+          "count": 1
+        },
+        {
+          "old": "    parser.add_argument(\"--baseline-root\", type=Path, required=True)",
+          "new": "    parser.add_argument(\"--baseline-root\", type=Path, required=True)\n    parser.add_argument(\"--source-parent-root\", type=Path, required=True)\n    parser.add_argument(\"--incoming-root\", type=Path, required=True)\n    parser.add_argument(\"--phase2-root\", type=Path, required=True)",
+          "count": 1
+        },
+        {
+          "old": "def main():",
+          "new": "\ndef _committed_module(name):\n    \"\"\"Execute one actual committed CI source; no repository bytecode is used.\"\"\"\n    import stat\n    import subprocess\n    if not re.fullmatch(r\"[a-z][a-z0-9_]*\", name):\n        raise ValueError(\"Canonical committed CI module name required\")\n    path = CI_ROOT / (name + \".py\")\n    environment = {\"PATH\": \"/usr/bin:/bin\", \"LC_ALL\": \"C\", \"LANG\": \"C\",\n                   \"GIT_NO_REPLACE_OBJECTS\": \"1\", \"GIT_NO_LAZY_FETCH\": \"1\",\n                   \"GIT_OPTIONAL_LOCKS\": \"0\", \"GIT_TERMINAL_PROMPT\": \"0\"}\n    def git(*arguments):\n        return subprocess.check_output([\"/usr/bin/git\", \"--no-replace-objects\", *arguments],\n            cwd=ROOT, env=environment, stderr=subprocess.PIPE, timeout=60)\n    def read_bound():\n        before = path.lstat()\n        if path.resolve(strict=True) != path or not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > 8 << 20:\n            raise ValueError(\"Ordinary actual committed bootstrap source required\")\n        raw = path.read_bytes()\n        stamp = lambda value: (value.st_dev, value.st_ino, value.st_mode, value.st_nlink,\n                               value.st_uid, value.st_gid, value.st_size, value.st_mtime_ns, value.st_ctime_ns)\n        if stamp(path.lstat()) != stamp(before) or len(raw) != before.st_size:\n            raise ValueError(\"Bootstrap source changed while reading\")\n        relative = path.relative_to(ROOT).as_posix()\n        entries = [row for row in git(\"ls-tree\", \"-z\", \"HEAD\", \"--\", relative).split(b\"\\0\") if row]\n        if len(entries) != 1:\n            raise ValueError(\"Unique actual committed bootstrap source required\")\n        header, filename = entries[0].split(b\"\\t\", 1)\n        mode, kind, oid = header.decode().split()\n        observed = hashlib.sha1(b\"blob \" + str(len(raw)).encode() + b\"\\0\" + raw, usedforsecurity=False).hexdigest()\n        if filename.decode() != relative or kind != \"blob\" or mode not in (\"100644\", \"100755\") or oid != observed or bool(before.st_mode & 0o111) != (mode == \"100755\"):\n            raise ValueError(\"Bootstrap differs from the real Git object\")\n        return raw, stamp(before)\n    raw, physical = read_bound()\n    module = types.ModuleType(\"release_unsigned_v8_bootstrap_\" + name)\n    module.__file__ = str(path)\n    module.__package__ = \"\"\n    exec(compile(raw, str(path), \"exec\", dont_inherit=True), module.__dict__)\n    if read_bound() != (raw, physical) or module.__file__ != str(path):\n        raise ValueError(\"Bootstrap execution source interval changed\")\n    return module\n\n\ndef qualify(args):\n    root = Path(args.root)\n    if root != ROOT or root.resolve(strict=True) != root:\n        raise ValueError(\"Run the committed driver at the actual producer path\")\n    graph_compat = _committed_module(\"hia_current_graph_compat_v64\")\n    inputs = graph_compat.load_reader(ROOT, args.expected_head)\n    result = None\n    try:\n        with inputs.verified_imports(ROOT, args.expected_head):\n            result = _qualify(args)\n    except BaseException as error:\n        if result is not None:\n            result.update(status=\"FAIL\", verified_import_interval=False,\n                          verified_import_failure=repr(error))\n            path = Path(args.output) / \"result.json\"\n            path.write_text(json.dumps(result, sort_keys=True, indent=2) + \"\\n\")\n            (Path(args.output) / \"verified-import-failure.txt\").write_text(traceback.format_exc())\n        raise\n    result[\"verified_import_interval\"] = True\n    (Path(args.output) / \"result.json\").write_text(json.dumps(result, sort_keys=True, indent=2) + \"\\n\")\n    return result\n\n\ndef main():",
+          "count": 1
+        }
+      ]
+    },
+    "hia/platform/release_unsigned_current_graph_v8/current.py": {
+      "source": "hia/platform/release_unsigned_current_graph_v7/current.py",
+      "source_identity": {
+        "bytes": 19191,
+        "sha256": "a8d96aab923851870eebfff36c6b09608ec60d16b1b89ed9eec2be7654e5ea68"
+      },
+      "edits": [
+        {
+          "old": ".v7\"",
+          "new": ".v8\"",
+          "count": 4
+        }
+      ]
+    }
+  },
+  "original_native_stage_ast_changed": false,
+  "current_stage_ast_changed": false,
+  "original_native_budgets_changed": false,
+  "original_readers_modified": false,
+  "historical_source_projection": false,
+  "old_qualification_relabelled": false
+}
