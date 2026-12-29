@@ -77,7 +77,7 @@ After the two reviewed products are normally committed:
       --compiler "$HEPTA_ROOT" --output "$QUALIFICATION_OUTPUT" \
       --target "$CARGO_TARGET_OUTPUT"
 
-The 24 source controls use genuine isolated Git fixture commits, the exact
+The 25 source controls use genuine isolated Git fixture commits, the exact
 retained archive and real filesystem mutations. External fixture inputs are
 explicit test-only arguments through environment variables. They cannot make
 an uncommitted in-tree production source qualify. Production entry points do
