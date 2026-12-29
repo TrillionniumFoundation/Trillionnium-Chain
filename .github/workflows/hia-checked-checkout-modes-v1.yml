@@ -1,0 +1,183 @@
+name: HIA checked checkout source permissions
+"on":
+  push:
+    branches: ["feature/chain-hia-**"]
+    paths:
+      - .github/workflows/hia-checked-checkout-modes-v1.yml
+      - hia/**
+      - trillionnium/**
+      - config/**
+      - scripts/ci/**
+      - scripts/project-preflight.sh
+      - PROJECT_BOUNDARY.json
+      - PROJECT_ID
+      - AGENTS.md
+  pull_request:
+    paths:
+      - .github/workflows/hia-checked-checkout-modes-v1.yml
+      - hia/**
+      - trillionnium/**
+      - config/**
+      - scripts/ci/**
+      - scripts/project-preflight.sh
+      - PROJECT_BOUNDARY.json
+      - PROJECT_ID
+      - AGENTS.md
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hia-checked-checkout-${{ github.sha }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  checked-source:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONNOUSERSITE: "1"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      GIT_NO_LAZY_FETCH: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      GIT_TERMINAL_PROMPT: "0"
+      LC_ALL: C
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind actual commit and run original preflight
+        run: |
+          set -euo pipefail
+          umask 022
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v1"
+          test ! -e "$hia_evidence"
+          mkdir -m 0700 "$hia_evidence"
+          set +e
+          bash -euo pipefail > "$hia_evidence/preflight.stdout.raw" 2> "$hia_evidence/preflight.stderr.raw" <<'PREFLIGHT'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor b3ca90415cbc249fe4c4ac16d21db2971b8b6a25 "$GITHUB_SHA"
+          git switch --create feature/chain-hia-checked-checkout-ci "$GITHUB_SHA"
+          python3 -I -B -S -c 'import sys; assert sys.version_info >= (3, 11); print(sys.version)'
+          bash scripts/project-preflight.sh --dev
+          git rev-parse HEAD HEAD^{tree}
+          PREFLIGHT
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/preflight.exit-code"
+          cat "$hia_evidence/preflight.stdout.raw" "$hia_evidence/preflight.stderr.raw"
+          test "$result" -eq 0
+      - name: Record initial source permission check
+        run: |
+          set -euo pipefail
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v1"
+          set +e
+          python3 -I -B -S scripts/ci/checkout_source_permissions_v1.py --root "$GITHUB_WORKSPACE" --output "$hia_evidence/raw-check" --check > "$hia_evidence/raw-check.stdout.raw" 2> "$hia_evidence/raw-check.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/raw-check.exit-code"
+          cat "$hia_evidence/raw-check.stdout.raw" "$hia_evidence/raw-check.stderr.raw"
+          case "$result" in 0|3) ;; *) exit "$result" ;; esac
+      - name: Materialize declared eighteen source permissions
+        run: |
+          set -euo pipefail
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v1"
+          set +e
+          python3 -I -B -S scripts/ci/checkout_source_permissions_v1.py --root "$GITHUB_WORKSPACE" --output "$hia_evidence/apply" --apply > "$hia_evidence/apply.stdout.raw" 2> "$hia_evidence/apply.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/apply.exit-code"
+          cat "$hia_evidence/apply.stdout.raw" "$hia_evidence/apply.stderr.raw"
+          test "$result" -eq 0
+      - name: Verify materialized source permissions
+        run: |
+          set -euo pipefail
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v1"
+          set +e
+          python3 -I -B -S scripts/ci/checkout_source_permissions_v1.py --root "$GITHUB_WORKSPACE" --output "$hia_evidence/materialized-check" --check > "$hia_evidence/materialized-check.stdout.raw" 2> "$hia_evidence/materialized-check.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/materialized-check.exit-code"
+          cat "$hia_evidence/materialized-check.stdout.raw" "$hia_evidence/materialized-check.stderr.raw"
+          test "$result" -eq 0
+      - name: Run forty-three materializer controls
+        run: |
+          set -euo pipefail
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v1"
+          export TRNM_PERMISSION_SOURCE_REPO="$GITHUB_WORKSPACE"
+          export TRNM_PERMISSION_CONTROL_ROOT="$hia_evidence/controls"
+          set +e
+          python3 -I -B -S scripts/ci/tests/test_checkout_source_permissions_v1.py > "$hia_evidence/controls.stdout.raw" 2> "$hia_evidence/controls.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/controls.exit-code"
+          cat "$hia_evidence/controls.stdout.raw" "$hia_evidence/controls.stderr.raw"
+          test "$result" -eq 0
+          set +e
+          python3 -I -B -S > "$hia_evidence/controls-report-check.stdout.raw" 2> "$hia_evidence/controls-report-check.stderr.raw" <<'CONTROL_REPORT'
+          import json, os
+          from pathlib import Path
+          report = json.loads((Path(os.environ["TRNM_PERMISSION_CONTROL_ROOT"]) / "report.json").read_text())
+          expected = {"tests_run": 43, "failures": 0, "errors": 0, "skipped": 0}
+          assert report["status"] == "PASS", report["status"]
+          for name, count in expected.items():
+              assert type(report[name]) is int and report[name] == count, (name, report[name])
+          print(json.dumps({"status": "PASS_EXACT_43_CONTROLS_WITH_NO_SKIPS", **expected}, sort_keys=True))
+          CONTROL_REPORT
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/controls-report-check.exit-code"
+          cat "$hia_evidence/controls-report-check.stdout.raw" "$hia_evidence/controls-report-check.stderr.raw"
+          test "$result" -eq 0
+      - name: Run the seven original publication readers
+        run: |
+          set -euo pipefail
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v1"
+          set +e
+          python3 -I -B -S scripts/ci/verify_checked_checkout_publications_v1.py --root "$GITHUB_WORKSPACE" --head "$GITHUB_SHA" --output "$hia_evidence/original-readers" > "$hia_evidence/original-readers.stdout.raw" 2> "$hia_evidence/original-readers.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/original-readers.exit-code"
+          cat "$hia_evidence/original-readers.stdout.raw" "$hia_evidence/original-readers.stderr.raw"
+          test "$result" -eq 0
+      - name: Confirm committed source remains clean
+        run: |
+          set -euo pipefail
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v1"
+          set +e
+          bash -euo pipefail > "$hia_evidence/final-source.stdout.raw" 2> "$hia_evidence/final-source.stderr.raw" <<'SOURCE'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=all)"
+          SOURCE
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/final-source.exit-code"
+          cat "$hia_evidence/final-source.stdout.raw" "$hia_evidence/final-source.stderr.raw"
+          test "$result" -eq 0
+      - name: Retain original raw results and failure evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: checked-checkout-modes-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-checked-checkout-modes-v1/*.raw
+            ${{ runner.temp }}/hia-checked-checkout-modes-v1/*.exit-code
+            ${{ runner.temp }}/hia-checked-checkout-modes-v1/raw-check/**
+            ${{ runner.temp }}/hia-checked-checkout-modes-v1/apply/**
+            ${{ runner.temp }}/hia-checked-checkout-modes-v1/materialized-check/**
+            ${{ runner.temp }}/hia-checked-checkout-modes-v1/controls/report.json
+            ${{ runner.temp }}/hia-checked-checkout-modes-v1/controls/*/result-*/*.json
+            ${{ runner.temp }}/hia-checked-checkout-modes-v1/controls/*/result-*/*.jsonl
+            ${{ runner.temp }}/hia-checked-checkout-modes-v1/controls/*/signal-result/*.json
+            ${{ runner.temp }}/hia-checked-checkout-modes-v1/controls/*/signal-result/*.jsonl
+            ${{ runner.temp }}/hia-checked-checkout-modes-v1/controls/*/call-*.stdout
+            ${{ runner.temp }}/hia-checked-checkout-modes-v1/controls/*/call-*.stderr
+            ${{ runner.temp }}/hia-checked-checkout-modes-v1/original-readers/**
+          if-no-files-found: error
+          retention-days: 7
