@@ -1,0 +1,18 @@
+{
+  "actual_cuda_computation": false,
+  "cloud_blockers": [
+    "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING",
+    "ACCOUNT_OR_REQUEST_BUSY"
+  ],
+  "cloud_original_request": "a053-chain-pon-pendigits-ridge-20261229-01",
+  "cloud_plan_outcome": "NO_READY_ACCOUNT",
+  "cloud_plan_stdout_sha256": "d52782c1548c199dfc7cccd49f6de86c0a8fffe3b989db0d98b82efda5eb636a",
+  "dataset_objective_splits_selection_rule_changed": false,
+  "fitter": "numpy-f64-ridge-with-independent-Python-partial-pivot-solve",
+  "fitter_source_sha256": "75b84bb1a9288d9b1750304b87979dbbde273f5ddcf2b598be1747063ca6a2d6",
+  "original_research_plan_sha256": "21024475131985290c5eb16c2d02d5d9c4b258caeb73b8c7a16c5cce258a9554",
+  "prepared_utc": "2026-12-29T06:19:05.224521+00:00",
+  "resource_route": "HeptaRuntime rog CPU",
+  "schema": "hepta-pendigits-resource-route-amendment-v1",
+  "training_results_observed_before_amendment": false
+}

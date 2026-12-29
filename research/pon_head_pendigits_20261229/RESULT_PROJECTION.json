@@ -1,0 +1,174 @@
+{
+  "admission_sha256": "278725af290fda10c3352d5408d20f16205ae92f495ddff3195cb1d293045114",
+  "batch_costs": {
+    "component_allocation": "NOT_MEASURED",
+    "execution_order": "parent-evaluation-candidate-evaluation-selected-next-use-parent-next-use",
+    "four_arm_total": {
+      "cpu_ns": 819467000,
+      "wall_ns": 1161331411
+    },
+    "original_three_arm_total": {
+      "cpu_ns": 629652000,
+      "wall_ns": 847177102
+    },
+    "paired_next_use_total": {
+      "cpu_ns": 365673000,
+      "wall_ns": 559844379
+    },
+    "parent_next_use": {
+      "cpu_ns": 189815000,
+      "wall_ns": 314154309
+    },
+    "scope": "wait4 owned collector PID plus descendants it reaped; excludes caller preparation and GPU",
+    "selected_minus_parent": {
+      "cpu_ns": -13957000,
+      "wall_ns": -68464239
+    },
+    "selected_next_use": {
+      "cpu_ns": 175858000,
+      "wall_ns": 245690070
+    },
+    "training_storage_network_costs": "NOT_MEASURED",
+    "unit": "nanoseconds"
+  },
+  "dataset_rows_are_independent_users": false,
+  "next_use_summary": {
+    "component_count": 1498,
+    "duplicate_rows": 0,
+    "equal_component_correct_gain": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "equal_component_parent_correct_rate": {
+      "denominator": 749,
+      "numerator": 610
+    },
+    "equal_component_selected_correct_rate": {
+      "denominator": 749,
+      "numerator": 610
+    },
+    "original_rows": 1498,
+    "unique_observations": 1498
+  },
+  "numerical_export_controls": [
+    {
+      "action_decisions_differ": 0,
+      "arm": "parent",
+      "maximum_per_row_bound": 4.690885528901845e-07,
+      "maximum_score_error": 2.3363722950753285e-07,
+      "rows": 3498
+    },
+    {
+      "action_decisions_differ": 0,
+      "arm": "candidate",
+      "maximum_per_row_bound": 4.690885528901845e-07,
+      "maximum_score_error": 2.1975676844920855e-07,
+      "rows": 3498
+    }
+  ],
+  "original_decision": "NoUpdate",
+  "original_report_sha256": "2971b75a2bc7467a1de3ae8d064af6a9cf42b8f9927f500e71ce568ed5c0f30f",
+  "partitions": {
+    "future": {
+      "candidate_correct": 793,
+      "parent_correct": 781,
+      "parent_correct_candidate_wrong": 19,
+      "parent_wrong_candidate_correct": 31,
+      "rows": 1000
+    },
+    "retention": {
+      "candidate_correct": 830,
+      "parent_correct": 824,
+      "parent_correct_candidate_wrong": 26,
+      "parent_wrong_candidate_correct": 32,
+      "rows": 1000
+    }
+  },
+  "production_activation": false,
+  "provenance": "projection of original completed artifacts; no training or inference rerun",
+  "schema": "hepta-pendigits-completed-evidence-projection-v1",
+  "selection": {
+    "candidate_adoption_authorized": false,
+    "candidate_cpu_excess_ns": 1498000,
+    "candidate_future_correct": 793,
+    "candidate_wall_excess_ns": 0,
+    "consensus_credit_authorized": false,
+    "cost_completeness_verified": false,
+    "decision": "NoUpdate",
+    "execution_authenticated": false,
+    "final_use_authorized": false,
+    "gates": {
+      "cpu_excess": true,
+      "future_gain": true,
+      "retention": false,
+      "wall_excess": true
+    },
+    "hard_cpu_quota_enforced": false,
+    "independent_user_evidence": false,
+    "learning_reward_authorized": false,
+    "may_dispatch_again": false,
+    "native_learning_checkpoint_replayed": false,
+    "outcomes_authenticated": false,
+    "parent_future_correct": 781,
+    "production_activation": false,
+    "retention_regressions": 26,
+    "rule": {
+      "candidate_max_cpu_over_parent_ns": 1000000000,
+      "candidate_max_wall_over_parent_ns": 1000000000,
+      "maximum_retention_regressions": 0,
+      "minimum_future_correct_gain": 10
+    },
+    "schema": "trnm-native-head-local-selection-v1",
+    "scope": "local-operator-controlled-feature-evaluation",
+    "selected_arm": "parent",
+    "selected_head_digest": "5b833b59d2c7b2e59846e7ccdbb384425981615f53f0a7aa076958da969c77fb",
+    "settlement_authorized": false,
+    "source_build_authenticated": false,
+    "statistical_independence_established": false,
+    "training_lineage_verified": false
+  },
+  "training_receipt": {
+    "actual_agentd_trainer": false,
+    "actual_cuda_computation": false,
+    "actual_hcsn_trainer": false,
+    "actual_training_executed": true,
+    "attribution": "Alpaydin and Alimoglu (1996), UCI DOI 10.24432/C5MG6K, CC BY 4.0",
+    "candidate_adoption_authorized": false,
+    "candidate_rows": 7494,
+    "cpu_ns": 49461158,
+    "distributed_provenance_authenticated": false,
+    "final_use_authorized": false,
+    "fitted_heads_sha256": "a98d8f7bd79e9a4faf8f78e9a334c2875d3735a17db0709a0e4c2d8252bab57b",
+    "independent_user_utility": false,
+    "numpy_version": "2.3.5",
+    "observations": [
+      {
+        "arm": "parent",
+        "cpu_ns": 682551,
+        "independent_solve_max_abs_difference": 1.4432899320127035e-15,
+        "relative_linear_system_residual": 3.3132113479367454e-16,
+        "wall_ns": 1300366
+      },
+      {
+        "arm": "candidate",
+        "cpu_ns": 597139,
+        "independent_solve_max_abs_difference": 1.1379786002407855e-15,
+        "relative_linear_system_residual": 3.633822517463519e-16,
+        "wall_ns": 943047
+      }
+    ],
+    "original_plan_sha256": "21024475131985290c5eb16c2d02d5d9c4b258caeb73b8c7a16c5cce258a9554",
+    "parent_rows": 512,
+    "physical_energy_measured": false,
+    "production_activation": false,
+    "python_version": "3.14.4",
+    "route_amendment_sha256": "dc036be6c5ed838a1d50f5c4c7992330c96b41b7dd134e9e03a985e37284d044",
+    "schema": "hepta-native-head-reference-ridge-cpu-receipt-v1",
+    "source_sha256": "75b84bb1a9288d9b1750304b87979dbbde273f5ddcf2b598be1747063ca6a2d6",
+    "test_rows_read": 0,
+    "training_bytes": 502098,
+    "training_cost_scope": "fitter process CPU and wall; excludes outer operator, download, provider readiness and later inference",
+    "training_sha256": "e2b9eb9f0d0467e2b64a4816a3420edf2b8043447576f4b84337aba44a9f97d3",
+    "wall_ns": 56538644
+  }
+}

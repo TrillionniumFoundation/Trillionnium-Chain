@@ -1,0 +1,10 @@
+{
+  "schema": "hepta-pendigits-coordinate-domain-control-v1",
+  "possible_coordinates": 101,
+  "q": 16777216,
+  "integer_vs_fraction_vs_binary64_differences": [],
+  "maximum_uniform_affine_export_bound": 5.662441253662109e-07,
+  "maximum_accumulator_absolute_bound": 38280596832649216,
+  "bound_below_signed_i64": true,
+  "scope": "coordinate conversion and derived arithmetic bounds; no fitting or native inference rerun"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "hepta-native-head-pendigits-prospective-plan-v1",
+  "classification": "offline-public-benchmark-reference-fitting-and-native-execution",
+  "dataset_doi": "10.24432/C5MG6K",
+  "license": "CC BY 4.0",
+  "training_sha256": "e2b9eb9f0d0467e2b64a4816a3420edf2b8043447576f4b84337aba44a9f97d3",
+  "test_sha256": "8bd03229c5c5291fefe43e45465dd948d2645bf23328b9d993e0b777666b2015",
+  "parent_training_interval_zero_based": [0, 512],
+  "candidate_training_interval_zero_based": [0, 7494],
+  "regularization_per_row": 0.01,
+  "normalization": "q24-rint((raw_coordinate/50)-1)",
+  "future_test_interval_zero_based": [0, 1000],
+  "retention_test_interval_zero_based": [1000, 2000],
+  "next_use_test_interval_zero_based": [2000, 3498],
+  "selection_rule": {
+    "minimum_future_correct_gain": 10,
+    "maximum_retention_regressions": 0,
+    "candidate_max_cpu_over_parent_ns": 1000000000,
+    "candidate_max_wall_over_parent_ns": 1000000000
+  },
+  "selection_changes_after_observing_results": false,
+  "native_feature_driver": "supplied_q24_features",
+  "fitter": "fixed-torch-cuda-f64-ridge-with-independent-numpy-cpu-numerical-check",
+  "actual_agentd_trainer": false,
+  "actual_hcsn_trainer": false,
+  "statistical_independence_claimed": false,
+  "individual_test_writer_identity_available": false,
+  "public_benchmark_is_real_user_utility": false,
+  "candidate_adoption_authorized": false,
+  "final_use_authorized": false,
+  "production_activation": false
+}
