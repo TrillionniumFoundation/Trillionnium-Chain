@@ -22,7 +22,8 @@ native head evaluation.
    rows. Four collector identities must differ and share one boot domain.
 4. Preserve the original decision even if the selected candidate loses the
    later paired comparison. A negative later observation remains negative.
-5. Review the complete V2 archive, fourth-arm request, original executable,
+5. Bind the nested V1 run to its actual archive location. Review the complete
+   V2 archive, fourth-arm request, original executable,
    source bytes, outputs, process costs and outer inventory. Rehashed metadata
    cannot change the retained parent, cost record or false authority flags.
 6. Any failed or uncertain execution records `FAILED_OR_UNKNOWN_NOT_NOUPDATE`.

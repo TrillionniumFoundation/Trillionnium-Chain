@@ -213,6 +213,18 @@ class ActualNativeProvenancePairTests(unittest.TestCase):
                 (root / composed.FINISH).write_bytes(saved_completion)
         self.assertEqual(composed.review(root, *pins), result)
 
+        # Preserve every original process record, but move the nested archive.
+        # A new outer location cannot adopt that old three-arm dispatch.
+        moved = self.root / "relocated-outer"
+        moved.mkdir(mode=0o700)
+        for path in root.iterdir():
+            if path.is_file() and path.name != composed.FINISH:
+                shutil.copy2(path, moved / path.name)
+        shutil.copytree(root / "guard-sources", moved / "guard-sources")
+        shutil.copytree(root / "provenance-v2", moved / "provenance-v2")
+        with self.assertRaisesRegex(ValueError, "V3 original archive location differs"):
+            composed._review(moved, *pins, completed=False)
+
     def test_actual_noupdate_has_zero_parent_paired_gain(self):
         admission, build = self.real_admission()
         admission["candidate"]["weights_q24"] = list(admission["parent"]["weights_q24"])

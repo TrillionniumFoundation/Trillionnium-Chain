@@ -104,6 +104,9 @@ def _review(root, admission_pin, profile_pin, *, completed):
                        "V3 retained reader source differs")
     strict_root = root / "provenance-v2"
     original = strict_root / "native-v1"
+    original_run = native.owned.read_json(original / "RUN.json")
+    native.require(original_run["output_directory"] == str(original),
+                   "V3 original archive location differs")
     for name, raw in (("V1_ADMISSION.json", admission_raw), ("BUILD_MANIFEST.json", build_raw),
                       ("V2_PROFILE.json", strict_raw)):
         native.require(native.owned.read_bytes(strict_root / name, native.MAX_JSON) == raw,

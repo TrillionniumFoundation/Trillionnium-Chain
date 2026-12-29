@@ -89,7 +89,7 @@ jobs:
 
           sys.path.insert(0, "scripts/ci")
           import run_from_zero_native as native
-          from from_zero_phase_cost import read_phase_process_cost
+          from from_zero_phase_cost import compact_process_cost_diagnostic, read_phase_process_cost
           from run_from_zero_host import PHASE_PROCESS_COST_ENV, require_phase_process_cost_child
 
           root = Path(os.environ["TRNM_CI_RECEIPT_DIR"])
@@ -105,6 +105,7 @@ jobs:
               "error": None,
               "phases": [],
               "original_native_passed": None,
+              "original_native_failures": None,
               "original_native_child_exit": None,
               "original_controller_exit": None,
               "exact_original_window_cpu_ns": None,
@@ -146,6 +147,7 @@ jobs:
               prepared = document(host / "prepare-build.json")
               manifest = document(folder / "manifest.json")
               result["original_native_passed"] = manifest.get("passed")
+              result["original_native_failures"] = manifest.get("failures")
               native.require(prepared.get("schema") == "trnm-ci-original-native-build-preparation-v1"
                              and manifest.get("schema") == "trnm-from-zero-native-execution-v3"
                              and type(manifest.get("passed")) is bool,
@@ -210,9 +212,7 @@ jobs:
           with (root / "process-cost-readback.json").open("x") as stream:
               json.dump(result, stream, indent=2, sort_keys=True)
               stream.write("\n")
-          print(json.dumps({"state": result["state"], "error": result["error"],
-                            "original_native_passed": result["original_native_passed"],
-                            "business_acceptance_authority": False}, sort_keys=True))
+          print(json.dumps(compact_process_cost_diagnostic(result), sort_keys=True))
           raise SystemExit(1 if result["error"] else 0)
           PY
       - name: Reverify exact source after every terminal
