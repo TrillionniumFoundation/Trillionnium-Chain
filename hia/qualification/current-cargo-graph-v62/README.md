@@ -102,6 +102,27 @@ fixture errors, followed by the full corrected 16-method run.
 - [Preparation and environment failures](preparation-failures.tar.gz).
 - [Original project-boundary, commit-link verifier controls and full workspace formatting](precommit-source-gates.tar.gz).
 
+## Committed-mode refusal and observation counter
+
+The first complete current-input control attempt on
+`9cd0bf04164dc6b6c456da9c9c66d7dd56e105b2` was refused before the first Cargo
+command: the private checkout had a physical `0600` file whose committed mode
+was `100644`. The complete committed-source guard remains unchanged. After
+verifying each selected file against its exact Git blob, 57 physical modes in
+the task-owned authority/reader closure were made exactly `0644` or `0755`.
+No source byte or Git mode changed during that environment repair.
+
+That refusal also exposed a report bug: the requested `--metadata` option was
+labelled as actual execution. The current report now records the request
+separately and derives its executed flag and command count from retained actual
+command rows. A refusal before the first command reports zero. The updated
+91-method document/input suite passed, including the new regression. The raw
+incorrect failed report is preserved without modification and cannot supply a
+successful join. [The follow-up archive](committed-mode-observation-followup.tar.gz)
+retains that failure, the exact mode changes, the regression run and the
+successful 9cd0 source-scope/committed-Markdown checks. Subsequent committed-head
+metadata qualification is recorded against its own exact source head.
+
 ## Repeat on a committed source
 
 Use a clean exact 56eb historical checkout and a fresh external output path.

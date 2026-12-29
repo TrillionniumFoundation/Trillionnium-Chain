@@ -17,6 +17,16 @@ import hia_current_cargo_graph_v48 as graph
 import hia_exact_ci_inputs_current_v48 as command_inputs
 
 
+def metadata_observation(requested, commands):
+    """Label retained commands, including a refusal before the first execution."""
+    graph.require(type(requested) is bool and type(commands) is dict
+                  and (requested or not commands),
+                  "metadata observation request/command records disagree")
+    return {"actual_cargo_metadata_requested": requested,
+            "actual_cargo_metadata_executed": bool(commands),
+            "actual_metadata_command_count": len(commands)}
+
+
 class Documents(unittest.TestCase):
     baseline: dict[str, bytes]
     candidate: dict[str, bytes]
@@ -48,6 +58,16 @@ class Documents(unittest.TestCase):
         with mock.patch.object(graph.observed, "AUTHORITY_SHA", "0" * 64):
             with self.assertRaisesRegex(ValueError, "unreviewed current authority bytes"):
                 graph.validate_documents(self.baseline, self.current)
+
+    def test_metadata_request_without_commands_is_not_reported_as_execution(self):
+        for requested in (False, True):
+            with self.subTest(requested=requested):
+                self.assertEqual(metadata_observation(requested, {}), {
+                    "actual_cargo_metadata_requested": requested,
+                    "actual_cargo_metadata_executed": False,
+                    "actual_metadata_command_count": 0})
+        with self.assertRaisesRegex(ValueError, "request/command records disagree"):
+            metadata_observation(False, {"unrequested": {}})
 
     def test_baseline_bytes_cannot_be_relabelled(self):
         baseline = dict(self.baseline)
@@ -556,7 +576,7 @@ def main():
         "workspace_members": admitted["workspace_members"],
         "registry_packages": admitted["registry_packages"],
         "input_domain_controls": graph.identity(control_raw),
-        "actual_cargo_metadata_executed": args.metadata,
+        **metadata_observation(args.metadata, ActualMetadata.actual_commands if args.metadata else {}),
         "actual_native_feature_resolves": ActualMetadata.native_profiles if args.metadata else {},
         "actual_metadata_commands": ActualMetadata.actual_commands if args.metadata else {},
         "historical_v42_qualifies_current": False,
