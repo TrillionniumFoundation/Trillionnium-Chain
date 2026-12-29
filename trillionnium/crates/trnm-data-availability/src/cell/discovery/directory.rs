@@ -40,6 +40,11 @@ pub struct CellProviderDirectoryUsageV1 {
     pub database_bound_includes_journal_or_rss: bool,
 }
 
+enum LookupClock {
+    Advance,
+    ReuseConfirmed,
+}
+
 struct State {
     db: Connection,
     observed_revision: u64,
@@ -335,6 +340,28 @@ impl CellProviderDirectoryV1 {
         now: u64,
         deadline: Instant,
     ) -> CellResultV1<Vec<CellProviderRecordV1>> {
+        self.lookup(request, now, deadline, LookupClock::Advance)
+    }
+
+    // Only a server reply may reuse an already durable seconds-level floor.
+    // Its revision tracks durable updates, not a count of requests served.
+    // A client acceptance, publication or new wall second always uses the CAS.
+    pub(super) fn records_for_reply(
+        &self,
+        request: CellDiscoveryRequestV1,
+        now: u64,
+        deadline: Instant,
+    ) -> CellResultV1<Vec<CellProviderRecordV1>> {
+        self.lookup(request, now, deadline, LookupClock::ReuseConfirmed)
+    }
+
+    fn lookup(
+        &self,
+        request: CellDiscoveryRequestV1,
+        now: u64,
+        deadline: Instant,
+        policy: LookupClock,
+    ) -> CellResultV1<Vec<CellProviderRecordV1>> {
         check_deadline(deadline)?;
         self.identity()?;
         request.validate()?;
@@ -384,11 +411,25 @@ impl CellProviderDirectoryV1 {
                 records.push(record);
             }
             check_deadline(deadline)?;
-            let next = cell_discovery_timing!(
-                "directory_clock_cas",
-                deadline,
-                advance_clock(&tx, clock, revision, now)
-            )?;
+            // Always keep BEGIN IMMEDIATE, the original commit deadline and
+            // the independent post-commit snapshot. Only skip the metadata
+            // write when this owner already observed exactly this revision.
+            // A late commit, uninitialized floor or overflow must not bypass CAS.
+            let next = if matches!(policy, LookupClock::ReuseConfirmed)
+                && now == clock
+                && revision == minimum
+                && (1..u64::MAX).contains(&revision)
+            {
+                #[cfg(all(test, unix))]
+                super::timing_probe::mark("directory_reuse_floor", Some(deadline), 1);
+                revision
+            } else {
+                cell_discovery_timing!(
+                    "directory_clock_cas",
+                    deadline,
+                    advance_clock(&tx, clock, revision, now)
+                )?
+            };
             validate_schema(&tx)?;
             require(
                 metadata(&tx, self.context)? == (now, next),
@@ -644,4 +685,101 @@ mod deadline_fixture {
 #[cfg(all(test, unix))]
 mod deadline_tests {
     crate::cell::discovery::directory_deadline_tests::declare_tests!();
+}
+
+#[cfg(all(test, unix))]
+mod same_clock_tests {
+    use super::*;
+
+    #[test]
+    fn server_lookup_reuses_only_a_confirmed_clock_and_rechecks_after_reopen() {
+        let root = tempfile::tempdir().unwrap();
+        let path = root.path().join("rendezvous");
+        let (directory, first, next, now) = deadline_fixture::fixture(&path);
+        let context = first.statement.request.context;
+        let request = first.statement.request;
+        let deadline = || Instant::now() + Duration::from_secs(10);
+        let source = first.statement.endpoint.ip();
+        let state = |d: &CellProviderDirectoryV1| {
+            let s = d.state.lock().unwrap();
+            let (clock, revision) = metadata(&s.db, context).unwrap();
+            assert_eq!(revision, s.observed_revision);
+            (clock, revision, s.db.total_changes())
+        };
+        first.verify_signature().unwrap();
+        directory
+            .accept_verified(&first, source, now, deadline())
+            .unwrap();
+        let before = state(&directory);
+        assert_eq!((before.0, before.1), (now, 1));
+        let raw = fs::read(&path).unwrap();
+        let lookup = |d: &CellProviderDirectoryV1, time, record: &CellProviderRecordV1| {
+            let rows = d.records_for_reply(request, time, deadline()).unwrap();
+            assert_eq!(rows, std::slice::from_ref(record));
+        };
+        lookup(&directory, now, &first);
+        assert_eq!(state(&directory), before);
+        assert_eq!(fs::read(&path).unwrap(), raw);
+        // Client reads and all publications retain the original revision CAS.
+        directory.records(request, now, deadline()).unwrap();
+        assert_eq!(state(&directory), (now, 2, before.2 + 1));
+        directory
+            .accept_verified(&first, source, now, deadline())
+            .unwrap();
+        assert_eq!(state(&directory), (now, 3, before.2 + 2));
+        lookup(&directory, now + 1, &first);
+        assert_eq!(state(&directory), (now + 1, 4, before.2 + 3));
+        drop(directory);
+        let reopened = CellProviderDirectoryV1::open(&path, context).unwrap();
+        let initial = state(&reopened);
+        assert_eq!((initial.0, initial.1), (now + 1, 4));
+        lookup(&reopened, now + 1, &first);
+        assert_eq!(state(&reopened), initial);
+        assert!(reopened
+            .records_for_reply(request, now, deadline())
+            .is_err());
+        assert_eq!(state(&reopened), initial);
+        next.verify_signature().unwrap();
+        reopened
+            .accept_verified(&next, source, now + 1, deadline())
+            .unwrap();
+        let updated = state(&reopened);
+        assert_eq!((updated.0, updated.1), (now + 1, 5));
+        lookup(&reopened, now + 1, &next);
+        assert_eq!(state(&reopened), updated);
+    }
+
+    #[test]
+    fn server_lookup_still_waits_for_commit_and_preserves_the_original_deadline() {
+        let root = tempfile::tempdir().unwrap();
+        let path = root.path().join("rendezvous");
+        let (directory, first, _, now) = deadline_fixture::fixture(&path);
+        let request = first.statement.request;
+        first.verify_signature().unwrap();
+        directory
+            .accept_verified(
+                &first,
+                first.statement.endpoint.ip(),
+                now,
+                Instant::now() + Duration::from_secs(10),
+            )
+            .unwrap();
+        let mut other = Connection::open(&path).unwrap();
+        let read = other.transaction().unwrap();
+        assert_eq!(metadata(&read, request.context).unwrap(), (now, 1));
+        let result =
+            directory.records_for_reply(request, now, Instant::now() + Duration::from_millis(50));
+        match result {
+            Err(CellErrorV1::Invalid("discovery absolute deadline")) => (),
+            Err(CellErrorV1::Sql(rusqlite::Error::SqliteFailure(code, _)))
+                if code.code == rusqlite::ErrorCode::DatabaseBusy => {}
+            other => panic!("reader must still block COMMIT: {other:?}"),
+        }
+        assert_eq!(metadata(&read, request.context).unwrap(), (now, 1));
+        read.rollback().unwrap();
+        let rows = directory
+            .records_for_reply(request, now, Instant::now() + Duration::from_secs(10))
+            .unwrap();
+        assert_eq!(rows, [first]);
+    }
 }

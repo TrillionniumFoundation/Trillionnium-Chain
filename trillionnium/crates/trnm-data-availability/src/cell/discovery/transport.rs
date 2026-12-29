@@ -855,7 +855,7 @@ fn serve_one(
         let records = cell_discovery_timing!(
             "server_directory_records",
             deadline,
-            directory.records(request, now, deadline)
+            directory.records_for_reply(request, now, deadline)
         )?;
         #[cfg(all(test, unix))]
         super::timing_probe::mark("server_records_count", Some(deadline), records.len() as u64);
