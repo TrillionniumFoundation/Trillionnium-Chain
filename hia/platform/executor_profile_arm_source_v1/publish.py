@@ -16,11 +16,13 @@ import traceback
 
 from hia.platform.executor_profile_source_v1 import publish as core
 from hia.platform.executor_schedule_arm_source_v1 import publish as retained
+from . import native_components
 
 ROOT = core.ROOT
 PREFIX = "hia/platform/executor_profile_arm_source_v1/"
 SELF = PREFIX + "publish.py"
-OWN = (SELF, PREFIX + "README.md", "hia/tests/test_executor_profile_arm_source_publication.py")
+OWN = (SELF, PREFIX + "native_components.py", PREFIX + "README.md",
+       "hia/tests/test_executor_profile_arm_source_publication.py")
 LOADED = Path(__file__).read_bytes()
 ARM = retained.arm
 OUTPUTS = ARM.OUTPUTS
@@ -155,34 +157,42 @@ def build(root, head, baseline_root, output, compiler, rust_bin, platform_object
                            PYTHONDONTWRITEBYTECODE="1", LC_ALL="C", CARGO_BUILD_JOBS="2",
                            CARGO_NET_OFFLINE="true")
         environment.pop("PYTHONPATH", None); environment.pop("PYTHONHOME", None)
-        native = output / "genuine-c1-native-nine"
-        program = (
-            "import pathlib,sys; sys.path.insert(0,sys.argv[1]); "
-            "from hia.platform.worker_proc_arm_source_v1 import publish as p; "
-            "assert pathlib.Path(p.__file__).resolve()==pathlib.Path(sys.argv[1])/"
-            "'hia/platform/worker_proc_arm_source_v1/publish.py'; "
-            "p.build(pathlib.Path(sys.argv[2]),pathlib.Path(sys.argv[3]),pathlib.Path(sys.argv[4]),"
-            "pathlib.Path(sys.argv[5]),pathlib.Path(sys.argv[6]),workers=int(sys.argv[7]),install=False)"
-        )
-        command, unused = core.command(output, "genuine-c1-nine-arm",
-            [sys.executable, "-I", "-B", "-c", program, baseline_root, native, compiler, rust_bin,
-             platform_object, journal_image, workers], cwd=baseline_root,
-            environment=environment, timeout=14400)
+        native = output / "genuine-c1-native-components"
+        helper = root / native_components.SELF
+        need(Path(native_components.__file__).resolve() == helper
+             and core.read(root, native_components.SELF)[0] == native_components.LOADED
+             and native_components.SELF in captured, "complete committed direct-component helper required")
+        command, unused = core.command(output, "genuine-c1-nine-components",
+            [sys.executable, "-I", "-B", "-S", helper, "--baseline-root", baseline_root,
+             "--output", native, "--compiler", compiler, "--rust-bin", rust_bin,
+             "--platform-object", platform_object, "--journal-image", journal_image, "--workers", workers],
+            cwd=baseline_root, environment=environment, timeout=14400)
         native_raw, unused = core.read(native, "result.json")
         result = core.canonical_json(native_raw)
-        need(result["status"] == "NINE_ARM_CARRIERS_PRODUCED_WITH_EXACT_PROC_SOURCE_TRANSITION"
-             and result["installed"] is False and result["carrier_count"] == 9 and result["file_count"] == 30
-             and result["nine_fresh_native_reports"] is True and result["source_interval_unchanged"] is True
+        machine_names = native_components.native_roster(ARM)
+        need(result["schema"] == native_components.SCHEMA
+             and result["status"] == "NINE_ORIGINAL_ARM_COMPONENTS_EXECUTED_WITH_COMPLETE_C1_SOURCE_UNION"
+             and result["installed"] is False and type(result["actual_emitted_carriers"]) is int
+             and result["actual_emitted_carriers"] == 9 and type(result["native_file_count"]) is int
+             and result["native_file_count"] == 12 and result["source_interval_unchanged"] is True
+             and result["baseline_interval_unchanged"] is True
+             and result["complete_prior_source_union_preserved"] is True
              and result["original_producers_or_readers_changed"] is False
-             and result["native_archive_bytes_unchanged"] is True and set(result["files"]) == set(OUTPUTS),
-             "all nine genuine native ARM carriers and retained original refusal gates required")
-        produced = core.capture(native / "publication", OUTPUTS)
-        need(core.identities(core.portable(produced)) == result["files"],
-             "actual full-nine native production readback differs")
-        for name in produced:
-            if name.endswith((".hex", ".ld")):
-                need(produced[name][0] == baseline["captured"][name][0],
-                     "fresh complete ARM native file differs from genuine C1")
+             and result["historical_manifest_projection_performed"] is False
+             and result["legacy_full_seven_publisher_executed"] is False
+             and result["legacy_full_nine_publisher_executed"] is False
+             and result["native_archive_bytes_unchanged"] is True
+             and result["baseline_commit"] == core.history.BASELINE_COMMIT
+             and result["baseline_tree"] == core.history.BASELINE_TREE
+             and set(result["native_files"]) == machine_names,
+             "all nine original native components and the complete separate C1 source union required")
+        produced = core.capture(native / "native-files", machine_names)
+        need(core.same_value(core.identities(core.portable(produced)), result["native_files"])
+             and all(row["mode"] == 0o644 for unused, row in produced.values()),
+             "complete twelve-file native component production readback differs")
+        for name, (body, unused) in produced.items():
+            need(body == baseline["captured"][name][0],
+                 "fresh original native component file differs from genuine C1")
         core.baseline_unchanged(baseline); core.unchanged(root, captured); core.unchanged(root, previous)
         core.history.verify_view(root, head, baseline_root, view)
         need(core.read(platform_object.parent, platform_object.name) == platform_before
@@ -207,6 +217,11 @@ def build(root, head, baseline_root, output, compiler, rust_bin, platform_object
             genuine_c1_native_production={"path": str(native / "result.json"), **identity(native_raw)},
             command=command, actual_native_metadata_retained_external=True,
             published_native_manifest_origin="actual committed C1",
+            actual_native_emission_source=result["actual_emission_source"],
+            actual_native_emission_view=result["actual_emission_view"],
+            actual_native_emission_head=result["actual_emission_head"],
+            native_component_production_schema=native_components.SCHEMA,
+            old_full_seven_or_nine_publication_claimed=False,
             source_epoch=core.history.CONTRACT_IDENTITY,
         )
         return report

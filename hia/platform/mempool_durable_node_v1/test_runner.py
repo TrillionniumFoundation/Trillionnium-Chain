@@ -396,7 +396,8 @@ def run(arguments):
              and int.from_bytes(header[18:20], "little") == 62, "native x86_64 ELF required")
     cwd = Path.cwd().resolve(strict=True)
     need(cwd in (ROOT, ROOT / "trillionnium", ROOT / "trillionnium/crates/trnm-mempool",
-                 ROOT / "trillionnium/crates/trnm-pon-node"), "original package test cwd required")
+                 ROOT / "trillionnium/crates/trnm-pon-node",
+                 ROOT / "trillionnium/crates/trnm-sqlite-io-boundary"), "original package test cwd required")
     folder = Path(value["output"]) / "runs" / (relative[2] + "-" + uuid.uuid4().hex)
     folder.mkdir()
     service = "trnm-durable-test-" + uuid.uuid4().hex + ".service"
