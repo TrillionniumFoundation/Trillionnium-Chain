@@ -26,7 +26,8 @@ EPOCH_SOURCES = (*core.EPOCH_SOURCES, *OWN, PREFIX + "__init__.py",
                  PREFIX + "arm.py", PREFIX + "node.py")
 SCHEMA = "trnm.worker-proc-children-merged-profile-native-source-envelope.v1"
 SCOPE = {**core.SCOPE, "complete_child_list_source_closure_bound": True,
-         "complete_merged_caller_source_closure_bound": True}
+         "complete_merged_caller_source_closure_bound": True,
+         "proc_children_arm_implementation_qualified": False}
 BASELINE_MODULES, BASELINE_COUNTS = core.BASELINE_MODULES, core.BASELINE_COUNTS
 MAX_FILE_BYTES = core.MAX_FILE_BYTES
 legacy, proc = core.legacy, core.proc

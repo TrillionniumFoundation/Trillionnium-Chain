@@ -22541,3 +22541,14 @@ be regenerated and checked against this new source commit before current merged
 native qualification is claimed. Worker, ARM, Node and full ordinary execution
 remain explicit downstream gates for the merged source. Original Rust retirement
 requirements and qualification flags remain unchanged.
+
+
+## Merged Worker and Node qualification source interfaces
+
+The source follow-up to 77fadec492ccbcfeba41b0339c02824b34bc34f6 adds current-source consumers under worker_proc_children_merged_profile_v1 and node_merged_snapshot_v1. The Worker scope retains the original 44 commands and three incoming composition commands. The full durable Node successor retains standalone execution, extended compositions, the 7200-second complete-suite budget and the 2400-second individual executable budget.
+
+The initialization/TCP successor retains the original 64-command protocol and all 52 historical source-regression checks. The historical regression data view has no Git identity and runs only source tests. Product steps use the actual current worktree; C1 native receipts and the source-parent contract are read in their genuine independent worktrees. The six C1 archives retain all 49 members. Locator receipts are compared by unique complete field path with exact output, byte count and digest, including rejection of missing, additional and duplicate records.
+
+The merged ARM source closure retains every declared incoming addition. Its new controls reject removed original inputs, removed additions and undeclared inputs. The current publication explicitly leaves proc_children_arm_implementation_qualified false until an actual ARM implementation is qualified.
+
+These source interfaces require fresh merged-source publications before current Worker, ARM and Node execution can be accepted. Generation graphs and checkout-mode authorities must bind those actual products. Existing full-chain migration and retirement gates continue to govern acceptance.

@@ -22,7 +22,8 @@ ROOT = core.ROOT
 PREFIX = "hia/platform/worker_proc_children_merged_profile_source_v1/"
 SELF = PREFIX + "arm.py"
 OWN = (SELF, native_components.SELF, PREFIX + "README.md",
-       "hia/tests/test_worker_proc_children_merged_profile_source.py")
+       "hia/tests/test_worker_proc_children_merged_profile_source.py",
+       "hia/tests/test_worker_proc_children_merged_arm_sources.py")
 LOADED = Path(__file__).read_bytes()
 ARM = retained.arm
 OUTPUTS = ARM.OUTPUTS
@@ -121,6 +122,7 @@ def verify_existing(root, head, baseline_root, source_parent_root, incoming_root
         "carrier_count": 9, "file_count": 30, "regenerated_source_envelopes": list(ARM.ORDER),
         "preserved_old_source_envelopes": 0, "source_epoch": core.history.CONTRACT_IDENTITY,
         "ordinary_current_arm_worker_executed": False,
+        "proc_children_arm_implementation_qualified": False,
         "profile_aarch64_implementation_qualified": False, "whole_chain_native": False,
         "native_execution_repeated_by_this_verifier": False,
         "committed_sources_verified": True, "committed_outputs_verified": True,
@@ -137,6 +139,7 @@ def build(root, head, baseline_root, source_parent_root, incoming_root, output, 
     report = {
         "schema": "trnm.worker-proc-children-merged-profile-current-arm-publication.v1", "status": "FAIL", "installed": False,
         "ordinary_current_arm_worker_executed": False, "profile_aarch64_implementation_qualified": False,
+        "proc_children_arm_implementation_qualified": False,
         "whole_chain_native": False, "production_activation": False, "current_native_emission_claimed": False,
     }
     try:
