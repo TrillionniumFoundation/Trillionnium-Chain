@@ -289,6 +289,11 @@ fn verified_f32_files_match_adopted_resident_values_across_rollback() {
                 ).unwrap();
                 assert_eq!(decoded.len(), 2);
                 assert!(decoded.map(f32::to_bits).eq(resident.map(f32::to_bits)));
+                let mut stream = source;
+                let batch = release.tensors().verified_f32_batch(
+                    view.tensors().manifest_id(), 0, "weight", 1..2, &mut stream, end
+                ).unwrap();
+                assert!(batch.map(f32::to_bits).eq([resident[1].to_bits()]));
             }
             println!("ADOPTED_F32 revision={} generation={} version={} runtime={} payload={} bytes={} old={} bits={:08x},{:08x}",
                 revision, version.model().closure().selected_generation(), hex::encode(selected),

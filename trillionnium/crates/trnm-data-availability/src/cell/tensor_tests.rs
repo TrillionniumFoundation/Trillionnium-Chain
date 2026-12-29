@@ -142,6 +142,11 @@ fn named_f32_view_selects_only_the_dense_f32_values() {
     let directory = tempfile::tempdir().unwrap();
     let path = directory.path().join("weights.safetensors");
     fs::write(&path, bytes).unwrap();
+    let mut file = fs::File::open(&path).unwrap();
+    let batch = model
+        .verified_f32_batch(pinned, 0, "a", 1..2, &mut file, deadline())
+        .unwrap();
+    assert!(batch.map(f32::to_bits).eq([(-2.0f32).to_bits()]));
     let payload = fs::read(path).unwrap();
     let values = model
         .verified_f32_values(pinned, 0, "a", &payload, deadline())
@@ -540,13 +545,13 @@ fn tensor_contract_requires_all_base_and_adapter_files_but_not_tokenizer_bytes()
     ));
 }
 
-struct FragmentedReader {
-    bytes: Cursor<Vec<u8>>,
+struct FragmentedReader<R> {
+    bytes: R,
     largest_request: usize,
     total_read: usize,
 }
 
-impl Read for FragmentedReader {
+impl<R: Read> Read for FragmentedReader<R> {
     fn read(&mut self, bytes: &mut [u8]) -> io::Result<usize> {
         self.largest_request = self.largest_request.max(bytes.len());
         let bound = bytes.len().min(1024);
@@ -556,14 +561,13 @@ impl Read for FragmentedReader {
     }
 }
 
-impl Seek for FragmentedReader {
+impl<R: Seek> Seek for FragmentedReader<R> {
     fn seek(&mut self, position: SeekFrom) -> io::Result<u64> {
         self.bytes.seek(position)
     }
 }
 
-#[test]
-fn tensor_streams_whole_payload_in_bounded_chunks_and_expired_calls_read_nothing() {
+fn stream_fixture() -> (Vec<u8>, CellModelReleaseRootV1, CellTensorContractV1) {
     let raw = container(
         r#"{"weight":{"dtype":"F32","shape":[100000],"data_offsets":[0,400000]}}"#,
         &vec![0; 400000],
@@ -576,6 +580,55 @@ fn tensor_streams_whole_payload_in_bounded_chunks_and_expired_calls_read_nothing
             shape: vec![100000],
         }],
     );
+    (raw, root, contract)
+}
+
+#[test]
+fn verified_f32_batch_crosses_stream_boundaries_in_one_scan() {
+    // Reuse the 100,000 element fixture above. A full-sized batch starts one
+    // element before a 64 KiB boundary. The reader returns at most 1 KiB.
+    let (raw, root, contract) = stream_fixture();
+    let model = CellTensorModelManifestV1::new(root, contract).unwrap();
+    let len = raw.len();
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("weight.safetensors");
+    // Finish constructing the fixture and release its full allocation before
+    // opening a fresh read-only descriptor for the one-pass batch reader.
+    fs::write(&path, raw).unwrap();
+    let mut reader = FragmentedReader {
+        bytes: fs::File::open(&path).unwrap(),
+        largest_request: 0,
+        total_read: 0,
+    };
+    let start = 16_383;
+    let count = CellTensorModelManifestV1::MAX_F32_BATCH_ELEMENTS;
+    let mut values = model
+        .verified_f32_batch(
+            model.id(),
+            0,
+            "weight",
+            start..start + count,
+            &mut reader,
+            deadline(),
+        )
+        .unwrap();
+    assert_eq!(reader.total_read, len);
+    assert_eq!(reader.stream_position().unwrap(), len as u64);
+    assert!(reader.largest_request <= 64 * 1024);
+    println!(
+        "F32_BATCH source=file file={} requested={} elements={}",
+        reader.total_read,
+        reader.largest_request,
+        values.len()
+    );
+    drop(reader);
+    assert_eq!(values.len(), count as usize);
+    assert!(values.all(|x| x.to_bits() == 0));
+}
+
+#[test]
+fn tensor_streams_whole_payload_in_bounded_chunks_and_expired_calls_read_nothing() {
+    let (raw, root, contract) = stream_fixture();
     let mut reader = FragmentedReader {
         bytes: Cursor::new(raw.clone()),
         largest_request: 0,

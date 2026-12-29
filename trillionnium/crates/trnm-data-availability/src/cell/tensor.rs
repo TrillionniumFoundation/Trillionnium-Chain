@@ -135,6 +135,14 @@ pub(super) struct VerifiedTensorFileLayout {
     pub(super) ranges: Vec<(u64, u64)>,
 }
 
+// Kept private to the model reader. This buffer can contain partial data
+// during verification. It cannot publish values or invoke a consumer.
+struct PendingF32<'a> {
+    name: &'a str,
+    elements: std::ops::Range<u64>,
+    bytes: Vec<u8>,
+}
+
 impl CellTensorContractV1 {
     pub fn new(model_root: CellDigestV1, files: Vec<CellTensorFileV1>) -> CellResultV1<Self> {
         let value = Self { model_root, files };
@@ -356,7 +364,7 @@ impl CellTensorContractV1 {
         reader: &mut R,
         deadline: Instant,
     ) -> CellResultV1<CellTensorReadbackV1> {
-        self.verify_reader_impl::<false, _>(root, pinned, file_index, reader, deadline)
+        self.verify_reader_impl::<false, _>(root, pinned, file_index, reader, deadline, None)
             .map(|layout| layout.readback)
     }
 
@@ -368,7 +376,7 @@ impl CellTensorContractV1 {
         reader: &mut R,
         deadline: Instant,
     ) -> CellResultV1<VerifiedTensorFileLayout> {
-        self.verify_reader_impl::<true, _>(root, pinned, file_index, reader, deadline)
+        self.verify_reader_impl::<true, _>(root, pinned, file_index, reader, deadline, None)
     }
 
     fn verify_reader_impl<const RETAIN_LAYOUT: bool, R: Read + Seek>(
@@ -378,6 +386,7 @@ impl CellTensorContractV1 {
         file_index: u16,
         reader: &mut R,
         deadline: Instant,
+        mut batch: Option<&mut PendingF32<'_>>,
     ) -> CellResultV1<VerifiedTensorFileLayout> {
         check_deadline(deadline)?;
         self.verify_for_model(root, pinned)?;
@@ -427,6 +436,7 @@ impl CellTensorContractV1 {
         } else {
             Vec::new()
         };
+        let mut window = 0..0;
         for (expected, (name, actual)) in spec.tensors.iter().zip(&decoded.tensors) {
             require(
                 &expected.name == name
@@ -439,6 +449,15 @@ impl CellTensorContractV1 {
                 start < end && end <= data_bytes && end - start == expected.byte_length()?,
                 "tensor data range",
             )?;
+            if let Some(selected) = batch.as_ref().filter(|b| b.name == name) {
+                require(
+                    expected.dtype == CellTensorDTypeV1::F32
+                        && selected.elements.end <= (end - start) / 4,
+                    "tensor F32 batch range",
+                )?;
+                // Both endpoints lie in the validated data interval.
+                window = start + selected.elements.start * 4..start + selected.elements.end * 4;
+            }
             intervals.push((start, end));
             if RETAIN_LAYOUT {
                 ranges.push((header_bytes + 8 + start, end - start));
@@ -451,6 +470,10 @@ impl CellTensorContractV1 {
             covered = end;
         }
         require(covered == data_bytes, "tensor trailing data")?;
+        require(
+            batch.is_none() || !window.is_empty(),
+            "tensor undeclared name",
+        )?;
         let mut hash = Sha256::new();
         hash.update(prefix);
         hash.update(&header);
@@ -463,6 +486,16 @@ impl CellTensorContractV1 {
             let length = remaining.min(STREAM_BYTES as u64) as usize;
             read_exact_until(reader, &mut buffer[..length], deadline)?;
             hash.update(&buffer[..length]);
+            if let Some(pending) = batch.as_mut() {
+                let position = data_bytes - remaining;
+                let lo = window.start.max(position);
+                let hi = window.end.min(position + length as u64);
+                if lo < hi {
+                    pending.bytes.extend_from_slice(
+                        &buffer[(lo - position) as usize..(hi - position) as usize],
+                    );
+                }
+            }
             remaining -= length as u64;
         }
         let mut extra = [0];
@@ -525,6 +558,60 @@ impl CellTensorModelManifestV1 {
     pub fn validate(&self) -> CellResultV1<()> {
         self.contract
             .verify_for_model(&self.root, self.contract.id())
+    }
+
+    /// Maximum count of F32 elements staged by one verified batch.
+    pub const MAX_F32_BATCH_ELEMENTS: u64 = 16_384;
+
+    /// Capture a nonempty, half-open range of flat F32 elements in storage
+    /// order. Each call verifies the entire dense file against the TMA1 pin,
+    /// staging only the selected bytes from the same pass as the payload hash.
+    /// No values are exposed until the complete verification succeeds.
+    ///
+    /// The reader must expose a stable file, starting at offset zero after a
+    /// seek. The original deadline covers verification, including I/O. The
+    /// caller retains the selection, cancellation, resource and use guards
+    /// through consumption. Holding the result confers no future use rights.
+    pub fn verified_f32_batch<R: Read + Seek>(
+        &self,
+        pinned: CellDigestV1,
+        file_index: u16,
+        name: &str,
+        elements: std::ops::Range<u64>,
+        reader: &mut R,
+        deadline: Instant,
+    ) -> CellResultV1<impl ExactSizeIterator<Item = f32> + 'static> {
+        check_deadline(deadline)?;
+        let count = elements.end.saturating_sub(elements.start);
+        require(
+            (1..=Self::MAX_F32_BATCH_ELEMENTS).contains(&count),
+            "tensor F32 batch length",
+        )?;
+        self.validate()?;
+        require(self.id() == pinned, "tensor model manifest pin")?;
+        let mut pending = PendingF32 {
+            name,
+            elements,
+            bytes: Vec::with_capacity(count as usize * 4),
+        };
+        self.contract.verify_reader_impl::<false, _>(
+            &self.root,
+            self.contract.id(),
+            file_index,
+            reader,
+            deadline,
+            Some(&mut pending),
+        )?;
+        let bytes = pending.bytes;
+        require(
+            bytes.len() == count as usize * 4,
+            "tensor F32 batch coverage",
+        )?;
+        check_deadline(deadline)?;
+        Ok((0..count as usize).map(move |i| {
+            let offset = i * 4;
+            f32::from_le_bytes(bytes[offset..offset + 4].try_into().unwrap())
+        }))
     }
 
     /// Verify a dense file against a TMA1 pin and iterate the named F32
