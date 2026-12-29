@@ -33,7 +33,7 @@ pub fn parse_children(bytes: &[u8]) -> ChildrenResult<Vec<u32>> {
     // adjacent tokens need at least one whitespace byte. These are allocation
     // bounds only; the HIA parser decides UTF-8, numbers, ordering and uniqueness.
     let extent = bytes.len().min(1 << 20);
-    let tokens = (extent + 1) / 2;
+    let tokens = extent.div_ceil(2);
     let large = (extent + 1) / 6;
     let output_capacity = 8 + 4 * (tokens.min(10_000) + large);
     let scratch_capacity = if extent == 0 { 0 } else { 1_250 + 4 * large };

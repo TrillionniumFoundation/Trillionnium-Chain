@@ -1,0 +1,6 @@
+
+thread 'main' (818823) panicked at crates/trnm-worker-agent/build_worker_proc_children.rs:197:13:
+assertion `left == right` failed: Worker proc children source binding changed: trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs
+  left: "source 36569 3213d2fea4214951de125d025283e53d378d0303009c0526384ed660dc32454a trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs"
+ right: "source 36570 184039a3383213db4e1cf5215a757dc665f7b26eba315e46854ac3b58c652841 trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

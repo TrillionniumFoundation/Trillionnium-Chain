@@ -1,0 +1,6 @@
+
+thread 'main' (818850) panicked at crates/trnm-worker-agent/build_worker_proc_children.rs:176:9:
+assertion `left == right` failed: Worker proc children manifest roster differs
+  left: 34
+ right: 35
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

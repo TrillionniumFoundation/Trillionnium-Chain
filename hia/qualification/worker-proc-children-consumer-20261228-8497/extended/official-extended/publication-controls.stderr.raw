@@ -1,0 +1,15 @@
+test_actual_publication_has_the_complete_machine_archive_and_sources (hia.tests.test_worker_proc_children_consumer.OrdinaryProcPublication.test_actual_publication_has_the_complete_machine_archive_and_sources) ... ok
+test_archive_and_manifest_cannot_bless_a_self_consistent_replacement (hia.tests.test_worker_proc_children_consumer.OrdinaryProcPublication.test_archive_and_manifest_cannot_bless_a_self_consistent_replacement) ... ok
+test_every_bound_source_byte_change_is_refused (hia.tests.test_worker_proc_children_consumer.OrdinaryProcPublication.test_every_bound_source_byte_change_is_refused) ... ok
+test_independent_archive_and_elf_structure_refuse_corruption (hia.tests.test_worker_proc_children_consumer.OrdinaryProcPublication.test_independent_archive_and_elf_structure_refuse_corruption) ... ok
+test_installation_preserves_baselines_on_refusal_and_partial_failure (hia.tests.test_worker_proc_children_consumer.OrdinaryProcPublication.test_installation_preserves_baselines_on_refusal_and_partial_failure) ... ok
+test_loader_roster_refuses_missing_extra_reordered_and_nonliteral_inputs (hia.tests.test_worker_proc_children_consumer.OrdinaryProcPublication.test_loader_roster_refuses_missing_extra_reordered_and_nonliteral_inputs) ... ok
+test_manifest_and_hex_require_the_exact_canonical_encoding (hia.tests.test_worker_proc_children_consumer.OrdinaryProcPublication.test_manifest_and_hex_require_the_exact_canonical_encoding) ... ok
+test_original_scan_retry_deadline_and_pidfd_ownership_are_byte_bound (hia.tests.test_worker_proc_children_consumer.OrdinaryProcPublication.test_original_scan_retry_deadline_and_pidfd_ownership_are_byte_bound) ... ok
+test_single_regular_sources_and_git_file_modes_are_required (hia.tests.test_worker_proc_children_consumer.OrdinaryProcPublication.test_single_regular_sources_and_git_file_modes_are_required) ... ok
+test_worker_cargo_aliases_require_the_exact_complementary_pair (hia.tests.test_worker_proc_children_consumer.OrdinaryProcPublication.test_worker_cargo_aliases_require_the_exact_complementary_pair) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.478s
+
+OK

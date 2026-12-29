@@ -1,5 +1,37 @@
 ## 2026-12-18 — Current G47 execution routing V48
 
+## 2026-12-28 ordinary Worker child-list native integration (8497)
+
+The child-list HIA callable is now selected in the ordinary Linux x86-64 Worker
+through an explicit feature/profile pair. The existing bounded proc reader,
+whole-scan retry, error downcasts, cleanup deadlines and pidfd ownership remain
+in the real caller. Its native archive remains byte-identical to the previously
+qualified 55,030-byte callable.
+
+| Verified work | Evidence |
+| --- | --- |
+| Six incrementally published batches | `1e7349fc`, `d48402bf`, `4229fe6c`, `21fec679`, `c27883a1`, `7579bf2a` |
+| Corrected Bench, all four original methods | 49 actual native calls; 240 retained members; exact published c278 source; local-focused scope |
+| Ordinary Worker default / selected | 447 / 448 passed; complete all-target suites; strict Clippy in both profiles |
+| All seven Worker features together | 472 passed; zero failed, ignored or filtered; complete all-target run |
+| Original extended qualifier | 37 passed command expectations; seven focused compositions retain their original 405 filtered tests |
+| Formatting | Original cargo fmt --all -- --check passes; 109 qualified objects and 19 exact formatting inputs stable |
+| Source ownership | 558 kernels, 328 foundations, 1,193 HIA sources; 30 Cargo packages; all 26 original packages retained |
+
+Complete actual streams, fixed compiler/archive identities, initial failures,
+source intervals and recovered integration receipts are in
+[ordinary Worker evidence](../../hia/qualification/worker-proc-children-consumer-20261228-8497/README.md).
+The exact source snapshots are recorded; retained local execution is not labelled
+as a completed public-CI or whole-chain run.
+
+Next integration obligations are the exact two-stage Worker source provenance
+for all eighteen x64 and nine ARM carriers, the current Node publication and
+complete default/selected Node execution, and the original V48 current-consumer
+groups. Node execution currently retains a physical disk-quota failure for
+investigation. All nine global release gates remain open; original package
+retirement, physical ARM64 and production activation remain unaccepted.
+
+
 The three active workflow entrances now use one V48 current-source contract.
 Their original V45 source pins rejected the completed G47 implementation;
 V48 preserves the exact ten published routing predecessors and admits the

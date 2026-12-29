@@ -1,0 +1,16 @@
+   Compiling trnm-worker-agent v0.1.0 (/home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium/crates/trnm-worker-agent)
+error: failed to run custom build command for `trnm-worker-agent v0.1.0 (/home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium/crates/trnm-worker-agent)`
+
+Caused by:
+  process didn't exit successfully: `/home/qian-qi/chain-proc-children-consumer-build-849732b02e3e-r1/debug/build/trnm-worker-agent-1082ea3657ab3cf1/build-script-build` (exit status: 101)
+  --- stdout
+  cargo::rustc-check-cfg=cfg(worker_proc_identity_hia)
+  cargo::rerun-if-env-changed=TRNM_WORKER_PROC_IDENTITY_PROFILE
+  cargo::rustc-check-cfg=cfg(worker_proc_children_hia)
+  cargo::rerun-if-env-changed=TRNM_WORKER_PROC_CHILDREN_PROFILE
+
+  --- stderr
+
+  thread 'main' (819315) panicked at crates/trnm-worker-agent/build_worker_proc_children.rs:11:5:
+  TRNM_WORKER_PROC_CHILDREN_PROFILE requires worker-proc-children-candidate
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

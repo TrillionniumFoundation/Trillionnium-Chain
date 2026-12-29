@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/hia/platform/worker_proc_children_consumer_v1/qualify.py", line 543, in <module>
+    main()
+    ~~~~^^
+  File "/home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/hia/platform/worker_proc_children_consumer_v1/qualify.py", line 537, in main
+    report = run(args.output, target=args.target_dir, standalone=not args.skip_standalone, extended=args.extended)
+  File "/home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/hia/platform/worker_proc_children_consumer_v1/qualify.py", line 496, in run
+    command(label + "-tests", [tools["cargo"], "test", "--locked", "--offline", "-p", "trnm-worker-agent",
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "--all-targets", *features], selected=profile, cwd=ROOT / "trillionnium", required_passed=required)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/hia/platform/worker_proc_children_consumer_v1/qualify.py", line 333, in command
+    need(row["passed"], "command failed its precise expectation; retained streams: " + name)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/hia/platform/worker_proc_children_consumer_v1/publish.py", line 44, in require
+    raise ValueError("Worker proc publication: " + message)
+ValueError: Worker proc publication: command failed its precise expectation; retained streams: default-tests

@@ -1,0 +1,5 @@
+cargo::rustc-check-cfg=cfg(worker_proc_identity_hia)
+cargo::rerun-if-env-changed=TRNM_WORKER_PROC_IDENTITY_PROFILE
+cargo::rustc-check-cfg=cfg(worker_proc_children_hia)
+cargo::rerun-if-env-changed=TRNM_WORKER_PROC_CHILDREN_PROFILE
+cargo::rerun-if-changed=/home/qian-qi/chain-proc-children-consumer-extended-849732b02e3e-r3/official-extended/loader-fixtures/self-consistent-archive/source/trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.manifest

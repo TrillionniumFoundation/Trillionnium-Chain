@@ -1,0 +1,28 @@
+error: couldn't read `/home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium/crates/trnm-mempool/src/../../../../hia/platform/mempool_durable_batch_v1/consumer.rs`: No such file or directory (os error 2)
+  --> /home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium/crates/trnm-mempool/src/lib.rs:10:1
+   |
+10 | pub mod durable_batch;
+   | ^^^^^^^^^^^^^^^^^^^^^^
+
+Error writing files: failed to resolve mod `durable_batch`: /home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium/crates/trnm-mempool/src/../../../../hia/platform/mempool_durable_batch_v1/consumer.rs does not exist
+error: couldn't read `/home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium/crates/trnm-pon-node/tests/../../../../tests/fuzz/fuzz_targets/support/work_certificate.rs`: No such file or directory (os error 2)
+ --> /home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium/crates/trnm-pon-node/tests/work_fuzz_semantics.rs:3:1
+  |
+3 | mod checks;
+  | ^^^^^^^^^^^
+
+Error writing files: failed to resolve mod `checks`: /home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium/crates/trnm-pon-node/tests/../../../../tests/fuzz/fuzz_targets/support/work_certificate.rs does not exist
+error: couldn't read `/home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium/crates/trnm-worker-agent/src/../../../../hia/platform/worker_ingress_consumer_v1/adapter.rs`: No such file or directory (os error 2)
+ --> /home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium/crates/trnm-worker-agent/src/ingress_snapshot_consumer_v1.rs:5:1
+  |
+5 | mod adapter;
+  | ^^^^^^^^^^^^
+
+Error writing files: failed to resolve mod `adapter`: /home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium/crates/trnm-worker-agent/src/../../../../hia/platform/worker_ingress_consumer_v1/adapter.rs does not exist
+error: couldn't read `/home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium/crates/trnm-worker-task-state-boundary/src/../../../../hia/platform/worker_journal_ingress_snapshot_v3/rust_boundary.rs`: No such file or directory (os error 2)
+  --> /home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs:93:1
+   |
+93 | pub mod ingress_snapshot;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error writing files: failed to resolve mod `ingress_snapshot`: /home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium/crates/trnm-worker-task-state-boundary/src/../../../../hia/platform/worker_journal_ingress_snapshot_v3/rust_boundary.rs does not exist

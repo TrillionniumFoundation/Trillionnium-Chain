@@ -1,0 +1,6 @@
+
+thread 'main' (818853) panicked at crates/trnm-worker-agent/build_worker_proc_children.rs:152:9:
+assertion `left == right` failed: Worker proc children host
+  left: Ok("aarch64-unknown-linux-gnu")
+ right: Ok("x86_64-unknown-linux-gnu")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

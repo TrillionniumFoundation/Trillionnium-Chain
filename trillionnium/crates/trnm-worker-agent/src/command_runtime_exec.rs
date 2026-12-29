@@ -6,6 +6,10 @@ use std::{process::Output, time::Duration};
 #[path = "command_runtime_proc_identity_hia.rs"]
 mod native_proc_identity;
 
+#[cfg(all(feature = "worker-proc-children-candidate", worker_proc_children_hia))]
+#[path = "command_runtime_proc_children_hia.rs"]
+mod native_proc_children;
+
 #[cfg(all(feature = "worker-collector-candidate", worker_collector_hia))]
 #[path = "command_runtime_collector_hia.rs"]
 mod native_collector;
@@ -251,8 +255,16 @@ mod unix {
                     }
                     Err(error) => return Err(error),
                 };
+                #[cfg(not(all(
+                    feature = "worker-proc-children-candidate",
+                    worker_proc_children_hia
+                )))]
                 for value in std::str::from_utf8(&bytes)?.split_whitespace() {
                     children.insert(value.parse()?);
+                }
+                #[cfg(all(feature = "worker-proc-children-candidate", worker_proc_children_hia))]
+                {
+                    children.extend(super::super::native_proc_children::parse(&bytes)?);
                 }
             }
             Ok((children, changed_tasks))
@@ -375,6 +387,11 @@ mod unix {
         #[cfg(test)]
         mod proc_selection_tests {
             include!("command_runtime_proc_identity_tests.rs");
+        }
+
+        #[cfg(test)]
+        mod proc_children_selection_tests {
+            include!("command_runtime_proc_children_tests.rs");
         }
 
         #[cfg(test)]

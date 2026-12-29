@@ -1,0 +1,4 @@
+cargo::rustc-check-cfg=cfg(worker_proc_identity_hia)
+cargo::rerun-if-env-changed=TRNM_WORKER_PROC_IDENTITY_PROFILE
+cargo::rustc-check-cfg=cfg(worker_proc_children_hia)
+cargo::rerun-if-env-changed=TRNM_WORKER_PROC_CHILDREN_PROFILE

@@ -1,0 +1,20 @@
+   Compiling trnm-worker-agent v0.1.0 (/home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium/crates/trnm-worker-agent)
+   Compiling getrandom v0.4.2
+   Compiling zmij v1.0.21
+   Compiling hex v0.4.3
+   Compiling itoa v1.0.18
+   Compiling memchr v2.8.0
+   Compiling trnm-types v0.1.0 (/home/qian-qi/chain-proc-children-consumer-source-849732b02e3e-r2/trillionnium/crates/trnm-types)
+   Compiling serde_json v1.0.157
+   Compiling anyhow v1.0.103
+   Compiling clap v4.6.7
+   Compiling wait-timeout v0.2.1
+   Compiling shell-escape v0.1.5
+   Compiling fastrand v2.3.0
+   Compiling shlex v1.3.0
+   Compiling once_cell v1.21.4
+   Compiling tempfile v3.27.0
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.31s
+     Running unittests src/main.rs (/home/qian-qi/chain-proc-children-consumer-build-849732b02e3e-r1/debug/deps/trnm_worker_agent-3144d58ef0c0f97e)
+     Running tests/flush_bounded_runtime.rs (/home/qian-qi/chain-proc-children-consumer-build-849732b02e3e-r1/debug/deps/flush_bounded_runtime-b039793b0a5d4820)
+     Running tests/private_submit_stdio.rs (/home/qian-qi/chain-proc-children-consumer-build-849732b02e3e-r1/debug/deps/private_submit_stdio-3500fdb39c16adb4)

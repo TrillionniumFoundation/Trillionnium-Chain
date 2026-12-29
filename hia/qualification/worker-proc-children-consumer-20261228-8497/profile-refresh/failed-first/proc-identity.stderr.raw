@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2/hia/platform/worker_proc_identity_consumer_v1/publish.py", line 290, in <module>
+    main()
+    ~~~~^^
+  File "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2/hia/platform/worker_proc_identity_consumer_v1/publish.py", line 285, in main
+    result = build(args.output, args.compiler, install=args.install)
+  File "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2/hia/platform/worker_proc_identity_consumer_v1/publish.py", line 243, in build
+    names = source_names(); sources = capture(ROOT, names); modes = source_modes(ROOT, names)
+                                                                    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2/hia/platform/worker_proc_identity_consumer_v1/publish.py", line 105, in source_modes
+    require(set(modes.values()) <= {0o644, 0o755}, "source mode is not a Git regular-file mode")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/chain-proc-children-consumer-source-849732b02e3e-r2/hia/platform/worker_proc_identity_consumer_v1/publish.py", line 42, in require
+    raise ValueError("Worker proc publication: " + message)
+ValueError: Worker proc publication: source mode is not a Git regular-file mode

@@ -1,0 +1,82 @@
+{
+  "files": [
+    {
+      "bytes": 2706,
+      "path": "chain-proc-children-consumer-format-849732b02e3e-r1/fmt.stderr.raw",
+      "sha256": "312b09892f992fe384bc7b4dfaca324cd963c739d6979ad13dfdce8fbd226971"
+    },
+    {
+      "bytes": 0,
+      "path": "chain-proc-children-consumer-format-849732b02e3e-r1/fmt.stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "chain-proc-children-consumer-format-849732b02e3e-r1/preflight.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 168,
+      "path": "chain-proc-children-consumer-format-849732b02e3e-r1/preflight.stdout.raw",
+      "sha256": "67b972965dac812e4a1fc5d898d68567e36026270ab3ce57544a202cd302bdfd"
+    },
+    {
+      "bytes": 46303,
+      "path": "chain-proc-children-consumer-format-849732b02e3e-r1/report.json",
+      "sha256": "503c60876f06ab68f6823082eef6e3a05c7b70c7bc6719621e382d048f178e10"
+    },
+    {
+      "bytes": 170,
+      "path": "chain-proc-children-consumer-format-849732b02e3e-r2/hydrate.stderr.raw",
+      "sha256": "3bf2954a5428cc61cef02916ca603ef43444b6a94f328646a9d0b8e66d79e92b"
+    },
+    {
+      "bytes": 0,
+      "path": "chain-proc-children-consumer-format-849732b02e3e-r2/hydrate.stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "chain-proc-children-consumer-format-849732b02e3e-r2/preflight.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 168,
+      "path": "chain-proc-children-consumer-format-849732b02e3e-r2/preflight.stdout.raw",
+      "sha256": "67b972965dac812e4a1fc5d898d68567e36026270ab3ce57544a202cd302bdfd"
+    },
+    {
+      "bytes": 0,
+      "path": "chain-proc-children-consumer-format-849732b02e3e-r3/fmt.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "chain-proc-children-consumer-format-849732b02e3e-r3/fmt.stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5343,
+      "path": "chain-proc-children-consumer-format-849732b02e3e-r3/format-source-hydration.json",
+      "sha256": "6c06b2bbc64d43abf4b5a9f14da5df029d505fb3c4ad592e84d24aea44f05dec"
+    },
+    {
+      "bytes": 0,
+      "path": "chain-proc-children-consumer-format-849732b02e3e-r3/preflight.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 168,
+      "path": "chain-proc-children-consumer-format-849732b02e3e-r3/preflight.stdout.raw",
+      "sha256": "67b972965dac812e4a1fc5d898d68567e36026270ab3ce57544a202cd302bdfd"
+    },
+    {
+      "bytes": 53911,
+      "path": "chain-proc-children-consumer-format-849732b02e3e-r3/report.json",
+      "sha256": "db16df45b3b268f91e3a6ac75c05e26da5e95d0fa37dfabc4c67bb94030c60f2"
+    }
+  ],
+  "schema": "trnm-worker-proc-children-format-evidence-v1",
+  "scope": "original full workspace cargo fmt --all -- --check, no formatting mutations",
+  "source_report": "/home/qian-qi/chain-proc-children-consumer-format-849732b02e3e-r3/report.json"
+}
