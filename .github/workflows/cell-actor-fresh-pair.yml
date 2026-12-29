@@ -1,0 +1,88 @@
+name: Fresh Cell engineering actor and reader tests
+on:
+  push:
+    branches: [feature/chain-version-availability-a609-20261228]
+    paths:
+      - .github/workflows/cell-actor-fresh-pair.yml
+      - scripts/ci/cell_bridge_pair/actor_ci.py
+
+permissions:
+  contents: read
+
+jobs:
+  actors:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Read the exact runner and project inventory
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /PROJECT_BOUNDARY.json
+            /PROJECT_ID
+            /config/portability-inventory-v1.json
+            /scripts/project-preflight.sh
+            /scripts/ci/project_boundary.py
+            /scripts/ci/cell_bridge_pair/actor_ci.py
+            /trillionnium/Cargo.toml
+            /trillionnium/crates/*/Cargo.toml
+      - name: Verify the runner and project boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          bash scripts/project-preflight.sh --audit
+          echo "45764bed91de3547fed8531eaacb42a51d273403f3bf205f4d00aef400d1ae4b  scripts/ci/cell_bridge_pair/actor_ci.py" | sha256sum -c -
+      - name: Prepare the two fixed test executables
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.96.0 --profile minimal
+          bin="$RUNNER_TEMP/hepta-local-test-bin"
+          mkdir "$bin"
+          cd "$bin"
+          curl -fsSL --retry 2 -o nextest.tgz https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-x86_64-unknown-linux-gnu.tar.gz
+          curl -fsSL --retry 2 -o just.tgz https://github.com/casey/just/releases/download/1.46.0/just-1.46.0-x86_64-unknown-linux-musl.tar.gz
+          echo "4168dffaa1d41dd9490c7027e4f59fe654d0a139cebcc96bf418d42c7c4b0e31  nextest.tgz" | sha256sum -c -
+          echo "79966e6e353f535ee7d1c6221641bcc8e3381c55b0d0a6dc6e54b34f9db36eaa  just.tgz" | sha256sum -c -
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          from tarfile import open as read_tar
+          for archive, name in [('nextest.tgz','cargo-nextest'), ('just.tgz','just')]:
+              with read_tar(archive, 'r:gz') as pack:
+                  member, = [m for m in pack if m.isfile() and Path(m.name).name == name]
+                  path = Path(name)
+                  path.write_bytes(pack.extractfile(member).read())
+                  path.chmod(0o755)
+          PYTHON
+      - name: Prepare native test prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends build-essential clang cmake protobuf-compiler libssl-dev libcap-dev pkg-config bubblewrap
+      - name: Join fresh scoped actor output to the seven pinned reader sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          bins="$RUNNER_TEMP/hepta-local-test-bin"
+          for tool in rustc cargo rustdoc; do
+            ln -s "$(rustup which --toolchain 1.96.0 "$tool")" "$bins/$tool"
+          done
+          python3 -I -B scripts/ci/cell_bridge_pair/actor_ci.py --run "$bins" | tee "$RUNNER_TEMP/actor-result.json"
+      - name: Retain the aggregate engineering observation only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: cell-actor-${{ github.sha }}-${{ github.run_attempt }}
+          retention-days: 10
+          if-no-files-found: error
+          path: ${{ runner.temp }}/actor-result.json
