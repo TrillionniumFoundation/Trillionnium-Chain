@@ -2,7 +2,7 @@
   "actual_parent": null,
   "archive": {
     "bytes": 11216,
-    "mode": 420,
+    "mode": 384,
     "sha256": "0afc6898a76e387f9f61daa1612ea02e17b06a14cd1f2940c08f7776c57902b6"
   },
   "commands": [
@@ -14,24 +14,24 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
+      "cwd": "/home/alex/chain-hia-worker-children-6e614e15bc40-20261229",
       "record": {
-        "bytes": 877,
+        "bytes": 777,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-00.json",
-        "sha256": "808636a83090c7e5ea5226da1d9aeaebfcf6da11090975460a8f139d1cd6e66a"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-00.json",
+        "sha256": "a4b12935f95e076cc117d73d90ba32149e4d40f1192ef777cffdd9c5bc46deb1"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-00.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-00.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 41,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-00.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-00.stdout.raw",
         "sha256": "5fb4f3497f0e7c05a15064dda1f4d8c90369da070cb70bab040b7b9099c6780b"
       }
     },
@@ -44,24 +44,24 @@
         "--porcelain=v1",
         "--untracked-files=no"
       ],
-      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
+      "cwd": "/home/alex/chain-hia-worker-children-6e614e15bc40-20261229",
       "record": {
-        "bytes": 911,
+        "bytes": 811,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-01.json",
-        "sha256": "d0864c7953d29572f373b1541e9acdc87f881912f33f5f1b8972d8378f0528ba"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-01.json",
+        "sha256": "e5c721e335feaf2c38aa1605907f5e6fd038c5aea3f55d3c82915488098fc4a0"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-01.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-01.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-01.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-01.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -69,30 +69,30 @@
       "argv": [
         "/proc/self/fd/4"
       ],
-      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
+      "cwd": "/home/alex/chain-hia-worker-children-6e614e15bc40-20261229",
       "record": {
-        "bytes": 1111,
+        "bytes": 987,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-02.json",
-        "sha256": "417e53b06f17de27a57ff3597765dfa4a91bd384efb89758eb9860b04d706597"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-02.json",
+        "sha256": "d02da946cfe695e1d4f48b26f2d2cd5fe30b02520baf1c428754feeb11882eae"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-02.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-02.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdin": {
         "bytes": 10601,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-02.stdin.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-02.stdin.raw",
         "sha256": "8b979de2c3fa47a93c0d759b094a6de80eb498ae1515b373fcd48f2db9e009e1"
       },
       "stdout": {
         "bytes": 10928,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-02.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-02.stdout.raw",
         "sha256": "d0e02b87657db2cdc750d78288f274092e684cb33fa80fc954d5c9a675e13624"
       }
     },
@@ -101,27 +101,27 @@
         "/usr/bin/x86_64-linux-gnu-objcopy",
         "--redefine-sym",
         "f0=trnm_worker_collector_step_hia_v1",
-        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/worker-collector-step-original.o",
-        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/worker-collector-step.o"
+        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/worker-collector-step-original.o",
+        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/worker-collector-step.o"
       ],
-      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
+      "cwd": "/home/alex/chain-hia-worker-children-6e614e15bc40-20261229",
       "record": {
-        "bytes": 1227,
+        "bytes": 1079,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-03.json",
-        "sha256": "6f038f78532de63ee3e12c205cb41d93c2120c68e480d56f7baff89de6f08417"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-03.json",
+        "sha256": "ca61a8bd2cb6566fd783edf680efb134b3baa199fd0a1608a009c57027d8e22b"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-03.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-03.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-03.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-03.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -129,26 +129,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-readelf",
         "-rW",
-        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/worker-collector-step.o"
+        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/worker-collector-step.o"
       ],
-      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
+      "cwd": "/home/alex/chain-hia-worker-children-6e614e15bc40-20261229",
       "record": {
-        "bytes": 996,
+        "bytes": 872,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-04.json",
-        "sha256": "2cfbbb522a74c52d39997e4a76a3a364bcf4200b9e2e1cd7674fa0c1db9bea26"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-04.json",
+        "sha256": "fdc7aac2b7d1630c4afc77320873a677d4ab45a571a2d7b0a74fcabf01299111"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-04.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-04.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 40,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-04.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-04.stdout.raw",
         "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
       }
     },
@@ -156,26 +156,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-nm",
         "--undefined-only",
-        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/worker-collector-step.o"
+        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/worker-collector-step.o"
       ],
-      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
+      "cwd": "/home/alex/chain-hia-worker-children-6e614e15bc40-20261229",
       "record": {
-        "bytes": 1003,
+        "bytes": 879,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-05.json",
-        "sha256": "69318e27725c666e3b1e91d153b8271e72dadc988b5d0b35dc4f304cb924638d"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-05.json",
+        "sha256": "9ac4c26aff54ac47c4448ce35ae76b1fc415a6725bf252bb555096b60b5e1428"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-05.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-05.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-05.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-05.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -183,27 +183,27 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "crsD",
-        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/libtrnm_worker_collector.a",
-        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/worker-collector-step.o"
+        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/libtrnm_worker_collector.a",
+        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/worker-collector-step.o"
       ],
-      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
+      "cwd": "/home/alex/chain-hia-worker-children-6e614e15bc40-20261229",
       "record": {
-        "bytes": 1162,
+        "bytes": 1014,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-06.json",
-        "sha256": "939281f53bb04fc02dc84a35c6a8776fd46e409270887a41a7d3b550c91805e1"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-06.json",
+        "sha256": "a5387e59a3fc129c6e6708411addf937e5ae0bc30defcb98fb7f83d2b763ea52"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-06.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-06.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-06.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-06.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -211,26 +211,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "t",
-        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/libtrnm_worker_collector.a"
+        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/libtrnm_worker_collector.a"
       ],
-      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
+      "cwd": "/home/alex/chain-hia-worker-children-6e614e15bc40-20261229",
       "record": {
-        "bytes": 992,
+        "bytes": 868,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-07.json",
-        "sha256": "50807f26476c5f918838246263543d586823e6517d7629b5d74a09930273a763"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-07.json",
+        "sha256": "0671ae65f6703fc8e2efc23e8558c6a55a33197d32da4961680e3b9fd8fa17c3"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-07.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-07.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 24,
         "mode": 420,
-        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/command-07.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/command-07.stdout.raw",
         "sha256": "fb6b7f72e2c3f62e4366d7424bf3356daad7c03b72b2c9b64447955ae1c44e00"
       }
     }
@@ -256,7 +256,7 @@
         },
         {
           "path": "components.json",
-          "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          "sha256": "65c47ce849d9fada10aee343630ea9155b3e7dbc3cc8dda8071ec0fcb6236ab8"
         }
       ],
       "source_sha256": "5597cc49a4a6351594c69546308babc0fc68958012e6c82f25833690fc3e6aee",
@@ -280,7 +280,7 @@
     "kind": "object",
     "object_sha256": "d0e02b87657db2cdc750d78288f274092e684cb33fa80fc954d5c9a675e13624",
     "ok": true,
-    "output": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/collector/worker-collector-step-original.o",
+    "output": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/worker-children-coexist-native-r3/collector/worker-collector-step-original.o",
     "output_profile_selection": "selfhost_elf",
     "schema": "trnm.hia.selfhost-build.v1",
     "status": "native_emitted_not_executed"
@@ -291,7 +291,7 @@
   "objects": {
     "worker-collector-step.o": {
       "bytes": 10960,
-      "mode": 420,
+      "mode": 384,
       "sha256": "db38071abfad791fa82c54e178f30c6b4a39ae85431c46869d3fa4d8c5b80942"
     }
   },
@@ -301,9 +301,9 @@
   "schema": "trnm.worker-collector.static-build.v1",
   "source_map": {
     "hia/components.json": {
-      "bytes": 1100655,
+      "bytes": 1101952,
       "mode": 420,
-      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      "sha256": "65c47ce849d9fada10aee343630ea9155b3e7dbc3cc8dda8071ec0fcb6236ab8"
     },
     "hia/platform/worker_collector_v1/CONTRACT.md": {
       "bytes": 4182,
@@ -351,14 +351,14 @@
       "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
     },
     "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
-      "bytes": 2496,
+      "bytes": 2532,
       "mode": 420,
-      "sha256": "ecf18c6748dfec82cabb02adbd688077bddc92cb17905c1d42264987763a2ded"
+      "sha256": "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028"
     },
     "trillionnium/crates/trnm-worker-agent/build.rs": {
-      "bytes": 26194,
+      "bytes": 26302,
       "mode": 420,
-      "sha256": "3e299a405a733efd7e174df4a006e3788d38cd38216c6a0cda1f95b81087013b"
+      "sha256": "33839853045f59c9629a5e4a1eadea97e23ea6b47942e3cc49bf963555e3fa88"
     },
     "trillionnium/crates/trnm-worker-agent/build_worker_collector.rs": {
       "bytes": 4801,
@@ -371,9 +371,9 @@
       "sha256": "d442bb3dd54a8b513ed96618be1e417c46007674e9d67a54a7e0c19c2f3584c2"
     },
     "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
-      "bytes": 35887,
+      "bytes": 36524,
       "mode": 420,
-      "sha256": "721c7d8bed340ca750c0d8a39d673b1fb0799a8b36554136f56631ab423a2e58"
+      "sha256": "bd2c795172ac56fc13e924d9cbaac571bff299f903bd88c4c500f079323d1885"
     }
   },
   "status": "PASS_STATIC_BUILD",

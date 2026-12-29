@@ -1,17 +1,17 @@
 // Generated from the source-bound owned Worker pidfd build.
 pub const ARCHIVE_BYTES: u64 = 9090;
 pub const ARCHIVE_SHA256: &str = "6a97c92ae154050f5fb71cf4519f7150830da09d2a93f4f805459b8d814558b3";
-pub const MANIFEST_BYTES: u64 = 20710;
+pub const MANIFEST_BYTES: u64 = 19076;
 pub const MANIFEST_SHA256: &str =
-    "de32b3cb210592284c0c2bf36fb1cac9daf427a93c427bb3c6b1219ab6706b35";
+    "b52a3f0996ee5a6735ad58af27bda6559c1f140afaeb390183c544c7601526ef";
 pub const HEX_BYTES: u64 = 18181;
 pub const HEX_SHA256: &str = "b7279f6f8625b9d7105dda8ef800053df09f99b299ca3c991a4e6c1791f798b7";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     (
         "hia/components.json",
-        1100655,
+        1101952,
         420,
-        "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b",
+        "65c47ce849d9fada10aee343630ea9155b3e7dbc3cc8dda8071ec0fcb6236ab8",
     ),
     (
         "hia/platform/worker_pidfd_v1/CONTRACT.md",
@@ -69,15 +69,15 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/Cargo.toml",
-        2496,
+        2532,
         420,
-        "ecf18c6748dfec82cabb02adbd688077bddc92cb17905c1d42264987763a2ded",
+        "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build.rs",
-        26194,
+        26302,
         420,
-        "3e299a405a733efd7e174df4a006e3788d38cd38216c6a0cda1f95b81087013b",
+        "33839853045f59c9629a5e4a1eadea97e23ea6b47942e3cc49bf963555e3fa88",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build_worker_pidfd.rs",
@@ -87,9 +87,9 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
-        35887,
+        36524,
         420,
-        "721c7d8bed340ca750c0d8a39d673b1fb0799a8b36554136f56631ab423a2e58",
+        "bd2c795172ac56fc13e924d9cbaac571bff299f903bd88c4c500f079323d1885",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_pidfd_hia.rs",

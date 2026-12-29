@@ -1,17 +1,17 @@
 // Generated from the source-bound live Worker collector build.
 pub const ARCHIVE_BYTES: u64 = 11216;
 pub const ARCHIVE_SHA256: &str = "0afc6898a76e387f9f61daa1612ea02e17b06a14cd1f2940c08f7776c57902b6";
-pub const MANIFEST_BYTES: u64 = 17110;
+pub const MANIFEST_BYTES: u64 = 15900;
 pub const MANIFEST_SHA256: &str =
-    "81de33ea637cdf79937bc966d97df8de7abd31f2e1e4017918aff876898ab765";
+    "2ba8e6f5f0bad6d151cc2275cd86c93039b5dd8a9bd569c9dedd03030e4f17cc";
 pub const HEX_BYTES: u64 = 22433;
 pub const HEX_SHA256: &str = "6c2b5c2c67fbcaf5aa61b1cbb9455f8500d86919f33dfc8c04d438b5344dc5da";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     (
         "hia/components.json",
-        1100655,
+        1101952,
         420,
-        "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b",
+        "65c47ce849d9fada10aee343630ea9155b3e7dbc3cc8dda8071ec0fcb6236ab8",
     ),
     (
         "hia/platform/worker_collector_v1/CONTRACT.md",
@@ -69,15 +69,15 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/Cargo.toml",
-        2496,
+        2532,
         420,
-        "ecf18c6748dfec82cabb02adbd688077bddc92cb17905c1d42264987763a2ded",
+        "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build.rs",
-        26194,
+        26302,
         420,
-        "3e299a405a733efd7e174df4a006e3788d38cd38216c6a0cda1f95b81087013b",
+        "33839853045f59c9629a5e4a1eadea97e23ea6b47942e3cc49bf963555e3fa88",
     ),
     (
         "trillionnium/crates/trnm-worker-agent/build_worker_collector.rs",
@@ -93,8 +93,8 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
-        35887,
+        36524,
         420,
-        "721c7d8bed340ca750c0d8a39d673b1fb0799a8b36554136f56631ab423a2e58",
+        "bd2c795172ac56fc13e924d9cbaac571bff299f903bd88c4c500f079323d1885",
     ),
 ];
