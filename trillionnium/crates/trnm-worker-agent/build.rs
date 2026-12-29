@@ -1,6 +1,9 @@
 #[path = "build_worker_bounded_read.rs"]
 mod worker_bounded_read;
 
+#[path = "build_worker_proc_children_aarch64.rs"]
+mod worker_proc_children_aarch64;
+
 #[path = "build_worker_proc_children.rs"]
 mod worker_proc_children;
 
@@ -129,7 +132,9 @@ fn configure_direct_decisions() -> bool {
 
 fn main() {
     worker_bounded_read::configure();
-    worker_proc_children::configure();
+    if !worker_proc_children_aarch64::configure_if_selected() {
+        worker_proc_children::configure();
+    }
     worker_proc_identity::configure();
     #[cfg(unix)]
     worker_collector::configure();
