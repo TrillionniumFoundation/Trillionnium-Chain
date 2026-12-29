@@ -953,17 +953,29 @@ impl CellRetentionStoreV1 {
         cache: &CellStoreV1,
         deadline: Instant,
     ) -> CellResultV1<CellRetentionReadbackV1> {
+        self.populate_retained::<false>(operation, cache, deadline)
+    }
+
+    pub(super) fn populate_retained<const PLAN: bool>(
+        &mut self,
+        operation: CellDigestV1,
+        cache: &CellStoreV1,
+        deadline: Instant,
+    ) -> CellResultV1<CellRetentionReadbackV1> {
         let row = self.required_row(operation)?;
         require(row.status == 1, "retention unavailable")?;
         self.verify_payload(&row, deadline)?;
         self.arena.seek(SeekFrom::Start(row.offset))?;
-        // required_row validates chunk_bytes and every actual chunk length.
-        // Bound buffered payloads by the existing maximum chunk size, and each
-        // transaction by the store's existing member limit before the writer.
-        // Cache batches committed before a later error are not rolled back.
-        let batch_len = MAX_CHUNK_COMMIT_BATCH
-            .min((MAX_CHUNK_BYTES / row.contract.manifest.chunk_bytes()) as usize);
+        // Full small sources can share one writer only during cold CRP1
+        // preparation. Preserve ordinary eight-member boundaries near quota,
+        // for larger sources and for every other owner.
         let manifest = &row.contract.manifest;
+        let compact = PLAN && cache.fits_plan_source(manifest, deadline)?;
+        let batch_len = if compact {
+            manifest.chunks().len()
+        } else {
+            MAX_CHUNK_COMMIT_BATCH.min((MAX_CHUNK_BYTES / manifest.chunk_bytes()) as usize)
+        };
         for (index, chunks) in manifest.chunks().chunks(batch_len).enumerate() {
             let mut payloads = Vec::with_capacity(chunks.len());
             for chunk in chunks {
@@ -977,7 +989,9 @@ impl CellRetentionStoreV1 {
                 .zip(&payloads)
                 .map(|(chunk, bytes)| (chunk, bytes.as_slice()))
                 .collect();
-            if index == 0 {
+            if compact {
+                cache.put_plan_source(manifest, &batch, deadline)?;
+            } else if index == 0 {
                 // There is no useful manifest-only cache prefix on failure.
                 // Retention state and all later batch boundaries stay intact.
                 cache.put_retained_prefix_with_deadline(manifest, &batch, deadline)?;

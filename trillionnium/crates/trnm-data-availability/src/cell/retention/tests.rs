@@ -2301,3 +2301,74 @@ fn repair_intent_adjacent_checkpoints_preserve_cold_dispatch_identity() {
         );
     }
 }
+
+#[test]
+fn compact_plan_source_preserves_original_prefix_when_short_on_rows_or_bytes() {
+    let dir = tempfile::tempdir().unwrap();
+    let (source, manifest, bytes) = material(dir.path(), 10 * 16_384);
+    let mut retention =
+        CellRetentionStoreV1::create(&dir.path().join("arena"), config(1, 262_144)).unwrap();
+    retention.reserve(contract(1, &manifest)).unwrap();
+    let ack = retention.acknowledge([1; 32], &source, deadline()).unwrap();
+    for entry in 0..2 {
+        let mut cfg = cache_config();
+        if entry == 0 {
+            cfg.max_chunk_rows = 9;
+        } else {
+            cfg.max_logical_bytes = manifest.encode().len() as u64 + 32 + 10 * (16_384 + 32) - 1;
+        }
+        let path = dir.path().join(format!("limited-{entry}.db"));
+        let cache = CellStoreV1::open(&path, cfg).unwrap();
+        assert!(!cache.fits_plan_source(&manifest, deadline()).unwrap());
+        assert!(matches!(
+            retention.populate_retained::<true>([1; 32], &cache, deadline()),
+            Err(CellErrorV1::CacheQuotaExceeded)
+        ));
+        drop(cache);
+        let reader = CellStoreV1::open_read_only(&path).unwrap();
+        let seen = reader.cache_usage().unwrap();
+        assert_eq!((seen.chunk_rows, seen.manifest_rows), (8, 1));
+        for (index, (key, value)) in manifest
+            .chunks()
+            .iter()
+            .zip(bytes.chunks(16_384))
+            .enumerate()
+        {
+            assert_eq!(
+                reader.chunk(key.sha256).unwrap().as_deref(),
+                (index < 8).then_some(value)
+            );
+        }
+        assert_eq!(retention.verify([1; 32], deadline()).unwrap(), ack);
+    }
+}
+
+#[test]
+fn compact_plan_source_cold_bytes_match_across_admission_edges() {
+    for count in [8_usize, 9, 128, 129] {
+        let dir = tempfile::tempdir().unwrap();
+        let (source, manifest, bytes) = material(dir.path(), count * 16_384);
+        let mut retention =
+            CellRetentionStoreV1::create(&dir.path().join("arena"), config(1, 4 << 20)).unwrap();
+        retention.reserve(contract(1, &manifest)).unwrap();
+        let ack = retention.acknowledge([1; 32], &source, deadline()).unwrap();
+        drop(source);
+        let path = dir.path().join("empty.db");
+        let cache = CellStoreV1::open(&path, cache_config()).unwrap();
+        assert_eq!(
+            cache.fits_plan_source(&manifest, deadline()).unwrap(),
+            matches!(count, 9 | 128)
+        );
+        assert!(cache.fits_plan_source(&manifest, Instant::now()).is_err());
+        let actual = retention
+            .populate_retained::<true>([1; 32], &cache, deadline())
+            .unwrap();
+        assert_eq!(actual, ack);
+        drop(cache);
+        let reader = CellStoreV1::open_read_only(&path).unwrap();
+        reader.verify_complete(&manifest).unwrap();
+        for (key, payload) in manifest.chunks().iter().zip(bytes.chunks(16_384)) {
+            assert_eq!(reader.chunk(key.sha256).unwrap().as_deref(), Some(payload));
+        }
+    }
+}

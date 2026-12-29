@@ -368,7 +368,7 @@ impl CellRetainedShardPlanV1 {
             if OBSERVE || RESUME {
                 catalog.verify_version(root.operation, deadline)?;
             } else {
-                catalog.populate_cache(root.operation, cache, deadline)?;
+                catalog.populate_retained::<true>(root.operation, cache, deadline)?;
             }
         }
         if RESUME {

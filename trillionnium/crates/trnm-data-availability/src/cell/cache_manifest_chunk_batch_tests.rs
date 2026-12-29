@@ -784,3 +784,53 @@ fn codeword_window_enforces_full_groups_combined_bytes_and_original_deadline() {
     assert_present(&reader, &words);
     assert_limits(&path, finite);
 }
+
+#[test]
+fn cold_codewords_preserve_all_rows_at_boundary_and_reopen_after_refusal() {
+    assert_eq!(MAX_COLD_CELLS, 192);
+    let dir = tempfile::tempdir().unwrap();
+    let inputs: Vec<_> = (1..=198).map(|v| material(v, 1024)).collect();
+    let cells = references(&inputs);
+    let batch = &cells[..MAX_COLD_CELLS];
+    let expected = usage(&inputs[..MAX_COLD_CELLS]);
+    let bytes: usize = batch.iter().map(|(_, h, b)| h.len() + b.len()).sum();
+    for rows in [191, 192] {
+        let file = dir.path().join(format!("window-{rows}.db"));
+        let cfg = CellCacheConfigV4 {
+            max_chunk_rows: rows,
+            max_manifest_rows: 192,
+            max_logical_bytes: expected.logical_bytes,
+            ..config()
+        };
+        let cache = CellStoreV1::open(&file, cfg).unwrap();
+        let empty = cache.cache_usage().unwrap();
+        assert_eq!(
+            cache
+                .has_codeword_headroom(batch.len(), bytes, deadline())
+                .unwrap(),
+            rows == 192
+        );
+        assert!(cache.put_cold_codewords(&cells, deadline()).is_err());
+        assert!(cache.put_cold_codewords(&batch[..191], deadline()).is_err());
+        assert!(cache.put_cold_codewords(batch, Instant::now()).is_err());
+        assert_eq!(cache.cache_usage().unwrap(), empty);
+        if rows == 192 {
+            cache.put_cold_codewords(batch, deadline()).unwrap();
+            cache.put_cold_codewords(batch, deadline()).unwrap();
+        } else {
+            assert!(matches!(
+                cache.put_cold_codewords(batch, deadline()),
+                Err(CellErrorV1::CacheQuotaExceeded)
+            ));
+        }
+        drop(cache);
+        let reader = CellStoreV1::open_read_only(&file).unwrap();
+        if rows == 192 {
+            assert_eq!(reader.cache_usage().unwrap(), expected);
+            assert_present(&reader, &inputs[..192]);
+        } else {
+            assert_eq!(reader.cache_usage().unwrap(), empty);
+        }
+        assert_limits(&file, cfg);
+    }
+}

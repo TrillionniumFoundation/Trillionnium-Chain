@@ -27,7 +27,7 @@ use crate::cell::{
     CellStoreV1,
 };
 
-use crate::cell::store::{MAX_CODEWORD_BYTES, MAX_CODEWORD_CELLS};
+use crate::cell::store::{MAX_CODEWORD_BYTES, MAX_CODEWORD_CELLS, MAX_COLD_CELLS};
 
 mod admission;
 mod contract;
@@ -792,16 +792,25 @@ impl SmallCodewords {
             .iter()
             .map(|(key, header, data)| (*key, header.as_slice(), data.as_slice()))
             .collect();
-        // If the entire window may not fit, retain per-word progress as on
-        // the original path. No retry after a failed or uncertain commit.
-        if cells.len() > CELL_RS46_TOTAL_SHARDS_V1
+        // Use larger cold windows only when all of the staged rows
+        // fit the logical headroom estimate. Never retry a failed commit.
+        if cells.len() > MAX_CODEWORD_CELLS
             && cache.has_codeword_headroom(cells.len(), self.bytes, deadline)?
         {
-            cache.put_small_codewords(&cells, deadline)?;
+            cache.put_cold_codewords(&cells, deadline)?;
         } else {
-            for word in cells.chunks_exact(CELL_RS46_TOTAL_SHARDS_V1) {
-                cache.put_single_chunk_manifests_with_deadline(word, deadline)?;
-                check(deadline)?;
+            for batch in cells.chunks(MAX_CODEWORD_CELLS) {
+                let bytes = batch.iter().map(|(_, h, b)| h.len() + b.len()).sum();
+                if batch.len() > CELL_RS46_TOTAL_SHARDS_V1
+                    && cache.has_codeword_headroom(batch.len(), bytes, deadline)?
+                {
+                    cache.put_small_codewords(batch, deadline)?;
+                } else {
+                    for word in batch.chunks_exact(CELL_RS46_TOTAL_SHARDS_V1) {
+                        cache.put_single_chunk_manifests_with_deadline(word, deadline)?;
+                        check(deadline)?;
+                    }
+                }
             }
         }
         self.entries.clear();
@@ -850,7 +859,7 @@ impl SmallCodewords {
                 .map(|((id, header), body)| (id, header, body)),
         );
         self.bytes += bytes;
-        if self.entries.len() == MAX_CODEWORD_CELLS {
+        if self.entries.len() == MAX_COLD_CELLS {
             self.flush(cache, deadline)?;
         }
         check(deadline)
