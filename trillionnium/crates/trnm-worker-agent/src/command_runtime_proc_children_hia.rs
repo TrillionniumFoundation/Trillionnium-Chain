@@ -70,10 +70,8 @@ mod tests {
             );
             assert_eq!(error.chain().count(), 2);
         }
-        assert!(
-            into_anyhow(Box::new(callable::InvalidNativeChildren))
-                .downcast_ref::<callable::InvalidNativeChildren>()
-                .is_some()
-        );
+        assert!(into_anyhow(Box::new(callable::InvalidNativeChildren))
+            .downcast_ref::<callable::InvalidNativeChildren>()
+            .is_some());
     }
 }
