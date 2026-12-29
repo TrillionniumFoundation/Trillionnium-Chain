@@ -2303,7 +2303,7 @@ fn repair_intent_adjacent_checkpoints_preserve_cold_dispatch_identity() {
 }
 
 #[test]
-fn compact_plan_source_preserves_original_prefix_when_short_on_rows_or_bytes() {
+fn retained_source_preserves_original_prefix_when_short_on_rows_or_bytes() {
     let dir = tempfile::tempdir().unwrap();
     let (source, manifest, bytes) = material(dir.path(), 10 * 16_384);
     let mut retention =
@@ -2319,9 +2319,8 @@ fn compact_plan_source_preserves_original_prefix_when_short_on_rows_or_bytes() {
         }
         let path = dir.path().join(format!("limited-{entry}.db"));
         let cache = CellStoreV1::open(&path, cfg).unwrap();
-        assert!(!cache.fits_plan_source(&manifest, deadline()).unwrap());
         assert!(matches!(
-            retention.populate_retained::<true>([1; 32], &cache, deadline()),
+            retention.populate_cache([1; 32], &cache, deadline()),
             Err(CellErrorV1::CacheQuotaExceeded)
         ));
         drop(cache);
@@ -2344,7 +2343,7 @@ fn compact_plan_source_preserves_original_prefix_when_short_on_rows_or_bytes() {
 }
 
 #[test]
-fn compact_plan_source_cold_bytes_match_across_admission_edges() {
+fn retained_source_cold_bytes_match_across_profile_edges() {
     for count in [8_usize, 9, 128, 129] {
         let dir = tempfile::tempdir().unwrap();
         let (source, manifest, bytes) = material(dir.path(), count * 16_384);
@@ -2355,13 +2354,12 @@ fn compact_plan_source_cold_bytes_match_across_admission_edges() {
         drop(source);
         let path = dir.path().join("empty.db");
         let cache = CellStoreV1::open(&path, cache_config()).unwrap();
-        assert_eq!(
-            cache.fits_plan_source(&manifest, deadline()).unwrap(),
-            matches!(count, 9 | 128)
-        );
-        assert!(cache.fits_plan_source(&manifest, Instant::now()).is_err());
+        assert!(retention
+            .populate_cache([1; 32], &cache, Instant::now())
+            .is_err());
+        assert_eq!(cache.cache_usage().unwrap().chunk_rows, 0);
         let actual = retention
-            .populate_retained::<true>([1; 32], &cache, deadline())
+            .populate_cache([1; 32], &cache, deadline())
             .unwrap();
         assert_eq!(actual, ack);
         drop(cache);

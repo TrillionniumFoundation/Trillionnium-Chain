@@ -411,15 +411,6 @@ impl CellVersionRetentionStoreV3 {
         cache: &CellStoreV1,
         deadline: Instant,
     ) -> CellResultV1<CellVersionRetentionReadbackV3> {
-        self.populate_retained::<false>(operation, cache, deadline)
-    }
-
-    pub(in crate::cell) fn populate_retained<const PLAN: bool>(
-        &mut self,
-        operation: CellDigestV1,
-        cache: &CellStoreV1,
-        deadline: Instant,
-    ) -> CellResultV1<CellVersionRetentionReadbackV3> {
         self.check(deadline)?;
         let row = required_row(&self.catalog, &self.config, operation)?;
         require(row.status == 1, "version retention release unavailable")?;
@@ -430,11 +421,10 @@ impl CellVersionRetentionStoreV3 {
                 self.retention.contract(object.operation)? == *object,
                 "version retention physical contract changed",
             )?;
-            objects.push(self.retention.populate_retained::<PLAN>(
-                object.operation,
-                cache,
-                deadline,
-            )?);
+            objects.push(
+                self.retention
+                    .populate_cache(object.operation, cache, deadline)?,
+            );
         }
         let result = self.readback(&row, self.observed.get(), objects)?;
         check_deadline(deadline)?;

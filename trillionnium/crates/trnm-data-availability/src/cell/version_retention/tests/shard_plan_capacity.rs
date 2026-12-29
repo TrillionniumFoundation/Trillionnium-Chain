@@ -1793,3 +1793,63 @@ fn retained_shard_plan_preserves_whole_words_at_window_quota_after_reopen() {
     assert_eq!(catalog.anchor(deadline()).unwrap(), anchor);
     assert!(!output.exists());
 }
+
+#[test]
+fn retained_shard_plan_last_original_window_stays_atomic_after_reopen() {
+    let dir = tempfile::tempdir().unwrap();
+    let source = capacity_cache(&dir.path().join("source.sqlite"));
+    let contract = complete_contract_with(&source, 127, CapacitySource::RetainedBatches);
+    let model = contract
+        .version
+        .manifests()
+        .iter()
+        .find(|m| m.chunks().len() == 127)
+        .unwrap();
+    let root = dir.path().join("catalog");
+    let settings = config(1024);
+    let mut catalog = CellVersionRetentionStoreV3::create(&root, settings.clone()).unwrap();
+    acknowledge(&mut catalog, &contract, &source);
+    drop(source);
+    let request = capacity_request(&catalog, 128);
+    let anchor = request.expected_catalog;
+    let output = dir.path().join("unpublished.crp1");
+    let path = dir.path().join("limited.sqlite");
+    // 120 original model chunks fit. The final seven cannot fit, in
+    // either ordering of the model and the one-chunk environment.
+    let limits = CellCacheConfigV4 {
+        max_database_bytes: 64 << 20,
+        max_logical_bytes: 32 << 20,
+        max_chunk_rows: 126,
+        max_manifest_rows: 1024,
+    };
+    let writer = CellStoreV1::open(&path, limits).unwrap();
+    assert!(matches!(
+        CellRetainedShardPlanFileV1::create(&output, &mut catalog, &writer, request, deadline()),
+        Err(CellErrorV1::CacheQuotaExceeded)
+    ));
+    assert!(!output.exists());
+    drop(writer);
+    drop(catalog);
+    let catalog = CellVersionRetentionStoreV3::open(&root, settings, anchor).unwrap();
+    let reader = CellStoreV1::open_read_only(&path).unwrap();
+    let before = reader.cache_usage().unwrap();
+    assert_eq!(reader.manifest(model.id()).unwrap().as_ref(), Some(model));
+    assert!(matches!(
+        (before.manifest_rows, before.chunk_rows),
+        (1, 120) | (2, 121)
+    ));
+    for (index, chunk) in model.chunks().iter().enumerate() {
+        let bytes = reader.chunk(chunk.sha256).unwrap();
+        if index < 120 {
+            let payload = bytes.unwrap();
+            assert_eq!(payload.len(), 16_384);
+            assert_eq!(&payload[..8], &(index as u64).to_be_bytes());
+            assert!(payload[8..].iter().all(|&value| value == 0x53));
+        } else {
+            assert!(bytes.is_none());
+        }
+    }
+    assert_eq!(catalog.anchor(deadline()).unwrap(), anchor);
+    assert_eq!(reader.cache_usage().unwrap(), before);
+    assert!(!output.exists());
+}

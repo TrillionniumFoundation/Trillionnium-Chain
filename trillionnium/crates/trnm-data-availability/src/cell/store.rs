@@ -311,80 +311,8 @@ impl CellStoreV1 {
             !chunks.is_empty() && chunks.len() <= MAX_CHUNK_COMMIT_BATCH,
             "chunk commit batch bound",
         )?;
-        self.commit_received_chunks(chunks, prefix, deadline)
-    }
-
-    // Only the retained-plan owner may opt into this scheduling hint.
-    // The writer's existing pager limit and quota triggers decide admission.
-    pub(super) fn fits_plan_source(
-        &self,
-        manifest: &CellManifestV1,
-        deadline: Instant,
-    ) -> CellResultV1<bool> {
-        check_data_deadline(Some(deadline))?;
-        let n = manifest.chunks().len();
-        if !(MAX_CHUNK_COMMIT_BATCH + 1..=128).contains(&n)
-            || manifest.size() > 2 << 20
-            || self.config.max_database_bytes < 8 << 20
-        {
-            return Ok(false);
-        }
-        let need = manifest.size() + manifest.encode().len() as u64 + 32 * (1 + n as u64);
-        let fits = self.connection.query_row(
-            "SELECT max_chunks - chunk_rows >= ?1 AND max_manifests > manifest_rows
-                AND max_bytes - used_bytes >= ?2 FROM cell_cache_quota_v4 WHERE singleton = 1",
-            params![n as u64, need],
-            |row| row.get(0),
-        )?;
-        check_data_deadline(Some(deadline))?;
-        Ok(fits)
-    }
-
-    // One complete, verified original of at most 2 MiB. No external reads
-    // occur in the transaction. Never retry a failed commit inside this call.
-    pub(super) fn put_plan_source(
-        &self,
-        manifest: &CellManifestV1,
-        chunks: &[(&CellChunkV1, &[u8])],
-        deadline: Instant,
-    ) -> CellResultV1<()> {
-        check_data_deadline(Some(deadline))?;
-        require(
-            (MAX_CHUNK_COMMIT_BATCH + 1..=128).contains(&chunks.len())
-                && chunks.len() == manifest.chunks().len()
-                && manifest.size() <= 2 << 20,
-            "complete retained plan source bounds",
-        )?;
-        let mut digest = Sha256::new();
-        let mut total = 0_u64;
-        for ((member, bytes), expected) in chunks.iter().zip(manifest.chunks()) {
-            check_data_deadline(Some(deadline))?;
-            require(
-                *member == expected && bytes.len() == expected.size as usize,
-                "complete retained plan source member",
-            )?;
-            total += bytes.len() as u64;
-            require(
-                total <= manifest.size(),
-                "complete retained plan source length",
-            )?;
-            digest.update(bytes);
-        }
-        require(
-            total == manifest.size()
-                && CellDigestV1::from(digest.finalize()) == manifest.payload_sha256(),
-            "complete retained plan source digest",
-        )?;
-        self.commit_received_chunks(chunks, Some(manifest), Some(deadline))
-    }
-
-    fn commit_received_chunks(
-        &self,
-        chunks: &[(&CellChunkV1, &[u8])],
-        prefix: Option<&CellManifestV1>,
-        deadline: Option<Instant>,
-    ) -> CellResultV1<()> {
         // Reject a malformed member before changing even the first cache row.
+        // Per-chunk lengths also bound this batch by 8 * MAX_CHUNK_BYTES.
         for (expected, bytes) in chunks {
             verify_chunk_with_deadline(expected, bytes, deadline)?;
         }
@@ -399,7 +327,8 @@ impl CellStoreV1 {
                 ordered.eq(decoded.chunks().iter().take(chunks.len())),
                 "retained manifest chunk prefix",
             )?;
-            // Both paths count the manifest against the original byte ceiling.
+            // Each verified member is at most 4 MiB and the count is at most
+            // eight. Include the manifest wire in the original byte ceiling.
             let payload: usize = chunks.iter().map(|(_, bytes)| bytes.len()).sum();
             require(
                 wire.len() + payload <= MAX_CHUNK_COMMIT_BATCH * MAX_CHUNK_BYTES as usize,
@@ -427,7 +356,6 @@ impl CellStoreV1 {
                  ON CONFLICT(hash) DO UPDATE SET bytes = excluded.bytes",
                 )?;
                 for (expected, bytes) in chunks {
-                    check_data_deadline(deadline)?;
                     require(
                         statement.execute(params![expected.sha256.as_slice(), bytes])? == 1,
                         "cache chunk write",
