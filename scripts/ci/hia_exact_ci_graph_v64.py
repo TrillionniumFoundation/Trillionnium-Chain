@@ -14,7 +14,7 @@ COMMON="scripts/ci/hia_verified_imports_v64.py"
 HISTORY="scripts/ci/hia_genuine_graph_domains_v64.py"
 AUTHORITY="config/pon/hia-current-cargo-graph-v64.json"
 GRAPHS="hia/qualification/current-cargo-graph-v64/normalized-graphs.json.gz"
-AUTHORITY_SHA="14a38fc6ea863f9619c4e83f446c95aa2bcc7d269e257ae0cbd93a9f9b8881f3"
+AUTHORITY_SHA="b592c2f5cd87d3d43d248d69e676860f99f29ce3bcc45820d3427d2004feee51"
 SCHEMA="trnm.current-cargo-graph-observation.v64"
 AUTHORITY_SCHEMA="trnm.current-cargo-graph-authority.v64"
 WORKSPACE="trillionnium/Cargo.toml"
@@ -44,6 +44,7 @@ NEW_INPUTS=(
  "hia/platform/worker_proc_children_merged_profile_source_v1/node.py",
  "hia/platform/worker_proc_children_merged_profile_source_v1/README.md",
  "hia/tests/test_worker_proc_children_merged_profile_source.py",
+ "hia/tests/test_node_merged_rust_binding.py",
  "config/hia-migration-additions-v2.json","config/hia-migration-worker-children-merged-v1.json",
  "config/hia-migration-worker-children-v1.json","hia/tests/test_worker_children_merged_migration_v1.py",
  "hia/tools/check_migration.py","hia/tools/worker_children_merged_migration_v1.py","hia/tools/worker_children_migration_v1.py",
