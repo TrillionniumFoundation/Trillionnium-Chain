@@ -42,8 +42,9 @@ pub(super) use nonblocking::{IncomingFrame, OutgoingFrame};
 pub use release::VerifiedCellBep52ReleaseSealedContentV3;
 pub use release::{
     CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1,
-    CellBep52ReleasePreparedSourceSessionV1, CellBep52ReleaseSourceSessionV1,
-    CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1,
+    CellBep52ReleasePreparedPartialSourceSessionV1, CellBep52ReleasePreparedSourceSessionV1,
+    CellBep52ReleaseSourceSessionV1, CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1,
+    CELL_BEP52_RELEASE_PREPARED_PARTIAL_SOURCE_PROFILE_V1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1,
 };
 pub use release::{
     CellBep52ReleaseContentLimitsV3, CellBep52ReleaseContentMemberUsageV3,

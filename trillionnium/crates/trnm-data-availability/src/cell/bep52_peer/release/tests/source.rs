@@ -4,6 +4,9 @@ use crate::cell::{
     CellBep52SourceWorkLimitsV1, MAX_CHUNK_BYTES,
 };
 
+#[path = "source/prepared_partial.rs"]
+mod prepared_partial;
+
 #[test]
 fn source_release_member_retry_cannot_reset_read_hash_cpu_or_transport_owners() {
     let (directory, source, snapshot) = nine_member_fixture();

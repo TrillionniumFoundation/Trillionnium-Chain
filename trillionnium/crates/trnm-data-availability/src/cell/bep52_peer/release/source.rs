@@ -15,6 +15,12 @@ pub use partial::{
     CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1,
 };
 
+mod prepared_partial;
+pub use prepared_partial::{
+    CellBep52ReleasePreparedPartialSourceSessionV1,
+    CELL_BEP52_RELEASE_PREPARED_PARTIAL_SOURCE_PROFILE_V1,
+};
+
 /// Owns one release transport reservation and one source-work reservation.
 /// Neither member changes, rejected sockets, nor retries recreate either owner.
 /// The actual thread-CPU profile is currently Linux-only and fails closed on
