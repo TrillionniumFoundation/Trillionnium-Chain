@@ -417,3 +417,146 @@ fn actual_sealed_objects_must_match_the_strong_content_pin_before_loader_handoff
         )
         .is_err());
 }
+
+#[test]
+#[ignore = "materializes 33 verified local replicas from immutable CRS1 inputs"]
+fn local_replicas_reopen_from_distinct_initial_rows() {
+    use crate::cell::{CellCacheConfigV4, CellRs46ManifestBindingV1, CellRs46ShardV1};
+    let (_dir, source, content) = captured();
+    let model = owner(content.version().model().closure(), CellFileRoleV1::Base);
+    let environment = owner(
+        content.version().environment(),
+        CellFileRoleV1::Configuration,
+    );
+    let expected = CellVersionLoaderContextV1 {
+        commitment: content.version().commitment(),
+        model: &model,
+        environment: &environment,
+    };
+    let pinned = content
+        .pin_for_owner(&expected, content.commitment())
+        .unwrap();
+
+    let mut inputs = Vec::new();
+    for m in content.version().manifests() {
+        pinned.verify_manifest(m).unwrap();
+        let binding = CellRs46ManifestBindingV1::new(m, m.id(), m.context()).unwrap();
+        for (ordinal, chunk) in m.chunks().iter().enumerate() {
+            let value = source.chunk(chunk.sha256).unwrap().unwrap();
+            pinned.verify_chunk(m.id(), ordinal, &value).unwrap();
+            let pin = binding.chunk(ordinal as u32).unwrap();
+            let words = pin.encode_chunk(&value).unwrap().map(|part| part.encode());
+            inputs.push((m.id(), ordinal, chunk, pin, words));
+        }
+    }
+    assert_eq!(inputs.len(), 12);
+    drop(source);
+
+    // Only original placements may supply rows. Later targets never use
+    // the restored bytes of an earlier target. Labels are local, not operators.
+    let mut count = 0;
+    let mut insufficient = 0;
+    for layout in [
+        [vec![0, 1], vec![2, 3], vec![4, 5]],
+        [vec![0, 1, 2, 3], vec![0, 1, 4, 5], vec![2, 3, 4, 5]],
+    ] {
+        let k = layout[0].len();
+        for missing in 0u8..8 {
+            let initial: [Vec<usize>; 3] = std::array::from_fn(|i| {
+                if missing & (1 << i) != 0 {
+                    Vec::new()
+                } else {
+                    layout[i].clone()
+                }
+            });
+            let union: std::collections::BTreeSet<_> = initial.iter().flatten().copied().collect();
+            if union.len() < 4 {
+                insufficient += 1;
+                eprintln!(
+                    "LOCAL_CRS1_SHORT k={k} mask={missing} distinct={}",
+                    union.len()
+                );
+                continue;
+            }
+            let mut transferred = 0;
+            for (target, own) in initial.iter().enumerate() {
+                let mut indices = own.clone();
+                for offset in 1..=2 {
+                    for &i in &initial[(target + offset) % 3] {
+                        if indices.len() < 4 && !indices.contains(&i) {
+                            indices.push(i);
+                        }
+                    }
+                }
+                assert_eq!(indices.len(), 4);
+                let home = tempfile::tempdir().unwrap();
+                let path = home.path().join("replica.sqlite");
+                let dst = CellStoreV1::open(
+                    &path,
+                    CellCacheConfigV4 {
+                        max_database_bytes: 64 << 20,
+                        max_logical_bytes: 32 << 20,
+                        max_chunk_rows: 128,
+                        max_manifest_rows: 64,
+                    },
+                )
+                .unwrap();
+                for m in content.version().manifests() {
+                    assert_eq!(&dst.put_manifest(m.id(), &m.encode()).unwrap(), m);
+                }
+                let mut read = 0;
+                let mut remote_bytes = 0;
+                let mut sent = Sha256::new();
+                let mut payload = Sha256::new();
+                for (id, ordinal, chunk, pin, words) in &inputs {
+                    let mut parts = Vec::new();
+                    for &idx in &indices {
+                        let wire = &words[idx];
+                        sent.update(wire);
+                        read += wire.len();
+                        if !own.contains(&idx) {
+                            remote_bytes += wire.len();
+                        }
+                        parts.push(CellRs46ShardV1::decode(wire).unwrap());
+                    }
+                    // Preserve the observed transfer order above. The decoder takes
+                    // unique rows in increasing index order.
+                    parts.sort_by_key(CellRs46ShardV1::index);
+                    let value = pin.recover_chunk(&parts).unwrap();
+                    pinned.verify_chunk(*id, *ordinal, &value).unwrap();
+                    payload.update(&value);
+                    dst.put_chunk(chunk, &value).unwrap();
+                }
+                assert_eq!(read, 134976);
+                assert_eq!(remote_bytes, (4 - own.len()) * 33744);
+                drop(dst);
+                let cold = CellStoreV1::open_read_only(&path).unwrap();
+                let checked = content
+                    .verify_cached(&cold, &expected, content.commitment(), &mut session(1))
+                    .unwrap();
+                assert_eq!(checked.content(), &content);
+                assert_eq!(
+                    checked.usage(),
+                    CellContentReadUsageV2 {
+                        attempted_scans: 1,
+                        reserved_payload_bytes: 131076,
+                        reserved_chunks: 12,
+                    }
+                );
+                let result = serde_json::json!({
+                    "k":k,"empty_mask":missing,"distinct":union.len(),"reachable":true,
+                    "target":target,"indices":indices,"read":read,"remote_bytes":remote_bytes,
+                    "wire":hex::encode(sent.finalize()),"payload":hex::encode(payload.finalize())
+                });
+                eprintln!("LOCAL_CRS1_REPLICA {result}");
+                transferred += remote_bytes;
+                count += 1;
+            }
+            assert_eq!(
+                transferred,
+                (12 - (3 - missing.count_ones() as usize) * k) * 33744
+            );
+        }
+    }
+    assert_eq!((count, insufficient), (33, 5));
+}
