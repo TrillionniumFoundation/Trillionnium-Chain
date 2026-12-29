@@ -1,6 +1,9 @@
 #[path = "build_worker_bounded_read.rs"]
 mod worker_bounded_read;
 
+#[path = "build_worker_subreaper.rs"]
+mod worker_subreaper;
+
 #[path = "build_worker_proc_children_aarch64.rs"]
 mod worker_proc_children_aarch64;
 
@@ -132,6 +135,7 @@ fn configure_direct_decisions() -> bool {
 
 fn main() {
     worker_bounded_read::configure();
+    worker_subreaper::configure();
     if !worker_proc_children_aarch64::configure_if_selected() {
         worker_proc_children::configure();
     }

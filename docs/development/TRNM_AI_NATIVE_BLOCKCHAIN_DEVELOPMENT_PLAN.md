@@ -22612,3 +22612,85 @@ Complete merged Worker, ARM and Node publication and execution, actual
 V64 metadata and authority freezing, the 56 filesystem controls, and
 hosted execution remain open. The original child metadata rejection and
 all earlier source-control failures remain retained as observations.
+
+## Retained independent subreaper delivery and merged source admission
+
+The following subsection is retained byte-for-byte from independently delivered U commit 5edda0e49222d84b6ed558e7a3d4f9e541784a96, whose parent is genuine W 92bb1ffc7bae2567ec53fc2da89fb618e920a473. Its results refer to that W-plus-working-source interval, subsequently committed as U. They do not establish the same results on merged M2 05a892135c00d23d1a7a0daf80eeec4c3f29d3c4 or its descendants.
+
+### Ordinary descendant-owner subreaper: native consumer
+
+The `worker-subreaper-candidate` feature with
+`TRNM_WORKER_SUBREAPER_PROFILE=selfhost` selects the versioned
+[ordinary subreaper consumer](../../hia/platform/worker_subreaper_consumer_v1/CONTRACT.md)
+at `unix::descendant_owner::install`. The original Rust installation body and
+command deadline placement remain available unchanged. The selected path keeps
+one process-level HIA image and its Once state, including cached SET failures,
+fork inheritance, property checks, pidfd ownership and wait behavior.
+
+The new Rust boundary returns native failure states on the original call stack.
+It releases each exclusive native result before constructing the original
+typed error or panic. Eighteen differential cases cover success, syscall and
+directory failures, cached state, fork and caught-panic continuation on the
+recorded Linux x86_64 ABI. The current libc and loader are explicitly bound to
+their actual bytes and loaded memory; the earlier shared-foundation libc
+authority is unchanged and its original refusal remains retained.
+
+When the existing pidfd feature is also selected, a fixed callback invokes the
+unchanged `native_pidfd::open_owned` adapter and transfers its owned descriptor
+once. The callback slot is initialized while the image is writable and then
+made immutable with the executable mapping. The fixed call-site proof covers
+integer registers, stack alignment, the actual continuation and errno return;
+it does not claim a general syscall ABI replacement. Its 4102 recorded vectors
+and the original pidfd archive exercise the actual ownership boundary.
+
+The final native image is 40960 bytes with SHA256
+`e50758cddb89b92be9123ad4a1b31255f6befc583d571efda43695e449e49cea`.
+The complete native qualification passes nine concurrency/state cases,
+eighteen original typed-boundary cases and twenty pidfd-selected cases.
+Its sixteen-thread case keeps every returning thread alive at a barrier before
+checking each released mapping. The earlier immediate address-reuse observation
+and its four-run, 64-handle diagnostic remain separate evidence; the corrected
+observation retains the original `mincore(-1, ENOMEM)` assertion.
+
+The permanent
+[ordinary qualification entry](../../hia/platform/worker_subreaper_consumer_v1/qualify_ordinary.py)
+runs the original serial Cargo gate and retains its 2400-second execution and
+900-second artifact-compilation limits. The final ordinary run passes all
+445 default tests, 447 subreaper-selected tests and 448 child-plus-subreaper
+tests, with no failures, ignored tests or filters in those all-target runs.
+The six individually selected owner configurations pass 34 identity,
+33 collector, 37 pipe-drain, 40 pidfd, 39 waitid and 39 group-signal tests.
+The all-six owner configuration passes 57 tests; these seven owner runs
+explicitly retain the `command_runtime_exec::` filter and its 405 excluded
+tests per run. Four strict Clippy configurations and sixteen complete ELF
+artifacts pass their original source, selected-image and child-symbol checks.
+
+That execution records an unchanged interval of 13691 materialized sources.
+The retained ordinary report has SHA256
+`a6a8e2c5574adbbb4d398ffb10537347d121c124263f658d3ddb90f3d901c86c`.
+The earlier tmpfs EDQUOT failure and subsequent immutable Cargo-cache refusal
+remain preserved. The successful run uses a new private Cargo target and an
+owned ext4 temporary directory, with the original assertions and source bytes.
+Migration registration adds one native foundation and exactly five ordinary
+caller witnesses; the original inventory checker, 43 publication/registration
+controls and workspace formatting pass.
+
+This finite consumer preserves the existing shared foundation and records its
+own exact libc/loader scope. It does not retire the original Rust implementation
+or establish whole-Worker, whole-M10, cross-target or whole-chain acceptance.
+The later development-plan append and mechanical source-pin update are outside
+the actual subreaper, child-list, five-carrier and identity producer input sets.
+
+### Current merged integration obligations
+
+The finite source-registration successor verifies the genuine W common ancestor, both complete U and M2 registries, all declared caller preimages and the exact one-foundation union. It preserves the original Worker-child merged helper and historical contracts. Its relationship result is distinct from its public committed-source result, and neither claims native or ordinary qualification.
+
+The three ordinary callers use the reviewed U delta because their M2 preimages equal W. Twenty-one new non-generated U leaves and the registration successor accompany that delta. Fourteen generated leaves are excluded from source selection: the eleven divergent existing metadata/bindings, the child manifest and new subreaper image/manifest require their producer paths on the final source. Current pidfd products precede the subreaper producer, whose declared inputs include the actual pidfd binding and manifest. Native Worker/ARM/Node envelopes require a new explicit source epoch for these caller changes; the M2 guard is retained and must not label the changed current tree as its original accepted domain.
+
+Future ordinary validation preserves the complete M2 child scan and conversion obligations, individual identity/collector/pipe-drain/pidfd/waitid/group-signal selections, the all-six configuration with child and subreaper selected, all original failure/skip/filter assertions, full ELF retention and the original 2400-second execution and 900-second artifact budgets. The old fourteen registry controls retain their genuine M2 execution domain. Full current discovery, native publication, ordinary Worker/Node integration, activation and retirement remain separate gates.
+
+## Subreaper source epoch over actual M6
+
+This independent source phase joins the already qualified subreaper source branch 44e57314582ce9f48838fcda498a0435b8bb89e2 with the genuine M6 publication commit c25420bb252970e1b00b7637c73fe3459746e36a. The common source ancestor is M2 05a892135c00d23d1a7a0daf80eeec4c3f29d3c4. Both complete development-plan suffixes are retained. The original historical source readers and the existing V consumer remain unchanged.
+
+The new worker_subreaper_merged_profile_source_v1 namespace will bind current sources to independent genuine C1, b2db, ef8, M6 and V worktrees. The current Worker pidfd publication is an input to subreaper qualification, so publication order is child/identity, Worker and ARM, subreaper, then Node. The prior 14 generated metadata/image leaves are held at their real M6 preimages until their original native producers or the explicit current-epoch qualification execute; incoming generated files are not accepted as current evidence. Source controls do not certify current native production, ordinary Worker, ordinary Node, physical AArch64 subreaper, model efficacy, or whole-chain completion.
