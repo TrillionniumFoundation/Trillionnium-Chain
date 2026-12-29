@@ -1,0 +1,593 @@
+{
+  "archives_checked": 18,
+  "fanins": {
+    "51159917565": "passed",
+    "51581706042": "failed"
+  },
+  "main_policy": {
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "id": 17919386196,
+    "input_sha256": {
+      "deny.toml": "c4543ba5da36d0dea6480d39e107b77efe3f4c6dfc6d86723c1c794407472954",
+      "scripts/ci/run_supply_chain.py": "3ba25e784966e4d52efe22d400ddb73657a02550a8d7ac955c2968b652d839f6",
+      "scripts/ci/tool-versions.env": "b752f1fc81cdd1b4a2ca852e30f1597b27c08af13cef9259d066dbae825d1408",
+      "tests/fuzz/Cargo.lock": "4d65ac684939fa9f5be14fbcedb019ea0a38498bd1662078fcb316be5f9e2867",
+      "trillionnium/Cargo.lock": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
+    },
+    "result": "FAIL",
+    "source": "660e56ddb933c9a30740599d86ea932d07dc6f5e"
+  },
+  "native": [
+    {
+      "binary_sha256": "388bd7c40e46acd4155bf7f1c3271ca8900bc246de24de26addfaca92bd0e491",
+      "failures": [
+        "CONFIRMATION_TARGET"
+      ],
+      "files_checked": 54,
+      "head": "f1c354e86cd016b27ef607189ad21142ce8a0ef1",
+      "id": 17594693108,
+      "named_tests": 5,
+      "passed": false,
+      "phases": [
+        {
+          "business_started_ns": 159233,
+          "confirmed": 1,
+          "history": [
+            7,
+            7
+          ],
+          "latency_ns": 1816256265,
+          "mode": "attack-free-baseline",
+          "nonoverlapping_clipped_ns": {
+            "final": 739683,
+            "history": 28138598,
+            "page": 1588280054,
+            "residual": 3675518,
+            "submit": 195422412
+          },
+          "page": [
+            7,
+            7
+          ],
+          "page_internal_cpu_wait_full_calls_ns": [
+            400182224,
+            61740,
+            80069,
+            60444,
+            58964,
+            58275,
+            65220
+          ],
+          "submit": [
+            7,
+            7
+          ],
+          "unconfirmed": 0,
+          "unconfirmed_lower_bound_ns": null,
+          "unknown": 0,
+          "window_ns": 4000000000,
+          "workers": 0
+        },
+        {
+          "business_started_ns": 6954467,
+          "confirmed": 0,
+          "history": [
+            5,
+            5
+          ],
+          "latency_ns": null,
+          "mode": "from-zero-pressure",
+          "nonoverlapping_clipped_ns": {
+            "final": 0,
+            "history": 289517843,
+            "page": 2403359024,
+            "residual": 2918819,
+            "submit": 1297249847
+          },
+          "page": [
+            4,
+            5
+          ],
+          "page_internal_cpu_wait_full_calls_ns": [
+            400122397,
+            63972,
+            81901,
+            84293,
+            82213
+          ],
+          "submit": [
+            7,
+            7
+          ],
+          "unconfirmed": 1,
+          "unconfirmed_lower_bound_ns": 3993045533,
+          "unknown": 0,
+          "window_ns": 4000000000,
+          "workers": 16
+        }
+      ],
+      "tree": "fed1b57587526b4f723bed47fa80901f69215f92"
+    },
+    {
+      "binary_sha256": "7c70da91986c3681b86b16df1012053ecda1683bb45e636e2049e1879c7f0bc2",
+      "failures": [
+        "CONFIRMATION_TARGET"
+      ],
+      "files_checked": 54,
+      "head": "f1c354e86cd016b27ef607189ad21142ce8a0ef1",
+      "id": 17594883103,
+      "named_tests": 5,
+      "passed": false,
+      "phases": [
+        {
+          "business_started_ns": 122452,
+          "confirmed": 1,
+          "history": [
+            7,
+            7
+          ],
+          "latency_ns": 2491062531,
+          "mode": "attack-free-baseline",
+          "nonoverlapping_clipped_ns": {
+            "final": 718992,
+            "history": 28647859,
+            "page": 2344314554,
+            "residual": 3315868,
+            "submit": 114065258
+          },
+          "page": [
+            7,
+            7
+          ],
+          "page_internal_cpu_wait_full_calls_ns": [
+            334606897,
+            57125,
+            53430,
+            66169,
+            57095,
+            56244,
+            56425
+          ],
+          "submit": [
+            7,
+            7
+          ],
+          "unconfirmed": 0,
+          "unconfirmed_lower_bound_ns": null,
+          "unknown": 0,
+          "window_ns": 4000000000,
+          "workers": 0
+        },
+        {
+          "business_started_ns": 5238766,
+          "confirmed": 0,
+          "history": [
+            5,
+            5
+          ],
+          "latency_ns": null,
+          "mode": "from-zero-pressure",
+          "nonoverlapping_clipped_ns": {
+            "final": 0,
+            "history": 104277202,
+            "page": 2931291476,
+            "residual": 3068119,
+            "submit": 956124437
+          },
+          "page": [
+            4,
+            5
+          ],
+          "page_internal_cpu_wait_full_calls_ns": [
+            401129505,
+            62113,
+            65468,
+            73510,
+            62773
+          ],
+          "submit": [
+            7,
+            7
+          ],
+          "unconfirmed": 1,
+          "unconfirmed_lower_bound_ns": 3994761234,
+          "unknown": 0,
+          "window_ns": 4000000000,
+          "workers": 16
+        }
+      ],
+      "tree": "fed1b57587526b4f723bed47fa80901f69215f92"
+    },
+    {
+      "binary_sha256": "a1ef8daac14a525c6b7816072efc4b4cf9eddcc79a94ba6a6f632b9eff83b762",
+      "failures": [
+        "CONFIRMATION_TARGET"
+      ],
+      "files_checked": 54,
+      "head": "f1c354e86cd016b27ef607189ad21142ce8a0ef1",
+      "id": 17601997376,
+      "named_tests": 5,
+      "passed": false,
+      "phases": [
+        {
+          "business_started_ns": 126896,
+          "confirmed": 1,
+          "history": [
+            7,
+            7
+          ],
+          "latency_ns": 1606565027,
+          "mode": "attack-free-baseline",
+          "nonoverlapping_clipped_ns": {
+            "final": 821762,
+            "history": 63662697,
+            "page": 1351419620,
+            "residual": 69087161,
+            "submit": 121573787
+          },
+          "page": [
+            7,
+            7
+          ],
+          "page_internal_cpu_wait_full_calls_ns": [
+            400530060,
+            77428,
+            32432,
+            33423,
+            35441,
+            69132,
+            34014
+          ],
+          "submit": [
+            7,
+            7
+          ],
+          "unconfirmed": 0,
+          "unconfirmed_lower_bound_ns": null,
+          "unknown": 0,
+          "window_ns": 4000000000,
+          "workers": 0
+        },
+        {
+          "business_started_ns": 7552215,
+          "confirmed": 0,
+          "history": [
+            5,
+            5
+          ],
+          "latency_ns": null,
+          "mode": "from-zero-pressure",
+          "nonoverlapping_clipped_ns": {
+            "final": 0,
+            "history": 481446993,
+            "page": 2410375917,
+            "residual": 3831553,
+            "submit": 1096793322
+          },
+          "page": [
+            4,
+            5
+          ],
+          "page_internal_cpu_wait_full_calls_ns": [
+            400674801,
+            67073,
+            64446,
+            77320,
+            106303
+          ],
+          "submit": [
+            7,
+            7
+          ],
+          "unconfirmed": 1,
+          "unconfirmed_lower_bound_ns": 3992447785,
+          "unknown": 0,
+          "window_ns": 4000000000,
+          "workers": 16
+        }
+      ],
+      "tree": "fed1b57587526b4f723bed47fa80901f69215f92"
+    },
+    {
+      "binary_sha256": "f1634653c778edc4602c4be8f2b36b8b8a20d5ecd930dc0a1ef8ba847214059f",
+      "failures": [],
+      "files_checked": 54,
+      "head": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+      "id": 17876841919,
+      "named_tests": 5,
+      "passed": true,
+      "phases": [
+        {
+          "business_started_ns": 98129,
+          "confirmed": 1,
+          "history": [
+            7,
+            7
+          ],
+          "latency_ns": 1396756806,
+          "mode": "attack-free-baseline",
+          "nonoverlapping_clipped_ns": {
+            "final": 619584,
+            "history": 83643987,
+            "page": 1195328999,
+            "residual": 2940007,
+            "submit": 114224229
+          },
+          "page": [
+            7,
+            7
+          ],
+          "page_internal_cpu_wait_full_calls_ns": [
+            400898804,
+            24998,
+            24862,
+            26142,
+            26910,
+            58096,
+            25239
+          ],
+          "submit": [
+            7,
+            7
+          ],
+          "unconfirmed": 0,
+          "unconfirmed_lower_bound_ns": null,
+          "unknown": 0,
+          "window_ns": 4000000000,
+          "workers": 0
+        },
+        {
+          "business_started_ns": 55859775,
+          "confirmed": 1,
+          "history": [
+            7,
+            7
+          ],
+          "latency_ns": 2709477586,
+          "mode": "from-zero-pressure",
+          "nonoverlapping_clipped_ns": {
+            "final": 621708,
+            "history": 22530679,
+            "page": 1762848467,
+            "residual": 3312759,
+            "submit": 920163973
+          },
+          "page": [
+            7,
+            7
+          ],
+          "page_internal_cpu_wait_full_calls_ns": [
+            401076712,
+            24471,
+            25378,
+            24502,
+            24946,
+            35782,
+            32954
+          ],
+          "submit": [
+            7,
+            7
+          ],
+          "unconfirmed": 0,
+          "unconfirmed_lower_bound_ns": null,
+          "unknown": 0,
+          "window_ns": 4000000000,
+          "workers": 16
+        }
+      ],
+      "tree": "2cf04cbc100c84c59eb8c834532816dcbf116673"
+    },
+    {
+      "binary_sha256": "2629221df4fb8ba72b67bd0c81f76be1e04d47cc8406f02567099d233c01b85d",
+      "failures": [
+        "CONFIRMATION_TARGET"
+      ],
+      "files_checked": 54,
+      "head": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+      "id": 17919531726,
+      "named_tests": 5,
+      "passed": false,
+      "phases": [
+        {
+          "business_started_ns": 149380,
+          "confirmed": 1,
+          "history": [
+            7,
+            7
+          ],
+          "latency_ns": 3203390843,
+          "mode": "attack-free-baseline",
+          "nonoverlapping_clipped_ns": {
+            "final": 943040,
+            "history": 31214227,
+            "page": 2960139447,
+            "residual": 4243132,
+            "submit": 206850997
+          },
+          "page": [
+            7,
+            7
+          ],
+          "page_internal_cpu_wait_full_calls_ns": [
+            400478193,
+            72956,
+            78047,
+            73678,
+            75021,
+            73187,
+            73879
+          ],
+          "submit": [
+            7,
+            7
+          ],
+          "unconfirmed": 0,
+          "unconfirmed_lower_bound_ns": null,
+          "unknown": 0,
+          "window_ns": 4000000000,
+          "workers": 0
+        },
+        {
+          "business_started_ns": 95785374,
+          "confirmed": 0,
+          "history": [
+            2,
+            2
+          ],
+          "latency_ns": null,
+          "mode": "from-zero-pressure",
+          "nonoverlapping_clipped_ns": {
+            "final": 0,
+            "history": 105174536,
+            "page": 2496430139,
+            "residual": 3706291,
+            "submit": 1298903660
+          },
+          "page": [
+            1,
+            2
+          ],
+          "page_internal_cpu_wait_full_calls_ns": [
+            492572588,
+            107973
+          ],
+          "submit": [
+            7,
+            7
+          ],
+          "unconfirmed": 1,
+          "unconfirmed_lower_bound_ns": 3904214626,
+          "unknown": 0,
+          "window_ns": 4000000000,
+          "workers": 16
+        }
+      ],
+      "tree": "2cf04cbc100c84c59eb8c834532816dcbf116673"
+    },
+    {
+      "binary_sha256": "a71bcd09a369f832af86f1ba050ad2734eec5295a123dc2c546428a8db3a2bf9",
+      "failures": [
+        "CONFIRMATION_TARGET"
+      ],
+      "files_checked": 54,
+      "head": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+      "id": 17922745514,
+      "named_tests": 5,
+      "passed": false,
+      "phases": [
+        {
+          "business_started_ns": 149829,
+          "confirmed": 1,
+          "history": [
+            7,
+            7
+          ],
+          "latency_ns": 1887759409,
+          "mode": "attack-free-baseline",
+          "nonoverlapping_clipped_ns": {
+            "final": 960579,
+            "history": 31652037,
+            "page": 1582604260,
+            "residual": 4640231,
+            "submit": 267902302
+          },
+          "page": [
+            7,
+            7
+          ],
+          "page_internal_cpu_wait_full_calls_ns": [
+            399596018,
+            39209,
+            36956,
+            37572,
+            38143,
+            36402,
+            38021
+          ],
+          "submit": [
+            7,
+            7
+          ],
+          "unconfirmed": 0,
+          "unconfirmed_lower_bound_ns": null,
+          "unknown": 0,
+          "window_ns": 4000000000,
+          "workers": 0
+        },
+        {
+          "business_started_ns": 90496018,
+          "confirmed": 0,
+          "history": [
+            3,
+            4
+          ],
+          "latency_ns": null,
+          "mode": "from-zero-pressure",
+          "nonoverlapping_clipped_ns": {
+            "final": 0,
+            "history": 204343439,
+            "page": 2598242349,
+            "residual": 4306477,
+            "submit": 1102611717
+          },
+          "page": [
+            3,
+            3
+          ],
+          "page_internal_cpu_wait_full_calls_ns": [
+            488776054,
+            75006,
+            86623
+          ],
+          "submit": [
+            7,
+            7
+          ],
+          "unconfirmed": 1,
+          "unconfirmed_lower_bound_ns": 3909503982,
+          "unknown": 0,
+          "window_ns": 4000000000,
+          "workers": 16
+        }
+      ],
+      "tree": "2cf04cbc100c84c59eb8c834532816dcbf116673"
+    }
+  ],
+  "production_acceptance": false,
+  "public_tps": null,
+  "rust_shards": {
+    "51159917565": {
+      "quality": {
+        "command_sha256": "5f46e68f4d31ddd3b4a5ead0217bcad2faae3b7acd457ee3ed5f8e8b57968f7a",
+        "exit_code": 0,
+        "status": "passed"
+      },
+      "runtime": {
+        "command_sha256": "1f28b13c51ae267c9fae6cad499b61b5bc60d241565401284d70b998072c5fb5",
+        "exit_code": 0,
+        "status": "passed"
+      }
+    },
+    "51581706042": {
+      "quality": {
+        "command_sha256": "5f46e68f4d31ddd3b4a5ead0217bcad2faae3b7acd457ee3ed5f8e8b57968f7a",
+        "exit_code": 1,
+        "status": "failed"
+      },
+      "runtime": {
+        "command_sha256": "1f28b13c51ae267c9fae6cad499b61b5bc60d241565401284d70b998072c5fb5",
+        "exit_code": 0,
+        "status": "passed"
+      }
+    }
+  }
+}

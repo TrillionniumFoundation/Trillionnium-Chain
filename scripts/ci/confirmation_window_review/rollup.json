@@ -1,0 +1,50 @@
+{
+  "baseline": {
+    "confirmed": 6,
+    "history": 42,
+    "incomplete_windows": 0,
+    "observed_latency_ns": [
+      1816256265,
+      2491062531,
+      1606565027,
+      1396756806,
+      3203390843,
+      1887759409
+    ],
+    "page_share": [
+      0.87448,
+      0.94109,
+      0.841186,
+      0.855789,
+      0.924064,
+      0.838351
+    ],
+    "pages": 42,
+    "submissions": 42,
+    "windows": 6
+  },
+  "model_savings_fraction_min_median_max": [
+    0.007031281269288935,
+    0.013379670847274407,
+    0.03683533626429427
+  ],
+  "pressure": {
+    "confirmed": 1,
+    "history": 27,
+    "incomplete_windows": 5,
+    "observed_latency_ns": [
+      2709477586
+    ],
+    "page_share": [
+      0.601886,
+      0.733784,
+      0.603734,
+      0.650623,
+      0.639419,
+      0.664596
+    ],
+    "pages": 23,
+    "submissions": 42,
+    "windows": 6
+  }
+}

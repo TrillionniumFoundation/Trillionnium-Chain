@@ -1,0 +1,303 @@
+[
+  {
+    "confirmed": 1,
+    "fetch_ns": [
+      3837687,
+      3634107,
+      3790820,
+      3865856,
+      4267439,
+      4275279,
+      4467410
+    ],
+    "id": 17594693108,
+    "latency_saving_ppm": 13379,
+    "lookahead": {
+      "saved_ns": 24300911,
+      "serial_ns": 1616418652,
+      "two_stage_ns": 1592117741
+    },
+    "mode": "attack-free-baseline",
+    "packet_bytes": [
+      49709,
+      49508,
+      49508,
+      49508,
+      49508,
+      49508,
+      49508
+    ],
+    "replay_ns": [
+      544033786,
+      151057964,
+      191003309,
+      113597531,
+      191229827,
+      191158871,
+      206198766
+    ]
+  },
+  {
+    "confirmed": 0,
+    "id": 17594693108,
+    "lookahead": null,
+    "mode": "from-zero-pressure",
+    "reason": "censored at four seconds"
+  },
+  {
+    "confirmed": 1,
+    "fetch_ns": [
+      4232084,
+      4409198,
+      4455277,
+      4359724,
+      3621362,
+      3789704,
+      3780510
+    ],
+    "id": 17594883103,
+    "latency_saving_ppm": 9801,
+    "lookahead": {
+      "saved_ns": 24415775,
+      "serial_ns": 2372962413,
+      "two_stage_ns": 2348546638
+    },
+    "mode": "attack-free-baseline",
+    "packet_bytes": [
+      49709,
+      49508,
+      49508,
+      49508,
+      49508,
+      49508,
+      49508
+    ],
+    "replay_ns": [
+      631027185,
+      239020936,
+      289702416,
+      212118782,
+      291037158,
+      296312968,
+      385095109
+    ]
+  },
+  {
+    "confirmed": 0,
+    "id": 17594883103,
+    "lookahead": null,
+    "mode": "from-zero-pressure",
+    "reason": "censored at four seconds"
+  },
+  {
+    "confirmed": 1,
+    "fetch_ns": [
+      4484334,
+      4207501,
+      39650991,
+      3803702,
+      4179857,
+      3682383,
+      3653929
+    ],
+    "id": 17601997376,
+    "latency_saving_ppm": 36835,
+    "lookahead": {
+      "saved_ns": 59178363,
+      "serial_ns": 1415082317,
+      "two_stage_ns": 1355903954
+    },
+    "mode": "attack-free-baseline",
+    "packet_bytes": [
+      49709,
+      49508,
+      49508,
+      49508,
+      49508,
+      49508,
+      49508
+    ],
+    "replay_ns": [
+      525949272,
+      117684330,
+      109909784,
+      106260456,
+      184370182,
+      107411540,
+      199834056
+    ]
+  },
+  {
+    "confirmed": 0,
+    "id": 17601997376,
+    "lookahead": null,
+    "mode": "from-zero-pressure",
+    "reason": "censored at four seconds"
+  },
+  {
+    "confirmed": 1,
+    "fetch_ns": [
+      62425004,
+      3640818,
+      3266906,
+      3363803,
+      3819847,
+      3263585,
+      3864024
+    ],
+    "id": 17876841919,
+    "latency_saving_ppm": 15191,
+    "lookahead": {
+      "saved_ns": 21218983,
+      "serial_ns": 1278972986,
+      "two_stage_ns": 1257754003
+    },
+    "mode": "attack-free-baseline",
+    "packet_bytes": [
+      49709,
+      49508,
+      49508,
+      49508,
+      49508,
+      49508,
+      49508
+    ],
+    "replay_ns": [
+      506473423,
+      99513674,
+      100936884,
+      100437192,
+      101848294,
+      173967681,
+      112151851
+    ]
+  },
+  {
+    "confirmed": 1,
+    "fetch_ns": [
+      3479580,
+      3172547,
+      2599188,
+      2971444,
+      2927387,
+      3776817,
+      3603716
+    ],
+    "id": 17876841919,
+    "latency_saving_ppm": 7031,
+    "lookahead": {
+      "saved_ns": 19051099,
+      "serial_ns": 1785379146,
+      "two_stage_ns": 1766328047
+    },
+    "mode": "from-zero-pressure",
+    "packet_bytes": [
+      49709,
+      49508,
+      49508,
+      49508,
+      49508,
+      49508,
+      49508
+    ],
+    "replay_ns": [
+      506185021,
+      168649189,
+      197589407,
+      200459310,
+      195864966,
+      199518154,
+      294582420
+    ]
+  },
+  {
+    "confirmed": 1,
+    "fetch_ns": [
+      4793226,
+      3938463,
+      4800850,
+      4811952,
+      4302916,
+      4356377,
+      4210443
+    ],
+    "id": 17919531726,
+    "latency_saving_ppm": 8247,
+    "lookahead": {
+      "saved_ns": 26421001,
+      "serial_ns": 2991353674,
+      "two_stage_ns": 2964932673
+    },
+    "mode": "attack-free-baseline",
+    "packet_bytes": [
+      49709,
+      49508,
+      49508,
+      49508,
+      49508,
+      49508,
+      49508
+    ],
+    "replay_ns": [
+      695294730,
+      299912893,
+      385341933,
+      388521502,
+      308175710,
+      392364705,
+      490527974
+    ]
+  },
+  {
+    "confirmed": 0,
+    "id": 17919531726,
+    "lookahead": null,
+    "mode": "from-zero-pressure",
+    "reason": "censored at four seconds"
+  },
+  {
+    "confirmed": 1,
+    "fetch_ns": [
+      5043830,
+      3882673,
+      4246773,
+      4805550,
+      4743462,
+      4434782,
+      4494967
+    ],
+    "id": 17922745514,
+    "latency_saving_ppm": 14095,
+    "lookahead": {
+      "saved_ns": 26608207,
+      "serial_ns": 1614256297,
+      "two_stage_ns": 1587648090
+    },
+    "mode": "attack-free-baseline",
+    "packet_bytes": [
+      49709,
+      49508,
+      49508,
+      49508,
+      49508,
+      49508,
+      49508
+    ],
+    "replay_ns": [
+      543129776,
+      150377565,
+      190433629,
+      111514031,
+      189121662,
+      190664079,
+      207363518
+    ]
+  },
+  {
+    "confirmed": 0,
+    "id": 17922745514,
+    "lookahead": null,
+    "mode": "from-zero-pressure",
+    "reason": "censored at four seconds"
+  }
+]
