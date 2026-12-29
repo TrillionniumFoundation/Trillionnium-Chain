@@ -1324,3 +1324,158 @@ fn discovery_actual_response_exhaustion_stops_before_dial() {
         );
     }
 }
+
+#[test]
+#[ignore = "runs two consumer processes with the original 200 ms TCP allowance"]
+fn provider_identity_survives_budget_refusal_and_consumer_process_restart() {
+    const CHILD: &str = "TRNM_TEST_DISCOVERY_CONSUMER_SEQUENCE";
+    const CASE: &str = "cell::discovery::tests::provider_identity_survives_budget_refusal_and_consumer_process_restart";
+    const CASES: [&str; 2] = ["connection", "byte"];
+    if let Ok(phase) = std::env::var(CHILD) {
+        assert!(matches!(phase.as_str(), "1" | "2"));
+        let wire = |n: &str| {
+            CellProviderRecordV1::decode(&fs::read(format!("record-{n}")).unwrap()).unwrap()
+        };
+        let expected = wire(&phase);
+        let pin = expected.statement.request;
+        let peer = expected.statement.endpoint;
+        let bootstrap = fs::read_to_string("bootstrap").unwrap().parse().unwrap();
+        let options = CellDiscoveryOptionsV1 {
+            request: pin,
+            bootstraps: vec![bootstrap],
+            addresses: policy(&[peer, bootstrap]),
+        };
+        for case in CASES {
+            let output = PathBuf::from(format!("output-{case}"));
+            assert!(!output.exists());
+            let directory =
+                CellProviderDirectoryV1::open(Path::new(&format!("directory-{case}")), context())
+                    .unwrap();
+            let store =
+                CellStoreV1::open(Path::new(&format!("cache-{case}")), cache_config()).unwrap();
+            assert!(store.manifest(pin.manifest).unwrap().is_none());
+            let mut bounded = limits();
+            if phase == "1" {
+                assert_eq!(directory.usage().unwrap().retained_identities, 0);
+                if case == "byte" {
+                    bounded.max_response_bytes = 345;
+                } else {
+                    bounded.max_connections = 1;
+                }
+            } else {
+                // Check both the exact signed bytes and the one retained key
+                // before the new operation receives any network response.
+                assert_eq!(directory.usage().unwrap().retained_identities, 1);
+                let rows = directory
+                    .records(pin, wall_now().unwrap().as_secs(), deadline())
+                    .unwrap();
+                assert_eq!(rows, [wire("1")]);
+            }
+            let (result, seen) = transport::fetch_discovered_cell_to_file_observed(
+                &store,
+                &directory,
+                &options,
+                bounded,
+                deadline(),
+                &output,
+            );
+            assert_eq!(
+                seen,
+                CellDiscoveryObservationV1 {
+                    connection_attempts: 1,
+                    received_response_bytes: 345,
+                    record_validation_attempts: 1,
+                    ..Default::default()
+                }
+            );
+            if phase == "1" {
+                assert!(result.is_err());
+                if case == "byte" {
+                    assert!(matches!(
+                        result,
+                        Err(CellErrorV1::ResponseByteBudgetExhausted {
+                            received_response_bytes: 345,
+                            max_response_bytes: 345,
+                        })
+                    ));
+                }
+                assert!(!output.exists());
+                assert!(store.manifest(pin.manifest).unwrap().is_none());
+            } else {
+                let (manifest, report) = result.unwrap();
+                assert_eq!(manifest.id(), pin.manifest);
+                assert_eq!(report.discovered_providers, [peer]);
+                assert!(!report.manifest_initial_cache_hit);
+                assert!(report.fetch.connection_attempts > seen.connection_attempts);
+                assert_eq!(
+                    report.fetch.supplying_peers,
+                    std::collections::BTreeSet::from([peer])
+                );
+            }
+            assert_eq!(directory.usage().unwrap().retained_identities, 1);
+            let rows = directory
+                .records(pin, wall_now().unwrap().as_secs(), deadline())
+                .unwrap();
+            assert_eq!(rows, std::slice::from_ref(&expected));
+            eprintln!(
+                "consumer pid={} sequence={phase} case={case} retained=1",
+                std::process::id()
+            );
+        }
+        return;
+    }
+
+    let temp = tempfile::tempdir().unwrap();
+    let (_origin, manifest, bytes, path) = fixture(temp.path());
+    let root = temp.path().join("consumer");
+    fs::create_dir(&root).unwrap();
+    for sequence in 1..=2 {
+        let provider = Peer::start(&path);
+        let bootstrap = Rendezvous::start(&temp.path().join("rendezvous"), &[provider.address]);
+        let value = record(
+            request(manifest.id()),
+            provider.address,
+            10,
+            sequence,
+            wall_now().unwrap().as_secs(),
+        );
+        let addresses = policy(&[provider.address, bootstrap.address]);
+        let ack =
+            announce_cell_provider(&value, bootstrap.address, &addresses, limits(), deadline())
+                .unwrap();
+        assert_eq!(
+            (ack.connection_attempts, ack.received_response_bytes),
+            (1, 41)
+        );
+        fs::write(root.join(format!("record-{sequence}")), value.encode()).unwrap();
+        fs::write(root.join("bootstrap"), bootstrap.address.to_string()).unwrap();
+        let status = std::process::Command::new(std::env::current_exe().unwrap())
+            .args([
+                CASE,
+                "--exact",
+                "--ignored",
+                "--nocapture",
+                "--test-threads=1",
+            ])
+            .env(CHILD, sequence.to_string())
+            .current_dir(&root)
+            .status()
+            .unwrap();
+        assert!(status.success());
+        let connections = provider.stop();
+        let served = bootstrap.stop();
+        assert_eq!(served.connections, 3);
+        assert_eq!(served.rejected_requests, 0);
+        if sequence == 1 {
+            assert_eq!(connections, 0);
+        } else {
+            assert!(connections > 0);
+            for case in CASES {
+                assert_eq!(
+                    fs::read(root.join(format!("output-{case}"))).unwrap(),
+                    bytes
+                );
+            }
+        }
+    }
+}
