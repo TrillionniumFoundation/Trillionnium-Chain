@@ -1,0 +1,283 @@
+name: HIA checked current checkout source permissions v3
+"on":
+  push:
+    branches: ["feature/chain-hia-**"]
+    paths:
+      - .github/workflows/hia-checked-checkout-modes-v3.yml
+      - hia/**
+      - trillionnium/**
+      - config/**
+      - scripts/ci/**
+      - scripts/project-preflight.sh
+      - PROJECT_BOUNDARY.json
+      - PROJECT_ID
+      - AGENTS.md
+  pull_request:
+    paths:
+      - .github/workflows/hia-checked-checkout-modes-v3.yml
+      - hia/**
+      - trillionnium/**
+      - config/**
+      - scripts/ci/**
+      - scripts/project-preflight.sh
+      - PROJECT_BOUNDARY.json
+      - PROJECT_ID
+      - AGENTS.md
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hia-checked-checkout-v3-${{ github.sha }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  checked-source:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONNOUSERSITE: "1"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      GIT_NO_LAZY_FETCH: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      GIT_TERMINAL_PROMPT: "0"
+      LC_ALL: C
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind actual commit and run original preflight
+        run: |
+          set -euo pipefail
+          umask 022
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v3"
+          test ! -e "$hia_evidence"
+          mkdir -m 0700 "$hia_evidence"
+          set +e
+          bash -euo pipefail > "$hia_evidence/preflight.stdout.raw" 2> "$hia_evidence/preflight.stderr.raw" <<'PREFLIGHT'
+          command -v git
+          git --version
+          test "$(git --no-replace-objects --no-lazy-fetch rev-parse --verify HEAD^{commit})" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48 "$GITHUB_SHA"
+          git merge-base --is-ancestor b2db49104fc746e3af1fffae045edd2bee45eb9d "$GITHUB_SHA"
+          git merge-base --is-ancestor ef8b3d4c758e222b0cc156601f94078e5a90ef65 "$GITHUB_SHA"
+          git switch --create feature/chain-hia-checked-checkout-v3-ci "$GITHUB_SHA"
+          python3 -I -B -S -c 'import sys; assert sys.version_info >= (3, 11); print(sys.version)'
+          bash scripts/project-preflight.sh --dev
+          git rev-parse HEAD HEAD^{tree}
+          PREFLIGHT
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/preflight.exit-code"
+          cat "$hia_evidence/preflight.stdout.raw" "$hia_evidence/preflight.stderr.raw"
+          test "$result" -eq 0
+      - name: Materialize genuine C1 and verify its original publications
+        run: |
+          set -euo pipefail
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v3"
+          hia_baseline="$RUNNER_TEMP/hia-checked-checkout-c1"
+          test ! -e "$hia_baseline"
+          set +e
+          bash -euo pipefail > "$hia_evidence/baseline.stdout.raw" 2> "$hia_evidence/baseline.stderr.raw" <<'BASELINE'
+          pin=bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48
+          old="$RUNNER_TEMP/hia-checked-checkout-c1"
+          evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v3"
+          test "$(git rev-parse "$pin^{tree}")" = 7dcbaee45bb3e432ceb4c96816874d952a24fba4
+          git worktree add --detach "$old" "$pin"
+          test "$(git -C "$old" rev-parse HEAD)" = "$pin"
+          python3 -I -B -S "$old/scripts/ci/checkout_source_permissions_v1.py" --root "$old" --output "$evidence/baseline-apply" --apply
+          python3 -I -B -S "$old/scripts/ci/checkout_source_permissions_v1.py" --root "$old" --output "$evidence/baseline-check" --check
+          cd "$old"
+          python3 -I -B -S scripts/ci/verify_checked_checkout_publications_v1.py --root "$old" --head "$pin" --output "$evidence/baseline-original-readers"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          BASELINE
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/baseline.exit-code"
+          cat "$hia_evidence/baseline.stdout.raw" "$hia_evidence/baseline.stderr.raw"
+          test "$result" -eq 0
+      - name: Materialize genuine source and incoming parents
+        run: |
+          set -euo pipefail
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v3"
+          set +e
+          bash -euo pipefail > "$hia_evidence/parents.stdout.raw" 2> "$hia_evidence/parents.stderr.raw" <<'PARENTS'
+          umask 022
+          evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v3"
+          source_parent="$RUNNER_TEMP/hia-checked-checkout-source-parent"
+          incoming="$RUNNER_TEMP/hia-checked-checkout-incoming"
+          test ! -e "$source_parent"
+          test ! -e "$incoming"
+          test "$(git rev-parse b2db49104fc746e3af1fffae045edd2bee45eb9d^{tree})" = 64163625ddc886cb2c3fd95b36838887ec7174d2
+          test "$(git rev-parse ef8b3d4c758e222b0cc156601f94078e5a90ef65^{tree})" = bf32eda9cc5a185c8bc6ba7a595b228594a102cf
+          git worktree add --detach "$source_parent" b2db49104fc746e3af1fffae045edd2bee45eb9d
+          git worktree add --detach "$incoming" ef8b3d4c758e222b0cc156601f94078e5a90ef65
+          python3 -I -B -S "$source_parent/scripts/ci/checkout_source_permissions_v2.py" --root "$source_parent" --output "$evidence/source-parent-apply" --apply
+          python3 -I -B -S "$source_parent/scripts/ci/checkout_source_permissions_v2.py" --root "$source_parent" --output "$evidence/source-parent-check" --check
+          cd "$source_parent"
+          python3 -I -B -S scripts/ci/verify_checked_checkout_publications_v2.py --root "$source_parent" --head b2db49104fc746e3af1fffae045edd2bee45eb9d --baseline-root "$RUNNER_TEMP/hia-checked-checkout-c1" --output "$evidence/source-parent-original-readers"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          test -z "$(git -C "$incoming" status --porcelain --untracked-files=all)"
+          PARENTS
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/parents.exit-code"
+          cat "$hia_evidence/parents.stdout.raw" "$hia_evidence/parents.stderr.raw"
+          test "$result" -eq 0
+      - name: Record initial source permission check
+        run: |
+          set -euo pipefail
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v3"
+          set +e
+          python3 -I -B -S scripts/ci/checkout_source_permissions_v3.py --root "$GITHUB_WORKSPACE" --output "$hia_evidence/raw-check" --check > "$hia_evidence/raw-check.stdout.raw" 2> "$hia_evidence/raw-check.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/raw-check.exit-code"
+          cat "$hia_evidence/raw-check.stdout.raw" "$hia_evidence/raw-check.stderr.raw"
+          case "$result" in 0|3) ;; *) exit "$result" ;; esac
+      - name: Materialize declared eighteen source permissions
+        run: |
+          set -euo pipefail
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v3"
+          set +e
+          python3 -I -B -S scripts/ci/checkout_source_permissions_v3.py --root "$GITHUB_WORKSPACE" --output "$hia_evidence/apply" --apply > "$hia_evidence/apply.stdout.raw" 2> "$hia_evidence/apply.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/apply.exit-code"
+          cat "$hia_evidence/apply.stdout.raw" "$hia_evidence/apply.stderr.raw"
+          test "$result" -eq 0
+      - name: Verify materialized source permissions
+        run: |
+          set -euo pipefail
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v3"
+          set +e
+          python3 -I -B -S scripts/ci/checkout_source_permissions_v3.py --root "$GITHUB_WORKSPACE" --output "$hia_evidence/materialized-check" --check > "$hia_evidence/materialized-check.stdout.raw" 2> "$hia_evidence/materialized-check.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/materialized-check.exit-code"
+          cat "$hia_evidence/materialized-check.stdout.raw" "$hia_evidence/materialized-check.stderr.raw"
+          test "$result" -eq 0
+      - name: Run fifty-six materializer controls
+        run: |
+          set -euo pipefail
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v3"
+          export TRNM_PERMISSION_SOURCE_REPO="$GITHUB_WORKSPACE"
+          export TRNM_PERMISSION_CONTROL_ROOT="$hia_evidence/controls"
+          set +e
+          python3 -I -B -S scripts/ci/tests/test_checkout_source_permissions_v3.py > "$hia_evidence/controls.stdout.raw" 2> "$hia_evidence/controls.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/controls.exit-code"
+          cat "$hia_evidence/controls.stdout.raw" "$hia_evidence/controls.stderr.raw"
+          test "$result" -eq 0
+          set +e
+          python3 -I -B -S > "$hia_evidence/controls-report-check.stdout.raw" 2> "$hia_evidence/controls-report-check.stderr.raw" <<'CONTROL_REPORT'
+          import json, os
+          from pathlib import Path
+          report = json.loads((Path(os.environ["TRNM_PERMISSION_CONTROL_ROOT"]) / "report.json").read_text())
+          expected = {"tests_run": 56, "failures": 0, "errors": 0, "skipped": 0}
+          assert report["status"] == "PASS", report["status"]
+          for name, count in expected.items():
+              assert type(report[name]) is int and report[name] == count, (name, report[name])
+          print(json.dumps({"status": "PASS_EXACT_56_CONTROLS_WITH_NO_SKIPS", **expected}, sort_keys=True))
+          CONTROL_REPORT
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/controls-report-check.exit-code"
+          cat "$hia_evidence/controls-report-check.stdout.raw" "$hia_evidence/controls-report-check.stderr.raw"
+          test "$result" -eq 0
+      - name: Run twelve source-loader and DAG controls
+        run: |
+          set -euo pipefail
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v3"
+          export TRNM_PUBLICATION_CONTROL_ROOT="$hia_evidence/reader-controls"
+          set +e
+          python3 -I -B -S scripts/ci/tests/test_verify_checked_checkout_publications_v3.py > "$hia_evidence/reader-controls.stdout.raw" 2> "$hia_evidence/reader-controls.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/reader-controls.exit-code"
+          cat "$hia_evidence/reader-controls.stdout.raw" "$hia_evidence/reader-controls.stderr.raw"
+          test "$result" -eq 0
+          set +e
+          python3 -I -B -S > "$hia_evidence/reader-report-check.stdout.raw" 2> "$hia_evidence/reader-report-check.stderr.raw" <<'READER_CONTROLS'
+          import json, os
+          from pathlib import Path
+          report = json.loads((Path(os.environ["TRNM_PUBLICATION_CONTROL_ROOT"]) / "report.json").read_text())
+          expected = {"tests_run": 12, "failures": 0, "errors": 0, "skipped": 0}
+          assert report["status"] == "PASS", report
+          for name, value in expected.items():
+              assert type(report[name]) is int and report[name] == value, (name, report[name])
+          print(json.dumps({"status": "PASS_EXACT_12_READER_CONTROLS", **expected}, sort_keys=True))
+          READER_CONTROLS
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/reader-report-check.exit-code"
+          cat "$hia_evidence/reader-report-check.stdout.raw" "$hia_evidence/reader-report-check.stderr.raw"
+          test "$result" -eq 0
+      - name: Verify the seven current publication groups and Profile
+        run: |
+          set -euo pipefail
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v3"
+          set +e
+          python3 -I -B -S scripts/ci/verify_checked_checkout_publications_v3.py --root "$GITHUB_WORKSPACE" --head "$GITHUB_SHA" --baseline-root "$RUNNER_TEMP/hia-checked-checkout-c1" --source-parent-root "$RUNNER_TEMP/hia-checked-checkout-source-parent" --incoming-root "$RUNNER_TEMP/hia-checked-checkout-incoming" --output "$hia_evidence/current-readers" > "$hia_evidence/current-readers.stdout.raw" 2> "$hia_evidence/current-readers.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/current-readers.exit-code"
+          cat "$hia_evidence/current-readers.stdout.raw" "$hia_evidence/current-readers.stderr.raw"
+          test "$result" -eq 0
+      - name: Confirm committed source remains clean
+        run: |
+          set -euo pipefail
+          hia_evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v3"
+          set +e
+          bash -euo pipefail > "$hia_evidence/final-source.stdout.raw" 2> "$hia_evidence/final-source.stderr.raw" <<'SOURCE'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=all)"
+          old="$RUNNER_TEMP/hia-checked-checkout-c1"
+          test "$(git -C "$old" rev-parse HEAD)" = bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48
+          test -z "$(git -C "$old" status --porcelain --untracked-files=all)"
+          test "$(git -C "$RUNNER_TEMP/hia-checked-checkout-source-parent" rev-parse HEAD)" = b2db49104fc746e3af1fffae045edd2bee45eb9d
+          test "$(git -C "$RUNNER_TEMP/hia-checked-checkout-incoming" rev-parse HEAD)" = ef8b3d4c758e222b0cc156601f94078e5a90ef65
+          test -z "$(git -C "$RUNNER_TEMP/hia-checked-checkout-source-parent" status --porcelain --untracked-files=all)"
+          test -z "$(git -C "$RUNNER_TEMP/hia-checked-checkout-incoming" status --porcelain --untracked-files=all)"
+          SOURCE
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$hia_evidence/final-source.exit-code"
+          cat "$hia_evidence/final-source.stdout.raw" "$hia_evidence/final-source.stderr.raw"
+          test "$result" -eq 0
+      - name: Retain original raw results and failure evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: checked-checkout-modes-v3-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/*.raw
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/*.exit-code
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/raw-check/**
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/apply/**
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/materialized-check/**
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/controls/report.json
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/controls/*/result-*/*.json
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/controls/*/result-*/*.jsonl
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/controls/*/signal-result/*.json
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/controls/*/signal-result/*.jsonl
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/controls/*/call-*.stdout
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/controls/*/call-*.stderr
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/current-readers/**
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/reader-controls/report.json
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/baseline-apply/**
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/baseline-check/**
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/baseline-original-readers/**
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/source-parent-apply/**
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/source-parent-check/**
+            ${{ runner.temp }}/hia-checked-checkout-modes-v3/source-parent-original-readers/**
+          if-no-files-found: error
+          retention-days: 7

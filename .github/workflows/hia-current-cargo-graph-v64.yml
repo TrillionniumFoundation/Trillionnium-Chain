@@ -1,0 +1,241 @@
+name: HIA V64 genuine merged Cargo metadata
+on:
+  workflow_dispatch:
+    inputs:
+      head_sha:
+        description: Exact committed merged source head on the selected feature branch
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  exact-metadata:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.repository_id == '1323087357' && startsWith(github.ref, 'refs/heads/feature/chain-hia-') && inputs.head_sha == github.sha
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: X64
+          - runner: ubuntu-24.04-arm
+            arch: ARM64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      EXPECTED_RUNNER_ARCH: ${{ matrix.arch }}
+      HIA_DIAGNOSTIC_HEAD: ${{ inputs.head_sha }}
+      RUSTUP_TOOLCHAIN: "1.95.0"
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      GIT_TERMINAL_PROMPT: "0"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.head_sha }}
+          fetch-depth: 0
+          sparse-checkout: |
+            .github/workflow-history/current-cargo-v62/scripts/ci
+            .github/workflows
+            config/hia
+            config/pon
+            config/systemd
+            docs/development
+            hia/platform/bench_packed_v1
+            hia/platform/executor_profile_arm_source_v1
+            hia/platform/executor_profile_native_v1
+            hia/platform/executor_profile_source_v1
+            hia/platform/executor_schedule_arm_source_v1
+            hia/platform/executor_schedule_native_v1
+            hia/platform/executor_schedule_source_v1
+            hia/platform/mempool_durable_batch_v1
+            hia/platform/mempool_durable_node_v1
+            hia/platform/mempool_terminal_gc_v1
+            hia/platform/node_init_guard_validation_v1
+            hia/platform/node_init_path_validation_v1
+            hia/platform/node_init_schema_validation_v1
+            hia/platform/node_integrated_source_v4
+            hia/platform/node_integrated_source_v5
+            hia/platform/node_merged_snapshot_v1
+            hia/platform/release_unsigned_current_graph_v7
+            hia/platform/worker_proc_children_callable_v1
+            hia/platform/worker_proc_children_consumer_v1
+            hia/platform/worker_proc_children_merged_profile_source_v1
+            hia/platform/worker_proc_children_merged_profile_v1
+            hia/platform/worker_proc_children_profile_source_v1
+            hia/platform/worker_proc_children_profile_v1
+            hia/platform/worker_proc_identity_callable_v1
+            hia/platform/worker_proc_identity_consumer_v1
+            hia/qualification/bench-oracle-artifacts-20261228-8497
+            hia/qualification/bootstrap-dependency-admission-20261228-8497
+            hia/qualification/current-cargo-graph-v49
+            hia/qualification/current-cargo-graph-v50
+            hia/qualification/current-cargo-graph-v51
+            hia/qualification/current-cargo-graph-v52
+            hia/qualification/current-cargo-graph-v53
+            hia/qualification/current-cargo-graph-v54
+            hia/qualification/current-cargo-graph-v55
+            hia/qualification/current-cargo-graph-v56
+            hia/qualification/current-cargo-graph-v57-bpro-inert-20261224
+            hia/qualification/current-cargo-graph-v58
+            hia/qualification/current-cargo-graph-v60
+            hia/qualification/current-cargo-graph-v61
+            hia/qualification/current-cargo-graph-v62
+            hia/qualification/current-cargo-graph-v63
+            hia/qualification/current-cargo-graph-v64
+            hia/qualification/worker-proc-children-callable-20261228-8497
+            hia/src/bench
+            hia/src/codec
+            hia/src/executor
+            hia/src/math
+            hia/src/worker_agent
+            hia/tests
+            hia/tools
+            scripts/ci
+            tests/fuzz
+            trillionnium
+          persist-credentials: false
+      - name: Bind actual merged head and preserve original preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 022
+          test "$(git rev-parse HEAD)" = "$HIA_DIAGNOSTIC_HEAD"
+          git switch --create feature/chain-hia-v64-metadata-check "$HIA_DIAGNOSTIC_HEAD"
+          mkdir -p "$RUNNER_TEMP/hia-v64-results"
+          set +e
+          bash scripts/project-preflight.sh > "$RUNNER_TEMP/hia-v64-results/preflight.stdout.raw" 2> "$RUNNER_TEMP/hia-v64-results/preflight.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$RUNNER_TEMP/hia-v64-results/preflight.exit-code"
+          test "$result" -eq 0
+      - name: Materialize four independent genuine historical checkouts
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 022
+          results="$RUNNER_TEMP/hia-v64-results"
+          exec > >(tee "$results/historical-checkouts.stdout.raw") 2> >(tee "$results/historical-checkouts.stderr.raw" >&2)
+          trap 'result=$?; printf "%s\n" "$result" > "$results/historical-checkouts.exit-code"' EXIT
+          while read -r role pin tree; do
+            git -c credential.helper= -c http.extraHeader= fetch --no-tags --filter=blob:none origin "$pin"
+            test "$(git rev-parse FETCH_HEAD)" = "$pin"
+            test "$(git rev-parse "$pin^{tree}")" = "$tree"
+            historical="$RUNNER_TEMP/hia-v64-history-$role"
+            test ! -e "$historical"
+            git worktree add --detach --no-checkout "$historical" "$pin"
+            git -C "$historical" sparse-checkout set --cone '.github/workflow-history/current-cargo-v62/scripts/ci' '.github/workflows' 'config/hia' 'config/pon' 'config/systemd' 'docs/development' 'hia/platform/bench_packed_v1' 'hia/platform/executor_profile_arm_source_v1' 'hia/platform/executor_profile_native_v1' 'hia/platform/executor_profile_source_v1' 'hia/platform/executor_schedule_arm_source_v1' 'hia/platform/executor_schedule_native_v1' 'hia/platform/executor_schedule_source_v1' 'hia/platform/mempool_durable_batch_v1' 'hia/platform/mempool_durable_node_v1' 'hia/platform/mempool_terminal_gc_v1' 'hia/platform/node_init_guard_validation_v1' 'hia/platform/node_init_path_validation_v1' 'hia/platform/node_init_schema_validation_v1' 'hia/platform/node_integrated_source_v4' 'hia/platform/node_integrated_source_v5' 'hia/platform/node_merged_snapshot_v1' 'hia/platform/release_unsigned_current_graph_v7' 'hia/platform/worker_proc_children_callable_v1' 'hia/platform/worker_proc_children_consumer_v1' 'hia/platform/worker_proc_children_merged_profile_source_v1' 'hia/platform/worker_proc_children_merged_profile_v1' 'hia/platform/worker_proc_children_profile_source_v1' 'hia/platform/worker_proc_children_profile_v1' 'hia/platform/worker_proc_identity_callable_v1' 'hia/platform/worker_proc_identity_consumer_v1' 'hia/qualification/bench-oracle-artifacts-20261228-8497' 'hia/qualification/bootstrap-dependency-admission-20261228-8497' 'hia/qualification/current-cargo-graph-v49' 'hia/qualification/current-cargo-graph-v50' 'hia/qualification/current-cargo-graph-v51' 'hia/qualification/current-cargo-graph-v52' 'hia/qualification/current-cargo-graph-v53' 'hia/qualification/current-cargo-graph-v54' 'hia/qualification/current-cargo-graph-v55' 'hia/qualification/current-cargo-graph-v56' 'hia/qualification/current-cargo-graph-v57-bpro-inert-20261224' 'hia/qualification/current-cargo-graph-v58' 'hia/qualification/current-cargo-graph-v60' 'hia/qualification/current-cargo-graph-v61' 'hia/qualification/current-cargo-graph-v62' 'hia/qualification/current-cargo-graph-v63' 'hia/qualification/current-cargo-graph-v64' 'hia/qualification/worker-proc-children-callable-20261228-8497' 'hia/src/bench' 'hia/src/codec' 'hia/src/executor' 'hia/src/math' 'hia/src/worker_agent' 'hia/tests' 'hia/tools' 'scripts/ci' 'tests/fuzz' 'trillionnium'
+            git -C "$historical" -c credential.helper= -c http.extraHeader= checkout --detach "$pin"
+            test "$(git -C "$historical" rev-parse HEAD)" = "$pin"
+            test "$(git -C "$historical" rev-parse HEAD^{tree})" = "$tree"
+            test -z "$(git -C "$historical" status --porcelain=v1 --untracked-files=all)"
+            if test "$role" != phase2; then
+              git merge-base --is-ancestor "$pin" "$HIA_DIAGNOSTIC_HEAD"
+            fi
+          done <<'HISTORICAL'
+          baseline bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48 7dcbaee45bb3e432ceb4c96816874d952a24fba4
+          source_parent b2db49104fc746e3af1fffae045edd2bee45eb9d 64163625ddc886cb2c3fd95b36838887ec7174d2
+          incoming ef8b3d4c758e222b0cc156601f94078e5a90ef65 bf32eda9cc5a185c8bc6ba7a595b228594a102cf
+          phase2 56eb81595334cead1980e5efc7a1370cd2175728 1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6
+          HISTORICAL
+          printf 'HIA_V64_BASELINE_ROOT=%s\n' "$RUNNER_TEMP/hia-v64-history-baseline" >> "$GITHUB_ENV"
+          printf 'HIA_V64_SOURCE_PARENT_ROOT=%s\n' "$RUNNER_TEMP/hia-v64-history-source_parent" >> "$GITHUB_ENV"
+          printf 'HIA_V64_INCOMING_ROOT=%s\n' "$RUNNER_TEMP/hia-v64-history-incoming" >> "$GITHUB_ENV"
+          printf 'HIA_V64_PHASE2_ROOT=%s\n' "$RUNNER_TEMP/hia-v64-history-phase2" >> "$GITHUB_ENV"
+      - name: Prepare exact Rust and original official locked archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 022
+          results="$RUNNER_TEMP/hia-v64-results"
+          exec > >(tee "$results/metadata-tools.stdout.raw") 2> >(tee "$results/metadata-tools.stderr.raw" >&2)
+          trap 'result=$?; printf "%s\n" "$result" > "$results/metadata-tools.exit-code"' EXIT
+          test "$RUNNER_OS/$RUNNER_ARCH" = "Linux/$EXPECTED_RUNNER_ARCH"
+          case "$RUNNER_ARCH" in
+            X64) test "$(uname -sm)" = "Linux x86_64" ;;
+            ARM64) test "$(uname -sm)" = "Linux aarch64" ;;
+            *) exit 1 ;;
+          esac
+          rustup toolchain install 1.95.0 --profile minimal
+          hia_metadata_bin="$(dirname "$(rustup which --toolchain 1.95.0 cargo)")"
+          test -x "$hia_metadata_bin/cargo"
+          test -x "$hia_metadata_bin/rustc"
+          printf '%s\n' "$hia_metadata_bin" >> "$GITHUB_PATH"
+          mkdir -p "$RUNNER_TEMP/hia-v64-cargo"
+          export CARGO_HOME="$RUNNER_TEMP/hia-v64-cargo"
+          for source in "$GITHUB_WORKSPACE" "$HIA_V64_BASELINE_ROOT" "$HIA_V64_SOURCE_PARENT_ROOT" "$HIA_V64_INCOMING_ROOT" "$HIA_V64_PHASE2_ROOT"; do
+            cargo +1.95.0 fetch --locked --manifest-path "$source/trillionnium/Cargo.toml"
+            cargo +1.95.0 fetch --locked --manifest-path "$source/tests/fuzz/Cargo.toml"
+          done
+          printf 'HIA_V64_CARGO_HOME=%s\n' "$CARGO_HOME" >> "$GITHUB_ENV"
+      - name: Verify complete merged graphs and three unchanged historical readers
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CARGO_HOME="$HIA_V64_CARGO_HOME" CARGO_NET_OFFLINE=true GIT_NO_LAZY_FETCH=1
+          results="$RUNNER_TEMP/hia-v64-results"
+          set +e
+          python3 -B -S scripts/ci/hia_exact_ci_graph_v64.py --mode local \
+            --root "$GITHUB_WORKSPACE" --head "$HIA_DIAGNOSTIC_HEAD" \
+            --baseline-root "$HIA_V64_BASELINE_ROOT" --source-parent-root "$HIA_V64_SOURCE_PARENT_ROOT" \
+            --incoming-root "$HIA_V64_INCOMING_ROOT" --phase2-root "$HIA_V64_PHASE2_ROOT" \
+            --cargo-home "$CARGO_HOME" --output "$results/exact" \
+            > "$results/exact.stdout.raw" 2> "$results/exact.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$results/exact.exit-code"
+          cat "$results/exact.stdout.raw" "$results/exact.stderr.raw"
+          test "$result" -eq 0
+      - name: Execute source and refusal controls with retained raw command evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CARGO_HOME="$HIA_V64_CARGO_HOME" CARGO_NET_OFFLINE=true GIT_NO_LAZY_FETCH=1
+          export PYTHONPATH="$GITHUB_WORKSPACE/scripts/ci"
+          results="$RUNNER_TEMP/hia-v64-results"
+          export HIA_V64_RETAINED_CAPTURE="$results/exact/historical/source_parent/original/report.json.commands"
+          run() {
+            label="$1"
+            shift
+            set +e
+            "$@" > "$results/$label.stdout.raw" 2> "$results/$label.stderr.raw"
+            result=$?
+            set -e
+            printf '%s\n' "$result" > "$results/$label.exit-code"
+            cat "$results/$label.stdout.raw" "$results/$label.stderr.raw"
+            test "$result" -eq 0
+          }
+          run controls python3 -B -S - "$results/controls.json" <<'PY'
+          import json, pathlib, sys, unittest
+          suite = unittest.defaultTestLoader.loadTestsFromNames([
+              "test_hia_genuine_graph_domains_v64",
+              "test_hia_exact_ci_graph_v64",
+              "test_hia_exact_ci_inputs_v64",
+          ])
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          report = {"status": "PASS" if result.wasSuccessful() and result.testsRun == 38 and not result.skipped else "FAIL",
+                    "tests": result.testsRun, "failures": len(result.failures), "errors": len(result.errors),
+                    "skipped": len(result.skipped), "native_execution_qualified": False}
+          pathlib.Path(sys.argv[1]).write_text(json.dumps(report, sort_keys=True, indent=2) + "\n")
+          if report["status"] != "PASS":
+              raise SystemExit(1)
+          PY
+          run original-identity python3 -B -S -m unittest test_hia_exact_ci_graph_v42.MetadataIdentityRows -v
+      - name: Preserve all genuine source roots
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$RUNNER_TEMP/hia-v64-results"
+          exec > >(tee "$results/final-git.stdout.raw") 2> >(tee "$results/final-git.stderr.raw" >&2)
+          trap 'result=$?; printf "%s\n" "$result" > "$results/final-git.exit-code"' EXIT
+          test "$(git rev-parse HEAD)" = "$HIA_DIAGNOSTIC_HEAD"
+          for source in "$GITHUB_WORKSPACE" "$HIA_V64_BASELINE_ROOT" "$HIA_V64_SOURCE_PARENT_ROOT" "$HIA_V64_INCOMING_ROOT" "$HIA_V64_PHASE2_ROOT"; do
+            test -z "$(git -C "$source" status --porcelain=v1 --untracked-files=all)"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hia-v64-merged-metadata-${{ matrix.arch }}-${{ env.HIA_DIAGNOSTIC_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-v64-results/
+          if-no-files-found: error
+          retention-days: 7

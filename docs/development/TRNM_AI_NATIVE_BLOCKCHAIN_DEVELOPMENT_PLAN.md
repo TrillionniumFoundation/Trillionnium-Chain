@@ -22552,3 +22552,31 @@ The initialization/TCP successor retains the original 64-command protocol and al
 The merged ARM source closure retains every declared incoming addition. Its new controls reject removed original inputs, removed additions and undeclared inputs. The current publication explicitly leaves proc_children_arm_implementation_qualified false until an actual ARM implementation is qualified.
 
 These source interfaces require fresh merged-source publications before current Worker, ARM and Node execution can be accepted. Generation graphs and checkout-mode authorities must bind those actual products. Existing full-chain migration and retirement gates continue to govern acceptance.
+
+### Merged V64 graph and generation consumers
+
+The merged runtime source interface is committed at
+9b7eebdf9379cfcf91c373fa646b53bc9ac283d3. Its committed four-root
+source relation, 83 finite source/interface controls, 30-member workspace
+metadata, and default Worker all-targets strict Clippy passed. The separate
+frozen b2db49104fc746e3af1fffae045edd2bee45eb9d durable Node qualification
+completed all 37 original commands with its original 7200/2400-second
+budgets and unchanged sources. That result remains attached to its own head.
+
+This batch adds 24 successor source files: ten complete V64 graph files,
+eight generation consumer files, and six checkout-mode files. The V64 graph
+keeps genuine C1, source-parent, incoming, and phase-2 roots distinct.
+Generation admission preserves all 31 feature contexts, twelve metadata
+test methods, sixteen actual metadata command obligations, and the original
+execution helpers and budgets. Checkout mode v3 retains all 18 inherited
+permission exceptions, ten publication authorities, and 56 filesystem
+control methods.
+
+The finite source checks cover 38 graph controls, 20 generation admission
+controls, and twelve publication-reader controls. The new graph authority
+and ten-authority permission manifest remain explicitly unfrozen pending
+fresh merged native publications and complete graph observations. The
+56 filesystem controls, complete generation execution, and hosted execution
+remain required. Witness and unsigned-release successor entrypoints are
+being integrated separately; no global rewrite or Rust-retirement gate is
+closed by this source-only batch.

@@ -1,0 +1,411 @@
+name: HIA current V64 complete generation combinations with G47 recovery digests
+"on":
+  workflow_dispatch:
+    inputs:
+      head:
+        description: Actual immutable merged head; must equal the selected workflow revision
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: generation-current-consumers-v64-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  current-complete-generation-v64:
+    if: github.event_name == 'workflow_dispatch' && github.repository_id == '1323087357' && github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && inputs.head == github.sha && startsWith(github.ref, 'refs/heads/feature/chain-hia-')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: part-a
+            short: a
+          - group: part-b
+            short: b
+          - group: part-c
+            short: c
+          - group: part-d
+            short: d
+          - group: part-e
+            short: e
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_HEAD: ${{ github.sha }}
+      CONTEXT_GROUP: ${{ matrix.group }}
+      GROUP_SHORT: ${{ matrix.short }}
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      GIT_NO_LAZY_FETCH: "1"
+      GIT_TERMINAL_PROMPT: "0"
+    steps:
+      - name: Bind fresh runtime and evidence directories
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          {
+            printf 'EVIDENCE=/tmp/gc64-%s-%s-%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GROUP_SHORT"
+            printf 'INPUT_RUNTIME=%s/generation-current-consumers-v64-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_ENV"
+          evidence="/tmp/gc64-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GROUP_SHORT"
+          mkdir -m 700 "$evidence"
+          printf '%s\n' "exact_head=$EXPECTED_HEAD" "run_id=$GITHUB_RUN_ID" "run_attempt=$GITHUB_RUN_ATTEMPT" "group=$CONTEXT_GROUP" > "$evidence/trigger.txt"
+      - name: Checkout exact current native producer source scope
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.githooks/
+            /.github/
+            /.cargo/
+            /config/
+            /scripts/
+            /tests/
+            /trillionnium/
+            /formal/pon-nakamoto-v1/vectors/
+            /formal/pon-nakamoto-v1/q4_reference_go/q4-reference-development-vector.json
+            /docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md
+            /evidence/pon-learning-outcome-composition-20261111/CHECKOUT_VISIBILITY_ARCHIVE.json
+            /hia/
+            !/hia/qualification/
+            /hia/qualification/compiler-binding.json
+            /hia/qualification/compiler-cold.json
+            /hia/qualification/compiler-cold-full.json.xz
+            /hia/qualification/bench-oracle-artifacts-20261228-8497/
+            /hia/qualification/bootstrap-dependency-admission-20261228-8497/
+            /hia/qualification/current-cargo-graph-v49/
+            /hia/qualification/current-cargo-graph-v50/
+            /hia/qualification/current-cargo-graph-v51/
+            /hia/qualification/current-cargo-graph-v52/
+            /hia/qualification/current-cargo-graph-v53/
+            /hia/qualification/current-cargo-graph-v54/
+            /hia/qualification/current-cargo-graph-v55/
+            /hia/qualification/current-cargo-graph-v56/
+            /hia/qualification/current-cargo-graph-v57-bpro-inert-20261224/
+            /hia/qualification/current-cargo-graph-v58/
+            /hia/qualification/current-cargo-graph-v60/
+            /hia/qualification/current-cargo-graph-v61/
+            /hia/qualification/current-cargo-graph-v62/
+            /hia/qualification/current-cargo-graph-v63/
+            /hia/qualification/current-cargo-graph-v64/
+            /hia/qualification/worker-proc-children-callable-20261228-8497/
+      - name: Bind exact producer to the authorized local development branch
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          producer_tree="$(git rev-parse 'HEAD^{tree}')"
+          git switch --create feature/chain-hia-generation-v64-ci "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$producer_tree"
+          test -z "$(git status --porcelain)"
+          bash scripts/project-preflight.sh --dev
+      - name: Checkout genuine pinned Hepta compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples/hia_bootstrap
+            docs
+      - name: Establish the four genuine historical roots and current source permissions
+        run: |
+          set -euo pipefail
+          umask 022
+          history_evidence="${EVIDENCE:-$RUNNER_TEMP/gc64-join-history-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT}/historical-roots"
+          test ! -e "$history_evidence"
+          mkdir -p "$history_evidence"
+          set +e
+          bash -euo pipefail > "$history_evidence/stdout.raw" 2> "$history_evidence/stderr.raw" <<'HISTORY'
+          umask 022
+          evidence="${EVIDENCE:-$RUNNER_TEMP/gc64-join-history-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT}/historical-roots"
+          command -v git
+          git --version
+          test "$(git --no-replace-objects --no-lazy-fetch rev-parse --verify HEAD^{commit})" = "$EXPECTED_HEAD"
+          for pin in bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48 b2db49104fc746e3af1fffae045edd2bee45eb9d ef8b3d4c758e222b0cc156601f94078e5a90ef65 56eb81595334cead1980e5efc7a1370cd2175728; do
+            git merge-base --is-ancestor "$pin" "$EXPECTED_HEAD"
+          done
+          c1="$GITHUB_WORKSPACE/hia-history-c1"
+          source_parent="$GITHUB_WORKSPACE/hia-history-source-parent"
+          incoming="$GITHUB_WORKSPACE/hia-history-incoming"
+          phase2="$GITHUB_WORKSPACE/hia-history-phase2"
+          for root in "$c1" "$source_parent" "$incoming" "$phase2"; do test ! -e "$root"; done
+          git worktree add --detach "$c1" bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48
+          git worktree add --detach "$source_parent" b2db49104fc746e3af1fffae045edd2bee45eb9d
+          git worktree add --detach "$incoming" ef8b3d4c758e222b0cc156601f94078e5a90ef65
+          git worktree add --detach "$phase2" 56eb81595334cead1980e5efc7a1370cd2175728
+          test "$(git -C "$c1" rev-parse HEAD^{tree})" = 7dcbaee45bb3e432ceb4c96816874d952a24fba4
+          test "$(git -C "$source_parent" rev-parse HEAD^{tree})" = 64163625ddc886cb2c3fd95b36838887ec7174d2
+          test "$(git -C "$incoming" rev-parse HEAD^{tree})" = bf32eda9cc5a185c8bc6ba7a595b228594a102cf
+          test "$(git -C "$phase2" rev-parse HEAD^{tree})" = 1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6
+          python3 -I -B -S "$c1/scripts/ci/checkout_source_permissions_v1.py" --root "$c1" --output "$evidence/c1-modes" --apply
+          python3 -I -B -S "$source_parent/scripts/ci/checkout_source_permissions_v2.py" --root "$source_parent" --output "$evidence/source-parent-modes" --apply
+          python3 -I -B -S scripts/ci/checkout_source_permissions_v3.py --root "$PWD" --output "$evidence/current-modes" --apply
+          python3 -I -B -S scripts/ci/checkout_source_permissions_v3.py --root "$PWD" --output "$evidence/current-mode-check" --check
+          python3 -I -B -S scripts/ci/verify_checked_checkout_publications_v3.py --root "$PWD" --head "$EXPECTED_HEAD" \
+            --baseline-root "$c1" --source-parent-root "$source_parent" --incoming-root "$incoming" --output "$evidence/current-publications"
+          HISTORY
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$history_evidence/exit-code"
+          cat "$history_evidence/stdout.raw" "$history_evidence/stderr.raw"
+          test "$result" -eq 0
+          {
+            printf 'TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT=%s/hia-history-c1\n' "$GITHUB_WORKSPACE"
+            printf 'TRNM_HIA_CURRENT_GRAPH_SOURCE_PARENT_ROOT=%s/hia-history-source-parent\n' "$GITHUB_WORKSPACE"
+            printf 'TRNM_HIA_CURRENT_GRAPH_INCOMING_ROOT=%s/hia-history-incoming\n' "$GITHUB_WORKSPACE"
+            printf 'TRNM_HIA_CURRENT_GRAPH_PHASE2_ROOT=%s/hia-history-phase2\n' "$GITHUB_WORKSPACE"
+          } >> "$GITHUB_ENV"
+      - name: Admit explicit current and historical source coverage
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_execution_scope_v64.py --expected-head "$EXPECTED_HEAD" \
+            --baseline-root "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" \
+            --source-parent-root "$TRNM_HIA_CURRENT_GRAPH_SOURCE_PARENT_ROOT" \
+            --incoming-root "$TRNM_HIA_CURRENT_GRAPH_INCOMING_ROOT" \
+            --phase2-root "$TRNM_HIA_CURRENT_GRAPH_PHASE2_ROOT" \
+            --phase before --output "$EVIDENCE/source-scope-before.json"
+      - name: Prepare complete V64 inputs and exact compiler fixed point
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_v64.py prepare \
+            --baseline-root "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" \
+            --source-parent-root "$TRNM_HIA_CURRENT_GRAPH_SOURCE_PARENT_ROOT" \
+            --incoming-root "$TRNM_HIA_CURRENT_GRAPH_INCOMING_ROOT" \
+            --phase2-root "$TRNM_HIA_CURRENT_GRAPH_PHASE2_ROOT" \
+            --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
+            --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
+            --inputs "$INPUT_RUNTIME"
+      - name: Verify canonical Python entry and argument preservation
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/test_hia_exact_ci_python.py -v > "$EVIDENCE/canonical-python-controls.stdout.raw" 2> "$EVIDENCE/canonical-python-controls.stderr.raw"
+      - name: Execute the exact complete library group with every selected object
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/run_generation_current_consumers_v64.py \
+            --baseline-root "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" \
+            --source-parent-root "$TRNM_HIA_CURRENT_GRAPH_SOURCE_PARENT_ROOT" \
+            --incoming-root "$TRNM_HIA_CURRENT_GRAPH_INCOMING_ROOT" \
+            --phase2-root "$TRNM_HIA_CURRENT_GRAPH_PHASE2_ROOT" \
+            --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
+            --output "$EVIDENCE/current" --group "$CONTEXT_GROUP"
+      - name: Recheck explicit current and historical source coverage
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_execution_scope_v64.py --expected-head "$EXPECTED_HEAD" \
+            --baseline-root "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" \
+            --source-parent-root "$TRNM_HIA_CURRENT_GRAPH_SOURCE_PARENT_ROOT" \
+            --incoming-root "$TRNM_HIA_CURRENT_GRAPH_INCOMING_ROOT" \
+            --phase2-root "$TRNM_HIA_CURRENT_GRAPH_PHASE2_ROOT" \
+            --phase after --output "$EVIDENCE/source-scope-after.json"
+      - name: Package every retained success and failure observation
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          if test -f chain/scripts/ci/hia_exact_ci_inputs_v64.py; then
+            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v64.py archive --output "$EVIDENCE"
+          else
+            python3 -B - <<'PY'
+          import hashlib, os, pathlib, tarfile
+          root = pathlib.Path(os.environ['EVIDENCE'])
+          root.mkdir(parents=True, exist_ok=True)
+          (root / 'checkout-failure.txt').write_text('Exact producer checkout was unavailable; no V64 native qualification was performed.\n')
+          archive = pathlib.Path(str(root) + '.tar.gz')
+          with tarfile.open(archive, 'w:gz') as output:
+              output.add(root, arcname=root.name)
+          digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+          pathlib.Path(str(archive) + '.sha256').write_text(digest + '  ' + archive.name + '\n')
+          PY
+          fi
+      - name: Retain all current generation execution and independent readback evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: generation-current-consumers-v64-${{ matrix.group }}-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.EVIDENCE }}.tar.gz
+            ${{ env.EVIDENCE }}.tar.gz.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+  current-complete-generation-v64-join:
+    needs: current-complete-generation-v64
+    if: always() && github.event_name == 'workflow_dispatch' && github.repository_id == '1323087357' && github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && inputs.head == github.sha && startsWith(github.ref, 'refs/heads/feature/chain-hia-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_HEAD: ${{ github.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      GIT_NO_LAZY_FETCH: "1"
+      GIT_TERMINAL_PROMPT: "0"
+      EXECUTION_GROUPS_RESULT: ${{ needs.current-complete-generation-v64.result }}
+    steps:
+      - name: Checkout exact current native producer source scope
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.githooks/
+            /.github/
+            /.cargo/
+            /config/
+            /scripts/
+            /tests/
+            /trillionnium/
+            /formal/pon-nakamoto-v1/vectors/
+            /formal/pon-nakamoto-v1/q4_reference_go/q4-reference-development-vector.json
+            /docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md
+            /evidence/pon-learning-outcome-composition-20261111/CHECKOUT_VISIBILITY_ARCHIVE.json
+            /hia/
+            !/hia/qualification/
+            /hia/qualification/compiler-binding.json
+            /hia/qualification/compiler-cold.json
+            /hia/qualification/compiler-cold-full.json.xz
+            /hia/qualification/bench-oracle-artifacts-20261228-8497/
+            /hia/qualification/bootstrap-dependency-admission-20261228-8497/
+            /hia/qualification/current-cargo-graph-v49/
+            /hia/qualification/current-cargo-graph-v50/
+            /hia/qualification/current-cargo-graph-v51/
+            /hia/qualification/current-cargo-graph-v52/
+            /hia/qualification/current-cargo-graph-v53/
+            /hia/qualification/current-cargo-graph-v54/
+            /hia/qualification/current-cargo-graph-v55/
+            /hia/qualification/current-cargo-graph-v56/
+            /hia/qualification/current-cargo-graph-v57-bpro-inert-20261224/
+            /hia/qualification/current-cargo-graph-v58/
+            /hia/qualification/current-cargo-graph-v60/
+            /hia/qualification/current-cargo-graph-v61/
+            /hia/qualification/current-cargo-graph-v62/
+            /hia/qualification/current-cargo-graph-v63/
+            /hia/qualification/current-cargo-graph-v64/
+            /hia/qualification/worker-proc-children-callable-20261228-8497/
+      - name: Bind exact producer to the authorized local development branch
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          producer_tree="$(git rev-parse 'HEAD^{tree}')"
+          git switch --create feature/chain-hia-generation-v64-ci "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$producer_tree"
+          test -z "$(git status --porcelain)"
+          bash scripts/project-preflight.sh --dev
+      - name: Establish the four genuine historical roots and current source permissions
+        run: |
+          set -euo pipefail
+          umask 022
+          history_evidence="${EVIDENCE:-$RUNNER_TEMP/gc64-join-history-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT}/historical-roots"
+          test ! -e "$history_evidence"
+          mkdir -p "$history_evidence"
+          set +e
+          bash -euo pipefail > "$history_evidence/stdout.raw" 2> "$history_evidence/stderr.raw" <<'HISTORY'
+          umask 022
+          evidence="${EVIDENCE:-$RUNNER_TEMP/gc64-join-history-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT}/historical-roots"
+          command -v git
+          git --version
+          test "$(git --no-replace-objects --no-lazy-fetch rev-parse --verify HEAD^{commit})" = "$EXPECTED_HEAD"
+          for pin in bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48 b2db49104fc746e3af1fffae045edd2bee45eb9d ef8b3d4c758e222b0cc156601f94078e5a90ef65 56eb81595334cead1980e5efc7a1370cd2175728; do
+            git merge-base --is-ancestor "$pin" "$EXPECTED_HEAD"
+          done
+          c1="$GITHUB_WORKSPACE/hia-history-c1"
+          source_parent="$GITHUB_WORKSPACE/hia-history-source-parent"
+          incoming="$GITHUB_WORKSPACE/hia-history-incoming"
+          phase2="$GITHUB_WORKSPACE/hia-history-phase2"
+          for root in "$c1" "$source_parent" "$incoming" "$phase2"; do test ! -e "$root"; done
+          git worktree add --detach "$c1" bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48
+          git worktree add --detach "$source_parent" b2db49104fc746e3af1fffae045edd2bee45eb9d
+          git worktree add --detach "$incoming" ef8b3d4c758e222b0cc156601f94078e5a90ef65
+          git worktree add --detach "$phase2" 56eb81595334cead1980e5efc7a1370cd2175728
+          test "$(git -C "$c1" rev-parse HEAD^{tree})" = 7dcbaee45bb3e432ceb4c96816874d952a24fba4
+          test "$(git -C "$source_parent" rev-parse HEAD^{tree})" = 64163625ddc886cb2c3fd95b36838887ec7174d2
+          test "$(git -C "$incoming" rev-parse HEAD^{tree})" = bf32eda9cc5a185c8bc6ba7a595b228594a102cf
+          test "$(git -C "$phase2" rev-parse HEAD^{tree})" = 1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6
+          python3 -I -B -S "$c1/scripts/ci/checkout_source_permissions_v1.py" --root "$c1" --output "$evidence/c1-modes" --apply
+          python3 -I -B -S "$source_parent/scripts/ci/checkout_source_permissions_v2.py" --root "$source_parent" --output "$evidence/source-parent-modes" --apply
+          python3 -I -B -S scripts/ci/checkout_source_permissions_v3.py --root "$PWD" --output "$evidence/current-modes" --apply
+          python3 -I -B -S scripts/ci/checkout_source_permissions_v3.py --root "$PWD" --output "$evidence/current-mode-check" --check
+          python3 -I -B -S scripts/ci/verify_checked_checkout_publications_v3.py --root "$PWD" --head "$EXPECTED_HEAD" \
+            --baseline-root "$c1" --source-parent-root "$source_parent" --incoming-root "$incoming" --output "$evidence/current-publications"
+          HISTORY
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$history_evidence/exit-code"
+          cat "$history_evidence/stdout.raw" "$history_evidence/stderr.raw"
+          test "$result" -eq 0
+          {
+            printf 'TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT=%s/hia-history-c1\n' "$GITHUB_WORKSPACE"
+            printf 'TRNM_HIA_CURRENT_GRAPH_SOURCE_PARENT_ROOT=%s/hia-history-source-parent\n' "$GITHUB_WORKSPACE"
+            printf 'TRNM_HIA_CURRENT_GRAPH_INCOMING_ROOT=%s/hia-history-incoming\n' "$GITHUB_WORKSPACE"
+            printf 'TRNM_HIA_CURRENT_GRAPH_PHASE2_ROOT=%s/hia-history-phase2\n' "$GITHUB_WORKSPACE"
+          } >> "$GITHUB_ENV"
+      - name: Download all five execution groups from this workflow attempt
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: generation-current-consumers-v64-*-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: current-groups
+          merge-multiple: true
+      - name: Require raw names exact source union and retained archive ELF readbacks
+        run: |
+          set -euo pipefail
+          test "$EXECUTION_GROUPS_RESULT" = success
+          python3 -B scripts/ci/join_generation_current_consumers_v64.py \
+            --baseline-root "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" \
+            --source-parent-root "$TRNM_HIA_CURRENT_GRAPH_SOURCE_PARENT_ROOT" \
+            --incoming-root "$TRNM_HIA_CURRENT_GRAPH_INCOMING_ROOT" \
+            --phase2-root "$TRNM_HIA_CURRENT_GRAPH_PHASE2_ROOT" \
+            --part-a "$GITHUB_WORKSPACE/current-groups/gc64-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-a.tar.gz" \
+            --part-b "$GITHUB_WORKSPACE/current-groups/gc64-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-b.tar.gz" \
+            --part-c "$GITHUB_WORKSPACE/current-groups/gc64-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-c.tar.gz" \
+            --part-d "$GITHUB_WORKSPACE/current-groups/gc64-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-d.tar.gz" \
+            --part-e "$GITHUB_WORKSPACE/current-groups/gc64-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-e.tar.gz" \
+            --expected-head "$EXPECTED_HEAD" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --output "$RUNNER_TEMP/gc64-joined-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Preserve the join failure when an execution group is incomplete
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/gc64-joined-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$output"
+          printf '%s\n' "exact_head=$EXPECTED_HEAD" "groups_result=$EXECUTION_GROUPS_RESULT" > "$output/workflow-groups-status.txt"
+      - name: Retain final current coverage readback and any join refusal
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: generation-current-consumers-v64-joined-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/gc64-joined-${{ github.run_id }}-${{ github.run_attempt }}
+            ${{ runner.temp }}/gc64-join-history-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          retention-days: 14
