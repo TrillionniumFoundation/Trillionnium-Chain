@@ -3371,3 +3371,177 @@ fn growth_confirmation_packet_reads_follow_one_snapshot() {
         json!({"hot":hot,"cold":cold})
     );
 }
+
+// Exercise the real development wall-clock entry, independently of fixture
+// header time. The source and receiving stores never share a state directory.
+#[test]
+fn receiver_wall_clock_and_reopened_history_across_profiles() {
+    use std::time::{Instant, SystemTime, UNIX_EPOCH};
+
+    struct Timeline {
+        epoch: Instant,
+        events: Vec<serde_json::Value>,
+    }
+    impl Timeline {
+        fn stamp(&self) -> [u64; 3] {
+            let lo = self.epoch.elapsed().as_nanos();
+            let unix = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
+            let hi = self.epoch.elapsed().as_nanos();
+            [lo, unix.as_nanos(), hi].map(|n| u64::try_from(n).unwrap())
+        }
+        fn observed<T>(&mut self, name: &str, action: impl FnOnce(u64) -> T) -> T {
+            let before = self.stamp();
+            let seconds = crate::ingress::now().unwrap();
+            let entered = self.stamp();
+            let value = action(seconds);
+            let done = self.stamp();
+            self.events
+                .push(json!([name, before, seconds, entered, done]));
+            value
+        }
+        fn unclocked<T>(&mut self, name: &str, action: impl FnOnce() -> T) -> T {
+            let before = self.stamp();
+            let value = action();
+            let done = self.stamp();
+            self.events.push(json!([name, before, null, null, done]));
+            value
+        }
+    }
+
+    let mut timeline = Timeline {
+        epoch: Instant::now(),
+        events: Vec::new(),
+    };
+    for owner in ["legacy-v2", "authenticated-v1", "growth-v2"] {
+        let growth = owner == "growth-v2";
+        let cfg = if growth {
+            settings()
+        } else {
+            Settings::development(Some(1)).unwrap()
+        };
+        let open = |path: &std::path::Path| {
+            match owner {
+                "growth-v2" => {
+                    Node::open_with_permanent_account_growth_v2_and_workers(path, cfg.clone(), 1)
+                }
+                "authenticated-v1" => Node::open_with_authenticated_state(path, cfg.clone(), 1),
+                _ => Node::open(path, cfg.clone(), 1),
+            }
+            .unwrap()
+        };
+        let source = tempfile::tempdir().unwrap();
+        let sink = tempfile::tempdir().unwrap();
+        let mut sender = open(source.path());
+        let mut receiver = timeline.unclocked("open", || open(sink.path()));
+        let mut tip = cfg.genesis();
+        let mut queries = Vec::new();
+        for height in 1..=55_u64 {
+            // Same development timestamps as growth_receiver_fixture_packet.
+            // The two members cross opposite threshold orders at 16 and 32.
+            let logical = match height {
+                1..=15 => 1 + height,
+                16..=31 => 161 + (height - 16) * 40,
+                _ => 761 + (height - 31) * 10,
+            };
+            let txs = match height {
+                15 => vec![transfer(&cfg, 0, 1, public(100), 1000)],
+                31 => vec![transfer(&cfg, 1, 1, public(101), 1000)],
+                _ => vec![],
+            };
+            let member = txs.first().map(|tx| hash(b"tx-id", &[tx]));
+            let (bytes, id, target) = if growth {
+                let p = sender
+                    .make_growth_consensus_maintenance(tip, txs, public(3), logical, 4096)
+                    .unwrap();
+                assert_eq!(p.header.ledger.timestamp, logical);
+                let id = sender.admit_growth(&p, logical).unwrap();
+                (p.encode().unwrap(), id, p.header.ledger.target)
+            } else {
+                let p = sender.make(tip, txs, public(3), logical, 4096).unwrap();
+                assert_eq!(p.header.timestamp, logical);
+                let id = sender.admit(&p, logical).unwrap();
+                (p.encode().unwrap(), id, p.header.target)
+            };
+            assert_eq!(sender.activate_observed(id, logical).unwrap(), id);
+            let admitted = if growth {
+                let p = GrowthPacket::decode(&bytes).unwrap();
+                timeline.observed("admit", |now| receiver.admit_growth(&p, now).unwrap())
+            } else {
+                let p = crate::Packet::decode(&bytes).unwrap();
+                timeline.observed("admit", |now| receiver.admit(&p, now).unwrap())
+            };
+            assert_eq!(admitted, id);
+            assert_eq!(receiver.active().unwrap(), (tip, height - 1));
+            let active = timeline.observed("activate", |now| {
+                receiver.activate_observed(id, now).unwrap()
+            });
+            assert_eq!(active, id);
+            assert_eq!(receiver.active().unwrap(), (id, height));
+            let work = receiver.record(id).unwrap().work.bytes();
+            assert_eq!(sender.record(id).unwrap().work.bytes(), work);
+            if let Some(tx) = member {
+                queries.push((tx, id));
+            }
+            let compare = |node: &Node, clock: &mut Timeline, name: &str| {
+                let expected = sender.confirmations(&queries, logical).unwrap();
+                clock.observed(name, |now| {
+                    let actual = node.confirmations(&queries, now).unwrap();
+                    assert_eq!(actual.observations.len(), queries.len());
+                    for (v, reference) in actual.observations.iter().zip(&expected.observations) {
+                        assert_eq!(v.observed_now, now);
+                        assert_eq!(reference.observed_now, logical);
+                        assert_eq!(v.observed_height, height);
+                        assert_eq!(v.observed_tip, hex::encode(id));
+                        assert!(!v.finalized && !v.execution_authority && !v.reorged);
+                        let first = match v.included_height {
+                            15 => 21,
+                            31 => 52,
+                            _ => panic!("unexpected inclusion"),
+                        };
+                        assert_eq!(v.confirmed, height >= first);
+                    }
+                    let wall = serde_json::to_value(actual).unwrap();
+                    let reference = serde_json::to_value(expected).unwrap();
+                    // Normalize an independent comparison copy. Log the original views.
+                    let mut comparison = wall.clone();
+                    for v in comparison["observations"].as_array_mut().unwrap() {
+                        v["observed_now"] = json!(logical);
+                    }
+                    assert_eq!(comparison, reference);
+                    json!({"wall": wall, "reference": reference})
+                })
+            };
+            let view = (!queries.is_empty()).then(|| compare(&receiver, &mut timeline, "query"));
+            let recheck = if matches!(
+                height,
+                15 | 16 | 17 | 20 | 21 | 31 | 32 | 37 | 48 | 51 | 52 | 55
+            ) {
+                timeline.observed("history_before", |now| {
+                    receiver.check_observed_history(id, now).unwrap();
+                });
+                timeline.unclocked("drop", || drop(receiver));
+                receiver = timeline.unclocked("reopen", || open(sink.path()));
+                assert_eq!(receiver.active().unwrap(), (id, height));
+                let recovered = timeline.unclocked("recover", || receiver.recover().unwrap());
+                assert_eq!(recovered, id);
+                assert_eq!(receiver.active().unwrap(), (id, height));
+                timeline.observed("history_after", |now| {
+                    receiver.check_observed_history(id, now).unwrap();
+                });
+                let again = compare(&receiver, &mut timeline, "recheck");
+                assert_eq!(again["reference"], view.as_ref().unwrap()["reference"]);
+                Some(again)
+            } else {
+                None
+            };
+            let row = json!({
+                "owner": owner, "height": height, "header_second": logical,
+                "parent": hex::encode(tip), "id": hex::encode(id),
+                "work": hex::encode(work), "target": hex::encode(target), "bytes": bytes.len(),
+                "query": view, "recheck": recheck, "events": std::mem::take(&mut timeline.events)
+            });
+            println!("PON_WALL_REOPEN {row}");
+            tip = id;
+        }
+    }
+}
