@@ -332,5 +332,72 @@ fn observe_scenario(
     report.steps += 1;
 }
 
+impl CellRecoveryPlacementV1 {
+    /// Plan four distinct CRS1 requests for one already pinned chunk.
+    ///
+    /// Each bit i in a provider's mask represents the availability of row i.
+    /// The caller supplies two distinct provider IDs in canonical order. A
+    /// zero mask is allowed. The result minimizes the larger row count, using
+    /// ascending row IDs for ties within each selection step. All frames for
+    /// one chunk have equal length. This optimizes frame counts only.
+    /// Results follow the strict shard index order used by recover_chunk.
+    /// Sort a copy by provider before using it as a placement roster.
+    ///
+    /// None means the two masks do not cover four distinct rows. No network
+    /// call, byte verification, budget reservation or custody claim occurs
+    /// here. The caller must bind both masks to the same manifest and chunk,
+    /// enforce the original request limits and verify the received bytes.
+    pub fn plan_rs46_pair(
+        providers: [CellDigestV1; 2],
+        available: [u8; 2],
+    ) -> CellResultV1<Option<[Self; 4]>> {
+        require(
+            providers[0] != [0; 32] && providers[0] < providers[1],
+            "recovery pair provider order",
+        )?;
+        let [left, right] = available;
+        require((left | right) & !SHARD_BITS == 0, "recovery pair mask")?;
+        if (left | right).count_ones() < 4 {
+            return Ok(None);
+        }
+
+        // Reserve rows unique to the first sender before taking shared rows.
+        // For any feasible split this leaves enough rows on the second sender.
+        let minimum_left = 4_u32.saturating_sub(right.count_ones());
+        let maximum_left = left.count_ones().min(4);
+        let left_count = 2_u32.clamp(minimum_left, maximum_left);
+        let first = lowest_rows(left & !right, left_count);
+        let first = first | lowest_rows(left & right, left_count - first.count_ones());
+        let second = lowest_rows(right & !first, 4 - left_count);
+        let mut pending = first | second;
+        require(pending.count_ones() == 4, "recovery pair selection")?;
+        let rows = std::array::from_fn(|_| {
+            let index = pending.trailing_zeros() as u8;
+            pending &= pending - 1;
+            let source = usize::from(second & (1 << index) != 0);
+            Self {
+                provider_id: providers[source],
+                part: CellRecoveryPartV1::Rs46(index),
+            }
+        });
+        Ok(Some(rows))
+    }
+}
+
+fn lowest_rows(mut mask: u8, count: u32) -> u8 {
+    let mut chosen = 0;
+    for _ in 0..count {
+        if mask == 0 {
+            break;
+        }
+        chosen |= 1_u8 << mask.trailing_zeros();
+        mask &= mask - 1;
+    }
+    chosen
+}
+
+#[cfg(test)]
+mod pair_tests;
+
 #[cfg(test)]
 mod tests;
