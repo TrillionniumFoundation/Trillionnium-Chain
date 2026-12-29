@@ -47,7 +47,7 @@ After the two outputs are committed, execute:
       --root "$CHAIN_ROOT" --head "$CHAIN_HEAD" \
       --rust-bin "$PINNED_RUST_BIN" --output "$QUALIFICATION_OUTPUT"
 
-The qualifier runs 22 real Git and filesystem controls, both complete ordinary
+The qualifier runs 23 real Git and filesystem controls, both complete ordinary
 Worker test profiles, strict Clippy, and the actual CLI. Both profiles retain
 all original methods and add two ordinary-call tests. It checks both complete
 native text sections at their actual exported symbols, retains complete ELFs,

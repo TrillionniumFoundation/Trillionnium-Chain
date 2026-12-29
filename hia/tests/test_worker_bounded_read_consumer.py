@@ -227,5 +227,23 @@ class SourceAdmission(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.module.unchanged(self.root, self.head, before, True)
 
+    def test_23_same_inode_byte_restoration_changes_artifact_identity(self):
+        qualifier = load(self.root / PREFIX / "qualify.py",
+                         "_bounded_artifact_interval_" + self._testMethodName)
+        before = qualifier.artifact_identity(self.source)
+        original = self.source.read_bytes()
+        info = self.source.stat()
+        self.source.write_bytes(original + b"\n")
+        self.source.write_bytes(original)
+        os.utime(self.source, ns=(info.st_atime_ns, info.st_mtime_ns + 1_000_000_000),
+                 follow_symlinks=False)
+        after = qualifier.artifact_identity(self.source)
+        self.assertNotEqual(before, after)
+        self.assertEqual({k: v for k, v in before.items() if k != "physical"},
+                         {k: v for k, v in after.items() if k != "physical"})
+        self.assertEqual(len(before["physical"]), 9)
+        self.assertEqual(len(after["physical"]), 9)
+        self.assertNotEqual(before["physical"], after["physical"])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

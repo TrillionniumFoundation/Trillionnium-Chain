@@ -55,7 +55,8 @@ def artifact_identity(path, limit=512 << 20, *, links=1):
     need(state(path.lstat()) == state(before), "file path changed during read")
     return {"path": str(path), "bytes": before.st_size, "sha256": digest.hexdigest(),
             "device": before.st_dev, "inode": before.st_ino, "mode": stat.S_IMODE(before.st_mode),
-            "uid": before.st_uid, "gid": before.st_gid, "links": before.st_nlink}
+            "uid": before.st_uid, "gid": before.st_gid, "links": before.st_nlink,
+            "physical": list(state(before))}
 
 
 def cargo_identity(path, target):
@@ -644,8 +645,8 @@ def run(root, head, rust_bin, output):
         report["versions"] = {"rustc": versions.decode(), "cargo": cargo_version.decode()}
         controls = command("publication-controls", [sys.executable, "-I", "-B",
                            root / "hia/tests/test_worker_bounded_read_consumer.py"], timeout=180)
-        need(re.findall(rb"(?m)^Ran (\d+) tests? in ", controls.stderr) == [b"22"]
-             and b"\nOK\n" in controls.stderr and b"skipped=" not in controls.stderr, "all 22 source controls")
+        need(re.findall(rb"(?m)^Ran (\d+) tests? in ", controls.stderr) == [b"23"]
+             and b"\nOK\n" in controls.stderr and b"skipped=" not in controls.stderr, "all 23 source controls")
         archive = bytes.fromhex(publish.read(root / publish.HEX)[0].decode("ascii"))
         publish.inspect_archive(archive)
         archive_path = output / "qualified-native.a"
@@ -733,7 +734,7 @@ def run(root, head, rust_bin, output):
                      == {k: record[k] for k in ("bytes", "sha256")}, "complete retained actual ELF")
         report.update(status="PASS_ORDINARY_WORKER_NATIVE_BOUNDED_READ",
                       ordinary_worker_bounded_read_qualified=True, source_interval_unchanged=True,
-                      tools_before=tools_before, source_controls=22,
+                      tools_before=tools_before, source_controls=23,
                       original_and_selected_method_rosters_equal=True)
         return report
     except BaseException:

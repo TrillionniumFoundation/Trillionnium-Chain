@@ -126,7 +126,10 @@ mod unix {
         #[cfg(not(all(feature = "worker-bounded-read-candidate", worker_bounded_read_hia)))]
         use std::{fs::File, io::Read};
 
-        #[cfg(not(all(feature = "worker-bounded-read-candidate", worker_bounded_read_hia)))]
+        #[cfg(any(
+            test,
+            not(all(feature = "worker-bounded-read-candidate", worker_bounded_read_hia))
+        ))]
         const MAX_PROC_BYTES: u64 = 1024 * 1024;
         static INSTALLED: OnceLock<std::result::Result<(), String>> = OnceLock::new();
 
