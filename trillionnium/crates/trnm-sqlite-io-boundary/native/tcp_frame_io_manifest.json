@@ -14,24 +14,24 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/alex/chain-hia-merged-profile-integration-6e614e15bc40-20261229",
+      "cwd": "/home/alex/chain-hia-four-followup-integration-6e614e15bc40-20261229",
       "record": {
-        "bytes": 790,
+        "bytes": 765,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-00.json",
-        "sha256": "11fbb8d5292e5b4d28c09e827bc5db374108fecd924df4c8f174af82aacc4e39"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-00.json",
+        "sha256": "b714a13ea057e08ed487935acb11288c7ba037a288649a5ac4c00b01b9366af8"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-00.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-00.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 41,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-00.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-00.stdout.raw",
         "sha256": "5fb4f3497f0e7c05a15064dda1f4d8c90369da070cb70bab040b7b9099c6780b"
       }
     },
@@ -44,24 +44,24 @@
         "--porcelain=v1",
         "--untracked-files=no"
       ],
-      "cwd": "/home/alex/chain-hia-merged-profile-integration-6e614e15bc40-20261229",
+      "cwd": "/home/alex/chain-hia-four-followup-integration-6e614e15bc40-20261229",
       "record": {
-        "bytes": 824,
+        "bytes": 799,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-01.json",
-        "sha256": "ff85976cfc9d514db44714ebc076f900f6fdef6859d15da2454d8dede6dac2c7"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-01.json",
+        "sha256": "fc2694b9bc4ce9ee5cba3dca00987179e32c6f3ffba25eeafc5be8a86dce36be"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-01.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-01.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-01.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-01.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -69,30 +69,30 @@
       "argv": [
         "/proc/self/fd/4"
       ],
-      "cwd": "/home/alex/chain-hia-merged-profile-integration-6e614e15bc40-20261229",
+      "cwd": "/home/alex/chain-hia-four-followup-integration-6e614e15bc40-20261229",
       "record": {
-        "bytes": 1001,
+        "bytes": 964,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-02.json",
-        "sha256": "1f6e62cd72011f6a52efbedf424f5c702710cf4c298e32751c32d2de675a026d"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-02.json",
+        "sha256": "8373dd2115896efcc4bfb9b921a09b6703cbfec3b56afee55d889f50d6e7248f"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-02.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-02.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdin": {
         "bytes": 13453,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-02.stdin.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-02.stdin.raw",
         "sha256": "a87fbc170c256c533a1668beee5746f29f31f0710d8e0c62c1e1938582a20050"
       },
       "stdout": {
         "bytes": 15832,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-02.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-02.stdout.raw",
         "sha256": "e167ddd02d1cbf0b493760daf6056f7dc12c0f14d6278668196a4a5fae0f321f"
       }
     },
@@ -101,27 +101,27 @@
         "/usr/bin/x86_64-linux-gnu-objcopy",
         "--redefine-sym",
         "f0=trnm_tcp_frame_step_hia_v1",
-        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/tcp-frame-step-original.o",
-        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/tcp-frame-step.o"
+        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/tcp-frame-step-original.o",
+        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/tcp-frame-step.o"
       ],
-      "cwd": "/home/alex/chain-hia-merged-profile-integration-6e614e15bc40-20261229",
+      "cwd": "/home/alex/chain-hia-four-followup-integration-6e614e15bc40-20261229",
       "record": {
-        "bytes": 1073,
+        "bytes": 1024,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-03.json",
-        "sha256": "86d633e601aad0399fe8081ff76c6983d737ff085a94d0ece3e84bd1b8ec66f2"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-03.json",
+        "sha256": "014c7153d8f9245797576342c53322052cc8277a112e94af2a672c6e57b3bf1d"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-03.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-03.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-03.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-03.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -130,27 +130,27 @@
         "/usr/bin/x86_64-linux-gnu-as",
         "--64",
         "-o",
-        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/tcp-frame-transport.o",
-        "/home/alex/chain-hia-merged-profile-integration-6e614e15bc40-20261229/hia/platform/tcp_frame_composition_v1/linux_x64.S"
+        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/tcp-frame-transport.o",
+        "/home/alex/chain-hia-four-followup-integration-6e614e15bc40-20261229/hia/platform/tcp_frame_composition_v1/linux_x64.S"
       ],
-      "cwd": "/home/alex/chain-hia-merged-profile-integration-6e614e15bc40-20261229",
+      "cwd": "/home/alex/chain-hia-four-followup-integration-6e614e15bc40-20261229",
       "record": {
-        "bytes": 1016,
+        "bytes": 978,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-04.json",
-        "sha256": "7eccec7e6a6f3ee15bd07f9ce600f809eff078b5e946096ddd41a3da3cdda8c6"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-04.json",
+        "sha256": "355aaca5b6574a733772ad52b48080cb5449fbc1091b0888f71581004b51a884"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-04.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-04.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-04.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-04.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -158,26 +158,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-readelf",
         "-rW",
-        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/tcp-frame-step.o"
+        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/tcp-frame-step.o"
       ],
-      "cwd": "/home/alex/chain-hia-merged-profile-integration-6e614e15bc40-20261229",
+      "cwd": "/home/alex/chain-hia-four-followup-integration-6e614e15bc40-20261229",
       "record": {
-        "bytes": 879,
+        "bytes": 842,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-05.json",
-        "sha256": "a1c46e10cbff59338cd9c874a7a6e7e35d5165979871f2d7554f7802ed040c27"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-05.json",
+        "sha256": "29196341f03403fb9d01ab50e657135731c67d145560efb0fd9460c89edec9ec"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-05.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-05.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 40,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-05.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-05.stdout.raw",
         "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
       }
     },
@@ -185,26 +185,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-readelf",
         "-rW",
-        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/tcp-frame-transport.o"
+        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/tcp-frame-transport.o"
       ],
-      "cwd": "/home/alex/chain-hia-merged-profile-integration-6e614e15bc40-20261229",
+      "cwd": "/home/alex/chain-hia-four-followup-integration-6e614e15bc40-20261229",
       "record": {
-        "bytes": 884,
+        "bytes": 847,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-06.json",
-        "sha256": "15294e9b3158a7f4a67d71be1fd58c7c1b94933ff5d3bbc30b55be9937293639"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-06.json",
+        "sha256": "627631e39c4214e73dedd10613fea586dbf77061c1a354681ce2feb8d58fdd52"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-06.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-06.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 40,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-06.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-06.stdout.raw",
         "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
       }
     },
@@ -212,28 +212,28 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "crsD",
-        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/libtrnm_tcp_frame_io.a",
-        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/tcp-frame-step.o",
-        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/tcp-frame-transport.o"
+        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/libtrnm_tcp_frame_io.a",
+        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/tcp-frame-step.o",
+        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/tcp-frame-transport.o"
       ],
-      "cwd": "/home/alex/chain-hia-merged-profile-integration-6e614e15bc40-20261229",
+      "cwd": "/home/alex/chain-hia-four-followup-integration-6e614e15bc40-20261229",
       "record": {
-        "bytes": 1161,
+        "bytes": 1100,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-07.json",
-        "sha256": "3c63e8f2bd0de053dc91a2f958c3032f177ecd9f95c74aee76fcc70147a9e21d"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-07.json",
+        "sha256": "005eb2f31a226cbd0d7e3c77dc1ccb5bc66254261d78b7fb6c1b252381be006f"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-07.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-07.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-07.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-07.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -241,26 +241,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "t",
-        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/libtrnm_tcp_frame_io.a"
+        "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/libtrnm_tcp_frame_io.a"
       ],
-      "cwd": "/home/alex/chain-hia-merged-profile-integration-6e614e15bc40-20261229",
+      "cwd": "/home/alex/chain-hia-four-followup-integration-6e614e15bc40-20261229",
       "record": {
-        "bytes": 878,
+        "bytes": 841,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-08.json",
-        "sha256": "42f5f111bb0768a7012ed5a52fbccd71f5b8047862e645f35cdf2ea2525102c9"
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-08.json",
+        "sha256": "22c43965ac0836d8eaf6a7ae4b441badf739a5016bed5390fb3efcd8b75324a3"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-08.stderr.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-08.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 39,
         "mode": 420,
-        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/command-08.stdout.raw",
+        "path": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/command-08.stdout.raw",
         "sha256": "8058b35d7afa94b42d5d25d7cd7591d00d1ce9eb68085b19b9d15ce7d23597d3"
       }
     }
@@ -310,7 +310,7 @@
     "kind": "object",
     "object_sha256": "e167ddd02d1cbf0b493760daf6056f7dc12c0f14d6278668196a4a5fae0f321f",
     "ok": true,
-    "output": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/merged-tcp-composition-m3-cca11501-native-r1/tcp-frame-step-original.o",
+    "output": "/home/alex/chain-hia-profile-integration-6e614e15bc40-build-20261228/four-followup-b542-tcp-native-r2/tcp-frame-step-original.o",
     "output_profile_selection": "selfhost_elf",
     "schema": "trnm.hia.selfhost-build.v1",
     "status": "native_emitted_not_executed"
