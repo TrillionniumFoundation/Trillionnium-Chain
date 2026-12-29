@@ -1,0 +1,97 @@
+{
+  "co-cargometa": {
+    "bytes": 193984,
+    "cargo_success": [],
+    "failures": [],
+    "sha256": "dc5a33e8ed11664d653d5b27067b6bb4678027ae0bca144357e545f444e74382",
+    "unittest_runs": [],
+    "unittest_success": 0
+  },
+  "co-clippy": {
+    "bytes": 1434,
+    "cargo_success": [],
+    "failures": [],
+    "sha256": "51cdc4a5dfd7d2e68ab49e0d472834a37ca2da8816562dd3ccee3d4b45d4cb0a",
+    "unittest_runs": [],
+    "unittest_success": 0
+  },
+  "co-fmt": {
+    "bytes": 0,
+    "cargo_success": [],
+    "failures": [],
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "unittest_runs": [],
+    "unittest_success": 0
+  },
+  "co-tests": {
+    "bytes": 11270,
+    "cargo_success": [
+      37,
+      16,
+      15,
+      6,
+      5,
+      18,
+      0,
+      1
+    ],
+    "failures": [],
+    "sha256": "8cd59cd029cca48bb59a9d2e005267a6d9097c52b3d9b61569b4a7f596d7e62a",
+    "unittest_runs": [],
+    "unittest_success": 0
+  },
+  "extevidence": {
+    "bytes": 92104,
+    "cargo_success": [],
+    "failures": [],
+    "sha256": "75ede2b99529c6867af8a792df05bcc784c51fa5848d6129e9b7602ab94c98c5",
+    "unittest_runs": [
+      38,
+      15,
+      16,
+      20,
+      24,
+      78,
+      18,
+      28,
+      23,
+      20,
+      32
+    ],
+    "unittest_success": 11
+  },
+  "linked41": {
+    "bytes": 19049,
+    "cargo_success": [],
+    "failures": [
+      "FAILED (errors=1)"
+    ],
+    "sha256": "9e2b1ce9b0420dbc55ccd62d7b736335a0d4dfd9051ed054215af327e72f7e34",
+    "unittest_runs": [
+      243
+    ],
+    "unittest_success": 0
+  },
+  "linked41b": {
+    "bytes": 18359,
+    "cargo_success": [],
+    "failures": [],
+    "sha256": "e6d3fc35caf0383be7add45eaed98d7c212680cfa8051fe12c6740195e111df5",
+    "unittest_runs": [
+      249
+    ],
+    "unittest_success": 1
+  },
+  "tests41": {
+    "bytes": 31137,
+    "cargo_success": [],
+    "failures": [
+      "FAILED (errors=32, skipped=11)"
+    ],
+    "sha256": "66f12d236342770f3d4eabde16a144408b9a22a9584488d26cf427ed76b38731",
+    "unittest_runs": [
+      168
+    ],
+    "unittest_success": 0
+  }
+}
