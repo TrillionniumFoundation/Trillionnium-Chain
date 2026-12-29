@@ -1,0 +1,15 @@
+{
+  "premises": {
+    "common_time_basis": true,
+    "same_retained_prefix": true,
+    "successful_current_reads": true
+  },
+  "include": 2,
+  "inclusion_weight": 3,
+  "successor_count_lower": [0, 2, 4, 6, 7],
+  "successor_work_lower": [0, 5, 11, 16, 20],
+  "receivers": [
+    {"prepare": 3, "clock_wait": 5, "install": 2, "poll": 1, "rpc": 2, "review": 1},
+    {"prepare": 6, "clock_wait": 2, "install": 1, "poll": 3, "rpc": 1, "review": 2}
+  ]
+}
