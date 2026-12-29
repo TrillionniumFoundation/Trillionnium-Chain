@@ -2,6 +2,10 @@
 use anyhow::Result;
 use std::{process::Output, time::Duration};
 
+#[cfg(all(feature = "worker-bounded-read-candidate", worker_bounded_read_hia))]
+#[path = "command_runtime_bounded_read_hia.rs"]
+mod native_bounded_read;
+
 #[cfg(all(feature = "worker-proc-children-candidate", worker_proc_children_hia))]
 #[path = "command_runtime_proc_children_hia.rs"]
 mod native_proc_children;
@@ -104,8 +108,8 @@ mod unix {
         use rustix::process::{pidfd_open, PidfdFlags};
         use std::{
             collections::BTreeSet,
-            fs::{self, File},
-            io::{ErrorKind, Read},
+            fs,
+            io::ErrorKind,
             path::Path,
             sync::OnceLock,
             thread,
@@ -117,6 +121,12 @@ mod unix {
             pidfd_open(pid, PidfdFlags::empty())
         }
 
+        #[cfg(all(feature = "worker-bounded-read-candidate", worker_bounded_read_hia))]
+        use super::super::native_bounded_read::read_bounded;
+        #[cfg(not(all(feature = "worker-bounded-read-candidate", worker_bounded_read_hia)))]
+        use std::{fs::File, io::Read};
+
+        #[cfg(not(all(feature = "worker-bounded-read-candidate", worker_bounded_read_hia)))]
         const MAX_PROC_BYTES: u64 = 1024 * 1024;
         static INSTALLED: OnceLock<std::result::Result<(), String>> = OnceLock::new();
 
@@ -128,6 +138,7 @@ mod unix {
             starttime: u64,
         }
 
+        #[cfg(not(all(feature = "worker-bounded-read-candidate", worker_bounded_read_hia)))]
         fn read_bounded(path: &Path) -> Result<Vec<u8>> {
             let mut bytes = Vec::new();
             File::open(path)?
@@ -380,6 +391,11 @@ mod unix {
                         .min(deadline.saturating_duration_since(Instant::now())),
                 );
             }
+        }
+
+        #[cfg(test)]
+        mod bounded_read_selection_tests {
+            include!("command_runtime_bounded_read_tests.rs");
         }
 
         #[cfg(test)]
