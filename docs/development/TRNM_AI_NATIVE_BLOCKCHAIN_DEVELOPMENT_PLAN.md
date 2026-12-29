@@ -22386,3 +22386,40 @@ contexts and independent join. Current Node qualification remains downstream
 of those fresh publication prerequisites. The nine whole-chain gates,
 twenty-six retained packages, production-activation flag and retirement
 conditions remain unchanged.
+
+### Current registry reader and ARM identity-fixture repair (2026-12-29)
+
+The original V48 entry on 47c6cd96499f945985fa022f06e4b20816b1fdb7
+refused the obsolete registry identity digest before any native context
+completed. The current successor now binds the complete immutable V62
+registry and active-package sets. It retains the original physical source
+audit operations and all existing runner/join fields, while adding a
+separate mandatory current registry domain. The legacy collector, old
+scope, native commands, budgets and 69 / 8 / 31 / 4 denominators are
+unchanged.
+
+The real registry has 162 locked identities and 157 active identities.
+Its one reviewed identity change is serde_json 1.0.149 to 1.0.157. Two
+actual observations enumerated all 11,350 source files and produced
+byte-identical complete receipts; the current join accepted both.
+All 171 source controls passed through their original script entry points.
+The root integration also passed all 25 ARM source controls, for 196
+passing method executions. The failed direct-import invocation and every
+original refused native entry remain available with the passing controls.
+
+Fresh production on 47c6 completed eighteen x64 and nine ARM groups.
+The subsequent combined publication control run passed fifty methods and
+failed one new fixture-selection method. That method had selected a
+children-only addition when it intended to test an identity-only
+inherited input. The repair selects the set from the real identity
+predecessor, verifies the original 227-name pin, and checks that it is
+contained in the current source roster and disjoint from children-only
+additions. The original production rejection conditions and old test
+bodies remain unchanged.
+
+The revised test is itself a bound publication input. The new committed
+source therefore requires fresh eighteen-group and nine-group production,
+the complete fifty-one controls, all thirty-one native contexts and their
+independent join. Prior source observations do not satisfy these current
+native obligations. The nine whole-chain gates, retained-package count,
+production-activation flag and retirement conditions stay unchanged.

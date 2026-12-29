@@ -195,13 +195,7 @@ def source_domain(value, head, root):
 
 def registry_domain(value):
     """Remove only independently checked host locations, never source content."""
-    inputs.require(value["schema"] == "trnm.hia.original-registry-source-snapshot.v1"
-                   and type(value["locked_registry_packages"]) is int and value["locked_registry_packages"] == 162
-                   and type(value["active_registry_packages"]) is int and value["active_registry_packages"] == 157
-                   and value["read_only"] is True and value["compiled_registry_sources_qualified"] is False
-                   and len(value["packages"]) == 162
-                   and value["original_registry_sha256"] == runner.registry.ORIGINAL_REGISTRY_SHA256,
-                   "Registry capture is not the complete current default/native domain")
+    runner.registry.admit_snapshot(value, ROOT)
     result = copy.deepcopy(value)
     cargo = PurePosixPath(result.pop("cargo_home"))
     source_root = cargo / "registry/src" / runner.registry.REGISTRY_DIRECTORY

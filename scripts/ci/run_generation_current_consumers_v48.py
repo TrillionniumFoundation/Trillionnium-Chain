@@ -35,7 +35,7 @@ if __name__ == "__main__":
 import hia_current_execution_scope_current_v48 as execution_scope
 import hia_current_graph_compat_current_v48 as compat
 import hia_exact_ci_inputs_current_v48 as inputs
-import hia_registry_source_snapshot as registry
+import hia_registry_source_snapshot_current_v48 as registry
 import run_generation_dispatch_consumer_v40 as dispatch
 import run_generation_current_consumers_v40 as retained_current
 import run_generation_streaming_prepare_v32 as shared
@@ -43,7 +43,7 @@ import run_generation_streaming_prepare_v32 as shared
 for module, name in ((execution_scope, "hia_current_execution_scope_current_v48.py"),
                      (compat, "hia_current_graph_compat_current_v48.py"),
                      (inputs, "hia_exact_ci_inputs_current_v48.py"),
-                     (registry, "hia_registry_source_snapshot.py"),
+                     (registry, "hia_registry_source_snapshot_current_v48.py"),
                      (dispatch, "run_generation_dispatch_consumer_v40.py"),
                      (retained_current, "run_generation_current_consumers_v40.py"),
                      (shared, "run_generation_streaming_prepare_v32.py")):
@@ -903,7 +903,8 @@ def qualify(input_receipt, expected_head, output, group="all", context_selection
                               ("current-observation-controls", "test_hia_generation_current_observation_v48.py"),
                               ("node-observation-controls", "test_hia_generation_current_observation_v41.py"),
                               ("observer-input-controls", "test_hia_dispatch_qualification_inputs_v40.py"),
-                              ("registry-source-controls", "test_hia_registry_source_snapshot.py")):
+                              ("registry-source-controls", "test_hia_registry_source_snapshot.py"),
+                              ("current-registry-source-controls", "test_hia_registry_source_snapshot_current_v48.py")):
             inputs.run(output, label, [sys.executable, "-B", CI_ROOT / script, "-v"], cwd=ROOT, env=env, timeout=180)
         inputs.run(output, "recovery-digest-source-controls", [sys.executable, "-B",
             ROOT / "hia/platform/generation_recovery_digests_v47/test_source_integrity.py"],

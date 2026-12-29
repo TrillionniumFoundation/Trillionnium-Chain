@@ -1,0 +1,269 @@
+{
+  "arm_controls": 25,
+  "base": "47c6cd96499f945985fa022f06e4b20816b1fdb7",
+  "commands": [
+    {
+      "command": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "elapsed_seconds": 0.031119,
+      "name": "preflight",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 155,
+        "sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "hia.tests.test_worker_proc_arm_source_publication",
+        "-v"
+      ],
+      "elapsed_seconds": 8.166091,
+      "name": "arm-source-controls",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 5102,
+        "sha256": "a91aa06466c65ccdeaade08a9a03489f1318e1fc32e5eda61db463c1eaadcdc7"
+      },
+      "stdout": {
+        "bytes": 130,
+        "sha256": "406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "elapsed_seconds": 0.020399,
+      "name": "diff-check",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "flag_identity": {
+    "bytes": 6262356,
+    "sha256": "b7a04b7263ce4c66806c5e56f754fc05a27c39c7433607ffda124926f1002725"
+  },
+  "index_identity": {
+    "bytes": 9262596,
+    "sha256": "a71252b3aebee9af3f6c6f15eb9f6ae50108f2f3dfc5b46aa6be9f6cf1acef80"
+  },
+  "inherited_original_entry_controls": [
+    {
+      "command": {
+        "command": [
+          "python3",
+          "-B",
+          "scripts/ci/test_hia_registry_source_snapshot_current_v48.py",
+          "-v"
+        ],
+        "elapsed_seconds": 48.86168,
+        "name": "test_hia_registry_source_snapshot_current_v48",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 3062,
+          "sha256": "888b0632fc0b1eb0566e2d044cb633c50c3deaffac4c2c6b8f6dd6c25b91be89"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "evidence_directory": "/home/qian-qi/trnm-root-849732-transfer-r1/current-registry-repairs-controls-r2",
+      "name": "test_hia_registry_source_snapshot_current_v48",
+      "tests": 16
+    },
+    {
+      "command": {
+        "command": [
+          "python3",
+          "-B",
+          "scripts/ci/test_hia_registry_source_snapshot.py",
+          "-v"
+        ],
+        "elapsed_seconds": 0.063503,
+        "name": "test_hia_registry_source_snapshot",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 2407,
+          "sha256": "0004e7fd9720837f5cf5006e4606848b6c929827877bf6230f86f29499ddb0d2"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "evidence_directory": "/home/qian-qi/trnm-root-849732-transfer-r1/current-registry-repairs-controls-r2",
+      "name": "test_hia_registry_source_snapshot",
+      "tests": 15
+    },
+    {
+      "command": {
+        "command": [
+          "python3",
+          "-B",
+          "scripts/ci/test_hia_current_execution_scope_current_v48.py",
+          "-v"
+        ],
+        "elapsed_seconds": 0.748001,
+        "name": "test_hia_current_execution_scope_current_v48",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 2961,
+          "sha256": "d95f39843670ac4e9f833922d4cc3735ad617baedbb7a3f2ca62962ee4c2c172"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "evidence_directory": "/home/qian-qi/trnm-root-849732-transfer-r1/current-registry-repairs-controls-r2",
+      "name": "test_hia_current_execution_scope_current_v48",
+      "tests": 19
+    },
+    {
+      "command": {
+        "command": [
+          "python3",
+          "-B",
+          "scripts/ci/test_hia_generation_current_consumers_v48.py",
+          "-v"
+        ],
+        "elapsed_seconds": 0.316007,
+        "name": "test_hia_generation_current_consumers_v48",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 7063,
+          "sha256": "d86b96c9eaf0519a6cf0ff6afa636c924b64f3e8fbeb92c9726976bceeb868fc"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "evidence_directory": "/home/qian-qi/trnm-root-849732-transfer-r1/current-registry-repairs-controls-r2",
+      "name": "test_hia_generation_current_consumers_v48",
+      "tests": 39
+    },
+    {
+      "command": {
+        "command": [
+          "python3",
+          "-B",
+          "scripts/ci/test_hia_generation_current_join_v48.py",
+          "-v"
+        ],
+        "elapsed_seconds": 1.26604,
+        "name": "test_hia_generation_current_join_v48",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 6687,
+          "sha256": "30f64b95a9b3aa4ac2e6f5d6cf835686024654cfdcd464c33b1e128e9932fc01"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "evidence_directory": "/home/qian-qi/trnm-root-849732-transfer-r1/current-registry-repairs-controls-r2",
+      "name": "test_hia_generation_current_join_v48",
+      "tests": 36
+    },
+    {
+      "command": {
+        "command": [
+          "python3",
+          "-B",
+          "scripts/ci/test_hia_exact_ci_inputs_current_v48.py",
+          "-v"
+        ],
+        "elapsed_seconds": 0.42202,
+        "name": "test_hia_exact_ci_inputs_current_v48",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 7515,
+          "sha256": "267b0438460a075c930a75a3b1e92d678da19df567ca0e3a32c15a447a52db0b"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "evidence_directory": "/home/qian-qi/trnm-root-849732-transfer-r1/current-registry-repairs-controls-r2",
+      "name": "test_hia_exact_ci_inputs_current_v48",
+      "tests": 46
+    }
+  ],
+  "native_qualified": false,
+  "previous_failed_invocations_preserved": true,
+  "production_activation": false,
+  "registry_controls": 171,
+  "source_controls": 196,
+  "source_interval": {
+    "hia/tests/test_worker_proc_arm_source_publication.py": {
+      "bytes": 28558,
+      "mode": 420,
+      "sha256": "66cf23028fced56335d735dfa12aab3ec921cff1b7692ec9b605a97e1adf88cc"
+    },
+    "scripts/ci/hia_current_cargo_graph_v48.py": {
+      "bytes": 11021,
+      "mode": 420,
+      "sha256": "1065a5e4b23c3dbbcd7048aeb6b28a9aebfcfef6f8c4d8f189f905739468b95c"
+    },
+    "scripts/ci/hia_current_execution_scope_current_v48.py": {
+      "bytes": 6202,
+      "mode": 420,
+      "sha256": "2afd3085dd8980af3a707ee867cf2292c893f7ef4dce8f24ab48b4a22fc91039"
+    },
+    "scripts/ci/hia_registry_source_snapshot_current_v48.py": {
+      "bytes": 13799,
+      "mode": 420,
+      "sha256": "a319b1b080405c043f720b86964795a83f82b0165257a1984d4c35137e393b9b"
+    },
+    "scripts/ci/join_generation_current_consumers_v48.py": {
+      "bytes": 49171,
+      "mode": 420,
+      "sha256": "3d983e08e79606a3d93be12910f7e93af309e1f158ca2f30c65f4b18c6e6cc8d"
+    },
+    "scripts/ci/run_generation_current_consumers_v48.py": {
+      "bytes": 68538,
+      "mode": 420,
+      "sha256": "825fa42f002ce290bd27add24eed76841bcef14edd46c127db0b92dbd6e70adf"
+    },
+    "scripts/ci/test_hia_registry_source_snapshot_current_v48.py": {
+      "bytes": 15158,
+      "mode": 420,
+      "sha256": "ddd0640ff59a72beff42444c3949849f3a13c3be8f32ae2de8afc74fb410aa93"
+    }
+  },
+  "source_paths": [
+    "hia/tests/test_worker_proc_arm_source_publication.py",
+    "scripts/ci/hia_current_cargo_graph_v48.py",
+    "scripts/ci/hia_current_execution_scope_current_v48.py",
+    "scripts/ci/hia_registry_source_snapshot_current_v48.py",
+    "scripts/ci/join_generation_current_consumers_v48.py",
+    "scripts/ci/run_generation_current_consumers_v48.py",
+    "scripts/ci/test_hia_registry_source_snapshot_current_v48.py"
+  ],
+  "status": "PASS_196_SOURCE_CONTROLS_FRESH_NATIVE_PENDING"
+}

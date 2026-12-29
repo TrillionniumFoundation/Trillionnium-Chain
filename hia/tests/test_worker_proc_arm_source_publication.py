@@ -290,8 +290,17 @@ class ArmCurrentPublication(unittest.TestCase):
         original_files = {path: p.read(p.ROOT / path)[0] for path in p.OUTPUTS}
         physical = p.decode(original_files[prefix + manifest_name])
         retained = p.decode(p.git(p.ROOT, "show", p.history.PARENT + ":" + prefix + manifest_name))
-        inherited = set(physical["sources"]) - set(retained["sources"])
+        identity = p.decode(p.git(
+            p.ROOT, "show", p.history.PREDECESSOR + ":" + prefix + manifest_name))
+        identity_names = sorted(identity["sources"])
+        self.assertEqual(
+            {**p.identity(p.encoded(identity_names)), "count": len(identity_names)},
+            p.SOURCE_ROSTERS[profile])
+        inherited = set(identity_names) - set(retained["sources"])
         self.assertTrue(inherited)
+        self.assertTrue(inherited.issubset(physical["sources"]))
+        self.assertTrue(inherited.isdisjoint(
+            p.history.arm_additions(p.ROOT, p.SOURCE_ROSTERS)[profile]))
         target = sorted(inherited)[0]
         for path in sorted(extra - set(physical["sources"])):
             raw, mode = p.read(p.ROOT / path)

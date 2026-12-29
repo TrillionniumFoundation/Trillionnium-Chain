@@ -30,6 +30,8 @@ CURRENT_READERS = (
     "scripts/ci/hia_current_cargo_graph_v48.py",
     "scripts/ci/hia_exact_ci_inputs_current_v48.py",
     "scripts/ci/hia_current_graph_compat_current_v48.py",
+    "scripts/ci/hia_registry_source_snapshot_current_v48.py",
+    "scripts/ci/test_hia_registry_source_snapshot_current_v48.py",
     "scripts/ci/test_hia_current_cargo_graph_v48.py",
     "scripts/ci/test_hia_exact_ci_inputs_current_v48.py",
     "scripts/ci/test_hia_current_execution_scope_current_v48.py",
