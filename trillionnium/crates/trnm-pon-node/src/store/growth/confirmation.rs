@@ -146,8 +146,9 @@ impl Node {
                     index: included.len(),
                 })?;
                 ensure(*block != self.settings.genesis(), "GENESIS_HAS_NO_PACKET")?;
-                self.growth_check_retained_transition_with_progress(*block, None, progress)?;
-                let packet = self.growth_load_packet(*block)?;
+                // Membership consumes the body just replayed in this read transaction.
+                let packet =
+                    self.growth_replay_retained_packet_with_progress(*block, None, progress)?;
                 let link = self.growth_evaluation_header_link(*block)?;
                 ensure(
                     link.record.work

@@ -3285,3 +3285,89 @@ fn growth_confirmation_matches_legacy_across_header_pages() {
         json!({"pnh1":pnh,"pgh2":pgh})
     );
 }
+
+// Count completed, bounded PNP2 SELECTs only inside the call on this thread.
+// Two requests share the first inclusion, with a different body in between.
+#[test]
+fn growth_confirmation_packet_reads_follow_one_snapshot() {
+    use serde_json::{json, Value};
+    const NOW: u64 = 100_000;
+    const LOADS_PER_BODY: usize = 1;
+
+    fn observe(node: &Node, queries: &[(Hash, Hash)]) -> Value {
+        let before = rows(&node.db);
+        let active = node.active().unwrap();
+        let lengths = [queries[0].1, queries[1].1]
+            .map(|id| node.growth_packet(id).unwrap().encode().unwrap().len());
+        let call = |stop: Option<GrowthProgress>| {
+            let events = Mutex::new(Vec::new());
+            let writes = node.db.total_changes();
+            assert!(node.db.is_autocommit());
+            assert_eq!(CONFIRMATION_PACKET_READS.replace(Some((0, 0))), None);
+            let result = node.growth_confirmations_with_progress(queries, NOW, &|point| {
+                events.lock().unwrap().push(point);
+                if Some(point) == stop {
+                    return Err("CONFIRMATION_CANCELLED".into());
+                }
+                Ok(())
+            });
+            let loads = CONFIRMATION_PACKET_READS.take().unwrap();
+            assert!(node.db.is_autocommit());
+            assert_eq!(node.db.total_changes(), writes);
+            assert_eq!(node.active().unwrap(), active);
+            (result, events.into_inner().unwrap(), loads)
+        };
+        let (result, events, loads) = call(None);
+        let batch = result.unwrap();
+        let all = (
+            2 * LOADS_PER_BODY,
+            LOADS_PER_BODY * lengths.iter().sum::<usize>(),
+        );
+        assert_eq!(loads, all);
+        assert_eq!(batch.distinct_bodies_checked, 2);
+        assert_eq!(batch.observations.len(), queries.len());
+        for (row, (tx, id)) in batch.observations.iter().zip(queries) {
+            assert_eq!(row.transaction, hex::encode(tx));
+            assert_eq!(row.included_block, hex::encode(id));
+        }
+        let first = (LOADS_PER_BODY, LOADS_PER_BODY * lengths[0]);
+        let mut stops = vec![];
+        for (stop, expected) in [
+            (GrowthProgress::ObservationDelta, (1, lengths[0])),
+            (GrowthProgress::ConfirmationBody { index: 1 }, first),
+            (GrowthProgress::ConfirmationAncestor { index: 1 }, all),
+            (GrowthProgress::ObservationReady, all),
+        ] {
+            let (result, stopped, reads) = call(Some(stop));
+            let error = result.unwrap_err().to_string();
+            assert_eq!(error, "CONFIRMATION_CANCELLED");
+            let index = events.iter().position(|p| *p == stop).unwrap();
+            assert_eq!(stopped, events[..=index]);
+            assert_eq!(reads, expected);
+            stops.push(json!({"at":format!("{stop:?}"),"events":stopped.len(),"reads":reads,"error":error}));
+        }
+        assert_eq!(
+            json!(batch),
+            json!(node.confirmations(queries, NOW).unwrap())
+        );
+        assert_eq!(rows(&node.db), before);
+        json!({"batch":batch, "lengths":lengths, "reads":loads, "stops":stops,
+            "events":events.len(), "order":hex::encode(hash(b"test-growth-progress", &[format!("{events:?}").as_bytes()]))})
+    }
+
+    let (dir, settings, mut node, first, ids) = confirmed_growth_fixture(true);
+    let tx = transfer(&settings, 2, 1, public(102), 1000);
+    let id = hash(b"tx-id", &[&tx]);
+    let next = make(&node, node.active().unwrap().0, vec![tx]);
+    let second = admit(&mut node, &next);
+    let queries = [(ids[1], first), (id, second), (ids[0], first)];
+    let hot = observe(&node, &queries);
+    drop(node);
+    let reopened = Node::open_with_permanent_account_growth_v2(dir.path(), settings).unwrap();
+    let cold = observe(&reopened, &queries);
+    assert_eq!(hot, cold);
+    println!(
+        "GROWTH_CONFIRMATION_PACKET_READS {}",
+        json!({"hot":hot,"cold":cold})
+    );
+}

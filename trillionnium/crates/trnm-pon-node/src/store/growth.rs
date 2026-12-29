@@ -31,6 +31,11 @@ use trnm_protocol::pon_growth::GrowthHeader;
 use trnm_protocol::pon_wire::{Envelope, Hash, Header};
 mod confirmation;
 #[cfg(test)]
+std::thread_local! {
+    static CONFIRMATION_PACKET_READS: std::cell::Cell<Option<(usize, usize)>> =
+        const { std::cell::Cell::new(None) };
+}
+#[cfg(test)]
 mod difference_tests;
 mod observation;
 pub(super) mod observer;
@@ -601,6 +606,11 @@ impl Node {
             params![limits::MAX_PACKET_BYTES + 1, id.as_slice()],
             |r| r.get(0),
         )?;
+        #[cfg(test)]
+        if let Some((calls, bytes)) = CONFIRMATION_PACKET_READS.get() {
+            assert!(!self.db.is_autocommit());
+            CONFIRMATION_PACKET_READS.set(Some((calls + 1, bytes + raw.len())));
+        }
         let packet = GrowthPacket::decode(&raw)?;
         ensure(packet.id()? == id, "GROWTH_PACKET_ID")?;
         Ok(packet)
@@ -625,6 +635,18 @@ impl Node {
         observer: Option<&dyn pon_executor::CanonicalTransitionObserver>,
         progress: &(impl Fn(GrowthProgress) -> Result<()> + Sync),
     ) -> Result<()> {
+        self.growth_replay_retained_packet_with_progress(id, observer, progress)
+            .map(drop)
+    }
+
+    // Return the same owned packet only after the complete replay and final
+    // epoch guard. No replay result or body is cached across requests.
+    fn growth_replay_retained_packet_with_progress(
+        &self,
+        id: Hash,
+        observer: Option<&dyn pon_executor::CanonicalTransitionObserver>,
+        progress: &(impl Fn(GrowthProgress) -> Result<()> + Sync),
+    ) -> Result<GrowthPacket> {
         progress(GrowthProgress::BeforeContext)?;
         self.growth_guard()?;
         let packet = self.growth_load_packet(id)?;
@@ -646,7 +668,8 @@ impl Node {
                 && packet.header.ledger.receipts == sequence_root("receipts", &executed.receipts),
             "NATIVE_PAYMENT_TRANSITION",
         )?;
-        self.growth_guard()
+        self.growth_guard()?;
+        Ok(packet)
     }
     fn growth_header(&self, id: Hash) -> Result<GrowthHeader> {
         let width = 4 + trnm_protocol::pon_growth::GROWTH_HEADER_BYTES;
