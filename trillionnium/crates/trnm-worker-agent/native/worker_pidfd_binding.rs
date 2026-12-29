@@ -3,7 +3,7 @@ pub const ARCHIVE_BYTES: u64 = 9090;
 pub const ARCHIVE_SHA256: &str = "6a97c92ae154050f5fb71cf4519f7150830da09d2a93f4f805459b8d814558b3";
 pub const MANIFEST_BYTES: u64 = 60746;
 pub const MANIFEST_SHA256: &str =
-    "f1fee109ab51895c8c1bec2015afd5b467f7b22d1575117b45cb03f932705c0b";
+    "4421c7afd8e25e431196091295b1efc3cf88cf1491fb68967aad98fbfdd18567";
 pub const HEX_BYTES: u64 = 18181;
 pub const HEX_SHA256: &str = "b7279f6f8625b9d7105dda8ef800053df09f99b299ca3c991a4e6c1791f798b7";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
@@ -441,9 +441,9 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "hia/platform/worker_proc_children_merged_profile_source_v1/node.py",
-        14410,
+        15673,
         420,
-        "bffa026eb583f6b3e579589e48365658ce89f8b393954dcddbc3c02435ac9296",
+        "b00be383ee0665b9617cf28388da768a17e1aa876d8045bc66bb2d1ee94b7980",
     ),
     (
         "hia/platform/worker_proc_children_merged_profile_source_v1/publish.py",
