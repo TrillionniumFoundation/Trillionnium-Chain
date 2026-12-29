@@ -1033,7 +1033,10 @@ fn write_catalog_until<T>(
             .busy_timeout(original_busy.min(deadline.saturating_duration_since(Instant::now())))?;
         check_deadline(deadline)?;
         transaction.commit()?;
-        check_deadline(deadline)?;
+        let observed = Instant::now();
+        #[cfg(test)]
+        let observed = tests::observe_catalog_commit(deadline, observed);
+        check_deadline_at(deadline, observed)?;
         Ok(result)
     })();
     connection.busy_timeout(original_busy)?;
@@ -1251,7 +1254,11 @@ fn digest(bytes: Vec<u8>) -> CellResultV1<CellDigestV1> {
 }
 
 fn check_deadline(deadline: Instant) -> CellResultV1<()> {
-    require(Instant::now() <= deadline, "archive operation deadline")
+    check_deadline_at(deadline, Instant::now())
+}
+
+fn check_deadline_at(deadline: Instant, observed: Instant) -> CellResultV1<()> {
+    require(observed <= deadline, "archive operation deadline")
 }
 
 struct Input<'a>(&'a [u8]);

@@ -1888,3 +1888,98 @@ fn reservation_reuses_only_the_current_catalog_audit() {
         ack
     );
 }
+
+thread_local! {
+    // Only this test's catalog writer can consume the one-shot observation.
+    static LATE_CATALOG_COMMIT: std::cell::Cell<Option<Instant>> = const { std::cell::Cell::new(None) };
+}
+
+pub(super) fn observe_catalog_commit(deadline: Instant, now: Instant) -> Instant {
+    if LATE_CATALOG_COMMIT.get() == Some(deadline) {
+        LATE_CATALOG_COMMIT.set(None);
+        now.max(deadline + Duration::from_nanos(1))
+    } else {
+        now
+    }
+}
+
+#[test]
+#[ignore = "requires reaching the real catalog COMMIT within the original 100 ms budget"]
+fn late_catalog_commit_reopens_pending_intent_without_reserving_or_charging_again() {
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("archive");
+    let (source, duty) = fixture(directory.path());
+    let cfg = config(12_288);
+    // Keep the caller's immutable identity and terms independently of the files.
+    let expected = duty.commitment(&cfg).unwrap();
+    let first = &duty.objects[0];
+    let mut store = CellReleaseRetentionStoreV2::create(&path, cfg.clone()).unwrap();
+    store
+        .retention
+        .reserve_until(first.clone(), deadline())
+        .unwrap();
+    let rows = physical_rows(&path);
+    assert_eq!(rows, vec![(first.operation.to_vec(), 0, 0, 0)]);
+    let arena = path.join("objects/payload.arena");
+    let contents = fs::read(&arena).unwrap();
+    let before = store.catalog.total_changes();
+
+    // Only the first observation after a real successful COMMIT is late.
+    // All earlier checks still use the caller's original 100 ms budget.
+    let end = Instant::now() + Duration::from_millis(100);
+    LATE_CATALOG_COMMIT.set(Some(end));
+    let stopped = store.reserve_release(duty.clone(), end);
+    assert_eq!(LATE_CATALOG_COMMIT.take(), None);
+    assert!(matches!(
+        stopped,
+        Err(CellErrorV1::Invalid("archive operation deadline"))
+    ));
+    assert_eq!(store.catalog.total_changes() - before, 1);
+    drop(store);
+    drop(source);
+
+    // A separately admitted read uses the original terms. No reserve, ACK,
+    // reconciliation or repair call is part of this new request.
+    let reopened = CellReleaseRetentionStoreV2::open(&path, cfg.clone()).unwrap();
+    reopened
+        .catalog
+        .pragma_update(None, "query_only", true)
+        .unwrap();
+    let observer = Connection::open_with_flags(
+        path.join("objects/retention.sqlite"),
+        OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW,
+    )
+    .unwrap();
+    let version = || {
+        observer
+            .pragma_query_value(None, "data_version", |r| r.get::<_, i64>(0))
+            .unwrap()
+    };
+    let prior = version();
+    let fresh = Instant::now() + Duration::from_millis(100);
+    let actual = reopened.contract(duty.operation, fresh).unwrap();
+    assert_eq!(reopened.contract_commitment(&actual).unwrap(), expected);
+    assert_eq!(actual, duty);
+    assert_eq!(actual.objects.len(), 3);
+    assert_eq!(
+        reopened.object_contract(first.operation, fresh).unwrap(),
+        *first
+    );
+    // The public contract read exposes terms only. Inspect the validated row
+    // separately to distinguish pending from acknowledged or retired.
+    let row = required_row(&reopened.catalog, &cfg, duty.operation).unwrap();
+    assert_eq!(row.contract, duty);
+    assert_eq!(row.status, 0);
+    assert_eq!(
+        audit(&reopened.catalog, &cfg, fresh).unwrap(),
+        [duty.operation]
+    );
+    assert_eq!(reopened.catalog.total_changes(), 0);
+    assert_eq!(version(), prior);
+    assert_eq!(physical_rows(&path), rows);
+    let repairs: u64 = observer
+        .query_row("SELECT count(*) FROM repairs", [], |r| r.get(0))
+        .unwrap();
+    assert_eq!(repairs, 0);
+    assert_eq!(fs::read(arena).unwrap(), contents);
+}
