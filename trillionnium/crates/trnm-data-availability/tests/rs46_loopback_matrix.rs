@@ -151,6 +151,10 @@ fn originate(root: &Path) -> Pins {
 }
 
 fn versioned(root: &Path, generation: u8, edit: u8) -> Pins {
+    fixture_pins(root, generation, edit, true)
+}
+
+fn fixture_pins(root: &Path, generation: u8, edit: u8, stage_providers: bool) -> Pins {
     let dir = tempfile::tempdir_in(root).unwrap();
     let store = cache(&dir.path().join("origin.sqlite"));
     let pack = |name: &str, data: &[u8], runtime| {
@@ -236,7 +240,7 @@ fn versioned(root: &Path, generation: u8, edit: u8) -> Pins {
             &wire,
         )
         .unwrap();
-        if FIRST.contains(&slot) {
+        if stage_providers && FIRST.contains(&slot) {
             publish(root, &contract, &wire);
         }
         contract
@@ -1052,4 +1056,100 @@ fn cached_rows_use_one_read_only_view_and_keep_owned_bytes() {
         assert_eq!(s.id(), a.shards[0].codeword().shard_ids()[slot as usize]);
     }
     println!("RS46_SNAPSHOT manifest_only=0 partial=1 complete=4 retained=1 budget=1428");
+}
+
+// One process per release selection. The temporary source is rebuilt only
+// to derive fixture pins and independently check the resulting tensor.
+// Existing content never has a provider arena in this process.
+#[test]
+#[ignore = "started only by process_reopen_preserves_release_selection"]
+fn process_reopen_child() {
+    let [generation, edit, discovery, prior, missing]: [u8; 5] =
+        serde_json::from_str(&std::env::var("TRNM_RS46_TEST_STEP").unwrap()).unwrap();
+    assert!(
+        (2..=4).contains(&generation) && edit <= 2 && discovery <= 1 && missing <= 1 && prior <= 12
+    );
+    let file = std::env::current_dir().unwrap().join("client.sqlite");
+    assert!(file.is_file());
+    let root = tempfile::tempdir().unwrap();
+    let pins = fixture_pins(root.path(), generation, edit, missing == 1);
+    let (mask, rows) = retained_rows(&file, &pins, FIRST);
+    assert_eq!(rows, u64::from(prior));
+    assert_eq!(mask.count_ones(), if missing == 1 { 0 } else { 4 });
+    assert!(FIRST
+        .iter()
+        .all(|&slot| arena(root.path(), slot).exists() == (missing == 1)));
+    round(
+        root.path(),
+        &pins,
+        FIRST,
+        discovery == 1,
+        true,
+        RowSource::Reopen(&file),
+    );
+    let (mask, rows) = retained_rows(&file, &pins, FIRST);
+    assert_eq!(mask.count_ones(), 4);
+    assert_eq!(rows, u64::from(prior) + 4 * u64::from(missing));
+    println!(
+        "RS46_PROCESS {}",
+        json!({
+           "pid":std::process::id(),"generation":generation,"edit":edit,
+           "discovery":discovery,"prior":prior,"after":rows,"provider_rows":4*missing,
+        })
+    );
+}
+
+#[test]
+fn process_reopen_preserves_release_selection() {
+    let exe = std::env::current_exe().unwrap();
+    for discovery in [0u8, 1] {
+        for edits in [[0u8, 1, 0], [0, 1, 2]] {
+            let dir = tempfile::tempdir().unwrap();
+            let path = dir.path().join("client.sqlite");
+            drop(cache(&path));
+            let mut seen = BTreeSet::new();
+            for index in [0usize, 1, 2, 1, 0, 2, 0, 1] {
+                let prior = (4 * seen.len()) as u8;
+                let first = seen.insert(edits[index]);
+                let args = [
+                    index as u8 + 2,
+                    edits[index],
+                    discovery,
+                    prior,
+                    u8::from(first),
+                ];
+                let result = std::process::Command::new(&exe)
+                    .args([
+                        "--ignored",
+                        "--exact",
+                        "process_reopen_child",
+                        "--nocapture",
+                        "--test-threads=1",
+                    ])
+                    .env("TRNM_RS46_TEST_STEP", serde_json::to_string(&args).unwrap())
+                    .current_dir(dir.path())
+                    .output()
+                    .unwrap();
+                assert!(
+                    result.status.success(),
+                    "{}",
+                    String::from_utf8_lossy(&result.stderr)
+                );
+                let text = String::from_utf8(result.stdout).unwrap();
+                assert!(text.contains("test result: ok. 1 passed;"));
+                for marker in ["RS46_SWITCH ", "RS46_LOOPBACK ", "RS46_PROCESS "] {
+                    let selected: Vec<_> = text
+                        .lines()
+                        .filter_map(|s| s.split_once(marker).map(|(_, rest)| rest))
+                        .collect();
+                    assert_eq!(selected.len(), 1);
+                    let data: serde_json::Value = serde_json::from_str(selected[0]).unwrap();
+                    assert!(data.is_object());
+                    println!("{}{}", marker, data);
+                }
+                let db = CellStoreV1::open_read_only(&path).unwrap();
+                assert_eq!(db.cache_usage().unwrap().chunk_rows, 4 * seen.len() as u64);
+            }
+        }
+    }
 }
