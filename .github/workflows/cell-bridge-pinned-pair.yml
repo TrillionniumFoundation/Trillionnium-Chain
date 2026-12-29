@@ -1,0 +1,61 @@
+name: Cell bridge pinned source pair
+on:
+  push:
+    branches: [feature/chain-version-availability-a609-20261228]
+    paths:
+      - .github/workflows/cell-bridge-pinned-pair.yml
+      - scripts/ci/cell_bridge_pair/native_pair.py
+
+permissions:
+  contents: read
+
+jobs:
+  bridge:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Read the exact runner and project inventory
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /PROJECT_BOUNDARY.json
+            /PROJECT_ID
+            /config/portability-inventory-v1.json
+            /scripts/project-preflight.sh
+            /scripts/ci/project_boundary.py
+            /scripts/ci/cell_bridge_pair/native_pair.py
+            /trillionnium/Cargo.toml
+            /trillionnium/crates/*/Cargo.toml
+      - name: Verify the runner and project boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          bash scripts/project-preflight.sh --audit
+          echo "a1c3432bfee2e64b7537f85ee685d80fa17625de4a30e6a4a843e684d1bc461d  scripts/ci/cell_bridge_pair/native_pair.py" | sha256sum -c -
+      - name: Run the pinned bridge with its declared Rust version
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.96.0 --profile minimal
+          python3 -B scripts/ci/cell_bridge_pair/native_pair.py --work-dir "$RUNNER_TEMP/dual-native"
+      - name: Retain the test report and diagnostics only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: cell-pair-${{ github.sha }}-${{ github.run_attempt }}
+          retention-days: 10
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/dual-native/report.json
+            ${{ runner.temp }}/dual-native/logs/*.stderr
+            ${{ runner.temp }}/dual-native/logs/*.stdout
+            !${{ runner.temp }}/dual-native/logs/metadata.stdout
