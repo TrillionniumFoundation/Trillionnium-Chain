@@ -140,6 +140,15 @@ def object_inventory(raw,number):
   at,info,addend=struct.unpack("<QQq",reloc[0][2]);si=info>>32
   require(at==192 and info&0xffffffff==4 and addend==-4 and si<len(symbols) and symbols[si][0]==STEP_SYMBOL and symbols[si][3]==0,"only original step call relocation")
  return {"object":identity(raw),"text":identity(sec[".text"][2]),"symbol":expected}
+def verify_archive_index(raw,positions):
+ require(type(positions)is dict and tuple(positions)==MEMBERS,"exact archive index members")
+ names=STEP_SYMBOL.encode()+b"\0"+SYMBOL.encode()+b"\0"
+ expected=struct.pack(">III",2,*(positions[name] for name in MEMBERS))+names
+ # GNU ar stores an even-sized symbol table member, including its single NUL pad.
+ expected+=b"\0"*(len(expected)&1)
+ require(raw==expected,"exact archive symbol-index ownership and alignment")
+ return {"symbols":[STEP_SYMBOL,SYMBOL],"member_offsets":[positions[name] for name in MEMBERS]}
+
 def inspect_archive(raw):
  require(raw.startswith(b"!<arch>\n"),"archive magic")
  at=8;members={};positions={};symbol_index=None
@@ -157,7 +166,5 @@ def inspect_archive(raw):
   at=end+(size&1)
   if size&1:require(raw[end:end+1]==b"\n","canonical archive padding")
  require(at==len(raw) and tuple(members)==MEMBERS and symbol_index is not None,"complete independent two-member archive")
- require(len(symbol_index)>=12 and struct.unpack_from(">I",symbol_index)[0]==2,"two indexed symbols")
- offsets=struct.unpack_from(">II",symbol_index,4);symbols=symbol_index[12:].split(b"\0")
- require(symbols==[STEP_SYMBOL.encode(),SYMBOL.encode(),b""] and offsets==tuple(positions[n] for n in MEMBERS),"exact archive symbol-index ownership")
+ verify_archive_index(symbol_index,positions)
  return {"archive":identity(raw),"member_order":list(MEMBERS),"members":{n:object_inventory(members[n],i) for i,n in enumerate(MEMBERS)}}

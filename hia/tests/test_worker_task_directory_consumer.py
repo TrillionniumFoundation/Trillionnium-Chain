@@ -118,4 +118,12 @@ class SourceControls(unittest.TestCase):
   self.assertIn(b'command=gate.command_runner(output,report,env)',raw(c.PREFIX+"qualify_ordinary.py"))
   self.assertIn(b'"--all-targets"',raw(c.PREFIX+"qualify_ordinary.py"))
   self.assertIn(b'for label,features,child in variants:',raw(c.PREFIX+"qualify_ordinary.py"))
+ def test_actual_gnu_ar_two_symbol_index_and_exact_padding(self):
+  actual=bytes.fromhex("000000020000009a00009f1674726e6d5f776f726b65725f7461736b5f6469726563746f72795f737465705f6869615f76310074726e6d5f776f726b65725f7461736b5f6469726563746f72795f6869615f76310000")
+  positions={"td_step.o":154,"td_syscalls.o":40726}
+  self.assertEqual(c.verify_archive_index(actual,positions),{"symbols":[c.STEP_SYMBOL,c.SYMBOL],"member_offsets":[154,40726]})
+  mutations=[actual[:-1],actual+b"\0",actual[:-1]+b"x",b"\0\0\0\3"+actual[4:],actual[:7]+bytes([actual[7]^1])+actual[8:],actual.replace(b"trnm_worker_task_directory_step",b"trnm_worker_task_directory_fake",1)]
+  for changed in mutations:
+   self.assertNotEqual(changed,actual)
+   with self.assertRaises(ValueError):c.verify_archive_index(changed,positions)
 if __name__=="__main__":unittest.main()
