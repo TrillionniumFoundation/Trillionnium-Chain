@@ -75,7 +75,7 @@ jobs:
       - name: Read back the exact isolated corrected-Bench ZIP
         run: |
           set -euo pipefail
-          python3 -B -m unittest scripts.ci.test_bench_corrected_evidence -v
+          python3 -B -m unittest scripts.ci.test_bench_corrected_evidence scripts.ci.test_bench_oracle_artifacts -v
           base="$RUNNER_TEMP/hia-bench-corrected"
           python3 -B hia/tools/bench_corrected_evidence.py verify \
             --head "$TRNM_EXPECTED_SOURCE_SHA" --tree "$(git rev-parse HEAD^{tree})" \

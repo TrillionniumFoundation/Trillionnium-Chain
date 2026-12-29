@@ -1,0 +1,451 @@
+{
+  "scope": "corrected Bench artifact resolver and native observer only",
+  "source_head": "56eb81595334cead1980e5efc7a1370cd2175728",
+  "retained_rust_snapshot_head": "efaf3be1d14b613b69c51746541717fb05817d52",
+  "cargo_builds": [
+    {
+      "mode": "shared",
+      "retained_source_anchor": "/home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium",
+      "source_identities": {
+        "Cargo.lock": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae",
+        "crates/trnm-bench/src/main.rs": "2b86a40fe84f6082b09d50f820e0dffb264018aaf15b42e8b77830424aa8aeb3",
+        "crates/trnm-executor/src/lib.rs": "394506dbf0b69285a78eeaefeb409dbc7f24fb1b2178ecf9073336f82f8c1090"
+      },
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/Cargo.toml",
+        "--target-dir",
+        "/home/alex/chain-hia-bench-849732-oracle-r2/target-shared",
+        "-p",
+        "trnm-bench",
+        "--message-format=json"
+      ],
+      "exit_code": 0,
+      "seconds": 11.918254816002445,
+      "sha2_rows": [
+        {
+          "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "sha2",
+            "src_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.10.9/src/lib.rs",
+            "edition": "2018",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "filenames": [
+            "/home/alex/chain-hia-bench-849732-oracle-r2/target-shared/debug/deps/libsha2-feefdbcb732ed78a.rlib",
+            "/home/alex/chain-hia-bench-849732-oracle-r2/target-shared/debug/deps/libsha2-feefdbcb732ed78a.rmeta"
+          ],
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "features": [
+            "default",
+            "std"
+          ]
+        },
+        {
+          "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "sha2",
+            "src_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.10.9/src/lib.rs",
+            "edition": "2018",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "filenames": [
+            "/home/alex/chain-hia-bench-849732-oracle-r2/target-shared/debug/deps/libsha2-81d787c2f1c25518.rlib",
+            "/home/alex/chain-hia-bench-849732-oracle-r2/target-shared/debug/deps/libsha2-81d787c2f1c25518.rmeta"
+          ],
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "features": [
+            "default",
+            "std"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "separate",
+      "retained_source_anchor": "/home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium",
+      "source_identities": {
+        "Cargo.lock": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae",
+        "crates/trnm-bench/src/main.rs": "2b86a40fe84f6082b09d50f820e0dffb264018aaf15b42e8b77830424aa8aeb3",
+        "crates/trnm-executor/src/lib.rs": "394506dbf0b69285a78eeaefeb409dbc7f24fb1b2178ecf9073336f82f8c1090"
+      },
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/Cargo.toml",
+        "--target-dir",
+        "/home/alex/chain-hia-bench-849732-oracle-r2/target-separate",
+        "-p",
+        "trnm-bench",
+        "--message-format=json",
+        "--target",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "exit_code": 0,
+      "seconds": 12.7819091489946,
+      "sha2_rows": [
+        {
+          "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "sha2",
+            "src_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.10.9/src/lib.rs",
+            "edition": "2018",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "filenames": [
+            "/home/alex/chain-hia-bench-849732-oracle-r2/target-separate/debug/deps/libsha2-738f3b245f20b183.rlib",
+            "/home/alex/chain-hia-bench-849732-oracle-r2/target-separate/debug/deps/libsha2-738f3b245f20b183.rmeta"
+          ],
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "features": [
+            "default",
+            "std"
+          ]
+        },
+        {
+          "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "sha2",
+            "src_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.10.9/src/lib.rs",
+            "edition": "2018",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "filenames": [
+            "/home/alex/chain-hia-bench-849732-oracle-r2/target-separate/x86_64-unknown-linux-gnu/debug/deps/libsha2-d6bda8943dc02615.rlib",
+            "/home/alex/chain-hia-bench-849732-oracle-r2/target-separate/x86_64-unknown-linux-gnu/debug/deps/libsha2-d6bda8943dc02615.rmeta"
+          ],
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "features": [
+            "default",
+            "std"
+          ]
+        }
+      ]
+    }
+  ],
+  "native_validation": {
+    "source_pins": {
+      "hia/tests/bench_oracle_artifacts.py": "004dbc3abee497f2723a025b32e211db0ad8f3f18f26384f35cfc151f487c13a",
+      "hia/tests/test_bench_reader_high_water.py": "27384fd4275749b8a7b27546a3e41e888d5785872b957cfbb469b0b4916a7819",
+      "hia/tests/rust_bench_reference.rs": "7e7ca5964e76dc2111aadad5772fc131e5c5f0396cbc02ac8b208636db4d9021"
+    },
+    "original_parser_failure": {
+      "error": "Ambiguous or unowned corrected-oracle dependency",
+      "name": "sha2",
+      "first": "/home/alex/chain-hia-bench-849732-oracle-r2/target-shared/debug/deps/libsha2-feefdbcb732ed78a.rlib",
+      "second": [
+        "/home/alex/chain-hia-bench-849732-oracle-r2/target-shared/debug/deps/libsha2-81d787c2f1c25518.rlib"
+      ]
+    },
+    "argv": [
+      "rustc",
+      "--edition=2021",
+      "--deny=warnings",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "/home/alex/chain-hia-bench-oracle-6e614e15bc40-20261228/hia/tests/rust_bench_reference.rs",
+      "-o",
+      "/home/alex/chain-hia-bench-849732-oracle-r2/corrected-adapter-with-host-search",
+      "--extern",
+      "clap=/home/alex/chain-hia-bench-849732-oracle-r2/target-separate/x86_64-unknown-linux-gnu/debug/deps/libclap-26ff945147a56ce9.rlib",
+      "--extern",
+      "sha2=/home/alex/chain-hia-bench-849732-oracle-r2/target-separate/x86_64-unknown-linux-gnu/debug/deps/libsha2-d6bda8943dc02615.rlib",
+      "--extern",
+      "trnm_executor=/home/alex/chain-hia-bench-849732-oracle-r2/target-separate/x86_64-unknown-linux-gnu/debug/deps/libtrnm_executor-16b3e7c35a20f5bb.rlib",
+      "--extern",
+      "trnm_types=/home/alex/chain-hia-bench-849732-oracle-r2/target-separate/x86_64-unknown-linux-gnu/debug/deps/libtrnm_types-fa3a81f0f511f8c3.rlib",
+      "-L",
+      "dependency=/home/alex/chain-hia-bench-849732-oracle-r2/target-separate/debug/deps",
+      "-L",
+      "dependency=/home/alex/chain-hia-bench-849732-oracle-r2/target-separate/x86_64-unknown-linux-gnu/debug/deps"
+    ],
+    "exit_code": 0,
+    "seconds": 0.5210765679948963,
+    "selected_cli": "/home/alex/chain-hia-bench-849732-oracle-r2/target-separate/x86_64-unknown-linux-gnu/debug/trnm-bench",
+    "dependency_domains": {
+      "target": {
+        "sha2": {
+          "path": "/home/alex/chain-hia-bench-849732-oracle-r2/target-separate/x86_64-unknown-linux-gnu/debug/deps/libsha2-d6bda8943dc02615.rlib",
+          "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "sha2",
+            "src_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.10.9/src/lib.rs",
+            "edition": "2018",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "features": [
+            "default",
+            "std"
+          ],
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "bytes": 1178348,
+          "sha256": "1e6109c22ec74696922d2a17ead8f3520c949d59424b3a46f77ebd2d4f3fbf18"
+        },
+        "trnm_types": {
+          "path": "/home/alex/chain-hia-bench-849732-oracle-r2/target-separate/x86_64-unknown-linux-gnu/debug/deps/libtrnm_types-fa3a81f0f511f8c3.rlib",
+          "package_id": "path+file:///home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-types#0.1.0",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "trnm_types",
+            "src_path": "/home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-types/src/lib.rs",
+            "edition": "2021",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "features": [
+            "default"
+          ],
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "bytes": 6049290,
+          "sha256": "70cda2d45ea74353d5d1f11893b82d89a759e5807fd610cf1857bbf09d3da5d6"
+        },
+        "trnm_executor": {
+          "path": "/home/alex/chain-hia-bench-849732-oracle-r2/target-separate/x86_64-unknown-linux-gnu/debug/deps/libtrnm_executor-16b3e7c35a20f5bb.rlib",
+          "package_id": "path+file:///home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-executor#0.1.0",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "trnm_executor",
+            "src_path": "/home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-executor/src/lib.rs",
+            "edition": "2021",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "features": [],
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "bytes": 4484468,
+          "sha256": "2f86c598d700db98774504d8672b13a347dcb8900507d57666d98abaff02679f"
+        },
+        "clap": {
+          "path": "/home/alex/chain-hia-bench-849732-oracle-r2/target-separate/x86_64-unknown-linux-gnu/debug/deps/libclap-26ff945147a56ce9.rlib",
+          "package_id": "registry+https://github.com/rust-lang/crates.io-index#clap@4.6.7",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "clap",
+            "src_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.7/src/lib.rs",
+            "edition": "2024",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "features": [
+            "color",
+            "default",
+            "derive",
+            "error-context",
+            "help",
+            "std",
+            "suggestions",
+            "usage"
+          ],
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "bytes": 13754,
+          "sha256": "617b21b69329a3412e07e84a922d9a2ae3e8e1efda4343e911bd89ccf7ecd38c"
+        }
+      },
+      "host": {
+        "sha2": {
+          "path": "/home/alex/chain-hia-bench-849732-oracle-r2/target-separate/debug/deps/libsha2-738f3b245f20b183.rlib",
+          "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "sha2",
+            "src_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.10.9/src/lib.rs",
+            "edition": "2018",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "features": [
+            "default",
+            "std"
+          ],
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "bytes": 1178356,
+          "sha256": "d75edfe9a0ced02b67ed0f606810a6ed9fdede57c8ac3391534f8f0c894689d5"
+        }
+      }
+    },
+    "metadata_sha256": "387e3774af00882132f9ff4191ee7d53be76aca062480114f8f17457c62995e0",
+    "cargo_stdout_sha256": "e8390c5e58fc6fc2ef2c2526533b833409f1fcfd0c78f8b2fa134b46b0ad6c14",
+    "adapter_observation": {
+      "exit_code": 0,
+      "stdout_bytes": 5604,
+      "stdout_sha256": "d4d9ef508b3fee89cbb1877660a8cdbed1c5d9818412ad34976f19af19e6d6d2",
+      "stderr_bytes": 0
+    }
+  },
+  "prior_failed_adapter_stderr": "error[E0463]: can't find crate for `clap`\n --> /home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-bench/src/main.rs:1:5\n  |\n1 | use clap::Parser;\n  |     ^^^^ can't find crate\n\nerror[E0463]: can't find crate for `trnm_executor`\n --> /home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-bench/src/main.rs:6:5\n  |\n6 | use trnm_executor::{\n  |     ^^^^^^^^^^^^^ can't find crate\n\nerror[E0463]: can't find crate for `trnm_types`\n --> /home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-bench/src/main.rs:9:5\n  |\n9 | use trnm_types::{ObjectRef, Tx};\n  |     ^^^^^^^^^^ can't find crate\n\nerror: cannot find attribute `command` in this scope\n  --> /home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-bench/src/main.rs:53:3\n   |\n53 | #[command(\n   |   ^^^^^^^\n\nerror: cannot find attribute `arg` in this scope\n  --> /home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-bench/src/main.rs:59:7\n   |\n59 |     #[arg(long, default_value_t = 20_000)]\n   |       ^^^\n\nerror: cannot find attribute `arg` in this scope\n  --> /home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-bench/src/main.rs:63:7\n   |\n63 |     #[arg(long, default_value_t = true)]\n   |       ^^^\n\nerror: cannot find attribute `arg` in this scope\n  --> /home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-bench/src/main.rs:67:7\n   |\n67 |     #[arg(long, default_value_t = 2_000)]\n   |       ^^^\n\nerror: cannot find attribute `arg` in this scope\n  --> /home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-bench/src/main.rs:71:7\n   |\n71 |     #[arg(long, value_enum, default_value_t = Workload::Classic)]\n   |       ^^^\n\nerror: cannot find attribute `arg` in this scope\n  --> /home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-bench/src/main.rs:75:7\n   |\n75 |     #[arg(long, value_enum, default_value_t = StrategyArg::Original)]\n   |       ^^^\n\nerror: cannot find attribute `arg` in this scope\n  --> /home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-bench/src/main.rs:79:7\n   |\n79 |     #[arg(long, default_value_t = 3)]\n   |       ^^^\n\nerror: cannot find attribute `arg` in this scope\n  --> /home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-bench/src/main.rs:83:7\n   |\n83 |     #[arg(long, default_value_t = 1)]\n   |       ^^^\n\nerror: cannot find attribute `arg` in this scope\n  --> /home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-bench/src/main.rs:87:7\n   |\n87 |     #[arg(long, default_value_t = false)]\n   |       ^^^\n\nerror: cannot find attribute `arg` in this scope\n  --> /home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-bench/src/main.rs:93:7\n   |\n93 |     #[arg(long, default_value_t = 0)]\n   |       ^^^\n\nerror[E0599]: no function or associated item named `parse` found for struct `original::Args` in the current scope\n  --> /home/alex/chain-hia-bench-oracle-6e614e15bc40-build-20261228/oracle-domain-controls-r1/isolated-source/trillionnium/crates/trnm-bench/src/main.rs:98:22\n   |\n57 | struct Args {\n   | ----------- function or associated item `parse` not found for this struct\n...\n98 |     let args = Args::parse();\n   |                      ^^^^^ function or associated item not found in `original::Args`\n   |\n   = help: items from traits can only be used if the trait is implemented and in scope\n   = note: the following traits define an item `parse`, perhaps you need to implement one of them:\n           candidate #1: `clap_builder::Parser`\n           candidate #2: `clap_builder::builder::TypedValueParser`\n\nerror: aborting due to 14 previous errors\n\nSome errors have detailed explanations: E0463, E0599.\nFor more information about an error, try `rustc --explain E0463`.\n",
+  "prior_failures": [
+    {
+      "job": "1a2bf750970-49c7-f371",
+      "action": "git archive old partial clone",
+      "result": "Timed out at 30 seconds before any Cargo build; retained original failure."
+    },
+    {
+      "job": "1a2bf78192d-49c7-f427",
+      "action": "first candidate artifact validator",
+      "result": "Rejected legitimate Cargo CLI hardlink; validator corrected for CLI while retaining single-owner rlibs and a regression."
+    },
+    {
+      "job": "1a2bf7918e3-49c7-f46f",
+      "action": "observer compile with target-only -L",
+      "result": "E0463 for clap/trnm_executor/trnm_types because host proc-macro search directory absent; stderr retained."
+    }
+  ],
+  "validation_job": "1a2bf7a337e-49c7-f4b3",
+  "unit_tests": {
+    "command": "python3 -B -m unittest scripts.ci.test_bench_oracle_artifacts scripts.ci.test_bench_corrected_evidence -q",
+    "passed": 18
+  },
+  "full_corrected_four_method_qualification_executed": false,
+  "worker_tests_executed": false,
+  "remote_file_identities": [
+    {
+      "path": "/home/alex/chain-hia-bench-849732-oracle-r2/result.json",
+      "sha256": "ef5b2cb45edc156c5a1167ce5d4bef80e316dad874aceb907e44177d37d81d97",
+      "size": 6095
+    },
+    {
+      "path": "/home/alex/chain-hia-bench-849732-oracle-r2/resolver-validation-with-host-search.json",
+      "sha256": "c7e48ef95a653ecbe456d72c47b60931d6fe1d5f8b299150865a792a27356f4b",
+      "size": 7923
+    },
+    {
+      "path": "/home/alex/chain-hia-bench-849732-oracle-r2/adapter.stderr.raw",
+      "sha256": "4516a3f1e7c354d0b1fda10268c661e42703b047484809cc765d7c03b9082583",
+      "size": 4551
+    }
+  ],
+  "remote_git_mutations": false,
+  "selected_rust_input_hashes_match_current": true,
+  "compared_rust_inputs": [
+    "trillionnium/Cargo.lock",
+    "trillionnium/crates/trnm-bench/Cargo.toml",
+    "trillionnium/crates/trnm-bench/src/main.rs",
+    "trillionnium/crates/trnm-executor/src/lib.rs",
+    "trillionnium/crates/trnm-types/Cargo.toml"
+  ]
+}

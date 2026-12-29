@@ -1,0 +1,254 @@
+{
+  "runtime_job": "1a2bf7eb94e-49c7-f5cf",
+  "state": "succeeded",
+  "exit_code": 0,
+  "source_execution": "exact named function bodies extracted without modification; imported standard modules and real locked Cargo artifacts",
+  "full_test_classes_executed": false,
+  "validation": {
+    "source_binding": {
+      "module_sha256": "24b976ff020e23ec5006c5d75a8b47d38df0db3fddc3a1473240a27f2da9fcd0",
+      "helper_sha256": "004dbc3abee497f2723a025b32e211db0ad8f3f18f26384f35cfc151f487c13a",
+      "references": {
+        "rust_bench_reference.rs": "7e7ca5964e76dc2111aadad5772fc131e5c5f0396cbc02ac8b208636db4d9021",
+        "rust_bench_profile_reference.rs": "efa262045cec9587f6818b242b12b3dc759f11a1c16ca898c5c0d7645dde00d6",
+        "rust_bench_report_reference.rs": "9f5f079b89a249809f5a3083fc996f9a6e91b6a9ed33e86b1b90fb13d647b3af",
+        "rust_bench_environment_reference.rs": "35000bbf59d7c4caf31163ee07800ee43d5b996d5d62a01f710cd9f2f4efe1a5"
+      },
+      "function_fragments_sha256": "97a944c52578ef78ac287d0097040166fcf85e197750babc65a2babd7ac28456"
+    },
+    "results": {
+      "original": {
+        "exit_code": 0,
+        "stdout_bytes": 5604,
+        "stdout_sha256": "d4d9ef508b3fee89cbb1877660a8cdbed1c5d9818412ad34976f19af19e6d6d2"
+      },
+      "profile": {
+        "compile_exit_code": 0,
+        "binary_sha256": "98e47ec5a2fc4bf4cd38d3b2f4665348422dccb7183daeee4775a1e777c030d4"
+      },
+      "environment": {
+        "compile_exit_code": 0,
+        "binary_sha256": "4320dceb057561c2d1efc6a2c97ef86c76077cfd4a19d48fea9ed50eacc62c16"
+      },
+      "report": {
+        "compile_exit_code": 0,
+        "binary_sha256": "77ca8b7ecaed812f323810fd01a78077cc3d1dfedeb23db22cbba8c1dcf9f85d"
+      }
+    },
+    "original_source_transformed": false,
+    "dependency_search_paths": [
+      "/home/alex/chain-hia-bench-849732-original-r1/original-target/debug/deps",
+      "/home/alex/chain-hia-bench-849732-original-r1/original-target/x86_64-unknown-linux-gnu/debug/deps"
+    ]
+  },
+  "original_identity": {
+    "source_sha256": "2b86a40fe84f6082b09d50f820e0dffb264018aaf15b42e8b77830424aa8aeb3",
+    "adapter_source_sha256": "7e7ca5964e76dc2111aadad5772fc131e5c5f0396cbc02ac8b208636db4d9021",
+    "binary_sha256": "db127976d4601ecb220d8ca593da133abe2263893dd59a524d8ce02e3e4d590e",
+    "dependencies": {
+      "sha2": {
+        "path": "/home/alex/chain-hia-bench-849732-original-r1/original-target/x86_64-unknown-linux-gnu/debug/deps/libsha2-d6bda8943dc02615.rlib",
+        "sha256": "1e6109c22ec74696922d2a17ead8f3520c949d59424b3a46f77ebd2d4f3fbf18"
+      },
+      "trnm_types": {
+        "path": "/home/alex/chain-hia-bench-849732-original-r1/original-target/x86_64-unknown-linux-gnu/debug/deps/libtrnm_types-fa3a81f0f511f8c3.rlib",
+        "sha256": "cb3d2584b8b7fc71a877e8381e19e03e55763bbf1e6a1ee8754dc762361e8e99"
+      },
+      "trnm_executor": {
+        "path": "/home/alex/chain-hia-bench-849732-original-r1/original-target/x86_64-unknown-linux-gnu/debug/deps/libtrnm_executor-16b3e7c35a20f5bb.rlib",
+        "sha256": "55596120f481ba26bc39c23d339776ffe71c02dbb13bf9d6c9c9822827d23af7"
+      },
+      "clap": {
+        "path": "/home/alex/chain-hia-bench-849732-original-r1/original-target/x86_64-unknown-linux-gnu/debug/deps/libclap-26ff945147a56ce9.rlib",
+        "sha256": "617b21b69329a3412e07e84a922d9a2ae3e8e1efda4343e911bd89ccf7ecd38c"
+      }
+    },
+    "dependency_search_paths": [
+      "/home/alex/chain-hia-bench-849732-original-r1/original-target/debug/deps",
+      "/home/alex/chain-hia-bench-849732-original-r1/original-target/x86_64-unknown-linux-gnu/debug/deps"
+    ],
+    "dependency_domains": {
+      "target": {
+        "sha2": {
+          "path": "/home/alex/chain-hia-bench-849732-original-r1/original-target/x86_64-unknown-linux-gnu/debug/deps/libsha2-d6bda8943dc02615.rlib",
+          "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "sha2",
+            "src_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.10.9/src/lib.rs",
+            "edition": "2018",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "features": [
+            "default",
+            "std"
+          ],
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "bytes": 1178348,
+          "sha256": "1e6109c22ec74696922d2a17ead8f3520c949d59424b3a46f77ebd2d4f3fbf18"
+        },
+        "trnm_types": {
+          "path": "/home/alex/chain-hia-bench-849732-original-r1/original-target/x86_64-unknown-linux-gnu/debug/deps/libtrnm_types-fa3a81f0f511f8c3.rlib",
+          "package_id": "path+file:///home/alex/chain-hia-bench-oracle-6e614e15bc40-20261228/trillionnium/crates/trnm-types#0.1.0",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "trnm_types",
+            "src_path": "/home/alex/chain-hia-bench-oracle-6e614e15bc40-20261228/trillionnium/crates/trnm-types/src/lib.rs",
+            "edition": "2021",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "features": [
+            "default"
+          ],
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "bytes": 6047602,
+          "sha256": "cb3d2584b8b7fc71a877e8381e19e03e55763bbf1e6a1ee8754dc762361e8e99"
+        },
+        "trnm_executor": {
+          "path": "/home/alex/chain-hia-bench-849732-original-r1/original-target/x86_64-unknown-linux-gnu/debug/deps/libtrnm_executor-16b3e7c35a20f5bb.rlib",
+          "package_id": "path+file:///home/alex/chain-hia-bench-oracle-6e614e15bc40-20261228/trillionnium/crates/trnm-executor#0.1.0",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "trnm_executor",
+            "src_path": "/home/alex/chain-hia-bench-oracle-6e614e15bc40-20261228/trillionnium/crates/trnm-executor/src/lib.rs",
+            "edition": "2021",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "features": [],
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "bytes": 4470616,
+          "sha256": "55596120f481ba26bc39c23d339776ffe71c02dbb13bf9d6c9c9822827d23af7"
+        },
+        "clap": {
+          "path": "/home/alex/chain-hia-bench-849732-original-r1/original-target/x86_64-unknown-linux-gnu/debug/deps/libclap-26ff945147a56ce9.rlib",
+          "package_id": "registry+https://github.com/rust-lang/crates.io-index#clap@4.6.7",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "clap",
+            "src_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.7/src/lib.rs",
+            "edition": "2024",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "features": [
+            "color",
+            "default",
+            "derive",
+            "error-context",
+            "help",
+            "std",
+            "suggestions",
+            "usage"
+          ],
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "bytes": 13754,
+          "sha256": "617b21b69329a3412e07e84a922d9a2ae3e8e1efda4343e911bd89ccf7ecd38c"
+        }
+      },
+      "host": {
+        "sha2": {
+          "path": "/home/alex/chain-hia-bench-849732-original-r1/original-target/debug/deps/libsha2-738f3b245f20b183.rlib",
+          "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "sha2",
+            "src_path": "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.10.9/src/lib.rs",
+            "edition": "2018",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "features": [
+            "default",
+            "std"
+          ],
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 2,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "bytes": 1178356,
+          "sha256": "d75edfe9a0ced02b67ed0f606810a6ed9fdede57c8ac3391534f8f0c894689d5"
+        }
+      }
+    },
+    "cargo_metadata_sha256": "46d8a12c7b326a9547ffff057cdc3ef163cd6cd39097333607cff4fdff86e5b3",
+    "cargo_target": "x86_64-unknown-linux-gnu",
+    "cli": {
+      "path": "/home/alex/chain-hia-bench-849732-original-r1/original-target/x86_64-unknown-linux-gnu/debug/trnm-bench",
+      "sha256": "c6af73b73bc1db72184417016b063b0f6c94ec868c674ebb4eb5c71762034540",
+      "selected_from_actual_cargo_artifact": true
+    },
+    "original_source_transformed": false
+  },
+  "remote_file_identities": [
+    {
+      "path": "/home/alex/chain-hia-bench-849732-original-r1/validation.json",
+      "sha256": "a10ea58f17eed8becfc28c7990e148013cd65011014dfae82e853924998984e7",
+      "size": 1644
+    },
+    {
+      "path": "/home/alex/chain-hia-bench-849732-original-r1/original-identity.json",
+      "sha256": "4667f204fe356f739d7d85fc970e66c6a3cf7d167522d38fcb2710d231c651a9",
+      "size": 7272
+    }
+  ]
+}

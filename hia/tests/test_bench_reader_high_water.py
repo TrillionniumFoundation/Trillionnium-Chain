@@ -19,6 +19,7 @@ import unittest
 
 from hia.platform.bench.main_build import build
 from hia.platform.build import new_output, sealed_executable
+from hia.tests.bench_oracle_artifacts import ORACLE_TARGET, oracle_artifacts
 from hia.tests.native_support import NativeModule
 from hia.tests.test_bench_main import replay_fixture, stdout_observation
 from hia.tests.test_bench_native import REFERENCE, request, run_original_command, txs_from_frame
@@ -92,46 +93,45 @@ def cargo_oracle(directory, private, target):
         version = subprocess.check_output([tool, "--version"], env=env, text=True, timeout=10)
         if version.split()[:2] != [tool, pin]:
             raise ValueError(f"Expected pinned {tool} {pin}")
+    verbose = subprocess.check_output(["rustc", "--version", "--verbose"], env=env, text=True, timeout=10)
+    if "host: " + ORACLE_TARGET + "\n" not in verbose or "release: " + pin + "\n" not in verbose:
+        raise ValueError("Expected pinned corrected-oracle native Rust target")
+    command = ["cargo", "metadata", "--locked", "--offline", "--format-version=1",
+               "--manifest-path", str(anchor / "Cargo.toml"), "--filter-platform", ORACLE_TARGET]
+    metadata_result = run_original_command(directory, "corrected-oracle-metadata", command, env, 30)
+    metadata = json.loads(metadata_result.stdout)
     command = ["cargo", "build", "--locked", "--offline", "--manifest-path", str(anchor / "Cargo.toml"),
-               "--target-dir", str(target), "-p", "trnm-bench", "--message-format=json"]
+               "--target-dir", str(target), "--target", ORACLE_TARGET,
+               "-p", "trnm-bench", "--message-format=json"]
     result = run_original_command(directory, "corrected-oracle-cargo", command, env, 240)
-    cli = []
-    deps = {}
-    wanted = {"sha2", "clap", "trnm_executor", "trnm_types"}
-    for line in result.stdout.splitlines():
-        entry = json.loads(line)
-        if entry.get("reason") != "compiler-artifact":
-            continue
-        name = entry["target"]["name"]
-        if name == "trnm-bench" and "bin" in entry["target"]["kind"] and entry.get("executable"):
-            cli.append(Path(entry["executable"]))
-        if name not in wanted or (name == "sha2" and "0.10." not in entry["package_id"]):
-            continue
-        libs = [Path(x) for x in entry["filenames"] if x.endswith(".rlib")]
-        if len(libs) != 1 or not libs[0].is_relative_to(target) or (name in deps and deps[name] != libs[0]):
-            raise ValueError("Ambiguous or unowned corrected-oracle dependency")
-        deps[name] = libs[0]
-    if len(cli) != 1 or not cli[0].is_relative_to(target) or set(deps) != wanted:
-        raise ValueError("Expected actual locked corrected Cargo artifacts")
+    cli, deps, dependency_domains = oracle_artifacts(result.stdout, target, anchor, metadata)
     adapter = private / "corrected-adapter"
-    command = ["rustc", "--edition=2021", "--deny=warnings", str(REFERENCE), "-o", str(adapter)]
+    command = ["rustc", "--edition=2021", "--deny=warnings", "--target", ORACLE_TARGET,
+               str(REFERENCE), "-o", str(adapter)]
     for name, path in sorted(deps.items()):
         command += ["--extern", name + "=" + str(path)]
-    for path in sorted({lib.parent for lib in deps.values()}):
+    # Proc macros execute on the build host. Cargo puts their shared libraries
+    # beside the host build dependencies when an explicit target is selected.
+    for path in sorted({Path(row["path"]).parent for domain in dependency_domains.values()
+                        for row in domain.values()}):
         command += ["-L", "dependency=" + str(path)]
     env.update(TRNM_BENCH_SOURCE=str(anchor / MAIN), CARGO_MANIFEST_DIR=str((anchor / MAIN).parents[1]))
     run_original_command(directory, "corrected-oracle-adapter", command, env, 90)
+    if oracle_artifacts(result.stdout, target, anchor, metadata) != (cli, deps, dependency_domains):
+        raise ValueError("Corrected-oracle dependencies changed during observer compilation")
     if identity_tree(anchor) != expected or {str(p): sha((real / p).read_bytes()) for p in (LIB, MAIN, LOCK)} != originals:
         raise ValueError("Tracked Rust source/lock or private oracle changed during build")
     receipt = {"semantics": SEMANTICS, "test_only": True, "tracked_original_untouched": True,
                "snapshot_sha256": sha(tracked), "source_git_head": subprocess.check_output(
                    ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, timeout=10).strip(),
                "original_sources": originals, "corrected_executor_sha256": sha(corrected),
-               "reader_map_updates": 4, "rustc_and_cargo_pin": pin, "cli_sha256": sha(cli[0].read_bytes()),
+               "reader_map_updates": 4, "rustc_and_cargo_pin": pin, "cli_sha256": sha(cli.read_bytes()),
+               "cargo_target": ORACLE_TARGET, "cargo_metadata_sha256": sha(metadata_result.stdout),
+               "dependency_domains": dependency_domains,
                "adapter_sha256": sha(adapter.read_bytes()),
                "dependency_sha256": {name: sha(file.read_bytes()) for name, file in deps.items()}}
     (directory / "oracle-identity.json").write_text(json.dumps(receipt, indent=2) + "\n")
-    return anchor, cli[0], adapter
+    return anchor, cli, adapter
 
 
 LARGE_CALL = r"""

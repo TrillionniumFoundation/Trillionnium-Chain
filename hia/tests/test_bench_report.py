@@ -102,7 +102,7 @@ class BenchReportTests(unittest.TestCase):
             if digest(Path(record["path"]).read_bytes()) != record["sha256"]:
                 raise AssertionError("Actual original dependency changed")
             command += ["--extern", name + "=" + record["path"]]
-        for directory in sorted({str(Path(v["path"]).parent) for v in cls.bench_identity["dependencies"].values()}):
+        for directory in cls.bench_identity["dependency_search_paths"]:
             command += ["-L", "dependency=" + directory]
         run_original_command(cls.directory, "report-rustc", command, env, 90)
         cls.profile_original = cls.directory / "profile-original"
@@ -110,7 +110,9 @@ class BenchReportTests(unittest.TestCase):
         env = clean_environment()
         env["TRNM_EXECUTOR_SOURCE"] = str(EXECUTOR)
         command = ["rustc", "--edition=2021", "--deny=warnings", str(PROFILE_REFERENCE), "-o", str(cls.profile_original),
-                   "--extern", "trnm_types=" + str(types), "-L", "dependency=" + str(types.parent)]
+                   "--extern", "trnm_types=" + str(types)]
+        for directory in cls.bench_identity["dependency_search_paths"]:
+            command += ["-L", "dependency=" + directory]
         run_original_command(cls.directory, "profile-rustc", command, env, 90)
         cls.original_identity = {"source_sha256": digest(ORIGINAL.read_bytes()),
             "adapter_source_sha256": digest(REFERENCE.read_bytes()), "binary_sha256": digest(cls.original.read_bytes()),
