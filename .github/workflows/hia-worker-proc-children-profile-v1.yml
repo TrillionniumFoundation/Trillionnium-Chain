@@ -1,0 +1,141 @@
+name: HIA ordinary Worker child-list with Profile
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hia-worker-children-profile-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  ordinary-worker:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      RUSTUP_TOOLCHAIN: "1.95.0"
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      LC_ALL: C
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48
+          path: chain-c1
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 92bb1ffc7bae2567ec53fc2da89fb618e920a473
+          path: chain-worker
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Bind real committed roots and isolated build directories
+        run: |
+          set -euo pipefail
+          umask 022
+          evidence="$RUNNER_TEMP/worker-children-profile-observations"
+          mkdir -p "$evidence" "$RUNNER_TEMP/worker-children-profile-cargo"
+          mkdir -m 700 "$RUNNER_TEMP/worker-children-profile-tmp"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ../chain-c1 rev-parse HEAD)" = bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48
+          test "$(git -C ../chain-worker rev-parse HEAD)" = 92bb1ffc7bae2567ec53fc2da89fb618e920a473
+          test "$(git -C ../chain-worker rev-parse HEAD^{tree})" = e80f77025317dffda2c9063089aa94f8569b5d76
+          test "$(uname -sm)" = "Linux x86_64"
+          git switch --create feature/chain-hia-worker-profile-ci "$GITHUB_SHA"
+          printf 'CARGO_HOME=%s/worker-children-profile-cargo\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'TMPDIR=%s/worker-children-profile-tmp\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'HIA_TOOLCHAIN_ROOT=%s/hia-toolchain\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          printf 'HIA_NATIVE_COMPILER=%s/worker-children-profile-bootstrap/native-compiler\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'HIA_NATIVE_COMPILER_SHA256=87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54\n' >> "$GITHUB_ENV"
+          df -PT "$RUNNER_TEMP/worker-children-profile-tmp" > "$evidence/tmp-filesystem.raw"
+          git rev-parse HEAD HEAD^{tree} > "$evidence/current-head.raw"
+          git -C ../chain-c1 rev-parse HEAD HEAD^{tree} > "$evidence/c1-head.raw"
+          git -C ../chain-worker rev-parse HEAD HEAD^{tree} > "$evidence/worker-head.raw"
+      - name: Apply current and historical explicit source modes
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/worker-children-profile-observations"
+          python3 -I -B -S ../chain-c1/scripts/ci/checkout_source_permissions_v1.py \
+            --root "$GITHUB_WORKSPACE/chain-c1" --apply --output "$evidence/c1-modes-apply"
+          python3 -I -B -S ../chain-c1/scripts/ci/checkout_source_permissions_v1.py \
+            --root "$GITHUB_WORKSPACE/chain-c1" --check --output "$evidence/c1-modes-check"
+          python3 -I -B -S scripts/ci/checkout_source_permissions_v2.py \
+            --root "$GITHUB_WORKSPACE/chain" --apply --output "$evidence/current-modes-apply"
+          python3 -I -B -S scripts/ci/checkout_source_permissions_v2.py \
+            --root "$GITHUB_WORKSPACE/chain" --check --output "$evidence/current-modes-check"
+      - name: Bind pinned Rust and reproduce the native compiler
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/worker-children-profile-observations"
+          rustup toolchain install 1.95.0 --profile minimal --component clippy --component rustfmt
+          hia_rustc="$(rustup which --toolchain 1.95.0 rustc)"
+          test -x "$hia_rustc"
+          printf 'RUSTC=%s\n' "$hia_rustc" >> "$GITHUB_ENV"
+          printf '%s\n' "$(dirname "$hia_rustc")" >> "$GITHUB_PATH"
+          "$hia_rustc" --version --verbose > "$evidence/rust-version.raw"
+          python3 -B hia/tools/bootstrap.py --output "$RUNNER_TEMP/worker-children-profile-bootstrap" \
+            > "$evidence/bootstrap.stdout.raw" 2> "$evidence/bootstrap.stderr.raw"
+      - name: Obtain only locked Cargo dependencies
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/worker-children-profile-observations"
+          cargo fetch --locked --manifest-path trillionnium/Cargo.toml \
+            > "$evidence/fetch.stdout.raw" 2> "$evidence/fetch.stderr.raw"
+      - name: Verify all current committed publication readers
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/worker-children-profile-observations"
+          python3 -I -B -S scripts/ci/verify_checked_checkout_publications_v2.py \
+            --root "$GITHUB_WORKSPACE/chain" --head "$GITHUB_SHA" \
+            --baseline-root "$GITHUB_WORKSPACE/chain-c1" --output "$evidence/publications" \
+            > "$evidence/publications.stdout.raw" 2> "$evidence/publications.stderr.raw"
+      - name: Execute complete ordinary child-list and five-profile combinations
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/worker-children-profile-observations"
+          set +e
+          python3 -B -m hia.platform.worker_proc_children_profile_v1.qualify \
+            --head "$GITHUB_SHA" --baseline-root "$GITHUB_WORKSPACE/chain-c1" \
+            --worker-root "$GITHUB_WORKSPACE/chain-worker" \
+            --output "$evidence/ordinary" --target-dir "$RUNNER_TEMP/worker-children-profile-target" \
+            --extended > "$evidence/ordinary.stdout.raw" 2> "$evidence/ordinary.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$evidence/ordinary.exit-code"
+          cat "$evidence/ordinary.stdout.raw" "$evidence/ordinary.stderr.raw"
+          test "$result" -eq 0
+          git diff --exit-code
+          git -C ../chain-c1 diff --exit-code
+          git -C ../chain-worker diff --exit-code
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ../chain-c1 rev-parse HEAD)" = bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48
+          test "$(git -C ../chain-worker rev-parse HEAD)" = 92bb1ffc7bae2567ec53fc2da89fb618e920a473
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ordinary-worker-children-profile-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/worker-children-profile-observations/
+            !${{ runner.temp }}/worker-children-profile-observations/ordinary/loader-fixtures/
+          if-no-files-found: error
+          retention-days: 7

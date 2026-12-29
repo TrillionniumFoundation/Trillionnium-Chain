@@ -1,0 +1,141 @@
+{
+  "base_registry": {
+    "bytes": 402569,
+    "commit": "077571a9a85f6ef8901c62e782a8f1ff44a630c3",
+    "git_blob": "5358797b6ab87c9bbca85b4558abd8f935bb8b99",
+    "path": "config/hia-migration-additions-v2.json",
+    "sha256": "de99d5a1fcb7a012fa0d0278def7e6efa0530ed07b87c84d0fad025450fd8386"
+  },
+  "caller_extensions": [
+    "hia/platform/worker_proc_children_consumer_v1/binding.rs",
+    "hia/platform/worker_proc_children_consumer_v1/coexist.py",
+    "hia/platform/worker_proc_children_consumer_v1/publish.py",
+    "hia/platform/worker_proc_children_consumer_v1/qualify.py",
+    "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md",
+    "hia/tests/test_worker_proc_children_consumer.py",
+    "hia/tests/test_worker_proc_children_coexist.py",
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+    "trillionnium/crates/trnm-worker-agent/build.rs",
+    "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs",
+    "trillionnium/crates/trnm-worker-agent/src/main.rs",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs"
+  ],
+  "component": "worker-agent/proc-children",
+  "current_registry": {
+    "bytes": 403516,
+    "path": "config/hia-migration-additions-v2.json",
+    "sha256": "e6617a4bd6b6958d8da741aede2637bdff257fd6acf17eb07f2358d14f4cab78"
+  },
+  "retained_callers": [
+    "hia/platform/worker_proc_children_callable_v1/CONTRACT.md",
+    "hia/platform/worker_proc_children_callable_v1/static_build.py",
+    "hia/platform/worker_proc_children_callable_v1/binding.rs",
+    "hia/platform/worker_proc_children_callable_v1/worker_proc_children.h",
+    "hia/tests/test_worker_proc_children_callable.py",
+    "hia/tests/c_worker_proc_children_callable.c",
+    "hia/tests/rust_worker_proc_children_callable.rs"
+  ],
+  "schema": "trnm.hia.migration.worker-children-callers.v1",
+  "scope": {
+    "native_foundation_count_change": 0,
+    "native_source_count_change": 0,
+    "node_integration_complete": false,
+    "ordinary_worker_execution_qualified": false,
+    "production_activation": false,
+    "retired_package_count_change": 0,
+    "source_registration_only": true,
+    "whole_chain_native": false
+  },
+  "source_reference": {
+    "commit": "92bb1ffc7bae2567ec53fc2da89fb618e920a473",
+    "paths": {
+      "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md": {
+        "bytes": 4911,
+        "git_blob": "ca424a15b0be5b5e5f0a911ea8cf3fc072fc3c4c",
+        "git_mode": "100644",
+        "sha256": "1da397072cc0b7a607bf3cd5ce946c3cee5ab5575f5f7739c575cb0cfe7ea5c8"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/binding.rs": {
+        "bytes": 3671,
+        "git_blob": "4c90eb1a6da43abbb48a2e8f640573e17e7be6a5",
+        "git_mode": "100644",
+        "sha256": "131d3784ce78cfe8e15f3413ff1b87f2cecbcf53133667fc93d6d080338f351d"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/coexist.py": {
+        "bytes": 23175,
+        "git_blob": "0c4a8d5eff88eeb08d5a72c965c559f5574b1ddb",
+        "git_mode": "100644",
+        "sha256": "a5c31f36e2ecd07c15d550e321e8431d23384cec57bfc84a6a586a9b51317c96"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/publish.py": {
+        "bytes": 17097,
+        "git_blob": "6f0bfd4c0c0bdc767a6ba88911abd738419c47ab",
+        "git_mode": "100644",
+        "sha256": "8b273c6103502af9923ece263130ef2daeded5e07d514550ca10e8419cd989b3"
+      },
+      "hia/platform/worker_proc_children_consumer_v1/qualify.py": {
+        "bytes": 34368,
+        "git_blob": "9be5f2944e6edb8e2ba98c273dea2e9de5ac1014",
+        "git_mode": "100644",
+        "sha256": "d5d36eef68e06e51fcdd4fd9b39d5e53c87a5d929bb8cb928e2df3bae74d4ff8"
+      },
+      "hia/tests/test_worker_proc_children_coexist.py": {
+        "bytes": 18978,
+        "git_blob": "4c1aedec81ce05367e2b3ef1236e4e75f10ff8d8",
+        "git_mode": "100644",
+        "sha256": "697cf41e4d932009839abd154b42799014003cbe1e92d147f456f03d21eb8514"
+      },
+      "hia/tests/test_worker_proc_children_consumer.py": {
+        "bytes": 20427,
+        "git_blob": "43e693b1d988ddf00433179466ae2d8665d893da",
+        "git_mode": "100644",
+        "sha256": "2f23401d6e2f93b334145e7944f07ca2fe0512ea79057a0e844e30b0796d19fd"
+      },
+      "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+        "bytes": 2532,
+        "git_blob": "ddcbfc52a7ae20d2c64e1a3e24c717827ca101fa",
+        "git_mode": "100644",
+        "sha256": "d1466905f40e1dee2d9a8b82314703789791947f2a27e4cc02d1facb3c5ff028"
+      },
+      "trillionnium/crates/trnm-worker-agent/build.rs": {
+        "bytes": 26302,
+        "git_blob": "0a934bc8d4d0003f7adfbeb5934edc44c579f166",
+        "git_mode": "100644",
+        "sha256": "33839853045f59c9629a5e4a1eadea97e23ea6b47942e3cc49bf963555e3fa88"
+      },
+      "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs": {
+        "bytes": 9634,
+        "git_blob": "af20cd452b2b0e7e75bf3b3167cdca472e7bfabc",
+        "git_mode": "100644",
+        "sha256": "700dd54df962408d42fe2a47e1b7e8688b14f3d77bfcd7195ed29f102185a451"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+        "bytes": 36524,
+        "git_blob": "8bc94b03c4fe8e217201ea45cffc798a2ded7c3b",
+        "git_mode": "100644",
+        "sha256": "bd2c795172ac56fc13e924d9cbaac571bff299f903bd88c4c500f079323d1885"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs": {
+        "bytes": 2766,
+        "git_blob": "ed03d3ace6676b701b9aadd2d3c46850fcfcb232",
+        "git_mode": "100644",
+        "sha256": "e469a31926ce836bd36ca971d00698a20484346867c5be7196f0e286a3658b9b"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs": {
+        "bytes": 9258,
+        "git_blob": "dc6af53381e8c905d05c71ad898fa525b0c4a825",
+        "git_mode": "100644",
+        "sha256": "d5f21068267bb12729941015f6b9624480e8d97f775e59d848fda13cad0caab0"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+        "bytes": 80037,
+        "git_blob": "dda481aef9584dbb6ccab4eac55857eb7b31192f",
+        "git_mode": "100644",
+        "sha256": "1b0a416638d9858a7f2f92bee67fbd595c68bcfa0a495b1af838c9db9c14e18d"
+      }
+    },
+    "tree": "e80f77025317dffda2c9063089aa94f8569b5d76"
+  }
+}

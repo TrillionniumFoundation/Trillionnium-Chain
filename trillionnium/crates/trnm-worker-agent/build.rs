@@ -1,3 +1,6 @@
+#[path = "build_worker_proc_children.rs"]
+mod worker_proc_children;
+
 #[path = "build_worker_proc_identity.rs"]
 mod worker_proc_identity;
 
@@ -122,6 +125,7 @@ fn configure_direct_decisions() -> bool {
 }
 
 fn main() {
+    worker_proc_children::configure();
     worker_proc_identity::configure();
     #[cfg(unix)]
     worker_collector::configure();

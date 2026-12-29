@@ -2,6 +2,10 @@
 use anyhow::Result;
 use std::{process::Output, time::Duration};
 
+#[cfg(all(feature = "worker-proc-children-candidate", worker_proc_children_hia))]
+#[path = "command_runtime_proc_children_hia.rs"]
+mod native_proc_children;
+
 #[cfg(all(feature = "worker-proc-identity-candidate", worker_proc_identity_hia))]
 #[path = "command_runtime_proc_identity_hia.rs"]
 mod native_proc_identity;
@@ -251,6 +255,12 @@ mod unix {
                     }
                     Err(error) => return Err(error),
                 };
+                #[cfg(all(feature = "worker-proc-children-candidate", worker_proc_children_hia))]
+                children.extend(super::super::native_proc_children::parse(&bytes)?);
+                #[cfg(not(all(
+                    feature = "worker-proc-children-candidate",
+                    worker_proc_children_hia
+                )))]
                 for value in std::str::from_utf8(&bytes)?.split_whitespace() {
                     children.insert(value.parse()?);
                 }
@@ -370,6 +380,11 @@ mod unix {
                         .min(deadline.saturating_duration_since(Instant::now())),
                 );
             }
+        }
+
+        #[cfg(test)]
+        mod children_selection_tests {
+            include!("command_runtime_proc_children_tests.rs");
         }
 
         #[cfg(test)]

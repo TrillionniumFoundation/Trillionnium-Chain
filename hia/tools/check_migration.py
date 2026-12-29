@@ -5,8 +5,32 @@ import argparse
 import hashlib
 import json
 import lzma
+import types
 
 ROOT = Path(__file__).resolve().parents[2]
+
+_WORKER_CHILDREN_HELPER_ID = {
+    "bytes": 9964,
+    "sha256": "83d6c054afc966e46058c56f0a89344faa44a57ceb560147c6bff0d390469916",
+}
+
+
+def _worker_children_relation(root):
+    path = Path(root) / "hia/tools/worker_children_migration_v1.py"
+    before = path.lstat()
+    state = lambda value: (value.st_dev, value.st_ino, value.st_mode, value.st_nlink,
+                           value.st_size, value.st_uid, value.st_gid,
+                           value.st_mtime_ns, value.st_ctime_ns)
+    raw = path.read_bytes()
+    if (path.resolve(strict=True) != path or not path.is_file()
+            or before.st_nlink != 1 or state(path.lstat()) != state(before)
+            or {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+            != _WORKER_CHILDREN_HELPER_ID):
+        raise ValueError("Worker child-list migration helper identity differs")
+    module = types.ModuleType("_trnm_worker_children_migration_v1")
+    module.__file__ = str(path)
+    exec(compile(raw, str(path), "exec"), module.__dict__)
+    return module
 
 
 def migration_inventory(root=ROOT):
@@ -36,6 +60,7 @@ def migration_inventory(root=ROOT):
             or extra["whole_chain_native"] is not False
             or extra["production_activation"] is not False):
         raise ValueError("Invalid additive migration contract")
+    _worker_children_relation(root).validate_relation(root, extra)
     records = inventory["components"] + inventory["native_foundations"]
     by_id = {row["id"]: row for row in records}
     callers = extra["caller_extensions"]
@@ -226,7 +251,8 @@ def external_test_witnesses(records):
     present = {row["id"] for row in records}
     authorities = {**_NODE_TEST_WITNESSES, **_WORKER_PROCESS_IO_TEST_WITNESSES,
                    **_MEMPOOL_DURABLE_TEST_WITNESSES, **_WORKER_PROC_IDENTITY_TEST_WITNESSES,
-                   **_EXECUTOR_SCHEDULE_TEST_WITNESSES, **_EXECUTOR_PROFILE_TEST_WITNESSES}
+                   **_EXECUTOR_SCHEDULE_TEST_WITNESSES, **_EXECUTOR_PROFILE_TEST_WITNESSES,
+                   **_worker_children_relation(ROOT).external_witnesses()}
     expected = {(owner, path) for owner, paths in authorities.items()
                 if owner in present for path in paths}
     observed = set()
