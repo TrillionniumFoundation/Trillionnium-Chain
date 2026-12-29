@@ -153,6 +153,160 @@ class ArmCurrentPublication(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "complete independent ARM source-name roster"):
                     p.check_source_roster(profile, manifest["sources"])
 
+
+    @staticmethod
+    def retained_input_fixture(folder):
+        view = Path(folder) / "retained-view"
+        view.mkdir(mode=0o700)
+        baseline = {path: p.read(p.ROOT / path) for path in p.OUTPUTS}
+        for path in p.RETAINED_INPUTS:
+            raw, mode = baseline[path]
+            p.put(view / path, raw, mode)
+        return view, baseline
+
+    def test_exact_twenty_three_parent_inputs_leave_physical_thirty_unchanged(self):
+        with tempfile.TemporaryDirectory() as folder:
+            view, baseline = self.retained_input_fixture(folder)
+            receipt = p.restore_retained_inputs(p.ROOT, view, baseline)
+            self.assertEqual(receipt["schema"], p.RETAINED_INPUT_SCHEMA)
+            self.assertEqual(receipt["source_parent_commit"], p.history.PARENT)
+            self.assertEqual(receipt["source_parent_tree"], p.history.PARENT_TREE)
+            self.assertEqual(receipt["file_count"], 23)
+            self.assertEqual(set(receipt["files"]), set(p.retained.OUTPUTS))
+            self.assertEqual(set(receipt["physical_baseline"]), set(p.OUTPUTS))
+            self.assertFalse(receipt["physical_publication_modified"])
+            self.assertFalse(receipt["historical_results_used_as_current_qualification"])
+            self.assertFalse(receipt["original_producers_or_readers_changed"])
+            for path, row in receipt["files"].items():
+                raw = p.git(p.ROOT, "show", p.history.PARENT + ":" + path)
+                self.assertEqual(p.read(view / path), (raw, 0o644))
+                self.assertEqual(row["retained_input"], {**p.identity(raw), "mode": 0o644})
+                self.assertEqual(row["physical_before"], receipt["physical_baseline"][path])
+                self.assertEqual(row["git_mode"], "100644")
+                self.assertEqual(row["git_blob"], p.git(
+                    p.ROOT, "rev-parse", p.history.PARENT + ":" + path).decode().strip())
+            self.assertEqual(p.verify_retained_inputs(view, receipt, baseline), receipt)
+            self.assertEqual({path: p.read(p.ROOT / path) for path in p.OUTPUTS}, baseline)
+
+    def test_retained_input_recovery_refuses_wrong_historical_generation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            view, baseline = self.retained_input_fixture(folder)
+            with mock.patch.object(p.history, "PARENT", p.history.PREDECESSOR):
+                with self.assertRaisesRegex(ValueError, "exact retained ARM parent tree"):
+                    p.restore_retained_inputs(p.ROOT, view, baseline)
+            self.assertEqual({path: p.read(view / path) for path in p.RETAINED_INPUTS},
+                             {path: baseline[path] for path in p.RETAINED_INPUTS})
+            receipt = p.restore_retained_inputs(p.ROOT, view, baseline)
+            altered = copy.deepcopy(receipt)
+            altered["source_parent_commit"] = p.history.PREDECESSOR
+            altered["source_parent_tree"] = p.history.PREDECESSOR_TREE
+            with self.assertRaisesRegex(ValueError, "exact retained ARM input recovery receipt"):
+                p.verify_retained_inputs(view, altered, baseline)
+
+    def test_retained_input_receipt_refuses_missing_and_nonwhitelisted_outputs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            view, baseline = self.retained_input_fixture(folder)
+            receipt = p.restore_retained_inputs(p.ROOT, view, baseline)
+            missing = next(iter(receipt["files"]))
+            foreign = next(path for path in p.OUTPUTS if path not in p.RETAINED_INPUTS)
+            for replace in (False, True):
+                altered = copy.deepcopy(receipt)
+                row = altered["files"].pop(missing)
+                if replace:
+                    altered["files"][foreign] = row
+                else:
+                    altered["file_count"] -= 1
+                with self.subTest(replace=replace), self.assertRaisesRegex(
+                        ValueError, "exact retained ARM input recovery receipt"):
+                    p.verify_retained_inputs(view, altered, baseline)
+
+    def test_partial_retained_recovery_cannot_admit_a_view_or_change_physical_outputs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            view, baseline = self.retained_input_fixture(folder)
+            files, receipt = p.retained_predecessor_inputs(p.ROOT, baseline)
+            original_replace = p.os.replace
+            changed = []
+            def fail_after_first_changed_input(source, destination):
+                original_replace(source, destination)
+                relative = Path(destination).relative_to(view).as_posix()
+                if p.read(destination) != baseline[relative]:
+                    changed.append(relative)
+                    raise OSError("partial retained view write")
+            with mock.patch.object(p.os, "replace", side_effect=fail_after_first_changed_input):
+                with self.assertRaisesRegex(OSError, "partial retained view write"):
+                    p.restore_retained_inputs(p.ROOT, view, baseline)
+            self.assertEqual(len(changed), 1)
+            self.assertFalse(list(view.rglob(".proc-arm-retained-*")))
+            self.assertNotEqual({path: p.read(view / path) for path in p.RETAINED_INPUTS}, files)
+            with self.assertRaisesRegex(ValueError, "complete exact retained ARM input recovery"):
+                p.verify_retained_inputs(view, receipt, baseline)
+            with self.assertRaisesRegex(ValueError, "copied current ARM input differs"):
+                p.restore_retained_inputs(p.ROOT, view, baseline)
+            self.assertEqual({path: p.read(p.ROOT / path) for path in p.OUTPUTS}, baseline)
+
+    def test_retained_recovery_refuses_changed_current_baseline_and_current_copy(self):
+        with tempfile.TemporaryDirectory() as folder:
+            view, baseline = self.retained_input_fixture(folder)
+            path = p.RETAINED_INPUTS[0]
+            (view / path).write_bytes(baseline[path][0] + b"changed")
+            with self.assertRaisesRegex(ValueError, "copied current ARM input differs"):
+                p.restore_retained_inputs(p.ROOT, view, baseline)
+            physical = Path(folder) / "physical"
+            for name, (raw, mode) in baseline.items():
+                p.put(physical / name, raw, mode)
+            (physical / path).write_bytes(baseline[path][0] + b"changed")
+            with self.assertRaisesRegex(ValueError, "physical ARM predecessor changed"):
+                p.restore_retained_inputs(physical, view, baseline)
+            altered = dict(baseline)
+            altered[path] = (baseline[path][0] + b"changed", baseline[path][1])
+            with self.assertRaisesRegex(ValueError, "physical ARM predecessor changed"):
+                p.retained_predecessor_inputs(p.ROOT, altered)
+            self.assertEqual({name: p.read(p.ROOT / name) for name in p.OUTPUTS}, baseline)
+
+    def test_retained_recovery_refuses_changed_mode_and_co_mutated_git_blob_receipt(self):
+        with tempfile.TemporaryDirectory() as folder:
+            view, baseline = self.retained_input_fixture(folder)
+            receipt = p.restore_retained_inputs(p.ROOT, view, baseline)
+            path = p.RETAINED_INPUTS[0]
+            (view / path).chmod(0o600)
+            with self.assertRaisesRegex(ValueError, "complete exact retained ARM input recovery"):
+                p.verify_retained_inputs(view, receipt, baseline)
+            (view / path).chmod(0o644)
+            raw, mode = p.read(view / path)
+            changed = raw + b"changed"
+            (view / path).write_bytes(changed)
+            altered = copy.deepcopy(receipt)
+            altered["files"][path]["retained_input"] = {**p.identity(changed), "mode": mode}
+            altered["files"][path]["git_blob"] = p.hashlib.sha1(
+                b"blob " + str(len(changed)).encode("ascii") + b"\0" + changed).hexdigest()
+            with self.assertRaisesRegex(ValueError, "exact retained ARM input recovery receipt"):
+                p.verify_retained_inputs(view, altered, baseline)
+
+    def test_current_source_union_still_requires_identity_successor_only_input(self):
+        captured = p.materialized_sources(p.ROOT)
+        extra = p.physical_inputs(p.ROOT, captured)
+        profile = "process"
+        prefix, manifest_name, unused_encoded, binding_name, *unused = p.PROFILES[profile]
+        original_files = {path: p.read(p.ROOT / path)[0] for path in p.OUTPUTS}
+        physical = p.decode(original_files[prefix + manifest_name])
+        retained = p.decode(p.git(p.ROOT, "show", p.history.PARENT + ":" + prefix + manifest_name))
+        inherited = set(physical["sources"]) - set(retained["sources"])
+        self.assertTrue(inherited)
+        target = sorted(inherited)[0]
+        for path in sorted(extra - set(physical["sources"])):
+            raw, mode = p.read(p.ROOT / path)
+            physical["sources"][path] = p.source_row(profile, raw, mode)
+        physical["sources"] = dict(sorted(physical["sources"].items()))
+        p.check_source_roster(profile, physical["sources"])
+        del physical["sources"][target]
+        physical[p.FIELD] = {"physical_current_source_map": p.identity(p.encoded(physical["sources"]))}
+        changed = p.encoded(physical)
+        self.assertNotEqual(p.typed(profile, physical, changed, original_files),
+                            original_files[prefix + binding_name])
+        with self.assertRaisesRegex(ValueError, "complete independent ARM source-name roster"):
+            p.check_source_roster(profile, physical["sources"])
+
+
     @staticmethod
     def installation_fixture(root):
         baseline, files = {}, {}

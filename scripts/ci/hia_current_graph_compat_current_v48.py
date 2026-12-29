@@ -15,7 +15,7 @@ import subprocess
 import types
 
 CURRENT_INPUTS = "scripts/ci/hia_exact_ci_inputs_current_v48.py"
-CURRENT_READER_IDENTITY = {'bytes': 18760, 'sha256': 'c284d24467cb3d964ec4c71d0067f1eae9e4fba0fe21dd6c7dd91d4210a5d334'}
+CURRENT_READER_IDENTITY = {'bytes': 23742, 'sha256': 'eaa0a826b5ff03c8dc0837006cfa0c2900e23d077f4098bb4ab74ca76750bccf'}
 PROFILES = {
     "trnm.generation-current-producer-graph.v48-v62": {
         "input_schema": "trnm.hia-public-exact-ci-inputs.current-v48-v62",

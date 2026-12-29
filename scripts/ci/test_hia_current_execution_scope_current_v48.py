@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import hashlib
 from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 import hia_current_execution_scope_current_v48 as scope
@@ -15,7 +16,16 @@ def source_fixture():
     for key in ("source_sha256", "cargo_authority_sha256", "retained_execution_sources",
                 "reader_sources", "current_cargo_reader_sources"):
         names.update(value[key])
-    return {"sources": names}
+    for name in scope.current_inputs.CURRENT_CAPTURE_INPUTS:
+        names.pop(name)
+    return {"sources": names, scope.current_inputs.CURRENT_CAPTURE_KEY:
+            copy.deepcopy(value["current_cargo_capture_extension"])}
+
+
+def reader_identities(value, name):
+    if name in scope.current_inputs.CURRENT_CAPTURE_INPUTS:
+        return value[scope.current_inputs.CURRENT_CAPTURE_KEY]["sources"]
+    return value["sources"]
 
 class CurrentInputScope(unittest.TestCase):
     def test_original_69_8_31_4_execution_scope_is_preserved(self):
@@ -44,16 +54,54 @@ class CurrentInputScope(unittest.TestCase):
     def test_every_new_reader_is_required_in_the_source_interval(self):
         for name in scope.CURRENT_READERS:
             value = source_fixture()
-            value["sources"].pop(name)
+            reader_identities(value, name).pop(name)
             with self.subTest(missing=name), self.assertRaises(ValueError):
                 scope.capture(value)
 
     def test_changed_reader_or_authority_identity_is_refused(self):
         for name in scope.CURRENT_READERS:
             value = source_fixture()
-            value["sources"][name] = {"bytes": 1, "sha256": "0" * 64}
+            reader_identities(value, name)[name] = {"bytes": 1, "sha256": "0" * 64}
             with self.subTest(changed=name), self.assertRaises(ValueError):
                 scope.capture(value)
+
+    def test_capture_extension_schema_roster_bindings_and_modes_are_required(self):
+        original = source_fixture()
+        key = scope.current_inputs.CURRENT_CAPTURE_KEY
+        name = next(iter(scope.current_inputs.CURRENT_CAPTURE_INPUTS))
+        for field, wrong in (
+            ("schema", "foreign"),
+            ("input_paths", []), ("input_paths", [name, name]),
+            ("sources", {}), ("git_bindings", {}),
+            ("physical_modes", {name: "0600"}),
+            ("all_sources_match_triggering_git_blobs", False),
+            ("retained_snapshot_fields_changed", True),
+        ):
+            changed = copy.deepcopy(original)
+            changed[key][field] = wrong
+            with self.subTest(field=field, wrong=wrong), self.assertRaises(ValueError):
+                scope.capture(changed)
+        changed = copy.deepcopy(original)
+        changed.pop(key)
+        with self.assertRaises(ValueError):
+            scope.capture(changed)
+
+    def test_capture_cannot_gain_an_additional_path_or_alias_the_retained_map(self):
+        key = scope.current_inputs.CURRENT_CAPTURE_KEY
+        name = next(iter(scope.current_inputs.CURRENT_CAPTURE_INPUTS))
+        changed = source_fixture()
+        changed[key]["sources"]["foreign"] = changed[key]["sources"][name]
+        with self.assertRaises(ValueError):
+            scope.capture(changed)
+        changed = source_fixture()
+        changed["sources"][name] = changed[key]["sources"][name]
+        with self.assertRaisesRegex(ValueError, "aliases"):
+            scope.capture(changed)
+
+    def test_foreign_current_capture_reader_is_refused(self):
+        with patch.object(scope.current_inputs, "__file__", str(scope.ROOT / scope.RETAINED)):
+            with self.assertRaises(ValueError):
+                scope.declared_scope()
 
     def test_old_v48_scope_and_cross_domain_labels_cannot_be_reused(self):
         with self.assertRaises(ValueError):
@@ -128,6 +176,71 @@ class CurrentWorkflowRoute(unittest.TestCase):
             original = routing.original_workflow(scope.ROOT, workflow)
             with self.subTest(workflow=workflow), self.assertRaises(ValueError):
                 routing.current_consumers(original + b"\n", workflow)
+
+
+class CurrentCaptureJoin(unittest.TestCase):
+    """Data-only join projection and negative interval controls."""
+
+    def domain_fixture(self):
+        value = source_fixture()
+        value["context"] = {"root": "/synthetic-source", "head": "1" * 40,
+                            "clean_worktree": True}
+        value["all_active_sources_match_genuine_git_blobs"] = True
+        return value
+
+    def test_join_source_domain_keeps_the_entire_capture_extension(self):
+        import join_generation_current_consumers_v48 as joined
+        source = self.domain_fixture()
+        key = scope.current_inputs.CURRENT_CAPTURE_KEY
+        expected = joined.source_domain(source, "1" * 40, "/synthetic-source")
+        self.assertEqual(expected[key], source[key])
+        changed_values = []
+        missing = copy.deepcopy(source)
+        missing.pop(key)
+        changed_values.append(missing)
+        for field in ("input_paths", "sources", "git_bindings", "physical_modes"):
+            changed = copy.deepcopy(source)
+            changed[key][field] = [] if field == "input_paths" else {}
+            changed_values.append(changed)
+        for changed in changed_values:
+            with self.subTest(value=changed.get(key)), self.assertRaises(ValueError):
+                joined.exact(joined.source_domain(changed, "1" * 40, "/synthetic-source"),
+                             expected, "Group source capture extension differs")
+
+    def test_archive_join_uses_the_current_capture_scope(self):
+        import join_generation_current_consumers_v48 as joined
+        source = source_fixture()
+        self.assertEqual(joined.runner.execution_scope.capture(source), scope.declared_scope())
+        source.pop(scope.current_inputs.CURRENT_CAPTURE_KEY)
+        with self.assertRaises(ValueError):
+            joined.runner.execution_scope.capture(source)
+
+    def test_final_join_capture_change_invalidates_prior_claims(self):
+        import join_generation_current_consumers_v48 as joined
+        before = self.domain_fixture()
+        after = copy.deepcopy(before)
+        after[scope.current_inputs.CURRENT_CAPTURE_KEY]["physical_modes"] = {}
+        result = {
+            "status": joined.runner.SUCCESS,
+            "source_and_registry_intervals_unchanged": True,
+            "current_complete_active_libraries_qualified": True,
+            "current_verify_dispatch_payment_settlement_composition_qualified": True,
+            "current_v48_common_readback_checkpoint_and_recovery_digests_qualified": True,
+        }
+        with tempfile.TemporaryDirectory(prefix="current-v48-join-capture-control-") as directory, \
+             patch.object(joined.inputs, "source_snapshot", return_value=after):
+            joined.finish_intervals(result, "1" * 40, Path(directory), before, {}, None)
+        self.assertEqual(result["status"], "FAIL")
+        self.assertIn("Join reader or triggering source changed during replay",
+                      result["interval_failure"])
+        for name in (
+            "source_and_registry_intervals_unchanged",
+            "current_complete_active_libraries_qualified",
+            "current_verify_dispatch_payment_settlement_composition_qualified",
+            "current_v48_common_readback_checkpoint_and_recovery_digests_qualified",
+        ):
+            self.assertIs(result[name], False)
+
 
 if __name__ == "__main__":
     unittest.main()

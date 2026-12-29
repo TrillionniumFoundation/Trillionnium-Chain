@@ -10,7 +10,9 @@ import ast
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
+import subprocess
 import tempfile
 import types
 import unittest
@@ -52,7 +54,7 @@ class OriginalOperations(unittest.TestCase):
 
     def test_original_tool_anchors_source_and_command_helpers_are_reused(self):
         for name in ("HEPTA", "COMPILER", "RUST", "ANCHORS", "require", "identity", "save", "run",
-                     "environment", "git", "source_snapshot", "hepta_snapshot", "archive"):
+                     "environment", "git", "hepta_snapshot", "archive"):
             with self.subTest(name=name):
                 self.assertEqual(getattr(inputs, name), getattr(inputs.retained, name))
         inputs.verify_retained_reader(self.root)
@@ -190,10 +192,170 @@ class PairAndReader(unittest.TestCase):
             with self.subTest(mode=mode, actual=actual), self.assertRaises(ValueError):
                 compat.verify_tracked_reader(raw, mode, record, head, actual)
 
-def build_suite(root):
+
+class CurrentCaptureFiles(unittest.TestCase):
+    """Real temporary Git/file controls; these do not qualify native execution."""
+    root: Path
+
+    def git(self, *args):
+        result = subprocess.run(["git", *args], cwd=self.fixture, check=True,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        return result.stdout
+
+    def commit(self):
+        self.git("add", "--", self.name)
+        self.git("-c", "user.name=HIA integrity fixture",
+                 "-c", "user.email=hia-fixture@example.invalid",
+                 "-c", "commit.gpgsign=false", "commit", "-qm", "Synthetic reader integrity fixture")
+        return self.git("rev-parse", "HEAD").decode().strip()
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="current-v48-capture-fixture-")
+        self.directory = Path(self.temporary.name).resolve()
+        self.fixture = self.directory / "source"
+        self.fixture.mkdir()
+        self.name = "hia/qualification/current-cargo-graph-v62/normalized-graphs.json.gz"
+        self.path = self.fixture / self.name
+        self.path.parent.mkdir(parents=True)
+        self.raw = (self.root / self.name).read_bytes()
+        self.path.write_bytes(self.raw)
+        self.path.chmod(0o644)
+        self.git("init", "-q")
+        self.head = self.commit()
+
+    def tearDown(self):
+        self.temporary.cleanup()
+
+    def capture(self, head=None):
+        return inputs.capture_current_reader_inputs(self.fixture, self.head if head is None else head)
+
+    def test_one_declared_artifact_has_real_git_bytes_and_physical_mode(self):
+        self.assertEqual(set(inputs.CURRENT_CAPTURE_INPUTS), {self.name})
+        self.assertEqual(self.capture(), inputs.capture_extension_declaration())
+        self.assertEqual(self.capture()["sources"][self.name]["sha256"],
+                         hashlib.sha256(self.raw).hexdigest())
+        self.assertEqual(self.capture()["physical_modes"], {self.name: "0644"})
+        self.assertFalse(self.capture()["retained_snapshot_fields_changed"])
+
+    def test_missing_artifact_is_refused(self):
+        self.path.unlink()
+        with self.assertRaises((ValueError, OSError)):
+            self.capture()
+
+    def test_same_size_changed_bytes_are_refused(self):
+        self.path.write_bytes(self.raw[:-1] + bytes([self.raw[-1] ^ 1]))
+        with self.assertRaisesRegex(ValueError, "bytes differ"):
+            self.capture()
+
+    def test_truncated_or_extended_artifact_is_refused(self):
+        for changed in (self.raw[:-1], self.raw + b"\0"):
+            self.path.write_bytes(changed)
+            with self.subTest(size=len(changed)), self.assertRaises(ValueError):
+                self.capture()
+
+    def test_complete_physical_permission_mode_is_required(self):
+        for mode in (0o600, 0o444, 0o664, 0o755):
+            self.path.chmod(mode)
+            with self.subTest(mode=oct(mode)), self.assertRaises(ValueError):
+                self.capture()
+        self.path.chmod(0o644)
+
+    def test_file_symlink_alias_is_refused(self):
+        alias = self.directory / "same-bytes.gz"
+        self.path.rename(alias)
+        self.path.symlink_to(alias)
+        with self.assertRaises(ValueError):
+            self.capture()
+
+    def test_parent_directory_alias_is_refused(self):
+        parent = self.path.parent
+        alias = self.directory / "same-directory"
+        parent.rename(alias)
+        parent.symlink_to(alias, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            self.capture()
+
+    def test_hardlink_alias_is_refused(self):
+        os.link(self.path, self.directory / "same-inode.gz")
+        with self.assertRaises(ValueError):
+            self.capture()
+
+    def test_mutable_or_foreign_head_alias_is_refused(self):
+        for head in ("HEAD", "refs/heads/master", self.head + "^0", "0" * 40):
+            with self.subTest(head=head), self.assertRaises(ValueError):
+                self.capture(head)
+
+    def test_same_physical_bytes_with_another_committed_blob_are_refused(self):
+        self.path.write_bytes(self.raw[:-1] + bytes([self.raw[-1] ^ 1]))
+        self.head = self.commit()
+        self.path.write_bytes(self.raw)
+        with self.assertRaisesRegex(ValueError, "triggering Git blob or mode"):
+            self.capture()
+
+    def test_after_capture_cannot_accept_an_artifact_changed_since_before(self):
+        before = self.capture()
+        self.path.write_bytes(self.raw[:-1] + bytes([self.raw[-1] ^ 1]))
+        with self.assertRaises(ValueError):
+            self.capture()
+        self.assertEqual(before, inputs.capture_extension_declaration())
+
+
+    def test_reserved_capture_namespace_or_retained_map_overlap_is_refused(self):
+        identity = inputs.capture_extension_declaration()["sources"][self.name]
+        for retained_source in (
+            {"sources": {self.name: identity}},
+            {"sources": {}, inputs.CURRENT_CAPTURE_KEY: inputs.capture_extension_declaration()},
+        ):
+            with self.subTest(source=retained_source), \
+                 patch.object(inputs.retained, "source_snapshot", return_value=retained_source), \
+                 patch.object(inputs, "capture_current_reader_inputs") as capture:
+                with self.assertRaisesRegex(ValueError, "replace or alias"):
+                    inputs.source_snapshot(self.root, self.head)
+                capture.assert_not_called()
+
+
+class ActualCurrentCapture(unittest.TestCase):
+    """Explicit committed-source integration; never substitutes a synthetic capture."""
+    root: Path
+
+    def test_actual_retained_capture_and_current_scope_preserve_the_full_interval(self):
+        import hia_current_execution_scope_current_v48 as scope
+        head = inputs.git(self.root, "rev-parse", "HEAD").decode().strip()
+        before = inputs.retained.source_snapshot(self.root, head)
+        self.assertNotIn(inputs.CURRENT_CAPTURE_KEY, before)
+        self.assertFalse(set(inputs.CURRENT_CAPTURE_INPUTS).intersection(before["sources"]))
+        with self.assertRaises(ValueError):
+            scope.capture(before, self.root)
+        with patch.object(inputs.retained, "source_snapshot",
+                          wraps=inputs.retained.source_snapshot) as original:
+            captured = inputs.source_snapshot(self.root, head)
+            original.assert_called_once_with(self.root, head)
+        self.assertEqual({key: value for key, value in captured.items()
+                          if key != inputs.CURRENT_CAPTURE_KEY}, before)
+        self.assertEqual(captured[inputs.CURRENT_CAPTURE_KEY], inputs.capture_extension_declaration())
+        observed = scope.capture(captured, self.root)
+        self.assertEqual(observed, scope.declared_scope(self.root))
+        self.assertEqual((len(observed["source_sha256"]), len(observed["cargo_authority_sha256"]),
+                          observed["unique_contexts"], len(observed["feature_axes"])), (69, 8, 31, 4))
+        self.assertEqual(inputs.source_snapshot(self.root, head), captured)
+        removed = copy.deepcopy(captured)
+        removed.pop(inputs.CURRENT_CAPTURE_KEY)
+        with self.assertRaises(ValueError):
+            scope.capture(removed, self.root)
+        for field in ("sources", "git_bindings", "physical_modes"):
+            changed = copy.deepcopy(captured)
+            changed[inputs.CURRENT_CAPTURE_KEY][field].clear()
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                scope.capture(changed, self.root)
+
+
+def build_suite(root, *, actual_capture=False):
     root = Path(root).resolve(strict=True)
     suite = unittest.TestSuite()
-    for parent in (OriginalOperations, ReceiptDomains, PairAndReader):
+    parents = (OriginalOperations, ReceiptDomains, PairAndReader, CurrentCaptureFiles)
+    if actual_capture:
+        parents += (ActualCurrentCapture,)
+    for parent in parents:
         selected = type(parent.__name__, (parent,), {"root": root, "__module__": __name__})
         suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(selected))
     path = root / "scripts/ci/test_hia_exact_ci_inputs_v42.py"
@@ -207,8 +369,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("-v", "--verbose", action="store_true")
+    parser.add_argument("--actual-capture", action="store_true",
+                        help="Run the additional real clean committed-source capture-to-scope interval")
     args = parser.parse_args()
-    result = unittest.TextTestRunner(verbosity=2 if args.verbose else 1).run(build_suite(args.root))
+    result = unittest.TextTestRunner(verbosity=2 if args.verbose else 1).run(
+        build_suite(args.root, actual_capture=args.actual_capture))
     return 0 if result.wasSuccessful() else 1
 
 if __name__ == "__main__":

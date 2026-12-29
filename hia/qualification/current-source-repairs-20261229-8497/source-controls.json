@@ -1,0 +1,339 @@
+{
+  "all_prior_failures_retained": true,
+  "commands": [
+    {
+      "command": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "elapsed_seconds": 0.095575,
+      "name": "preflight",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16",
+      "tests_run": null,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "elapsed_seconds": 0.00084,
+      "name": "head",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9d23f3a6c04398ce526380d918441d3e48773a3f00ac463cb5fb492ca42df50a",
+      "tests_run": null,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_exact_ci_inputs_current_v48.py",
+        "-v"
+      ],
+      "elapsed_seconds": 0.503075,
+      "name": "current-inputs",
+      "origin_directory": "current-source-fixes-controls-r4",
+      "original_origin_directory": "current-source-fixes-controls-r3",
+      "returncode": 0,
+      "stderr_sha256": "9d7b9c4da68a3cc245206965b7be6fa6db3137281f47f75e78a868ee609aaf28",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests_run": 46,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_current_execution_scope_current_v48.py",
+        "-v"
+      ],
+      "elapsed_seconds": 0.873023,
+      "name": "current-scope",
+      "origin_directory": "current-source-fixes-controls-r4",
+      "original_origin_directory": "current-source-fixes-controls-r3",
+      "returncode": 0,
+      "stderr_sha256": "7a1de5cc10b11ca5ca11a6e097bce247a981545e72b673d9b1978178f836df2e",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests_run": 19,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_current_execution_scope_v48.py",
+        "-v"
+      ],
+      "elapsed_seconds": 6.165651,
+      "name": "original-scope",
+      "origin_directory": "current-source-fixes-controls-r4",
+      "original_origin_directory": "current-source-fixes-controls-r3",
+      "returncode": 0,
+      "stderr_sha256": "73f1584a53439a18ff2afe4edbf8b851386203e309c1689aebc74ef9d9646cdc",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests_run": 36,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_generation_current_consumers_v48.py",
+        "-v"
+      ],
+      "elapsed_seconds": 0.468446,
+      "name": "original-consumer",
+      "origin_directory": "current-source-fixes-controls-r4",
+      "original_origin_directory": "current-source-fixes-controls-r3",
+      "returncode": 0,
+      "stderr_sha256": "7394c1ff32c9ed3d428dc11ee8430a6a2a218e6a14d016d5d5c85cfb5da12e76",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests_run": 39,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_generation_current_join_v48.py",
+        "-v"
+      ],
+      "elapsed_seconds": 1.427444,
+      "name": "original-join",
+      "origin_directory": "current-source-fixes-controls-r4",
+      "original_origin_directory": "current-source-fixes-controls-r3",
+      "returncode": 0,
+      "stderr_sha256": "69e66b4f1a9b0c8ebc820311f721904b203516b2be043a889ed624a0b69c9671",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests_run": 36,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_current_cargo_graph_v48.py",
+        "-v"
+      ],
+      "elapsed_seconds": 41.904518,
+      "name": "current-graph",
+      "origin_directory": "current-source-fixes-controls-r4",
+      "original_origin_directory": "current-source-fixes-controls-r3",
+      "returncode": 0,
+      "stderr_sha256": "23dc973c728ddb5459f3fe284fc7da9f0ebeb13940579e5f011e66a97163cb03",
+      "stdout_sha256": "cf221a7d22c3e55d1a453a5f8b5d940f453a98d3fb94450ad7f1f01bc83aaba7",
+      "tests_run": 103,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "hia.tests.test_worker_proc_arm_source_publication",
+        "-v"
+      ],
+      "elapsed_seconds": 9.89222,
+      "name": "arm-retained-inputs",
+      "origin_directory": "current-source-fixes-controls-r4",
+      "original_origin_directory": null,
+      "returncode": 0,
+      "stderr_sha256": "5e71d91f3799ae7b878b442726f3060abff48ca2d460ed5e4e263b8faaafe6f6",
+      "stdout_sha256": "406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692",
+      "tests_run": 25,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "hia.tools.check_migration"
+      ],
+      "elapsed_seconds": 0.427843,
+      "name": "migration-inventory",
+      "origin_directory": "current-source-fixes-controls-r4",
+      "original_origin_directory": null,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a06d5a941d813caa614c0525c5918a24cd076286b98f5dd211226b5c66cbb4ff",
+      "tests_run": null,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "hia.tests.test_migration_inventory",
+        "-v"
+      ],
+      "elapsed_seconds": 0.109137,
+      "name": "migration-tests",
+      "origin_directory": "current-source-fixes-controls-r4",
+      "original_origin_directory": null,
+      "returncode": 0,
+      "stderr_sha256": "3cf7a29b1fbf7399b8b032f6ae25b936eb633ece6b53d3fab6a49e177365b21e",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests_run": 15,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_project_boundary.py"
+      ],
+      "elapsed_seconds": 6.195519,
+      "name": "project-boundary",
+      "origin_directory": "current-source-fixes-controls-r4",
+      "original_origin_directory": null,
+      "returncode": 0,
+      "stderr_sha256": "b773fad20d83c824d7e1a96f5942111f552afde5e7f1751b005229a5b33ebc59",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests_run": 28,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--check"
+      ],
+      "elapsed_seconds": 9.766495,
+      "name": "original-format",
+      "origin_directory": "current-source-fixes-controls-r4",
+      "original_origin_directory": null,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests_run": null,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "elapsed_seconds": 0.105659,
+      "name": "diff-check",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests_run": null,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--name-only"
+      ],
+      "elapsed_seconds": 0.014221,
+      "name": "changed-paths",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e32dbb1262509857afb82a53df1c712de4086c35c72a55764a54e8e9e474e8df",
+      "tests_run": null,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "git",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "elapsed_seconds": 0.049475,
+      "name": "semantic-index",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "017410ce19f2ea434fcc0aac8343ae0cc2943a3ec6791c012770cb16ede9f906",
+      "tests_run": null,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "HEAD"
+      ],
+      "elapsed_seconds": 1.103185,
+      "name": "head-tree",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "789e34963139c2a8fe9602a9e936754486803b3ce0fb608acf4938215c2f3aa5",
+      "tests_run": null,
+      "timeout_seconds": 300
+    }
+  ],
+  "complete_index_entries": 62491,
+  "head": "b091e382c284f463fc8ba6d06188d8e619464af8",
+  "index_semantics_equal_head": true,
+  "native_contexts_executed": 0,
+  "native_publication_claimed": false,
+  "schema": "trnm.current-source-repairs-controls.v1",
+  "source_control_provenance": {
+    "current-source-fixes-controls-r3": 279,
+    "current-source-fixes-controls-r4": 25
+  },
+  "source_interval": {
+    "hia/platform/worker_proc_arm_source_v1/CONTRACT.md": {
+      "bytes": 12878,
+      "mode": 420,
+      "sha256": "e715a7539cebd3ca9653c415e454a34592538aea551c464fe736bd092881ae3f"
+    },
+    "hia/platform/worker_proc_arm_source_v1/publish.py": {
+      "bytes": 75796,
+      "mode": 420,
+      "sha256": "2059f8ea0a33ef87cfd56d41758a23a51848961eb0d10d11669f6213028f8b64"
+    },
+    "hia/tests/test_worker_proc_arm_source_publication.py": {
+      "bytes": 28058,
+      "mode": 420,
+      "sha256": "b7bdc6ef6f7fdf5aabf22918e1250d5e5284efd84eda8000ddbcfb1873f82233"
+    },
+    "scripts/ci/hia_current_execution_scope_current_v48.py": {
+      "bytes": 6073,
+      "mode": 420,
+      "sha256": "afca1d3fbf3cb7c7e1fff3ab35a76e87222309b3be06088b444a78912039a0a8"
+    },
+    "scripts/ci/hia_current_graph_compat_current_v48.py": {
+      "bytes": 6336,
+      "mode": 420,
+      "sha256": "5d86180ea9dadb9ee3c65dd5cafc883e7d147b87f2d4d9840e31ef0b5288c589"
+    },
+    "scripts/ci/hia_exact_ci_inputs_current_v48.py": {
+      "bytes": 23742,
+      "mode": 420,
+      "sha256": "eaa0a826b5ff03c8dc0837006cfa0c2900e23d077f4098bb4ab74ca76750bccf"
+    },
+    "scripts/ci/test_hia_current_execution_scope_current_v48.py": {
+      "bytes": 13032,
+      "mode": 420,
+      "sha256": "8816fb2afb42f27d8d29faba2dcf8fb01db52189526c7e4ff8f2ad1adf04b1bf"
+    },
+    "scripts/ci/test_hia_exact_ci_inputs_current_v48.py": {
+      "bytes": 19305,
+      "mode": 420,
+      "sha256": "8af58f8253ec9054f59a902eceba90ec2bf6f575ccf222b708db62caeb779258"
+    }
+  },
+  "source_interval_equal": true,
+  "source_tests_run": 304,
+  "status": "PASS_SOURCE_CONTROLS_NATIVE_PENDING"
+}

@@ -1,0 +1,386 @@
+{
+  "complete_source_manifest": {
+    "bytes": 4152957,
+    "path": "/home/qian-qi/c48-849732-native-source-preparation-r3/source-files.json",
+    "sha256": "5867820320885885a879069ffd8a2faad836966935ea87a64e164d617f201d93"
+  },
+  "expected_target_head": "b091e382c284f463fc8ba6d06188d8e619464af8",
+  "missing": [
+    {
+      "bytes": 4855,
+      "git_blob": "dcd8887498d904a71a93f0afed5c7839365c54b2",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v49/historical-workflow.yml",
+      "physical_mode": "0644",
+      "sha256": "05452ae418b1a9facd15ac484cd99c905e242bbff8e0d5f71c93df0357189e8c",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v49/historical-workflow.yml"
+    },
+    {
+      "bytes": 279605,
+      "git_blob": "99cdcc868c658e5bff8ba9832ef44e62c4b9ae2b",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v49/normalized-graphs.json.gz",
+      "physical_mode": "0644",
+      "sha256": "6f7755bf9879d285ea389349938cf648c17857d6071401f425db25e5402bfbbb",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v49/normalized-graphs.json.gz"
+    },
+    {
+      "bytes": 5437,
+      "git_blob": "f55bbd890348951e9ad37200d6bb2eba8603ef2f",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v50/historical-workflow.yml",
+      "physical_mode": "0644",
+      "sha256": "998eee7531d0d070b535dfc251597748795f8cbf6480e3c727abcdba7a03c0f6",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v50/historical-workflow.yml"
+    },
+    {
+      "bytes": 280282,
+      "git_blob": "b6b196bb8ad024859d762a2267d7b0081c8063ba",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v50/normalized-graphs.json.gz",
+      "physical_mode": "0644",
+      "sha256": "f15cba98281306af74b2eecde180ed4a98cf74396889e245705cdb61eb539eb8",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v50/normalized-graphs.json.gz"
+    },
+    {
+      "bytes": 220614,
+      "git_blob": "eddb5c9027c7c45298fc51a4416b3afb23c0a5ed",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v50/observation.json",
+      "physical_mode": "0644",
+      "sha256": "201d86d9eaa8d78912bf0588d1943ca4aee8af21d0d0c8c925db24a48add0de5",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v50/observation.json"
+    },
+    {
+      "bytes": 5966,
+      "git_blob": "0ffb67ceca6ac5cc01f4c02207960387b235060e",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v51/historical-workflow.yml",
+      "physical_mode": "0644",
+      "sha256": "1f9a3056c2009e302befd178b3c3ef79d980d2c0a52a9b1c036a13f9215f34da",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v51/historical-workflow.yml"
+    },
+    {
+      "bytes": 521268,
+      "git_blob": "3d1f882962ba7c4372cdcabcc8ea1bbf3a0238f1",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v51/normalized-graphs.json.gz",
+      "physical_mode": "0644",
+      "sha256": "f0e206c96c1c695d1bfddef722773b57bb086f7d1f9bbe288e3f317d5c64fbc1",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v51/normalized-graphs.json.gz"
+    },
+    {
+      "bytes": 187496,
+      "git_blob": "9a57fdabd1ccc5d8a2bbe398638de80c15a3ffd9",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v51/observation.json",
+      "physical_mode": "0644",
+      "sha256": "38c39ae4ff0d3f2badbcafbea1f6c3899f94aa288d6bdadb0b6cd39ddb7cb35c",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v51/observation.json"
+    },
+    {
+      "bytes": 6278,
+      "git_blob": "a3f2a12440bb0b3cf031e523c217e52148884176",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v52/historical-workflow.yml",
+      "physical_mode": "0644",
+      "sha256": "72c96d5f0f2348a0f17df5cb9f8e4fa6fb352b8c1f03b7fc22aea57ea4d08854",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v52/historical-workflow.yml"
+    },
+    {
+      "bytes": 521558,
+      "git_blob": "9c97c0fbb196a337eb8df1eecec0318f599dfa06",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v52/normalized-graphs.json.gz",
+      "physical_mode": "0644",
+      "sha256": "450a04837e448785639e1cc0a1b349f1678155ec1b1c752dbc6ddc86ada18d29",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v52/normalized-graphs.json.gz"
+    },
+    {
+      "bytes": 197981,
+      "git_blob": "4047685c0ac7e96fa85ef0132d6e963c8f4078c0",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v52/observation.json",
+      "physical_mode": "0644",
+      "sha256": "1b1e47d8cd8ec455dbf90c39374a675bc4680a319bee0422ffd5115821adc253",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v52/observation.json"
+    },
+    {
+      "bytes": 6590,
+      "git_blob": "b6c99d560e140887a8ecce6028e60a08832c5ea8",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v53/historical-workflow.yml",
+      "physical_mode": "0644",
+      "sha256": "4b9498723220451519eb52fba9fec94ea08ba43aa8adb682571708f8aa2b76ed",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v53/historical-workflow.yml"
+    },
+    {
+      "bytes": 521753,
+      "git_blob": "01b855cbfd169933e3f2cdd4fca380c725d8c251",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v53/normalized-graphs.json.gz",
+      "physical_mode": "0644",
+      "sha256": "dc89e4e6f076b33485bf5dbe21fa00ea06cf7994f7d51570090d26abadef4c60",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v53/normalized-graphs.json.gz"
+    },
+    {
+      "bytes": 208258,
+      "git_blob": "14a0108ac6a9675280d0071e4033635f8030b088",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v53/observation.json",
+      "physical_mode": "0644",
+      "sha256": "5ad0c51443446621ebb3f63fab83d30888ba0b4c1a47b2c30b43f7ee5c07d169",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v53/observation.json"
+    },
+    {
+      "bytes": 6902,
+      "git_blob": "473f03d1d898ef12f1da168fc94937083fbca213",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v54/historical-workflow.yml",
+      "physical_mode": "0644",
+      "sha256": "01e8bf5951dc4068ae73f5f5770741c7dfe76e8bf8c3eb7e89f571107b2f4289",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v54/historical-workflow.yml"
+    },
+    {
+      "bytes": 521753,
+      "git_blob": "01b855cbfd169933e3f2cdd4fca380c725d8c251",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v54/normalized-graphs.json.gz",
+      "physical_mode": "0644",
+      "sha256": "dc89e4e6f076b33485bf5dbe21fa00ea06cf7994f7d51570090d26abadef4c60",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v54/normalized-graphs.json.gz"
+    },
+    {
+      "bytes": 209758,
+      "git_blob": "c303afd4c1711a1dceb2d501dd8a1b7fafb8b483",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v54/observation.json",
+      "physical_mode": "0644",
+      "sha256": "ae2c3d35c6a9cbefc0d7cdf2224c32a20be8b86a9b4f8cbc12383cc16e105d1c",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v54/observation.json"
+    },
+    {
+      "bytes": 7214,
+      "git_blob": "f1ad132f7e8c15b1b7831102f4c51609a83f3dcc",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v55/historical-workflow.yml",
+      "physical_mode": "0644",
+      "sha256": "78887c6fc443f4acd3aedf0a73633ce25a4bc17a62d988cc59772e2f829d9cae",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v55/historical-workflow.yml"
+    },
+    {
+      "bytes": 521753,
+      "git_blob": "01b855cbfd169933e3f2cdd4fca380c725d8c251",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v55/normalized-graphs.json.gz",
+      "physical_mode": "0644",
+      "sha256": "dc89e4e6f076b33485bf5dbe21fa00ea06cf7994f7d51570090d26abadef4c60",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v55/normalized-graphs.json.gz"
+    },
+    {
+      "bytes": 155565,
+      "git_blob": "8dd39fcb88d3bffb689078a2e6b442abf83f4397",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v55/observation.json",
+      "physical_mode": "0644",
+      "sha256": "c121b122c2a3cc004a3e92690f8883b940768fd5b297b4efcb2e18411ad06c9b",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v55/observation.json"
+    },
+    {
+      "bytes": 7526,
+      "git_blob": "6756e3653fab6812d8a0b9aaee07c3aea826935b",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v56/historical-workflow.yml",
+      "physical_mode": "0644",
+      "sha256": "c4726ff7802e4b90f2b4d24efb133b64d486c067dea6d606d057b307d361f979",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v56/historical-workflow.yml"
+    },
+    {
+      "bytes": 521753,
+      "git_blob": "01b855cbfd169933e3f2cdd4fca380c725d8c251",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v56/normalized-graphs.json.gz",
+      "physical_mode": "0644",
+      "sha256": "dc89e4e6f076b33485bf5dbe21fa00ea06cf7994f7d51570090d26abadef4c60",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v56/normalized-graphs.json.gz"
+    },
+    {
+      "bytes": 155564,
+      "git_blob": "57cdadaa67c51a47d54e0cb0dad28993f96f9f74",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v56/observation.json",
+      "physical_mode": "0644",
+      "sha256": "11d061dc71d695fa48e3d4e49a64e8f1325461ded7b9d99f5340660f4edd7f67",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v56/observation.json"
+    },
+    {
+      "bytes": 155547,
+      "git_blob": "70e7be04875ee97b63d6d598c1a527defe77bca1",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v57-bpro-inert-20261224/observation.json",
+      "physical_mode": "0644",
+      "sha256": "2037fb6ae6e655555446b94bb3dabf32e4c397dd078762666b38debb73a86fe1",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v57-bpro-inert-20261224/observation.json"
+    },
+    {
+      "bytes": 522473,
+      "git_blob": "69da575437879948dea0c292eaff994136d03a48",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v58/normalized-graphs.json.gz",
+      "physical_mode": "0644",
+      "sha256": "523205e4fa1e17bf9ab62832eebdbf4a4a351bb2c247a5a196adef1b9aea317b",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v58/normalized-graphs.json.gz"
+    },
+    {
+      "bytes": 10893,
+      "git_blob": "94765a2af37143bac2035c444079282ef0f12620",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v60/README.md",
+      "physical_mode": "0644",
+      "sha256": "55bd661e25d06cfda098d1082224d34eae11c430512fe80f751ae674d3a3b189",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v60/README.md"
+    },
+    {
+      "bytes": 3912,
+      "git_blob": "f2330b636e170665e4326c453d89c98cd8560371",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v60/historical-v58-dispatcher.yml",
+      "physical_mode": "0644",
+      "sha256": "7a3eeb6084b69da7ee5fd5e98c46e45b9d4557ed83cb07e28ff526ed8eddb1da",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v60/historical-v58-dispatcher.yml"
+    },
+    {
+      "bytes": 522590,
+      "git_blob": "da5c326010f8f94089acff2a24ce740b416c5c2c",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v60/normalized-graphs.json.gz",
+      "physical_mode": "0644",
+      "sha256": "4337fda36ee76d11473dd44b6183d168e48922ea3981e4ff7d7744885bc8cbbb",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v60/normalized-graphs.json.gz"
+    },
+    {
+      "bytes": 17809,
+      "git_blob": "8548b3368e20a8ea969da2bca084eda782944377",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v61/README.md",
+      "physical_mode": "0644",
+      "sha256": "29e21e8cc7990ebf89e9d8e54718075ac935fa0fe35681f20d8dac9c688ba281",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v61/README.md"
+    },
+    {
+      "bytes": 4515,
+      "git_blob": "b6ab9cd14f72a6e062302a26924ffcb371d1eeb5",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v61/historical-v60-dispatcher.yml",
+      "physical_mode": "0644",
+      "sha256": "d7f7302144ed2bba083dc8534cfb51efdb25fe38b92475e7e3c3ddeddcc38722",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v61/historical-v60-dispatcher.yml"
+    },
+    {
+      "bytes": 522696,
+      "git_blob": "e35b56a359e46b5c97239a2563c1776a52b13af6",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v61/normalized-graphs.json.gz",
+      "physical_mode": "0644",
+      "sha256": "6584deaf4db697feeb0d95fa46b7a068be1ab525e4ecbac4d53461ed02bf2abd",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v61/normalized-graphs.json.gz"
+    },
+    {
+      "bytes": 8408,
+      "git_blob": "e8aef7ee31908b7668ae9dfb9a710cfa189caed5",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v62/README.md",
+      "physical_mode": "0644",
+      "sha256": "bfd7c929c804d14537c4347ab742507ba495e1b2b3b729375185d427b5d34fc1",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v62/README.md"
+    },
+    {
+      "bytes": 1561598,
+      "git_blob": "fac14b89d100494cef296a98bdc84bf2fd11d43f",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v62/candidate-controls.tar.gz",
+      "physical_mode": "0644",
+      "sha256": "45e417148a78c6abbfce5cb4505dd57ffd4f75c382262c8c38c31767b9b383f4",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v62/candidate-controls.tar.gz"
+    },
+    {
+      "bytes": 9817356,
+      "git_blob": "f010106af591afe801b0ef3eb5f3a6b0881a1f0c",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v62/committed-mode-observation-followup.tar.gz",
+      "physical_mode": "0644",
+      "sha256": "140f17d1e608e86fa52abf544787a712e20ccf822c66b15add22a4969a1848d6",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v62/committed-mode-observation-followup.tar.gz"
+    },
+    {
+      "bytes": 1609,
+      "git_blob": "135d5156c5aa4ebcade34bf3eed3cb9256f71ce1",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v62/delivery-scope.json",
+      "physical_mode": "0644",
+      "sha256": "90f67dfb8ef6d7d85818025e3ac8e9fe5be47e08efc11027a242c4d839535515",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v62/delivery-scope.json"
+    },
+    {
+      "bytes": 75017,
+      "git_blob": "94e8fabb1f8dcd379b840ab47dab840d112e7ada",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v62/evidence-index.json",
+      "physical_mode": "0644",
+      "sha256": "d5283d64be37aa4bb61a4d12bf86217361a95d22b6b46e3c42acca22144e258c",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v62/evidence-index.json"
+    },
+    {
+      "bytes": 1525693,
+      "git_blob": "1bd5851d7c35a63ec52dfe0567a1c83d8b9d4959",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v62/generation-fab5.tar.gz",
+      "physical_mode": "0644",
+      "sha256": "7f2b930f8338c19fe611c87b72766c752365d579cfb8237163238a1365d12cf7",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v62/generation-fab5.tar.gz"
+    },
+    {
+      "bytes": 5700,
+      "git_blob": "73cb281527583ae0066b2339953234abfb9b4080",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v62/historical-v61-dispatcher.yml",
+      "physical_mode": "0644",
+      "sha256": "6f5fc794a19d5c34474f477736df8f48150fbe23a379b5c2134274f510cbb6c5",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v62/historical-v61-dispatcher.yml"
+    },
+    {
+      "bytes": 3076,
+      "git_blob": "5bb0bc172473bb62a5a37bae813cab48423d3584",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v62/precommit-source-gates.tar.gz",
+      "physical_mode": "0644",
+      "sha256": "9ed4a6cd166482a34283a23446fdd970c22fd396a0cf412a689ffbe199eb1473",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v62/precommit-source-gates.tar.gz"
+    },
+    {
+      "bytes": 435739,
+      "git_blob": "8695e349decf8f54e3316b6981e7f0eef709b018",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v62/preparation-failures.tar.gz",
+      "physical_mode": "0644",
+      "sha256": "e96fbf6b275ac824df40e0376e4d6b75b264cabf0bc90a94bb083ebdcbd4b7e3",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v62/preparation-failures.tar.gz"
+    },
+    {
+      "bytes": 96100,
+      "git_blob": "0e702509ba7338513bedc3e9720ad3c45163de33",
+      "git_mode": "100644",
+      "path": "hia/qualification/current-cargo-graph-v62/source-controls.tar.gz",
+      "physical_mode": "0644",
+      "sha256": "7042c6bafb7d99a050a333d4cf4ba96f4725e9efd1068b5c2ef174edee756a7d",
+      "source": "/home/qian-qi/c48-849732-native-src-r1/hia/qualification/current-cargo-graph-v62/source-controls.tar.gz"
+    }
+  ],
+  "missing_bytes": 20366460,
+  "missing_count": 41,
+  "schema": "trnm.v48-source-closure-physical-missing.v1",
+  "source": "/home/qian-qi/c48-849732-native-src-r1",
+  "source_or_target_modified": false,
+  "status": "COMPLETE_MISSING_ROSTER_HEAD_MATCHED",
+  "target": "/home/qian-qi/trnm-root-849732-integration-r1"
+}

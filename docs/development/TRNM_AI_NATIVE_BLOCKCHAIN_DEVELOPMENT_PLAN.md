@@ -22337,3 +22337,52 @@ execution contexts. The ordinary durable Node extended gate remains a
 separate original-profile run. The nine whole-chain gates and all twenty-six
 retained packages keep their existing acceptance conditions; this source
 integration does not retire the old stack or activate production.
+
+### Current V48 reader capture and retained ARM input recovery (2026-12-29)
+
+Execution on b091e382c284f463fc8ba6d06188d8e619464af8 exposed two
+independent input failures. The original x64 publisher emitted its eighteen
+carrier groups and fifty-six outputs. The original ARM path refused expanded
+identity-publication predecessors at its retained subset check. The original
+V48 preparation installed its locked toolchain and Cargo inputs, then refused
+the current graph artifact because qualification gzip files are intentionally
+outside the retained snapshot source map. No V48 native context completed in
+those attempts. The complete failed observations remain available with this
+repair.
+
+The current reader adds one separate, mandatory
+current_cargo_reader_capture namespace. Its exact artifact is the committed
+V62 normalized-graphs.json.gz: complete bytes, SHA256, Git blob, full physical
+mode, unique ordinary file identity, and unchanged head before and after the
+read are required. The original snapshot keys, source maps, omission roster,
+Git bindings, runner, archive join, and 69 / 8 / 31 / 4 denominators remain
+unchanged. The independent extension is bound into the current execution
+scope and the complete before/after and archive comparisons.
+
+The ARM publisher reconstructs exactly twenty-three retained publication
+inputs from the real 350b9d52cbe33ebdfe728065b0b261e37e7850a3 commit
+and a99e011b83f73024c5cde2a7d7b5837afddc0ecd tree. It verifies ancestry,
+path, Git mode and full blob bytes, and restores those files only inside its
+private retained view using owned temporary files and atomic replacements.
+The thirty current physical inputs are read before and after recovery and
+remain unchanged. The original producers, nine fresh reports, subset guards,
+outer current-source union, and native execution budgets retain their
+authority. A partial restoration refuses further native work in that view.
+
+The merged source controls retain all original methods and add explicit
+alias, mode, wrong-head, changed-blob, reserved-namespace, partial-write,
+wrong-generation and inherited-input refusal cases. All seven source modules
+passed 304 test-method executions on the integrated source. The original
+migration inventory, inventory regressions, project-boundary regressions and
+complete workspace format check also passed. The physical sparse inputs were
+materialized from their exact committed identities; the initial missing-input
+and file-mode failures are preserved alongside the passing run. These results
+qualify the repair source and its controls.
+
+The new committed source must still complete a clean actual source capture,
+fresh eighteen-group x64 and nine-group ARM production, the complete
+fifty-one publication controls, and the original thirty-one V48 native
+contexts and independent join. Current Node qualification remains downstream
+of those fresh publication prerequisites. The nine whole-chain gates,
+twenty-six retained packages, production-activation flag and retirement
+conditions remain unchanged.

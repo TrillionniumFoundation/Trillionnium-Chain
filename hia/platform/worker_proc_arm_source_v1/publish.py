@@ -5,6 +5,7 @@ import argparse
 import copy
 import ctypes
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -169,6 +170,120 @@ def physical_inputs(root, captured):
          and not any(path.startswith(NODE_NATIVE) for path in names),
          "generated ARM or Node output cannot be a new ARM input")
     return set(names)
+
+
+
+RETAINED_INPUTS = tuple(sorted(retained.OUTPUTS))
+RETAINED_INPUT_SCHEMA = "trnm.worker-retained-arm-publication-inputs.v1"
+RETAINED_VIEW_SCHEMA = "trnm.worker-proc-children-retained-arm-view.v2"
+
+
+def retained_predecessor_inputs(root, baseline):
+    """Read only the exact original publisher inputs from the real owner parent."""
+    root = Path(root)
+    need(root.is_absolute() and root.resolve(strict=True) == root,
+         "canonical retained ARM source root required")
+    need(set(baseline) == set(OUTPUTS) and len(baseline) == 30
+         and all(mode == 0o644 for unused, mode in baseline.values()),
+         "complete physical thirty-file ARM baseline required")
+    need(all(read(root / path) == before for path, before in baseline.items()),
+         "physical ARM predecessor changed before retained input recovery")
+    need(len(RETAINED_INPUTS) == len(set(RETAINED_INPUTS)) == 23
+         and RETAINED_INPUTS == tuple(sorted(retained.OUTPUTS))
+         and set(RETAINED_INPUTS).issubset(OUTPUTS),
+         "exact original twenty-three ARM input paths required")
+    git(root, "merge-base", "--is-ancestor", history.PARENT, "HEAD")
+    need(git(root, "rev-parse", history.PARENT + "^{tree}").decode().strip()
+         == history.PARENT_TREE, "exact retained ARM parent tree required")
+    entries = {}
+    for row in git(root, "ls-tree", "-rz", history.PARENT, "--", *RETAINED_INPUTS).split(b"\0"):
+        if not row:
+            continue
+        metadata, path = row.split(b"\t", 1)
+        mode, kind, oid = metadata.decode("ascii").split()
+        path = name(path.decode("utf-8"))
+        need(path in RETAINED_INPUTS and path not in entries
+             and mode == "100644" and kind == "blob"
+             and re.fullmatch("[0-9a-f]{40}", oid) is not None,
+             "exact retained ARM parent blob and mode required")
+        entries[path] = oid
+    need(tuple(sorted(entries)) == RETAINED_INPUTS,
+         "complete retained ARM parent input roster required")
+    files, rows = {}, {}
+    for path in RETAINED_INPUTS:
+        raw = git(root, "cat-file", "blob", entries[path])
+        blob = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+        need(blob == entries[path], "complete retained ARM Git blob differs: " + path)
+        files[path] = (raw, 0o644)
+        rows[path] = {"git_blob": blob, "git_mode": "100644",
+                      "physical_before": {**identity(baseline[path][0]), "mode": baseline[path][1]},
+                      "retained_input": {**identity(raw), "mode": 0o644}}
+    need(all(read(root / path) == before for path, before in baseline.items()),
+         "physical ARM predecessor changed during retained input recovery")
+    receipt = {
+        "schema": RETAINED_INPUT_SCHEMA,
+        "source_parent_commit": history.PARENT,
+        "source_parent_tree": history.PARENT_TREE,
+        "file_count": 23,
+        "files": rows,
+        "physical_baseline": {path: {**identity(raw), "mode": mode}
+                              for path, (raw, mode) in sorted(baseline.items())},
+        "physical_publication_modified": False,
+        "historical_results_used_as_current_qualification": False,
+        "original_producers_or_readers_changed": False,
+    }
+    return files, receipt
+
+
+def verify_retained_inputs(view, receipt, baseline, *, root=ROOT):
+    """Require all recovered bytes and their complete physical/historical provenance."""
+    view = Path(view)
+    need(view.is_absolute() and view.resolve(strict=True) == view
+         and not view.is_relative_to(Path(root).resolve(strict=True)),
+         "independent retained ARM execution view required")
+    files, expected = retained_predecessor_inputs(root, baseline)
+    need(receipt == expected, "exact retained ARM input recovery receipt required")
+    need(all(read(view / path) == value for path, value in files.items()),
+         "complete exact retained ARM input recovery required")
+    return receipt
+
+
+def restore_retained_inputs(root, view, baseline):
+    """Pair the three inverse owner files with their original 23 publication inputs."""
+    view = Path(view)
+    need(view.is_absolute() and view.resolve(strict=True) == view
+         and not view.is_relative_to(Path(root).resolve(strict=True)),
+         "independent retained ARM execution view required")
+    files, receipt = retained_predecessor_inputs(root, baseline)
+    need(all(read(view / path) == baseline[path] for path in RETAINED_INPUTS),
+         "copied current ARM input differs before retained recovery")
+    staged = []
+    try:
+        for path, (raw, mode) in files.items():
+            destination = view / path
+            fd, temporary = tempfile.mkstemp(prefix=".proc-arm-retained-", dir=destination.parent)
+            temporary = Path(temporary)
+            info = os.fstat(fd)
+            staged.append((path, temporary, (info.st_dev, info.st_ino)))
+            with os.fdopen(fd, "wb") as stream:
+                stream.write(raw); stream.flush(); os.fchmod(stream.fileno(), mode); os.fsync(stream.fileno())
+            need(read(temporary) == (raw, mode), "complete retained ARM input staging required")
+        for path, temporary, owner in staged:
+            observed = temporary.lstat()
+            need((observed.st_dev, observed.st_ino) == owner
+                 and read(temporary) == files[path], "owned retained ARM input staging changed")
+            need(read(view / path) == baseline[path],
+                 "copied current ARM input changed during retained recovery")
+            os.replace(temporary, view / path)
+        return verify_retained_inputs(view, receipt, baseline, root=root)
+    finally:
+        for unused, temporary, owner in staged:
+            try:
+                observed = temporary.lstat()
+            except FileNotFoundError:
+                continue
+            if (observed.st_dev, observed.st_ino) == owner:
+                temporary.unlink()
 
 
 def prepare_view(root, destination, captured, contract, history):
@@ -1019,9 +1134,14 @@ def build(output, compiler, rust_bin, platform_object, journal_image, *, workers
         for path, (raw, mode) in baseline.items():
             put(output / "predecessor" / path, raw, mode)
         view = output / "retained-view"
-        view_proof = prepare_view(ROOT, view, captured, contract, history)
+        owner_view = prepare_view(ROOT, view, captured, contract, history)
+        retained_inputs = restore_retained_inputs(ROOT, view, baseline)
+        verify_view(view, captured, contract, history, except_names=retained.OUTPUTS)
+        view_proof = {"schema": RETAINED_VIEW_SCHEMA, "owner_view": owner_view,
+                      "retained_publication_inputs": retained_inputs}
         put(output / "retained-view.json", encoded(view_proof))
         commands("private-preflight", ["bash", "scripts/project-preflight.sh", "--audit"], cwd=view, timeout=120)
+        verify_retained_inputs(view, retained_inputs, baseline)
         production, reports, retained_result = native_reports(view, output / "native", compiler, rust_bin,
                                                              platform_object, journal_image, commands, workers)
         need(decode(read(production / "result.json")[0]) == retained_result,
@@ -1037,6 +1157,8 @@ def build(output, compiler, rust_bin, platform_object, journal_image, *, workers
         for path, raw in original_files.items():
             put(combined / "publication" / path, raw, 0o644)
         qualified_files = {path: identity(raw) for path, raw in original_files.items()}
+        need(decode(read(output / "retained-view.json")[0]) == view_proof,
+             "complete retained ARM input recovery proof changed")
         proof = {"schema": "trnm.worker-proc-children-current-arm-source.v1",
                  "exact_owner_transition": identity(encoded(contract)),
                  "source_history": history.proof(contract),

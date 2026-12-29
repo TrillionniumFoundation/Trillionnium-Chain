@@ -3,7 +3,8 @@
 
 The complete original prepare/load/CLI functions retain their arguments and
 integrity checks. Only Cargo authority dispatch has a new source-bound domain.
-No V8 receipt can become a current V48/V62 receipt.
+No V8 receipt can become a current V48/V62 receipt. The retained source
+snapshot fields stay unchanged; one versioned capture binds the graph archive.
 """
 from __future__ import annotations
 import argparse
@@ -36,7 +37,7 @@ GRAPH_SCHEMA = "trnm.generation-current-producer-graph.v48-v62"
 HEPTA, COMPILER, RUST, ANCHORS = retained.HEPTA, retained.COMPILER, retained.RUST, retained.ANCHORS
 require, identity, save, run = retained.require, retained.identity, retained.save, retained.run
 environment, git = retained.environment, retained.git
-source_snapshot, hepta_snapshot, archive = retained.source_snapshot, retained.hepta_snapshot, retained.archive
+hepta_snapshot, archive = retained.hepta_snapshot, retained.archive
 
 
 def verify_retained_reader(root):
@@ -50,6 +51,95 @@ def verify_retained_reader(root):
 
 
 verify_retained_reader(Path(__file__).resolve().parents[2])
+
+
+
+CURRENT_CAPTURE_KEY = "current_cargo_reader_capture"
+CURRENT_CAPTURE_SCHEMA = "trnm.current-v48-reader-source-capture.v1"
+CURRENT_CAPTURE_INPUTS = {
+    "hia/qualification/current-cargo-graph-v62/normalized-graphs.json.gz": {
+        "bytes": 522749,
+        "sha256": "610729f4bd162bbef68fff3e802d3b3699daa1d41e850a6cf50c0516af92e107",
+        "git_blob": "4861f280ab20453c865a59dcf2f1b3f2ec6240e2",
+        "git_mode": "100644",
+        "physical_mode": "0644",
+    },
+}
+
+
+def capture_extension_declaration():
+    """The sole current reader artifact outside the retained source policy."""
+    return {
+        "schema": CURRENT_CAPTURE_SCHEMA,
+        "input_paths": list(CURRENT_CAPTURE_INPUTS),
+        "sources": {name: {key: row[key] for key in ("bytes", "sha256")}
+                    for name, row in CURRENT_CAPTURE_INPUTS.items()},
+        "git_bindings": {name: {"mode": row["git_mode"], "blob": row["git_blob"]}
+                         for name, row in CURRENT_CAPTURE_INPUTS.items()},
+        "physical_modes": {name: row["physical_mode"]
+                           for name, row in CURRENT_CAPTURE_INPUTS.items()},
+        "all_sources_match_triggering_git_blobs": True,
+        "retained_snapshot_fields_changed": False,
+    }
+
+
+def capture_current_reader_inputs(root, expected_head):
+    """Read the finite artifact from ordinary files and its genuine Git tree."""
+    root = Path(root).resolve(strict=True)
+    require(isinstance(expected_head, str) and re.fullmatch(r"[0-9a-f]{40}", expected_head)
+            and git(root, "rev-parse", "HEAD").decode().strip() == expected_head,
+            "Current reader capture requires the exact triggering Git head")
+    result = capture_extension_declaration()
+
+    def signature(info):
+        return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink, info.st_size,
+                info.st_mtime_ns, info.st_ctime_ns)
+
+    for name, expected in CURRENT_CAPTURE_INPUTS.items():
+        path = root / name
+        before = path.lstat()
+        require(path.resolve(strict=True) == path and stat.S_ISREG(before.st_mode)
+                and before.st_nlink == 1 and before.st_size == expected["bytes"]
+                and format(stat.S_IMODE(before.st_mode), "04o") == expected["physical_mode"],
+                "Current reader capture has a linked, resized or nonordinary input: " + name)
+        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(descriptor, "rb") as stream:
+            require(signature(os.fstat(stream.fileno())) == signature(before),
+                    "Current reader input changed before descriptor admission: " + name)
+            raw = stream.read(expected["bytes"] + 1)
+            require(signature(os.fstat(stream.fileno())) == signature(before),
+                    "Current reader input changed while reading: " + name)
+        require(path.resolve(strict=True) == path and signature(path.lstat()) == signature(before),
+                "Current reader pathname or file changed during capture: " + name)
+        observed = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+        require(observed == result["sources"][name],
+                "Current reader capture bytes differ from the reviewed artifact: " + name)
+        tree = git(root, "ls-tree", "-z", expected_head, "--", name)
+        entries = [entry for entry in tree.split(b"\0") if entry]
+        require(len(entries) == 1, "Current reader artifact has no unique tracked Git input")
+        header, filename = entries[0].split(b"\t", 1)
+        mode, kind, oid = header.decode("ascii").split()
+        actual_oid = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw,
+                                 usedforsecurity=False).hexdigest()
+        require(filename.decode("utf-8") == name and kind == "blob"
+                and mode == expected["git_mode"] and oid == expected["git_blob"] == actual_oid,
+                "Current reader artifact differs from its triggering Git blob or mode: " + name)
+        result["sources"][name] = observed
+        result["git_bindings"][name] = {"mode": mode, "blob": oid}
+        result["physical_modes"][name] = format(stat.S_IMODE(before.st_mode), "04o")
+    require(git(root, "rev-parse", "HEAD").decode().strip() == expected_head,
+            "Triggering Git head changed during current reader capture")
+    return result
+
+
+def source_snapshot(root, expected_head):
+    """Preserve the retained snapshot and bind its one declared reader extension."""
+    original = retained.source_snapshot(root, expected_head)
+    require(CURRENT_CAPTURE_KEY not in original
+            and not set(CURRENT_CAPTURE_INPUTS).intersection(original["sources"]),
+            "Current reader capture would replace or alias a retained snapshot domain")
+    extension = capture_current_reader_inputs(root, expected_head)
+    return {**original, CURRENT_CAPTURE_KEY: extension}
 
 
 def producer_schema(graph):

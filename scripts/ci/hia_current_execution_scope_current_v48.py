@@ -11,6 +11,7 @@ import copy
 from pathlib import Path
 
 import hia_current_execution_scope_v48 as retained
+import hia_exact_ci_inputs_current_v48 as current_inputs
 
 ROOT = Path(__file__).resolve().parents[2]
 SELF = "scripts/ci/hia_current_execution_scope_current_v48.py"
@@ -50,7 +51,8 @@ fresh_components, common_archives, linked_recovery = (
 def verify_retained_reader(root):
     root = Path(root).resolve(strict=True)
     require(Path(__file__).resolve(strict=True) == root / SELF
-            and Path(retained.__file__).resolve(strict=True) == root / RETAINED,
+            and Path(retained.__file__).resolve(strict=True) == root / RETAINED
+            and Path(current_inputs.__file__).resolve(strict=True) == root / current_inputs.SELF,
             "Current execution source reader belongs to another checkout")
     exact(identity(ordinary(root, RETAINED)), RETAINED_IDENTITY,
           "The original complete V48.3 execution authority changed")
@@ -80,6 +82,7 @@ def _extend(value, root):
     }
     current["current_cargo_reader_sources"] = {
         name: identity(ordinary(root, name)) for name in CURRENT_READERS}
+    current["current_cargo_capture_extension"] = current_inputs.capture_extension_declaration()
     for key in ("source_sha256", "cargo_authority_sha256", "retained_execution_sources",
                 "reader_sources", "feature_axes", "unique_contexts", "common_components",
                 "components", "test_libraries", "required_common_tests", "current_source_transition"):
@@ -95,8 +98,15 @@ def declared_scope(root=ROOT):
 def capture(source, root=ROOT):
     verify_retained_reader(root)
     current = _extend(retained.capture(source, root), root)
+    exact(source.get(current_inputs.CURRENT_CAPTURE_KEY), current["current_cargo_capture_extension"],
+          "Current reader capture extension is absent, changed or incomplete")
     for name, expected in current["current_cargo_reader_sources"].items():
-        exact(source["sources"].get(name), expected,
+        observed = source["sources"].get(name)
+        if name in current_inputs.CURRENT_CAPTURE_INPUTS:
+            require(name not in source["sources"],
+                    "Current reader capture aliases the retained source map: " + name)
+            observed = source[current_inputs.CURRENT_CAPTURE_KEY]["sources"].get(name)
+        exact(observed, expected,
               "A current Cargo reader input is absent or changed: " + name)
     return current
 
