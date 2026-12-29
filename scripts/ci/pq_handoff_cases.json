@@ -1,0 +1,32 @@
+{
+  "pq_application_local_cli": [
+    "ordinary_npq6_submit_and_cold_status_execute_current_task_and_evaluator_roles"
+  ],
+  "pq_parent_npq6_cli": [
+    "ordinary_npq6_create_recovers_signed_account_parent_and_cold_resume_retains_epoch",
+    "ordinary_npq6_witness_selection_dispatches_account_packet_without_owner_downgrade"
+  ],
+  "pq_tls_endpoint_cli": [
+    "endpoint_binary_dispatches_replays_recovers_and_rejects_old_database"
+  ],
+  "pq_tls_witness_cli": [
+    "witness_selected_binary_dispatches_replays_reopens_and_rejects_old_database"
+  ],
+  "trnm_release_bundle": [
+    "pq_release::tests::activation_after_root_rotation_requires_current_manifest_quorum",
+    "pq_release::tests::actual_mldsa_quorum_advances_only_verified_role",
+    "pq_release::tests::bundle_quorum_tests::bundle_quorum_keeps_public_accept_verification_and_one_checkpoint_advance",
+    "pq_release::tests::current_tests::current_check_after_rotation_and_recovery_requires_current_publisher_quorum",
+    "pq_release::tests::existing_release_bundle_path_uses_real_pq_quorum_and_provenance_checks",
+    "pq_release::tests::initial_root_material_tests::initial_root_material_binds_every_root_field_and_independent_pin",
+    "pq_release::tests::initial_root_material_tests::initial_root_material_creates_independent_empty_state_and_fresh_time",
+    "pq_release::tests::initial_root_material_tests::initial_root_material_keeps_historical_expiry_separate_from_current_use",
+    "pq_release::tests::initial_root_material_tests::initial_root_material_rotation_still_requires_both_quorums_and_retirement",
+    "pq_release::tests::old_software_bundle_can_be_reapproved_after_root_rotation_only_by_current_quorum",
+    "pq_release::tests::quorum_preflight_tests::successful_release_rotation_and_recovery_preserve_complete_authority_state",
+    "pq_release::tests::retained_verifier_tests::retained_verifiers_recovery_rechecks_signatures_and_current_generation",
+    "pq_release::tests::root_rotation_requires_old_and_new_quorums_not_candidate_self_authority",
+    "pq_release::tests::signed_message_binds_role_network_expiry_content_and_full_checkpoint",
+    "pq_release::tests::validated_root_tests::validated_root_rotation_retains_both_quorums_and_exact_checkpoint_message"
+  ]
+}
