@@ -1,0 +1,45 @@
+{
+  "commands": [
+    {
+      "command": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "elapsed_seconds": 0.044,
+      "exit_code": 0,
+      "label": "preflight",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 155,
+      "stdout_sha256": "0234102cffc5b5364b9c5716592aa16b2a77e0f5ff5b9512b9bc645893d27c16"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "hia/tools/bench_corrected_evidence.py",
+        "run",
+        "--head",
+        "d48402bf3017f3d683ec403733c221fdede3f6e9",
+        "--local-focused",
+        "--capture",
+        "/home/alex/chain-hia-bench-849732-full4-d48402bf-r1/raw-capture",
+        "--qualification",
+        "/home/alex/chain-hia-bench-849732-full4-d48402bf-r1/completion.json"
+      ],
+      "elapsed_seconds": 234.458,
+      "exit_code": 1,
+      "label": "run",
+      "stderr_bytes": 5262,
+      "stderr_sha256": "ee2d9d05b16b73ed21f6339ffb4565724fe498e0811affd3b2ad00cacdbb8edf",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "head": "d48402bf3017f3d683ec403733c221fdede3f6e9",
+  "remote_git_mutations": false,
+  "schema": "trnm.hia.bench-local-command-evidence.v1",
+  "scope": "local-focused",
+  "tree": "63c2de16d948f4937df9237871b5641592f34fd8",
+  "worker_runtime_tests": false
+}

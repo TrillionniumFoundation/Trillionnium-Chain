@@ -863,6 +863,9 @@
       "hia/tests/test_worker_proc_children_callable.py",
       "hia/tests/c_worker_proc_children_callable.c",
       "hia/tests/rust_worker_proc_children_callable.rs"
+    ],
+    "bench/linux-no-profile-main": [
+      "hia/tests/test_bench_emitter_capacity.py"
     ]
   },
   "native_foundations": [
