@@ -25,7 +25,7 @@ fn capacity_cache(path: &Path) -> CellStoreV1 {
     .unwrap()
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 enum CapacitySource {
     PerChunk,
     RetainedBatches,
@@ -79,7 +79,8 @@ fn complete_contract_with(
                 source.put_chunk(expected, payload).unwrap();
             }
         }
-        CapacitySource::RetainedBatches => write_capacity_batches(source, &manifest, &bytes),
+        CapacitySource::RetainedBatches => write_capacity_batches(source, &manifest, &bytes)
+            .unwrap_or_else(|(error, detail)| panic!("{detail} error={error:?}")),
     }
     let model = CellReleaseClosureV1::new(
         manifest.context().clone(),
@@ -183,14 +184,20 @@ fn check_complete_catalogs(mode: CapacitySource) {
         let output = dir.path().join("complete.crp1");
         // File preparation repopulates from the actual retained arena after
         // source deletion, then derives every canonical six-slot descriptor.
-        let file = CellRetainedShardPlanFileV1::create(
-            &output,
-            &mut catalog,
-            &empty,
-            prepared,
-            deadline(),
-        )
-        .unwrap();
+        let end = deadline();
+        let started = Instant::now();
+        let file =
+            CellRetainedShardPlanFileV1::create(&output, &mut catalog, &empty, prepared, end)
+                .unwrap_or_else(|error| {
+                    let detail = capacity_failure(
+                        "plan_create",
+                        complete_chunks,
+                        0..complete_chunks,
+                        started,
+                        end,
+                    );
+                    panic!("{detail} source={mode:?} error={error:?}");
+                });
         assert_eq!(file.plan().chunks().len(), complete_chunks);
         assert_eq!(file.plan().manifests().len(), 2);
         assert_eq!(file.plan().roots().len(), 1);
@@ -350,9 +357,31 @@ fn retained_shard_plan_reuses_only_local_immutable_encodings() {
     );
 }
 
+// Capture the operation window only on error. The source profile contains
+// these model chunks plus the fixture's single environment chunk.
+fn capacity_failure(
+    stage: &str,
+    complete_chunks: usize,
+    range: std::ops::Range<usize>,
+    started: Instant,
+    end: Instant,
+) -> String {
+    let now = Instant::now();
+    let elapsed = now.duration_since(started).as_nanos();
+    let remaining = end.saturating_duration_since(now).as_nanos();
+    format!(
+        "stage={stage} complete_chunks={complete_chunks} model_chunks={} range={range:?} elapsed_ns={elapsed} remaining_ns={remaining}",
+        complete_chunks - 1
+    )
+}
+
 // Opt in only for this fully constructed, fixed-width test source. Each
 // successful group is durable independently. The first includes the manifest.
-fn write_capacity_batches(source: &CellStoreV1, manifest: &CellManifestV1, bytes: &[u8]) {
+fn write_capacity_batches(
+    source: &CellStoreV1,
+    manifest: &CellManifestV1,
+    bytes: &[u8],
+) -> Result<(), (CellErrorV1, String)> {
     use crate::cell::store::MAX_CHUNK_COMMIT_BATCH;
 
     let width = manifest.chunk_bytes() as usize;
@@ -365,20 +394,103 @@ fn write_capacity_batches(source: &CellStoreV1, manifest: &CellManifestV1, bytes
         .collect();
     let mut batches = members.chunks(MAX_CHUNK_COMMIT_BATCH);
     let end = deadline();
+    let started = Instant::now();
+    let failure = |error, stage: &str, range| {
+        let detail = capacity_failure(stage, members.len() + 1, range, started, end);
+        (error, detail)
+    };
+    let first = batches.next().unwrap();
     source
-        .put_retained_prefix_with_deadline(manifest, batches.next().unwrap(), end)
-        .unwrap();
-    for batch in batches {
+        .put_retained_prefix_with_deadline(manifest, first, end)
+        .map_err(|e| failure(e, "source_prefix", 0..first.len()))?;
+    for (index, batch) in batches.enumerate() {
         source
             .put_chunk_batch_with_deadline(batch, Some(end))
-            .unwrap();
+            .map_err(|e| {
+                let offset = (index + 1) * MAX_CHUNK_COMMIT_BATCH;
+                failure(e, "source_batch", offset..offset + batch.len())
+            })?;
     }
     let stored = source
         .manifest_with_deadline(manifest.id(), Some(end))
-        .unwrap()
+        .map_err(|e| failure(e, "source_manifest", 0..members.len()))?
         .unwrap();
     assert_eq!(&stored, manifest);
-    source.verify_complete_until(&stored, end).unwrap();
+    source
+        .verify_complete_until(&stored, end)
+        .map_err(|e| failure(e, "source_verify", 0..members.len()))
+}
+
+#[test]
+fn capacity_batch_failure_reports_actual_quota_stage_and_durable_range() {
+    let dir = tempfile::tempdir().unwrap();
+    let seed = capacity_cache(&dir.path().join("seed.sqlite"));
+    let context = make_contract(&seed, 33).model.context;
+    let mut bytes = vec![0x53; 64 * 16_384];
+    for (index, chunk) in bytes.chunks_mut(16_384).enumerate() {
+        chunk[..8].copy_from_slice(&(index as u64).to_be_bytes());
+    }
+    let chunks = bytes
+        .chunks_exact(16_384)
+        .map(|chunk| CellChunkV1 {
+            size: chunk.len() as u32,
+            sha256: Sha256::digest(chunk).into(),
+        })
+        .collect();
+    let manifest = CellManifestV1::new(
+        context,
+        bytes.len() as u64,
+        Sha256::digest(&bytes).into(),
+        16_384,
+        chunks,
+    )
+    .unwrap();
+    for (limit, stage, range, kept) in [
+        (7, "source_prefix", "0..8", 0_usize),
+        (15, "source_batch", "8..16", 8),
+    ] {
+        let path = dir.path().join(format!("{stage}.sqlite"));
+        let writer = CellStoreV1::open(
+            &path,
+            CellCacheConfigV4 {
+                max_database_bytes: 64 << 20,
+                max_logical_bytes: 32 << 20,
+                max_chunk_rows: limit,
+                max_manifest_rows: 1024,
+            },
+        )
+        .unwrap();
+        let (error, detail) = write_capacity_batches(&writer, &manifest, &bytes).unwrap_err();
+        assert!(
+            matches!(error, CellErrorV1::CacheQuotaExceeded),
+            "{error:?}"
+        );
+        assert!(detail.starts_with(&format!(
+            "stage={stage} complete_chunks=65 model_chunks=64 range={range} elapsed_ns="
+        )));
+        let (_, times) = detail.split_once(" elapsed_ns=").unwrap();
+        let (elapsed, remaining) = times.split_once(" remaining_ns=").unwrap();
+        assert!(elapsed.parse::<u128>().is_ok());
+        assert!(remaining.parse::<u128>().is_ok());
+        drop(writer);
+
+        let reader = CellStoreV1::open_read_only(&path).unwrap();
+        let usage = reader.cache_usage().unwrap();
+        assert_eq!(usage.manifest_rows, u64::from(kept != 0));
+        assert_eq!(usage.chunk_rows, kept as u64);
+        assert_eq!(
+            reader.manifest(manifest.id()).unwrap().as_ref(),
+            (kept != 0).then_some(&manifest)
+        );
+        for (index, chunk) in manifest.chunks().iter().enumerate() {
+            let payload = reader.chunk(chunk.sha256).unwrap();
+            let start = index * 16_384;
+            assert_eq!(
+                payload.as_deref(),
+                (index < kept).then_some(&bytes[start..start + 16_384])
+            );
+        }
+    }
 }
 
 // CRP1 lengths and plan commitments from the original per-chunk test after
