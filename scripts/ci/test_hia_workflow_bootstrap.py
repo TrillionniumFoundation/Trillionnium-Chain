@@ -470,22 +470,110 @@ class BootstrapGuards(unittest.TestCase):
             with self.subTest(change_sha256=hashlib.sha256(changed.encode()).hexdigest()), self.assertRaises(AssertionError):
                 self._assert_relay_locked_fetch(changed)
 
+    def _assert_extracted_policy_helper(self, helper, raw, source_inputs):
+        """Admit the exact serde157 successor without erasing its original pin."""
+        original = raw
+        if helper in (CORE_RUST_PREP, STATE_RUST_PREP):
+            # fd0842de3cbf6b04e358a8203ba4d3976275126a replaced only these
+            # dependency checks. Invert that finite change, then verify the
+            # original a52e61554eb19a0b28df0bf1db9d40d2c12e6c2c bytes below.
+            dependency_import = (
+                b"from scripts.ci.current_rust_policy_dependency_v2 import "
+                b"admit_serde_artifact, admit_default_types\n"
+            )
+            current_serde = b"rlibs = [admit_serde_artifact(pathlib.Path.cwd(), serde)]\n"
+            original_serde = (
+                b"if len(serde) != 1:\n"
+                b"    raise SystemExit('one actual locked serde_json artifact required')\n"
+                b"if not serde[0]['package_id'].endswith('serde_json@1.0.149'):\n"
+                b"    raise SystemExit('unexpected serde_json package_id: ' + serde[0]['package_id'])\n"
+                b"if set(serde[0]['features']) != {'default', 'std'}:\n"
+                b"    raise SystemExit('unexpected serde_json features: ' + repr(serde[0]['features']))\n"
+                b"rlibs = [name for name in serde[0]['filenames'] if name.endswith('.rlib')]\n"
+                b"if len(rlibs) != 1:\n"
+                b"    raise SystemExit('one original serde_json rlib required')\n"
+            )
+            self.assertEqual(original.count(dependency_import), 1)
+            self.assertEqual(original.count(current_serde), 1)
+            original = original.replace(dependency_import, b"", 1)
+            original = original.replace(current_serde, original_serde, 1)
+            current_types = b"types_rlibs = [admit_default_types(pathlib.Path.cwd(), types)]\n"
+            if helper == CORE_RUST_PREP:
+                original_types = (
+                    b"if len(types) != 1 or types[0]['features'] != []:\n"
+                    b"    raise SystemExit('one unchanged original trnm-types dependency profile required')\n"
+                    b"types_rlibs = [name for name in types[0]['filenames'] if name.endswith('.rlib')]\n"
+                    b"if len(types_rlibs) != 1:\n"
+                    b"    raise SystemExit('one original trnm-types rlib required')\n"
+                )
+                self.assertEqual(original.count(current_types), 1)
+                original = original.replace(current_types, original_types, 1)
+            else:
+                self.assertNotIn(current_types, original)
+        historical = {
+            CORE_RUST_PREP: (4121, "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631"),
+            STATE_RUST_PREP: (3045, "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355"),
+            POOL_BOOTSTRAP_HELPER: (749, "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"),
+            ORIGINAL_RUST_INSTALL_HELPER: (636, "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"),
+        }
+        length, digest = historical[helper]
+        self.assertEqual(len(original), length)
+        self.assertEqual(hashlib.sha256(original).hexdigest(), digest)
+        self.assertEqual(source_inputs.get(helper), hashlib.sha256(raw).hexdigest(),
+                         "Physical current helper must remain in the qualification source closure")
+        self.assertTrue(raw.startswith(b"set -euo pipefail\n"))
+        self.assertNotIn(b"trnm-research-protocol", raw)
+
+    def _assert_current_policy_dependency_source(self, raw, source_inputs):
+        helper = "scripts/ci/current_rust_policy_dependency_v2.py"
+        # Exact fd0842de successor: reviewed lock/checksum, actual registry
+        # archive, artifact features/dep-info and original default-only types.
+        digest = "af097b33180be2432c5cad2fbedd1e42693f69fe8bedab8a2fd1b0ef3223eeed"
+        self.assertEqual(len(raw), 3290)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
+        self.assertEqual(source_inputs.get(helper), digest,
+                         "The called dependency admission must be a physical source input")
+
     def test_new_policy_helpers_preserve_the_exact_original_inline_bytes(self):
         from hia.tools import qualify
         source_inputs = qualify.sources()
-        for helper, length, digest in (
-            (CORE_RUST_PREP, 4121, "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631"),
-            (STATE_RUST_PREP, 3045, "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355"),
-            (POOL_BOOTSTRAP_HELPER, 749, "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"),
-            (ORIGINAL_RUST_INSTALL_HELPER, 636, "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"),
-        ):
+        for helper in (CORE_RUST_PREP, STATE_RUST_PREP,
+                       POOL_BOOTSTRAP_HELPER, ORIGINAL_RUST_INSTALL_HELPER):
             raw = (ROOT / helper).read_bytes()
-            self.assertEqual(len(raw), length)
-            self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
-            self.assertEqual(source_inputs.get(helper), digest,
-                             "Extracted helper must remain in the actual qualification source closure")
-            self.assertTrue(raw.startswith(b"set -euo pipefail\n"))
-            self.assertNotIn(b"trnm-research-protocol", raw)
+            self._assert_extracted_policy_helper(helper, raw, source_inputs)
+            for changed in (raw.replace(b"--locked", b"", 1), raw + b"\n"):
+                if changed == raw:
+                    continue
+                with self.subTest(helper=helper, changed=hashlib.sha256(changed).hexdigest()):
+                    with self.assertRaises(AssertionError):
+                        self._assert_extracted_policy_helper(
+                            helper, changed, {**source_inputs, helper: hashlib.sha256(changed).hexdigest()})
+            if helper in (CORE_RUST_PREP, STATE_RUST_PREP):
+                for token in (
+                    b"from scripts.ci.current_rust_policy_dependency_v2 import admit_serde_artifact, admit_default_types\n",
+                    b"rlibs = [admit_serde_artifact(pathlib.Path.cwd(), serde)]\n",
+                    *([b"types_rlibs = [admit_default_types(pathlib.Path.cwd(), types)]\n"]
+                      if helper == CORE_RUST_PREP else []),
+                ):
+                    for changed in (raw.replace(token, b"", 1), raw.replace(token, token + token, 1)):
+                        with self.subTest(helper=helper, changed=hashlib.sha256(changed).hexdigest()):
+                            with self.assertRaises(AssertionError):
+                                self._assert_extracted_policy_helper(
+                                    helper, changed, {**source_inputs, helper: hashlib.sha256(changed).hexdigest()})
+            with self.subTest(helper=helper, missing_source=True), self.assertRaises(AssertionError):
+                self._assert_extracted_policy_helper(helper, raw, {})
+
+        dependency_helper = "scripts/ci/current_rust_policy_dependency_v2.py"
+        dependency_raw = (ROOT / dependency_helper).read_bytes()
+        self._assert_current_policy_dependency_source(dependency_raw, source_inputs)
+        with self.assertRaises(AssertionError):
+            self._assert_current_policy_dependency_source(dependency_raw, {})
+        changed = dependency_raw.replace(b"selected_serde(root)\n", b"None\n", 1)
+        self.assertNotEqual(changed, dependency_raw)
+        with self.assertRaises(AssertionError):
+            self._assert_current_policy_dependency_source(
+                changed, {dependency_helper: hashlib.sha256(changed).hexdigest()})
+
         self.assertNotEqual((ROOT / CORE_RUST_PREP).read_bytes(), (ROOT / STATE_RUST_PREP).read_bytes())
         # Bind the new current staged admission tests and exact profile shell
         # helper as real source bytes; keep all historical policy pins above.
