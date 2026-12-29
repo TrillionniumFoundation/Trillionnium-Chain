@@ -1,6 +1,10 @@
 use super::*;
 use std::collections::BTreeSet;
 
+#[path = "piece_union/fetch.rs"]
+mod piece_union_fetch;
+pub(super) use piece_union_fetch::fetch_complete_piece_checked;
+
 pub(super) fn load(args: &BTreeMap<String, String>) -> Result<plan::Control> {
     plan::load(
         Path::new(&args["--control"]),

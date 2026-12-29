@@ -18,6 +18,8 @@ use trnm_data_availability::cell::*;
 
 #[path = "member_union.rs"]
 mod member_union;
+#[path = "piece_union.rs"]
+mod piece_union;
 #[path = "plan.rs"]
 mod plan;
 #[path = "run.rs"]
@@ -345,6 +347,33 @@ fn options() -> Result<(String, BTreeMap<String, String>)> {
             "--endpoints",
             "--endpoints-sha256",
         ],
+        "partition-piece-union" => &[
+            "--control",
+            "--control-sha256",
+            "--piece-plan",
+            "--piece-plan-sha256",
+            "--shard",
+            "--input-cache",
+            "--output",
+        ],
+        "serve-piece-union" => &[
+            "--control",
+            "--control-sha256",
+            "--piece-plan",
+            "--piece-plan-sha256",
+            "--shard",
+            "--root",
+            "--output",
+        ],
+        "fetch-piece-union" => &[
+            "--control",
+            "--control-sha256",
+            "--piece-plan",
+            "--piece-plan-sha256",
+            "--root",
+            "--endpoints",
+            "--endpoints-sha256",
+        ],
         _ => return Err("only declared material-release modes exist".into()),
     };
     ensure(
@@ -368,9 +397,17 @@ pub(super) fn main() -> Result<()> {
         "partition-shard" => member_union::partition(&args, deadline),
         "serve-shard" => member_union::serve(&args, deadline),
         "fetch-union" => member_union::fetch(&args, deadline),
+        "partition-piece-union" => piece_union::partition(&args, deadline),
+        "serve-piece-union" => piece_union::serve(&args, deadline),
+        "fetch-piece-union" => piece_union::fetch(&args, deadline),
         _ => unreachable!(),
     };
     let observation_profile = if matches!(
+        mode.as_str(),
+        "partition-piece-union" | "serve-piece-union" | "fetch-piece-union"
+    ) {
+        piece_union::PROFILE
+    } else if matches!(
         mode.as_str(),
         "partition-shard" | "serve-shard" | "fetch-union"
     ) {
