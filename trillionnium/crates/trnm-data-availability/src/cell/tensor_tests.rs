@@ -584,6 +584,56 @@ fn stream_fixture() -> (Vec<u8>, CellModelReleaseRootV1, CellTensorContractV1) {
 }
 
 #[test]
+fn adjacent_verified_f32_batches_use_one_file_scan() {
+    let (raw, root, contract) = stream_fixture();
+    let model = CellTensorModelManifestV1::new(root, contract).unwrap();
+    let len = raw.len();
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("weight.safetensors");
+    fs::write(&path, raw).unwrap();
+    let open = || FragmentedReader {
+        bytes: fs::File::open(&path).unwrap(),
+        largest_request: 0,
+        total_read: 0,
+    };
+    let count = CellTensorModelManifestV1::MAX_F32_BATCH_ELEMENTS;
+    let ranges: [_; CellTensorModelManifestV1::MAX_F32_BATCHES] = std::array::from_fn(|i| {
+        let start = count - 1 + i as u64 * count;
+        start..start + count
+    });
+    let mut separate = open();
+    let end = deadline();
+    for (i, range) in ranges.iter().enumerate() {
+        let mut values = model
+            .verified_f32_batch(model.id(), 0, "weight", range.clone(), &mut separate, end)
+            .unwrap();
+        assert_eq!(separate.total_read, (i + 1) * len);
+        assert_eq!(values.len(), count as usize);
+        assert!(values.all(|v| v.to_bits() == 0));
+    }
+    let mut reader = open();
+    let captured = model
+        .verified_f32_batches(model.id(), 0, "weight", &ranges, &mut reader, end)
+        .unwrap();
+    assert_eq!(reader.total_read, len);
+    assert_eq!(reader.stream_position().unwrap(), len as u64);
+    assert!(reader.largest_request <= 64 * 1024);
+    assert_eq!(captured.retained_bytes(), ranges.len() * count as usize * 4);
+    assert_eq!(captured.reserved_bytes(), captured.retained_bytes());
+    println!(
+        "F32_GROUPS batches={} elements={} separate={} combined={} retained={} capacity={} requested={}",
+        ranges.len(), count, separate.total_read, reader.total_read, captured.retained_bytes(),
+        captured.reserved_bytes(), reader.largest_request
+    );
+    drop(reader);
+    assert_eq!(captured.batches().len(), ranges.len());
+    for mut values in captured.batches() {
+        assert_eq!(values.len(), count as usize);
+        assert!(values.all(|v| v.to_bits() == 0));
+    }
+}
+
+#[test]
 fn verified_f32_batch_crosses_stream_boundaries_in_one_scan() {
     // Reuse the 100,000 element fixture above. A full-sized batch starts one
     // element before a 64 KiB boundary. The reader returns at most 1 KiB.

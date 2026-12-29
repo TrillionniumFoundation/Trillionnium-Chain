@@ -220,8 +220,9 @@ pub use runtime_root::{
 pub use store::{CellReleaseLimitsV1, CellStoreV1};
 pub use tensor::{
     CellTensorContractV1, CellTensorDTypeV1, CellTensorFileV1, CellTensorModelManifestV1,
-    CellTensorReadbackV1, CellTensorSpecV1, MAX_CELL_TENSOR_CONTRACT_BYTES_V1,
-    MAX_CELL_TENSOR_HEADER_BYTES_V1, MAX_CELL_TENSOR_MODEL_MANIFEST_BYTES_V1,
+    CellTensorReadbackV1, CellTensorSpecV1, CellVerifiedF32BatchesV1,
+    MAX_CELL_TENSOR_CONTRACT_BYTES_V1, MAX_CELL_TENSOR_HEADER_BYTES_V1,
+    MAX_CELL_TENSOR_MODEL_MANIFEST_BYTES_V1,
 };
 pub use version::{
     fetch_complete_version, CellVersionCommitmentV1, CellVersionFetchFailureV1,
