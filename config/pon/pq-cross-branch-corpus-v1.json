@@ -4033,6 +4033,39 @@
     "unchanged_pinned_blob_count": 3876,
     "whole_chain_native_qualification": false
   },
+  "current_source_transition_20261228_v21": {
+    "added_pinned_blobs": {},
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      "config/hia-migration-additions-v2.json": {
+        "current": {
+          "bytes": 397416,
+          "git_blob": "3a84c2f939257738c8163c028fd50ea8a775d583",
+          "sha256": "df0cca462fbb03bf33a2e3bfe96404ab9c254080eb8e330c960ac17682b660ca"
+        },
+        "previous": {
+          "bytes": 396925,
+          "git_blob": "049ec42fbf85af66f59b4f577f0b19997483b341",
+          "sha256": "4c112edef5d579bd82febd3b79ffa928e80ec9f36db6b7f2ffb3e2017431be5d"
+        }
+      }
+    },
+    "exact_required_path_relocation": null,
+    "previous_corpus": {
+      "bytes": 964107,
+      "git_blob": "41a4c8151682c35ce67d14f33a69728f420c2fbd",
+      "sha256": "419470d9e91bccf9303cfbb4874087f6bc49e75c09f3f27f7a7fa17c471a9e49"
+    },
+    "previous_required_path_count": 3782,
+    "previous_source_commit": "d48402bf3017f3d683ec403733c221fdede3f6e9",
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "required_path_additions": [],
+    "required_path_count": 3782,
+    "schema": "trnm-pq-reviewed-current-source-transition-v3",
+    "unchanged_pinned_blob_count": 3877,
+    "whole_chain_native_qualification": false
+  },
   "deadline_native_crypto_refinement": {
     "allow_legacy_fallback": false,
     "default_profile_migrated": false,
@@ -4254,7 +4287,7 @@
     ".github/workflows/worker-current-graph-v11.yml": "6a8a0bb8afafdbb2c259b9bdc55ce268687a84b7",
     ".github/workflows/worker-persisted-v9-qualification.yml": "ac2437befedc72a886e27971afb4e2934a8539bc",
     "config/consensus-mainline.json": "b193c404177350c5e1443104f02bb0ac114f6aeb",
-    "config/hia-migration-additions-v2.json": "049ec42fbf85af66f59b4f577f0b19997483b341",
+    "config/hia-migration-additions-v2.json": "3a84c2f939257738c8163c028fd50ea8a775d583",
     "config/pon/applicability-v1.json": "3a4eab9a7693c9e0553d7d43463772005ee061f3",
     "config/pon/binary-diverse60-training-v3.json": "4bad08228c9e85570a67a30f5a546b9cf418bd01",
     "config/pon/cpq1-content-commitments-v1.json": "d4a13b2a15338b3e7ab47bfa2565479c1a3bb969",

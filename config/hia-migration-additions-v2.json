@@ -854,6 +854,15 @@
       "hia/platform/worker_decisions/check_profiles.py",
       "hia/tests/worker_workflow_original.py",
       "hia/tests/test_worker_workflow_original.py"
+    ],
+    "worker-agent/proc-children": [
+      "hia/platform/worker_proc_children_callable_v1/CONTRACT.md",
+      "hia/platform/worker_proc_children_callable_v1/static_build.py",
+      "hia/platform/worker_proc_children_callable_v1/binding.rs",
+      "hia/platform/worker_proc_children_callable_v1/worker_proc_children.h",
+      "hia/tests/test_worker_proc_children_callable.py",
+      "hia/tests/c_worker_proc_children_callable.c",
+      "hia/tests/rust_worker_proc_children_callable.rs"
     ]
   },
   "native_foundations": [
