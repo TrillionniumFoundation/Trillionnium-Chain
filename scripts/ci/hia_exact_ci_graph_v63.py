@@ -13,6 +13,8 @@ import copy
 import gzip
 import io
 import json
+import os
+import platform
 import re
 import sys
 import tomllib
@@ -36,8 +38,315 @@ EXECUTOR = "local:crates/trnm-executor@0.1.0"
 EXECUTOR_MANIFEST = "trillionnium/crates/trnm-executor/Cargo.toml"
 EXECUTOR_LIB = "trillionnium/crates/trnm-executor/src/lib.rs"
 EXECUTOR_BUILD = "trillionnium/crates/trnm-executor/build.rs"
-CHANGED = frozenset((EXECUTOR_MANIFEST,))
-TARGET_CHANGES = frozenset((EXECUTOR_LIB, EXECUTOR_BUILD))
+WORKER = "local:crates/trnm-worker-agent@0.1.0"
+WORKER_FEATURE = "worker-proc-children-candidate"
+WORKER_MANIFEST = "trillionnium/crates/trnm-worker-agent/Cargo.toml"
+WORKER_BUILD = "trillionnium/crates/trnm-worker-agent/build.rs"
+WORKER_DISPATCHER = ".github/workflows/hia-current-cargo-graph-v63-worker-source.yml"
+
+WORKER_PROFILE_HOSTED_MODE = "hosted-worker-profile"
+WORKER_PROFILE_PR = 1121  # Actual same-repository Z draft PR; base/head SHA remain event-bound.
+WORKER_PROFILE_REPOSITORY = "TrillionniumFoundation/Trillionnium-Chain"
+WORKER_PROFILE_REPOSITORY_ID = 1323087357
+WORKER_PROFILE_BASE = "feature/chain-hia-native"
+WORKER_PROFILE_HEAD = "feature/chain-hia-worker-profile-integration-6e614e15bc40"
+WORKER_PROFILE_DISPATCHER = ".github/workflows/hia-current-cargo-graph-v63-worker-profile.yml"
+WORKER_PROFILE_REUSABLE = ".github/workflows/hia-current-cargo-graph-v63-worker-profile-reusable.yml"
+WORKER_PROFILE_REUSABLE_ORIGIN = {
+    "bytes": 11296,
+    "sha256": "4e2eb7e61ede26606856b1fde813a9177bbd2cedbdb6938417e01fca1f5dca27",
+}
+
+
+WORKER_PROFILE_NATIVE_MANUAL = ".github/workflows/hia-worker-proc-children-profile-v1.yml"
+WORKER_PROFILE_NATIVE_WORKFLOW = ".github/workflows/hia-worker-proc-children-profile-pr-v1.yml"
+WORKER_PROFILE_NATIVE_ORIGIN = {
+    "bytes": 7469,
+    "sha256": "cd4f2d7b1ff6335ad8b0f9cd48eff8f48134e62540caee01d75eaef711fe67fc",
+}
+WORKER_PROFILE_NATIVE_GUARD = "      - name: Bind the actual Worker Profile draft event and merge\n        run: |\n          set -euo pipefail\n          evidence=\"$RUNNER_TEMP/worker-children-profile-observations\"\n          export GIT_OPTIONAL_LOCKS=0 GIT_NO_REPLACE_OBJECTS=1 GIT_TERMINAL_PROMPT=0\n          git -c credential.helper= -c http.extraHeader= fetch --no-tags --depth=1 --filter=blob:none origin \"$GITHUB_SHA\" \\\n            > \"$evidence/event-merge-fetch.stdout.raw\" 2> \"$evidence/event-merge-fetch.stderr.raw\"\n          test \"$(git rev-parse FETCH_HEAD)\" = \"$GITHUB_SHA\"\n          python3 -I -B -S - \"$GITHUB_WORKSPACE/chain\" \"$HIA_DIAGNOSTIC_HEAD\" \"$evidence\" \\\n            > \"$evidence/hosted-domain.stdout.raw\" 2> \"$evidence/hosted-domain.stderr.raw\" <<'PY'\n          import hashlib, json, os, pathlib, re, subprocess, sys\n          root, head, evidence = pathlib.Path(sys.argv[1]), sys.argv[2], pathlib.Path(sys.argv[3])\n          assert root.resolve(strict=True) == root and re.fullmatch(\"[0-9a-f]{40}\", head)\n          env = {key: value for key, value in os.environ.items() if not key.startswith(\"GIT_\")}\n          env.update(GIT_OPTIONAL_LOCKS=\"0\", GIT_NO_REPLACE_OBJECTS=\"1\", GIT_NO_LAZY_FETCH=\"1\",\n                     GIT_CONFIG_NOSYSTEM=\"1\", GIT_CONFIG_GLOBAL=\"/dev/null\", GIT_TERMINAL_PROMPT=\"0\")\n          def git(*args):\n              run = subprocess.run([\"git\", \"--no-replace-objects\", *args], cwd=root, env=env,\n                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60, check=True)\n              return run.stdout\n          assert git(\"rev-parse\", \"--show-toplevel\").decode().strip() == str(root)\n          assert git(\"rev-parse\", \"HEAD\").decode().strip() == head\n          assert not git(\"status\", \"--porcelain=v1\", \"-z\", \"--untracked-files=all\")\n          sys.path.insert(0, str(root / \"scripts/ci\"))\n          import hia_exact_ci_graph_v63 as graph\n          assert pathlib.Path(graph.__file__).resolve(strict=True) == root / \"scripts/ci/hia_exact_ci_graph_v63.py\"\n          paths = {\".github/workflows/hia-worker-proc-children-profile-pr-v1.yml\"}\n          for module in tuple(sys.modules.values()):\n              filename = getattr(module, \"__file__\", None)\n              if filename and not (getattr(module, \"__name__\", None) == \"__main__\" and filename == \"<stdin>\"):\n                  path = pathlib.Path(filename).resolve(strict=True)\n                  if path.is_relative_to(root):\n                      assert path.suffix == \".py\"\n                      paths.add(path.relative_to(root).as_posix())\n          sources = {}\n          for name in sorted(paths):\n              path = root / name\n              assert path.resolve(strict=True) == path and path.stat().st_nlink == 1\n              body = path.read_bytes()\n              assert git(\"show\", head + \":\" + name) == body\n              sources[name] = {\"bytes\": len(body), \"sha256\": hashlib.sha256(body).hexdigest()}\n          architecture, binding = graph.hosted_binding(root, head, graph.WORKER_PROFILE_HOSTED_MODE)\n          assert architecture == \"x86_64\"\n          assert binding[\"head\"] == head and binding[\"merge\"] == os.environ[\"GITHUB_SHA\"]\n          for name, pin in sources.items():\n              body = (root / name).read_bytes()\n              assert pin == {\"bytes\": len(body), \"sha256\": hashlib.sha256(body).hexdigest()}\n          assert git(\"rev-parse\", \"HEAD\").decode().strip() == head\n          assert not git(\"status\", \"--porcelain=v1\", \"-z\", \"--untracked-files=all\")\n          result = {\"schema\": \"trnm.worker-profile-native-hosted-admission.v1\",\n                    \"status\": \"PASS\", \"binding\": binding, \"source_files\": sources,\n                    \"metadata_or_native_qualification_performed\": False}\n          raw = (json.dumps(result, sort_keys=True, indent=2) + \"\\n\").encode()\n          with (evidence / \"hosted-domain.json\").open(\"xb\") as stream:\n              stream.write(raw)\n          print(raw.decode(), end=\"\")\n          PY\n"
+
+
+def worker_profile_native_workflow(original, *, number):
+    """Keep the manual full gate; bind a distinct actual draft PR entrypoint."""
+    need(type(original) is bytes and same(ident(original), WORKER_PROFILE_NATIVE_ORIGIN),
+         "complete original manual Worker workflow differs")
+    condition = worker_profile_workflow_condition(number)
+    text = original.decode("utf-8")
+    replacements = (
+        ("name: HIA ordinary Worker child-list with Profile\n",
+         "name: HIA ordinary Worker child-list Profile draft PR\n"),
+        ("on:\n  workflow_dispatch:\n",
+         "on:\n  pull_request:\n    types: [opened, reopened, synchronize]\n"
+         "    branches: [" + WORKER_PROFILE_BASE + "]\n"),
+        ("group: hia-worker-children-profile-${{ github.sha }}",
+         "group: hia-worker-children-profile-pr-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}"),
+        ("    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain'\n",
+         "    if: " + condition + "\n"),
+        ("          ref: ${{ github.sha }}\n",
+         "          ref: ${{ github.event.pull_request.head.sha }}\n"),
+        ("      PYTHONDONTWRITEBYTECODE: \"1\"\n",
+         "      HIA_DIAGNOSTIC_HEAD: ${{ github.event.pull_request.head.sha }}\n"
+         "      EXPECTED_RUNNER_ARCH: X64\n      PYTHONDONTWRITEBYTECODE: \"1\"\n"),
+        ("name: ordinary-worker-children-profile-${{ github.sha }}-",
+         "name: ordinary-worker-children-profile-pr-${{ env.HIA_DIAGNOSTIC_HEAD }}-"),
+    )
+    for old, new in replacements:
+        need(text.count(old) == 1, "exact original native workflow field required")
+        text = text.replace(old, new, 1)
+    need(text.count('"$GITHUB_SHA"') == 5, "exact original current-head uses required")
+    text = text.replace('"$GITHUB_SHA"', '"$HIA_DIAGNOSTIC_HEAD"')
+    marker = "      - name: Apply current and historical explicit source modes\n"
+    need(text.count(marker) == 1, "original source-mode stage required")
+    return text.replace(marker, WORKER_PROFILE_NATIVE_GUARD + marker, 1).encode()
+
+
+def worker_profile_domain(number):
+    need(type(number) is int and 0 < number < 1 << 31 and number != 949,
+         "bind the actual separate Z draft PR number before hosted qualification")
+    return {"schema": "trnm.v63-worker-profile-hosted-domain.v1",
+            "repository": WORKER_PROFILE_REPOSITORY,
+            "repository_id": WORKER_PROFILE_REPOSITORY_ID,
+            "base_ref": WORKER_PROFILE_BASE, "head_ref": WORKER_PROFILE_HEAD,
+            "pull_request": number}
+
+
+def worker_profile_event_identity(event, environment, head, domain, architecture):
+    """Validate event data only; real runner and Git checks remain in the caller."""
+    need(type(domain) is dict and type(domain.get("pull_request")) is int
+         and same(domain, worker_profile_domain(domain["pull_request"])),
+         "exact versioned hosted domain required")
+    need(type(event) is dict and type(environment) is dict
+         and type(head) is str and re.fullmatch("[0-9a-f]{40}", head) is not None,
+         "typed current hosted inputs required")
+    need(type(architecture) is str and architecture in ("x86_64", "aarch64"),
+         "unsupported current hosted architecture")
+    runner = "X64" if architecture == "x86_64" else "ARM64"
+    expected_environment = {
+        "GITHUB_ACTIONS": "true", "RUNNER_ENVIRONMENT": "github-hosted",
+        "RUNNER_OS": "Linux", "RUNNER_ARCH": runner, "EXPECTED_RUNNER_ARCH": runner,
+        "GITHUB_REPOSITORY": WORKER_PROFILE_REPOSITORY,
+        "GITHUB_EVENT_NAME": "pull_request", "GITHUB_BASE_REF": WORKER_PROFILE_BASE,
+        "GITHUB_HEAD_REF": WORKER_PROFILE_HEAD,
+        "GITHUB_REF": "refs/pull/" + str(domain["pull_request"]) + "/merge",
+        "HIA_DIAGNOSTIC_HEAD": head,
+    }
+    need(all(type(environment.get(name)) is str and environment[name] == value
+             for name, value in expected_environment.items()),
+         "unexpected versioned hosted runner or ref")
+    pr = event.get("pull_request")
+    need(type(pr) is dict and type(event.get("number")) is int
+         and type(pr.get("number")) is int
+         and event["number"] == pr["number"] == domain["pull_request"]
+         and event.get("action") in ("opened", "reopened", "synchronize")
+         and pr.get("draft") is True and pr.get("state") == "open",
+         "actual open draft PR event required")
+    repository, base, source = event.get("repository"), pr.get("base"), pr.get("head")
+    need(type(repository) is dict and type(base) is dict and type(source) is dict,
+         "complete actual repository and PR roots required")
+    for repo in (repository, base.get("repo"), source.get("repo")):
+        need(type(repo) is dict and repo.get("full_name") == WORKER_PROFILE_REPOSITORY
+             and type(repo.get("id")) is int and repo["id"] == WORKER_PROFILE_REPOSITORY_ID,
+             "same actual repository required for both PR roots")
+    need(base.get("ref") == WORKER_PROFILE_BASE and source.get("ref") == WORKER_PROFILE_HEAD
+         and source.get("sha") == head, "exact Z to integration-candidate branch relation required")
+    base_sha, merge_sha = base.get("sha"), pr.get("merge_commit_sha")
+    need(all(type(value) is str and re.fullmatch("[0-9a-f]{40}", value) is not None
+             for value in (base_sha, head, merge_sha))
+         and environment.get("GITHUB_SHA") == merge_sha,
+         "immutable current head/base/merge identity differs")
+    return {"schema": "trnm.v63-worker-profile-hosted-binding.v1",
+            "domain": copy.deepcopy(domain), "head": head, "base": base_sha, "merge": merge_sha}
+
+
+def worker_profile_merge_parents(raw, binding):
+    need(type(raw) is bytes and raw and len(raw) <= 16 << 20,
+         "bounded actual synthetic merge object required")
+    parents = [line.removeprefix(b"parent ").decode("ascii")
+               for line in raw.split(b"\n\n", 1)[0].splitlines()
+               if line.startswith(b"parent ")]
+    need(parents == [binding["base"], binding["head"]],
+         "actual versioned synthetic merge parents differ")
+    return parents
+
+
+def hosted_binding(root, head, mode):
+    """Preserve the old local/PR949 path; admit the separate Z domain explicitly."""
+    if mode != WORKER_PROFILE_HOSTED_MODE:
+        need(mode in ("local", "hosted"), "unreviewed hosted binding mode")
+        return core.prior.hosted_binding(root, head, mode)
+    domain = worker_profile_domain(WORKER_PROFILE_PR)
+    need(platform.system() == "Linux", "unsupported current metadata host")
+    architecture = platform.machine()
+    environment = dict(os.environ)
+    need(type(environment.get("GITHUB_EVENT_PATH")) is str
+         and environment["GITHUB_EVENT_PATH"], "actual hosted event path required")
+    event = strict_json(read_regular(Path(environment["GITHUB_EVENT_PATH"]), 4 << 20))
+    binding = worker_profile_event_identity(event, environment, head, domain, architecture)
+    raw = git(root, "cat-file", "commit", binding["merge"], raw=True)
+    worker_profile_merge_parents(raw, binding)
+    return architecture, binding
+
+
+
+def worker_profile_workflow_condition(number):
+    """None is an explicitly disabled preview, never an admitted hosted domain."""
+    if number is None:
+        prefix, value = "false && ", "null"
+    else:
+        worker_profile_domain(number)
+        prefix, value = "", str(number)
+    return (prefix + "github.repository == '" + WORKER_PROFILE_REPOSITORY + "' && "
+            "github.event.pull_request.number == " + value + " && "
+            "github.event.pull_request.draft == true && "
+            "github.event.pull_request.base.repo.full_name == github.repository && "
+            "github.event.pull_request.head.repo.full_name == github.repository && "
+            "github.event.pull_request.base.ref == '" + WORKER_PROFILE_BASE + "' && "
+            "github.event.pull_request.head.ref == '" + WORKER_PROFILE_HEAD + "'")
+
+
+def worker_profile_dispatcher(original, worker, *, number):
+    patterns = dispatcher_patterns(original, worker)
+    patterns |= {WORKER_PROFILE_DISPATCHER, WORKER_PROFILE_REUSABLE}
+    text = original.decode("utf-8")
+    old_name = "name: HIA exact current Cargo graph V63 successor"
+    old_group = "group: hia-current-cargo-graph-v63-"
+    need(text.count(old_name) == text.count(old_group) == 1, "original dispatcher fields differ")
+    text = text.replace(old_name, "name: HIA V63 Worker Profile draft domain", 1)
+    text = text.replace(old_group, "group: hia-v63-worker-profile-domain-", 1)
+    need(text.count("    branches: [main]\n") == 1, "original base trigger differs")
+    text = text.replace("    branches: [main]\n", "    branches: [" + WORKER_PROFILE_BASE + "]\n", 1)
+    start = text.index("    paths:\n") + len("    paths:\n")
+    end = text.index("permissions:\n", start)
+    text = text[:start] + "".join("      - " + path + "\n" for path in sorted(patterns)) + text[end:]
+    conditions = re.findall(r"(?m)^    if: (.+)$", text)
+    need(len(conditions) == 1, "single original dispatcher condition required")
+    text = text.replace("    if: " + conditions[0] + "\n",
+                        "    if: " + worker_profile_workflow_condition(number) + "\n", 1)
+    old_use = "    uses: ./.github/workflows/hia-current-cargo-graph-v63.yml\n"
+    need(text.count(old_use) == 1, "original reusable workflow differs")
+    return text.replace(old_use, "    uses: ./" + WORKER_PROFILE_REUSABLE + "\n", 1).encode()
+
+
+def worker_profile_reusable(original, *, number):
+    need(type(original) is bytes and same(ident(original), WORKER_PROFILE_REUSABLE_ORIGIN),
+         "complete original reusable workflow bytes differ")
+    text = original.decode("utf-8")
+    text = text.replace("name: HIA exact current Cargo graph V63 twelve-role metadata\n",
+                        "name: HIA V63 Worker Profile draft metadata\n", 1)
+    conditions = re.findall(r"(?m)^    if: (.+)$", text)
+    need(len(conditions) == 1, "single original reusable condition required")
+    text = text.replace("    if: " + conditions[0] + "\n",
+        "    if: " + worker_profile_workflow_condition(number)
+        + " && inputs.head_sha == github.event.pull_request.head.sha\n", 1)
+    old_mode = "scripts/ci/hia_exact_ci_graph_v63.py --mode hosted "
+    need(text.count(old_mode) == 1, "single original hosted verification command required")
+    text = text.replace(old_mode, "scripts/ci/hia_exact_ci_graph_v63.py --mode "
+                        + WORKER_PROFILE_HOSTED_MODE + " ", 1)
+    marker = "          run identity python3 -B -m unittest test_hia_exact_ci_graph_v42.MetadataIdentityRows -v\n"
+    need(text.count(marker) == 1, "original metadata identity command required")
+    text = text.replace(marker,
+        "          run hosted-domain-controls python3 -B -m unittest test_hia_exact_ci_graph_v63.HostedWorkerProfileDomain -v\n"
+        + "          run hosted-native-workflow-controls python3 -B -m unittest test_hia_exact_ci_graph_v63.HostedWorkerProfileNativeWorkflow -v\n"
+        + marker, 1)
+    text = text.replace("name: hia-v63-metadata-${{ matrix.arch }}",
+                        "name: hia-v63-worker-profile-metadata-${{ matrix.arch }}", 1)
+    return text.encode()
+
+
+def worker_profile_dispatcher_patterns(original, worker, dispatch, reusable, original_reusable):
+    worker_profile_domain(WORKER_PROFILE_PR)
+    need(type(dispatch) is bytes
+         and dispatch == worker_profile_dispatcher(original, worker, number=WORKER_PROFILE_PR),
+         "complete current Z dispatcher differs")
+    need(type(reusable) is bytes
+         and reusable == worker_profile_reusable(original_reusable, number=WORKER_PROFILE_PR),
+         "complete current Z reusable workflow differs")
+    patterns = set(re.findall(r"(?m)^      - (.+)$", dispatch.decode().split("permissions:", 1)[0]))
+    need(dispatcher_patterns(original, worker) <= patterns,
+         "new PR domain dropped original source triggers")
+    return patterns
+
+FROZEN_DISPATCHER = {"bytes": 11680, "sha256": "a9859a862479ec1d58a9c185ddf7ab133914a620cf48ddfe9815505e7becf80d"}
+WORKER_BASE_FEATURES = {
+    "worker-clock-candidate": [
+        "dep:trnm-worker-task-state-boundary",
+        "trnm-worker-task-state-boundary/clock-candidate"
+    ],
+    "worker-collector-candidate": [],
+    "worker-decisions-candidate": [
+        "dep:trnm-worker-task-state-boundary",
+        "trnm-worker-task-state-boundary/decisions-candidate"
+    ],
+    "worker-group-signal-candidate": [],
+    "worker-ingress-snapshot-candidate": [
+        "dep:trnm-worker-task-state-boundary",
+        "trnm-worker-task-state-boundary/ingress-snapshot-candidate"
+    ],
+    "worker-journal-append-line-break-candidate": [
+        "dep:trnm-worker-task-state-boundary",
+        "trnm-worker-task-state-boundary/journal-append-line-break-candidate"
+    ],
+    "worker-journal-blank-record-candidate": [
+        "dep:trnm-worker-task-state-boundary",
+        "trnm-worker-task-state-boundary/journal-blank-record-candidate"
+    ],
+    "worker-journal-byte-extent-candidate": [
+        "dep:trnm-worker-task-state-boundary",
+        "trnm-worker-task-state-boundary/journal-byte-extent-candidate"
+    ],
+    "worker-journal-read-framing-candidate": [
+        "dep:trnm-worker-task-state-boundary",
+        "trnm-worker-task-state-boundary/journal-read-framing-candidate"
+    ],
+    "worker-journal-record-capacity-candidate": [
+        "dep:trnm-worker-task-state-boundary",
+        "trnm-worker-task-state-boundary/journal-record-capacity-candidate"
+    ],
+    "worker-pidfd-candidate": [],
+    "worker-pipe-drain-candidate": [],
+    "worker-proc-identity-candidate": [],
+    "worker-shell-program-candidate": [
+        "dep:trnm-worker-task-state-boundary",
+        "trnm-worker-task-state-boundary/shell-program-candidate"
+    ],
+    "worker-task-lock-candidate": [
+        "dep:trnm-worker-task-state-boundary",
+        "trnm-worker-task-state-boundary/task-lock-candidate"
+    ],
+    "worker-task-state-candidate": [
+        "dep:trnm-worker-task-state-boundary"
+    ],
+    "worker-waitid-candidate": []
+}
+WORKER_TRIGGER_PATHS = ('hia/platform/worker_proc_children_consumer_v1/CONTRACT.md',
+ 'hia/platform/worker_proc_children_consumer_v1/binding.rs',
+ 'hia/platform/worker_proc_children_consumer_v1/coexist.py',
+ 'hia/platform/worker_proc_children_consumer_v1/publish.py',
+ 'hia/platform/worker_proc_children_consumer_v1/qualify.py',
+ 'trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs',
+ '.github/workflows/hia-current-cargo-graph-v63-worker-source.yml',
+ '.github/workflows/hia-worker-proc-children-profile-v1.yml',
+ 'config/hia-migration-worker-children-v1.json',
+ 'hia/platform/worker_proc_children_profile_source_v1/README.md',
+ 'hia/platform/worker_proc_children_profile_source_v1/__init__.py',
+ 'hia/platform/worker_proc_children_profile_source_v1/arm.py',
+ 'hia/platform/worker_proc_children_profile_source_v1/node.py',
+ 'hia/platform/worker_proc_children_profile_source_v1/publish.py',
+ 'hia/platform/worker_proc_children_profile_source_v1/source-transition.json',
+ 'hia/platform/worker_proc_children_profile_source_v1/source_history.py',
+ 'hia/platform/worker_proc_children_profile_v1/CONTRACT.md',
+ 'hia/platform/worker_proc_children_profile_v1/__init__.py',
+ 'hia/platform/worker_proc_children_profile_v1/coexist.py',
+ 'hia/platform/worker_proc_children_profile_v1/qualify.py',
+ 'hia/tools/worker_children_migration_v1.py',
+ '.github/workflows/hia-current-cargo-graph-v63-worker-profile-reusable.yml',
+ '.github/workflows/hia-current-cargo-graph-v63-worker-profile.yml',
+ 'hia/platform/mempool_durable_node_v1/qualify_children_profile_v2.py',
+ 'hia/tests/test_mempool_durable_children_profile_qualification_v2.py',
+ '.github/workflows/hia-worker-proc-children-profile-pr-v1.yml')
+CHANGED = frozenset((EXECUTOR_MANIFEST, WORKER_MANIFEST))
+TARGET_CHANGES = frozenset((EXECUTOR_LIB, EXECUTOR_BUILD, WORKER_BUILD))
 TARGET_ADDITIONS = frozenset()
 BUILD_TARGET = predecessor.BUILD_TARGET
 LEGACY_KEYS = baseline.LEGACY_KEYS
@@ -52,22 +361,353 @@ METADATA_COMMAND_COUNT = 12
 COMMAND_COUNT = 14
 RAW_STREAM_COUNT = 28
 # This external draft cannot capture or admit an unfinished integrated source set.
-DRAFT_PENDING_FINAL_SCOPE = True
-EXTRA_POLICY = {path: "unchanged" for path in predecessor.EXTRA_POLICY} | {
-    path: "unchanged" for path in baseline.C1_ADDITIONS
-} | {
-    "scripts/ci/hia_exact_c1_baseline_v63.py": "added",
-    "scripts/ci/hia_selected_consumer_graph_v63.py": "added",
-    "scripts/ci/hia_exact_current_graph_v63.py": "added",
-    "scripts/ci/hia_exact_ci_inputs_v63.py": "added",
-    HISTORICAL_WORKFLOW: "added",
-}
+DRAFT_PENDING_FINAL_SCOPE = False
+EXTRA_POLICY = {'.github/workflows/generation-witness-owned-transport-current-v4.yml': 'added',
+ '.github/workflows/hia-bench-corrected-evidence.yml': 'changed',
+ '.github/workflows/hia-checked-checkout-modes-v1.yml': 'unchanged',
+ '.github/workflows/hia-current-cargo-graph-v63-worker-profile-reusable.yml': 'added',
+ '.github/workflows/hia-current-cargo-graph-v63-worker-profile.yml': 'added',
+ '.github/workflows/hia-executor-profile-native-v1.yml': 'added',
+ '.github/workflows/hia-executor-schedule-native-v1.yml': 'unchanged',
+ '.github/workflows/hia-mempool-durable-node-v1.yml': 'unchanged',
+ '.github/workflows/hia-release-unsigned-current-graph-v7.yml': 'added',
+ '.github/workflows/hia-worker-proc-children-profile-pr-v1.yml': 'added',
+ '.github/workflows/hia-worker-proc-children-profile-v1.yml': 'added',
+ '.github/workflows/hia-worker-proc-identity-v1.yml': 'unchanged',
+ 'config/hia-migration-additions-v2.json': 'changed',
+ 'config/hia-migration-worker-children-v1.json': 'added',
+ 'config/hia/checkout-source-modes-v1.json': 'unchanged',
+ 'config/pon/pq-cross-branch-corpus-v1.json': 'changed',
+ 'config/systemd/trnmponpublic.slice': 'unchanged',
+ 'docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md': 'changed',
+ 'hia/components.json': 'changed',
+ 'hia/platform/bench_packed_v1/CONTRACT.md': 'added',
+ 'hia/platform/bench_packed_v1/build.py': 'added',
+ 'hia/platform/bench_packed_v1/emitter.hepta': 'added',
+ 'hia/platform/executor_profile_arm_source_v1/README.md': 'added',
+ 'hia/platform/executor_profile_arm_source_v1/native_components.py': 'added',
+ 'hia/platform/executor_profile_arm_source_v1/publish.py': 'added',
+ 'hia/platform/executor_profile_native_v1/README.md': 'added',
+ 'hia/platform/executor_profile_native_v1/abi.h': 'added',
+ 'hia/platform/executor_profile_native_v1/bridge.rs': 'added',
+ 'hia/platform/executor_profile_native_v1/build.py': 'added',
+ 'hia/platform/executor_profile_native_v1/c_consumer.c': 'added',
+ 'hia/platform/executor_profile_native_v1/log-compat-origin.json': 'added',
+ 'hia/platform/executor_profile_native_v1/oracle.rs': 'added',
+ 'hia/platform/executor_profile_native_v1/original_oracle.py': 'added',
+ 'hia/platform/executor_profile_native_v1/publish.py': 'added',
+ 'hia/platform/executor_profile_native_v1/qualify.py': 'added',
+ 'hia/platform/executor_profile_native_v1/qualify_bench.py': 'added',
+ 'hia/platform/executor_profile_native_v1/qualify_ordinary.py': 'added',
+ 'hia/platform/executor_profile_native_v1/rust_consumer.rs': 'added',
+ 'hia/platform/executor_profile_native_v1/upstream-log-MIT.txt': 'added',
+ 'hia/platform/executor_profile_source_v1/README.md': 'added',
+ 'hia/platform/executor_profile_source_v1/__init__.py': 'added',
+ 'hia/platform/executor_profile_source_v1/profile-components-origin.json': 'added',
+ 'hia/platform/executor_profile_source_v1/profile-dispatch-origin.json': 'added',
+ 'hia/platform/executor_profile_source_v1/publish.py': 'added',
+ 'hia/platform/executor_profile_source_v1/source-transition.json': 'added',
+ 'hia/platform/executor_profile_source_v1/source_history.py': 'added',
+ 'hia/platform/executor_schedule_arm_source_v1/README.md': 'unchanged',
+ 'hia/platform/executor_schedule_arm_source_v1/publish.py': 'unchanged',
+ 'hia/platform/executor_schedule_native_v1/README.md': 'unchanged',
+ 'hia/platform/executor_schedule_native_v1/abi.h': 'unchanged',
+ 'hia/platform/executor_schedule_native_v1/build.py': 'unchanged',
+ 'hia/platform/executor_schedule_native_v1/c_consumer.c': 'unchanged',
+ 'hia/platform/executor_schedule_native_v1/publish.py': 'unchanged',
+ 'hia/platform/executor_schedule_native_v1/qualify.py': 'unchanged',
+ 'hia/platform/executor_schedule_native_v1/rust_consumer.rs': 'unchanged',
+ 'hia/platform/executor_schedule_source_v1/README.md': 'unchanged',
+ 'hia/platform/executor_schedule_source_v1/publish.py': 'unchanged',
+ 'hia/platform/executor_schedule_source_v1/source-transition.json': 'unchanged',
+ 'hia/platform/executor_schedule_source_v1/source_history.py': 'unchanged',
+ 'hia/platform/mempool_durable_batch_v1/batch.hepta': 'unchanged',
+ 'hia/platform/mempool_durable_batch_v1/consumer.rs': 'unchanged',
+ 'hia/platform/mempool_durable_node_v1/qualify.py': 'unchanged',
+ 'hia/platform/mempool_durable_node_v1/qualify_children_profile_v2.py': 'added',
+ 'hia/platform/mempool_durable_node_v1/test_runner.py': 'changed',
+ 'hia/platform/mempool_terminal_gc_v1/bridge.rs': 'unchanged',
+ 'hia/platform/mempool_terminal_gc_v1/decision.hepta': 'unchanged',
+ 'hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py': 'changed',
+ 'hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py': 'changed',
+ 'hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py': 'changed',
+ 'hia/platform/node_integrated_source_v4/README.md': 'unchanged',
+ 'hia/platform/node_integrated_source_v4/publish.py': 'unchanged',
+ 'hia/platform/node_integrated_source_v5/README.md': 'added',
+ 'hia/platform/node_integrated_source_v5/publish.py': 'added',
+ 'hia/platform/release_unsigned_current_graph_v7/README.md': 'added',
+ 'hia/platform/release_unsigned_current_graph_v7/__init__.py': 'added',
+ 'hia/platform/release_unsigned_current_graph_v7/contract.py': 'added',
+ 'hia/platform/release_unsigned_current_graph_v7/current.py': 'added',
+ 'hia/platform/release_unsigned_current_graph_v7/source-transition.json': 'added',
+ 'hia/platform/worker_proc_children_callable_v1/CONTRACT.md': 'added',
+ 'hia/platform/worker_proc_children_callable_v1/binding.rs': 'added',
+ 'hia/platform/worker_proc_children_callable_v1/static_build.py': 'added',
+ 'hia/platform/worker_proc_children_callable_v1/worker_proc_children.h': 'added',
+ 'hia/platform/worker_proc_children_consumer_v1/CONTRACT.md': 'added',
+ 'hia/platform/worker_proc_children_consumer_v1/binding.rs': 'added',
+ 'hia/platform/worker_proc_children_consumer_v1/coexist.py': 'added',
+ 'hia/platform/worker_proc_children_consumer_v1/publish.py': 'added',
+ 'hia/platform/worker_proc_children_consumer_v1/qualify.py': 'added',
+ 'hia/platform/worker_proc_children_profile_source_v1/README.md': 'added',
+ 'hia/platform/worker_proc_children_profile_source_v1/__init__.py': 'added',
+ 'hia/platform/worker_proc_children_profile_source_v1/arm.py': 'added',
+ 'hia/platform/worker_proc_children_profile_source_v1/node.py': 'added',
+ 'hia/platform/worker_proc_children_profile_source_v1/publish.py': 'added',
+ 'hia/platform/worker_proc_children_profile_source_v1/source-transition.json': 'added',
+ 'hia/platform/worker_proc_children_profile_source_v1/source_history.py': 'added',
+ 'hia/platform/worker_proc_children_profile_v1/CONTRACT.md': 'added',
+ 'hia/platform/worker_proc_children_profile_v1/__init__.py': 'added',
+ 'hia/platform/worker_proc_children_profile_v1/coexist.py': 'added',
+ 'hia/platform/worker_proc_children_profile_v1/qualify.py': 'added',
+ 'hia/platform/worker_proc_identity_callable_v1/CONTRACT.md': 'unchanged',
+ 'hia/platform/worker_proc_identity_callable_v1/binding.rs': 'unchanged',
+ 'hia/platform/worker_proc_identity_callable_v1/static_build.py': 'unchanged',
+ 'hia/platform/worker_proc_identity_callable_v1/worker_proc_identity.h': 'unchanged',
+ 'hia/platform/worker_proc_identity_consumer_v1/CONTRACT.md': 'unchanged',
+ 'hia/platform/worker_proc_identity_consumer_v1/publish.py': 'unchanged',
+ 'hia/platform/worker_proc_identity_consumer_v1/qualify.py': 'unchanged',
+ 'hia/qualification/bench-oracle-artifacts-20261228-8497/README.md': 'added',
+ 'hia/qualification/bench-oracle-artifacts-20261228-8497/original-validation-evidence.json': 'added',
+ 'hia/qualification/bench-oracle-artifacts-20261228-8497/resolver-18-tests.stderr.txt': 'added',
+ 'hia/qualification/bench-oracle-artifacts-20261228-8497/validation-evidence.json': 'added',
+ 'hia/qualification/bootstrap-dependency-admission-20261228-8497/README.md': 'added',
+ 'hia/qualification/bootstrap-dependency-admission-20261228-8497/bootstrap-30-tests.stderr.txt': 'added',
+ 'hia/qualification/bootstrap-dependency-admission-20261228-8497/bootstrap-optimized.stderr.txt': 'added',
+ 'hia/qualification/current-cargo-graph-v63/README.md': 'added',
+ 'hia/qualification/current-cargo-graph-v63/historical-v62-dispatcher.yml': 'added',
+ 'hia/qualification/worker-proc-children-callable-20261228-8497/README.md': 'added',
+ 'hia/qualification/worker-proc-children-callable-20261228-8497/proc_children_migration.stderr': 'added',
+ 'hia/qualification/worker-proc-children-callable-20261228-8497/proc_children_native_build.json': 'added',
+ 'hia/qualification/worker-proc-children-callable-20261228-8497/proc_children_rust_observation.json': 'added',
+ 'hia/qualification/worker-proc-children-callable-20261228-8497/project-boundary.stderr.txt': 'added',
+ 'hia/src/bench/logarithm.hepta': 'unchanged',
+ 'hia/src/bench/profile.hepta': 'unchanged',
+ 'hia/src/bench/workload.hepta': 'unchanged',
+ 'hia/src/codec/json_primitives.hepta': 'unchanged',
+ 'hia/src/executor/profile.hepta': 'added',
+ 'hia/src/executor/schedule.hepta': 'unchanged',
+ 'hia/src/math/binary64.hepta': 'unchanged',
+ 'hia/src/worker_agent/audit_metadata_normalize.hepta': 'unchanged',
+ 'hia/src/worker_agent/proc_identity.hepta': 'unchanged',
+ 'hia/tests/README-node-init-fixtures-v2.md': 'added',
+ 'hia/tests/bench_epoch_basename_unittest_v1.py': 'added',
+ 'hia/tests/bench_oracle_artifacts.py': 'added',
+ 'hia/tests/c_worker_proc_children_callable.c': 'added',
+ 'hia/tests/c_worker_proc_identity_callable.c': 'unchanged',
+ 'hia/tests/component_partition_worker_original_v1.py': 'added',
+ 'hia/tests/native_support.py': 'unchanged',
+ 'hia/tests/node_init_fixture_transition_v2.json': 'added',
+ 'hia/tests/node_init_path_fixtures_original_v18.py': 'added',
+ 'hia/tests/node_init_qualification_fixtures_v2.py': 'added',
+ 'hia/tests/node_init_test_fixtures.py': 'changed',
+ 'hia/tests/node_init_test_fixtures_original_v15.py': 'added',
+ 'hia/tests/oracles/executor_original.rs': 'unchanged',
+ 'hia/tests/oracles/executor_original_sources.json': 'unchanged',
+ 'hia/tests/rust_worker_proc_children_callable.rs': 'added',
+ 'hia/tests/rust_worker_proc_identity.rs': 'unchanged',
+ 'hia/tests/rust_worker_proc_identity_callable.rs': 'unchanged',
+ 'hia/tests/test_bench_environment.py': 'changed',
+ 'hia/tests/test_bench_native.py': 'changed',
+ 'hia/tests/test_bench_packed_construction.py': 'added',
+ 'hia/tests/test_bench_profile.py': 'changed',
+ 'hia/tests/test_bench_profile_epoch_basename_differential.py': 'changed',
+ 'hia/tests/test_bench_reader_high_water.py': 'changed',
+ 'hia/tests/test_bench_report.py': 'changed',
+ 'hia/tests/test_component_partition.py': 'changed',
+ 'hia/tests/test_executor_profile_arm_source_publication.py': 'added',
+ 'hia/tests/test_executor_profile_bench_qualification.py': 'added',
+ 'hia/tests/test_executor_profile_native.py': 'added',
+ 'hia/tests/test_executor_profile_native_publication.py': 'added',
+ 'hia/tests/test_executor_profile_source_epoch.py': 'added',
+ 'hia/tests/test_executor_profile_source_publication.py': 'added',
+ 'hia/tests/test_executor_schedule.py': 'unchanged',
+ 'hia/tests/test_executor_schedule_arm_source_publication.py': 'unchanged',
+ 'hia/tests/test_executor_schedule_native_publication.py': 'unchanged',
+ 'hia/tests/test_executor_schedule_source_publication.py': 'unchanged',
+ 'hia/tests/test_mempool_durable_children_profile_qualification_v2.py': 'added',
+ 'hia/tests/test_mempool_durable_node_publication.py': 'unchanged',
+ 'hia/tests/test_migration_external_executor_profile_witness_paths.py': 'added',
+ 'hia/tests/test_migration_external_executor_schedule_witness_paths.py': 'unchanged',
+ 'hia/tests/test_node_init_qualification_fixtures_v2.py': 'added',
+ 'hia/tests/test_node_integrated_publication_v4.py': 'unchanged',
+ 'hia/tests/test_node_integrated_publication_v5.py': 'added',
+ 'hia/tests/test_worker_children_migration_v1.py': 'added',
+ 'hia/tests/test_worker_history_partition.py': 'added',
+ 'hia/tests/test_worker_proc_children_callable.py': 'added',
+ 'hia/tests/test_worker_proc_children_coexist.py': 'added',
+ 'hia/tests/test_worker_proc_children_consumer.py': 'added',
+ 'hia/tests/test_worker_proc_children_profile.py': 'added',
+ 'hia/tests/test_worker_proc_children_profile_source.py': 'added',
+ 'hia/tests/test_worker_proc_identity.py': 'unchanged',
+ 'hia/tests/test_worker_proc_identity_callable.py': 'unchanged',
+ 'hia/tests/test_worker_proc_identity_consumer.py': 'unchanged',
+ 'hia/tests/worker_history_current_to_leaf_v1.json': 'added',
+ 'hia/tests/worker_history_partition_v1.md': 'added',
+ 'hia/tests/worker_history_partition_v1.py': 'added',
+ 'hia/tests/worker_history_roster_v1.py': 'added',
+ 'hia/toolchain.lock.json': 'unchanged',
+ 'hia/tools/bench_corrected_evidence.py': 'changed',
+ 'hia/tools/bench_packed_evidence_v2.py': 'added',
+ 'hia/tools/check_migration.py': 'changed',
+ 'hia/tools/component_partition.py': 'changed',
+ 'hia/tools/qualify_executor_original.py': 'unchanged',
+ 'hia/tools/toolchain.py': 'unchanged',
+ 'hia/tools/worker_children_migration_v1.py': 'added',
+ 'rust-toolchain.toml': 'unchanged',
+ 'scripts/ci/README-hia-current-execution-v48.md': 'unchanged',
+ 'scripts/ci/checkout_source_permissions_v1.py': 'unchanged',
+ 'scripts/ci/hia_current_execution_scope_v48.py': 'unchanged',
+ 'scripts/ci/hia_exact_c1_baseline_v63.py': 'added',
+ 'scripts/ci/hia_exact_ci_inputs_v63.py': 'added',
+ 'scripts/ci/hia_exact_current_graph_v63.py': 'added',
+ 'scripts/ci/hia_selected_consumer_graph_v63.py': 'added',
+ 'scripts/ci/public_host_ci_observation.py': 'unchanged',
+ 'scripts/ci/run_current_profile_v63_release_unsigned_current_v7.py': 'added',
+ 'scripts/ci/run_generation_witness_owned_transport_current_v4.py': 'added',
+ 'scripts/ci/test_bench_oracle_artifacts.py': 'added',
+ 'scripts/ci/test_bench_packed_evidence_v2.py': 'added',
+ 'scripts/ci/test_generation_witness_owned_transport_current_v4.py': 'added',
+ 'scripts/ci/test_hia_current_execution_scope_v48.py': 'unchanged',
+ 'scripts/ci/test_hia_release_unsigned_current_v7.py': 'added',
+ 'scripts/ci/test_hia_workflow_bootstrap.py': 'changed',
+ 'scripts/ci/tests/test_checkout_source_permissions_v1.py': 'unchanged',
+ 'scripts/ci/verify_checked_checkout_publications_v1.py': 'unchanged',
+ 'trillionnium/crates/trnm-bench/native/profile_epoch_text_selfhost.hex': 'unchanged',
+ 'trillionnium/crates/trnm-bench/native/profile_report_combined_blog_v3_selfhost.hex': 'unchanged',
+ 'trillionnium/crates/trnm-bench/native/profile_report_ln3_v2_selfhost.hex': 'unchanged',
+ 'trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex': 'unchanged',
+ 'trillionnium/crates/trnm-bench/native/profile_report_structural_lf_v4_selfhost.hex': 'unchanged',
+ 'trillionnium/crates/trnm-bench/src/profile_epoch_text_native/mod.rs': 'unchanged',
+ 'trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs': 'unchanged',
+ 'trillionnium/crates/trnm-executor/build_profile_native.rs': 'added',
+ 'trillionnium/crates/trnm-executor/build_schedule_native.rs': 'unchanged',
+ 'trillionnium/crates/trnm-executor/native/executor_profile_selfhost.hex': 'added',
+ 'trillionnium/crates/trnm-executor/native/executor_profile_selfhost.manifest': 'added',
+ 'trillionnium/crates/trnm-executor/native/executor_schedule_selfhost.hex': 'unchanged',
+ 'trillionnium/crates/trnm-executor/native/executor_schedule_selfhost.manifest': 'changed',
+ 'trillionnium/crates/trnm-executor/src/profile_native.rs': 'added',
+ 'trillionnium/crates/trnm-executor/src/schedule_native.rs': 'unchanged',
+ 'trillionnium/crates/trnm-executor/src/tests/hot_bucket_tests.rs': 'unchanged',
+ 'trillionnium/crates/trnm-mempool/durable_build.rs': 'unchanged',
+ 'trillionnium/crates/trnm-mempool/native/mempool_durable_batch_selfhost.hex': 'unchanged',
+ 'trillionnium/crates/trnm-mempool/native/mempool_durable_selfhost.manifest': 'changed',
+ 'trillionnium/crates/trnm-mempool/native/mempool_terminal_gc_selfhost.hex': 'unchanged',
+ 'trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs': 'unchanged',
+ 'trillionnium/crates/trnm-pon-node/src/ingress.rs': 'unchanged',
+ 'trillionnium/crates/trnm-pon-node/src/store/mempool.rs': 'unchanged',
+ 'trillionnium/crates/trnm-pon-node/src/store/mempool_durable_tests.rs': 'unchanged',
+ 'trillionnium/crates/trnm-pon-node/tests/support/current_elf_host.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/README.md': 'unchanged',
+ 'trillionnium/crates/trnm-types/build_request_status.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/error.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/hashing.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/identity.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/identity/audit.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/identity/capability.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/identity/did_validation.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/normalize.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/settlement.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/mod.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/audit.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/activity_windows.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/issuance.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/renewal.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/renewal_error_paths.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/revocation.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/did.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/controller_mismatch.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/lifecycle_and_issue_inputs.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/missing_subject_and_unknown_token.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/renew_actor_sanitation.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/revoke_actor_sanitation.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/verify_actor_sanitation.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/registry_core.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/controller.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/error_paths.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/happy_path.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/proof_claim_binding.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/settlement.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/error_paths.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle/revert_reason_aliases.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle/terminal_conflicts.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle/terminal_reapply.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/route.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/status.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/market_reputation.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/market_reputation_selected.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/relay.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/relay/auth_envelope.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/relay/records.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/relay/verifier.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/request_status/mod.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/request_status/models.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/request_status/parsing.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/request_status/selected.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/request_status/transitions.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/transcript/mod.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/transcript/normalization.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/transcript/records.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/transcript/verification.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/src/transfer.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/tests/i3_capability_fail_closed_precedence/i3_capability_fail_closed_precedence_boundary.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/tests/i3_capability_fail_closed_precedence/i3_capability_fail_closed_precedence_did.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/tests/i3_capability_fail_closed_precedence/i3_capability_fail_closed_precedence_token.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/tests/i3_capability_issue_renew_revoke_competition/i3_capability_issue_renew_revoke_competition_did_boundary.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/tests/i3_capability_issue_renew_revoke_competition/i3_capability_issue_renew_revoke_competition_race.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/tests/i3_capability_issue_renew_revoke_competition/i3_capability_issue_renew_revoke_competition_verify.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/tests/i3_capability_nonexpiring_revoke_competition/i3_capability_nonexpiring_revoke_competition_boundary.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/tests/i3_capability_nonexpiring_revoke_competition/i3_capability_nonexpiring_revoke_competition_side_effects.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/tests/i3_did_revoke_cascade_same_height/i3_did_revoke_cascade_same_height_boundary.rs': 'unchanged',
+ 'trillionnium/crates/trnm-types/tests/i3_did_revoke_cascade_same_height/i3_did_revoke_cascade_same_height_replay.rs': 'unchanged',
+ 'trillionnium/crates/trnm-worker-agent/README.md': 'unchanged',
+ 'trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs': 'added',
+ 'trillionnium/crates/trnm-worker-agent/build_worker_proc_identity.rs': 'unchanged',
+ 'trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.hex': 'added',
+ 'trillionnium/crates/trnm-worker-agent/native/worker_proc_children_selfhost.manifest': 'added',
+ 'trillionnium/crates/trnm-worker-agent/native/worker_proc_identity_selfhost.hex': 'unchanged',
+ 'trillionnium/crates/trnm-worker-agent/native/worker_proc_identity_selfhost.manifest': 'changed',
+ 'trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs': 'changed',
+ 'trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs': 'added',
+ 'trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs': 'added',
+ 'trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_hia.rs': 'unchanged',
+ 'trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_tests.rs': 'unchanged',
+ 'trillionnium/crates/trnm-worker-task-state-boundary/README.md': 'unchanged'}
+
 RUNNERS = (
     "scripts/ci/hia_exact_ci_graph_v63.py",
     "scripts/ci/test_hia_exact_ci_graph_v63.py",
     DISPATCHER,
+    WORKER_DISPATCHER,
+    WORKER_PROFILE_DISPATCHER,
+    WORKER_PROFILE_REUSABLE,
+    WORKER_PROFILE_NATIVE_WORKFLOW,
     ".github/workflows/hia-current-cargo-graph-v63.yml",
 )
+
+DOWNSTREAM_CHECKOUT_CONSUMERS = (
+    "scripts/ci/checkout_source_permissions_v2.py",
+    "config/hia/checkout-source-modes-v2.json",
+    "scripts/ci/verify_checked_checkout_publications_v2.py",
+    "scripts/ci/tests/test_checkout_source_permissions_v2.py",
+    "scripts/ci/tests/test_verify_checked_checkout_publications_v2.py",
+    ".github/workflows/hia-checked-checkout-modes-v2.yml",
+)
+
+
+def source_dependency_direction():
+    """Keep independently verified checkout consumers after native and graph publication."""
+    overlap = (set(EXTRA_POLICY) | set(RUNNERS)) & set(DOWNSTREAM_CHECKOUT_CONSUMERS)
+    need(not overlap, "downstream checkout consumer entered upstream V63 source graph: "
+         + repr(sorted(overlap)))
+
+
 README_PATHS = core.BASE_README_PATHS
 WORKFLOW_ADDED_PATHS = [
     ".github/workflows/hia-current-cargo-graph-v63.yml",
@@ -87,8 +727,65 @@ WORKFLOW_ADDED_PATHS = [
     "hia/platform/executor_profile_native_v1/**",
     "hia/src/bench/**",
     "hia/platform/bench_profile_epoch_text_v1/**",
-    "hia/platform/bench_profile_report_v1/**"
+    "hia/platform/bench_profile_report_v1/**",
+    ".github/workflows/generation-witness-owned-transport-current-v4.yml",
+    ".github/workflows/hia-bench-corrected-evidence.yml",
+    ".github/workflows/hia-executor-profile-native-v1.yml",
+    ".github/workflows/hia-release-unsigned-current-graph-v7.yml",
+    "config/pon/pq-cross-branch-corpus-v1.json",
+    "hia/platform/bench_packed_v1/CONTRACT.md",
+    "hia/platform/bench_packed_v1/build.py",
+    "hia/platform/bench_packed_v1/emitter.hepta",
+    "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/release_unsigned_current_graph_v7/README.md",
+    "hia/platform/release_unsigned_current_graph_v7/__init__.py",
+    "hia/platform/release_unsigned_current_graph_v7/contract.py",
+    "hia/platform/release_unsigned_current_graph_v7/current.py",
+    "hia/platform/release_unsigned_current_graph_v7/source-transition.json",
+    "hia/platform/worker_proc_children_callable_v1/CONTRACT.md",
+    "hia/platform/worker_proc_children_callable_v1/binding.rs",
+    "hia/platform/worker_proc_children_callable_v1/static_build.py",
+    "hia/platform/worker_proc_children_callable_v1/worker_proc_children.h",
+    "hia/qualification/bench-oracle-artifacts-20261228-8497/README.md",
+    "hia/qualification/bench-oracle-artifacts-20261228-8497/original-validation-evidence.json",
+    "hia/qualification/bench-oracle-artifacts-20261228-8497/resolver-18-tests.stderr.txt",
+    "hia/qualification/bench-oracle-artifacts-20261228-8497/validation-evidence.json",
+    "hia/qualification/bootstrap-dependency-admission-20261228-8497/README.md",
+    "hia/qualification/bootstrap-dependency-admission-20261228-8497/bootstrap-30-tests.stderr.txt",
+    "hia/qualification/bootstrap-dependency-admission-20261228-8497/bootstrap-optimized.stderr.txt",
+    "hia/qualification/worker-proc-children-callable-20261228-8497/README.md",
+    "hia/qualification/worker-proc-children-callable-20261228-8497/proc_children_migration.stderr",
+    "hia/qualification/worker-proc-children-callable-20261228-8497/proc_children_native_build.json",
+    "hia/qualification/worker-proc-children-callable-20261228-8497/proc_children_rust_observation.json",
+    "hia/qualification/worker-proc-children-callable-20261228-8497/project-boundary.stderr.txt",
+    "hia/tools/bench_corrected_evidence.py",
+    "hia/tools/bench_packed_evidence_v2.py",
+    "hia/tools/component_partition.py",
+    "scripts/ci/run_current_profile_v63_release_unsigned_current_v7.py",
+    "scripts/ci/run_generation_witness_owned_transport_current_v4.py",
+    "scripts/ci/test_bench_oracle_artifacts.py",
+    "scripts/ci/test_bench_packed_evidence_v2.py",
+    "scripts/ci/test_generation_witness_owned_transport_current_v4.py",
+    "scripts/ci/test_hia_release_unsigned_current_v7.py",
+    "scripts/ci/test_hia_workflow_bootstrap.py",
+    "trillionnium/crates/trnm-bench/native/profile_epoch_text_selfhost.hex",
+    "trillionnium/crates/trnm-bench/native/profile_report_combined_blog_v3_selfhost.hex",
+    "trillionnium/crates/trnm-bench/native/profile_report_ln3_v2_selfhost.hex",
+    "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex",
+    "trillionnium/crates/trnm-bench/native/profile_report_structural_lf_v4_selfhost.hex",
+    "trillionnium/crates/trnm-executor/build_profile_native.rs",
+    "trillionnium/crates/trnm-types/build_request_status.rs",
+    "hia/platform/executor_profile_source_v1/**",
+    "hia/platform/executor_profile_arm_source_v1/**",
+    "hia/platform/node_integrated_source_v5/**",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/**",
+    "trillionnium/crates/trnm-transport/native/**",
+    "trillionnium/crates/trnm-worker-agent/native/**",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/**"
 ]
+
 WORKFLOW_CONES = [
     "trillionnium",
     "tests/fuzz",
@@ -130,8 +827,24 @@ WORKFLOW_CONES = [
     "hia/platform/executor_profile_native_v1",
     "hia/src/bench",
     "hia/platform/bench_profile_epoch_text_v1",
-    "hia/platform/bench_profile_report_v1"
+    "hia/platform/bench_profile_report_v1",
+    "hia/platform/bench_packed_v1",
+    "hia/platform/node_init_guard_validation_v1",
+    "hia/platform/node_init_path_validation_v1",
+    "hia/platform/node_init_schema_validation_v1",
+    "hia/platform/release_unsigned_current_graph_v7",
+    "hia/platform/worker_proc_children_callable_v1",
+    "hia/platform/worker_proc_children_consumer_v1",
+    "hia/qualification/bench-oracle-artifacts-20261228-8497",
+    "hia/qualification/bootstrap-dependency-admission-20261228-8497",
+    "hia/qualification/worker-proc-children-callable-20261228-8497",
+    "hia/platform/executor_profile_source_v1",
+    "hia/platform/executor_profile_arm_source_v1",
+    "hia/platform/node_integrated_source_v5",
+    "hia/platform/worker_proc_children_profile_source_v1",
+    "hia/platform/worker_proc_children_profile_v1"
 ]
+
 WORKSPACE, LOCK = core.WORKSPACE, core.LOCK
 FUZZ_MANIFEST, FUZZ_LOCK = core.FUZZ_MANIFEST, core.FUZZ_LOCK
 ident, blob, read_regular, git = core.ident, core.blob, core.read_regular, core.git
@@ -152,19 +865,52 @@ def source_identity(raw):
     return ident(raw) | {"git_blob": blob(raw)}
 
 
+def worker_dispatcher(original):
+    """Add a versioned source dispatcher while preserving the frozen V56 bytes."""
+    need(type(original) is bytes and same(ident(original), FROZEN_DISPATCHER),
+         "frozen V56 dispatcher bytes differ")
+    text = original.decode("utf-8")
+    old_name = "name: HIA exact current Cargo graph V63 successor"
+    old_group = "group: hia-current-cargo-graph-v63-"
+    need(text.count(old_name) == text.count(old_group) == 1, "frozen dispatcher fields differ")
+    text = text.replace(old_name, "name: HIA exact current Cargo graph V63 Worker source successor", 1)
+    text = text.replace(old_group, "group: hia-current-cargo-graph-v63-worker-source-", 1)
+    start = text.index("    paths:\n") + len("    paths:\n")
+    end = text.index("permissions:\n", start)
+    text = text[:start] + "".join("      - " + path + "\n" for path in WORKER_TRIGGER_PATHS) + text[end:]
+    return text.encode("utf-8")
+
+
+def dispatcher_patterns(original, worker):
+    need(type(worker) is bytes and worker == worker_dispatcher(original),
+         "versioned Worker source dispatcher differs")
+    return set(re.findall(r"(?m)^      - (.+)$", original.decode().split("permissions:", 1)[0])) | set(
+        re.findall(r"(?m)^      - (.+)$", worker.decode().split("permissions:", 1)[0]))
+
+
 def manifest_transition(old, current):
     need(set(old) == set(current), "manifest document roster differs")
     need({path for path in old if old[path] != current[path]} == CHANGED,
-         "only the finite Executor Profile feature manifest may differ")
+         "only the finite Executor Profile and Worker children feature manifests may differ")
     path = EXECUTOR_MANIFEST
     before, after = tomllib.loads(old[path].decode()), tomllib.loads(current[path].decode())
     need(same(before.get("features"), {SCHEDULE: []}), "C1 Executor feature declaration differs")
     expected = copy.deepcopy(before)
     expected["features"][FEATURE] = []
     need(same(expected, after), "unreviewed manifest/default/dependency transition")
-    return {path: {"old": source_identity(old[path]), "current": source_identity(current[path]),
+    result = {path: {"old": source_identity(old[path]), "current": source_identity(current[path]),
                    "added_features": {FEATURE: []}, "default_route_changed": False,
                    "dependency_declarations_changed": False}}
+    path = WORKER_MANIFEST
+    before, after = tomllib.loads(old[path].decode()), tomllib.loads(current[path].decode())
+    need(same(before.get("features"), WORKER_BASE_FEATURES), "C1 Worker feature declaration differs")
+    expected = copy.deepcopy(before)
+    expected["features"][WORKER_FEATURE] = []
+    need(same(expected, after), "unreviewed Worker manifest/default/dependency transition")
+    result[path] = {"old": source_identity(old[path]), "current": source_identity(current[path]),
+                    "added_features": {WORKER_FEATURE: []}, "default_route_changed": False,
+                    "dependency_declarations_changed": False}
+    return result
 
 
 def denominator(graph, family, mode):
@@ -186,6 +932,8 @@ def expected_current_graph(old, family, mode):
     owners = [package for package in expected["packages"] if package["name"] == "trnm-executor"]
     if family == "fuzz":
         need(not owners, "fuzz graph must not acquire Executor")
+        need(not any(p["name"] == "trnm-worker-agent" for p in expected["packages"]),
+             "fuzz graph must not acquire Worker")
         return expected
     need(len(owners) == 1 and owners[0]["id"] == EXECUTOR and owners[0]["source"] is None
          and same(owners[0]["features"], {SCHEDULE: []}), "C1 Executor package features differ")
@@ -195,6 +943,16 @@ def expected_current_graph(old, family, mode):
          "C1 Executor resolved feature selection differs")
     if mode == "all":
         nodes[0]["features"] = [FEATURE, SCHEDULE]
+    workers = [package for package in expected["packages"] if package["name"] == "trnm-worker-agent"]
+    need(len(workers) == 1 and workers[0]["id"] == WORKER and workers[0]["source"] is None
+         and same(workers[0]["features"], WORKER_BASE_FEATURES), "C1 Worker package features differ")
+    workers[0]["features"][WORKER_FEATURE] = []
+    worker_nodes = [node for node in expected["resolve"]["nodes"] if node["id"] == WORKER]
+    need(len(worker_nodes) == 1
+         and worker_nodes[0]["features"] == (sorted(WORKER_BASE_FEATURES) if mode == "all" else []),
+         "C1 Worker resolved feature selection differs")
+    if mode == "all":
+        worker_nodes[0]["features"] = sorted((*WORKER_BASE_FEATURES, WORKER_FEATURE))
     return expected
 
 
@@ -318,6 +1076,7 @@ def _bind_records(root, commit, records):
 
 
 def supplemental_transition(maps):
+    source_dependency_direction()
     need(set(maps["old"]["extra"]) == set(maps["current"]["extra"]) == set(EXTRA_POLICY),
          "supplemental source roster differs")
     result = {}
@@ -351,6 +1110,7 @@ def target_transition(maps):
 
 
 def source_maps(root, old_root, graphs, committed_head=None):
+    source_dependency_direction()
     old, old_members = docs(old_root)
     current, current_members = docs(root)
     need(len(old_members) == len(current_members) == 30 and old_members == current_members
@@ -472,15 +1232,31 @@ def _source_tree_admission(root, old_root):
     need(not (graft if graft.is_absolute() else root / graft).exists(), "grafted current history")
     head = git(root, "rev-parse", "HEAD")
     need(re.fullmatch("[0-9a-f]{40}", head) is not None, "current Git head required")
+    patterns = worker_profile_dispatcher_patterns(
+        read_regular(root / DISPATCHER), read_regular(root / WORKER_DISPATCHER),
+        read_regular(root / WORKER_PROFILE_DISPATCHER), read_regular(root / WORKER_PROFILE_REUSABLE),
+        read_regular(root / RUNNERS[-1]))
+    need(read_regular(root / WORKER_PROFILE_NATIVE_WORKFLOW) ==
+         worker_profile_native_workflow(read_regular(root / WORKER_PROFILE_NATIVE_MANUAL), number=WORKER_PROFILE_PR),
+         "complete current full native PR workflow differs")
+    from fnmatch import fnmatchcase
+    missing = sorted(name for name in set(EXTRA_POLICY) | CHANGED | TARGET_CHANGES | {WORKER_DISPATCHER}
+                     if not any(fnmatchcase(name, pattern) for pattern in patterns))
+    need(not missing, "current finite source has no exact dispatcher trigger: " + repr(missing))
     return head
 
 
 def _runner_sources(root, require_runners=False):
+    source_dependency_direction()
     names = set(predecessor.HISTORICAL_AUTHORITIES) - {baseline.HISTORICAL_ONLY, DISPATCHER}
     names.update(set(baseline.PINNED_V62) - {DISPATCHER})
     names.add(HISTORICAL_WORKFLOW)
     allowed = names | set(EXTRA_POLICY) | set(RUNNERS)
-    for module in tuple(sys.modules.values()):
+    # The fixed runners and full source map bind application entrypoints.
+    # This closure contains graph-reader imports, independent of its caller.
+    for module_name, module in tuple(sys.modules.items()):
+        if module_name == "__main__":
+            continue
         filename = getattr(module, "__file__", None)
         if not filename or Path(filename).suffix != ".py":
             continue
@@ -698,11 +1474,11 @@ def generate(root, old_root, home, output):
 
 
 def verify(root, old_root, home, head, output, mode="local"):
-    need(mode in ("local", "hosted"), "unreviewed verification mode")
+    need(mode in ("local", "hosted", WORKER_PROFILE_HOSTED_MODE), "unreviewed verification mode")
     core._fresh_output(output, root, old_root)
     capture_dir = output.with_name(output.name + ".commands")
     core._fresh_output(capture_dir, root, old_root)
-    arch, hosting = core.prior.hosted_binding(root, head, mode)
+    arch, hosting = hosted_binding(root, head, mode)
     doc, graphs = authority(root, old_root)
     old, current, binding = verify_documents(root, old_root, head, doc)
     archives = archive_union(old, current, home)
@@ -735,7 +1511,7 @@ def verify(root, old_root, home, head, output, mode="local"):
         need(same(receipt["runner_sources_after"], receipt["runner_sources_before"])
              and same(receipt["tools_after"], receipt["tools_before"]), "runner/tool interval changed")
         need(_source_tree_admission(root, old_root) == head
-             and same(core.prior.hosted_binding(root, head, mode), (arch, hosting))
+             and same(hosted_binding(root, head, mode), (arch, hosting))
              and not git(root, "status", "--porcelain=v1", "--untracked-files=all"),
              "Git/hosted interval changed")
         receipt["raw_readback"] = _readback_commands(capture_dir, receipt, root, old_root)
@@ -774,7 +1550,7 @@ def main():
     parser.add_argument("--cargo-home", type=Path, required=True)
     parser.add_argument("--head")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--mode", choices=("generate", "local", "hosted"), default="local")
+    parser.add_argument("--mode", choices=("generate", "local", "hosted", WORKER_PROFILE_HOSTED_MODE), default="local")
     args = parser.parse_args()
     root, old_root, home = (path.resolve(strict=True) for path in (args.root, args.historical_root, args.cargo_home))
     if args.mode == "generate":

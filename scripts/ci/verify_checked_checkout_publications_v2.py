@@ -28,19 +28,11 @@ DOWNSTREAM_SOURCES = (
     "scripts/ci/tests/test_verify_checked_checkout_publications_v2.py",
     ".github/workflows/hia-checked-checkout-modes-v2.yml",
 )
-GRAPH_CAPTURE_DEPENDENCIES = (
-    "scripts/ci/hia_exact_ci_graph_v63.py",
-    "scripts/ci/hia_exact_current_graph_v63.py",
-    "scripts/ci/hia_exact_ci_inputs_v63.py",
-    "scripts/ci/test_hia_exact_ci_graph_v63.py",
-    ".github/workflows/hia-current-cargo-graph-v63.yml",
-    "config/pon/hia-current-cargo-graph-v63.json",
-    "hia/qualification/current-cargo-graph-v63/normalized-graphs.json.gz",
-)
+GRAPH_CAPTURE_DEPENDENCIES = ('scripts/ci/hia_exact_ci_graph_v63.py', 'scripts/ci/hia_exact_current_graph_v63.py', 'scripts/ci/hia_exact_ci_inputs_v63.py', 'scripts/ci/test_hia_exact_ci_graph_v63.py', '.github/workflows/hia-current-cargo-graph-v63.yml', 'config/pon/hia-current-cargo-graph-v63.json', 'hia/qualification/current-cargo-graph-v63/normalized-graphs.json.gz', '.github/workflows/hia-current-cargo-graph-v63-worker-source.yml', '.github/workflows/hia-current-cargo-graph-v63-worker-profile.yml', '.github/workflows/hia-current-cargo-graph-v63-worker-profile-reusable.yml', '.github/workflows/hia-worker-proc-children-profile-pr-v1.yml')
 MODULES = {
-    "worker18": "hia.platform.executor_profile_source_v1.publish",
-    "arm9": "hia.platform.executor_profile_arm_source_v1.publish",
-    "node6": "hia.platform.node_integrated_source_v5.publish",
+    "worker18": "hia.platform.worker_proc_children_profile_source_v1.publish",
+    "arm9": "hia.platform.worker_proc_children_profile_source_v1.arm",
+    "node6": "hia.platform.worker_proc_children_profile_source_v1.node",
     "executor": "hia.platform.executor_schedule_native_v1.publish",
     "m05": "hia.platform.mempool_durable_node_v1.publish",
     "proc": "hia.platform.worker_proc_identity_consumer_v1.publish",

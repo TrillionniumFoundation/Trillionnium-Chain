@@ -15,7 +15,7 @@ import subprocess
 import sys
 import time
 
-MANIFEST_SHA256 = "UNFROZEN_CURRENT_PUBLICATION_REQUIRED"
+MANIFEST_SHA256 = "2ca7dc603e2dda9eb853188825c63b7031c6b130b8f5add1319c368f8b27d2f2"
 BASE_COMMIT = "bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48"
 BASE_TREE = "7dcbaee45bb3e432ceb4c96816874d952a24fba4"
 MANIFEST_NAME = "checkout-source-modes-v2.json"

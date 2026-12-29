@@ -1,0 +1,43 @@
+name: HIA exact current Cargo graph V63 Worker source successor
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches: [main]
+    paths:
+      - hia/platform/worker_proc_children_consumer_v1/CONTRACT.md
+      - hia/platform/worker_proc_children_consumer_v1/binding.rs
+      - hia/platform/worker_proc_children_consumer_v1/coexist.py
+      - hia/platform/worker_proc_children_consumer_v1/publish.py
+      - hia/platform/worker_proc_children_consumer_v1/qualify.py
+      - trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs
+      - .github/workflows/hia-current-cargo-graph-v63-worker-source.yml
+      - .github/workflows/hia-worker-proc-children-profile-v1.yml
+      - config/hia-migration-worker-children-v1.json
+      - hia/platform/worker_proc_children_profile_source_v1/README.md
+      - hia/platform/worker_proc_children_profile_source_v1/__init__.py
+      - hia/platform/worker_proc_children_profile_source_v1/arm.py
+      - hia/platform/worker_proc_children_profile_source_v1/node.py
+      - hia/platform/worker_proc_children_profile_source_v1/publish.py
+      - hia/platform/worker_proc_children_profile_source_v1/source-transition.json
+      - hia/platform/worker_proc_children_profile_source_v1/source_history.py
+      - hia/platform/worker_proc_children_profile_v1/CONTRACT.md
+      - hia/platform/worker_proc_children_profile_v1/__init__.py
+      - hia/platform/worker_proc_children_profile_v1/coexist.py
+      - hia/platform/worker_proc_children_profile_v1/qualify.py
+      - hia/tools/worker_children_migration_v1.py
+      - .github/workflows/hia-current-cargo-graph-v63-worker-profile-reusable.yml
+      - .github/workflows/hia-current-cargo-graph-v63-worker-profile.yml
+      - hia/platform/mempool_durable_node_v1/qualify_children_profile_v2.py
+      - hia/tests/test_mempool_durable_children_profile_qualification_v2.py
+      - .github/workflows/hia-worker-proc-children-profile-pr-v1.yml
+permissions:
+  contents: read
+concurrency:
+  group: hia-current-cargo-graph-v63-worker-source-${{ github.event.pull_request.head.sha }}-${{ github.event.pull_request.base.sha }}-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  exact-metadata:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event.pull_request.number == 949 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/chain-hia-native'
+    uses: ./.github/workflows/hia-current-cargo-graph-v63.yml
+    with:
+      head_sha: ${{ github.event.pull_request.head.sha }}

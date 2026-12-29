@@ -73,6 +73,21 @@ jobs:
             hia/src/bench
             hia/platform/bench_profile_epoch_text_v1
             hia/platform/bench_profile_report_v1
+            hia/platform/bench_packed_v1
+            hia/platform/node_init_guard_validation_v1
+            hia/platform/node_init_path_validation_v1
+            hia/platform/node_init_schema_validation_v1
+            hia/platform/release_unsigned_current_graph_v7
+            hia/platform/worker_proc_children_callable_v1
+            hia/platform/worker_proc_children_consumer_v1
+            hia/qualification/bench-oracle-artifacts-20261228-8497
+            hia/qualification/bootstrap-dependency-admission-20261228-8497
+            hia/qualification/worker-proc-children-callable-20261228-8497
+            hia/platform/executor_profile_source_v1
+            hia/platform/executor_profile_arm_source_v1
+            hia/platform/node_integrated_source_v5
+            hia/platform/worker_proc_children_profile_source_v1
+            hia/platform/worker_proc_children_profile_v1
           persist-credentials: false
       - name: Bind committed source and preserve preflight
         shell: bash
@@ -106,7 +121,7 @@ jobs:
           test "$(git rev-parse "$pin^{tree}")" = 7dcbaee45bb3e432ceb4c96816874d952a24fba4
           old="$RUNNER_TEMP/hia-v63-historical"
           git worktree add --detach --no-checkout "$old" "$pin"
-          git -C "$old" sparse-checkout set --cone trillionnium tests/fuzz scripts/ci config/pon config/systemd hia/qualification/current-cargo-graph-v49 hia/qualification/current-cargo-graph-v50 hia/qualification/current-cargo-graph-v51 hia/qualification/current-cargo-graph-v52 hia/qualification/current-cargo-graph-v53 hia/qualification/current-cargo-graph-v54 hia/qualification/current-cargo-graph-v55 hia/qualification/current-cargo-graph-v56 hia/qualification/current-cargo-graph-v58 hia/qualification/current-cargo-graph-v60 hia/qualification/current-cargo-graph-v62 hia/qualification/current-cargo-graph-v57-bpro-inert-20261224 hia/platform/mempool_durable_batch_v1 hia/platform/mempool_terminal_gc_v1 hia/platform/mempool_durable_node_v1 hia/platform/worker_proc_identity_callable_v1 hia/platform/worker_proc_identity_consumer_v1 hia/src/codec hia/src/worker_agent hia/tests hia/tools .github/workflows hia/qualification/current-cargo-graph-v61 hia/platform/executor_schedule_native_v1 hia/platform/executor_schedule_source_v1 hia/platform/executor_schedule_arm_source_v1 hia/platform/node_integrated_source_v4 hia/src/executor hia/src/math docs/development config/hia hia/qualification/current-cargo-graph-v63 hia/platform/executor_profile_native_v1 hia/src/bench hia/platform/bench_profile_epoch_text_v1 hia/platform/bench_profile_report_v1
+          git -C "$old" sparse-checkout set --cone trillionnium tests/fuzz scripts/ci config/pon config/systemd hia/qualification/current-cargo-graph-v49 hia/qualification/current-cargo-graph-v50 hia/qualification/current-cargo-graph-v51 hia/qualification/current-cargo-graph-v52 hia/qualification/current-cargo-graph-v53 hia/qualification/current-cargo-graph-v54 hia/qualification/current-cargo-graph-v55 hia/qualification/current-cargo-graph-v56 hia/qualification/current-cargo-graph-v58 hia/qualification/current-cargo-graph-v60 hia/qualification/current-cargo-graph-v62 hia/qualification/current-cargo-graph-v57-bpro-inert-20261224 hia/platform/mempool_durable_batch_v1 hia/platform/mempool_terminal_gc_v1 hia/platform/mempool_durable_node_v1 hia/platform/worker_proc_identity_callable_v1 hia/platform/worker_proc_identity_consumer_v1 hia/src/codec hia/src/worker_agent hia/tests hia/tools .github/workflows hia/qualification/current-cargo-graph-v61 hia/platform/executor_schedule_native_v1 hia/platform/executor_schedule_source_v1 hia/platform/executor_schedule_arm_source_v1 hia/platform/node_integrated_source_v4 hia/src/executor hia/src/math docs/development config/hia hia/qualification/current-cargo-graph-v63 hia/platform/executor_profile_native_v1 hia/src/bench hia/platform/bench_profile_epoch_text_v1 hia/platform/bench_profile_report_v1 hia/platform/bench_packed_v1 hia/platform/node_init_guard_validation_v1 hia/platform/node_init_path_validation_v1 hia/platform/node_init_schema_validation_v1 hia/platform/release_unsigned_current_graph_v7 hia/platform/worker_proc_children_callable_v1 hia/platform/worker_proc_children_consumer_v1 hia/qualification/bench-oracle-artifacts-20261228-8497 hia/qualification/bootstrap-dependency-admission-20261228-8497 hia/qualification/worker-proc-children-callable-20261228-8497 hia/platform/executor_profile_source_v1 hia/platform/executor_profile_arm_source_v1 hia/platform/node_integrated_source_v5 hia/platform/worker_proc_children_profile_source_v1 hia/platform/worker_proc_children_profile_v1
           git -C "$old" -c credential.helper= -c http.extraHeader= checkout --detach "$pin"
           test "$(git -C "$old" rev-parse HEAD)" = "$pin"
           history=56eb81595334cead1980e5efc7a1370cd2175728

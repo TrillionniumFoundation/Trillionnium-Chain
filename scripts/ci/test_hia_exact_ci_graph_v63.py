@@ -173,7 +173,7 @@ class GraphV63(unittest.TestCase):
         self.assertEqual(len(self.archives["union"]), 165)
         self.assertEqual(g.target_transition(self.binding["maps"]), self.doc["target_transition"])
         self.assertEqual(set(self.doc["target_transition"]["changed"]), g.TARGET_CHANGES)
-        self.assertEqual(g.TARGET_CHANGES, {g.EXECUTOR_LIB, g.EXECUTOR_BUILD})
+        self.assertEqual(g.TARGET_CHANGES, {g.EXECUTOR_LIB, g.EXECUTOR_BUILD, g.WORKER_BUILD})
         self.assertEqual(self.doc["target_transition"]["added"], {})
         self.assertEqual(self.doc["target_transition"]["removed"], [])
         self.assertEqual(g.supplemental_transition(self.binding["maps"]), self.doc["supplemental_transition"])
@@ -196,7 +196,7 @@ class GraphV63(unittest.TestCase):
             for mode in ("default", "all"):
                 old, current = (self.graphs[period + "_" + family + "_" + mode] for period in ("old", "current"))
                 changes = g.core._row_changes(old, current)
-                ids = {executor} if family == "workspace" else set()
+                ids = {executor, g.WORKER} if family == "workspace" else set()
                 self.assertEqual(set(changes["packages"]["changed"]), ids)
                 self.assertEqual(set(changes["nodes"]["changed"]), ids if mode == "all" else set())
                 for kind in ("packages", "nodes"):
@@ -205,10 +205,14 @@ class GraphV63(unittest.TestCase):
                 if family == "fuzz":
                     self.assertEqual(old, current)
                     self.assertFalse(any(entry["name"] == "trnm-executor" for entry in current["packages"]))
+                    self.assertFalse(any(entry["name"] == "trnm-worker-agent" for entry in current["packages"]))
                     continue
                 self.assertNotIn(g.FEATURE, row(old, "package", executor)["features"])
                 self.assertEqual(row(current, "package", executor)["features"][g.FEATURE], [])
                 self.assertEqual(row(current, "node", executor)["features"].count(g.FEATURE), int(mode == "all"))
+                self.assertNotIn(g.WORKER_FEATURE, row(old, "package", g.WORKER)["features"])
+                self.assertEqual(row(current, "package", g.WORKER)["features"][g.WORKER_FEATURE], [])
+                self.assertEqual(row(current, "node", g.WORKER)["features"].count(g.WORKER_FEATURE), int(mode == "all"))
 
 
         for key, role in g.SELECTED_KEYS.items():
@@ -223,6 +227,24 @@ class GraphV63(unittest.TestCase):
             raw = self.raw_metadata[key]
             self.assertIsInstance(raw["resolve"]["root"], str)
             self.assertEqual(raw["workspace_default_members"], [raw["resolve"]["root"]])
+            self.assertEqual(row(self.actual_graphs[key], "node", g.WORKER)["features"], [])
+
+        for key in ("current_workspace_default", "current_workspace_all", *g.SELECTED_KEYS):
+            for mutation in ("declaration", "activation", "dependency"):
+                changed = copy.deepcopy(self.graphs)
+                if mutation == "declaration":
+                    row(changed[key], "package", g.WORKER)["features"][g.WORKER_FEATURE] = ["worker-pidfd-candidate"]
+                elif mutation == "activation":
+                    features = row(changed[key], "node", g.WORKER)["features"]
+                    if g.WORKER_FEATURE in features:
+                        features.remove(g.WORKER_FEATURE)
+                    else:
+                        features.append(g.WORKER_FEATURE)
+                        features.sort()
+                else:
+                    row(changed[key], "package", g.WORKER)["dependencies"].pop()
+                with self.subTest(worker_graph=key, mutation=mutation), self.assertRaises(ValueError):
+                    g.graph_transition(changed)
 
     def test_real_c1_baseline_is_exact_v62_current_without_relabelling(self):
         retained_doc, retained, proof = g.baseline.load_c1_baseline(self.old_root)
@@ -254,7 +276,7 @@ class GraphV63(unittest.TestCase):
             self.assertFalse(g.same(self.graphs[key], retained[key]))
 
     def test_manifest_refuses_default_activation_dependency_and_forwarding_changes(self):
-        path = next(iter(g.CHANGED))
+        path = g.EXECUTOR_MANIFEST
         for mutation in ("default", "empty-default", "delete-feature", "rename-feature", "extra-dependency", "wrong-forwarding", "existing-dependency"):
             current = dict(self.current_docs)
             raw = current[path]
@@ -278,6 +300,31 @@ class GraphV63(unittest.TestCase):
             self.assertNotEqual(raw, current[path])
             current[path] = raw
             with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                g.manifest_transition(self.old_docs, current)
+
+        path = g.WORKER_MANIFEST
+        for mutation in ("default", "empty-default", "delete-feature", "rename-feature", "wrong-forwarding", "old-feature", "extra-dependency"):
+            current = dict(self.current_docs)
+            raw = current[path]
+            if mutation in ("default", "empty-default"):
+                declared = b'[]' if mutation == "empty-default" else b'["' + g.WORKER_FEATURE.encode() + b'"]'
+                raw = raw.replace(b'[features]\n', b'[features]\ndefault = ' + declared + b'\n', 1)
+            elif mutation == "delete-feature":
+                raw, count = re.subn(rb'(?m)^worker-proc-children-candidate\s*=.*\n', b'', raw)
+                self.assertEqual(count, 1)
+            elif mutation == "rename-feature":
+                raw = raw.replace(g.WORKER_FEATURE.encode() + b' =', b'unreviewed-feature =', 1)
+            elif mutation == "wrong-forwarding":
+                raw, count = re.subn(rb'(?m)^worker-proc-children-candidate\s*=.*$',
+                                    b'worker-proc-children-candidate = ["worker-pidfd-candidate"]', raw)
+                self.assertEqual(count, 1)
+            elif mutation == "old-feature":
+                raw = raw.replace(b'worker-pidfd-candidate = []', b'worker-pidfd-candidate = ["worker-collector-candidate"]', 1)
+            else:
+                raw += b'\n[dependencies.unreviewed-package]\nversion = "1"\n'
+            self.assertNotEqual(raw, current[path])
+            current[path] = raw
+            with self.subTest(worker_manifest=mutation), self.assertRaises(ValueError):
                 g.manifest_transition(self.old_docs, current)
 
 
@@ -405,6 +452,19 @@ class GraphV63(unittest.TestCase):
             self.admit(self.root, self.old_root, "0" * 40, self.doc)
 
     def test_retained_callable_inputs_and_supplemental_roster_are_not_relaxed(self):
+        self.assertEqual(len(g.DOWNSTREAM_CHECKOUT_CONSUMERS), 6)
+        g.source_dependency_direction()
+        for path in g.DOWNSTREAM_CHECKOUT_CONSUMERS:
+            for field in ("EXTRA_POLICY", "RUNNERS"):
+                replacement = (dict(g.EXTRA_POLICY, **{path: "added"}) if field == "EXTRA_POLICY"
+                               else (*g.RUNNERS, path))
+                with self.subTest(downstream_path=path, source_field=field), mock.patch.object(g, field, replacement):
+                    with self.assertRaisesRegex(ValueError, "downstream checkout consumer"):
+                        g.source_maps(self.root, self.old_root, self.graphs)
+                    with self.assertRaisesRegex(ValueError, "downstream checkout consumer"):
+                        g.supplemental_transition({})
+                    with self.assertRaisesRegex(ValueError, "downstream checkout consumer"):
+                        g._runner_sources(self.root)
         for name, policy in g.EXTRA_POLICY.items():
             if policy == "unchanged":
                 with self.subTest(path=name), changed_read(self.root / name, lambda raw: raw + b"\n"), self.assertRaises(ValueError):
@@ -496,6 +556,25 @@ class GraphV63(unittest.TestCase):
             self.assertFalse(self.capture["requires_exact_committed_current"])
 
     def test_tool_aliases_unbound_overrides_and_false_hosted_claim_refuse(self):
+        # Adversarial ambient entrypoints cannot alter a prepared graph identity.
+        closure = g._runner_sources(self.root, require_runners=True)
+        for name in ("scripts/ci/hia_exact_ci_inputs_v63.py",
+                     "scripts/ci/run_generation_witness_owned_transport_current_v4.py",
+                     "scripts/ci/run_current_profile_v63_release_unsigned_current_v7.py"):
+            self.assertIn(name, g.EXTRA_POLICY)
+            with self.subTest(ambient_main=name), mock.patch.dict(
+                    sys.modules, {"__main__": mock.Mock(__file__=str(self.root / name))}):
+                self.assertEqual(g._runner_sources(self.root, require_runners=True), closure)
+        foreign = mock.Mock(__file__=str(self.old_root / "scripts/ci/hia_exact_ci_graph_v62.py"))
+        with mock.patch.dict(sys.modules, {"hia_v63_foreign_dependency": foreign}), self.assertRaisesRegex(
+                ValueError, "another checkout"):
+            g._runner_sources(self.root, require_runners=True)
+        unregistered = "scripts/ci/project_boundary.py"
+        self.assertNotIn(unregistered, set(g.EXTRA_POLICY) | set(closure))
+        with mock.patch.dict(sys.modules, {"plain_unregistered_dependency": mock.Mock(
+                __file__=str(self.root / unregistered))}), self.assertRaisesRegex(
+                    ValueError, "outside finite source roster"):
+            g._runner_sources(self.root, require_runners=True)
         with tempfile.TemporaryDirectory(prefix="hia-v63-path-controls-") as temporary:
             folder = Path(temporary)
             actual = folder / "actual"
@@ -576,6 +655,28 @@ class GraphV63(unittest.TestCase):
         self.assertEqual(re.findall(r"uses: (actions/[^\s]+)", reusable),
                          re.findall(r"uses: (actions/[^\s]+)", g.read_regular(self.root / ".github/workflows/hia-current-cargo-graph-v62.yml").decode()))
 
+        worker = g.read_regular(self.root / g.WORKER_DISPATCHER)
+        self.assertEqual(worker, g.worker_dispatcher(dispatch.encode()))
+        self.assertEqual(re.findall(r"(?m)^    if: (.+)$", worker.decode()), [condition])
+        self.assertEqual(re.findall(r"(?m)^    uses: (.+)$", worker.decode()), ["./" + g.RUNNERS[-1]])
+        self.assertEqual(worker.decode().count("permissions:\n  contents: read\n"), 1)
+        self.assertIn("  cancel-in-progress: false\n", worker.decode())
+        self.assertNotIn("continue-on-error:", worker.decode())
+        self.assertNotIn("secrets:", worker.decode())
+        self.assertEqual(re.findall(r"(?m)^      - (.+)$", worker.decode().split("permissions:", 1)[0]),
+                         list(g.WORKER_TRIGGER_PATHS))
+        for before, after in ((b"number == 949", b"number == 950"),
+                              (b"draft == true", b"draft == false"),
+                              (b"contents: read", b"contents: write"),
+                              (b"cancel-in-progress: false", b"cancel-in-progress: true"),
+                              (g.WORKER_TRIGGER_PATHS[0].encode(), b"hia/**"),
+                              (b"hia-current-cargo-graph-v63.yml", b"hia-current-cargo-graph-v62.yml")):
+            self.assertIn(before, worker)
+            with self.subTest(worker_dispatch=before), self.assertRaises(ValueError):
+                g.dispatcher_patterns(dispatch.encode(), worker.replace(before, after, 1))
+        with self.assertRaises(ValueError):
+            g.dispatcher_patterns(dispatch.encode() + b"\n", worker)
+
     def test_clean_checkout_patterns_cover_every_bound_physical_input(self):
         reusable = g.read_regular(self.root / g.RUNNERS[-1]).decode()
         dispatch = g.read_regular(self.root / g.DISPATCHER).decode()
@@ -603,8 +704,8 @@ class GraphV63(unittest.TestCase):
             else:
                 names |= set(self.doc["historical_evidence"]["c1_baseline"]["all_related_c1_sources"])
             self.assertEqual(sorted(path for path in names if not covered(path, cones[period])), [], period)
-        patterns = set(re.findall(r"(?m)^      - (.+)$", dispatch.split("permissions:", 1)[0]))
-        for name in set(g.EXTRA_POLICY) | g.CHANGED | g.TARGET_CHANGES:
+        patterns = g.dispatcher_patterns(dispatch.encode(), g.read_regular(self.root / g.WORKER_DISPATCHER))
+        for name in set(g.EXTRA_POLICY) | g.CHANGED | g.TARGET_CHANGES | {g.WORKER_DISPATCHER}:
             with self.subTest(trigger=name):
                 self.assertTrue(any(fnmatchcase(name, pattern) for pattern in patterns))
 
@@ -633,9 +734,37 @@ class GraphV63(unittest.TestCase):
                 with self.subTest(mode=mode, extent=mutation), self.assertRaises(ValueError):
                     g.graph_transition(graphs)
 
+        for mode in ("default", "all"):
+            key = "current_workspace_" + mode
+            before = row(self.graphs["old_workspace_" + mode], "package", g.WORKER)["targets"]
+            current = row(self.actual_graphs[key], "package", g.WORKER)["targets"]
+            self.assertTrue(g.same(before, current))
+            builds = [target for target in current if target["kind"] == ["custom-build"]]
+            self.assertEqual(len(builds), 1)
+            self.assertEqual(builds[0]["src_path"], "@workspace/crates/trnm-worker-agent/build.rs")
+            for field, value in (("kind", ["lib"]), ("crate_types", ["lib"]), ("name", "unreviewed-build"),
+                                 ("src_path", "@workspace/unreviewed.rs"), ("edition", "2018"),
+                                 ("doc", True), ("doctest", True), ("test", True)):
+                graphs = copy.deepcopy(self.graphs)
+                target = next(target for target in row(graphs[key], "package", g.WORKER)["targets"]
+                              if target["kind"] == ["custom-build"])
+                target[field] = value
+                with self.subTest(worker_mode=mode, field=field), self.assertRaises(ValueError):
+                    g.graph_transition(graphs)
+            for mutation in ("missing", "duplicate"):
+                graphs = copy.deepcopy(self.graphs)
+                targets = row(graphs[key], "package", g.WORKER)["targets"]
+                target = next(target for target in targets if target["kind"] == ["custom-build"])
+                if mutation == "missing":
+                    targets.remove(target)
+                else:
+                    targets.append(copy.deepcopy(target))
+                with self.subTest(worker_mode=mode, extent=mutation), self.assertRaises(ValueError):
+                    g.graph_transition(graphs)
+
     def test_retained_targets_and_c1_56eb_source_domains_are_distinct(self):
         maps = self.doc["source_maps"]
-        for name in (g.EXECUTOR_LIB, g.EXECUTOR_BUILD):
+        for name in (g.EXECUTOR_LIB, g.EXECUTOR_BUILD, g.WORKER_BUILD):
             self.assertIsNotNone(maps["old"]["targets"][name])
             self.assertIsNotNone(maps["current"]["targets"][name])
             self.assertNotEqual(maps["old"]["targets"][name], maps["current"]["targets"][name])
@@ -665,6 +794,280 @@ class GraphV63(unittest.TestCase):
                 g.baseline.HISTORY, g.baseline.HISTORY_TREE, g.baseline.HISTORICAL_RECORD)
         with changed_read(self.root / name, lambda raw: raw + b"\n"), self.assertRaises(ValueError):
             self.admit(self.root, self.old_root, self.head, self.doc)
+
+        for mutation in ("missing", "unchanged-build"):
+            changed = copy.deepcopy(maps)
+            if mutation == "missing":
+                changed["current"]["targets"].pop(g.WORKER_BUILD)
+            else:
+                changed["current"]["targets"][g.WORKER_BUILD] = changed["old"]["targets"][g.WORKER_BUILD]
+            with self.subTest(worker_target=mutation), self.assertRaises(ValueError):
+                g.target_transition(changed)
+
+
+class HostedWorkerProfileDomain(unittest.TestCase):
+    """Synthetic data/namespace refusal controls; no hosted run is claimed."""
+
+    def setUp(self):
+        self.head, self.base, self.merge = "a" * 40, "b" * 40, "c" * 40
+        self.domain = g.worker_profile_domain(1)
+        repository = {"full_name": g.WORKER_PROFILE_REPOSITORY, "id": g.WORKER_PROFILE_REPOSITORY_ID}
+        self.event = {"action": "synchronize", "number": 1, "repository": copy.deepcopy(repository),
+                      "pull_request": {"number": 1, "draft": True, "state": "open",
+                          "merge_commit_sha": self.merge,
+                          "base": {"ref": g.WORKER_PROFILE_BASE, "sha": self.base,
+                                   "repo": copy.deepcopy(repository)},
+                          "head": {"ref": g.WORKER_PROFILE_HEAD, "sha": self.head,
+                                   "repo": copy.deepcopy(repository)}}}
+        self.environment = {
+            "GITHUB_ACTIONS": "true", "RUNNER_ENVIRONMENT": "github-hosted",
+            "RUNNER_OS": "Linux", "RUNNER_ARCH": "X64", "EXPECTED_RUNNER_ARCH": "X64",
+            "GITHUB_REPOSITORY": g.WORKER_PROFILE_REPOSITORY, "GITHUB_EVENT_NAME": "pull_request",
+            "GITHUB_BASE_REF": g.WORKER_PROFILE_BASE, "GITHUB_HEAD_REF": g.WORKER_PROFILE_HEAD,
+            "GITHUB_REF": "refs/pull/1/merge", "HIA_DIAGNOSTIC_HEAD": self.head,
+            "GITHUB_SHA": self.merge,
+        }
+
+    def admit(self, event=None, environment=None, domain=None, head=None, architecture="x86_64"):
+        return g.worker_profile_event_identity(
+            self.event if event is None else event,
+            self.environment if environment is None else environment,
+            self.head if head is None else head,
+            self.domain if domain is None else domain, architecture)
+
+    def workflow_files(self):
+        return (g.read_regular(ROOT / g.DISPATCHER),
+                g.read_regular(ROOT / g.WORKER_DISPATCHER),
+                g.read_regular(ROOT / g.RUNNERS[-1]))
+
+    def test_exact_data_domain_preserves_both_metadata_architectures(self):
+        for architecture, runner in (("x86_64", "X64"), ("aarch64", "ARM64")):
+            environment = dict(self.environment, RUNNER_ARCH=runner, EXPECTED_RUNNER_ARCH=runner)
+            value = self.admit(environment=environment, architecture=architecture)
+            self.assertEqual(value["domain"], self.domain)
+            self.assertEqual((value["base"], value["head"], value["merge"]),
+                             (self.base, self.head, self.merge))
+            self.assertNotIn("native_execution_qualified", value)
+
+    def test_unbound_boolean_old_and_noncanonical_pr_numbers_refuse(self):
+        for number in (None, False, True, 0, -1, 949, "1", 1.0, 1 << 31):
+            with self.subTest(number=number), self.assertRaises(ValueError):
+                g.worker_profile_domain(number)
+        with mock.patch.object(g, "WORKER_PROFILE_PR", None), self.assertRaises(ValueError):
+            g.hosted_binding(ROOT, self.head, g.WORKER_PROFILE_HOSTED_MODE)
+
+    def test_both_event_number_locations_are_typed_and_exact(self):
+        for location in ("event", "pr"):
+            for number in (None, True, "1", 2, 949):
+                event = copy.deepcopy(self.event)
+                target = event if location == "event" else event["pull_request"]
+                target["number"] = number
+                with self.subTest(location=location, number=number), self.assertRaises(ValueError):
+                    self.admit(event=event)
+
+
+    def test_exact_z_to_existing_integration_branch_relation_is_required(self):
+        for location, value in (("base", "main"), ("base", "feature/chain-hia-native-other"),
+                                ("head", "feature/chain-hia-native"),
+                                ("head", "feature/chain-hia-native-integration-6e614e15bc40")):
+            event = copy.deepcopy(self.event)
+            event["pull_request"][location]["ref"] = value
+            with self.subTest(location=location, value=value), self.assertRaises(ValueError):
+                self.admit(event=event)
+        for field in ("base_ref", "head_ref", "repository", "repository_id", "schema"):
+            domain = copy.deepcopy(self.domain); domain[field] = "unreviewed"
+            with self.subTest(domain=field), self.assertRaises(ValueError):
+                self.admit(domain=domain)
+        with self.assertRaises(ValueError):
+            self.admit(domain=dict(self.domain, extra=True))
+
+    def test_open_draft_and_original_event_actions_are_required(self):
+        for field, value in (("draft", False), ("draft", 1), ("draft", "true"),
+                             ("state", "closed"), ("state", None)):
+            event = copy.deepcopy(self.event); event["pull_request"][field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                self.admit(event=event)
+        for action in ("closed", "edited", "workflow_dispatch", None):
+            event = copy.deepcopy(self.event); event["action"] = action
+            with self.subTest(action=action), self.assertRaises(ValueError):
+                self.admit(event=event)
+
+    def test_both_pr_repositories_and_event_repository_are_actual_same_repo(self):
+        for location in ("event", "base", "head"):
+            for field, value in (("full_name", "fork/Trillionnium-Chain"), ("id", 1), ("id", True)):
+                event = copy.deepcopy(self.event)
+                repo = event["repository"] if location == "event" else event["pull_request"][location]["repo"]
+                repo[field] = value
+                with self.subTest(location=location, field=field), self.assertRaises(ValueError):
+                    self.admit(event=event)
+
+    def test_head_base_merge_and_runner_ref_remain_exact(self):
+        for location, field in (("head", "sha"), ("base", "sha"), ("pr", "merge_commit_sha")):
+            for value in ("d" * 39, "", None, False):
+                event = copy.deepcopy(self.event)
+                target = event["pull_request"] if location == "pr" else event["pull_request"][location]
+                target[field] = value
+                with self.subTest(location=location, value=value), self.assertRaises(ValueError):
+                    self.admit(event=event)
+        event = copy.deepcopy(self.event); event["pull_request"]["head"]["sha"] = "d" * 40
+        with self.assertRaises(ValueError):
+            self.admit(event=event)
+        for field, value in (("GITHUB_SHA", "d" * 40), ("GITHUB_REF", "refs/pull/949/merge"),
+                             ("GITHUB_REF", "refs/heads/" + g.WORKER_PROFILE_HEAD),
+                             ("HIA_DIAGNOSTIC_HEAD", "d" * 40)):
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                self.admit(environment=dict(self.environment, **{field: value}))
+
+    def test_self_hosted_wrong_os_architecture_and_event_redirects_refuse(self):
+        for field in self.environment:
+            if field in ("GITHUB_SHA", "HIA_DIAGNOSTIC_HEAD"):
+                continue
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.admit(environment=dict(self.environment, **{field: "unreviewed"}))
+        for architecture in ("AMD64", "arm64", None):
+            with self.subTest(architecture=architecture), self.assertRaises(ValueError):
+                self.admit(architecture=architecture)
+
+
+    def test_actual_merge_header_parent_order_extent_and_extra_parent_refuse(self):
+        binding = self.admit()
+        header = ("tree " + "e" * 40 + "\nparent " + self.base + "\nparent " + self.head + "\n\nfixture\n").encode()
+        self.assertEqual(g.worker_profile_merge_parents(header, binding), [self.base, self.head])
+        for parents in ((self.head, self.base), (self.base,), (self.base, self.head, self.base), (self.base, self.base), ()):
+            raw = ("tree " + "e" * 40 + "\n" + "".join("parent " + p + "\n" for p in parents) + "\nfixture\n").encode()
+            with self.subTest(parents=parents), self.assertRaises(ValueError):
+                g.worker_profile_merge_parents(raw, binding)
+        for raw in ("not bytes", b"", b"x" * ((16 << 20) + 1)):
+            with self.assertRaises(ValueError):
+                g.worker_profile_merge_parents(raw, binding)
+
+    def test_old_local_and_pr949_modes_delegate_without_rewriting(self):
+        for mode in ("local", "hosted"):
+            with mock.patch.object(g.core.prior, "hosted_binding", return_value=("fixture", mode)) as retained:
+                self.assertEqual(g.hosted_binding(ROOT, self.head, mode), ("fixture", mode))
+                retained.assert_called_once_with(ROOT, self.head, mode)
+        with self.assertRaises(ValueError):
+            g.hosted_binding(ROOT, self.head, "unreviewed")
+
+    def test_new_workflows_cover_complete_old_trigger_union_and_preserve_checks(self):
+        original, worker, reusable = self.workflow_files()
+        dispatch = g.worker_profile_dispatcher(original, worker, number=1)
+        current = g.worker_profile_reusable(reusable, number=1)
+        patterns = set(re.findall(r"(?m)^      - (.+)$", dispatch.decode().split("permissions:", 1)[0]))
+        self.assertEqual(patterns, g.dispatcher_patterns(original, worker)
+                         | {g.WORKER_PROFILE_DISPATCHER, g.WORKER_PROFILE_REUSABLE})
+        for raw in (dispatch, current):
+            text = raw.decode()
+            self.assertEqual(text.count("permissions:\n  contents: read\n"), 1)
+            self.assertNotIn("contents: write", text)
+            self.assertNotIn("continue-on-error:", text)
+            self.assertNotIn("secrets:", text)
+            self.assertIn(g.worker_profile_workflow_condition(1), text)
+        self.assertIn("branches: [" + g.WORKER_PROFILE_BASE + "]", dispatch.decode())
+        self.assertIn("--mode " + g.WORKER_PROFILE_HOSTED_MODE, current.decode())
+        self.assertIn("test_hia_exact_ci_graph_v42.MetadataIdentityRows", current.decode())
+        self.assertIn("HostedWorkerProfileDomain -v", current.decode())
+        self.assertEqual(re.findall(r"uses: (actions/[^\s]+)", current.decode()),
+                         re.findall(r"uses: (actions/[^\s]+)", reusable.decode()))
+        self.assertIn("timeout-minutes: 20", current.decode())
+        self.assertIn("ubuntu-24.04-arm", current.decode())
+        self.assertIn("if: always()", current.decode())
+        self.assertIn("if: false && ", g.worker_profile_dispatcher(original, worker, number=None).decode())
+        self.assertIn("if: false && ", g.worker_profile_reusable(reusable, number=None).decode())
+
+    def test_workflow_namespace_and_trigger_mutations_refuse(self):
+        original, worker, reusable = self.workflow_files()
+        dispatch = g.worker_profile_dispatcher(original, worker, number=1)
+        current = g.worker_profile_reusable(reusable, number=1)
+        with mock.patch.object(g, "WORKER_PROFILE_PR", 1):
+            patterns = g.worker_profile_dispatcher_patterns(original, worker, dispatch, current, reusable)
+            self.assertTrue(patterns)
+            for before, after in ((b"number == 1", b"number == 949"), (b"draft == true", b"draft == false"),
+                                  (b"contents: read", b"contents: write"),
+                                  (b"cancel-in-progress: false", b"cancel-in-progress: true"),
+                                  (g.WORKER_PROFILE_HEAD.encode(), b"feature/chain-hia-native")):
+                with self.subTest(dispatch=before), self.assertRaises(ValueError):
+                    g.worker_profile_dispatcher_patterns(original, worker, dispatch.replace(before, after, 1), current, reusable)
+            for before, after in ((b"--mode hosted-worker-profile", b"--mode hosted"),
+                                  (b"scripts/project-preflight.sh", b"scripts/unreviewed.sh"),
+                                  (b"if: always()", b"if: success()"),
+                                  (b"timeout-minutes: 20", b"timeout-minutes: 1")):
+                with self.subTest(reusable=before), self.assertRaises(ValueError):
+                    g.worker_profile_dispatcher_patterns(original, worker, dispatch, current.replace(before, after, 1), reusable)
+            line = ("      - " + sorted(patterns)[0] + "\n").encode()
+            with self.assertRaises(ValueError):
+                g.worker_profile_dispatcher_patterns(original, worker, dispatch.replace(line, b"", 1), current, reusable)
+        with mock.patch.object(g, "WORKER_PROFILE_PR", None), self.assertRaises(ValueError):
+            g.worker_profile_dispatcher_patterns(original, worker, dispatch, current, reusable)
+
+
+
+class HostedWorkerProfileNativeWorkflow(unittest.TestCase):
+    """Check the separate full native entrypoint without claiming a hosted run."""
+
+    def original(self):
+        return g.read_regular(ROOT / g.WORKER_PROFILE_NATIVE_MANUAL)
+
+    def test_unbound_preview_keeps_original_manual_file(self):
+        raw = self.original()
+        self.assertTrue(g.same(g.ident(raw), g.WORKER_PROFILE_NATIVE_ORIGIN))
+        before = raw
+        value = g.worker_profile_native_workflow(raw, number=None)
+        self.assertIn(b"    if: false && ", value)
+        self.assertIn(b"  pull_request:\n", value)
+        self.assertNotIn(b"workflow_dispatch:", value)
+        self.assertEqual(self.original(), before)
+        self.assertIn(g.WORKER_PROFILE_NATIVE_WORKFLOW, g.EXTRA_POLICY)
+        self.assertIn(g.WORKER_PROFILE_NATIVE_WORKFLOW, g.WORKER_TRIGGER_PATHS)
+        self.assertIn(g.WORKER_PROFILE_NATIVE_WORKFLOW, g.RUNNERS)
+
+    def test_reviewed_fixture_domain_requires_actual_head_and_merge_binding(self):
+        value = g.worker_profile_native_workflow(self.original(), number=1).decode()
+        self.assertIn(g.worker_profile_workflow_condition(1), value)
+        self.assertIn("branches: [" + g.WORKER_PROFILE_BASE + "]", value)
+        self.assertIn("ref: ${{ github.event.pull_request.head.sha }}", value)
+        self.assertIn('graph.hosted_binding(root, head, graph.WORKER_PROFILE_HOSTED_MODE)', value)
+        self.assertIn('git("rev-parse", "--show-toplevel")', value)
+        self.assertIn('assert git("show", head + ":" + name) == body', value)
+        self.assertIn('origin "$GITHUB_SHA"', value)
+        self.assertIn('assert binding["head"] == head and binding["merge"] == os.environ["GITHUB_SHA"]', value)
+        self.assertNotIn("--mode hosted ", value)
+        for number in (True, False, 949, 0, -1, "1", 1.0):
+            with self.subTest(number=number), self.assertRaises(ValueError):
+                g.worker_profile_native_workflow(self.original(), number=number)
+
+    def test_changed_original_permissions_budget_or_native_gate_refuse(self):
+        original = self.original()
+        for old, new in ((b"contents: read", b"contents: write"),
+                         (b"timeout-minutes: 360", b"timeout-minutes: 1"),
+                         (b"            --extended ", b"            "),
+                         (b"verify_checked_checkout_publications_v2.py",
+                          b"unreviewed_publications.py")):
+            self.assertEqual(original.count(old), 1)
+            with self.subTest(original=old), self.assertRaises(ValueError):
+                g.worker_profile_native_workflow(original.replace(old, new, 1), number=1)
+
+    def test_all_original_shell_stages_and_action_pins_are_retained(self):
+        original = self.original().decode()
+        value = g.worker_profile_native_workflow(self.original(), number=1).decode()
+        pattern = r"(?ms)^        run: \|\n(.*?)(?=^      - |\Z)"
+        old_blocks = re.findall(pattern, original)
+        new_blocks = re.findall(pattern, value)
+        added = [block for block in new_blocks if "graph.hosted_binding(" in block]
+        retained = [block for block in new_blocks if "graph.hosted_binding(" not in block]
+        self.assertEqual(len(old_blocks), 6)
+        self.assertEqual(len(added), 1)
+        self.assertEqual(retained, [block.replace('"$GITHUB_SHA"', '"$HIA_DIAGNOSTIC_HEAD"')
+                                    for block in old_blocks])
+        self.assertEqual(re.findall(r"uses: (actions/[^\s]+)", value),
+                         re.findall(r"uses: (actions/[^\s]+)", original))
+        self.assertEqual(value.count("permissions:\n  contents: read\n"), 1)
+        for token in ("timeout-minutes: 360", "cancel-in-progress: false", "if: always()",
+                      "hia.platform.worker_proc_children_profile_v1.qualify",
+                      "--extended", "persist-credentials: false"):
+            self.assertIn(token, value)
+        for token in ("continue-on-error:", "contents: write", "pull_request_target:", "secrets:"):
+            self.assertNotIn(token, value)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

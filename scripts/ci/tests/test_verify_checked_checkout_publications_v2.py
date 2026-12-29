@@ -101,7 +101,7 @@ class CurrentPublicationReaderControls(unittest.TestCase):
             with self.subTest(forbidden=name),self.assertRaisesRegex(ValueError,"upstream publication binds"):
                 M.producer_dag("worker18",{"sources":{self.path.name:{},name:{}}})
         self.assertEqual(len(M.DOWNSTREAM_SOURCES),6)
-        self.assertEqual(len(M.GRAPH_CAPTURE_DEPENDENCIES),7)
+        self.assertEqual(len(M.GRAPH_CAPTURE_DEPENDENCIES),11)
         for relative in M.DOWNSTREAM_SOURCES+M.GRAPH_CAPTURE_DEPENDENCIES:
             if not relative.endswith(".py"):continue
             path=self.root/relative
