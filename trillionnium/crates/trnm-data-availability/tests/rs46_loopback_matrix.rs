@@ -240,8 +240,8 @@ fn originate(root: &Path) -> Pins {
 }
 
 // The provider arena is reopened for each round. TCQ1 reads from a separate
-// one-shard cache freshly populated from that provider's verified readback.
-fn prepare(root: &Path, round: &Path, contract: &CellRs46ShardContractV1) -> PathBuf {
+// serving cache filled only from the selected providers' verified readbacks.
+fn prepare(root: &Path, path: &Path, contract: &CellRs46ShardContractV1) {
     let slot = contract.owner().slot;
     let mut provider =
         CellRs46ShardProviderV1::open(&arena(root, slot), config(contract.placement(), slot))
@@ -252,13 +252,32 @@ fn prepare(root: &Path, round: &Path, contract: &CellRs46ShardContractV1) -> Pat
         .read(contract.binding(), op, end, &mut || Ok(()))
         .unwrap();
     assert_eq!(observed.shard().index(), slot);
-    let path = round.join(format!("serve-{slot}.sqlite"));
-    let serving = cache(&path);
+    let serving = cache(path);
     CellRs46ShardProviderV1::cache_shard(contract, op, &observed.shard().encode(), &serving, end)
         .unwrap();
-    let usage = serving.cache_usage().unwrap();
-    assert_eq!((usage.chunk_rows, usage.manifest_rows), (1, 1));
-    path
+}
+
+// The labels here identify serving endpoints, not the four custody arenas.
+// Pin the eligible slots before planning, then consume the returned order.
+fn endpoints(slots: [u8; 4], paired: bool) -> [usize; 4] {
+    if !paired {
+        return [0, 1, 2, 3];
+    }
+    let ids = [[1; 32], [2; 32]];
+    let masks = [
+        (1 << slots[0]) | (1 << slots[2]),
+        (1 << slots[1]) | (1 << slots[3]),
+    ];
+    let planned = CellRecoveryPlacementV1::plan_rs46_pair(ids, masks)
+        .unwrap()
+        .unwrap();
+    assert_eq!(
+        planned.map(|part| part.part),
+        slots.map(CellRecoveryPartV1::Rs46)
+    );
+    let routes = planned.map(|p| ids.iter().position(|&id| id == p.provider_id).unwrap());
+    assert_eq!(routes, [0, 1, 0, 1]);
+    routes
 }
 
 fn listen() -> TcpListener {
@@ -375,6 +394,7 @@ impl Directory {
 
 #[derive(Default)]
 struct Traffic {
+    listeners: usize,
     data_response: u64,
     lookup_response: u64,
     announce_response: u64,
@@ -391,11 +411,24 @@ fn transfer(
     pins: &Pins,
     slots: [u8; 4],
     discover: bool,
+    paired: bool,
 ) -> (Vec<Vec<u8>>, Traffic) {
-    let paths = slots.map(|i| prepare(root, dir, &pins.shards[i as usize]));
-    let sockets = slots.map(|_| listen());
-    let peers = sockets.each_ref().map(address);
-    assert_eq!(peers.into_iter().collect::<BTreeSet<_>>().len(), 4);
+    let routes = endpoints(slots, paired);
+    let count = if paired { 2 } else { 4 };
+    let paths: Vec<_> = (0..count)
+        .map(|i| dir.join(format!("serve-{i}.sqlite")))
+        .collect();
+    for (slot, route) in slots.into_iter().zip(routes) {
+        prepare(root, &paths[route], &pins.shards[slot as usize]);
+    }
+    let rows = if paired { 2 } else { 1 };
+    for path in &paths {
+        let usage = cache(path).cache_usage().unwrap();
+        assert_eq!((usage.chunk_rows, usage.manifest_rows), (rows, rows));
+    }
+    let sockets: Vec<_> = (0..count).map(|_| listen()).collect();
+    let peers: Vec<_> = sockets.iter().map(address).collect();
+    assert_eq!(peers.iter().copied().collect::<BTreeSet<_>>().len(), count);
     let client = cache(&dir.join("client.sqlite"));
     assert_eq!(client.cache_usage().unwrap().chunk_rows, 0);
     let shutdown = AtomicBool::new(false);
@@ -416,7 +449,7 @@ fn transfer(
                             request_timeout: Duration::from_millis(200),
                             overall_timeout: Duration::from_secs(30),
                             max_workers: 2,
-                            max_connections: 2,
+                            max_connections: if paired { 4 } else { 2 },
                             max_response_bytes: 4 * CAP,
                         },
                         &|| {
@@ -434,7 +467,7 @@ fn transfer(
         let directory = discover.then(|| {
             let listener = listen();
             let bootstrap = address(&listener);
-            let mut ports = peers.map(|p| p.port()).to_vec();
+            let mut ports = peers.iter().map(|p| p.port()).collect::<Vec<_>>();
             ports.push(bootstrap.port());
             ports.sort_unstable();
             let policy = CellDiscoveryAddressPolicyV1::LoopbackDevOnly { ports };
@@ -476,9 +509,14 @@ fn transfer(
                 server,
             )
         });
-        let mut traffic = Traffic::default();
+        let mut traffic = Traffic {
+            listeners: count,
+            ..Traffic::default()
+        };
+        let mut responses = vec![0u64; count];
         let mut wires = Vec::new();
-        for ((slot, peer), server) in slots.into_iter().zip(peers).zip(servers) {
+        for (slot, route) in slots.into_iter().zip(routes) {
+            let peer = peers[route];
             let contract = &pins.shards[slot as usize];
             let expected = contract.manifest();
             let out = dir.join(format!("{slot}.crs1"));
@@ -492,7 +530,6 @@ fn transfer(
                     (m, f, 0, 0)
                 }
             };
-            let served = server.join().unwrap();
             assert_eq!(&manifest, expected);
             assert_eq!(fetched.supplying_peers, BTreeSet::from([peer]));
             assert_eq!(fetched.cached_chunks, 0);
@@ -500,19 +537,12 @@ fn transfer(
             assert_eq!(fetched.rejected_responses, 0);
             assert_eq!(fetched.downloaded_bytes, expected.size());
             assert_eq!(fetched.connection_attempts, 2 + u64::from(discover));
-            assert_eq!(served.completed_requests, 2);
-            assert_eq!(served.accepted_connections, 2);
-            assert_eq!(served.overloaded_connections, 0);
             let meta = manifest.encode().len() as u64;
-            assert_eq!(served.sent_response_bytes, expected.size() + meta + 2 * 9);
+            let response = expected.size() + meta + 2 * 9;
+            responses[route] += response;
             // Native discovery and fetch share response counters. ACK belongs
             // to a different session. Count the lookup exactly once.
-            assert_eq!(
-                fetched.received_response_bytes,
-                served.sent_response_bytes + lookup
-            );
-            traffic.data_response += served.sent_response_bytes;
-            traffic.data_request += 37 * served.completed_requests;
+            assert_eq!(fetched.received_response_bytes, response + lookup);
             traffic.lookup_response += lookup;
             traffic.announce_response += ack;
             traffic.manifest += meta;
@@ -526,6 +556,16 @@ fn transfer(
             assert_eq!(actual, wire);
             wires.push(wire);
         }
+        for (server, response) in servers.into_iter().zip(responses) {
+            let served = server.join().unwrap();
+            let expected = if paired { 4 } else { 2 };
+            assert_eq!(served.completed_requests, expected);
+            assert_eq!(served.accepted_connections, expected);
+            assert_eq!(served.overloaded_connections, 0);
+            assert_eq!(served.sent_response_bytes, response);
+            traffic.data_response += served.sent_response_bytes;
+            traffic.data_request += 37 * served.completed_requests;
+        }
         if let Some((directory, server)) = directory {
             server.join().unwrap();
             assert_eq!(directory.client.usage().unwrap().retained_identities, 4);
@@ -537,10 +577,10 @@ fn transfer(
     })
 }
 
-fn round(root: &Path, pins: &Pins, slots: [u8; 4], discovery: bool) {
+fn round(root: &Path, pins: &Pins, slots: [u8; 4], discovery: bool, paired: bool) {
     let round_dir = tempfile::tempdir_in(root).unwrap();
     let dir = round_dir.path();
-    let (wires, traffic) = transfer(root, dir, pins, slots, discovery);
+    let (wires, traffic) = transfer(root, dir, pins, slots, discovery, paired);
     let inputs: Vec<_> = slots
         .into_iter()
         .zip(&wires)
@@ -595,7 +635,7 @@ fn round(root: &Path, pins: &Pins, slots: [u8; 4], discovery: bool) {
         target.put_manifest(file.id(), &file.encode()).unwrap();
     }
     // Local test configuration is supplied out of band. Only the model
-    // travels over the four data sockets.
+    // travels over the data sockets.
     target
         .put_chunk(&pins.environment.chunks()[0], ENV)
         .unwrap();
@@ -658,7 +698,7 @@ fn round(root: &Path, pins: &Pins, slots: [u8; 4], discovery: bool) {
             "source_sha256": hex::encode(verified.payload_sha256),
             "source_bytes": len,
             "values_read": data.len() / 4,
-            "distinct_data_listeners": 4,
+            "distinct_data_listeners": traffic.listeners,
             "connections": traffic.connections,
             "crs1_bytes": traffic.downloaded,
             "manifest_bytes": traffic.manifest,
@@ -678,18 +718,18 @@ fn round(root: &Path, pins: &Pins, slots: [u8; 4], discovery: bool) {
     );
 }
 
-fn exercise(discover: bool) {
+fn exercise(discover: bool, paired: bool) {
     let root = tempfile::tempdir().unwrap();
     let path = root.path();
     let pins = originate(path);
     assert!(!arena(path, 1).exists() && !arena(path, 3).exists());
-    round(path, &pins, FIRST, discover);
+    round(path, &pins, FIRST, discover, paired);
     // The first round's stores and sockets have now gone out of scope.
     // Move the retired arena outside its lookup path before the cold run.
     fs::rename(arena(path, 0), path.join("retired")).unwrap();
     assert!(!arena(path, 0).exists() && !arena(path, 3).exists());
     assert!(arena(path, 1).is_dir());
-    round(path, &pins, NEXT, discover);
+    round(path, &pins, NEXT, discover, paired);
     assert!(arena(path, 3).is_dir());
     fs::rename(path.join("retired"), arena(path, 0)).unwrap();
 
@@ -711,7 +751,7 @@ fn exercise(discover: bool) {
                 fs::rename(arena(path, excluded), arena(offline.path(), excluded)).unwrap();
                 assert!(!arena(path, excluded).exists());
             }
-            round(path, &pins, slots, discover);
+            round(path, &pins, slots, discover, paired);
             assert!(complete.insert(slots));
             for excluded in [a, b] {
                 fs::rename(arena(offline.path(), excluded), arena(path, excluded)).unwrap();
@@ -723,10 +763,20 @@ fn exercise(discover: bool) {
 
 #[test]
 fn configured_rs46_all_two_erasures() {
-    exercise(false);
+    exercise(false, false);
 }
 
 #[test]
 fn discovered_rs46_all_two_erasures() {
-    exercise(true);
+    exercise(true, false);
+}
+
+#[test]
+fn configured_rs46_pair_across_all_two_erasures() {
+    exercise(false, true);
+}
+
+#[test]
+fn discovered_rs46_pair_across_all_two_erasures() {
+    exercise(true, true);
 }
