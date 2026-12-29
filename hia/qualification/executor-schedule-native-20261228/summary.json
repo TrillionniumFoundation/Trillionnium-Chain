@@ -1,0 +1,166 @@
+{
+  "classifications": {
+    "EXACT_ORIGINAL_RESULT": 5074,
+    "EXPLICIT_READER_HIGH_WATER_REPAIR": 181,
+    "ORIGINAL_PANIC_NATIVE_TYPED_VERSION_REFUSAL": 27
+  },
+  "command_count": 38,
+  "cpp_cases": 47,
+  "elapsed_seconds": 86.98282216901134,
+  "evidence_directories": [
+    "platform-abi-development-r2",
+    "platform-original-development-r1",
+    "platform-original-r1-stop",
+    "platform-original-progress-r2",
+    "platform-original-pipe-observation-r1",
+    "platform-original-development-r2",
+    "publication-development-r1",
+    "publication-development-r2",
+    "publication-development-r3",
+    "executor-qualification-r1",
+    "bench-retained-report-guard-r1"
+  ],
+  "excluded_working_inputs": [
+    "cargo-target",
+    "historical-source",
+    "original-build/target",
+    "loader-view"
+  ],
+  "historical": {
+    "commit": "350b9d52cbe33ebdfe728065b0b261e37e7850a3",
+    "lazy_fetch": false,
+    "materialized_files": 600,
+    "old_six_pin_epoch_claimed": false,
+    "original_executor_body_modified": false,
+    "tree": "a99e011b83f73024c5cde2a7d7b5837afddc0ecd",
+    "workspace_manifest_or_dependencies_modified": false,
+    "workspace_members": [
+      "trillionnium/crates/trnm-audit-events",
+      "trillionnium/crates/trnm-governance-guard",
+      "trillionnium/crates/trnm-escrow-vault",
+      "trillionnium/crates/trnm-types",
+      "trillionnium/crates/trnm-executor",
+      "trillionnium/crates/trnm-bench",
+      "trillionnium/crates/trnm-mempool",
+      "trillionnium/crates/trnm-worker-agent",
+      "trillionnium/crates/trnm-worker-task-state-boundary",
+      "trillionnium/crates/trnm-oracle",
+      "trillionnium/crates/trnm-research-protocol",
+      "trillionnium/crates/trnm-protocol",
+      "trillionnium/crates/trnm-peer-lease",
+      "trillionnium/crates/trnm-data-availability",
+      "trillionnium/crates/trnm-task-kernel",
+      "trillionnium/crates/trnm-mvcc-fee",
+      "trillionnium/crates/trnm-service-settlement",
+      "trillionnium/crates/trnm-generation-prepare-boundary",
+      "trillionnium/crates/trnm-control-plane",
+      "trillionnium/crates/trnm-state-import",
+      "trillionnium/crates/trnm-release-bundle",
+      "trillionnium/crates/trnm-checkpoint-store",
+      "trillionnium/crates/trnm-checkpoint-types",
+      "trillionnium/crates/trnm-crypto-primitives",
+      "trillionnium/crates/trnm-w1-tile-bridge",
+      "trillionnium/crates/trnm-pq-public-verify-bridge",
+      "trillionnium/crates/trnm-verification-profiles",
+      "trillionnium/crates/trnm-transport",
+      "trillionnium/crates/trnm-pon-node",
+      "trillionnium/crates/trnm-sqlite-io-boundary"
+    ]
+  },
+  "loader_controls": 18,
+  "native": {
+    "archive": {
+      "bytes": 184550,
+      "sha256": "0cb2c1c91da8ea8dedb15f6cc1800ef4e2a656880fac3ebda4e77da78a627c2b"
+    },
+    "member": "executor.o",
+    "object": {
+      "bytes": 184384,
+      "sha256": "83c1cb9bda6fe5a03f49883aa3af434442209c9bfab85a7d6347a93f718ac13b"
+    },
+    "relocations": 0,
+    "symbol": "trnm_executor_schedule_hia_v1",
+    "text": {
+      "bytes": 183781,
+      "sha256": "6dfd3ca6bbb9ba368a1a780e81d7a48705384e5698da7a84eba71d4a06e40ae7"
+    },
+    "undefined_imports": []
+  },
+  "native_corpus": {
+    "bytes": 9008055,
+    "cases": 5319,
+    "largest_scratch_bytes": 1970199,
+    "operations": {
+      "0": 5220,
+      "1": 7,
+      "2": 55
+    },
+    "original_comparison_cases": 5282,
+    "refusal_cases": 62,
+    "sha256": "a02997d045b5473f1ce00f4ea808699d03d09cfb32a892e206a3b54e74254d23",
+    "strategies": {
+      "0": 722,
+      "1": 710,
+      "2": 710,
+      "3": 710,
+      "4": 832,
+      "5": 792,
+      "6": 806
+    }
+  },
+  "ordinary_bench": {
+    "dependency_feature": "trnm-executor/hia-schedule-native",
+    "passed_tests": 15
+  },
+  "ordinary_executor": {
+    "default": {
+      "passed_tests": 262,
+      "test_binaries": []
+    },
+    "selected": {
+      "passed_tests": 265,
+      "test_binaries": [
+        {
+          "bytes": 19078128,
+          "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/executor-qualification-r1/cargo-target/debug/deps/trnm_executor-a37a8b9c4ba4fd21",
+          "sha256": "942412a302b19a78a2510e905efd826cd6bf880af7c9d6e26cafbc94d1677c4a"
+        }
+      ]
+    }
+  },
+  "original_unsafe_group_cases": 131,
+  "outputs": {
+    "trillionnium/crates/trnm-executor/native/executor_schedule_selfhost.hex": {
+      "bytes": 369100,
+      "sha256": "280c07c138070542419c349f22d6e656a476b157b69d8c9d119e8666fa7048a8"
+    },
+    "trillionnium/crates/trnm-executor/native/executor_schedule_selfhost.manifest": {
+      "bytes": 3886,
+      "sha256": "e2faf880f34008114fbc0cbe61b2cde4152442a41e1b3f8dece1df5fc0dda5f3"
+    }
+  },
+  "prior_report_formatter": {
+    "actual_guard_refusal": true,
+    "job": "1a2bcbaf5ec-49c7-8970",
+    "qualification_claimed": false,
+    "report": {
+      "bytes": 17181,
+      "sha256": "7b83e1797835cc676f7bf87dffc0ee78ffa803d621fabb7fc64bcd0cb6229546"
+    },
+    "stderr": {
+      "bytes": 5144,
+      "sha256": "ded6174d963b3e357c624d4560a89400847977892a7657978460b791fd086f65"
+    }
+  },
+  "production_activation": false,
+  "qualification_job": "1a2bcb9e420-49c7-8934",
+  "qualification_report": {
+    "bytes": 340258,
+    "sha256": "f6e94fe8b9232313a95e736bb16343917c8294f4b01bb4aaa93dfc1a9f4b2153"
+  },
+  "source_after_matches": true,
+  "source_count": 31,
+  "status": "PASS_CURRENT_31_SOURCE_EXECUTOR_AND_BENCH",
+  "whole_chain_native": false,
+  "whole_executor_crate_native": false
+}

@@ -5,8 +5,9 @@ entries. Two active routes still entered the V45 source authority, whose five
 changed production identities correctly refused these carriers. V48 gives all
 three current entry points an explicit current source authority and retains the
 original route bytes in a separately bound historical scope. The production
-digests, V3 signed domains, 69 V47 production inputs and eight Cargo authority
-files remain byte-identical to the published `5be21c0` source.
+digests and V3 signed domains retain their published `5be21c0` definitions.
+The frozen inventory contains 69 V47 production inputs and eight Cargo
+authority files; explicit transitions below bind the reviewed current files.
 
 The V45 and V47 authorities, runners, controls and receipts retain their own
 bytes and meanings. A historical result cannot qualify this source interval.
@@ -42,10 +43,35 @@ provider's default and native test rosters remain distinct; native provider
 images must contain both G47 entries, while M12 and Node retain the exact full
 selected native symbol roster.
 
+## Current source transition V48.3
+
+The V48.3 transition binds the source reviewed at
+[`a20a6c24e4e5ae888892f2923f74974f0356a587`](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/a20a6c24e4e5ae888892f2923f74974f0356a587).
+It carries the current workspace member list, locked dependency graph and Node
+declarations into the existing source-admission checks. The component registry
+retains the current identity already recorded by V48.1 and V48.2.
+
+| Source | Current bytes | Current SHA-256 |
+| --- | ---: | --- |
+| `trillionnium/Cargo.lock` | 42774 | `7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae` |
+| `trillionnium/Cargo.toml` | 2366 | `8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d` |
+| `trillionnium/crates/trnm-pon-node/Cargo.toml` | 5359 | `218c690ce4c93ae1e28fd1d97e1f069315540394a164cceadc26b53081f11ea3` |
+| `hia/components.json` | 1100655 | `94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b` |
+
+Both previous transition records remain intact. V48.3 fixes the canonical
+V48.2 record to `5cb310749fb96ff77c721da6846fdc20311e99173e2574b7356fed39c9b9a845`
+and verifies its original V48.1 predecessor. Each current source identity is
+literal and is checked against both the real file and the captured input map.
+Controls cover stale Cargo identities, either historical transition, omitted
+or additional paths, and coordinated changes to a historical record and its
+successor reference. Execution receipts continue to require the complete
+current source interval and all original native obligations.
+
 ## Scope
 
-The Cargo input and graph authorities remain V8 and V42. Their manifests, lock
-file, four feature axes and registry identities are unchanged. The axes remain
+The frozen Cargo input and graph authorities remain V8 and V42. Their original
+identities are retained; V48.3 binds the reviewed current manifests and lock
+file separately. The four feature axes remain
 `verify`, `dispatch`, `payment` and `settlement`; recovery does not add an axis.
 
 There are 31 unique contexts: one current default and all 15 nonempty feature

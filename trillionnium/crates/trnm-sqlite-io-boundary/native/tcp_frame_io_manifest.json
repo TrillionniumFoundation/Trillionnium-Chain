@@ -2,7 +2,7 @@
   "actual_parent": null,
   "archive": {
     "bytes": 17184,
-    "mode": 420,
+    "mode": 384,
     "sha256": "85bf32e3a529b12377d4eee4718210b330649b659341cb18b4296ad23c712ea2"
   },
   "commands": [
@@ -14,24 +14,24 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/alex/chain-hia-node-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-20261228",
       "record": {
-        "bytes": 738,
+        "bytes": 788,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-00.json",
-        "sha256": "d5a6ecad57c2bd2059e406de87d21d6a7c6f1d0050ce6c0aa98d17d314cabe6b"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-00.json",
+        "sha256": "cf16d68ac3d69b6c3423cf8045eed29b04a6f4c64a5f117370e707d71e117f79"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-00.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-00.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 41,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-00.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-00.stdout.raw",
         "sha256": "5fb4f3497f0e7c05a15064dda1f4d8c90369da070cb70bab040b7b9099c6780b"
       }
     },
@@ -44,24 +44,24 @@
         "--porcelain=v1",
         "--untracked-files=no"
       ],
-      "cwd": "/home/alex/chain-hia-node-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-20261228",
       "record": {
-        "bytes": 772,
+        "bytes": 822,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-01.json",
-        "sha256": "699a98f044b5afbd1fab75ef34e0fa3b4f4746a998c914848d721c9d63daef16"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-01.json",
+        "sha256": "50dcf79d747e2e2231a7be9d2d4e492c4f86857428a64c21f81481592374c0f5"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-01.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-01.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-01.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-01.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -69,30 +69,30 @@
       "argv": [
         "/proc/self/fd/4"
       ],
-      "cwd": "/home/alex/chain-hia-node-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-20261228",
       "record": {
-        "bytes": 934,
+        "bytes": 1007,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-02.json",
-        "sha256": "50521128d0453b0b888bed316945a12cb3acfb3dac54b2b77f3e2f983f8306d7"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-02.json",
+        "sha256": "0c01591c27fa4b31d3efc649f2dcb0dba6e085798bbfb8336db307665ed644e6"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-02.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-02.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdin": {
         "bytes": 13453,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-02.stdin.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-02.stdin.raw",
         "sha256": "a87fbc170c256c533a1668beee5746f29f31f0710d8e0c62c1e1938582a20050"
       },
       "stdout": {
         "bytes": 15832,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-02.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-02.stdout.raw",
         "sha256": "e167ddd02d1cbf0b493760daf6056f7dc12c0f14d6278668196a4a5fae0f321f"
       }
     },
@@ -101,27 +101,27 @@
         "/usr/bin/x86_64-linux-gnu-objcopy",
         "--redefine-sym",
         "f0=trnm_tcp_frame_step_hia_v1",
-        "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/tcp-frame-step-original.o",
-        "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/tcp-frame-step.o"
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/tcp-frame-step-original.o",
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/tcp-frame-step.o"
       ],
-      "cwd": "/home/alex/chain-hia-node-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-20261228",
       "record": {
-        "bytes": 991,
+        "bytes": 1087,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-03.json",
-        "sha256": "bc3d53e5fb59e54ed148b84432e6509aedcbc20e7145ac2aa4ee5edc3f1ffa03"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-03.json",
+        "sha256": "da65e14529d16e25802b1ff8222b26f1b368ad41e6ab70cd181753f0ce032bcc"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-03.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-03.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-03.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-03.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -130,27 +130,27 @@
         "/usr/bin/x86_64-linux-gnu-as",
         "--64",
         "-o",
-        "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/tcp-frame-transport.o",
-        "/home/alex/chain-hia-node-6e614e15bc40-20261228/hia/platform/tcp_frame_composition_v1/linux_x64.S"
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/tcp-frame-transport.o",
+        "/home/alex/chain-hia-executor-6e614e15bc40-20261228/hia/platform/tcp_frame_composition_v1/linux_x64.S"
       ],
-      "cwd": "/home/alex/chain-hia-node-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-20261228",
       "record": {
-        "bytes": 927,
+        "bytes": 1004,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-04.json",
-        "sha256": "73967e0e3ae97e1d214342fcc7d85b9258a6783864221b77c64b426c07d04d8b"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-04.json",
+        "sha256": "b66684b43445756fc757123eec87f001fc7ab4a2e8702c16240b4afde61a4f3e"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-04.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-04.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-04.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-04.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -158,26 +158,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-readelf",
         "-rW",
-        "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/tcp-frame-step.o"
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/tcp-frame-step.o"
       ],
-      "cwd": "/home/alex/chain-hia-node-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-20261228",
       "record": {
-        "bytes": 812,
+        "bytes": 885,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-05.json",
-        "sha256": "1e687cafde696600f6fe394a50f74b76ae78de67917d9e76ba2db345a3089b1d"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-05.json",
+        "sha256": "5390bd830c31ee6ebab4dee743790982d9a56f1cc6d2451b879220ddbe720e0e"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-05.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-05.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 40,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-05.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-05.stdout.raw",
         "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
       }
     },
@@ -185,26 +185,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-readelf",
         "-rW",
-        "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/tcp-frame-transport.o"
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/tcp-frame-transport.o"
       ],
-      "cwd": "/home/alex/chain-hia-node-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-20261228",
       "record": {
-        "bytes": 817,
+        "bytes": 890,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-06.json",
-        "sha256": "8aad4fcda8cde84beea277fc11d0372f00fe7395e15b4adbe050e39d8c85f7e3"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-06.json",
+        "sha256": "cd23ba7c15adc9e555e68bb65c4bfb356f5bbb3b716d61e776edb3c8697480d8"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-06.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-06.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 40,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-06.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-06.stdout.raw",
         "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
       }
     },
@@ -212,28 +212,28 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "crsD",
-        "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/libtrnm_tcp_frame_io.a",
-        "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/tcp-frame-step.o",
-        "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/tcp-frame-transport.o"
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/libtrnm_tcp_frame_io.a",
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/tcp-frame-step.o",
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/tcp-frame-transport.o"
       ],
-      "cwd": "/home/alex/chain-hia-node-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-20261228",
       "record": {
-        "bytes": 1064,
+        "bytes": 1183,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-07.json",
-        "sha256": "549cd9cecf31abddb769db634e37f82f086a6b7e9288a97941ecdc9e9dc3cf21"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-07.json",
+        "sha256": "dac66d7354573d7d60fe676848e32d319f3f33b5dc07c2597db2b2dba1f76750"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-07.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-07.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-07.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-07.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -241,26 +241,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "t",
-        "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/libtrnm_tcp_frame_io.a"
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/libtrnm_tcp_frame_io.a"
       ],
-      "cwd": "/home/alex/chain-hia-node-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-20261228",
       "record": {
-        "bytes": 811,
+        "bytes": 884,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-08.json",
-        "sha256": "e80dcc95ff1cd7da12ee329e92526eef4bd4f3ad02c2d49aa50387407bc1f86b"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-08.json",
+        "sha256": "be04961d0501c57dc62d8a9842e7bf8b7569b84a138f8bb7ed142fef719c7cfb"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-08.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-08.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 39,
         "mode": 420,
-        "path": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/command-08.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/command-08.stdout.raw",
         "sha256": "8058b35d7afa94b42d5d25d7cd7591d00d1ce9eb68085b19b9d15ce7d23597d3"
       }
     }
@@ -310,7 +310,7 @@
     "kind": "object",
     "object_sha256": "e167ddd02d1cbf0b493760daf6056f7dc12c0f14d6278668196a4a5fae0f321f",
     "ok": true,
-    "output": "/home/alex/chain-hia-node-6e614e15bc40-build-20261228/active-publications-final-r1/tcp-composition/tcp-frame-step-original.o",
+    "output": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/transport-current-ingress-publication-r2/native/tcp-composition/tcp-frame-step-original.o",
     "output_profile_selection": "selfhost_elf",
     "schema": "trnm.hia.selfhost-build.v1",
     "status": "native_emitted_not_executed"
@@ -322,12 +322,12 @@
   "objects": {
     "tcp-frame-step.o": {
       "bytes": 15856,
-      "mode": 420,
+      "mode": 384,
       "sha256": "8147ffc60b5f1544fe09adcdcea5b0c6405224f9b37b5214cd2c644e2a1a2226"
     },
     "tcp-frame-transport.o": {
       "bytes": 904,
-      "mode": 420,
+      "mode": 384,
       "sha256": "b1cbfeabf289b2569163801fd9878f6278b6dc7836bd57c7ae94fbfc2247109c"
     }
   },
@@ -346,32 +346,32 @@
     },
     "hia/platform/tcp_frame_composition_v1/CONTRACT.md": {
       "bytes": 2432,
-      "mode": 420,
+      "mode": 384,
       "sha256": "8f5df3586d78f8b29ffadf1184d6c427edec68b806c81926a83fd08939ccc5d7"
     },
     "hia/platform/tcp_frame_composition_v1/linux_x64.S": {
       "bytes": 933,
-      "mode": 420,
+      "mode": 384,
       "sha256": "1279c96fb081c59edaee492ebf649bbbb275909d837a49eccbcb7ceee4daebbc"
     },
     "hia/platform/tcp_frame_composition_v1/static_build.py": {
       "bytes": 8265,
-      "mode": 420,
+      "mode": 384,
       "sha256": "450ab451f000bbbcbc8d495b2d94193b528cae3ece4a03fe89a0fde06ed5bdc4"
     },
     "hia/platform/tcp_frame_io_v1/CONTRACT.md": {
       "bytes": 3844,
-      "mode": 420,
+      "mode": 384,
       "sha256": "da52eb5568b723ede8a5e2f2c859e38fdd3e70df09012c5287101eb1c6d739aa"
     },
     "hia/platform/tcp_frame_io_v1/ingress-original-exact.rs": {
       "bytes": 2395,
-      "mode": 420,
+      "mode": 384,
       "sha256": "f8086a181a335b4c1b76ae9738d88b396367601a165150ed1378cfa3d6cc1275"
     },
     "hia/platform/tcp_frame_io_v1/step.hepta": {
       "bytes": 13463,
-      "mode": 420,
+      "mode": 384,
       "sha256": "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a"
     },
     "hia/toolchain.lock.json": {
@@ -390,18 +390,18 @@
       "sha256": "218c690ce4c93ae1e28fd1d97e1f069315540394a164cceadc26b53081f11ea3"
     },
     "trillionnium/crates/trnm-pon-node/src/ingress.rs": {
-      "bytes": 245128,
-      "mode": 420,
-      "sha256": "9f93c9c069019ef72a778bcdecc71562ccd75b1c9419dd4595c59210d7af09ef"
+      "bytes": 252182,
+      "mode": 384,
+      "sha256": "4f079dce7c4be987afd3dc17d70957fea0fd62b81e65f00ad864c1e37b8acc1f"
     },
     "trillionnium/crates/trnm-pon-node/src/ingress_tcp_frame_original.rs": {
       "bytes": 2395,
-      "mode": 420,
+      "mode": 384,
       "sha256": "f8086a181a335b4c1b76ae9738d88b396367601a165150ed1378cfa3d6cc1275"
     },
     "trillionnium/crates/trnm-pon-node/src/ingress_tcp_frame_tests.rs": {
       "bytes": 9712,
-      "mode": 420,
+      "mode": 384,
       "sha256": "5e6b669ca5a7d43195e674e75595f26438cb60220772ea5c1bd6c8cf697902d4"
     },
     "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml": {
@@ -411,22 +411,22 @@
     },
     "trillionnium/crates/trnm-sqlite-io-boundary/build.rs": {
       "bytes": 21389,
-      "mode": 420,
+      "mode": 384,
       "sha256": "9deaf0b5d84716d0ea65b921c51dfe864d5ea07f7452d1758a375caf279d8a4f"
     },
     "trillionnium/crates/trnm-sqlite-io-boundary/build_tcp_frame.rs": {
       "bytes": 4671,
-      "mode": 420,
+      "mode": 384,
       "sha256": "fd35e12133deaaf035712246c88f87863d9569e77f990db6778cd5df4e5b429f"
     },
     "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs": {
       "bytes": 5991,
-      "mode": 420,
+      "mode": 384,
       "sha256": "2dd19c8f595bc85c93af2828c06a280ff17ffd30d04cb34f89a9b10e2bf146c2"
     },
     "trillionnium/crates/trnm-sqlite-io-boundary/src/tcp_frame_io.rs": {
       "bytes": 6943,
-      "mode": 420,
+      "mode": 384,
       "sha256": "2aa1d7ca5492eb3c0ce5dea5fc60ea3106af7ffd2a703d5576c0e8fbd2c6c6b6"
     }
   },

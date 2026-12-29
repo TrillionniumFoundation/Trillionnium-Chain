@@ -8,7 +8,7 @@ pub const PROFILE: &str = "aarch64-direct";
 #[rustfmt::skip]
 pub const TOOLCHAIN_COMMIT: &str = "62649f3b05e84ef1309837de52958ca6df8fb923";
 #[rustfmt::skip]
-pub const MANIFEST_SHA256: &str = "db6e8993668ae587513bf88fc31d4f00dd29393be447c7d5afa09466da3acce9";
+pub const MANIFEST_SHA256: &str = "8bb097c46d68719fe453a8d6eb57557efc365b09fd4f04879953e5b1aa4a5dda";
 #[rustfmt::skip]
 pub const ARCHIVE_SHA256: &str = "3e6ab9aad0f8598191f8943e2ec53f6fe774d683953a63d01aa89f0e2df840f6";
 #[rustfmt::skip]
@@ -16,17 +16,17 @@ pub const ARCHIVE_HEX_SHA256: &str = "b41d95b2a0cb1519b5cb7d3ea6a6fa650dc0caaff4
 #[rustfmt::skip]
 pub const SHARED_ACK_ARCHIVE_SHA256: &str = "7717be7c478820b0e0f443a353f88ad4dd263df85998d410597ea4163e3f8f43";
 #[rustfmt::skip]
-pub const SHARED_ACK_MANIFEST_SHA256: &str = "ab36b9f3313a7a027de6a0bf22cca2605bfc24a1b3675849d716c064aed63bad";
+pub const SHARED_ACK_MANIFEST_SHA256: &str = "e3ca3419b71c9550371956a0ce31392e0509bf554fcd7e13f51a5b38725de53c";
 #[rustfmt::skip]
 pub const SHARED_ACK_MANIFEST_PATH: &str = "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json";
-pub const MANIFEST_BYTES: usize = 79868;
+pub const MANIFEST_BYTES: usize = 89118;
 pub const ARCHIVE_BYTES: usize = 111390;
 pub const ARCHIVE_HEX_BYTES: usize = 225101;
 pub const OBJECT_COUNT: usize = 2;
 pub const SHARED_ACK_OBJECT_COUNT: usize = 6;
 pub const TOTAL_OBJECT_COUNT: usize = 8;
 pub const SHARED_ACK_ARCHIVE_BYTES: usize = 368938;
-pub const SHARED_ACK_MANIFEST_BYTES: usize = 81297;
+pub const SHARED_ACK_MANIFEST_BYTES: usize = 90547;
 #[rustfmt::skip]
 pub const EXPORTS: &[&str] = &[
     "trnm_worker_journal_append_log_borrowed_v1",
@@ -53,10 +53,27 @@ pub const SOURCES: &[(&str, usize, u32, &str)] = &[
     ("hia/platform/bench/main_build.py", 20825, 420, "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3"),
     ("hia/platform/build.py", 11808, 420, "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129"),
     ("hia/platform/elf_object_storage.py", 6237, 420, "7733dd43eb625a37b2d2f8d690637833f2808daf21a83bd9fcd746ccdf05b82f"),
+    ("hia/platform/executor_schedule_arm_source_v1/README.md", 5587, 420, "c522620a19777c1cbcb7af5e8fcf5af5b06a58bcdb6300d1ddb08adebd16c219"),
+    ("hia/platform/executor_schedule_arm_source_v1/publish.py", 45973, 420, "58084d20d9ff1d726fc6f5755964ee27cd38334525b156ceda784a6ec1a15bd2"),
+    ("hia/platform/executor_schedule_native_v1/README.md", 8617, 420, "d3def1b2f1dc298dd0c0425e29a40294f1f4fa6f2f3db8ef487078b25621c349"),
+    ("hia/platform/executor_schedule_native_v1/abi.h", 1848, 420, "9fc8ed5a87d6bdb61e87609046f32e0fd2a9a76341775b5ba51e506e3cacd16e"),
+    ("hia/platform/executor_schedule_native_v1/build.py", 11276, 420, "5be29925803ef4c512ea141a0db1017d581fc7023588985159d6d0d0bf4b197c"),
+    ("hia/platform/executor_schedule_native_v1/c_consumer.c", 5217, 420, "195c6998a0aed460924c3a067d185a5e1391260847e87c44920f7972c063ce27"),
+    ("hia/platform/executor_schedule_native_v1/publish.py", 11053, 420, "323b3f24113daae779862daf912dcf802f211678f54fa6ff628c7504d5e80da4"),
+    ("hia/platform/executor_schedule_native_v1/qualify.py", 37234, 420, "c7b1a5633cc7e5b00bf7e492cf2fd16bf1beda27e966bdbb07e070f3c179e375"),
+    ("hia/platform/executor_schedule_native_v1/rust_consumer.rs", 4853, 420, "ba5362dfe47b95a9b44103a6ae8d32938e2aba6bdf25e6b56cc6de770d010fdb"),
+    ("hia/platform/executor_schedule_source_v1/README.md", 4440, 420, "b75ecc7118fab7e57162ca108654fd0287e92b355e4abc66aef768c27f4a0a89"),
+    ("hia/platform/executor_schedule_source_v1/publish.py", 46279, 420, "b416f52ae4705c1af4b517cd79cfb34797d48e64438dde22187e69460cd8afbb"),
+    ("hia/platform/executor_schedule_source_v1/source-transition.json", 10282, 420, "36277b9ad5844eca7614ab4a362a065687a8c563a41c3f6c26a9f154b2342f2a"),
+    ("hia/platform/executor_schedule_source_v1/source_history.py", 9777, 420, "b2493e83320a1b8d8948fc54d98c8ffab4a2504b6bd301a473052a53f82c6faa"),
     ("hia/platform/mempool_durable_batch_v1/build.py", 3225, 420, "a5f3ef46b1b60f07367717db57c115e5de9af1a12405b038f05e769e1074f99a"),
     ("hia/platform/mempool_durable_node_v1/publish.py", 15663, 384, "3dacd9699632ba2d34b6b20dab2be6f5d906a6a53d7909d2d18933e196c4c3fb"),
     ("hia/platform/mempool_terminal_gc_v1/original_oracle.py", 8929, 384, "21b1ba07ec831404990fb94e520d3fe4a0d41fe382c85fa62961dbab2e17621c"),
     ("hia/platform/mempool_terminal_gc_v1/static_build.py", 6560, 420, "8541779f5a047d210f4b15c6aae1d7a77a2805fbbb183ea5558bc7db0c60f107"),
+    ("hia/platform/node_initialization_current_v1/install_publication.py", 113063, 384, "2ee7a6174a2d23ce2c8aa45456db2600c3d1cb2dda58446619d9ad07fb5d53f1"),
+    ("hia/platform/node_integrated_source_v1/publish.py", 20285, 384, "dbea6461387edd6dcc6692fc9dd8ac5b0ffaad9915f591272f79b38a6e42400b"),
+    ("hia/platform/node_integrated_source_v2/publish.py", 7847, 384, "615b50616a8c6031f4f8a089211d7c0ba5f19bf439b7ba662df98eb769a9753d"),
+    ("hia/platform/node_integrated_source_v4/publish.py", 18342, 420, "a2d24b89ad104bc0fd1417ae527b3e6d9c9de7da605fdc7ef8e424bdf575c078"),
     ("hia/platform/qualification_preflight.py", 1904, 420, "5e870ef20c2feb0eeb2408398172e6089b2143a9b5d1163326fea76e70d21c2a"),
     ("hia/platform/worker_clock/adapter_linux_x64.S", 1315, 420, "06b427128f928dbe11c28e55dac8aaafda0f1d6405bb81561444e5aae6922560"),
     ("hia/platform/worker_clock/authoring/generate_emitter.py", 3923, 420, "f66d61cf17c73c50e9139d90dc13ffebf76b9d0ec5f2a6619087e7e6813f6c50"),
@@ -219,6 +236,7 @@ pub const SOURCES: &[(&str, usize, u32, &str)] = &[
     ("hia/platform/worker_journal_read_aarch64_v1/verification.py", 10819, 420, "a4ae39b1868ba4a83a0ecd34e99ee0f804f6c83e19cb21e1617848c016da4791"),
     ("hia/platform/worker_journal_read_aarch64_v1/worker_journal_read.h", 4465, 420, "7e11d2317573f7f3944c166b63594ff94ccbcee57f0bc79802502735e4ba7da0"),
     ("hia/platform/worker_journal_write/contract.py", 10053, 420, "bfbd49c1213bb2042da3f0c4aa8f78f4f64265e7ae1063fb868d4e85bbe83d0e"),
+    ("hia/platform/worker_pipe_borrowed_v1/static_build.py", 8108, 420, "b32e42695d072a8e1de701bfd51379b6763dba9a2d02c6c7098854060737387a"),
     ("hia/platform/worker_pipe_drain/contract.py", 1932, 420, "6fe3f149e21ce9cbdedad38449bcc262b978933b4b961bbce900aa80f6800508"),
     ("hia/platform/worker_pipe_drain/original.py", 10116, 420, "63453085070c43689f91fc07c0a0a670aad619705ccda5c8c6b1db3c5b5ebc42"),
     ("hia/platform/worker_proc_arm_source_v1/CONTRACT.md", 9562, 420, "d5568f61af220b1fbaaf6584a034350e361fb446bcf9433c231ab5c3fc98e437"),
@@ -269,6 +287,8 @@ pub const SOURCES: &[(&str, usize, u32, &str)] = &[
     ("hia/platform/worker_task_lock_aarch64_v1/worker_task_lock.h", 2953, 420, "9f2f64e9c4bdaff456edf367ccdef0914f46060f2fd0fe601b8ffffb7b056c30"),
     ("hia/qualification/compiler-binding.json", 878, 420, "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636"),
     ("hia/src/codec/json_primitives.hepta", 8258, 420, "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"),
+    ("hia/src/executor/schedule.hepta", 122060, 420, "39d6e93c12288e86f134e059e116215f3ecf622ac82dc160c309a3ed69c591ed"),
+    ("hia/src/math/binary64.hepta", 21416, 420, "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"),
     ("hia/src/worker_agent/audit_metadata_normalize.hepta", 10356, 420, "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9"),
     ("hia/src/worker_agent/clock_millis.hepta", 9449, 420, "a5204defbf9afb01103e3f2912d177d3895a6ef0ac6b8e5f4f4f168a3396e168"),
     ("hia/src/worker_agent/journal_ack_record_encode.hepta", 38880, 420, "27a68948b567a3c5f1bc76f9950d9bc53d9c63ff35c9fb588e503a3496207eb1"),
@@ -280,9 +300,15 @@ pub const SOURCES: &[(&str, usize, u32, &str)] = &[
     ("hia/tests/__init__.py", 67, 420, "ee993341b42b684a9bdfb9df86302b0c52c39b7350aed8d10270c9106a804c30"),
     ("hia/tests/c_worker_proc_identity_callable.c", 5801, 420, "17ae57c2c04e449c2d2d081866785c47a63297ad8717754ba7d6e78fdb062304"),
     ("hia/tests/native_support.py", 11826, 420, "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"),
+    ("hia/tests/oracles/executor_original.rs", 10375, 420, "9812618fd5a16d1c97d5af01974628ae44f391a35836e49108f5e9b674b284a5"),
+    ("hia/tests/oracles/executor_original_sources.json", 1219, 420, "9371ed55f72dd17e1d26ebae598f683fc1d79402abac0e52721e0220caadbce3"),
     ("hia/tests/original_locked_graph.py", 6238, 420, "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"),
     ("hia/tests/rust_worker_proc_identity.rs", 2588, 420, "5c07a0a32c958fdef531ae405c9aa23c406a670cb8f63f9dbd83a44575ab95b6"),
     ("hia/tests/rust_worker_proc_identity_callable.rs", 4088, 420, "bd455dcf5f14a688585498ec4ef4be294a9d072acd62a1c92b05b36c038a6e00"),
+    ("hia/tests/test_executor_schedule.py", 34480, 420, "73ffe868a2a53c14428160d7ec65b22e5f663b3df9e6b1bb606416f489df1332"),
+    ("hia/tests/test_executor_schedule_arm_source_publication.py", 11050, 420, "342fee147ef0728d28c9308be8077201bae30456c50dae6f791bfac76eeeef7c"),
+    ("hia/tests/test_executor_schedule_native_publication.py", 7918, 420, "4dc77c2c012688de127b95254e1717453c0c558a71bbb4aacae32029449d1d88"),
+    ("hia/tests/test_executor_schedule_source_publication.py", 32102, 420, "1777b8a514c9ca4c8696235666ca20e31405b8ac93c87ad6d3f81056908c645e"),
     ("hia/tests/test_worker_audit_active_scope.py", 5519, 420, "1d016decedbcd8981b4a107fee495a359b958bab6f04da686500e6f0e46df3e3"),
     ("hia/tests/test_worker_audit_report.py", 7055, 420, "4d9842bb4295214567e5d54e19972b92bc6b223e65f64b85ce2649cb3e2dcf8a"),
     ("hia/tests/test_worker_audit_text.py", 5383, 420, "6935d3394f55b01f0559f611d0e894144dfa884a07e6fcae555404189c4201c2"),
@@ -319,6 +345,7 @@ pub const SOURCES: &[(&str, usize, u32, &str)] = &[
     ("hia/tools/generate_worker_clock_millis.py", 3596, 420, "a1607161feb67fe9e6fd720549978978eaa646fa67d07a481b657a2a0daa655e"),
     ("hia/tools/generate_worker_commitment_hash.py", 10071, 420, "8ab21223ad5c7ac1e15ecf252223f707685f242259ea11487991fdc4a651be0c"),
     ("hia/tools/ml_dsa_original.py", 16262, 420, "431f2db8c40a43e9fc66f2910438aba1e013d87f5ba0662ef680838f0571b992"),
+    ("hia/tools/qualify_executor_original.py", 19711, 420, "c5105a980de4338ee3293b661ab330e4e6bdca8c741af8514dac42a8554742d2"),
     ("hia/tools/toolchain.py", 14370, 420, "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"),
     ("rust-toolchain.toml", 86, 420, "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"),
     ("scripts/ci/project_boundary.py", 12796, 420, "e16f2f7de5f774417ab8832c867e340e7def58a4e4b04421eed6de713e03b85c"),
@@ -327,13 +354,21 @@ pub const SOURCES: &[(&str, usize, u32, &str)] = &[
     ("trillionnium/Cargo.toml", 2366, 420, "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"),
     ("trillionnium/crates/trnm-audit-events/Cargo.toml", 273, 420, "3b3ea395d825949d15125b2de9ebb3f3a1f737ea2fba1f6655123bfe0bc94b81"),
     ("trillionnium/crates/trnm-bench/Cargo.toml", 568, 420, "b3f083cc9dc160f20422a730947c3b0cf50862593389493293b4953e68cc1827"),
+    ("trillionnium/crates/trnm-bench/src/main.rs", 54819, 420, "2b86a40fe84f6082b09d50f820e0dffb264018aaf15b42e8b77830424aa8aeb3"),
     ("trillionnium/crates/trnm-checkpoint-store/Cargo.toml", 1076, 420, "be08a5d633f6f5be655738a4e1579fe31a135b50633ad15a4f02fa272aba936c"),
     ("trillionnium/crates/trnm-checkpoint-types/Cargo.toml", 331, 420, "fb881e814d9837952b0e291edbbb3bcfa498b8281e139321c556420cf313df15"),
     ("trillionnium/crates/trnm-control-plane/Cargo.toml", 333, 420, "680461e37dc91dfac8c9eff9a3e713922fc117f88e0291f0e7fdf4cc735a9adf"),
     ("trillionnium/crates/trnm-crypto-primitives/Cargo.toml", 1475, 420, "4fca192b152328f744bb7292ec53d5e6f37b9298d291e0d56b3c9d5c96fa5c8b"),
     ("trillionnium/crates/trnm-data-availability/Cargo.toml", 1623, 420, "3827a0f22f91d12c7c1b4143a1a4258e5a09c69f504c17108095685f65968c96"),
     ("trillionnium/crates/trnm-escrow-vault/Cargo.toml", 347, 420, "d7d15fe56bffccf5035e99702fbff36f19cde68adb978cddcb99cc81c909283e"),
-    ("trillionnium/crates/trnm-executor/Cargo.toml", 184, 420, "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3"),
+    ("trillionnium/crates/trnm-executor/Cargo.toml", 221, 420, "c32767124ddaf8701758bd6faf1e4716abbe677f98f19b2a7f337cb4dd67dba1"),
+    ("trillionnium/crates/trnm-executor/build.rs", 87, 420, "0800ad940a686fe03526d58dd50e5db57ee2f137eab5fb535470d54bdb2a46a6"),
+    ("trillionnium/crates/trnm-executor/build_schedule_native.rs", 10939, 420, "679ca9b89794b869cc3da44eab4f82fa326e07ceac5ba659bb96767089c44087"),
+    ("trillionnium/crates/trnm-executor/native/executor_schedule_selfhost.hex", 369100, 420, "280c07c138070542419c349f22d6e656a476b157b69d8c9d119e8666fa7048a8"),
+    ("trillionnium/crates/trnm-executor/native/executor_schedule_selfhost.manifest", 3886, 420, "e2faf880f34008114fbc0cbe61b2cde4152442a41e1b3f8dece1df5fc0dda5f3"),
+    ("trillionnium/crates/trnm-executor/src/lib.rs", 262053, 420, "76eae803d93de0ce1bc7a30633797c42d0cc8945e98ab0c5aedd49bc4714ccc2"),
+    ("trillionnium/crates/trnm-executor/src/schedule_native.rs", 17127, 420, "bcb11f7b64b184d02ed9f5ea11ddaa396f32046a3ffc3e5fd2b51e6eb50a090f"),
+    ("trillionnium/crates/trnm-executor/src/tests/hot_bucket_tests.rs", 23800, 420, "d43c54cd94a69d7906bf6c1669a5d82678e4346b5d104bfe4344a71a7210217b"),
     ("trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml", 827, 420, "980f113631642951d7ab0dfa0028ea7e8fbedd75de33179db382f881bc843e3b"),
     ("trillionnium/crates/trnm-governance-guard/Cargo.toml", 351, 420, "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf"),
     ("trillionnium/crates/trnm-mempool/Cargo.toml", 401, 420, "256c9292fb3d833e6ff33ef67f1e79a25b66324e519179ac7f9df457f08d8c49"),
@@ -351,6 +386,7 @@ pub const SOURCES: &[(&str, usize, u32, &str)] = &[
     ("trillionnium/crates/trnm-task-kernel/Cargo.toml", 563, 420, "91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738"),
     ("trillionnium/crates/trnm-transport/Cargo.toml", 696, 420, "405c72add7e079e07ee09f563d6176bf76bde6407e609459858534d043d24b00"),
     ("trillionnium/crates/trnm-types/Cargo.toml", 434, 420, "6d50da1b6f871cdcbab96ff60e07f80aad7cba09a307c176717097bc72b640e0"),
+    ("trillionnium/crates/trnm-types/src/lib.rs", 71974, 420, "02a267a189cec97bf421c2841368281d0491a246fccfb4df2c083c4edb7e7cc6"),
     ("trillionnium/crates/trnm-verification-profiles/Cargo.toml", 336, 420, "a834c59008c5f2ff6c131cba6ed73d7c7ef61ead7ad9eeb154eedae31dc21155"),
     ("trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml", 298, 420, "a3942387f7cb4271a23fb96861cde1502c653143026c43221c7bdc64b8ab85e2"),
     ("trillionnium/crates/trnm-worker-agent/Cargo.toml", 2496, 420, "ecf18c6748dfec82cabb02adbd688077bddc92cb17905c1d42264987763a2ded"),
@@ -377,10 +413,10 @@ pub const SOURCES: &[(&str, usize, u32, &str)] = &[
     ("trillionnium/crates/trnm-worker-task-state-boundary/clock_build.rs", 8230, 420, "91f8ea8d3dc482ac3b19ab98e1c32cbed35d3603a0fde4f8037394f666e31e63"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/clock_direct_build.rs", 9006, 420, "c5d91ca79bcb2f0546c716b51261709177c46fa935abdab7fffd5a1c814e8a53"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/log_append_aarch64_build.rs", 12242, 420, "ac3f49bcd52b607476d8d52cb16a29f7d9a02bb6592711c6e837748ca1e46b8f"),
-    ("trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_binding.rs", 49753, 420, "05afa6c5341210ff65d0fd1fe48fbe9726a2ca6b25c35d637fe2611516a4f859"),
+    ("trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_binding.rs", 54811, 420, "d3c603867064b57f03260471d8c3ac53aac76926fc5a4764a932c5e28da474e4"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_direct.hex", 745563, 420, "98d4f3ffae657b4aa02b7a50ed577113d81d944171700dedc4efd96433155b6d"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_sections.ld", 893, 420, "eec0ca9548584ab91b14a32f9c170ba42d634fcf7ecb67856ee0b67e7e25a2b9"),
-    ("trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json", 81297, 420, "ab36b9f3313a7a027de6a0bf22cca2605bfc24a1b3675849d716c064aed63bad"),
+    ("trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json", 90547, 420, "e3ca3419b71c9550371956a0ce31392e0509bf554fcd7e13f51a5b38725de53c"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/ack_append.rs", 9240, 420, "78ed03d0caaec217b5684c1c109d94c2d52b4cd5f8013245f8cbe5f49944c574"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/clock.rs", 6072, 420, "fdd55927fd7dceed97bfbff7b4d9e8327b92d6f7c524150845519d4757e22937"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs", 6206, 420, "bbe4320733698d7da6083c63bb40b79992b3d82cb112bdb13f81aad609f81261"),

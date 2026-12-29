@@ -1,9 +1,9 @@
 // Generated from the source-bound borrowed TCP frame build.
 pub const ARCHIVE_BYTES: u64 = 17184;
 pub const ARCHIVE_SHA256: &str = "85bf32e3a529b12377d4eee4718210b330649b659341cb18b4296ad23c712ea2";
-pub const MANIFEST_BYTES: u64 = 17664;
+pub const MANIFEST_BYTES: u64 = 18581;
 pub const MANIFEST_SHA256: &str =
-    "5b5ad596a26f2266630b614cb90c7b3f6c5a2b0b487afb2be5ae8ae066c4e810";
+    "073ad2d29093026c02419ddea4182514b5e606add5ab9cdc078a6df94d3fa2a1";
 pub const HEX_BYTES: u64 = 34369;
 pub const HEX_SHA256: &str = "d3921c8fa94580132a1433fd664364a2657f6c301dcbd6703abf0547a3a2c244";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
@@ -16,37 +16,37 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     (
         "hia/platform/tcp_frame_composition_v1/CONTRACT.md",
         2432,
-        420,
+        384,
         "8f5df3586d78f8b29ffadf1184d6c427edec68b806c81926a83fd08939ccc5d7",
     ),
     (
         "hia/platform/tcp_frame_composition_v1/linux_x64.S",
         933,
-        420,
+        384,
         "1279c96fb081c59edaee492ebf649bbbb275909d837a49eccbcb7ceee4daebbc",
     ),
     (
         "hia/platform/tcp_frame_composition_v1/static_build.py",
         8265,
-        420,
+        384,
         "450ab451f000bbbcbc8d495b2d94193b528cae3ece4a03fe89a0fde06ed5bdc4",
     ),
     (
         "hia/platform/tcp_frame_io_v1/CONTRACT.md",
         3844,
-        420,
+        384,
         "da52eb5568b723ede8a5e2f2c859e38fdd3e70df09012c5287101eb1c6d739aa",
     ),
     (
         "hia/platform/tcp_frame_io_v1/ingress-original-exact.rs",
         2395,
-        420,
+        384,
         "f8086a181a335b4c1b76ae9738d88b396367601a165150ed1378cfa3d6cc1275",
     ),
     (
         "hia/platform/tcp_frame_io_v1/step.hepta",
         13463,
-        420,
+        384,
         "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a",
     ),
     (
@@ -69,20 +69,20 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-pon-node/src/ingress.rs",
-        245128,
-        420,
-        "9f93c9c069019ef72a778bcdecc71562ccd75b1c9419dd4595c59210d7af09ef",
+        252182,
+        384,
+        "4f079dce7c4be987afd3dc17d70957fea0fd62b81e65f00ad864c1e37b8acc1f",
     ),
     (
         "trillionnium/crates/trnm-pon-node/src/ingress_tcp_frame_original.rs",
         2395,
-        420,
+        384,
         "f8086a181a335b4c1b76ae9738d88b396367601a165150ed1378cfa3d6cc1275",
     ),
     (
         "trillionnium/crates/trnm-pon-node/src/ingress_tcp_frame_tests.rs",
         9712,
-        420,
+        384,
         "5e6b669ca5a7d43195e674e75595f26438cb60220772ea5c1bd6c8cf697902d4",
     ),
     (
@@ -94,25 +94,25 @@ pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     (
         "trillionnium/crates/trnm-sqlite-io-boundary/build.rs",
         21389,
-        420,
+        384,
         "9deaf0b5d84716d0ea65b921c51dfe864d5ea07f7452d1758a375caf279d8a4f",
     ),
     (
         "trillionnium/crates/trnm-sqlite-io-boundary/build_tcp_frame.rs",
         4671,
-        420,
+        384,
         "fd35e12133deaaf035712246c88f87863d9569e77f990db6778cd5df4e5b429f",
     ),
     (
         "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs",
         5991,
-        420,
+        384,
         "2dd19c8f595bc85c93af2828c06a280ff17ffd30d04cb34f89a9b10e2bf146c2",
     ),
     (
         "trillionnium/crates/trnm-sqlite-io-boundary/src/tcp_frame_io.rs",
         6943,
-        420,
+        384,
         "2aa1d7ca5492eb3c0ce5dea5fc60ea3106af7ffd2a703d5576c0e8fbd2c6c6b6",
     ),
 ];

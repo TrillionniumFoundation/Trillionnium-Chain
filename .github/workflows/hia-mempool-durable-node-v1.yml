@@ -29,6 +29,11 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       RUSTUP_TOOLCHAIN: "1.95.0"
+      # Keep the original test checks and optimization; omit duplicated debug
+      # information and incremental caches from the complete test ELF inventory.
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
       LC_ALL: C
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -75,6 +80,14 @@ jobs:
         run: |
           set -euo pipefail
           evidence="$RUNNER_TEMP/durable-node-observations"
+          df -B1 "$RUNNER_TEMP" > "$evidence/disk-before.raw"
+          python3 -B - <<'PY_PROFILE' > "$evidence/build-storage-profile.json"
+          import json, os
+          names = ("CARGO_PROFILE_DEV_DEBUG", "CARGO_PROFILE_TEST_DEBUG", "CARGO_INCREMENTAL")
+          values = {name: os.environ[name] for name in names}
+          assert all(value == "0" for value in values.values())
+          print(json.dumps({"schema": "trnm.node-ci-storage-profile.v1", "environment": values}, sort_keys=True))
+          PY_PROFILE
           set +e
           python3 -B -m hia.platform.mempool_durable_node_v1.qualify \
             --output "$evidence/qualification" \
@@ -82,6 +95,10 @@ jobs:
             --full-suite-timeout-seconds 7200 \
             --skip-standalone > "$evidence/qualification.stdout.raw" 2> "$evidence/qualification.stderr.raw"
           result=$?
+          df -B1 "$RUNNER_TEMP" > "$evidence/disk-after.raw" 2> "$evidence/disk-after.stderr.raw"
+          du -x --block-size=1 --max-depth=2 "$RUNNER_TEMP/durable-node-target" \
+            > "$evidence/target-disk-after.raw" 2> "$evidence/target-disk-after.stderr.raw"
+          printf '%s\n' "$?" > "$evidence/target-disk-after.exit-code"
           set -e
           printf '%s\n' "$result" > "$evidence/qualification.exit-code"
           cat "$evidence/qualification.stdout.raw" "$evidence/qualification.stderr.raw"

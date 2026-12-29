@@ -194,11 +194,26 @@ _MEMPOOL_DURABLE_TEST_WITNESSES = {
 }
 
 
+# Finite ordinary Executor callers and bound artifacts; native ownership stays in HIA.
+_EXECUTOR_SCHEDULE_TEST_WITNESSES = {
+    "executor/schedule": frozenset({
+        "trillionnium/crates/trnm-executor/Cargo.toml",
+        "trillionnium/crates/trnm-executor/build.rs",
+        "trillionnium/crates/trnm-executor/build_schedule_native.rs",
+        "trillionnium/crates/trnm-executor/src/lib.rs",
+        "trillionnium/crates/trnm-executor/src/schedule_native.rs",
+        "trillionnium/crates/trnm-executor/native/executor_schedule_selfhost.manifest",
+        "trillionnium/crates/trnm-executor/native/executor_schedule_selfhost.hex",
+    }),
+}
+
+
 def external_test_witnesses(records):
     """Validate exact owner-bound caller authorities, never native-source exemptions."""
     present = {row["id"] for row in records}
     authorities = {**_NODE_TEST_WITNESSES, **_WORKER_PROCESS_IO_TEST_WITNESSES,
-                   **_MEMPOOL_DURABLE_TEST_WITNESSES, **_WORKER_PROC_IDENTITY_TEST_WITNESSES}
+                   **_MEMPOOL_DURABLE_TEST_WITNESSES, **_WORKER_PROC_IDENTITY_TEST_WITNESSES,
+                   **_EXECUTOR_SCHEDULE_TEST_WITNESSES}
     expected = {(owner, path) for owner, paths in authorities.items()
                 if owner in present for path in paths}
     observed = set()

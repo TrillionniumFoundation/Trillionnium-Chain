@@ -22210,3 +22210,74 @@ The committed V61 graph separately records the one new empty Worker feature,
 its workspace-all activation and the unchanged fuzz dependency graphs. Actual
 ARM publication, extended composition and exact committed gates supply their
 own subsequent qualification observations.
+
+
+### Ordinary executor scheduling: explicit Selfhost caller integration (2026-12-28)
+
+The `hia-schedule-native` Cargo feature together with
+`TRNM_EXECUTOR_SCHEDULE_PROFILE=selfhost` selects the HIA implementation of
+`detect_conflict`, `build_parallel_groups_profile_with_strategy` and
+`auto_adaptive_decision`. The ordinary adapter frames the original transaction
+input, invokes the static native entry, validates its complete output and
+clones the original transactions by their returned indices. Duplicate IDs and
+opaque payload identity are preserved. Original typed version guards and the
+environment-read order remain at the public boundary.
+
+The native entry implements all seven strategies plus conflict and adaptive
+decisions. Checked input, output and scratch spans have distinct refusal
+statuses and retain the maximum-reader dependency repair. The loader binds
+31 literal sources, the fixed selfhost compiler and the 184550-byte archive
+`0cb2c1c91da8ea8dedb15f6cc1800ef4e2a656880fac3ebda4e77da78a627c2b`.
+The actual archive has one exported entry, zero undefined imports and zero
+relocations. A selected failure is a refusal, without a Rust scheduling fallback.
+
+The retained qualification executes 5319 C cases and 5319 Rust cases, 47 C++
+cases and 18 actual build-script controls. Its 5282 original comparisons
+separate 5074 exact results, 181 explicit maximum-reader repairs and 27 raw
+native version refusals corresponding to original Rust panics. The 131
+original unsafe grouping observations are retained. The ordinary adapter
+preserves the original Rust version-guard panic before FFI. Default Executor
+tests (262), selected Executor tests (265), ordinary Bench tests (15) and all
+three strict Clippy commands passed on the recorded source interval. The
+historical reference uses 600 real Git files from the unchanged 30-member
+workspace at `350b9d52cbe33ebdfe728065b0b261e37e7850a3`.
+
+Current source integration starts at the actual committed V61 parent. The
+private historical source view reverses exactly the Executor manifest and
+library changes and verifies that the three new Rust files are absent there.
+It preserves the existing Worker source transition. Affected native carriers
+are emitted from the current source with complete upstream input records.
+V62 separately captures eight locked workspace/fuzz Cargo graphs, the empty
+Executor feature and its single custom-build target.
+
+The finite migration boundary registers five ordinary Rust inputs and two
+bound native artifact files under `executor/schedule`; the native source is
+`hia/src/executor/schedule.hepta`. Source admission, selected ordinary execution
+and architecture-specific observations have distinct recorded results in the
+[qualification evidence](../../hia/qualification/executor-schedule-native-20261228/README.md).
+The [dedicated CI workflow](../../.github/workflows/hia-executor-schedule-native-v1.yml)
+reproduces the compiler and executes the original differential, ordinary
+Executor and Bench suite while retaining the actual selected test images.
+The frozen package retirement inventory retains its existing authority.
+
+### Node ingress admission ownership (2026-12-28)
+
+Completed ordinary dispatches release their work reservation before writing the
+response. Authenticated dispatches first finish their durable replay record,
+then release the active-request guard and reservation before exposing the
+response. Failed active-key acquisition now constructs a guard lazily, keeping
+the original owner's key registered until that owner releases it.
+
+Three focused Rust regressions cover a blocked response writer, response
+errors and unwinding, and repeated acquisition while another guard owns the
+key. Two actual previous-code substitutions fail those controls. On the
+recorded repair source, the original transport admission tests pass 6/6,
+authenticated Node tests report 204 passed with 3 existing ignored tests,
+and the original native-node integration target reports 31 passed with
+1 existing ignored test. Strict all-targets Node Clippy and workspace
+formatting also pass. The full Node qualification remains a separate
+recorded gate on the final integrated publication.
+
+The Node qualification parser records both successful and failed Rust test
+summaries. Its retained replay of the earlier failed full run now includes
+the failing integration target and preserves that original failure record.

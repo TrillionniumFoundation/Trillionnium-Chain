@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from hia.platform.mempool_durable_node_v1 import publish
+from hia.platform.mempool_durable_node_v1 import publish, qualify
 
 
 class DurableNodePublication(unittest.TestCase):
@@ -98,6 +98,51 @@ class DurableNodePublication(unittest.TestCase):
             publish.install_files(root, files, baseline)
             self.assertEqual(publish.previous_files(root, files), files)
             self.assertEqual({path.stat().st_mode & 0o777 for path in root.iterdir()}, {0o644})
+
+
+class RustObservationSummaries(unittest.TestCase):
+    def test_failed_and_successful_targets_are_both_counted(self):
+        raw = (
+            b"test first::ok ... ok\n"
+            b"test first::ignored ... ignored\n"
+            b"test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 2 filtered out; finished in 0.00s\n"
+            b"test second::bad ... FAILED\n"
+            b"test second::ok ... ok\n"
+            b"test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s\n"
+        )
+        totals, names, passed = qualify.rust_observations(raw)
+        self.assertEqual(totals, {
+            "passed": 2, "failed": 1, "ignored": 1, "measured": 0,
+            "filtered": 5, "summary_count": 2, "named_test_count": 4,
+        })
+        self.assertEqual(names, ["first::ok", "first::ignored", "second::bad", "second::ok"])
+        self.assertEqual(passed, ["first::ok", "second::ok"])
+
+    def test_failed_target_is_counted_without_any_success_summary(self):
+        raw = (
+            b"test target::bad ... FAILED\n"
+            b"test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s\n"
+        )
+        totals, names, passed = qualify.rust_observations(raw)
+        self.assertEqual(totals, {
+            "passed": 0, "failed": 1, "ignored": 0, "measured": 0,
+            "filtered": 9, "summary_count": 1, "named_test_count": 1,
+        })
+        self.assertEqual(names, ["target::bad"])
+        self.assertEqual(passed, [])
+
+    def test_missing_summary_does_not_invent_a_result(self):
+        raw = (
+            b"test target::interrupted ... \n"
+            b"error: process did not exit successfully (signal: 11)\n"
+        )
+        totals, names, passed = qualify.rust_observations(raw)
+        self.assertEqual(totals, {
+            "passed": 0, "failed": 0, "ignored": 0, "measured": 0,
+            "filtered": 0, "summary_count": 0, "named_test_count": 1,
+        })
+        self.assertEqual(names, ["target::interrupted"])
+        self.assertEqual(passed, [])
 
 
 if __name__ == "__main__":

@@ -14,24 +14,24 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/alex/chain-hia-worker-proc-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
       "record": {
-        "bytes": 751,
+        "bytes": 867,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-00.json",
-        "sha256": "86e48c7084785464b8b00f93367989dcb211ade0d2411a2cc26ae301f05cdd47"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-00.json",
+        "sha256": "1f26aa6bf294e81e6fd781485acab2a2be1e01123c3d77fa0df4f551472ba852"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-00.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-00.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 41,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-00.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-00.stdout.raw",
         "sha256": "5fb4f3497f0e7c05a15064dda1f4d8c90369da070cb70bab040b7b9099c6780b"
       }
     },
@@ -44,24 +44,24 @@
         "--porcelain=v1",
         "--untracked-files=no"
       ],
-      "cwd": "/home/alex/chain-hia-worker-proc-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
       "record": {
-        "bytes": 785,
+        "bytes": 901,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-01.json",
-        "sha256": "72b3ea3ca5e4c6fadf04fadc9c48c8159dd70510c32d200aed9cda1744bb6b48"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-01.json",
+        "sha256": "959b7762d0c441f83b5049603d48acb13a441fd6def5d1a8a2e7119badbe4ac9"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-01.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-01.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-01.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-01.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -69,30 +69,30 @@
       "argv": [
         "/proc/self/fd/4"
       ],
-      "cwd": "/home/alex/chain-hia-worker-proc-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
       "record": {
-        "bytes": 950,
+        "bytes": 1096,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-02.json",
-        "sha256": "3bb273170b04a984694641b9b8ff59436d64a89288e3451a7bb439aaea827043"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-02.json",
+        "sha256": "e5a7965fcdf5c5625d28fd5f0b5e3e94825d44c6cf31f44ba6905e7efd95648d"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-02.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-02.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdin": {
         "bytes": 19691,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-02.stdin.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-02.stdin.raw",
         "sha256": "55b621ff2fc05535e35aa4bd8f7290af8b144b4124c1b362317218a5f3362753"
       },
       "stdout": {
         "bytes": 18168,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-02.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-02.stdout.raw",
         "sha256": "cc888f50493286367eefc7cc857a515c059fe18a092ca53243f839b590aa6e45"
       }
     },
@@ -101,27 +101,27 @@
         "/usr/bin/x86_64-linux-gnu-objcopy",
         "--redefine-sym",
         "f0=trnm_worker_pipe_step_hia_v1",
-        "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/worker-pipe-step-original.o",
-        "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/worker-pipe-step.o"
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/worker-pipe-step-original.o",
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/worker-pipe-step.o"
       ],
-      "cwd": "/home/alex/chain-hia-worker-proc-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
       "record": {
-        "bytes": 1016,
+        "bytes": 1192,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-03.json",
-        "sha256": "df8dd07e0183b3cf398a13bd44d3e9f8c7c51459751ec24f2dea7b4301750a72"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-03.json",
+        "sha256": "b668f03c0273e26cfb8e5afd9e98d82ce79706b7640aec2f6c1cd33df2488a12"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-03.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-03.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-03.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-03.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -130,27 +130,27 @@
         "/usr/bin/x86_64-linux-gnu-as",
         "--64",
         "-o",
-        "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/worker-pipe-transport.o",
-        "/home/alex/chain-hia-worker-proc-6e614e15bc40-20261228/hia/platform/worker_pipe_borrowed_v1/linux_x64.S"
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/worker-pipe-transport.o",
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source/hia/platform/worker_pipe_borrowed_v1/linux_x64.S"
       ],
-      "cwd": "/home/alex/chain-hia-worker-proc-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
       "record": {
-        "bytes": 951,
+        "bytes": 1153,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-04.json",
-        "sha256": "c3cd4f5b4e117a7c507e9d876e4c9984c63841da6409d99ebc840787aff4e9ea"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-04.json",
+        "sha256": "607eaada7ca85f9bf12f3a1c0e9f63ea3b20cb2ef19889a4af1ef0602f6906e8"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-04.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-04.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-04.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-04.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -158,26 +158,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-readelf",
         "-rW",
-        "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/worker-pipe-step.o"
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/worker-pipe-step.o"
       ],
-      "cwd": "/home/alex/chain-hia-worker-proc-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
       "record": {
-        "bytes": 830,
+        "bytes": 976,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-05.json",
-        "sha256": "bf8bf6afd86d80fcc1ae8754cdcaf35aabb8b52254c1889ccafa837b5f193a97"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-05.json",
+        "sha256": "184a85829251c32ee6e37739dbefc22165627cc5fd18dbd38c815007dca68b30"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-05.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-05.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 40,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-05.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-05.stdout.raw",
         "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
       }
     },
@@ -185,26 +185,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-readelf",
         "-rW",
-        "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/worker-pipe-transport.o"
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/worker-pipe-transport.o"
       ],
-      "cwd": "/home/alex/chain-hia-worker-proc-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
       "record": {
-        "bytes": 835,
+        "bytes": 981,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-06.json",
-        "sha256": "b2444c850a3c1499547eb026683f1714674888a394d82015601e014a93e3d037"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-06.json",
+        "sha256": "09e7e02844ed8dc1b010dacff50d63229af3f9700c6df9634cde9e01609d696c"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-06.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-06.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 40,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-06.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-06.stdout.raw",
         "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
       }
     },
@@ -212,28 +212,28 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "crsD",
-        "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/libtrnm_worker_pipe_borrowed.a",
-        "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/worker-pipe-step.o",
-        "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/worker-pipe-transport.o"
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/libtrnm_worker_pipe_borrowed.a",
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/worker-pipe-step.o",
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/worker-pipe-transport.o"
       ],
-      "cwd": "/home/alex/chain-hia-worker-proc-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
       "record": {
-        "bytes": 1098,
+        "bytes": 1304,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-07.json",
-        "sha256": "7bde5f3bdc1d16ff3da37a5477518a4c3cc4d3899cb0a1fc6f748e0199e98155"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-07.json",
+        "sha256": "a14caa1bbdafaceafb8493d397b1c647656a35e4e1ba81db83ef15090068cc9c"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-07.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-07.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-07.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-07.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -241,26 +241,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "t",
-        "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/libtrnm_worker_pipe_borrowed.a"
+        "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/libtrnm_worker_pipe_borrowed.a"
       ],
-      "cwd": "/home/alex/chain-hia-worker-proc-6e614e15bc40-20261228",
+      "cwd": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/prior-source",
       "record": {
-        "bytes": 835,
+        "bytes": 981,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-08.json",
-        "sha256": "61539757ae03c0b51bb1072f5b3192907dd4055706ea3e7c345c1ebe06a91705"
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-08.json",
+        "sha256": "eca143e713d7504672cd81dddcf2413243de0054c03e590e523490f8840fd1ad"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-08.stderr.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-08.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 43,
         "mode": 420,
-        "path": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/command-08.stdout.raw",
+        "path": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/command-08.stdout.raw",
         "sha256": "dd65cbade3eb96cfc8505a30f0cb8ce6412970486a96d173b8e709614d0429a3"
       }
     }
@@ -310,7 +310,7 @@
     "kind": "object",
     "object_sha256": "cc888f50493286367eefc7cc857a515c059fe18a092ca53243f839b590aa6e45",
     "ok": true,
-    "output": "/home/alex/chain-hia-worker-proc-6e614e15bc40-build-20261228/worker-proc-publication-r5/physical/pipe/worker-pipe-step-original.o",
+    "output": "/home/alex/chain-hia-executor-6e614e15bc40-build-20261228/worker18-executor-publication-r5/native/retained-production/physical/pipe/worker-pipe-step-original.o",
     "output_profile_selection": "selfhost_elf",
     "schema": "trnm.hia.selfhost-build.v1",
     "status": "native_emitted_not_executed"

@@ -1,9 +1,9 @@
 // Generated from the source-bound live Worker collector build.
 pub const ARCHIVE_BYTES: u64 = 11216;
 pub const ARCHIVE_SHA256: &str = "0afc6898a76e387f9f61daa1612ea02e17b06a14cd1f2940c08f7776c57902b6";
-pub const MANIFEST_BYTES: u64 = 15669;
+pub const MANIFEST_BYTES: u64 = 17110;
 pub const MANIFEST_SHA256: &str =
-    "6d2a782a3f7d64622b2d250de2ccaa13ced8b28b162bd0f9ae92b13456c78138";
+    "81de33ea637cdf79937bc966d97df8de7abd31f2e1e4017918aff876898ab765";
 pub const HEX_BYTES: u64 = 22433;
 pub const HEX_SHA256: &str = "6c2b5c2c67fbcaf5aa61b1cbb9455f8500d86919f33dfc8c04d438b5344dc5da";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[

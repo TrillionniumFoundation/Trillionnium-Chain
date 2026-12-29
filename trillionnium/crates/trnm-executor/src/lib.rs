@@ -1,5 +1,14 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
+#[cfg(any(not(feature = "hia-schedule-native"), test))]
+use std::collections::HashSet;
 use trnm_types::{ObjectRef, Tx};
+
+#[cfg(feature = "hia-schedule-native")]
+mod schedule_native;
+#[cfg(feature = "hia-schedule-native")]
+pub use schedule_native::{
+    auto_adaptive_decision, build_parallel_groups_profile_with_strategy, detect_conflict,
+};
 
 #[cfg(test)]
 #[path = "tests/hot_bucket_tests.rs"]
@@ -395,6 +404,7 @@ pub struct AutoAdaptiveDecision {
     pub min_expected_gain_score: f64,
 }
 
+#[cfg(not(feature = "hia-schedule-native"))]
 pub fn detect_conflict(a: &Tx, b: &Tx) -> bool {
     assert_tx_access_domain_versions_are_consistent(a);
     assert_tx_access_domain_versions_are_consistent(b);
@@ -428,6 +438,7 @@ pub fn detect_conflict(a: &Tx, b: &Tx) -> bool {
 }
 
 #[inline]
+#[cfg(any(not(feature = "hia-schedule-native"), test))]
 fn access_key(obj: &ObjectRef) -> u64 {
     // Conflict grouping stays object-scoped, not version-scoped: different
     // versions of the same logical object must serialize through the same
@@ -436,6 +447,7 @@ fn access_key(obj: &ObjectRef) -> u64 {
 }
 
 #[inline]
+#[cfg(any(not(feature = "hia-schedule-native"), test))]
 fn dedup_access_keys(objs: &[ObjectRef]) -> Vec<u64> {
     debug_assert!(
         access_domain_versions_are_consistent(objs),
@@ -466,6 +478,7 @@ fn dedup_access_keys(objs: &[ObjectRef]) -> Vec<u64> {
 }
 
 #[inline]
+#[cfg(any(not(feature = "hia-schedule-native"), test))]
 fn dedup_access_keys_no_version(objs: &[ObjectRef]) -> Vec<u64> {
     if objs.len() <= 8 {
         let mut out: Vec<u64> = Vec::with_capacity(objs.len());
@@ -490,6 +503,7 @@ fn dedup_access_keys_no_version(objs: &[ObjectRef]) -> Vec<u64> {
 }
 
 #[inline]
+#[cfg(any(not(feature = "hia-schedule-native"), test))]
 fn extend_unique_access_keys(dst: &mut Vec<u64>, objs: &[ObjectRef]) {
     debug_assert!(
         access_domain_versions_are_consistent(objs),
@@ -656,6 +670,7 @@ fn assert_tx_access_domain_versions_are_consistent_batch(txs: &[Tx]) {
     }
 }
 
+#[cfg(not(feature = "hia-schedule-native"))]
 fn intersects(x: &[ObjectRef], y: &[ObjectRef]) -> bool {
     if x.is_empty() || y.is_empty() {
         return false;
@@ -744,6 +759,7 @@ fn intersects(x: &[ObjectRef], y: &[ObjectRef]) -> bool {
 }
 
 #[inline]
+#[cfg(any(not(feature = "hia-schedule-native"), test))]
 fn vec_hashset_intersects(a: &[u64], b: &HashSet<u64>) -> bool {
     if a.is_empty() || b.is_empty() {
         return false;
@@ -803,6 +819,7 @@ pub fn build_parallel_groups(txs: &[Tx]) -> Vec<Vec<Tx>> {
 }
 
 #[inline]
+#[cfg(any(not(feature = "hia-schedule-native"), test))]
 fn read_domain_only_keys(read_set: &[ObjectRef], write_keys: &[u64]) -> Vec<u64> {
     let keys = dedup_access_keys(read_set);
     if keys.is_empty() || write_keys.is_empty() {
@@ -825,6 +842,7 @@ fn read_domain_only_keys(read_set: &[ObjectRef], write_keys: &[u64]) -> Vec<u64>
 }
 
 #[inline]
+#[cfg(any(not(feature = "hia-schedule-native"), test))]
 fn tx_access_domain_keys(tx: &Tx) -> Vec<u64> {
     // Fail-closed at the helper boundary as well: internal callers should not be
     // able to derive a canonical execution-domain keyset from a tx that mixes the
@@ -845,6 +863,7 @@ fn tx_access_domain_keys(tx: &Tx) -> Vec<u64> {
     keys
 }
 
+#[cfg(any(not(feature = "hia-schedule-native"), test))]
 pub(crate) fn primary_access_domain_key(tx: &Tx) -> Option<u64> {
     // Fail-closed if a tx carries mixed read/write footprints for the same object id
     // with mismatched versions.
@@ -858,6 +877,7 @@ pub(crate) fn primary_access_domain_key(tx: &Tx) -> Option<u64> {
     read_domain_only_keys(&tx.read_set, &[]).into_iter().min()
 }
 
+#[cfg(any(not(feature = "hia-schedule-native"), test))]
 fn hot_object_share(txs: &[Tx]) -> f64 {
     let mut counts: HashMap<u64, usize> = HashMap::new();
     let mut total = 0usize;
@@ -883,6 +903,7 @@ pub fn build_parallel_groups_profile(txs: &[Tx]) -> (Vec<Vec<Tx>>, GroupingProfi
     build_parallel_groups_profile_with_strategy(txs, GroupingStrategy::Original)
 }
 
+#[cfg(not(feature = "hia-schedule-native"))]
 pub fn build_parallel_groups_profile_with_strategy(
     txs: &[Tx],
     strategy: GroupingStrategy,
@@ -1057,6 +1078,7 @@ pub fn build_parallel_groups_profile_with_strategy(
     )
 }
 
+#[cfg(not(feature = "hia-schedule-native"))]
 fn build_parallel_groups_aggressive_profile(
     original_txs: &[Tx],
     ordered: Vec<Tx>,
@@ -1318,6 +1340,7 @@ fn build_parallel_groups_aggressive_profile(
 }
 
 #[inline]
+#[cfg(any(not(feature = "hia-schedule-native"), test))]
 fn access_map_capacity_hint(txs: &[Tx]) -> usize {
     const MIN_CAP: usize = 64;
     const MAX_CAP: usize = 1 << 20;
@@ -1657,6 +1680,7 @@ fn auto_adaptive_sample_len(batch_len: usize) -> usize {
     batch_len.min(configured)
 }
 
+#[cfg(not(feature = "hia-schedule-native"))]
 pub fn auto_adaptive_decision(txs: &[Tx]) -> AutoAdaptiveDecision {
     assert_tx_access_domain_versions_are_consistent_batch(txs);
     let threshold = auto_hot_streak_threshold();
@@ -1792,6 +1816,7 @@ pub fn auto_adaptive_decision(txs: &[Tx]) -> AutoAdaptiveDecision {
     }
 }
 
+#[cfg(any(not(feature = "hia-schedule-native"), test))]
 fn hot_bucket_keys(tx: &Tx) -> (u64, u64) {
     // Fail closed before deriving scheduler hotspot buckets: mixed read/write
     // footprints for the same object id must not silently collapse across
@@ -1906,6 +1931,7 @@ fn hot_bucket_keys(tx: &Tx) -> (u64, u64) {
     (primary, secondary)
 }
 
+#[cfg(any(not(feature = "hia-schedule-native"), test))]
 fn hot_bucket_hint(tx: &Tx, buckets_n: usize) -> usize {
     assert!(
         combined_access_domain_versions_are_consistent(&tx.read_set, &tx.write_set),
@@ -1956,6 +1982,7 @@ fn hot_bucket_hint(tx: &Tx, buckets_n: usize) -> usize {
     }
 }
 
+#[cfg(any(not(feature = "hia-schedule-native"), test))]
 fn reorder_for_strategy(txs: &mut [Tx], strategy: GroupingStrategy) {
     match strategy {
         GroupingStrategy::Original => {}

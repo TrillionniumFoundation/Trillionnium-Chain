@@ -1,9 +1,9 @@
 // Generated from the source-bound borrowed Worker waitid build.
 pub const ARCHIVE_BYTES: u64 = 11368;
 pub const ARCHIVE_SHA256: &str = "f5624e6f863a1a2c0abae340ff845ff7e36732b8ff58e8c7510d1a484e431bc9";
-pub const MANIFEST_BYTES: u64 = 18846;
+pub const MANIFEST_BYTES: u64 = 20781;
 pub const MANIFEST_SHA256: &str =
-    "ecdcb0fb75932dd43f86aa3b23e3a080f28d13161a394d4d26c2119cf6acdc03";
+    "15518afa5d099ef36e470e619532fe68370861ffd6f5b66040f28db56d6a8ed8";
 pub const HEX_BYTES: u64 = 22737;
 pub const HEX_SHA256: &str = "4ac854b8848541a198e859bbd6d425ddcbce5e103fea32633b6c48ed4a48c45e";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[

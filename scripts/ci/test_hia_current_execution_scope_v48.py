@@ -101,7 +101,8 @@ class ActualSourceScope(unittest.TestCase):
         updates = transition["updates"]
         self.assertEqual(set(updates), {"cargo_authority_sha256", "source_sha256"})
         self.assertEqual(set(updates["cargo_authority_sha256"]),
-                         {"trillionnium/Cargo.lock", "trillionnium/crates/trnm-pon-node/Cargo.toml"})
+                         {"trillionnium/Cargo.lock", "trillionnium/Cargo.toml",
+                          "trillionnium/crates/trnm-pon-node/Cargo.toml"})
         self.assertEqual(set(updates["source_sha256"]), {"hia/components.json"})
         for group, rows in updates.items():
             self.assertEqual(set(current[group]), set(historical[group]))
@@ -124,8 +125,9 @@ class ActualSourceScope(unittest.TestCase):
 
     def test_current_source_transition_refuses_unknown_or_unbound_authority(self):
         historical = scope.document()
-        with patch.object(scope, "CURRENT_SOURCE_TRANSITION", scope.PREVIOUS_SOURCE_TRANSITION):
-            with self.assertRaises(ValueError):
+        for previous in (scope.PREVIOUS_SOURCE_TRANSITION,
+                         scope.PREVIOUS_SOURCE_TRANSITION_V48_2):
+            with patch.object(scope, "CURRENT_SOURCE_TRANSITION", previous), self.assertRaises(ValueError):
                 scope.current_source_authority(historical)
         original = scope.CURRENT_SOURCE_TRANSITION
         path = "trillionnium/crates/trnm-pon-node/Cargo.toml"
@@ -145,7 +147,7 @@ class ActualSourceScope(unittest.TestCase):
             changed["updates"]["cargo_authority_sha256"][path][key] = value
             cases.append(changed)
         changed = copy.deepcopy(original)
-        changed["updates"]["cargo_authority_sha256"]["trillionnium/Cargo.toml"] = (
+        changed["updates"]["cargo_authority_sha256"]["trillionnium/crates/trnm-types/Cargo.toml"] = (
             changed["updates"]["cargo_authority_sha256"][path])
         cases.append(changed)
         changed = copy.deepcopy(original)
@@ -154,6 +156,47 @@ class ActualSourceScope(unittest.TestCase):
         for value in cases:
             with patch.object(scope, "CURRENT_SOURCE_TRANSITION", value), self.assertRaises(ValueError):
                 scope.current_source_authority(historical)
+
+    def test_v48_3_preserves_both_prior_transitions_and_refuses_rehashed_history(self):
+        historical = scope.document()
+        previous = scope.PREVIOUS_SOURCE_TRANSITION_V48_2
+        def digest(value):
+            return hashlib.sha256(json.dumps(
+                value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        self.assertEqual(previous["prior_transition_sha256"], digest(scope.PREVIOUS_SOURCE_TRANSITION))
+        self.assertEqual(digest(previous), scope.PREVIOUS_SOURCE_TRANSITION_V48_2_SHA256)
+        self.assertEqual(scope.CURRENT_SOURCE_TRANSITION["prior_transition_sha256"], digest(previous))
+        changed = copy.deepcopy(previous)
+        changed["updates"]["cargo_authority_sha256"]["trillionnium/Cargo.lock"]["current"]["bytes"] += 1
+        successor = copy.deepcopy(scope.CURRENT_SOURCE_TRANSITION)
+        successor["prior_transition_sha256"] = digest(changed)
+        with patch.object(scope, "PREVIOUS_SOURCE_TRANSITION_V48_2", changed), \
+                patch.object(scope, "CURRENT_SOURCE_TRANSITION", successor), self.assertRaises(ValueError):
+            scope.current_source_authority(historical)
+        changed_first = copy.deepcopy(scope.PREVIOUS_SOURCE_TRANSITION)
+        changed_first["reviewed_predecessor"] = "0" * 40
+        with patch.object(scope, "PREVIOUS_SOURCE_TRANSITION", changed_first), self.assertRaises(ValueError):
+            scope.current_source_authority(historical)
+
+    def test_v48_3_refuses_each_stale_cargo_identity_in_the_actual_source_interval(self):
+        historical = scope.document()
+        for name, row in scope.CURRENT_SOURCE_TRANSITION["updates"]["cargo_authority_sha256"].items():
+            candidates = [row["previous"]]
+            prior = scope.PREVIOUS_SOURCE_TRANSITION_V48_2["updates"]["cargo_authority_sha256"].get(name)
+            if prior is not None:
+                candidates.append(prior["current"])
+            for stale in candidates:
+                source = source_fixture()
+                source["sources"][name] = stale
+                with self.subTest(path=name, stale=stale), self.assertRaisesRegex(ValueError, "source interval"):
+                    scope.capture(source)
+        value = scope.declared_scope()
+        value["current_source_transition"] = copy.deepcopy(scope.PREVIOUS_SOURCE_TRANSITION_V48_2)
+        for group, rows in scope.PREVIOUS_SOURCE_TRANSITION_V48_2["updates"].items():
+            value[group] = dict(historical[group])
+            value[group].update({name: row["current"] for name, row in rows.items()})
+        with self.assertRaises(ValueError):
+            scope.admit(value)
 
     def test_all_current_entrypoints_and_plain_profile_helpers_are_source_bound(self):
         value = scope.declared_scope()

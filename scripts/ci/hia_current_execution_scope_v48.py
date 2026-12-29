@@ -47,7 +47,7 @@ PREVIOUS_SOURCE_TRANSITION = {
 
 # V48.2 admits only the reviewed combined lock/Node declarations; V48.1 and
 # historical native results do not qualify this new source interval.
-CURRENT_SOURCE_TRANSITION = {'schema': 'trnm.generation-current-source-transition.v48.2',
+PREVIOUS_SOURCE_TRANSITION_V48_2 = {'schema': 'trnm.generation-current-source-transition.v48.2',
  'reviewed_predecessor': '0d688de9eac96a1a43cc4fa487612199d4ce5d45',
  'historical_authority_sha256': '8b1d8c5ad16e496daecba1289eb369678a6648e04c69b6597ad977edcf437509',
  'prior_transition_sha256': 'e9b54ab23ee1597854a73360aaa6e83390635f822286477fa00be1351c7565c1',
@@ -63,7 +63,42 @@ CURRENT_SOURCE_TRANSITION = {'schema': 'trnm.generation-current-source-transitio
              'source_sha256': {'hia/components.json': {'previous': {'bytes': 1085559,
                                                                     'sha256': '6bcaf57af03d9dd4beb0e559f50b99c2cd08f495d89732276a9ae855ba827247'},
                                                        'current': {'bytes': 1100655,
-                                                                   'sha256': '94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b'}}}}}
+                                                                    'sha256': '94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b'}}}}}
+
+# V48.3 binds the reviewed workspace member, locked dependencies and Node
+# declarations at a20a6c2. The two earlier transitions remain exact history.
+PREVIOUS_SOURCE_TRANSITION_V48_2_SHA256 = (
+    "5cb310749fb96ff77c721da6846fdc20311e99173e2574b7356fed39c9b9a845"
+)
+CURRENT_SOURCE_TRANSITION = {
+    "schema": "trnm.generation-current-source-transition.v48.3",
+    "reviewed_predecessor": "a20a6c24e4e5ae888892f2923f74974f0356a587",
+    "historical_authority_sha256": DOCUMENT_SHA256,
+    "prior_transition_sha256": PREVIOUS_SOURCE_TRANSITION_V48_2_SHA256,
+    "historical_execution_qualifies_current": False,
+    "updates": {
+        "cargo_authority_sha256": {
+            "trillionnium/Cargo.lock": {
+                "previous": {"bytes": 42586, "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87"},
+                "current": {"bytes": 42774, "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"},
+            },
+            "trillionnium/Cargo.toml": {
+                "previous": {"bytes": 2325, "sha256": "839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9"},
+                "current": {"bytes": 2366, "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"},
+            },
+            "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+                "previous": {"bytes": 3777, "sha256": "85e1469ad6e5b23c8e31771f16c364202ba054b3d6321081120c07fc9938dddb"},
+                "current": {"bytes": 5359, "sha256": "218c690ce4c93ae1e28fd1d97e1f069315540394a164cceadc26b53081f11ea3"},
+            },
+        },
+        "source_sha256": {
+            "hia/components.json": {
+                "previous": {"bytes": 1085559, "sha256": "6bcaf57af03d9dd4beb0e559f50b99c2cd08f495d89732276a9ae855ba827247"},
+                "current": {"bytes": 1100655, "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"},
+            },
+        },
+    },
+}
 
 SCHEMA = "trnm.generation-current-execution-scope.v48"
 REPORT_SCHEMA = "trnm.generation-current-consumers-public-ci.v48"
@@ -232,20 +267,27 @@ def current_source_authority(value):
         "historical_authority_sha256", "historical_execution_qualifies_current",
         "prior_transition_sha256", "reviewed_predecessor", "schema", "updates",
     ], "Current source transition fields changed")
-    exact(transition["schema"], "trnm.generation-current-source-transition.v48.2",
+    exact(transition["schema"], "trnm.generation-current-source-transition.v48.3",
           "Current source transition namespace changed")
-    exact(transition["reviewed_predecessor"], "0d688de9eac96a1a43cc4fa487612199d4ce5d45",
+    exact(transition["reviewed_predecessor"], "a20a6c24e4e5ae888892f2923f74974f0356a587",
           "Current source transition predecessor changed")
-    exact(transition["prior_transition_sha256"],
+    previous_digest = hashlib.sha256(json.dumps(
+        PREVIOUS_SOURCE_TRANSITION_V48_2, sort_keys=True,
+        separators=(",", ":")).encode()).hexdigest()
+    exact(previous_digest, PREVIOUS_SOURCE_TRANSITION_V48_2_SHA256,
+          "The retained V48.2 source authority changed")
+    exact(PREVIOUS_SOURCE_TRANSITION_V48_2["prior_transition_sha256"],
           hashlib.sha256(json.dumps(PREVIOUS_SOURCE_TRANSITION, sort_keys=True,
                                     separators=(",", ":")).encode()).hexdigest(),
-          "Current source transition lost the prior V48.1 authority")
+          "The retained V48.2 authority lost its V48.1 predecessor")
+    exact(transition["prior_transition_sha256"], previous_digest,
+          "Current source transition lost the prior V48.2 authority")
     exact(transition["historical_authority_sha256"], DOCUMENT_SHA256,
           "Current source transition lost the historical authority")
     exact(transition["historical_execution_qualifies_current"], False,
           "Historical sources cannot qualify current execution")
     admitted = {
-        "cargo_authority_sha256": {"trillionnium/Cargo.lock",
+        "cargo_authority_sha256": {"trillionnium/Cargo.lock", "trillionnium/Cargo.toml",
                                    "trillionnium/crates/trnm-pon-node/Cargo.toml"},
         "source_sha256": {"hia/components.json"},
     }

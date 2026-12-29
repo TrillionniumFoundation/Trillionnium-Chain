@@ -1,0 +1,291 @@
+{
+  "absent_in_parent": {
+    "trillionnium/crates/trnm-executor/build.rs": {
+      "bytes": 87,
+      "sha256": "0800ad940a686fe03526d58dd50e5db57ee2f137eab5fb535470d54bdb2a46a6"
+    },
+    "trillionnium/crates/trnm-executor/build_schedule_native.rs": {
+      "bytes": 10939,
+      "sha256": "679ca9b89794b869cc3da44eab4f82fa326e07ceac5ba659bb96767089c44087"
+    },
+    "trillionnium/crates/trnm-executor/src/schedule_native.rs": {
+      "bytes": 17127,
+      "sha256": "bcb11f7b64b184d02ed9f5ea11ddaa396f32046a3ffc3e5fd2b51e6eb50a090f"
+    }
+  },
+  "files": {
+    "trillionnium/crates/trnm-executor/Cargo.toml": {
+      "current": {
+        "bytes": 221,
+        "sha256": "c32767124ddaf8701758bd6faf1e4716abbe677f98f19b2a7f337cb4dd67dba1"
+      },
+      "hunks": [
+        {
+          "current": "[features]\nhia-schedule-native = []\n\n",
+          "current_end": 147,
+          "current_start": 110,
+          "prior": "",
+          "prior_end": 110,
+          "prior_start": 110
+        }
+      ],
+      "prior": {
+        "bytes": 184,
+        "sha256": "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3"
+      }
+    },
+    "trillionnium/crates/trnm-executor/src/lib.rs": {
+      "current": {
+        "bytes": 262053,
+        "sha256": "76eae803d93de0ce1bc7a30633797c42d0cc8945e98ab0c5aedd49bc4714ccc2"
+      },
+      "hunks": [
+        {
+          "current": "use std::collections::HashMap;\n#[cfg(any(not(feature = \"hia-schedule-native\"), test))]\nuse std::collections::HashSet;\n",
+          "current_end": 118,
+          "current_start": 0,
+          "prior": "use std::collections::{HashMap, HashSet};\n",
+          "prior_end": 42,
+          "prior_start": 0
+        },
+        {
+          "current": "\n#[cfg(feature = \"hia-schedule-native\")]\nmod schedule_native;\n#[cfg(feature = \"hia-schedule-native\")]\npub use schedule_native::{\n    auto_adaptive_decision, build_parallel_groups_profile_with_strategy, detect_conflict,\n};\n",
+          "current_end": 373,
+          "current_start": 151,
+          "prior": "",
+          "prior_end": 75,
+          "prior_start": 75
+        },
+        {
+          "current": "#[cfg(not(feature = \"hia-schedule-native\"))]\n",
+          "current_end": 11012,
+          "current_start": 10967,
+          "prior": "",
+          "prior_end": 10669,
+          "prior_start": 10669
+        },
+        {
+          "current": "#[cfg(any(not(feature = \"hia-schedule-native\"), test))]\n",
+          "current_end": 12365,
+          "current_start": 12309,
+          "prior": "",
+          "prior_end": 11966,
+          "prior_start": 11966
+        },
+        {
+          "current": "#[cfg(any(not(feature = \"hia-schedule-native\"), test))]\n",
+          "current_end": 12711,
+          "current_start": 12655,
+          "prior": "",
+          "prior_end": 12256,
+          "prior_start": 12256
+        },
+        {
+          "current": "#[cfg(any(not(feature = \"hia-schedule-native\"), test))]\n",
+          "current_end": 13613,
+          "current_start": 13557,
+          "prior": "",
+          "prior_end": 13102,
+          "prior_start": 13102
+        },
+        {
+          "current": "#[cfg(any(not(feature = \"hia-schedule-native\"), test))]\n",
+          "current_end": 14288,
+          "current_start": 14232,
+          "prior": "",
+          "prior_end": 13721,
+          "prior_start": 13721
+        },
+        {
+          "current": "#[cfg(not(feature = \"hia-schedule-native\"))]\n",
+          "current_end": 19682,
+          "current_start": 19637,
+          "prior": "",
+          "prior_end": 19070,
+          "prior_start": 19070
+        },
+        {
+          "current": "#[cfg(any(not(feature = \"hia-schedule-native\"), test))]\n",
+          "current_end": 22999,
+          "current_start": 22943,
+          "prior": "",
+          "prior_end": 22331,
+          "prior_start": 22331
+        },
+        {
+          "current": "#[cfg(any(not(feature = \"hia-schedule-native\"), test))]\n",
+          "current_end": 25066,
+          "current_start": 25010,
+          "prior": "",
+          "prior_end": 24342,
+          "prior_start": 24342
+        },
+        {
+          "current": "#[cfg(any(not(feature = \"hia-schedule-native\"), test))]\n",
+          "current_end": 25804,
+          "current_start": 25748,
+          "prior": "",
+          "prior_end": 25024,
+          "prior_start": 25024
+        },
+        {
+          "current": "#[cfg(any(not(feature = \"hia-schedule-native\"), test))]\n",
+          "current_end": 26847,
+          "current_start": 26791,
+          "prior": "",
+          "prior_end": 26011,
+          "prior_start": 26011
+        },
+        {
+          "current": "#[cfg(any(not(feature = \"hia-schedule-native\"), test))]\n",
+          "current_end": 27354,
+          "current_start": 27298,
+          "prior": "",
+          "prior_end": 26462,
+          "prior_start": 26462
+        },
+        {
+          "current": "#[cfg(not(feature = \"hia-schedule-native\"))]\n",
+          "current_end": 28093,
+          "current_start": 28048,
+          "prior": "",
+          "prior_end": 27156,
+          "prior_start": 27156
+        },
+        {
+          "current": "#[cfg(not(feature = \"hia-schedule-native\"))]\n",
+          "current_end": 34153,
+          "current_start": 34108,
+          "prior": "",
+          "prior_end": 33171,
+          "prior_start": 33171
+        },
+        {
+          "current": "#[cfg(any(not(feature = \"hia-schedule-native\"), test))]\n",
+          "current_end": 43424,
+          "current_start": 43368,
+          "prior": "",
+          "prior_end": 42386,
+          "prior_start": 42386
+        },
+        {
+          "current": "#[cfg(not(feature = \"hia-schedule-native\"))]\n",
+          "current_end": 54651,
+          "current_start": 54606,
+          "prior": "",
+          "prior_end": 53568,
+          "prior_start": 53568
+        },
+        {
+          "current": "#[cfg(any(not(feature = \"hia-schedule-native\"), test))]\n",
+          "current_end": 59754,
+          "current_start": 59698,
+          "prior": "",
+          "prior_end": 58615,
+          "prior_start": 58615
+        },
+        {
+          "current": "#[cfg(any(not(feature = \"hia-schedule-native\"), test))]\n",
+          "current_end": 64508,
+          "current_start": 64452,
+          "prior": "",
+          "prior_end": 63313,
+          "prior_start": 63313
+        },
+        {
+          "current": "#[cfg(any(not(feature = \"hia-schedule-native\"), test))]\n",
+          "current_end": 66810,
+          "current_start": 66754,
+          "prior": "",
+          "prior_end": 65559,
+          "prior_start": 65559
+        }
+      ],
+      "prior": {
+        "bytes": 260802,
+        "sha256": "d5cf48dfe4daa00bd739b39bd3dbbc2148f6bddf171eb0e356b0f1df434db5f4"
+      }
+    }
+  },
+  "original_publishers": {
+    "hia/platform/mempool_durable_node_v1/publish.py": {
+      "bytes": 15663,
+      "sha256": "3dacd9699632ba2d34b6b20dab2be6f5d906a6a53d7909d2d18933e196c4c3fb"
+    },
+    "hia/platform/node_integrated_source_v1/publish.py": {
+      "bytes": 20285,
+      "sha256": "dbea6461387edd6dcc6692fc9dd8ac5b0ffaad9915f591272f79b38a6e42400b"
+    },
+    "hia/platform/node_integrated_source_v2/publish.py": {
+      "bytes": 7847,
+      "sha256": "615b50616a8c6031f4f8a089211d7c0ba5f19bf439b7ba662df98eb769a9753d"
+    },
+    "hia/platform/node_integrated_source_v3/publish.py": {
+      "bytes": 15127,
+      "sha256": "a4e87f18e6f655033d6aea2e075dae7e6f9c5e1a9a76fe6977ef007e1c42190f"
+    },
+    "hia/platform/worker_collector_source_v1/publish.py": {
+      "bytes": 16076,
+      "sha256": "b8d1d1b15dd6b377b5af31dcfc831b54fcb43a5a72c7174f385938744599b3bb"
+    },
+    "hia/platform/worker_collector_v1/static_build.py": {
+      "bytes": 8234,
+      "sha256": "8176f1f64d16cf04002325be37406abaee574abac889375d774e01b45dfbf113"
+    },
+    "hia/platform/worker_group_signal_v1/static_build.py": {
+      "bytes": 8432,
+      "sha256": "29d82e3675b10696cd8b694d8c56bcac2d4ffcc046f208b9d22da47823cc1e2c"
+    },
+    "hia/platform/worker_journal_read_framing/static_build.py": {
+      "bytes": 5505,
+      "sha256": "2a6e630d76207b5c858fe96030093a95c07d6a80f91522a9e58c0a4b3880a093"
+    },
+    "hia/platform/worker_pidfd_v1/static_build.py": {
+      "bytes": 8229,
+      "sha256": "6dfd983254ead3d265f1878816bfde1dcaab4e027977899b5ad3b11de8b05a59"
+    },
+    "hia/platform/worker_pipe_borrowed_v1/static_build.py": {
+      "bytes": 8108,
+      "sha256": "b32e42695d072a8e1de701bfd51379b6763dba9a2d02c6c7098854060737387a"
+    },
+    "hia/platform/worker_proc_arm_source_v1/publish.py": {
+      "bytes": 67793,
+      "sha256": "7af74076f3f280a626b0ab6d146ec48b4fe609e40a8cbd5af2ce60dec8df8c9d"
+    },
+    "hia/platform/worker_proc_identity_consumer_v1/publish.py": {
+      "bytes": 15006,
+      "sha256": "20711ed70413a11d22cc09bc51690fd60ef886eee481c2ff34828ffa3d8ed60c"
+    },
+    "hia/platform/worker_proc_source_v1/publish.py": {
+      "bytes": 26527,
+      "sha256": "ccac41d5dc6ec911981d854bd44326010d3d4536b539134598da55daba799a75"
+    },
+    "hia/platform/worker_proc_source_v1/source-transition.json": {
+      "bytes": 5972,
+      "sha256": "61f632e3f372e32f141071b0c48054aa870e7443b5f649b6dc78a3a5964ab911"
+    },
+    "hia/platform/worker_proc_source_v1/source_history.py": {
+      "bytes": 6602,
+      "sha256": "cedca080b95ebae613b30276c5ad055c376419eaa6d407e008ba03779c891068"
+    },
+    "hia/platform/worker_profiles_dual_arch_v1/rebind.py": {
+      "bytes": 18106,
+      "sha256": "72aeb5399c4c6a153fb37b8730506a6c4869d35f748e27de1d04102d8ca5102e"
+    },
+    "hia/platform/worker_profiles_successor_v6/rebind.py": {
+      "bytes": 19240,
+      "sha256": "5485c2e4bcbeab4111dd6560eb3e80a629077bb847d7a4d142e84966baf7149c"
+    },
+    "hia/platform/worker_shell_leaf_v1/static_build.py": {
+      "bytes": 8173,
+      "sha256": "7d0bfbfcb46f4b4617358fecb7015cb7e4638a7e79fb8932d195078f21f3e0c2"
+    },
+    "hia/platform/worker_waitid_v1/static_build.py": {
+      "bytes": 8260,
+      "sha256": "437911a7d7d35164c45a121b2a76e8d9e8c45166bfba99b34b81ac77407e314e"
+    }
+  },
+  "parent_commit": "56eb81595334cead1980e5efc7a1370cd2175728",
+  "parent_tree": "1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6",
+  "schema": "trnm.executor-schedule-source-transition.v1"
+}

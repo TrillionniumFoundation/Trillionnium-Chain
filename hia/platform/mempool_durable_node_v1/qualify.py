@@ -30,7 +30,7 @@ LIFECYCLE_TEST = "cache_gc_supports_4500_actual_signed_raws_beyond_v1_lifetime_w
 
 
 def rust_observations(raw):
-    rows = re.findall(rb"^test result: ok\. (\d+) passed; (\d+) failed; (\d+) ignored; (\d+) measured; (\d+) filtered out;", raw, re.M)
+    rows = re.findall(rb"^test result: (?:ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) ignored; (\d+) measured; (\d+) filtered out;", raw, re.M)
     totals = {name: sum(int(row[index]) for row in rows) for index, name in
               enumerate(("passed", "failed", "ignored", "measured", "filtered"))}
     names = [name.decode() for name in re.findall(rb"^test ([A-Za-z0-9_:]+) \.\.\.", raw, re.M)]

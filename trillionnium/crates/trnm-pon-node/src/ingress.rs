@@ -1846,7 +1846,7 @@ impl ActiveRequestGuard {
             .lock()
             .map_err(|_| Error::from("AUTH_ACTIVE_POISONED"))?
             .insert(key);
-        Ok(inserted.then_some(Self { active, key }))
+        Ok(inserted.then(|| Self { active, key }))
     }
 }
 impl Drop for ActiveRequestGuard {
@@ -1855,6 +1855,20 @@ impl Drop for ActiveRequestGuard {
             active.remove(&self.key);
         }
     }
+}
+
+// A reply makes this dispatch's completion observable to another connection.
+// Release only its local execution reservations first; authenticated callers
+// reach this boundary after retaining either the terminal response or the
+// original pending nonce. Response I/O must not prolong completed proof work.
+fn reply_after_dispatch<T>(
+    permit: Option<trnm_transport::proof_admission::Permit>,
+    active: Option<ActiveRequestGuard>,
+    reply: impl FnOnce() -> T,
+) -> T {
+    drop(active);
+    drop(permit);
+    reply()
 }
 
 pub fn serve(
@@ -2233,7 +2247,7 @@ fn serve_inner(
                             let _ = write_frame(&mut socket, &reply);
                             continue;
                         }
-                        let _permit = if admission.is_some()
+                        let permit = if admission.is_some()
                             && !matches!(&request.request, Request::Submit { .. })
                         {
                             None
@@ -2272,7 +2286,9 @@ fn serve_inner(
                                     .rejected_requests += 1;
                                 let reply =
                                     signed_response(authentication, &request, false, Err(error))?;
-                                let _ = write_frame(&mut socket, &reply);
+                                let _ = reply_after_dispatch(permit, None, || {
+                                    write_frame(&mut socket, &reply)
+                                });
                                 continue;
                             }
                         };
@@ -2297,14 +2313,16 @@ fn serve_inner(
                                 counts.rejected_requests += 1;
                             }
                             drop(counts);
-                            let _ = write_frame(&mut socket, &reply);
+                            let _ = reply_after_dispatch(permit, None, || {
+                                write_frame(&mut socket, &reply)
+                            });
                             continue;
                         }
                         let key = (
                             request.frame.session().session_id().bytes(),
                             request.frame.replay_nonce(),
                         );
-                        let Some(_active) =
+                        let Some(active) =
                             ActiveRequestGuard::acquire(active_requests.clone(), key)?
                         else {
                             let mut counts = metrics
@@ -2319,7 +2337,9 @@ fn serve_inner(
                                 false,
                                 Err(Error::from("AUTH_PENDING_BUSY")),
                             )?;
-                            let _ = write_frame(&mut socket, &reply);
+                            let _ = reply_after_dispatch(permit, None, || {
+                                write_frame(&mut socket, &reply)
+                            });
                             continue;
                         };
                         let outcome = dispatch_shared_with(
@@ -2359,7 +2379,9 @@ fn serve_inner(
                             counts.authenticated_requests += 1;
                             counts.rejected_requests += 1;
                             drop(counts);
-                            let _ = write_frame(&mut socket, &retry);
+                            let _ = reply_after_dispatch(permit, Some(active), || {
+                                write_frame(&mut socket, &retry)
+                            });
                             continue;
                         }
                         let succeeded = outcome.is_ok();
@@ -2380,7 +2402,9 @@ fn serve_inner(
                                 .lock()
                                 .map_err(|_| Error::from("METRICS_POISONED"))?
                                 .rejected_requests += 1;
-                            let _ = write_frame(&mut socket, &retry);
+                            let _ = reply_after_dispatch(permit, Some(active), || {
+                                write_frame(&mut socket, &retry)
+                            });
                             continue;
                         }
                         let mut counts = metrics
@@ -2393,7 +2417,9 @@ fn serve_inner(
                             counts.rejected_requests += 1;
                         }
                         drop(counts);
-                        let _ = write_frame(&mut socket, &terminal_reply);
+                        let _ = reply_after_dispatch(permit, Some(active), || {
+                            write_frame(&mut socket, &terminal_reply)
+                        });
                         continue;
                     }
                     let request: Request = match serde_json::from_slice(&bytes) {
@@ -2424,7 +2450,7 @@ fn serve_inner(
                         continue;
                     }
                     let peer = hash(b"native-peer-ip", &[address.ip().to_string().as_bytes()]);
-                    let _permit =
+                    let permit =
                         if admission.is_some() && !matches!(&request, Request::Submit { .. }) {
                             None
                         } else {
@@ -2471,7 +2497,8 @@ fn serve_inner(
                             json!({"error":error.to_string()})
                         }
                     };
-                    let _ = write_frame(&mut socket, &serde_json::to_vec(&reply)?);
+                    let bytes = serde_json::to_vec(&reply)?;
+                    let _ = reply_after_dispatch(permit, None, || write_frame(&mut socket, &bytes));
                 }
                 Ok(())
             }));
@@ -3250,6 +3277,140 @@ mod account_scope_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn completed_dispatch_failed_acquisition_keeps_the_original_owner() {
+        let requests = Arc::new(Mutex::new(BTreeSet::new()));
+        let key = ([3; 32], 4);
+        let owner = ActiveRequestGuard::acquire(requests.clone(), key)
+            .unwrap()
+            .unwrap();
+        for _ in 0..3 {
+            assert!(ActiveRequestGuard::acquire(requests.clone(), key)
+                .unwrap()
+                .is_none());
+            assert!(
+                requests.lock().unwrap().contains(&key),
+                "busy acquisition released the original owner"
+            );
+            assert_eq!(requests.lock().unwrap().len(), 1);
+        }
+        drop(owner);
+        assert!(requests.lock().unwrap().is_empty());
+        let replacement = ActiveRequestGuard::acquire(requests.clone(), key)
+            .unwrap()
+            .unwrap();
+        assert!(ActiveRequestGuard::acquire(requests.clone(), key)
+            .unwrap()
+            .is_none());
+        assert_eq!(*requests.lock().unwrap(), BTreeSet::from([key]));
+        drop(replacement);
+        assert!(requests.lock().unwrap().is_empty());
+    }
+
+    #[test]
+    fn completed_dispatch_releases_its_reservations_before_reply_io() {
+        use trnm_transport::proof_admission::Refusal;
+        for authenticated in [false, true] {
+            let (public, _) = bounded_ingress();
+            let peer = [1; 32];
+            let digest = [7; 32];
+            let permit = public.try_acquire(peer, digest).unwrap();
+            let _same_peer = public.try_acquire(peer, [8; 32]).unwrap();
+            let _other_peer = public.try_acquire([2; 32], [9; 32]).unwrap();
+            assert!(matches!(
+                public.try_acquire(peer, digest),
+                Err(Refusal::Duplicate)
+            ));
+            let requests = Arc::new(Mutex::new(BTreeSet::new()));
+            let key = ([3; 32], 1);
+            let other_key = ([4; 32], 2);
+            let _other_active = ActiveRequestGuard::acquire(requests.clone(), other_key)
+                .unwrap()
+                .unwrap();
+            let active = if authenticated {
+                let guard = ActiveRequestGuard::acquire(requests.clone(), key)
+                    .unwrap()
+                    .unwrap();
+                assert!(ActiveRequestGuard::acquire(requests.clone(), key)
+                    .unwrap()
+                    .is_none());
+                Some(guard)
+            } else {
+                None
+            };
+            let (started_tx, started_rx) = mpsc::sync_channel(0);
+            let (resume_tx, resume_rx) = mpsc::sync_channel(0);
+            thread::scope(|scope| {
+                let writer = scope.spawn(move || {
+                    reply_after_dispatch(Some(permit), active, || {
+                        started_tx.send(()).unwrap();
+                        resume_rx.recv().unwrap();
+                    });
+                });
+                started_rx.recv().unwrap();
+                // The writer is still inside response I/O. A completed dispatch
+                // must already permit the next identical request and nonce.
+                let next = public.try_acquire(peer, digest);
+                let next_active = ActiveRequestGuard::acquire(requests.clone(), key).unwrap();
+                let unrelated_still_active =
+                    ActiveRequestGuard::acquire(requests.clone(), other_key)
+                        .unwrap()
+                        .is_none();
+                let capacity_still_bounded = matches!(
+                    public.try_acquire([5; 32], [10; 32]),
+                    Err(Refusal::GlobalBusy)
+                );
+                // Always release the writer before asserting, including when
+                // a regression kept the original permit past this boundary.
+                resume_tx.send(()).unwrap();
+                writer.join().unwrap();
+                assert!(next.is_ok(), "completed dispatch retained its permit");
+                assert!(next_active.is_some(), "completed nonce remained active");
+                assert!(unrelated_still_active);
+                assert!(capacity_still_bounded);
+            });
+        }
+    }
+
+    #[test]
+    fn completed_dispatch_reply_failure_and_unwind_leave_reservations_reusable() {
+        for panic_in_reply in [false, true] {
+            let (public, _) = bounded_ingress();
+            let peer = [1; 32];
+            let digest = [2; 32];
+            let permit = public.try_acquire(peer, digest).unwrap();
+            let requests = Arc::new(Mutex::new(BTreeSet::new()));
+            let key = ([3; 32], 4);
+            let active = ActiveRequestGuard::acquire(requests.clone(), key)
+                .unwrap()
+                .unwrap();
+            let completed = std::panic::catch_unwind(|| {
+                reply_after_dispatch(Some(permit), Some(active), || {
+                    assert!(public.try_acquire(peer, digest).is_ok());
+                    assert!(ActiveRequestGuard::acquire(requests.clone(), key)
+                        .unwrap()
+                        .is_some());
+                    if panic_in_reply {
+                        panic!("test response writer unwind");
+                    }
+                    Err::<(), _>(std::io::Error::from(std::io::ErrorKind::BrokenPipe))
+                })
+            });
+            if panic_in_reply {
+                assert!(completed.is_err());
+            } else {
+                assert_eq!(
+                    completed.unwrap().unwrap_err().kind(),
+                    std::io::ErrorKind::BrokenPipe
+                );
+            }
+            assert!(public.try_acquire(peer, digest).is_ok());
+            assert!(ActiveRequestGuard::acquire(requests.clone(), key)
+                .unwrap()
+                .is_some());
+        }
+    }
 
     #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
     #[test]
