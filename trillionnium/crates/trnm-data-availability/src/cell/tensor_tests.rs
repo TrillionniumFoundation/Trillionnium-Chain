@@ -134,6 +134,25 @@ fn verify_hostile_bytes(bytes: &[u8]) -> CellResultV1<CellTensorReadbackV1> {
 }
 
 #[test]
+fn named_f32_view_selects_only_the_dense_f32_values() {
+    let bytes = container(HEADER, &data());
+    let (root, contract) = admitted(&bytes, specs());
+    let model = CellTensorModelManifestV1::new(root, contract).unwrap();
+    let pinned = model.id();
+    let directory = tempfile::tempdir().unwrap();
+    let path = directory.path().join("weights.safetensors");
+    fs::write(&path, bytes).unwrap();
+    let payload = fs::read(path).unwrap();
+    let values = model
+        .verified_f32_values(pinned, 0, "a", &payload, deadline())
+        .unwrap();
+    assert_eq!(values.len(), 2);
+    assert!(values
+        .map(f32::to_bits)
+        .eq([1.0f32, -2.0].map(f32::to_bits)));
+}
+
+#[test]
 fn tensor_real_file_all_supported_dtypes_scalar_and_metadata_hash_are_verified() {
     let raw = container(HEADER, &data());
     let (root, contract) = admitted(&raw, specs());

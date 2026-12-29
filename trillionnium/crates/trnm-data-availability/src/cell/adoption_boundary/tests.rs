@@ -44,6 +44,17 @@ fn rewrite(
     seed: u8,
     change_context: impl FnOnce(&mut CellContextV1),
 ) -> CellVersionManifestV1 {
+    let bytes = vec![seed; 32769];
+    rewrite_payload(store, parent, changed, &bytes, change_context)
+}
+
+pub(in crate::cell) fn rewrite_payload(
+    store: &CellStoreV1,
+    parent: &CellVersionManifestV1,
+    changed: CellFileRoleV1,
+    bytes: &[u8],
+    change_context: impl FnOnce(&mut CellContextV1),
+) -> CellVersionManifestV1 {
     let old = parent.model().closure();
     let mut context = old.release().context().clone();
     context.parent = parent.model().id();
@@ -58,7 +69,6 @@ fn rewrite(
     for file in &mut files {
         let old_manifest = manifest(parent, file.manifest).unwrap();
         let new_manifest = if file.role == changed {
-            let bytes = vec![seed; 32769];
             let chunks: Vec<_> = bytes
                 .chunks(16384)
                 .map(|part| CellChunkV1 {
@@ -72,7 +82,7 @@ fn rewrite(
             CellManifestV1::new(
                 context.clone(),
                 bytes.len() as u64,
-                Sha256::digest(&bytes).into(),
+                Sha256::digest(bytes).into(),
                 16384,
                 chunks,
             )

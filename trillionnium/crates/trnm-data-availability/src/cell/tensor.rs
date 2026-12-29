@@ -527,6 +527,56 @@ impl CellTensorModelManifestV1 {
             .verify_for_model(&self.root, self.contract.id())
     }
 
+    /// Verify a dense file against a TMA1 pin and iterate the named F32
+    /// tensor in storage order. The returned view borrows the exact bytes
+    /// checked by the dense layout parser, without a second file read.
+    ///
+    /// The caller budgets and opens the source and supplies the entire file.
+    /// The deadline bounds verification. Keep the current selection, task,
+    /// cancellation and ordinary use guards through consumption of the view.
+    /// This checks one file under the independently pinned model manifest.
+    pub fn verified_f32_values<'a>(
+        &self,
+        pinned: CellDigestV1,
+        file_index: u16,
+        name: &str,
+        bytes: &'a [u8],
+        deadline: Instant,
+    ) -> CellResultV1<impl ExactSizeIterator<Item = f32> + 'a> {
+        check_deadline(deadline)?;
+        self.validate()?;
+        require(self.id() == pinned, "tensor model manifest pin")?;
+        let file = self
+            .contract
+            .files
+            .iter()
+            .find(|file| file.file_index == file_index)
+            .ok_or(CellErrorV1::Invalid("tensor undeclared file"))?;
+        let index = file
+            .tensors
+            .binary_search_by(|spec| spec.name.as_str().cmp(name))
+            .map_err(|_| CellErrorV1::Invalid("tensor undeclared name"))?;
+        require(
+            file.tensors[index].dtype == CellTensorDTypeV1::F32,
+            "tensor F32 dtype",
+        )?;
+        let verified = self.contract.verify_reader_layout(
+            &self.root,
+            self.contract.id(),
+            file_index,
+            &mut Cursor::new(bytes),
+            deadline,
+        )?;
+        // The parser binds each range to its spec, checks the element width
+        // and bounds every range by the actual length of this same slice.
+        let (offset, len) = verified.ranges[index];
+        let data = &bytes[offset as usize..(offset + len) as usize];
+        check_deadline(deadline)?;
+        Ok(data
+            .chunks_exact(4)
+            .map(|b| f32::from_le_bytes([b[0], b[1], b[2], b[3]])))
+    }
+
     pub fn encode(&self) -> Vec<u8> {
         let root = self.root.encode();
         let contract = self.contract.encode();
