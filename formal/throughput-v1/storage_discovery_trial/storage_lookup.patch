@@ -1,0 +1,113 @@
+--- a/trillionnium/crates/trnm-data-availability/src/cell.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell.rs
+@@ -68,4 +68,5 @@
+-    query_cell_bep52_dht_peers, CellBep52DhtEndpointPolicyV1, CellBep52DhtHintsV1,
+-    CellBep52DhtLookupReportV1, CellBep52DhtLookupStopV1, CellBep52DhtNodeHintV1,
+-    CellBep52FetchReportV1, CellBep52PeerLimitsV1, CellBep52PeerSessionV1, CellBep52PeerUsageV1,
+-    CellBep52SeedV1, CELL_BEP52_PEER_PROFILE_V1, MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1,
++    lookup_cell_bep52_storage_dht_peers_v2, query_cell_bep52_dht_peers,
++    CellBep52DhtEndpointPolicyV1, CellBep52DhtHintsV1, CellBep52DhtLookupReportV1,
++    CellBep52DhtLookupStopV1, CellBep52DhtNodeHintV1, CellBep52FetchReportV1,
++    CellBep52PeerLimitsV1, CellBep52PeerSessionV1, CellBep52PeerUsageV1, CellBep52SeedV1,
++    CELL_BEP52_PEER_PROFILE_V1, MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1,
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs
+@@ -30,3 +30,4 @@
+-    lookup_cell_bep52_dht_peers, query_cell_bep52_dht_peers, CellBep52DhtEndpointPolicyV1,
+-    CellBep52DhtHintsV1, CellBep52DhtLookupReportV1, CellBep52DhtLookupStopV1,
+-    CellBep52DhtNodeHintV1, MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1,
++    lookup_cell_bep52_dht_peers, lookup_cell_bep52_storage_dht_peers_v2,
++    query_cell_bep52_dht_peers, CellBep52DhtEndpointPolicyV1, CellBep52DhtHintsV1,
++    CellBep52DhtLookupReportV1, CellBep52DhtLookupStopV1, CellBep52DhtNodeHintV1,
++    MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1,
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht.rs
+@@ -11,2 +11,2 @@
+-    lookup_cell_bep52_dht_peers, CellBep52DhtEndpointPolicyV1, CellBep52DhtLookupReportV1,
+-    CellBep52DhtLookupStopV1,
++    lookup_cell_bep52_dht_peers, lookup_cell_bep52_storage_dht_peers_v2,
++    CellBep52DhtEndpointPolicyV1, CellBep52DhtLookupReportV1, CellBep52DhtLookupStopV1,
+@@ -38,0 +39,17 @@
++// Only recognized, independently pinned bindings can reach the common wire path.
++trait PinnedDhtTopic {
++    fn info_hash(&self) -> CellDigestV1;
++}
++
++impl PinnedDhtTopic for CellBep52BindingV1 {
++    fn info_hash(&self) -> CellDigestV1 {
++        CellBep52BindingV1::info_hash(self)
++    }
++}
++
++impl PinnedDhtTopic for crate::cell::CellBep52StorageBindingV2 {
++    fn info_hash(&self) -> CellDigestV1 {
++        crate::cell::CellBep52StorageBindingV2::info_hash(self)
++    }
++}
++
+@@ -53,0 +71,10 @@
++    query_topic(binding, bootstrap, node_id, transaction_id, session)
++}
++
++fn query_topic(
++    binding: &impl PinnedDhtTopic,
++    bootstrap: SocketAddrV4,
++    node_id: [u8; 20],
++    transaction_id: [u8; 8],
++    session: &mut CellBep52PeerSessionV1,
++) -> CellResultV1<CellBep52DhtHintsV1> {
+@@ -101 +128 @@
+-fn query_bytes(binding: &CellBep52BindingV1, node_id: [u8; 20], transaction: [u8; 8]) -> Vec<u8> {
++fn query_bytes(binding: &impl PinnedDhtTopic, node_id: [u8; 20], transaction: [u8; 8]) -> Vec<u8> {
+@@ -113 +140 @@
+-    binding: &CellBep52BindingV1,
++    binding: &impl PinnedDhtTopic,
+@@ -201 +228 @@
+-    binding: &CellBep52BindingV1,
++    binding: &impl PinnedDhtTopic,
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs
+@@ -138,0 +139,39 @@
++    lookup_topic(
++        binding,
++        bootstraps,
++        node_id,
++        transaction_ids,
++        policy,
++        session,
++    )
++}
++
++/// Read-only lookup of the actual Storage V2 topic. Preserve the supplied
++/// endpoint policy, original session and deadline. Hints grant no TCP access,
++/// custody, execution or authority to select a binding.
++pub fn lookup_cell_bep52_storage_dht_peers_v2(
++    binding: &crate::cell::CellBep52StorageBindingV2,
++    bootstraps: &[SocketAddrV4],
++    node_id: [u8; 20],
++    transaction_ids: &[[u8; 8]],
++    policy: &CellBep52DhtEndpointPolicyV1,
++    session: &mut CellBep52PeerSessionV1,
++) -> CellResultV1<CellBep52DhtLookupReportV1> {
++    lookup_topic(
++        binding,
++        bootstraps,
++        node_id,
++        transaction_ids,
++        policy,
++        session,
++    )
++}
++
++fn lookup_topic(
++    binding: &impl PinnedDhtTopic,
++    bootstraps: &[SocketAddrV4],
++    node_id: [u8; 20],
++    transaction_ids: &[[u8; 8]],
++    policy: &CellBep52DhtEndpointPolicyV1,
++    session: &mut CellBep52PeerSessionV1,
++) -> CellResultV1<CellBep52DhtLookupReportV1> {
+@@ -212,2 +251 @@
+-        let hints =
+-            query_cell_bep52_dht_peers(binding, candidate.endpoint, node_id, transaction, session);
++        let hints = query_topic(binding, candidate.endpoint, node_id, transaction, session);

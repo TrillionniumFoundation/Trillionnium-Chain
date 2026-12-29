@@ -1,0 +1,154 @@
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/tests/cell_bep52_storage_lookup.rs
+@@ -0,0 +1,151 @@
++//! One loopback, read-only BEP5 reply followed by an explicitly admitted Storage V2 transfer.
++use std::{
++    fs,
++    net::{SocketAddr, SocketAddrV4, TcpListener, UdpSocket},
++    thread,
++    time::{Duration, Instant},
++};
++use trnm_data_availability::cell::{
++    fetch_cell_bep52_storage_v2, lookup_cell_bep52_storage_dht_peers_v2, CellBep52BindingV1,
++    CellBep52DhtEndpointPolicyV1, CellBep52PeerLimitsV1, CellBep52PeerSessionV1,
++    CellBep52StorageBindingV2, CellBep52StorageSeedV2, CellCacheConfigV4, CellContextV1,
++    CellReleaseLimitsV1, CellStoreV1,
++};
++
++fn v4(a: SocketAddr) -> SocketAddrV4 {
++    match a {
++        SocketAddr::V4(v) if v.ip().is_loopback() => v,
++        _ => panic!("loopback IPv4 fixture"),
++    }
++}
++
++#[test]
++fn lookup_storage_topic_and_fetch_in_one_session() {
++    let root = tempfile::tempdir().unwrap();
++    let input = root.path().join("input");
++    let payload: Vec<u8> = (0..89_123).map(|i| (i % 251) as u8).collect();
++    fs::write(&input, &payload).unwrap();
++    let cache = CellCacheConfigV4 {
++        max_database_bytes: 8 << 20,
++        max_logical_bytes: 1 << 20,
++        max_chunk_rows: 32,
++        max_manifest_rows: 4,
++    };
++    let source = CellStoreV1::open(&root.path().join("source"), cache).unwrap();
++    let target = CellStoreV1::open(&root.path().join("target"), cache).unwrap();
++    let ctx = CellContextV1 {
++        family: "bep52-storage-lookup-test".into(),
++        base: [1; 32],
++        parent: [2; 32],
++        tokenizer: [3; 32],
++        layout: [4; 32],
++        runtime: [5; 32],
++    };
++    let small = source.pack_file(&input, ctx.clone(), 16_384).unwrap();
++    let large = source.pack_file(&input, ctx.clone(), 65_536).unwrap();
++    let a = CellBep52BindingV1::from_pinned_manifest(&small, small.id(), &ctx).unwrap();
++    let deadline = Instant::now() + Duration::from_secs(10);
++    let read = CellReleaseLimitsV1 {
++        max_payload_bytes: 1 << 20,
++        max_chunks: 8,
++        deadline,
++    };
++    let b = CellBep52StorageBindingV2::from_pinned_store(&large, large.id(), &ctx, &source, read)
++        .unwrap();
++    assert_eq!(a.pieces_root(), b.pieces_root());
++    assert_ne!(&a.info_hash()[..20], &b.info_hash()[..20]);
++    let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
++    socket
++        .set_read_timeout(Some(Duration::from_secs(4)))
++        .unwrap();
++    let bootstrap = v4(socket.local_addr().unwrap());
++    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
++    listener.set_nonblocking(true).unwrap();
++    let peer = v4(listener.local_addr().unwrap());
++    let approved = CellBep52DhtEndpointPolicyV1::explicit(&[bootstrap, peer]).unwrap();
++    let bounds = CellBep52PeerLimitsV1 {
++        deadline,
++        request_timeout: Duration::from_secs(3),
++        max_connections: 2,
++        max_received_bytes: 1 << 20,
++        max_sent_bytes: 1 << 20,
++        max_messages: 128,
++    };
++    let mut session = CellBep52PeerSessionV1::new([8; 32], bounds).unwrap();
++    let mut inbound = CellBep52PeerSessionV1::new([9; 32], bounds).unwrap();
++    let topic = b.info_hash();
++    let query = thread::spawn(move || {
++        let mut request = [0; 1200];
++        let (n, caller) = socket.recv_from(&mut request).unwrap();
++        assert!(caller.ip().is_loopback());
++        let expected = [
++            &b"d1:ad2:id20:"[..],
++            &[6; 20],
++            b"9:info_hash20:",
++            &topic[..20],
++            b"e1:q9:get_peers2:roi1e1:t8:",
++            &[7; 8],
++            b"1:y1:qe",
++        ]
++        .concat();
++        assert_eq!(&request[..n], expected);
++        let answer = [
++            &b"d1:rd2:id20:"[..],
++            &[5; 20],
++            b"5:nodes0:5:token1:t6:valuesl6:",
++            &peer.ip().octets(),
++            &peer.port().to_be_bytes(),
++            b"ee1:t8:",
++            &[7; 8],
++            b"1:y1:re",
++        ]
++        .concat();
++        socket.send_to(&answer, caller).unwrap()
++    });
++    let hints = lookup_cell_bep52_storage_dht_peers_v2(
++        &b,
++        &[bootstrap],
++        [6; 20],
++        &[[7; 8]],
++        &approved,
++        &mut session,
++    )
++    .unwrap();
++    assert_eq!(hints.info_hash, topic);
++    assert_eq!(hints.peer_candidates, [peer]);
++    assert_eq!(session.usage().connection_attempts, 0);
++    assert_eq!(session.usage().dht_query_attempts, 1);
++    assert_eq!(session.usage().received_bytes, query.join().unwrap() as u64);
++    let binding = b.clone();
++    let service = thread::spawn(move || {
++        let seed = CellBep52StorageSeedV2::prepare(&source, &binding, read).unwrap();
++        loop {
++            assert!(Instant::now() < deadline);
++            match listener.accept() {
++                Ok((stream, caller)) => {
++                    assert!(caller.ip().is_loopback());
++                    seed.serve_connection(stream, [4; 20], &mut inbound)
++                        .unwrap();
++                    return inbound.usage().sent_bytes;
++                }
++                Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
++                    thread::sleep(Duration::from_millis(1))
++                }
++                Err(e) => panic!("{e}"),
++            }
++        }
++    });
++    let prior = session.usage().received_bytes;
++    let endpoint = SocketAddr::V4(hints.peer_candidates[0]);
++    let fetched =
++        fetch_cell_bep52_storage_v2(&target, &b, &[endpoint], [3; 20], &mut session).unwrap();
++    assert_eq!(fetched.downloaded_chunks, 2);
++    assert_eq!(fetched.downloaded_bytes, payload.len() as u64);
++    assert_eq!(
++        session.usage().received_bytes,
++        prior + service.join().unwrap()
++    );
++    assert_eq!(session.usage().connection_attempts, 1);
++    assert_eq!(session.usage().dht_query_attempts, 1);
++    target.verify_complete(&large).unwrap();
++}
