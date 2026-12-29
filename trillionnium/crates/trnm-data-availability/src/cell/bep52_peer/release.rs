@@ -35,8 +35,8 @@ use loader_inputs::ValidatedLoaderInputs;
 mod source;
 pub use source::{
     CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1,
-    CellBep52ReleaseSourceSessionV1, CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1,
-    CELL_BEP52_RELEASE_SOURCE_PROFILE_V1,
+    CellBep52ReleasePreparedSourceSessionV1, CellBep52ReleaseSourceSessionV1,
+    CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1,
 };
 
 mod content_v3;
