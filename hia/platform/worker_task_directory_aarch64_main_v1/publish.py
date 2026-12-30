@@ -94,6 +94,15 @@ def verify_existing(root,head,baseline_root,source_parent_root,incoming_root,pub
  "native_execution_repeated_by_this_verifier":False,"ordinary_worker_execution_claimed":False,
  "genuine_task_directory_ancestor_verified":True,"main_source_epoch":before["main_epoch"]}
 
+def save_native_report(c,output,raw):
+ path=Path(output)/"report.json"
+ c.require(type(raw) is bytes and len(raw)<=128<<20,"bounded complete native total report")
+ c.require(path.is_absolute() and path.resolve(strict=False)==path,"canonical native total report")
+ with path.open("xb") as stream:
+  stream.write(raw);stream.flush();os.fchmod(stream.fileno(),0o644);os.fsync(stream.fileno())
+ c.require(c.read(path,128<<20)[0]==raw,"complete native total report readback")
+ return {"path":str(path),**c.identity(raw)}
+
 def build(root,head,baseline_root,source_parent_root,incoming_root,publication_parent_root,subreaper_root,*,bounded_root,arm_child_root,subreaper_parent_root,node_parent_root,predecessor_root,task_directory_parent_root,compiler,rust_bin,reference_root,output):
  root,parent_root,compiler,rust_bin,reference_root,output=map(Path,(root,task_directory_parent_root,compiler,rust_bin,reference_root,output))
  require(root==ROOT and platform.system()=="Linux" and platform.machine()=="aarch64","real committed current Linux AArch64 publisher")
@@ -136,7 +145,7 @@ def build(root,head,baseline_root,source_parent_root,incoming_root,publication_p
  finally:
   try:c.unchanged(context,before,task_directory_parent_root=parent_root);report["complete_source_interval_unchanged"]=True
   except BaseException:report["interval_error"]=traceback.format_exc();report["status"]="FAIL";raise
-  finally:c.save(output/"report.json",encoded(report))
+  finally:save_native_report(c,output,encoded(report))
 
 def main():
  parser=argparse.ArgumentParser(description=__doc__)
