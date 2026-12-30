@@ -8,6 +8,7 @@ license.workspace = true
 [features]
 hia-schedule-native = []
 hia-profile-native = []
+hia-profile-aarch64 = []
 
 [dependencies]
 trnm-types = { version = "0.1.0", path = "../trnm-types" }
