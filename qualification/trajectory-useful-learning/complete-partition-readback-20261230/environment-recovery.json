@@ -1,0 +1,36 @@
+{
+  "schema": "chain-complete-partition-environment-recovery-v1",
+  "lost_temporary_workspace": {
+    "source_base": "04a8c60c89644175c3341a8e7015af863f75b568",
+    "before_console_cases": 18,
+    "before_console_worker_accepts": 18,
+    "before_console_settlement_accepts": 18,
+    "before_console_elapsed_seconds": 70.9941187450022,
+    "original_raw_observation_available": false,
+    "retained_results_reexecuted": true
+  },
+  "mac_attempts": [
+    {
+      "job_id": "1a2c7ab3b00-49c7-24559",
+      "exit_code": 1,
+      "stdout": "{\"step\": 0, \"args\": [\"bash\", \"scripts/project-preflight.sh\", \"--dev\"], \"exit\": 0, \"elapsed_seconds\": 0.15432187500000005}\n{\"step\": 1, \"args\": [\"/opt/homebrew/bin/python3\", \"-c\", \"import numpy,sys,json;print(json.dumps(dict(python=sys.version,numpy=numpy.__version__)))\"], \"exit\": 0, \"elapsed_seconds\": 0.11992329099999999}\n{\"step\": 2, \"args\": [\"/opt/homebrew/bin/python3\", \"/Users/qianqi/hepta-chain-complete-partition-20261230-b949/qualification/trajectory-useful-learning/complete-partition-readback-20261230/probe_complete_partitions.py\", \"--output\", \"/Users/qianqi/hepta-chain-complete-partition-20261230-b949/qualification/trajectory-useful-learning/complete-partition-readback-20261230/before.json\"], \"exit\": 1, \"elapsed_seconds\": 0.1119719159999999}\n",
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 28, in <module>\n  File \"<stdin>\", line 19, in run\nRuntimeError: Traceback (most recent call last):\n  File \"/Users/qianqi/hepta-chain-complete-partition-20261230-b949/qualification/trajectory-useful-learning/complete-partition-readback-20261230/probe_complete_partitions.py\", line 10, in <module>\n    from evaluation_bundle import artifact_id,evaluate_bundle,freeze_bundle,partition_manifest\n  File \"/Users/qianqi/hepta-chain-complete-partition-20261230-b949/formal/pon-nakamoto-v1/evaluation_bundle.py\", line 13, in <module>\n    from model_contract import load_model_bytes, infer\n  File \"/Users/qianqi/hepta-chain-complete-partition-20261230-b949/formal/pon-nakamoto-v1/model_contract.py\", line 9, in <module>\n    from ledger import FAMILY,require\n  File \"/Users/qianqi/hepta-chain-complete-partition-20261230-b949/formal/pon-nakamoto-v1/ledger.py\", line 8, in <module>\n    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey,Ed25519PublicKey\nModuleNotFoundError: No module named 'cryptography'\n\n"
+    },
+    {
+      "job_id": "1a2c7ae3d4d-49c7-245d8",
+      "exit_code": 1,
+      "stdout": "{\"step\": 0, \"args\": [\"bash\", \"scripts/project-preflight.sh\", \"--dev\"], \"exit\": 0, \"elapsed_seconds\": 0.15417383299999998}\n{\"step\": 1, \"args\": [\"/opt/homebrew/bin/python3\", \"-m\", \"venv\", \"--system-site-packages\"], \"exit\": 0, \"elapsed_seconds\": 1.455903417}\n",
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 27, in <module>\n  File \"<stdin>\", line 14, in run\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 507, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1134, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1980, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1178, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['/Users/qianqi/hepta-chain-complete-partition-20261230-b949.venv/bin/python', '-m', 'pip', 'install', 'cryptography']' timed out after 240 seconds\n"
+    }
+  ],
+  "mac_test_pass_claimed": false,
+  "publication_preparation_failures": [
+    {
+      "job_id": "1a2c7b88eef-49c7-2482f",
+      "exit_code": 1,
+      "error": "new owned evidence directory absent from sparse-checkout definition",
+      "stderr": "The following paths and/or pathspecs matched paths that exist\noutside of your sparse-checkout definition, so will not be\nupdated in the index:\nqualification/trajectory-useful-learning/complete-partition-readback-20261230/README.md\nqualification/trajectory-useful-learning/complete-partition-readback-20261230/after.json\nqualification/trajectory-useful-learning/complete-partition-readback-20261230/before.json\nqualification/trajectory-useful-learning/complete-partition-readback-20261230/environment-recovery.json\nqualification/trajectory-useful-learning/complete-partition-readback-20261230/execution.json\nqualification/trajectory-useful-learning/complete-partition-readback-20261230/probe_complete_partitions.py\nqualification/trajectory-useful-learning/complete-partition-readback-20261230/runtime.json\nqualification/trajectory-useful-learning/complete-partition-readback-20261230/source-after.json\nqualification/trajectory-useful-learning/complete-partition-readback-20261230/source-before.json\nqualification/trajectory-useful-learning/complete-partition-readback-20261230/unit-tests.stderr.txt.gz\nqualification/trajectory-useful-learning/complete-partition-readback-20261230/unit-tests.stdout.txt.gz\nhint: If you intend to update such entries, try one of the following:\nhint: * Use the --sparse option.\nhint: * Disable or modify the sparsity rules.\nhint: Disable this message with \"git config set advice.updateSparsePath false\"\n",
+      "resolution": "add only this owned evidence directory to sparse checkout; retain every original guard"
+    }
+  ]
+}

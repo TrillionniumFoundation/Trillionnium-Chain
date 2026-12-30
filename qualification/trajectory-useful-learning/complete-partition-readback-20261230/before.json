@@ -1,0 +1,406 @@
+{
+  "schema": "chain-complete-partition-probe-v1",
+  "source_head": "04a8c60c89644175c3341a8e7015af863f75b568",
+  "source_files": {
+    "formal/pon-nakamoto-v1/evaluation_bundle.py": "a76f8c47f56c8c6cda5f799a9c0582d46331a72706adfeddb0451413dbf45f1c",
+    "formal/pon-nakamoto-v1/experiments/model_loop.py": "aba522de7344ca3440f94ff5c2a06f28586e74516abb17b3a24addfecb1e4dcb",
+    "formal/pon-nakamoto-v1/experiments/settle_model.py": "f2d19f53db4545e2cf841fcac2d85a30e4ead38ca0b64b15f01b172028af9621"
+  },
+  "python": "3.12.16",
+  "fixture_only": true,
+  "real_model_training": false,
+  "unchanged_external_pin_substitution_test": false,
+  "observations": [
+    {
+      "case": {
+        "name": "valid_distinct_sources"
+      },
+      "expected_bundle": "b09725226cc78334bef13f05bf572cb97b2796b68d648e4502d0a3d2a23e8c40",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "train_reuses_evaluation_a_id_1",
+        "source": "evaluation_a",
+        "target": "train",
+        "field": "id",
+        "count": 1
+      },
+      "expected_bundle": "e7c4503e4ba8dca69b095bf42c53d8ab5ee494e915bca13f8296e5074570e1ba",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "train_reuses_evaluation_a_id_24",
+        "source": "evaluation_a",
+        "target": "train",
+        "field": "id",
+        "count": 24
+      },
+      "expected_bundle": "f915c0bd0e16a7bc77d97ec4d8e18493ef0b1d71a6d657aecf26ee4e6e07e73a",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "train_reuses_evaluation_a_source_content_sha256_1",
+        "source": "evaluation_a",
+        "target": "train",
+        "field": "source_content_sha256",
+        "count": 1
+      },
+      "expected_bundle": "7524a28d20e2724747b34915013c578cc837cbfc955ee400326d06e44c0c97f1",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "train_reuses_evaluation_a_source_content_sha256_24",
+        "source": "evaluation_a",
+        "target": "train",
+        "field": "source_content_sha256",
+        "count": 24
+      },
+      "expected_bundle": "ddc69e4bcd8cbdfcf1afb353b841d816950389b66133f4e74fd47bc82f6d54a9",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "train_reuses_calibration_id_1",
+        "source": "calibration",
+        "target": "train",
+        "field": "id",
+        "count": 1
+      },
+      "expected_bundle": "f9161d731115afb5bb2f2e17f2792a851e466554c243ad70d60c80f2f553feb0",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "train_reuses_calibration_id_24",
+        "source": "calibration",
+        "target": "train",
+        "field": "id",
+        "count": 24
+      },
+      "expected_bundle": "ba50197092066c0ccad3fa3e7ff6242abc8db0a2145a2f0ab7d374c70b61bd33",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "train_reuses_calibration_source_content_sha256_1",
+        "source": "calibration",
+        "target": "train",
+        "field": "source_content_sha256",
+        "count": 1
+      },
+      "expected_bundle": "40afc55dacbb407a133d0cc4e81b8b02507431ecd850f150454d3f9d15ffe9b5",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "train_reuses_calibration_source_content_sha256_24",
+        "source": "calibration",
+        "target": "train",
+        "field": "source_content_sha256",
+        "count": 24
+      },
+      "expected_bundle": "a729ddbc4123a89c016dcb2b7f21dee0436776646cd50d3d9d2fb9bab29bfa7e",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "evaluation_b_reuses_evaluation_a_id_1",
+        "source": "evaluation_a",
+        "target": "evaluation_b",
+        "field": "id",
+        "count": 1
+      },
+      "expected_bundle": "86d1dda9217a3b9c3d4501033ce117a8d6cfe9802edf3b2450b59eb907b722b8",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "evaluation_b_reuses_evaluation_a_id_24",
+        "source": "evaluation_a",
+        "target": "evaluation_b",
+        "field": "id",
+        "count": 24
+      },
+      "expected_bundle": "9f53bc8be56b8cd6a5c4e06ae271d2041358d38a511a89e9d934522a5e59dca0",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "evaluation_b_reuses_evaluation_a_source_content_sha256_1",
+        "source": "evaluation_a",
+        "target": "evaluation_b",
+        "field": "source_content_sha256",
+        "count": 1
+      },
+      "expected_bundle": "163f857672a5f11a741aa11ee9fd950d61e9213d47d41fffe9e2b0d41ff19014",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "evaluation_b_reuses_evaluation_a_source_content_sha256_24",
+        "source": "evaluation_a",
+        "target": "evaluation_b",
+        "field": "source_content_sha256",
+        "count": 24
+      },
+      "expected_bundle": "d5d6c6e40958ed38f028186b41aeab6808ed640e3c7586453718ad9622b75a23",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "consumer_reuses_evaluation_b_id_1",
+        "source": "evaluation_b",
+        "target": "consumer",
+        "field": "id",
+        "count": 1
+      },
+      "expected_bundle": "bd9b847851da4c0b94c3172d79e906973d0151ed1ee73a426034068213598e57",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "consumer_reuses_evaluation_b_id_24",
+        "source": "evaluation_b",
+        "target": "consumer",
+        "field": "id",
+        "count": 24
+      },
+      "expected_bundle": "6faefd722b69ecb79cf49fe377892de0b39f8bc0333a5051406f29e4bbb7a0de",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "consumer_reuses_evaluation_b_source_content_sha256_1",
+        "source": "evaluation_b",
+        "target": "consumer",
+        "field": "source_content_sha256",
+        "count": 1
+      },
+      "expected_bundle": "4b91fed3ea5400a2285f1655b2b7e235e378009ee50e984c08c174deedc9f196",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "consumer_reuses_evaluation_b_source_content_sha256_24",
+        "source": "evaluation_b",
+        "target": "consumer",
+        "field": "source_content_sha256",
+        "count": 24
+      },
+      "expected_bundle": "a3c6b4bc47c11c801632b3fcc32cd7e8cf6c28095dcc213bf615229effdc7873",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    },
+    {
+      "case": {
+        "name": "missing_training_input",
+        "missing": "train"
+      },
+      "expected_bundle": "b09725226cc78334bef13f05bf572cb97b2796b68d648e4502d0a3d2a23e8c40",
+      "worker": {
+        "returncode": 0,
+        "artifact_created": true,
+        "error": null,
+        "public_reward_eligible": false,
+        "cluster_gate": true
+      },
+      "settlement": {
+        "accepted": true,
+        "error": null
+      },
+      "ledger_created": false
+    }
+  ],
+  "public_reward_authority": false,
+  "elapsed_seconds": 61.66716830000223
+}

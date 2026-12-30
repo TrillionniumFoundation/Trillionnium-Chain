@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from experiments.model_loop import corpus,train,quantize,predict,artifact,np,DIM,SCALE,CLASSES
-from evaluation_bundle import control_models,freeze_bundle,evaluate_bundle,verify_bundle,write_new
+from evaluation_bundle import control_models,freeze_bundle,evaluate_bundle,verify_bundle,write_new,read_partition_set
 from ledger import FAMILY
 from contract_wire import canonical,H
 
@@ -61,7 +61,8 @@ def run(source,out):
             current=current,candidate=candidate,controls=controls,partitions=partitions)
         write_new(directory/'evaluation-bundle.json',bundle_raw)
         bundle=verify_bundle(bundle_raw,bundle_hash,expected_parent=before)
-        selected=bundle['selected'];evaluation=partitions['evaluation']
+        retained=read_partition_set(bundle,directory)
+        selected=bundle['selected'];evaluation=retained['evaluation'];calibration=retained['calibration']
         observed=evaluate_bundle(bundle_raw,bundle_hash,evaluation,'evaluation',calibration_rows=calibration,expected_parent=before)
         write_new(directory/'bound-evaluation.json',(json.dumps(observed,sort_keys=True,separators=(',',':'))+'\n').encode())
         result=observed['primary']

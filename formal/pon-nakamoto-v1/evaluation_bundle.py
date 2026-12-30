@@ -7,6 +7,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import stat
 from fractions import Fraction
 from pathlib import Path
 from contract_wire import NETWORK, PARAMETER_HASH, H, canonical, unique
@@ -23,6 +24,7 @@ FIELDS = {'schema', 'network', 'parameters', 'source_commit', 'round', 'parent_r
           'control_artifacts', 'selected', 'calibration_lock', 'control_macro_scores',
           'partitions', 'policy', 'scope'}
 PARTITION_FIELDS = {'rows', 'groups', 'tasks_digest', 'task_id_root', 'content_root'}
+PARTITION_NAMES = {'train', 'calibration', 'evaluation', 'evaluation_a', 'evaluation_b', 'consumer'}
 
 
 def require(ok, code):
@@ -95,18 +97,14 @@ def partition_manifest(rows):
             'content_root': H('evaluation-contents-v3', canonical(sorted(contents))).hex()}
 
 
-def freeze_bundle(*, source_commit, round_number, parent_release, current, candidate, controls, partitions):
-    digest_text(source_commit, 40)
-    digest_text(parent_release)
-    require(type(round_number) is int and 1 <= round_number < 1 << 64, 'ROUND')
+def _partition_names(partitions):
     require(isinstance(partitions, dict) and {'train', 'calibration'} < set(partitions) and
-            set(partitions) <= {'train', 'calibration', 'evaluation', 'evaluation_a', 'evaluation_b', 'consumer'}, 'PARTITIONS')
-    require(set(controls) == set(CONTROL_ORDER), 'CONTROL_SET')
-    load_model_bytes(canonical(candidate))
-    load_model_bytes(canonical(current))
-    for model in controls.values():
-        load_model_bytes(canonical(model))
-    require(artifact_id(controls['current']) == artifact_id(current), 'PARENT_ARTIFACT')
+            set(partitions) <= PARTITION_NAMES, 'PARTITIONS')
+
+
+def partition_set_manifests(partitions):
+    """Apply the existing producer's all-partition disjointness contract."""
+    _partition_names(partitions)
     manifests = {}
     seen_ids, seen_groups, seen_contents = set(), set(), set()
     for name, rows in partitions.items():
@@ -117,6 +115,68 @@ def freeze_bundle(*, source_commit, round_number, parent_release, current, candi
         require(not (seen_ids & ids or seen_groups & groups or seen_contents & contents), 'PARTITION_OVERLAP')
         seen_ids |= ids; seen_groups |= groups; seen_contents |= contents
         manifests[name] = manifest
+    return manifests
+
+
+def verify_partition_set(bundle, partitions):
+    """Verify every declared input, including train and unselected consumers.
+
+    This is the frozen input relation, not historical trainer use, source
+    authenticity, independent custody or future benefit.
+    """
+    declared = bundle['partitions']
+    _partition_names(declared)
+    require(isinstance(partitions, dict) and set(partitions) == set(declared), 'PARTITION_COVERAGE')
+    require(partition_set_manifests(partitions) == declared, 'PARTITION_TASKS')
+
+
+def read_partition_set(bundle, directory):
+    """Collect fixed-name regular files once under a pinned directory descriptor.
+
+    Per-file bytes and rows retain their existing bounds. Every parsed snapshot
+    must match its frozen manifest, and the complete collection must be disjoint.
+    Later path replacement cannot change these private in-memory snapshots.
+    """
+    _partition_names(bundle['partitions'])
+    root = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    partitions = {}
+    try:
+        for name in sorted(bundle['partitions']):
+            descriptor = os.open(name + '.json', os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                                 dir_fd=root)
+            with os.fdopen(descriptor, 'rb') as source:
+                before = os.fstat(source.fileno())
+                require(stat.S_ISREG(before.st_mode), 'PARTITION_FILE_TYPE')
+                require(before.st_size <= MAX_TASK_BYTES, 'INPUT_LIMIT')
+                raw = source.read(MAX_TASK_BYTES + 1)
+                require(len(raw) <= MAX_TASK_BYTES, 'INPUT_LIMIT')
+                after = os.fstat(source.fileno())
+                fields = ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+                require(len(raw) == before.st_size and
+                        all(getattr(before, field) == getattr(after, field) for field in fields),
+                        'PARTITION_FILE_CHANGED')
+            try:
+                partitions[name] = json.loads(raw, object_pairs_hook=unique)
+            except (RecursionError, UnicodeDecodeError, json.JSONDecodeError) as error:
+                raise ValueError('PARTITION_JSON') from error
+    finally:
+        os.close(root)
+    verify_partition_set(bundle, partitions)
+    return partitions
+
+
+def freeze_bundle(*, source_commit, round_number, parent_release, current, candidate, controls, partitions):
+    digest_text(source_commit, 40)
+    digest_text(parent_release)
+    require(type(round_number) is int and 1 <= round_number < 1 << 64, 'ROUND')
+    _partition_names(partitions)
+    require(set(controls) == set(CONTROL_ORDER), 'CONTROL_SET')
+    load_model_bytes(canonical(candidate))
+    load_model_bytes(canonical(current))
+    for model in controls.values():
+        load_model_bytes(canonical(model))
+    require(artifact_id(controls['current']) == artifact_id(current), 'PARENT_ARTIFACT')
+    manifests = partition_set_manifests(partitions)
     calibration = partitions['calibration']
     predictions = {name: predict_rows(controls[name], calibration) for name in CONTROL_ORDER}
     selected, lock = select_reference(calibration, predictions)
@@ -181,8 +241,7 @@ def verify_bundle(raw, expected_digest, *, expected_parent=None):
     strongest = max(CONTROL_ORDER, key=lambda name: (scores[name], -CONTROL_ORDER.index(name)))
     require(bundle['selected'] == strongest, 'CONTROL_SELECTION')
     manifests = bundle['partitions']
-    require(isinstance(manifests, dict) and {'train', 'calibration'} < set(manifests) and
-            set(manifests) <= {'train', 'calibration', 'evaluation', 'evaluation_a', 'evaluation_b', 'consumer'}, 'PARTITIONS')
+    _partition_names(manifests)
     groups_seen = set()
     for manifest in manifests.values():
         require(isinstance(manifest, dict) and set(manifest) == PARTITION_FIELDS, 'PARTITION_FIELDS')

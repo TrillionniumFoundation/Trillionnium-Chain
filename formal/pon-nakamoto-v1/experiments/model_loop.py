@@ -13,7 +13,7 @@ from contract_wire import *
 from ledger import *
 from evaluation import assess,select_reference,freeze_plan
 from evaluation_bundle import (control_models, freeze_bundle, verify_bundle, evaluate_bundle,
-    write_new, read_bounded, partition_manifest, MAX_TASK_BYTES, MAX_BUNDLE_BYTES)
+    write_new, read_bounded, read_partition_set, partition_manifest, MAX_TASK_BYTES, MAX_BUNDLE_BYTES)
 DIM=257;CLASSES=['M00','M04','M10'];SCALE=1024
 
 def features(text):
@@ -107,7 +107,12 @@ def worker(args):
         candidate_raw=read_bounded(args.model,65536)
         require(H('artifact',candidate_raw).hex()==bundle['candidate_artifact'],'REFERENCE_MODEL')
         calibration=json.loads(read_bounded(args.calibration,MAX_TASK_BYTES),object_pairs_hook=unique)
-        result=evaluate_bundle(bundle_raw,args.bundle_hash,tasks,args.partition,calibration_rows=calibration)
+        snapshots=read_partition_set(bundle,Path(args.evaluation_bundle).parent)
+        require(args.partition not in {'train','calibration'} and args.partition in snapshots,'EVALUATION_PARTITION')
+        require(canonical(tasks)==canonical(snapshots[args.partition]),'EVALUATION_TASKS')
+        require(canonical(calibration)==canonical(snapshots['calibration']),'CALIBRATION_TASKS')
+        result=evaluate_bundle(bundle_raw,args.bundle_hash,snapshots[args.partition],args.partition,
+                               calibration_rows=snapshots['calibration'])
         m=bundle['candidate'];pred=np.asarray(result['predictions']);base=predict(m,x,mode='base');correct=pred==y
         whole=dict(result['primary'],score=result['primary']['exploratory_score'])
         marginal=[dict(value,score=value['exploratory_score'])for value in result['marginal']]

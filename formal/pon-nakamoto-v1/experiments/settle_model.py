@@ -7,7 +7,7 @@ import argparse,json,sys,subprocess,shutil,time
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from ledger import *
 from inference_receipt import receipt as encode_receipt,verify as verify_receipt
-from evaluation_bundle import verify_bundle,evaluate_bundle,read_bounded,MAX_BUNDLE_BYTES,MAX_TASK_BYTES
+from evaluation_bundle import verify_bundle,evaluate_bundle,read_bounded,read_partition_set,MAX_BUNDLE_BYTES,MAX_TASK_BYTES
 
 def verify_observation(directory,expected_bundle):
     directory=Path(directory)
@@ -18,10 +18,11 @@ def verify_observation(directory,expected_bundle):
     observed=json.loads(read_bounded(directory/'report.json',MAX_TASK_BYTES),object_pairs_hook=unique)
     require(observed['evaluation_bundle']==expected_bundle and observed['source']==bundle['source_commit'],'OBSERVATION_BINDING')
     require(observed['models']['artifact_hash']==bundle['candidate_artifact'] and observed['models']['bytes']==len(model_bytes),'MODEL_IDENTITY')
-    calibration=json.loads(read_bounded(directory/'calibration.json',MAX_TASK_BYTES),object_pairs_hook=unique)
+    snapshots=read_partition_set(bundle,directory)
+    calibration=snapshots['calibration']
     # Controlled attestors replay the named evaluation instead of signing mutable report scores.
     for partition in ['evaluation_a','evaluation_b']:
-        tasks=json.loads(read_bounded(directory/(partition+'.json'),MAX_TASK_BYTES),object_pairs_hook=unique)
+        tasks=snapshots[partition]
         result=evaluate_bundle(raw,expected_bundle,tasks,partition,calibration_rows=calibration)
         record=json.loads(read_bounded(directory/(partition+'-result.json'),MAX_TASK_BYTES),object_pairs_hook=unique)
         exact={'evaluation_bundle':expected_bundle,'evaluation_partition':partition,

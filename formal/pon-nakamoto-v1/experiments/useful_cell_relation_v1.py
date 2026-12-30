@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from bounded_process import run_bounded
 from contract_wire import ROOT, canonical, unique
 from evaluation_bundle import (MAX_BUNDLE_BYTES, MAX_TASK_BYTES, artifact_id,
-                               evaluate_bundle, read_bounded, verify_bundle)
+                               evaluate_bundle, read_bounded, read_partition_set, verify_bundle)
 from experiments import shared_cell_operator_v1 as cell
 import useful_cell_relation_v1 as relation
 from useful_cell_numeric_v1 import compare_behavior, evaluate_exact
@@ -46,12 +46,11 @@ def quality_replay(model_dir, bundle_hash):
     """Use the existing frozen evaluation protocol, never infer quality from proof validity."""
     raw = read_bounded(model_dir / 'evaluation-bundle.json', MAX_BUNDLE_BYTES)
     bundle = verify_bundle(raw, bundle_hash)
-    calibration = json.loads(read_bounded(model_dir / 'calibration.json', MAX_TASK_BYTES),
-                             object_pairs_hook=unique)
+    snapshots = read_partition_set(bundle, model_dir)
+    calibration = snapshots['calibration']
     results = {}
     for partition in ('consumer', 'evaluation_a', 'evaluation_b'):
-        rows = json.loads(read_bounded(model_dir / (partition + '.json'), MAX_TASK_BYTES),
-                          object_pairs_hook=unique)
+        rows = snapshots[partition]
         result = evaluate_bundle(raw, bundle_hash, rows, partition, calibration_rows=calibration)
         results[partition] = {
             'rows': len(rows), 'selected_reference': result['selected_reference'],

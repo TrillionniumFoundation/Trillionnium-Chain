@@ -257,7 +257,7 @@ class EvaluationWorkerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory()as directory:
             root=Path(directory);(root/'model.json').write_bytes(canonical(candidate))
             (root/'tasks.json').write_bytes(canonical(partitions['evaluation']))
-            (root/'calibration.json').write_bytes(canonical(partitions['calibration']))
+            for name,data in partitions.items():(root/(name+'.json')).write_bytes(canonical(data))
             (root/'bundle.json').write_bytes(raw)
             (root/'old-reference.json').write_bytes(canonical({'candidate':artifact_id(candidate),'selected':'current'}))
             command=[sys.executable,str(Path(__file__).parent/'experiments/model_loop.py'),'--mode','evaluate',
@@ -296,7 +296,7 @@ class SettlementObservationTests(unittest.TestCase):
             current=current,candidate=candidate,controls={name:copy.deepcopy(current)for name in CONTROL_ORDER},partitions=partitions)
         (cls.root/'evaluation-bundle.json').write_bytes(raw)
         (cls.root/'model.json').write_bytes(canonical(candidate));results={}
-        (cls.root/'calibration.json').write_bytes(canonical(partitions['calibration']))
+        for name,data in partitions.items():(cls.root/(name+'.json')).write_bytes(canonical(data))
         for name in ['evaluation_a','evaluation_b']:
             (cls.root/(name+'.json')).write_bytes(canonical(partitions[name]))
             run=subprocess.run([sys.executable,str(Path(__file__).parent/'experiments/model_loop.py'),

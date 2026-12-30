@@ -12,12 +12,13 @@ manifest=json.loads((root/'manifest.json').read_text())
 for name,digest in manifest['files'].items():
     if hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:raise ValueError('SOURCE_HASH')
 sys.path.insert(0,str(root/'formal/pon-nakamoto-v1'))
-from evaluation_bundle import evaluate_bundle,read_bounded,MAX_BUNDLE_BYTES,MAX_TASK_BYTES
+from evaluation_bundle import evaluate_bundle,verify_bundle,read_bounded,read_partition_set,MAX_BUNDLE_BYTES,MAX_TASK_BYTES
 bundle=read_bounded(root/'inputs/evaluation-bundle.json',MAX_BUNDLE_BYTES)
-calibration=json.loads(read_bounded(root/'inputs/calibration.json',MAX_TASK_BYTES))
+snapshots=read_partition_set(verify_bundle(bundle,manifest['bundle_hash']),root/'inputs')
+calibration=snapshots['calibration']
 expected=json.loads((root/'inputs/expected.json').read_text());samples=[]
 for partition in ['evaluation_a','evaluation_b','consumer']:
-    rows=json.loads(read_bounded(root/('inputs/'+partition+'.json'),MAX_TASK_BYTES))
+    rows=snapshots[partition]
     started=time.perf_counter_ns()
     result=evaluate_bundle(bundle,manifest['bundle_hash'],rows,partition,calibration_rows=calibration)
     elapsed=time.perf_counter_ns()-started
@@ -40,20 +41,22 @@ def run(inputs,out,expected_bundle,hosts):
     if subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip():raise ValueError('DIRTY_SOURCE')
     source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     sys.path.insert(0,str(ROOT/'formal/pon-nakamoto-v1'))
-    from evaluation_bundle import evaluate_bundle,verify_bundle,read_bounded,MAX_BUNDLE_BYTES,MAX_TASK_BYTES
-    bundle=read_bounded(inputs/'evaluation-bundle.json',MAX_BUNDLE_BYTES);verify_bundle(bundle,expected_bundle)
-    calibration=json.loads(read_bounded(inputs/'calibration.json',MAX_TASK_BYTES))
+    from contract_wire import canonical
+    from evaluation_bundle import evaluate_bundle,verify_bundle,read_bounded,read_partition_set,MAX_BUNDLE_BYTES,MAX_TASK_BYTES
+    bundle=read_bounded(inputs/'evaluation-bundle.json',MAX_BUNDLE_BYTES);checked=verify_bundle(bundle,expected_bundle)
+    snapshots=read_partition_set(checked,inputs);calibration=snapshots['calibration']
     expected={}
     for name in ['evaluation_a','evaluation_b','consumer']:
-        rows=json.loads(read_bounded(inputs/(name+'.json'),MAX_TASK_BYTES))
+        rows=snapshots[name]
         result=evaluate_bundle(bundle,expected_bundle,rows,name,calibration_rows=calibration)
         expected[name]=hashlib.sha256(json.dumps(result,sort_keys=True,separators=(',',':')).encode()).hexdigest()
     files={}
     for path in sorted((ROOT/'formal/pon-nakamoto-v1').glob('*.py')):
         if not path.name.startswith(('test_','generate_')):files[str(path.relative_to(ROOT))]=path.read_bytes()
     for path in sorted((ROOT/'config/pon').glob('*.json')):files[str(path.relative_to(ROOT))]=path.read_bytes()
-    for name in ['evaluation-bundle.json','calibration.json','evaluation_a.json','evaluation_b.json','consumer.json']:
-        files['inputs/'+name]=read_bounded(inputs/name,MAX_TASK_BYTES)
+    files['inputs/evaluation-bundle.json']=bundle
+    for name in sorted(snapshots):
+        files['inputs/'+name+'.json']=canonical(snapshots[name])
     files['inputs/expected.json']=json.dumps(expected,sort_keys=True).encode();files['run.py']=DRIVER.encode()
     manifest={'schema':'pon-frozen-evaluation-host-input-v1','source_commit':source,'bundle_hash':expected_bundle,
               'files':{name:hashlib.sha256(data).hexdigest()for name,data in files.items()}}
