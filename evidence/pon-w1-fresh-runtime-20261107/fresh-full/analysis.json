@@ -124,7 +124,7 @@
         "device": 2050,
         "hardlinks": 1,
         "inode": 53528975,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/funded-balanced-run-01/proof/checkpoint/succinct.bin",
+        "path": "/redacted/host-path-00026842",
         "retained_copy": "raw/funded-balanced-run-01/proof/checkpoint/succinct.bin",
         "sha256": "585808f32353a272c310595fa31b33f1ba160add53490c1673bf7fa6c6bc2e57"
       },
@@ -273,7 +273,7 @@
         "device": 2050,
         "hardlinks": 1,
         "inode": 53528958,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/sequential-unfunded-run-01/postwin/checkpoint/succinct.bin",
+        "path": "/redacted/host-path-00028038",
         "retained_copy": "raw/sequential-unfunded-run-01/postwin/checkpoint/succinct.bin",
         "sha256": "033586595c7c203acc48b48e16d969b1376a833244fa82f3b64edfdcc35033c2"
       },
@@ -330,7 +330,7 @@
   },
   "cold_static_review": {
     "bytes": 1867,
-    "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/full-A-terminal-analysis-01/cold-launch-static-review-01/review.json",
+    "path": "/redacted/host-path-00026824",
     "sha256": "5bda5310dd63e2c89d566177915bead17ccae1f052ca5c777c29bd1c72fedcef"
   },
   "comparison": {
@@ -349,12 +349,12 @@
   "corrected_source_originals": [
     {
       "bytes": 38450,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/repo/formal/pon-nakamoto-v1/experiments/w1_full_staged_run.py",
+      "path": "/redacted/host-path-00027999",
       "sha256": "712449761ccd96f428b9b1dfd2d587be4f49350720384f738f570f2f975185ec"
     },
     {
       "bytes": 17880,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/repo/scripts/run_w1_postwin_proof.py",
+      "path": "/redacted/host-path-00028009",
       "sha256": "dca5351d21f5d4f89ec9dca5655160f3044a1d79e20286e9b28e5089e938caa2"
     }
   ],
@@ -420,7 +420,7 @@
       "device": 2050,
       "hardlinks": 1,
       "inode": 53511733,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/experiment-launch-plans-01/funded-balanced-config.json",
+      "path": "/redacted/host-path-00026811",
       "sha256": "da00644c188f37d3b6e69329aa6d0f3a4eea97e2a37c1d3bb7525c3f02404395"
     },
     "database_original_pins": [
@@ -429,7 +429,7 @@
         "device": 2050,
         "hardlinks": 1,
         "inode": 53511763,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/funded-balanced-run-01/native-generation-v2.sqlite",
+        "path": "/redacted/host-path-00026837",
         "sha256": "1d928ccc07ea07f2c4fbdb53644192eb25c4e07a2902705cb33b7e3eb80c4465"
       },
       {
@@ -437,7 +437,7 @@
         "device": 2050,
         "hardlinks": 1,
         "inode": 53511764,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/funded-research-node-01/native.sqlite",
+        "path": "/redacted/host-path-00026846",
         "sha256": "eb17db9a8270719277bfb4d982bfc156dab2dfdb662551f1685e7870ce1e4815"
       },
       {
@@ -445,7 +445,7 @@
         "device": 2050,
         "hardlinks": 1,
         "inode": 53511769,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/funded-research-node-01/native.sqlite.w1-generation-owner-v2.sqlite",
+        "path": "/redacted/host-path-00026847",
         "sha256": "d8929d34165cf9a9e5a30779866e50b6e208a0b5cebc2be194895ab270f2e79b"
       }
     ],
@@ -734,7 +734,7 @@
       "production_qualified": false,
       "public_chain_transactions_sent": false,
       "receipt_sha256": "585808f32353a272c310595fa31b33f1ba160add53490c1673bf7fa6c6bc2e57",
-      "research_node_path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/funded-research-node-01",
+      "research_node_path": "/redacted/host-path-00026845",
       "reserve_nonce": 1,
       "resource_accounting": "GPU_UNKNOWN",
       "resource_reservation_retained": true,
@@ -756,27 +756,27 @@
   },
   "native_funding_rows": {
     "bytes": 1579,
-    "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/full-A-terminal-analysis-01/completion-02/native-funding-rows.json",
+    "path": "/redacted/host-path-00026825",
     "sha256": "9394ff5de617a19395379cf2829e2a1721c7fdb1a0cfb284d04d5d46ec20cf9f"
   },
   "original_database_connections_opened": 0,
   "original_databases_written": false,
   "original_file_inventory": {
     "bytes": 609132,
-    "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/full-A-terminal-analysis-01/original-file-inventory.json",
+    "path": "/redacted/host-path-00026829",
     "sha256": "f9f18926810595cece2c9bcc931e403df2368d9d6e613c32dd76cce021c42c3b"
   },
   "original_file_inventory_rows": 1554,
   "original_source_files_unchanged": true,
   "predecessor_failure_preserved": [
     {
-      "message": "[Errno 2] No such file or directory: '/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/repo/scripts/w1_full_staged_run.py'",
+      "message": "[Errno 2] No such file or directory: '/redacted/host-path-00028010'",
       "type": "FileNotFoundError"
     }
   ],
   "predecessor_manifest": {
     "bytes": 25249,
-    "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/full-A-terminal-analysis-01/manifest.json",
+    "path": "/redacted/host-path-00026828",
     "sha256": "fc17606914c658002a9ff3520a0ae554d7fcb21cdc618da6b745e2f1cecc6ce8"
   },
   "private_database_copies_excluded_from_publication": true,
@@ -784,87 +784,87 @@
   "rechecked_original_facts": [
     {
       "bytes": 1079838,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/funded-balanced-run-01/proof/result.json",
+      "path": "/redacted/host-path-00026844",
       "sha256": "6433c78cc33d03a3fe32ce30893e3458a407993b0435113c5f8db352a4380414"
     },
     {
       "bytes": 1013347,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/funded-balanced-run-01/proof/controller/result.json",
+      "path": "/redacted/host-path-00026843",
       "sha256": "86df7cd2771e38d443f8f71f79e8a5e22880520304c6952c82f17eabfb89653f"
     },
     {
       "bytes": 218584,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/funded-balanced-run-01/proof/checkpoint/stages.jsonl",
+      "path": "/redacted/host-path-00026841",
       "sha256": "012eb70a0d8bd78493ffcba50e2816bdfcd12314a0cb6f20a404507220d162f4"
     },
     {
       "bytes": 8463,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/funded-balanced-run-01/proof/checkpoint/manifest.json",
+      "path": "/redacted/host-path-00026840",
       "sha256": "46f942c8e7abca03519e2e3dea9ce1bb163437bd7e2556fbc9f564bba8627274"
     },
     {
       "bytes": 257014,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/funded-balanced-run-01/proof/checkpoint/succinct.bin",
+      "path": "/redacted/host-path-00026842",
       "sha256": "585808f32353a272c310595fa31b33f1ba160add53490c1673bf7fa6c6bc2e57"
     },
     {
       "bytes": 1067,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/funded-balanced-run-01/native-winner/result.json",
+      "path": "/redacted/host-path-00026839",
       "sha256": "93eaa2f08367708b9239e467e5575a4dd6b47c5a8bbdf2713746e5e63d92cab5"
     },
     {
       "bytes": 1064227,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/sequential-unfunded-run-01/postwin/result.json",
+      "path": "/redacted/host-path-00028040",
       "sha256": "96b2324f3cac040fabc0ec0301c40bc630cf6c34e1d0c734a37d6e2c7aeebdf2"
     },
     {
       "bytes": 1065427,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/sequential-unfunded-run-01/postwin/controller/result.json",
+      "path": "/redacted/host-path-00028039",
       "sha256": "ab78299af7e9cd7546516b5ad6905605043f70a43eb296c21ac8b47ed32d099c"
     },
     {
       "bytes": 193380,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/sequential-unfunded-run-01/postwin/checkpoint/stages.jsonl",
+      "path": "/redacted/host-path-00028037",
       "sha256": "96da34b57e85e814713ef2096c018cc8f3e8b986a664fedeec692201608de4df"
     },
     {
       "bytes": 8463,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/sequential-unfunded-run-01/postwin/checkpoint/manifest.json",
+      "path": "/redacted/host-path-00028036",
       "sha256": "587c7be4869955bf67ee10af2175a87df4351d124df89fb944767bd2af59d773"
     },
     {
       "bytes": 257014,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/sequential-unfunded-run-01/postwin/checkpoint/succinct.bin",
+      "path": "/redacted/host-path-00028038",
       "sha256": "033586595c7c203acc48b48e16d969b1376a833244fa82f3b64edfdcc35033c2"
     },
     {
       "bytes": 1067,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/sequential-unfunded-run-01/native-winner/result.json",
+      "path": "/redacted/host-path-00028035",
       "sha256": "4fcd30695a2b20242f41dac0745aa6bbe71bc8eeb73df40119923c88cae825df"
     },
     {
       "bytes": 1403,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/funded-balanced-run-01/funded-result.json",
+      "path": "/redacted/host-path-00026836",
       "sha256": "4c31cbd1e6f508c0c18d5748963b4d671470e4e1d1fee79808d07b0720fe4ca6"
     },
     {
       "bytes": 12288,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/funded-balanced-run-01/native-generation-v2.sqlite",
+      "path": "/redacted/host-path-00026837",
       "sha256": "1d928ccc07ea07f2c4fbdb53644192eb25c4e07a2902705cb33b7e3eb80c4465"
     },
     {
       "bytes": 221184,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/funded-research-node-01/native.sqlite",
+      "path": "/redacted/host-path-00026846",
       "sha256": "eb17db9a8270719277bfb4d982bfc156dab2dfdb662551f1685e7870ce1e4815"
     },
     {
       "bytes": 20480,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/funded-research-node-01/native.sqlite.w1-generation-owner-v2.sqlite",
+      "path": "/redacted/host-path-00026847",
       "sha256": "d8929d34165cf9a9e5a30779866e50b6e208a0b5cebc2be194895ab270f2e79b"
     },
     {
       "bytes": 41064,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/experiment-launch-plans-01/funded-balanced-config.json",
+      "path": "/redacted/host-path-00026811",
       "sha256": "da00644c188f37d3b6e69329aa6d0f3a4eea97e2a37c1d3bb7525c3f02404395"
     }
   ],
@@ -872,12 +872,12 @@
   "source_checks": {
     "after": {
       "bytes": 423,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/full-A-terminal-analysis-01/completion-02/source-after.json",
+      "path": "/redacted/host-path-00026826",
       "sha256": "e2e1d88b8bb08d6da57361287d3f76df9f78299fb5a44b45d3bdb0ea61c08556"
     },
     "before": {
       "bytes": 423,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/full-A-terminal-analysis-01/completion-02/source-before.json",
+      "path": "/redacted/host-path-00026827",
       "sha256": "e2e1d88b8bb08d6da57361287d3f76df9f78299fb5a44b45d3bdb0ea61c08556"
     }
   },

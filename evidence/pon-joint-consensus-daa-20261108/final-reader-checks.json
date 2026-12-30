@@ -6,7 +6,7 @@
       "-B",
       "scripts/pon_joint_daa_reader.py",
       "--raw-dir",
-      "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/native-run-03/pnh1-authenticated",
+      "/redacted/host-path-00016288",
       "--expected-report-sha256",
       "664ef8549b32794aac16ea884860f1d447e59cae779c0f33dc370ffde13f175c"
     ],
@@ -24,7 +24,7 @@
       "-B",
       "scripts/ci/test_pon_joint_daa_reader.py",
       "--raw-dir",
-      "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/native-run-03/pnh1-authenticated",
+      "/redacted/host-path-00016288",
       "-v"
     ],
     "exit_code": 0,
@@ -41,7 +41,7 @@
       "-B",
       "scripts/pon_joint_daa_reader.py",
       "--raw-dir",
-      "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/native-run-03/pgh2-growth",
+      "/redacted/host-path-00016287",
       "--expected-report-sha256",
       "d0e548d0a685a6da9e022a6d94576168d959a45c70e45d3c8590d71eca674dda"
     ],
@@ -59,7 +59,7 @@
       "-B",
       "scripts/ci/test_pon_joint_daa_reader.py",
       "--raw-dir",
-      "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/native-run-03/pgh2-growth",
+      "/redacted/host-path-00016287",
       "-v"
     ],
     "exit_code": 0,

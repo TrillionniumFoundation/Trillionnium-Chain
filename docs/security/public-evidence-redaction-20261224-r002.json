@@ -1,0 +1,45 @@
+{
+  "schema": "public-evidence-redaction.v1",
+  "scope": "Additional verified original network-error messages. Source digests refer to private originals; the public copies are redacted derivatives.",
+  "source_ref": "77f36b3b6a6e1fd931c78fdd5df339f4a67b2fdd",
+  "source_backup_verified": true,
+  "redactions": [
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/late-observer-d26/download/13578719689/download.stderr",
+      "source_sha256": "b9595dc9d1ae5a59d5a33ca36bfb7dd8e036696b058c9b1e099cd0df0adcf93b",
+      "redacted_sha256": "de0ac4c71c5eb751280ecc77243f4780f8de8fe3aac35dd9dc17fa5fbedf02c7",
+      "redactions": {
+        "path": 0,
+        "ip": 1
+      }
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/late-observer-d26/download/13578752856/download.stderr",
+      "source_sha256": "d681a26d1f5a50974785339a7bb654725e5d0c08021a2aa0be1a2321c00f1d1c",
+      "redacted_sha256": "4180edcbeeb0155e893008ea41eb1d5b7d5d5e7c034593cf156f406e388da946",
+      "redactions": {
+        "path": 0,
+        "ip": 1
+      }
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/late-observer-d26/download/13578922475/download.stderr",
+      "source_sha256": "7bc985fdb43083d3c35a030f767d54f83103c33042cb5b509ef0e3a0c7a189de",
+      "redacted_sha256": "9be6261beee456c4a8a323552833d8e569052737264076f3c028633225eee51b",
+      "redactions": {
+        "path": 0,
+        "ip": 1
+      }
+    },
+    {
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/hosted-pr784/reviews/protocol-contract/head-artifact-download.stderr",
+      "source_sha256": "92506f86ea8c456106925e89e112ecfc070ab2051fd9ef728f509e6d5a584380",
+      "redacted_sha256": "65347171f3d11380da80f61cbf5f764a37db0ad124ed2a8910d737d72d1b2d48",
+      "redactions": {
+        "path": 0,
+        "ip": 1
+      }
+    }
+  ],
+  "limitations": "Prior commits, PR refs and caches may preserve original bytes."
+}

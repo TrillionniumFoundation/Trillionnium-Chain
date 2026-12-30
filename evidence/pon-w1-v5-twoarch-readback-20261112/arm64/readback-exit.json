@@ -1,10 +1,10 @@
 {
   "command": [
     "python3",
-    "/home/qian-qi/work/w1-v5-readback-20261112-b34d/review_artifact.py",
-    "/home/qian-qi/work/w1-v5-readback-20261112-b34d/arm64/extracted",
+    "/redacted/host-path-00031539",
+    "/redacted/host-path-00031537",
     "--zip",
-    "/home/qian-qi/work/w1-v5-readback-20261112-b34d/arm64/original.zip",
+    "/redacted/host-path-00031538",
     "--arch",
     "arm64"
   ],

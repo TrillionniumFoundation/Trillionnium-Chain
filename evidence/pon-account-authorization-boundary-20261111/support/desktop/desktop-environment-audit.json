@@ -4,7 +4,7 @@
     "default_deny_and_rustsec": {
       "advisory_dbs": [
         {
-          "cargo_home": "/home/qian-qi/.cargo",
+          "cargo_home": "/redacted/host-path-00000872",
           "children": [
             {
               "git_repository": true,
@@ -12,7 +12,7 @@
                 "argv": [
                   "/usr/bin/git",
                   "-C",
-                  "/home/qian-qi/.cargo/advisory-dbs/advisory-db-3157b0e258782691",
+                  "/redacted/host-path-00000874",
                   "rev-parse",
                   "HEAD"
                 ],
@@ -24,7 +24,7 @@
                 "argv": [
                   "/usr/bin/git",
                   "-C",
-                  "/home/qian-qi/.cargo/advisory-dbs/advisory-db-3157b0e258782691",
+                  "/redacted/host-path-00000874",
                   "remote",
                   "get-url",
                   "origin"
@@ -33,12 +33,12 @@
                 "stderr": "",
                 "stdout": "https://github.com/RustSec/advisory-db\n"
               },
-              "path": "/home/qian-qi/.cargo/advisory-dbs/advisory-db-3157b0e258782691",
+              "path": "/redacted/host-path-00000874",
               "status": {
                 "argv": [
                   "/usr/bin/git",
                   "-C",
-                  "/home/qian-qi/.cargo/advisory-dbs/advisory-db-3157b0e258782691",
+                  "/redacted/host-path-00000874",
                   "status",
                   "--porcelain",
                   "--untracked-files=all"
@@ -50,7 +50,7 @@
             }
           ],
           "exists": true,
-          "path": "/home/qian-qi/.cargo/advisory-dbs"
+          "path": "/redacted/host-path-00000873"
         }
       ],
       "cargo_deny_candidates": [
@@ -62,12 +62,12 @@
           "bytes": 15629200,
           "elf": true,
           "exists": true,
-          "path": "/home/qian-qi/.cargo/bin/cargo-deny",
-          "realpath": "/home/qian-qi/.cargo/bin/cargo-deny",
+          "path": "/redacted/host-path-00000876",
+          "realpath": "/redacted/host-path-00000876",
           "sha256": "bf77f4a42eae9dd5bc384437289934bfcc4a5cec1cac5834f8167429d4b65e38",
           "version": {
             "argv": [
-              "/home/qian-qi/.cargo/bin/cargo-deny",
+              "/redacted/host-path-00000876",
               "--version"
             ],
             "returncode": 0,
@@ -87,7 +87,7 @@
       "cargo_home_env": null,
       "ci_tool_root_env": null,
       "probe": "readonly-desktop-cargo-deny-rustsec-v1",
-      "repo": "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final",
+      "repo": "/redacted/host-path-00004743",
       "repo_exists": true,
       "scripts/ci/install_ci_tools.sh": {
         "bytes": 875,
@@ -105,7 +105,7 @@
         "argv": [
           "/usr/bin/git",
           "-C",
-          "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final",
+          "/redacted/host-path-00004743",
           "rev-parse",
           "HEAD"
         ],
@@ -117,11 +117,11 @@
     "toolchain_provider_and_cache": {
       "bounded_other_cargo_deny_candidates": [
         {
-          "path": "/home/qian-qi/work/chain-security-tools-20261104/deny-0.20.2/bin/cargo-deny",
+          "path": "/redacted/host-path-00023329",
           "sha256": "5c6fbc977c16a36144f91ff4959e14a6e3468be150d6b2ac693bcdbdd591a535",
           "version": {
             "argv": [
-              "/home/qian-qi/work/chain-security-tools-20261104/deny-0.20.2/bin/cargo-deny",
+              "/redacted/host-path-00023329",
               "--version"
             ],
             "rc": 0,
@@ -130,7 +130,7 @@
           }
         }
       ],
-      "cargo_home": "/home/qian-qi/.cargo",
+      "cargo_home": "/redacted/host-path-00000872",
       "graphs": [
         {
           "archives_match": 156,
@@ -149,7 +149,7 @@
               "archives": [
                 {
                   "bytes": 38307,
-                  "path": "/home/qian-qi/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f/arbitrary-1.4.2.crate",
+                  "path": "/redacted/host-path-00000883",
                   "sha256": "c3d036a3c4ab069c7b410a2ce876bd74808d2d0888a82667669f8e783a898bf1"
                 }
               ],
@@ -163,14 +163,14 @@
                       "yanked": false
                     }
                   ],
-                  "path": "/home/qian-qi/.cargo/registry/index/index.crates.io-1949cf8c6b5b557f/.cache/ar/bi/arbitrary",
+                  "path": "/redacted/host-path-00000887",
                   "sha256": "e35f16345bf7cba64692ef5b9dc7d522e6402fe4ae0fcf990433f286344425e5"
                 }
               ],
               "lock_checksum": "c3d036a3c4ab069c7b410a2ce876bd74808d2d0888a82667669f8e783a898bf1",
               "name": "arbitrary",
               "source_paths": [
-                "/home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arbitrary-1.4.2/Cargo.toml"
+                "/redacted/host-path-00000927"
               ],
               "version": "1.4.2"
             },
@@ -178,7 +178,7 @@
               "archives": [
                 {
                   "bytes": 28890,
-                  "path": "/home/qian-qi/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f/jobserver-0.1.35.crate",
+                  "path": "/redacted/host-path-00000885",
                   "sha256": "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3"
                 }
               ],
@@ -192,14 +192,14 @@
                       "yanked": false
                     }
                   ],
-                  "path": "/home/qian-qi/.cargo/registry/index/index.crates.io-1949cf8c6b5b557f/.cache/jo/bs/jobserver",
+                  "path": "/redacted/host-path-00000888",
                   "sha256": "81803da55d493e67086dc17bd191c8cba475544dd176494ed24ca3c63404a449"
                 }
               ],
               "lock_checksum": "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3",
               "name": "jobserver",
               "source_paths": [
-                "/home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jobserver-0.1.35/Cargo.toml"
+                "/redacted/host-path-00001324"
               ],
               "version": "0.1.35"
             },
@@ -207,7 +207,7 @@
               "archives": [
                 {
                   "bytes": 133968,
-                  "path": "/home/qian-qi/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f/libfuzzer-sys-0.4.10.crate",
+                  "path": "/redacted/host-path-00000886",
                   "sha256": "5037190e1f70cbeef565bd267599242926f724d3b8a9f510fd7e0b540cfa4404"
                 }
               ],
@@ -221,14 +221,14 @@
                       "yanked": false
                     }
                   ],
-                  "path": "/home/qian-qi/.cargo/registry/index/index.crates.io-1949cf8c6b5b557f/.cache/li/bf/libfuzzer-sys",
+                  "path": "/redacted/host-path-00000889",
                   "sha256": "c0f7ecb816dce1514f4a928e7a4a17e26d2f017639433db7365f649247b5a936"
                 }
               ],
               "lock_checksum": "5037190e1f70cbeef565bd267599242926f724d3b8a9f510fd7e0b540cfa4404",
               "name": "libfuzzer-sys",
               "source_paths": [
-                "/home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libfuzzer-sys-0.4.10/Cargo.toml"
+                "/redacted/host-path-00001348"
               ],
               "version": "0.4.10"
             }
@@ -244,7 +244,7 @@
       "loader_lib_canonical": true,
       "openssl_version": {
         "argv": [
-          "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/bin/openssl",
+          "/redacted/host-path-00009914",
           "version"
         ],
         "rc": 0,
@@ -257,58 +257,58 @@
           "bytes": 8933408,
           "expected_sha256": "41d5b79f937beed7f94d9623be504db72c5048fcd952965fc0e13305d2802a33",
           "matches": true,
-          "path": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/bin/openssl",
+          "path": "/redacted/host-path-00009914",
           "sha256": "41d5b79f937beed7f94d9623be504db72c5048fcd952965fc0e13305d2802a33"
         },
         {
           "bytes": 3449,
           "expected_sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda",
           "matches": true,
-          "path": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/include/openssl/opensslv.h",
+          "path": "/redacted/host-path-00010005",
           "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
         },
         {
           "bytes": 4729,
           "expected_sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996",
           "matches": true,
-          "path": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/include/openssl/configuration.h",
+          "path": "/redacted/host-path-00009944",
           "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
         },
         {
           "bytes": 12381424,
           "expected_sha256": "005a0f7d9f6a073e6530cc556c90b3c415df7c6bc2475e333d29aa9bfa409bfb",
           "matches": true,
-          "path": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/lib/libcrypto.a",
+          "path": "/redacted/host-path-00010065",
           "sha256": "005a0f7d9f6a073e6530cc556c90b3c415df7c6bc2475e333d29aa9bfa409bfb"
         },
         {
           "bytes": 2123138,
           "expected_sha256": "f355167951857505b5b0305fd2e8ea8f224fa29d780211175d32767b07234727",
           "matches": true,
-          "path": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/lib/libssl.a",
+          "path": "/redacted/host-path-00010066",
           "sha256": "f355167951857505b5b0305fd2e8ea8f224fa29d780211175d32767b07234727"
         }
       ],
       "rustc_sysroot": {
         "argv": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "/redacted/host-path-00002242",
           "--print",
           "sysroot"
         ],
         "rc": 0,
         "stderr": "",
-        "stdout": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu\n"
+        "stdout": "/redacted/host-path-00002237\n"
       },
       "tools": [
         {
           "canonical": true,
           "elf": true,
           "exists": true,
-          "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "path": "/redacted/host-path-00002242",
           "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6",
           "version": {
             "argv": [
-              "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+              "/redacted/host-path-00002242",
               "-Vv"
             ],
             "rc": 0,
@@ -320,11 +320,11 @@
           "canonical": true,
           "elf": true,
           "exists": true,
-          "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "path": "/redacted/host-path-00002239",
           "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66",
           "version": {
             "argv": [
-              "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+              "/redacted/host-path-00002239",
               "-Vv"
             ],
             "rc": 0,
@@ -336,11 +336,11 @@
           "canonical": true,
           "elf": true,
           "exists": true,
-          "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+          "path": "/redacted/host-path-00002243",
           "sha256": "e5144902aed6cf94280eae3ad7708da5bdd3819b5281728af432d0e70231439c",
           "version": {
             "argv": [
-              "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+              "/redacted/host-path-00002243",
               "-Vv"
             ],
             "rc": 0,
@@ -352,11 +352,11 @@
           "canonical": true,
           "elf": true,
           "exists": true,
-          "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/clippy-driver",
+          "path": "/redacted/host-path-00002241",
           "sha256": "81bd985ee50d78e9d8c5810f6ca836614d1bf95e0e8142f1ec5f42eb250ed729",
           "version": {
             "argv": [
-              "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/clippy-driver",
+              "/redacted/host-path-00002241",
               "--version"
             ],
             "rc": 0,

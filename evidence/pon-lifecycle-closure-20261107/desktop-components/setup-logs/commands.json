@@ -173,7 +173,7 @@
   {
     "name": "cargo-fetch-offline",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "fetch",
       "--locked",
       "--offline",
@@ -186,7 +186,7 @@
   {
     "name": "cargo-metadata",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "metadata",
       "--locked",
       "--offline",
@@ -201,7 +201,7 @@
   {
     "name": "base-native-library",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "check",
       "--profile",
       "test",
@@ -221,7 +221,7 @@
   {
     "name": "base-work-binaries",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "build",
       "--locked",
       "--offline",
@@ -246,7 +246,7 @@
       "/usr/bin/python3",
       "-m",
       "venv",
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv"
+      "/redacted/host-path-00019966"
     ],
     "exit": 0,
     "elapsed_seconds": 4.262010087957606
@@ -254,7 +254,7 @@
   {
     "name": "python-crypto",
     "argv": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "-m",
       "pip",
       "install",

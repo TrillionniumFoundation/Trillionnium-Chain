@@ -62,13 +62,13 @@
    Compiling memchr v2.8.0
    Compiling smallvec v1.15.1
    Compiling rusqlite v0.32.1
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/Documents/chain-pr204-continuation-20260929-w2v1wt_g/source/trillionnium/crates/trnm-crypto-primitives)
-   Compiling trnm-protocol v0.1.0 (/home/qian-qi/Documents/chain-pr204-continuation-20260929-w2v1wt_g/source/trillionnium/crates/trnm-protocol)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00002636)
+   Compiling trnm-protocol v0.1.0 (/redacted/host-path-00002646)
    Compiling fastrand v2.3.0
    Compiling tempfile v3.27.0
-   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/Documents/chain-pr204-continuation-20260929-w2v1wt_g/source/trillionnium/crates/trnm-mvcc-fee)
+   Compiling trnm-mvcc-fee v0.1.0 (/redacted/host-path-00002642)
    Compiling fs2 v0.4.3
-   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/Documents/chain-pr204-continuation-20260929-w2v1wt_g/source/trillionnium/crates/trnm-pon-node)
+   Compiling trnm-pon-node v0.1.0 (/redacted/host-path-00002645)
 error[E0308]: `?` operator has incompatible types
    --> crates/trnm-pon-node/src/ingress.rs:229:32
     |

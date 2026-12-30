@@ -7,7 +7,7 @@
   "audit_script_sha256": "9dcb1f34775d63634c01a5efc4c5ae85cae382cbcc191764677f2eb78575a047",
   "audit_timing_scope": "Measured from after Python/module imports through final validation-file identity checks; parent CPU and git-helper child CPU are separate; final JSON encoding/write and process exit excluded.",
   "authority_build_unqualified_markers": [],
-  "campaign": "/home/qian-qi/work/chain-resource-transfer-20261107-10a9/owner-exact-rog",
+  "campaign": "/redacted/host-path-00022696",
   "campaign_all_children_cpu_seconds": 0.8660389999999999,
   "campaign_native_cpu_seconds_by_role": {
     "owner": 0.061911999999999995,
@@ -1359,7 +1359,7 @@
   "status": "PASS",
   "validation_commands_passed": 24,
   "validation_commands_planned": 24,
-  "validation_directory": "/home/qian-qi/work/chain-resource-transfer-20261107-10a9/validation-canonical-v1",
+  "validation_directory": "/redacted/host-path-00022780",
   "validation_identity_files": {
     "authority-native-build.log": {
       "bytes": 194,

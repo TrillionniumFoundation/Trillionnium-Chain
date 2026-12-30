@@ -7,10 +7,10 @@
       "argv": [
         "git",
         "fetch",
-        "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/recovered-lifecycle.bundle",
+        "/redacted/host-path-00018592",
         "HEAD"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/checkout",
+      "cwd": "/redacted/host-path-00018094",
       "exit_code": 0,
       "elapsed_seconds": 0.3155385989230126
     },
@@ -22,7 +22,7 @@
         "-m",
         "fix/chain-pon-joint-state-risk-ledger-mirror-20261107"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/checkout",
+      "cwd": "/redacted/host-path-00018094",
       "exit_code": 0,
       "elapsed_seconds": 0.004543076967820525
     },
@@ -35,10 +35,10 @@
         "--no-checkout",
         "-b",
         "fix/chain-pon-joint-state-risk-ledger-20261107",
-        "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+        "/redacted/host-path-00018118",
         "1a426b6ed3a32745d996be328ec31929660fee5b"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/checkout",
+      "cwd": "/redacted/host-path-00018094",
       "exit_code": 0,
       "elapsed_seconds": 0.01683462201617658
     },
@@ -50,7 +50,7 @@
         "init",
         "--cone"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 0.004318570019677281
     },
@@ -73,7 +73,7 @@
         "evidence/pon-actual-certificates-20261107",
         "evidence/pon-lifecycle-closure-20261107"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 0.004280801163986325
     },
@@ -85,7 +85,7 @@
         "--hard",
         "1a426b6ed3a32745d996be328ec31929660fee5b"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 0.4658786910586059
     },
@@ -97,7 +97,7 @@
         "core.hooksPath",
         ".githooks"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 0.004521938972175121
     },
@@ -107,14 +107,14 @@
         "bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 0.11517644091509283
     },
     {
       "name": "cargo-graph",
       "argv": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "metadata",
         "--locked",
         "--offline",
@@ -123,14 +123,14 @@
         "--format-version",
         "1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 0.41560150403529406
     },
     {
       "name": "rust-format",
       "argv": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "fmt",
         "--manifest-path",
         "trillionnium/Cargo.toml",
@@ -138,14 +138,14 @@
         "--",
         "--check"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 19.415389830013737
     },
     {
       "name": "strict-owner-clippy",
       "argv": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo-clippy",
+        "/redacted/host-path-00002240",
         "clippy",
         "--profile",
         "test",
@@ -170,14 +170,14 @@
         "-D",
         "warnings"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 91.87026097089984
     },
     {
       "name": "native-owner-tests",
       "argv": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "test",
         "--profile",
         "test",
@@ -196,14 +196,14 @@
         "--",
         "--test-threads=1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 192.02593956002966
     },
     {
       "name": "native-journal-build",
       "argv": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "build",
         "--profile",
         "test",
@@ -218,24 +218,24 @@
         "--example",
         "native_owner_journal_v1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 2.070135542191565
     },
     {
       "name": "fresh-native-scenario",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/target/debug/examples/native_owner_journal_v1",
-        "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/recovered-exact-source-02/native-owner-journal"
+        "/redacted/host-path-00019963",
+        "/redacted/host-path-00018580"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 52.602782973786816
     },
     {
       "name": "independent-native-reader-tests",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "-m",
         "unittest",
         "discover",
@@ -245,39 +245,39 @@
         "test_native_owner_journal.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 1.5186234021093696
     },
     {
       "name": "exact-certificate-composition",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "formal/pon-nakamoto-v1/certificate_composition_evidence.py",
         "--native-run",
-        "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/recovered-exact-source-02/native-owner-journal/run.json",
+        "/redacted/host-path-00018591",
         "--output-dir",
-        "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/recovered-exact-source-02/composition"
+        "/redacted/host-path-00018579"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 1.56874630600214
     },
     {
       "name": "query-models",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "formal/pon-nakamoto-v1/lifecycle_query_tests.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 0.2647720400709659
     },
     {
       "name": "composition-models",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "-m",
         "unittest",
         "discover",
@@ -287,38 +287,38 @@
         "certificate_composition_tests.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 0.6165822930634022
     },
     {
       "name": "source-inventory",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "scripts/refresh_distributed_source_inventory.py",
         "--check"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 0.17791634099557996
     },
     {
       "name": "ci-source-contract",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "scripts/ci/test_ci_contract.py"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 16.056101359194145
     },
     {
       "name": "ci-execution-contract",
       "argv": [
-        "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+        "/redacted/host-path-00019967",
         "scripts/ci/test_ci_execution.py"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 26.78701320895925
     },
@@ -328,7 +328,7 @@
         "bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 0.1152318709064275
     },
@@ -341,7 +341,7 @@
         "origin",
         "HEAD"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 65.29559947317466
     },
@@ -354,7 +354,7 @@
         "--jq",
         ".object.sha"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/publish",
+      "cwd": "/redacted/host-path-00018118",
       "exit_code": 0,
       "elapsed_seconds": 1.620968921808526
     }

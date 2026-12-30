@@ -1,6 +1,6 @@
 RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
-  Extracting 1 binary and 9 linked paths to /home/qq/hepta-learning-native-1571b5c-d9fb-20261108/extracted
-   Extracted 139 files to /home/qq/hepta-learning-native-1571b5c-d9fb-20261108/extracted in 0.99s
+  Extracting 1 binary and 9 linked paths to /redacted/host-path-00037895
+   Extracted 139 files to /redacted/host-path-00037895 in 0.99s
 ────────────
  Nextest run ID affd58dc-fcb6-4b66-bba0-65ba9d497cb4 with nextest profile: local
     Starting 1 test across 1 binary (753 tests skipped)

@@ -11,27 +11,27 @@
   },
   "environment": {
     "CARGO_BUILD_JOBS": "2",
-    "CARGO_HOME": "/home/qian-qi/.cargo",
+    "CARGO_HOME": "/redacted/host-path-00000872",
     "CARGO_INCREMENTAL": "0",
     "CARGO_NET_OFFLINE": "true",
     "CARGO_TARGET_DIR": "/data/chain-checkpoint-probe-target-20261112-df05-v2",
     "CARGO_TERM_COLOR": "never",
     "GIT_TERMINAL_PROMPT": "0",
     "OPENSSL_CONF": "/dev/null",
-    "OPENSSL_DIR": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install",
-    "OPENSSL_INCLUDE_DIR": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/include",
-    "OPENSSL_LIB_DIR": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/lib",
-    "OPENSSL_MODULES": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/lib/ossl-modules",
+    "OPENSSL_DIR": "/redacted/host-path-00009911",
+    "OPENSSL_INCLUDE_DIR": "/redacted/host-path-00009915",
+    "OPENSSL_LIB_DIR": "/redacted/host-path-00010059",
+    "OPENSSL_MODULES": "/redacted/host-path-00010067",
     "OPENSSL_NO_VENDOR": "1",
     "OPENSSL_STATIC": "1",
-    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+    "PATH": "/redacted/host-path-00002245",
     "PYTHONDONTWRITEBYTECODE": "1",
     "PYTHONPYCACHEPREFIX": "/data/chain-checkpoint-probe-format-validation-20261112-df05/pycache",
-    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
-    "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "RUSTC": "/redacted/host-path-00002242",
+    "RUSTDOC": "/redacted/host-path-00002243",
     "RUSTUP_TOOLCHAIN": "1.95.0",
     "TMPDIR": "/data/chain-checkpoint-probe-format-validation-20261112-df05/tmp",
-    "TRNM_PQ_OPENSSL": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/bin/openssl",
+    "TRNM_PQ_OPENSSL": "/redacted/host-path-00009914",
     "TRNM_PQ_OPENSSL_SHA256": "41d5b79f937beed7f94d9623be504db72c5048fcd952965fc0e13305d2802a33",
     "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
   },
@@ -44,27 +44,27 @@
   "provider": [
     {
       "bytes": 8933408,
-      "path": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/bin/openssl",
+      "path": "/redacted/host-path-00009914",
       "sha256": "41d5b79f937beed7f94d9623be504db72c5048fcd952965fc0e13305d2802a33"
     },
     {
       "bytes": 3449,
-      "path": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/include/openssl/opensslv.h",
+      "path": "/redacted/host-path-00010005",
       "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
     },
     {
       "bytes": 4729,
-      "path": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/include/openssl/configuration.h",
+      "path": "/redacted/host-path-00009944",
       "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
     },
     {
       "bytes": 12381424,
-      "path": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/lib/libcrypto.a",
+      "path": "/redacted/host-path-00010065",
       "sha256": "005a0f7d9f6a073e6530cc556c90b3c415df7c6bc2475e333d29aa9bfa409bfb"
     },
     {
       "bytes": 2123138,
-      "path": "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/lib/libssl.a",
+      "path": "/redacted/host-path-00010066",
       "sha256": "f355167951857505b5b0305fd2e8ea8f224fa29d780211175d32767b07234727"
     }
   ],

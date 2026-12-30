@@ -14,12 +14,12 @@
    Compiling ed25519 v2.2.3
    Compiling anyhow v1.0.103
    Compiling hex v0.4.3
-   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/Documents/chain-pr204-continuation-20260929-w2v1wt_g/source/trillionnium/crates/trnm-verification-profiles)
+   Compiling trnm-verification-profiles v0.1.0 (/redacted/host-path-00002654)
    Compiling curve25519-dalek-derive v0.1.1
    Compiling ed25519-dalek v2.2.0
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/Documents/chain-pr204-continuation-20260929-w2v1wt_g/source/trillionnium/crates/trnm-crypto-primitives)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00002636)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 9.32s
-     Running unittests src/lib.rs (/home/qian-qi/Documents/chain-pr204-next-20260930-wh6affyn/target/debug/deps/trnm_crypto_primitives-17840c73d1b2ed7a)
+     Running unittests src/lib.rs (/redacted/host-path-00003368)
 
 running 14 tests
 test pon_work::tests::bad_proof_never_gains_a_verified_type ... ok
@@ -39,7 +39,7 @@ test tests::strict_signatures_reject_small_order_and_noncanonical_points ... ok
 
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.54s
 
-     Running unittests src/lib.rs (/home/qian-qi/Documents/chain-pr204-next-20260930-wh6affyn/target/debug/deps/trnm_verification_profiles-0ad85bc3a70e62ef)
+     Running unittests src/lib.rs (/redacted/host-path-00003395)
 
 running 4 tests
 test closed_round::tests::author_exclusion_requires_all_remaining_eligible_signers ... ok

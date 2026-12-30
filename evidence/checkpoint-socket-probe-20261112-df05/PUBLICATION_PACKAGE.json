@@ -87,7 +87,7 @@
     {
       "bytes": 196,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "/redacted/host-path-00002242",
         "-Vv"
       ],
       "cwd": "/data/chain-checkpoint-probe-20261112-df05",
@@ -123,7 +123,7 @@
     {
       "bytes": 36,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "-V"
       ],
       "cwd": "/data/chain-checkpoint-probe-20261112-df05",
@@ -159,7 +159,7 @@
     {
       "bytes": 795,
       "command": [
-        "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/bin/openssl",
+        "/redacted/host-path-00009914",
         "version",
         "-a"
       ],
@@ -196,7 +196,7 @@
     {
       "bytes": 848218,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "metadata",
         "--locked",
         "--offline",
@@ -238,7 +238,7 @@
     {
       "bytes": 863254,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "metadata",
         "--locked",
         "--offline",
@@ -281,7 +281,7 @@
     {
       "bytes": 735883,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "metadata",
         "--locked",
         "--offline",
@@ -323,7 +323,7 @@
     {
       "bytes": 494,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "fmt",
         "--manifest-path",
         "trillionnium/Cargo.toml",
@@ -520,7 +520,7 @@
     {
       "bytes": 11206,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "test",
         "--locked",
         "--manifest-path",
@@ -564,7 +564,7 @@
     {
       "bytes": 7236,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "clippy",
         "--locked",
         "--offline",

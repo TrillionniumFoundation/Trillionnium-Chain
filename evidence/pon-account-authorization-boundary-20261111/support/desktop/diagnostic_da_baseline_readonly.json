@@ -10,8 +10,8 @@
   "actual_execution_context": {
     "argv": [
       "env",
-      "CARGO_HOME=/home/qian-qi/chain-pq-a418-final-cargo-home",
-      "TRNM_CI_TOOL_ROOT=/home/qian-qi/chain-pq-a418-final-ci-tools",
+      "CARGO_HOME=/redacted/host-path-00004545",
+      "TRNM_CI_TOOL_ROOT=/redacted/host-path-00004547",
       "bash",
       "scripts/ci/ci_job.sh",
       "rust-baseline"
@@ -19,13 +19,13 @@
     "context_note": "Explicit env argv overrides the recorder base environment CARGO_HOME; libtest threads=1 does not remove the fixture own server/downloader threads.",
     "context_path": "/workspace/scratch/a4188f5c86b5/coordination/full-rust-baseline-context-read.json",
     "context_sha256": "3d42e81bde9d9a825b0ed8fb869ec4904e15b690485edcd3fe26743ceafb39a4",
-    "effective_cargo_home_from_argv": "/home/qian-qi/chain-pq-a418-final-cargo-home",
+    "effective_cargo_home_from_argv": "/redacted/host-path-00004545",
     "environment": {
       "CARGO_BUILD_JOBS": "2",
-      "CARGO_HOME": "/home/qian-qi/.cargo",
-      "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "CARGO_HOME": "/redacted/host-path-00000872",
+      "RUSTC": "/redacted/host-path-00002242",
       "RUST_TEST_THREADS": "1",
-      "TMPDIR": "/home/qian-qi/chain-pq-a418-final-tmp"
+      "TMPDIR": "/redacted/host-path-00004740"
     },
     "recorder_sha256": "10089fad39140cbb56c15b85c72c8e5e8c76fc368d74c2ac2cb11233b1310562"
   },
@@ -382,7 +382,7 @@
   "qualification_granted": false,
   "raw_observation": {
     "binary_hash_measured_by_this_review": false,
-    "binary_path": "/home/qian-qi/chain-pq-profile-boundary-20261111-a418-final-target/debug/deps/trnm_data_availability-206231ff342af726",
+    "binary_path": "/redacted/host-path-00004759",
     "log_bytes": 134555,
     "log_path": "/workspace/scratch/a4188f5c86b5/coordination/full-rust-baseline-observed-complete-stdout.log",
     "log_sha256": "91f4595a10c116306297e2acf061a1449e45ce26d524fe05645b21a13cf19d92",
@@ -396,8 +396,8 @@
     "wrapper_result": {
       "argv": [
         "env",
-        "CARGO_HOME=/home/qian-qi/chain-pq-a418-final-cargo-home",
-        "TRNM_CI_TOOL_ROOT=/home/qian-qi/chain-pq-a418-final-ci-tools",
+        "CARGO_HOME=/redacted/host-path-00004545",
+        "TRNM_CI_TOOL_ROOT=/redacted/host-path-00004547",
         "bash",
         "scripts/ci/ci_job.sh",
         "rust-baseline"

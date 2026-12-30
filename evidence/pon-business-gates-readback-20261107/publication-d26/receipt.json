@@ -25,7 +25,7 @@
         "--jq",
         "{login,id}"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107",
+      "cwd": "/redacted/host-path-00005815",
       "started_unix": 1794062904.1028032,
       "elapsed_seconds": 2.4716501235961914,
       "exit_code": 0,
@@ -41,7 +41,7 @@
         "--jq",
         "{full_name,id,default_branch,permissions}"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107",
+      "cwd": "/redacted/host-path-00005815",
       "started_unix": 1794062906.575011,
       "elapsed_seconds": 8.501252889633179,
       "exit_code": 0,
@@ -54,7 +54,7 @@
         "/usr/bin/bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/build-native",
+      "cwd": "/redacted/host-path-00006237",
       "started_unix": 1794062915.0780284,
       "elapsed_seconds": 0.10480594635009766,
       "exit_code": 0,
@@ -71,9 +71,9 @@
         "--expected-head",
         "d26e047dedfcdb17a1ac2c47cc26e6f1185f6b89",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/publication-d26-20261107/source-before-push.json"
+        "/redacted/host-path-00008556"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/build-native",
+      "cwd": "/redacted/host-path-00006237",
       "started_unix": 1794062915.183855,
       "elapsed_seconds": 10.830127716064453,
       "exit_code": 0,
@@ -85,7 +85,7 @@
       "argv": [
         "/usr/bin/git",
         "-C",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/repo.git",
+        "/redacted/host-path-00008557",
         "-c",
         "credential.helper=!/usr/bin/gh auth git-credential",
         "-c",
@@ -93,7 +93,7 @@
         "rev-parse",
         "d26e047dedfcdb17a1ac2c47cc26e6f1185f6b89^{tree}"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107",
+      "cwd": "/redacted/host-path-00005815",
       "started_unix": 1794062926.0150745,
       "elapsed_seconds": 0.004663944244384766,
       "exit_code": 0,
@@ -105,7 +105,7 @@
       "argv": [
         "/usr/bin/git",
         "-C",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/repo.git",
+        "/redacted/host-path-00008557",
         "-c",
         "credential.helper=!/usr/bin/gh auth git-credential",
         "-c",
@@ -115,7 +115,7 @@
         "refs/heads/fix/chain-six-axis-performance-20261103",
         "refs/heads/main"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107",
+      "cwd": "/redacted/host-path-00005815",
       "started_unix": 1794062926.0204275,
       "elapsed_seconds": 14.127447128295898,
       "exit_code": 0,
@@ -127,7 +127,7 @@
       "argv": [
         "/usr/bin/git",
         "-C",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/repo.git",
+        "/redacted/host-path-00008557",
         "-c",
         "credential.helper=!/usr/bin/gh auth git-credential",
         "-c",
@@ -137,7 +137,7 @@
         "96e1eede091153199894532c91430bfc0f8e4572",
         "d26e047dedfcdb17a1ac2c47cc26e6f1185f6b89"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107",
+      "cwd": "/redacted/host-path-00005815",
       "started_unix": 1794062940.148951,
       "elapsed_seconds": 0.007439374923706055,
       "exit_code": 0,
@@ -149,7 +149,7 @@
       "argv": [
         "/usr/bin/git",
         "-C",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/repo.git",
+        "/redacted/host-path-00008557",
         "-c",
         "credential.helper=!/usr/bin/gh auth git-credential",
         "-c",
@@ -159,7 +159,7 @@
         "dd6e1c3cbeacbdc532b0679297835b3a0aac78f0",
         "d26e047dedfcdb17a1ac2c47cc26e6f1185f6b89"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107",
+      "cwd": "/redacted/host-path-00005815",
       "started_unix": 1794062940.1601143,
       "elapsed_seconds": 0.09581112861633301,
       "exit_code": 0,
@@ -171,7 +171,7 @@
       "argv": [
         "/usr/bin/git",
         "-C",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/repo.git",
+        "/redacted/host-path-00008557",
         "-c",
         "credential.helper=!/usr/bin/gh auth git-credential",
         "-c",
@@ -180,7 +180,7 @@
         "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
         "d26e047dedfcdb17a1ac2c47cc26e6f1185f6b89:refs/heads/fix/chain-six-axis-performance-20261103"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107",
+      "cwd": "/redacted/host-path-00005815",
       "started_unix": 1794062940.2639225,
       "elapsed_seconds": 7.076177597045898,
       "exit_code": 0,
@@ -192,7 +192,7 @@
       "argv": [
         "/usr/bin/git",
         "-C",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/repo.git",
+        "/redacted/host-path-00008557",
         "-c",
         "credential.helper=!/usr/bin/gh auth git-credential",
         "-c",
@@ -202,7 +202,7 @@
         "refs/heads/fix/chain-six-axis-performance-20261103",
         "refs/heads/main"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107",
+      "cwd": "/redacted/host-path-00005815",
       "started_unix": 1794062947.3413372,
       "elapsed_seconds": 3.754441261291504,
       "exit_code": 0,
@@ -218,7 +218,7 @@
         "--jq",
         "{sha,tree:.tree.sha,parents:[.parents[].sha]}"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107",
+      "cwd": "/redacted/host-path-00005815",
       "started_unix": 1794062951.0967126,
       "elapsed_seconds": 2.296065330505371,
       "exit_code": 0,
@@ -234,7 +234,7 @@
         "--jq",
         "{login,id}"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107",
+      "cwd": "/redacted/host-path-00005815",
       "started_unix": 1794062953.3941498,
       "elapsed_seconds": 1.4093341827392578,
       "exit_code": 0,

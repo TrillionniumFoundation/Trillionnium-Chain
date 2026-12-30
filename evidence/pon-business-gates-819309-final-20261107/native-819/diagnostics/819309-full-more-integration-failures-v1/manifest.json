@@ -73,7 +73,7 @@
         1853
       ],
       "outer_target": "evaluation_sync_observation",
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/final-native-validation-20261107/diagnostics/819309-full-more-integration-failures-v1/evaluation_sync_observation.log",
+      "path": "/redacted/host-path-00006322",
       "selector": "actual_public_full_sync_query_partial_refusals_reorg_and_retirement",
       "sha256": "5b769a33f67d10a878e5e6fe8d0d02ddeaaf20b90beca5bf6fdaf6ae6964b757"
     },
@@ -148,7 +148,7 @@
         1928
       ],
       "outer_target": "mining_service_budget",
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/final-native-validation-20261107/diagnostics/819309-full-more-integration-failures-v1/mining_service_budget.log",
+      "path": "/redacted/host-path-00006324",
       "selector": "mining_runtime_ends_before_service_and_fresh_native_follower_confirms_last_chain",
       "sha256": "01e5e2b3ce8d644968784a753d2009602183a7ed6fbedf4c8ac79833ffca3e32"
     }
@@ -167,7 +167,7 @@
     "progress_not_pass_counts": true
   },
   "schema": "trnm-exact-native-target-excerpts-v1",
-  "source": "/home/qian-qi/chain-throughput-local-admin-20261107/final-native-validation-20261107/runs/819309fd312298e099642e1253b1d4ba07113e98/full-node/records/node-full.log",
+  "source": "/redacted/host-path-00006356",
   "source_prefix_bytes": 7424993,
   "source_prefix_sha256": "195806aa3d2ddca650a1071b8efacd929c20c0e807fd22232834b4991df700c5"
 }

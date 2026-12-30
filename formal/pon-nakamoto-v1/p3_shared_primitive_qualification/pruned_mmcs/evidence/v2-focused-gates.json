@@ -25,7 +25,7 @@
         "bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "preflight",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -42,9 +42,9 @@
         "--expected-head",
         "70293cec717416ed57a97b0d326909c4227963e6",
         "--output",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/focused-final-v2/source-before.json"
+        "/redacted/host-path-00029066"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "source-before",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -55,11 +55,11 @@
       "argv": [
         "python3",
         "-B",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo/formal/pon-nakamoto-v1/p3_shared_primitive_qualification/verify_evidence_git_closure.py",
+        "/redacted/host-path-00029075",
         "--expected-head",
         "70293cec717416ed57a97b0d326909c4227963e6"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "evidence-git-closure",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -72,7 +72,7 @@
         "-B",
         "scripts/ci/check_repository.py"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "repository-and-markdown",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -85,7 +85,7 @@
         "-B",
         "scripts/ci/test_repository.py"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "repository-negatives",
       "stderr_sha256": "53d49c162e21b23f3e8145c68b438e22f80a5d2224740fa78b9bf5eeda8276d4",
@@ -98,7 +98,7 @@
         "-B",
         "scripts/ci/test_ci_source_integrity.py"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "source-integrity-negatives",
       "stderr_sha256": "0fae84a46e1fd3ebb73bdd97d7f3821face31b39423b88a50c4619022d21d9b2",
@@ -114,7 +114,7 @@
         "-v",
         "test_hash_role_audit.py"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo/formal/pon-nakamoto-v1/w1_public_stark_research/security_model_audit",
+      "cwd": "/redacted/host-path-00029077",
       "exit_code": 0,
       "name": "historical-hash-audit",
       "stderr_sha256": "4c95be353a50b206618c82faaf6371b545666ddf4a3fd1e42eaae471f7c2c9d5",
@@ -134,7 +134,7 @@
         "test_*.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo/formal/pon-nakamoto-v1/p3_shared_primitive_qualification/budget",
+      "cwd": "/redacted/host-path-00029071",
       "exit_code": 0,
       "name": "model-budget",
       "stderr_sha256": "8289d1b89fbb68a1eb971dcc74cf6251fccd05d32181432bcbd2a39564fef212",
@@ -150,7 +150,7 @@
         "-v",
         "test_opening_collision_extractor.py"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo/formal/pon-nakamoto-v1/p3_shared_primitive_qualification/restricted_tree",
+      "cwd": "/redacted/host-path-00029074",
       "exit_code": 0,
       "name": "ordinary-path-extractor",
       "stderr_sha256": "25cea0ab06f40078d47215eff01869dcf668dd46254b22b155be3b74f3fd071b",
@@ -166,7 +166,7 @@
         "-v",
         "test_evidence_git_closure.py"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo/formal/pon-nakamoto-v1/p3_shared_primitive_qualification",
+      "cwd": "/redacted/host-path-00029070",
       "exit_code": 0,
       "name": "evidence-closure-negatives",
       "stderr_sha256": "d39fea247ae40862b6399d22489e3e9454f52c3247383a133868cf82ae3c43c4",
@@ -179,7 +179,7 @@
         "-B",
         "finite_origin_check.py"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo/formal/pon-nakamoto-v1/p3_shared_primitive_qualification/restricted_tree",
+      "cwd": "/redacted/host-path-00029074",
       "exit_code": 0,
       "name": "finite-origin-control",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -190,9 +190,9 @@
       "argv": [
         "python3",
         "-B",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo/formal/pon-nakamoto-v1/p3_shared_primitive_qualification/reference_vectors.py"
+        "/redacted/host-path-00029073"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "independent-reference-vectors",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -201,17 +201,17 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "metadata",
         "--manifest-path",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo/formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml",
+        "/redacted/host-path-00029076",
         "--locked",
         "--offline",
         "--format-version",
         "1"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "locked-offline-graph",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -222,13 +222,13 @@
       "argv": [
         "python3",
         "-B",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo/formal/pon-nakamoto-v1/p3_shared_primitive_qualification/pruned_mmcs/verify_upstream_source.py",
+        "/redacted/host-path-00029072",
         "--repository",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+        "/redacted/host-path-00029067",
         "--cargo-metadata",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/focused-final-v2/locked-offline-graph.stdout.txt"
+        "/redacted/host-path-00029064"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "pruned-mmcs-source-identity",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -237,15 +237,15 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "fmt",
         "--manifest-path",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo/formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml",
+        "/redacted/host-path-00029076",
         "--",
         "--check"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "format",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -254,23 +254,23 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "clippy",
         "--manifest-path",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo/formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml",
+        "/redacted/host-path-00029076",
         "--release",
         "--all-targets",
         "--all-features",
         "--locked",
         "--offline",
         "--target-dir",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/target",
+        "/redacted/host-path-00029083",
         "--",
         "-D",
         "warnings"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "strict-clippy",
       "stderr_sha256": "f35daa4f96e0edbd7f6298ca29879c86dedc5ba4f22be242fbdad7a68d287d38",
@@ -279,20 +279,20 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo/formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml",
+        "/redacted/host-path-00029076",
         "--release",
         "--all-targets",
         "--all-features",
         "--locked",
         "--offline",
         "--target-dir",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/target"
+        "/redacted/host-path-00029083"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "rust-tests",
       "stderr_sha256": "022b5d32077018d3a798bb4bb98458b41a4105c105f3cf31906bc46bde12652c",
@@ -301,20 +301,20 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--manifest-path",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo/formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml",
+        "/redacted/host-path-00029076",
         "--release",
         "--all-features",
         "--locked",
         "--offline",
         "--target-dir",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/target",
+        "/redacted/host-path-00029083",
         "--doc"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "doc-tests",
       "stderr_sha256": "8cae9abf3b77f95d05d5b493cd1a94c3392ed502a2a422f1515bb6d86a1ead19",
@@ -323,20 +323,20 @@
     },
     {
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "build",
         "--manifest-path",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo/formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml",
+        "/redacted/host-path-00029076",
         "--release",
         "--all-targets",
         "--all-features",
         "--locked",
         "--offline",
         "--target-dir",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/target"
+        "/redacted/host-path-00029083"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "build",
       "stderr_sha256": "15fc5bcb5aa9118f317a12c860a1e1535e4f0145dcedbb60616e6635588833ee",
@@ -345,9 +345,9 @@
     },
     {
       "argv": [
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/target/release/examples/tagged_sha3_mmcs_binding"
+        "/redacted/host-path-00029087"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "tagged-pruned-mmcs-binding",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -356,9 +356,9 @@
     },
     {
       "argv": [
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/target/release/examples/hash_role_probe"
+        "/redacted/host-path-00029086"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "historical-native-hash-probe",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -377,7 +377,7 @@
         "config",
         "qualification"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "unchanged-runtime-scope",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -388,13 +388,13 @@
       "argv": [
         "python3",
         "-B",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo/formal/pon-nakamoto-v1/p3_shared_primitive_qualification/pruned_mmcs/verify_upstream_source.py",
+        "/redacted/host-path-00029072",
         "--repository",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+        "/redacted/host-path-00029067",
         "--cargo-metadata",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/focused-final-v2/locked-offline-graph.stdout.txt"
+        "/redacted/host-path-00029064"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "pruned-mmcs-source-after",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -411,9 +411,9 @@
         "--expected-head",
         "70293cec717416ed57a97b0d326909c4227963e6",
         "--output",
-        "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/focused-final-v2/source-after.json"
+        "/redacted/host-path-00029065"
       ],
-      "cwd": "/home/qian-qi/work/p3-mmcs-binding-dded70360575-v1/repo",
+      "cwd": "/redacted/host-path-00029067",
       "exit_code": 0,
       "name": "source-after",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

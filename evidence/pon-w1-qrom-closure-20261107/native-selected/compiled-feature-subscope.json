@@ -4,12 +4,12 @@
     {
       "name": "env-reject-risc0_dev_mode",
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/release/w1-verify-v2",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/succinct.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/header.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/expected-artifacts.bin"
+        "/redacted/host-path-00022601",
+        "/redacted/host-path-00022675",
+        "/redacted/host-path-00022673",
+        "/redacted/host-path-00022671"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "source_commit": "7150d96a2112875b4afcf3023361a5cef4a0e4b1",
       "exit_code": 1,
       "expected_exit": 1,
@@ -22,12 +22,12 @@
     {
       "name": "env-reject-risc0_prover",
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/release/w1-verify-v2",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/succinct.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/header.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/expected-artifacts.bin"
+        "/redacted/host-path-00022601",
+        "/redacted/host-path-00022675",
+        "/redacted/host-path-00022673",
+        "/redacted/host-path-00022671"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "source_commit": "7150d96a2112875b4afcf3023361a5cef4a0e4b1",
       "exit_code": 1,
       "expected_exit": 1,
@@ -40,12 +40,12 @@
     {
       "name": "env-reject-bonsai_api_url",
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/release/w1-verify-v2",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/succinct.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/header.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/expected-artifacts.bin"
+        "/redacted/host-path-00022601",
+        "/redacted/host-path-00022675",
+        "/redacted/host-path-00022673",
+        "/redacted/host-path-00022671"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "source_commit": "7150d96a2112875b4afcf3023361a5cef4a0e4b1",
       "exit_code": 1,
       "expected_exit": 1,
@@ -58,12 +58,12 @@
     {
       "name": "env-reject-bonsai_api_key",
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/release/w1-verify-v2",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/succinct.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/header.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/expected-artifacts.bin"
+        "/redacted/host-path-00022601",
+        "/redacted/host-path-00022675",
+        "/redacted/host-path-00022673",
+        "/redacted/host-path-00022671"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "source_commit": "7150d96a2112875b4afcf3023361a5cef4a0e4b1",
       "exit_code": 1,
       "expected_exit": 1,
@@ -80,15 +80,15 @@
         "--edition=2021",
         "-C",
         "opt-level=2",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/release_context.rs",
+        "/redacted/host-path-00022611",
         "--extern",
-        "trnm_w1_hardened_verifier=/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/release/deps/libtrnm_w1_hardened_verifier-3bccb92cabaa8810.rlib",
+        "trnm_w1_hardened_verifier=/redacted/host-path-00022600",
         "-L",
-        "dependency=/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/release/deps",
+        "dependency=/redacted/host-path-00022598",
         "-o",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/release-context"
+        "/redacted/host-path-00022610"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "source_commit": "7150d96a2112875b4afcf3023361a5cef4a0e4b1",
       "exit_code": 0,
       "expected_exit": 0,
@@ -101,9 +101,9 @@
     {
       "name": "release-context",
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/release-context"
+        "/redacted/host-path-00022610"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "source_commit": "7150d96a2112875b4afcf3023361a5cef4a0e4b1",
       "exit_code": 0,
       "expected_exit": 0,

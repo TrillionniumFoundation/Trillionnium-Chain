@@ -3,17 +3,17 @@
   "build_stdout_sha256": "09eeeed16e3269fac49f199bcd435f66fbefca4d5066f007b6b5966e75047157",
   "bytes": 19752832,
   "cargo_artifact": {
-    "executable": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-target/release/examples/cell_native_shard_research_next_use_v2",
+    "executable": "/redacted/host-path-00039600",
     "features": [
       "default",
       "pq-native-openssl"
     ],
     "filenames": [
-      "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-target/release/examples/cell_native_shard_research_next_use_v2"
+      "/redacted/host-path-00039600"
     ],
     "fresh": false,
-    "manifest_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b/trillionnium/crates/trnm-pon-node/Cargo.toml",
-    "package_id": "path+file:///home/qq/work/chain-bt-owner-convergence-20261112-4a0b/trillionnium/crates/trnm-pon-node#0.1.0",
+    "manifest_path": "/redacted/host-path-00039786",
+    "package_id": "path+file:///redacted/host-path-00039785",
     "profile": {
       "debug_assertions": false,
       "debuginfo": 0,
@@ -33,13 +33,13 @@
         "example"
       ],
       "name": "cell_native_shard_research_next_use_v2",
-      "src_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b/trillionnium/crates/trnm-pon-node/examples/cell_native_shard_research_next_use_v2.rs",
+      "src_path": "/redacted/host-path-00039787",
       "test": false
     }
   },
   "historical_s3_profile_performance_reused": false,
   "native_operation_started": false,
-  "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-target/release/examples/cell_native_shard_research_next_use_v2",
+  "path": "/redacted/host-path-00039600",
   "profile": "release",
   "provider_sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
   "schema": "trnm.bt-frozen-b-native-release-main.v1",

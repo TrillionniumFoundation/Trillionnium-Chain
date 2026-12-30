@@ -14,19 +14,19 @@
    Compiling sha2 v0.10.9
    Compiling linux-raw-sys v0.12.1
    Compiling getrandom v0.4.2
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-crypto-primitives)
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-sqlite-io-boundary)
-   Compiling trnm-task-kernel v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-task-kernel)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00005370)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00005758)
+   Compiling trnm-task-kernel v0.1.0 (/redacted/host-path-00005769)
    Compiling fs2 v0.4.3
    Compiling tempfile v3.27.0
-   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-mvcc-fee)
-   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-service-settlement)
-   Compiling trnm-mempool v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-mempool)
-   Compiling trnm-transport v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-transport)
-   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-pon-node)
+   Compiling trnm-mvcc-fee v0.1.0 (/redacted/host-path-00005596)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00005398)
+   Compiling trnm-service-settlement v0.1.0 (/redacted/host-path-00005754)
+   Compiling trnm-mempool v0.1.0 (/redacted/host-path-00005428)
+   Compiling trnm-transport v0.1.0 (/redacted/host-path-00005776)
+   Compiling trnm-pon-node v0.1.0 (/redacted/host-path-00005642)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 10m 17s
-     Running unittests src/lib.rs (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93-target/debug/deps/trnm_pon_node-fc27c767cf2f262e)
+     Running unittests src/lib.rs (/redacted/host-path-00005337)
 
 running 30 tests
 test ingress::public_v3::request_observation::tests::capture_contention_and_arithmetic_overflow_never_block_task_release ... ok

@@ -1,8 +1,8 @@
 {
   "schema": "chain-python-source-validation-v1",
   "expected_source": "a878584d10f13ea5cd6f35130033457658985b51",
-  "source_root": "/home/qq/chain-verification-33ceda-20261112",
-  "output": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1",
+  "source_root": "/redacted/host-path-00036527",
+  "output": "/redacted/host-path-00037739",
   "records": [
     {
       "label": "preflight",
@@ -10,7 +10,7 @@
         "/bin/bash",
         "scripts/project-preflight.sh"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/00-preflight.log",
+      "log": "/redacted/host-path-00037740",
       "state": "completed",
       "started_unix_ns": 1794470455357588424,
       "exit_code": 0,
@@ -31,9 +31,9 @@
         "--expected-head",
         "a878584d10f13ea5cd6f35130033457658985b51",
         "--output",
-        "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/source-before.json"
+        "/redacted/host-path-00037767"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/01-source-before.log",
+      "log": "/redacted/host-path-00037741",
       "state": "completed",
       "started_unix_ns": 1794470455382505166,
       "exit_code": 0,
@@ -51,7 +51,7 @@
         "scripts/ci/test_pon_public_v3_policy_read.py",
         "-v"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/02-policy-reader.log",
+      "log": "/redacted/host-path-00037742",
       "state": "completed",
       "started_unix_ns": 1794470457043157989,
       "exit_code": 0,
@@ -75,7 +75,7 @@
         "scripts/ci/test_pon_public_v3_phase_read.py",
         "-v"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/03-phase-reader.log",
+      "log": "/redacted/host-path-00037743",
       "state": "completed",
       "started_unix_ns": 1794470457094566565,
       "exit_code": 0,
@@ -98,7 +98,7 @@
         "-B",
         "scripts/ci/check_pq_research_integration.py"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/04-pq-research-source.log",
+      "log": "/redacted/host-path-00037744",
       "state": "completed",
       "started_unix_ns": 1794470457389557216,
       "exit_code": 0,
@@ -116,7 +116,7 @@
         "scripts/ci/test_pq_research_integration.py",
         "-v"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/05-pq-research-controls.log",
+      "log": "/redacted/host-path-00037745",
       "state": "completed",
       "started_unix_ns": 1794470457575098175,
       "exit_code": 0,
@@ -138,7 +138,7 @@
         "scripts/ci/test_ci_source_integrity.py",
         "-v"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/06-source-integrity-controls.log",
+      "log": "/redacted/host-path-00037746",
       "state": "completed",
       "started_unix_ns": 1794470523272422845,
       "exit_code": 0,
@@ -160,7 +160,7 @@
         "scripts/ci/test_ci_contract.py",
         "-v"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/07-ci-contract-controls.log",
+      "log": "/redacted/host-path-00037747",
       "state": "completed",
       "started_unix_ns": 1794470525225753877,
       "exit_code": 0,
@@ -182,7 +182,7 @@
         "scripts/ci/test_evidence_sources.py",
         "-v"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/08-evidence-source-controls.log",
+      "log": "/redacted/host-path-00037748",
       "state": "completed",
       "started_unix_ns": 1794470552152976331,
       "exit_code": 0,
@@ -204,7 +204,7 @@
         "scripts/ci/test_repository.py",
         "-v"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/09-repository-controls.log",
+      "log": "/redacted/host-path-00037749",
       "state": "completed",
       "started_unix_ns": 1794470552438058781,
       "exit_code": 0,
@@ -226,7 +226,7 @@
         "scripts/ci/test_project_boundary.py",
         "-v"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/10-project-boundary-controls.log",
+      "log": "/redacted/host-path-00037750",
       "state": "completed",
       "started_unix_ns": 1794470635712446158,
       "exit_code": 0,
@@ -248,7 +248,7 @@
         "scripts/ci/test_invariants_registry.py",
         "-v"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/11-invariants-registry-controls.log",
+      "log": "/redacted/host-path-00037751",
       "state": "completed",
       "started_unix_ns": 1794470637302569597,
       "exit_code": 0,
@@ -270,7 +270,7 @@
         "scripts/ci/test_responsibility_evidence.py",
         "-v"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/12-responsibility-evidence-controls.log",
+      "log": "/redacted/host-path-00037752",
       "state": "completed",
       "started_unix_ns": 1794470641205400604,
       "exit_code": 0,
@@ -292,7 +292,7 @@
         "scripts/ci/test_applicability.py",
         "-v"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/13-applicability-controls.log",
+      "log": "/redacted/host-path-00037753",
       "state": "completed",
       "started_unix_ns": 1794470643764376858,
       "exit_code": 0,
@@ -314,7 +314,7 @@
         "scripts/ci/test_ci_execution.py",
         "-v"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/14-ci-execution-controls.log",
+      "log": "/redacted/host-path-00037754",
       "state": "completed",
       "started_unix_ns": 1794470662221264656,
       "exit_code": 0,
@@ -336,7 +336,7 @@
         "scripts/ci/test_authenticated_suite_count.py",
         "-v"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/15-authenticated-suite-count-controls.log",
+      "log": "/redacted/host-path-00037755",
       "state": "completed",
       "started_unix_ns": 1794470684741345783,
       "exit_code": 0,
@@ -358,7 +358,7 @@
         "scripts/ci/test_record_pq_native_command.py",
         "-v"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/16-pq-command-controls.log",
+      "log": "/redacted/host-path-00037756",
       "state": "completed",
       "started_unix_ns": 1794470685605975697,
       "exit_code": 0,
@@ -380,7 +380,7 @@
         "scripts/ci/test_pq_chain_claim_guard.py",
         "-v"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/17-pq-chain-claim-controls.log",
+      "log": "/redacted/host-path-00037757",
       "state": "completed",
       "started_unix_ns": 1794470686193644875,
       "exit_code": 0,
@@ -402,7 +402,7 @@
         "scripts/ci/test_pq_authority_surface_scan.py",
         "-v"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/18-pq-authority-surface-controls.log",
+      "log": "/redacted/host-path-00037758",
       "state": "completed",
       "started_unix_ns": 1794470686493703323,
       "exit_code": 0,
@@ -424,7 +424,7 @@
         "scripts/refresh_distributed_source_inventory.py",
         "--check"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/19-distributed-inventory-check.log",
+      "log": "/redacted/host-path-00037759",
       "state": "completed",
       "started_unix_ns": 1794470686639283859,
       "exit_code": 0,
@@ -442,7 +442,7 @@
         "scripts/ci/report_current_implementation.py",
         "--check"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/20-current-implementation-check.log",
+      "log": "/redacted/host-path-00037760",
       "state": "completed",
       "started_unix_ns": 1794470686685884937,
       "exit_code": 0,
@@ -463,9 +463,9 @@
         "--expected-head",
         "a878584d10f13ea5cd6f35130033457658985b51",
         "--output",
-        "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/source-after.json"
+        "/redacted/host-path-00037766"
       ],
-      "log": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-a878584d10f13ea5cd6f35130033457658985b51-attempt1/21-source-after.log",
+      "log": "/redacted/host-path-00037761",
       "state": "completed",
       "started_unix_ns": 1794470686716048543,
       "exit_code": 0,

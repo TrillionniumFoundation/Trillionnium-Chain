@@ -4,7 +4,7 @@
     "-B",
     "scripts/ci/test_ci_source_integrity.py"
   ],
-  "cwd": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/repo",
+  "cwd": "/redacted/host-path-00021600",
   "elapsed_seconds": 4.927231237059459,
   "exit_code": 0,
   "finished_unix_seconds": 1794124221.5489116,
@@ -12,12 +12,12 @@
   "logs": {
     "source-integrity-negatives.stderr.log": {
       "bytes": 6414,
-      "path": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/validation/integrated-source-01/source-integrity-negatives.stderr.log",
+      "path": "/redacted/host-path-00022325",
       "sha256": "0bdd211fad89b44d1bae96e3f8aac665648379501928e396e33b39fab11f2210"
     },
     "source-integrity-negatives.stdout.log": {
       "bytes": 484,
-      "path": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/validation/integrated-source-01/source-integrity-negatives.stdout.log",
+      "path": "/redacted/host-path-00022326",
       "sha256": "c241ff3bd1319f5647c8b90e62366674e207befa8e6811a793a00abefe96081a"
     }
   },

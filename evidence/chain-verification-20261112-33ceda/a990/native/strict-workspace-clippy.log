@@ -7,7 +7,7 @@
     Checking cpufeatures v0.2.17
     Checking sha2-asm v0.6.4
     Checking sha2 v0.10.9
-    Checking trnm-mempool v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-mempool)
+    Checking trnm-mempool v0.1.0 (/redacted/host-path-00036622)
     Checking libc v0.2.184
     Checking zeroize v1.9.1
     Checking serde_core v1.0.228
@@ -44,13 +44,13 @@
     Checking module-lattice v0.2.3
     Checking signature v3.0.0
     Checking ml-dsa v0.1.1
-    Checking trnm-protocol v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-protocol)
+    Checking trnm-protocol v0.1.0 (/redacted/host-path-00036967)
     Checking anyhow v1.0.103
     Checking foreign-types-shared v0.1.1
     Checking foreign-types v0.3.2
     Checking openssl-sys v0.9.117
     Checking openssl v0.10.81
-    Checking trnm-crypto-primitives v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-crypto-primitives)
+    Checking trnm-crypto-primitives v0.1.0 (/redacted/host-path-00036554)
     Checking fastrand v2.3.0
     Checking once_cell v1.21.4
     Checking tempfile v3.27.0
@@ -64,19 +64,19 @@
     Checking rusqlite v0.41.0
     Checking borsh v1.8.0
     Checking fs2 v0.4.3
-    Checking trnm-verification-profiles v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-verification-profiles)
-    Checking trnm-mvcc-fee v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-mvcc-fee)
+    Checking trnm-verification-profiles v0.1.0 (/redacted/host-path-00037034)
+    Checking trnm-mvcc-fee v0.1.0 (/redacted/host-path-00036790)
     Checking getrandom v0.2.17
-    Checking trnm-data-availability v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-sqlite-io-boundary)
-    Checking trnm-task-kernel v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-task-kernel)
-    Checking trnm-transport v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-transport)
+    Checking trnm-data-availability v0.1.0 (/redacted/host-path-00036588)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00036990)
+    Checking trnm-task-kernel v0.1.0 (/redacted/host-path-00037001)
+    Checking trnm-transport v0.1.0 (/redacted/host-path-00037008)
     Checking nix v0.30.1
-    Checking trnm-service-settlement v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-service-settlement)
-    Checking trnm-release-bundle v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-release-bundle)
-    Checking trnm-pon-node v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-pon-node)
-    Checking trnm-types v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-types)
-    Checking trnm-peer-lease v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-peer-lease)
+    Checking trnm-service-settlement v0.1.0 (/redacted/host-path-00036986)
+    Checking trnm-release-bundle v0.1.0 (/redacted/host-path-00036976)
+    Checking trnm-pon-node v0.1.0 (/redacted/host-path-00036838)
+    Checking trnm-types v0.1.0 (/redacted/host-path-00037013)
+    Checking trnm-peer-lease v0.1.0 (/redacted/host-path-00036824)
     Checking utf8parse v0.2.2
     Checking anstyle-parse v1.0.0
     Checking is_terminal_polyfill v1.70.2
@@ -84,24 +84,24 @@
     Checking colorchoice v1.0.5
     Checking anstyle-query v1.1.5
     Checking anstream v1.0.0
-    Checking trnm-checkpoint-types v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-checkpoint-types)
+    Checking trnm-checkpoint-types v0.1.0 (/redacted/host-path-00036546)
     Checking clap_lex v1.1.0
     Checking strsim v0.11.1
    Compiling heck v0.5.0
    Compiling clap_derive v4.6.0
     Checking clap_builder v4.6.0
     Checking clap v4.6.0
-    Checking trnm-checkpoint-store v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-checkpoint-store)
+    Checking trnm-checkpoint-store v0.1.0 (/redacted/host-path-00036537)
     Checking wait-timeout v0.2.1
     Checking shlex v1.3.0
     Checking shell-escape v0.1.5
-    Checking trnm-audit-events v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-audit-events)
-    Checking trnm-executor v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-executor)
-    Checking trnm-research-protocol v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-research-protocol)
-    Checking trnm-bench v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-bench)
-    Checking trnm-governance-guard v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-governance-guard)
-    Checking trnm-escrow-vault v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-escrow-vault)
-    Checking trnm-worker-agent v0.1.0 (/home/qq/chain-verification-33ceda-20261112/trillionnium/crates/trnm-worker-agent)
+    Checking trnm-audit-events v0.1.0 (/redacted/host-path-00036529)
+    Checking trnm-executor v0.1.0 (/redacted/host-path-00036614)
+    Checking trnm-research-protocol v0.1.0 (/redacted/host-path-00036980)
+    Checking trnm-bench v0.1.0 (/redacted/host-path-00036533)
+    Checking trnm-governance-guard v0.1.0 (/redacted/host-path-00036618)
+    Checking trnm-escrow-vault v0.1.0 (/redacted/host-path-00036610)
+    Checking trnm-worker-agent v0.1.0 (/redacted/host-path-00037041)
 error: large size difference between variants
   --> crates/trnm-pon-node/src/ingress/public_v3/output_reservation_tests.rs:18:1
    |

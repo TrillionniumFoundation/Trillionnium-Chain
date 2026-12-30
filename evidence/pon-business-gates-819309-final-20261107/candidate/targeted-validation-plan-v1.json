@@ -16,9 +16,9 @@
     "Root supplies candidate SHA/tree and complete clean isolated worktree; no execution against unknown HEAD.",
     "Root approves start after original full-node run; no reuse of active source or final-target."
   ],
-  "target_directory": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/admission-fence-target",
-  "cargo_home": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/cargo",
-  "provider_exports": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/provider.exports",
+  "target_directory": "/redacted/host-path-00006997",
+  "cargo_home": "/redacted/host-path-00007327",
+  "provider_exports": "/redacted/host-path-00008520",
   "environment": {
     "CARGO_BUILD_JOBS": "8",
     "CARGO_INCREMENTAL": "0",

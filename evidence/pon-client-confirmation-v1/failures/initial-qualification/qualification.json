@@ -1230,7 +1230,7 @@
       "elapsed_ns": 14104099629,
       "log": "logs/native-ledger.log",
       "environment_overrides": {
-        "TRNM_NATIVE_EXECUTOR": "/home/qian-qi/Documents/chain-pr204-delivery-20260929-3kFYby/build-target/release/examples/pon_execute",
+        "TRNM_NATIVE_EXECUTOR": "/redacted/host-path-00002891",
         "TRNM_EXECUTION_WORKERS": "8"
       },
       "peak_rss_kib": 32496,
@@ -1301,8 +1301,8 @@
       "elapsed_ns": 32603452112,
       "log": "logs/native-client-confirmation.log",
       "environment_overrides": {
-        "TRNM_NATIVE_WORK": "/home/qian-qi/Documents/chain-pr204-delivery-20260929-3kFYby/build-target/release/examples/pon_work_io",
-        "TRNM_NATIVE_EXECUTOR": "/home/qian-qi/Documents/chain-pr204-delivery-20260929-3kFYby/build-target/release/examples/pon_execute",
+        "TRNM_NATIVE_WORK": "/redacted/host-path-00002892",
+        "TRNM_NATIVE_EXECUTOR": "/redacted/host-path-00002891",
         "TRNM_EXECUTION_WORKERS": "8"
       },
       "peak_rss_kib": 39088,

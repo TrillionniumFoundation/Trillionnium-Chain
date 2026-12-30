@@ -20,7 +20,7 @@
   "business_qualification": false,
   "declared_unix": 1794068645.9480736,
   "supersedes": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-static-preparation-20261107/adoption-contract.json",
+    "path": "/redacted/host-path-00008875",
     "sha256": "1c79188a41ce88951f13eb233c9ec2684d2fc4c36857091420c389e3bfb9804f"
   },
   "additional_reason": "Small repeated values also require a nonregression check: exact map lookup replaces parsing and can have a different cost than the large-string fixture."

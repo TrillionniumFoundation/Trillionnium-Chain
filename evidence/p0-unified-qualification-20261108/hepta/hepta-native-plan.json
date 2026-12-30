@@ -143,11 +143,11 @@
   },
   "hepta_source": {
     "host": "rog",
-    "root": "/home/qian-qi/work/hepta-p0-source-f178-20261108-99b5",
+    "root": "/redacted/host-path-00028888",
     "sha": "f1785ca15e41e4e49509a5b211a659e3cbdbf60e",
     "tree": "f07e40dbf570539eba6b683f7569804b0eb9ae5e"
   },
-  "hostout": "/home/qian-qi/work/hepta-p0-native-controls-20261108-99b5-hepta-audit",
+  "hostout": "/redacted/host-path-00028887",
   "native_scopes": [
     {
       "argv": [
@@ -293,22 +293,22 @@
   "source_observations": [
     {
       "bytes": 8549,
-      "path": "/home/qian-qi/work/hepta-p0-source-f178-20261108-99b5/codex-rs/hepta-agentd/src/neuron_generation_update_runtime_tests.rs",
+      "path": "/redacted/host-path-00028892",
       "sha256": "22731d0ce359bca34d5ebf7456539661aececeea554c6d253a732028da55d610"
     },
     {
       "bytes": 13574,
-      "path": "/home/qian-qi/work/hepta-p0-source-f178-20261108-99b5/codex-rs/hepta-agentd/src/neuron_generation_learning_runtime_tests.rs",
+      "path": "/redacted/host-path-00028890",
       "sha256": "bfd127e95115090105bab515bba5296b6432b18608e2812ed241b5e8e9a1e6b2"
     },
     {
       "bytes": 18433,
-      "path": "/home/qian-qi/work/hepta-p0-source-f178-20261108-99b5/codex-rs/hepta-agentd/src/neuron_generation_adopted_learning_tests.rs",
+      "path": "/redacted/host-path-00028889",
       "sha256": "3362451eadb11fcc780ee974bf5d01286f1ad7f169429b21403259c2b733d97f"
     },
     {
       "bytes": 7348,
-      "path": "/home/qian-qi/work/hepta-p0-source-f178-20261108-99b5/codex-rs/hepta-agentd/src/neuron_generation_same_model_runtime_tests.rs",
+      "path": "/redacted/host-path-00028891",
       "sha256": "83266199c76815695596113f69577848262078acfdb1d435bd8bdc6038fd727a"
     }
   ],

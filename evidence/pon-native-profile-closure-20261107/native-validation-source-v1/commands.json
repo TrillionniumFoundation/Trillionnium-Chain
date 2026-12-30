@@ -5,7 +5,7 @@
       "scripts/project-preflight.sh"
     ],
     "command_sha256": "95b3e503315c692ad8430a97c1f54191248ed54f3f49dc88072d994977f2b8a7",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 0.051522389985620975,
     "ended_utc": "2026-11-08T00:07:33.175713+00:00",
     "environment_overrides": {},
@@ -32,7 +32,7 @@
       "--version"
     ],
     "command_sha256": "d8d19f039becbaebb7c8d26c1de4c2453a4030d9bdc4226eb6a7d94ec5cb03f9",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 0.051689707033801824,
     "ended_utc": "2026-11-08T00:07:33.228935+00:00",
     "environment_overrides": {},
@@ -59,7 +59,7 @@
       "--version"
     ],
     "command_sha256": "10aae9243cd6c57a6a10a1181f43f6ac26741a85dfcaa1e3556a159d52d7e3a5",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 0.051361805002670735,
     "ended_utc": "2026-11-08T00:07:33.281357+00:00",
     "environment_overrides": {},
@@ -82,11 +82,11 @@
   },
   {
     "command": [
-      "/home/qian-qi/work/chain-throughput-20261106-1eed/provider-temp/trnm-pq-provider-3.5.9.8DrdJ490/install/bin/openssl",
+      "/redacted/host-path-00023344",
       "version"
     ],
     "command_sha256": "7c10157132d4c4377f5e65e847b40ded00400ce578bee00d510a906f89a41839",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 0.0516264769830741,
     "ended_utc": "2026-11-08T00:07:33.334066+00:00",
     "environment_overrides": {},
@@ -120,7 +120,7 @@
       "1"
     ],
     "command_sha256": "d3c75a55cdc0d233af45f68e00093e479ded8ca52d2811cf2eecdd029f43d7c3",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 0.15318015799857676,
     "ended_utc": "2026-11-08T00:07:33.488459+00:00",
     "environment_overrides": {},
@@ -154,11 +154,11 @@
       "1"
     ],
     "command_sha256": "9f006793ca4e49931ef086a9fe48a2ec67d7a9039edab0a52340f8b468e332e2",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-fuzz",
+    "effective_cargo_home": "/redacted/host-path-00017235",
     "elapsed_seconds": 0.15431471000192687,
     "ended_utc": "2026-11-08T00:07:33.644685+00:00",
     "environment_overrides": {
-      "CARGO_HOME": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-fuzz"
+      "CARGO_HOME": "/redacted/host-path-00017235"
     },
     "exit_code": 0,
     "label": "locked-fuzz-graph",
@@ -188,7 +188,7 @@
       "--check"
     ],
     "command_sha256": "791f7c1a16e8caca1d92e6e9ecb5757379ab653c30ba23397bbfe7b4c2de0de9",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 6.393982712004799,
     "ended_utc": "2026-11-08T00:07:40.040642+00:00",
     "environment_overrides": {},
@@ -214,7 +214,7 @@
       "bytes": 771760,
       "executable": true,
       "exists": true,
-      "path": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/target-canonical-v1/release/examples/pon_routed_int257_grouped",
+      "path": "/redacted/host-path-00017247",
       "sha256": "c4dc841aa3ca28bb484e5e943d64d2635ef16b3751c98b5de381e8c4b0fa3669"
     },
     "command": [
@@ -231,7 +231,7 @@
       "pon_routed_int257_grouped"
     ],
     "command_sha256": "4695eb04465271de097f6ded282f6f682456f324c2f0fc8b86f1c227728ec919",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 6.075999987020623,
     "ended_utc": "2026-11-08T00:07:46.118344+00:00",
     "environment_overrides": {},
@@ -257,7 +257,7 @@
       "bytes": 8331288,
       "executable": true,
       "exists": true,
-      "path": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/target-canonical-v1/release/examples/grouped_fresh_admission_v0",
+      "path": "/redacted/host-path-00017245",
       "sha256": "4f7f63ccd8079476452884032dca04ea443e78bfb9aaf1663304e1a1f13baea0"
     },
     "command": [
@@ -274,7 +274,7 @@
       "grouped_fresh_admission_v0"
     ],
     "command_sha256": "e620dddfb6c65b75997a1850e9898b9f21c07d5ebd968ca36c4eb0f9ec9d9e2f",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 1.4089518199907616,
     "ended_utc": "2026-11-08T00:07:47.528917+00:00",
     "environment_overrides": {},
@@ -300,7 +300,7 @@
       "bytes": 8742072,
       "executable": true,
       "exists": true,
-      "path": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/target-canonical-v1/release/examples/grouped_verification_authority_v0",
+      "path": "/redacted/host-path-00017246",
       "sha256": "1f594585e170fde0ed55f888c0d13ab80a68fc118e3b7643799c214ef040b742"
     },
     "command": [
@@ -317,7 +317,7 @@
       "grouped_verification_authority_v0"
     ],
     "command_sha256": "be9079d79c6aa4d63b7386b1e4c99a9ad0bc87e19712a8182e327293cf27075d",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 0.10213904897682369,
     "ended_utc": "2026-11-08T00:07:47.637644+00:00",
     "environment_overrides": {},
@@ -340,7 +340,7 @@
   },
   {
     "command": [
-      "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+      "/redacted/host-path-00022537",
       "-B",
       "-m",
       "unittest",
@@ -352,7 +352,7 @@
       "-v"
     ],
     "command_sha256": "80a2181ffab4e6c15573fa2ccc118737873b0ba599e5cce641ed2618ffa86baa",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 4.213551455992274,
     "ended_utc": "2026-11-08T00:07:51.858091+00:00",
     "environment_overrides": {},
@@ -375,7 +375,7 @@
   },
   {
     "command": [
-      "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+      "/redacted/host-path-00022537",
       "-B",
       "-m",
       "unittest",
@@ -387,7 +387,7 @@
       "-v"
     ],
     "command_sha256": "a3bd66bc93fbd0684f5ea8ded6d7e803c975857b383fd58a03eef2987f9a4313",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 0.15453492698725313,
     "ended_utc": "2026-11-08T00:07:52.016971+00:00",
     "environment_overrides": {},
@@ -410,7 +410,7 @@
   },
   {
     "command": [
-      "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+      "/redacted/host-path-00022537",
       "-B",
       "-m",
       "unittest",
@@ -422,7 +422,7 @@
       "-v"
     ],
     "command_sha256": "3ca96aaa95a2901f11f59437c45ca6a6e62cfb402b6bc0dcc66babeec369a2b4",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 0.05283388396492228,
     "ended_utc": "2026-11-08T00:07:52.071955+00:00",
     "environment_overrides": {},
@@ -445,7 +445,7 @@
   },
   {
     "command": [
-      "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+      "/redacted/host-path-00022537",
       "-B",
       "-m",
       "unittest",
@@ -457,7 +457,7 @@
       "-v"
     ],
     "command_sha256": "893e87761f3f6dcf8dd1985ebd00f967783bce4603845cd22aeabb7d16508e48",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 0.10453873797086999,
     "ended_utc": "2026-11-08T00:07:52.177994+00:00",
     "environment_overrides": {},
@@ -492,7 +492,7 @@
       "--all-features"
     ],
     "command_sha256": "873fa450af6058cde559f5a4650defd7f7a16e4f86b956d32993e452ca57dc75",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 28.358493134961464,
     "ended_utc": "2026-11-08T00:08:20.538656+00:00",
     "environment_overrides": {},
@@ -528,7 +528,7 @@
       "work_header_binding"
     ],
     "command_sha256": "60b109435e559943ba966dddcf6d2f1d0217600a89a4c7b6a8cec708c94eb2d9",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 0.3526509050279856,
     "ended_utc": "2026-11-08T00:08:20.892535+00:00",
     "environment_overrides": {},
@@ -564,7 +564,7 @@
       "grouped_fresh_admission_v0"
     ],
     "command_sha256": "4a9e48a6d282173d2c865efa7f3301835834a1bd53a587e6926b6c0d7c280f86",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 2.1063295820495114,
     "ended_utc": "2026-11-08T00:08:23.000249+00:00",
     "environment_overrides": {},
@@ -600,7 +600,7 @@
       "grouped_verification_authority_v0"
     ],
     "command_sha256": "8247f98a672dbfb24246362372b1455a026265a7ec14f7f50511429ce03a0299",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 1.504852557030972,
     "ended_utc": "2026-11-08T00:08:24.506631+00:00",
     "environment_overrides": {},
@@ -623,12 +623,12 @@
   },
   {
     "command": [
-      "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+      "/redacted/host-path-00022537",
       "-B",
       "scripts/ci/test_ci_source_integrity.py"
     ],
     "command_sha256": "b6b59015b5824eca91eadbe55cc42633fd38871a7567d9763b58554454613d6c",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 1.856147266982589,
     "ended_utc": "2026-11-08T00:08:26.364133+00:00",
     "environment_overrides": {},
@@ -651,12 +651,12 @@
   },
   {
     "command": [
-      "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+      "/redacted/host-path-00022537",
       "-B",
       "scripts/ci/test_ci_contract.py"
     ],
     "command_sha256": "970bdbf7351e4ad7dedb3c67aff88817dabf48a758fc0d9c1a5625bcdc3fd473",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 4.966295544989407,
     "ended_utc": "2026-11-08T00:08:31.331666+00:00",
     "environment_overrides": {},
@@ -679,13 +679,13 @@
   },
   {
     "command": [
-      "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+      "/redacted/host-path-00022537",
       "-B",
       "scripts/refresh_distributed_source_inventory.py",
       "--check"
     ],
     "command_sha256": "ed0a5a9d3d547062b26d2936e42e78e164a39f99694a005380f0d065b29d391a",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 0.05171666300157085,
     "ended_utc": "2026-11-08T00:08:31.384823+00:00",
     "environment_overrides": {},
@@ -708,12 +708,12 @@
   },
   {
     "command": [
-      "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+      "/redacted/host-path-00022537",
       "-B",
       "scripts/ci/check_repository.py"
     ],
     "command_sha256": "223ac7625c5e2517afa3b1f7e6c26c04a77c60d9bc5f3430c3dcb9bfa2a85079",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 28.00214604701614,
     "ended_utc": "2026-11-08T00:08:59.388266+00:00",
     "environment_overrides": {},
@@ -750,7 +750,7 @@
       "warnings"
     ],
     "command_sha256": "4fc108273cfbc0b25456bbf5c9b60c4acfdc249d36f62810151c3c8d3a8442e8",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 26.15131146501517,
     "ended_utc": "2026-11-08T00:09:25.540828+00:00",
     "environment_overrides": {},
@@ -778,7 +778,7 @@
       "--check"
     ],
     "command_sha256": "05aefb213dfe1bd0f276509a9446150ef72f5b6fb829f8894cb1f38be8add42d",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 0.05204002099344507,
     "ended_utc": "2026-11-08T00:09:25.594333+00:00",
     "environment_overrides": {},
@@ -818,7 +818,7 @@
       "--no-fail-fast"
     ],
     "command_sha256": "ac8437f993e92b4bb7ad22846be2de159395c8331cebf3df5b040c3ea36bc53c",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 109.43276283302112,
     "ended_utc": "2026-11-08T00:11:15.028563+00:00",
     "environment_overrides": {},
@@ -855,7 +855,7 @@
       "funded_service_contract"
     ],
     "command_sha256": "0d0af781dd3a971ee9e2ef17634f74eb65211cbcb31a22f4da52fed55c548814",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 1.6555163169978186,
     "ended_utc": "2026-11-08T00:11:16.685762+00:00",
     "environment_overrides": {},
@@ -892,7 +892,7 @@
       "native_active_anchor"
     ],
     "command_sha256": "accec4b2a9544c9669c4f15638bad43aabb8b4070fc09899110f08ddeff2adda",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 1.1041391429607756,
     "ended_utc": "2026-11-08T00:11:17.791366+00:00",
     "environment_overrides": {},
@@ -929,7 +929,7 @@
       "native_demand_evidence"
     ],
     "command_sha256": "f12463e78c209210a8ccb33e71ddf6663062c4b77fb271b7b10832e2c0bccbc3",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 4.259050464024767,
     "ended_utc": "2026-11-08T00:11:22.051884+00:00",
     "environment_overrides": {},
@@ -968,7 +968,7 @@
       "--nocapture"
     ],
     "command_sha256": "3bff8e4458f9b03956a35a78d9ae996322ccb4e42677454785d5868445693010",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 7.5157817309955135,
     "ended_utc": "2026-11-08T00:11:29.569132+00:00",
     "environment_overrides": {
@@ -1007,7 +1007,7 @@
       "no_gain_fees"
     ],
     "command_sha256": "4be811d272d333d7624e806c9d1d6f21a55db5dfeb1252c955049b1a83da3bcf",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 1.804997697006911,
     "ended_utc": "2026-11-08T00:11:31.375548+00:00",
     "environment_overrides": {},
@@ -1031,13 +1031,13 @@
   },
   {
     "command": [
-      "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+      "/redacted/host-path-00022537",
       "-B",
       "formal/pon-nakamoto-v1/test_demand_evidence.py",
       "-v"
     ],
     "command_sha256": "821333d11d2901ef80337fd51b0e030d1fc5f3d04c970f5fb7c12a21f2690abd",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 0.20446298405295238,
     "ended_utc": "2026-11-08T00:11:31.581399+00:00",
     "environment_overrides": {},
@@ -1061,13 +1061,13 @@
   },
   {
     "command": [
-      "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+      "/redacted/host-path-00022537",
       "-B",
       "formal/pon-nakamoto-v1/test_upgrade_policy.py",
       "-v"
     ],
     "command_sha256": "33942cd548bc16ccbbebed35dfbd2917b29f320f4d26accd4413e2a23f5504af",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 0.2526359470211901,
     "ended_utc": "2026-11-08T00:11:31.835439+00:00",
     "environment_overrides": {},
@@ -1091,12 +1091,12 @@
   },
   {
     "command": [
-      "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+      "/redacted/host-path-00022537",
       "-B",
       "scripts/ci/test_pq_research_integration.py"
     ],
     "command_sha256": "65aec11607ac53fb2bc0479b9958c9ce2bc1672f007c4b8f02fa34c637a60e8c",
-    "effective_cargo_home": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/cargo-workspace",
+    "effective_cargo_home": "/redacted/host-path-00017236",
     "elapsed_seconds": 18.88773137499811,
     "ended_utc": "2026-11-08T00:11:50.724508+00:00",
     "environment_overrides": {},

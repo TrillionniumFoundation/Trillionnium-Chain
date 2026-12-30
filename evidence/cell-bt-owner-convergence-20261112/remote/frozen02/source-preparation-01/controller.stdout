@@ -3,7 +3,7 @@
 {"exit_code": 0, "stage": "old-index-path"}
 {"exit_code": 0, "stage": "old-refs-before"}
 {"exit_code": 1, "stage": "old-relevant-config"}
-{"actual_verified_bytes": 1792716670, "actual_verified_entries": 27584, "old_source_nonmatches": {"bytes": 13507, "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/old-source-nonmatches.json.gz", "sha256": "3dccb96239225e35380575686feffe29716fe397bd8ee73434f80b716e0c1f23"}}
+{"actual_verified_bytes": 1792716670, "actual_verified_entries": 27584, "old_source_nonmatches": {"bytes": 13507, "path": "/redacted/host-path-00039220", "sha256": "3dccb96239225e35380575686feffe29716fe397bd8ee73434f80b716e0c1f23"}}
 {"exit_code": 0, "stage": "independent-object-clone"}
 {"exit_code": 0, "stage": "new-shared-index"}
 {"exit_code": 0, "stage": "new-task-ref"}
@@ -21,4 +21,4 @@
 {"exit_code": 0, "stage": "new-index-flags-after"}
 {"exit_code": 0, "stage": "old-head-after"}
 {"exit_code": 0, "stage": "old-refs-after"}
-{"completed": true, "native_operation_started": false, "output": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01", "passed": true}
+{"completed": true, "native_operation_started": false, "output": "/redacted/host-path-00039179", "passed": true}

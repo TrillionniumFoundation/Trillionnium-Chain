@@ -10,12 +10,12 @@
       ],
       "exit_code": 0,
       "elapsed_seconds": 0.08994454698404297,
-      "log": "/home/qian-qi/work/pon-upgrade-implementation-20261018/root-native-d76/preflight.log"
+      "log": "/redacted/host-path-00030126"
     },
     {
       "name": "fmt",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "fmt",
         "--all",
         "--",
@@ -23,12 +23,12 @@
       ],
       "exit_code": 0,
       "elapsed_seconds": 15.450095246022101,
-      "log": "/home/qian-qi/work/pon-upgrade-implementation-20261018/root-native-d76/fmt.log"
+      "log": "/redacted/host-path-00030124"
     },
     {
       "name": "worker",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "-p",
@@ -36,12 +36,12 @@
       ],
       "exit_code": 0,
       "elapsed_seconds": 218.15113525697961,
-      "log": "/home/qian-qi/work/pon-upgrade-implementation-20261018/root-native-d76/worker.log"
+      "log": "/redacted/host-path-00030127"
     },
     {
       "name": "accepted-task",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "-p",
@@ -51,12 +51,12 @@
       ],
       "exit_code": 0,
       "elapsed_seconds": 64.23508197697811,
-      "log": "/home/qian-qi/work/pon-upgrade-implementation-20261018/root-native-d76/accepted-task.log"
+      "log": "/redacted/host-path-00030122"
     },
     {
       "name": "native-node",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "-p",
@@ -66,12 +66,12 @@
       ],
       "exit_code": 0,
       "elapsed_seconds": 35.423361889028456,
-      "log": "/home/qian-qi/work/pon-upgrade-implementation-20261018/root-native-d76/native-node.log"
+      "log": "/redacted/host-path-00030125"
     },
     {
       "name": "clippy",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "clippy",
         "--locked",
         "-p",
@@ -85,7 +85,7 @@
       ],
       "exit_code": 0,
       "elapsed_seconds": 36.280632262991276,
-      "log": "/home/qian-qi/work/pon-upgrade-implementation-20261018/root-native-d76/clippy.log"
+      "log": "/redacted/host-path-00030123"
     }
   ]
 }

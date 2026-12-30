@@ -46,9 +46,9 @@ test_valid_raw_files_modes_and_symlink (__main__.TrackedSourceTests.test_valid_r
 Ran 43 tests in 1.770s
 
 OK
-{"receipt": "/home/qq/work/chain-cell-paged-consumer-34e09-20261109-validation/tmp/trnm-ci-raw-source-yoo05e_9/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-cell-paged-consumer-34e09-20261109-validation/tmp/trnm-ci-raw-source-x2vh0kix/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-cell-paged-consumer-34e09-20261109-validation/tmp/trnm-ci-raw-source-6mv784k0/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-cell-paged-consumer-34e09-20261109-validation/tmp/trnm-ci-raw-source-6pg49vs5/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-cell-paged-consumer-34e09-20261109-validation/tmp/trnm-ci-raw-source-krd7hvxa/.git/receipt-PASS", "result": "PASS"}
-{"receipt": "/home/qq/work/chain-cell-paged-consumer-34e09-20261109-validation/tmp/trnm-ci-raw-source-krd7hvxa/.git/receipt-FAIL", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00041455", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00041454", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00041444", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00041445", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00041453", "result": "PASS"}
+{"receipt": "/redacted/host-path-00041452", "result": "FAIL"}

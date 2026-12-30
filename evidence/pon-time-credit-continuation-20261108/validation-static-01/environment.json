@@ -32,10 +32,10 @@
     ]
   },
   "declared_env": {
-    "OPENSSL_DIR": "/home/qian-qi/chain-w1-ingress-r17-20261107/provider-runtime/trnm-pq-provider-3.5.9.lq0uAtbU/install",
+    "OPENSSL_DIR": "/redacted/host-path-00009901",
     "OPENSSL_STATIC": "1",
     "CARGO_BUILD_JOBS": "8",
-    "CARGO_TARGET_DIR": "/home/qian-qi/work/chain-time-credit-20261108-qf01-target",
+    "CARGO_TARGET_DIR": "/redacted/host-path-00023359",
     "RUST_TEST_THREADS": "1",
     "PYTHONDONTWRITEBYTECODE": "1"
   }

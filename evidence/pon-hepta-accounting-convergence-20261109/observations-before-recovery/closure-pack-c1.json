@@ -6,11 +6,11 @@
     "schema": "pon-hepta-accounting-convergence-delivery-index-v1",
     "candidate": "e8f81ca15634d0393e7bc6257193b4dbe88d9b2e",
     "source_host": "ai395",
-    "root": "/home/qq/work/chain-hepta-accounting-d9bb-20261109-results",
+    "root": "/redacted/host-path-00044076",
     "artifacts": [
       {
         "name": "PR_BODY_C1.md",
-        "path": "/home/qq/work/chain-hepta-accounting-d9bb-20261109-results/PR_BODY_C1.md",
+        "path": "/redacted/host-path-00044077",
         "size": 5707,
         "sha256": "6abf1eae3d66bfa0d460db3f55580c7d34217952b80b2c3d8eb0933c84f9700b",
         "version": "66306:46179350:5707:1794198323435477701:1794198323481750334",
@@ -18,7 +18,7 @@
       },
       {
         "name": "observed-validation-summary-c1.json",
-        "path": "/home/qq/work/chain-hepta-accounting-d9bb-20261109-results/observed-validation-summary-c1.json",
+        "path": "/redacted/host-path-00044081",
         "size": 6864,
         "sha256": "bd450ef04c9f66514f44bdd52115f825c29e5785909928971a9d2d9373695bdb",
         "version": "66306:46179352:6864:1794198325705685927:1794198325726664227",
@@ -26,7 +26,7 @@
       },
       {
         "name": "failure-and-gate-status-c1.json",
-        "path": "/home/qq/work/chain-hepta-accounting-d9bb-20261109-results/failure-and-gate-status-c1.json",
+        "path": "/redacted/host-path-00044080",
         "size": 3632,
         "sha256": "2ee3c1d0916b81503c36f202c986a4269aac06dc8184475d47bcccdef6621445",
         "version": "66306:46179354:3632:1794198329549036704:1794198329587516151",
@@ -34,7 +34,7 @@
       },
       {
         "name": "remote-setup-02-process-read.json",
-        "path": "/home/qq/work/chain-hepta-accounting-d9bb-20261109-results/remote-setup-02-process-read.json",
+        "path": "/redacted/host-path-00044082",
         "size": 3954,
         "sha256": "04bdac98dd1349e3c33bbc6bf83caa4c8cbe68bc82b5d275e317dddf2437c784",
         "version": "66306:46179356:3954:1794198358187627890:1794198358211418857",
@@ -42,7 +42,7 @@
       },
       {
         "name": "remote-setup-02-status.json",
-        "path": "/home/qq/work/chain-hepta-accounting-d9bb-20261109-results/remote-setup-02-status.json",
+        "path": "/redacted/host-path-00044083",
         "size": 732,
         "sha256": "0f5e446694e22d50ab47756a109d038f3d54a0f7115e3c35cf44d5e51c64e57b",
         "version": "66306:46179358:732:1794198360765343686:1794198360782320346",
@@ -50,7 +50,7 @@
       },
       {
         "name": "remote-setup-03-process-read.json",
-        "path": "/home/qq/work/chain-hepta-accounting-d9bb-20261109-results/remote-setup-03-process-read.json",
+        "path": "/redacted/host-path-00044084",
         "size": 2401,
         "sha256": "c1c6584cfc4a143312d8ebb180031447c9a1451bc2cfa554daabd78712a5b39c",
         "version": "66306:46179360:2401:1794198363361297271:1794198363377220921",
@@ -58,7 +58,7 @@
       },
       {
         "name": "remote-setup-03-status.json",
-        "path": "/home/qq/work/chain-hepta-accounting-d9bb-20261109-results/remote-setup-03-status.json",
+        "path": "/redacted/host-path-00044085",
         "size": 733,
         "sha256": "c77b688b0c023c3482169a331c49b1f6e64ae96fd461778a2cf9e42baea18951",
         "version": "66306:46179362:733:1794198367752379899:1794198367783052127",
@@ -66,7 +66,7 @@
       },
       {
         "name": "source-inputs-c1-copy.json",
-        "path": "/home/qq/work/chain-hepta-accounting-d9bb-20261109-results/source-inputs-c1-copy.json",
+        "path": "/redacted/host-path-00044086",
         "size": 4073,
         "sha256": "bc53319e019624efec86e8f8a4228035dd231b229dd9c61613349bc3f4a0c7c6",
         "version": "66306:46179364:4073:1794198372557119829:1794198372577868453",
@@ -74,7 +74,7 @@
       }
     ],
     "small_bundle": {
-      "path": "/home/qq/chain-hepta-accounting-d9bb-candidate-c1.bundle",
+      "path": "/redacted/host-path-00035223",
       "size": 26924,
       "sha256": "147a9587ea34c2622875892690a048cdf6efade5053c3a796a9b732f194328ef",
       "prerequisite": "fd1cf356fcc557dbd2aee2318ffc524d17aa02f0",
@@ -270,7 +270,7 @@
     },
     "remote_setup": {
       "host": "ai395",
-      "checkout": "/home/qq/work/chain-hepta-accounting-d9bb-20261109",
+      "checkout": "/redacted/host-path-00044075",
       "job_id": "1a1be7bb27b-5e21-110",
       "exit_code": 0,
       "output_complete": true,
@@ -462,7 +462,7 @@
       "next_offset": 1010,
       "offset": 0,
       "size": 1010,
-      "text": "Cloning into '/home/qq/work/chain-hepta-accounting-d9bb-20261109'...\nremote: warning: lazy fetching disabled; some objects may not be available        \nremote: fatal: could not fetch 45a43d40fcb87760835c0efd4c641a5466c2ab36 from promisor remote        \nerror: git upload-pack: git-pack-objects died with error.\nfatal: git upload-pack: aborting due to possible repository corruption on the remote side.\nremote: aborting due to possible repository corruption on the remote side.\nfatal: early EOF\nfatal: fetch-pack: invalid index-pack output\nTraceback (most recent call last):\n  File \"<stdin>\", line 10, in <module>\n  File \"/usr/lib/python3.14/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['git', 'clone', '--shared', '--no-checkout', '/home/qq/work/chain-pon-joint-58fd59-20261109', '/home/qq/work/chain-hepta-accounting-d9bb-20261109']' returned non-zero exit status 128.\n"
+      "text": "Cloning into '/redacted/host-path-00044075'...\nremote: warning: lazy fetching disabled; some objects may not be available        \nremote: fatal: could not fetch 45a43d40fcb87760835c0efd4c641a5466c2ab36 from promisor remote        \nerror: git upload-pack: git-pack-objects died with error.\nfatal: git upload-pack: aborting due to possible repository corruption on the remote side.\nremote: aborting due to possible repository corruption on the remote side.\nfatal: early EOF\nfatal: fetch-pack: invalid index-pack output\nTraceback (most recent call last):\n  File \"<stdin>\", line 10, in <module>\n  File \"/usr/lib/python3.14/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['git', 'clone', '--shared', '--no-checkout', '/redacted/host-path-00044113', '/redacted/host-path-00044075']' returned non-zero exit status 128.\n"
     },
     "stdout": {
       "bytes_hex": "7b22726573756c74223a202250415353222c20226d6f6465223a20222d2d6175646974222c202270726f6a656374223a20227472696c6c696f6e6e69756d2d636861696e222c20227061636b61676573223a2032362c20226272616e6368223a20226669782f636861696e2d706f6e2d6a6f696e742d7265736f757263652d636f6e74726163742d32303236313130392d353866643539222c202272656d6f74655f706f6c6963795f6d757461746564223a2066616c73657d0a",
@@ -519,7 +519,7 @@
       "next_offset": 293,
       "offset": 0,
       "size": 293,
-      "text": "Cloning into '/home/qq/work/chain-hepta-accounting-d9bb-20261109'...\nFrom /home/qq/chain-hepta-accounting-d9bb-candidate-c1.bundle\n * [new ref]         HEAD       -> fix/chain-hepta-accounting-convergence-20261109-d9bb\nSwitched to branch 'fix/chain-hepta-accounting-convergence-20261109-d9bb'\n"
+      "text": "Cloning into '/redacted/host-path-00044075'...\nFrom /redacted/host-path-00035223\n * [new ref]         HEAD       -> fix/chain-hepta-accounting-convergence-20261109-d9bb\nSwitched to branch 'fix/chain-hepta-accounting-convergence-20261109-d9bb'\n"
     },
     "stdout": {
       "bytes_hex": "7b22726573756c74223a202250415353222c20226d6f6465223a20222d2d646576222c202270726f6a656374223a20227472696c6c696f6e6e69756d2d636861696e222c20227061636b61676573223a2032362c20226272616e6368223a20226669782f636861696e2d68657074612d6163636f756e74696e672d636f6e76657267656e63652d32303236313130392d64396262222c202272656d6f74655f706f6c6963795f6d757461746564223a2066616c73657d0a737461626c652d7838365f36342d756e6b6e6f776e2d6c696e75782d676e7520286163746976652c2064656661756c74290a312e39352e302d7838365f36342d756e6b6e6f776e2d6c696e75782d676e750a312e39362e302d7838365f36342d756e6b6e6f776e2d6c696e75782d676e750a312e39382e302d7838365f36342d756e6b6e6f776e2d6c696e75782d676e750a5052455041524544202f686f6d652f71712f776f726b2f636861696e2d68657074612d6163636f756e74696e672d643962622d32303236313130390a",
@@ -527,7 +527,7 @@
       "next_offset": 389,
       "offset": 0,
       "size": 389,
-      "text": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-hepta-accounting-convergence-20261109-d9bb\", \"remote_policy_mutated\": false}\nstable-x86_64-unknown-linux-gnu (active, default)\n1.95.0-x86_64-unknown-linux-gnu\n1.96.0-x86_64-unknown-linux-gnu\n1.98.0-x86_64-unknown-linux-gnu\nPREPARED /home/qq/work/chain-hepta-accounting-d9bb-20261109\n"
+      "text": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-hepta-accounting-convergence-20261109-d9bb\", \"remote_policy_mutated\": false}\nstable-x86_64-unknown-linux-gnu (active, default)\n1.95.0-x86_64-unknown-linux-gnu\n1.96.0-x86_64-unknown-linux-gnu\n1.98.0-x86_64-unknown-linux-gnu\nPREPARED /redacted/host-path-00044075\n"
     }
   },
   "remote_setup_03_status": {

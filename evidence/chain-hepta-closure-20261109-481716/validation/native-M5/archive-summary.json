@@ -1,5 +1,5 @@
 {
-  "archive_path": "/home/qian-qi/chain-hepta-481716-native-check/m5-native-validation-logs-01.tar.gz",
+  "archive_path": "/redacted/host-path-00004487",
   "bytes": 577631,
   "manifest_sha256": "1e6d3c7f902f0857ead03518d914e2702db45336f841d8012312815e8e41acc3",
   "original_file_count": 471,
@@ -268,18 +268,18 @@
       "command": {
         "argv": [
           "bash",
-          "/home/qian-qi/chain-hepta-481716-native-check/source/scripts/ci/prepare_pq_provider.sh"
+          "/redacted/host-path-00004524"
         ],
         "completed_utc": "2026-11-09T16:40:20.486679+00:00",
-        "cwd": "/home/qian-qi/chain-hepta-481716-native-check/source",
+        "cwd": "/redacted/host-path-00004522",
         "disk_free_before": 75737772032,
         "elapsed_seconds": 64.83541515597608,
         "environment_overrides": {
           "CARGO_BUILD_JOBS": "2",
-          "GITHUB_ENV": "/home/qian-qi/chain-hepta-481716-native-check/m5/provider-prepare-01/provider.env",
+          "GITHUB_ENV": "/redacted/host-path-00004503",
           "PYTHONDONTWRITEBYTECODE": "1",
-          "RUNNER_TEMP": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01",
-          "TRNM_CI_RECEIPT_DIR": "/home/qian-qi/chain-hepta-481716-native-check/m5/provider-prepare-01/ci-receipts"
+          "RUNNER_TEMP": "/redacted/host-path-00004493",
+          "TRNM_CI_RECEIPT_DIR": "/redacted/host-path-00004502"
         },
         "returncode": 0,
         "script_sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa",
@@ -294,10 +294,10 @@
       "elapsed_seconds": 66.12470902700443,
       "exports": {
         "OPENSSL_CONF": "/dev/null",
-        "OPENSSL_DIR": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install",
-        "OPENSSL_MODULES": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install/lib/ossl-modules",
+        "OPENSSL_DIR": "/redacted/host-path-00004495",
+        "OPENSSL_MODULES": "/redacted/host-path-00004501",
         "OPENSSL_STATIC": "1",
-        "TRNM_PQ_OPENSSL": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install/bin/openssl",
+        "TRNM_PQ_OPENSSL": "/redacted/host-path-00004496",
         "TRNM_PQ_OPENSSL_SHA256": "742a393279b769f7b2bbcaabdcdd152d5565d5108b4b920c69c55a1d42c4e6d7",
         "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
       },
@@ -305,47 +305,47 @@
       "outer_timeout_seconds": 900,
       "provider_receipt": {
         "backend_exported": true,
-        "build_directory": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm",
-        "cli_executable": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install/bin/openssl",
+        "build_directory": "/redacted/host-path-00004494",
+        "cli_executable": "/redacted/host-path-00004496",
         "cli_sha256": "742a393279b769f7b2bbcaabdcdd152d5565d5108b4b920c69c55a1d42c4e6d7",
         "cli_version_output": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
         "elapsed_wall_seconds": 65,
         "exit_code": 0,
         "github_actions_reported": false,
         "independent_cryptographic_implementation_claim": false,
-        "install_prefix": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install",
+        "install_prefix": "/redacted/host-path-00004495",
         "last_stage": "complete",
         "ml_dsa_65_sign_verify_and_wrong_message_rejection": true,
         "native_backend_inputs": [
           {
             "bytes": 8985944,
-            "path": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install/bin/openssl",
+            "path": "/redacted/host-path-00004496",
             "sha256": "742a393279b769f7b2bbcaabdcdd152d5565d5108b4b920c69c55a1d42c4e6d7"
           },
           {
             "bytes": 3449,
-            "path": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install/include/openssl/opensslv.h",
+            "path": "/redacted/host-path-00004498",
             "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
           },
           {
             "bytes": 4729,
-            "path": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install/include/openssl/configuration.h",
+            "path": "/redacted/host-path-00004497",
             "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
           },
           {
             "bytes": 12442368,
-            "path": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install/lib/libcrypto.a",
+            "path": "/redacted/host-path-00004499",
             "sha256": "c82db203024d8d53f97a2f81161385f04444365232f5e2e6deaef77a2aff0468"
           },
           {
             "bytes": 2149026,
-            "path": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install/lib/libssl.a",
+            "path": "/redacted/host-path-00004500",
             "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
           }
         ],
         "native_rust_pq_tests_run_by_preparation": false,
         "openssl_conf": "/dev/null",
-        "openssl_modules": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install/lib/ossl-modules",
+        "openssl_modules": "/redacted/host-path-00004501",
         "preparation_script_sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa",
         "production_activation": false,
         "result": "PREPARED_AND_SMOKE_VERIFIED",
@@ -421,10 +421,10 @@
       "provider_cohort": "canonical-static-openssl-3.5.9",
       "provider_exports": {
         "OPENSSL_CONF": "/dev/null",
-        "OPENSSL_DIR": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install",
-        "OPENSSL_MODULES": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install/lib/ossl-modules",
+        "OPENSSL_DIR": "/redacted/host-path-00004495",
+        "OPENSSL_MODULES": "/redacted/host-path-00004501",
         "OPENSSL_STATIC": "1",
-        "TRNM_PQ_OPENSSL": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install/bin/openssl",
+        "TRNM_PQ_OPENSSL": "/redacted/host-path-00004496",
         "TRNM_PQ_OPENSSL_SHA256": "742a393279b769f7b2bbcaabdcdd152d5565d5108b4b920c69c55a1d42c4e6d7",
         "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
       },
@@ -434,7 +434,7 @@
       "source_before_after_equal": true,
       "source_edited": false,
       "started_utc": "2026-11-09T17:00:31.179981+00:00",
-      "target_directory": "/home/qian-qi/chain-hepta-481716-native-check/target",
+      "target_directory": "/redacted/host-path-00004535",
       "thirty_second_campaign_executed": false,
       "workspace_tests_executed": false
     },
@@ -448,7 +448,7 @@
           "cfg_test": true,
           "ordinary_daemon_build_identity": null,
           "ordinary_daemon_load_identity": null,
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_crypto_primitives-a8181f6305c7ebfe",
+          "path": "/redacted/host-path-00004515",
           "sha256": "011e6ed77e28710b873ee0a0309aee7cdfa7c1af008941ff69c41581804709c5"
         },
         "before": {
@@ -457,7 +457,7 @@
           "cfg_test": true,
           "ordinary_daemon_build_identity": null,
           "ordinary_daemon_load_identity": null,
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_crypto_primitives-a8181f6305c7ebfe",
+          "path": "/redacted/host-path-00004515",
           "sha256": "011e6ed77e28710b873ee0a0309aee7cdfa7c1af008941ff69c41581804709c5"
         },
         "equal": true
@@ -469,7 +469,7 @@
           "cfg_test": true,
           "ordinary_daemon_build_identity": null,
           "ordinary_daemon_load_identity": null,
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_data_availability-68d57059a66fd7c3",
+          "path": "/redacted/host-path-00004517",
           "sha256": "e99f7030260577c8063e27006baf361eacb6d24f3e7a3f9b2b14ad48865d00a1"
         },
         "before": {
@@ -478,7 +478,7 @@
           "cfg_test": true,
           "ordinary_daemon_build_identity": null,
           "ordinary_daemon_load_identity": null,
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_data_availability-68d57059a66fd7c3",
+          "path": "/redacted/host-path-00004517",
           "sha256": "e99f7030260577c8063e27006baf361eacb6d24f3e7a3f9b2b14ad48865d00a1"
         },
         "equal": true
@@ -490,7 +490,7 @@
           "cfg_test": true,
           "ordinary_daemon_build_identity": null,
           "ordinary_daemon_load_identity": null,
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_pon_node-1b9e88419cc32a23",
+          "path": "/redacted/host-path-00004518",
           "sha256": "00d50474c4409a5b89d14e5a75abbc7ca83cd41f6bdf0ae8a9605e49cb10deaf"
         },
         "before": {
@@ -499,7 +499,7 @@
           "cfg_test": true,
           "ordinary_daemon_build_identity": null,
           "ordinary_daemon_load_identity": null,
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_pon_node-1b9e88419cc32a23",
+          "path": "/redacted/host-path-00004518",
           "sha256": "00d50474c4409a5b89d14e5a75abbc7ca83cd41f6bdf0ae8a9605e49cb10deaf"
         },
         "equal": true
@@ -511,7 +511,7 @@
           "cfg_test": true,
           "ordinary_daemon_build_identity": null,
           "ordinary_daemon_load_identity": null,
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_protocol-d8b25a80c1197ac9",
+          "path": "/redacted/host-path-00004520",
           "sha256": "bb1f1f5530c29fce07616debe545460c58bbd4df021843a39eb287297ff8e413"
         },
         "before": {
@@ -520,7 +520,7 @@
           "cfg_test": true,
           "ordinary_daemon_build_identity": null,
           "ordinary_daemon_load_identity": null,
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_protocol-d8b25a80c1197ac9",
+          "path": "/redacted/host-path-00004520",
           "sha256": "bb1f1f5530c29fce07616debe545460c58bbd4df021843a39eb287297ff8e413"
         },
         "equal": true
@@ -532,7 +532,7 @@
           "cfg_test": true,
           "ordinary_daemon_build_identity": null,
           "ordinary_daemon_load_identity": null,
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_release_bundle-a057cb68931339ff",
+          "path": "/redacted/host-path-00004521",
           "sha256": "c83235f198923321f530f662ffbf4251f87eac22ea24ef2e466daa0ee9946395"
         },
         "before": {
@@ -541,7 +541,7 @@
           "cfg_test": true,
           "ordinary_daemon_build_identity": null,
           "ordinary_daemon_load_identity": null,
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_release_bundle-a057cb68931339ff",
+          "path": "/redacted/host-path-00004521",
           "sha256": "c83235f198923321f530f662ffbf4251f87eac22ea24ef2e466daa0ee9946395"
         },
         "equal": true
@@ -575,56 +575,56 @@
         {
           "package": "trnm-protocol",
           "prior_actually_run_artifact_available": true,
-          "prior_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_protocol-d8b25a80c1197ac9",
+          "prior_path": "/redacted/host-path-00004520",
           "prior_sha256": "bb1f1f5530c29fce07616debe545460c58bbd4df021843a39eb287297ff8e413",
           "same_bytes": true,
-          "unified_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_protocol-d8b25a80c1197ac9",
+          "unified_path": "/redacted/host-path-00004520",
           "unified_sha256": "bb1f1f5530c29fce07616debe545460c58bbd4df021843a39eb287297ff8e413"
         },
         {
           "package": "trnm-release-bundle",
           "prior_actually_run_artifact_available": true,
-          "prior_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_release_bundle-a057cb68931339ff",
+          "prior_path": "/redacted/host-path-00004521",
           "prior_sha256": "c9f232976cfe5c28f421b2858eea3991f68b07239858e16304383a212c880dd9",
           "same_bytes": false,
-          "unified_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_release_bundle-a057cb68931339ff",
+          "unified_path": "/redacted/host-path-00004521",
           "unified_sha256": "c83235f198923321f530f662ffbf4251f87eac22ea24ef2e466daa0ee9946395"
         },
         {
           "package": "trnm-data-availability",
           "prior_actually_run_artifact_available": true,
-          "prior_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_data_availability-68d57059a66fd7c3",
+          "prior_path": "/redacted/host-path-00004517",
           "prior_sha256": "7a6f09f24b9c5340d35ed76ccc86e12dc9a03faecbda2b1b674f49fde87ea113",
           "same_bytes": false,
-          "unified_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_data_availability-68d57059a66fd7c3",
+          "unified_path": "/redacted/host-path-00004517",
           "unified_sha256": "e99f7030260577c8063e27006baf361eacb6d24f3e7a3f9b2b14ad48865d00a1"
         },
         {
           "package": "trnm-crypto-primitives",
           "prior_actually_run_artifact_available": true,
-          "prior_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_crypto_primitives-a8181f6305c7ebfe",
+          "prior_path": "/redacted/host-path-00004515",
           "prior_sha256": "ca0f7f7c7a8a0d2bee57333237bb84af69676e957f6f40ff00004d07da1b69c3",
           "same_bytes": false,
-          "unified_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_crypto_primitives-a8181f6305c7ebfe",
+          "unified_path": "/redacted/host-path-00004515",
           "unified_sha256": "011e6ed77e28710b873ee0a0309aee7cdfa7c1af008941ff69c41581804709c5"
         },
         {
           "package": "trnm-pon-node",
           "prior_actually_run_artifact_available": true,
-          "prior_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_pon_node-1b9e88419cc32a23",
+          "prior_path": "/redacted/host-path-00004518",
           "prior_sha256": "a6516c8fa6c6ddca5497059c726dbe13a06bf45ef7052910cfe028a42c5d4206",
           "same_bytes": false,
-          "unified_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_pon_node-1b9e88419cc32a23",
+          "unified_path": "/redacted/host-path-00004518",
           "unified_sha256": "00d50474c4409a5b89d14e5a75abbc7ca83cd41f6bdf0ae8a9605e49cb10deaf"
         }
       ],
       "provider_cohort": "canonical-static-openssl-3.5.9",
       "provider_exports": {
         "OPENSSL_CONF": "/dev/null",
-        "OPENSSL_DIR": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install",
-        "OPENSSL_MODULES": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install/lib/ossl-modules",
+        "OPENSSL_DIR": "/redacted/host-path-00004495",
+        "OPENSSL_MODULES": "/redacted/host-path-00004501",
         "OPENSSL_STATIC": "1",
-        "TRNM_PQ_OPENSSL": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install/bin/openssl",
+        "TRNM_PQ_OPENSSL": "/redacted/host-path-00004496",
         "TRNM_PQ_OPENSSL_SHA256": "742a393279b769f7b2bbcaabdcdd152d5565d5108b4b920c69c55a1d42c4e6d7",
         "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
       },
@@ -633,7 +633,7 @@
       "schema": "m5-five-package-build-only-v1",
       "source_before_after_equal": true,
       "started_utc": "2026-11-09T16:44:18.775848+00:00",
-      "target": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01",
+      "target": "/redacted/host-path-00004506",
       "test_execution_performed_by_this_job": false,
       "timed_out": false
     },
@@ -718,16 +718,16 @@
     "initial_other_four_package_attempt": {
       "cargo_running_library_targets": [
         {
-          "cargo_running_line": "     Running unittests src/lib.rs (/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_crypto_primitives-db0147bfd9456d29)",
+          "cargo_running_line": "     Running unittests src/lib.rs (/redacted/host-path-00004516)",
           "inside_owned_target": true,
           "package": "trnm-crypto-primitives",
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_crypto_primitives-db0147bfd9456d29"
+          "path": "/redacted/host-path-00004516"
         },
         {
-          "cargo_running_line": "     Running unittests src/lib.rs (/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_pon_node-55e0cd729a69f779)",
+          "cargo_running_line": "     Running unittests src/lib.rs (/redacted/host-path-00004519)",
           "inside_owned_target": true,
           "package": "trnm-pon-node",
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_pon_node-55e0cd729a69f779"
+          "path": "/redacted/host-path-00004519"
         }
       ],
       "completed_top_level_counts": {
@@ -795,45 +795,45 @@
           "bytes": 128544424,
           "cfg_test": true,
           "ordinary_daemon_identity": null,
-          "original_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_data_availability-68d57059a66fd7c3",
+          "original_path": "/redacted/host-path-00004517",
           "package": "trnm-data-availability",
-          "preserved_copy": "/home/qian-qi/chain-hepta-481716-native-check/m5-previous-system355-test-elfs/trnm_data_availability-68d57059a66fd7c3",
+          "preserved_copy": "/redacted/host-path-00004489",
           "sha256": "7a6f09f24b9c5340d35ed76ccc86e12dc9a03faecbda2b1b674f49fde87ea113"
         },
         {
           "bytes": 59820968,
           "cfg_test": true,
           "ordinary_daemon_identity": null,
-          "original_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_crypto_primitives-a8181f6305c7ebfe",
+          "original_path": "/redacted/host-path-00004515",
           "package": "trnm-crypto-primitives",
-          "preserved_copy": "/home/qian-qi/chain-hepta-481716-native-check/m5-previous-system355-test-elfs/trnm_crypto_primitives-a8181f6305c7ebfe",
+          "preserved_copy": "/redacted/host-path-00004488",
           "sha256": "ca0f7f7c7a8a0d2bee57333237bb84af69676e957f6f40ff00004d07da1b69c3"
         },
         {
           "bytes": 39241768,
           "cfg_test": true,
           "ordinary_daemon_identity": null,
-          "original_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_release_bundle-a057cb68931339ff",
+          "original_path": "/redacted/host-path-00004521",
           "package": "trnm-release-bundle",
-          "preserved_copy": "/home/qian-qi/chain-hepta-481716-native-check/m5-previous-system355-test-elfs/trnm_release_bundle-a057cb68931339ff",
+          "preserved_copy": "/redacted/host-path-00004492",
           "sha256": "c9f232976cfe5c28f421b2858eea3991f68b07239858e16304383a212c880dd9"
         },
         {
           "bytes": 24337264,
           "cfg_test": true,
           "ordinary_daemon_identity": null,
-          "original_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_protocol-d8b25a80c1197ac9",
+          "original_path": "/redacted/host-path-00004520",
           "package": "trnm-protocol",
-          "preserved_copy": "/home/qian-qi/chain-hepta-481716-native-check/m5-previous-system355-test-elfs/trnm_protocol-d8b25a80c1197ac9",
+          "preserved_copy": "/redacted/host-path-00004491",
           "sha256": "bb1f1f5530c29fce07616debe545460c58bbd4df021843a39eb287297ff8e413"
         },
         {
           "bytes": 569282768,
           "cfg_test": true,
           "ordinary_daemon_identity": null,
-          "original_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_pon_node-1b9e88419cc32a23",
+          "original_path": "/redacted/host-path-00004518",
           "package": "trnm-pon-node",
-          "preserved_copy": "/home/qian-qi/chain-hepta-481716-native-check/m5-previous-system355-test-elfs/trnm_pon_node-1b9e88419cc32a23",
+          "preserved_copy": "/redacted/host-path-00004490",
           "sha256": "a6516c8fa6c6ddca5497059c726dbe13a06bf45ef7052910cfe028a42c5d4206"
         }
       ],
@@ -896,7 +896,7 @@
       "source_before_after_equal": true,
       "source_edited": false,
       "started_utc": "2026-11-09T16:30:40.435863+00:00",
-      "target_directory": "/home/qian-qi/chain-hepta-481716-native-check/target",
+      "target_directory": "/redacted/host-path-00004535",
       "thirty_second_campaign_executed": false,
       "workspace_tests_executed": false
     },
@@ -1157,10 +1157,10 @@
         {
           "package": "trnm-crypto-primitives",
           "prior_actually_run_artifact_available": true,
-          "prior_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_crypto_primitives-db0147bfd9456d29",
+          "prior_path": "/redacted/host-path-00004516",
           "prior_sha256": "b7ce89882c380c2ce90f1185491c9d57ee55535f0cf97f428deefee6622bf40a",
           "same_bytes": false,
-          "unified_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_crypto_primitives-a8181f6305c7ebfe",
+          "unified_path": "/redacted/host-path-00004515",
           "unified_sha256": "ca0f7f7c7a8a0d2bee57333237bb84af69676e957f6f40ff00004d07da1b69c3"
         },
         {
@@ -1169,7 +1169,7 @@
           "prior_path": null,
           "prior_sha256": null,
           "same_bytes": null,
-          "unified_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_release_bundle-a057cb68931339ff",
+          "unified_path": "/redacted/host-path-00004521",
           "unified_sha256": "c9f232976cfe5c28f421b2858eea3991f68b07239858e16304383a212c880dd9"
         },
         {
@@ -1178,16 +1178,16 @@
           "prior_path": null,
           "prior_sha256": null,
           "same_bytes": null,
-          "unified_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_protocol-d8b25a80c1197ac9",
+          "unified_path": "/redacted/host-path-00004520",
           "unified_sha256": "bb1f1f5530c29fce07616debe545460c58bbd4df021843a39eb287297ff8e413"
         },
         {
           "package": "trnm-pon-node",
           "prior_actually_run_artifact_available": true,
-          "prior_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_pon_node-55e0cd729a69f779",
+          "prior_path": "/redacted/host-path-00004519",
           "prior_sha256": "7c850d5d4a8e7e3e2c4e1daf274a3c23f5063dd1f82e2445532ed503f1187c1a",
           "same_bytes": false,
-          "unified_path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_pon_node-1b9e88419cc32a23",
+          "unified_path": "/redacted/host-path-00004518",
           "unified_sha256": "a6516c8fa6c6ddca5497059c726dbe13a06bf45ef7052910cfe028a42c5d4206"
         }
       ],
@@ -1195,49 +1195,49 @@
       "schema": "m5-five-package-build-only-v1",
       "source_before_after_equal": true,
       "started_utc": "2026-11-09T16:14:02.414375+00:00",
-      "target": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01",
+      "target": "/redacted/host-path-00004506",
       "test_execution_performed_by_this_job": false,
       "timed_out": false
     },
     "previous_system355_provider_probe": {
       "captured_fingerprint_files": [
         {
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/.fingerprint/trnm-release-bundle-a057cb68931339ff/test-lib-trnm_release_bundle.json",
+          "path": "/redacted/host-path-00004514",
           "sha256": "ac8420ab50152acea5ab5acb21edc5ad06fbc9350a630479470e4ed3cb888e78",
           "snapshot": "fingerprints/trnm-release-bundle-a057cb68931339ff/test-lib-trnm_release_bundle.json"
         },
         {
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/.fingerprint/openssl-0ddd1081380424e2/run-build-script-build-script-build.json",
+          "path": "/redacted/host-path-00004507",
           "sha256": "6e18dce648822577da823b32c255061feae2809b5ce557a798d957f289657e4e",
           "snapshot": "fingerprints/openssl-0ddd1081380424e2/run-build-script-build-script-build.json"
         },
         {
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/.fingerprint/openssl-macros-d967140029b9ad56/lib-openssl_macros.json",
+          "path": "/redacted/host-path-00004510",
           "sha256": "8de8f15a7380cca7dc453138cfd20eb3334ae5ded313a015dd124fce24aff106",
           "snapshot": "fingerprints/openssl-macros-d967140029b9ad56/lib-openssl_macros.json"
         },
         {
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/.fingerprint/openssl-sys-be5042f97574949f/run-build-script-build-script-main.json",
+          "path": "/redacted/host-path-00004512",
           "sha256": "9d7436be1db4abaf3eb122999c1eb5c9fd13fa21855b93829a84ee62d44f85ec",
           "snapshot": "fingerprints/openssl-sys-be5042f97574949f/run-build-script-build-script-main.json"
         },
         {
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/.fingerprint/openssl-c8864449e135a562/lib-openssl.json",
+          "path": "/redacted/host-path-00004509",
           "sha256": "61014eeb65a5cf674d8a267884c0a613cb1b662ec5d4fa0241973cbff1d70fe0",
           "snapshot": "fingerprints/openssl-c8864449e135a562/lib-openssl.json"
         },
         {
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/.fingerprint/openssl-sys-dbdd5032b833196e/lib-openssl_sys.json",
+          "path": "/redacted/host-path-00004513",
           "sha256": "70c8dfc20ffcd3c328b0e8c8923f6b2beccd693b40edfcfba2a1a073175e7b34",
           "snapshot": "fingerprints/openssl-sys-dbdd5032b833196e/lib-openssl_sys.json"
         },
         {
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/.fingerprint/openssl-sys-0eea58dc9419cf8d/build-script-build-script-main.json",
+          "path": "/redacted/host-path-00004511",
           "sha256": "97120051f5eb81bfaca4ae761e3a7bf30f319e33f2542f70a8974345050d4309",
           "snapshot": "fingerprints/openssl-sys-0eea58dc9419cf8d/build-script-build-script-main.json"
         },
         {
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/.fingerprint/openssl-259cbed6fa3e9901/build-script-build-script-build.json",
+          "path": "/redacted/host-path-00004508",
           "sha256": "fdef940ea40a0ac00e2159315289f7190ebb1a381e2a1a8ab2da8256f2964522",
           "snapshot": "fingerprints/openssl-259cbed6fa3e9901/build-script-build-script-build.json"
         }
@@ -1246,7 +1246,7 @@
         {
           "argv": [
             "/usr/bin/ldd",
-            "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_release_bundle-a057cb68931339ff"
+            "/redacted/host-path-00004521"
           ],
           "name": "release-ldd",
           "returncode": 0,
@@ -1278,7 +1278,7 @@
       "keys_generated_or_tests_run": false,
       "observed_at_utc": "2026-11-09T16:33:58.103458+00:00",
       "provider_receipts_in_owned_prior_receipt_dirs": [],
-      "release_test_elf": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_release_bundle-a057cb68931339ff",
+      "release_test_elf": "/redacted/host-path-00004521",
       "release_test_elf_sha256": "c9f232976cfe5c28f421b2858eea3991f68b07239858e16304383a212c880dd9",
       "resolved_dynamic_provider_libraries": [
         {
@@ -1323,7 +1323,7 @@
       "source-01": {
         "bundle": {
           "bytes": 3615,
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/M5-source.bundle",
+          "path": "/redacted/host-path-00004485",
           "sha256": "a394c394773409c0117a3076a6ab6d208eca1da24a2db6157ad002a86b174a97"
         },
         "completed_utc": "2026-11-09T15:50:50.337839+00:00",
@@ -1354,7 +1354,7 @@
       "source-02": {
         "bundle": {
           "bytes": 3615,
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/M5-source.bundle",
+          "path": "/redacted/host-path-00004485",
           "sha256": "a394c394773409c0117a3076a6ab6d208eca1da24a2db6157ad002a86b174a97"
         },
         "changed_paths": [
@@ -1394,7 +1394,7 @@
       "source-03": {
         "bundle": {
           "bytes": 3615,
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/M5-source.bundle",
+          "path": "/redacted/host-path-00004485",
           "sha256": "a394c394773409c0117a3076a6ab6d208eca1da24a2db6157ad002a86b174a97"
         },
         "changed_paths": [
@@ -1447,11 +1447,11 @@
           },
           "cfg_test": true,
           "compiler_artifact_features": [],
-          "expected_test_cwd": "/home/qian-qi/chain-hepta-481716-native-check/source/trillionnium/crates/trnm-protocol",
+          "expected_test_cwd": "/redacted/host-path-00004531",
           "fingerprint_features": "[]",
           "fingerprint_json_path": "fingerprints/trnm-protocol-d8b25a80c1197ac9/test-lib-trnm_protocol.json",
           "fingerprint_json_sha256": "c6bbe0d641fc8b19f1647e744fb4daabfd37b8d372299ac0f6b4471cbf3ea32d",
-          "manifest_path": "/home/qian-qi/chain-hepta-481716-native-check/source/trillionnium/crates/trnm-protocol/Cargo.toml",
+          "manifest_path": "/redacted/host-path-00004532",
           "ordinary_daemon_build_identity": null,
           "ordinary_daemon_load_identity": null,
           "package": "trnm-protocol",
@@ -1463,14 +1463,14 @@
             "homepage": null,
             "license": "MIT",
             "license_file": null,
-            "manifest_path": "/home/qian-qi/chain-hepta-481716-native-check/source/trillionnium/crates/trnm-protocol/Cargo.toml",
+            "manifest_path": "/redacted/host-path-00004532",
             "name": "trnm-protocol",
             "readme": "README.md",
             "repository": null,
             "rust_version": null,
             "version": "0.1.0"
           },
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_protocol-d8b25a80c1197ac9",
+          "path": "/redacted/host-path-00004520",
           "sha256": "bb1f1f5530c29fce07616debe545460c58bbd4df021843a39eb287297ff8e413"
         },
         {
@@ -1487,11 +1487,11 @@
             "default",
             "pq-root-v3"
           ],
-          "expected_test_cwd": "/home/qian-qi/chain-hepta-481716-native-check/source/trillionnium/crates/trnm-release-bundle",
+          "expected_test_cwd": "/redacted/host-path-00004533",
           "fingerprint_features": "[\"default\", \"pq-root-v3\"]",
           "fingerprint_json_path": "fingerprints/trnm-release-bundle-a057cb68931339ff/test-lib-trnm_release_bundle.json",
           "fingerprint_json_sha256": "921daa13b80cd40b928905417017bd471dfa3e8c746b4803c063bec888928ed7",
-          "manifest_path": "/home/qian-qi/chain-hepta-481716-native-check/source/trillionnium/crates/trnm-release-bundle/Cargo.toml",
+          "manifest_path": "/redacted/host-path-00004534",
           "ordinary_daemon_build_identity": null,
           "ordinary_daemon_load_identity": null,
           "package": "trnm-release-bundle",
@@ -1503,14 +1503,14 @@
             "homepage": null,
             "license": "MIT",
             "license_file": null,
-            "manifest_path": "/home/qian-qi/chain-hepta-481716-native-check/source/trillionnium/crates/trnm-release-bundle/Cargo.toml",
+            "manifest_path": "/redacted/host-path-00004534",
             "name": "trnm-release-bundle",
             "readme": "README.md",
             "repository": null,
             "rust_version": null,
             "version": "0.1.0"
           },
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_release_bundle-a057cb68931339ff",
+          "path": "/redacted/host-path-00004521",
           "sha256": "c83235f198923321f530f662ffbf4251f87eac22ea24ef2e466daa0ee9946395"
         },
         {
@@ -1526,11 +1526,11 @@
           "compiler_artifact_features": [
             "default"
           ],
-          "expected_test_cwd": "/home/qian-qi/chain-hepta-481716-native-check/source/trillionnium/crates/trnm-data-availability",
+          "expected_test_cwd": "/redacted/host-path-00004527",
           "fingerprint_features": "[\"default\"]",
           "fingerprint_json_path": "fingerprints/trnm-data-availability-68d57059a66fd7c3/test-lib-trnm_data_availability.json",
           "fingerprint_json_sha256": "65136d8e5c93b6c531288335f576fb0d005ff5054662b21f5ee63b4365043180",
-          "manifest_path": "/home/qian-qi/chain-hepta-481716-native-check/source/trillionnium/crates/trnm-data-availability/Cargo.toml",
+          "manifest_path": "/redacted/host-path-00004528",
           "ordinary_daemon_build_identity": null,
           "ordinary_daemon_load_identity": null,
           "package": "trnm-data-availability",
@@ -1542,14 +1542,14 @@
             "homepage": null,
             "license": "MIT",
             "license_file": null,
-            "manifest_path": "/home/qian-qi/chain-hepta-481716-native-check/source/trillionnium/crates/trnm-data-availability/Cargo.toml",
+            "manifest_path": "/redacted/host-path-00004528",
             "name": "trnm-data-availability",
             "readme": "README.md",
             "repository": null,
             "rust_version": null,
             "version": "0.1.0"
           },
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_data_availability-68d57059a66fd7c3",
+          "path": "/redacted/host-path-00004517",
           "sha256": "e99f7030260577c8063e27006baf361eacb6d24f3e7a3f9b2b14ad48865d00a1"
         },
         {
@@ -1566,11 +1566,11 @@
             "default",
             "pq-native-openssl"
           ],
-          "expected_test_cwd": "/home/qian-qi/chain-hepta-481716-native-check/source/trillionnium/crates/trnm-crypto-primitives",
+          "expected_test_cwd": "/redacted/host-path-00004525",
           "fingerprint_features": "[\"default\", \"pq-native-openssl\"]",
           "fingerprint_json_path": "fingerprints/trnm-crypto-primitives-a8181f6305c7ebfe/test-lib-trnm_crypto_primitives.json",
           "fingerprint_json_sha256": "8c3fb477f6281de7b5d05fb5b551d47cfe6c9a200373a8df407d09acbda2f866",
-          "manifest_path": "/home/qian-qi/chain-hepta-481716-native-check/source/trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+          "manifest_path": "/redacted/host-path-00004526",
           "ordinary_daemon_build_identity": null,
           "ordinary_daemon_load_identity": null,
           "package": "trnm-crypto-primitives",
@@ -1580,14 +1580,14 @@
             "homepage": null,
             "license": "MIT",
             "license_file": null,
-            "manifest_path": "/home/qian-qi/chain-hepta-481716-native-check/source/trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+            "manifest_path": "/redacted/host-path-00004526",
             "name": "trnm-crypto-primitives",
             "readme": "README.md",
             "repository": null,
             "rust_version": null,
             "version": "0.1.0"
           },
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_crypto_primitives-a8181f6305c7ebfe",
+          "path": "/redacted/host-path-00004515",
           "sha256": "011e6ed77e28710b873ee0a0309aee7cdfa7c1af008941ff69c41581804709c5"
         },
         {
@@ -1605,11 +1605,11 @@
             "pq-native-openssl",
             "pq-root-v3"
           ],
-          "expected_test_cwd": "/home/qian-qi/chain-hepta-481716-native-check/source/trillionnium/crates/trnm-pon-node",
+          "expected_test_cwd": "/redacted/host-path-00004529",
           "fingerprint_features": "[\"default\", \"pq-native-openssl\", \"pq-root-v3\"]",
           "fingerprint_json_path": "fingerprints/trnm-pon-node-1b9e88419cc32a23/test-lib-trnm_pon_node.json",
           "fingerprint_json_sha256": "e7aebcc5c4d27ac6159c97a7a1a44b3df70433158abc2d4eef2c17bed3788feb",
-          "manifest_path": "/home/qian-qi/chain-hepta-481716-native-check/source/trillionnium/crates/trnm-pon-node/Cargo.toml",
+          "manifest_path": "/redacted/host-path-00004530",
           "ordinary_daemon_build_identity": null,
           "ordinary_daemon_load_identity": null,
           "package": "trnm-pon-node",
@@ -1621,14 +1621,14 @@
             "homepage": null,
             "license": "MIT",
             "license_file": null,
-            "manifest_path": "/home/qian-qi/chain-hepta-481716-native-check/source/trillionnium/crates/trnm-pon-node/Cargo.toml",
+            "manifest_path": "/redacted/host-path-00004530",
             "name": "trnm-pon-node",
             "readme": "README.md",
             "repository": null,
             "rust_version": null,
             "version": "0.1.0"
           },
-          "path": "/home/qian-qi/chain-hepta-481716-native-check/retained-test-target-01/debug/deps/trnm_pon_node-1b9e88419cc32a23",
+          "path": "/redacted/host-path-00004518",
           "sha256": "00d50474c4409a5b89d14e5a75abbc7ca83cd41f6bdf0ae8a9605e49cb10deaf"
         }
       ],
@@ -1637,10 +1637,10 @@
       "provider_cohort": "canonical-static-openssl-3.5.9",
       "provider_exports": {
         "OPENSSL_CONF": "/dev/null",
-        "OPENSSL_DIR": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install",
-        "OPENSSL_MODULES": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install/lib/ossl-modules",
+        "OPENSSL_DIR": "/redacted/host-path-00004495",
+        "OPENSSL_MODULES": "/redacted/host-path-00004501",
         "OPENSSL_STATIC": "1",
-        "TRNM_PQ_OPENSSL": "/home/qian-qi/chain-hepta-481716-native-check/m5-provider-build-01/trnm-pq-provider-3.5.9.GuZCCvnm/install/bin/openssl",
+        "TRNM_PQ_OPENSSL": "/redacted/host-path-00004496",
         "TRNM_PQ_OPENSSL_SHA256": "742a393279b769f7b2bbcaabdcdd152d5565d5108b4b920c69c55a1d42c4e6d7",
         "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
       },

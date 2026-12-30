@@ -305,12 +305,12 @@ OK
 ERROR: test_default_research_register_contains_no_known_security_bound (__main__.CheckedInContractTests.test_default_research_register_contains_no_known_security_bound)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/scripts/ci/test_pq_lifetime_budget.py", line 537, in test_default_research_register_contains_no_known_security_bound
+  File "/redacted/host-path-00004481", line 537, in test_default_research_register_contains_no_known_security_bound
     report = budget.inspect(self.root)
              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/scripts/ci/pq_lifetime_budget.py", line 387, in inspect
+  File "/redacted/host-path-00004479", line 387, in inspect
     require(result['source_files_sha256'][path] == digest,
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/scripts/ci/pq_lifetime_budget.py", line 43, in require
+  File "/redacted/host-path-00004479", line 43, in require
     raise BudgetError(message)
 pq_lifetime_budget.BudgetError: source lock hash mismatch: trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs
 

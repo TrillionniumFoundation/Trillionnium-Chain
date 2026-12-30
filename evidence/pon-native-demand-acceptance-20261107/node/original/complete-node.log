@@ -76,25 +76,25 @@
    Compiling openssl-macros v0.1.1
    Compiling hex v0.4.3
    Compiling rustix v1.1.4
-   Compiling trnm-protocol v0.1.0 (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/chain-source-bounded/trillionnium/crates/trnm-protocol)
+   Compiling trnm-protocol v0.1.0 (/redacted/host-path-00032152)
    Compiling ml-dsa v0.1.1
    Compiling linux-raw-sys v0.12.1
    Compiling getrandom v0.4.2
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/chain-source-bounded/trillionnium/crates/trnm-crypto-primitives)
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/chain-source-bounded/trillionnium/crates/trnm-sqlite-io-boundary)
-   Compiling trnm-task-kernel v0.1.0 (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/chain-source-bounded/trillionnium/crates/trnm-task-kernel)
-   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/chain-source-bounded/trillionnium/crates/trnm-verification-profiles)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00031774)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00032175)
+   Compiling trnm-task-kernel v0.1.0 (/redacted/host-path-00032186)
+   Compiling trnm-verification-profiles v0.1.0 (/redacted/host-path-00032219)
    Compiling fs2 v0.4.3
    Compiling fastrand v2.3.0
    Compiling tempfile v3.27.0
-   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/chain-source-bounded/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/chain-source-bounded/trillionnium/crates/trnm-mvcc-fee)
-   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/chain-source-bounded/trillionnium/crates/trnm-service-settlement)
-   Compiling trnm-transport v0.1.0 (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/chain-source-bounded/trillionnium/crates/trnm-transport)
-   Compiling trnm-mempool v0.1.0 (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/chain-source-bounded/trillionnium/crates/trnm-mempool)
-   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/chain-source-bounded/trillionnium/crates/trnm-pon-node)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00031802)
+   Compiling trnm-mvcc-fee v0.1.0 (/redacted/host-path-00032000)
+   Compiling trnm-service-settlement v0.1.0 (/redacted/host-path-00032171)
+   Compiling trnm-transport v0.1.0 (/redacted/host-path-00032193)
+   Compiling trnm-mempool v0.1.0 (/redacted/host-path-00031832)
+   Compiling trnm-pon-node v0.1.0 (/redacted/host-path-00032046)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 21m 49s
-     Running unittests src/lib.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/trnm_pon_node-a20974e529510774)
+     Running unittests src/lib.rs (/redacted/host-path-00032704)
 
 running 1175 tests
 test account_archive_execution::obligation_ranges::tests::complete_ranges_cover_empty_edges_shared_neighbors_and_retained_unknown_namespaces ... ok
@@ -1366,7 +1366,7 @@ failures:
 test result: FAILED. 1139 passed; 5 failed; 31 ignored; 0 measured; 0 filtered out; finished in 5106.26s
 
 error: test failed, to rerun pass `-p trnm-pon-node --lib`
-     Running unittests src/main.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/trnm_pon_node-9d413a65dc5d9760)
+     Running unittests src/main.rs (/redacted/host-path-00032703)
 
 running 14 tests
 test host_public_guard::tests::actual_second_linux_process_cannot_mint_a_second_host_slot ... ok
@@ -1386,7 +1386,7 @@ test tests::test_authentication_configuration_uses_the_opened_file_identity ... 
 
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 
-     Running tests/accepted_task_observation.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/accepted_task_observation-3ccb0c5c0a0871aa)
+     Running tests/accepted_task_observation.rs (/redacted/host-path-00032616)
 
 running 4 tests
 test altered_current_task_bytes_cannot_become_a_settlement_observation ... ok
@@ -1396,7 +1396,7 @@ test settlement_in_another_packet_never_rescues_a_reorged_exact_packet ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.97s
 
-     Running tests/account_archive_execution.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/account_archive_execution-f27c845332fdc929)
+     Running tests/account_archive_execution.rs (/redacted/host-path-00032617)
 
 running 12 tests
 test authenticated_state_checks_real_expiry_and_maturity_before_signed_spend ... ok
@@ -1414,14 +1414,14 @@ test witness_discovery_preserves_invalid_transaction_order_and_requires_availabl
 
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.16s
 
-     Running tests/account_archive_projection.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/account_archive_projection-83edebb74c9ce5ee)
+     Running tests/account_archive_projection.rs (/redacted/host-path-00032618)
 
 running 1 test
 test signed_growth_zero_balance_nonce_reentry_heavier_forks_and_reopen_preserve_exact_accounts ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 29.09s
 
-     Running tests/account_archive_prototype.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/account_archive_prototype-dd4a305bf9b56f23)
+     Running tests/account_archive_prototype.rs (/redacted/host-path-00032619)
 
 running 9 tests
 test archive_artifact_refuses_busy_checkpoint_and_closes_after_reader_release ... ok
@@ -1436,7 +1436,7 @@ test synthetic_archive_beyond_legacy_cap_retains_nonce_and_bounds_views ... igno
 
 test result: ok. 8 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.11s
 
-     Running tests/account_obligation_ranges.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/account_obligation_ranges-feb5627665634598)
+     Running tests/account_obligation_ranges.rs (/redacted/host-path-00032620)
 
 running 4 tests
 test evaluated_release_budget_and_mature_claim_use_nonempty_ranges_on_both_backends ... ok
@@ -1446,14 +1446,14 @@ test signed_nonempty_quota_ranges_refund_cleanup_and_spend_match_both_storage_ba
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 97.08s
 
-     Running tests/ancestry_long_sync.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/ancestry_long_sync-378b14e616f32278)
+     Running tests/ancestry_long_sync.rs (/redacted/host-path-00032621)
 
 running 1 test
 test actual_v3_long_chain_public_full_sync_reopen_and_corrupt_index_refusal ... ignored, release actual 4105-PNW1 block V3 chain and 4105 paid public full-sync pages; run in a quiet resource window
 
 test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests/architecture_delivery_compare.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/architecture_delivery_compare-f13b1e5812a3d91d)
+     Running tests/architecture_delivery_compare.rs (/redacted/host-path-00032622)
 
 running 13 tests
 test absolute_deadline_dissemination_keeps_complete_material_in_all_three_modes ... ok
@@ -1504,7 +1504,7 @@ failures:
 test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 37.00s
 
 error: test failed, to rerun pass `-p trnm-pon-node --test architecture_delivery_compare`
-     Running tests/authenticated_storage_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/authenticated_storage_cli-3c387dc15c084ca3)
+     Running tests/authenticated_storage_cli.rs (/redacted/host-path-00032623)
 
 running 7 tests
 test cached_owner_reads::live_owner_rechecks_genesis_block_after_committed_damage_and_restore ... ok
@@ -1517,7 +1517,7 @@ test invalid_backend_scope_and_external_owner_combinations_reject_before_open ..
 
 test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.04s
 
-     Running tests/checkpoint_tile_operator.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/checkpoint_tile_operator-63594027d627559b)
+     Running tests/checkpoint_tile_operator.rs (/redacted/host-path-00032626)
 
 running 4 tests
 test actual_cli_offline_prepare_sign_finalize_and_explicit_material_node_mine ... ok
@@ -1527,21 +1527,21 @@ test policy_codec_material_purpose_source_signatures_and_full_original_reopen_fa
 
 test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 4.63s
 
-     Running tests/cli_secret_canary.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/cli_secret_canary-0dea6cd00f154e6a)
+     Running tests/cli_secret_canary.rs (/redacted/host-path-00032628)
 
 running 1 test
 test actual_cli_owned_keys_do_not_flow_to_normal_or_error_output ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.94s
 
-     Running tests/continuity_authenticated.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/continuity_authenticated-ec281d120340614a)
+     Running tests/continuity_authenticated.rs (/redacted/host-path-00032629)
 
 running 1 test
 test revoked_optional_work_keeps_maintenance_maturity_and_interrupted_native_recovery ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.54s
 
-     Running tests/continuity_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/continuity_cli-f1a369ca5476e14b)
+     Running tests/continuity_cli.rs (/redacted/host-path-00032630)
 
 running 2 tests
 test explicit_cli_choice_is_required_and_old_profiles_never_change ... ok
@@ -1549,7 +1549,7 @@ test local_capacity_command_binds_the_checked_state_and_rejects_old_profiles_bef
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.74s
 
-     Running tests/daa_adversarial_schedule.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/daa_adversarial_schedule-a9eef563f2d26228)
+     Running tests/daa_adversarial_schedule.rs (/redacted/host-path-00032632)
 
 running 2 tests
 test native_admissible_endpoint_schedule_changes_daa_without_changing_required_work_rules ... ok
@@ -1557,7 +1557,7 @@ test native_daa_clamps_mtp_future_chainwork_and_authenticated_reopen ... ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.07s
 
-     Running tests/derived_commitment.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/derived_commitment-462a19df42bc27c6)
+     Running tests/derived_commitment.rs (/redacted/host-path-00032633)
 
 running 5 tests
 test actual_heavier_fork_cut_invalidates_then_recovers_full_canonical_state ... ok
@@ -1568,7 +1568,7 @@ test warm_cache_still_reads_same_tip_actual_kv_and_rejects_external_corruption .
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 185.70s
 
-     Running tests/distributed_roles.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/distributed_roles-f5e7db8b160409a9)
+     Running tests/distributed_roles.rs (/redacted/host-path-00032634)
 
 running 4 tests
 test killed_producer_and_confirmer_resume_exact_owners_without_rewinding_receipts ... ignored, requires explicit built example; retained restart and partial-write conformance
@@ -1578,14 +1578,14 @@ test three_separate_processes_fully_verify_and_confirm_with_signed_receipts ... 
 
 test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests/evaluation_observation.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_observation-caa86d3369a2b9f0)
+     Running tests/evaluation_observation.rs (/redacted/host-path-00032635)
 
 running 1 test
 test actual_native_round_confirmation_restart_claim_late_conflict_and_heavier_fork ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 64.80s
 
-     Running tests/evaluation_observation_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_observation_cli-71983da47904499a)
+     Running tests/evaluation_observation_cli.rs (/redacted/host-path-00032636)
 
 running 2 tests
 test closed_archive_query_matches_api_and_restart_and_preserves_false_authority ... ok
@@ -1593,14 +1593,14 @@ test query_hash_bounds_and_unknown_options_reject_before_store_creation ... ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 28.28s
 
-     Running tests/evaluation_quorum_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_quorum_cli-f3c9ec98f9062e6d)
+     Running tests/evaluation_quorum_cli.rs (/redacted/host-path-00032637)
 
 running 1 test
 test explicit_cli_profile_has_distinct_context_and_cannot_reopen_a_legacy_store ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.45s
 
-     Running tests/evaluation_round_observation.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_round_observation-1f65ce87986dd5dc)
+     Running tests/evaluation_round_observation.rs (/redacted/host-path-00032639)
 
 running 2 tests
 test actual_long_chain_round_close_archive_restart_fork_and_cli ... ignored, actual 4097+ native blocks; bounded evidence campaign
@@ -1608,7 +1608,7 @@ test first_round_matches_v1_and_local_window_never_constructs_a_global_prefix ..
 
 test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 6.73s
 
-     Running tests/evaluation_round_observation_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_round_observation_cli-1b84002057e64e3c)
+     Running tests/evaluation_round_observation_cli.rs (/redacted/host-path-00032640)
 
 running 2 tests
 test closed_round_archive_query_matches_api_and_restart_and_preserves_false_authority ... ok
@@ -1616,7 +1616,7 @@ test round_query_hash_bounds_and_unknown_options_reject_before_store_creation ..
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.28s
 
-     Running tests/evaluation_sync_observation.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_sync_observation-3fa018be36885f45)
+     Running tests/evaluation_sync_observation.rs (/redacted/host-path-00032641)
 
 running 3 tests
 test actual_public_full_sync_query_partial_refusals_reorg_and_retirement ... FAILED
@@ -1626,7 +1626,7 @@ test prepared_forks_keep_original_public_cpu_after_listener_join_and_restart ...
 failures:
 
 ---- actual_public_full_sync_query_partial_refusals_reorg_and_retirement stdout ----
-sync phase=full-sync elapsed=195.905696ms command="/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/trnm-pon-node" "sync" "--development" "--genesis-time" "1794060525" "--evaluation-policy" "native-public-evaluation-dev-v1" "--store" "/tmp/.tmplBehra/receiver" "--admission-profile" "public-protected-development-v3" "--peer" "127.0.0.1:39917" "--server-public" "6b734a8eff246fe734b38d4046c148eee5f04fe87b3a0a423955a77956de066b" "--admission-bits" "8" "--tip" "f7a323ae905f468847365fc4d0c18c431240f13c796d093759efafc3c972bf80" "--auth-secret" "/tmp/.tmplBehra/development-caller.key" "--evaluation-candidate" "a0595d6541a9865f2cbecfae58b9772976486e0b8b3b6d159be8d29d09ebcaa8" "--evaluation-round-blocks" "64" address=127.0.0.1:39917 server_exited_before_stop=false server_result=Ok(Ok(PublicMetrics { mutation_cpu_reservations: 0, mutation_cpu_refusals: 0, mutation_cpu_clock_failures: 0, mutation_cpu_charged_ns: 0, mutation_full_work_cpu_ns: 0, mutation_dispatch_excluding_work_cpu_ns: 0, mutation_body_decode_cpu_ns: 0, mutation_response_cpu_ns: 0, mutation_cpu_in_flight_after_shutdown: 0, mutation_cpu_credit_ns_after_shutdown: 2000000000, mutation_cpu_debt_ns_after_shutdown: 0, mutation_cpu_unavailable_after_shutdown: false, accepted_connections: 0, capacity_refusals: 0, unpaid_pressure_cancel_requests: 0, unpaid_pressure_connections_closed: 0, preface_refusals: 0, challenge_budget_refusals: 0, pending_challenge_entered: 0, pending_challenge_granted: 0, pending_challenge_closed: 0, pending_challenge_wait_ns: 0, peak_pending_challenge: 0, issued_challenges: 0, ticket_refusals: 0, signature_refusals: 0, pq_authentication_attempts: 0, pq_authentication_bytes: 0, pq_authentication_thread_cpu_ns: 0, pq_authentication_unavailable: false, spent_capacity_refusals: 0, paid_body_capacity_refusals: 0, lane_capacity_refusals: 0, pending_grant_entered: 0, pending_grant_granted: 0, pending_grant_closed: 0, pending_grant_wait_ns: 0, peak_pending_grant: 0, disconnected_await_requests: 0, tasks_skipped_before_dispatch: 0, abandoned_tasks: 0, tasks_enqueued: 0, tasks_dequeued: 0, replay_refusals: 0, queue_refusals: 0, queue_backpressure_events: 0, enqueued_after_backpressure: 0, queue_wait_ns: 0, peak_pending_enqueue: 0, disconnected_before_enqueue: 0, parse_refusals: 0, work_started: 0, work_finished: 0, work_failed: 0, work_ns: 0, executor_refusals: 0, completed_submit: 0, completed_pool_submit: 0, completed_pool_status: 0, pool_submit_started: 0, pool_submit_finished: 0, pool_submit_failed: 0, pool_submit_ns: 0, completed_read: 0, expired_connections: 0, expired_phase_counts: {}, connections_closed_on_shutdown: 0, response_write_failures: 0, output_serialization_failures: 0, peak_connections: 0, peak_paid_body_bytes: 0, peak_mutating_grants: 0, peak_read_grants: 0, peak_spent: 0, spent_reservations: 0, peak_output_reserved_bytes: 0, delivered_response_frames: 0, retained_phase_errors: {}, body_bytes_received: 0, response_bytes_written: 0, cleanup_scans: 6, unknown_caller_durable_rows: 0, paid_body_reserved_bytes_after_shutdown: 0, output_reserved_bytes_after_shutdown: 0, mutating_grants_after_shutdown: 0, read_grants_after_shutdown: 0 })) child=Ok((ExitStatus(unix_wait_status(512)), "", "PUBLIC_HOST_KERNEL_PARENT\n"))
+sync phase=full-sync elapsed=195.905696ms command="/redacted/host-path-00032739" "sync" "--development" "--genesis-time" "1794060525" "--evaluation-policy" "native-public-evaluation-dev-v1" "--store" "/tmp/.tmplBehra/receiver" "--admission-profile" "public-protected-development-v3" "--peer" "127.0.0.1:39917" "--server-public" "6b734a8eff246fe734b38d4046c148eee5f04fe87b3a0a423955a77956de066b" "--admission-bits" "8" "--tip" "f7a323ae905f468847365fc4d0c18c431240f13c796d093759efafc3c972bf80" "--auth-secret" "/tmp/.tmplBehra/development-caller.key" "--evaluation-candidate" "a0595d6541a9865f2cbecfae58b9772976486e0b8b3b6d159be8d29d09ebcaa8" "--evaluation-round-blocks" "64" address=127.0.0.1:39917 server_exited_before_stop=false server_result=Ok(Ok(PublicMetrics { mutation_cpu_reservations: 0, mutation_cpu_refusals: 0, mutation_cpu_clock_failures: 0, mutation_cpu_charged_ns: 0, mutation_full_work_cpu_ns: 0, mutation_dispatch_excluding_work_cpu_ns: 0, mutation_body_decode_cpu_ns: 0, mutation_response_cpu_ns: 0, mutation_cpu_in_flight_after_shutdown: 0, mutation_cpu_credit_ns_after_shutdown: 2000000000, mutation_cpu_debt_ns_after_shutdown: 0, mutation_cpu_unavailable_after_shutdown: false, accepted_connections: 0, capacity_refusals: 0, unpaid_pressure_cancel_requests: 0, unpaid_pressure_connections_closed: 0, preface_refusals: 0, challenge_budget_refusals: 0, pending_challenge_entered: 0, pending_challenge_granted: 0, pending_challenge_closed: 0, pending_challenge_wait_ns: 0, peak_pending_challenge: 0, issued_challenges: 0, ticket_refusals: 0, signature_refusals: 0, pq_authentication_attempts: 0, pq_authentication_bytes: 0, pq_authentication_thread_cpu_ns: 0, pq_authentication_unavailable: false, spent_capacity_refusals: 0, paid_body_capacity_refusals: 0, lane_capacity_refusals: 0, pending_grant_entered: 0, pending_grant_granted: 0, pending_grant_closed: 0, pending_grant_wait_ns: 0, peak_pending_grant: 0, disconnected_await_requests: 0, tasks_skipped_before_dispatch: 0, abandoned_tasks: 0, tasks_enqueued: 0, tasks_dequeued: 0, replay_refusals: 0, queue_refusals: 0, queue_backpressure_events: 0, enqueued_after_backpressure: 0, queue_wait_ns: 0, peak_pending_enqueue: 0, disconnected_before_enqueue: 0, parse_refusals: 0, work_started: 0, work_finished: 0, work_failed: 0, work_ns: 0, executor_refusals: 0, completed_submit: 0, completed_pool_submit: 0, completed_pool_status: 0, pool_submit_started: 0, pool_submit_finished: 0, pool_submit_failed: 0, pool_submit_ns: 0, completed_read: 0, expired_connections: 0, expired_phase_counts: {}, connections_closed_on_shutdown: 0, response_write_failures: 0, output_serialization_failures: 0, peak_connections: 0, peak_paid_body_bytes: 0, peak_mutating_grants: 0, peak_read_grants: 0, peak_spent: 0, spent_reservations: 0, peak_output_reserved_bytes: 0, delivered_response_frames: 0, retained_phase_errors: {}, body_bytes_received: 0, response_bytes_written: 0, cleanup_scans: 6, unknown_caller_durable_rows: 0, paid_body_reserved_bytes_after_shutdown: 0, output_reserved_bytes_after_shutdown: 0, mutating_grants_after_shutdown: 0, read_grants_after_shutdown: 0 })) child=Ok((ExitStatus(unix_wait_status(512)), "", "PUBLIC_HOST_KERNEL_PARENT\n"))
 
 thread 'actual_public_full_sync_query_partial_refusals_reorg_and_retirement' (606701) panicked at crates/trnm-pon-node/tests/evaluation_sync_observation.rs:475:17:
 PUBLIC_HOST_KERNEL_PARENT
@@ -1640,7 +1640,7 @@ failures:
 test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.80s
 
 error: test failed, to rerun pass `-p trnm-pon-node --test evaluation_sync_observation`
-     Running tests/evolution_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evolution_cli-194b03b45e8da831)
+     Running tests/evolution_cli.rs (/redacted/host-path-00032642)
 
 running 4 tests
 test explicit_revision16_cli_is_distinct_reopens_and_refuses_revision15_store ... ok
@@ -1650,7 +1650,7 @@ test window_cli_requires_every_pin_and_refuses_substitution_wrong_owner_or_reope
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.53s
 
-     Running tests/funded_service_contract.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/funded_service_contract-93b7e5fe3346ff7a)
+     Running tests/funded_service_contract.rs (/redacted/host-path-00032643)
 
 running 4 tests
 test actual_arbitrator_payment_reopens_and_reorg_refund_cannot_claim_service_payment ... ok
@@ -1660,7 +1660,7 @@ test unresolved_native_contract_expiry_refunds_payer_and_is_not_a_service_paymen
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.80s
 
-     Running tests/growth_persistence_cancellation.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/growth_persistence_cancellation-e7c90d45bac6c1d8)
+     Running tests/growth_persistence_cancellation.rs (/redacted/host-path-00032644)
 
 running 2 tests
 test growth_admission_delta_readback_control_rolls_back_and_retries_after_cold_open ... ok
@@ -1668,7 +1668,7 @@ test growth_admission_delta_write_control_rolls_back_and_retries_after_cold_open
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.29s
 
-     Running tests/integer_factor_candidate_v2.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/integer_factor_candidate_v2-a479f92805ba104e)
+     Running tests/integer_factor_candidate_v2.rs (/redacted/host-path-00032647)
 
 running 4 tests
 test cli_selects_fresh_profile_and_genesis_before_any_candidate ... ok
@@ -1678,7 +1678,7 @@ test missing_score_abort_keeps_same_round_marker_and_new_round_allows_update ...
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 130.15s
 
-     Running tests/local_mempool.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/local_mempool-7e64c5d856db9523)
+     Running tests/local_mempool.rs (/redacted/host-path-00032648)
 
 running 15 tests
 test admission_triggered_cache_eviction_is_not_revocation_and_real_heavier_fork_can_resubmit ... ok
@@ -1699,14 +1699,14 @@ test second_sqlite_row_failure_rolls_back_whole_bundle_and_reopen_recovers_no_pa
 
 test result: ok. 14 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 8.76s
 
-     Running tests/maintenance_paired_conformance.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/maintenance_paired_conformance-cc25a333d85bb7cb)
+     Running tests/maintenance_paired_conformance.rs (/redacted/host-path-00032649)
 
 running 1 test
 test paired_genesis_maintenance_preserves_actual_parent_admission_and_reopen ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.88s
 
-     Running tests/mining_service_budget.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/mining_service_budget-c5d23289fc9a9ead)
+     Running tests/mining_service_budget.rs (/redacted/host-path-00032650)
 
 running 2 tests
 test invalid_or_unused_mining_runtime_refuses_before_store_creation ... ok
@@ -1728,7 +1728,7 @@ failures:
 test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.64s
 
 error: test failed, to rerun pass `-p trnm-pon-node --test mining_service_budget`
-     Running tests/model_composition_v4.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/model_composition_v4-8ca9dd0d4c460304)
+     Running tests/model_composition_v4.rs (/redacted/host-path-00032651)
 
 running 4 tests
 test native_composition_rewards_reorg_reopen_and_continuity_cleanup ... 

@@ -23,8 +23,8 @@
     "gpu_hardware_execution_verified": false,
     "hepta_process_job_id": "1a1b5b42a3f-12894-a9",
     "hepta_process_state": "succeeded",
-    "python": "/home/qian-qi/.local/share/hepta-colab/releases/20261107-d2d977949417/venv/bin/python",
-    "launcher": "/home/qian-qi/.local/share/hepta-colab/releases/20261107-d2d977949417/account_launcher.py",
+    "python": "/redacted/host-path-00002147",
+    "launcher": "/redacted/host-path-00002146",
     "inventory_argv": [
       "qiqian",
       "manage",
@@ -130,8 +130,8 @@
       "historical_ui_observed_at": "2026-11-07T09:16:56.348238+00:00",
       "receipt_limit": "UI did not expose the numeric session ID; retain original UNKNOWN interrupt04."
     },
-    "python": "/home/qian-qi/.local/share/hepta-kaggle/venv/bin/python",
-    "launcher": "/home/qian-qi/.local/share/hepta-kaggle/multiaccount-v1/account_launcher.py"
+    "python": "/redacted/host-path-00002149",
+    "launcher": "/redacted/host-path-00002148"
   },
   "grouped_cell_scope": {
     "profile": "pon-routed-int257-grouped-research-v0",

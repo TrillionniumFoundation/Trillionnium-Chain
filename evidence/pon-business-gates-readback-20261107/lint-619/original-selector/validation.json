@@ -13,7 +13,7 @@
       ],
       "exit_code": 0,
       "elapsed_seconds": 0.09975481033325195,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/followup-lint-validation-20261107/preflight.log",
+      "log": "/redacted/host-path-00006970",
       "bytes": 173,
       "sha256": "b65db88dd47125c8ea2f185d059283ae1245afaad7460bd9d547ca3a1ec38b5e"
     },
@@ -26,7 +26,7 @@
       ],
       "exit_code": 0,
       "elapsed_seconds": 0.054416656494140625,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/followup-lint-validation-20261107/diff-check.log",
+      "log": "/redacted/host-path-00006967",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
@@ -41,7 +41,7 @@
       ],
       "exit_code": 0,
       "elapsed_seconds": 0.10488009452819824,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/followup-lint-validation-20261107/stage.log",
+      "log": "/redacted/host-path-00006977",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
@@ -59,7 +59,7 @@
       ],
       "exit_code": 0,
       "elapsed_seconds": 0.25064706802368164,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/followup-lint-validation-20261107/commit.log",
+      "log": "/redacted/host-path-00006966",
       "bytes": 260,
       "sha256": "d01dda288c44a243eb34b297da9ebc9452be06d182ea7f078261bfd5f85b758e"
     },
@@ -73,11 +73,11 @@
         "--expected-head",
         "6193489c2fb2a1bdab1128ebed2296f19176401b",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/followup-lint-validation-20261107/source-before.json"
+        "/redacted/host-path-00006976"
       ],
       "exit_code": 0,
       "elapsed_seconds": 15.099056959152222,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/followup-lint-validation-20261107/full-source.log",
+      "log": "/redacted/host-path-00006968",
       "bytes": 423,
       "sha256": "553374e9e9a617e7118b38252becae5470cc7941762cee66ef9d6e0db84e65a2"
     },
@@ -93,11 +93,11 @@
         "--tested",
         "6193489c2fb2a1bdab1128ebed2296f19176401b",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/followup-lint-validation-20261107/records",
+        "/redacted/host-path-00006971",
         "--label",
         "workspace-clippy-allfeatures",
         "--",
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "clippy",
         "--locked",
@@ -113,7 +113,7 @@
       ],
       "exit_code": 0,
       "elapsed_seconds": 78.79199957847595,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/followup-lint-validation-20261107/workspace-clippy.log",
+      "log": "/redacted/host-path-00006979",
       "bytes": 190,
       "sha256": "8c3ed54bb2076c5249b70aa56942e5ef2037e9dc1fa3de4991e52322f16b26fe"
     },
@@ -129,11 +129,11 @@
         "--tested",
         "6193489c2fb2a1bdab1128ebed2296f19176401b",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/followup-lint-validation-20261107/records",
+        "/redacted/host-path-00006971",
         "--label",
         "legacy-transaction-scope-regression",
         "--",
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--locked",
@@ -152,7 +152,7 @@
       ],
       "exit_code": 0,
       "elapsed_seconds": 215.6020963191986,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/followup-lint-validation-20261107/lexical-scope-regression.log",
+      "log": "/redacted/host-path-00006969",
       "bytes": 197,
       "sha256": "611be56aa84ed927f1fbd3543308f76932425f57f5f49b144269782cba47243c"
     }

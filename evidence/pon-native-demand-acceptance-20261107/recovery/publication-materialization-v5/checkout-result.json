@@ -10,7 +10,7 @@
     "/usr/bin/git",
     "--no-replace-objects",
     "-C",
-    "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/chain-publication",
+    "/redacted/host-path-00031742",
     "read-tree",
     "--reset",
     "-u",
@@ -56,5 +56,5 @@
   "started_unix_seconds": 1794067380.2040603,
   "tracked_paths": 10711,
   "unique_blobs": 9501,
-  "worktree": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/chain-publication"
+  "worktree": "/redacted/host-path-00031742"
 }

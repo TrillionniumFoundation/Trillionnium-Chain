@@ -7,7 +7,7 @@
         "scripts/project-preflight.sh",
         "--audit"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 31819172,
       "ended_unix_ns": 1794443616208509182,
       "exit_code": 0,
@@ -32,7 +32,7 @@
         "--expected-head",
         "030de92be05bfd4f73e199098c12dfeaedf29b17"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 1566296291,
       "ended_unix_ns": 1794443617775313526,
       "exit_code": 0,
@@ -49,10 +49,10 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "/redacted/host-path-00034958",
         "-Vv"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 7711886,
       "ended_unix_ns": 1794443617783646731,
       "exit_code": 0,
@@ -69,10 +69,10 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "-V"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 3484405,
       "ended_unix_ns": 1794443617787350029,
       "exit_code": 0,
@@ -89,7 +89,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "metadata",
         "--locked",
         "--offline",
@@ -98,7 +98,7 @@
         "--format-version",
         "1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 63656924,
       "ended_unix_ns": 1794443617851188477,
       "exit_code": 0,
@@ -115,7 +115,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "metadata",
         "--locked",
         "--offline",
@@ -125,7 +125,7 @@
         "--format-version",
         "1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 63894555,
       "ended_unix_ns": 1794443617916821205,
       "exit_code": 0,
@@ -142,7 +142,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "fmt",
         "--manifest-path",
         "trillionnium/Cargo.toml",
@@ -150,7 +150,7 @@
         "--",
         "--check"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 6925087138,
       "ended_unix_ns": 1794443624843020427,
       "exit_code": 0,
@@ -172,7 +172,7 @@
         "scripts/refresh_distributed_source_inventory.py",
         "--check"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 63860534,
       "ended_unix_ns": 1794443624908060182,
       "exit_code": 0,
@@ -193,7 +193,7 @@
         "-B",
         "scripts/ci/test_cell_discovery_v3_ci.py"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 31809241,
       "ended_unix_ns": 1794443624940460154,
       "exit_code": 0,
@@ -214,7 +214,7 @@
         "-B",
         "scripts/ci/test_cell_storage_convergence_ci.py"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 63839864,
       "ended_unix_ns": 1794443625004765603,
       "exit_code": 0,
@@ -235,7 +235,7 @@
         "-B",
         "scripts/ci/test_ci_source_integrity.py"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 1916980680,
       "ended_unix_ns": 1794443626922236926,
       "exit_code": 0,
@@ -256,7 +256,7 @@
         "-B",
         "scripts/ci/check_pq_research_integration.py"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 163944441,
       "ended_unix_ns": 1794443627086690061,
       "exit_code": 0,
@@ -277,7 +277,7 @@
         "-B",
         "scripts/ci/test_pq_research_integration.py"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 54949011370,
       "ended_unix_ns": 1794443682036215824,
       "exit_code": 0,
@@ -298,7 +298,7 @@
         "-B",
         "scripts/ci/check_repository.py"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 6875379276,
       "ended_unix_ns": 1794443688912271248,
       "exit_code": 0,
@@ -326,7 +326,7 @@
         "test_*.py",
         "-v"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 264631049,
       "ended_unix_ns": 1794443689177726249,
       "exit_code": 0,
@@ -348,7 +348,7 @@
         "formal/next-architecture-security/counterexamples.py",
         "--check-fixture"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 64155861,
       "ended_unix_ns": 1794443689242831778,
       "exit_code": 0,
@@ -370,7 +370,7 @@
         "scripts/cell_complete_version_vector.py",
         "--check"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32407929,
       "ended_unix_ns": 1794443689275938114,
       "exit_code": 0,
@@ -392,7 +392,7 @@
         "scripts/cell_discovery_epoch_v3_vector.py",
         "--check"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 31985614,
       "ended_unix_ns": 1794443689308446611,
       "exit_code": 0,
@@ -414,7 +414,7 @@
         "scripts/cell_version_content_vector.py",
         "--check"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 63993966,
       "ended_unix_ns": 1794443689372824834,
       "exit_code": 0,
@@ -436,7 +436,7 @@
         "scripts/cell_version_retention_v3_vector.py",
         "--check"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32080771,
       "ended_unix_ns": 1794443689405598762,
       "exit_code": 0,
@@ -458,7 +458,7 @@
         "scripts/cell_storage_descriptor_reference.py",
         "--check"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 63955158,
       "ended_unix_ns": 1794443689470099081,
       "exit_code": 0,
@@ -486,7 +486,7 @@
         "test_llm_cell_sealed_worker_v1.py",
         "-v"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 414994235,
       "ended_unix_ns": 1794443689885569071,
       "exit_code": 0,
@@ -508,9 +508,9 @@
         "-B",
         "scripts/ci/test_cell_storage_convergence_ci.py",
         "--check-sealed-controls",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/sealed-research-python-controls.stdout"
+        "/redacted/host-path-00041303"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32626552,
       "ended_unix_ns": 1794443689918915579,
       "exit_code": 0,
@@ -527,7 +527,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -541,7 +541,7 @@
         "--",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 164841680175,
       "ended_unix_ns": 1794443854761367027,
       "exit_code": 0,
@@ -558,7 +558,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -575,7 +575,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 114096492,
       "ended_unix_ns": 1794443854876795374,
       "exact_native_test_observed": true,
@@ -596,11 +596,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/da-required-01.stdout",
+        "/redacted/host-path-00041215",
         "--test",
         "cell::host_handoff::tests::research_fds::research_fd_sender_transfers_actual_complete_sealed_pair_with_original_deadline"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32406966,
       "ended_unix_ns": 1794443854910444458,
       "exit_code": 0,
@@ -617,7 +617,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -634,7 +634,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 114347673,
       "ended_unix_ns": 1794443855025245666,
       "exact_native_test_observed": true,
@@ -655,11 +655,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/da-required-02.stdout",
+        "/redacted/host-path-00041219",
         "--test",
         "cell::host_handoff::tests::research_fds::research_fd_sender_refuses_changed_pins_budget_task_parent_or_expiry_before_any_byte"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32678177,
       "ended_unix_ns": 1794443855058908699,
       "exit_code": 0,
@@ -676,7 +676,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -693,7 +693,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 5074489333,
       "ended_unix_ns": 1794443860133948643,
       "exact_native_test_observed": true,
@@ -714,11 +714,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/da-required-03.stdout",
+        "/redacted/host-path-00041223",
         "--test",
         "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32772422,
       "ended_unix_ns": 1794443860172201658,
       "exit_code": 0,
@@ -735,7 +735,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -752,7 +752,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 365110782,
       "ended_unix_ns": 1794443860538457600,
       "exact_native_test_observed": true,
@@ -773,11 +773,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/da-required-04.stdout",
+        "/redacted/host-path-00041227",
         "--test",
         "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_refuses_129_complete_chunks_before_staging"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 33633823,
       "ended_unix_ns": 1794443860573109319,
       "exit_code": 0,
@@ -794,7 +794,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -811,7 +811,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 164455683,
       "ended_unix_ns": 1794443860737943819,
       "exact_native_test_observed": true,
@@ -832,11 +832,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/da-required-05.stdout",
+        "/redacted/host-path-00041231",
         "--test",
         "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_keeps_original_two_mib_wire_and_file_ceiling"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32301399,
       "ended_unix_ns": 1794443860771285282,
       "exit_code": 0,
@@ -853,7 +853,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -869,7 +869,7 @@
         "--",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 4720823060,
       "ended_unix_ns": 1794443865492654853,
       "exit_code": 0,
@@ -886,7 +886,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -902,7 +902,7 @@
         "--",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 4369643023,
       "ended_unix_ns": 1794443869863733657,
       "exit_code": 0,
@@ -919,7 +919,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -935,7 +935,7 @@
         "--",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 176395373103,
       "ended_unix_ns": 1794444046260089456,
       "exit_code": 0,
@@ -952,7 +952,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -969,7 +969,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 315161841,
       "ended_unix_ns": 1794444046576439366,
       "exact_native_test_observed": true,
@@ -990,11 +990,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/node-required-01.stdout",
+        "/redacted/host-path-00041245",
         "--test",
         "store::storage_service::tests::version::native_version_reorg_keeps_custody_but_cannot_grant_new_funding_or_foreign_retirement"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32493313,
       "ended_unix_ns": 1794444046610015591,
       "exit_code": 0,
@@ -1011,7 +1011,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -1028,7 +1028,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 514395601,
       "ended_unix_ns": 1794444047125428347,
       "exact_native_test_observed": true,
@@ -1049,11 +1049,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/node-required-02.stdout",
+        "/redacted/host-path-00041249",
         "--test",
         "store::storage_service::tests::version::native_version_scheduler_pending_metadata_accepts_only_new_funded_copy_then_reopens_done"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32714315,
       "ended_unix_ns": 1794444047159214755,
       "exit_code": 0,
@@ -1070,7 +1070,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -1087,7 +1087,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 164856443,
       "ended_unix_ns": 1794444047324812432,
       "exact_native_test_observed": true,
@@ -1108,11 +1108,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/node-required-03.stdout",
+        "/redacted/host-path-00041253",
         "--test",
         "store::storage_service::tests::version::native_version_pending_monetary_effect_cannot_retry_copy_with_a_new_source"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32168335,
       "ended_unix_ns": 1794444047358149926,
       "exit_code": 0,
@@ -1129,7 +1129,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -1146,7 +1146,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 164594792,
       "ended_unix_ns": 1794444047523343956,
       "exact_native_test_observed": true,
@@ -1167,11 +1167,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/node-required-04.stdout",
+        "/redacted/host-path-00041257",
         "--test",
         "store::storage_service::tests::version::native_version_scope_alias_and_late_funding_errors_precede_every_reservation"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32323378,
       "ended_unix_ns": 1794444047556787606,
       "exit_code": 0,
@@ -1188,7 +1188,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -1205,7 +1205,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 165026137,
       "ended_unix_ns": 1794444047722882326,
       "exact_native_test_observed": true,
@@ -1226,11 +1226,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/node-required-05.stdout",
+        "/redacted/host-path-00041261",
         "--test",
         "store::storage_service::tests::version::native_version_outer_history_cannot_invent_missing_member_intents"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32540221,
       "ended_unix_ns": 1794444047756715412,
       "exit_code": 0,
@@ -1247,7 +1247,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -1264,7 +1264,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 163876447,
       "ended_unix_ns": 1794444047920943666,
       "exact_native_test_observed": true,
@@ -1285,11 +1285,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/node-required-06.stdout",
+        "/redacted/host-path-00041265",
         "--test",
         "store::storage_service::tests::shard::native_shard_real_funding_target_readback_and_repair_keep_original_debits"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32613249,
       "ended_unix_ns": 1794444047954838641,
       "exit_code": 0,
@@ -1306,7 +1306,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -1323,7 +1323,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 113922099,
       "ended_unix_ns": 1794444048069193455,
       "exact_native_test_observed": true,
@@ -1344,11 +1344,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/node-required-07.stdout",
+        "/redacted/host-path-00041269",
         "--test",
         "store::storage_service::tests::shard::native_shard_pending_initial_effect_cannot_dispatch_even_with_source_present"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32333528,
       "ended_unix_ns": 1794444048102338285,
       "exit_code": 0,
@@ -1365,7 +1365,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -1382,7 +1382,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 164991337,
       "ended_unix_ns": 1794444048267724379,
       "exact_native_test_observed": true,
@@ -1403,11 +1403,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/node-required-08.stdout",
+        "/redacted/host-path-00041273",
         "--test",
         "store::storage_service::tests::shard::native_shard_unknown_repair_never_reissues_and_foreign_owner_cannot_retire"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32571360,
       "ended_unix_ns": 1794444048301470628,
       "exit_code": 0,
@@ -1424,7 +1424,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -1441,7 +1441,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 915116559,
       "ended_unix_ns": 1794444049217387069,
       "exact_native_test_observed": true,
@@ -1462,11 +1462,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/node-required-09.stdout",
+        "/redacted/host-path-00041277",
         "--test",
         "store::storage_service::tests::version::shard_plan::native_complete_version_to_complete_local_shard_plan_reopens_without_sources_or_new_debits"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 31953532,
       "ended_unix_ns": 1794444049250154143,
       "exit_code": 0,
@@ -1483,7 +1483,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -1500,7 +1500,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 1115074931,
       "ended_unix_ns": 1794444050365902570,
       "exact_native_test_observed": true,
@@ -1521,11 +1521,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/node-required-10.stdout",
+        "/redacted/host-path-00041281",
         "--test",
         "store::storage_service::tests::version::shard_plan::recovery::native_shard_plan_automatic_recovery_uses_four_targets_after_all_sources_are_deleted"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32723685,
       "ended_unix_ns": 1794444050399845272,
       "exit_code": 0,
@@ -1542,7 +1542,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -1559,7 +1559,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 914809285,
       "ended_unix_ns": 1794444051315621364,
       "exact_native_test_observed": true,
@@ -1580,11 +1580,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/node-required-11.stdout",
+        "/redacted/host-path-00041285",
         "--test",
         "store::storage_service::tests::version::shard_plan::recovery::native_shard_plan_recovery_refuses_missing_quorum_without_spending_new_repairs_or_refunding_reads"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32606288,
       "ended_unix_ns": 1794444051349201438,
       "exit_code": 0,
@@ -1601,7 +1601,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -1618,7 +1618,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 1065711688,
       "ended_unix_ns": 1794444052415351450,
       "exact_native_test_observed": true,
@@ -1639,11 +1639,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/node-required-12.stdout",
+        "/redacted/host-path-00041289",
         "--test",
         "store::storage_service::tests::version::shard_plan::recovery::native_shard_plan_pending_repair_cannot_redispatch_and_needs_independent_new_funding"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32645327,
       "ended_unix_ns": 1794444052449254874,
       "exit_code": 0,
@@ -1660,7 +1660,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -1677,7 +1677,7 @@
         "--exact",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 965026848,
       "ended_unix_ns": 1794444053415067254,
       "exact_native_test_observed": true,
@@ -1698,11 +1698,11 @@
         "/usr/bin/python3",
         "-B",
         "scripts/ci/check_required_native_test.py",
-        "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/node-required-13.stdout",
+        "/redacted/host-path-00041293",
         "--test",
         "store::storage_service::tests::version::shard_plan::recovery::native_shard_plan_recovery_preflight_cpu_and_metadata_fail_closed_without_hidden_copies"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 32705805,
       "ended_unix_ns": 1794444053448884871,
       "exit_code": 0,
@@ -1719,7 +1719,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--release",
         "--locked",
@@ -1737,7 +1737,7 @@
         "--",
         "--test-threads=1"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 182994581022,
       "ended_unix_ns": 1794444236444689461,
       "exit_code": 0,
@@ -1754,7 +1754,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "clippy",
         "--locked",
         "--offline",
@@ -1769,7 +1769,7 @@
         "-D",
         "warnings"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 6924357740,
       "ended_unix_ns": 1794444243369874431,
       "exit_code": 0,
@@ -1786,7 +1786,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "clippy",
         "--locked",
         "--offline",
@@ -1801,7 +1801,7 @@
         "-D",
         "warnings"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 20245305731,
       "ended_unix_ns": 1794444263616572714,
       "exit_code": 0,
@@ -1818,7 +1818,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "clippy",
         "--release",
         "--locked",
@@ -1834,7 +1834,7 @@
         "-D",
         "warnings"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 22750350541,
       "ended_unix_ns": 1794444286368488230,
       "exit_code": 0,
@@ -1859,7 +1859,7 @@
         "--expected-head",
         "030de92be05bfd4f73e199098c12dfeaedf29b17"
       ],
-      "cwd": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+      "cwd": "/redacted/host-path-00040489",
       "elapsed_ns": 5472447842,
       "ended_unix_ns": 1794444291842298464,
       "exit_code": 0,
@@ -1878,19 +1878,19 @@
   "completed": true,
   "environment": {
     "CARGO_BUILD_JOBS": "2",
-    "CARGO_HOME": "/home/qq/.cargo",
+    "CARGO_HOME": "/redacted/host-path-00034065",
     "CARGO_INCREMENTAL": "0",
-    "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-four-gates-2bfb-target-c1",
-    "LD_LIBRARY_PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "CARGO_TARGET_DIR": "/redacted/host-path-00041408",
+    "LD_LIBRARY_PATH": "/redacted/host-path-00034962",
     "OPENSSL_CONF": "/dev/null",
-    "OPENSSL_DIR": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
-    "OPENSSL_MODULES": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+    "OPENSSL_DIR": "/redacted/host-path-00040477",
+    "OPENSSL_MODULES": "/redacted/host-path-00040485",
     "OPENSSL_STATIC": "1",
-    "RUSTC": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
-    "RUSTDOC": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "RUSTC": "/redacted/host-path-00034958",
+    "RUSTDOC": "/redacted/host-path-00034959",
     "RUST_TEST_THREADS": "1",
-    "TMPDIR": "/home/qq/work/chain-cell-four-gates-2bfb-c3-full-gates/tmp",
-    "TRNM_PQ_OPENSSL": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+    "TMPDIR": "/redacted/host-path-00041321",
+    "TRNM_PQ_OPENSSL": "/redacted/host-path-00040478",
     "TRNM_PQ_OPENSSL_SHA256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
     "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
   },
@@ -1898,7 +1898,7 @@
   "lane": "candidate",
   "production_qualified": false,
   "provider_pin_unchanged": true,
-  "root": "/home/qq/work/chain-cell-four-gates-20261111-2bfb",
+  "root": "/redacted/host-path-00040489",
   "runner_sha256": "2ec4016fd414fb95ea9731f9157a9856fc2ee5b0c49e7457ebd908290c611c5e",
   "schema": "cell-storage-four-gates-execution-v1",
   "source": "030de92be05bfd4f73e199098c12dfeaedf29b17",

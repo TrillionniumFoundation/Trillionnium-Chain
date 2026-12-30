@@ -2,11 +2,11 @@
   "base_commit": "f34f432c6c533c651ab74f69f4f43aef326eedcb",
   "build_env": {
     "CARGO_BUILD_JOBS": "1",
-    "CARGO_HOME": "/home/agent/.cargo",
+    "CARGO_HOME": "/redacted/local-path-1",
     "CARGO_INCREMENTAL": "0",
     "CARGO_TARGET_DIR": "/workspace/scratch/b333277443cf/build-target",
-    "LD_LIBRARY_PATH": "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
-    "RUSTC": "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+    "LD_LIBRARY_PATH": "/redacted/local-path-2",
+    "RUSTC": "/redacted/local-path-3"
   },
   "commands": [
     {

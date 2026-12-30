@@ -3,7 +3,7 @@
   "branch": "fix/chain-w1-qrom-implementation-map-20261107",
   "bundle": {
     "bytes": 4778605,
-    "path": "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/W1_QROM_closure_1a14f7d48263.bundle",
+    "path": "/redacted/host-path-00022538",
     "sha256": "9aa10404c58ba6e053dec7e7724a92861c033e05518c896d82b00a4a3a2f8085"
   },
   "commands": [
@@ -12,9 +12,9 @@
         "git",
         "bundle",
         "verify",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/W1_QROM_closure_1a14f7d48263.bundle"
+        "/redacted/host-path-00022538"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-closure-publish-20261107",
+      "cwd": "/redacted/host-path-00022664",
       "exit_code": 0,
       "label": "bundle-verify",
       "seconds": 0.05815598997287452,
@@ -28,9 +28,9 @@
         "git",
         "bundle",
         "list-heads",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/W1_QROM_closure_1a14f7d48263.bundle"
+        "/redacted/host-path-00022538"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-closure-publish-20261107",
+      "cwd": "/redacted/host-path-00022664",
       "exit_code": 0,
       "label": "bundle-heads",
       "seconds": 0.0029470520094037056,
@@ -44,10 +44,10 @@
         "git",
         "fetch",
         "--no-tags",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/W1_QROM_closure_1a14f7d48263.bundle",
+        "/redacted/host-path-00022538",
         "HEAD:refs/heads/w1-qrom-publish-import-1a14f7d48263"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-closure-publish-20261107",
+      "cwd": "/redacted/host-path-00022664",
       "exit_code": 0,
       "label": "fetch-bundle",
       "seconds": 0.6401514590252191,
@@ -64,7 +64,7 @@
         "7150d96a2112875b4afcf3023361a5cef4a0e4b1",
         "1a14f7d4826363daefac9ec10131c66d7e70ece7"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-closure-publish-20261107",
+      "cwd": "/redacted/host-path-00022664",
       "exit_code": 0,
       "label": "base-ancestor",
       "seconds": 0.004145242972299457,
@@ -83,7 +83,7 @@
         "fix/chain-w1-qrom-implementation-map-20261107",
         "refs/heads/w1-qrom-publish-import-1a14f7d48263"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-closure-publish-20261107",
+      "cwd": "/redacted/host-path-00022664",
       "exit_code": 0,
       "label": "checkout-complete-attempt",
       "seconds": 39.6656334081199,
@@ -100,7 +100,7 @@
         "checkout",
         "fix/chain-w1-qrom-implementation-map-20261107"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-closure-publish-20261107",
+      "cwd": "/redacted/host-path-00022664",
       "exit_code": 0,
       "label": "checkout-selected-branch",
       "seconds": 0.2892840669956058,
@@ -115,7 +115,7 @@
         "scripts/project-preflight.sh",
         "--dev"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-closure-publish-20261107",
+      "cwd": "/redacted/host-path-00022664",
       "exit_code": 0,
       "label": "preflight-dev",
       "seconds": 1.0610854751430452,
@@ -130,7 +130,7 @@
         "scripts/project-preflight.sh",
         "--audit"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-closure-publish-20261107",
+      "cwd": "/redacted/host-path-00022664",
       "exit_code": 0,
       "label": "preflight-audit",
       "seconds": 0.09471561084501445,
@@ -145,7 +145,7 @@
         "scripts/refresh_distributed_source_inventory.py",
         "--check"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-closure-publish-20261107",
+      "cwd": "/redacted/host-path-00022664",
       "exit_code": 0,
       "label": "generated-inventory-check",
       "seconds": 1.8027631079312414,
@@ -162,7 +162,7 @@
         "-z",
         "--untracked-files=all"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-closure-publish-20261107",
+      "cwd": "/redacted/host-path-00022664",
       "exit_code": 0,
       "label": "actual-worktree-status",
       "seconds": 0.05912546394392848,
@@ -180,9 +180,9 @@
         "--expected-head",
         "1a14f7d4826363daefac9ec10131c66d7e70ece7",
         "--output",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/publication-final-1a14f7d48263/complete-source.json"
+        "/redacted/host-path-00022614"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-closure-publish-20261107",
+      "cwd": "/redacted/host-path-00022664",
       "exit_code": 1,
       "label": "complete-source-check",
       "seconds": 2.4707306399941444,
@@ -200,7 +200,7 @@
         "origin",
         "HEAD:refs/heads/fix/chain-w1-qrom-implementation-map-20261107"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-closure-publish-20261107",
+      "cwd": "/redacted/host-path-00022664",
       "exit_code": 0,
       "label": "normal-hook-push",
       "seconds": 14.916104044066742,
@@ -217,7 +217,7 @@
         "origin",
         "refs/heads/fix/chain-w1-qrom-implementation-map-20261107"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-closure-publish-20261107",
+      "cwd": "/redacted/host-path-00022664",
       "exit_code": 0,
       "label": "remote-head-readback",
       "seconds": 3.479382468154654,
@@ -237,7 +237,7 @@
         "--json",
         "number,baseRefName,headRefName,headRefOid,isDraft,url"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-closure-publish-20261107",
+      "cwd": "/redacted/host-path-00022664",
       "exit_code": 0,
       "label": "pr-identity-before-body",
       "seconds": 3.827172701014206,
@@ -262,7 +262,7 @@
         "--json",
         "databaseId,workflowName,status,conclusion,headSha,url,event"
       ],
-      "cwd": "/home/qian-qi/work/chain-qrom-closure-publish-20261107",
+      "cwd": "/redacted/host-path-00022664",
       "exit_code": 0,
       "label": "workflow-runs-after-push",
       "seconds": 23.550596983172,
@@ -276,7 +276,7 @@
   "complete_source_worktree_verified": false,
   "driver_sha256": "cacf31d6e49c9a39e4f03c1299a4f25aa827422d92cf069be47e662b72d3854d",
   "missing_historical_evidence_count": 488,
-  "native_checkout": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+  "native_checkout": "/redacted/host-path-00022668",
   "post_quantum_soundness_qualified": false,
   "pr_before_body": {
     "baseRefName": "fix/chain-w1-v2-proof-ci-20261106",
@@ -287,7 +287,7 @@
     "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/778"
   },
   "production_qualified": false,
-  "publication_checkout": "/home/qian-qi/work/chain-qrom-closure-publish-20261107",
+  "publication_checkout": "/redacted/host-path-00022664",
   "push_verified": true,
   "remote_head": "1a14f7d4826363daefac9ec10131c66d7e70ece7",
   "schema": "TRNM-W1-NORMAL-PUBLICATION1",

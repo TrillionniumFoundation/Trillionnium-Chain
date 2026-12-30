@@ -1,4 +1,4 @@
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/native_owner_journal_v1.rs:15:
+Diff in /redacted/host-path-00019704
          return Err("USAGE: native_owner_journal_v1 NEW_OUTPUT_DIRECTORY".into());
      }
      let executable = std::env::current_exe()?;
@@ -21,7 +21,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      Ok(())
  }
  
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:6:
+Diff in /redacted/host-path-00019732
  use std::path::{Path, PathBuf};
  use std::process::Output;
  use trnm_crypto_primitives::{pon_work, sign_hex, signing_key_from_hex};
@@ -32,7 +32,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
  use trnm_pon_node::{development_public, Error, Packet, Result, Settings};
  use trnm_protocol::pon_wire::{hash, Envelope, Hash};
  
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:24:
+Diff in /redacted/host-path-00019725
  }
  
  fn options(pin: Option<JournalCheckpoint>) -> NativeJournalOptions {
@@ -76,7 +76,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
  }
  fn signed_transfer(settings: &Settings) -> Result<Vec<u8>> {
      let mut payload = development_public(1)?.to_vec();
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:39:
+Diff in /redacted/host-path-00019728
      payload.extend(1_u64.to_le_bytes());
 -    let mut transaction = Envelope { network:settings.network(),sender:development_public(0)?,nonce:1,
 -        expiry:1000,fee_limit:1_000_000,tag:1,payload,signature:[0;64] };
@@ -111,7 +111,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
  }
  fn copy_tree(source: &Path, target: &Path) -> Result<()> {
      fs::create_dir(target)?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:51:
+Diff in /redacted/host-path-00019729
      for entry in fs::read_dir(source)? {
          let entry = entry?;
          let kind = entry.file_type()?;
@@ -128,7 +128,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      }
      Ok(())
  }
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:60:
+Diff in /redacted/host-path-00019730
  fn write_new(path: &Path, value: &impl Serialize) -> Result<()> {
 -    let mut file = fs::OpenOptions::new().write(true).create_new(true).open(path)?;
 -    serde_json::to_writer_pretty(&mut file,value)?;
@@ -140,7 +140,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      file.write_all(b"\n")?;
      file.sync_all()?;
      Ok(())
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:69:
+Diff in /redacted/host-path-00019731
  /// after native activation succeeds; process exit releases the real owner lock.
  pub fn crash_child(plan_path: &Path) -> Result<()> {
      let plan: CrashPlan = serde_json::from_slice(&fs::read(plan_path)?)?;
@@ -172,7 +172,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      std::io::stdout().flush()?;
      std::process::exit(CRASH_EXIT)
  }
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:91:
+Diff in /redacted/host-path-00019733
      let genesis = settings.genesis();
      let transaction = signed_transfer(&settings)?;
      let transaction_id = hash(b"tx-id", &[&transaction]);
@@ -183,7 +183,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      let mut alice_packets = Vec::new();
      let mut tip = genesis;
      for height in 1..=7 {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:99:
+Diff in /redacted/host-path-00019734
 -        let packet = make(&mut alice,tip,height*10+1,0,if height==1 { vec![transaction.clone()] } else { vec![] })?;
 -        tip = alice.admit(&packet,NOW)?;
 -        alice.activate_observed(tip,NOW)?;
@@ -203,7 +203,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          alice_packets.push(packet);
      }
      let target_block = alice_packets[0].id()?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:105:
+Diff in /redacted/host-path-00019717
      let a7 = tip;
 -    let confirmation = alice.confirmation(transaction_id,target_block,NOW)?;
 -    if !confirmation.confirmed { return Err("JOURNAL_TEST_SIX_SUCCESSORS".into()); }
@@ -214,7 +214,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      let before_hidden = serde_json::to_value(alice.observe(NOW)?)?;
      let mut bob_packets = Vec::new();
      tip = genesis;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:111:
+Diff in /redacted/host-path-00019718
      for height in 1..=8 {
 -        let packet = make(&mut bob,tip,height*10+2,2,vec![])?;
 -        tip = bob.admit(&packet,NOW)?;
@@ -225,7 +225,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          bob_packets.push(packet);
      }
      let b8 = tip;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:121:
+Diff in /redacted/host-path-00019719
      }
      // A complete actual producer output is retained while still unadmitted,
      // then imported after the original owner is dropped and reopened.
@@ -299,7 +299,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      let deferred = serde_json::to_value(alice.observe(NOW)?)?;
      let mature = serde_json::to_value(alice.observe(FUTURE)?)?;
      let alice_status = alice.status()?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:158:
+Diff in /redacted/host-path-00019720
  
      // The crash receiver opens with only A1..A7, so original Node::recover
      // cannot preselect B8 before the specific activation under observation.
@@ -363,7 +363,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      }
      let child_stdout = String::from_utf8_lossy(&output.stdout).into_owned();
      if !child_stdout.contains("\"native_activation_returned_success\":true") {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:185:
+Diff in /redacted/host-path-00019721
          return Err("JOURNAL_TEST_CHILD_NATIVE_RESULT".into());
      }
 -    let mut receiver = open(&root,"crash",Some(crash_before_pin))?;
@@ -393,7 +393,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
  
      // Preserve the newest real files, restore an actual earlier DB+sidecar
      // snapshot, and prove the saved external checkpoint refuses that prefix.
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:200:
+Diff in /redacted/host-path-00019722
 -    fs::rename(root.join("crash-store"),root.join("recovered-crash-store"))?;
 -    fs::rename(root.join("crash-journal"),root.join("recovered-crash-journal"))?;
 -    copy_tree(&root.join("old-crash-store"),&root.join("crash-store"))?;
@@ -410,7 +410,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      let stale_error = match stale {
          Ok(_) => return Err("JOURNAL_TEST_ROLLBACK_PIN_ACCEPTED".into()),
          Err(error) => error.to_string(),
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:208:
+Diff in /redacted/host-path-00019723
      };
 -    if stale_error != "OWNER_JOURNAL_CHECKPOINT" { return Err(format!("JOURNAL_TEST_WRONG_PIN_REFUSAL:{stale_error}").into()); }
 +    if stale_error != "OWNER_JOURNAL_CHECKPOINT" {
@@ -428,7 +428,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          return Err("JOURNAL_TEST_UNPINNED_ESCALATION".into());
      }
      let unpinned_checkpoint = unpinned.finish(NOW)?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:219:
+Diff in /redacted/host-path-00019724
      // A real producer finishes, its exact packet bytes reach the sidecar, but
      // the terminal record budget is exhausted. Reopen inventories the orphan
      // without pretending there was a complete production observation.
@@ -485,7 +485,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          return Err("JOURNAL_TEST_ORPHAN_LAUNDERED".into());
      }
      let orphan_checkpoint = orphan.finish(NOW)?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:266:
+Diff in /redacted/host-path-00019726
          "native_runtime_attested":false,"trusted_history_anchor":false,"world_coverage_attested":false,
          "fresh_resource_state_attested":false,"physical_clock_authenticated":false,
          "probabilistic_environment_bound":false,"six_successor_risk_qualified":false,"probability_bound":null});
@@ -494,13 +494,13 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      Ok(report)
  }
  fn crate_digest(bytes: &[u8]) -> String {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/examples/support/native_journal_scenario.rs:273:
+Diff in /redacted/host-path-00019727
 -    use sha2::{Digest,Sha256};
 +    use sha2::{Digest, Sha256};
      hex::encode(Sha256::digest(bytes))
  }
  fn crash_before_pin_from_plan(path: &Path) -> Result<JournalCheckpoint> {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:4:
+Diff in /redacted/host-path-00019761
  //! commit without a completed observation remains an unresolved intent after
  //! restart. No clock, fresh-resource state, remote inventory or probability
  //! authority is granted by this journal or by a matching caller-supplied pin.
@@ -511,7 +511,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
  use fs2::FileExt;
  use serde::{Deserialize, Serialize};
  use serde_json::{json, Value};
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:135:
+Diff in /redacted/host-path-00019737
  }
  
  fn text<'a>(value: &'a Value, key: &str) -> Result<&'a str> {
@@ -528,7 +528,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
  }
  fn sha(bytes: &[u8]) -> String {
      hex::encode(Sha256::digest(bytes))
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:165:
+Diff in /redacted/host-path-00019738
      json!({"active_tip":value["active_tip"],"active_generation":value["active_generation"],
          "state_slot":value["state_slot"],"rows":rows})
  }
@@ -540,7 +540,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      match result {
          Ok(value) => Ok(json!({"ok":true,"value":describe(value)?})),
          Err(error) => Ok(json!({"ok":false,"error":error.to_string(),
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:176:
+Diff in /redacted/host-path-00019739
  impl Replay {
      fn note_raw(&mut self, digest: &str, origin: &str, sequence: u64, epoch: u64) -> Result<()> {
          crate::digest(digest)?;
@@ -557,7 +557,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          Ok(())
      }
      fn observe_clock(&mut self, sequence: u64, epoch: u64, now: u64) {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:185:
+Diff in /redacted/host-path-00019740
          if self.last_clock.is_some_and(|old| now < old) {
 -            self.clock_regressions.push(json!({"sequence":sequence,"epoch":epoch,
 +            self.clock_regressions
@@ -565,7 +565,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
                  "previous_validation_now":self.last_clock,"validation_now":now}));
          }
          self.last_clock = Some(now);
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:190:
+Diff in /redacted/host-path-00019741
      }
 -    fn see(&mut self, item: &Value, origin: &str, sequence: u64, epoch: u64, checked: bool) -> Result<()> {
 +    fn see(
@@ -579,7 +579,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          let id = text(item, "id")?;
          crate::digest(id)?;
          let weight = text(item, "required_work_hex")?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:195:
+Diff in /redacted/host-path-00019742
          ensure(weight.len() == 128, "OWNER_JOURNAL_WEIGHT")?;
          let packet_sha = text(item, "packet_sha256")?;
 -        self.note_raw(packet_sha,origin,sequence,epoch)?;
@@ -617,7 +617,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          }
          Ok(())
      }
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:212:
+Diff in /redacted/host-path-00019743
      fn census(&mut self, value: &Value, origin: &str, sequence: u64, epoch: u64) -> Result<()> {
 -        ensure(text(value, "schema")? == "pon-native-owner-census-v1"
 -            && value["complete_for_all_admitted_rows_in_snapshot"] == true
@@ -651,7 +651,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          for row in rows {
              if row["parent"].is_null() {
                  ensure(row["id"] == value["genesis"], "OWNER_JOURNAL_GENESIS")?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:226:
+Diff in /redacted/host-path-00019744
              } else {
 -                ensure(row["full_native_work_replayed"] == true
 -                    && row["full_native_application_replayed"] == true
@@ -665,7 +665,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
                  self.see(row, origin, sequence, epoch, true)?;
              }
          }
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:237:
+Diff in /redacted/host-path-00019745
          let p = &frame.payload;
          let kind = text(p, "kind")?;
          if frame.sequence == 0 {
@@ -678,7 +678,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
              self.journal_id = text(p, "journal_id")?.to_owned();
              crate::digest(&self.journal_id)?;
              self.header = p.clone();
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:247:
+Diff in /redacted/host-path-00019746
          let epoch = number(p, "epoch")?;
          match kind {
              "open_intent" => {
@@ -713,7 +713,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
                  }
                  if self.last_epoch != 0 {
                      self.outside_lease_intervals.push(json!({"from_epoch":self.last_epoch,
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:265:
+Diff in /redacted/host-path-00019747
                  self.current_intent = Some(frame.sequence);
                  let now = number(p, "observed_now")?;
                  self.observe_clock(frame.sequence, epoch, now);
@@ -733,7 +733,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
              }
              "open_observed" => {
                  let intent = number(p, "intent_sequence")?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:273:
+Diff in /redacted/host-path-00019748
                  let pending = self.pending.get(&intent).ok_or("OWNER_JOURNAL_INTENT")?;
 -                ensure(self.current_intent == Some(intent) && pending.epoch == epoch
 -                    && pending.operation == "open" && number(p, "observed_now")? == pending.observed_now,
@@ -760,7 +760,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
                  self.pending.remove(&intent);
                  self.current_intent = None;
                  self.active_epoch = Some(epoch);
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:282:
+Diff in /redacted/host-path-00019749
              }
              "intent" => {
 -                ensure(self.active_epoch == Some(epoch) && self.current_intent.is_none(), "OWNER_JOURNAL_PENDING")?;
@@ -781,7 +781,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
                  let now = number(p, "observed_now")?;
                  self.observe_clock(frame.sequence, epoch, now);
                  if operation == "admit" {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:291:
+Diff in /redacted/host-path-00019750
 -                    self.note_raw(text(&p["input"]["artifact"],"sha256")?,"external_input",frame.sequence,epoch)?;
 +                    self.note_raw(
 +                        text(&p["input"]["artifact"], "sha256")?,
@@ -806,7 +806,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
                  self.current_intent = Some(frame.sequence);
              }
              "prepared" => {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:298:
+Diff in /redacted/host-path-00019751
                  let intent = number(p, "intent_sequence")?;
                  let previous = self.pending.get(&intent).ok_or("OWNER_JOURNAL_INTENT")?;
 -                ensure(self.current_intent == Some(intent) && self.active_epoch == Some(epoch)
@@ -844,7 +844,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
              }
              "terminal" => {
                  let intent = number(p, "intent_sequence")?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:312:
+Diff in /redacted/host-path-00019752
 -                let previous = self.pending.get(&intent).ok_or("OWNER_JOURNAL_INTENT")?.clone();
 -                ensure(self.current_intent == Some(intent) && self.active_epoch == Some(epoch)
 -                    && previous.epoch == epoch && previous.before.is_some()
@@ -921,7 +921,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
                  self.active_epoch = None;
              }
              _ => return Err("OWNER_JOURNAL_RECORD_KIND".into()),
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:357:
+Diff in /redacted/host-path-00019753
  fn directory(path: &Path) -> Result<()> {
      if !path.exists() {
          fs::DirBuilder::new().mode(0o700).create(path)?;
@@ -974,7 +974,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      match value {
          Value::Object(map) => {
              if map.get("artifact_kind").and_then(Value::as_str) == Some("native-pnp1-packet") {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:383:
+Diff in /redacted/host-path-00019754
 -                let digest = text(value,"sha256")?;
 +                let digest = text(value, "sha256")?;
                  crate::digest(digest)?;
@@ -1001,7 +1001,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          _ => (),
      }
      Ok(())
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:395:
+Diff in /redacted/host-path-00019755
  }
  
  impl Sidecar {
@@ -1063,7 +1063,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          let mut replay = Replay::default();
          let mut hashes = Vec::new();
          let mut artifact_hashes = BTreeMap::new();
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:418:
+Diff in /redacted/host-path-00019756
          let mut length = metadata.len();
          if length == 0 {
 -            ensure(options.expected_checkpoint.is_none(),"OWNER_JOURNAL_CHECKPOINT_MISSING")?;
@@ -1074,7 +1074,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
              file.write_all(MAGIC)?;
              file.sync_all()?;
              File::open(path)?.sync_all()?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:424:
+Diff in /redacted/host-path-00019757
              length = MAGIC.len() as u64;
          } else {
              file.seek(SeekFrom::Start(0))?;
@@ -1130,7 +1130,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
                  hashes.push(hex::encode(digest));
                  position = end;
              }
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:455:
+Diff in /redacted/host-path-00019758
          let mut orphan_artifacts_at_open = Vec::new();
          let mut artifact_bytes = 0_u64;
          for entry in fs::read_dir(path.join("packets"))? {
@@ -1170,7 +1170,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
              let packet = Packet::decode(&raw).map_err(|_| Error::from("OWNER_JOURNAL_ARTIFACT"))?;
              if !referenced.contains_key(digest) {
                  orphan_artifacts_at_open.push(json!({"artifact_kind":"native-pnp1-packet",
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:473:
+Diff in /redacted/host-path-00019759
                      "sha256":digest,"bytes":length,"id":hex::encode(packet.id()?),
                      "path":format!("packets/{digest}.pnp1")}));
              }
@@ -1210,7 +1210,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
              File::open("/dev/urandom")?.read_exact(&mut nonce)?;
              sidecar.append(json!({"kind":"header","schema":"pon-native-owner-journal-v1",
                  "journal_id":hex::encode(nonce),"store_path":store.to_str().ok_or("OWNER_JOURNAL_PATH")?,
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:493:
+Diff in /redacted/host-path-00019760
                  "fresh_resource_state_attested":false,"physical_clock_authenticated":false,
                  "history_before_first_open_known":false,"world_coverage_attested":false}))?;
          }
@@ -1237,7 +1237,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
              sidecar.supplied_checkpoint_matches = Some(true);
          }
          Ok(sidecar)
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:507:
+Diff in /redacted/host-path-00019762
      fn guard(&self) -> Result<()> {
          let actual = self.file.metadata()?;
          let named = fs::symlink_metadata(self.directory.join("journal.pnoj1"))?;
@@ -1256,7 +1256,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      }
      fn append(&mut self, payload: Value) -> Result<u64> {
          self.guard()?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:517:
+Diff in /redacted/host-path-00019763
 -        let frame = Frame { sequence:self.hashes.len() as u64,
 -            previous_hash:self.hashes.last().cloned().unwrap_or_else(|| "00".repeat(32)),payload };
 +        let frame = Frame {
@@ -1288,7 +1288,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          let digest = frame_hash(&raw);
          self.file.write_all(&(raw.len() as u32).to_be_bytes())?;
          self.file.write_all(&raw)?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:538:
+Diff in /redacted/host-path-00019764
          let raw = packet.encode()?;
          let digest = sha(&raw);
          let length = raw.len() as u64;
@@ -1326,7 +1326,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
                  Ok(mut file) => {
                      file.write_all(&raw)?;
                      file.sync_all()?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:553:
+Diff in /redacted/host-path-00019765
                  }
                  Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
                      let meta = fs::symlink_metadata(&path)?;
@@ -1342,7 +1342,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
                  }
                  Err(error) => return Err(error.into()),
              }
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:561:
+Diff in /redacted/host-path-00019766
 -            self.artifact_hashes.insert(digest.clone(),length);
 +            self.artifact_hashes.insert(digest.clone(), length);
              self.artifact_bytes = next;
@@ -1356,7 +1356,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      }
      fn checkpoint(&self) -> Result<JournalCheckpoint> {
          self.guard()?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:569:
+Diff in /redacted/host-path-00019767
 -        Ok(JournalCheckpoint { journal_id:self.replay.journal_id.clone(),
 -            sequence:self.hashes.len().checked_sub(1).ok_or("OWNER_JOURNAL_HEADER")? as u64,
 -            record_hash:self.hashes.last().ok_or("OWNER_JOURNAL_HEADER")?.clone() })
@@ -1372,7 +1372,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      }
  }
  
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:583:
+Diff in /redacted/host-path-00019768
  }
  
  impl JournaledNativeOwner {
@@ -1395,7 +1395,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          let prior: Vec<_> = sidecar.replay.pending.keys().copied().collect();
          let intent = sidecar.append(json!({"kind":"open_intent","epoch":epoch,
              "process_id":std::process::id(),"observed_now":sidecar.options.observed_now,
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:596:
+Diff in /redacted/host-path-00019769
          // Original Node::open may execute native recovery. Never put its intent
          // after this call, or describe reopening as a read-only observation.
          let node = match sidecar.options.backend {
@@ -1420,7 +1420,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          owner.sidecar.append(json!({"kind":"open_observed","epoch":epoch,"intent_sequence":intent,
              "elapsed_ns":owner.elapsed()?,"observed_now":now,"census":census,"artifacts":artifacts}))?;
          owner.blocked = false;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:608:
+Diff in /redacted/host-path-00019770
          Ok(owner)
      }
      fn elapsed(&self) -> Result<u64> {
@@ -1448,7 +1448,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          let census = serde_json::to_value(observed)?;
          let rows = census["rows"].as_array().ok_or("OWNER_JOURNAL_CENSUS")?;
          let mut artifacts = Vec::new();
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:623:
+Diff in /redacted/host-path-00019771
          for row in rows {
 -            if row["parent"].is_null() { continue; }
 -            let packet = self.node.packet(crate::digest(text(row,"id")?)?)?;
@@ -1471,7 +1471,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      }
      fn begin(&mut self, operation: &str, now: u64, input: Value) -> Result<u64> {
          self.ready()?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:635:
+Diff in /redacted/host-path-00019772
          self.blocked = true;
 -        let intent = self.sidecar.append(json!({"kind":"intent","epoch":self.epoch,"operation":operation,
 -            "observed_now":now,"elapsed_ns":self.elapsed()?,"input":input}))?;
@@ -1490,7 +1490,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          Ok(intent)
      }
      fn terminal(&mut self, intent: u64, operation: &str, now: u64, result: Value) -> Result<()> {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:644:
+Diff in /redacted/host-path-00019773
          let native_requires_stop = result["requires_owner_stop"] == true;
 -        let (census,artifacts) = self.capture(now)?;
 -        self.sidecar.append(json!({"kind":"terminal","epoch":self.epoch,"intent_sequence":intent,
@@ -1504,7 +1504,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          self.blocked = native_requires_stop;
          Ok(())
      }
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:653:
+Diff in /redacted/host-path-00019774
          let intent = self.begin("make",observed_now,json!({"parent":hex::encode(request.parent),
              "transactions":request.transactions.iter().map(hex::encode).collect::<Vec<_>>(),
              "miner":hex::encode(request.miner),"timestamp":request.timestamp,"max_attempts":request.max_attempts}))?;
@@ -1524,7 +1524,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
                  "height":packet.header.height,"target":hex::encode(packet.header.target),"timestamp":packet.header.timestamp,
                  "required_work_hex":hex::encode(crate::consensus::required_work(packet.header.target)?.bytes()),
                  "packet_sha256":artifact["sha256"],"proof_sha256":sha(&packet.proof),
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:663:
+Diff in /redacted/host-path-00019775
 -                "packet_bytes":artifact["bytes"],"artifact":artifact}))
 +                "packet_bytes":artifact["bytes"],"artifact":artifact}),
 +            )
@@ -1534,7 +1534,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          result
      }
      pub fn admit(&mut self, packet: &Packet, observed_now: u64) -> Result<Hash> {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:669:
+Diff in /redacted/host-path-00019776
          self.ready()?;
          let artifact = self.sidecar.artifact(packet)?;
 -        let intent = self.begin("admit",observed_now,json!({"id":hex::encode(packet.id()?),"artifact":artifact}))?;
@@ -1552,13 +1552,13 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          result
      }
      pub fn activate_observed(&mut self, target: Hash, observed_now: u64) -> Result<Hash> {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:678:
+Diff in /redacted/host-path-00019777
 -        self.begin_activation(target,observed_now)?.finish()
 +        self.begin_activation(target, observed_now)?.finish()
      }
      /// Executes real native activation but deliberately leaves the journal's
      /// intent unresolved. Only `PendingActivation::finish` creates a receipt.
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:682:
+Diff in /redacted/host-path-00019778
 -    pub fn begin_activation(&mut self, target: Hash, observed_now: u64) -> Result<PendingActivation<'_>> {
 -        let intent = self.begin("activate_observed",observed_now,json!({"target":hex::encode(target)}))?;
 -        let result = self.node.activate_observed(target,observed_now);
@@ -1603,7 +1603,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          result
      }
      pub fn observe(&mut self, observed_now: u64) -> Result<OwnerCensus> {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:695:
+Diff in /redacted/host-path-00019779
 -        let intent = self.begin("census",observed_now,Value::Null)?;
 -        let result = self.node.native_owner_census(observed_now,self.sidecar.options.census_limits);
 -        let outcome = native_result(&result,|value| Ok(serde_json::to_value(value)?))?;
@@ -1623,7 +1623,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      /// A diagnostic projection, not independently authenticated execution.
      pub fn status(&self) -> Result<Value> {
          let checkpoint = self.checkpoint()?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:705:
+Diff in /redacted/host-path-00019780
 -        let unresolved = self.sidecar.replay.pending.iter().map(|(sequence,intent)| json!({
 +        let unresolved = self
 +            .sidecar
@@ -1643,7 +1643,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
              "epoch":self.epoch,"blocked":self.blocked,"recorded_calls_completed":self.sidecar.replay.completed_calls,
              "unresolved_intents":unresolved,"outside_lease_intervals":self.sidecar.replay.outside_lease_intervals,
              "clock_regressions":self.sidecar.replay.clock_regressions,"registry":self.sidecar.replay.registry,
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:717:
+Diff in /redacted/host-path-00019781
              "fresh_resource_state_attested":false,"native_runtime_attested":false,
              "trusted_history_anchor":false,"physical_clock_authenticated":false,"world_coverage_attested":false,
              "all_ever_native_api_calls_covered":false,"probabilistic_environment_bound":false,
@@ -1653,7 +1653,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      }
      /// End the covered lease while still holding Node. Its subsequent Drop and
      /// every interval until the next observed open are outside this lease.
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:724:
+Diff in /redacted/host-path-00019782
      pub fn finish(mut self, observed_now: u64) -> Result<JournalCheckpoint> {
          self.ready()?;
          self.blocked = true;
@@ -1669,7 +1669,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          self.sidecar.checkpoint()
      }
  }
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/src/native_owner_journal.rs:741:
+Diff in /redacted/host-path-00019783
  }
  impl PendingActivation<'_> {
      /// This reports only the live native return, never journal completeness.
@@ -1690,7 +1690,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          self.result
      }
  }
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:6:
+Diff in /redacted/host-path-00019799
  use std::path::{Path, PathBuf};
  use std::process::Output;
  use trnm_crypto_primitives::{pon_work, sign_hex, signing_key_from_hex};
@@ -1701,7 +1701,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
  use trnm_pon_node::{development_public, Error, Packet, Result, Settings};
  use trnm_protocol::pon_wire::{hash, Envelope, Hash};
  
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:24:
+Diff in /redacted/host-path-00019792
  }
  
  fn options(pin: Option<JournalCheckpoint>) -> NativeJournalOptions {
@@ -1745,7 +1745,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
  }
  fn signed_transfer(settings: &Settings) -> Result<Vec<u8>> {
      let mut payload = development_public(1)?.to_vec();
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:39:
+Diff in /redacted/host-path-00019795
      payload.extend(1_u64.to_le_bytes());
 -    let mut transaction = Envelope { network:settings.network(),sender:development_public(0)?,nonce:1,
 -        expiry:1000,fee_limit:1_000_000,tag:1,payload,signature:[0;64] };
@@ -1780,7 +1780,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
  }
  fn copy_tree(source: &Path, target: &Path) -> Result<()> {
      fs::create_dir(target)?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:51:
+Diff in /redacted/host-path-00019796
      for entry in fs::read_dir(source)? {
          let entry = entry?;
          let kind = entry.file_type()?;
@@ -1797,7 +1797,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      }
      Ok(())
  }
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:60:
+Diff in /redacted/host-path-00019797
  fn write_new(path: &Path, value: &impl Serialize) -> Result<()> {
 -    let mut file = fs::OpenOptions::new().write(true).create_new(true).open(path)?;
 -    serde_json::to_writer_pretty(&mut file,value)?;
@@ -1809,7 +1809,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      file.write_all(b"\n")?;
      file.sync_all()?;
      Ok(())
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:69:
+Diff in /redacted/host-path-00019798
  /// after native activation succeeds; process exit releases the real owner lock.
  pub fn crash_child(plan_path: &Path) -> Result<()> {
      let plan: CrashPlan = serde_json::from_slice(&fs::read(plan_path)?)?;
@@ -1841,7 +1841,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      std::io::stdout().flush()?;
      std::process::exit(CRASH_EXIT)
  }
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:91:
+Diff in /redacted/host-path-00019800
      let genesis = settings.genesis();
      let transaction = signed_transfer(&settings)?;
      let transaction_id = hash(b"tx-id", &[&transaction]);
@@ -1852,7 +1852,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      let mut alice_packets = Vec::new();
      let mut tip = genesis;
      for height in 1..=7 {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:99:
+Diff in /redacted/host-path-00019801
 -        let packet = make(&mut alice,tip,height*10+1,0,if height==1 { vec![transaction.clone()] } else { vec![] })?;
 -        tip = alice.admit(&packet,NOW)?;
 -        alice.activate_observed(tip,NOW)?;
@@ -1872,7 +1872,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          alice_packets.push(packet);
      }
      let target_block = alice_packets[0].id()?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:105:
+Diff in /redacted/host-path-00019784
      let a7 = tip;
 -    let confirmation = alice.confirmation(transaction_id,target_block,NOW)?;
 -    if !confirmation.confirmed { return Err("JOURNAL_TEST_SIX_SUCCESSORS".into()); }
@@ -1883,7 +1883,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      let before_hidden = serde_json::to_value(alice.observe(NOW)?)?;
      let mut bob_packets = Vec::new();
      tip = genesis;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:111:
+Diff in /redacted/host-path-00019785
      for height in 1..=8 {
 -        let packet = make(&mut bob,tip,height*10+2,2,vec![])?;
 -        tip = bob.admit(&packet,NOW)?;
@@ -1894,7 +1894,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          bob_packets.push(packet);
      }
      let b8 = tip;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:121:
+Diff in /redacted/host-path-00019786
      }
      // A complete actual producer output is retained while still unadmitted,
      // then imported after the original owner is dropped and reopened.
@@ -1968,7 +1968,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      let deferred = serde_json::to_value(alice.observe(NOW)?)?;
      let mature = serde_json::to_value(alice.observe(FUTURE)?)?;
      let alice_status = alice.status()?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:158:
+Diff in /redacted/host-path-00019787
  
      // The crash receiver opens with only A1..A7, so original Node::recover
      // cannot preselect B8 before the specific activation under observation.
@@ -2032,7 +2032,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      }
      let child_stdout = String::from_utf8_lossy(&output.stdout).into_owned();
      if !child_stdout.contains("\"native_activation_returned_success\":true") {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:185:
+Diff in /redacted/host-path-00019788
          return Err("JOURNAL_TEST_CHILD_NATIVE_RESULT".into());
      }
 -    let mut receiver = open(&root,"crash",Some(crash_before_pin))?;
@@ -2062,7 +2062,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
  
      // Preserve the newest real files, restore an actual earlier DB+sidecar
      // snapshot, and prove the saved external checkpoint refuses that prefix.
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:200:
+Diff in /redacted/host-path-00019789
 -    fs::rename(root.join("crash-store"),root.join("recovered-crash-store"))?;
 -    fs::rename(root.join("crash-journal"),root.join("recovered-crash-journal"))?;
 -    copy_tree(&root.join("old-crash-store"),&root.join("crash-store"))?;
@@ -2079,7 +2079,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      let stale_error = match stale {
          Ok(_) => return Err("JOURNAL_TEST_ROLLBACK_PIN_ACCEPTED".into()),
          Err(error) => error.to_string(),
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:208:
+Diff in /redacted/host-path-00019790
      };
 -    if stale_error != "OWNER_JOURNAL_CHECKPOINT" { return Err(format!("JOURNAL_TEST_WRONG_PIN_REFUSAL:{stale_error}").into()); }
 +    if stale_error != "OWNER_JOURNAL_CHECKPOINT" {
@@ -2097,7 +2097,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          return Err("JOURNAL_TEST_UNPINNED_ESCALATION".into());
      }
      let unpinned_checkpoint = unpinned.finish(NOW)?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:219:
+Diff in /redacted/host-path-00019791
      // A real producer finishes, its exact packet bytes reach the sidecar, but
      // the terminal record budget is exhausted. Reopen inventories the orphan
      // without pretending there was a complete production observation.
@@ -2154,7 +2154,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          return Err("JOURNAL_TEST_ORPHAN_LAUNDERED".into());
      }
      let orphan_checkpoint = orphan.finish(NOW)?;
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:266:
+Diff in /redacted/host-path-00019793
          "native_runtime_attested":false,"trusted_history_anchor":false,"world_coverage_attested":false,
          "fresh_resource_state_attested":false,"physical_clock_authenticated":false,
          "probabilistic_environment_bound":false,"six_successor_risk_qualified":false,"probability_bound":null});
@@ -2163,13 +2163,13 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      Ok(report)
  }
  fn crate_digest(bytes: &[u8]) -> String {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/../examples/support/native_journal_scenario.rs:273:
+Diff in /redacted/host-path-00019794
 -    use sha2::{Digest,Sha256};
 +    use sha2::{Digest, Sha256};
      hex::encode(Sha256::digest(bytes))
  }
  fn crash_before_pin_from_plan(path: &Path) -> Result<JournalCheckpoint> {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/native_owner_journal.rs:8:
+Diff in /redacted/host-path-00019849
  use std::path::Path;
  use std::process::Command;
  use trnm_crypto_primitives::pon_work;
@@ -2181,7 +2181,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
  use trnm_pon_node::{development_public, Node, Packet, Settings};
  use trnm_protocol::pon_wire::Hash;
  
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/native_owner_journal.rs:16:
+Diff in /redacted/host-path-00019841
 -fn settings() -> Settings { Settings::development(Some(1)).unwrap() }
 +fn settings() -> Settings {
 +    Settings::development(Some(1)).unwrap()
@@ -2231,7 +2231,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      hex::encode(Sha256::digest(raw))
  }
  fn assert_refused(root: &Path, options: NativeJournalOptions, expected: &str) {
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/native_owner_journal.rs:32:
+Diff in /redacted/host-path-00019844
 -    match JournaledNativeOwner::open(&root.join("store"),&root.join("journal"),settings(),options) {
 +    match JournaledNativeOwner::open(
 +        &root.join("store"),
@@ -2245,7 +2245,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      }
  }
  
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/native_owner_journal.rs:38:
+Diff in /redacted/host-path-00019845
  #[test]
  fn actual_legacy_and_authenticated_restart_preserve_unadmitted_output_identity() {
 -    for backend in [JournalBackend::Legacy,JournalBackend::AuthenticatedV1] {
@@ -2261,7 +2261,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          let packet = make(&mut owner);
          let block = hex::encode(packet.id().unwrap());
          let before = owner.status().unwrap();
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/native_owner_journal.rs:47:
+Diff in /redacted/host-path-00019846
 -        assert_eq!(before["registry"][&block]["first_seen_epoch"],1);
 -        assert_eq!(before["registry"][&block]["native_relation_rechecked_by_census"],false);
 +        assert_eq!(before["registry"][&block]["first_seen_epoch"], 1);
@@ -2314,7 +2314,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
          owner.finish(100).unwrap();
      }
  }
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/native_owner_journal.rs:67:
+Diff in /redacted/host-path-00019847
  fn actual_two_branch_process_cut_recovery_and_saved_checkpoint_rollback() {
      let temporary = tempfile::tempdir().unwrap();
      let executable = std::env::current_exe().unwrap();
@@ -2383,7 +2383,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
  }
  
  #[test]
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/native_owner_journal.rs:86:
+Diff in /redacted/host-path-00019848
  #[ignore = "owned subprocess helper, actually executed by the process-cut test"]
  fn native_journal_process_child() {
 -    let plan = std::env::var_os("NATIVE_JOURNAL_CHILD_PLAN").expect("explicit parent plan required");
@@ -2392,7 +2392,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      scenario::crash_child(Path::new(&plan)).unwrap();
      panic!("the native commit cut must terminate this child");
  }
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/native_owner_journal.rs:93:
+Diff in /redacted/host-path-00019850
  #[test]
  fn dropped_pending_native_activation_blocks_reuse_and_remains_unresolved_after_reopen() {
      let root = tempfile::tempdir().unwrap();
@@ -2441,7 +2441,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      owner.finish(100).unwrap();
  }
  
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/native_owner_journal.rs:114:
+Diff in /redacted/host-path-00019835
  #[test]
  fn torn_tail_is_preserved_and_refused_before_reopening_native_store() {
      let root = tempfile::tempdir().unwrap();
@@ -2469,7 +2469,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
  }
  
  #[test]
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/native_owner_journal.rs:126:
+Diff in /redacted/host-path-00019836
  fn wrong_prior_checkpoint_refuses_without_appending_an_open_intent() {
      let root = tempfile::tempdir().unwrap();
 -    let mut pin = open(root.path(),NativeJournalOptions::default()).finish(100).unwrap();
@@ -2479,7 +2479,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      pin.record_hash = "ff".repeat(32);
      let path = root.path().join("journal/journal.pnoj1");
      let before = fs::read(&path).unwrap();
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/native_owner_journal.rs:132:
+Diff in /redacted/host-path-00019837
 -    assert_refused(root.path(),NativeJournalOptions { expected_checkpoint:Some(pin),..NativeJournalOptions::default() },"OWNER_JOURNAL_CHECKPOINT");
 -    assert_eq!(fs::read(path).unwrap(),before);
 +    assert_refused(
@@ -2494,7 +2494,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
  }
  
  #[test]
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/native_owner_journal.rs:137:
+Diff in /redacted/host-path-00019838
  fn sidecar_lock_is_exclusive_and_new_namespace_never_claims_fresh_resources() {
      let root = tempfile::tempdir().unwrap();
 -    let owner = open(root.path(),NativeJournalOptions::default());
@@ -2524,7 +2524,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      owner.finish(100).unwrap();
  }
  
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/native_owner_journal.rs:150:
+Diff in /redacted/host-path-00019839
  #[test]
  fn referenced_packet_corruption_is_refused_and_never_overwritten_on_resume() {
      let root = tempfile::tempdir().unwrap();
@@ -2557,7 +2557,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
  }
  
  #[test]
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/native_owner_journal.rs:166:
+Diff in /redacted/host-path-00019840
  fn terminal_budget_failure_preserves_real_native_effect_and_unresolved_debt() {
      let root = tempfile::tempdir().unwrap();
 -    let mut owner = open(root.path(),NativeJournalOptions { maximum_records:8,..NativeJournalOptions::default() });
@@ -2602,7 +2602,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      owner.finish(100).unwrap();
  }
  
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/native_owner_journal.rs:186:
+Diff in /redacted/host-path-00019842
      let root = tempfile::tempdir().unwrap();
      let producer = tempfile::tempdir().unwrap();
      let packet = external_packet(producer.path());
@@ -2633,7 +2633,7 @@ Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillio
      owner.finish(100).unwrap();
  }
  
-Diff in /home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/trillionnium/crates/trnm-pon-node/tests/native_owner_journal.rs:201:
+Diff in /redacted/host-path-00019843
      let packet = external_packet(producer.path());
      let id: Hash = packet.id().unwrap();
      let mut invalid = packet.clone();

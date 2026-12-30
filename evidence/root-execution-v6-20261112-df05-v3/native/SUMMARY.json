@@ -26,7 +26,7 @@
     {
       "bytes": 196,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "/redacted/host-path-00002242",
         "-Vv"
       ],
       "cwd": "/data/chain-root-operation-owned-20261112-df05-v4",
@@ -47,7 +47,7 @@
     {
       "bytes": 36,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "-V"
       ],
       "cwd": "/data/chain-root-operation-owned-20261112-df05-v4",
@@ -68,7 +68,7 @@
     {
       "bytes": 795,
       "command": [
-        "/home/qian-qi/credit-envelope-f7e62-provider2/runner/trnm-pq-provider-3.5.9.5yXdk2mN/install/bin/openssl",
+        "/redacted/host-path-00009914",
         "version",
         "-a"
       ],
@@ -90,7 +90,7 @@
     {
       "bytes": 852801,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "metadata",
         "--locked",
         "--offline",
@@ -117,7 +117,7 @@
     {
       "bytes": 867837,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "metadata",
         "--locked",
         "--offline",
@@ -145,7 +145,7 @@
     {
       "bytes": 739395,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "metadata",
         "--locked",
         "--offline",
@@ -172,7 +172,7 @@
     {
       "bytes": 0,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "fmt",
         "--manifest-path",
         "trillionnium/Cargo.toml",
@@ -446,7 +446,7 @@
     {
       "bytes": 6561,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "clippy",
         "--locked",
         "--offline",

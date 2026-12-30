@@ -1,6 +1,6 @@
 {
   "command": [
-    "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "/redacted/host-path-00002239",
     "metadata",
     "--locked",
     "--offline",
@@ -10,7 +10,7 @@
     "--format-version",
     "1"
   ],
-  "cwd": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/chain-source-bounded",
+  "cwd": "/redacted/host-path-00031743",
   "elapsed_seconds": 1.0485312938690186,
   "exit_code": 0,
   "inventory": {
@@ -32,7 +32,7 @@
   "original_recorder_modified": false,
   "parser_syntax_observation": {
     "bytes": 25955,
-    "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/recovery-evidence-tools/parse_complete_node_log_recovery_v1.py",
+    "path": "/redacted/host-path-00032576",
     "sha256": "d6878878e290fe414a2c208fb9f0300b59a4595572f187edf90f733b96770be0",
     "syntax_check": "AST only; parser not executed"
   },
@@ -46,29 +46,29 @@
   "run_inputs": {
     "environment": {
       "bytes": 1068,
-      "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/environment.json",
+      "path": "/redacted/host-path-00031547",
       "sha256": "8f1908b30b513bec120ab5e1e1ac83e4252846b12600897e93f6e68e5e279632"
     },
     "run_recorder": {
       "bytes": 7770,
-      "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/run_remote_node_gate.py",
+      "path": "/redacted/host-path-00032609",
       "sha256": "049c64cf32927bcd16a82059707a468c91d6fc9be7d7abc9047bb3efcd2d8123"
     },
     "source_before": {
       "bytes": 2320287,
-      "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/source-before.json",
+      "path": "/redacted/host-path-00031548",
       "sha256": "9c7791917a4721a2b7d70397a09109ac44dba4a9364e02813d41c0e30e83c9d6"
     },
     "started": {
       "bytes": 531,
-      "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/started.json",
+      "path": "/redacted/host-path-00031549",
       "sha256": "72a5e934d05847dbf4044c66fcfb9308d7fa72242fc7d0ba8e4c76cea8595c55"
     }
   },
   "schema": "pon-node-inventory-capture-recovery-v1",
   "script": {
     "bytes": 8631,
-    "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/recovery-evidence-tools/capture_node_inventory_recovery_v1.py",
+    "path": "/redacted/host-path-00032539",
     "sha256": "c63f7354113db269a031db1041ed12de034dc5b2cb45b00f0b66ef93d29dc6c3"
   },
   "source_after": {

@@ -44,7 +44,7 @@
     },
     "logs": {
       "job_id": "1a1c0ae2934-11c5a-18",
-      "stdout": "The bundle contains this ref:\ne4e4a8e049915ba09d9e97444b4709ce8769ce81 refs/heads/fix/chain-hepta-closure-candidate-20261109-481716\nThe bundle requires these 3 refs:\n0746a462e80067b78317597f2fa4bacf5e3db958 \ne2a02f9271b49f146e70806c8a66e161b5973971 \n44330b91eb552fd20ef6f2e69bf5e6f1e8f5c0b0 \nThe bundle uses this hash algorithm: sha1\n{\"argv\": [\"/usr/bin/git\", \"-C\", \"/Users/qianqi/chain-hepta-closure-481716/publish.git\", \"-c\", \"push.negotiate=true\", \"push\", \"origin\", \"e4e4a8e049915ba09d9e97444b4709ce8769ce81:refs/heads/fix/chain-hepta-closure-candidate-20261109-481716\"], \"exit\": 128, \"stderr\": \"fatal: unable to access 'https://github.com/TrillionniumFoundation/Trillionnium-Chain.git/': Failed to connect to github.com port 443 after 75003 ms: Couldn't connect to server\\n\", \"stdout\": \"\"}\n",
+      "stdout": "The bundle contains this ref:\ne4e4a8e049915ba09d9e97444b4709ce8769ce81 refs/heads/fix/chain-hepta-closure-candidate-20261109-481716\nThe bundle requires these 3 refs:\n0746a462e80067b78317597f2fa4bacf5e3db958 \ne2a02f9271b49f146e70806c8a66e161b5973971 \n44330b91eb552fd20ef6f2e69bf5e6f1e8f5c0b0 \nThe bundle uses this hash algorithm: sha1\n{\"argv\": [\"/usr/bin/git\", \"-C\", \"/redacted/host-path-00000038\", \"-c\", \"push.negotiate=true\", \"push\", \"origin\", \"e4e4a8e049915ba09d9e97444b4709ce8769ce81:refs/heads/fix/chain-hepta-closure-candidate-20261109-481716\"], \"exit\": 128, \"stderr\": \"fatal: unable to access 'https://github.com/TrillionniumFoundation/Trillionnium-Chain.git/': Failed to connect to github.com port 443 after 75003 ms: Couldn't connect to server\\n\", \"stdout\": \"\"}\n",
       "stderr": "",
       "stdout_eof": true,
       "stderr_eof": true
@@ -179,7 +179,7 @@
           "e4e4a8e049915ba09d9e97444b4709ce8769ce81:refs/heads/fix/chain-hepta-closure-candidate-20261109-481716"
         ],
         "created_unix_ms": 1794234742427,
-        "cwd": "/Users/qianqi/chain-hepta-closure-481716/publish.git",
+        "cwd": "/redacted/host-path-00000038",
         "env_keys": [
           "GIT_TERMINAL_PROMPT"
         ],
@@ -190,7 +190,7 @@
         "idempotency_key": "chain-hepta-closure-481716-source-publish-02",
         "launch_error": null,
         "launch_state": "launched",
-        "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a1c0b9769b-11c5a-3a",
+        "remote_job_dir": "/redacted/host-path-00000001",
         "request_digest": "2da00427a37163fd3878d2971b1f6b26d09aedb124b2de4cc2e620e5dc978306",
         "request_fingerprint": 3287632296272815000,
         "ssh_target": "hepta-mac-local",
@@ -352,7 +352,7 @@
           "-"
         ],
         "created_unix_ms": 1794235051752,
-        "cwd": "/Users/qianqi/chain-hepta-closure-481716/publish.git",
+        "cwd": "/redacted/host-path-00000038",
         "env_keys": [],
         "executable": "/usr/bin/python3",
         "execution_mode": "operator",
@@ -361,7 +361,7 @@
         "idempotency_key": "chain-hepta-closure-481716-draft-pr-create-01",
         "launch_error": null,
         "launch_state": "launched",
-        "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a1c0be2ee8-11c5a-4e",
+        "remote_job_dir": "/redacted/host-path-00000002",
         "request_digest": "3de624d540298b6ddf28f6b3f3a894ea17b85c40787f675e1a5af748918a5575",
         "request_fingerprint": 4460292979280153600,
         "ssh_target": "hepta-mac-local",
@@ -430,13 +430,13 @@
         "Converge fixed Chain/Hepta closure source and evidence contracts",
         "--draft",
         "--body-file",
-        "/Users/qianqi/chain-hepta-closure-481716/draft-pr-body-28698b40a554.md"
+        "/redacted/host-path-00000033"
       ],
       "exit_code": 0,
       "stdout": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/847\n",
       "stderr": "",
       "body_sha256": "28698b40a554d0b4b18c49a08eebd81d99c0f07bcd0aa639f31fa74e5341475d",
-      "body_file": "/Users/qianqi/chain-hepta-closure-481716/draft-pr-body-28698b40a554.md",
+      "body_file": "/redacted/host-path-00000033",
       "head_before_create": "e4e4a8e049915ba09d9e97444b4709ce8769ce81"
     }
   },

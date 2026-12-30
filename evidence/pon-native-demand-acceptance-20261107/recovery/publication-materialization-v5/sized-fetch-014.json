@@ -8,7 +8,7 @@
     "credential.helper=!/usr/bin/gh auth git-credential",
     "-c",
     "fetch.negotiationAlgorithm=noop",
-    "--git-dir=/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/chain.git",
+    "--git-dir=/redacted/host-path-00032232",
     "fetch",
     "--no-filter",
     "--no-tags",

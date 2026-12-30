@@ -1,7 +1,7 @@
 {
   "archive": {
     "bytes": 327328,
-    "path": "/home/qq/work/chain-cell-storage-convergence-preparations06-package-f2568-20261109/preparations06.tar.xz",
+    "path": "/redacted/host-path-00043244",
     "sha256": "56d2380b2618a4c20af146c6885f2a7d6592ba4b457878ac51afba09a25c09e1",
     "version": "66306:46268858:327328:1794210233599071075:1794210233599071075"
   },
@@ -14,47 +14,47 @@
     {
       "bytes": 0,
       "reason": "Private or binary owner/catalog/arena/database/lock object; only original public JSON/logs from this execution are included.",
-      "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/consumer.sqlite-writer-lock-v4"
+      "source_path": "/redacted/host-path-00042924"
     },
     {
       "bytes": 44,
       "reason": "Private or binary owner/catalog/arena/database/lock object; only original public JSON/logs from this execution are included.",
-      "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/independent-catalog-anchor.cva3"
+      "source_path": "/redacted/host-path-00042925"
     },
     {
       "bytes": 3573,
       "reason": "Private or binary owner/catalog/arena/database/lock object; only original public JSON/logs from this execution are included.",
-      "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/owner-authorization.cpv4"
+      "source_path": "/redacted/host-path-00042931"
     },
     {
       "bytes": 24479,
       "reason": "Private or binary owner/catalog/arena/database/lock object; only original public JSON/logs from this execution are included.",
-      "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/owner-content.tcv2"
+      "source_path": "/redacted/host-path-00042932"
     },
     {
       "bytes": 537,
       "reason": "Private or binary owner/catalog/arena/database/lock object; only original public JSON/logs from this execution are included.",
-      "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/owner-handoff.chb1"
+      "source_path": "/redacted/host-path-00042933"
     },
     {
       "bytes": 0,
       "reason": "Private or binary owner/catalog/arena/database/lock object; only original public JSON/logs from this execution are included.",
-      "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/publisher.sqlite-writer-lock-v4"
+      "source_path": "/redacted/host-path-00042934"
     },
     {
       "bytes": 81920,
       "reason": "Private or binary owner/catalog/arena/database/lock object; only original public JSON/logs from this execution are included.",
-      "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/retained/versions.sqlite"
+      "source_path": "/redacted/host-path-00042937"
     },
     {
       "bytes": 536870912,
       "reason": "Private or binary owner/catalog/arena/database/lock object; only original public JSON/logs from this execution are included.",
-      "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/retained/objects/payload.arena"
+      "source_path": "/redacted/host-path-00042935"
     },
     {
       "bytes": 45056,
       "reason": "Private or binary owner/catalog/arena/database/lock object; only original public JSON/logs from this execution are included.",
-      "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/retained/objects/retention.sqlite"
+      "source_path": "/redacted/host-path-00042936"
     }
   ],
   "excluded_scope": [
@@ -110,7 +110,7 @@
       "path": "committed-release03/build-sealed-research-example.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-committed-release03/build-sealed-research-example.stderr",
+        "source_path": "/redacted/host-path-00042534",
         "version_after": "66306:52470654:3011:1794209573389681971:1794209573389681971",
         "version_before": "66306:52470654:3011:1794209573389681971:1794209573389681971"
       },
@@ -122,7 +122,7 @@
       "path": "committed-release03/build-sealed-research-example.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-committed-release03/build-sealed-research-example.stdout",
+        "source_path": "/redacted/host-path-00042535",
         "version_after": "66306:52470652:0:1794209525463425633:1794209525463425633",
         "version_before": "66306:52470652:0:1794209525463425633:1794209525463425633"
       },
@@ -134,7 +134,7 @@
       "path": "committed-release03/source-after.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-committed-release03/source-after.json",
+        "source_path": "/redacted/host-path-00042536",
         "version_after": "66306:52470653:387930:1794209573499430309:1794209573499430309",
         "version_before": "66306:52470653:387930:1794209573499430309:1794209573499430309"
       },
@@ -146,7 +146,7 @@
       "path": "committed-release03/source-before.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-committed-release03/source-before.json",
+        "source_path": "/redacted/host-path-00042537",
         "version_after": "66306:52470649:387930:1794209525463180202:1794209525463180202",
         "version_before": "66306:52470649:387930:1794209525463180202:1794209525463180202"
       },
@@ -158,7 +158,7 @@
       "path": "committed-release03/summary.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-committed-release03/summary.json",
+        "source_path": "/redacted/host-path-00042538",
         "version_after": "66306:52470803:22071:1794209573569085845:1794209573569085845",
         "version_before": "66306:52470803:22071:1794209573569085845:1794209573569085845"
       },
@@ -170,7 +170,7 @@
       "path": "isolated-checkout05/old-before-branch.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout05/old-before-branch.stderr",
+        "source_path": "/redacted/host-path-00042964",
         "version_after": "66306:52863623:0:1794209272276940914:1794209272276940914",
         "version_before": "66306:52863623:0:1794209272276940914:1794209272276940914"
       },
@@ -182,7 +182,7 @@
       "path": "isolated-checkout05/old-before-branch.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout05/old-before-branch.stdout",
+        "source_path": "/redacted/host-path-00042965",
         "version_after": "66306:52863622:50:1794209272276940914:1794209272276940914",
         "version_before": "66306:52863622:50:1794209272276940914:1794209272276940914"
       },
@@ -194,7 +194,7 @@
       "path": "isolated-checkout05/old-before-head.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout05/old-before-head.stderr",
+        "source_path": "/redacted/host-path-00042966",
         "version_after": "66306:52863619:0:1794209272274816098:1794209272274816098",
         "version_before": "66306:52863619:0:1794209272274816098:1794209272274816098"
       },
@@ -206,7 +206,7 @@
       "path": "isolated-checkout05/old-before-head.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout05/old-before-head.stdout",
+        "source_path": "/redacted/host-path-00042967",
         "version_after": "66306:52863618:41:1794209272274816098:1794209272274816098",
         "version_before": "66306:52863618:41:1794209272274816098:1794209272274816098"
       },
@@ -218,7 +218,7 @@
       "path": "isolated-checkout05/old-before-stash.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout05/old-before-stash.stderr",
+        "source_path": "/redacted/host-path-00042968",
         "version_after": "66306:52863627:0:1794209272281972338:1794209272281972338",
         "version_before": "66306:52863627:0:1794209272281972338:1794209272281972338"
       },
@@ -230,7 +230,7 @@
       "path": "isolated-checkout05/old-before-stash.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout05/old-before-stash.stdout",
+        "source_path": "/redacted/host-path-00042969",
         "version_after": "66306:52863626:41:1794209272281972338:1794209272281972338",
         "version_before": "66306:52863626:41:1794209272281972338:1794209272281972338"
       },
@@ -242,7 +242,7 @@
       "path": "isolated-checkout05/old-before-status.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout05/old-before-status.stderr",
+        "source_path": "/redacted/host-path-00042970",
         "version_after": "66306:52863625:0:1794209272280988348:1794209272280988348",
         "version_before": "66306:52863625:0:1794209272280988348:1794209272280988348"
       },
@@ -254,7 +254,7 @@
       "path": "isolated-checkout05/old-before-status.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout05/old-before-status.stdout",
+        "source_path": "/redacted/host-path-00042971",
         "version_after": "66306:52863624:0:1794209272280988348:1794209272280988348",
         "version_before": "66306:52863624:0:1794209272280988348:1794209272280988348"
       },
@@ -266,7 +266,7 @@
       "path": "isolated-checkout05/old-before-tree.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout05/old-before-tree.stderr",
+        "source_path": "/redacted/host-path-00042972",
         "version_after": "66306:52863621:0:1794209272276127243:1794209272276127243",
         "version_before": "66306:52863621:0:1794209272276127243:1794209272276127243"
       },
@@ -278,7 +278,7 @@
       "path": "isolated-checkout05/old-before-tree.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout05/old-before-tree.stdout",
+        "source_path": "/redacted/host-path-00042973",
         "version_after": "66306:52863620:41:1794209272276127243:1794209272276127243",
         "version_before": "66306:52863620:41:1794209272276127243:1794209272276127243"
       },
@@ -290,7 +290,7 @@
       "path": "isolated-checkout05/summary.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout05/summary.json",
+        "source_path": "/redacted/host-path-00042974",
         "version_after": "66306:52863628:2035:1794209272282118883:1794209272282118883",
         "version_before": "66306:52863628:2035:1794209272282118883:1794209272282118883"
       },
@@ -302,7 +302,7 @@
       "path": "isolated-checkout06/ancestor.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/ancestor.stderr",
+        "source_path": "/redacted/host-path-00042975",
         "version_after": "66306:52864089:0:1794209427270283724:1794209427270283724",
         "version_before": "66306:52864089:0:1794209427270283724:1794209427270283724"
       },
@@ -314,7 +314,7 @@
       "path": "isolated-checkout06/ancestor.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/ancestor.stdout",
+        "source_path": "/redacted/host-path-00042976",
         "version_after": "66306:52864088:0:1794209427270283724:1794209427270283724",
         "version_before": "66306:52864088:0:1794209427270283724:1794209427270283724"
       },
@@ -326,7 +326,7 @@
       "path": "isolated-checkout06/canonical-origin.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/canonical-origin.stderr",
+        "source_path": "/redacted/host-path-00042977",
         "version_after": "66306:52863684:0:1794209415067872032:1794209415067872032",
         "version_before": "66306:52863684:0:1794209415067872032:1794209415067872032"
       },
@@ -338,7 +338,7 @@
       "path": "isolated-checkout06/canonical-origin.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/canonical-origin.stdout",
+        "source_path": "/redacted/host-path-00042978",
         "version_after": "66306:52863668:0:1794209415067872032:1794209415067872032",
         "version_before": "66306:52863668:0:1794209415067872032:1794209415067872032"
       },
@@ -350,7 +350,7 @@
       "path": "isolated-checkout06/checkout-original.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/checkout-original.stderr",
+        "source_path": "/redacted/host-path-00042979",
         "version_after": "66306:52864076:63:1794209420806245640:1794209420806245640",
         "version_before": "66306:52864076:63:1794209420806245640:1794209420806245640"
       },
@@ -362,7 +362,7 @@
       "path": "isolated-checkout06/checkout-original.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/checkout-original.stdout",
+        "source_path": "/redacted/host-path-00042980",
         "version_after": "66306:52863674:91:1794209420806198481:1794209420806198481",
         "version_before": "66306:52863674:91:1794209420806198481:1794209420806198481"
       },
@@ -374,7 +374,7 @@
       "path": "isolated-checkout06/clean-after.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/clean-after.stderr",
+        "source_path": "/redacted/host-path-00042981",
         "version_after": "66306:52864100:0:1794209427476275765:1794209427476275765",
         "version_before": "66306:52864100:0:1794209427476275765:1794209427476275765"
       },
@@ -386,7 +386,7 @@
       "path": "isolated-checkout06/clean-after.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/clean-after.stdout",
+        "source_path": "/redacted/host-path-00042982",
         "version_after": "66306:52864091:0:1794209427476275765:1794209427476275765",
         "version_before": "66306:52864091:0:1794209427476275765:1794209427476275765"
       },
@@ -398,7 +398,7 @@
       "path": "isolated-checkout06/clean-initial.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/clean-initial.stderr",
+        "source_path": "/redacted/host-path-00042983",
         "version_after": "66306:52864082:0:1794209420963527541:1794209420963527541",
         "version_before": "66306:52864082:0:1794209420963527541:1794209420963527541"
       },
@@ -410,7 +410,7 @@
       "path": "isolated-checkout06/clean-initial.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/clean-initial.stdout",
+        "source_path": "/redacted/host-path-00042984",
         "version_after": "66306:52863685:0:1794209420963527541:1794209420963527541",
         "version_before": "66306:52863685:0:1794209420963527541:1794209420963527541"
       },
@@ -422,7 +422,7 @@
       "path": "isolated-checkout06/clone.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/clone.stderr",
+        "source_path": "/redacted/host-path-00042985",
         "version_after": "66306:52863664:87:1794209415067872032:1794209415067872032",
         "version_before": "66306:52863664:87:1794209415067872032:1794209415067872032"
       },
@@ -434,7 +434,7 @@
       "path": "isolated-checkout06/clone.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/clone.stdout",
+        "source_path": "/redacted/host-path-00042986",
         "version_after": "66306:52863661:0:1794209415066755676:1794209415066755676",
         "version_before": "66306:52863661:0:1794209415066755676:1794209415066755676"
       },
@@ -446,7 +446,7 @@
       "path": "isolated-checkout06/fast-forward.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/fast-forward.stderr",
+        "source_path": "/redacted/host-path-00042987",
         "version_after": "66306:52864081:0:1794209427408113395:1794209427408113395",
         "version_before": "66306:52864081:0:1794209427408113395:1794209427408113395"
       },
@@ -458,7 +458,7 @@
       "path": "isolated-checkout06/fast-forward.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/fast-forward.stdout",
+        "source_path": "/redacted/host-path-00042988",
         "version_after": "66306:52863677:2465:1794209427408113395:1794209427408113395",
         "version_before": "66306:52863677:2465:1794209427408113395:1794209427408113395"
       },
@@ -470,7 +470,7 @@
       "path": "isolated-checkout06/fetch.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/fetch.stderr",
+        "source_path": "/redacted/host-path-00042989",
         "version_after": "66306:52864085:290:1794209427268640961:1794209427268640961",
         "version_before": "66306:52864085:290:1794209427268640961:1794209427268640961"
       },
@@ -482,7 +482,7 @@
       "path": "isolated-checkout06/fetch.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/fetch.stdout",
+        "source_path": "/redacted/host-path-00042990",
         "version_after": "66306:52864084:0:1794209427267283840:1794209427267283840",
         "version_before": "66306:52864084:0:1794209427267283840:1794209427267283840"
       },
@@ -494,7 +494,7 @@
       "path": "isolated-checkout06/fetched.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/fetched.stderr",
+        "source_path": "/redacted/host-path-00042991",
         "version_after": "66306:52864087:0:1794209427269636104:1794209427269636104",
         "version_before": "66306:52864087:0:1794209427269636104:1794209427269636104"
       },
@@ -506,7 +506,7 @@
       "path": "isolated-checkout06/fetched.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/fetched.stdout",
+        "source_path": "/redacted/host-path-00042992",
         "version_after": "66306:52864086:41:1794209427269636104:1794209427269636104",
         "version_before": "66306:52864086:41:1794209427269636104:1794209427269636104"
       },
@@ -518,7 +518,7 @@
       "path": "isolated-checkout06/head-after.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/head-after.stderr",
+        "source_path": "/redacted/host-path-00042993",
         "version_after": "66306:52864096:0:1794209427436492067:1794209427436492067",
         "version_before": "66306:52864096:0:1794209427436492067:1794209427436492067"
       },
@@ -530,7 +530,7 @@
       "path": "isolated-checkout06/head-after.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/head-after.stdout",
+        "source_path": "/redacted/host-path-00042994",
         "version_after": "66306:52864095:41:1794209427436492067:1794209427436492067",
         "version_before": "66306:52864095:41:1794209427436492067:1794209427436492067"
       },
@@ -542,7 +542,7 @@
       "path": "isolated-checkout06/head-initial.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/head-initial.stderr",
+        "source_path": "/redacted/host-path-00042995",
         "version_after": "66306:52864080:0:1794209420834872852:1794209420834872852",
         "version_before": "66306:52864080:0:1794209420834872852:1794209420834872852"
       },
@@ -554,7 +554,7 @@
       "path": "isolated-checkout06/head-initial.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/head-initial.stdout",
+        "source_path": "/redacted/host-path-00042996",
         "version_after": "66306:52864079:41:1794209420834872852:1794209420834872852",
         "version_before": "66306:52864079:41:1794209420834872852:1794209420834872852"
       },
@@ -566,7 +566,7 @@
       "path": "isolated-checkout06/index-flags.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/index-flags.stderr",
+        "source_path": "/redacted/host-path-00042997",
         "version_after": "66306:52864102:0:1794209427483306989:1794209427483306989",
         "version_before": "66306:52864102:0:1794209427483306989:1794209427483306989"
       },
@@ -578,7 +578,7 @@
       "path": "isolated-checkout06/index-flags.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/index-flags.stdout",
+        "source_path": "/redacted/host-path-00042998",
         "version_after": "66306:52864101:2683980:1794209427483306989:1794209427483306989",
         "version_before": "66306:52864101:2683980:1794209427483306989:1794209427483306989"
       },
@@ -590,7 +590,7 @@
       "path": "isolated-checkout06/old-after-branch.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-after-branch.stderr",
+        "source_path": "/redacted/host-path-00042999",
         "version_after": "66306:52864108:0:1794209427493292940:1794209427493292940",
         "version_before": "66306:52864108:0:1794209427493292940:1794209427493292940"
       },
@@ -602,7 +602,7 @@
       "path": "isolated-checkout06/old-after-branch.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-after-branch.stdout",
+        "source_path": "/redacted/host-path-00043000",
         "version_after": "66306:52864107:50:1794209427493292940:1794209427493292940",
         "version_before": "66306:52864107:50:1794209427493292940:1794209427493292940"
       },
@@ -614,7 +614,7 @@
       "path": "isolated-checkout06/old-after-head.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-after-head.stderr",
+        "source_path": "/redacted/host-path-00043001",
         "version_after": "66306:52864104:0:1794209427490537235:1794209427490537235",
         "version_before": "66306:52864104:0:1794209427490537235:1794209427490537235"
       },
@@ -626,7 +626,7 @@
       "path": "isolated-checkout06/old-after-head.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-after-head.stdout",
+        "source_path": "/redacted/host-path-00043002",
         "version_after": "66306:52864103:41:1794209427490537235:1794209427490537235",
         "version_before": "66306:52864103:41:1794209427490537235:1794209427490537235"
       },
@@ -638,7 +638,7 @@
       "path": "isolated-checkout06/old-after-stash.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-after-stash.stderr",
+        "source_path": "/redacted/host-path-00043003",
         "version_after": "66306:52864112:0:1794209427498799161:1794209427498799161",
         "version_before": "66306:52864112:0:1794209427498799161:1794209427498799161"
       },
@@ -650,7 +650,7 @@
       "path": "isolated-checkout06/old-after-stash.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-after-stash.stdout",
+        "source_path": "/redacted/host-path-00043004",
         "version_after": "66306:52864111:41:1794209427498799161:1794209427498799161",
         "version_before": "66306:52864111:41:1794209427498799161:1794209427498799161"
       },
@@ -662,7 +662,7 @@
       "path": "isolated-checkout06/old-after-status.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-after-status.stderr",
+        "source_path": "/redacted/host-path-00043005",
         "version_after": "66306:52864110:0:1794209427496274992:1794209427496274992",
         "version_before": "66306:52864110:0:1794209427496274992:1794209427496274992"
       },
@@ -674,7 +674,7 @@
       "path": "isolated-checkout06/old-after-status.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-after-status.stdout",
+        "source_path": "/redacted/host-path-00043006",
         "version_after": "66306:52864109:0:1794209427496274992:1794209427496274992",
         "version_before": "66306:52864109:0:1794209427496274992:1794209427496274992"
       },
@@ -686,7 +686,7 @@
       "path": "isolated-checkout06/old-after-tree.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-after-tree.stderr",
+        "source_path": "/redacted/host-path-00043007",
         "version_after": "66306:52864106:0:1794209427492063637:1794209427492063637",
         "version_before": "66306:52864106:0:1794209427492063637:1794209427492063637"
       },
@@ -698,7 +698,7 @@
       "path": "isolated-checkout06/old-after-tree.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-after-tree.stdout",
+        "source_path": "/redacted/host-path-00043008",
         "version_after": "66306:52864105:41:1794209427492063637:1794209427492063637",
         "version_before": "66306:52864105:41:1794209427492063637:1794209427492063637"
       },
@@ -710,7 +710,7 @@
       "path": "isolated-checkout06/old-before-branch.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-before-branch.stderr",
+        "source_path": "/redacted/host-path-00043009",
         "version_after": "66306:52863635:0:1794209400704720120:1794209400704720120",
         "version_before": "66306:52863635:0:1794209400704720120:1794209400704720120"
       },
@@ -722,7 +722,7 @@
       "path": "isolated-checkout06/old-before-branch.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-before-branch.stdout",
+        "source_path": "/redacted/host-path-00043010",
         "version_after": "66306:52863634:50:1794209400704720120:1794209400704720120",
         "version_before": "66306:52863634:50:1794209400704720120:1794209400704720120"
       },
@@ -734,7 +734,7 @@
       "path": "isolated-checkout06/old-before-head.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-before-head.stderr",
+        "source_path": "/redacted/host-path-00043011",
         "version_after": "66306:52863631:0:1794209400703339633:1794209400703339633",
         "version_before": "66306:52863631:0:1794209400703339633:1794209400703339633"
       },
@@ -746,7 +746,7 @@
       "path": "isolated-checkout06/old-before-head.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-before-head.stdout",
+        "source_path": "/redacted/host-path-00043012",
         "version_after": "66306:52863630:41:1794209400703339633:1794209400703339633",
         "version_before": "66306:52863630:41:1794209400703339633:1794209400703339633"
       },
@@ -758,7 +758,7 @@
       "path": "isolated-checkout06/old-before-stash.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-before-stash.stderr",
+        "source_path": "/redacted/host-path-00043013",
         "version_after": "66306:52863639:0:1794209400710316387:1794209400710316387",
         "version_before": "66306:52863639:0:1794209400710316387:1794209400710316387"
       },
@@ -770,7 +770,7 @@
       "path": "isolated-checkout06/old-before-stash.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-before-stash.stdout",
+        "source_path": "/redacted/host-path-00043014",
         "version_after": "66306:52863638:41:1794209400710316387:1794209400710316387",
         "version_before": "66306:52863638:41:1794209400710316387:1794209400710316387"
       },
@@ -782,7 +782,7 @@
       "path": "isolated-checkout06/old-before-status.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-before-status.stderr",
+        "source_path": "/redacted/host-path-00043015",
         "version_after": "66306:52863637:0:1794209400708311867:1794209400708311867",
         "version_before": "66306:52863637:0:1794209400708311867:1794209400708311867"
       },
@@ -794,7 +794,7 @@
       "path": "isolated-checkout06/old-before-status.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-before-status.stdout",
+        "source_path": "/redacted/host-path-00043016",
         "version_after": "66306:52863636:0:1794209400708311867:1794209400708311867",
         "version_before": "66306:52863636:0:1794209400708311867:1794209400708311867"
       },
@@ -806,7 +806,7 @@
       "path": "isolated-checkout06/old-before-tree.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-before-tree.stderr",
+        "source_path": "/redacted/host-path-00043017",
         "version_after": "66306:52863633:0:1794209400704153942:1794209400704153942",
         "version_before": "66306:52863633:0:1794209400704153942:1794209400704153942"
       },
@@ -818,7 +818,7 @@
       "path": "isolated-checkout06/old-before-tree.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/old-before-tree.stdout",
+        "source_path": "/redacted/host-path-00043018",
         "version_after": "66306:52863632:41:1794209400704153942:1794209400704153942",
         "version_before": "66306:52863632:41:1794209400704153942:1794209400704153942"
       },
@@ -830,7 +830,7 @@
       "path": "isolated-checkout06/preflight-after.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/preflight-after.stderr",
+        "source_path": "/redacted/host-path-00043019",
         "version_after": "66306:52864094:0:1794209427434883448:1794209427434883448",
         "version_before": "66306:52864094:0:1794209427434883448:1794209427434883448"
       },
@@ -842,7 +842,7 @@
       "path": "isolated-checkout06/preflight-after.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/preflight-after.stdout",
+        "source_path": "/redacted/host-path-00043020",
         "version_after": "66306:52864093:180:1794209427434883448:1794209427434883448",
         "version_before": "66306:52864093:180:1794209427434883448:1794209427434883448"
       },
@@ -854,7 +854,7 @@
       "path": "isolated-checkout06/preflight-before-fetch.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/preflight-before-fetch.stderr",
+        "source_path": "/redacted/host-path-00043021",
         "version_after": "66306:52864078:0:1794209420833039041:1794209420833039041",
         "version_before": "66306:52864078:0:1794209420833039041:1794209420833039041"
       },
@@ -866,7 +866,7 @@
       "path": "isolated-checkout06/preflight-before-fetch.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/preflight-before-fetch.stdout",
+        "source_path": "/redacted/host-path-00043022",
         "version_after": "66306:52864077:180:1794209420833039041:1794209420833039041",
         "version_before": "66306:52864077:180:1794209420833039041:1794209420833039041"
       },
@@ -878,7 +878,7 @@
       "path": "isolated-checkout06/summary.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/summary.json",
+        "source_path": "/redacted/host-path-00043023",
         "version_after": "66306:52864114:12080:1794209427499672908:1794209427499672908",
         "version_before": "66306:52864114:12080:1794209427499672908:1794209427499672908"
       },
@@ -890,7 +890,7 @@
       "path": "isolated-checkout06/tree-after.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/tree-after.stderr",
+        "source_path": "/redacted/host-path-00043024",
         "version_after": "66306:52864098:0:1794209427437936642:1794209427437936642",
         "version_before": "66306:52864098:0:1794209427437936642:1794209427437936642"
       },
@@ -902,7 +902,7 @@
       "path": "isolated-checkout06/tree-after.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-isolated-checkout06/tree-after.stdout",
+        "source_path": "/redacted/host-path-00043025",
         "version_after": "66306:52864097:41:1794209427437936642:1794209427437936642",
         "version_before": "66306:52864097:41:1794209427437936642:1794209427437936642"
       },
@@ -914,7 +914,7 @@
       "path": "model-execution-observation-03/head-after.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/head-after.stderr",
+        "source_path": "/redacted/host-path-00042861",
         "version_after": "66306:87960992:0:1794209669059412956:1794209669059412956",
         "version_before": "66306:87960992:0:1794209669059412956:1794209669059412956"
       },
@@ -926,7 +926,7 @@
       "path": "model-execution-observation-03/head-after.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/head-after.stdout",
+        "source_path": "/redacted/host-path-00042862",
         "version_after": "66306:87960984:41:1794209669059412956:1794209669059412956",
         "version_before": "66306:87960984:41:1794209669059412956:1794209669059412956"
       },
@@ -938,7 +938,7 @@
       "path": "model-execution-observation-03/head.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/head.stderr",
+        "source_path": "/redacted/host-path-00042863",
         "version_after": "66306:87960947:0:1794209651312659076:1794209651312659076",
         "version_before": "66306:87960947:0:1794209651312659076:1794209651312659076"
       },
@@ -950,7 +950,7 @@
       "path": "model-execution-observation-03/head.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/head.stdout",
+        "source_path": "/redacted/host-path-00042864",
         "version_after": "66306:87960946:41:1794209651312659076:1794209651312659076",
         "version_before": "66306:87960946:41:1794209651312659076:1794209651312659076"
       },
@@ -962,7 +962,7 @@
       "path": "model-execution-observation-03/native.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/native.stderr",
+        "source_path": "/redacted/host-path-00042865",
         "version_after": "66306:87960956:0:1794209651407144157:1794209651407144157",
         "version_before": "66306:87960956:0:1794209651407144157:1794209651407144157"
       },
@@ -974,7 +974,7 @@
       "path": "model-execution-observation-03/native.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/native.stdout",
+        "source_path": "/redacted/host-path-00042866",
         "version_after": "66306:87960955:5212:1794209668958059869:1794209668958059869",
         "version_before": "66306:87960955:5212:1794209668958059869:1794209668958059869"
       },
@@ -986,7 +986,7 @@
       "path": "model-execution-observation-03/observation.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/observation.json",
+        "source_path": "/redacted/host-path-00042867",
         "version_after": "66306:87960995:2522:1794209669061008437:1794209669061008437",
         "version_before": "66306:87960995:2522:1794209669061008437:1794209669061008437"
       },
@@ -998,7 +998,7 @@
       "path": "model-execution-observation-03/preflight.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/preflight.stderr",
+        "source_path": "/redacted/host-path-00042868",
         "version_after": "66306:87960945:0:1794209651311663373:1794209651311663373",
         "version_before": "66306:87960945:0:1794209651311663373:1794209651311663373"
       },
@@ -1010,7 +1010,7 @@
       "path": "model-execution-observation-03/preflight.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/preflight.stdout",
+        "source_path": "/redacted/host-path-00042869",
         "version_after": "66306:87960944:180:1794209651311663373:1794209651311663373",
         "version_before": "66306:87960944:180:1794209651311663373:1794209651311663373"
       },
@@ -1022,7 +1022,7 @@
       "path": "model-execution-observation-03/source-after.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/source-after.json",
+        "source_path": "/redacted/host-path-00042870",
         "version_after": "66306:87960961:387930:1794209669018845910:1794209669018845910",
         "version_before": "66306:87960961:387930:1794209669018845910:1794209669018845910"
       },
@@ -1034,7 +1034,7 @@
       "path": "model-execution-observation-03/source-before.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/source-before.json",
+        "source_path": "/redacted/host-path-00042871",
         "version_after": "66306:87960952:387930:1794209651407009012:1794209651407009012",
         "version_before": "66306:87960952:387930:1794209651407009012:1794209651407009012"
       },
@@ -1046,7 +1046,7 @@
       "path": "model-execution-observation-03/source-inputs.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/source-inputs.json",
+        "source_path": "/redacted/host-path-00042872",
         "version_after": "66306:87960953:8149:1794209651407101629:1794209651407101629",
         "version_before": "66306:87960953:8149:1794209651407101629:1794209651407101629"
       },
@@ -1058,7 +1058,7 @@
       "path": "model-execution-observation-03/status-after.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/status-after.stderr",
+        "source_path": "/redacted/host-path-00042873",
         "version_after": "66306:87960967:0:1794209669058056093:1794209669058056093",
         "version_before": "66306:87960967:0:1794209669058056093:1794209669058056093"
       },
@@ -1070,7 +1070,7 @@
       "path": "model-execution-observation-03/status-after.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/status-after.stdout",
+        "source_path": "/redacted/host-path-00042874",
         "version_after": "66306:87960962:0:1794209669058056093:1794209669058056093",
         "version_before": "66306:87960962:0:1794209669058056093:1794209669058056093"
       },
@@ -1082,7 +1082,7 @@
       "path": "model-execution-observation-03/status-before.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/status-before.stderr",
+        "source_path": "/redacted/host-path-00042875",
         "version_after": "66306:87960951:0:1794209651342725367:1794209651342725367",
         "version_before": "66306:87960951:0:1794209651342725367:1794209651342725367"
       },
@@ -1094,7 +1094,7 @@
       "path": "model-execution-observation-03/status-before.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/status-before.stdout",
+        "source_path": "/redacted/host-path-00042876",
         "version_after": "66306:87960950:0:1794209651342725367:1794209651342725367",
         "version_before": "66306:87960950:0:1794209651342725367:1794209651342725367"
       },
@@ -1106,7 +1106,7 @@
       "path": "model-execution-observation-03/tree-after.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/tree-after.stderr",
+        "source_path": "/redacted/host-path-00042877",
         "version_after": "66306:87960994:0:1794209669060861252:1794209669060861252",
         "version_before": "66306:87960994:0:1794209669060861252:1794209669060861252"
       },
@@ -1118,7 +1118,7 @@
       "path": "model-execution-observation-03/tree-after.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/tree-after.stdout",
+        "source_path": "/redacted/host-path-00042878",
         "version_after": "66306:87960993:41:1794209669060861252:1794209669060861252",
         "version_before": "66306:87960993:41:1794209669060861252:1794209669060861252"
       },
@@ -1130,7 +1130,7 @@
       "path": "model-execution-observation-03/tree.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/tree.stderr",
+        "source_path": "/redacted/host-path-00042879",
         "version_after": "66306:87960949:0:1794209651313993786:1794209651313993786",
         "version_before": "66306:87960949:0:1794209651313993786:1794209651313993786"
       },
@@ -1142,7 +1142,7 @@
       "path": "model-execution-observation-03/tree.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/model-execution-observation-03/tree.stdout",
+        "source_path": "/redacted/host-path-00042880",
         "version_after": "66306:87960948:41:1794209651313993786:1794209651313993786",
         "version_before": "66306:87960948:41:1794209651313993786:1794209651313993786"
       },
@@ -1154,7 +1154,7 @@
       "path": "native-attempt-03/independent-execution-inputs.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/independent-execution-inputs.json",
+        "source_path": "/redacted/host-path-00042926",
         "version_after": "66306:87960970:3623:1794209656982512200:1794209656982512200",
         "version_before": "66306:87960970:3623:1794209656982512200:1794209656982512200"
       },
@@ -1166,7 +1166,7 @@
       "path": "native-attempt-03/native-result.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/native-result.json",
+        "source_path": "/redacted/host-path-00042927",
         "version_after": "66306:87960960:7635:1794209668956059944:1794209668956059944",
         "version_before": "66306:87960960:7635:1794209668956059944:1794209668956059944"
       },
@@ -1178,7 +1178,7 @@
       "path": "native-attempt-03/next-use-observations.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/next-use-observations.json",
+        "source_path": "/redacted/host-path-00042928",
         "version_after": "66306:87960989:2441:1794209668899871443:1794209668903061945",
         "version_before": "66306:87960989:2441:1794209668899871443:1794209668903061945"
       },
@@ -1190,7 +1190,7 @@
       "path": "native-attempt-03/next-use-result.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/next-use-result.json",
+        "source_path": "/redacted/host-path-00042929",
         "version_after": "66306:87960990:3535:1794209668903989440:1794209668904061907",
         "version_before": "66306:87960990:3535:1794209668903989440:1794209668904061907"
       },
@@ -1202,7 +1202,7 @@
       "path": "native-attempt-03/original-source-inputs.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/original-source-inputs.json",
+        "source_path": "/redacted/host-path-00042930",
         "version_after": "66306:87960958:8149:1794209651407722910:1794209651407722910",
         "version_before": "66306:87960958:8149:1794209651407722910:1794209651407722910"
       },
@@ -1214,7 +1214,7 @@
       "path": "native-attempt-03/supervisor.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/supervisor.stderr",
+        "source_path": "/redacted/host-path-00042938",
         "version_after": "66306:87960973:0:1794209656983512162:1794209656983512162",
         "version_before": "66306:87960973:0:1794209656983512162:1794209656983512162"
       },
@@ -1226,7 +1226,7 @@
       "path": "native-attempt-03/supervisor.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/supervisor.stdout",
+        "source_path": "/redacted/host-path-00042939",
         "version_after": "66306:87960971:0:1794209656983512162:1794209656983512162",
         "version_before": "66306:87960971:0:1794209656983512162:1794209656983512162"
       },
@@ -1238,7 +1238,7 @@
       "path": "native-attempt-03/worker/cost-events.jsonl",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/worker/cost-events.jsonl",
+        "source_path": "/redacted/host-path-00042940",
         "version_after": "66306:87960987:1428:1794209667763104985:1794209667763104985",
         "version_before": "66306:87960987:1428:1794209667763104985:1794209667763104985"
       },
@@ -1250,7 +1250,7 @@
       "path": "native-attempt-03/worker/process.log",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/worker/process.log",
+        "source_path": "/redacted/host-path-00042941",
         "version_after": "66306:87960986:0:1794209661003360280:1794209661003360280",
         "version_before": "66306:87960986:0:1794209661003360280:1794209661003360280"
       },
@@ -1262,7 +1262,7 @@
       "path": "native-attempt-03/worker/ready.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/worker/ready.json",
+        "source_path": "/redacted/host-path-00042942",
         "version_after": "66306:87960991:4247:1794209668141794939:1794209668145090563",
         "version_before": "66306:87960991:4247:1794209668141794939:1794209668145090563"
       },
@@ -1274,7 +1274,7 @@
       "path": "native-attempt-03/worker/supervisor.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-f2568-20261109-sealed-prep-01/native-attempt-03/worker/supervisor.json",
+        "source_path": "/redacted/host-path-00042943",
         "version_after": "66306:87960988:2835:1794209668899712579:1794209668899712579",
         "version_before": "66306:87960988:2835:1794209668899712579:1794209668899712579"
       },
@@ -1286,7 +1286,7 @@
       "path": "provenance/committed-model-attempt03-native02.py",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-committed-model-attempt03-native02.py",
+        "source_path": "/redacted/host-path-00042527",
         "version_after": "66306:46179435:5412:1794209409702933927:1794209409702963333",
         "version_before": "66306:46179435:5412:1794209409702933927:1794209409702963333"
       },
@@ -1298,7 +1298,7 @@
       "path": "provenance/committed-release-build03-native02.py",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-committed-release-build03-native02.py",
+        "source_path": "/redacted/host-path-00042528",
         "version_after": "66306:46179431:6232:1794209407625378661:1794209407626043778",
         "version_before": "66306:46179431:6232:1794209407625378661:1794209407626043778"
       },
@@ -1728,7 +1728,7 @@
       "path": "sync04/preflight.stderr",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-sync04/preflight.stderr",
+        "source_path": "/redacted/host-path-00043297",
         "version_after": "66306:52863615:62:1794208329217144601:1794208329217144601",
         "version_before": "66306:52863615:62:1794208329217144601:1794208329217144601"
       },
@@ -1740,7 +1740,7 @@
       "path": "sync04/preflight.stdout",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-sync04/preflight.stdout",
+        "source_path": "/redacted/host-path-00043298",
         "version_after": "66306:52863614:0:1794208329215319801:1794208329215319801",
         "version_before": "66306:52863614:0:1794208329215319801:1794208329215319801"
       },
@@ -1752,7 +1752,7 @@
       "path": "sync04/summary.json",
       "provenance": {
         "host": "ai395",
-        "source_path": "/home/qq/work/chain-cell-storage-convergence-sync04/summary.json",
+        "source_path": "/redacted/host-path-00043299",
         "version_after": "66306:52863616:260:1794208329217227398:1794208329217227398",
         "version_before": "66306:52863616:260:1794208329217227398:1794208329217227398"
       },
@@ -1865,7 +1865,7 @@
     "manifest_sha256": "e289ffc0e8919b95c9904181db93302be72cede2fa6424b5c467daad0932cc6d",
     "original_archive": "/workspace/scratch/f2568c76b48f/preparations06-roster17-transfer/transfer.tar.xz",
     "original_archive_version": "27:840825:39304:1794210022624324234:1794210022624324234",
-    "path": "/home/qq/work/chain-cell-storage-convergence-preparations06-roster17-transfer.tar.xz",
+    "path": "/redacted/host-path-00043245",
     "roots": [
       "/workspace/scratch/f2568c76b48f/python-roster17-preparation"
     ],

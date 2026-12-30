@@ -66,28 +66,28 @@
    Compiling once_cell v1.21.4
    Compiling itoa v1.0.18
    Compiling borsh-derive v1.8.0
-   Compiling trnm-protocol v0.1.0 (/home/qq/work/chain-cell-four-gates-20261111-2bfb/trillionnium/crates/trnm-protocol)
+   Compiling trnm-protocol v0.1.0 (/redacted/host-path-00040925)
    Compiling ml-dsa v0.1.1
    Compiling ed25519-dalek v2.2.0
    Compiling hashlink v0.11.1
    Compiling smallvec v1.15.1
    Compiling fallible-iterator v0.3.0
    Compiling fallible-streaming-iterator v0.1.9
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qq/work/chain-cell-four-gates-20261111-2bfb/trillionnium/crates/trnm-crypto-primitives)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00040523)
    Compiling getrandom v0.2.17
    Compiling fs2 v0.4.3
    Compiling getrandom v0.4.2
    Compiling fastrand v2.3.0
    Compiling tempfile v3.27.0
    Compiling rusqlite v0.39.0
-   Compiling trnm-data-availability v0.1.0 (/home/qq/work/chain-cell-four-gates-20261111-2bfb/trillionnium/crates/trnm-data-availability)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00040555)
 error[E0425]: cannot find function `mkfifo` in module `rustix::fs`
    --> crates/trnm-data-availability/src/cell/snapshot_schedule/tests.rs:680:17
     |
 680 |     rustix::fs::mkfifo(
     |                 ^^^^^^
     |
-   ::: /home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustix-1.1.4/src/fs/at.rs:502:1
+   ::: /redacted/host-path-00034610
     |
 502 | pub fn mkfifoat<P: path::Arg, Fd: AsFd>(dirfd: Fd, path: P, mode: Mode) -> io::Result<()> {
     | ----------------------------------------------------------------------------------------- similarly named function `mkfifoat` defined here

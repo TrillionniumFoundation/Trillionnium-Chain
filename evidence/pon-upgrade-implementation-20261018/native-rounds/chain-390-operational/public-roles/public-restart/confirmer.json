@@ -1,5 +1,5 @@
 {
-  "auth_secret": "/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-390-operational/public-roles/public-restart/confirmer.key",
+  "auth_secret": "/redacted/host-path-00029951",
   "data_blocks": 2,
   "drain_blocks": 6,
   "evaluation_policy": "closed-round-all-eligible-min-v1",
@@ -12,7 +12,7 @@
   "poll_ms": 40,
   "role": "confirmer",
   "run_id": "three-process-conformance",
-  "run_root": "/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-390-operational/public-roles/public-restart/confirmer",
+  "run_root": "/redacted/host-path-00029950",
   "schema": "pon-distributed-public-role-config-v2",
   "scope": "local-process-test",
   "server_public": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",

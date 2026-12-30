@@ -4,12 +4,12 @@
   "source_commit": "819309fd312298e099642e1253b1d4ba07113e98",
   "source_tree": "f9d63abb9e2931fd78e26ccb87e3a7955068f267",
   "original_log": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/final-native-validation-20261107/runs/819309fd312298e099642e1253b1d4ba07113e98/full-node/records/node-full.log",
+    "path": "/redacted/host-path-00006356",
     "bytes": 7509531,
     "sha256": "ebb47cb5562e58b5e9b11058a6878802db8347109a9beb15d66fef3020031b7a"
   },
   "failure_excerpt": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-node-history-scope-v1/original-full-failure.log",
+    "path": "/redacted/host-path-00005935",
     "bytes": 648,
     "sha256": "563cd54d62393054142456d897987d0a2a189c887f58c91e290e82fb91719c61"
   },
@@ -22,7 +22,7 @@
   "source_evidence": [
     {
       "kind": "test",
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107/trillionnium/crates/trnm-pon-node/tests/native_node.rs",
+      "path": "/redacted/host-path-00009719",
       "bytes": 59539,
       "sha256": "b4e22a0ce007d613e8e53656641c48150c0f0ed6b952c4a16ea27ec0c6475d98",
       "ranges": [
@@ -37,7 +37,7 @@
     },
     {
       "kind": "settings",
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107/trillionnium/crates/trnm-pon-node/src/lib.rs",
+      "path": "/redacted/host-path-00009683",
       "bytes": 33372,
       "sha256": "1f42a30d859ca726a5b2cdbaf4ce8291d0b2b62d4def3bbf47310dadd0c3e215",
       "ranges": [
@@ -52,7 +52,7 @@
     },
     {
       "kind": "store",
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107/trillionnium/crates/trnm-pon-node/src/store.rs",
+      "path": "/redacted/host-path-00009685",
       "bytes": 374585,
       "sha256": "3d00e1e40f87947b2c0605dd3a3077c82a1dc92b130e7c89bb07eedf765b5a99",
       "ranges": [
@@ -88,7 +88,7 @@
     },
     {
       "kind": "sync",
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107/trillionnium/crates/trnm-pon-node/src/ingress.rs",
+      "path": "/redacted/host-path-00009681",
       "bytes": 217185,
       "sha256": "40572400a127fecb6a2b69b7bb8d8fafecde8f2ae1b6aef634284dfd440567b2",
       "ranges": [
@@ -110,7 +110,7 @@
     },
     {
       "kind": "history",
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107/trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs",
+      "path": "/redacted/host-path-00009682",
       "bytes": 22763,
       "sha256": "df389b242de3f75f8ee2448b755726c23b3196f0bef0dc79573c183791118882",
       "ranges": [

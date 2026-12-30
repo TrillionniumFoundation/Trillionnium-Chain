@@ -4,18 +4,18 @@
     "job": {
       "args": [
         "-B",
-        "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/owner-cancel-experiment-tools-01/launch_owner_cancel_02.py",
+        "/redacted/host-path-00027377",
         "--plan",
-        "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/owner-cancel-launch-plans-02/plan.json",
+        "/redacted/host-path-00027485",
         "--plan-sha256",
         "65dfcf935393c9802a5cc73569c74b35755eaa7bb2736635a586e556d6f01c1c",
         "--expected-commit",
         "0f18f93f2d35b62c6ca6d63faf4f336d55cbf4bf",
         "--config",
-        "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/owner-cancel-launch-plans-02/config.json"
+        "/redacted/host-path-00027483"
       ],
       "created_unix_ms": 1794089067628,
-      "cwd": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/integration-repo",
+      "cwd": "/redacted/host-path-00026946",
       "env_keys": [
         "PYTHONDONTWRITEBYTECODE",
         "RAYON_NUM_THREADS"
@@ -27,7 +27,7 @@
       "idempotency_key": "w1-C1b-owner-explicit-cancel-after-live-r0vm-trial02",
       "launch_error": null,
       "launch_state": "launched",
-      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1b80aa46c-12894-d18",
+      "remote_job_dir": "/redacted/host-path-00002192",
       "request_digest": "e61253cf1b505d34d780e2e24cf839a60c27b7f23222df501405d0d3099895d2",
       "request_fingerprint": 16578405327285805000,
       "ssh_target": "desktop-ts",

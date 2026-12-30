@@ -34,8 +34,8 @@ help: use `'_` for type paths
     |                                                            ++++
 
 warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-config` to apply 2 suggestions)
-   Compiling codex-hepta-learning-artifacts v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-learning-artifacts)
-   Compiling codex-hepta-agentd v0.0.0 (/home/qian-qi/work/hepta-frozen-eval-f6247-f5f617-20261108/codex-rs/hepta-agentd)
+   Compiling codex-hepta-learning-artifacts v0.0.0 (/redacted/host-path-00028649)
+   Compiling codex-hepta-agentd v0.0.0 (/redacted/host-path-00028630)
     Finished `test` profile [unoptimized] target(s) in 35.00s
 warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.107` which wasn't produced by cargo metadata
 warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.47` which wasn't produced by cargo metadata

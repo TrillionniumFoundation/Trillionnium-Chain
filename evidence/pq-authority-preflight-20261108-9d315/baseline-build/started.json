@@ -8,7 +8,7 @@
     "worktree_status": ""
   },
   "command": [
-    "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "/redacted/host-path-00002239",
     "test",
     "--locked",
     "--offline",
@@ -20,7 +20,7 @@
     "--all-features",
     "--no-run"
   ],
-  "cwd": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/repo",
+  "cwd": "/redacted/host-path-00021600",
   "purpose": "baseline no-run compile warmup only; no test execution",
   "started_unix_seconds": 1794117634.786282
 }

@@ -12,8 +12,8 @@
   {
     "name": "native-journal-observation",
     "argv": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/target/debug/examples/native_owner_journal_v1",
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/attempt-02/native-owner-journal"
+      "/redacted/host-path-00019963",
+      "/redacted/host-path-00018610"
     ],
     "exit": 0,
     "elapsed_seconds": 48.53823903598823
@@ -21,7 +21,7 @@
   {
     "name": "journal-reader-tests",
     "argv": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "-m",
       "unittest",
       "discover",

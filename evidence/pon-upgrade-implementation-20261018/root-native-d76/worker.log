@@ -1,7 +1,7 @@
     Blocking waiting for file lock on package cache
-   Compiling trnm-worker-agent v0.1.0 (/home/qian-qi/work/pon-upgrade-implementation-20261018/chain/trillionnium/crates/trnm-worker-agent)
+   Compiling trnm-worker-agent v0.1.0 (/redacted/host-path-00030121)
     Finished `test` profile [unoptimized] target(s) in 3m 34s
-     Running unittests src/main.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain/debug/deps/trnm_worker_agent-0a2a1917c387faee)
+     Running unittests src/main.rs (/redacted/host-path-00030363)
 
 running 359 tests
 test assigned::tests::format_skip_summary_preserves_none_sentinel_for_zero_skip_runs ... ok
@@ -366,7 +366,7 @@ test workflow_ops::tests::submit_log_contract_line_keeps_operator_handoff_tokens
 
 test result: ok. 359 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.69s
 
-     Running tests/flush_bounded_runtime.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain/debug/deps/flush_bounded_runtime-698c719f5ed2a3e0)
+     Running tests/flush_bounded_runtime.rs (/redacted/host-path-00030354)
 
 running 5 tests
 test fifo_replay_is_rejected_without_waiting_for_a_writer ... ok
@@ -377,7 +377,7 @@ test replay_byte_and_record_limits_precede_adapter_effects ... ok
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
 
-     Running tests/private_submit_stdio.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain/debug/deps/private_submit_stdio-67c212482adc2582)
+     Running tests/private_submit_stdio.rs (/redacted/host-path-00030358)
 
 running 5 tests
 test automatic_submit_keeps_reveal_secret_only_in_private_journal ... ok

@@ -548,19 +548,19 @@ E..F.............................
 ERROR: test_actual_reviewed_source_inspection_preserves_hold (__main__.HashUseContractTests.test_actual_reviewed_source_inspection_preserves_hold)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/scripts/ci/hash_use_contract.py", line 350, in inspect
+  File "/redacted/host-path-00004478", line 350, in inspect
     require(len(content) == pin["bytes"] and sha(content) == pin["sha256"],
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/scripts/ci/hash_use_contract.py", line 132, in require
+  File "/redacted/host-path-00004478", line 132, in require
     raise ContractError(message)
 hash_use_contract.ContractError: reviewed source bytes differ: config/pon/pq-proof-profile-binding-v1.json
 
 The above exception was the direct cause of the following exception:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/scripts/ci/test_hash_use_contract.py", line 56, in test_actual_reviewed_source_inspection_preserves_hold
+  File "/redacted/host-path-00004480", line 56, in test_actual_reviewed_source_inspection_preserves_hold
     result = contract.inspect(ROOT)
              ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/scripts/ci/hash_use_contract.py", line 357, in inspect
+  File "/redacted/host-path-00004478", line 357, in inspect
     raise ContractError(str(error)) from error
 hash_use_contract.ContractError: reviewed source bytes differ: config/pon/pq-proof-profile-binding-v1.json
 
@@ -568,7 +568,7 @@ hash_use_contract.ContractError: reviewed source bytes differ: config/pon/pq-pro
 FAIL: test_cli_success_is_hold_and_failure_is_refuse_exit_two (__main__.HashUseContractTests.test_cli_success_is_hold_and_failure_is_refuse_exit_two)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/scripts/ci/test_hash_use_contract.py", line 381, in test_cli_success_is_hold_and_failure_is_refuse_exit_two
+  File "/redacted/host-path-00004480", line 381, in test_cli_success_is_hold_and_failure_is_refuse_exit_two
     self.assertEqual(contract.main(["--root", str(root)]), 0)
 AssertionError: 2 != 0
 

@@ -64,7 +64,7 @@
    Compiling serde_json v1.0.149
    Compiling linux-raw-sys v0.12.1
    Compiling hex v0.4.3
-   Compiling trnm-protocol v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-protocol)
+   Compiling trnm-protocol v0.1.0 (/redacted/host-path-00043325)
    Compiling borsh-derive v1.8.0
    Compiling ml-dsa v0.1.1
    Compiling ed25519-dalek v2.2.0
@@ -77,12 +77,12 @@
    Compiling smallvec v1.15.1
    Compiling rusqlite v0.39.0
    Compiling tempfile v3.27.0
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-crypto-primitives)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00043315)
    Compiling getrandom v0.2.17
    Compiling fs2 v0.4.3
-   Compiling trnm-data-availability v0.1.0 (/home/qq/work/chain-cell-storage-discovery-f2568-20261108/trillionnium/crates/trnm-data-availability)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00043316)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 26.96s
-     Running unittests src/lib.rs (/home/qq/work/chain-cell-storage-discovery-f2568-target/debug/deps/trnm_data_availability-2640c265b42f8e43)
+     Running unittests src/lib.rs (/redacted/host-path-00043480)
 cell_sequence phase=startup role=silent_trap setup_elapsed_ns=315989 outcome=Ok(Ok(()))
 cell_sequence phase=startup role=rendezvous setup_elapsed_ns=361898519 outcome=Ok(Ok(()))
 cell_sequence phase=accept_loop_ready role=rendezvous_accept_loop setup_elapsed_ns=361947667 outcome=Ok(())

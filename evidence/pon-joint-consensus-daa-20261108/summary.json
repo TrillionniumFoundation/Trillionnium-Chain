@@ -1607,7 +1607,7 @@
           "--expected-head",
           "06cb1834de5dc4a42bd54eba0f5a4491686b9cb0",
           "--output",
-          "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/source-before.json"
+          "/redacted/host-path-00016293"
         ],
         "exit_code": 0,
         "wall_seconds": 391.6044144940097,
@@ -1618,7 +1618,7 @@
       {
         "name": "final-metadata",
         "command": [
-          "/home/qian-qi/.cargo/bin/cargo",
+          "/redacted/host-path-00000875",
           "+1.95.0",
           "metadata",
           "--offline",
@@ -1637,7 +1637,7 @@
       {
         "name": "native-run-03",
         "command": [
-          "/home/qian-qi/.cargo/bin/cargo",
+          "/redacted/host-path-00000875",
           "+1.95.0",
           "test",
           "--offline",
@@ -1661,7 +1661,7 @@
       {
         "name": "final-native-retained",
         "command": [
-          "/home/qian-qi/.cargo/bin/cargo",
+          "/redacted/host-path-00000875",
           "+1.95.0",
           "test",
           "--offline",
@@ -1686,7 +1686,7 @@
       {
         "name": "final-legacy-reorg",
         "command": [
-          "/home/qian-qi/.cargo/bin/cargo",
+          "/redacted/host-path-00000875",
           "+1.95.0",
           "test",
           "--offline",
@@ -1709,7 +1709,7 @@
       {
         "name": "final-reorg-readback",
         "command": [
-          "/home/qian-qi/.cargo/bin/cargo",
+          "/redacted/host-path-00000875",
           "+1.95.0",
           "test",
           "--offline",
@@ -1732,7 +1732,7 @@
       {
         "name": "final-consensus-unit",
         "command": [
-          "/home/qian-qi/.cargo/bin/cargo",
+          "/redacted/host-path-00000875",
           "+1.95.0",
           "test",
           "--offline",
@@ -1763,7 +1763,7 @@
           "--expected-head",
           "06cb1834de5dc4a42bd54eba0f5a4491686b9cb0",
           "--output",
-          "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/source-after-native.json"
+          "/redacted/host-path-00016292"
         ],
         "exit_code": 0,
         "wall_seconds": 25.09911215887405,
@@ -1865,7 +1865,7 @@
       {
         "name": "final-format",
         "command": [
-          "/home/qian-qi/.cargo/bin/cargo",
+          "/redacted/host-path-00000875",
           "+1.95.0",
           "fmt",
           "--manifest-path",
@@ -1898,7 +1898,7 @@
           "-B",
           "scripts/pon_joint_daa_reader.py",
           "--raw-dir",
-          "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/native-run-03/pnh1-authenticated",
+          "/redacted/host-path-00016288",
           "--expected-report-sha256",
           "664ef8549b32794aac16ea884860f1d447e59cae779c0f33dc370ffde13f175c"
         ],
@@ -1916,7 +1916,7 @@
           "-B",
           "scripts/ci/test_pon_joint_daa_reader.py",
           "--raw-dir",
-          "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/native-run-03/pnh1-authenticated",
+          "/redacted/host-path-00016288",
           "-v"
         ],
         "exit_code": 0,
@@ -1933,7 +1933,7 @@
           "-B",
           "scripts/pon_joint_daa_reader.py",
           "--raw-dir",
-          "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/native-run-03/pgh2-growth",
+          "/redacted/host-path-00016287",
           "--expected-report-sha256",
           "d0e548d0a685a6da9e022a6d94576168d959a45c70e45d3c8590d71eca674dda"
         ],
@@ -1951,7 +1951,7 @@
           "-B",
           "scripts/ci/test_pon_joint_daa_reader.py",
           "--raw-dir",
-          "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/native-run-03/pgh2-growth",
+          "/redacted/host-path-00016287",
           "-v"
         ],
         "exit_code": 0,
@@ -1970,7 +1970,7 @@
           "-B",
           "scripts/pon_daa_schedule_reader.py",
           "--raw-dir",
-          "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/native-retained-final",
+          "/redacted/host-path-00016284",
           "--expected-report-sha256",
           "c08f5c11419656408ee179ea49f41701c2edcb25178dc9b963b995a460cb62db"
         ],
@@ -1985,7 +1985,7 @@
           "-B",
           "scripts/ci/test_pon_daa_schedule_reader.py",
           "--raw-dir",
-          "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/native-retained-final"
+          "/redacted/host-path-00016284"
         ],
         "exit_code": 0,
         "wall_seconds": 29.23431071592495,
@@ -1996,7 +1996,7 @@
         "command": [
           "python3",
           "-B",
-          "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/markdown-tools/tree_markdown_check_tests.py"
+          "/redacted/host-path-00016283"
         ],
         "exit_code": 0,
         "wall_seconds": 5.442329654004425,
@@ -2005,7 +2005,7 @@
     ],
     "final-strict-clippy.json": {
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "clippy",
         "--offline",
@@ -2024,13 +2024,13 @@
       "source_commit": "06cb1834de5dc4a42bd54eba0f5a4491686b9cb0",
       "provider_environment_sha256": "42c5d27b05564d5622c995cfaeebbce920dc88d3f278d72a9ae7a363b274bd80",
       "provider_environment": {
-        "OPENSSL_DIR": "/home/qian-qi/work/chain-throughput-20261105-87309-pq-provider-v3/runner-temp/trnm-pq-provider-3.5.9.UUgi1jCA/install",
+        "OPENSSL_DIR": "/redacted/host-path-00023333",
         "OPENSSL_STATIC": "1",
-        "TRNM_PQ_OPENSSL": "/home/qian-qi/work/chain-throughput-20261105-87309-pq-provider-v3/runner-temp/trnm-pq-provider-3.5.9.UUgi1jCA/install/bin/openssl",
+        "TRNM_PQ_OPENSSL": "/redacted/host-path-00023334",
         "TRNM_PQ_OPENSSL_SHA256": "1b22ceacafda4831aa7a7836a3619a4261394a9e4a09bf64580d43a6f214a562",
         "TRNM_PQ_OPENSSL_VERSION": "3.5.9",
         "OPENSSL_CONF": "/dev/null",
-        "OPENSSL_MODULES": "/home/qian-qi/work/chain-throughput-20261105-87309-pq-provider-v3/runner-temp/trnm-pq-provider-3.5.9.UUgi1jCA/install/lib/ossl-modules",
+        "OPENSSL_MODULES": "/redacted/host-path-00023339",
         "CARGO_BUILD_JOBS": "2"
       },
       "provider_reuse_receipt_sha256": "22c1799419d09edabfb14acfe0c08aae57973e437213ae5d04e664189d07fddd"

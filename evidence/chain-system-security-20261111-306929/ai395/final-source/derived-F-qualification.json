@@ -4,11 +4,11 @@
   "source": "2d72fa3293989b01596ec8ce0ba3ff370dc4c584",
   "tree": "ebc11e05eb0015ae5be58ca85ed764e06f4386be",
   "native_qualification_source": "bac6b7659bd7e2d633e25c2da0add60f6a10c7fb",
-  "original_directory": "/home/qq/chain-system-security-native-receipts-20261112-306929/final-source-F-2d72fa329398",
-  "original_summary_path": "/home/qq/chain-system-security-native-receipts-20261112-306929/final-source-F-2d72fa329398/summary.json",
+  "original_directory": "/redacted/host-path-00036214",
+  "original_summary_path": "/redacted/host-path-00036260",
   "original_summary_sha256": "e7461e37ddf48711faf23a3090e16558abe4e9ad9a076eddaaaa6060fe5610b7",
   "original_summary_bytes": 10820,
-  "original_driver_path": "/home/qq/chain-system-security-final-source-gates-v2-20261112-306929.py",
+  "original_driver_path": "/redacted/host-path-00036209",
   "original_driver_sha256": "6c539b2f83037642a86d9ad9e3348397e99a22e66984f9e6eae01d5ca19de074",
   "original_driver_exit_code": 1,
   "original_all_gates_passed": false,
@@ -370,7 +370,7 @@
     {
       "label": "cargo-format",
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "fmt",
         "--manifest-path",
         "trillionnium/Cargo.toml",
@@ -389,7 +389,7 @@
     {
       "label": "locked-default-graph",
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "metadata",
         "--locked",
         "--manifest-path",
@@ -408,7 +408,7 @@
     {
       "label": "locked-all-features-graph",
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "metadata",
         "--locked",
         "--manifest-path",

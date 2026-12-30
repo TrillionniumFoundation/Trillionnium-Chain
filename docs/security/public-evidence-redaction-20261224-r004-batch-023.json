@@ -1,0 +1,406 @@
+{
+  "schema": "public-evidence-redaction.v2",
+  "scope": "Verified raw evidence local paths. Redacted derivatives are not original hash-bound evidence.",
+  "source_ref": "821b87f24c26478a6a29614a90dbbebe47647d22",
+  "batch": 23,
+  "source_backup_sha256": "9551ec732a1362354cfd6511006e0792d7605e0a6dd9c2c5ebcd75eb578e8c6a",
+  "paths": [
+    {
+      "path": "evidence/pon-native-session-v1/logs/native-suite.log",
+      "source_sha256": "56b303381269e5b2bd4d7fcc0fdd7a87be524ac9cf4f251f5d50996c5e2dcf54",
+      "redacted_sha256": "1c52fddf5ab7f33c6e5b2f5d07860c725895b27defb8ec6bb7f36a0712893eb9",
+      "redactions": 230
+    },
+    {
+      "path": "evidence/pon-native-session-v1/publication-failures/external-evidence-precommit.log",
+      "source_sha256": "0b62c1d81dd0ab72225d91e8413816e6612aa4dcad69fd73d9a48aa0ccdfe2ee",
+      "redacted_sha256": "6cf74fd49da6bd15efedd4965471aeeb21e011d992c8f8b3dec14042baf2d498",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-native-session-v1/qualification.json",
+      "source_sha256": "d10f36925390ece01c137cd4db48bb0ff5f5c8b8967c3707251134c3d6f59043",
+      "redacted_sha256": "10e0dbe0a0d68e5ab104369d9be78d9304dfe3fa992adffaed72a8ea050be2f5",
+      "redactions": 15
+    },
+    {
+      "path": "evidence/pon-native-session-v1/work-cost/build.log",
+      "source_sha256": "e479e563f2b721bd4a8aff3af917d5af8415535c808c9c66727fbebbe4b18177",
+      "redacted_sha256": "85dbc53e53d04c6b9f0d4eaf2f33f4df23c0aed61d5ac651bd2f0b7823c51938",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-native-session-v1/work-cost/execution.json",
+      "source_sha256": "fe0a43c156f55f7db93c84d13d2622069aad6993ee56adedc447dbf0ac81fc3f",
+      "redacted_sha256": "8d8f59d7f741c6a1be8d3923fb86b8b35e8b3bccafa8bde3ff39910b12fa115e",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-original-business-continuation-20261107/native-9ce-development/components.json",
+      "source_sha256": "82f3ff3d8b944d0dd0fae3a5014fef69bb6249c67509c01f7794c14088d11622",
+      "redacted_sha256": "91d6fbc39f7a1ec16504baa48d99c64561afad743658a2279fb1a584eaf8b7ad",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/pon-original-business-continuation-20261107/native-9ce-development/node-components.log",
+      "source_sha256": "5ba3d13e7aee229d60752c3f7655a6cdf7b07cc0d844cebf93d32179187408c0",
+      "redacted_sha256": "178845012ae73768dafa6bcde2c4d7cd7e21fc29ab330c1e6ead96457577c68b",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/pon-original-business-continuation-20261107/native-9ce-development/provider-driver.json",
+      "source_sha256": "1db623adafd17adb3ccca71d4445395c7ffa240d0ef8888aecd9595be095f39d",
+      "redacted_sha256": "0853e60813baaf426ba5f98270724859c0ce5a9a42a6a199b839c4a5a1c1a7af",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-pq-boundary-closure-20261112/observations.json",
+      "source_sha256": "173093579d7240a6ec861ec50dded32d9bc16373e176d217a0a110a80a11b74e",
+      "redacted_sha256": "19c10c599b5fa53b92ec9a9e3e83c677f7988feaa668c211a7fbc741177e1ad3",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/pon-pq-boundary-closure-20261112/original-files.json",
+      "source_sha256": "dc7a48ba0e6f07bbad0caeba7d5b2fff9b65185f845d671013602a10790f408a",
+      "redacted_sha256": "9a1f87fdb834b87c8853475739d4d65ad7ceffbf80c5e3a33397b5da591b353b",
+      "redactions": 1053
+    },
+    {
+      "path": "evidence/pon-pq-composition-20261108/publication-checks/summary.json",
+      "source_sha256": "5390d1667713845140229cb0b43a5d490164404f194d9d5bf6810a49c880c292",
+      "redacted_sha256": "24cbbfceaf7693143a7d6994a240b494f9bd84f711c47d3722d7bf13f8ba1d35",
+      "redactions": 13
+    },
+    {
+      "path": "evidence/pon-pq-system-continuation-20261101/validation-20261104/hepta-summary.json",
+      "source_sha256": "e35f493ac749ae4d34d7a7a20f83b1e833f9563f98d782e4ca3a0e3d5764e49d",
+      "redacted_sha256": "1a0de3d3b52488361f82219a0812bbb17ac73cc0769741739ebbfcb01be28153",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-pq-system-continuation-20261101/validation-20261104/summary.json",
+      "source_sha256": "8ad66e1c6e4ff8f921df53a0c1c81ba5d4c38fa5a0b5b3efdd5b6867565aef5e",
+      "redacted_sha256": "5f7c8c961c05d2625e7bfca88d35301f3af4e1ee11a77788833a3a8f60677ea4",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-pq-system-continuation-20261101/validation-20261104/x230-local-verification.json",
+      "source_sha256": "16f91c45d67c56aa6c7b18a35724ef0c9a75a67cf4c6c13c42ba89fde6e88d38",
+      "redacted_sha256": "587053c70724125e6fd8e1eb84fb9aa278f832229eedce15b9e00c7035f8e499",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-pq-system-continuation-20261101/validation-20261104/x230-transfer-receipt.json",
+      "source_sha256": "040f5a54f95592147ad3f1c48bdfdebe30afae2b67d36407f3da18481bac458b",
+      "redacted_sha256": "637b5415a12014343b0c0fe9d602ba8f9efa6ee235b542885e9a0528a01aa7a7",
+      "redactions": 12
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/baseline/logs/native-ignored-helper.log",
+      "source_sha256": "bf5d53122883db8d2d3bae318c138f2c66d45b07e44fa6e005ab161fad3d60e3",
+      "redacted_sha256": "287dece60ac550c72251b0423c90094529520ba71828dc49eb628c00d8691277",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/baseline/logs/native-node-contracts.log",
+      "source_sha256": "804c11a7dab5cb66219015af379dfc9e5a2ccf396ce72ab63c6be953cf7c8b8c",
+      "redacted_sha256": "dfffcd27be8b9123bff8b078de1c8b4737555536d6a9020fc5bda3a326582347",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/baseline/logs/native-suite.log",
+      "source_sha256": "bef99e30ed8c716b60814f4ff8a3d97bce470e27925e27eda46e8c7536981d7f",
+      "redacted_sha256": "b1d4eb20496de73ec5d4aaf0c9173f8a5d2716cfec2281691a7cea48646d5e89",
+      "redactions": 239
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/baseline/qualification.json",
+      "source_sha256": "1730b7cb13b46b21355b8bf7a5e8667a7f7885cca7018624a5118bfdb66b54d6",
+      "redacted_sha256": "da24c4739233522a01f37833d85b50f90f3aa9a4a094758924515738677db0ac",
+      "redactions": 17
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/logs/bounded-model-attribution.log",
+      "source_sha256": "44739f96520046f23f1dd2e71151f954328de75a1dc1b48218d46a357e2affe4",
+      "redacted_sha256": "8a005539bff88f2e5b5647390aed773f2e390e22322deedcd9db63180f2d5593",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/logs/full-native-reference-regression.log",
+      "source_sha256": "f00bc6a8701bb53afda6e27db38b765b472d77a1b08961c637f45857915d0941",
+      "redacted_sha256": "6866e29c4dd598a3ea93041d036ce257c0a28ad11f2523654c94ae80dfcaec80",
+      "redactions": 17
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/logs/pipeline-build.log",
+      "source_sha256": "c425f5c90f67d722b4a68d909703b1fb7a76fcab8c356f0d44ca70b04a378320",
+      "redacted_sha256": "b1a3962a01c8946f6b258c34c2c260d644228def106a8c07c44a0eaec1964847",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/logs/pipeline-disjoint4-protected.log",
+      "source_sha256": "b51bdeb87c157844ff7b136e712d515feb5c0002e813b86c80feecb61ac4d0be",
+      "redacted_sha256": "2f73b8e3f86749d9970f9cc1affa0bc88d0578b1d26a71efb73e750e6124a5a2",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/logs/pipeline-growth-protected.log",
+      "source_sha256": "5e0f8fa81d97f6628e5e4abffff1e2fd7ee8531e3e4f753f927022b070b3407a",
+      "redacted_sha256": "203aa613bd32e929ffbb32617649cd49491ad07534506c86bc04d3d3d0e8dc3b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/logs/pipeline-hot-legacy.log",
+      "source_sha256": "028c197705eae1fd60a3b15d8ed6af5b5d58d233de5862c025c418e46ea8947a",
+      "redacted_sha256": "5ac74e321a482392348b678669d526800c19c330eca001470d465d47bac0878d",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/logs/pipeline-hot-protected.log",
+      "source_sha256": "b26be06ec64c84b839780df7f15d30d3dbf6d055e4e749fe36fe3e5f8f42b7a1",
+      "redacted_sha256": "4dd988960f0b3fd322aacf84b5744ad2e55aa65101975facb57b6c1e36295f95",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/logs/transport-sustained-paid-unpaid.log",
+      "source_sha256": "27fc2ec2c4f2ffb287cfaf090240ee98437812880970be4520ab86aefd8ad92b",
+      "redacted_sha256": "0bee670e1184e8e984b243148a6c12523bd9a821194534c45c2a636904d5507e",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/b-original-check-failure.log",
+      "source_sha256": "b6e4112b21dac0ba561ac77dbbb36a3d8e19b6ccb04e4fa95c4f436583801b86",
+      "redacted_sha256": "b8e17fa922e226009275d53d35cdc6d45e70e9161cab23fdd9664ad3602dcbd1",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/d-publication-external-evidence-failure.log",
+      "source_sha256": "269c5d303e4d6e1457697555e2c1f5f4f25fbbfdf8030a71a678071c3b6ec257",
+      "redacted_sha256": "21bdf4848b7490e19f05609f08d6c29a865f987a2c9952ace4ff81493a49fc42",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-a/baseline/logs/historical-evaluation-components.log",
+      "source_sha256": "ba7ba9bfb5d5641d8a36784f56a0cc182012ce74cccbec61c49491ac64e84a7a",
+      "redacted_sha256": "3c0ec03c55a412e34bd31e0e50ab495d39ac25b9e07b88195aec703bf7068e2b",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-a/baseline/logs/native-build.log",
+      "source_sha256": "bd47a53e62ea2caacf05cd89ee0ddb29d1edda83ad06af6076c6289c83da1d0f",
+      "redacted_sha256": "1fe20ee136feef174a4b7fd25b58f101fd7b865f368c2e1d448cfdf807fbc444",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-a/baseline/logs/native-doctests.log",
+      "source_sha256": "e0cef680d618d4e72cb2aee97d23745b7b7d7e533cedd14ffeaa39730e25e552",
+      "redacted_sha256": "dc5698282ade18f90a401e2d545f9ef6f988a8a6cd49f43d679cf5efb759a22e",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-a/baseline/logs/native-ignored-helper.log",
+      "source_sha256": "2a02b3c0556683f09019b6994f7df53114de6a4f525ae4aba664d8ef31077451",
+      "redacted_sha256": "3b5a062a69f195f61dfeaf05fc2841dd71792375ed925d9442fde854c1e5a7a3",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-a/baseline/logs/native-lints.log",
+      "source_sha256": "887f50577a514d545de06d758a1f4308fa708a35fa1c56665e0258f6e95cd2f4",
+      "redacted_sha256": "5e82fe8e3e926f53308ed6bd9277be99cb83f54aac462e6b9255cff514ab60eb",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-a/baseline/logs/native-node-build.log",
+      "source_sha256": "e995f206ac41278d68e237db995885028e32c56721b6677102aef1d382506388",
+      "redacted_sha256": "6ef02a0012505f1fb989a3f9decc85df23196aaf7aa3d6192d35750487afa1d5",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-a/baseline/logs/native-node-contracts.log",
+      "source_sha256": "4d3b91a6ba879a49a68178d11bb9f4687719adbc53483bed1d61056d36484c0c",
+      "redacted_sha256": "b57adeb2fabac997a56fa05ca3257af31fdee840f082a20cd8f3c130af7524d4",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-a/baseline/logs/native-suite.log",
+      "source_sha256": "3d631b5f561a163b8401f4ec530e36f100ea2b4babd90cff4bb074213804bc12",
+      "redacted_sha256": "b9a7a70491a33a43674fcd57fbb655f56c1bbdd46d8bb7207e35f4bb7014d027",
+      "redactions": 25
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-a/baseline/qualification.json",
+      "source_sha256": "7d04c8d9ab56cd489030fe51a131be4b2036820ca56e621d5d6436cf0ae2d7f3",
+      "redacted_sha256": "501b35e1490a3ee4346e8cbde91c6bcc101646dd5cf7100e0fceb362c7b5fb38",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-a/logs/full-native-reference-regression.log",
+      "source_sha256": "d0bb705c10a0890be4edd02c2d86027d50014fb25d3d79d292ab8568106180e8",
+      "redacted_sha256": "cc1dd11193127fa6b822a68c41af30a74cb6879227136a8e90f848c93f745385",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-a/qualification.json",
+      "source_sha256": "9bf6ed6167e22eb058cf6d2313547d08a931bd4b05cb88dfe233ec91e5053a0c",
+      "redacted_sha256": "e3e6b1de58e7b4f17f398d814cef7185cd65da0d0bbb3453c3b443c7f5fc70a1",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-e/baseline/logs/native-build.log",
+      "source_sha256": "465be2af3ae35e5215f31fe6732de4cf97262d55c85fb594c55e3a6d69d9d06f",
+      "redacted_sha256": "83cfdd1d77d6265c6be516a16d81f648be7609e0439ce394cc7ebef643ad180b",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-e/baseline/logs/native-doctests.log",
+      "source_sha256": "149ac3d0b885a502e7d2b72bae0f40e4c67b4161c66a9cb75033b6514c84342a",
+      "redacted_sha256": "0d94df74992e352e7781cc38cf43715d35d401405dac9f85f85dea311f42f66d",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-e/baseline/logs/native-ignored-helper.log",
+      "source_sha256": "b6ecf9040c40030cfc20ae8a081e72a2cf9ed8c05711df191b5da6d25f0f1b9a",
+      "redacted_sha256": "e06774b4e759e9ffb2249418d1ab33ed149a629daad612f513d93f31c1ff929b",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-e/baseline/logs/native-lints.log",
+      "source_sha256": "c731504a6f07aef38c42c19b49195bc92ed024e0fdf410562fc8f1494412adee",
+      "redacted_sha256": "198f3f48ad7f3328c758c419489d1232c880ffd2a3710e885ebd346834d0ba81",
+      "redactions": 25
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-e/baseline/logs/native-node-build.log",
+      "source_sha256": "d375ece0b649afe4e8fc3d028504beb8bb4878ee9e78d8835fc796d19f4dd6cc",
+      "redacted_sha256": "7833c6153f01ceb23bff02c6651d969b4d4a5999c79efa3fb8bfb87c826faefb",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-e/baseline/logs/native-node-contracts.log",
+      "source_sha256": "d080a12bd2fdf0a1d1a5192a6bb9a9d0a35e81e3bfeb9dbb4cde3c09c1618885",
+      "redacted_sha256": "b15238dda60c50c1d382f204e3092f52cbebc374ff7f5d5948082946e8eefede",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-e/baseline/logs/native-suite.log",
+      "source_sha256": "809e0ff3672d8238d641afd701fc46e3c13b2838da429349e12f080723ce5804",
+      "redacted_sha256": "e834336140fe756b8680bbb59f7bf0882773e40d23941247d8b99afb6868d0e5",
+      "redactions": 264
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-e/baseline/logs/test_evaluation_bundle.log",
+      "source_sha256": "64cd25d90e10250af861b80c54b3e67f580a9402f61efed3d1886f19fd718262",
+      "redacted_sha256": "ff500bdaa0ad3d392379724ea3c7abc868cf27cc68de60aead451eaefa6de2d9",
+      "redactions": 10
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-e/baseline/qualification.json",
+      "source_sha256": "4e332586633ce197614c715332b76204ea002976b282717735d5d966a9e32962",
+      "redacted_sha256": "f5887715c5a6732fd1a6b54b851746680dc592cc191c4cbb551608352aa3071c",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-e/logs/full-native-reference-regression.log",
+      "source_sha256": "96f5b41f8f5901be7d8a20cc9295366fd25fce8fb7b873e0c5c31a9d3d1e399b",
+      "redacted_sha256": "69e62a1ff420b472d2e3cacc094871236bdf5ec290914d7f8be6e3996f2af9c7",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/failed-qualification-e/qualification.json",
+      "source_sha256": "4452f1af8fe480989fc453fcc808a4a45ae07beade46ec9537469911ae3f7b82",
+      "redacted_sha256": "26a3af3468a6b0f0bba2f362803464082f27ed1823bc4e823f5019f566ad9e95",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/pre-correction-b/baseline/qualification.json",
+      "source_sha256": "97137c995d4d20e1c662d9a8dba249f6b79bb187e4fa10eed68a7082eabb2774",
+      "redacted_sha256": "7fa0e60ef7c277ec0c5c67ba6ba1121d6ffd742c0a7bb3e9a2ec9304bb23cb3a",
+      "redactions": 16
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/pre-correction-b/logs/bounded-model-attribution.log",
+      "source_sha256": "62d3f5aebb0f0023d5b18c45b7e08e3745c32682bdd2886dd345d17f124eac13",
+      "redacted_sha256": "6f507f250f50790d7a1165a7276ab7ba4e5fb764b0f4027212609fabb2e3b92e",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/pre-correction-b/logs/full-native-reference-regression.log",
+      "source_sha256": "d7c75f6b9bc5c829d6adaaff6a5a7871f3095b27504c7f44cb250fdb5963e516",
+      "redacted_sha256": "93a3873a94d9ea682754339518476c15e4b64fe7914bd603deb60c33e38533f5",
+      "redactions": 17
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/pre-correction-b/logs/pipeline-disjoint4-protected.log",
+      "source_sha256": "4757012ff17c1bbca93be1388917af3efac23a3f99b829f0f623ddbb9b0b35dc",
+      "redacted_sha256": "c092750e4e7d1f0221348eb3c17706ae97614c223b7c373e9ed838b04fa99e42",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/pre-correction-b/logs/pipeline-growth-protected.log",
+      "source_sha256": "24384f4bac1722dcf2fecc73834c6fadb80dd76c9c0c09b24c357d98c6e6ce1a",
+      "redacted_sha256": "8b115cf81c520bfb2f83147adff33fc9731db5a86052a799dd15eaeebf29e698",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/pre-correction-b/logs/pipeline-hot-legacy.log",
+      "source_sha256": "24a401afe12809a9b99831f0b34f9e7f65c81a0f019a110d66d8ad54723fca27",
+      "redacted_sha256": "14cf2e86eaf5b7deffab7717dc7bfc27c197759695bd170de6d7015ce42af1b8",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/pre-correction-b/logs/pipeline-hot-protected.log",
+      "source_sha256": "a377f30c6dfbcc2ffa8444d23c9119dc601e87dbfd9c102d115157be535c6139",
+      "redacted_sha256": "826a443bdc11668bbfca1a1e9c441bb7d3864852154e6659988781134d57bd28",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/pre-correction-b/logs/transport-sustained-paid-unpaid.log",
+      "source_sha256": "65140de6ba584e81767b55ad4042044eeaa89d02d33a7227d3d6fc4233d58f34",
+      "redacted_sha256": "df576305c15f6a04f51344da61fbd5d84ff0171befd0689ef61e6558bfeabce5",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/pre-correction-b/qualification.json",
+      "source_sha256": "1cbd2d976316adcbf194cdb0db7d6dcd23948892b2696a58e1af233e99a41770",
+      "redacted_sha256": "4937b8b2423ef57c9f966ce75eaac30438b7bb7e3f63c0dbd6d3ce0f7a320257",
+      "redactions": 22
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/pre-correction-c/baseline/logs/native-build.log",
+      "source_sha256": "f6b5df3fd05dd78d3704a5f9520d5fd8cbce339890f2f4a0325d8c8456b7172b",
+      "redacted_sha256": "c03b5e95c75b8431ebad7d18e992c441ac9c73e4358ebca7eed695f3cb36c4e9",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/pre-correction-c/baseline/logs/native-doctests.log",
+      "source_sha256": "30664e0ddf1ede218ef9d541670053dab712d2582625a884660f8c60ec10c12f",
+      "redacted_sha256": "c8da9d2b731ebff2e9da35d0d70aaea20cddac567a62019bb1e8882ef829412c",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/pre-correction-c/baseline/logs/native-ignored-helper.log",
+      "source_sha256": "e1d18f426aa820e05624a0385f48e731ba7630dde298cfd84a9110108d49eb68",
+      "redacted_sha256": "abeea71dd262ac9e61142928bf9192f6da7a2fefece8211ed5c9738212243e07",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/pre-correction-c/baseline/logs/native-lints.log",
+      "source_sha256": "b873092dea0721e632a4ec1f38a751cf26c7fa819d20a4323cce3d722954ff23",
+      "redacted_sha256": "839bd4084b607b712d59fb28593b84f9fb96a2d22544abb166192da0ae15c86d",
+      "redactions": 25
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/pre-correction-c/baseline/logs/native-node-build.log",
+      "source_sha256": "0b652679e48ff1c22b5c6c7b5ba5419a0a5ef1d41fe4d7c747856b75b998dbf1",
+      "redacted_sha256": "961d69a0ceb5ba6b771af61befd565f16ab1aad3bb671d96ea3e8198f2b15fd6",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-public-readiness-v1/observations/pre-correction-c/baseline/logs/native-node-contracts.log",
+      "source_sha256": "2e0f15db4cac60a24cc09644e7f6a0305c42863c4ac26721c072ca19b6663d45",
+      "redacted_sha256": "f8d5873ce3751978b61e5c37e72f056f40caa8ad836a9ab1cdd2f7b5b8cb6591",
+      "redactions": 6
+    }
+  ],
+  "held_active_exact_paths": 29
+}

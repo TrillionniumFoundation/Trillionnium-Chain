@@ -4584,7 +4584,7 @@
             },
             {
               "argv": [
-                "/home/qian-qi/.cargo/bin/cargo",
+                "/redacted/host-path-00000875",
                 "+1.95.0",
                 "--version"
               ],
@@ -4605,7 +4605,7 @@
             },
             {
               "argv": [
-                "/home/qian-qi/.cargo/bin/rustc",
+                "/redacted/host-path-00000877",
                 "+1.95.0",
                 "--version",
                 "--verbose"
@@ -4627,7 +4627,7 @@
             },
             {
               "argv": [
-                "/home/qian-qi/.cargo/bin/cargo",
+                "/redacted/host-path-00000875",
                 "+1.95.0",
                 "clippy",
                 "--version"
@@ -4649,7 +4649,7 @@
             },
             {
               "argv": [
-                "/home/qian-qi/.cargo/bin/rustup",
+                "/redacted/host-path-00000880",
                 "which",
                 "--toolchain",
                 "1.95.0",
@@ -4672,7 +4672,7 @@
             },
             {
               "argv": [
-                "/home/qian-qi/.cargo/bin/rustup",
+                "/redacted/host-path-00000880",
                 "which",
                 "--toolchain",
                 "1.95.0",
@@ -4695,7 +4695,7 @@
             },
             {
               "argv": [
-                "/home/qian-qi/.cargo/bin/rustup",
+                "/redacted/host-path-00000880",
                 "which",
                 "--toolchain",
                 "1.95.0",
@@ -4718,7 +4718,7 @@
             },
             {
               "argv": [
-                "/home/qian-qi/.cargo/bin/cargo",
+                "/redacted/host-path-00000875",
                 "+1.95.0",
                 "fetch",
                 "--locked",
@@ -4755,7 +4755,7 @@
                 "--continue-at",
                 "-",
                 "--output",
-                "/home/qian-qi/chain-stark-route-validation-7e8b/provider-source-eeeaafbc-retry01/openssl-3.5.9.tar.gz",
+                "/redacted/host-path-00004922",
                 "https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz"
               ],
               "exit_code": 0,
@@ -4795,7 +4795,7 @@
             },
             {
               "argv": [
-                "/home/qian-qi/chain-stark-route-validation-7e8b/provider-clippy-eeeaafbc742d-retry01/trnm-pq-provider-3.5.9.wUXuiklK/install/bin/openssl",
+                "/redacted/host-path-00004913",
                 "version"
               ],
               "exit_code": 0,
@@ -4815,7 +4815,7 @@
             },
             {
               "argv": [
-                "/home/qian-qi/.cargo/bin/cargo",
+                "/redacted/host-path-00000875",
                 "+1.95.0",
                 "clippy",
                 "--manifest-path",

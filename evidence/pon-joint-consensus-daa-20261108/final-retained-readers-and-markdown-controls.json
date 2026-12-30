@@ -6,7 +6,7 @@
       "-B",
       "scripts/pon_daa_schedule_reader.py",
       "--raw-dir",
-      "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/native-retained-final",
+      "/redacted/host-path-00016284",
       "--expected-report-sha256",
       "c08f5c11419656408ee179ea49f41701c2edcb25178dc9b963b995a460cb62db"
     ],
@@ -21,7 +21,7 @@
       "-B",
       "scripts/ci/test_pon_daa_schedule_reader.py",
       "--raw-dir",
-      "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/native-retained-final"
+      "/redacted/host-path-00016284"
     ],
     "exit_code": 0,
     "wall_seconds": 29.23431071592495,
@@ -32,7 +32,7 @@
     "command": [
       "python3",
       "-B",
-      "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/markdown-tools/tree_markdown_check_tests.py"
+      "/redacted/host-path-00016283"
     ],
     "exit_code": 0,
     "wall_seconds": 5.442329654004425,

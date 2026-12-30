@@ -20,7 +20,7 @@
     {
       "name": "compile-original-test",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--release",
         "--offline",
@@ -54,7 +54,7 @@
     {
       "name": "original-authenticated-multiprocess",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--release",
         "--offline",

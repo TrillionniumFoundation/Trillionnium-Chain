@@ -28,26 +28,26 @@
   "cargo_config_before": [],
   "command_environment": {
     "CARGO_BUILD_JOBS": "2",
-    "CARGO_HOME": "/home/qq/.cargo",
-    "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
+    "CARGO_HOME": "/redacted/host-path-00034065",
+    "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
     "CARGO_TERM_COLOR": "never",
     "GIT_NO_REPLACE_OBJECTS": "1",
     "GIT_OPTIONAL_LOCKS": "0",
     "GIT_TERMINAL_PROMPT": "0",
     "LC_ALL": "C",
     "OPENSSL_CONF": "/dev/null",
-    "OPENSSL_DIR": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
-    "OPENSSL_MODULES": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+    "OPENSSL_DIR": "/redacted/host-path-00040477",
+    "OPENSSL_MODULES": "/redacted/host-path-00040485",
     "OPENSSL_STATIC": "1",
-    "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+    "PATH": "/redacted/host-path-00034960",
     "PYTHONDONTWRITEBYTECODE": "1",
     "RUSTUP_AUTO_INSTALL": "0",
     "RUSTUP_TOOLCHAIN": "1.95.0",
     "RUST_TEST_THREADS": "1",
-    "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-    "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-    "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-    "TRNM_PQ_OPENSSL": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+    "TEMP": "/redacted/host-path-00043460",
+    "TMP": "/redacted/host-path-00043460",
+    "TMPDIR": "/redacted/host-path-00043460",
+    "TRNM_PQ_OPENSSL": "/redacted/host-path-00040478",
     "TRNM_PQ_OPENSSL_SHA256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
     "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
   },
@@ -60,12 +60,12 @@
       ],
       "elapsed_seconds": 0.02554091508500278,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00034960",
         "RUSTUP_TOOLCHAIN": "1.95.0",
-        "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02"
+        "TEMP": "/redacted/host-path-00043460",
+        "TMP": "/redacted/host-path-00043460",
+        "TMPDIR": "/redacted/host-path-00043460"
       },
       "errors": [],
       "exit_code": 0,
@@ -73,10 +73,10 @@
       "started_unix": 1794165215.852911,
       "state": "passed",
       "stderr_bytes": 0,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/preflight.stderr.log",
+      "stderr_path": "/redacted/host-path-00043375",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_bytes": 180,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/preflight.stdout.log",
+      "stdout_path": "/redacted/host-path-00043376",
       "stdout_sha256": "b5b68445459c2fe3a4e0be7ab3872d38e25d8645498038c56777444f140cd217",
       "temporary_filesystem": "verified persistent local block filesystem"
     },
@@ -90,16 +90,16 @@
         "--expected-head",
         "939aa069af41d31d41082272d7ae7367ef08f812",
         "--output",
-        "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-before.json"
+        "/redacted/host-path-00043382"
       ],
       "elapsed_seconds": 0.9970930889248848,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00034960",
         "RUSTUP_TOOLCHAIN": "1.95.0",
-        "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02"
+        "TEMP": "/redacted/host-path-00043460",
+        "TMP": "/redacted/host-path-00043460",
+        "TMPDIR": "/redacted/host-path-00043460"
       },
       "errors": [],
       "exit_code": 0,
@@ -107,10 +107,10 @@
       "started_unix": 1794165215.8811219,
       "state": "passed",
       "stderr_bytes": 0,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-before.stderr.log",
+      "stderr_path": "/redacted/host-path-00043383",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_bytes": 423,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-before.stdout.log",
+      "stdout_path": "/redacted/host-path-00043384",
       "stdout_sha256": "9e7c6f18fce38abe190dd791df90684f5cf23dc74650c834dfeec7a7fc54e67f",
       "temporary_filesystem": "verified persistent local block filesystem"
     },
@@ -127,12 +127,12 @@
       ],
       "elapsed_seconds": 0.05952750192955136,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00034960",
         "RUSTUP_TOOLCHAIN": "1.95.0",
-        "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02"
+        "TEMP": "/redacted/host-path-00043460",
+        "TMP": "/redacted/host-path-00043460",
+        "TMPDIR": "/redacted/host-path-00043460"
       },
       "errors": [],
       "exit_code": 0,
@@ -140,10 +140,10 @@
       "started_unix": 1794165216.8831792,
       "state": "passed",
       "stderr_bytes": 0,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/locked-graph.stderr.log",
+      "stderr_path": "/redacted/host-path-00043360",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_bytes": 825175,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/locked-graph.stdout.log",
+      "stdout_path": "/redacted/host-path-00043361",
       "stdout_sha256": "32b7e1116dfe275faec0e622d9a704edd2f76a2b8a8423de75bb98d08d03abd9",
       "temporary_filesystem": "verified persistent local block filesystem"
     },
@@ -161,12 +161,12 @@
       ],
       "elapsed_seconds": 0.048587874975055456,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00034960",
         "RUSTUP_TOOLCHAIN": "1.95.0",
-        "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02"
+        "TEMP": "/redacted/host-path-00043460",
+        "TMP": "/redacted/host-path-00043460",
+        "TMPDIR": "/redacted/host-path-00043460"
       },
       "errors": [],
       "exit_code": 0,
@@ -174,10 +174,10 @@
       "started_unix": 1794165216.9446726,
       "state": "passed",
       "stderr_bytes": 0,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/all-features-locked-graph.stderr.log",
+      "stderr_path": "/redacted/host-path-00043337",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_bytes": 839909,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/all-features-locked-graph.stdout.log",
+      "stdout_path": "/redacted/host-path-00043338",
       "stdout_sha256": "8114f3345783295b351deaf8f6e3b707402723523a976cbfb3ca01bf5e747eb2",
       "temporary_filesystem": "verified persistent local block filesystem"
     },
@@ -194,12 +194,12 @@
       ],
       "elapsed_seconds": 0.04075411497615278,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00034960",
         "RUSTUP_TOOLCHAIN": "1.95.0",
-        "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02"
+        "TEMP": "/redacted/host-path-00043460",
+        "TMP": "/redacted/host-path-00043460",
+        "TMPDIR": "/redacted/host-path-00043460"
       },
       "errors": [],
       "exit_code": 0,
@@ -207,10 +207,10 @@
       "started_unix": 1794165216.9955049,
       "state": "passed",
       "stderr_bytes": 0,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/fuzz-locked-graph.stderr.log",
+      "stderr_path": "/redacted/host-path-00043358",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_bytes": 708339,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/fuzz-locked-graph.stdout.log",
+      "stdout_path": "/redacted/host-path-00043359",
       "stdout_sha256": "1da40e5a5eade5b48316cd040ed726ca6de168cfa16277a6c2c0bb728771697e",
       "temporary_filesystem": "verified persistent local block filesystem"
     },
@@ -226,12 +226,12 @@
       ],
       "elapsed_seconds": 6.226239770883694,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00034960",
         "RUSTUP_TOOLCHAIN": "1.95.0",
-        "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02"
+        "TEMP": "/redacted/host-path-00043460",
+        "TMP": "/redacted/host-path-00043460",
+        "TMPDIR": "/redacted/host-path-00043460"
       },
       "errors": [],
       "exit_code": 0,
@@ -239,10 +239,10 @@
       "started_unix": 1794165217.038916,
       "state": "passed",
       "stderr_bytes": 0,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/format.stderr.log",
+      "stderr_path": "/redacted/host-path-00043356",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_bytes": 0,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/format.stdout.log",
+      "stdout_path": "/redacted/host-path-00043357",
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "temporary_filesystem": "verified persistent local block filesystem"
     },
@@ -255,12 +255,12 @@
       ],
       "elapsed_seconds": 0.031552608823403716,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00034960",
         "RUSTUP_TOOLCHAIN": "1.95.0",
-        "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02"
+        "TEMP": "/redacted/host-path-00043460",
+        "TMP": "/redacted/host-path-00043460",
+        "TMPDIR": "/redacted/host-path-00043460"
       },
       "errors": [],
       "exit_code": 0,
@@ -268,10 +268,10 @@
       "started_unix": 1794165223.2736006,
       "state": "passed",
       "stderr_bytes": 0,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/complete-version-vector.stderr.log",
+      "stderr_path": "/redacted/host-path-00043350",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_bytes": 43,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/complete-version-vector.stdout.log",
+      "stdout_path": "/redacted/host-path-00043351",
       "stdout_sha256": "a52fe4645753dc3f3f7bbb47038dee80d69e9c30465a2596fa1d1130d7be4f9d",
       "temporary_filesystem": "verified persistent local block filesystem"
     },
@@ -284,12 +284,12 @@
       ],
       "elapsed_seconds": 0.030774285085499287,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00034960",
         "RUSTUP_TOOLCHAIN": "1.95.0",
-        "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02"
+        "TEMP": "/redacted/host-path-00043460",
+        "TMP": "/redacted/host-path-00043460",
+        "TMPDIR": "/redacted/host-path-00043460"
       },
       "errors": [],
       "exit_code": 0,
@@ -297,10 +297,10 @@
       "started_unix": 1794165223.3092616,
       "state": "passed",
       "stderr_bytes": 0,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/discovery-epoch-vector.stderr.log",
+      "stderr_path": "/redacted/host-path-00043354",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_bytes": 73,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/discovery-epoch-vector.stdout.log",
+      "stdout_path": "/redacted/host-path-00043355",
       "stdout_sha256": "a6ca19954096c6a820b444e3179152046c13d8ab82d50dfc53d6dd225d1d2f19",
       "temporary_filesystem": "verified persistent local block filesystem"
     },
@@ -312,12 +312,12 @@
       ],
       "elapsed_seconds": 0.031127873109653592,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00034960",
         "RUSTUP_TOOLCHAIN": "1.95.0",
-        "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02"
+        "TEMP": "/redacted/host-path-00043460",
+        "TMP": "/redacted/host-path-00043460",
+        "TMPDIR": "/redacted/host-path-00043460"
       },
       "errors": [],
       "exit_code": 0,
@@ -325,10 +325,10 @@
       "started_unix": 1794165223.3432949,
       "state": "passed",
       "stderr_bytes": 103,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/discovery-ci-controls.stderr.log",
+      "stderr_path": "/redacted/host-path-00043352",
       "stderr_sha256": "6273232de4d3ef7acd4ecafa5c86beeeb974f56586b21089a2990b3f72facbe6",
       "stdout_bytes": 0,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/discovery-ci-controls.stdout.log",
+      "stdout_path": "/redacted/host-path-00043353",
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "temporary_filesystem": "verified persistent local block filesystem"
     },
@@ -347,12 +347,12 @@
       ],
       "elapsed_seconds": 89.68197977892123,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00034960",
         "RUSTUP_TOOLCHAIN": "1.95.0",
-        "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02"
+        "TEMP": "/redacted/host-path-00043460",
+        "TMP": "/redacted/host-path-00043460",
+        "TMPDIR": "/redacted/host-path-00043460"
       },
       "errors": [],
       "exit_code": 0,
@@ -471,10 +471,10 @@
       "started_unix": 1794165223.3774045,
       "state": "passed",
       "stderr_bytes": 2006,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/complete-da-native.stderr.log",
+      "stderr_path": "/redacted/host-path-00043348",
       "stderr_sha256": "8641dd8969d584756f988a995afba8372121994a74b5272bc66a90fd73878aad",
       "stdout_bytes": 57101,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/complete-da-native.stdout.log",
+      "stdout_path": "/redacted/host-path-00043349",
       "stdout_sha256": "c21b66b2fb7f18f542c5e8534f41ffbb24fbfc8105c6941d7e2ad32c2422bcb1",
       "temporary_filesystem": "verified persistent local block filesystem"
     },
@@ -495,12 +495,12 @@
       ],
       "elapsed_seconds": 44.35402982495725,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00034960",
         "RUSTUP_TOOLCHAIN": "1.95.0",
-        "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02"
+        "TEMP": "/redacted/host-path-00043460",
+        "TMP": "/redacted/host-path-00043460",
+        "TMPDIR": "/redacted/host-path-00043460"
       },
       "errors": [],
       "exit_code": 101,
@@ -508,10 +508,10 @@
       "started_unix": 1794165313.0626612,
       "state": "failed",
       "stderr_bytes": 6341,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/strict-clippy.stderr.log",
+      "stderr_path": "/redacted/host-path-00043396",
       "stderr_sha256": "42ff8f755f17d1785ad8ff975717d00ff67fe0353de0a282bb3f2082dcf00c27",
       "stdout_bytes": 0,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/strict-clippy.stdout.log",
+      "stdout_path": "/redacted/host-path-00043397",
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "temporary_filesystem": "verified persistent local block filesystem"
     },
@@ -532,8 +532,8 @@
       ],
       "elapsed_seconds": 1.8849918150808662,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-negative-controls-blocked-native-tools:/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00043393",
         "RUSTUP_TOOLCHAIN": "1.95.0",
         "TEMP": "/dev/shm/trnm-cell-ci-negative-source-negative-controls-ul0k2m_9",
         "TMP": "/dev/shm/trnm-cell-ci-negative-source-negative-controls-ul0k2m_9",
@@ -547,7 +547,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-negative-controls-blocked-native-tools/cargo",
+            "path": "/redacted/host-path-00043387",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "cargo"
@@ -556,7 +556,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-negative-controls-blocked-native-tools/rustc",
+            "path": "/redacted/host-path-00043390",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "rustc"
@@ -565,7 +565,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-negative-controls-blocked-native-tools/rustdoc",
+            "path": "/redacted/host-path-00043391",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "rustdoc"
@@ -574,7 +574,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-negative-controls-blocked-native-tools/rustup",
+            "path": "/redacted/host-path-00043392",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "rustup"
@@ -583,7 +583,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-negative-controls-blocked-native-tools/cargo-clippy",
+            "path": "/redacted/host-path-00043388",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "cargo-clippy"
@@ -592,7 +592,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-negative-controls-blocked-native-tools/cargo-fmt",
+            "path": "/redacted/host-path-00043389",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "cargo-fmt"
@@ -614,10 +614,10 @@
       "started_unix": 1794165357.4227967,
       "state": "passed",
       "stderr_bytes": 6414,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-negative-controls.stderr.log",
+      "stderr_path": "/redacted/host-path-00043394",
       "stderr_sha256": "c465bd41cd7637ddebfc00664297e36e97ce93ed9d9832c5b86623f6a2962bee",
       "stdout_bytes": 844,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-negative-controls.stdout.log",
+      "stdout_path": "/redacted/host-path-00043395",
       "stdout_sha256": "8981ca4683e82b8001700784c2e4f9fb9ec608a6858bd9d0d0b83a167703c3fc",
       "temporary_cleanup": "completed",
       "temporary_filesystem": "tmpfs synthetic Python controls only"
@@ -639,8 +639,8 @@
       ],
       "elapsed_seconds": 8.706667819991708,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/pq-negative-controls-blocked-native-tools:/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00043370",
         "RUSTUP_TOOLCHAIN": "1.95.0",
         "TEMP": "/dev/shm/trnm-cell-ci-negative-pq-negative-controls-hq_rs7z2",
         "TMP": "/dev/shm/trnm-cell-ci-negative-pq-negative-controls-hq_rs7z2",
@@ -654,7 +654,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/pq-negative-controls-blocked-native-tools/cargo",
+            "path": "/redacted/host-path-00043364",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "cargo"
@@ -663,7 +663,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/pq-negative-controls-blocked-native-tools/rustc",
+            "path": "/redacted/host-path-00043367",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "rustc"
@@ -672,7 +672,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/pq-negative-controls-blocked-native-tools/rustdoc",
+            "path": "/redacted/host-path-00043368",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "rustdoc"
@@ -681,7 +681,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/pq-negative-controls-blocked-native-tools/rustup",
+            "path": "/redacted/host-path-00043369",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "rustup"
@@ -690,7 +690,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/pq-negative-controls-blocked-native-tools/cargo-clippy",
+            "path": "/redacted/host-path-00043365",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "cargo-clippy"
@@ -699,7 +699,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/pq-negative-controls-blocked-native-tools/cargo-fmt",
+            "path": "/redacted/host-path-00043366",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "cargo-fmt"
@@ -721,10 +721,10 @@
       "started_unix": 1794165359.3414216,
       "state": "passed",
       "stderr_bytes": 136,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/pq-negative-controls.stderr.log",
+      "stderr_path": "/redacted/host-path-00043371",
       "stderr_sha256": "c3eebeb88c76cb027b7b8f8004c45d7fe7684c66ee4ca5d7d1fd848c4df21898",
       "stdout_bytes": 0,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/pq-negative-controls.stdout.log",
+      "stdout_path": "/redacted/host-path-00043372",
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "temporary_cleanup": "completed",
       "temporary_filesystem": "tmpfs synthetic Python controls only"
@@ -746,8 +746,8 @@
       ],
       "elapsed_seconds": 5.9244716190733016,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/ci-contract-controls-blocked-native-tools:/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00043345",
         "RUSTUP_TOOLCHAIN": "1.95.0",
         "TEMP": "/dev/shm/trnm-cell-ci-negative-ci-contract-controls-q51wyjik",
         "TMP": "/dev/shm/trnm-cell-ci-negative-ci-contract-controls-q51wyjik",
@@ -761,7 +761,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/ci-contract-controls-blocked-native-tools/cargo",
+            "path": "/redacted/host-path-00043339",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "cargo"
@@ -770,7 +770,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/ci-contract-controls-blocked-native-tools/rustc",
+            "path": "/redacted/host-path-00043342",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "rustc"
@@ -779,7 +779,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/ci-contract-controls-blocked-native-tools/rustdoc",
+            "path": "/redacted/host-path-00043343",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "rustdoc"
@@ -788,7 +788,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/ci-contract-controls-blocked-native-tools/rustup",
+            "path": "/redacted/host-path-00043344",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "rustup"
@@ -797,7 +797,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/ci-contract-controls-blocked-native-tools/cargo-clippy",
+            "path": "/redacted/host-path-00043340",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "cargo-clippy"
@@ -806,7 +806,7 @@
           "exit_code": 125,
           "guard": {
             "bytes": 144,
-            "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/ci-contract-controls-blocked-native-tools/cargo-fmt",
+            "path": "/redacted/host-path-00043341",
             "sha256": "214d73d045c9b55d62a4c917396abb11da90aff86cfa33b23b433f8b63c3d19d"
           },
           "tool": "cargo-fmt"
@@ -828,10 +828,10 @@
       "started_unix": 1794165368.0625486,
       "state": "passed",
       "stderr_bytes": 18070,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/ci-contract-controls.stderr.log",
+      "stderr_path": "/redacted/host-path-00043346",
       "stderr_sha256": "03c753315625f8eba3d3b05c57c15a040982f1625ec2e908350e7ec07ea02a91",
       "stdout_bytes": 0,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/ci-contract-controls.stdout.log",
+      "stdout_path": "/redacted/host-path-00043347",
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "temporary_cleanup": "completed",
       "temporary_filesystem": "tmpfs synthetic Python controls only"
@@ -844,12 +844,12 @@
       ],
       "elapsed_seconds": 16.7359887578059,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00034960",
         "RUSTUP_TOOLCHAIN": "1.95.0",
-        "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02"
+        "TEMP": "/redacted/host-path-00043460",
+        "TMP": "/redacted/host-path-00043460",
+        "TMPDIR": "/redacted/host-path-00043460"
       },
       "errors": [],
       "exit_code": 0,
@@ -857,10 +857,10 @@
       "started_unix": 1794165374.0010028,
       "state": "passed",
       "stderr_bytes": 0,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/repository-links.stderr.log",
+      "stderr_path": "/redacted/host-path-00043377",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_bytes": 307,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/repository-links.stdout.log",
+      "stdout_path": "/redacted/host-path-00043378",
       "stdout_sha256": "3bd6c55dfac82aff98eade1fb675872627a53c28d6932db1aba16793e95e12b1",
       "temporary_filesystem": "verified persistent local block filesystem"
     },
@@ -872,12 +872,12 @@
       ],
       "elapsed_seconds": 0.06201168382540345,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00034960",
         "RUSTUP_TOOLCHAIN": "1.95.0",
-        "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02"
+        "TEMP": "/redacted/host-path-00043460",
+        "TMP": "/redacted/host-path-00043460",
+        "TMPDIR": "/redacted/host-path-00043460"
       },
       "errors": [],
       "exit_code": 0,
@@ -885,10 +885,10 @@
       "started_unix": 1794165390.7562203,
       "state": "passed",
       "stderr_bytes": 0,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/pq-source-pins.stderr.log",
+      "stderr_path": "/redacted/host-path-00043373",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_bytes": 557,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/pq-source-pins.stdout.log",
+      "stdout_path": "/redacted/host-path-00043374",
       "stdout_sha256": "8264cda3ed611a1475bec747b953c4e7ae384c5247cb3c5ade31d3084570e471",
       "temporary_filesystem": "verified persistent local block filesystem"
     },
@@ -901,12 +901,12 @@
       ],
       "elapsed_seconds": 0.045769374119117856,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00034960",
         "RUSTUP_TOOLCHAIN": "1.95.0",
-        "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02"
+        "TEMP": "/redacted/host-path-00043460",
+        "TMP": "/redacted/host-path-00043460",
+        "TMPDIR": "/redacted/host-path-00043460"
       },
       "errors": [],
       "exit_code": 0,
@@ -914,10 +914,10 @@
       "started_unix": 1794165390.8237424,
       "state": "passed",
       "stderr_bytes": 0,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-inventory.stderr.log",
+      "stderr_path": "/redacted/host-path-00043385",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_bytes": 35,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-inventory.stdout.log",
+      "stdout_path": "/redacted/host-path-00043386",
       "stdout_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a",
       "temporary_filesystem": "verified persistent local block filesystem"
     },
@@ -931,16 +931,16 @@
         "--expected-head",
         "939aa069af41d31d41082272d7ae7367ef08f812",
         "--output",
-        "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-after.json"
+        "/redacted/host-path-00043379"
       ],
       "elapsed_seconds": 1.0059116291813552,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00034960",
         "RUSTUP_TOOLCHAIN": "1.95.0",
-        "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02"
+        "TEMP": "/redacted/host-path-00043460",
+        "TMP": "/redacted/host-path-00043460",
+        "TMPDIR": "/redacted/host-path-00043460"
       },
       "errors": [],
       "exit_code": 0,
@@ -948,10 +948,10 @@
       "started_unix": 1794165390.8735907,
       "state": "passed",
       "stderr_bytes": 0,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-after.stderr.log",
+      "stderr_path": "/redacted/host-path-00043380",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_bytes": 423,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/source-after.stdout.log",
+      "stdout_path": "/redacted/host-path-00043381",
       "stdout_sha256": "9e7c6f18fce38abe190dd791df90684f5cf23dc74650c834dfeec7a7fc54e67f",
       "temporary_filesystem": "verified persistent local block filesystem"
     },
@@ -963,12 +963,12 @@
       ],
       "elapsed_seconds": 0.0045748520642519,
       "environment_overrides": {
-        "CARGO_TARGET_DIR": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
-        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/home/qq/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+        "CARGO_TARGET_DIR": "/redacted/host-path-00043468",
+        "PATH": "/redacted/host-path-00034960",
         "RUSTUP_TOOLCHAIN": "1.95.0",
-        "TEMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMP": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-        "TMPDIR": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02"
+        "TEMP": "/redacted/host-path-00043460",
+        "TMP": "/redacted/host-path-00043460",
+        "TMPDIR": "/redacted/host-path-00043460"
       },
       "errors": [],
       "exit_code": 0,
@@ -976,10 +976,10 @@
       "started_unix": 1794165391.8929017,
       "state": "passed",
       "stderr_bytes": 0,
-      "stderr_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/no-tracked-changes.stderr.log",
+      "stderr_path": "/redacted/host-path-00043362",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stdout_bytes": 0,
-      "stdout_path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02/no-tracked-changes.stdout.log",
+      "stdout_path": "/redacted/host-path-00043363",
       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "temporary_filesystem": "verified persistent local block filesystem"
     }
@@ -1054,7 +1054,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
+      "path": "/redacted/host-path-00043460",
       "used_bytes": 1064101994496
     },
     "out": {
@@ -1067,7 +1067,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02",
+      "path": "/redacted/host-path-00043336",
       "used_bytes": 1064101994496
     },
     "root": {
@@ -1080,7 +1080,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-discovery-f2568-20261108",
+      "path": "/redacted/host-path-00043308",
       "used_bytes": 1064101994496
     },
     "target": {
@@ -1093,7 +1093,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
+      "path": "/redacted/host-path-00043468",
       "used_bytes": 1064101994496
     }
   },
@@ -1108,7 +1108,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
+      "path": "/redacted/host-path-00043460",
       "used_bytes": 1059951943680
     },
     "out": {
@@ -1121,7 +1121,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02",
+      "path": "/redacted/host-path-00043336",
       "used_bytes": 1059951943680
     },
     "root": {
@@ -1134,7 +1134,7 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-discovery-f2568-20261108",
+      "path": "/redacted/host-path-00043308",
       "used_bytes": 1059951943680
     },
     "target": {
@@ -1147,105 +1147,105 @@
         "source": "/dev/nvme0n1p2",
         "target": "/"
       },
-      "path": "/home/qq/work/chain-cell-storage-discovery-f2568-target",
+      "path": "/redacted/host-path-00043468",
       "used_bytes": 1059951943680
     }
   },
   "passed": false,
   "paths": {
-    "native_tmp": "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
-    "out": "/home/qq/work/chain-cell-storage-discovery-f2568-gates02",
-    "provider_path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/validated-provider.json",
-    "provider_receipt_path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/observations/pq-provider/provider.json",
-    "root": "/home/qq/work/chain-cell-storage-discovery-f2568-20261108",
-    "target": "/home/qq/work/chain-cell-storage-discovery-f2568-target"
+    "native_tmp": "/redacted/host-path-00043460",
+    "out": "/redacted/host-path-00043336",
+    "provider_path": "/redacted/host-path-00040487",
+    "provider_receipt_path": "/redacted/host-path-00040475",
+    "root": "/redacted/host-path-00043308",
+    "target": "/redacted/host-path-00043468"
   },
   "provider_after": {
     "actual_version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
     "exports": {
       "OPENSSL_CONF": "/dev/null",
-      "OPENSSL_DIR": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
-      "OPENSSL_MODULES": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+      "OPENSSL_DIR": "/redacted/host-path-00040477",
+      "OPENSSL_MODULES": "/redacted/host-path-00040485",
       "OPENSSL_STATIC": "1",
-      "TRNM_PQ_OPENSSL": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+      "TRNM_PQ_OPENSSL": "/redacted/host-path-00040478",
       "TRNM_PQ_OPENSSL_SHA256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
       "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
     },
     "native_backend_inputs": [
       {
         "bytes": 8985944,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+        "path": "/redacted/host-path-00040478",
         "sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62"
       },
       {
         "bytes": 3449,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/opensslv.h",
+        "path": "/redacted/host-path-00040480",
         "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
       },
       {
         "bytes": 4729,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/configuration.h",
+        "path": "/redacted/host-path-00040479",
         "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
       },
       {
         "bytes": 12442360,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libcrypto.a",
+        "path": "/redacted/host-path-00040483",
         "sha256": "17042eb9e4235d2b7051c7253add6f3fda619a324c6d6e3e3b35c46157196b0e"
       },
       {
         "bytes": 2149026,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libssl.a",
+        "path": "/redacted/host-path-00040484",
         "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
       }
     ],
     "preparation_script": {
       "bytes": 8110,
-      "path": "/home/qq/work/chain-cell-storage-discovery-f2568-20261108/scripts/ci/prepare_pq_provider.sh",
+      "path": "/redacted/host-path-00043309",
       "sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa"
     },
     "receipt": {
       "backend_exported": true,
-      "build_directory": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV",
-      "cli_executable": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+      "build_directory": "/redacted/host-path-00040476",
+      "cli_executable": "/redacted/host-path-00040478",
       "cli_sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
       "cli_version_output": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
       "elapsed_wall_seconds": 60,
       "exit_code": 0,
       "github_actions_reported": false,
       "independent_cryptographic_implementation_claim": false,
-      "install_prefix": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
+      "install_prefix": "/redacted/host-path-00040477",
       "last_stage": "complete",
       "ml_dsa_65_sign_verify_and_wrong_message_rejection": true,
       "native_backend_inputs": [
         {
           "bytes": 8985944,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+          "path": "/redacted/host-path-00040478",
           "sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62"
         },
         {
           "bytes": 3449,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/opensslv.h",
+          "path": "/redacted/host-path-00040480",
           "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
         },
         {
           "bytes": 4729,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/configuration.h",
+          "path": "/redacted/host-path-00040479",
           "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
         },
         {
           "bytes": 12442360,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libcrypto.a",
+          "path": "/redacted/host-path-00040483",
           "sha256": "17042eb9e4235d2b7051c7253add6f3fda619a324c6d6e3e3b35c46157196b0e"
         },
         {
           "bytes": 2149026,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libssl.a",
+          "path": "/redacted/host-path-00040484",
           "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
         }
       ],
       "native_rust_pq_tests_run_by_preparation": false,
       "openssl_conf": "/dev/null",
-      "openssl_modules": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+      "openssl_modules": "/redacted/host-path-00040485",
       "preparation_script_sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa",
       "production_activation": false,
       "result": "PREPARED_AND_SMOKE_VERIFIED",
@@ -1262,12 +1262,12 @@
     },
     "receipt_file": {
       "bytes": 3067,
-      "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/observations/pq-provider/provider.json",
+      "path": "/redacted/host-path-00040475",
       "sha256": "f8caa27f65326ca7891999adeba8b282a54f7f5fbb82f33220e525ae98ea6e2e"
     },
     "validation_file": {
       "bytes": 1155,
-      "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/validated-provider.json",
+      "path": "/redacted/host-path-00040487",
       "sha256": "c000e5f1b3b987e485a1440820c131b6df4b591e0c5d9631623ee3f0dda18468"
     }
   },
@@ -1275,88 +1275,88 @@
     "actual_version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
     "exports": {
       "OPENSSL_CONF": "/dev/null",
-      "OPENSSL_DIR": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
-      "OPENSSL_MODULES": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+      "OPENSSL_DIR": "/redacted/host-path-00040477",
+      "OPENSSL_MODULES": "/redacted/host-path-00040485",
       "OPENSSL_STATIC": "1",
-      "TRNM_PQ_OPENSSL": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+      "TRNM_PQ_OPENSSL": "/redacted/host-path-00040478",
       "TRNM_PQ_OPENSSL_SHA256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
       "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
     },
     "native_backend_inputs": [
       {
         "bytes": 8985944,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+        "path": "/redacted/host-path-00040478",
         "sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62"
       },
       {
         "bytes": 3449,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/opensslv.h",
+        "path": "/redacted/host-path-00040480",
         "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
       },
       {
         "bytes": 4729,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/configuration.h",
+        "path": "/redacted/host-path-00040479",
         "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
       },
       {
         "bytes": 12442360,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libcrypto.a",
+        "path": "/redacted/host-path-00040483",
         "sha256": "17042eb9e4235d2b7051c7253add6f3fda619a324c6d6e3e3b35c46157196b0e"
       },
       {
         "bytes": 2149026,
-        "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libssl.a",
+        "path": "/redacted/host-path-00040484",
         "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
       }
     ],
     "preparation_script": {
       "bytes": 8110,
-      "path": "/home/qq/work/chain-cell-storage-discovery-f2568-20261108/scripts/ci/prepare_pq_provider.sh",
+      "path": "/redacted/host-path-00043309",
       "sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa"
     },
     "receipt": {
       "backend_exported": true,
-      "build_directory": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV",
-      "cli_executable": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+      "build_directory": "/redacted/host-path-00040476",
+      "cli_executable": "/redacted/host-path-00040478",
       "cli_sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62",
       "cli_version_output": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
       "elapsed_wall_seconds": 60,
       "exit_code": 0,
       "github_actions_reported": false,
       "independent_cryptographic_implementation_claim": false,
-      "install_prefix": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install",
+      "install_prefix": "/redacted/host-path-00040477",
       "last_stage": "complete",
       "ml_dsa_65_sign_verify_and_wrong_message_rejection": true,
       "native_backend_inputs": [
         {
           "bytes": 8985944,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+          "path": "/redacted/host-path-00040478",
           "sha256": "ed29dfe14c0686c876833e39fbeedb277846987f3728acc279c256b32259cf62"
         },
         {
           "bytes": 3449,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/opensslv.h",
+          "path": "/redacted/host-path-00040480",
           "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
         },
         {
           "bytes": 4729,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/include/openssl/configuration.h",
+          "path": "/redacted/host-path-00040479",
           "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
         },
         {
           "bytes": 12442360,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libcrypto.a",
+          "path": "/redacted/host-path-00040483",
           "sha256": "17042eb9e4235d2b7051c7253add6f3fda619a324c6d6e3e3b35c46157196b0e"
         },
         {
           "bytes": 2149026,
-          "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/libssl.a",
+          "path": "/redacted/host-path-00040484",
           "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
         }
       ],
       "native_rust_pq_tests_run_by_preparation": false,
       "openssl_conf": "/dev/null",
-      "openssl_modules": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/lib/ossl-modules",
+      "openssl_modules": "/redacted/host-path-00040485",
       "preparation_script_sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa",
       "production_activation": false,
       "result": "PREPARED_AND_SMOKE_VERIFIED",
@@ -1373,12 +1373,12 @@
     },
     "receipt_file": {
       "bytes": 3067,
-      "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/observations/pq-provider/provider.json",
+      "path": "/redacted/host-path-00040475",
       "sha256": "f8caa27f65326ca7891999adeba8b282a54f7f5fbb82f33220e525ae98ea6e2e"
     },
     "validation_file": {
       "bytes": 1155,
-      "path": "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/validated-provider.json",
+      "path": "/redacted/host-path-00040487",
       "sha256": "c000e5f1b3b987e485a1440820c131b6df4b591e0c5d9631623ee3f0dda18468"
     }
   },
@@ -1386,12 +1386,12 @@
   "removed_inherited_environment_names": [],
   "runner_after": {
     "bytes": 39150,
-    "path": "/home/qq/work/chain-cell-f2568-exact-gates-runner.py",
+    "path": "/redacted/host-path-00040488",
     "sha256": "806329aaa71ff9952ebefa84995ebd0a0ae576e6e89ed0774cb77f7891892d4a"
   },
   "runner_before": {
     "bytes": 39150,
-    "path": "/home/qq/work/chain-cell-f2568-exact-gates-runner.py",
+    "path": "/redacted/host-path-00040488",
     "sha256": "806329aaa71ff9952ebefa84995ebd0a0ae576e6e89ed0774cb77f7891892d4a"
   },
   "schema": "cell-auth-epoch-exact-source-ai395-gates-v1",
@@ -1402,7 +1402,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-discovery-f2568-20261108",
+        "/redacted/host-path-00043308",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -1416,7 +1416,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-discovery-f2568-gates02",
+        "/redacted/host-path-00043336",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -1430,7 +1430,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-discovery-f2568-target",
+        "/redacted/host-path-00043468",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -1444,7 +1444,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
+        "/redacted/host-path-00043460",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -1469,7 +1469,7 @@
     },
     {
       "command": [
-        "/home/qq/.cargo/bin/rustup",
+        "/redacted/host-path-00034068",
         "which",
         "--toolchain",
         "1.95.0",
@@ -1478,11 +1478,11 @@
       "exit_code": 0,
       "label": "rustc-path",
       "stderr": "",
-      "stdout": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc\n"
+      "stdout": "/redacted/host-path-00034958\n"
     },
     {
       "command": [
-        "/home/qq/.cargo/bin/rustup",
+        "/redacted/host-path-00034068",
         "which",
         "--toolchain",
         "1.95.0",
@@ -1491,7 +1491,7 @@
       "exit_code": 0,
       "label": "cargo-path",
       "stderr": "",
-      "stdout": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo\n"
+      "stdout": "/redacted/host-path-00034955\n"
     },
     {
       "command": [
@@ -1533,7 +1533,7 @@
       "exit_code": 0,
       "label": "initial-root",
       "stderr": "",
-      "stdout": "/home/qq/work/chain-cell-storage-discovery-f2568-20261108\n"
+      "stdout": "/redacted/host-path-00043308\n"
     },
     {
       "command": [
@@ -1561,7 +1561,7 @@
     },
     {
       "command": [
-        "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+        "/redacted/host-path-00040478",
         "version"
       ],
       "exit_code": 0,
@@ -1648,7 +1648,7 @@
     },
     {
       "command": [
-        "/home/qq/work/chain-cell-discovery-provider-f2568-20261108/runner/trnm-pq-provider-3.5.9.ReYCJ9gV/install/bin/openssl",
+        "/redacted/host-path-00040478",
         "version"
       ],
       "exit_code": 0,
@@ -1661,7 +1661,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-discovery-f2568-20261108",
+        "/redacted/host-path-00043308",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -1675,7 +1675,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-discovery-f2568-gates02",
+        "/redacted/host-path-00043336",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -1689,7 +1689,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-discovery-f2568-target",
+        "/redacted/host-path-00043468",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -1703,7 +1703,7 @@
         "findmnt",
         "--json",
         "-T",
-        "/home/qq/work/chain-cell-storage-discovery-f2568-native-gates02",
+        "/redacted/host-path-00043460",
         "-o",
         "TARGET,SOURCE,FSTYPE,OPTIONS"
       ],
@@ -1720,19 +1720,19 @@
   "toolchain": {
     "cargo": {
       "bytes": 42185192,
-      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "path": "/redacted/host-path-00034955",
       "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66",
       "version_output": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\nrelease: 1.95.0\ncommit-hash: f2d3ce0bd7f24a49f8f72d9000448f8838c4e850\ncommit-date: 2026-03-21\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.2 (sys:0.20.4 vendored)\nlibcurl: 8.15.0-DEV (sys:0.4.83+curl-8.15.0 vendored ssl:OpenSSL/3.5.4)\nssl: OpenSSL 3.5.4 30 Sep 2025\nos: Ubuntu 26.4.0 (resolute) [64-bit]"
     },
     "rustc": {
       "bytes": 644784,
-      "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "path": "/redacted/host-path-00034958",
       "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6",
       "version_output": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2"
     },
     "rustup": {
       "bytes": 21347088,
-      "path": "/home/qq/.cargo/bin/rustup",
+      "path": "/redacted/host-path-00034068",
       "sha256": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55"
     }
   },

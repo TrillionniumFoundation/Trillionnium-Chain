@@ -13,8 +13,8 @@
   "stage1_sha256": "ed4d157ee01ab4ade284cddb1cba930553d6b523e9ceeca32a715a785a25989c",
   "command": [
     "/usr/bin/python3",
-    "/home/qian-qi/throughput-final-ci-observation-20261107/read_w1_pure_records_819_v2.py",
-    "/home/qian-qi/throughput-final-ci-observation-20261107/w1-components-read-v1/13586332713"
+    "/redacted/host-path-00013843",
+    "/redacted/host-path-00014365"
   ],
   "observer_timeout_seconds": 240,
   "started_utc": "2026-11-07T20:14:28.254310+00:00",
@@ -22,17 +22,17 @@
   "timed_out": false,
   "elapsed_ns": 1969520580,
   "stdout": {
-    "path": "/home/qian-qi/throughput-final-ci-observation-20261107/w1-components-read-v1/13586332713/pure-v2.stdout",
+    "path": "/redacted/host-path-00014391",
     "bytes": 165,
     "sha256": "ea625f18ede05fa7165d594610b366f947f0d9053c0a8ddcd438eb076c0ab096"
   },
   "stderr": {
-    "path": "/home/qian-qi/throughput-final-ci-observation-20261107/w1-components-read-v1/13586332713/pure-v2.stderr",
+    "path": "/redacted/host-path-00014390",
     "bytes": 0,
     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "pure_readback": {
-    "path": "/home/qian-qi/throughput-final-ci-observation-20261107/w1-components-read-v1/13586332713/readback-pure-v2.json",
+    "path": "/redacted/host-path-00014392",
     "bytes": 4200,
     "sha256": "aa0fea517969188e5188476e0e64687f433363ca231b5b6e14a1de0bf797ca5c"
   },

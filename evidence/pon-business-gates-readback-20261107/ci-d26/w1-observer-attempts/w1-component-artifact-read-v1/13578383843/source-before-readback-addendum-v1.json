@@ -1,7 +1,7 @@
 {
   "artifact_id": 13578383843,
   "preserved_observer_errors": [
-    "FileNotFoundError: [Errno 2] No such file or directory: '/home/qian-qi/throughput-ci-observation-20261107/20261107T151751Z-d26e047dedfc-35b656b0/w1-component-artifact-read-v1/13578383843/source.json'"
+    "FileNotFoundError: [Errno 2] No such file or directory: '/redacted/host-path-00010797'"
   ],
   "download_exit": 0,
   "expected_zip_bytes": 35957567,
@@ -17,7 +17,7 @@
     "tree": "cef3563653b982a8043326ad4b53a4b93ab63906",
     "before_after_equal": true,
     "resolver_context_equal": true,
-    "source_before_path": "/home/qian-qi/throughput-ci-observation-20261107/20261107T151751Z-d26e047dedfc-35b656b0/w1-component-artifact-read-v1/13578383843/source-before.json",
+    "source_before_path": "/redacted/host-path-00010796",
     "source_before_sha256": "dbd4c9fbc23a80aafaed46488e04afb1170edccdc150f7592e9af434175b55aa"
   },
   "manifests": [

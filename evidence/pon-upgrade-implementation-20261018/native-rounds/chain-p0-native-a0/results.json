@@ -25,7 +25,7 @@
     {
       "name": "fmt",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "fmt",
         "--manifest-path",
         "trillionnium/Cargo.toml",
@@ -48,7 +48,7 @@
     {
       "name": "quorum-native",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "--manifest-path",
@@ -64,7 +64,7 @@
     {
       "name": "evaluation-native",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "--manifest-path",

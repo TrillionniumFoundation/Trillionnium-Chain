@@ -1,8 +1,8 @@
 import pathlib,subprocess,json,hashlib,sys
-root=pathlib.Path('/home/qian-qi/work/chain-mmcs-composition-d9fb-20261108')
-upstream=pathlib.Path('/home/qian-qi/work/chain-six-unified-d9fb-20261108')
+root=pathlib.Path('/redacted/host-path-00016769')
+upstream=pathlib.Path('/redacted/host-path-00023331')
 revision='e64c75253e3e876018c8a62e8b327650448b6dbf'
-evidence=pathlib.Path('/home/qian-qi/work/chain-pq-lock-review-d9fb-evidence-20261108')
+evidence=pathlib.Path('/redacted/host-path-00022514')
 subprocess.run(['bash','scripts/project-preflight.sh'],cwd=root,check=True)
 assert not subprocess.check_output(['git','status','--porcelain=v1'],cwd=root,text=True).strip()
 subprocess.run(['git','fetch',str(upstream),revision],cwd=root,check=True)

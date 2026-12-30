@@ -1,7 +1,7 @@
 {
   "schema": "pon-learning-outcome-command-observation-v1",
   "source_head": "c2d67c5cf1ebb4caac525802362d5746b8fd957d",
-  "source_root": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+  "source_root": "/redacted/host-path-00020163",
   "scope": "native-component-qualification",
   "production_activation": false,
   "model_efficacy_certified": false,
@@ -12,7 +12,7 @@
         "bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-five-claims-20261111-d6cb",
+      "cwd": "/redacted/host-path-00017880",
       "started_utc": "2026-11-12T00:07:14.281265+00:00",
       "finished_utc": "2026-11-12T00:07:14.396055+00:00",
       "exit_code": 0,
@@ -31,10 +31,10 @@
         "--no-checkout",
         "--local",
         "--template=",
-        "/home/qian-qi/work/chain-pon-five-claims-20261111-d6cb",
-        "/home/qian-qi/work/chain-pon-outcome-7612-publish"
+        "/redacted/host-path-00017880",
+        "/redacted/host-path-00020163"
       ],
-      "cwd": "/home/qian-qi/work",
+      "cwd": "/redacted/host-path-00015031",
       "started_utc": "2026-11-12T00:07:14.396524+00:00",
       "finished_utc": "2026-11-12T00:07:14.429005+00:00",
       "exit_code": 0,
@@ -53,7 +53,7 @@
         "origin",
         "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:07:14.429499+00:00",
       "finished_utc": "2026-11-12T00:07:14.433764+00:00",
       "exit_code": 0,
@@ -69,9 +69,9 @@
         "git",
         "bundle",
         "verify",
-        "/home/qian-qi/chain-pon-outcome-c2d67c5c-7612.bundle"
+        "/redacted/host-path-00004544"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:07:14.434326+00:00",
       "finished_utc": "2026-11-12T00:07:14.498592+00:00",
       "exit_code": 0,
@@ -89,10 +89,10 @@
         "gc.auto=0",
         "fetch",
         "--no-write-fetch-head",
-        "/home/qian-qi/chain-pon-outcome-c2d67c5c-7612.bundle",
+        "/redacted/host-path-00004544",
         "HEAD"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:07:14.499281+00:00",
       "finished_utc": "2026-11-12T00:07:14.764456+00:00",
       "exit_code": 0,
@@ -111,7 +111,7 @@
         "fix/chain-pon-learning-outcome-composition-20261111-7612",
         "c2d67c5cf1ebb4caac525802362d5746b8fd957d"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:07:14.765811+00:00",
       "finished_utc": "2026-11-12T00:07:30.927792+00:00",
       "exit_code": 0,
@@ -127,7 +127,7 @@
         "bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:07:31.758369+00:00",
       "finished_utc": "2026-11-12T00:07:31.873967+00:00",
       "exit_code": 0,
@@ -148,9 +148,9 @@
         "--expected-head",
         "c2d67c5cf1ebb4caac525802362d5746b8fd957d",
         "--output",
-        "/home/qian-qi/work/chain-pon-outcome-7612-qualified-c1/source-before.json"
+        "/redacted/host-path-00020686"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:07:31.875157+00:00",
       "finished_utc": "2026-11-12T00:07:38.409158+00:00",
       "exit_code": 0,
@@ -163,10 +163,10 @@
     {
       "label": "toolchain",
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "/redacted/host-path-00002242",
         "-Vv"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:07:38.429238+00:00",
       "finished_utc": "2026-11-12T00:07:38.445394+00:00",
       "exit_code": 0,
@@ -182,7 +182,7 @@
         "cargo",
         "-Vv"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:07:38.446223+00:00",
       "finished_utc": "2026-11-12T00:07:38.478798+00:00",
       "exit_code": 0,
@@ -204,7 +204,7 @@
         "--format-version",
         "1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:07:38.479437+00:00",
       "finished_utc": "2026-11-12T00:07:38.744424+00:00",
       "exit_code": 0,
@@ -224,7 +224,7 @@
         "--all",
         "--check"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:07:38.752615+00:00",
       "finished_utc": "2026-11-12T00:08:00.376587+00:00",
       "exit_code": 0,
@@ -242,7 +242,7 @@
         "scripts/ci/test_ci_source_integrity.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:08:00.377828+00:00",
       "finished_utc": "2026-11-12T00:08:05.605608+00:00",
       "exit_code": 0,
@@ -260,7 +260,7 @@
         "scripts/ci/test_project_boundary.py",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:08:05.606823+00:00",
       "finished_utc": "2026-11-12T00:08:11.536423+00:00",
       "exit_code": 0,
@@ -277,7 +277,7 @@
         "-B",
         "scripts/ci/check_repository.py"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:08:11.537685+00:00",
       "finished_utc": "2026-11-12T00:08:42.780055+00:00",
       "exit_code": 0,
@@ -304,7 +304,7 @@
         "--nocapture",
         "--test-threads=1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:08:42.781265+00:00",
       "finished_utc": "2026-11-12T00:10:48.229093+00:00",
       "exit_code": 0,
@@ -331,7 +331,7 @@
         "--nocapture",
         "--test-threads=1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:10:48.230453+00:00",
       "finished_utc": "2026-11-12T00:11:19.127791+00:00",
       "exit_code": 0,
@@ -358,7 +358,7 @@
         "--nocapture",
         "--test-threads=1"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:11:19.129225+00:00",
       "finished_utc": "2026-11-12T00:17:10.722115+00:00",
       "exit_code": 0,
@@ -388,7 +388,7 @@
         "-D",
         "warnings"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:17:10.728535+00:00",
       "finished_utc": "2026-11-12T00:17:35.404971+00:00",
       "exit_code": 0,
@@ -415,7 +415,7 @@
         "-D",
         "warnings"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:17:35.406426+00:00",
       "finished_utc": "2026-11-12T00:18:30.674205+00:00",
       "exit_code": 0,
@@ -436,9 +436,9 @@
         "--expected-head",
         "c2d67c5cf1ebb4caac525802362d5746b8fd957d",
         "--output",
-        "/home/qian-qi/work/chain-pon-outcome-7612-qualified-c1/source-after.json"
+        "/redacted/host-path-00020685"
       ],
-      "cwd": "/home/qian-qi/work/chain-pon-outcome-7612-publish",
+      "cwd": "/redacted/host-path-00020163",
       "started_utc": "2026-11-12T00:18:30.677818+00:00",
       "finished_utc": "2026-11-12T00:18:59.418545+00:00",
       "exit_code": 0,

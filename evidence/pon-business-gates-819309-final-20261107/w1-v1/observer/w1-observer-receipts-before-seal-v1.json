@@ -11,10 +11,10 @@
       "audit_recorded": true,
       "job": {
         "args": [
-          "/home/qian-qi/throughput-final-ci-observation-20261107/read_w1_artifacts_stage1_819_v1.py"
+          "/redacted/host-path-00013840"
         ],
         "created_unix_ms": 1794081877034,
-        "cwd": "/home/qian-qi/throughput-final-ci-observation-20261107",
+        "cwd": "/redacted/host-path-00012151",
         "env_keys": [],
         "executable": "/usr/bin/python3",
         "execution_mode": "operator",
@@ -23,7 +23,7 @@
         "idempotency_key": "acceptance-final819-once-read-twenty-w1-artifacts-v1",
         "launch_error": null,
         "launch_state": "launched",
-        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1b79cec2a-12894-ba0",
+        "remote_job_dir": "/redacted/host-path-00002175",
         "request_digest": "627524edc203b517af09d840c5db132ef28b7a4d623bd78763887de97b0fc30c",
         "request_fingerprint": 7094617391572956000,
         "ssh_target": "desktop-ts",
@@ -43,10 +43,10 @@
       "audit_recorded": true,
       "job": {
         "args": [
-          "/home/qian-qi/throughput-final-ci-observation-20261107/run_w1_pure_readback_once_819_v2.py"
+          "/redacted/host-path-00013846"
         ],
         "created_unix_ms": 1794082457227,
-        "cwd": "/home/qian-qi/throughput-final-ci-observation-20261107",
+        "cwd": "/redacted/host-path-00012151",
         "env_keys": [],
         "executable": "/usr/bin/python3",
         "execution_mode": "operator",
@@ -55,7 +55,7 @@
         "idempotency_key": "acceptance-final819-once-pure-readback-twenty-w1-v2",
         "launch_error": null,
         "launch_state": "launched",
-        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1b7a5c68b-12894-bbf",
+        "remote_job_dir": "/redacted/host-path-00002178",
         "request_digest": "1b7782d5336f4111ca10069d50d941933cee58f572fae0505fd20aedcdfa9996",
         "request_fingerprint": 1979194413455196400,
         "ssh_target": "desktop-ts",
@@ -188,7 +188,7 @@
           "-"
         ],
         "created_unix_ms": 1794082535362,
-        "cwd": "/home/qian-qi/throughput-final-ci-observation-20261107",
+        "cwd": "/redacted/host-path-00012151",
         "env_keys": [],
         "executable": "/usr/bin/python3",
         "execution_mode": "operator",
@@ -197,7 +197,7 @@
         "idempotency_key": "acceptance-final819-inspect-small-w1-package-inputs-v1",
         "launch_error": null,
         "launch_state": "launched",
-        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1b7a6f7c2-12894-bc6",
+        "remote_job_dir": "/redacted/host-path-00002179",
         "request_digest": "ef5302a07807f07a99ce43bd764ccc5ecd79b796e186e82fcc8249a5b7197aa7",
         "request_fingerprint": 17245130286363570000,
         "ssh_target": "desktop-ts",
@@ -228,7 +228,7 @@
         "next_offset": 5805,
         "offset": 0,
         "size": 5805,
-        "text": "{\"directory\": \"/home/qian-qi/throughput-final-ci-observation-20261107/w1-components-read-v1\", \"files\": [{\"name\": \"13585554366\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586043542\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586108382\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586134600\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586253351\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586257049\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586332713\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586459476\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586462531\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586467463\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586482467\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586509176\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586536526\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586616185\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586616233\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586660807\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586686618\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586691635\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586791050\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13587135201\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"identity-before.json\", \"bytes\": 1221, \"directory\": false}, {\"name\": \"identity-before.json.stderr\", \"bytes\": 0, \"directory\": false}]}\n{\"directory\": \"/home/qian-qi/throughput-final-ci-observation-20261107/w1-components-read-v1/13586332713\", \"files\": [{\"name\": \"artifact.zip\", \"bytes\": 5571925, \"directory\": false}, {\"name\": \"artifact.zip.stderr\", \"bytes\": 0, \"directory\": false}, {\"name\": \"independent-v2-w1-false-trace-reuse-v1.json\", \"bytes\": 14420, \"directory\": false}, {\"name\": \"independent-v2-w1-full-limb-reuse-v1.json\", \"bytes\": 16632, \"directory\": false}, {\"name\": \"job.log\", \"bytes\": 209184, \"directory\": false}, {\"name\": \"job.log.stderr\", \"bytes\": 0, \"directory\": false}, {\"name\": \"members\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"pure-driver-v2.json\", \"bytes\": 1639, \"directory\": false}, {\"name\": \"pure-v2.stderr\", \"bytes\": 0, \"directory\": false}, {\"name\": \"pure-v2.stdout\", \"bytes\": 165, \"directory\": false}, {\"name\": \"readback-pure-v2.json\", \"bytes\": 4200, \"directory\": false}, {\"name\": \"readback-stage1.json\", \"bytes\": 12247, \"directory\": false}]}\n{\"directory\": \"/home/qian-qi/throughput-final-ci-observation-20261107/w1-components-read-v1/13586791050\", \"files\": [{\"name\": \"artifact.zip\", \"bytes\": 49250304, \"directory\": false}, {\"name\": \"artifact.zip.stderr\", \"bytes\": 0, \"directory\": false}, {\"name\": \"pure-driver-v2.json\", \"bytes\": 591, \"directory\": false}, {\"name\": \"readback-stage1.json\", \"bytes\": 2012, \"directory\": false}]}\n{\"directory\": \"/home/qian-qi/throughput-final-ci-observation-20261107/w1-components-read-v1/13586616233\", \"files\": [{\"name\": \"artifact.zip\", \"bytes\": 45039428, \"directory\": false}, {\"name\": \"artifact.zip.stderr\", \"bytes\": 0, \"directory\": false}, {\"name\": \"job.log\", \"bytes\": 184621, \"directory\": false}, {\"name\": \"job.log.stderr\", \"bytes\": 0, \"directory\": false}, {\"name\": \"members\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"readback-stage1.json\", \"bytes\": 46664, \"directory\": false}]}\n{\"id\": 13586332713, \"keys\": [\"artifact_id\", \"metadata\", \"errors\", \"warnings\", \"archive_authenticated\", \"source_bound\", \"manifest_hashes_complete\", \"pure_read_status\", \"business_qualification\", \"family\", \"arch\", \"source_kind\", \"tested_commit\", \"job\", \"download\", \"archive_inventory\", \"source_before\", \"source_after\", \"manifests\", \"job_log\", \"coverage_status\", \"finished_utc\"], \"metadata\": null, \"manifest_sizes\": [{\"path\": \"/home/qian-qi/throughput-final-ci-observation-20261107/w1-components-read-v1/13586332713/members/w1-false-trace-reuse-v1/manifest.json\", \"bytes\": 24130}, {\"path\": \"/home/qian-qi/throughput-final-ci-observation-20261107/w1-components-read-v1/13586332713/members/w1-full-limb-reuse-v1/manifest.json\", \"bytes\": 26478}], \"other_fields\": {\"artifact_id\": 13586332713, \"metadata\": {\"id\": 13586332713, \"name\": \"w1-false-trace-head-x64-819309fd312298e099642e1253b1d4ba07113e98-1\", \"size_in_bytes\": 5571925, \"digest\": \"sha256:b827fdd429d518b24a53c7dd7ace1d65bf43a874eb932bb0860c9f94ac959bf3\", \"expired\": false, \"created_at\": \"2026-11-07T18:50:38Z\", \"updated_at\": \"2026-11-07T18:50:38Z\", \"workflow_run\": {\"id\": 42402618462, \"repository_id\": 1323087357, \"head_repository_id\": 1323087357, \"head_branch\": \"fix/chain-six-axis-performance-20261103\", \"head_sha\": \"819309fd312298e099642e1253b1d4ba07113e98\"}}, \"errors\": [], \"warnings\": [], \"archive_authenticated\": true, \"source_bound\": true, \"manifest_hashes_complete\": true, \"pure_read_status\": \"NOT_RUN\", \"business_qualification\": false, \"family\": \"false-trace\", \"arch\": \"x64\", \"source_kind\": \"head\", \"tested_commit\": \"819309fd312298e099642e1253b1d4ba07113e98\", \"job\": {\"id\": 128493695647, \"name\": \"W1 false trace reuse (x64, head)\", \"family\": \"false-trace\", \"arch\": \"x64\", \"source\": \"head\", \"status\": \"completed\", \"conclusion\": \"success\"}, \"download\": {\"argv\": [\"/usr/bin/gh\", \"api\", \"--hostname\", \"github.com\", \"--method\", \"GET\", \"repos/TrillionniumFoundation/Trillionnium-Chain/actions/artifacts/13586332713/zip\"], \"exit_code\": 0, \"timed_out\": false, \"error\": null, \"bytes\": 5571925, \"sha256\": \"b827fdd429d518b24a53c7dd7ace1d65bf43a874eb932bb0860c9f94ac959bf3\"}, \"job_log\": {\"argv\": [\"/usr/bin/gh\", \"api\", \"--hostname\", \"github.com\", \"--method\", \"GET\", \"repos/TrillionniumFoundation/Trillionnium-Chain/actions/jobs/128493695647/logs\"], \"exit_code\": 0, \"timed_out\": false, \"error\": null, \"bytes\": 209184, \"sha256\": \"3c9cc4f51d66cd9a360158e4b3eb014075cbaf66ca9ff89554177527e98421bb\"}, \"coverage_status\": \"ARCHIVE_SOURCE_MANIFEST_VERIFIED_PURE_READER_PENDING\", \"finished_utc\": \"2026-11-07T20:05:04.750900+00:00\"}}\n"
+        "text": "{\"directory\": \"/redacted/host-path-00014258\", \"files\": [{\"name\": \"13585554366\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586043542\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586108382\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586134600\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586253351\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586257049\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586332713\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586459476\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586462531\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586467463\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586482467\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586509176\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586536526\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586616185\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586616233\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586660807\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586686618\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586691635\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13586791050\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"13587135201\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"identity-before.json\", \"bytes\": 1221, \"directory\": false}, {\"name\": \"identity-before.json.stderr\", \"bytes\": 0, \"directory\": false}]}\n{\"directory\": \"/redacted/host-path-00014365\", \"files\": [{\"name\": \"artifact.zip\", \"bytes\": 5571925, \"directory\": false}, {\"name\": \"artifact.zip.stderr\", \"bytes\": 0, \"directory\": false}, {\"name\": \"independent-v2-w1-false-trace-reuse-v1.json\", \"bytes\": 14420, \"directory\": false}, {\"name\": \"independent-v2-w1-full-limb-reuse-v1.json\", \"bytes\": 16632, \"directory\": false}, {\"name\": \"job.log\", \"bytes\": 209184, \"directory\": false}, {\"name\": \"job.log.stderr\", \"bytes\": 0, \"directory\": false}, {\"name\": \"members\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"pure-driver-v2.json\", \"bytes\": 1639, \"directory\": false}, {\"name\": \"pure-v2.stderr\", \"bytes\": 0, \"directory\": false}, {\"name\": \"pure-v2.stdout\", \"bytes\": 165, \"directory\": false}, {\"name\": \"readback-pure-v2.json\", \"bytes\": 4200, \"directory\": false}, {\"name\": \"readback-stage1.json\", \"bytes\": 12247, \"directory\": false}]}\n{\"directory\": \"/redacted/host-path-00014621\", \"files\": [{\"name\": \"artifact.zip\", \"bytes\": 49250304, \"directory\": false}, {\"name\": \"artifact.zip.stderr\", \"bytes\": 0, \"directory\": false}, {\"name\": \"pure-driver-v2.json\", \"bytes\": 591, \"directory\": false}, {\"name\": \"readback-stage1.json\", \"bytes\": 2012, \"directory\": false}]}\n{\"directory\": \"/redacted/host-path-00014523\", \"files\": [{\"name\": \"artifact.zip\", \"bytes\": 45039428, \"directory\": false}, {\"name\": \"artifact.zip.stderr\", \"bytes\": 0, \"directory\": false}, {\"name\": \"job.log\", \"bytes\": 184621, \"directory\": false}, {\"name\": \"job.log.stderr\", \"bytes\": 0, \"directory\": false}, {\"name\": \"members\", \"bytes\": 4096, \"directory\": true}, {\"name\": \"readback-stage1.json\", \"bytes\": 46664, \"directory\": false}]}\n{\"id\": 13586332713, \"keys\": [\"artifact_id\", \"metadata\", \"errors\", \"warnings\", \"archive_authenticated\", \"source_bound\", \"manifest_hashes_complete\", \"pure_read_status\", \"business_qualification\", \"family\", \"arch\", \"source_kind\", \"tested_commit\", \"job\", \"download\", \"archive_inventory\", \"source_before\", \"source_after\", \"manifests\", \"job_log\", \"coverage_status\", \"finished_utc\"], \"metadata\": null, \"manifest_sizes\": [{\"path\": \"/redacted/host-path-00014385\", \"bytes\": 24130}, {\"path\": \"/redacted/host-path-00014386\", \"bytes\": 26478}], \"other_fields\": {\"artifact_id\": 13586332713, \"metadata\": {\"id\": 13586332713, \"name\": \"w1-false-trace-head-x64-819309fd312298e099642e1253b1d4ba07113e98-1\", \"size_in_bytes\": 5571925, \"digest\": \"sha256:b827fdd429d518b24a53c7dd7ace1d65bf43a874eb932bb0860c9f94ac959bf3\", \"expired\": false, \"created_at\": \"2026-11-07T18:50:38Z\", \"updated_at\": \"2026-11-07T18:50:38Z\", \"workflow_run\": {\"id\": 42402618462, \"repository_id\": 1323087357, \"head_repository_id\": 1323087357, \"head_branch\": \"fix/chain-six-axis-performance-20261103\", \"head_sha\": \"819309fd312298e099642e1253b1d4ba07113e98\"}}, \"errors\": [], \"warnings\": [], \"archive_authenticated\": true, \"source_bound\": true, \"manifest_hashes_complete\": true, \"pure_read_status\": \"NOT_RUN\", \"business_qualification\": false, \"family\": \"false-trace\", \"arch\": \"x64\", \"source_kind\": \"head\", \"tested_commit\": \"819309fd312298e099642e1253b1d4ba07113e98\", \"job\": {\"id\": 128493695647, \"name\": \"W1 false trace reuse (x64, head)\", \"family\": \"false-trace\", \"arch\": \"x64\", \"source\": \"head\", \"status\": \"completed\", \"conclusion\": \"success\"}, \"download\": {\"argv\": [\"/usr/bin/gh\", \"api\", \"--hostname\", \"github.com\", \"--method\", \"GET\", \"repos/TrillionniumFoundation/Trillionnium-Chain/actions/artifacts/13586332713/zip\"], \"exit_code\": 0, \"timed_out\": false, \"error\": null, \"bytes\": 5571925, \"sha256\": \"b827fdd429d518b24a53c7dd7ace1d65bf43a874eb932bb0860c9f94ac959bf3\"}, \"job_log\": {\"argv\": [\"/usr/bin/gh\", \"api\", \"--hostname\", \"github.com\", \"--method\", \"GET\", \"repos/TrillionniumFoundation/Trillionnium-Chain/actions/jobs/128493695647/logs\"], \"exit_code\": 0, \"timed_out\": false, \"error\": null, \"bytes\": 209184, \"sha256\": \"3c9cc4f51d66cd9a360158e4b3eb014075cbaf66ca9ff89554177527e98421bb\"}, \"coverage_status\": \"ARCHIVE_SOURCE_MANIFEST_VERIFIED_PURE_READER_PENDING\", \"finished_utc\": \"2026-11-07T20:05:04.750900+00:00\"}}\n"
       }
     },
     "final819_w1_inputsStatus": {
@@ -275,7 +275,7 @@
           "-"
         ],
         "created_unix_ms": 1794082156378,
-        "cwd": "/home/qian-qi/throughput-final-ci-observation-20261107",
+        "cwd": "/redacted/host-path-00012151",
         "env_keys": [],
         "executable": "/usr/bin/python3",
         "execution_mode": "operator",
@@ -284,7 +284,7 @@
         "idempotency_key": "acceptance-final819-prepare-w1-pure-native-record-reader-v1",
         "launch_error": null,
         "launch_state": "launched",
-        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1b7a12f5a-12894-bb0",
+        "remote_job_dir": "/redacted/host-path-00002176",
         "request_digest": "b6329e299455ea77747818aa2f1e84aaa4e05fac78080e1a7fd238838eeb5a6b",
         "request_fingerprint": 13128729765157923000,
         "ssh_target": "desktop-ts",
@@ -315,7 +315,7 @@
         "next_offset": 191,
         "offset": 0,
         "size": 191,
-        "text": "{\"path\": \"/home/qian-qi/throughput-final-ci-observation-20261107/read_w1_pure_records_819_v1.py\", \"bytes\": 8568, \"sha256\": \"f268f01e3127d8294dacb96cdb11a37fe4e45ccf319ae8475c317ce051c0f4a8\"}\n"
+        "text": "{\"path\": \"/redacted/host-path-00013842\", \"bytes\": 8568, \"sha256\": \"f268f01e3127d8294dacb96cdb11a37fe4e45ccf319ae8475c317ce051c0f4a8\"}\n"
       }
     },
     "final819_resume_pure-prep-status": {
@@ -362,7 +362,7 @@
           "-"
         ],
         "created_unix_ms": 1794082427077,
-        "cwd": "/home/qian-qi/throughput-final-ci-observation-20261107",
+        "cwd": "/redacted/host-path-00012151",
         "env_keys": [],
         "executable": "/usr/bin/python3",
         "execution_mode": "operator",
@@ -371,7 +371,7 @@
         "idempotency_key": "acceptance-final819-prepare-once-pure-driver-v2",
         "launch_error": null,
         "launch_state": "launched",
-        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1b7a550c5-12894-bbc",
+        "remote_job_dir": "/redacted/host-path-00002177",
         "request_digest": "25cc52c8ec04ba32bd2a6c3378fb9288390973f7d08ad58c41157c3f292511a6",
         "request_fingerprint": 2723642897558977000,
         "ssh_target": "desktop-ts",
@@ -402,7 +402,7 @@
         "next_offset": 387,
         "offset": 0,
         "size": 387,
-        "text": "{\"path\": \"/home/qian-qi/throughput-final-ci-observation-20261107/read_w1_pure_records_819_v2.py\", \"bytes\": 8894, \"sha256\": \"d6de643b9440731fc23272f3c5f81fccdcfa62f6d8d57e1729540b715fc8d2ca\"}\n{\"path\": \"/home/qian-qi/throughput-final-ci-observation-20261107/run_w1_pure_readback_once_819_v2.py\", \"bytes\": 5182, \"sha256\": \"8c451e00d5c0dc246f9e459e43bcb7dfc0c4cdccc62fca762bfe4604781c6b47\"}\n"
+        "text": "{\"path\": \"/redacted/host-path-00013843\", \"bytes\": 8894, \"sha256\": \"d6de643b9440731fc23272f3c5f81fccdcfa62f6d8d57e1729540b715fc8d2ca\"}\n{\"path\": \"/redacted/host-path-00013846\", \"bytes\": 5182, \"sha256\": \"8c451e00d5c0dc246f9e459e43bcb7dfc0c4cdccc62fca762bfe4604781c6b47\"}\n"
       }
     },
     "final819_w1_pure_driver_status": {
@@ -449,7 +449,7 @@
           "-"
         ],
         "created_unix_ms": 1794082793235,
-        "cwd": "/home/qian-qi/throughput-final-ci-observation-20261107",
+        "cwd": "/redacted/host-path-00012151",
         "env_keys": [],
         "executable": "/usr/bin/python3",
         "execution_mode": "operator",
@@ -458,7 +458,7 @@
         "idempotency_key": "acceptance-final819-prepare-w1-small-metadata-builder-v1",
         "launch_error": null,
         "launch_state": "launched",
-        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a1b7aae713-12894-bcc",
+        "remote_job_dir": "/redacted/host-path-00002180",
         "request_digest": "8929df5b17d30f7077e506e8f2fa3056259540e72a540eb5fd390d8efc2732f4",
         "request_fingerprint": 9883676439575990000,
         "ssh_target": "desktop-ts",
@@ -489,7 +489,7 @@
         "next_offset": 193,
         "offset": 0,
         "size": 193,
-        "text": "{\"path\": \"/home/qian-qi/throughput-final-ci-observation-20261107/build_w1_metadata_package_v1.py\", \"bytes\": 11563, \"sha256\": \"f4cb1be5357fb583822bb3f664740a894287d07f57052c1ace5f6272a22adddf\"}\n"
+        "text": "{\"path\": \"/redacted/host-path-00012927\", \"bytes\": 11563, \"sha256\": \"f4cb1be5357fb583822bb3f664740a894287d07f57052c1ace5f6272a22adddf\"}\n"
       }
     },
     "final819_w1_builderPrepStatus": {

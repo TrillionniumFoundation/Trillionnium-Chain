@@ -1,0 +1,1210 @@
+{
+  "schema": "public-evidence-redaction.v2",
+  "scope": "Verified raw evidence local paths. Redacted derivatives are not original hash-bound evidence.",
+  "source_ref": "821b87f24c26478a6a29614a90dbbebe47647d22",
+  "batch": 13,
+  "source_backup_sha256": "9551ec732a1362354cfd6511006e0792d7605e0a6dd9c2c5ebcd75eb578e8c6a",
+  "paths": [
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/RETAINED_COPY.json",
+      "source_sha256": "84d07398504ef48be78c85b552bc32037bc60b113a5e01ac95ead97d7176dda6",
+      "redacted_sha256": "66d5021a4e2aeec9bff4783ccb162faf722a966db9d6d2ed6a59fe0c4508fdd1",
+      "redactions": 794
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/STATE_CELL_COPY.json",
+      "source_sha256": "a99a2ed96edd6a67182adf2e905e7db424b81534043fc37c4296233397b74dad",
+      "redacted_sha256": "d13acc12adc9bd74c172e0c9720b5ae935adc6d5d62a2e3f6d6ce0c98ec691e8",
+      "redactions": 163
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/cell-formal-preparation/COPY_PLAN.json",
+      "source_sha256": "f6abf573182b06fe3a2d75a3b3e71e024c2aba89b3504ab790004940c1b9e17f",
+      "redacted_sha256": "b35d50de1f546592cfb38f3f2692c0c093c82a1344869dee56ab02f0b7da100c",
+      "redactions": 35
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/cell-formal-preparation/additive-import-commands.json",
+      "source_sha256": "8f81181fcfb15996e77c322cac40bfaacd0de43bf77cdb1eeb72301b96d2399a",
+      "redacted_sha256": "98802861dcccfcf44ea2b41d7e9f150fbe2c630e8024de4c109a94f8512f7886",
+      "redactions": 47
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/cell-formal-preparation/initial-inspection-core.json",
+      "source_sha256": "7888b11a779ae24ec710ecc7db24b32020fb42e97dce6787dc9aa7cd7670f86c",
+      "redacted_sha256": "b303c528a0e1d3d2a07338e4c8772fa4ca4bea88f3d6a9aabe8ba7c1c5cdfc20",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/cell-formal-preparation/pack-inspection-commands.json",
+      "source_sha256": "75d3cc29d8f9f15cc5d68fc999c345f67919f32625461244edef352c04e7109b",
+      "redacted_sha256": "f9f41657475840fd1cf12589421b6e7b6d3e74f9b8b82953d128ee2fb3d216d8",
+      "redactions": 10
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/cell-formal-preparation/required-objects-before.json",
+      "source_sha256": "8382c94c6d5b4e45df972f1c57e1d0953cfb6540282e704be26c912f0ed930a9",
+      "redacted_sha256": "5e4dad893c6d2ef332f764bb14444a621609d83066434230a4c7ecb474ee71ef",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/COPY_PLAN.json",
+      "source_sha256": "91c7527b23e32262db6f5cbccf0066aff796d1efd525fa638df5ee851851ca67",
+      "redacted_sha256": "c52533047f0b528db10761dda9020d2e5a22cbbd5c6d6b159d8e59c36fdc3c89",
+      "redactions": 1430
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/derived/kv-reader.stdout.jsonl",
+      "source_sha256": "8abe1532e4f5cf41b3f2824694965d727c6bb900fc9cd55964aa92e2ee136b01",
+      "redacted_sha256": "f175dde6e3c0892866fe15b249a0fe9f53fd50b75d0ef0e1505d719d1fd0feb9",
+      "redactions": 8
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/factorial-and-original-path/receipt.json",
+      "source_sha256": "3371ef09a9d1634f6c3a67912a4c7fc49600528709720a9dc5c7892f041adb5a",
+      "redacted_sha256": "5cd857a91e9ba78bdf9f81497a77cb7214a2e1f26ed21916d407f35a1cfa8228",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/fresh/independent-pure-read-summary.json",
+      "source_sha256": "f936803dd8e8e526ccdd90121576328f630ba3609be06fa0bcbb14e6f5ebe7f9",
+      "redacted_sha256": "69318640496454ffe9dae45c9d9216a390451ac6d675b911ab5c5418a8580e5f",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/history/readbacks/log-events-and-sql-schema-v1.json",
+      "source_sha256": "21ddfe1c4e3a3d1f4dc5deaa0c0da5759180dd3d3d6a42cab8d49b0f54976784",
+      "redacted_sha256": "ccd02ff952f18bf01f4305510a6d4b1f9afd227e6350d6f4839c515d170d8970",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/history/readbacks/native-outcome-core-v1.json",
+      "source_sha256": "03167540743bba95b362641161336cf6e1ad87b04e69da1dc143d988c015a47d",
+      "redacted_sha256": "8f175f811aaf5b95076bec7b044e1c4bd1589b380c40f546d381edaa364402e4",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/history/readbacks/retained-sql-core-v1.json",
+      "source_sha256": "a689f57ad11ca6ce97f490c2660e3d513d3c7ba8293b0ef515e1e242414039a3",
+      "redacted_sha256": "21c05512728338f0b8c3a3b100fe321f94865e87292ae9df8c98074c476724d9",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/history/readbacks/retained-sql-readback-v1.json",
+      "source_sha256": "1ba63f8eb89636a3763c44db2cff5975b64ae773d2b9da0dd8f68c61b7b1288d",
+      "redacted_sha256": "b3e977a20f400f90acd3d694fe23015f4aa50aefba1f883a1d7af3e18acf72af",
+      "redactions": 8
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/metadata/final/final-native-source-stage-roster-v2.json",
+      "source_sha256": "9b4f1045d0c6c9dfa8ea0bedb6af3fec1257be55a160eea0be738569ab5cd98e",
+      "redacted_sha256": "09198a42b3b2e780655db0844f4995205dd9e4aaa1d2bb6472985b7d41afa58e",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/observer/component-readback-snapshot.json",
+      "source_sha256": "90bf9147b50ced7a3456fa782ebf0881a34deb12d96fdce472ffb6de4b7e62e0",
+      "redacted_sha256": "ff3a3eb828056e25682ad728ed146b743a830c329eef3da75328b7c46ebb18b4",
+      "redactions": 11
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/observer/pre-delivery-control-correction/preparation-receipt.initial.json",
+      "source_sha256": "54ebf71c205b215e9f8bac75a9ed0621a20fbc6beba808ba186e05c507ae71a3",
+      "redacted_sha256": "1ba3ad70f2c2e1a436ac8e5a979361b0f152e1f66060a52d32a9a4b749ab88f0",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/prior-package-v1/CORE.json",
+      "source_sha256": "fcca6c993ddc247ef06c4d43d77df8b2602b64607318a4363d6e73287dfbedad",
+      "redacted_sha256": "0844cd8bc623bdbd1af977509ce3a61ad0f821fa26d61f8e02ff10e3ed05d8d4",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/readbacks/original-business-core-v1.json",
+      "source_sha256": "0560e6a7a4a3786c12e74f62b0cbfd504d28ce257574e83f2345a124820d2b30",
+      "redacted_sha256": "22ff25bcd4261d4bdf548d65a312f9af5710547d1132320347e9a02d1786b2bb",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/readbacks/original-business-core-v2.json",
+      "source_sha256": "7756322aeea44e5ff25b6b517a8f3bc7ad4ea86d76d9b16796082be95f817192",
+      "redacted_sha256": "d4c273abdc3888d6488c7fa905ad61894c33f71d012a7ce25beb7a5320683294",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/readbacks/original-business-readback-v1.json",
+      "source_sha256": "540ea335e37500cf3808739e0e79f5007c1c7a0e2740326efbebc2f2c4354041",
+      "redacted_sha256": "df13be203d3804acd06af470cfc48acc615b036582ba08e6bf25d3fcc9639038",
+      "redactions": 9
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/range-probe-receipt.json",
+      "source_sha256": "a350abe5ca25c7868206000b69c94822f354d840730629735e2e368e7aecc164",
+      "redacted_sha256": "6cba16845f5a61d89249017a85d25d8cb086af610dc541a65417232718ef98f1",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/range-recovery/13579071557.json",
+      "source_sha256": "47c16df80ee9872fb51a07ca421f0ebd6db3848852e79eecc99d22aff145a111",
+      "redacted_sha256": "c211b545c056bbcc1a80d9268b292581181d584a2cc1f425697bf9699b9bbbbd",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578024702/readback.json",
+      "source_sha256": "ade4e9d427cddf7b5376c8c09172f04517d5a40546783eccecc9425341288167",
+      "redacted_sha256": "f9ae31f537cfed81360235be0d6f30da8a4bc3d0fb95bd3602d2340b060509ff",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578024702/source-before-readback-addendum-v1.json",
+      "source_sha256": "b46a5708630ca5eba48aab09e8272481f7bd7820c0fe95783123aecae1a6449f",
+      "redacted_sha256": "57f2a1f50bcc1e18d63d697cda9c8dafbf09b3909408d4792e7c753ff40dbd5e",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578223381/readback.json",
+      "source_sha256": "8512bd5dac79179e55bb0f0fa0fa9ff3dac99078f2d22974c5f8f52b6242a3a9",
+      "redacted_sha256": "63782e3fb65632c9995fbd990483ede19c96aad100ad67e664fdda0abfa1b919",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578223381/source-before-readback-addendum-v1.json",
+      "source_sha256": "fe783d52e0e7904cbe63a81015a5eebf8d2ab8a2b3e7f8319f229ee11d46836b",
+      "redacted_sha256": "d91a931213d0b5ae28a2be4d1315621fd6f545ce291ecc46e16d1a2365ab6585",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578254252/readback.json",
+      "source_sha256": "78fe53a4751b52cef17b5969812f6d1f6959f6bbad281a30348ea2a679dad8dc",
+      "redacted_sha256": "b407cb45389765f29697de6483611b292dced961469cfd3bbe30aafbb0a5d68b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578254252/source-before-readback-addendum-v1.json",
+      "source_sha256": "d06bdcb80be3f6cb0f6e0a9693ec8c0dd40df3a6e3cb64e8c7b67e5333fb1a72",
+      "redacted_sha256": "79d0ac9333b4f8a40a54997aab7a1a0d20be37cc2e33d8519b6d01c900db14a8",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578383843/readback.json",
+      "source_sha256": "767f1c8cee60b34814d680102a26fdadc393f826a31193962cd38030f095b629",
+      "redacted_sha256": "c3739adbbd738b0b5f4a400a054ff2c9f69344d54ea2990329f056d578c2c2e0",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578383843/source-before-readback-addendum-v1.json",
+      "source_sha256": "d109fa8ecb0f540ccecc8f06bdf0c8e9abdede56f1fda89d197acd5fb7f27d1a",
+      "redacted_sha256": "c0274724b98acbee67112b7beae1616a0944dca6cb7d1897aebfbaaf7cfd17dc",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578407453/readback.json",
+      "source_sha256": "17135c08b03793363edc1f8977cf1965698327cb12457a2d2e73af2d60c226d6",
+      "redacted_sha256": "6df0cd2f365f1e30c9e57136dbc2ecdc990a7db239df3c44fd574912c7d9b01a",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578407453/source-before-readback-addendum-v1.json",
+      "source_sha256": "6b48dd34f4fbe59f5f195da1dc535a11bcb9623c2ce1b1e33b43496a2789156a",
+      "redacted_sha256": "8b165ba0eafc45e93c8598ae5718990ae3257b4526e87cfc597e06c5ed3e63fe",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578418855/readback.json",
+      "source_sha256": "310091b28f48edef8ad38d95b175af9611d469840ac85d7a6478a37cbf30a66e",
+      "redacted_sha256": "26752459c703b3f4a80ed5494acc75501caf846ac246b07601173a119f741265",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578418855/source-before-readback-addendum-v1.json",
+      "source_sha256": "f7b01ee072d1dadc3954e6c86c9d695b555ffae9240985a21077fe9d3acdaf3e",
+      "redacted_sha256": "fb13b7767740b6eedb5f2d46b861d3e62bbe93df4f4d33c61b4f7b8c77eb1eee",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578458532/readback.json",
+      "source_sha256": "27542dcb5f800583a7d732c55480bc52e855f834e7318d1a80f75f306835d6e3",
+      "redacted_sha256": "dbe1454ffa751887b016175a2a86d463ba0849d81479231a71e90ebcecf57151",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578458532/source-before-readback-addendum-v1.json",
+      "source_sha256": "7f3e5753a47eb347e082dd4200a97e2f721df45255fc87c9433e7f3c16891159",
+      "redacted_sha256": "192ced9f2176d0454b43a660efac594138a5bab950d8471d4727808ffbca145e",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578583134/readback.json",
+      "source_sha256": "321b4941bfae045b012ca69ad1358e14cb8e5709ebe4bb44dc97fbb9fce9b077",
+      "redacted_sha256": "425ecbf1abcb4c1d7b02102b384d35705bed205ffec4735be8708b3fce39f819",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578583134/source-before-readback-addendum-v1.json",
+      "source_sha256": "4ec6846c0d3a4a63aeb59640b6f140b85ced30a613211c0350a47fee10b7156d",
+      "redacted_sha256": "94f2a9c0847962d6736af9f8c8bb890f0145e1dd8a09a3b2c0e998f88e33b2f5",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578623077/readback.json",
+      "source_sha256": "7c7bd8d0c20c316b02e7e4a6613647fd6c0780b99e0eb52ee2079b4a0247a690",
+      "redacted_sha256": "be157dbbe39a69a6731e3a8c4593d0012231b5f3aef68db8d8f6e14c659caa8b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578623077/source-before-readback-addendum-v1.json",
+      "source_sha256": "6f0afbc89c47ccdab051346182b8cc4115dbfe9e61a47e76c425b2ca2034f65c",
+      "redacted_sha256": "51373c05d620edfe0bf2894a5473ac377dd59c585115785a7d1161e3a2ef8d4e",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578793210/readback.json",
+      "source_sha256": "7799e5cda8a606bf980b400eb96a634ab2f12b19bdc07fddc3a49ad1d30d591e",
+      "redacted_sha256": "fb13ae4921383282e136d42ff1ee7ecfa2df70c25b715da3cebf6a6dcc87a64e",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13578793210/source-before-readback-addendum-v1.json",
+      "source_sha256": "30b77be724a5f2fe1f12f8a3b0c2ab4a15b502cff204e51aa15fa58f6ad248e2",
+      "redacted_sha256": "67bb412222860ba0ad74461cce3d6f75adce36dafc861fbc07e70880b2866b30",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13579090794/readback.json",
+      "source_sha256": "b61bf29fc88af720c1373ab2b6897f28639c4c9fb7dafdabf3afc7748daf93be",
+      "redacted_sha256": "1c2ea81db99417fd75e2ed3aefeec8e51def6f97815706433131d592655fdea4",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/13579090794/source-before-readback-addendum-v1.json",
+      "source_sha256": "75af6826f3cb78b4a8edd7a174e932ba8079c2a78073ba42c159d67dfb94b232",
+      "redacted_sha256": "62bebd7d40bd048e2031e35ed878ef9926c80a32e9d5990dd456336b195a3809",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-prepush/inventory-summary.json",
+      "source_sha256": "0496a0108c2167c923dc4f31b468a7eafaaffaec9c3c24450de76a926663eed4",
+      "redacted_sha256": "c052a005d0dd013a0f7d9f73e1ebc72db6a5e6ec0d31964c2fe40f815acb1962",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-prepush/inventory.json",
+      "source_sha256": "d6af58d9fc47d4e0323036a7e19e155d120d0a860492528ce9bfd6d79f2d6533",
+      "redacted_sha256": "cadd02b48a948eda008931ad93dc2b970ff457dd580df9cca3b368113fa4e952",
+      "redactions": 737
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-prepush/manifest.json",
+      "source_sha256": "b51ccd0618dc61d7004fdd4e0a1d7b0248d207ef2a854705b04b18c170eb34a2",
+      "redacted_sha256": "cd0b626b046f543c84a21a19c6118f5ecd5aa05e07e62147723ea26bde517aae",
+      "redactions": 44
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-prepush/node-no-run.log",
+      "source_sha256": "dde7b79c32dfe91b3b5579bae9d70c7db944c4d21a8ea145f9a81b3bd559f9a2",
+      "redacted_sha256": "b67efa7b6c5a98398452f9e643ed59b56985b0f254a93f55bfcfa42544954b7d",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-prepush/records/node-no-run.json",
+      "source_sha256": "13c88347183bd78ce90b58f815f771390908f57c2f09804c93665d0f395601e3",
+      "redacted_sha256": "490ef6e3f9eedcc0143d39f537817b925a0cfecece645b2570650b8e0c2c9084",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-prepush/records/node-no-run.log",
+      "source_sha256": "2f3999ce97b554d7098e9df8da100dbb770d1c6c8b949aacacb03dc9f8a01f54",
+      "redacted_sha256": "97530ee1ea894c73e37b43c99b7fa4cd6aca057bfe7ab2e96f2996859fe38adb",
+      "redactions": 956
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-prepush/records/workspace-strict-clippy.json",
+      "source_sha256": "097adc241da28872025923c928d7402c40a2a841988a7134ad9f701336ead67a",
+      "redacted_sha256": "742276ddfefe0d4d670a1f168b98fa98d850573b70aba4f265be423ab0ac7d62",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-prepush/records/workspace-strict-clippy.log",
+      "source_sha256": "c1def95a1e901c138e9e9434655d3010f69c48289752c598a7ea0b4b31c03f12",
+      "redacted_sha256": "f3d894613ff448467685c2380e1447b57e387a9e5a8bb8905e98e4c1766b6f01",
+      "redactions": 26
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-prepush/workspace-strict-clippy.log",
+      "source_sha256": "5f3368048d714f796d34586d903f0ecc3657a49a0c4cc18e4e6ec9660a4e4f8f",
+      "redacted_sha256": "8f34f386d2bf3dc652a1647baa21ba2a50770f8dcb154bf4f6f1c2141ff3cec3",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-readback/CORE.json",
+      "source_sha256": "f1fe7064bcdab04652099cdda48aa099def34d7e34d42a76882b37191175bedf",
+      "redacted_sha256": "84b4a01f7673a148d23d1ff1aac0889d5b355d5ab57cb47f93b1f88bd95d763b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-root-readback/core.json",
+      "source_sha256": "4b00aa563a9067b13ab7f05a316476c8711ae40881b531daa13b895a1b0d9d7f",
+      "redacted_sha256": "65866dbf6f2fc133ff63cd6e649000101d6d63ff9e212e745a28d1c79b06d865",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-runners/native/reader-v2-preparation.json",
+      "source_sha256": "f2569b1d8bf8c63abb14c723d70fdc8cf952883a332631c3b6bc59cb80713d8e",
+      "redacted_sha256": "d3c49cd0c4ec9ab8f7813e17e93a0f1bfdb81c87f6d770ba4e09cca691453ceb",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/01-test_pq_research_integration.json",
+      "source_sha256": "4ab629e0315c0329397b0277e485139b7176c9bf1adcbf48d3943d2ac21916bb",
+      "redacted_sha256": "735e15e06c741d178067ffd9811243ce4d6bd19de57aee0181da557879850ec7",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/02-test_ci_source_integrity.json",
+      "source_sha256": "96b705bb8f41e6dd370baf84744b0bc828b553f1e9382b50793d5dc8cc230320",
+      "redacted_sha256": "d32c87be4f97d59029dde47b13df733368c0a94aea4e42e78abbf6c817d7c5b5",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/03-test_integration_push_source.json",
+      "source_sha256": "d621398f37918d53c8b87cc2a463879d93e8dcaa4935482c09ef568f91d2736c",
+      "redacted_sha256": "b010333402976d0e7bee37201d9ece1de29eff04df02f68537ac9bdf002243d9",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/04-test_run_from_zero_native.json",
+      "source_sha256": "3be4f838ad9983e012558cae758970122dacaf665677b0889e69dc1e3d535f82",
+      "redacted_sha256": "4354417474fd6517b311ec23bc93ab6370268629fc6b3300a24ed85f7ebb6f88",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/05-test_run_w1_fresh_service_v1.json",
+      "source_sha256": "753115e48a947aea3b9d4c5550d8ec03dd12f64963e7cacc8e22561e1e4650a7",
+      "redacted_sha256": "2058bc908ab9416dfb48d80d5a90e8563568b857c6bf5ca95a8c666cc8fd4305",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/06-test_from_zero_host_ci.json",
+      "source_sha256": "42e7066bc9f22ca9f259e40ddd28f203ab53fcc56dff0e1da2fe728392e0f0c0",
+      "redacted_sha256": "eacbd46360f90768409d72801776845f7fbb223cd76792b32484db5fd569bf98",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/07-test_ci_observation_process.json",
+      "source_sha256": "90c6dd4dce39893ce2611a16a5e9b370aa842f0b881a931f71b11753fbc63f0d",
+      "redacted_sha256": "fec6a9f768f8d82770c50eb7750a7d10504c0a03bd9fef9b1cc7eaf276920707",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/08-test_record_pq_native_command.json",
+      "source_sha256": "dab187be17179100fad1fd929d437882316b121ec8b09a51609d300b45dd690e",
+      "redacted_sha256": "be3c30aade061728c5fc4610975359a489572ccafc8c47131537af3b5e989e7c",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/09-test_ci_contract.json",
+      "source_sha256": "b0bce41cbde53f7cf7a3266d35c710cb5b800134fb27d8e5e5043c4ff9481a81",
+      "redacted_sha256": "f81fd15d1f20836b8feeb9bb6bbe57ccddd427384ad66560d762c0781000713d",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/10-test_useful_cell_numeric_v1.json",
+      "source_sha256": "5d3085f94942c38e528be055a9c3651b86ccb86f67e97d1932c15919cf718733",
+      "redacted_sha256": "b3fefd3800efb0a014ee582cd0248ef72fe1918199c097d5a8a0c065c0a02ce2",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/11-test_useful_cell_relation_v1.json",
+      "source_sha256": "cb27fed7263bab9708979c98fc04a554c2aeaee92726b1f356a3f697a64fcd4a",
+      "redacted_sha256": "090643c66bf440e0e4a64ff9f1384ef67361061eff809bd5f23a6f4e3b765d7f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/12-test_useful_cell_execution_v2.json",
+      "source_sha256": "e6843e461f56ab23747b76c6403cdd674b53114220d7e8d4a41d8d6c5026dfcd",
+      "redacted_sha256": "f22ed868aad3b01c4b23d709f6dc94010d69643c05cb1ce9d11d2e6c00c4ef24",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/13-test_useful_cell_relation_v2.json",
+      "source_sha256": "a1deb1aa73058ec3cc2022d06e056a7f428f3b5023b8e8c2dee6f227e82f7838",
+      "redacted_sha256": "db0bacf8f1eb8826955f3f9896b36e26e7ee79c2fe6de7db6875a3e9e8a938d4",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/14-test_useful_cell_relation_v2_adversarial.json",
+      "source_sha256": "ad8ab8db8c2ed5fe5164847f169bb3b21f44116b3515df03f92c06a4e6f63f39",
+      "redacted_sha256": "0c67069bd02073840e6ba2e94d3fc223a092b7d58a04e5a3a0130f4ee1411e6b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/15-test_useful_cell_source_guard_v2.json",
+      "source_sha256": "1ca3f1a00635a933f5b09936c363e66b3ef67c6f84a12bd6a28fa6c3ae5f6e69",
+      "redacted_sha256": "60c21c1eb3a9c11493a6a2a6d9ab8cc2c5d913878cc1dedda9864bd2f607cd80",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/16-test_useful_cell_multimodal_execution_v3.json",
+      "source_sha256": "e574fcfec9d904aa543e35e22b6e081674d44a3ac7607cab64f8185999d2ca9d",
+      "redacted_sha256": "7d81f471f493537d42a3ce2727e82cdff7efe32a4036301be2734a382658c1dd",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/17-test_useful_cell_multimodal_relation_v3.json",
+      "source_sha256": "7e80b7b944e18225698666765b3a6df8b0c2d29d214d36bff0edf76ad042659d",
+      "redacted_sha256": "285c17632c4f37bf2bfb172ac2b31f28feb74390e43e196ec2e2e35c9774ef8b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/cargo-locked-offline-metadata.json",
+      "source_sha256": "6f626c0d016d49bbbb17165ef96d0c6d2226c63a6ef3dc685875e25fba4b7969",
+      "redacted_sha256": "5dc76be5ea239eb4ce5872e0e03599b5458a5e488497288940c2d3d410cce068",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/cargo-version.json",
+      "source_sha256": "7fa62232b613a906221c28c44d8d0a2ed3b648c1dc3d55d8602691d34a18516a",
+      "redacted_sha256": "bbc86aee32143ed49367070ffcdbbbfad2d7ef6e0fe61be9a8f47182d357cdd8",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/ci-contract.json",
+      "source_sha256": "09fa0b928114f929a63c388214ce6e5e70abe18109e883970098fd2682055ee4",
+      "redacted_sha256": "00c9ac80371978927bb32bd105c46262251226be4bef4e932d5f6ba1b313fddb",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/distributed-source-inventory.json",
+      "source_sha256": "9fff9ebbb297d218ab5ef35a134f0ed73b803516086ff09ad7d783f08dfd9fbd",
+      "redacted_sha256": "3737407da246cd162a26388ef38ac7a0cd1e838c91c0ba27a8399432be583154",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/fmt-all-check.json",
+      "source_sha256": "45f5bbde0232d4f07416ca3b00955faef2d1c7b33e557f050afa8899df515432",
+      "redacted_sha256": "9be31260f9e256c81572a28fbd2f5ac798ab194197831b89b981ad4bc7d9f41a",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/git-diff-check.json",
+      "source_sha256": "f4614db0fa06734e803a3fc5331aeb10dbe5905602bea16b1946dfcbfeb71861",
+      "redacted_sha256": "335b75d79486939fd963767b52f7f3748b66bee3b1ae6aecc4f049be4f9437e4",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/pq-research-integration.json",
+      "source_sha256": "3dd197e8bac03f2db6e7f4808ffa88c149415ad72734f8fda49b7f6bc9462a95",
+      "redacted_sha256": "8e2c3e10f528cf28be6e3ff30a3517ebeee2c67e1211e58746ce8b6ac9254a91",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/preflight-audit.json",
+      "source_sha256": "86e629f298999c85640d20616511d74a0c71877b29f43e6b02a466ec5d1144cd",
+      "redacted_sha256": "6c85be495c81971d4c2a5c6b6fca127a5261d69848f02b68d6ab75ff2756e78e",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/python-runtime.json",
+      "source_sha256": "152b3546fa73acc1b43650ac6be07685f1144882af53a02eab186d91892292ca",
+      "redacted_sha256": "9cc066f46fa4d308f5819d9fea652afb3e6ed494c34da66b7980385b2a8c9ab9",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/repository-links-and-contracts.json",
+      "source_sha256": "aef1f15804e7d2604689dedb12e11a3a56f2fb0015a2e6ae4bc8eec1fc168c1b",
+      "redacted_sha256": "d12e4c8da252e37bbcebdb41a03087aced591c4ad12dba122a31c3b6839e71b2",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/rustc-version.json",
+      "source_sha256": "50592bed2685b2060cdd7bc00a297e97dc85988f0d2024a653c8ceeb9e01893d",
+      "redacted_sha256": "05e63252af7d596d7019261001352c85f8e0cd2cfe3c2e8c8ccceed6543df835",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/source-after.json",
+      "source_sha256": "82ffe3263dea4bd020da9af38d4f08429a56a3fd658781b2ce7a047ec86b25d7",
+      "redacted_sha256": "55a3d22399c3afc5bd0f656d17d9ecbb284107929201e11cf8be9cf9d20a18a0",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/commands/source-before.json",
+      "source_sha256": "bbd4955d7a04d0ce592d5fef6c7a0b7e66ea1588cac29f6cc1be130ded92f6ad",
+      "redacted_sha256": "6f25560955e3116df0b030fa827e640775e7f281503b0b074751c0dc79b3620d",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/invocation.json",
+      "source_sha256": "511a279f789a8fb850b0e30e5cb28435f90035948542b165d4ad43289f17a4f3",
+      "redacted_sha256": "b11969671fb43fb4394a241e3b36a98914d0f575c5e34d973e9f82c2954832ce",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/logs/06-test_from_zero_host_ci.log",
+      "source_sha256": "83b209155c43f2bf00378cedf8fc2bc67155c8d7a36e286b623b161c510e0f94",
+      "redacted_sha256": "408ee48465954b7192bf1174192c55967c1690179f2d4258c8cd6970016cf735",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/logs/cargo-locked-offline-metadata.log",
+      "source_sha256": "6ba97a5d6194e80f6c84af5a5f81972422b0f8f579445706e7aed6de2ad68aad",
+      "redacted_sha256": "fa2c37ba794246c90ede62233170d7727c701a0bf7a73dea106b84ce59388b45",
+      "redactions": 1388
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/combined-93277-source/summary.json",
+      "source_sha256": "705dd312a9623ce4af33972486041abacf37d986297501507106aff97603d9a7",
+      "redacted_sha256": "214418e93e09c7e5c9435e0be9de5a5f2fedc537dd99674d07606496b2bad653",
+      "redactions": 37
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/host-lock-review/subsequent-live-identity-readonly.json",
+      "source_sha256": "8cf2d882b4d2fa67d48f406cd5946bf5ec18a60fa4042751dd468ff51f6b91f8",
+      "redacted_sha256": "e70ecbd4bc5cba8cb795983b2a19dd49379d067c24267aac4b9a71124f87cf67",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/BENCH_CORE.json",
+      "source_sha256": "81d2db579e21d9d10e8fd6cac12df313d83d93bc3fc6606739e96a74119dd180",
+      "redacted_sha256": "90e5b5a63fd78a0a688fac6438b9fe38aea1250aef8af1ddc14b98a524481d01",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/component-205ae38/actual-test-binary.json",
+      "source_sha256": "a310c29386d11e85c0ffaf2f2d3a056f7cea325278f71690928b88d2c0b15c0d",
+      "redacted_sha256": "06741dabdd78d97d570666d90babe005f3d206a70bfb457eb391aa32460cb46c",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/component-205ae38/binary-identity.json",
+      "source_sha256": "443f17ac9f52e35d6766e145a9c721785cf7ee75885ee8899c52974c5dd7e949",
+      "redacted_sha256": "057bbf7b987ff551809ef7f5dd50a4ad74f14e1a5a74b5273d4b200d345ebb91",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/component-205ae38/component-abba.json",
+      "source_sha256": "3c498022fdcbdadb65f01423661299c01034074d465ce6115d7b2ba99271c34b",
+      "redacted_sha256": "8713a0b481b815088c2b15b8d70d70399c21dc8331497392611866554fde5d17",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/component-205ae38/component-abba.log",
+      "source_sha256": "a765a65ba449b7c356d4763a96fc471b9f902ab32dd88064b0d5720b894392b3",
+      "redacted_sha256": "faa8141b9cc6dc4cedac8a2669c55c6f48e5f12a026c438230930fdbc987c8de",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/component-205ae38/component-exact-denominator.json",
+      "source_sha256": "e2ecd3a8fc0d3f346d566150db4590ddde5eea6326b6c7db58d1ee88f7cdeda6",
+      "redacted_sha256": "1600cb82852b1a2a8ec62a3dffc012c286f2200f86972804c4231aa0ef0d3d3e",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/component-205ae38/environment.json",
+      "source_sha256": "fb5c7a8ee631e687a0ffe64579da255644d7f0d06e23df9bbbe48ebd5093ac44",
+      "redacted_sha256": "a93fe4318f644c50b7b980f01424454ba681262a97aba171b1ac633b8930d47c",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/component-205ae38/predeclared-plan.json",
+      "source_sha256": "82f087389dd27519cb4e1fe2568ba2e1988f200d187d7fd9e922a18d7e63e820",
+      "redacted_sha256": "36ad80fb1d60f928108fabb84b6439511724a0031d28bced9b0354c0b12a9021",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/component-205ae38/preflight.json",
+      "source_sha256": "bcdc3868f6b1d82657449097d575f3af0a4439138ced5ca742824bb4b8107cd3",
+      "redacted_sha256": "2bb675c15df0cee2f8a6a97d20a407bdb62a483ceb5f2ba1e1f2e518f3e9f1f5",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/component-205ae38/process-sample-after.json",
+      "source_sha256": "f3a8778418917e8727f0d22c091b7039680d051771381b578662e1d6de8339e0",
+      "redacted_sha256": "df7eaf5da092343d3a5b02517fc3ed662e73ce6ac30a1ded6e37c8ff53f80a94",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/component-205ae38/process-sample-before.json",
+      "source_sha256": "fc2fbec9691092415a69a4c209b223a4f74b7080d4f449597f3d3502313ec40f",
+      "redacted_sha256": "fe29d12b0711cfe4e3adacfe71ac97530866615536f9037e2bfbf968e5ca19b0",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/component-205ae38/summary.json",
+      "source_sha256": "8a8a465798897b7ab04cbd3a44e648af3cc4855ad6b604d24f3b7ba33841c0a6",
+      "redacted_sha256": "fad6baf40e1eb957d97a647f5a2cfe4b7cc00baa29204a342add208f8d4a42cc",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/component-adoption-plan-205ae38.json",
+      "source_sha256": "82f087389dd27519cb4e1fe2568ba2e1988f200d187d7fd9e922a18d7e63e820",
+      "redacted_sha256": "36ad80fb1d60f928108fabb84b6439511724a0031d28bced9b0354c0b12a9021",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v2/build-environment.json",
+      "source_sha256": "a5d855caced1deea0b24c7fa9f8c91b0d6f9ca15406ce05a4a5036e321ad7756",
+      "redacted_sha256": "51f05e779cff479c4c638941411831483cfea384b001d46500878d8b5a60edb4",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v2/preflight.json",
+      "source_sha256": "b229ae7263a0202f4f0ab1c90b7903784a97b55cdd1580075b98c83c8d4f3e02",
+      "redacted_sha256": "5484ef2452fa66ee9da94ba09a71fd4452b5d2edc5b2ccac5b4ba91991c5c55b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v2/rustc-version.json",
+      "source_sha256": "3ee28d10aaf9dbe5ffa5bf623155a2465a1a8ac57eb02fa051e8f8f2bb893b7d",
+      "redacted_sha256": "39bc798fe6304f5547ae10524ae31a3497b605bbc5bc2a65222b577b898f825c",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v2/summary.json",
+      "source_sha256": "b702995816d94ebfc778c62cf82ad89fcd0224d5ee45a9175c307210ea180a1a",
+      "redacted_sha256": "441de81093f7bce854bf9bcf38d5299db4d24721070a08cfe571f492822ac868",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v2/test-01-denominator.json",
+      "source_sha256": "25d677a38bb5229b02ab36c0381c76d00e09ab95fc6c0e011aa3c4dc9ded7a98",
+      "redacted_sha256": "b718472ccc223747729c44052107e330947005527771e811ba036cbc5328476d",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v2/test-01.json",
+      "source_sha256": "2ba1baec1cd91c9f1ebca5df540f1bebc75e68601d4b61fd571fe2f377132981",
+      "redacted_sha256": "db1cb4bcfbc9b74bcfaf4f36ca86439e4581504eea0fe0b375f782dc0fda51f3",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v2/test-01.log",
+      "source_sha256": "285b699fcf67b3793180dea3c56001a149f958e8c72c6fc4050996dc405f32d9",
+      "redacted_sha256": "3a9f02eed73763d610f1b97a3752f6981b434cce51e582ec5a181335c17a52ba",
+      "redactions": 17
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/build-environment.json",
+      "source_sha256": "033eeb04a44a4107982565d3b87cdb3218569205983679348ad48ce7efc25d1b",
+      "redacted_sha256": "e0d7195b0e4851297a3ab20455ba6e0191137def7317cf4e1aaa882793d60a26",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/core.json",
+      "source_sha256": "a69fdef11904ed5f2320e8e07bb9c3ce1e094c76b1102e972f71e703a6822ad9",
+      "redacted_sha256": "2f28b4f6356ca337f8337104cc8135e4083ca80d12e49d55b20b495c4c7fe7ec",
+      "redactions": 10
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/preflight.json",
+      "source_sha256": "72e0c39694cc33b242b525047fa175d343df2c8408601662d531e303d091c07e",
+      "redacted_sha256": "b1aa434dfe5f6a0f785330947177c221cf2bf0927981efe9a0a1e5943fda8f36",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/provider-version.json",
+      "source_sha256": "c8af2b97960f5237be6b649c61c5915c801b680476bb91c6c2f8e42ae5bd0cf4",
+      "redacted_sha256": "9f9a40ab55ddd25352c9b7d833f3b6e05d94db2ea7424245702bbb6c2dde391d",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/provider-version.log",
+      "source_sha256": "3931f03911aa6957b4265e8fd148beffaf5858e10a5b2c8910f43990f4c21583",
+      "redacted_sha256": "0bdd332aa3cae7b3cb116fb1f92c019c0a38ffc5357d5233551e4753ac27aeff",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/rustc-version.json",
+      "source_sha256": "3886618ce08a2fdb96ac0daa5e96b36a0d288e584cf353520d196f5c26182496",
+      "redacted_sha256": "94564b2d413a71cf2b39d544942ca07bde6b767f8bf8a35342cf5bc2906f6916",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/strict-workspace-clippy.json",
+      "source_sha256": "3c18d0438df5a4b53f8ce56b7ff2adc73a7f67a2f4da9143d7d83ea760cf20cf",
+      "redacted_sha256": "1189c4e9bb55a2a7ef31171cef6b042ecbbd949d12a9e3102b2dde339a21f58d",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/strict-workspace-clippy.log",
+      "source_sha256": "93b448e7e3e7f30453daf584986e00c5547c708d74d8d40e22f6415f1fd34f54",
+      "redacted_sha256": "702b4a86869b5239f0482d7fa7ff890b42ac17d1e476624de331f8301c900f66",
+      "redactions": 7
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/summary.json",
+      "source_sha256": "f509befb92c145d15db14a8f051f99edafcc69572c758c75590a1376ea73b5dd",
+      "redacted_sha256": "0a6bee67c7adc5b632e8222138705483c5ed9e256c3f45ff94f66b414797b2bc",
+      "redactions": 95
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-01-denominator.json",
+      "source_sha256": "db0dad10b5b817897aea14a82e2f57de10567ad4ca89e752ba42685f4abd1d9c",
+      "redacted_sha256": "f3c12589c9c06d658a95b78b0f1a5bfbe288ba672b2746a94a2e6034f243a9ab",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-01.json",
+      "source_sha256": "1a1e2a4119bf0ae5e10c8af624bb2c106b519a8fa5893cd462bc1bac033be714",
+      "redacted_sha256": "3e66db6b72a7ab0f771375a6df75c4628a8f855cd4895847f90b7d226df639ce",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-01.log",
+      "source_sha256": "ef50d5f74fc33c074c7b1ab52e56e2ea0b83b6ed5dab67eba8cf0b2c315a3176",
+      "redacted_sha256": "a94cab3024734072f346d89b23b242309b03cef2ef7380f5d442da77e33c1fe0",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-02-denominator.json",
+      "source_sha256": "576d19e221c29342adff66a66185aa24e7ef8cce88c1ed8f4141ee3d1b4427d5",
+      "redacted_sha256": "efc8afc4173eeaa329b25ca1d6b459021c561a344694a9d3793f8cc7bec73692",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-02.json",
+      "source_sha256": "f7dad44a1379477b4c7b9820f0414874b4973c5ea4464b784193c79ec7ece21f",
+      "redacted_sha256": "0e55267780c08f94c52f5104fce392b7265cd40663073d3ff61ca52a1d037772",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-02.log",
+      "source_sha256": "ea0fc449478d0f4f1a521d75c4718f8c216508b51ff0a478653ef4c6c600bd22",
+      "redacted_sha256": "b8b459a666ac091ad59fe76669582850c836314e9ad7ada36909b860cebc88eb",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-03-denominator.json",
+      "source_sha256": "f0c93ed9404f143039ebba54bc2b20440cf34c4e4c3a503356b4616f68bdecf2",
+      "redacted_sha256": "5b2af63da2dd84ff2868ea6a4fbc9ecbd408ae866fec302731bf8e6f20ac8672",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-03.json",
+      "source_sha256": "d886b0f7a64fa625fd02baf0610f9fb9d9055bc4e9a434cb64ccb49b44d2b6e7",
+      "redacted_sha256": "c2bd6bb2edb72abb6ff2c9515e7a6b55fad07776342fa1beb33d7dd0df74406f",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-03.log",
+      "source_sha256": "71404195f6053ded63ead47522be441b3835d48702a4752205337d75ae221798",
+      "redacted_sha256": "50f9b42b4529a4847da0cd35dd23913741d89a1011cf94528e6d512cf40e1781",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-04-denominator.json",
+      "source_sha256": "f4f90a7b8bf584512682b708ff5b2fd32da243862d669b8c317886b61a370b10",
+      "redacted_sha256": "09a70f02949113b6ad2b092dfc0f8a3521532f2ce6c4552532256de21f5c7318",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-04.json",
+      "source_sha256": "780a7ddaaf8cdc7df2896945780d70f882e6aa7f3b55b2cdc8636b5511180a1d",
+      "redacted_sha256": "0c08d0dd02f0ba8e850545fe0b06223e30fff5c53363983a6102facaae2bdbc0",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-04.log",
+      "source_sha256": "f287b205aaf912833ba029ad92e9a7b31b0bda0fdfc71e193ba3cf30f80e962a",
+      "redacted_sha256": "ed007f7d99795c5099e78cc2dd84f061f871c09cea55d28a90b750541b02d52f",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-05-denominator.json",
+      "source_sha256": "bdf349526899be21b2b002f374f43f42efb832f31a5287c5ba8fe1a042ffb7c7",
+      "redacted_sha256": "1ed54788f780568d3f4d0639c93c1d34662dfaccad2c8802d6d8dc49818680da",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-05.json",
+      "source_sha256": "c7364446058e6e0111707ccff5d59f4f590cb3ad29c66ae8081030ed658bb802",
+      "redacted_sha256": "f9433c6a61886d9b674be3c219bf1a6e29dd46ec8b6283f3773fb5712fa5c56a",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-05.log",
+      "source_sha256": "9a84d95bc7f00feb2f55710f5603e4e00a043ae3dec14b7a247187ed793ba681",
+      "redacted_sha256": "9368e106222ab8208e424099c294cad3a3553eff45c1a8d2bb5d6732fb9be0b1",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-06-denominator.json",
+      "source_sha256": "9b76bb87a9fb6adac142740914a4980798abc099d6b4d9d0849e5388e90d650b",
+      "redacted_sha256": "936d3c1793b6e84510cf18179ed65b496712f52d99675964cf5d7b1b468dce3d",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-06.json",
+      "source_sha256": "37bc290e3fa5b760cd4551eb45f978e749684a700ee2673992adade4dc5c5f1a",
+      "redacted_sha256": "0eb72b6589e34aac4732ea2554d89c282ac175fe0f529cbd8ef71d4ecff9445b",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-06.log",
+      "source_sha256": "2b168c828cc03529c20ddff4ddf7b719a92cbd6e7283774ea5e30f57286b5e76",
+      "redacted_sha256": "59dd338f91ed7f8cc3d10cd0ba81a230490f666f2af489098871eca2d7770ce8",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-07-denominator.json",
+      "source_sha256": "37b845ed4d25c4b6d30c895ddf318e77803a39c1a9dd9da10b2331dcb9ba29fc",
+      "redacted_sha256": "f6d1abce386ae6992c08d17063db502d9c58b8a6cc6634dbc7907037c166777b",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-07.json",
+      "source_sha256": "d9993b9a28631655933e94e128a63dcad7ab9fe90d656a3037e9191d6bae5e42",
+      "redacted_sha256": "9a89fbc7962ddde5a67f972c48cb4315756c2e54f83376952acac87ad230148c",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-07.log",
+      "source_sha256": "c9f73a054f21c5f00a39e967c5daf8c4349344533f53becd26788cf34fa5a46b",
+      "redacted_sha256": "082bfacfd64cedfbc8ea315ede8631665da5292760c369d1484b427c8a99cb91",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-08-denominator.json",
+      "source_sha256": "b31a6738ccd31cc6bd9793b8f1d5177dc5bd37ddd85f0dd6bf404ef6035e678d",
+      "redacted_sha256": "4bdf8ba9f175dda2982a668a925a5591ea54ca1111825e31584b51b5a5d77342",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-08.json",
+      "source_sha256": "7e5c56e9552539d4240b4aafad8dac197d31a3f946811866691f2b5add00a419",
+      "redacted_sha256": "617a65a56986991f89452d5b67a76ce1a3e2fcc441abb9b0979c2d6292b7aabd",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-08.log",
+      "source_sha256": "ad2f51a028ea76998d5b820c65b5a5e2c04414bab762d7749d87c458690180c9",
+      "redacted_sha256": "8c237111595239049df14a5df65565d296f2b555bb94a03f9d32514bea716baa",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-09-denominator.json",
+      "source_sha256": "345be871a5dd149bd675721939261a877dd502d964b86eafbd0d12d11675a68c",
+      "redacted_sha256": "535db7cd62b2ab9de6dac77b70cec36fa6e25e1ea878e6f616055312bec4c426",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-09.json",
+      "source_sha256": "528d3e9707de67170bb26653e7f6abd0eee993cd878094e0d9e38393196c764a",
+      "redacted_sha256": "9339cd681c1a39d306176b38826cb3629ad1af0f7e25be43c85fee9109c32a4b",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-09.log",
+      "source_sha256": "6efd9a5d3867f0b46f84d3feb09bb05f961a301c02cac035e1c8d600ffdf0402",
+      "redacted_sha256": "8802c345c3b5564e69d0d846f90c1cb51137974810746c22bf8c759ff9562bd7",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-10-denominator.json",
+      "source_sha256": "dc2a3cab1ae8a296ffe5033815c3fe460c251fb8e9eccbbc7885b53251151d34",
+      "redacted_sha256": "fa5a9818addc859d11d52ffe4e22b45e80ebe60b0564cd9961f32b1c3047e37a",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-10.json",
+      "source_sha256": "ef9f98326dbc1178f1437ffa230252cf2d2f555607bf91b451ff83a06dc93315",
+      "redacted_sha256": "276319ba36058bcc2cb4f7629dce880440e54fd1f7b685564783fc27ec6c2f01",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-10.log",
+      "source_sha256": "e087bc4617947dbc9a001352c4ce8399cab3ccf38cc63e0aacfdb0beca2d3856",
+      "redacted_sha256": "33ba3c382fc9191c20bfdc68575f08b8625e8229e3a2dcfedd558dd70e6e067a",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-11-denominator.json",
+      "source_sha256": "88946f71062c22dd42c343a96224b30862ebe06f44a77dbb03752c88d0a65d47",
+      "redacted_sha256": "eb0319a94a897ecf382b69f58085449337b015e3034c7423923cf348a0e86531",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-11.json",
+      "source_sha256": "67032516d392c8aaa8f7ab433236fe4d5241c541d56b77e72265a426fac871c7",
+      "redacted_sha256": "b21f673c3d7cccbf91128b6fa5cd0d4e75da51357c3f8199a02a64f2b5f572bc",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-11.log",
+      "source_sha256": "79f41b6460cd9e51a7db8a185571a70dceb521cc429ec9f4e62509c0f1a608ff",
+      "redacted_sha256": "b476c729d51cf81a09e81fa18557f5b0c99e8bb9f4d59d247c55227ede999c87",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-12-denominator.json",
+      "source_sha256": "463de8f8a88d6f4e3a580b887d8ccc5b75cd6535cf277e72eb37489a73025dcf",
+      "redacted_sha256": "867e94878338779fa530678a507feef751cf094dd00b1da5c1e673b5ce200838",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-12.json",
+      "source_sha256": "40941d6ecc2ca6a91a08f1b096d571c896d8a36969508fe8265670c33cce8c54",
+      "redacted_sha256": "09b2ae09b091e09eae548d860fb0c43da3b395b3979a496599e29d3db1436d91",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-12.log",
+      "source_sha256": "a0cae088077326a1a462557cc265bbc628d19047eb6327c06d7c346edbffd697",
+      "redacted_sha256": "3027f469ea42f225ea5edddb35761b3c075fcaf06789eb46d85a0fd4a7bde541",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-13-denominator.json",
+      "source_sha256": "720c60bd804b036962f067c631fa511e337b742195820773695ef0c63fbf0ba1",
+      "redacted_sha256": "b265dc807bec73490926b9db71b9305dff5a828aefd4dcc91397ad6f42b35aa3",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-13.json",
+      "source_sha256": "4496dad2149b27065a4ead0a0afc7d0748d6b48901dd20ca1ddcd2db0227e704",
+      "redacted_sha256": "5da1de6fc0c29fb9288e01dd40df298e4bb403031607a90d7d91b07927433606",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-13.log",
+      "source_sha256": "dc5bde5a647009f17f7c20efa29030e72a09acaac0729998925387405395742c",
+      "redacted_sha256": "9c7b59d6746270f802aafe0ff1988da3a7c690ec44ec44658690944ced2ae54b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-14-denominator.json",
+      "source_sha256": "d7922a19343211bea830a65f926780f47e3de60c9b7880fbefe26cb1a23a518f",
+      "redacted_sha256": "089249c69b0370c75e5f49c6430d153620309653a53c7e71ab8d5a5bedf5acf9",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-14.json",
+      "source_sha256": "5805fad93b43508bc84c34d0916202e2f17b822c150f3fb8c422f22dd59c733c",
+      "redacted_sha256": "b48cc5acde13ddbc55193b6cc748a361aa4d3aae5718216246771a2ffc1f6c00",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-14.log",
+      "source_sha256": "de6566a50e82b573ccae8b0e40be2502670b33e84d379de836f1a9fd9f856a5c",
+      "redacted_sha256": "0f2e9f9a7d66ecbeedb735ff0a6308e8c85144dd24b31b4ed8528a4099e4c936",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-15-denominator.json",
+      "source_sha256": "97d7bf29d169c8ffd381926de53d697318c87fe625b4d7945d017e79e029e8db",
+      "redacted_sha256": "3105823cc3aab4afe5fef41aee6487474e6df188af1c2674833f8a02ffc144ec",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-15.json",
+      "source_sha256": "7b8560e238761cb548bdde715baca9135293bfbf266a5802681d806509f9fc19",
+      "redacted_sha256": "1551af2419310013daf819883a751fb0845f0e5d4bce566ebedac63cc6ba8031",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-15.log",
+      "source_sha256": "e70b6126558210c9648f5c4698656935bff66312eb8b614d6f58c604ca8d7178",
+      "redacted_sha256": "7b133e1e2679b5b764c397c24975931faaa03844462e81e6f64c5d80a6967a0e",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-16-denominator.json",
+      "source_sha256": "c301b94e1673a78cf570c51354d1c6af9e9ccfd34c8240f4818bfc3415cff8c9",
+      "redacted_sha256": "8fb8666c4cb8173a3cca1b0996fac1592aeacd1f14ea61c6eaa3e5511944d202",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-16.json",
+      "source_sha256": "3d65d6cc44db50a4e448abb2357f85f15d3fdac939183bba788712f445be7b99",
+      "redacted_sha256": "ff6452d68c2722655d4d0e12fcc0557d3203283f90fa486d13879d1568e3bada",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-16.log",
+      "source_sha256": "ee36b9ed5b4a51a243fb9e224e7613ead9bcc333c7c1b3aceffc820751e8f91a",
+      "redacted_sha256": "11dbfcdccc5749ed3288a1eaf62fd09ced8b0c445cec58d31f45907357d3975b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-17-denominator.json",
+      "source_sha256": "3f6769cb68ba75dbed4d318a27f33e6e9b22d31925acb4e7aac78f7b14e1d579",
+      "redacted_sha256": "5cd24271082a97b8f6e483b809ae1a7239ac6b55e5f353c7f602989dc6e1fb42",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-17.json",
+      "source_sha256": "d4632f7b88bfeac7221c266a27d4e58e529606f3f37b1d30236e9dc7adf671f8",
+      "redacted_sha256": "e682dc61418fd811080407657eb665b3b316307118a4e5893a2e4df37bc8a94b",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-17.log",
+      "source_sha256": "87dacbe2bd62a190d8827cc27f2df8e949cef3d2b8063c606377d58dd0267b48",
+      "redacted_sha256": "4ea019806e5f6b577b3fe785d6e3981c79069f72e9f3a8dde4426cab455cc3bf",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-18-denominator.json",
+      "source_sha256": "d155581f589fd781feaa89b32d11ec65a5d6a0ca88e00a511ea39620f50e5e0d",
+      "redacted_sha256": "07f84c23183ae4e7fc1c735b6282e9a4e1b013822b9863672f601a9c0f4cbb29",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-18.json",
+      "source_sha256": "615b652315666d741dcddd1b547bb3d38316506c224a91ec164ea1add5fdac09",
+      "redacted_sha256": "db80f5ed2a9146a3b019b4ddeded1c24a173c6a9f9bfe2d4db81003c4a1fe2cd",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-18.log",
+      "source_sha256": "6bcb61892b9c2ef512f0c9c62f125a77391ecf35a788ad6dd016e3e1140a1e3d",
+      "redacted_sha256": "8253be0275ef14b316373d3702051f9fde365de77fabc662aa2fd18e184ee286",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-19-denominator.json",
+      "source_sha256": "eecf245d920cb2965b182ac8d391800b3ee267f30e87228338c5751b38fd3b51",
+      "redacted_sha256": "9dcdead7a38f76de0610e8bf9a9a5ffb347be9f2717c73fb9103d27489898ed0",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-19.json",
+      "source_sha256": "38b9ab346b475357f496caaa2ee8c304b30cd8015eb7b4aa3484f41381caac89",
+      "redacted_sha256": "eb5d8a31e1b251307e0f2c3ab20c0f0c0a00cb3f9634ea6dba89c3d9e30acfa4",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-19.log",
+      "source_sha256": "4553733203ace322c2900767694edd630eb62fd273f1cbaaec0d74fd0a85eacb",
+      "redacted_sha256": "ba9200de26ad4d31f40f8add831425f27fa8fa01f399e21cb479f5c65eabcfba",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-20-denominator.json",
+      "source_sha256": "cc3db92198d3e6028df472bb9630a94e5854116fe68852a87c1c20672184e031",
+      "redacted_sha256": "151ce379ca32bbf62ca1a3b113538155b3a70270449545e2246e8e7ee42e2f8e",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-20.json",
+      "source_sha256": "b901eb1f48c5e291128cd07b55edb75196ad076a04a8a873054be6dd4dc13244",
+      "redacted_sha256": "5a3d6e5748e75f3353ba225240bf4aa2890d7acf83fb66a6a19c3579e4386468",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-20.log",
+      "source_sha256": "e19f9489ab605c6ca6c72cb08efdf4c878c5e6f1e442e29a60c5c0e3663848a6",
+      "redacted_sha256": "15c973c6841dc764816c758844090fdd2e4eb61247219ca4f29401e936febb95",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-21-denominator.json",
+      "source_sha256": "a8249b87df6f6634a3770f1c9bc2e72b854a126edc06483d6fbf4b08e47a51ef",
+      "redacted_sha256": "da925a769daf937ffcd1c81bdc76bce689a40e11341a287b89b86537d679561c",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-21.json",
+      "source_sha256": "2b8e13f9bbb909365d54676dcd6f66a6600be652ecce3d29e02c1ecd5bc9b45a",
+      "redacted_sha256": "7e4138ca3519498ba84300a2450f496e6cfb21574dd4e4d9023eb89f48ad7104",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-21.log",
+      "source_sha256": "572cbd47b173892101331ae8ef15ea3299d211e24d0f0a2169a2c98917d921c9",
+      "redacted_sha256": "52843db34795314bfe60ca776e23fc1fa60885fdc1cbc499ca341df673b6cb95",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-22-denominator.json",
+      "source_sha256": "be7b2252b19082f70700e890b5d337c1c589efd84c97d5d8a2e2e6bb24c5fd58",
+      "redacted_sha256": "c05997c1968f0751b1b802e755191bd82d318933fb67b9902ab20995a400117c",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-22.json",
+      "source_sha256": "eca5a6e48a64864c1c09d16fb819dbc3d286f2173bc56784a741619efa309bf8",
+      "redacted_sha256": "7a5d3d1d9a91afae54e49fe9b955d011c9144c3253d787658773e9034141d5b1",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38-v3/test-22.log",
+      "source_sha256": "a1bd37ce4f2f1f4b082f7b25195123b4337a10df3c85ab0f521877d7c488d80e",
+      "redacted_sha256": "241502a2d161d3b021de15a9e5924b9e002a37174126399a3477c892b9cab186",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/native-205ae38/runner-start-failure-actual-read.json",
+      "source_sha256": "8d8c9452ed7198cdf53a2bc9b7435a7852bdce4a11ce9ae3e98173d622ce2506",
+      "redacted_sha256": "9c469ebc0b9efbb9e7dcd2dedc3cea4d65d9e6ac42551f6a89c872519601c0bf",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/source-619.json",
+      "source_sha256": "fb11a122f89a6da43c79bec587c22e69a476ea8bc17fc6b767452f587d4c4076",
+      "redacted_sha256": "119ed01296d388123a46f2122530206e6ddbf21e34dac66a76886d2dc5638fdf",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ingress-205/source.json",
+      "source_sha256": "98cd053ceffeb7c59845619abfcdb61e5a1175db94506daca8958fd9d4fa44b4",
+      "redacted_sha256": "b848a64ffe2ff2afddf48f78243fee8e7b9db1696604cf2a5433c395da0327a3",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/late-observer-d26/COPY_PLAN.json",
+      "source_sha256": "0bb78443f765b5bc577f8bda0805f44db5731245b4164b1f69e2523d9154390e",
+      "redacted_sha256": "694e77982d3fa165d1ec0913ade375287099ab6f9d2d56e16ba355f3d4398130",
+      "redactions": 20
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/late-observer-d26/SUMMARY.json",
+      "source_sha256": "6c5fb40e692d041340f6bc364ed7f9ca68b40b5d7eb8b088af6e67954b440164",
+      "redacted_sha256": "21f21e339a0e8697e3c87bb55f3ce181e6182c60bc0296cccd7264fb52bf5f1a",
+      "redactions": 19
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/late-observer-d26/download/process.stdout",
+      "source_sha256": "e7f2c9a0438559a32e3c26147834d5be397238aa3a6a1e35075d2fdcfbc1e737",
+      "redacted_sha256": "080cfd5134bf96435480c0e3efe0056a4efa149627560047c5c7bf027281146b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/late-observer-d26/range/process.stdout",
+      "source_sha256": "5a74385725f43794c78004046402704d9b02634229cf455e4296e68c4937bf61",
+      "redacted_sha256": "8b626e9fe35252f575b983b59a3d7f42ff2f928b3d2a764f0c42c596113623ce",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/late-observer-d26/range/range-recovery-receipt.json",
+      "source_sha256": "47c16df80ee9872fb51a07ca421f0ebd6db3848852e79eecc99d22aff145a111",
+      "redacted_sha256": "c211b545c056bbcc1a80d9268b292581181d584a2cc1f425697bf9699b9bbbbd",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/lint-619/exact-selector/exact-native.log",
+      "source_sha256": "de6017f9b9ab347aa35c35726ac406b3ee3d95d4a321dda536d627dccf04834d",
+      "redacted_sha256": "a753322b34d0d7e08741d9dd5abb2c84097f7ec0d38ce73ec10ffc9295d296d3",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/lint-619/exact-selector/records/legacy-transaction-scope-exact.json",
+      "source_sha256": "1d0012400ab7c8fbf540d7806da1d9bf6a3e8f5c8de5f5b291b97dfa9b6c5564",
+      "redacted_sha256": "ee384b725665eb0a55d23c282778569584535fc55eeeb2749bdc5318db4750d6",
+      "redactions": 5
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/lint-619/exact-selector/records/legacy-transaction-scope-exact.log",
+      "source_sha256": "62ea87ed10efc0e0c764eed6a520ef707dab69332cef4e17b2bfba31eb560a95",
+      "redacted_sha256": "fdcddc8af66128fefe72c23df583257925fb72c9d41386e038bfa2600ebabe04",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/lint-619/exact-selector/validation.json",
+      "source_sha256": "9ec0926cb433a808642ec2e8aa6933930fcd714ccda566e4c606111e14195d51",
+      "redacted_sha256": "b844cb6922fc74bfa68453364d8de6e89fb4f62d3c48e9ae4b4c1a9ab16c95da",
+      "redactions": 9
+    }
+  ],
+  "held_active_exact_paths": 29
+}

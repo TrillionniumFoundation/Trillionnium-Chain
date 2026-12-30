@@ -35,21 +35,21 @@ test_positive_direction_majority_with_negative_mean_is_rejected (__main__.Statis
 ERROR: setUpClass (__main__.SettlementObservationTests)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/Documents/chain-pon-model-closure-20260929/formal/pon-nakamoto-v1/test_evaluation_bundle.py", line 243, in setUpClass
+  File "/redacted/host-path-00002360", line 243, in setUpClass
     (cls.root/'report.json').write_bytes(canonical(report))
                                          ^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/Documents/chain-pon-model-closure-20260929/formal/pon-nakamoto-v1/contract_wire.py", line 38, in canonical
+  File "/redacted/host-path-00002359", line 38, in canonical
     visit(value)
-  File "/home/qian-qi/Documents/chain-pon-model-closure-20260929/formal/pon-nakamoto-v1/contract_wire.py", line 35, in visit
+  File "/redacted/host-path-00002359", line 35, in visit
     for v in x.values():visit(v)
                         ^^^^^^^^
-  File "/home/qian-qi/Documents/chain-pon-model-closure-20260929/formal/pon-nakamoto-v1/contract_wire.py", line 35, in visit
+  File "/redacted/host-path-00002359", line 35, in visit
     for v in x.values():visit(v)
                         ^^^^^^^^
-  File "/home/qian-qi/Documents/chain-pon-model-closure-20260929/formal/pon-nakamoto-v1/contract_wire.py", line 35, in visit
+  File "/redacted/host-path-00002359", line 35, in visit
     for v in x.values():visit(v)
                         ^^^^^^^^
-  File "/home/qian-qi/Documents/chain-pon-model-closure-20260929/formal/pon-nakamoto-v1/contract_wire.py", line 37, in visit
+  File "/redacted/host-path-00002359", line 37, in visit
     raise ValueError('unsupported canonical value')
 ValueError: unsupported canonical value
 

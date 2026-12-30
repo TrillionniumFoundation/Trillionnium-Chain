@@ -1,12 +1,12 @@
 {
   "command": [
-    "/home/qian-qi/work/chain-profile-metering-20261107-89df/venv/bin/python3",
+    "/redacted/host-path-00022537",
     "-B",
     "scripts/refresh_distributed_source_inventory.py",
     "--check"
   ],
   "command_sha256": "ed0a5a9d3d547062b26d2936e42e78e164a39f99694a005380f0d065b29d391a",
-  "effective_cargo_home": "/home/qian-qi/work/chain-profile-metering-20261107-89df/cargo-workspace",
+  "effective_cargo_home": "/redacted/host-path-00022530",
   "elapsed_seconds": 0.051939876982942224,
   "ended_utc": "2026-11-07T18:06:03.469855+00:00",
   "environment_overrides": {},

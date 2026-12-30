@@ -1,11 +1,11 @@
    Compiling openssl-sys v0.9.117
    Compiling openssl v0.10.81
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/work-ingress-canonical-d26/trillionnium/crates/trnm-crypto-primitives)
-   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/work-ingress-canonical-d26/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/work-ingress-canonical-d26/trillionnium/crates/trnm-mvcc-fee)
-   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-throughput-local-admin-20261107/work-ingress-canonical-d26/trillionnium/crates/trnm-pon-node)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00009859)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00009860)
+   Compiling trnm-mvcc-fee v0.1.0 (/redacted/host-path-00009862)
+   Compiling trnm-pon-node v0.1.0 (/redacted/host-path-00009863)
     Finished `test` profile [unoptimized] target(s) in 3m 28s
-     Running unittests src/lib.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/target/debug/deps/trnm_pon_node-3d075b189916f208)
+     Running unittests src/lib.rs (/redacted/host-path-00008527)
 
 running 1 test
 test ingress::public_v3::canonical_packet::tests::borrowed_complete_packet_codec_matches_owned_for_valid_and_malformed_boundaries ... ok

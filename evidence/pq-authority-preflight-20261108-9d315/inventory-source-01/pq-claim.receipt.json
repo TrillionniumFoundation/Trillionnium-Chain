@@ -4,7 +4,7 @@
     "-B",
     "scripts/ci/pq_chain_claim_guard.py"
   ],
-  "cwd": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/repo",
+  "cwd": "/redacted/host-path-00021600",
   "elapsed_seconds": 0.11524986219592392,
   "exit_code": 0,
   "finished_unix_seconds": 1794129728.1807232,
@@ -12,12 +12,12 @@
   "logs": {
     "pq-claim.stderr.log": {
       "bytes": 0,
-      "path": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/validation/inventory-source-01/pq-claim.stderr.log",
+      "path": "/redacted/host-path-00022439",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "pq-claim.stdout.log": {
       "bytes": 3425,
-      "path": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/validation/inventory-source-01/pq-claim.stdout.log",
+      "path": "/redacted/host-path-00022440",
       "sha256": "df2056982e26923ea65600bbe0e42783ad619221cf965082fa4945ed63097c47"
     }
   },

@@ -81,14 +81,14 @@ test_pid_reuse_or_owner_exit_at_binding_refuses_before_child (test_public_fixtur
 ERROR: test_stable_lock_conflicts_across_receipt_roots_without_replacing_inode (test_public_fixture_lease.PublicFixtureLockControls.test_stable_lock_conflicts_across_receipt_roots_without_replacing_inode)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107/scripts/ci/test_public_fixture_lease.py", line 372, in test_stable_lock_conflicts_across_receipt_roots_without_replacing_inode
+  File "/redacted/host-path-00009361", line 372, in test_stable_lock_conflicts_across_receipt_roots_without_replacing_inode
     with lease.parent_lock():
   File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
     return next(self.gen)
            ^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107/scripts/ci/public_fixture_host_lease.py", line 57, in parent_lock
+  File "/redacted/host-path-00009359", line 57, in parent_lock
     require(path.resolve(strict=True) == path and stat.S_ISREG(info.st_mode)
-  File "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107/scripts/ci/replay_pinned_native.py", line 42, in require
+  File "/redacted/host-path-00009360", line 42, in require
     raise ValueError(code)
 ValueError: FIXTURE_PARENT_LOCK_OWNER
 
@@ -100,7 +100,7 @@ ValueError: FIXTURE_PARENT_LOCK_OWNER
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-throughput-local-admin-20261107/work-final-business-20261107/scripts/ci/test_public_fixture_lease.py", line 412, in test_lock_inode_replacement_after_flock_is_not_accepted
+  File "/redacted/host-path-00009361", line 412, in test_lock_inode_replacement_after_flock_is_not_accepted
     with self.simulated_root(), patch.object(lease.fcntl, 'flock', side_effect=changed), \
 AssertionError: "LOCK_CHANGED" does not match "FIXTURE_PARENT_LOCK_OWNER"
 

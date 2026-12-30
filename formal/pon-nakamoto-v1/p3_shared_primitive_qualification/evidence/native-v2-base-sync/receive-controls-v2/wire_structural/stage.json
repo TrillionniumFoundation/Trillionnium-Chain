@@ -1,10 +1,10 @@
 {
   "argv": [
-    "/home/qian-qi/work/p3-shared-profile-target-3acf89/release/examples/tagged_sha3_wire_controls",
-    "/home/qian-qi/work/p3-shared-profile-observations-3acf89-base-sync/abba-v2/01-retained-B/proof/sha.proof.bin",
-    "/home/qian-qi/work/p3-shared-profile-observations-3acf89-base-sync/abba-v2/01-retained-B/proof/arith.proof.bin",
-    "/home/qian-qi/work/p3-shared-profile-observations-3acf89-base-sync/abba-v2/00-retained-A/proof/sha.proof.bin",
-    "/home/qian-qi/work/p3-shared-profile-observations-3acf89-base-sync/abba-v2/00-retained-A/proof/arith.proof.bin"
+    "/redacted/host-path-00029190",
+    "/redacted/host-path-00029101",
+    "/redacted/host-path-00029100",
+    "/redacted/host-path-00029096",
+    "/redacted/host-path-00029095"
   ],
   "exit_code": 0,
   "timeout": false,
@@ -512,22 +512,22 @@
     "inputs": [
       {
         "bytes": 4467429,
-        "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89-base-sync/abba-v2/01-retained-B/proof/sha.proof.bin",
+        "path": "/redacted/host-path-00029101",
         "sha256": "220e442f50a050710a07b21646787a9b32514b9fb5e32ca885de495eba766712"
       },
       {
         "bytes": 590533,
-        "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89-base-sync/abba-v2/01-retained-B/proof/arith.proof.bin",
+        "path": "/redacted/host-path-00029100",
         "sha256": "dcb0365d8727fbbf123dbd6a34e9bb6e939ae5b48c7ce69ea49b2a53bf824fbc"
       },
       {
         "bytes": 4356101,
-        "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89-base-sync/abba-v2/00-retained-A/proof/sha.proof.bin",
+        "path": "/redacted/host-path-00029096",
         "sha256": "ca4867c63de4f0d247930944d4c47d87342a4945a399abe9f8a57eba2502e33c"
       },
       {
         "bytes": 453861,
-        "path": "/home/qian-qi/work/p3-shared-profile-observations-3acf89-base-sync/abba-v2/00-retained-A/proof/arith.proof.bin",
+        "path": "/redacted/host-path-00029095",
         "sha256": "2b96cb7c32e34ab22ba39e1de424281b6d20b7811cff24ba769cf2e6cb67a988"
       }
     ],

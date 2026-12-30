@@ -69,7 +69,7 @@
    Compiling serde_json v1.0.149
    Compiling hex v0.4.3
    Compiling linux-raw-sys v0.12.1
-   Compiling trnm-protocol v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-protocol)
+   Compiling trnm-protocol v0.1.0 (/redacted/host-path-00005735)
    Compiling borsh-derive v1.8.0
    Compiling ml-dsa v0.1.1
    Compiling hashlink v0.11.1
@@ -82,11 +82,11 @@
    Compiling memchr v2.8.0
    Compiling tempfile v3.27.0
    Compiling rusqlite v0.39.0
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-crypto-primitives)
-   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-verification-profiles)
-   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-mvcc-fee)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00005370)
+   Compiling trnm-verification-profiles v0.1.0 (/redacted/host-path-00005802)
+   Compiling trnm-mvcc-fee v0.1.0 (/redacted/host-path-00005596)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 59s
-     Running unittests src/lib.rs (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93-target/debug/deps/trnm_mvcc_fee-ced44c332612cadc)
+     Running unittests src/lib.rs (/redacted/host-path-00005336)
 
 running 150 tests
 test continuity_v1::capacity_range_tests::capacity_range_full_return_abba_observation ... ignored, paired complete-capacity observation; not original Host or confirmation acceptance

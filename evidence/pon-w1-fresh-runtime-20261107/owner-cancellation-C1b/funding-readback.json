@@ -138,7 +138,7 @@
     "scope": "Actual separate cold entry plus final private-copy journal/assignment/canonical state audit. No pre-cold DB byte snapshot was taken by this audit; no byte-for-byte pre/post-cold DB identity claim.",
     "source": {
       "bytes": 7569,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/owner-cancel-cold-readback-02/result.json",
+      "path": "/redacted/host-path-00027369",
       "sha256": "e134bcc6b5be3bc3e17d753c26247064212a153d6b3f86943a7342b518016e16"
     },
     "target_cancel_requests_sent": 0
@@ -265,22 +265,22 @@
   "original_database_pins": {
     "m12-generation": {
       "bytes": 12288,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/owner-cancel-run-02/native-generation-v2.sqlite",
+      "path": "/redacted/host-path-00027560",
       "sha256": "577d39400cb633c462a2e2961143d68e56dc58214bff183bab55b5ccef6c5fd0"
     },
     "native-node": {
       "bytes": 282624,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/owner-cancel-research-node-02/native.sqlite",
+      "path": "/redacted/host-path-00027523",
       "sha256": "95b879a5fd90bff92adf59910c4b57349fbcb826260684daadef8ff7e5e00bd5"
     },
     "owner-fence": {
       "bytes": 20480,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/owner-cancel-research-node-02/native.sqlite.w1-generation-owner-v2.sqlite",
+      "path": "/redacted/host-path-00027524",
       "sha256": "d1b8be6d8e3fa81856a5d07acb03af83608f1db08b84044e10d2cea91c0b40a6"
     },
     "posix-target": {
       "bytes": 155648,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/owner-cancel-local-target-02/target-v2.sqlite",
+      "path": "/redacted/host-path-00027492",
       "sha256": "5343b1b356a1e1254edb08bd53ff7fa27a154c339e1b2d90fafa88b8427a753b"
     }
   },
@@ -292,22 +292,22 @@
   "prelaunch_failure_retained": [
     {
       "bytes": 394,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/owner-cancel-preparation-failure-02/parent-preparation.json",
+      "path": "/redacted/host-path-00027500",
       "sha256": "00df99c3205e1f32a1a6019fb4e3a4f75d12fb6098ff7d0919e7f4dad65985eb"
     },
     {
       "bytes": 7579,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/owner-cancel-preparation-failure-02/receipt.json",
+      "path": "/redacted/host-path-00027501",
       "sha256": "8d6cae7fbf775a9e79abf084e0fe67b3d1bfca0c6026802c11c7c4a693874fcf"
     },
     {
       "bytes": 1078,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/owner-cancel-preparation-failure-02/stderr.log",
+      "path": "/redacted/host-path-00027502",
       "sha256": "da97cc7f5fdaa4065f0bbc6943599d7ee419b7afe8b6cf6e4edb81817de924de"
     },
     {
       "bytes": 0,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/owner-cancel-preparation-failure-02/stdout.log",
+      "path": "/redacted/host-path-00027503",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ],

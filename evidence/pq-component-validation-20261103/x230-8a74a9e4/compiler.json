@@ -13,7 +13,7 @@
     "tracked_worktree_verified": true
   },
   "argv": [
-    "/home/qian/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "/redacted/host-path-00033350",
     "-Vv"
   ],
   "before": {
@@ -29,24 +29,24 @@
     "tracked_entries": 7536,
     "tracked_worktree_verified": true
   },
-  "cwd": "/home/qian/pq-witness-6f4fef89e370",
+  "cwd": "/redacted/host-path-00033365",
   "elapsed_ns": 6050389888,
   "environment": {
     "CARGO_BUILD_JOBS": "1",
     "CARGO_ENCODED_RUSTFLAGS": null,
     "CARGO_INCREMENTAL": "0",
-    "CARGO_TARGET_DIR": "/home/qian/pq-witness-target-6f4fef89e370",
+    "CARGO_TARGET_DIR": "/redacted/host-path-00033826",
     "GITHUB_RUN_ATTEMPT": null,
     "GITHUB_RUN_ID": null,
-    "OPENSSL_DIR": "/home/qian/pq-witness-build-6f4fef89e370/trnm-pq-provider-3.5.9.fsgv3LLJ/install",
+    "OPENSSL_DIR": "/redacted/host-path-00033805",
     "OPENSSL_STATIC": "1",
     "RUNNER_ARCH": null,
-    "RUSTC": "/home/qian/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTC": "/redacted/host-path-00033350",
     "RUSTC_WORKSPACE_WRAPPER": null,
     "RUSTC_WRAPPER": null,
     "RUSTFLAGS": null,
     "RUST_TEST_THREADS": "1",
-    "TRNM_PQ_OPENSSL": "/home/qian/pq-witness-build-6f4fef89e370/trnm-pq-provider-3.5.9.fsgv3LLJ/install/bin/openssl",
+    "TRNM_PQ_OPENSSL": "/redacted/host-path-00033806",
     "TRNM_PQ_OPENSSL_SHA256": "6dc38a9421d4188d71eccf17a66a1f184904ea5fff5a20b9d78724015039d878",
     "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
   },

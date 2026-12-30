@@ -20,9 +20,9 @@ test_unmeasured_vram_cannot_be_filled (__main__.CurrentEvaluationEvidenceTests.t
 FAIL: test_source_hash_binding_cannot_be_omitted (__main__.CurrentEvaluationEvidenceTests.test_source_hash_binding_cannot_be_omitted)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/Documents/chain-pr204-delivery-20260929-3kFYby/source/scripts/ci/test_evaluation_bundle_evidence.py", line 48, in test_source_hash_binding_cannot_be_omitted
+  File "/redacted/host-path-00002893", line 48, in test_source_hash_binding_cannot_be_omitted
     self.mutate('qualification.json',lambda d:d['source_files_sha256'].pop('formal/pon-nakamoto-v1/evaluation_bundle.py'))
-  File "/home/qian-qi/Documents/chain-pr204-delivery-20260929-3kFYby/source/scripts/ci/test_evaluation_bundle_evidence.py", line 20, in mutate
+  File "/redacted/host-path-00002893", line 20, in mutate
     with self.assertRaises((ValueError,KeyError)):validate(ROOT,self.folder,exact_inventory=False)
 AssertionError: (<class 'ValueError'>, <class 'KeyError'>) not raised
 

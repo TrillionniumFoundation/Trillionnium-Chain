@@ -4,7 +4,7 @@
     "scripts/project-preflight.sh",
     "--staged"
   ],
-  "cwd": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/repo",
+  "cwd": "/redacted/host-path-00021600",
   "elapsed_seconds": 0.3155256761237979,
   "exit_code": 0,
   "finished_unix_seconds": 1794125357.9930546,
@@ -12,12 +12,12 @@
   "logs": {
     "preflight-before-commit.stderr.log": {
       "bytes": 0,
-      "path": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/validation/node-expiry-fixture-fix-01/preflight-before-commit.stderr.log",
+      "path": "/redacted/host-path-00022487",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "preflight-before-commit.stdout.log": {
       "bytes": 181,
-      "path": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/validation/node-expiry-fixture-fix-01/preflight-before-commit.stdout.log",
+      "path": "/redacted/host-path-00022488",
       "sha256": "ae09ebb285e9ecd2dcfbecf6c7d3a0ccd01904ab6244fecd1cefa632c67935d7"
     }
   },

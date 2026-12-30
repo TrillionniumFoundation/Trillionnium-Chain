@@ -1,5 +1,5 @@
     Finished `test` profile [unoptimized] target(s) in 0.36s
-     Running unittests src/lib.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/target/debug/deps/trnm_pon_node-3d075b189916f208)
+     Running unittests src/lib.rs (/redacted/host-path-00008527)
 
 running 1 test
 test ingress::public_v3::canonical_packet::tests::body_packet_decode_component_abba_retains_every_trial ... {"blocks_per_fixture_exposure":16,"expected_trials":768,"exposures":["new-body-allocation","reused-body-allocation"],"fixtures":6,"hardware_cache_flushed":false,"kind":"plan","schema":"public-v3-body-packet-component-abba-v1","scope":"body digest/canonical grammar/cookie plus complete Packet codec","service_gate":false,"slots":["owned","borrowed","borrowed","owned"]}

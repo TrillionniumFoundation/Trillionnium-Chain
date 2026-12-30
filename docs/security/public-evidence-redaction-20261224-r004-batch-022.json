@@ -1,0 +1,202 @@
+{
+  "schema": "public-evidence-redaction.v2",
+  "scope": "Verified raw evidence local paths. Redacted derivatives are not original hash-bound evidence.",
+  "source_ref": "821b87f24c26478a6a29614a90dbbebe47647d22",
+  "batch": 22,
+  "source_backup_sha256": "9551ec732a1362354cfd6511006e0792d7605e0a6dd9c2c5ebcd75eb578e8c6a",
+  "paths": [
+    {
+      "path": "evidence/pon-native-node-v1/logs/native-suite.log",
+      "source_sha256": "b942b874b210dab3670a3de4680f46074673a5ba76a31130267542aa447a2cbe",
+      "redacted_sha256": "2f56fbe33bd8d4c7dfed453a8920ec112c1fc65535b4ba3b889619c056746edc",
+      "redactions": 255
+    },
+    {
+      "path": "evidence/pon-native-node-v1/model-current/execution.json",
+      "source_sha256": "51d5f1c56859b84238596d7e3040228ad97b3045bf8e59e3c57bee6b24ed4187",
+      "redacted_sha256": "fab19e5bbfcb72e1baad376af20a0dc8821f754b11c03c71147f72edffaa6c59",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-native-node-v1/native-batch-replay/report.json",
+      "source_sha256": "3bbfc3bf230df7e2475933c56d9193090195d4d6150ac1a1f3b934f47ca87468",
+      "redacted_sha256": "4b70cde4f9e7a289ff3f11d90e31373290399101284848c8d8937358d239f094",
+      "redactions": 392
+    },
+    {
+      "path": "evidence/pon-native-node-v1/owned-host-smoke/report.json",
+      "source_sha256": "568813831a087441a34ec14171e63ec67d0fa53325f6814701932bf99afd2df2",
+      "redacted_sha256": "c8491acccf10b11d57c2aae6d5b31bedbbfe6aa202a228963da0a1e9486440d6",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/pon-native-node-v1/qualification.json",
+      "source_sha256": "3731cf8676f10ee3a7a3eabe4f5b838fb72f946ad6f0c7d0ed1e539c163056cc",
+      "redacted_sha256": "99864d9052c29341372b7d8571a608a878124b759e440842d0dde31c60b38513",
+      "redactions": 16
+    },
+    {
+      "path": "evidence/pon-native-node-v1/work-cost/build.log",
+      "source_sha256": "863817aa5175c27a5b0e036197892f6b0a837c621750df48fc6b70cfe64a3cbf",
+      "redacted_sha256": "d9ab93d0bfa9d8647ae687bcac4fe10754e45ec620769f30051261b26f188169",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/ci-source-pin-repair-v1/initial-publication-validation-summary.json",
+      "source_sha256": "2488d5a9d167ce26d580dd887360c03a4f4f853504e3e842da93e14a9cbea06a",
+      "redacted_sha256": "c4107ab2f15196c2d8da9d790bd6168eb1d875bb9072fd96c9c0f3d672b58f42",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/colab/archive-readback-v1.json",
+      "source_sha256": "61d41b0fda790f63178823d92d4da8f3896b515c73e8061d1500b09bced1beeb",
+      "redacted_sha256": "2df90fdeb7a84be0cf067d19c456d0637b8f4a7451e77b7dc94fc3eff0dbcd58",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/collector-layout-check-v1.json",
+      "source_sha256": "2f95ea353a64e2748a528ebc3bdf36042c880a90e40b84967697f05132ea9b0d",
+      "redacted_sha256": "5a6556074d34ff8b9e29dba6ec37ef0e1e0286894275a1ce805192da47299037",
+      "redactions": 6
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/native-validation-source-v1/archive-manifest.json",
+      "source_sha256": "ce7fa6427d37181738a6e89de295faedac8680bca81fa37137492f1aaf02e72d",
+      "redacted_sha256": "7b96ad5dce27cbbf980fd99b1df9d1be7aa052f2abc9439d7954bd5f3e8b6d11",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/native-validation-source-v1/archive-receipt.json",
+      "source_sha256": "9b0a539e40f5c98986eb8066c988fa19abc3585bae216f937126c69203d95880",
+      "redacted_sha256": "595d4a3e9182db0a17fa783bf418df1e0e4e7ba1879b01b61b3d164fc0c1b031",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/native-validation-source-v1/commands.json",
+      "source_sha256": "16b3ce2b6a7270b2aa96716ef9385a0d5b481da5418e0c3fa8561b6d5534adc5",
+      "redacted_sha256": "d65f3f5b30b1565baf2b9b07f75eed005ddc9c0c0428132543693454451f483a",
+      "redactions": 49
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/native-validation-source-v1/plan.json",
+      "source_sha256": "4ffead182e4c7e35b9f4a0231d06ed5961b0e055a6340f2a2ff7a672be5d225a",
+      "redacted_sha256": "404cc8e8db0931130bdcd506318864a2a9e58887cb66d34603373248b2760020",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/native-validation-source-v1/review.json",
+      "source_sha256": "f092d55d8ea8809f108b713dc2d9701a61b2da50dba5dd00caad3e55f6779dd6",
+      "redacted_sha256": "d405cea988f06c8c4ffd3d3e439c08b5dab04542815bb987c48d5bb0c7f12d05",
+      "redactions": 99
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/native-validation-source-v1/runner-bindings.json",
+      "source_sha256": "cd32552144d796c5d89e4ea7ff7e7d6f60dd27f6909815d1d96c96a7646c02e2",
+      "redacted_sha256": "6f1ae5abbb935df34e1610052aba0586647caec02541822032cc1879283df298",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/native-validation-source-v1/summary.json",
+      "source_sha256": "73119f13deb5db8d88f71d26e78643c4054abc3657a204d7b9cfc3d75686c230",
+      "redacted_sha256": "cd5910f81d0fdebc852b12e7455d6de92f7d45da2687648836409608e76f15d4",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/native-validation-source-v2/archive-manifest.json",
+      "source_sha256": "c1c367be7022844c47ba6b31fb959358c617d5f322559d24ce10b8aee911289d",
+      "redacted_sha256": "efc27a9fa0065e0ad50d75c4ab5b21a3c436b190c5228ad55ce4494e3bf84b7b",
+      "redactions": 1
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/native-validation-source-v2/archive-receipt.json",
+      "source_sha256": "90dfe940de8b7d8de322bd1ccfd7481f4a589a1b1b482d416ba561bd8acfd038",
+      "redacted_sha256": "3b8c8784be9f76813938a96e37a19274e8b7653b562f99bfcc6f7b2e813b7a56",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/native-validation-source-v2/commands.json",
+      "source_sha256": "decc3ed2a74745e52791ebd588612ac199246ba33190259ef2602207909867d4",
+      "redacted_sha256": "d5fd46d2d6d761c2cd4697a9ccfa1a2e1ec676f4a4876d5c7c6b388a71fe363b",
+      "redactions": 49
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/native-validation-source-v2/plan.json",
+      "source_sha256": "abdbf0baec4469cdf7152b383d3cbe7ffa01677af62a24d1a4c6757707a87412",
+      "redacted_sha256": "4ac978a2107bdc8ab655e71b11c992ca6cdc7c658a508bad1a709d29558b7513",
+      "redactions": 18
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/native-validation-source-v2/review.json",
+      "source_sha256": "281d7b7a4c595832e8e0216496b684154761897d766f6a14c4d22c08155f97e9",
+      "redacted_sha256": "cda3d01f99ef2cacb09d6d018803f5088a65d085768af578aa808d4243e1958d",
+      "redactions": 99
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/native-validation-source-v2/runner-bindings.json",
+      "source_sha256": "7f6447c857822e711f2532290cb1a8df7281f387656e3124c8dc4b6cb705d8d5",
+      "redacted_sha256": "1f4682644bd91d473cd08e9cb735004d8552d5527bf8ea8f23a7433988d6f5d8",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/native-validation-source-v2/summary.json",
+      "source_sha256": "6f3af6eda4bd188522c6a6e327eb0a1e5465a4ca9d1f0d91564098c40b860a0a",
+      "redacted_sha256": "1da30ad6fe2ad60a35b10ba18c7b8e9c2a74e8929683db8fe926ba4e01e01fde",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-native-profile-closure-20261107/preliminary-readback-v1.json",
+      "source_sha256": "db72411cc28fc4e581154752f0a19f62040bdd928a0fceae42794806cc102053",
+      "redacted_sha256": "ccfb2e6ef1d2d25352d40ce74e9eb11d25c0d36f13e40ec96c6a551006702d89",
+      "redactions": 8
+    },
+    {
+      "path": "evidence/pon-native-session-v1/failures/initial-candidate/expiry-session-01.log",
+      "source_sha256": "eb97d67f87a5d1f848db2755498046d54880c38cfc898d75675694df68e3cc41",
+      "redacted_sha256": "20c0b8695035bc307c98db4420a6c0a5da0e76244878459e7d7f63ea0848c6d9",
+      "redactions": 4
+    },
+    {
+      "path": "evidence/pon-native-session-v1/failures/initial-candidate/maximum-sample-budget-01.log",
+      "source_sha256": "e037221e2594a72908a4f95732b7721b91eb6f34f343bf3800b4b1c6011c2b92",
+      "redacted_sha256": "8974be368f7c019651d7942693587e9c62ebcbbbfaf6f4e2c7e99dcf0f659431",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-native-session-v1/failures/initial-candidate/selected-matrix/logs/native-build.log",
+      "source_sha256": "4146b8467c1f995ecbaed3e49e8acd1550977f3af6ff6cde8ea1516d6c815924",
+      "redacted_sha256": "0b77c01fc547cfc6a34b23a479d30b4eab90478f99fa1da4690846642b0f71ed",
+      "redactions": 2
+    },
+    {
+      "path": "evidence/pon-native-session-v1/failures/initial-candidate/selected-matrix/logs/native-doctests.log",
+      "source_sha256": "8925ba199128ad4a09fcb59a9d675ac5698326a03cc3e3979f66ec827d542324",
+      "redacted_sha256": "2d2c8f51deb507aaaf288147a19e4beb7d9a5493f53d89a4b58edcfa620ca32d",
+      "redactions": 10
+    },
+    {
+      "path": "evidence/pon-native-session-v1/failures/initial-candidate/selected-matrix/logs/native-ignored-helper.log",
+      "source_sha256": "1d06490e5e2024c32eadba8dd3b48736a28119ce0c8c65c23442c7b7f0476a63",
+      "redacted_sha256": "8081a3a3a76b69fb3d3ada8abf548e48e7e569fe360d495108a66a689d312972",
+      "redactions": 3
+    },
+    {
+      "path": "evidence/pon-native-session-v1/failures/initial-candidate/selected-matrix/logs/native-suite.log",
+      "source_sha256": "bed44eaf0beefaf7e3178abd7b324b262cc7e9113602cc04fe51960f881d2f9e",
+      "redacted_sha256": "7412348b1a2496ace06b0d53608f85de36235f0678f14d420f2ef46f15981fd0",
+      "redactions": 254
+    },
+    {
+      "path": "evidence/pon-native-session-v1/failures/initial-candidate/selected-matrix/qualification.json",
+      "source_sha256": "40e4221003ec2dfb7194aed59faddce3f30d4728c7fb0edd10745d9299dd5581",
+      "redacted_sha256": "7fe26fc860d3cc5c5ea4007a5fd5a21f5ab8db62df63a00e719b4d75b340dd7e",
+      "redactions": 15
+    },
+    {
+      "path": "evidence/pon-native-session-v1/logs/native-ignored-helper.log",
+      "source_sha256": "7ecd14a3781aab02cfe61c18e86711aac18db66a9676cc20c778a3006e20d6e0",
+      "redacted_sha256": "335dab57cdbf87511d2c1f66431f08cf4e8319812535ebcc500dfccd7b8f734b",
+      "redactions": 2
+    }
+  ],
+  "held_active_exact_paths": 29
+}

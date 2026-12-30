@@ -1,13 +1,13 @@
 {
   "schema": "trnm-cell-formal-preparation-handoff-v1",
   "created_utc": "2026-11-07T17:09:53.210100+00:00",
-  "directory": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/handoff",
+  "directory": "/redacted/host-path-00011173",
   "files": [
     {
       "path": "observer/PREPARATION_CORE.from-process.json",
       "bytes": 4025,
       "sha256": "f09fd62b9617655415ce4b4a7468e9169da71112eb5315a6ca5baa4a3c39be65",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/PREPARATION_CORE.json"
+      "original_path": "/redacted/host-path-00011170"
     },
     {
       "path": "PREPARATION_CORE.json",
@@ -19,199 +19,199 @@
       "path": "required-objects-before.json",
       "bytes": 114010,
       "sha256": "8382c94c6d5b4e45df972f1c57e1d0953cfb6540282e704be26c912f0ed930a9",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/required-objects-before.json"
+      "original_path": "/redacted/host-path-00011252"
     },
     {
       "path": "verified-objects-after.json",
       "bytes": 97900,
       "sha256": "57c3ee0d45c957169ce58cb53074311e40f6a1b20d0bcb06cc312248464ac75b",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/verified-objects-after.json"
+      "original_path": "/redacted/host-path-00011254"
     },
     {
       "path": "imported-objects.json",
       "bytes": 2957,
       "sha256": "df8211dbc3743765464b17ddcdb9509d9338c8c12ebae2cef33a7b376e1f1a22",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/imported-objects.json"
+      "original_path": "/redacted/host-path-00011234"
     },
     {
       "path": "commands.json",
       "bytes": 6277,
       "sha256": "42ea00e16218a6bd94bd9d492d01cb927564b27df19858d590fea973a64a5ebe",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/commands.json"
+      "original_path": "/redacted/host-path-00011172"
     },
     {
       "path": "pack-inspection-commands.json",
       "bytes": 5758,
       "sha256": "75d3cc29d8f9f15cc5d68fc999c345f67919f32625461244edef352c04e7109b",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/pack-inspection-commands.json"
+      "original_path": "/redacted/host-path-00011243"
     },
     {
       "path": "additive-import-commands.json",
       "bytes": 34798,
       "sha256": "8f81181fcfb15996e77c322cac40bfaacd0de43bf77cdb1eeb72301b96d2399a",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/additive-import-commands.json"
+      "original_path": "/redacted/host-path-00011171"
     },
     {
       "path": "historical-inventory.stdout",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/historical-inventory.stdout"
+      "original_path": "/redacted/host-path-00011225"
     },
     {
       "path": "historical-inventory.stderr",
       "bytes": 152,
       "sha256": "32f9196f299b2e3b04de889673020dafa80bef4ee5b09e89b498e957101b206f",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/historical-inventory.stderr"
+      "original_path": "/redacted/host-path-00011224"
     },
     {
       "path": "required-object-presence-before.stdout",
       "bytes": 1965,
       "sha256": "ababd40f1c07f756bcedde6bd63b4443b89278e6f38fb44a6c609c67fb9befa7",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/required-object-presence-before.stdout"
+      "original_path": "/redacted/host-path-00011249"
     },
     {
       "path": "required-object-presence-before.stderr",
       "bytes": 152,
       "sha256": "068e09253e2fbdca9434916e8d9c747a5107105c0915752183c8c8ad2e46534f",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/required-object-presence-before.stderr"
+      "original_path": "/redacted/host-path-00011248"
     },
     {
       "path": "project-preflight.stdout",
       "bytes": 170,
       "sha256": "f877f84b261303fe763f6713410fa0220116d57de1d311e83f1e6ce4e5f8a59b",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/project-preflight.stdout"
+      "original_path": "/redacted/host-path-00011247"
     },
     {
       "path": "project-preflight.stderr",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/project-preflight.stderr"
+      "original_path": "/redacted/host-path-00011246"
     },
     {
       "path": "pre-import-project-preflight.stdout",
       "bytes": 170,
       "sha256": "f877f84b261303fe763f6713410fa0220116d57de1d311e83f1e6ce4e5f8a59b",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/pre-import-project-preflight.stdout"
+      "original_path": "/redacted/host-path-00011245"
     },
     {
       "path": "pre-import-project-preflight.stderr",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/pre-import-project-preflight.stderr"
+      "original_path": "/redacted/host-path-00011244"
     },
     {
       "path": "isolated-index-pack.stdout",
       "bytes": 46,
       "sha256": "bb8800e16b149439a747100da9ffbcc8ebc5d7254a7ff50b5bbe3b05183cbfb0",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-index-pack.stdout"
+      "original_path": "/redacted/host-path-00011238"
     },
     {
       "path": "isolated-index-pack.stderr",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-index-pack.stderr"
+      "original_path": "/redacted/host-path-00011237"
     },
     {
       "path": "isolated-object-list.stdout",
       "bytes": 13270,
       "sha256": "7f039c56f10b3864a0f695ba2a8434113b100b9cbf321937373c8ea065eb18c3",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/isolated-object-list.stdout"
+      "original_path": "/redacted/host-path-00011239"
     },
     {
       "path": "inventory-from-retained-pack.stdout",
       "bytes": 26365,
       "sha256": "364f348fff4625e500ba5d1cd66ccdedeee72068e0a6d75209527c833d2799b9",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/inventory-from-retained-pack.stdout"
+      "original_path": "/redacted/host-path-00011236"
     },
     {
       "path": "required-object-presence-view-before.stdout",
       "bytes": 20907,
       "sha256": "7a3c30de45e94bb0c0ab2017defdfae2b3c5c441cf13e6ecf289450221d4c031",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/required-object-presence-view-before.stdout"
+      "original_path": "/redacted/host-path-00011251"
     },
     {
       "path": "required-object-presence-view-before.stderr",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/required-object-presence-view-before.stderr"
+      "original_path": "/redacted/host-path-00011250"
     },
     {
       "path": "historical-inventory-after.stdout",
       "bytes": 26365,
       "sha256": "364f348fff4625e500ba5d1cd66ccdedeee72068e0a6d75209527c833d2799b9",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/historical-inventory-after.stdout"
+      "original_path": "/redacted/host-path-00011223"
     },
     {
       "path": "historical-inventory-after.stderr",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/historical-inventory-after.stderr"
+      "original_path": "/redacted/host-path-00011222"
     },
     {
       "path": "historical-names-after.stdout",
       "bytes": 71793,
       "sha256": "e8b472d686373dcd3288c3b9c382baf3405299c11d957e602392b0413bf41160",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/historical-names-after.stdout"
+      "original_path": "/redacted/host-path-00011227"
     },
     {
       "path": "historical-names-after.stderr",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/historical-names-after.stderr"
+      "original_path": "/redacted/host-path-00011226"
     },
     {
       "path": "import-head-before.stdout",
       "bytes": 41,
       "sha256": "bfdbb83ef2cb2cc2688db59b086905e3e6488d0c58a4cdd57c1ed4b5346306d6",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/import-head-before.stdout"
+      "original_path": "/redacted/host-path-00011229"
     },
     {
       "path": "import-head-after.stdout",
       "bytes": 41,
       "sha256": "bfdbb83ef2cb2cc2688db59b086905e3e6488d0c58a4cdd57c1ed4b5346306d6",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/import-head-after.stdout"
+      "original_path": "/redacted/host-path-00011228"
     },
     {
       "path": "import-refs-before.stdout",
       "bytes": 1013,
       "sha256": "255a6cf51e86cb7e9882b769e5821312c8025758153412985202120bd5699141",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/import-refs-before.stdout"
+      "original_path": "/redacted/host-path-00011231"
     },
     {
       "path": "import-refs-after.stdout",
       "bytes": 1013,
       "sha256": "255a6cf51e86cb7e9882b769e5821312c8025758153412985202120bd5699141",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/import-refs-after.stdout"
+      "original_path": "/redacted/host-path-00011230"
     },
     {
       "path": "import-tracked-status-before.stdout",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/import-tracked-status-before.stdout"
+      "original_path": "/redacted/host-path-00011233"
     },
     {
       "path": "import-tracked-status-after.stdout",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/import-tracked-status-after.stdout"
+      "original_path": "/redacted/host-path-00011232"
     },
     {
       "path": "selector-head.stdout",
       "bytes": 15358,
       "sha256": "d29b4b426825afdd90b3db9e1fbe79f931a543c307b896853a249ae909412fd0",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/selector-head.stdout"
+      "original_path": "/redacted/host-path-00011253"
     },
     {
       "path": "model-contract-head.stdout",
       "bytes": 2416,
       "sha256": "e09bc14470c4115803fbb831700078f9b050d5c36d3b19693565e5047d5531bd",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/model-contract-head.stdout"
+      "original_path": "/redacted/host-path-00011241"
     },
     {
       "path": "initial-inspection-core.json",
       "bytes": 3464,
       "sha256": "7888b11a779ae24ec710ecc7db24b32020fb42e97dce6787dc9aa7cd7670f86c",
-      "original_path": "/home/qian-qi/throughput-ci-observation-20261107/cell-formal-preparation-v1/inspection.json"
+      "original_path": "/redacted/host-path-00011235"
     },
     {
       "path": "observer/inspect.py",

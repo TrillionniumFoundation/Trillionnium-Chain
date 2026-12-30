@@ -3,7 +3,7 @@
   "readback_utc": "2026-11-07T21:58:45.169757+00:00",
   "head": "fa6388d06195711b5d72217b2b7f10b03756e886",
   "tree_prelaunch": "4bb21bcd9a931eac6d56aa4ef472a97f435444f9",
-  "output": "/home/qian-qi/chain-throughput-local-admin-20261107/final-source-validation-20261107/admission-fence/fa6388d06195711b5d72217b2b7f10b03756e886",
+  "output": "/redacted/host-path-00006849",
   "job_id": "1a1b7fcbc4b-12894-cee",
   "authoritative_status": {
     "at_unix_ms": 1794088615984,
@@ -43,7 +43,7 @@
     "timed_out": false
   },
   "summary": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/final-source-validation-20261107/admission-fence/fa6388d06195711b5d72217b2b7f10b03756e886/summary.json",
+    "path": "/redacted/host-path-00006858",
     "bytes": 110572,
     "sha256": "427e0a09ab39c667060dbe5b42acc83ac319ec72b375c273a1ed22191316d608"
   },
@@ -68,12 +68,12 @@
   },
   "source": {
     "before": {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/final-source-validation-20261107/admission-fence/fa6388d06195711b5d72217b2b7f10b03756e886/source-before.json",
+      "path": "/redacted/host-path-00006857",
       "bytes": 423,
       "sha256": "fdabd51793bc62139f6853bcdf92946b1c84dfe7a09f039cdb17b4960be0f038"
     },
     "after": {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/final-source-validation-20261107/admission-fence/fa6388d06195711b5d72217b2b7f10b03756e886/source-after.json",
+      "path": "/redacted/host-path-00006856",
       "bytes": 423,
       "sha256": "fdabd51793bc62139f6853bcdf92946b1c84dfe7a09f039cdb17b4960be0f038"
     },
@@ -251,7 +251,7 @@
         "/usr/bin/python3",
         "scripts/ci/check_pq_research_integration.py"
       ],
-      "cwd": "/home/qian-qi/chain-throughput-local-admin-20261107/work-admission-fence-819309-20261107",
+      "cwd": "/redacted/host-path-00008886",
       "end_utc": "2026-11-07T21:49:23.650403+00:00",
       "exit_code": 1,
       "log": "logs/pq-research-integration.log",
@@ -279,7 +279,7 @@
     "count": 84,
     "total_bytes": 1241203,
     "manifest": {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/final-source-validation-20261107/admission-fence/fa6388d06195711b5d72217b2b7f10b03756e886/SHA256SUMS",
+      "path": "/redacted/host-path-00006855",
       "bytes": 8886,
       "sha256": "612cfdc2e76985ce208b55b062fe166d24b54e3899bb11fe3a703e664cc388f6"
     },
@@ -288,7 +288,7 @@
     "all_original_files_covered_except_manifest_itself": true
   },
   "runner": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-source-controls-preparation-20261107/run-final-controls-v3-admission-fence.py",
+    "path": "/redacted/host-path-00006226",
     "bytes": 17919,
     "sha256": "09573875a35c49c4fcffcef2eae8da1e5fbd80e07d262e2235965a802e4edc0c"
   },

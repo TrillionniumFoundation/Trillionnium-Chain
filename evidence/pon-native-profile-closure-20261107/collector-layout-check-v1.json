@@ -1,5 +1,5 @@
 {
-  "archive": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/native-validation-source-v1.tar.gz",
+  "archive": "/redacted/host-path-00017241",
   "bytes": 788410,
   "collector_sha256": "2bb1be21235c496dae6c40307bf1a45f5b7e919f01e2fdfe242fde00e61c0d8a",
   "evidence_integrity_status": "INCOMPLETE",
@@ -7,27 +7,27 @@
   "issues": [
     {
       "code": "PRIMARY_FIXTURE_FILE_MISSING_OR_UNSAFE",
-      "directory": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/tmp/pon-query-observer-v1-42gl6p47",
+      "directory": "/redacted/host-path-00017253",
       "path": "owner/native-node.sqlite"
     },
     {
       "code": "PRIMARY_FIXTURE_FILE_MISSING_OR_UNSAFE",
-      "directory": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/tmp/pon-query-observer-v1-42gl6p47-retained-1",
+      "directory": "/redacted/host-path-00017254",
       "path": "owner/native-node.sqlite"
     },
     {
       "code": "PRIMARY_FIXTURE_FILE_MISSING_OR_UNSAFE",
-      "directory": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/tmp/pon-query-observer-v1-8lzaud74",
+      "directory": "/redacted/host-path-00017270",
       "path": "owner/native-node.sqlite"
     },
     {
       "code": "PRIMARY_FIXTURE_FILE_MISSING_OR_UNSAFE",
-      "directory": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/tmp/pon-query-observer-v1-8lzaud74-retained-1",
+      "directory": "/redacted/host-path-00017271",
       "path": "owner/native-node.sqlite"
     }
   ],
   "member_count": 132,
-  "out": "/home/qian-qi/work/chain-native-profile-closure-20261107-89df/validation-history-v1",
+  "out": "/redacted/host-path-00017358",
   "qualification_run": false,
   "readback_verified": true,
   "review_status": "FAIL",

@@ -1,16 +1,16 @@
-   Compiling trnm-mempool v0.1.0 (/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/repo/trillionnium/crates/trnm-mempool)
-   Compiling trnm-transport v0.1.0 (/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/repo/trillionnium/crates/trnm-transport)
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/repo/trillionnium/crates/trnm-sqlite-io-boundary)
-   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/repo/trillionnium/crates/trnm-verification-profiles)
-   Compiling trnm-protocol v0.1.0 (/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/repo/trillionnium/crates/trnm-protocol)
-   Compiling trnm-task-kernel v0.1.0 (/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/repo/trillionnium/crates/trnm-task-kernel)
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/repo/trillionnium/crates/trnm-crypto-primitives)
-   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/repo/trillionnium/crates/trnm-service-settlement)
-   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/repo/trillionnium/crates/trnm-mvcc-fee)
-   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/repo/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/repo/trillionnium/crates/trnm-pon-node)
+   Compiling trnm-mempool v0.1.0 (/redacted/host-path-00015892)
+   Compiling trnm-transport v0.1.0 (/redacted/host-path-00016238)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00016221)
+   Compiling trnm-verification-profiles v0.1.0 (/redacted/host-path-00016264)
+   Compiling trnm-protocol v0.1.0 (/redacted/host-path-00016200)
+   Compiling trnm-task-kernel v0.1.0 (/redacted/host-path-00016231)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00015836)
+   Compiling trnm-service-settlement v0.1.0 (/redacted/host-path-00016217)
+   Compiling trnm-mvcc-fee v0.1.0 (/redacted/host-path-00016060)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00015864)
+   Compiling trnm-pon-node v0.1.0 (/redacted/host-path-00016104)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 25s
-     Running tests/cell_native_v1.rs (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/risk-target/debug/deps/cell_native_v1-7e4acc24f712ce42)
+     Running tests/cell_native_v1.rs (/redacted/host-path-00018602)
 
 running 12 tests
 test a_following_native_task_really_consumes_the_verified_successor_model_and_state ... ok
@@ -28,7 +28,7 @@ test two_real_node_stores_and_cold_recovery_agree_on_history_after_active_tip_ch
 
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 56.84s
 
-     Running tests/native_owner_journal.rs (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/risk-target/debug/deps/native_owner_journal-11ae6f188e60cef8)
+     Running tests/native_owner_journal.rs (/redacted/host-path-00018603)
 
 running 11 tests
 test actual_legacy_and_authenticated_restart_preserve_unadmitted_output_identity ... ok
@@ -45,7 +45,7 @@ test wrong_prior_checkpoint_refuses_without_appending_an_open_intent ... ok
 
 test result: ok. 10 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 131.03s
 
-     Running tests/native_owner_observation.rs (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/risk-target/debug/deps/native_owner_observation-0e260fab5dedc11d)
+     Running tests/native_owner_observation.rs (/redacted/host-path-00018604)
 
 running 10 tests
 test actual_legacy_and_authenticated_census_replays_full_native_relation_without_persistence ... ok
@@ -61,7 +61,7 @@ test retained_chainwork_or_missing_packet_cannot_be_certified ... ok
 
 test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 61.54s
 
-     Running tests/native_risk_ledger.rs (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/risk-target/debug/deps/native_risk_ledger-66b309f1fcce5d0a)
+     Running tests/native_risk_ledger.rs (/redacted/host-path-00018605)
 
 running 12 tests
 test a_new_bank_cannot_reset_a_native_journal_with_previous_confirmation_intents ... ok

@@ -6,13 +6,13 @@
     "status": "",
     "tree": "a897ba4c74897a05ceb364f098b1bfe32c850213"
   },
-  "bytecode_path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-full-preflight/unused-supervisor-bytecode",
+  "bytecode_path": "/redacted/host-path-00039605",
   "bytecode_path_absent_before": true,
   "caller_change": "New private environment generation 2 with original isolated flags and unchanged runtime guards",
   "commands": [
     {
       "argv": [
-        "/home/qq/work/chain-bt-4a0b-runtime02/python/bin/python3.12",
+        "/redacted/host-path-00039254",
         "-B",
         "scripts/ci/verify_ci_source.py",
         "--kind",
@@ -20,7 +20,7 @@
         "--expected-head",
         "031d442dd0acb693afcfaf42f9cc4db446ba52cb"
       ],
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.1138994109351188,
       "environment_override": null,
       "exit_code": 1,
@@ -29,12 +29,12 @@
       "status": "completed",
       "stderr": {
         "bytes": 815,
-        "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-runtime-admission/source-before.stderr",
+        "path": "/redacted/host-path-00039631",
         "sha256": "21d0eb6a0413c817414e69105551949e48a7955a8e348794538e13f01becb67e"
       },
       "stdout": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-runtime-admission/source-before.stdout",
+        "path": "/redacted/host-path-00039632",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "timed_out": false,
@@ -42,7 +42,7 @@
     },
     {
       "argv": [
-        "/home/qq/work/chain-bt-4a0b-runtime02/python/bin/python3.12",
+        "/redacted/host-path-00039254",
         "-B",
         "scripts/ci/verify_ci_source.py",
         "--kind",
@@ -50,7 +50,7 @@
         "--expected-head",
         "031d442dd0acb693afcfaf42f9cc4db446ba52cb"
       ],
-      "cwd": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b",
+      "cwd": "/redacted/host-path-00039330",
       "elapsed_seconds": 0.11421777005307376,
       "environment_override": null,
       "exit_code": 1,
@@ -59,12 +59,12 @@
       "status": "completed",
       "stderr": {
         "bytes": 815,
-        "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-runtime-admission/source-after.stderr",
+        "path": "/redacted/host-path-00039629",
         "sha256": "21d0eb6a0413c817414e69105551949e48a7955a8e348794538e13f01becb67e"
       },
       "stdout": {
         "bytes": 0,
-        "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-runtime-admission/source-after.stdout",
+        "path": "/redacted/host-path-00039630",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "timed_out": false,
@@ -90,62 +90,62 @@
   "pins_before": [
     {
       "bytes": 11466,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-control/observe-full-preflight-env2-v1.py",
+      "path": "/redacted/host-path-00039333",
       "sha256": "07152d3082cfc6e9a0d12bbfa8cdccd3f04023d44bc52780c16ac8b4624ec211"
     },
     {
       "bytes": 8088,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-control/full-preflight-env2-v1.py",
+      "path": "/redacted/host-path-00039332",
       "sha256": "d82a18f91d0bdf275b96a5c8de86976ba15a870d67bab00a442db6c9497f9338"
     },
     {
       "bytes": 10308,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-inputs/source-inputs.native-v2-env2.json",
+      "path": "/redacted/host-path-00039613",
       "sha256": "d2fb314ef4f8d2e4dfd05076ddd7d8e0465880d935cf8812e3b9b8785d1a6bae"
     },
     {
       "bytes": 14093,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-inputs/source-inputs.native-v2-env2.verification.json",
+      "path": "/redacted/host-path-00039614",
       "sha256": "61f300cf7dd7eb7e455fcec6ada78a1cb392431ac3f8df40a1b36e7aa4781e7c"
     },
     {
       "bytes": 31028464,
-      "path": "/home/qq/work/chain-bt-4a0b-runtime02/python/bin/python3.12",
+      "path": "/redacted/host-path-00039254",
       "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
     },
     {
       "bytes": 11231,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b/scripts/ci/verify_ci_source.py",
+      "path": "/redacted/host-path-00039747",
       "sha256": "0ddfd07719eae98913348c82b06d3e4522d721c353d9b01d6deac0dfda619946"
     },
     {
       "bytes": 7104,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-inputs/preparation-success.json",
+      "path": "/redacted/host-path-00039611",
       "sha256": "b8b2781739bf3623a0581e5ce5dd4036078f9477421e149afafe1c2e83ffd5f9"
     },
     {
       "bytes": 8338,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/summary.json",
+      "path": "/redacted/host-path-00039627",
       "sha256": "678b1bd68e857c4811bbf951330c7f6a00b1a5e337b8791eec04edb3780fed53"
     },
     {
       "bytes": 2054,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/accepted-release-main.json",
+      "path": "/redacted/host-path-00039636",
       "sha256": "b13585218eaf08c051c593ea699aae380322ab19fb8e021b9609a51ff47b8b09"
     },
     {
       "bytes": 45100,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b/scripts/llm_cell_sealed_worker_v1.py",
+      "path": "/redacted/host-path-00039749",
       "sha256": "e93bfc47f8055786f2088fc65f61c1f0d2482a0b8b4e5b8b9e30e8707fbb8c1b"
     },
     {
       "bytes": 22751,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b/scripts/llm_python_runtime_contract.py",
+      "path": "/redacted/host-path-00039753",
       "sha256": "b947b8eaee6dcf4f2f932c22df7e4d989f27171702314e59b03f391ceebe7bbc"
     },
     {
       "bytes": 7097177,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/runtime-snapshot.projected.v2.json",
+      "path": "/redacted/host-path-00039626",
       "sha256": "1085538a9d5901bf8e724347c97166669d8dd1ac5815c3e8825cfaa1ba3dd11a"
     }
   ],
@@ -175,7 +175,7 @@
   "source": "031d442dd0acb693afcfaf42f9cc4db446ba52cb",
   "source_input_sha256": "d2fb314ef4f8d2e4dfd05076ddd7d8e0465880d935cf8812e3b9b8785d1a6bae",
   "started_unix_ns": 1794476202096709564,
-  "traceback": "Traceback (most recent call last):\n  File \"/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-control/observe-full-preflight-env2-v1.py\", line 152, in main\n    assert run('source-before', verifier, 300, env) == 0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "traceback": "Traceback (most recent call last):\n  File \"/redacted/host-path-00039333\", line 152, in main\n    assert run('source-before', verifier, 300, env) == 0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
   "tree": "a897ba4c74897a05ceb364f098b1bfe32c850213",
   "whole_job_memory_cap_qualified": false
 }

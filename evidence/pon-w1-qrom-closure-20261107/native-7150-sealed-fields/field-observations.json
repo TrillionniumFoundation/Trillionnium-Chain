@@ -60,8 +60,8 @@
   "kernel": "Linux 7.0.0-38-generic x86_64 GNU/Linux",
   "linked_rustix": {
     "features": "[\"alloc\", \"default\", \"event\", \"fs\", \"net\", \"process\", \"rand\", \"std\", \"time\"]",
-    "fingerprint": "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/debug/.fingerprint/rustix-2ddee526af794e19/lib-rustix.json",
-    "path": "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/debug/deps/librustix-2ddee526af794e19.rlib",
+    "fingerprint": "/redacted/host-path-00022593",
+    "path": "/redacted/host-path-00022595",
     "sha256": "3958806e0a684fc0d03a27a744e237b5f86baf4525abda4e261fda8bdd3723ff"
   },
   "observations": [
@@ -185,13 +185,13 @@
         "--edition=2021",
         "-D",
         "warnings",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150-sealed-fields/field_probe.rs",
+        "/redacted/host-path-00022589",
         "--extern",
-        "rustix=/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/debug/deps/librustix-2ddee526af794e19.rlib",
+        "rustix=/redacted/host-path-00022595",
         "-L",
-        "dependency=/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/debug/deps",
+        "dependency=/redacted/host-path-00022594",
         "-o",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150-sealed-fields/field-probe"
+        "/redacted/host-path-00022588"
       ],
       "elapsed_seconds": 0.31572215794585645,
       "exit_code": 0,
@@ -201,7 +201,7 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150-sealed-fields/field-probe"
+        "/redacted/host-path-00022588"
       ],
       "elapsed_seconds": 0.03250016109086573,
       "exit_code": 0,

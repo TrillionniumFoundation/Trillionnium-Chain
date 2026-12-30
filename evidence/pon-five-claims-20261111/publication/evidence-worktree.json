@@ -2,7 +2,7 @@
   "tested_source": "297bb40798ca1b4e4a987ef00582067282cda4e9",
   "expected_tree": "129267332b2ef87d3d66d014fddeb894faa9379f",
   "evidence_branch": "fix/chain-pon-five-claims-evidence-20261111-d6cb",
-  "evidence_worktree": "/home/qian-qi/work/chain-pon-five-claims-evidence-20261111-d6cb",
+  "evidence_worktree": "/redacted/host-path-00018092",
   "steps": [
     {
       "label": "evidence-main-head",
@@ -51,7 +51,7 @@
         "add",
         "-b",
         "fix/chain-pon-five-claims-evidence-20261111-d6cb",
-        "/home/qian-qi/work/chain-pon-five-claims-evidence-20261111-d6cb",
+        "/redacted/host-path-00018092",
         "297bb40798ca1b4e4a987ef00582067282cda4e9"
       ],
       "exit_code": 0

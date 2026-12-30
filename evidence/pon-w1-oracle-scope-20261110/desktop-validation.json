@@ -14,17 +14,17 @@
     "input": {
       "bytes": 150042,
       "mode": 384,
-      "path": "/home/qian-qi/worktrees/chain-w1-oracle-evidence-0776-source-6e39f27357ce.bundle",
+      "path": "/redacted/host-path-00032745",
       "sha256": "961b7e0f160218613fe37b95f12d686b9a6dcceade2492904d00e8ca68fdf73a"
     },
     "private_copy": {
       "bytes": 150042,
       "mode": 384,
-      "path": "/home/qian-qi/worktrees/chain-w1-oracle-evidence-0776-validation-6e39f27357ce-rmrwkc51/input.bundle",
+      "path": "/redacted/host-path-00032748",
       "sha256": "961b7e0f160218613fe37b95f12d686b9a6dcceade2492904d00e8ca68fdf73a"
     }
   },
-  "cargo_target_dir": "/home/qian-qi/worktrees/chain-w1-oracle-evidence-0776-validation-6e39f27357ce-rmrwkc51/cargo-target",
+  "cargo_target_dir": "/redacted/host-path-00032747",
   "errors": [],
   "expected_base": "e4abb172147e941b62483652b0ceabaae4317624",
   "finished_utc": "2026-11-11T02:06:28.132561+00:00",
@@ -32,15 +32,15 @@
   "production_activation": false,
   "provider": {
     "build_environment": {
-      "LD_LIBRARY_PATH": "/home/qian-qi/chain-stark-route-validation-7e8b/provider-clippy-eeeaafbc742d-retry01/trnm-pq-provider-3.5.9.wUXuiklK/install/lib:/home/qian-qi/chain-stark-route-validation-7e8b/provider-clippy-eeeaafbc742d-retry01/trnm-pq-provider-3.5.9.wUXuiklK/install/lib64",
+      "LD_LIBRARY_PATH": "/redacted/host-path-00004921",
       "OPENSSL_CONF": "/dev/null",
-      "OPENSSL_DIR": "/home/qian-qi/chain-stark-route-validation-7e8b/provider-clippy-eeeaafbc742d-retry01/trnm-pq-provider-3.5.9.wUXuiklK/install",
-      "OPENSSL_INCLUDE_DIR": "/home/qian-qi/chain-stark-route-validation-7e8b/provider-clippy-eeeaafbc742d-retry01/trnm-pq-provider-3.5.9.wUXuiklK/install/include",
-      "OPENSSL_LIB_DIR": "/home/qian-qi/chain-stark-route-validation-7e8b/provider-clippy-eeeaafbc742d-retry01/trnm-pq-provider-3.5.9.wUXuiklK/install/lib",
-      "OPENSSL_MODULES": "/home/qian-qi/chain-stark-route-validation-7e8b/provider-clippy-eeeaafbc742d-retry01/trnm-pq-provider-3.5.9.wUXuiklK/install/lib/ossl-modules",
+      "OPENSSL_DIR": "/redacted/host-path-00004912",
+      "OPENSSL_INCLUDE_DIR": "/redacted/host-path-00004914",
+      "OPENSSL_LIB_DIR": "/redacted/host-path-00004917",
+      "OPENSSL_MODULES": "/redacted/host-path-00004920",
       "OPENSSL_NO_VENDOR": "1",
       "OPENSSL_STATIC": "1",
-      "TRNM_PQ_OPENSSL": "/home/qian-qi/chain-stark-route-validation-7e8b/provider-clippy-eeeaafbc742d-retry01/trnm-pq-provider-3.5.9.wUXuiklK/install/bin/openssl",
+      "TRNM_PQ_OPENSSL": "/redacted/host-path-00004913",
       "TRNM_PQ_OPENSSL_SHA256": "65b8f0423f3031a5f0eea5e3d571a24bcaaf79fb8a1b3ee68ad2e7438b3dbac0",
       "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
     },
@@ -48,44 +48,44 @@
       "bin/openssl": {
         "bytes": 8933408,
         "mode": 493,
-        "path": "/home/qian-qi/chain-stark-route-validation-7e8b/provider-clippy-eeeaafbc742d-retry01/trnm-pq-provider-3.5.9.wUXuiklK/install/bin/openssl",
+        "path": "/redacted/host-path-00004913",
         "sha256": "65b8f0423f3031a5f0eea5e3d571a24bcaaf79fb8a1b3ee68ad2e7438b3dbac0"
       },
       "include/openssl/configuration.h": {
         "bytes": 4729,
         "mode": 420,
-        "path": "/home/qian-qi/chain-stark-route-validation-7e8b/provider-clippy-eeeaafbc742d-retry01/trnm-pq-provider-3.5.9.wUXuiklK/install/include/openssl/configuration.h",
+        "path": "/redacted/host-path-00004915",
         "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
       },
       "include/openssl/opensslv.h": {
         "bytes": 3449,
         "mode": 420,
-        "path": "/home/qian-qi/chain-stark-route-validation-7e8b/provider-clippy-eeeaafbc742d-retry01/trnm-pq-provider-3.5.9.wUXuiklK/install/include/openssl/opensslv.h",
+        "path": "/redacted/host-path-00004916",
         "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
       },
       "lib/libcrypto.a": {
         "bytes": 12381776,
         "mode": 420,
-        "path": "/home/qian-qi/chain-stark-route-validation-7e8b/provider-clippy-eeeaafbc742d-retry01/trnm-pq-provider-3.5.9.wUXuiklK/install/lib/libcrypto.a",
+        "path": "/redacted/host-path-00004918",
         "sha256": "b4bf11b6c0308d7342a2e332b9ddc95096aae3e7159e40ee06662889a457b2c5"
       },
       "lib/libssl.a": {
         "bytes": 2123138,
         "mode": 420,
-        "path": "/home/qian-qi/chain-stark-route-validation-7e8b/provider-clippy-eeeaafbc742d-retry01/trnm-pq-provider-3.5.9.wUXuiklK/install/lib/libssl.a",
+        "path": "/redacted/host-path-00004919",
         "sha256": "f355167951857505b5b0305fd2e8ea8f224fa29d780211175d32767b07234727"
       }
     },
-    "prefix": "/home/qian-qi/chain-stark-route-validation-7e8b/provider-clippy-eeeaafbc742d-retry01/trnm-pq-provider-3.5.9.wUXuiklK/install",
+    "prefix": "/redacted/host-path-00004912",
     "scope": "existing installed bytes/version; no new build"
   },
   "provider_unchanged": true,
   "published": false,
-  "records": "/home/qian-qi/worktrees/chain-w1-oracle-evidence-0776-validation-6e39f27357ce-rmrwkc51",
+  "records": "/redacted/host-path-00032746",
   "runner": {
     "bytes": 22050,
     "mode": 384,
-    "path": "/home/qian-qi/worktrees/chain-w1-oracle-evidence-0776-runner-3e36463fd96a.py",
+    "path": "/redacted/host-path-00032744",
     "sha256": "3e36463fd96a7af1a5b0746cbb2b758a8bb19d158b1480c82fc1646630dc7ae5"
   },
   "schema": "trnm-w1-oracle-desktop-validation-v1",
@@ -263,5 +263,5 @@
       "timed_out": false
     }
   ],
-  "worktree": "/home/qian-qi/worktrees/chain-w1-oracle-evidence-0776"
+  "worktree": "/redacted/host-path-00032743"
 }

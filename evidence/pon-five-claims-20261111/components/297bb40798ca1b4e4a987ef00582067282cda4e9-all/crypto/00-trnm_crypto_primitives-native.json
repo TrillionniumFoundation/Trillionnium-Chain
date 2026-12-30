@@ -1,12 +1,12 @@
 {
   "argv": [
-    "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/trnm_crypto_primitives-ec09512dfb6081aa",
+    "/redacted/host-path-00018080",
     "pon_work",
     "--nocapture",
     "--test-threads=1"
   ],
   "child_reaped": true,
-  "cwd": "/home/qian-qi/work/chain-pon-five-claims-20261111-d6cb/trillionnium/crates/trnm-crypto-primitives",
+  "cwd": "/redacted/host-path-00017988",
   "dispatch_object": {
     "bytes": 6721592,
     "device": 2050,
@@ -21,7 +21,7 @@
   "native_observation": {
     "bytes": 6721592,
     "device": 2050,
-    "exe_link": "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/trnm_crypto_primitives-ec09512dfb6081aa",
+    "exe_link": "/redacted/host-path-00018080",
     "executable_opened_monotonic_ns": 1471907806738330,
     "hash_finished_monotonic_ns": 1471907829826642,
     "inode": 52884167,
@@ -41,12 +41,12 @@
   "status": "command_succeeded",
   "stderr": {
     "bytes": 688,
-    "path": "/home/qian-qi/work/pon-five-claims-component-artifacts-d6cb/297bb40798ca1b4e4a987ef00582067282cda4e9-all/crypto/00-trnm_crypto_primitives-native.stderr.log",
+    "path": "/redacted/host-path-00029205",
     "sha256": "8d3bd95c1a7663e6d576d67d81aa316c2971167e0fdd210a5e45126d4d286845"
   },
   "stdout": {
     "bytes": 15686,
-    "path": "/home/qian-qi/work/pon-five-claims-component-artifacts-d6cb/297bb40798ca1b4e4a987ef00582067282cda4e9-all/crypto/00-trnm_crypto_primitives-native.stdout.log",
+    "path": "/redacted/host-path-00029206",
     "sha256": "712f4a0e0ab23ae1e5134991b86fa8575f71b8bca7ab2f19522910a84ef53612"
   }
 }

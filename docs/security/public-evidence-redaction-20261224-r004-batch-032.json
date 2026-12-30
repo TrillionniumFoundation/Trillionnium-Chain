@@ -1,0 +1,1210 @@
+{
+  "schema": "public-evidence-redaction.v2",
+  "scope": "Verified raw evidence local paths. Redacted derivatives are not original hash-bound evidence.",
+  "source_ref": "821b87f24c26478a6a29614a90dbbebe47647d22",
+  "batch": 32,
+  "source_backup_sha256": "9551ec732a1362354cfd6511006e0792d7605e0a6dd9c2c5ebcd75eb578e8c6a",
+  "paths": [
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/00-retained-A/prove_stage/stage.json",
+      "source_sha256": "783689f9b99b2fce90c699f8157c9154045293eb231eaf9c46b0235e92eff6e0",
+      "redacted_sha256": "be67602f832fefb6b7fa60d1d0179d424b8f429eacd93368a8eee56e5ab46451",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/00-retained-A/verify_stage/resource.txt",
+      "source_sha256": "0fab6202b06fe83b0b90f6ce973f7fd9b76aa3536be6ceae1434cf5623ed00ce",
+      "redacted_sha256": "cba396ab717a968bcf1e45b140d124216df33174eecec10cb1a739eb918111d3",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/00-retained-A/verify_stage/stage.json",
+      "source_sha256": "c908d4590b325ac0900ec9859403de55d3cf20d36e54178b4288fb764dd6eff8",
+      "redacted_sha256": "3fe2adbce3a29801045df0fad503ae8d822f8dfd68644e36e2a2303b021dda24",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/01-retained-B/prepare_stage/resource.txt",
+      "source_sha256": "8a1f5758575e6b28678c148e81f16ce32bb4f82e66381910ced5fc2bd4908596",
+      "redacted_sha256": "41912d1b3783bb35f89a52629b647dfb6d69092935b25e1d9e0a2d39b6a470c8",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/01-retained-B/prepare_stage/stage.json",
+      "source_sha256": "5cd3b0c354f82191f9e03b0c42303adef618366e0b001e528b660249b5e52a35",
+      "redacted_sha256": "0f31b107f74c4019820e71c57aa6cfeaab9f8c036039cbaf3c704f2910ff571e",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/01-retained-B/prove_stage/resource.txt",
+      "source_sha256": "0d598a7f24d3405920e844bbe946281222da1c8d2e752c7470fa30447a1b4524",
+      "redacted_sha256": "a4f12d0f2493945988f90c710c97c060cd3d8d8d183d52468aad6d7a97527bdc",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/01-retained-B/prove_stage/stage.json",
+      "source_sha256": "19e2199639bfda5bf26a1a0cbef8d3cf9a3df68f2c974e5b228f38b77076a914",
+      "redacted_sha256": "e58516628104ebc384b954b0d939e00555b65b70a041cfa5555319dcbdb18d09",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/01-retained-B/verify_stage/resource.txt",
+      "source_sha256": "fcb637ae673f73d5b21e67816f4e753e7d5f6441cc81bf65804b080fea67424f",
+      "redacted_sha256": "3ea96341c7c29a0c687c72ac5ac01bbac914af122ec2fe040dc4804f0735985e",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/01-retained-B/verify_stage/stage.json",
+      "source_sha256": "0d2277941b18893acf46c1042d02c38cb0a790d9d3eca204cb03b60eeb38c171",
+      "redacted_sha256": "8f6023102dbe3da0a6ecf04b709782807ab19403488fd5a12ca046076365632b",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/02-retained-B/prepare_stage/resource.txt",
+      "source_sha256": "b689c3eefef55bda1fb7c502a3463885ec6d3c539e15fa470eaca0c7ec135eff",
+      "redacted_sha256": "3395d4f931fc1df9baa8b2006251dc01229f3c50f4903a6cc85cd4cc80224632",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/02-retained-B/prepare_stage/stage.json",
+      "source_sha256": "295caace61fb6054eb843b2f2cae2aaf1171a23efb93387beedd1c7bd7cc6f2f",
+      "redacted_sha256": "e98805ae88f0eb0ab47ce8ccdfcdaf189375903794d7797812fac5cdb78ee744",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/02-retained-B/prove_stage/resource.txt",
+      "source_sha256": "778bda8fa02235d4b3ae2f25a52b3b1416ac4980bdcf747b0b6bc565845b36c9",
+      "redacted_sha256": "dd178b5acf0aec694b68a4b925cfe7fb84bf2c355ee014f5eca4ccf00a5caaa8",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/02-retained-B/prove_stage/stage.json",
+      "source_sha256": "84a8e414ae745c01e2141e8ac5fbc79e66eedf37c637ecd75d0b7404451ea039",
+      "redacted_sha256": "ae9fc378ddd70a3dd07c0c0d09d90472b16c07127940c7d828ad4a6cb5179284",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/02-retained-B/verify_stage/resource.txt",
+      "source_sha256": "770d8d2a43d2e5710638aa15c20bdf30bbd72a7bd352b69d91436fe368eb6708",
+      "redacted_sha256": "0879c61617ddbf18e27a1ddb413708e6161b97e69a95840df90ad97164394468",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/02-retained-B/verify_stage/stage.json",
+      "source_sha256": "16835e9455445a5198b9ca216d3d79d415d89993c36fbb98d97b7d567681f523",
+      "redacted_sha256": "17bab10bb856e96f3d0d106eb22862658dc67d77d8ab6388f2ed86cef2a451be",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/03-retained-A/prepare_stage/resource.txt",
+      "source_sha256": "1a4cd479e2c69b4490fd664bd05d9c93887f11840e959ddc467802df9cadfbaa",
+      "redacted_sha256": "8659e68515bde4abaebfffd5f40ad7d1b1499eb811e5c3249b9b0ab6f92a3395",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/03-retained-A/prepare_stage/stage.json",
+      "source_sha256": "b4b99f60fdb5a6efdda8370448467501c17aa501a6823d8515ee15877177b467",
+      "redacted_sha256": "bf71518447a0444a7be8f4e81ae08e7999f6ae16f38be6aeb6d3af5be52a4558",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/03-retained-A/prove_stage/resource.txt",
+      "source_sha256": "cfaecb882a4744d2c1d8a8dd2cb6007551bfb994404bc1f5dd7635601d5513a5",
+      "redacted_sha256": "7b31507f9855e2dec9ff4203547596b3baefac472b96f807683fb6936536d6a7",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/03-retained-A/prove_stage/stage.json",
+      "source_sha256": "94d724e1902132514cd3de2e21fcc873e13c518e043f657bc3e0b27e64f1f9aa",
+      "redacted_sha256": "22700bda525f75adefab54b1dac58b413bae13daea08a33bc4a4511be5d10384",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/03-retained-A/verify_stage/resource.txt",
+      "source_sha256": "d24578e0e0c6704f9ee907faaf5c5861d193009684ad7bdeebebb2c5d34e82d0",
+      "redacted_sha256": "75c56ae6e2eb8bad47845a9cadc6ebf5d216c43130b99551ccf74b6b3dbd9fbe",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/03-retained-A/verify_stage/stage.json",
+      "source_sha256": "6b5d025c9649065556e3e4f8d2260a0f97d124e7f957cc8fb9c792df4f4a8e74",
+      "redacted_sha256": "af59a7bbf4a6703c5df52dffad9f8a64f54a6c2d6ebb4234687009bb65f1ac28",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/04-dense-A/prepare_stage/resource.txt",
+      "source_sha256": "52b71b5e69b72abd8a18184eafb1418459cd666128dad4de8eea624e440b659a",
+      "redacted_sha256": "8419eb98ff08baaae9aace2e1c491fa4e5e365c1142f5c381a82f4d311a7497a",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/04-dense-A/prepare_stage/stage.json",
+      "source_sha256": "f66cfb3086ede83b6031993131ccb4e8a77ca6795fd96a94535cbf0a7322cb50",
+      "redacted_sha256": "b5941568fb459eaccd9fb04f1128e9aa2fb9c2d74297fa143f501b4f88cc23e8",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/04-dense-A/prove_stage/resource.txt",
+      "source_sha256": "6a1e44caa6d70ab296055cbb655cb41390f06aead741466c9b63941e2903bdce",
+      "redacted_sha256": "6035391fe2b86faaaa52ae2d3e14c78902c3d9f0a7a5b6907953d8bc14ac7fda",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/04-dense-A/prove_stage/stage.json",
+      "source_sha256": "11787fb6b868771d77270554ee4784cf6bc8b352840ea578ebcced398abaceec",
+      "redacted_sha256": "522ed027469325e3f34c69c5d2d255e33e8ef445dc4e4bbfa40151584f01b620",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/04-dense-A/verify_stage/resource.txt",
+      "source_sha256": "cc975fc27143bff687946084d71a6b6ae023a9338471bdcf54cb760de933383d",
+      "redacted_sha256": "c6ba1450d5ca10abfb8d70e1e0539804b8f14692dde0d7c577273ac5398220dc",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/04-dense-A/verify_stage/stage.json",
+      "source_sha256": "b85c29ca890cb6c5b356674624bbfc20e64f53813e52450c95608673074be38f",
+      "redacted_sha256": "e78ee5927c830eec384fdf324dd498ca038437b7a7d1ebf88ac573d61055bf34",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/05-dense-B/prepare_stage/resource.txt",
+      "source_sha256": "1debebf29598b09d56d7dab5e165ac3264ab9e8359fba4e96d58bcff38ddeac1",
+      "redacted_sha256": "625168e23a06579c69daf7c0bef7ed3880ce6d2df056b9a096fba391cf643c12",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/05-dense-B/prepare_stage/stage.json",
+      "source_sha256": "0053c49cb53a229f6a242d7ab559644ed14c6b96f1a03f6424b4f5f8adc87330",
+      "redacted_sha256": "cc7b7ef9a417aadf84ac78ce0edfd5451575e49615d5f091b864eceb23d25b61",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/05-dense-B/prove_stage/resource.txt",
+      "source_sha256": "7d379661635e0be3d326d535c673899befa9dbff09c5b92e1fac740044cb644e",
+      "redacted_sha256": "00ae6643db9becfbdc6f12f5f643251435b3afc731976f251188b75c301994b3",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/05-dense-B/prove_stage/stage.json",
+      "source_sha256": "d4a3575a913b78d16054da4ed2d6de80f72d684a1d204edc6832fc7182a45097",
+      "redacted_sha256": "a08462eebf2cabc9ce94603df41db0bab04b22e0c93e20196ae44331ad4ef6d8",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/05-dense-B/verify_stage/resource.txt",
+      "source_sha256": "3a34000dbe3fd1c618798edab641db716684a773b0d5a179eca33fdc30a5c5e9",
+      "redacted_sha256": "a8f683d1e869c9f12ba1917af3795c616187a99de9794eba90816fb04201a822",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/05-dense-B/verify_stage/stage.json",
+      "source_sha256": "a56a5ace3a58a9316a165640af444ad715824e406b92ffefdf9bbfd3a0f7bb0e",
+      "redacted_sha256": "be5e50a1b8ea2b925748de68e6df17f1900962e29e7c5ab0070bdd36ea399044",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/06-dense-B/prepare_stage/resource.txt",
+      "source_sha256": "1cfca5cf457171bcc1bb6b88db06a17aaf14ec976905fc1ef87bdfc247a506b0",
+      "redacted_sha256": "2eb0212333da10a0f1b3e3c95f0dcfc25afdd32ff3ba666fb5cbe88569e6cfb4",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/06-dense-B/prepare_stage/stage.json",
+      "source_sha256": "51ef7de9945098ef7314581aa0ff46ae31b118fdaff1d386635eaaccd98828e3",
+      "redacted_sha256": "4ba23ee9462f2a23fafd1e32dc24905383390e315fd93f7007600689f64f9866",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/06-dense-B/prove_stage/resource.txt",
+      "source_sha256": "6ed09cd5155d4f02b66a26ac1d2e21582e09bd4fa928695516eaae4c07157f29",
+      "redacted_sha256": "9b992c41405e02d917e3a57a137e1ce0cd70419dbca0ac82d5d21f6739396b82",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/06-dense-B/prove_stage/stage.json",
+      "source_sha256": "bcb1e63a3d74c63959188f652dfe33285fa8d61ee094d2d61f9dc2f03c3da02b",
+      "redacted_sha256": "c346307411b706fd95e994984cc202db05975d429109815526fcf07d6ee2d42d",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/06-dense-B/verify_stage/resource.txt",
+      "source_sha256": "93d8cb7c76aea52e882736a7c4e8342d431da91c4e75bd9a64d34a74d2d4d826",
+      "redacted_sha256": "49f09dd8813f7134460b81c3bf51ed070ea8690720365102b1743f5e27586a55",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/06-dense-B/verify_stage/stage.json",
+      "source_sha256": "62328c3491384ab54850e0b28ec5bd4134177dc41cf035b3148aed6e3e12e703",
+      "redacted_sha256": "cc3c6c1c0104b08f1cd923c9f8c2f937a33093c22256895022f88779f1351ee6",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/07-dense-A/prepare_stage/resource.txt",
+      "source_sha256": "0a0deeeb99dbef3f9e7bdd568fe0d90e339690615b065b517d47acada502dda7",
+      "redacted_sha256": "69a96c777e8b9399f961641a3f723a755d812b6548930f9ba1b7d678888e1267",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/07-dense-A/prepare_stage/stage.json",
+      "source_sha256": "c35d1c66d57dfd65bc068764ff8035301a621f04c2c6ac769ca83d7a8d88d836",
+      "redacted_sha256": "d1cc5e1aa63e7557a79a6f7e0de0ba42e9801b371fe724d63b9ac8fe156f5393",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/07-dense-A/prove_stage/resource.txt",
+      "source_sha256": "564c74c3a67a1a668bf4896e834649a05feae5af7e99dbad91b626876d901de3",
+      "redacted_sha256": "e817a0717a63ce4eece0d3d764f86a02308d280abf0079fbd21e8918298f695a",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/07-dense-A/prove_stage/stage.json",
+      "source_sha256": "734d870fa930aca1f10e79fb48138a8956e4bba47f9412a098fef8bf4d570fb2",
+      "redacted_sha256": "b06c1fa7efe9b57f9b73473bd774a0263a5b8b10594b9732df40a084f7087857",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/07-dense-A/verify_stage/resource.txt",
+      "source_sha256": "96468d06d9296774cc2a97a394d0a5e9e261790390702416cea6b183e2ff88fe",
+      "redacted_sha256": "72aec3d9cbcc9e8d8d8eec50f1df3923dc349d58147bfebd2ed19ca1faeb936b",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/07-dense-A/verify_stage/stage.json",
+      "source_sha256": "bfb28e25276dbc70676da6e537570c462b153258f21e4ddb9356ea6be53b7e6b",
+      "redacted_sha256": "d2bbc9a453273782387ff1905a0c8206cb9375a09adf37afdbb3521daaaeed5a",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/abba-v1/manifest.json",
+      "source_sha256": "18ca169268d38de6ebdb947301ceefb1ae1f1852cb62d81f47d5b0c390abfd85",
+      "redacted_sha256": "5efd978a8db59d35fea4c954ac81bd1413be27d165f49eab0ea8482f4970dbee",
+      "redactions": 148
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/build-environment.json",
+      "source_sha256": "f872d44edd0e711b9f4fde18785a61cd59ba2514fc7f149477428a80d7874eb4",
+      "redacted_sha256": "5e66080110fbca6798357c2f31b36d30d4698bdef2eab6e890e8056c1f238012",
+      "redactions": 1
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/file-index.json",
+      "source_sha256": "65ddc392a224423383c0040d11929423c092c988a59ed434be121ab15efef713",
+      "redacted_sha256": "58e1fa7597edaf6f55ae585c2ad1635f688324d1dfc216d88e3b33707fdddc75",
+      "redactions": 1
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/final-source-identities.json",
+      "source_sha256": "e20d827b1da66b4f8d92ba8c92661b77f5c9f4d76ce665668bcbdb59b32c0304",
+      "redacted_sha256": "5d54e4d9750c4951c17d95b26d795f8790121a70b7049ec7b1d3c3ed55873fe5",
+      "redactions": 3
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/fixture-provenance.json",
+      "source_sha256": "e94a3f8869e085fe77bf9d9d944bcfc986d9f87bed18280f1a447faaebcf7f20",
+      "redacted_sha256": "39300d8b5299c4875a88a54e1d241a3496f803d79bc40d5ccfb6c2e0cbce8d66",
+      "redactions": 8
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/job-transcripts/1a1b9c3e750-12894-16bf.json",
+      "source_sha256": "e22b8d60df83b2cae754148d4fb78d6da7da9a473d3b0fd6810fd4bf63caefe2",
+      "redacted_sha256": "6f343ba588aa75d7d81df507dc13cc68dea18d7ded3cdcc48c6886d364aa9dc0",
+      "redactions": 4
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/job-transcripts/1a1b9c5b7cb-12894-16cd.json",
+      "source_sha256": "58ff5b0042e3399ac43b4e6f02a04dc28cfa319743e5bee023c4617e30890b68",
+      "redacted_sha256": "43be7f68b34acd92120d88c49d2632210966cf67337cb9a39382de115d2ba789",
+      "redactions": 8
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/job-transcripts/1a1b9cb4c70-12894-16eb.json",
+      "source_sha256": "a96bc54539cfccee3f46b554db4202c9f5385a57b0ca61ed2c28f2a5c583b6e6",
+      "redacted_sha256": "58cdcda3bb8eb44153a272a2bb1b7e608ed84162aa4eeaef213cb34c4246fbfa",
+      "redactions": 16
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/job-transcripts/1a1b9d24fb3-12894-1717.json",
+      "source_sha256": "92b8e6b188ac179ba27b8818833b771fb3928b2fcb96f6e718c31266e30c4356",
+      "redacted_sha256": "288be62f94942ec2de8d7f7908dec0c6b6c868e1ceac405b8ca110fdd4a7abae",
+      "redactions": 15
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/materialization-check.json",
+      "source_sha256": "271e1b7fb0e76bae44b1859f5eb60cb530dbb86f0e668106eda8db8c1c5d4fa5",
+      "redacted_sha256": "bf7d6850e3b5c3041f3c465312368be5d812cf8ce11163cfefcf8bdda9be044f",
+      "redactions": 2
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/arithmetic_huge_cap/resource.txt",
+      "source_sha256": "691fed99aa61d801e62207827cd85e4351249b18c33c35eef9f589b0e42b2306",
+      "redacted_sha256": "6df4bab83399afd930efd450e0f6f67fba4f295d5f81f4eafdcedc81a04370c1",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/arithmetic_huge_cap/stage.json",
+      "source_sha256": "bc2bc7e1f34cf3e7d831dd74dd9716243bcbe4a34f6d93654cf229b206bd1c5a",
+      "redacted_sha256": "25cc34c51ad9c74087e4541472c0a15f036b92b173c3e18f12d94809041b8794",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/arithmetic_root_bit/resource.txt",
+      "source_sha256": "dc4d1247b02940d9bce6519974d99e8e37ebd56568e7185a72a17b270db0dbc8",
+      "redacted_sha256": "ccc37c336d7cc79c6f1939a6059b14457b2df726872e819556e2889a86a1ea92",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/arithmetic_root_bit/stage.json",
+      "source_sha256": "87718717e2e5585c5e0b12ff333fa6fb965969e223d5a0554fa6e43a46e2265c",
+      "redacted_sha256": "713aba598844ac4b32b5a7dd49a8c8aeef6438409b38e37c81b3093b76648e3f",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/legacy_positive/resource.txt",
+      "source_sha256": "e0f93e3a540eed7a68dbd421cb61c043fe656de376b19bab71f01b30c14b7062",
+      "redacted_sha256": "d55f0a1a225a7d5c3261172d7f78d3712b8a46a43c61f1c85a56e23041fc84e9",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/legacy_positive/stage.json",
+      "source_sha256": "1bb2f3173959890f3283928b93eeb21ec45f647290c1a596041698adeb205f56",
+      "redacted_sha256": "f0177bc64495ecec7d4ed6e284585bb51fb847b519d7ba6fc4559ea07e902cb0",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/legacy_rejects_new/resource.txt",
+      "source_sha256": "074921a7b1d6704a748e8b378732b9119236c445aa8462a48afbffeef23c665a",
+      "redacted_sha256": "3c0ef94cd76f0464dbdb829c8aae37c406e9e868e87dec49c87edc370e09ba49",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/legacy_rejects_new/stage.json",
+      "source_sha256": "5fdc54b322c268be3e845ef12fa6cee0619e68f153a944a49747ec4360ad30cf",
+      "redacted_sha256": "ef427fb70bca2bf1fdb9a1a3d1442b973d50b4371dc5a23dabc6eea94c7a5394",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/new_positive/resource.txt",
+      "source_sha256": "2d4e7eb9070492da8684a526990b6b68d275485c0a856354f213c3af651a2541",
+      "redacted_sha256": "365fc312d0ba946189253f05fccd1f571dd4a5abafd6c4bbe228ad1ed44b8fbd",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/new_positive/stage.json",
+      "source_sha256": "fb3f59e2c61817d65baeb7c1406799e86eacd03e946edcce08e1a20ba50c8bc6",
+      "redacted_sha256": "f3d46783cb84f5aa29fd8a3acfffe3f5a70216278325ae67ff3125eadb32b485",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/new_rejects_legacy/resource.txt",
+      "source_sha256": "323dce2b5d0bc8f628055ba02d4451ad031cafa34bcd58c6118fc2ade5f9cb6d",
+      "redacted_sha256": "f22d8e2c69ba3f0261d6eec9b2320cee856d9ffa400957ea385c4e5ce77d4b20",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/new_rejects_legacy/stage.json",
+      "source_sha256": "b642e4b2e416c376dcc0243965661be763bb9bf7eacdd91694b68b8703772c5f",
+      "redacted_sha256": "3c451ff399940ef43916d77cc8067f3ea838a3985975416cf551565d7f246687",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/sha_huge_cap/resource.txt",
+      "source_sha256": "3716cada7d655e4469ae310f0af8558733d3c423f27e02142960363f386110d0",
+      "redacted_sha256": "1564ec807a9ab7e72218b33902bed4097400a657b76c718869ce14de0062d2b8",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/sha_huge_cap/stage.json",
+      "source_sha256": "4a2404629247d10eafd3eb7761d9f245d8a29c582a9e74e487e7986acec85199",
+      "redacted_sha256": "8f88b444ecb32d442e3bc8d3525ff9942bcb30cbe9996cd2ea17650ca736397a",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/sha_noncanonical_field/resource.txt",
+      "source_sha256": "5f0d26bac48686ca58e666db3d7cd752aa7552d475076137b91bb7a86a189fcd",
+      "redacted_sha256": "c8e57f7e1743fbdf6bcc0368c40b43e5c0f7ff59b41d40dc0f5280ad75a4fb08",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/sha_noncanonical_field/stage.json",
+      "source_sha256": "d5b547a9c18f33dd90ed52a7e42c24bfa87ab9b7ce6bf7af51f9e1ef7081fb04",
+      "redacted_sha256": "b4cc04b319fa283e51be6c2351cada6d84d9dc54382f735c2a29d26694131b24",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/sha_root_bit/resource.txt",
+      "source_sha256": "f872ff45ece3c5009843cb8db3b67cfae13c78c636d3dcffd93ca3196b6d702e",
+      "redacted_sha256": "3ecaec3fb8c525c66fefe0efb1aa1414462bb4cb2c9b3e7796d82bc28b8afa26",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/sha_root_bit/stage.json",
+      "source_sha256": "e49a27d3dd34bcec1c872717ddd331f542f273300606421cc1efa47b1b1d1aea",
+      "redacted_sha256": "5d8e8e7178253ffb467de2b96b4708faa9697f5980d13b823d2033662863c05b",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/sha_trailing_byte/resource.txt",
+      "source_sha256": "ad9bd955f87286f968917173c04451e571bba51a160e8bec6c547e4bd74beadc",
+      "redacted_sha256": "7ad2cc5df500481b51685941ff9567a7f4eefe8d5ccb33ee7c0b2267f633602b",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/sha_trailing_byte/stage.json",
+      "source_sha256": "6f3717332e12354b9b46fb2abe2ccce1313809a32761ba156d687666ff8bfd35",
+      "redacted_sha256": "c9d6c99608d1d493f8b5107635357e7d720279c553febaa01cf5cae0e9e9c8f2",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/source-after.json",
+      "source_sha256": "a251d52cdc0d7e2ca572b4ea0b1194050a431ee6ceb38c8c58101a5eff88ba2b",
+      "redacted_sha256": "727624f5f389ed63506f469e9ce87962aab3383d25e7d6bc4227082a2d93f1ea",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/source-before.json",
+      "source_sha256": "a251d52cdc0d7e2ca572b4ea0b1194050a431ee6ceb38c8c58101a5eff88ba2b",
+      "redacted_sha256": "727624f5f389ed63506f469e9ce87962aab3383d25e7d6bc4227082a2d93f1ea",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/summary.json",
+      "source_sha256": "f882d6527f92e5da8882ce81deedda2fb91ef2549222f9c9c5df920a7037f00e",
+      "redacted_sha256": "4a7ce012a448b466df184cce5609b9803aabde7ad3c4072db6cfd74f9c36e364",
+      "redactions": 59
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/wire_structural/resource.txt",
+      "source_sha256": "6eaa9645a7c12a31f9ee9b7a64ca7216a2ca5b9cbbb1d7c4bbb77ea2de4e2d26",
+      "redacted_sha256": "77aac65e0832fd13a9cf6668afff1ddd483662ef47071d6955834b7711bae51a",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/wire_structural/stage.json",
+      "source_sha256": "8c9e0238c57790942f4ac72d7efa33d540e9289cb715188ec30c1f3d29875a05",
+      "redacted_sha256": "8226f28a3e8c8f41d202c7f7cdd1187b26bfb14b99acdac87eebf226d8b9dd07",
+      "redactions": 9
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/wire_structural/stdout.jsonl",
+      "source_sha256": "a44c1c75c0acba55d7d3bab5332f1be0984e0177a5f9caa1a6015fa503d6210b",
+      "redacted_sha256": "60095f48b18cdb4511f59019dc21ef6a9c46123db22640f3cfcae1814db69c40",
+      "redactions": 4
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/wrong_statement_context/resource.txt",
+      "source_sha256": "c5f37c47f5bd5cc88b9c52ae331e41c2f703d7c77557534f5816d80899bbc2fb",
+      "redacted_sha256": "068b190659743574208bcef1f1e697c1c895248a7c5a35089314239807918f49",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v1/receive-controls-v1/wrong_statement_context/stage.json",
+      "source_sha256": "7031f77ce629efa046dd558a743deb8cd6ca5881064fe37d246b0b58299a3748",
+      "redacted_sha256": "e4b04d656cd59d617c2d8e14772eb85f22113221a15702aec95b397377031d74",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/01-build.stderr.log",
+      "source_sha256": "cde78efb97bdd7d46132c016565335ec4b54c45d9531871b937f95d736e36db6",
+      "redacted_sha256": "2d28e3ecb642dfac90b45e70f01df16e041c809203a7441238decdc138ea4416",
+      "redactions": 1
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/02-tests.stderr.log",
+      "source_sha256": "5fdd56609daba40a1aa994ea21864f4da58d2c089a80a4cff97ca906f7cb8734",
+      "redacted_sha256": "6b71ba32c4e196e34c2867de691f9d0d733f1ebcb7dd3f3f2ce7aa94b27a1f23",
+      "redactions": 8
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/03-clippy.stderr.log",
+      "source_sha256": "8f55749ef8902099aae5f64211ec81bace4d905c3f31afac7654f6f141faec1a",
+      "redacted_sha256": "c7890236a76dbd7d805c3ddb03b387ff810bbcf04d6331e10418ca96377bca3f",
+      "redactions": 1
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/00-retained-A/prepare_stage/resource.txt",
+      "source_sha256": "582e9475c7c0207c8e36a74875c184e463d3abfa556a0cba818ac3a1cd01e57b",
+      "redacted_sha256": "b92987a679f7c15249d703eac595652f23ad1ef2f98013fccf82667e287eb1c6",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/00-retained-A/prepare_stage/stage.json",
+      "source_sha256": "2601cc9f675dd2a6f333207b425094219baa7426f763bb5b01063bdd136b67b4",
+      "redacted_sha256": "06340d282422aa06540ad0d4f20aba2913532f787c6cdbfc30549cfcd00bcdbf",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/00-retained-A/prove_stage/resource.txt",
+      "source_sha256": "40032d2dadc215a469bcf9a58204892ccdf69561301a70c99956bfdc069f7aa8",
+      "redacted_sha256": "ab61a5bb03cc35e19b6843a31a42aecfe9a7c8641db7c423f97bca4c3a235da5",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/00-retained-A/prove_stage/stage.json",
+      "source_sha256": "29448d7908f53968865ba013da3e100f4ade9647f9b2341b669ed5d8715515cd",
+      "redacted_sha256": "9a0bbd2139e701aa5dad8b17852963709874b110ea19ad5249a9e5a763653666",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/00-retained-A/verify_stage/stage.json",
+      "source_sha256": "48f2510810a887bd822f699d30149e6afeff2a3eba2756dae7c4883c39aae9a4",
+      "redacted_sha256": "c7dd80eaa60b756aa1341c1b4ae219ce863857f2eeb5af9ebfe701c7b5bd4d0a",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/01-retained-B/prepare_stage/resource.txt",
+      "source_sha256": "5760a77297a2856e11b7b4cde7688c2a9afefee34b19d10ffc1f328d08ff4e4f",
+      "redacted_sha256": "2a6e17faa2be6d9732599fec7eb6b30be8d750b4e6c611c715b01ad0f0a956b0",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/01-retained-B/prepare_stage/stage.json",
+      "source_sha256": "6db72153d6ea48b7c44401c9a1c8ce41a5ec3c079f372f2e9e29b314718a30c6",
+      "redacted_sha256": "df3d52b224e596001606f07c37b35af48139c7926cb8e49c2243f6cce17d8006",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/01-retained-B/prove_stage/resource.txt",
+      "source_sha256": "9bbd6d8862494b9b495a2fa35d087f033343d0d29a24c1d88c0d32e0ee440e2d",
+      "redacted_sha256": "dfa68ee7b31499e5999655ce1c2103f3aeefcc2ce958b4bec41b14f9cc025791",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/01-retained-B/prove_stage/stage.json",
+      "source_sha256": "eaf316bdf22d951fd6eb3a46181f5bbdc2681c4327e958ef00ddf2a8d1576e36",
+      "redacted_sha256": "70ac92a632efb08445f323283f97154b0da9a48f8d972729d1124bdac29486ef",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/01-retained-B/verify_stage/stage.json",
+      "source_sha256": "c4bf2700e29a8cd33708fd0fcc8323f0ce9278c20f74ecea1232c3a530002f56",
+      "redacted_sha256": "6120d97bf6c132d07761c81561b7b7f648f710e0c55cfd2fb797b365208f5806",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/02-retained-B/prepare_stage/resource.txt",
+      "source_sha256": "96aa7d86a6707910f092ad4206cf226494c563fcb5257e1f8e0d12880b38ea81",
+      "redacted_sha256": "6922600ad33abfecd11d0e1afcdef0eff1ba12f7702f240e5d5ab6fcd3bcc75c",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/02-retained-B/prepare_stage/stage.json",
+      "source_sha256": "bbfedc1387e447dc09405613df468f84ac0ded3b3b0b83873127878deea1a3f1",
+      "redacted_sha256": "73cdfc042f04a7490946e0fd3672072cef1c265a18dfc646ae517a35852e7ffb",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/02-retained-B/prove_stage/resource.txt",
+      "source_sha256": "76ebf38faa4ae706be541720ebfb497bdea06c9ce5c93e3dffa4fe7c9bf7a687",
+      "redacted_sha256": "d45ddcf8aa90e9080438fc58db3be50edbd88fa5a0b5061f0d210c3297224f9f",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/02-retained-B/prove_stage/stage.json",
+      "source_sha256": "ba624dedefe885685068ac5f8c0dd09fac0e3af08076f7bf042dc66b2abf0977",
+      "redacted_sha256": "1c13c3e8139984c7dbc2e4ee5215fa2fbd7fc269bae3c9547dc59fd15d040c35",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/02-retained-B/verify_stage/stage.json",
+      "source_sha256": "60052cd72b326ed6b4773f8a9f70435bb38e3bf7d88329e0b66909b40de8b3ae",
+      "redacted_sha256": "5027d8d21588aaaf20e0851005935b41e3a6c971399bf6dfe3ebe0dd97f975d5",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/03-retained-A/prepare_stage/resource.txt",
+      "source_sha256": "eeae3c270f5cdb01ee0ef3a1313c6dc7f2fdf8cce187260b529f507af2b8ccc5",
+      "redacted_sha256": "c72bde75d2dbd886e4ff2470dde4d6d76e1b39280d0b2ec2da15f0455e6462fa",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/03-retained-A/prepare_stage/stage.json",
+      "source_sha256": "8218a6933d12416b171d44b1e5702529f34108bf2204c078fc42a849a357ad91",
+      "redacted_sha256": "adf08ec0f8275e8947c3c04ead504feb71331afca8da7b39461d97b76646238d",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/03-retained-A/prove_stage/resource.txt",
+      "source_sha256": "a6f67041268d46faf737a728e65ce256f1ef18ce60191f0afbef6487b54d0929",
+      "redacted_sha256": "33205a1ba3d4ab26371ba52e4ed8f91bbcad6d3f4625039930d373309449fa27",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/03-retained-A/prove_stage/stage.json",
+      "source_sha256": "a0672ee25b0f7b9ca08fc77d6e5b085c9e1824c9a3aabbddb9440fa36ecf4600",
+      "redacted_sha256": "523c97f5f61766994210f6a57eea3b8057c53aacd1861d64a9c18fef353a5498",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/03-retained-A/verify_stage/stage.json",
+      "source_sha256": "f00f0103378a2b27ced56219a64c6e0bf66fc273d45b06240ff2631b3fba3358",
+      "redacted_sha256": "bf2f1402ac32dc9d67a9f91d23ce7d76e95335afbd6d8364fa5d941d3bf33fc9",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/04-dense-A/prepare_stage/resource.txt",
+      "source_sha256": "3668e01649e9886238d58334457eca48321f64a58bd6aecd55e2ea1ec29641d9",
+      "redacted_sha256": "6fd57fba08529b3cd78ada1282985fb24eb7be1a4801c5b36385602e53999ab0",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/04-dense-A/prepare_stage/stage.json",
+      "source_sha256": "6aa533fbdcb9558162bc2d844cfd5cfaab357fb6e9ac543abc4f3229693b78e7",
+      "redacted_sha256": "dc04d395e636ffb7d855b9303a503f084cb3be75b31026711e0dd9cb46b0185c",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/04-dense-A/prove_stage/resource.txt",
+      "source_sha256": "4d00ba3208a12ded2b4314d927dde957adb2dbf616b1326cd413d6eafd790288",
+      "redacted_sha256": "8b74ce4a8d3674b1f14017c9a7401a8f6fdae0de6e81b8d20ae23c2e0b4ffbce",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/04-dense-A/prove_stage/stage.json",
+      "source_sha256": "9a88f0c3129832dfe66334031be1459f16081cff6e7f18e1dc0e24c09d4b73ba",
+      "redacted_sha256": "b40b28a1dd99786f8b786c273c6f03ea23eab641c83ac1b9e4c701921b0951e9",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/04-dense-A/verify_stage/stage.json",
+      "source_sha256": "663e37f455bf87a38fb091d3d7a9274d3b10d773688f6520bb5404279592b9fc",
+      "redacted_sha256": "94f9c5a8dce54ef69291868776ae2fd97ec0540f4fbbfbf8ba1cc01c114bed72",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/05-dense-B/prepare_stage/resource.txt",
+      "source_sha256": "12d01189bfb8f68f91582722e42ea95dc722d7f3553a34f2b223f93d888c1f7d",
+      "redacted_sha256": "f8cdaea92c1d13ed20e04e6e38cb6ce5a9a9f7fb1f6594ad660675f5a2680f57",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/05-dense-B/prepare_stage/stage.json",
+      "source_sha256": "f0848de75410f9d8f1b504b6644caf86e56d6daceb4aff33fa7174cf39509bd7",
+      "redacted_sha256": "68e2cbc27cd6511f7364a5b80675dfaf8a446c20505a51279e9284c381e885fd",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/05-dense-B/prove_stage/resource.txt",
+      "source_sha256": "49d12114fb96446e3ca700644af722f0429737e502dbb1099d08e8cc04505750",
+      "redacted_sha256": "223714604bc72c752d6824c086c91d1739f1cce8f42bacf2737ec9785ed07e87",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/05-dense-B/prove_stage/stage.json",
+      "source_sha256": "efe447e829a9081ff0b06294ef84b7a8d5efd8cbe2056317873a2a840a3cf0e1",
+      "redacted_sha256": "bbc68516a282592e66fa77802737d10005485a38bf3f4c0b1ed8beabbfefd8c6",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/05-dense-B/verify_stage/stage.json",
+      "source_sha256": "bfb4240221cd508d324730a56cfef0c113a587c88c511a4b1e8107f1184a8ed2",
+      "redacted_sha256": "0c37d628797df5ea80f6a746de30b21db502033b69bb2b7ee57eae2a7f32a8c7",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/06-dense-B/prepare_stage/resource.txt",
+      "source_sha256": "e2bee8cf6df79466d58479b5acf552b13bc7290e8f90cfa4a48c285882f53e6a",
+      "redacted_sha256": "40dbbe9241cccb74c154b551b3ec5187c6ffd85365274ba584a9906e886377d7",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/06-dense-B/prepare_stage/stage.json",
+      "source_sha256": "21a399bc6fe33c3c98f6ce29f75b73c9ac921119d1838b1b101af91c9bf415ad",
+      "redacted_sha256": "ee6979df47288db5a57552e463ff525d83bf2f63b0738d46db2eeb954c724c0d",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/06-dense-B/prove_stage/resource.txt",
+      "source_sha256": "123a72f254e0a8681c9f4e3db5fa64a427dce70385deabccfb63793801368b7a",
+      "redacted_sha256": "4f348fc67cea8193d047aa27bc3c848488a387bbde6b85f2d9455217e55af0ff",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/06-dense-B/prove_stage/stage.json",
+      "source_sha256": "f1bafb46ec2f317894ea974bd35efc5f565fa4d0fc1957ec4de3317dbb840c80",
+      "redacted_sha256": "043779f323cd63343655490b8f7ac9f496a890923b0b10c7c2198961bf046352",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/06-dense-B/verify_stage/stage.json",
+      "source_sha256": "bc615c92580ef8fe4a61dc60c1253c87e34f64066b25e8b6375f7a825f7b8099",
+      "redacted_sha256": "35669985df87b3c3402c38fdbb3590fcd2d04cea41536a40bec66cda205e5923",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/07-dense-A/prepare_stage/resource.txt",
+      "source_sha256": "79bf64cc5bbf0485af23e3c0de44f4decd1f400c7f27c575df36e6b68838fc42",
+      "redacted_sha256": "39a266eccc307f27d7ea4dbc3d0b393b37227062635eeadcc1cc721899d373b6",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/07-dense-A/prepare_stage/stage.json",
+      "source_sha256": "f99289571c9ce57c7f8249155b99d656982037a033e6d946d3d7e30008af7855",
+      "redacted_sha256": "d3af9e29b5f26049a986b61bb229489438ef52bb49811d8d9ce4e25c50c39534",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/07-dense-A/prove_stage/resource.txt",
+      "source_sha256": "7c2fa373eb0d290bdf430f057db183069b853cd275f02b4a62dafb044aca946b",
+      "redacted_sha256": "b874c38eca4b621abb17ccf042009765cbcc3878e3f3f3f2030f42446580b0d9",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/07-dense-A/prove_stage/stage.json",
+      "source_sha256": "0bb6e6ffd8c71cc2c80f530844130ecd2c52d793c126086b4136c35a40f4b0ab",
+      "redacted_sha256": "849aab1a037d3350dff086c1bc44add9b1ca53aaaaf469e904ada2c0d797cd7b",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/abba-v2/07-dense-A/verify_stage/stage.json",
+      "source_sha256": "2226494979c0cc87aea20df5113acff725d2c0d8ebb25c46d86d4ba89ec52e1a",
+      "redacted_sha256": "f348ff6e6ba59c305ff49c8502df088e79f557c2b7f538282ae68bedcfcd1c52",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/build-environment.json",
+      "source_sha256": "f15471b7d0a3e7dadeb6c84248b72de322dc69017cdba7af6592db4aaa33d8c1",
+      "redacted_sha256": "086485855e20f755dd89be0ad526481ba2e719e9311a593335d10df0cf41d345",
+      "redactions": 1
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/build-test-results.json",
+      "source_sha256": "911816c715010358ca578d5cecae572c38293f7e26776ae2ca5296891aed7bf4",
+      "redacted_sha256": "3df4e029d58d93106180465bdcd7bf5ab57c0e7dd6ed9959dd5a21ee39d7e968",
+      "redactions": 3
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/campaign-binaries.json",
+      "source_sha256": "e3f086771056db16375a8b5daeae91bd5c6d0b0eb3b609fd0d0029f9cc29f361",
+      "redacted_sha256": "28ccc4ab1d30c97160bbee363ab00f5c7c5ae0dbf15b15801673ee23af1b891d",
+      "redactions": 3
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/campaign-summary.json",
+      "source_sha256": "e8823657f6cbaff8a617636db92335920fa6136b527a35ab7b3e2a64489296b8",
+      "redacted_sha256": "57b40c6ce3a37e55360f0154f4af8889114b198a8235a91296bfa5dba0947fd7",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/file-index.json",
+      "source_sha256": "c5de387fd00c3108b54ce3024c291885a184cad00a46e4fa6be9da0144736e6b",
+      "redacted_sha256": "021c72cea57cbf087debd46cbaa56741aae9494a56662cfa294ceaa976d0b985",
+      "redactions": 1
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/final-source-identities.json",
+      "source_sha256": "853d74a4bd65198005cecf3fd7cc22eb059cccc3075306b41ee38952e3bc7f60",
+      "redacted_sha256": "e15f21f0f6db75f38f09b3f35cc8ed5813783f599c3d5eecd3533fab706a00d8",
+      "redactions": 3
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/fixture-provenance.json",
+      "source_sha256": "e94a3f8869e085fe77bf9d9d944bcfc986d9f87bed18280f1a447faaebcf7f20",
+      "redacted_sha256": "39300d8b5299c4875a88a54e1d241a3496f803d79bc40d5ccfb6c2e0cbce8d66",
+      "redactions": 8
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/job-transcripts/1a1b9f9dce1-12894-17de.json",
+      "source_sha256": "977a2e7c9b71a309c7f10bc58ec67291caf5d8596d47aa7de8053bae8e82bd72",
+      "redacted_sha256": "2166e518bf1d5b0d022040f844c2a17fd14d31e947ab14cb12e5f206b42a8835",
+      "redactions": 11
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/job-transcripts/1a1b9fbc99d-12894-17e6.json",
+      "source_sha256": "8a2a7b232ea0c4d7b21125d6ceb03f8f6929c7d0a1bee9e4c1d87dcea5716d50",
+      "redacted_sha256": "c3f2a650396efdf0a98331ffab237ae392f438c2cf2ab346ad7274d0b0f40332",
+      "redactions": 8
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/materialization-check.json",
+      "source_sha256": "7e4f1aa5022a7416b2966db73c6a195176cfb73e2f29db3e6d00040d447b0626",
+      "redacted_sha256": "84473eb74d9a519bc45c463e3cff1a52e2b31cf7479a8739d8a7a415be2d5876",
+      "redactions": 2
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/arithmetic_huge_cap/resource.txt",
+      "source_sha256": "19923a8914c4eb22771cde82cea86ccb27e739ed619e80d5714b391ac8866e27",
+      "redacted_sha256": "988107629af3acc8c1f906bd6959da72a62b57e384211571b94d5aadf90cc8e6",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/arithmetic_huge_cap/stage.json",
+      "source_sha256": "935616f7db16e6467e9d8f3f94364fb33e38826a64ecde91e0600991cbe936e4",
+      "redacted_sha256": "a4e8152fa6fd53bb1a30345f4272ae1c4912d53be8c7e17cef729d3445b93cf9",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/arithmetic_root_bit/resource.txt",
+      "source_sha256": "8df07500679b8faa444fc63d7592652dc4ef2801475a060626e4984e64f0444f",
+      "redacted_sha256": "5ef9b7585ae0688d291315e1f8fb9c6a0c87a8efd3c3d3fc12398021a5c09fde",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/arithmetic_root_bit/stage.json",
+      "source_sha256": "87fc511c561f530551154e24f8f2ec89276664a90391518e8860547268d106a9",
+      "redacted_sha256": "6168daa85ffb48ce1441c1a6a0d42ae9e9d2fc5bf03a5c67f7c5422ea9981cff",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/legacy_positive/resource.txt",
+      "source_sha256": "26aea7da5b93ef5b0148ab67a41f1b474b9975a0fcd45e62bdfe44e2d6cd415f",
+      "redacted_sha256": "0e36775d9d0501bdd247e23eadfc028f4d58780ca49b2009e5e016d8a4809a08",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/legacy_positive/stage.json",
+      "source_sha256": "a2e86f2440893388c25e37392f279dc521f8a9f3895192b38b842019b4282515",
+      "redacted_sha256": "fd01f37a5c1a7b6bf4ca737fcf8bf4f479f13a532702537cf6bbcd2e9b3032b5",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/legacy_rejects_new/resource.txt",
+      "source_sha256": "f61615e5feb144ced6216cd94887c914e7845456d741856986add323c47de580",
+      "redacted_sha256": "bc7d6fd97541ec485b90f6675b8fa674459e9c5c051ea58f3ea30d9714951fb9",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/legacy_rejects_new/stage.json",
+      "source_sha256": "164155f4477311db62aaf01824735ec8102bf06aaafbaec187e4243cc7301f7d",
+      "redacted_sha256": "7eed8e13051168e0556fe882f73efc33a18c9376479bd22d8141f1fe302d592c",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/new_positive/resource.txt",
+      "source_sha256": "24a3fc2e19e10209a86c95a9bc81d8aa43f5b856deb3cf70b8d759f96d0e178f",
+      "redacted_sha256": "cae299763c27d0628234c87bc92b47190fd1c3ac239cf90f2fd37f0d23e9b3b8",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/new_positive/stage.json",
+      "source_sha256": "f5e343c1a6e87775f4f0b74bde41f26027bf42a7d3ec371091e0696180485a27",
+      "redacted_sha256": "3569869bf829b3020880f9fd070674437e6f34d0227b8e6184dc5d38898cca57",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/new_rejects_legacy/resource.txt",
+      "source_sha256": "086500f510b3cf555c2f833ce4fd57fe8fe07aa93d1ed4312e8903f90a3db6a0",
+      "redacted_sha256": "7d91e4d7b30095d9b22f32ef40b19709470b12ac629c0c87135af2dd4483448b",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/new_rejects_legacy/stage.json",
+      "source_sha256": "c63d938665a1063c7a024732de13972dab9d08d933d6d89c491a1e0ca3eeb0b2",
+      "redacted_sha256": "55286f98452b9c8aef8c2b8da0e150a0a15faa75eaf1c774c0ae6af5ee52d56b",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/sha_huge_cap/resource.txt",
+      "source_sha256": "ee4b5113815f07089698da0858e878797bc7253a5cbc71c8ce29984a3a7b4531",
+      "redacted_sha256": "6c511855084fbdbcae4ee75d2e1d9db8e80c72d1ecca84c4c991bd9259510c6d",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/sha_huge_cap/stage.json",
+      "source_sha256": "26563f559c8993e06b4d617aeffabb889cc881e0294f2dd3561bad69130d7205",
+      "redacted_sha256": "0cc6ab743959c577a6f06e5fa778f45b17a67612c965193ed31e01f7c38695b5",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/sha_noncanonical_field/resource.txt",
+      "source_sha256": "79a6deb050aa2b06a2f81c07becc8e7212a889284f3ece578f1a0d45f28b313e",
+      "redacted_sha256": "b1c9a45c5682837d0aac7b0bf09808204e6888011cd9dfaf831d96255c26640a",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/sha_noncanonical_field/stage.json",
+      "source_sha256": "6e9d9d02dab5df03dee08082f76fc383b662a28842df3370be77a7fdf094c81f",
+      "redacted_sha256": "14f1331596475deb3c9c2853937caf7bb0eeffd89ec47d334a4c5798c587915d",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/sha_root_bit/resource.txt",
+      "source_sha256": "b50ce2c881b6fd7745f5cb101638a7ebfb6fd7542e4432bbdbe9b6f541bde8ca",
+      "redacted_sha256": "e50eee321c4f6534c27f3679d6e4ddd2f3a43054ab7c4b51ae701d18145a67e8",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/sha_root_bit/stage.json",
+      "source_sha256": "6f4368740e4141a382eb97f7b9b26b4e1c1a5a1a2c60c6bd4306e0da7dc3d111",
+      "redacted_sha256": "dc6b5e8a2c059ab23debc98e6c4d6346f855bcd2639d2bfa858b1eb88f8083c2",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/sha_trailing_byte/resource.txt",
+      "source_sha256": "2fcc6899f53b231a3f9dc20f01c05deaa9626eccc6d6399320f73ab9fdbae594",
+      "redacted_sha256": "c260a239c4d618aab6f623eee15aadd7775c6a4e1606493eb478718697148352",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/sha_trailing_byte/stage.json",
+      "source_sha256": "983736ecf9cc347818c13e54d2899804c5d4dcef75cbf302940961ac46125f11",
+      "redacted_sha256": "03c2e9296544a60460d08bf522a09544fbaf517c1aab4742aad24ec8a44c9892",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/source-after.json",
+      "source_sha256": "37a02edb68d33d32cfddd531a733824cb4bd33aae35fc85273a216f3d0fb34ce",
+      "redacted_sha256": "85e5063226997ea052c8581f529a768394f1bc795657399c0ecdf9aef78d318b",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/source-before.json",
+      "source_sha256": "37a02edb68d33d32cfddd531a733824cb4bd33aae35fc85273a216f3d0fb34ce",
+      "redacted_sha256": "85e5063226997ea052c8581f529a768394f1bc795657399c0ecdf9aef78d318b",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/summary.json",
+      "source_sha256": "dbe0c23362417418b6aac951ab92d6ea0d132b35fa9364646678325dee9c9e80",
+      "redacted_sha256": "b784e03be79278204e34d52f144b1e14d45abe2e3868b75bafb670bbeaa3196e",
+      "redactions": 59
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/wire_structural/resource.txt",
+      "source_sha256": "9953b758d7a637a6a1ecf0bc84b3c2afb59700b4380ead753bd6f55d00fccd36",
+      "redacted_sha256": "43fed8530b0e6b290dba0088a89314bb4f3513ace56b7f76206597e0a0d01151",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/wire_structural/stage.json",
+      "source_sha256": "c26be581d7258bdcec3b423de49209966e3c06afae18e05f372648108e7ab2cb",
+      "redacted_sha256": "742695f2a09039c0d71b832e54b5e3c9c9582dcd84ffd4a049cea0f71c49a4a3",
+      "redactions": 9
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/wire_structural/stdout.jsonl",
+      "source_sha256": "698c81d1d087af84aad60015e05742f58ecc66b7f3aa862c79a6ffcd1fef96d8",
+      "redacted_sha256": "762f41a5a1f0f41c108cd6befc6a66a84866e6c88d75e6d73234c372f7e516bb",
+      "redactions": 4
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/wrong_statement_context/resource.txt",
+      "source_sha256": "32b75e78c02822c07e9bb6e9ea4ce4e27d2a3f3180d4f75f0e22d013766fa271",
+      "redacted_sha256": "fc0d1ce20878c1dfa97f10a1ef999aefeebd4400cb4915098644c11aadb9bab1",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/evidence/native-v2-base-sync/receive-controls-v2/wrong_statement_context/stage.json",
+      "source_sha256": "98df2341bfb46a2f689d2d5de302defe49c71a44d45bdebc37e72a4d8b3f924d",
+      "redacted_sha256": "e23b0aa1d3310834da8c9e7f5928872b957de663b83c368ff48b8b66677c6f55",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/pruned_mmcs/evidence/v2-focused-gates.json",
+      "source_sha256": "e0582ff6a838b2e00884488fcb93c7d82244a45c5af8119fd7aa2cdb84b87379",
+      "redacted_sha256": "89b9b98403c0e5a11a9afb50dcc682220adf10e096ba9f3702fc9973ab616e8a",
+      "redactions": 52
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/pruned_mmcs/evidence/v3-runner-review.json",
+      "source_sha256": "72bed2f539cd1a2e24440ccb261c8786bc66805eac2a2293c5c4e86c4a124f60",
+      "redacted_sha256": "b39c6ec17106522e3e7db1be7f3bb8e5066cb022b3ef2786256d9c7f9ebbb889",
+      "redactions": 14
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/p3_shared_primitive_qualification/pruned_mmcs/evidence/v4-runner-delta-review.json",
+      "source_sha256": "913d611792f94cf51fd45550f2236a92b4a0d0e096a9264cb0f5b97333099b70",
+      "redacted_sha256": "33d3aecb44d798085d5e1f09c91fe49cb4c7b3b6688ab8b2daf0e90974a77157",
+      "redactions": 3
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/selected_nonce_bank_research/evidence/build.log",
+      "source_sha256": "1275443c3f4d895f2e34b71e51c10e7b05c8dde8ef64c2aa0ffdb14fdb2ab31d",
+      "redacted_sha256": "6e77d3ea473dc9d0dfd86ebbf76e4b700685d892ec476c0c0d1f3a32d4bf5ce6",
+      "redactions": 1
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/selected_nonce_bank_research/evidence/clippy.log",
+      "source_sha256": "5beda5cf04bb00a8b69ca0094f791a9f6939189e75ab6ada6c388015c761413e",
+      "redacted_sha256": "80f94522ac5e336202207efa5ea1b5c89245ca42fecac122d06eefe0edc2c8af",
+      "redactions": 1
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/selected_nonce_bank_research/evidence/tests.log",
+      "source_sha256": "ecce960fb6e9ae5c6b31093cde986d3a2f2376523aeb3ff133d3ca06d14037de",
+      "redacted_sha256": "da68c02176c2a442b2c0b78d9c662f14f054ac38deb153d43d467e990ccc588b",
+      "redactions": 1
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/selected_nonce_bank_research/evidence/tree.log",
+      "source_sha256": "77a820f81d4c3671f2664ab42105f3070d090abbeb7349bda3ff0b0f1148cbe7",
+      "redacted_sha256": "485b65848afc30165f00f1f4f977a428e3dfb28d74935eb9f2bba7de6a95c839",
+      "redactions": 1
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_node_adapter_research/evidence/build-v4.json",
+      "source_sha256": "6c08ed12fa87ccbfa44856c98f3e54f6af64eb5df227302bdfa3977a31259428",
+      "redacted_sha256": "fb4ea574b901e97a8e836311300ecbba1956897143a814788a82d9ee734b05f8",
+      "redactions": 1
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_node_adapter_research/evidence/integrated-build-binding.json",
+      "source_sha256": "3adc8d933389edd0192634cbd6ca6f59559a6027890648c11feae98ba6152af1",
+      "redacted_sha256": "75b8b17f0a693470509018a9d04aa061a6f1840b327bc23256b5d44fc1ca0868",
+      "redactions": 1
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_node_adapter_research/evidence/new-proof-manifest.json",
+      "source_sha256": "80ba1d6cd4680facd92f9e4a984e66505bb6ddb760e61b6c2c5283533b90861b",
+      "redacted_sha256": "0b040fdef31d133ca0ae5234110dfe815551e5ee6c44e6457ce4753ec1d8f2cd",
+      "redactions": 10
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_node_adapter_research/evidence/node-controls-observations.json",
+      "source_sha256": "a16fb3398a0e4c221f0425da5f6db2a0e03b61e8efab969f99cf9764524cc697",
+      "redacted_sha256": "758e14a0b207e8e5d1bb2da99b3f901a3adcacc209720893cf35a5859c72be8a",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_node_adapter_research/evidence/node-observations-index.json",
+      "source_sha256": "c1340aa2a576a964ae74636bb75481bb2225f6a3bc47d96118963bdb5d38eb70",
+      "redacted_sha256": "006246d666295bc41b5b9dec740ad5a93084f3286950c5c6ef1c58379eb4f756",
+      "redactions": 38
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/cargo_metadata.json",
+      "source_sha256": "81be35042bb24977cf28aca648f35e80fc503c4f8c4a3e85f92ae8f216e88338",
+      "redacted_sha256": "445bb8cfbb3a0670585a8a55e8a4841136abad5c78e6a72a48626f2823a2998e",
+      "redactions": 504
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/execution_logs.json",
+      "source_sha256": "2d5ddcf5d4b226134ecfca23b95f755a9225108ad994d4db568687b81ff1d81c",
+      "redacted_sha256": "1422c24c9c2aec08dc071ff95fc96ae295f7e18b4b6c78d207d93e2520a60ec0",
+      "redactions": 14
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/memory2g/prepare_stage/resource.txt",
+      "source_sha256": "05c41778db9464a4aa7501a0e5d5775596456184a57c492fa3a3ffff9e388e72",
+      "redacted_sha256": "6dcb63b98da1a432c36758467f9de2a1fb521a10eff577764bce1d25dba59c16",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/memory2g/prepare_stage/stage.json",
+      "source_sha256": "d7be6857e59f0e1ac676d038af713ccb8ace81216a4f8e932e553b5776a3cd0a",
+      "redacted_sha256": "f5689997d415a1debc0b423f23b819859e72f8e450d51c6ac6dcd48279ef3af8",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/memory2g/prove_stage/resource.txt",
+      "source_sha256": "d9a577e12e507f6fad76e5caf55e3ae62c96bcb71fd33e9b12c294f5035a27e9",
+      "redacted_sha256": "ee24ef88dbf43b4e5ff1abb631dad2e0cecd6b4eaeb5f93a0e8afd3a5f7a067e",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/memory2g/prove_stage/stage.json",
+      "source_sha256": "8cea1b7bcecb4460d7712ab6a4711c2b31a13855f66e08039e9680ada84c59d3",
+      "redacted_sha256": "1812ec0dc5d8c62e398e1784cb9bc496876f7fd7db39e5584c81009628a9f9a9",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/memory2g/result.json",
+      "source_sha256": "a0b0bf923bb3afb9e8fcc48a2a46de55620e209fe4314e4be1d8964700bc5ebd",
+      "redacted_sha256": "1fd4801c90dc401487605e62668d54713821bd0573db12587e6bd84c4acf7e8f",
+      "redactions": 16
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/memory2g/verify_stage/resource.txt",
+      "source_sha256": "e755e216af702c634f334101d338782d902e09a284c98076ec72c1bbd7a0f97b",
+      "redacted_sha256": "a633e98e34a29d2fe447b5209f09b25c95eedd50de345a368af558c1a7f16ecf",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/memory2g/verify_stage/stage.json",
+      "source_sha256": "0c99e3dcd628cf639760d7e6029fce44abca73499b5e7dcd4c1ff9ad7aacf1bc",
+      "redacted_sha256": "5d7390f0c3fe9f58a62770067280221e457c0cfaf987407907f150b255c2871e",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/packed/00-A/prepare_stage/resource.txt",
+      "source_sha256": "8a12ae7596c91d3d9d15770d340343a59b5e93001f0abfa127d73d7c0f9da62d",
+      "redacted_sha256": "d2a0ae8037c9b2153c704d1c5665bf2e8114b491fbc44e509df3e83c89f8fcce",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/packed/00-A/prepare_stage/stage.json",
+      "source_sha256": "dd35c62238ea784749bb5e85299f6d74f2ed5a300d38b4edd3b71d733f1ec41c",
+      "redacted_sha256": "3ff111467e631fe937157cbd5dcb7b482533f19faae8c98e7967922d485a851b",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/packed/00-A/prove_stage/resource.txt",
+      "source_sha256": "3d4c70bc9fd56a594fad04aa134dd23492205f8a9308d2066b9d5ddd44c7c9e6",
+      "redacted_sha256": "dd5832700eecd530cc3618339d016e1fe91aac9a24fa2781650ee053b73a24fe",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/packed/00-A/prove_stage/stage.json",
+      "source_sha256": "bf69fa020f49b89c9ae9d1c1b0704f7621fe756816803d1ae478ac65176dc819",
+      "redacted_sha256": "513aead7b544095b3bec5d8443fb4cde1c94f0c946a662319e7c9bf322648adb",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/packed/00-A/verify_stage/resource.txt",
+      "source_sha256": "1157745c13a197f9180e88006e6024bd96187bb91ff1e57cb63284de5676d513",
+      "redacted_sha256": "1bd4658591432e69a71562387ba78987a9f6646e737f4de76e2d8009a72bc923",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/packed/00-A/verify_stage/stage.json",
+      "source_sha256": "58d4399d631daa340014f9a362179f676673eb68674debe7c86346eb1b4cbb17",
+      "redacted_sha256": "cf9b60e2b3f900f888f123d42a32d96a3570882abcc6e4baebd876510e0afa2e",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/packed/01-B/prepare_stage/resource.txt",
+      "source_sha256": "1e2c26139487e83a4e136d3792b4f04c5973da3e604e528bb5083ca0ccb0afb2",
+      "redacted_sha256": "685c8f834e7ecff73262f2a8d9162ee22f4da06e9b7e62251233bb72b8547d16",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/packed/01-B/prepare_stage/stage.json",
+      "source_sha256": "0a766a72b7f375089e0e0ac0d69bbdccf496e8702cede16f6fa04ac861d61b24",
+      "redacted_sha256": "f99ee112d0e5a06cf032ffdc58769fff6b3fe22864b16ac9287a16435e8cec2a",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/packed/01-B/prove_stage/resource.txt",
+      "source_sha256": "dfd807a9ff92600732d986a346d955d97ee4362dc8a10fbe52b45dba67425413",
+      "redacted_sha256": "dcc3b2cf2f7f8bc7bd585fde66c9cabe7be5d39abce4b58755730798476ffb66",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/packed/01-B/prove_stage/stage.json",
+      "source_sha256": "73f0fffbdd027acbc7775ebea234e138d721bc05884c0d7193ccdf0df180a87b",
+      "redacted_sha256": "2215bb0061dfa06e2dce9429163ec847f882c4ab190de0f19ea0d538ea065e3c",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/packed/01-B/verify_stage/resource.txt",
+      "source_sha256": "60887dcbdc19c8b870da3ad4b5ffd2c369e0fff4efeb70d444036d43a7ca3b83",
+      "redacted_sha256": "7dbece002e4373f26de4d1b8fcde08224e8b6aec461ae2a1413715a084048676",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/packed/01-B/verify_stage/stage.json",
+      "source_sha256": "a25be289167548fbfbe41c94eaa106005d969a38de06ea80a2931f0b8bb3ed17",
+      "redacted_sha256": "4418b0c848a0ca3da6eded443f60238bfbea4df90063a45f0e5cb3203e9b4623",
+      "redactions": 5
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/packed/02-B/prepare_stage/resource.txt",
+      "source_sha256": "6a63853ba52ac53bbc412a14a3c97c8090eba8ea800a8162463b82841fca768f",
+      "redacted_sha256": "eea5c5003859df03191a291ec2e2148a8dae2e4784d8f6ecc80d2e43a576424e",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/packed/02-B/prepare_stage/stage.json",
+      "source_sha256": "bb322114e8c14b3229e802f0909d14ec8f54b05db34fd01cc637d97be9a668a6",
+      "redacted_sha256": "6f83633e41db4821cff46ff47f2b04c8a7d3dafe04d36351f060f8130f8dc1d7",
+      "redactions": 6
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/evidence/carry-backend-20261108/packed/02-B/prove_stage/resource.txt",
+      "source_sha256": "d815cc03d9d5ee32f84c65fd98999088dbad3ffea388031c112a342e37832391",
+      "redacted_sha256": "a4452881efcbdab43622b94b2c203c5b0943712785ea02ee291ad641e4b69ff2",
+      "redactions": 5
+    }
+  ],
+  "held_active_exact_paths": 29
+}

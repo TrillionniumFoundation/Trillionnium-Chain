@@ -90,7 +90,7 @@
   {
     "name": "fmt-check",
     "argv": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "fmt",
       "--manifest-path",
@@ -115,7 +115,7 @@
   {
     "name": "red-six-native-controls",
     "argv": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--locked",

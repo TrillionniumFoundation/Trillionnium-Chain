@@ -6,7 +6,7 @@
       "child_system_cpu_seconds": 28.592279,
       "child_user_cpu_seconds": 912.631926,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "test",
         "--locked",
         "--offline",
@@ -51,7 +51,7 @@
       "child_system_cpu_seconds": 34.071209,
       "child_user_cpu_seconds": 257.710378,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "clippy",
         "--locked",
         "--offline",
@@ -91,7 +91,7 @@
       "child_system_cpu_seconds": 0.17364999999999498,
       "child_user_cpu_seconds": 19.044351000000006,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "fmt",
         "--manifest-path",
         "trillionnium/Cargo.toml",
@@ -130,7 +130,7 @@
       "child_system_cpu_seconds": 0.06938799999999645,
       "child_user_cpu_seconds": 0.14010400000006484,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "metadata",
         "--locked",
         "--offline",
@@ -171,7 +171,7 @@
       "child_system_cpu_seconds": 0.048430000000003304,
       "child_user_cpu_seconds": 0.13217400000007729,
       "command": [
-        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00002239",
         "metadata",
         "--locked",
         "--offline",

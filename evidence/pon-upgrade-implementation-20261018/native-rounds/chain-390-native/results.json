@@ -24,7 +24,7 @@
     {
       "name": "fmt",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "fmt",
         "--manifest-path",
         "trillionnium/Cargo.toml",
@@ -38,7 +38,7 @@
     {
       "name": "release-native-binaries",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "build",
         "--release",
         "--offline",
@@ -64,7 +64,7 @@
     {
       "name": "factor-membership",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--release",
         "--offline",
@@ -85,7 +85,7 @@
     {
       "name": "quorum-observer-reorg",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--release",
         "--offline",
@@ -108,7 +108,7 @@
     {
       "name": "original-observers",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--release",
         "--offline",
@@ -128,7 +128,7 @@
     {
       "name": "shared64-pressure",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--release",
         "--offline",
@@ -149,7 +149,7 @@
     {
       "name": "pinned-peer-cli",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--release",
         "--offline",
@@ -172,7 +172,7 @@
     {
       "name": "original-public-pool-and-from-zero",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--release",
         "--offline",
@@ -192,7 +192,7 @@
     {
       "name": "strict-clippy",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "clippy",
         "--offline",
         "--locked",

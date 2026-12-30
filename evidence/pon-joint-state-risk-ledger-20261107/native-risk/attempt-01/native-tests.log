@@ -41,8 +41,8 @@
    Compiling linux-raw-sys v0.12.1
    Compiling getrandom v0.4.2
    Compiling fastrand v2.3.0
-   Compiling trnm-mempool v0.1.0 (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/checkout/trillionnium/crates/trnm-mempool)
-   Compiling trnm-transport v0.1.0 (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/checkout/trillionnium/crates/trnm-transport)
+   Compiling trnm-mempool v0.1.0 (/redacted/host-path-00018097)
+   Compiling trnm-transport v0.1.0 (/redacted/host-path-00018104)
    Compiling keccak v0.2.2
    Compiling borsh v1.8.0
    Compiling cc v1.2.59
@@ -65,14 +65,14 @@
    Compiling digest v0.10.7
    Compiling toml_edit v0.25.13+spec-1.1.0
    Compiling sha2 v0.10.9
-   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/checkout/trillionnium/crates/trnm-verification-profiles)
+   Compiling trnm-verification-profiles v0.1.0 (/redacted/host-path-00018105)
    Compiling crypto-common v0.2.2
    Compiling module-lattice v0.2.3
    Compiling proc-macro-crate v3.5.0
    Compiling digest v0.11.3
    Compiling shake v0.1.0
    Compiling signature v3.0.0
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/checkout/trillionnium/crates/trnm-sqlite-io-boundary)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00018102)
    Compiling ml-dsa v0.1.1
    Compiling curve25519-dalek-derive v0.1.1
    Compiling serde_derive v1.0.228
@@ -80,17 +80,17 @@
    Compiling thiserror-impl v1.0.69
    Compiling tempfile v3.27.0
    Compiling ed25519-dalek v2.2.0
-   Compiling trnm-protocol v0.1.0 (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/checkout/trillionnium/crates/trnm-protocol)
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/checkout/trillionnium/crates/trnm-crypto-primitives)
-warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: normal Cargo loader directory set incomplete: missing=["/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib"]; observed=["/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib", "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/risk-target/debug", "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/risk-target/debug/deps"]; allowed=["/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib", "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib", "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/risk-target/debug", "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/risk-target/debug/deps"]
+   Compiling trnm-protocol v0.1.0 (/redacted/host-path-00018100)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00018095)
+warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: normal Cargo loader directory set incomplete: missing=["/redacted/host-path-00002248"]; observed=["/redacted/host-path-00002249", "/redacted/host-path-00018595", "/redacted/host-path-00018601"]; allowed=["/redacted/host-path-00002248", "/redacted/host-path-00002249", "/redacted/host-path-00018595", "/redacted/host-path-00018601"]
    Compiling rusqlite v0.39.0
-   Compiling trnm-task-kernel v0.1.0 (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/checkout/trillionnium/crates/trnm-task-kernel)
-   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/checkout/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/checkout/trillionnium/crates/trnm-mvcc-fee)
-   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/checkout/trillionnium/crates/trnm-service-settlement)
-   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/checkout/trillionnium/crates/trnm-pon-node)
+   Compiling trnm-task-kernel v0.1.0 (/redacted/host-path-00018103)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00018096)
+   Compiling trnm-mvcc-fee v0.1.0 (/redacted/host-path-00018098)
+   Compiling trnm-service-settlement v0.1.0 (/redacted/host-path-00018101)
+   Compiling trnm-pon-node v0.1.0 (/redacted/host-path-00018099)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 14s
-     Running tests/native_risk_ledger.rs (/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/risk-target/debug/deps/native_risk_ledger-66b309f1fcce5d0a)
+     Running tests/native_risk_ledger.rs (/redacted/host-path-00018605)
 
 running 11 tests
 test a_new_bank_cannot_reset_a_native_journal_with_previous_confirmation_intents ... ok

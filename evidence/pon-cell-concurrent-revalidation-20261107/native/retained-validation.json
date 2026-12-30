@@ -72,18 +72,18 @@
   "final_gates": {
     "cargo": {
       "args": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "--version",
         "--verbose"
       ],
-      "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final",
+      "cwd": "/redacted/host-path-00015049",
       "elapsed_seconds": 0.02971106581389904,
       "exit_code": 0
     },
     "cell-tests": {
       "args": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--locked",
@@ -95,13 +95,13 @@
         "--",
         "--nocapture"
       ],
-      "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final/trillionnium",
+      "cwd": "/redacted/host-path-00015051",
       "elapsed_seconds": 257.9309210218489,
       "exit_code": 0
     },
     "clippy": {
       "args": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "clippy",
         "--locked",
@@ -118,41 +118,41 @@
         "-D",
         "warnings"
       ],
-      "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final/trillionnium",
+      "cwd": "/redacted/host-path-00015051",
       "elapsed_seconds": 34.92286270414479,
       "exit_code": 0
     },
     "cold-replay": {
       "args": [
         "/usr/bin/python3",
-        "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/concurrent-native-acc2/cold_replay.py",
+        "/redacted/host-path-00015066",
         "--binary",
-        "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/native-cell-target/debug/trnm-pon-node",
+        "/redacted/host-path-00015195",
         "--cases",
-        "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/native-validation/a4-cli/native-cases",
+        "/redacted/host-path-00015196",
         "--output",
-        "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/concurrent-native-acc2/cold-replay"
+        "/redacted/host-path-00015065"
       ],
-      "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final",
+      "cwd": "/redacted/host-path-00015049",
       "elapsed_seconds": 5.828197303926572,
       "exit_code": 0
     },
     "fmt": {
       "args": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "fmt",
         "--all",
         "--",
         "--check"
       ],
-      "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final/trillionnium",
+      "cwd": "/redacted/host-path-00015051",
       "elapsed_seconds": 19.653753232909366,
       "exit_code": 0
     },
     "metadata": {
       "args": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "metadata",
         "--offline",
@@ -162,7 +162,7 @@
         "--format-version",
         "1"
       ],
-      "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final",
+      "cwd": "/redacted/host-path-00015049",
       "elapsed_seconds": 3.1333908289670944,
       "exit_code": 0
     },
@@ -171,28 +171,28 @@
         "bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final",
+      "cwd": "/redacted/host-path-00015049",
       "elapsed_seconds": 0.09502031886950135,
       "exit_code": 0
     },
     "provider": {
       "args": [
-        "/home/qian-qi/work/chain-throughput-20261105-87309-pq-provider-v3/runner-temp/trnm-pq-provider-3.5.9.UUgi1jCA/install/bin/openssl",
+        "/redacted/host-path-00023334",
         "version",
         "-a"
       ],
-      "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final",
+      "cwd": "/redacted/host-path-00015049",
       "elapsed_seconds": 0.0036267591640353203,
       "exit_code": 0
     },
     "rustc": {
       "args": [
-        "/home/qian-qi/.cargo/bin/rustc",
+        "/redacted/host-path-00000877",
         "+1.95.0",
         "--version",
         "--verbose"
       ],
-      "cwd": "/home/qian-qi/work/cell-complete-93ddee66e1b3-20261107/chain-final",
+      "cwd": "/redacted/host-path-00015049",
       "elapsed_seconds": 0.027050772914662957,
       "exit_code": 0
     }

@@ -2,32 +2,32 @@
   "files": [
     {
       "bytes": 0,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/log-focus.stderr",
+      "path": "/redacted/host-path-00026922",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 26444,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/log-focus.txt",
+      "path": "/redacted/host-path-00026923",
       "sha256": "faf3bc6ca6fdc1228d01057703b410c21ebf9adbf8c53a1720d5f3159a422652"
     },
     {
       "bytes": 17229,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/log-tail-120.txt",
+      "path": "/redacted/host-path-00026924",
       "sha256": "05c9a4b484a4076baaa03a30634ef2e31205839cacf82ff9d099e1dba99427be"
     },
     {
       "bytes": 3233,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/original-job.json",
+      "path": "/redacted/host-path-00026925",
       "sha256": "a772844769f147ead70404002362af04f93cd253978ccce9bcc6d2c5dc1fe872"
     },
     {
       "bytes": 183150,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/original-job.log",
+      "path": "/redacted/host-path-00026926",
       "sha256": "b725a6ac6c7c908fece9191ca5cc94261c0d0be0fd3cdadaf30442e994f8d945"
     },
     {
       "bytes": 15517,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-w1-service-triage-01/original-run.json",
+      "path": "/redacted/host-path-00026927",
       "sha256": "71bbbca6a7aa6adfba08548123a406a820e175018878699071cc8bf13e63dffd"
     }
   ],
@@ -45,7 +45,7 @@
     "-C",
     "4",
     "(?i)(error:|error\\[|##\\[error\\]|traceback|panic|failed|passed.*false|systemd_run_exit|artifact.*(id|upload|download)|uploaded.*artifact)",
-    "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-failure-triage-02/05-fresh-service-log-api.stdout"
+    "/redacted/host-path-00026862"
   ],
   "rg_exit": 0,
   "run_id": 42422952132,

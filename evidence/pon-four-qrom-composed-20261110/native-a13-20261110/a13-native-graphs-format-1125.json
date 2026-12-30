@@ -15,7 +15,7 @@
   "argv": [
     "python3",
     "-c",
-    "import subprocess,json,pathlib,sys; out=pathlib.Path(\"/home/qq/work/chain-four-qrom-composed-20261110-checks\");cmds=[[\"cargo\",\"--version\"],[\"rustc\",\"--version\"],[\"cargo\",\"metadata\",\"--manifest-path\",\"trillionnium/Cargo.toml\",\"--locked\",\"--offline\",\"--format-version\",\"1\"],[\"cargo\",\"metadata\",\"--manifest-path\",\"trillionnium/fuzz/Cargo.toml\",\"--locked\",\"--offline\",\"--format-version\",\"1\"],[\"cargo\",\"fmt\",\"--manifest-path\",\"trillionnium/Cargo.toml\",\"--all\",\"--\",\"--check\"]]; rows=[]\nfor i,cmd in enumerate(cmds):\n print(\"EXECUTING \"+json.dumps(cmd),flush=True);r=subprocess.run(cmd,capture_output=True,timeout=90); print(r.stderr.decode(errors=\"replace\"),flush=True); name=\"a13-native-1125-\"+str(i)+\".stdout\"; (out/name).write_bytes(r.stdout); print(\"RESULT \"+json.dumps({\"argv\":cmd,\"exit_code\":r.returncode,\"stdout_file\":name,\"stdout_bytes\":len(r.stdout)}),flush=True);rows.append(r.returncode)\nprint(\"EXIT_CODES \"+json.dumps(rows),flush=True);sys.exit(int(any(rows)))"
+    "import subprocess,json,pathlib,sys; out=pathlib.Path(\"/redacted/host-path-00043482\");cmds=[[\"cargo\",\"--version\"],[\"rustc\",\"--version\"],[\"cargo\",\"metadata\",\"--manifest-path\",\"trillionnium/Cargo.toml\",\"--locked\",\"--offline\",\"--format-version\",\"1\"],[\"cargo\",\"metadata\",\"--manifest-path\",\"trillionnium/fuzz/Cargo.toml\",\"--locked\",\"--offline\",\"--format-version\",\"1\"],[\"cargo\",\"fmt\",\"--manifest-path\",\"trillionnium/Cargo.toml\",\"--all\",\"--\",\"--check\"]]; rows=[]\nfor i,cmd in enumerate(cmds):\n print(\"EXECUTING \"+json.dumps(cmd),flush=True);r=subprocess.run(cmd,capture_output=True,timeout=90); print(r.stderr.decode(errors=\"replace\"),flush=True); name=\"a13-native-1125-\"+str(i)+\".stdout\"; (out/name).write_bytes(r.stdout); print(\"RESULT \"+json.dumps({\"argv\":cmd,\"exit_code\":r.returncode,\"stdout_file\":name,\"stdout_bytes\":len(r.stdout)}),flush=True);rows.append(r.returncode)\nprint(\"EXIT_CODES \"+json.dumps(rows),flush=True);sys.exit(int(any(rows)))"
   ],
   "before": {
     "base": null,
@@ -30,13 +30,13 @@
     "tracked_entries": 26605,
     "tracked_worktree_verified": true
   },
-  "cwd": "/home/qq/work/chain-four-qrom-composed-20261110",
+  "cwd": "/redacted/host-path-00043481",
   "elapsed_ns": 13473202034,
   "environment": {
     "CARGO_BUILD_JOBS": "2",
     "CARGO_ENCODED_RUSTFLAGS": null,
     "CARGO_INCREMENTAL": null,
-    "CARGO_TARGET_DIR": "/home/qq/work/chain-four-qrom-composed-20261110-checks/native-target",
+    "CARGO_TARGET_DIR": "/redacted/host-path-00043485",
     "GITHUB_RUN_ATTEMPT": null,
     "GITHUB_RUN_ID": null,
     "OPENSSL_DIR": null,

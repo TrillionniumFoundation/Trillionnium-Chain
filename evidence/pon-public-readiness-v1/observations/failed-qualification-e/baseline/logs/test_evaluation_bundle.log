@@ -39,9 +39,9 @@ test_positive_direction_majority_with_negative_mean_is_rejected (__main__.Statis
 ERROR: test_materialized_controls_equal_original_inference_modes (__main__.FrozenEvaluationTests.test_materialized_controls_equal_original_inference_modes)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/Trillionnium-Chain/formal/pon-nakamoto-v1/test_evaluation_bundle.py", line 198, in test_materialized_controls_equal_original_inference_modes
+  File "/redacted/host-path-00000068", line 198, in test_materialized_controls_equal_original_inference_modes
     from experiments.model_loop import predict
-  File "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/Trillionnium-Chain/formal/pon-nakamoto-v1/experiments/model_loop.py", line 11, in <module>
+  File "/redacted/host-path-00000067", line 11, in <module>
     import numpy as np
 ModuleNotFoundError: No module named 'numpy'
 
@@ -49,11 +49,11 @@ ModuleNotFoundError: No module named 'numpy'
 ERROR: setUpClass (__main__.SettlementObservationTests)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/Trillionnium-Chain/formal/pon-nakamoto-v1/test_evaluation_bundle.py", line 270, in setUpClass
+  File "/redacted/host-path-00000068", line 270, in setUpClass
     if run.returncode:raise RuntimeError(run.stderr)
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 RuntimeError: Traceback (most recent call last):
-  File "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/Trillionnium-Chain/formal/pon-nakamoto-v1/experiments/model_loop.py", line 11, in <module>
+  File "/redacted/host-path-00000067", line 11, in <module>
     import numpy as np
 ModuleNotFoundError: No module named 'numpy'
 
@@ -62,28 +62,28 @@ ModuleNotFoundError: No module named 'numpy'
 FAIL: test_changed_reference_file_produces_no_evaluation_artifact (__main__.EvaluationWorkerTests.test_changed_reference_file_produces_no_evaluation_artifact)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/Trillionnium-Chain/formal/pon-nakamoto-v1/test_evaluation_bundle.py", line 249, in test_changed_reference_file_produces_no_evaluation_artifact
+  File "/redacted/host-path-00000068", line 249, in test_changed_reference_file_produces_no_evaluation_artifact
     self.assertIn('BUNDLE_IDENTITY',process.stderr);self.assertIsNone(result)
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 'BUNDLE_IDENTITY' not found in 'Traceback (most recent call last):\n  File "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/Trillionnium-Chain/formal/pon-nakamoto-v1/experiments/model_loop.py", line 11, in <module>\n    import numpy as np\nModuleNotFoundError: No module named \'numpy\'\n'
+AssertionError: 'BUNDLE_IDENTITY' not found in 'Traceback (most recent call last):\n  File "/redacted/host-path-00000067", line 11, in <module>\n    import numpy as np\nModuleNotFoundError: No module named \'numpy\'\n'
 
 ======================================================================
 FAIL: test_legacy_unbound_reference_cannot_authorize_evaluation (__main__.EvaluationWorkerTests.test_legacy_unbound_reference_cannot_authorize_evaluation)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/Trillionnium-Chain/formal/pon-nakamoto-v1/test_evaluation_bundle.py", line 243, in test_legacy_unbound_reference_cannot_authorize_evaluation
+  File "/redacted/host-path-00000068", line 243, in test_legacy_unbound_reference_cannot_authorize_evaluation
     self.assertIn('FROZEN_BUNDLE_REQUIRED',process.stderr);self.assertIsNone(result)
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 'FROZEN_BUNDLE_REQUIRED' not found in 'Traceback (most recent call last):\n  File "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/Trillionnium-Chain/formal/pon-nakamoto-v1/experiments/model_loop.py", line 11, in <module>\n    import numpy as np\nModuleNotFoundError: No module named \'numpy\'\n'
+AssertionError: 'FROZEN_BUNDLE_REQUIRED' not found in 'Traceback (most recent call last):\n  File "/redacted/host-path-00000067", line 11, in <module>\n    import numpy as np\nModuleNotFoundError: No module named \'numpy\'\n'
 
 ======================================================================
 FAIL: test_normal_evaluation_worker_consumes_exact_bundle (__main__.EvaluationWorkerTests.test_normal_evaluation_worker_consumes_exact_bundle)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/Trillionnium-Chain/formal/pon-nakamoto-v1/test_evaluation_bundle.py", line 236, in test_normal_evaluation_worker_consumes_exact_bundle
+  File "/redacted/host-path-00000068", line 236, in test_normal_evaluation_worker_consumes_exact_bundle
     self.assertEqual(process.returncode,0,process.stderr)
 AssertionError: 1 != 0 : Traceback (most recent call last):
-  File "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/Trillionnium-Chain/formal/pon-nakamoto-v1/experiments/model_loop.py", line 11, in <module>
+  File "/redacted/host-path-00000067", line 11, in <module>
     import numpy as np
 ModuleNotFoundError: No module named 'numpy'
 

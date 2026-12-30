@@ -3,12 +3,12 @@
 ERROR: test_both_owner_implementations_and_work_relation_are_bound (__main__.JointQualificationTests.test_both_owner_implementations_and_work_relation_are_bound)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 67, in test_both_owner_implementations_and_work_relation_are_bound
+  File "/redacted/host-path-00004477", line 67, in test_both_owner_implementations_and_work_relation_are_bound
     pins = q.inspect(self.root)["source_sha256"]
            ^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/joint_consensus_qualification.py", line 348, in inspect
+  File "/redacted/host-path-00004475", line 348, in inspect
     require(observed[path] == pins[path], "SOURCE_DIGEST_MISMATCH:" + path)
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/joint_consensus_qualification.py", line 230, in require
+  File "/redacted/host-path-00004475", line 230, in require
     raise QualificationError(code)
 joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs
 
@@ -16,12 +16,12 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 ERROR: test_current_contract_keeps_all_actual_probabilities_unknown (__main__.JointQualificationTests.test_current_contract_keeps_all_actual_probabilities_unknown)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 40, in test_current_contract_keeps_all_actual_probabilities_unknown
+  File "/redacted/host-path-00004477", line 40, in test_current_contract_keeps_all_actual_probabilities_unknown
     report = q.inspect(self.root)
              ^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/joint_consensus_qualification.py", line 348, in inspect
+  File "/redacted/host-path-00004475", line 348, in inspect
     require(observed[path] == pins[path], "SOURCE_DIGEST_MISMATCH:" + path)
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/joint_consensus_qualification.py", line 230, in require
+  File "/redacted/host-path-00004475", line 230, in require
     raise QualificationError(code)
 joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs
 
@@ -29,12 +29,12 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 ERROR: test_six_successors_exclude_inclusion_work (__main__.JointQualificationTests.test_six_successors_exclude_inclusion_work)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 128, in test_six_successors_exclude_inclusion_work
+  File "/redacted/host-path-00004477", line 128, in test_six_successors_exclude_inclusion_work
     semantics = q.inspect(self.root)["native_semantics"]
                 ^^^^^^^^^^^^^^^^^^^^
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/joint_consensus_qualification.py", line 348, in inspect
+  File "/redacted/host-path-00004475", line 348, in inspect
     require(observed[path] == pins[path], "SOURCE_DIGEST_MISMATCH:" + path)
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/joint_consensus_qualification.py", line 230, in require
+  File "/redacted/host-path-00004475", line 230, in require
     raise QualificationError(code)
 joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs
 
@@ -46,9 +46,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -60,9 +60,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -74,9 +74,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -88,9 +88,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -102,9 +102,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -116,9 +116,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -130,9 +130,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -144,9 +144,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -158,9 +158,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -172,9 +172,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -186,9 +186,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -200,9 +200,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -214,9 +214,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -228,9 +228,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -242,9 +242,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -256,9 +256,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -270,9 +270,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -284,9 +284,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
+  File "/redacted/host-path-00004477", line 98, in test_all_unknown_environment_inputs_reject_invented_numbers
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -298,9 +298,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 120, in test_chain_growth_is_not_business_liveness
+  File "/redacted/host-path-00004477", line 120, in test_chain_growth_is_not_business_liveness
     self.reject(data, "UNPROVED_PROPERTY")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_PROPERTY" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -308,7 +308,7 @@ AssertionError: "UNPROVED_PROPERTY" does not match "SOURCE_DIGEST_MISMATCH:trill
 FAIL: test_cli_has_distinct_check_and_qualification_exit_codes (__main__.JointQualificationTests.test_cli_has_distinct_check_and_qualification_exit_codes)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 301, in test_cli_has_distinct_check_and_qualification_exit_codes
+  File "/redacted/host-path-00004477", line 301, in test_cli_has_distinct_check_and_qualification_exit_codes
     self.assertEqual(code, 0)
 AssertionError: 2 != 0
 
@@ -320,9 +320,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 110, in test_common_prefix_growth_quality_bounds_cannot_be_self_assigned
+  File "/redacted/host-path-00004477", line 110, in test_common_prefix_growth_quality_bounds_cannot_be_self_assigned
     self.reject(data, "UNPROVED_PROPERTY")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_PROPERTY" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -334,9 +334,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 110, in test_common_prefix_growth_quality_bounds_cannot_be_self_assigned
+  File "/redacted/host-path-00004477", line 110, in test_common_prefix_growth_quality_bounds_cannot_be_self_assigned
     self.reject(data, "UNPROVED_PROPERTY")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_PROPERTY" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -348,9 +348,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 110, in test_common_prefix_growth_quality_bounds_cannot_be_self_assigned
+  File "/redacted/host-path-00004477", line 110, in test_common_prefix_growth_quality_bounds_cannot_be_self_assigned
     self.reject(data, "UNPROVED_PROPERTY")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_PROPERTY" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -362,9 +362,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 115, in test_credit_quality_is_not_count_quality
+  File "/redacted/host-path-00004477", line 115, in test_credit_quality_is_not_count_quality
     self.reject(data, "UNPROVED_PROPERTY")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_PROPERTY" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -376,9 +376,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
+  File "/redacted/host-path-00004477", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
     self.reject(data, "UNPROVED_OBLIGATION")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_OBLIGATION" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -390,9 +390,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
+  File "/redacted/host-path-00004477", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
     self.reject(data, "UNPROVED_OBLIGATION")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_OBLIGATION" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -404,9 +404,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
+  File "/redacted/host-path-00004477", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
     self.reject(data, "UNPROVED_OBLIGATION")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_OBLIGATION" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -418,9 +418,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
+  File "/redacted/host-path-00004477", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
     self.reject(data, "UNPROVED_OBLIGATION")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_OBLIGATION" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -432,9 +432,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
+  File "/redacted/host-path-00004477", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
     self.reject(data, "UNPROVED_OBLIGATION")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_OBLIGATION" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -446,9 +446,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
+  File "/redacted/host-path-00004477", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
     self.reject(data, "UNPROVED_OBLIGATION")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_OBLIGATION" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -460,9 +460,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
+  File "/redacted/host-path-00004477", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
     self.reject(data, "UNPROVED_OBLIGATION")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_OBLIGATION" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -474,9 +474,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
+  File "/redacted/host-path-00004477", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
     self.reject(data, "UNPROVED_OBLIGATION")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_OBLIGATION" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -488,9 +488,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
+  File "/redacted/host-path-00004477", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
     self.reject(data, "UNPROVED_OBLIGATION")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_OBLIGATION" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -502,9 +502,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
+  File "/redacted/host-path-00004477", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
     self.reject(data, "UNPROVED_OBLIGATION")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_OBLIGATION" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -516,9 +516,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
+  File "/redacted/host-path-00004477", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
     self.reject(data, "UNPROVED_OBLIGATION")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_OBLIGATION" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -530,9 +530,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
+  File "/redacted/host-path-00004477", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
     self.reject(data, "UNPROVED_OBLIGATION")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_OBLIGATION" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -544,9 +544,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
+  File "/redacted/host-path-00004477", line 90, in test_declaring_an_obligation_proved_does_not_promote_it
     self.reject(data, "UNPROVED_OBLIGATION")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_OBLIGATION" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -558,9 +558,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 83, in test_every_open_obligation_is_mandatory
+  File "/redacted/host-path-00004477", line 83, in test_every_open_obligation_is_mandatory
     self.reject(data, "OBLIGATION_ROSTER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "OBLIGATION_ROSTER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -572,9 +572,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 83, in test_every_open_obligation_is_mandatory
+  File "/redacted/host-path-00004477", line 83, in test_every_open_obligation_is_mandatory
     self.reject(data, "OBLIGATION_ROSTER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "OBLIGATION_ROSTER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -586,9 +586,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 83, in test_every_open_obligation_is_mandatory
+  File "/redacted/host-path-00004477", line 83, in test_every_open_obligation_is_mandatory
     self.reject(data, "OBLIGATION_ROSTER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "OBLIGATION_ROSTER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -600,9 +600,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 83, in test_every_open_obligation_is_mandatory
+  File "/redacted/host-path-00004477", line 83, in test_every_open_obligation_is_mandatory
     self.reject(data, "OBLIGATION_ROSTER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "OBLIGATION_ROSTER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -614,9 +614,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 83, in test_every_open_obligation_is_mandatory
+  File "/redacted/host-path-00004477", line 83, in test_every_open_obligation_is_mandatory
     self.reject(data, "OBLIGATION_ROSTER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "OBLIGATION_ROSTER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -628,9 +628,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 83, in test_every_open_obligation_is_mandatory
+  File "/redacted/host-path-00004477", line 83, in test_every_open_obligation_is_mandatory
     self.reject(data, "OBLIGATION_ROSTER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "OBLIGATION_ROSTER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -642,9 +642,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 83, in test_every_open_obligation_is_mandatory
+  File "/redacted/host-path-00004477", line 83, in test_every_open_obligation_is_mandatory
     self.reject(data, "OBLIGATION_ROSTER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "OBLIGATION_ROSTER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -656,9 +656,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 83, in test_every_open_obligation_is_mandatory
+  File "/redacted/host-path-00004477", line 83, in test_every_open_obligation_is_mandatory
     self.reject(data, "OBLIGATION_ROSTER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "OBLIGATION_ROSTER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -670,9 +670,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 83, in test_every_open_obligation_is_mandatory
+  File "/redacted/host-path-00004477", line 83, in test_every_open_obligation_is_mandatory
     self.reject(data, "OBLIGATION_ROSTER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "OBLIGATION_ROSTER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -684,9 +684,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 83, in test_every_open_obligation_is_mandatory
+  File "/redacted/host-path-00004477", line 83, in test_every_open_obligation_is_mandatory
     self.reject(data, "OBLIGATION_ROSTER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "OBLIGATION_ROSTER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -698,9 +698,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 83, in test_every_open_obligation_is_mandatory
+  File "/redacted/host-path-00004477", line 83, in test_every_open_obligation_is_mandatory
     self.reject(data, "OBLIGATION_ROSTER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "OBLIGATION_ROSTER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -712,9 +712,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 83, in test_every_open_obligation_is_mandatory
+  File "/redacted/host-path-00004477", line 83, in test_every_open_obligation_is_mandatory
     self.reject(data, "OBLIGATION_ROSTER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "OBLIGATION_ROSTER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -726,9 +726,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 83, in test_every_open_obligation_is_mandatory
+  File "/redacted/host-path-00004477", line 83, in test_every_open_obligation_is_mandatory
     self.reject(data, "OBLIGATION_ROSTER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "OBLIGATION_ROSTER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -740,9 +740,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 145, in test_header_time_is_not_a_real_cost_clock
+  File "/redacted/host-path-00004477", line 145, in test_header_time_is_not_a_real_cost_clock
     self.reject(data, "NATIVE_SEMANTICS")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "NATIVE_SEMANTICS" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -754,9 +754,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 140, in test_height_only_confirmation_is_refused
+  File "/redacted/host-path-00004477", line 140, in test_height_only_confirmation_is_refused
     self.reject(data, "NATIVE_SEMANTICS")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "NATIVE_SEMANTICS" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -768,9 +768,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 125, in test_native_metrics_cannot_be_silently_changed
+  File "/redacted/host-path-00004477", line 125, in test_native_metrics_cannot_be_silently_changed
     self.reject(data, "UNPROVED_PROPERTY")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_PROPERTY" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -782,9 +782,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 230, in test_parameter_manifest_cannot_override_installed_policy
+  File "/redacted/host-path-00004477", line 230, in test_parameter_manifest_cannot_override_installed_policy
     self.reject(data, "PARAMETER_CONTRACT")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "PARAMETER_CONTRACT" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -796,9 +796,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 176, in test_runtime_finality_and_authority_are_not_granted
+  File "/redacted/host-path-00004477", line 176, in test_runtime_finality_and_authority_are_not_granted
     self.reject(data, "NATIVE_SEMANTICS")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "NATIVE_SEMANTICS" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -810,9 +810,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 155, in test_scalar_honest_majority_cannot_be_inserted
+  File "/redacted/host-path-00004477", line 155, in test_scalar_honest_majority_cannot_be_inserted
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -824,9 +824,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 150, in test_sqrt_credit_cannot_be_substituted
+  File "/redacted/host-path-00004477", line 150, in test_sqrt_credit_cannot_be_substituted
     self.reject(data, "NATIVE_SEMANTICS")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "NATIVE_SEMANTICS" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 
@@ -838,9 +838,9 @@ joint_consensus_qualification.QualificationError: SOURCE_DIGEST_MISMATCH:trillio
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 103, in test_true_is_not_an_authenticated_environment_assumption
+  File "/redacted/host-path-00004477", line 103, in test_true_is_not_an_authenticated_environment_assumption
     self.reject(data, "UNPROVED_ENVIRONMENT_PARAMETER")
-  File "/home/qian-qi/chain-final-consolidation-20261114-root/source/formal/pon-nakamoto-v1/test_joint_consensus_qualification.py", line 36, in reject
+  File "/redacted/host-path-00004477", line 36, in reject
     with self.assertRaisesRegex(q.QualificationError, code):
 AssertionError: "UNPROVED_ENVIRONMENT_PARAMETER" does not match "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/src/lib.rs"
 

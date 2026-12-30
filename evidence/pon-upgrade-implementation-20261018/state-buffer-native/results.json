@@ -14,7 +14,7 @@
     {
       "name": "mvcc",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "-p",
@@ -26,7 +26,7 @@
     {
       "name": "live-state",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "-p",
@@ -40,7 +40,7 @@
     {
       "name": "accepted-task",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "-p",
@@ -54,7 +54,7 @@
     {
       "name": "clippy",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "clippy",
         "--locked",
         "-p",
@@ -72,7 +72,7 @@
     {
       "name": "timing",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--locked",
         "--release",

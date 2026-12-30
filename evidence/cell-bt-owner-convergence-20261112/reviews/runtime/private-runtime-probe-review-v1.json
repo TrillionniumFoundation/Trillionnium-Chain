@@ -40,21 +40,21 @@
   "observed_file_symlinks": [
     {
       "expected_payload_sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
-      "link_text": "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12",
-      "path": "/home/qq/hepta-smollm2-weight-research-20261103/ci-env/bin/python",
-      "resolved_target": "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12"
+      "link_text": "/redacted/host-path-00039062",
+      "path": "/redacted/host-path-00039023",
+      "resolved_target": "/redacted/host-path-00039064"
     },
     {
       "expected_payload_sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
       "link_text": "python",
-      "path": "/home/qq/hepta-smollm2-weight-research-20261103/ci-env/bin/python3",
-      "resolved_target": "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12"
+      "path": "/redacted/host-path-00039024",
+      "resolved_target": "/redacted/host-path-00039064"
     },
     {
       "expected_payload_sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
       "link_text": "python",
-      "path": "/home/qq/hepta-smollm2-weight-research-20261103/ci-env/bin/python3.12",
-      "resolved_target": "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12"
+      "path": "/redacted/host-path-00039025",
+      "resolved_target": "/redacted/host-path-00039064"
     }
   ],
   "observed_parent_symlinks": [],
@@ -62,7 +62,7 @@
     "argv": [
       "/usr/bin/readelf",
       "-d",
-      "/home/qq/hepta-smollm2-weight-research-20261103/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12"
+      "/redacted/host-path-00039064"
     ],
     "exit_code": 0,
     "selected_lines": [

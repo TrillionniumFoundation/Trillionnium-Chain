@@ -34,7 +34,7 @@
         "add",
         "-b",
         "fix/chain-pq-witness-test-contract-20261103",
-        "/home/qian/pq-witness-repair-final-6f4fef89e370",
+        "/redacted/host-path-00033824",
         "3898f6a6dc65105bd4e3b52c94cc7625102f66da"
       ],
       "exit_code": 0,
@@ -101,7 +101,7 @@
     {
       "name": "format",
       "argv": [
-        "/home/qian/.cargo/bin/cargo",
+        "/redacted/host-path-00032752",
         "+1.95.0",
         "fmt",
         "--manifest-path",

@@ -9,7 +9,7 @@
       "--expected-head",
       "a93024cfdd4f4a4dfede03507f3b3289385bfc49",
       "--output",
-      "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/cell-cost-source-controls/source-before.json"
+      "/redacted/host-path-00017399"
     ],
     "elapsed_wall_ns": 4075422663,
     "exit_code": 0,
@@ -29,13 +29,13 @@
     "args": [
       "python3",
       "-B",
-      "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-delivery/measure_next_cells.py",
+      "/redacted/host-path-00017364",
       "--repo",
-      "/home/qian-qi/work/chain-next-architecture-security-20261108-8720",
+      "/redacted/host-path-00017363",
       "--target-dir",
-      "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target",
+      "/redacted/host-path-00017365",
       "--output-dir",
-      "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/cell-cost-observation"
+      "/redacted/host-path-00017395"
     ],
     "elapsed_wall_ns": 72210606246,
     "exit_code": 0,
@@ -61,7 +61,7 @@
       "--expected-head",
       "a93024cfdd4f4a4dfede03507f3b3289385bfc49",
       "--output",
-      "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/cell-cost-source-controls/source-after.json"
+      "/redacted/host-path-00017398"
     ],
     "elapsed_wall_ns": 4226812205,
     "exit_code": 0,

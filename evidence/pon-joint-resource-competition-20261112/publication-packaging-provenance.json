@@ -181,7 +181,7 @@
         "sha256": "cc052b23513aca7192005ae2325722803b06a23c7624b2238b8a33ba6b5e33a8"
       }
     ],
-    "original_directory": "/home/qian-qi/work/chain-daa-publication-600e",
+    "original_directory": "/redacted/host-path-00015737",
     "original_error": {
       "message": "06-evidence-whitespace failed, original logs retained",
       "type": "RuntimeError"
@@ -209,7 +209,7 @@
   "native_or_formal_relabelled_as_A2": false,
   "new_archive_inventory_location": "failed_publication.members in this provenance",
   "new_independent_samples": 0,
-  "new_packet_root": "/home/qian-qi/work/chain-daa-evidence-final-v3-600e/packet",
+  "new_packet_root": "/redacted/host-path-00015721",
   "new_tests_or_simulator_executions": 0,
   "original_input_snapshots_reverified_unchanged": true,
   "original_summary_and_research_archive_inventory_preserved": true,
@@ -221,11 +221,11 @@
     },
     "physical_bytes": 13587396,
     "physical_files": 294,
-    "root": "/home/qian-qi/work/chain-daa-evidence-final-v2-600e/packet"
+    "root": "/redacted/host-path-00015719"
   },
   "parent_review": {
     "bytes": 2853,
-    "path": "/home/qian-qi/work/chain-daa-evidence-final-v2-600e/review-summary.json",
+    "path": "/redacted/host-path-00015720",
     "result": "PASS",
     "sha256": "4317e220a3415f75f683bb2d3656c2a1d97c53e9a8eae6a4e60889f359c7cfba"
   },
@@ -251,10 +251,10 @@
     },
     "observed_diagnostic_original": {
       "bytes": 6939,
-      "path": "/home/qian-qi/work/chain-daa-publication-preconditions-600e.json",
+      "path": "/redacted/host-path-00015739",
       "sha256": "6338aa0b3315d036afc59e7e3f5f6a05ec506862086f9b7aca87aa838deb7335"
     },
-    "original_receipt_path": "/home/qian-qi/work/chain-daa-publication-final-600e/index-recovery.json",
+    "original_receipt_path": "/redacted/host-path-00015738",
     "packet_receipt_path": "publication-index-recovery.json",
     "physical_source_A2_passed": true,
     "receipt_copied_without_reencoding": true,

@@ -39,11 +39,11 @@
   "prefix_sha256": "2d3876ae3aeaff654b373acf3ad71720428890fe4373a51ca93c9126b9fd5f96",
   "binaries": {
     "A": {
-      "path": "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+      "path": "/redacted/host-path-00023905",
       "sha256": "5d222e9debfe11b683dbe6c7f5e1a3c99a59dded39196e60d33d0bd56d731707"
     },
     "B": {
-      "path": "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/carry_backend",
+      "path": "/redacted/host-path-00023903",
       "sha256": "ed94c7adbeb06b5fb4eba9484acd7032b47e1c3203a205e854999ed1e0764e89"
     }
   },
@@ -65,13 +65,13 @@
       "stages": {
         "prepare": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+            "/redacted/host-path-00023905",
             "prepare",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.input.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.prefix.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/00-A/prepared"
+            "/redacted/host-path-00023898",
+            "/redacted/host-path-00023899",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023908"
           ],
           "exit_code": 0,
           "outer_wall_s": 0.041733204,
@@ -104,12 +104,12 @@
         },
         "prove": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+            "/redacted/host-path-00023905",
             "prove",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/00-A/prepared/statement.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/00-A/proof"
+            "/redacted/host-path-00023909",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023910"
           ],
           "exit_code": 0,
           "outer_wall_s": 43.01071998,
@@ -394,12 +394,12 @@
         },
         "verify": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+            "/redacted/host-path-00023905",
             "verify",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/00-A/prepared/statement.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/00-A/proof"
+            "/redacted/host-path-00023909",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023910"
           ],
           "exit_code": 0,
           "outer_wall_s": 1.005649615,
@@ -456,13 +456,13 @@
       "stages": {
         "prepare": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/carry_backend",
+            "/redacted/host-path-00023903",
             "prepare",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.input.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.prefix.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/01-B/prepared"
+            "/redacted/host-path-00023898",
+            "/redacted/host-path-00023899",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023911"
           ],
           "exit_code": 0,
           "outer_wall_s": 0.103751225,
@@ -495,12 +495,12 @@
         },
         "prove": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/carry_backend",
+            "/redacted/host-path-00023903",
             "prove",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/01-B/prepared/statement.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/01-B/proof"
+            "/redacted/host-path-00023912",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023913"
           ],
           "exit_code": 0,
           "outer_wall_s": 14.292164052,
@@ -785,12 +785,12 @@
         },
         "verify": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/carry_backend",
+            "/redacted/host-path-00023903",
             "verify",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/01-B/prepared/statement.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/01-B/proof"
+            "/redacted/host-path-00023912",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023913"
           ],
           "exit_code": 0,
           "outer_wall_s": 1.244883626,
@@ -847,13 +847,13 @@
       "stages": {
         "prepare": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/carry_backend",
+            "/redacted/host-path-00023903",
             "prepare",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.input.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.prefix.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/02-B/prepared"
+            "/redacted/host-path-00023898",
+            "/redacted/host-path-00023899",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023914"
           ],
           "exit_code": 0,
           "outer_wall_s": 0.021512165,
@@ -886,12 +886,12 @@
         },
         "prove": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/carry_backend",
+            "/redacted/host-path-00023903",
             "prove",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/02-B/prepared/statement.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/02-B/proof"
+            "/redacted/host-path-00023915",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023916"
           ],
           "exit_code": 0,
           "outer_wall_s": 15.169448628,
@@ -1176,12 +1176,12 @@
         },
         "verify": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/carry_backend",
+            "/redacted/host-path-00023903",
             "verify",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/02-B/prepared/statement.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/02-B/proof"
+            "/redacted/host-path-00023915",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023916"
           ],
           "exit_code": 0,
           "outer_wall_s": 1.465111771,
@@ -1238,13 +1238,13 @@
       "stages": {
         "prepare": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+            "/redacted/host-path-00023905",
             "prepare",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.input.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.prefix.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/03-A/prepared"
+            "/redacted/host-path-00023898",
+            "/redacted/host-path-00023899",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023917"
           ],
           "exit_code": 0,
           "outer_wall_s": 0.07753952,
@@ -1277,12 +1277,12 @@
         },
         "prove": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+            "/redacted/host-path-00023905",
             "prove",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/03-A/prepared/statement.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/03-A/proof"
+            "/redacted/host-path-00023918",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023919"
           ],
           "exit_code": 0,
           "outer_wall_s": 29.810886462,
@@ -1567,12 +1567,12 @@
         },
         "verify": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+            "/redacted/host-path-00023905",
             "verify",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/03-A/prepared/statement.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/03-A/proof"
+            "/redacted/host-path-00023918",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023919"
           ],
           "exit_code": 0,
           "outer_wall_s": 2.623329362,
@@ -1629,13 +1629,13 @@
       "stages": {
         "prepare": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+            "/redacted/host-path-00023905",
             "prepare",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.input.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.prefix.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/04-A/prepared"
+            "/redacted/host-path-00023898",
+            "/redacted/host-path-00023899",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023920"
           ],
           "exit_code": 0,
           "outer_wall_s": 0.043576366,
@@ -1668,12 +1668,12 @@
         },
         "prove": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+            "/redacted/host-path-00023905",
             "prove",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/04-A/prepared/statement.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/04-A/proof"
+            "/redacted/host-path-00023921",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023922"
           ],
           "exit_code": 0,
           "outer_wall_s": 31.171163965,
@@ -1958,12 +1958,12 @@
         },
         "verify": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+            "/redacted/host-path-00023905",
             "verify",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/04-A/prepared/statement.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/04-A/proof"
+            "/redacted/host-path-00023921",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023922"
           ],
           "exit_code": 0,
           "outer_wall_s": 0.930340867,
@@ -2020,13 +2020,13 @@
       "stages": {
         "prepare": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/carry_backend",
+            "/redacted/host-path-00023903",
             "prepare",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.input.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.prefix.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/05-B/prepared"
+            "/redacted/host-path-00023898",
+            "/redacted/host-path-00023899",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023923"
           ],
           "exit_code": 0,
           "outer_wall_s": 0.0247315,
@@ -2059,12 +2059,12 @@
         },
         "prove": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/carry_backend",
+            "/redacted/host-path-00023903",
             "prove",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/05-B/prepared/statement.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/05-B/proof"
+            "/redacted/host-path-00023924",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023925"
           ],
           "exit_code": 0,
           "outer_wall_s": 14.159465125,
@@ -2349,12 +2349,12 @@
         },
         "verify": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/carry_backend",
+            "/redacted/host-path-00023903",
             "verify",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/05-B/prepared/statement.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/05-B/proof"
+            "/redacted/host-path-00023924",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023925"
           ],
           "exit_code": 0,
           "outer_wall_s": 1.258173411,
@@ -2411,13 +2411,13 @@
       "stages": {
         "prepare": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/carry_backend",
+            "/redacted/host-path-00023903",
             "prepare",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.input.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.prefix.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/06-B/prepared"
+            "/redacted/host-path-00023898",
+            "/redacted/host-path-00023899",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023926"
           ],
           "exit_code": 0,
           "outer_wall_s": 0.031060382,
@@ -2450,12 +2450,12 @@
         },
         "prove": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/carry_backend",
+            "/redacted/host-path-00023903",
             "prove",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/06-B/prepared/statement.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/06-B/proof"
+            "/redacted/host-path-00023927",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023928"
           ],
           "exit_code": 0,
           "outer_wall_s": 13.803678571,
@@ -2740,12 +2740,12 @@
         },
         "verify": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/carry_backend",
+            "/redacted/host-path-00023903",
             "verify",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/06-B/prepared/statement.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/06-B/proof"
+            "/redacted/host-path-00023927",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023928"
           ],
           "exit_code": 0,
           "outer_wall_s": 1.203254624,
@@ -2802,13 +2802,13 @@
       "stages": {
         "prepare": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+            "/redacted/host-path-00023905",
             "prepare",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.input.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.prefix.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/07-A/prepared"
+            "/redacted/host-path-00023898",
+            "/redacted/host-path-00023899",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023929"
           ],
           "exit_code": 0,
           "outer_wall_s": 0.020192734,
@@ -2841,12 +2841,12 @@
         },
         "prove": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+            "/redacted/host-path-00023905",
             "prove",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/07-A/prepared/statement.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/07-A/proof"
+            "/redacted/host-path-00023930",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023931"
           ],
           "exit_code": 0,
           "outer_wall_s": 22.862359626,
@@ -3131,12 +3131,12 @@
         },
         "verify": {
           "args": [
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+            "/redacted/host-path-00023905",
             "verify",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/07-A/prepared/statement.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-            "/home/qian-qi/work/chain-w1-carry-backend-20261108-f16ac/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-            "/home/qian-qi/work/chain-w1-carry-measurements-20261108-f16ac/07-A/proof"
+            "/redacted/host-path-00023930",
+            "/redacted/host-path-00023897",
+            "/redacted/host-path-00023896",
+            "/redacted/host-path-00023931"
           ],
           "exit_code": 0,
           "outer_wall_s": 0.923150531,

@@ -25,17 +25,17 @@ test_source_fence_clean_child_keeps_actual_success_and_bytes (__main__.TrackedSo
 test_source_fence_clean_commit_switch_during_command_is_rejected (__main__.TrackedSourceTests.test_source_fence_clean_commit_switch_during_command_is_rejected) ... ok
 test_source_fence_clean_wrong_head_cannot_start_child (__main__.TrackedSourceTests.test_source_fence_clean_wrong_head_cannot_start_child) ... ok
 test_source_fence_dirty_before_command_cannot_start_child (__main__.TrackedSourceTests.test_source_fence_dirty_before_command_cannot_start_child) ... ok
-test_source_fence_dirty_source_preserves_primary_failure (__main__.TrackedSourceTests.test_source_fence_dirty_source_preserves_primary_failure) ... {"receipt": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-e974fd617e0e2c0d1fc88584b1301a7ffb714a73-attempt1/tmp/trnm-ci-raw-source-s5i6ug8j/.git/receipt", "result": "FAIL"}
+test_source_fence_dirty_source_preserves_primary_failure (__main__.TrackedSourceTests.test_source_fence_dirty_source_preserves_primary_failure) ... {"receipt": "/redacted/host-path-00037882", "result": "FAIL"}
 ok
 test_source_fence_existing_fuzz_and_supply_callers_pin_every_command (__main__.TrackedSourceTests.test_source_fence_existing_fuzz_and_supply_callers_pin_every_command) ... ok
-test_source_fence_finish_clean_other_commit_cannot_borrow_pass (__main__.TrackedSourceTests.test_source_fence_finish_clean_other_commit_cannot_borrow_pass) ... {"receipt": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-e974fd617e0e2c0d1fc88584b1301a7ffb714a73-attempt1/tmp/trnm-ci-raw-source-hqyvxr3l/.git/receipt", "result": "FAIL"}
+test_source_fence_finish_clean_other_commit_cannot_borrow_pass (__main__.TrackedSourceTests.test_source_fence_finish_clean_other_commit_cannot_borrow_pass) ... {"receipt": "/redacted/host-path-00037876", "result": "FAIL"}
 ok
-test_source_fence_finish_dirty_source_cannot_write_pass (__main__.TrackedSourceTests.test_source_fence_finish_dirty_source_cannot_write_pass) ... {"receipt": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-e974fd617e0e2c0d1fc88584b1301a7ffb714a73-attempt1/tmp/trnm-ci-raw-source-bnf_5obc/.git/receipt", "result": "FAIL"}
+test_source_fence_finish_dirty_source_cannot_write_pass (__main__.TrackedSourceTests.test_source_fence_finish_dirty_source_cannot_write_pass) ... {"receipt": "/redacted/host-path-00037874", "result": "FAIL"}
 ok
-test_source_fence_finish_requires_initial_pin (__main__.TrackedSourceTests.test_source_fence_finish_requires_initial_pin) ... {"receipt": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-e974fd617e0e2c0d1fc88584b1301a7ffb714a73-attempt1/tmp/trnm-ci-raw-source-gm0ivlg6/.git/receipt", "result": "FAIL"}
+test_source_fence_finish_requires_initial_pin (__main__.TrackedSourceTests.test_source_fence_finish_requires_initial_pin) ... {"receipt": "/redacted/host-path-00037875", "result": "FAIL"}
 ok
-test_source_fence_finish_valid_source_never_upgrades_existing_failure (__main__.TrackedSourceTests.test_source_fence_finish_valid_source_never_upgrades_existing_failure) ... {"receipt": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-e974fd617e0e2c0d1fc88584b1301a7ffb714a73-attempt1/tmp/trnm-ci-raw-source-px5_u09k/.git/receipt-PASS", "result": "PASS"}
-{"receipt": "/home/qq/chain-verification-validation-33ceda-20261112/python-source-e974fd617e0e2c0d1fc88584b1301a7ffb714a73-attempt1/tmp/trnm-ci-raw-source-px5_u09k/.git/receipt-FAIL", "result": "FAIL"}
+test_source_fence_finish_valid_source_never_upgrades_existing_failure (__main__.TrackedSourceTests.test_source_fence_finish_valid_source_never_upgrades_existing_failure) ... {"receipt": "/redacted/host-path-00037879", "result": "PASS"}
+{"receipt": "/redacted/host-path-00037878", "result": "FAIL"}
 ok
 test_source_fence_index_hidden_child_mutation_still_refuses (__main__.TrackedSourceTests.test_source_fence_index_hidden_child_mutation_still_refuses) ... ok
 test_source_fence_keeps_nonzero_primary_error_and_drift (__main__.TrackedSourceTests.test_source_fence_keeps_nonzero_primary_error_and_drift) ... ok

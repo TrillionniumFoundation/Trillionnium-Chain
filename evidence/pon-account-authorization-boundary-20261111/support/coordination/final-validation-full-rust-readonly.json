@@ -46,8 +46,8 @@
       "source": "cdd984808a088e6c2e13b1e1ae6630a94d500c89",
       "argv": [
         "env",
-        "CARGO_HOME=/home/qian-qi/chain-pq-a418-final-cargo-home",
-        "TRNM_CI_TOOL_ROOT=/home/qian-qi/chain-pq-a418-final-ci-tools",
+        "CARGO_HOME=/redacted/host-path-00004545",
+        "TRNM_CI_TOOL_ROOT=/redacted/host-path-00004547",
         "bash",
         "scripts/ci/ci_job.sh",
         "rust-baseline"
@@ -111,8 +111,8 @@
       "source": "cdd984808a088e6c2e13b1e1ae6630a94d500c89",
       "argv": [
         "env",
-        "CARGO_HOME=/home/qian-qi/chain-pq-a418-final-cargo-home",
-        "TRNM_CI_TOOL_ROOT=/home/qian-qi/chain-pq-a418-final-ci-tools",
+        "CARGO_HOME=/redacted/host-path-00004545",
+        "TRNM_CI_TOOL_ROOT=/redacted/host-path-00004547",
         "cargo",
         "test",
         "--locked",
@@ -152,7 +152,7 @@
         "--expected-head",
         "cdd984808a088e6c2e13b1e1ae6630a94d500c89",
         "--output",
-        "/home/qian-qi/chain-pq-a418-final-records/source-after.json"
+        "/redacted/host-path-00004597"
       ],
       "pass": true,
       "returncode": 0,

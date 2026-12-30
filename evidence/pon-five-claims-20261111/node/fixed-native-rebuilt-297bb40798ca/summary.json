@@ -2,9 +2,9 @@
   "schema": "trnm-submit-ancestry-fixed-native-rebuilt-observation-v1",
   "local_compilation_origin_verified": true,
   "local_unit_count": 14,
-  "cache_recovery_directory": "/home/qian-qi/work/pon-five-claims-w1-artifacts-d6cb/fixed-cache-recovery-297bb40798ca",
+  "cache_recovery_directory": "/redacted/host-path-00029519",
   "rustup_entry": "rustup run 1.95.0 /usr/bin/python3",
-  "absolute_rustc": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+  "absolute_rustc": "/redacted/host-path-00002242",
   "sqlite_precheck_witness_cfg_observed": true,
   "sqlite_layout_witness_cfg_observed": true,
   "base": "11e242dbaaae14a9d16282fe8deaf36827e98395",
@@ -16,7 +16,7 @@
     "full_git_blob_equality": true
   },
   "binary": {
-    "path": "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+    "path": "/redacted/host-path-00021593",
     "sha256_before": "3342d7ba7a71afa02dab5af4bcfa66910630d2a0d6354d18d94a4f57ed425159",
     "sha256_after": "3342d7ba7a71afa02dab5af4bcfa66910630d2a0d6354d18d94a4f57ed425159"
   },
@@ -118,7 +118,7 @@
   },
   "production_qualification": false,
   "build_scope": "release default-feature trnm-pon-node library tests",
-  "artifacts_directory": "/home/qian-qi/work/pon-five-claims-w1-artifacts-d6cb/fixed-native-rebuilt-297bb40798ca",
+  "artifacts_directory": "/redacted/host-path-00029554",
   "before_control_source": {
     "head": "e63427560885b65c57db6bdc478df023111b4733",
     "tree": "10a70f10bf5c64fe4b1d8df42c6463ff17aeba88",

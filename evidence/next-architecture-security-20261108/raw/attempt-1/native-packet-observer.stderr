@@ -10,16 +10,16 @@
    Compiling rustix v1.1.4
    Compiling sha2 v0.10.9
    Compiling linux-raw-sys v0.12.1
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/work/chain-next-architecture-security-20261108-8720/trillionnium/crates/trnm-sqlite-io-boundary)
-   Compiling trnm-task-kernel v0.1.0 (/home/qian-qi/work/chain-next-architecture-security-20261108-8720/trillionnium/crates/trnm-task-kernel)
-   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/work/chain-next-architecture-security-20261108-8720/trillionnium/crates/trnm-verification-profiles)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00017816)
+   Compiling trnm-task-kernel v0.1.0 (/redacted/host-path-00017826)
+   Compiling trnm-verification-profiles v0.1.0 (/redacted/host-path-00017859)
    Compiling tempfile v3.27.0
-   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/work/chain-next-architecture-security-20261108-8720/trillionnium/crates/trnm-mvcc-fee)
-   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/work/chain-next-architecture-security-20261108-8720/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/work/chain-next-architecture-security-20261108-8720/trillionnium/crates/trnm-service-settlement)
-   Compiling trnm-transport v0.1.0 (/home/qian-qi/work/chain-next-architecture-security-20261108-8720/trillionnium/crates/trnm-transport)
-   Compiling trnm-mempool v0.1.0 (/home/qian-qi/work/chain-next-architecture-security-20261108-8720/trillionnium/crates/trnm-mempool)
-   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/work/chain-next-architecture-security-20261108-8720/trillionnium/crates/trnm-pon-node)
+   Compiling trnm-mvcc-fee v0.1.0 (/redacted/host-path-00017653)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00017455)
+   Compiling trnm-service-settlement v0.1.0 (/redacted/host-path-00017812)
+   Compiling trnm-transport v0.1.0 (/redacted/host-path-00017833)
+   Compiling trnm-mempool v0.1.0 (/redacted/host-path-00017485)
+   Compiling trnm-pon-node v0.1.0 (/redacted/host-path-00017697)
 error[E0603]: constant `DEFAULT_SNAPSHOT_BYTE_LIMIT` is private
   --> crates/trnm-pon-node/src/store/packet_observation.rs:18:15
    |

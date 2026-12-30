@@ -14,7 +14,7 @@
   "db_total_denominator": 2,
   "databases": [
     {
-      "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T194212Z-819309fd3122-7d6a9641/history-artifact-read-v1/13587604654/history-native/long-history/confirmer/native.sqlite",
+      "path": "/redacted/host-path-00012878",
       "role": "confirmer",
       "bytes": 181727232,
       "sha256_before": "fa08db4202ae90da9eeb976bb7f06ad739e1cb4f6dfd1b1efcae01505f5e5075",
@@ -46,7 +46,7 @@
       }
     },
     {
-      "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T194212Z-819309fd3122-7d6a9641/history-artifact-read-v1/13587604654/history-native/long-history/validator/native.sqlite",
+      "path": "/redacted/host-path-00012880",
       "role": "validator",
       "bytes": 220721152,
       "sha256_before": "e4f2ec188401fc55678b1c36262d00a90d67b0964b20d3d20305e7d05301c1bd",
@@ -80,7 +80,7 @@
   ],
   "errors": [],
   "native_log": {
-    "path": "/home/qian-qi/throughput-final-ci-observation-20261107/20261107T194212Z-819309fd3122-7d6a9641/history-artifact-read-v1/13587604654/history-native/history.log",
+    "path": "/redacted/host-path-00012877",
     "bytes": 11272,
     "sha256": "6d5070364e36969bc08a97f6148c64020ae1c5a0071f9590f7c621a77cdec8d8"
   },

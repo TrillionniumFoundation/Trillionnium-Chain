@@ -13,7 +13,7 @@
         951,
         951
       ],
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/final-native-validation-20261107/diagnostics/819309-full-large-parent-v1/large-state-growth.log",
+      "path": "/redacted/host-path-00006319",
       "selector": "store::continuity_tests::actual_65536_key_native_chain_rejects_growth_keeps_nonce_and_reopens",
       "sha256": "46f56fb1177e0ad887cc7a93c7c842731764ba099c23ae09ca94ef1ece80077e",
       "short_non_json_lines": [
@@ -34,7 +34,7 @@
         952,
         953
       ],
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/final-native-validation-20261107/diagnostics/819309-full-large-parent-v1/large-state-reclamation.log",
+      "path": "/redacted/host-path-00006320",
       "selector": "store::continuity_tests::actual_capacity_reclaimed_after_refund_admits_new_account_and_reorganizes",
       "sha256": "5dceff6fce1de80fc53bf390cb7728d994e26f3361e77e055f898a8d04c07be7",
       "short_non_json_lines": [
@@ -163,7 +163,7 @@
         959,
         965
       ],
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/final-native-validation-20261107/diagnostics/819309-full-large-parent-v1/large-parent-original.log",
+      "path": "/redacted/host-path-00006318",
       "selector": "store::detached_admission::tests::admitted_custom_genesis_over_eight_mib_keeps_original_held_schedule_and_cpu_owner",
       "sha256": "d03574f97eb45f800cbf964bc110248c8dc5568c3d318cc3a06bbcb428e47464",
       "short_non_json_lines": [
@@ -304,7 +304,7 @@
         966,
         969
       ],
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/final-native-validation-20261107/diagnostics/819309-full-large-parent-v1/large-parent-auth-supplementary.log",
+      "path": "/redacted/host-path-00006317",
       "selector": "store::detached_admission::tests::authenticated_large_parent_original_schedule_supplementary_denominator",
       "sha256": "9f956c72773dc0fc895c3bc1b1f723ea0b8fbbdf3bd6a13c784b3f8cfe28ff3f",
       "short_non_json_lines": [
@@ -322,7 +322,7 @@
   "full_package_result_pending": true,
   "job_still_running_at_capture": true,
   "original_job": "1a1b755c976-12894-a3a",
-  "original_log": "/home/qian-qi/chain-throughput-local-admin-20261107/final-native-validation-20261107/runs/819309fd312298e099642e1253b1d4ba07113e98/full-node/records/node-full.log",
+  "original_log": "/redacted/host-path-00006356",
   "original_log_prefix_bytes": 6751751,
   "original_log_prefix_sha256": "ad486cfc668f7423357b6db40849a0948a17fcbe54a790ae882e6024bff9f1f2",
   "outer_target": "lib",

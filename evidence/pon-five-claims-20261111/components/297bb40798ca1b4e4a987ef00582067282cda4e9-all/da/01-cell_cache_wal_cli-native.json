@@ -1,11 +1,11 @@
 {
   "argv": [
-    "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/cell_cache_wal_cli-c447e0fb4604698c",
+    "/redacted/host-path-00018068",
     "--nocapture",
     "--test-threads=1"
   ],
   "child_reaped": true,
-  "cwd": "/home/qian-qi/work/chain-pon-five-claims-20261111-d6cb/trillionnium/crates/trnm-data-availability",
+  "cwd": "/redacted/host-path-00017992",
   "dispatch_object": {
     "bytes": 3741584,
     "device": 2050,
@@ -20,7 +20,7 @@
   "native_observation": {
     "bytes": 3741584,
     "device": 2050,
-    "exe_link": "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/cell_cache_wal_cli-c447e0fb4604698c",
+    "exe_link": "/redacted/host-path-00018068",
     "executable_opened_monotonic_ns": 1472173481916471,
     "hash_finished_monotonic_ns": 1472173494796679,
     "inode": 52884521,
@@ -40,12 +40,12 @@
   "status": "command_succeeded",
   "stderr": {
     "bytes": 0,
-    "path": "/home/qian-qi/work/pon-five-claims-component-artifacts-d6cb/297bb40798ca1b4e4a987ef00582067282cda4e9-all/da/01-cell_cache_wal_cli-native.stderr.log",
+    "path": "/redacted/host-path-00029232",
     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "stdout": {
     "bytes": 212,
-    "path": "/home/qian-qi/work/pon-five-claims-component-artifacts-d6cb/297bb40798ca1b4e4a987ef00582067282cda4e9-all/da/01-cell_cache_wal_cli-native.stdout.log",
+    "path": "/redacted/host-path-00029233",
     "sha256": "9ac376c3b4a0d0a711274ea4a99718d969ef616fbff3dbce498c77b10e38deb4"
   }
 }

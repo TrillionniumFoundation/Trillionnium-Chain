@@ -498,9 +498,9 @@
             "scripts/ci/w1_qrom_current_ci.py",
             "named",
             "--repo-root",
-            "/home/qq/work/chain-four-qrom-composed-20261110",
+            "/redacted/host-path-00043481",
             "--out",
-            "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-implementation"
+            "/redacted/host-path-00043484"
           ],
           "exit_code": 0
         },
@@ -510,9 +510,9 @@
             "scripts/ci/w1_qrom_current_ci.py",
             "drift",
             "--repo-root",
-            "/home/qq/work/chain-four-qrom-composed-20261110",
+            "/redacted/host-path-00043481",
             "--out",
-            "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-implementation"
+            "/redacted/host-path-00043484"
           ],
           "exit_code": 0
         },
@@ -524,7 +524,7 @@
             "--roster-sha256",
             "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed",
             "--output",
-            "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-closure"
+            "/redacted/host-path-00043483"
           ],
           "exit_code": 0
         },
@@ -536,7 +536,7 @@
             "--roster-sha256",
             "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed",
             "--output",
-            "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-closure"
+            "/redacted/host-path-00043483"
           ],
           "exit_code": 0
         }
@@ -566,9 +566,9 @@
             "scripts/ci/w1_qrom_current_ci.py",
             "named",
             "--repo-root",
-            "/home/qq/work/chain-four-qrom-composed-20261110",
+            "/redacted/host-path-00043481",
             "--out",
-            "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-implementation"
+            "/redacted/host-path-00043484"
           ],
           "observed_method_counts": [
             28,
@@ -584,9 +584,9 @@
             "scripts/ci/w1_qrom_current_ci.py",
             "drift",
             "--repo-root",
-            "/home/qq/work/chain-four-qrom-composed-20261110",
+            "/redacted/host-path-00043481",
             "--out",
-            "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-implementation"
+            "/redacted/host-path-00043484"
           ],
           "observed_method_counts": []
         },
@@ -598,7 +598,7 @@
             "--roster-sha256",
             "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed",
             "--output",
-            "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-closure"
+            "/redacted/host-path-00043483"
           ],
           "observed_method_counts": [
             14,
@@ -618,7 +618,7 @@
             "--roster-sha256",
             "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed",
             "--output",
-            "/home/qq/work/chain-four-qrom-composed-20261110-checks/current-closure"
+            "/redacted/host-path-00043483"
           ],
           "observed_method_counts": []
         }

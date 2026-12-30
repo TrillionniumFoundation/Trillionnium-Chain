@@ -3,7 +3,7 @@
     "python3",
     "scripts/ci/run_credit_envelope_checks.py",
     "--output-dir",
-    "/home/qian-qi/credit-envelope-f7e62-run1/finite-math"
+    "/redacted/host-path-00010083"
   ],
   "completion": {
     "actual_w1_minimum_cost": "UNPROVED",
@@ -17,7 +17,7 @@
     "source_bytes_unchanged": true,
     "stateful_portfolio_bound": "UNPROVED"
   },
-  "cwd": "/home/qian-qi/chain-credit-envelope-20261108-f7e62",
+  "cwd": "/redacted/host-path-00003503",
   "elapsed_seconds": 0.866679,
   "exception": null,
   "exit_code": 0,

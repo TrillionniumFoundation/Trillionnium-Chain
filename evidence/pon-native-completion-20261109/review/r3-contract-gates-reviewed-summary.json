@@ -146,7 +146,7 @@
     },
     {
       "label": "cargo-version",
-      "command": "/home/qian-qi/.cargo/bin/cargo +1.95.0 --version --verbose",
+      "command": "/redacted/host-path-00000875 +1.95.0 --version --verbose",
       "exit_code": 0,
       "passed": true,
       "timed_out": false,
@@ -163,7 +163,7 @@
     },
     {
       "label": "cargo-metadata-default",
-      "command": "/home/qian-qi/.cargo/bin/cargo +1.95.0 metadata --offline --locked --manifest-path trillionnium/Cargo.toml --format-version 1",
+      "command": "/redacted/host-path-00000875 +1.95.0 metadata --offline --locked --manifest-path trillionnium/Cargo.toml --format-version 1",
       "exit_code": 0,
       "passed": true,
       "timed_out": false,
@@ -188,7 +188,7 @@
     },
     {
       "label": "cargo-metadata-all-features",
-      "command": "/home/qian-qi/.cargo/bin/cargo +1.95.0 metadata --offline --locked --manifest-path trillionnium/Cargo.toml --all-features --format-version 1",
+      "command": "/redacted/host-path-00000875 +1.95.0 metadata --offline --locked --manifest-path trillionnium/Cargo.toml --all-features --format-version 1",
       "exit_code": 0,
       "passed": true,
       "timed_out": false,
@@ -213,7 +213,7 @@
     },
     {
       "label": "cargo-test-dependency-graph",
-      "command": "/home/qian-qi/.cargo/bin/cargo +1.95.0 tree --offline --locked --manifest-path trillionnium/Cargo.toml --workspace --all-features --edges normal,build,dev",
+      "command": "/redacted/host-path-00000875 +1.95.0 tree --offline --locked --manifest-path trillionnium/Cargo.toml --workspace --all-features --edges normal,build,dev",
       "exit_code": 0,
       "passed": true,
       "timed_out": false,
@@ -230,7 +230,7 @@
     },
     {
       "label": "cargo-metadata-fuzz",
-      "command": "/home/qian-qi/.cargo/bin/cargo +1.95.0 metadata --offline --locked --manifest-path tests/fuzz/Cargo.toml --format-version 1",
+      "command": "/redacted/host-path-00000875 +1.95.0 metadata --offline --locked --manifest-path tests/fuzz/Cargo.toml --format-version 1",
       "exit_code": 0,
       "passed": true,
       "timed_out": false,

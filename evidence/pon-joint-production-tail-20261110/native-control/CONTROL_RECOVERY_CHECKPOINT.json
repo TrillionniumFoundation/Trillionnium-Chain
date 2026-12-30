@@ -62,7 +62,7 @@
     }
   ],
   "exact_retry_result": "start-recovery-01.json",
-  "expected_records_base": "/home/qian-qi/chain-joint-tail-native-20261110-8e76",
+  "expected_records_base": "/redacted/host-path-00004538",
   "host": "rog",
   "job_id": null,
   "native_execution_state": "UNKNOWN",
@@ -72,7 +72,7 @@
   "original_start_result": "start-receipt.json",
   "probability_qualification": false,
   "production_activation": false,
-  "remote_runner_path": "/home/qian-qi/work/joint-tail-native-8e76-20261110-runner.py",
+  "remote_runner_path": "/redacted/host-path-00029051",
   "remote_runner_sha256": "66f2e33da06d9e1167a5240027d6363defa79ff7e235e7763d96980c47d603b8",
   "schema": "joint-tail-rog-control-recovery-v1",
   "source_commit": "4716bade250f327b012a098418f4eece6b73fcaa",

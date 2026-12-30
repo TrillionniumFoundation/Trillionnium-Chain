@@ -47,7 +47,7 @@
         "git",
         "bundle",
         "list-heads",
-        "/home/qq/chain-verification-validation-33ceda-20261112/import-e974/candidate.bundle"
+        "/redacted/host-path-00037731"
       ],
       "elapsed_ns": 879459,
       "exit_code": 0,
@@ -61,7 +61,7 @@
       "argv": [
         "git",
         "fetch",
-        "/home/qq/chain-verification-validation-33ceda-20261112/import-e974/candidate.bundle",
+        "/redacted/host-path-00037731",
         "HEAD"
       ],
       "elapsed_ns": 93983397,
@@ -109,7 +109,7 @@
         "--expected-head",
         "e974fd617e0e2c0d1fc88584b1301a7ffb714a73",
         "--output",
-        "/home/qq/chain-verification-validation-33ceda-20261112/import-e974-continuation/physical-source.json"
+        "/redacted/host-path-00037715"
       ],
       "elapsed_ns": 5414360346,
       "exit_code": 0,

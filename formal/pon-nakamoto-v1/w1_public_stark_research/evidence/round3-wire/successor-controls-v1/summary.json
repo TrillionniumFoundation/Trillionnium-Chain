@@ -7,12 +7,12 @@
   "positive": {
     "label": "positive-successor",
     "command": [
-      "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+      "/redacted/host-path-00023887",
       "verify",
-      "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/statement.bin",
-      "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-      "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-      "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02"
+      "/redacted/host-path-00028376",
+      "/redacted/host-path-00023873",
+      "/redacted/host-path-00023872",
+      "/redacted/host-path-00028373"
     ],
     "exit_code": 0,
     "outer_wall_seconds": 1.03022357984446,
@@ -101,7 +101,7 @@
         "phase": "arith_stark_verify"
       }
     ],
-    "resource_text": "\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/statement.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02\"\n\tUser time (seconds): 4.72\n\tSystem time (seconds): 0.16\n\tPercent of CPU this job got: 475%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:01.02\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 132500\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 35066\n\tVoluntary context switches: 404\n\tInvoluntary context switches: 10\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+    "resource_text": "\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00028376 /redacted/host-path-00023873 /redacted/host-path-00023872 /redacted/host-path-00028373\"\n\tUser time (seconds): 4.72\n\tSystem time (seconds): 0.16\n\tPercent of CPU this job got: 475%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:01.02\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 132500\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 35066\n\tVoluntary context switches: 404\n\tInvoluntary context switches: 10\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
     "combined_log_sha256": "03dc4d0a8d51955af85eb1c71db99820ccfeddbba0600a9526fd4f8076c9831f"
   },
   "ordinary": [
@@ -111,26 +111,26 @@
       "observation": {
         "label": "public-extra-byte",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+          "/redacted/host-path-00023887",
           "verify",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/public-extra-byte/statement.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/public-extra-byte"
+          "/redacted/host-path-00031446",
+          "/redacted/host-path-00023873",
+          "/redacted/host-path-00023872",
+          "/redacted/host-path-00031445"
         ],
         "exit_code": 1,
         "outer_wall_seconds": 0.0032312239054590464,
         "expected_success": false,
         "matched_exit_expectation": true,
         "final": {
-          "error": "bounded file length /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/public-extra-byte/statement.bin: 377291",
+          "error": "bounded file length /redacted/host-path-00031447 377291",
           "process_wall_ms": 0.054818000000000006,
           "qualification": "HOLD_NO_GO",
           "schema": "trnm-w1-complete-public-stark-run-v1",
           "status": "REJECTED_OR_FAILED"
         },
         "phase_events": [],
-        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/public-extra-byte/statement.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/public-extra-byte\"\n\tUser time (seconds): 0.00\n\tSystem time (seconds): 0.00\n\tPercent of CPU this job got: 100%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 2508\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 113\n\tVoluntary context switches: 1\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
+        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00031446 /redacted/host-path-00023873 /redacted/host-path-00023872 /redacted/host-path-00031445\"\n\tUser time (seconds): 0.00\n\tSystem time (seconds): 0.00\n\tPercent of CPU this job got: 100%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 2508\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 113\n\tVoluntary context switches: 1\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
         "combined_log_sha256": "1ae86b1dfae8ab7a9141c8604b36d49c75d5d75d8554e5bb3954744791625668"
       }
     },
@@ -140,12 +140,12 @@
       "observation": {
         "label": "sha-proof-truncated",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+          "/redacted/host-path-00023887",
           "verify",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-proof-truncated/statement.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-proof-truncated"
+          "/redacted/host-path-00031459",
+          "/redacted/host-path-00023873",
+          "/redacted/host-path-00023872",
+          "/redacted/host-path-00031458"
         ],
         "exit_code": 1,
         "outer_wall_seconds": 0.009454000042751431,
@@ -159,7 +159,7 @@
           "status": "REJECTED_OR_FAILED"
         },
         "phase_events": [],
-        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-proof-truncated/statement.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-proof-truncated\"\n\tUser time (seconds): 0.00\n\tSystem time (seconds): 0.00\n\tPercent of CPU this job got: 87%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 7880\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 1508\n\tVoluntary context switches: 1\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
+        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00031459 /redacted/host-path-00023873 /redacted/host-path-00023872 /redacted/host-path-00031458\"\n\tUser time (seconds): 0.00\n\tSystem time (seconds): 0.00\n\tPercent of CPU this job got: 87%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 7880\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 1508\n\tVoluntary context switches: 1\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
         "combined_log_sha256": "39ff622e8adf6c5294e6d9b1fbd4f89c145ff28256d0071c5bf0eeafe1454d44"
       }
     },
@@ -169,12 +169,12 @@
       "observation": {
         "label": "sha-proof-trailing-byte",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+          "/redacted/host-path-00023887",
           "verify",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-proof-trailing-byte/statement.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-proof-trailing-byte"
+          "/redacted/host-path-00031457",
+          "/redacted/host-path-00023873",
+          "/redacted/host-path-00023872",
+          "/redacted/host-path-00031456"
         ],
         "exit_code": 1,
         "outer_wall_seconds": 0.00926852598786354,
@@ -188,7 +188,7 @@
           "status": "REJECTED_OR_FAILED"
         },
         "phase_events": [],
-        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-proof-trailing-byte/statement.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-proof-trailing-byte\"\n\tUser time (seconds): 0.00\n\tSystem time (seconds): 0.00\n\tPercent of CPU this job got: 100%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 7808\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 1507\n\tVoluntary context switches: 1\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
+        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00031457 /redacted/host-path-00023873 /redacted/host-path-00023872 /redacted/host-path-00031456\"\n\tUser time (seconds): 0.00\n\tSystem time (seconds): 0.00\n\tPercent of CPU this job got: 100%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 7808\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 1507\n\tVoluntary context switches: 1\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
         "combined_log_sha256": "e5610d7d17cb7f09d2c8b93d909f2022510128f0302e94bc14f51eed1d2fed3e"
       }
     },
@@ -198,12 +198,12 @@
       "observation": {
         "label": "sha-commitment-changed",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+          "/redacted/host-path-00023887",
           "verify",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-commitment-changed/statement.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-commitment-changed"
+          "/redacted/host-path-00031449",
+          "/redacted/host-path-00023873",
+          "/redacted/host-path-00023872",
+          "/redacted/host-path-00031448"
         ],
         "exit_code": 1,
         "outer_wall_seconds": 0.15947359893471003,
@@ -234,7 +234,7 @@
             "phase": "sha_stark_verify"
           }
         ],
-        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-commitment-changed/statement.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-commitment-changed\"\n\tUser time (seconds): 0.39\n\tSystem time (seconds): 0.04\n\tPercent of CPU this job got: 285%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.15\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 39156\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 11939\n\tVoluntary context switches: 136\n\tInvoluntary context switches: 1\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
+        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00031449 /redacted/host-path-00023873 /redacted/host-path-00023872 /redacted/host-path-00031448\"\n\tUser time (seconds): 0.39\n\tSystem time (seconds): 0.04\n\tPercent of CPU this job got: 285%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.15\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 39156\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 11939\n\tVoluntary context switches: 136\n\tInvoluntary context switches: 1\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
         "combined_log_sha256": "6182bc033349b5f9fc1f5af38d170de376d4b28bdd021da42a63073656029a5c"
       }
     },
@@ -244,12 +244,12 @@
       "observation": {
         "label": "arith-commitment-changed",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+          "/redacted/host-path-00023887",
           "verify",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-commitment-changed/statement.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-commitment-changed"
+          "/redacted/host-path-00031432",
+          "/redacted/host-path-00023873",
+          "/redacted/host-path-00023872",
+          "/redacted/host-path-00031431"
         ],
         "exit_code": 1,
         "outer_wall_seconds": 0.9387619451154023,
@@ -288,7 +288,7 @@
             "phase": "arith_stark_verify"
           }
         ],
-        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-commitment-changed/statement.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-commitment-changed\"\n\tUser time (seconds): 4.68\n\tSystem time (seconds): 0.15\n\tPercent of CPU this job got: 516%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.93\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 132168\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 35084\n\tVoluntary context switches: 378\n\tInvoluntary context switches: 13\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
+        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00031432 /redacted/host-path-00023873 /redacted/host-path-00023872 /redacted/host-path-00031431\"\n\tUser time (seconds): 4.68\n\tSystem time (seconds): 0.15\n\tPercent of CPU this job got: 516%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.93\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 132168\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 35084\n\tVoluntary context switches: 378\n\tInvoluntary context switches: 13\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
         "combined_log_sha256": "c94c724a17bf0687ac4dd0ea575d61317a6ab8d2789d54a831467acddd3a885c"
       }
     },
@@ -298,12 +298,12 @@
       "observation": {
         "label": "last-C-changed",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+          "/redacted/host-path-00023887",
           "verify",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/last-C-changed/statement.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/last-C-changed"
+          "/redacted/host-path-00031442",
+          "/redacted/host-path-00023873",
+          "/redacted/host-path-00023872",
+          "/redacted/host-path-00031441"
         ],
         "exit_code": 1,
         "outer_wall_seconds": 0.929733491037041,
@@ -342,7 +342,7 @@
             "phase": "arith_stark_verify"
           }
         ],
-        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/last-C-changed/statement.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/last-C-changed\"\n\tUser time (seconds): 4.57\n\tSystem time (seconds): 0.15\n\tPercent of CPU this job got: 509%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.92\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 131744\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 35052\n\tVoluntary context switches: 375\n\tInvoluntary context switches: 11\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
+        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00031442 /redacted/host-path-00023873 /redacted/host-path-00023872 /redacted/host-path-00031441\"\n\tUser time (seconds): 4.57\n\tSystem time (seconds): 0.15\n\tPercent of CPU this job got: 509%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.92\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 131744\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 35052\n\tVoluntary context switches: 375\n\tInvoluntary context switches: 11\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
         "combined_log_sha256": "55f7a5dc268346f492b2770e48e79b6697337a10248ef5e605e5bf92602bf11e"
       }
     },
@@ -352,12 +352,12 @@
       "observation": {
         "label": "last-prefix-changed",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+          "/redacted/host-path-00023887",
           "verify",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/last-prefix-changed/statement.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/last-prefix-changed"
+          "/redacted/host-path-00031444",
+          "/redacted/host-path-00023873",
+          "/redacted/host-path-00023872",
+          "/redacted/host-path-00031443"
         ],
         "exit_code": 1,
         "outer_wall_seconds": 0.14969328208826482,
@@ -388,7 +388,7 @@
             "phase": "sha_stark_verify"
           }
         ],
-        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/last-prefix-changed/statement.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/last-prefix-changed\"\n\tUser time (seconds): 0.41\n\tSystem time (seconds): 0.04\n\tPercent of CPU this job got: 310%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.14\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 40284\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 11931\n\tVoluntary context switches: 177\n\tInvoluntary context switches: 1\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
+        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00031444 /redacted/host-path-00023873 /redacted/host-path-00023872 /redacted/host-path-00031443\"\n\tUser time (seconds): 0.41\n\tSystem time (seconds): 0.04\n\tPercent of CPU this job got: 310%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.14\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 40284\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 11931\n\tVoluntary context switches: 177\n\tInvoluntary context switches: 1\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
         "combined_log_sha256": "a46fea326b4b9b3b73796c708d97344267a7dcfab39ac98a55a5db0a4544798a"
       }
     },
@@ -398,12 +398,12 @@
       "observation": {
         "label": "last-AB-intermediate-changed",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+          "/redacted/host-path-00023887",
           "verify",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/last-AB-intermediate-changed/statement.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/last-AB-intermediate-changed"
+          "/redacted/host-path-00031440",
+          "/redacted/host-path-00023873",
+          "/redacted/host-path-00023872",
+          "/redacted/host-path-00031439"
         ],
         "exit_code": 1,
         "outer_wall_seconds": 0.8977581721264869,
@@ -442,7 +442,7 @@
             "phase": "arith_stark_verify"
           }
         ],
-        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/last-AB-intermediate-changed/statement.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/last-AB-intermediate-changed\"\n\tUser time (seconds): 4.57\n\tSystem time (seconds): 0.14\n\tPercent of CPU this job got: 527%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.89\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 132136\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 35066\n\tVoluntary context switches: 373\n\tInvoluntary context switches: 37\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
+        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00031440 /redacted/host-path-00023873 /redacted/host-path-00023872 /redacted/host-path-00031439\"\n\tUser time (seconds): 4.57\n\tSystem time (seconds): 0.14\n\tPercent of CPU this job got: 527%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.89\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 132136\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 35066\n\tVoluntary context switches: 373\n\tInvoluntary context switches: 37\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
         "combined_log_sha256": "5f9551568a425103c1f9e618153ec927176217ed1eafa4f50b6381ba7807d634"
       }
     },
@@ -452,12 +452,12 @@
       "observation": {
         "label": "unused-noise-tail-changed",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+          "/redacted/host-path-00023887",
           "verify",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/unused-noise-tail-changed/statement.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/unused-noise-tail-changed"
+          "/redacted/host-path-00031461",
+          "/redacted/host-path-00023873",
+          "/redacted/host-path-00023872",
+          "/redacted/host-path-00031460"
         ],
         "exit_code": 1,
         "outer_wall_seconds": 0.15660165785811841,
@@ -488,7 +488,7 @@
             "phase": "sha_stark_verify"
           }
         ],
-        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/unused-noise-tail-changed/statement.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/unused-noise-tail-changed\"\n\tUser time (seconds): 0.39\n\tSystem time (seconds): 0.05\n\tPercent of CPU this job got: 294%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.15\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 38960\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 11931\n\tVoluntary context switches: 151\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
+        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00031461 /redacted/host-path-00023873 /redacted/host-path-00023872 /redacted/host-path-00031460\"\n\tUser time (seconds): 0.39\n\tSystem time (seconds): 0.05\n\tPercent of CPU this job got: 294%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.15\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 38960\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 11931\n\tVoluntary context switches: 151\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
         "combined_log_sha256": "cabf135ff4b66918ace7460e038263167f1baf8eb71a377ca45537bd9c0eefd5"
       }
     },
@@ -498,12 +498,12 @@
       "observation": {
         "label": "wrong-independent-artifacts",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+          "/redacted/host-path-00023887",
           "verify",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/wrong-independent-artifacts/statement.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/wrong-independent-artifacts/expected-artifacts.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/wrong-independent-artifacts"
+          "/redacted/host-path-00031464",
+          "/redacted/host-path-00023873",
+          "/redacted/host-path-00031463",
+          "/redacted/host-path-00031462"
         ],
         "exit_code": 1,
         "outer_wall_seconds": 0.1584384141024202,
@@ -534,7 +534,7 @@
             "phase": "sha_stark_verify"
           }
         ],
-        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/wrong-independent-artifacts/statement.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/wrong-independent-artifacts/expected-artifacts.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/wrong-independent-artifacts\"\n\tUser time (seconds): 0.38\n\tSystem time (seconds): 0.05\n\tPercent of CPU this job got: 278%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.15\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 38840\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 11932\n\tVoluntary context switches: 158\n\tInvoluntary context switches: 1\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
+        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00031464 /redacted/host-path-00023873 /redacted/host-path-00031463 /redacted/host-path-00031462\"\n\tUser time (seconds): 0.38\n\tSystem time (seconds): 0.05\n\tPercent of CPU this job got: 278%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.15\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 38840\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 11932\n\tVoluntary context switches: 158\n\tInvoluntary context switches: 1\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
         "combined_log_sha256": "4ca4ca71ebb08d2835f5f15a2ded7d7e7d0adbc401dd2f60c49ae4fe5cd305a8"
       }
     },
@@ -544,12 +544,12 @@
       "observation": {
         "label": "wrong-independent-header",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+          "/redacted/host-path-00023887",
           "verify",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/wrong-independent-header/statement.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/wrong-independent-header/expected-header.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/wrong-independent-header"
+          "/redacted/host-path-00031467",
+          "/redacted/host-path-00031466",
+          "/redacted/host-path-00023872",
+          "/redacted/host-path-00031465"
         ],
         "exit_code": 1,
         "outer_wall_seconds": 0.024449337041005492,
@@ -568,7 +568,7 @@
             "phase": "bounded_read_decode_and_proof_shape"
           }
         ],
-        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/wrong-independent-header/statement.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/wrong-independent-header/expected-header.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/wrong-independent-header\"\n\tUser time (seconds): 0.01\n\tSystem time (seconds): 0.00\n\tPercent of CPU this job got: 95%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.02\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 12968\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 2757\n\tVoluntary context switches: 1\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
+        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00031467 /redacted/host-path-00031466 /redacted/host-path-00023872 /redacted/host-path-00031465\"\n\tUser time (seconds): 0.01\n\tSystem time (seconds): 0.00\n\tPercent of CPU this job got: 95%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.02\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 12968\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 2757\n\tVoluntary context switches: 1\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
         "combined_log_sha256": "d0853218e7b0beb2e9ad62ce9f431c6cea2f45de31e064dde0fc041930bab876"
       }
     }
@@ -580,10 +580,10 @@
       "mutation": {
         "label": "mutate-sha-last-fold-query-value",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/mutate_last_query",
+          "/redacted/host-path-00023885",
           "last-fold-query-value",
-          "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/sha.proof.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-last-fold-query-value/sha.proof.bin"
+          "/redacted/host-path-00028375",
+          "/redacted/host-path-00031454"
         ],
         "exit_code": 0,
         "outer_wall_seconds": 0.3343151481822133,
@@ -594,7 +594,7 @@
           "component": "sha",
           "cost_scope": "one controlled path only; last nonempty multiproof round is not a global worst-case rejection bound",
           "degree_bits": 13,
-          "input": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/sha.proof.bin",
+          "input": "/redacted/host-path-00028375",
           "mode": "last-fold-query-value",
           "mutation": {
             "control_scope": "last fold of the last query; the verifier walks all query fold chains and final-polynomial checks before commit-phase MMCS authentication; actual rejection subtype must be observed",
@@ -605,7 +605,7 @@
             "sibling_value_index_zero_based": 0,
             "typed_path": "opening_proof.commit_phase_openings[12].sibling_values[63][0]"
           },
-          "output": "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-last-fold-query-value/sha.proof.bin",
+          "output": "/redacted/host-path-00031454",
           "proof_bytes_after": 4356101,
           "proof_bytes_before": 4356101,
           "proof_sha256_after": "762ed0feb2cfb4cdcda708d15588d5ccd718f0d58318b385d4c77658b4629a9f",
@@ -620,18 +620,18 @@
           "verification_pending": true
         },
         "phase_events": [],
-        "resource_text": "\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/mutate_last_query last-fold-query-value /home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/sha.proof.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-last-fold-query-value/sha.proof.bin\"\n\tUser time (seconds): 0.09\n\tSystem time (seconds): 0.01\n\tPercent of CPU this job got: 33%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.33\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 19136\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 5544\n\tVoluntary context switches: 5\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 8512\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+        "resource_text": "\tCommand being timed: \"/redacted/host-path-00023885 last-fold-query-value /redacted/host-path-00028375 /redacted/host-path-00031454\"\n\tUser time (seconds): 0.09\n\tSystem time (seconds): 0.01\n\tPercent of CPU this job got: 33%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.33\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 19136\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 5544\n\tVoluntary context switches: 5\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 8512\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
         "combined_log_sha256": "09efe79369520156bf3b416f36344be93754a5978c651d951886ef5c78639811"
       },
       "observation": {
         "label": "sha-last-fold-query-value",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+          "/redacted/host-path-00023887",
           "verify",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-last-fold-query-value/statement.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-last-fold-query-value"
+          "/redacted/host-path-00031455",
+          "/redacted/host-path-00023873",
+          "/redacted/host-path-00023872",
+          "/redacted/host-path-00031453"
         ],
         "exit_code": 1,
         "outer_wall_seconds": 0.3456746540032327,
@@ -662,7 +662,7 @@
             "phase": "sha_stark_verify"
           }
         ],
-        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-last-fold-query-value/statement.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-last-fold-query-value\"\n\tUser time (seconds): 0.61\n\tSystem time (seconds): 0.05\n\tPercent of CPU this job got: 193%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.34\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 39972\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 11940\n\tVoluntary context switches: 134\n\tInvoluntary context switches: 71\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
+        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00031455 /redacted/host-path-00023873 /redacted/host-path-00023872 /redacted/host-path-00031453\"\n\tUser time (seconds): 0.61\n\tSystem time (seconds): 0.05\n\tPercent of CPU this job got: 193%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.34\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 39972\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 11940\n\tVoluntary context switches: 134\n\tInvoluntary context switches: 71\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
         "combined_log_sha256": "8e2f96770572786f8161b715fa3370843d6bcde885c3a56be6bf9d3077438f43"
       }
     },
@@ -672,10 +672,10 @@
       "mutation": {
         "label": "mutate-sha-last-fold-auth-sibling",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/mutate_last_query",
+          "/redacted/host-path-00023885",
           "last-fold-auth-sibling",
-          "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/sha.proof.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-last-fold-auth-sibling/sha.proof.bin"
+          "/redacted/host-path-00028375",
+          "/redacted/host-path-00031451"
         ],
         "exit_code": 0,
         "outer_wall_seconds": 0.12555789295583963,
@@ -686,7 +686,7 @@
           "component": "sha",
           "cost_scope": "one controlled path only; last nonempty multiproof round is not a global worst-case rejection bound",
           "degree_bits": 13,
-          "input": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/sha.proof.bin",
+          "input": "/redacted/host-path-00028375",
           "mode": "last-fold-auth-sibling",
           "mutation": {
             "control_scope": "last round with external authentication digests, last shared digest, last field element; this is a shared multiproof frontier, not an independent path for the last query",
@@ -713,7 +713,7 @@
             "sibling_hash_index_zero_based": 3,
             "typed_path": "opening_proof.commit_phase_openings[9].opening_proof.sibling_hashes[3][3]"
           },
-          "output": "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-last-fold-auth-sibling/sha.proof.bin",
+          "output": "/redacted/host-path-00031451",
           "proof_bytes_after": 4356101,
           "proof_bytes_before": 4356101,
           "proof_sha256_after": "aefadf10d1bc8da1cedde4bb84301f076aa511802716b91af252fcb76418a136",
@@ -728,18 +728,18 @@
           "verification_pending": true
         },
         "phase_events": [],
-        "resource_text": "\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/mutate_last_query last-fold-auth-sibling /home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/sha.proof.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-last-fold-auth-sibling/sha.proof.bin\"\n\tUser time (seconds): 0.08\n\tSystem time (seconds): 0.02\n\tPercent of CPU this job got: 86%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.12\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 19116\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 5542\n\tVoluntary context switches: 5\n\tInvoluntary context switches: 20\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 8512\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+        "resource_text": "\tCommand being timed: \"/redacted/host-path-00023885 last-fold-auth-sibling /redacted/host-path-00028375 /redacted/host-path-00031451\"\n\tUser time (seconds): 0.08\n\tSystem time (seconds): 0.02\n\tPercent of CPU this job got: 86%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.12\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 19116\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 5542\n\tVoluntary context switches: 5\n\tInvoluntary context switches: 20\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 8512\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
         "combined_log_sha256": "813a4c4dfc1d4763789fc5fd7c111185d17ed6a191fbabdd56d48632fb3204d5"
       },
       "observation": {
         "label": "sha-last-fold-auth-sibling",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+          "/redacted/host-path-00023887",
           "verify",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-last-fold-auth-sibling/statement.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-last-fold-auth-sibling"
+          "/redacted/host-path-00031452",
+          "/redacted/host-path-00023873",
+          "/redacted/host-path-00023872",
+          "/redacted/host-path-00031450"
         ],
         "exit_code": 1,
         "outer_wall_seconds": 0.3801151290535927,
@@ -770,7 +770,7 @@
             "phase": "sha_stark_verify"
           }
         ],
-        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-last-fold-auth-sibling/statement.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/sha-last-fold-auth-sibling\"\n\tUser time (seconds): 0.65\n\tSystem time (seconds): 0.06\n\tPercent of CPU this job got: 190%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.37\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 40300\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 11933\n\tVoluntary context switches: 219\n\tInvoluntary context switches: 25\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
+        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00031452 /redacted/host-path-00023873 /redacted/host-path-00023872 /redacted/host-path-00031450\"\n\tUser time (seconds): 0.65\n\tSystem time (seconds): 0.06\n\tPercent of CPU this job got: 190%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.37\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 40300\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 11933\n\tVoluntary context switches: 219\n\tInvoluntary context switches: 25\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
         "combined_log_sha256": "1bce0f9487105154bebfe6662e14fbcd608e8ccb58d4c205b0ce42ed28721194"
       }
     },
@@ -780,10 +780,10 @@
       "mutation": {
         "label": "mutate-arith-last-fold-query-value",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/mutate_last_query",
+          "/redacted/host-path-00023885",
           "last-fold-query-value",
-          "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/arith.proof.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-last-fold-query-value/arith.proof.bin"
+          "/redacted/host-path-00028374",
+          "/redacted/host-path-00031437"
         ],
         "exit_code": 0,
         "outer_wall_seconds": 0.023049751995131373,
@@ -794,7 +794,7 @@
           "component": "arithmetic",
           "cost_scope": "one controlled path only; last nonempty multiproof round is not a global worst-case rejection bound",
           "degree_bits": 17,
-          "input": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/arith.proof.bin",
+          "input": "/redacted/host-path-00028374",
           "mode": "last-fold-query-value",
           "mutation": {
             "control_scope": "last fold of the last query; the verifier walks all query fold chains and final-polynomial checks before commit-phase MMCS authentication; actual rejection subtype must be observed",
@@ -805,7 +805,7 @@
             "sibling_value_index_zero_based": 0,
             "typed_path": "opening_proof.commit_phase_openings[16].sibling_values[63][0]"
           },
-          "output": "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-last-fold-query-value/arith.proof.bin",
+          "output": "/redacted/host-path-00031437",
           "proof_bytes_after": 530885,
           "proof_bytes_before": 530885,
           "proof_sha256_after": "fdd8d324ed68caec5495376b9007c2177d7e85e968e28267367ad7049fe5d8ac",
@@ -820,18 +820,18 @@
           "verification_pending": true
         },
         "phase_events": [],
-        "resource_text": "\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/mutate_last_query last-fold-query-value /home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/arith.proof.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-last-fold-query-value/arith.proof.bin\"\n\tUser time (seconds): 0.01\n\tSystem time (seconds): 0.00\n\tPercent of CPU this job got: 70%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.02\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 3960\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 757\n\tVoluntary context switches: 3\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 1040\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+        "resource_text": "\tCommand being timed: \"/redacted/host-path-00023885 last-fold-query-value /redacted/host-path-00028374 /redacted/host-path-00031437\"\n\tUser time (seconds): 0.01\n\tSystem time (seconds): 0.00\n\tPercent of CPU this job got: 70%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.02\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 3960\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 757\n\tVoluntary context switches: 3\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 1040\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
         "combined_log_sha256": "9af49f370234b595bbcd4ae3573f8ec934db92e1dd9d0ab68c41b4fb72326d76"
       },
       "observation": {
         "label": "arith-last-fold-query-value",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+          "/redacted/host-path-00023887",
           "verify",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-last-fold-query-value/statement.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-last-fold-query-value"
+          "/redacted/host-path-00031438",
+          "/redacted/host-path-00023873",
+          "/redacted/host-path-00023872",
+          "/redacted/host-path-00031436"
         ],
         "exit_code": 1,
         "outer_wall_seconds": 0.9636550308205187,
@@ -870,7 +870,7 @@
             "phase": "arith_stark_verify"
           }
         ],
-        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-last-fold-query-value/statement.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-last-fold-query-value\"\n\tUser time (seconds): 4.62\n\tSystem time (seconds): 0.13\n\tPercent of CPU this job got: 494%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.96\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 132900\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 35074\n\tVoluntary context switches: 386\n\tInvoluntary context switches: 7\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
+        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00031438 /redacted/host-path-00023873 /redacted/host-path-00023872 /redacted/host-path-00031436\"\n\tUser time (seconds): 4.62\n\tSystem time (seconds): 0.13\n\tPercent of CPU this job got: 494%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.96\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 132900\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 35074\n\tVoluntary context switches: 386\n\tInvoluntary context switches: 7\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
         "combined_log_sha256": "e586a5f27a7f752e800e7d78641e52029d5a4c76dbd5db80b0c63e123d30b146"
       }
     },
@@ -880,10 +880,10 @@
       "mutation": {
         "label": "mutate-arith-last-fold-auth-sibling",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/mutate_last_query",
+          "/redacted/host-path-00023885",
           "last-fold-auth-sibling",
-          "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/arith.proof.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-last-fold-auth-sibling/arith.proof.bin"
+          "/redacted/host-path-00028374",
+          "/redacted/host-path-00031434"
         ],
         "exit_code": 0,
         "outer_wall_seconds": 0.032521278131753206,
@@ -894,7 +894,7 @@
           "component": "arithmetic",
           "cost_scope": "one controlled path only; last nonempty multiproof round is not a global worst-case rejection bound",
           "degree_bits": 17,
-          "input": "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/arith.proof.bin",
+          "input": "/redacted/host-path-00028374",
           "mode": "last-fold-auth-sibling",
           "mutation": {
             "control_scope": "last round with external authentication digests, last shared digest, last field element; this is a shared multiproof frontier, not an independent path for the last query",
@@ -925,7 +925,7 @@
             "sibling_hash_index_zero_based": 1,
             "typed_path": "opening_proof.commit_phase_openings[13].opening_proof.sibling_hashes[1][3]"
           },
-          "output": "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-last-fold-auth-sibling/arith.proof.bin",
+          "output": "/redacted/host-path-00031434",
           "proof_bytes_after": 530885,
           "proof_bytes_before": 530885,
           "proof_sha256_after": "028d242b194f2fcb91d3a30c5970954966975c3e96e3fc44e29c02a4459544d7",
@@ -940,18 +940,18 @@
           "verification_pending": true
         },
         "phase_events": [],
-        "resource_text": "\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/mutate_last_query last-fold-auth-sibling /home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02/arith.proof.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-last-fold-auth-sibling/arith.proof.bin\"\n\tUser time (seconds): 0.00\n\tSystem time (seconds): 0.00\n\tPercent of CPU this job got: 40%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.03\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 4004\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 758\n\tVoluntary context switches: 3\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 1040\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+        "resource_text": "\tCommand being timed: \"/redacted/host-path-00023885 last-fold-auth-sibling /redacted/host-path-00028374 /redacted/host-path-00031434\"\n\tUser time (seconds): 0.00\n\tSystem time (seconds): 0.00\n\tPercent of CPU this job got: 40%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.03\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 4004\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 758\n\tVoluntary context switches: 3\n\tInvoluntary context switches: 0\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 1040\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
         "combined_log_sha256": "6464a8c5c1761f6af96b206d4b69e5609fc5ca16618b254a7b15d63423397c75"
       },
       "observation": {
         "label": "arith-last-fold-auth-sibling",
         "command": [
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+          "/redacted/host-path-00023887",
           "verify",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-last-fold-auth-sibling/statement.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin",
-          "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin",
-          "/home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-last-fold-auth-sibling"
+          "/redacted/host-path-00031435",
+          "/redacted/host-path-00023873",
+          "/redacted/host-path-00023872",
+          "/redacted/host-path-00031433"
         ],
         "exit_code": 1,
         "outer_wall_seconds": 0.9662897060625255,
@@ -990,7 +990,7 @@
             "phase": "arith_stark_verify"
           }
         ],
-        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research verify /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-last-fold-auth-sibling/statement.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.expected-header.bin /home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained.artifacts.bin /home/qian-qi/work/w1-r3-evidence-f16ac5/successor-controls-v1/arith-last-fold-auth-sibling\"\n\tUser time (seconds): 4.59\n\tSystem time (seconds): 0.14\n\tPercent of CPU this job got: 491%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.96\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 132516\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 35073\n\tVoluntary context switches: 367\n\tInvoluntary context switches: 39\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
+        "resource_text": "Command exited with non-zero status 1\n\tCommand being timed: \"/redacted/host-path-00023887 verify /redacted/host-path-00031435 /redacted/host-path-00023873 /redacted/host-path-00023872 /redacted/host-path-00031433\"\n\tUser time (seconds): 4.59\n\tSystem time (seconds): 0.14\n\tPercent of CPU this job got: 491%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:00.96\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 132516\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 35073\n\tVoluntary context switches: 367\n\tInvoluntary context switches: 39\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 0\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1\n",
         "combined_log_sha256": "2749f6a4b0b64b17677656f1e44c54c7121a0df8220af1ce5b8821c97bfa7328"
       }
     }

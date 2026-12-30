@@ -30,10 +30,10 @@
   "observations": [
     {
       "command": [
-        "/home/qq/work/chain-sqlite-advisory-20261110-checks/tools/deny-0.20.2/bin/cargo-deny",
+        "/redacted/host-path-00044142",
         "--version"
       ],
-      "cwd": "/home/qq/work/chain-sqlite-advisory-20261110",
+      "cwd": "/redacted/host-path-00044117",
       "elapsed_ns": 3050404975,
       "executed": true,
       "exit_code": 0,
@@ -53,7 +53,7 @@
         "--manifest-path",
         "trillionnium/Cargo.toml"
       ],
-      "cwd": "/home/qq/work/chain-sqlite-advisory-20261110",
+      "cwd": "/redacted/host-path-00044117",
       "elapsed_ns": 3108317228,
       "executed": true,
       "exit_code": 0,
@@ -73,7 +73,7 @@
         "--manifest-path",
         "tests/fuzz/Cargo.toml"
       ],
-      "cwd": "/home/qq/work/chain-sqlite-advisory-20261110",
+      "cwd": "/redacted/host-path-00044117",
       "elapsed_ns": 3072417675,
       "executed": true,
       "exit_code": 0,
@@ -87,7 +87,7 @@
     },
     {
       "command": [
-        "/home/qq/work/chain-sqlite-advisory-20261110-checks/tools/deny-0.20.2/bin/cargo-deny",
+        "/redacted/host-path-00044142",
         "--manifest-path",
         "trillionnium/Cargo.toml",
         "--config",
@@ -96,7 +96,7 @@
         "fetch",
         "db"
       ],
-      "cwd": "/home/qq/work/chain-sqlite-advisory-20261110",
+      "cwd": "/redacted/host-path-00044117",
       "elapsed_ns": 7173400097,
       "executed": true,
       "exit_code": 0,
@@ -112,13 +112,13 @@
       "command": [
         "git",
         "-C",
-        "/home/qq/work/chain-sqlite-advisory-20261110-checks/cargo-policy-home/advisory-dbs/advisory-db-3157b0e258782691",
+        "/redacted/host-path-00044118",
         "archive",
         "--format=tar.gz",
-        "--output=/home/qq/work/chain-sqlite-advisory-20261110-checks/route-frozen-0832/original-policy/supply-chain/advisories-0-28d73fc95e5972af3403225a217def57dcaba3c4.tar.gz",
+        "--output=/redacted/host-path-00044134",
         "28d73fc95e5972af3403225a217def57dcaba3c4"
       ],
-      "cwd": "/home/qq/work/chain-sqlite-advisory-20261110",
+      "cwd": "/redacted/host-path-00044117",
       "elapsed_ns": 3076569032,
       "executed": true,
       "exit_code": 0,
@@ -132,7 +132,7 @@
     },
     {
       "command": [
-        "/home/qq/work/chain-sqlite-advisory-20261110-checks/tools/deny-0.20.2/bin/cargo-deny",
+        "/redacted/host-path-00044142",
         "--manifest-path",
         "trillionnium/Cargo.toml",
         "--config",
@@ -147,7 +147,7 @@
         "bans",
         "sources"
       ],
-      "cwd": "/home/qq/work/chain-sqlite-advisory-20261110",
+      "cwd": "/redacted/host-path-00044117",
       "elapsed_ns": 3205136067,
       "executed": true,
       "exit_code": 0,
@@ -161,7 +161,7 @@
     },
     {
       "command": [
-        "/home/qq/work/chain-sqlite-advisory-20261110-checks/tools/deny-0.20.2/bin/cargo-deny",
+        "/redacted/host-path-00044142",
         "--manifest-path",
         "tests/fuzz/Cargo.toml",
         "--config",
@@ -176,7 +176,7 @@
         "bans",
         "sources"
       ],
-      "cwd": "/home/qq/work/chain-sqlite-advisory-20261110",
+      "cwd": "/redacted/host-path-00044117",
       "elapsed_ns": 3182932727,
       "executed": true,
       "exit_code": 0,

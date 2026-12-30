@@ -17,7 +17,7 @@
       "--expected-head",
       "ca3c4f88afc70399000b18fc7d68cfa62e57fb2f",
       "--output",
-      "/home/qian-qi/work/chain-pq-authority-20261108-9d315/validation/inventory-source-01/verified-source-before.json"
+      "/redacted/host-path-00022474"
     ],
     "label": "source-guard-before",
     "reader": "source"
@@ -34,7 +34,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "/redacted/host-path-00002242",
       "-Vv"
     ],
     "label": "rustc-version",
@@ -42,7 +42,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "-V"
     ],
     "label": "cargo-version",
@@ -50,7 +50,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-runtime/trnm-pq-provider-3.5.9.DYf2qEaX/install/bin/openssl",
+      "/redacted/host-path-00031575",
       "version"
     ],
     "label": "openssl-version",
@@ -58,7 +58,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "metadata",
       "--locked",
       "--offline",
@@ -72,7 +72,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "metadata",
       "--locked",
       "--offline",
@@ -87,7 +87,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "metadata",
       "--locked",
       "--offline",
@@ -101,7 +101,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "fmt",
       "--manifest-path",
       "trillionnium/Cargo.toml",
@@ -114,7 +114,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "check",
       "--locked",
       "--offline",
@@ -129,7 +129,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "test",
       "--locked",
       "--offline",
@@ -149,7 +149,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "test",
       "--locked",
       "--offline",
@@ -177,7 +177,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "test",
       "--locked",
       "--offline",
@@ -207,7 +207,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "test",
       "--locked",
       "--offline",
@@ -227,7 +227,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "clippy",
       "--locked",
       "--offline",
@@ -434,7 +434,7 @@
       "--expected-head",
       "ca3c4f88afc70399000b18fc7d68cfa62e57fb2f",
       "--output",
-      "/home/qian-qi/work/chain-pq-authority-20261108-9d315/validation/inventory-source-01/verified-source-after.json"
+      "/redacted/host-path-00022473"
     ],
     "label": "source-guard-after",
     "reader": "source"

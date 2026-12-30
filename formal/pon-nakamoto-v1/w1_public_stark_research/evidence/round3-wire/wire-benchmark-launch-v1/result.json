@@ -2,19 +2,19 @@
   "argv": [
     "/usr/bin/python3",
     "-B",
-    "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/run_wire_admission_campaign.py",
+    "/redacted/host-path-00023876",
     "--candidate",
-    "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+    "/redacted/host-path-00023887",
     "--baseline",
-    "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/w1-full-public-stark-research",
+    "/redacted/host-path-00028377",
     "--mutator",
-    "/home/qian-qi/work/chain-w1-bounded-verifier-20261108-f16ac5/formal/pon-nakamoto-v1/w1_public_stark_research/target/release/examples/mutate_structure",
+    "/redacted/host-path-00023886",
     "--proofs",
-    "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/results/retained-native-02",
+    "/redacted/host-path-00028373",
     "--fixture-stem",
-    "/home/qian-qi/work/chain-w1-stark-selected-20261107-89f4dd/formal/pon-nakamoto-v1/w1_public_stark_research/fixtures/retained",
+    "/redacted/host-path-00028370",
     "--output",
-    "/home/qian-qi/work/w1-r3-evidence-f16ac5/wire-benchmark-v1"
+    "/redacted/host-path-00031468"
   ],
   "exit_code": 0,
   "wall_seconds": 31.66074626077898

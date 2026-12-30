@@ -52,7 +52,7 @@
    Compiling serde_json v1.0.149
    Compiling rustix v1.1.4
    Compiling getrandom v0.4.2
-   Compiling trnm-protocol v0.1.0 (/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-performance/trillionnium/crates/trnm-protocol)
+   Compiling trnm-protocol v0.1.0 (/redacted/host-path-00030099)
    Compiling borsh-derive v1.8.0
    Compiling ed25519-dalek v2.2.0
    Compiling hashlink v0.9.1
@@ -62,14 +62,14 @@
    Compiling linux-raw-sys v0.12.1
    Compiling memchr v2.8.0
    Compiling itoa v1.0.18
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-performance/trillionnium/crates/trnm-crypto-primitives)
-   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-performance/trillionnium/crates/trnm-verification-profiles)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00030078)
+   Compiling trnm-verification-profiles v0.1.0 (/redacted/host-path-00030108)
    Compiling fastrand v2.3.0
    Compiling tempfile v3.27.0
    Compiling rusqlite v0.32.1
-   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-performance/trillionnium/crates/trnm-mvcc-fee)
+   Compiling trnm-mvcc-fee v0.1.0 (/redacted/host-path-00030087)
     Finished `test` profile [unoptimized] target(s) in 46.68s
-     Running unittests src/lib.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/debug/deps/trnm_mvcc_fee-261fd4cdba95d700)
+     Running unittests src/lib.rs (/redacted/host-path-00030139)
 
 running 72 tests
 test checkpoint_tile_material_v1::tests::ieee_integer_rounding_zero_subnormal_ties_clips_and_nonfinite ... ok
@@ -148,7 +148,7 @@ test pon_commitment::tests::disjoint_delta_exact_and_overflow_preserve_full_stat
 
 test result: ok. 66 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 72.71s
 
-     Running tests/capacity_progress.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/debug/deps/capacity_progress-02edcd8cb4694f54)
+     Running tests/capacity_progress.rs (/redacted/host-path-00030130)
 
 running 7 tests
 test cancellation_payload_cannot_be_reinterpreted_as_invalid_state ... ok
@@ -161,7 +161,7 @@ test complete_scan_matches_legacy_at_batch_and_capacity_boundaries ... ok
 
 test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s
 
-     Running tests/checkpoint_tile_material_v1.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/debug/deps/checkpoint_tile_material_v1-1c446ebe02e3383c)
+     Running tests/checkpoint_tile_material_v1.rs (/redacted/host-path-00030131)
 
 running 5 tests
 test actual_hashed_stream_header_must_equal_the_parsed_header ... ok
@@ -172,14 +172,14 @@ test synthetic_codec_fixture_full_relation_and_actual_signed_admission_binding .
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
 
-     Running tests/checkpoint_tile_policy_v1.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/debug/deps/checkpoint_tile_policy_v1-adcd6bdfc765315c)
+     Running tests/checkpoint_tile_policy_v1.rs (/redacted/host-path-00030132)
 
 running 1 test
 test canonical_bounded_policy_false_claims_and_exact_fresh_context ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 
-     Running tests/continuity_v1.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/debug/deps/continuity_v1-5f2e6494d51c16e9)
+     Running tests/continuity_v1.rs (/redacted/host-path-00030133)
 
 running 6 tests
 test all_future_credit_owners_and_archive_rows_are_reserved_once ... ok
@@ -191,7 +191,7 @@ test native_deferred_funded_expiry_at_capacity_consumes_reserved_accounts ... ok
 
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 30.75s
 
-     Running tests/incremental_prefix.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/debug/deps/incremental_prefix-b252db2c4338f854)
+     Running tests/incremental_prefix.rs (/redacted/host-path-00030134)
 
 running 8 tests
 test authenticated_mandatory_partition_executes_full_cleanup_refunds_and_maturity ... ok
@@ -206,7 +206,7 @@ test actual_capacity_rejection_rolls_back_suffix_and_allows_existing_account_tra
 
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 73.24s
 
-     Running tests/pon_commitment.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/debug/deps/pon_commitment-8e9005f5167d4cde)
+     Running tests/pon_commitment.rs (/redacted/host-path-00030135)
 
 running 16 tests
 test branching_stages_and_unknown_parent_reseed_do_not_advance_base ... ok
@@ -229,7 +229,7 @@ test maximum_keys_and_payload_combination_checks_exact_minus_and_plus_one ... ok
 
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 109.12s
 
-     Running tests/qualified_task_lifecycle_v2.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/debug/deps/qualified_task_lifecycle_v2-225beef5c47b9428)
+     Running tests/qualified_task_lifecycle_v2.rs (/redacted/host-path-00030136)
 
 running 8 tests
 test canonical_parallel_execution_tracks_global_generation_and_prefix_conflicts ... ok
@@ -243,14 +243,14 @@ test more_than_sixteen_demands_recycle_bounded_metadata_and_never_reuse_identity
 
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
 
-     Running tests/qualified_task_lifecycle_v3.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/debug/deps/qualified_task_lifecycle_v3-1d2cb379d0c5ae3c)
+     Running tests/qualified_task_lifecycle_v3.rs (/redacted/host-path-00030137)
 
 running 1 test
 test lifecycle_owner_writes_exactly_once_after_all_validations_and_never_on_failure ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
-     Running tests/qualified_task_lifecycle_v4.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/debug/deps/qualified_task_lifecycle_v4-04081d55a8da1389)
+     Running tests/qualified_task_lifecycle_v4.rs (/redacted/host-path-00030138)
 
 running 3 tests
 test old_v3_keeps_exact_height_and_never_adopts_v4_overlapping_behavior ... ok

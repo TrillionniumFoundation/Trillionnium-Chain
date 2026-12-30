@@ -10,7 +10,7 @@
       "--expected-head",
       "06cb1834de5dc4a42bd54eba0f5a4491686b9cb0",
       "--output",
-      "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/source-before.json"
+      "/redacted/host-path-00016293"
     ],
     "exit_code": 0,
     "wall_seconds": 391.6044144940097,
@@ -21,7 +21,7 @@
   {
     "name": "final-metadata",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "metadata",
       "--offline",
@@ -40,7 +40,7 @@
   {
     "name": "native-run-03",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--offline",
@@ -64,7 +64,7 @@
   {
     "name": "final-native-retained",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--offline",
@@ -89,7 +89,7 @@
   {
     "name": "final-legacy-reorg",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--offline",
@@ -112,7 +112,7 @@
   {
     "name": "final-reorg-readback",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--offline",
@@ -135,7 +135,7 @@
   {
     "name": "final-consensus-unit",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "test",
       "--offline",
@@ -166,7 +166,7 @@
       "--expected-head",
       "06cb1834de5dc4a42bd54eba0f5a4491686b9cb0",
       "--output",
-      "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/source-after-native.json"
+      "/redacted/host-path-00016292"
     ],
     "exit_code": 0,
     "wall_seconds": 25.09911215887405,

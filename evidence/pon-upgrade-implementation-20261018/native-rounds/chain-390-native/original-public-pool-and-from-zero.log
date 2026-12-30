@@ -1,6 +1,6 @@
-   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-performance/trillionnium/crates/trnm-pon-node)
+   Compiling trnm-pon-node v0.1.0 (/redacted/host-path-00030091)
     Finished `release` profile [optimized] target(s) in 4.65s
-     Running tests/public_pool_v3.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/deps/public_pool_v3-5258f8ac4deef04b)
+     Running tests/public_pool_v3.rs (/redacted/host-path-00030335)
 
 running 3 tests
 test both_actual_socket_cross_version_clients_reject_without_body_or_fallback ... ok
@@ -9,7 +9,7 @@ test real_guest_bundle_exact_pool_duplicate_stale_snapshot_and_restart_no_author
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
 
-     Running tests/public_v3_from_zero.rs (/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/deps/public_v3_from_zero-68039cdc5668ecbd)
+     Running tests/public_v3_from_zero.rs (/redacted/host-path-00030337)
 
 running 4 tests
 test caller_cpu_clock_keeps_missing_overflow_and_wrong_owner_distinct ... ok

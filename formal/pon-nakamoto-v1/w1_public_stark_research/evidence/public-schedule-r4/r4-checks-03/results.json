@@ -1,7 +1,7 @@
 [
   {
     "argv": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "fmt",
       "--all"
     ],
@@ -10,7 +10,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "fmt",
       "--all",
       "--",
@@ -21,7 +21,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "test",
       "--offline",
       "--locked"
@@ -31,7 +31,7 @@
   },
   {
     "argv": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "clippy",
       "--offline",
       "--locked",
@@ -46,13 +46,13 @@
   {
     "argv": [
       "/usr/bin/python3",
-      "/home/qian-qi/work/chain-w1-compact-backend-20261108-f16ac-r4/formal/pon-nakamoto-v1/w1_public_stark_research/run_schedule_controls.py",
+      "/redacted/host-path-00023941",
       "--source",
-      "/home/qian-qi/work/chain-w1-compact-backend-20261108-f16ac-r4/formal/pon-nakamoto-v1/w1_public_stark_research",
+      "/redacted/host-path-00023932",
       "--proofs",
-      "/home/qian-qi/work/chain-w1-scheduled-sha-measurements-20261108-f16ac-r4-01/01-retained-B/proof",
+      "/redacted/host-path-00028349",
       "--output",
-      "/home/qian-qi/work/chain-w1-scheduled-sha-controls-20261108-f16ac-r4-01"
+      "/redacted/host-path-00028342"
     ],
     "returncode": 0,
     "seconds": 12.564571619033813

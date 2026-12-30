@@ -64,7 +64,7 @@
    Compiling serde_json v1.0.149
    Compiling once_cell v1.21.4
    Compiling borsh-derive v1.8.0
-   Compiling trnm-protocol v0.1.0 (/home/qian-qi/work/chain-next-architecture-security-20261108-8720/trillionnium/crates/trnm-protocol)
+   Compiling trnm-protocol v0.1.0 (/redacted/host-path-00017794)
    Compiling ml-dsa v0.1.1
    Compiling hashlink v0.11.1
    Compiling ed25519-dalek v2.2.0
@@ -73,24 +73,24 @@
    Compiling fallible-streaming-iterator v0.1.9
    Compiling fallible-iterator v0.3.0
    Compiling itoa v1.0.18
-   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/work/chain-next-architecture-security-20261108-8720/trillionnium/crates/trnm-crypto-primitives)
+   Compiling trnm-crypto-primitives v0.1.0 (/redacted/host-path-00017427)
    Compiling fs2 v0.4.3
    Compiling getrandom v0.4.2
    Compiling fastrand v2.3.0
    Compiling tempfile v3.27.0
    Compiling rusqlite v0.39.0
-   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/work/chain-next-architecture-security-20261108-8720/trillionnium/crates/trnm-data-availability)
+   Compiling trnm-data-availability v0.1.0 (/redacted/host-path-00017455)
     Finished `release` profile [optimized] target(s) in 3m 16s
-     Running unittests src/lib.rs (/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/deps/trnm_data_availability-b3ca9e50346ca035)
-     Running unittests src/bin/trnm-cell.rs (/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/deps/trnm_cell-c82d802875090ed6)
-     Running unittests src/bin/trnm-cell-discovery.rs (/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/deps/trnm_cell_discovery-d4fc92b6ab01f632)
-     Running tests/cell_cache_wal_cli.rs (/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/deps/cell_cache_wal_cli-dce427bc302ee0f0)
-     Running tests/cell_closure_cli.rs (/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/deps/cell_closure_cli-038cc56bbb3e92e5)
-     Running tests/cell_discovery_cli.rs (/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/deps/cell_discovery_cli-b1830f152bead168)
-     Running tests/cell_fetch_deadline_cli.rs (/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/deps/cell_fetch_deadline_cli-7b3cf5bd0b1895e1)
-     Running tests/cell_persistent_cli.rs (/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/deps/cell_persistent_cli-91bd58d31409ab02)
-     Running tests/cell_provider_ready_cli.rs (/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/deps/cell_provider_ready_cli-99f5b489ff260d98)
-     Running tests/cell_release_cli.rs (/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/deps/cell_release_cli-88d615ce76c1d28b)
-     Running tests/cell_tensor_cli.rs (/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/deps/cell_tensor_cli-bba004be5ba61947)
-     Running tests/pq_cell_cli.rs (/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/deps/pq_cell_cli-2718e54f79f5f914)
+     Running unittests src/lib.rs (/redacted/host-path-00017383)
+     Running unittests src/bin/trnm-cell.rs (/redacted/host-path-00017381)
+     Running unittests src/bin/trnm-cell-discovery.rs (/redacted/host-path-00017382)
+     Running tests/cell_cache_wal_cli.rs (/redacted/host-path-00017367)
+     Running tests/cell_closure_cli.rs (/redacted/host-path-00017368)
+     Running tests/cell_discovery_cli.rs (/redacted/host-path-00017369)
+     Running tests/cell_fetch_deadline_cli.rs (/redacted/host-path-00017370)
+     Running tests/cell_persistent_cli.rs (/redacted/host-path-00017371)
+     Running tests/cell_provider_ready_cli.rs (/redacted/host-path-00017372)
+     Running tests/cell_release_cli.rs (/redacted/host-path-00017373)
+     Running tests/cell_tensor_cli.rs (/redacted/host-path-00017374)
+     Running tests/pq_cell_cli.rs (/redacted/host-path-00017379)
    Doc-tests trnm_data_availability

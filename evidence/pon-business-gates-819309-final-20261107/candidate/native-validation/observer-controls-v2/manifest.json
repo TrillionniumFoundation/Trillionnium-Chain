@@ -2,17 +2,17 @@
   "schema": "trnm-external-observer-synthetic-controls-v1",
   "created_utc": "2026-11-07T20:47:07.884047+00:00",
   "driver": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/run-targeted-native-v2.py",
+    "path": "/redacted/host-path-00005957",
     "bytes": 17019,
     "sha256": "2a6ecccef6e51cc110165e3debf9a07a1803c3959452cf8db896fc66aad2398f"
   },
   "engine": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/final-native-validation-20261107/run-final-native-v2.py",
+    "path": "/redacted/host-path-00006344",
     "bytes": 36640,
     "sha256": "22e1e8df08ca0d9417586ad333c06b2a09e652d11ade204bab732af0b156cdff"
   },
   "requirements": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/requirements-v2.json",
+    "path": "/redacted/host-path-00005954",
     "bytes": 11795,
     "sha256": "2aee4a85af649777966c2d3a57e7252e35e48ba2ea70da4608e6a0bfa7ad4f42"
   },
@@ -26,7 +26,7 @@
         "native_effective_exit_code": 0,
         "required_reader_exit_code": 0,
         "actual_running_paths": [
-          "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/not-a-native-executable.txt"
+          "/redacted/host-path-00005951"
         ],
         "running_matches_unique_inventory_binary": true,
         "all_summaries": [
@@ -55,7 +55,7 @@
         "supervised_interruption": false,
         "verified_named_pass": true,
         "raw": {
-          "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/normal_pass.txt",
+          "path": "/redacted/host-path-00005950",
           "bytes": 340,
           "sha256": "5e726d854633711ef8aad0f1304e4c09906d67b50502c5f1833c594296e97578"
         },
@@ -70,7 +70,7 @@
         "native_effective_exit_code": 101,
         "required_reader_exit_code": 1,
         "actual_running_paths": [
-          "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/not-a-native-executable.txt"
+          "/redacted/host-path-00005951"
         ],
         "running_matches_unique_inventory_binary": true,
         "all_summaries": [
@@ -99,7 +99,7 @@
         "supervised_interruption": false,
         "verified_named_pass": false,
         "raw": {
-          "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/normal_failed_outer.txt",
+          "path": "/redacted/host-path-00005949",
           "bytes": 570,
           "sha256": "ded193f8fb58bc8319142c02a118a7f73532e2d2c2aa16c192a4a101b8e837ce"
         },
@@ -114,7 +114,7 @@
         "native_effective_exit_code": 101,
         "required_reader_exit_code": 1,
         "actual_running_paths": [
-          "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/not-a-native-executable.txt"
+          "/redacted/host-path-00005951"
         ],
         "running_matches_unique_inventory_binary": true,
         "all_summaries": [
@@ -134,7 +134,7 @@
         "supervised_interruption": false,
         "verified_named_pass": false,
         "raw": {
-          "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/child_ok_then_nonzero.txt",
+          "path": "/redacted/host-path-00005947",
           "bytes": 572,
           "sha256": "050839782e099ed9aed098c11d67cf1768198b9707c05221d68b507bef4e2c7e"
         },
@@ -149,7 +149,7 @@
         "native_effective_exit_code": 101,
         "required_reader_exit_code": 1,
         "actual_running_paths": [
-          "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/not-a-native-executable.txt"
+          "/redacted/host-path-00005951"
         ],
         "running_matches_unique_inventory_binary": true,
         "all_summaries": [
@@ -166,12 +166,12 @@
         ],
         "outer_summary": null,
         "abnormal_process_diagnostics": [
-          "error: process didn't exit successfully: `/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/not-a-native-executable.txt` (signal: 9, SIGKILL: kill)"
+          "error: process didn't exit successfully: `/redacted/host-path-00005951` (signal: 9, SIGKILL: kill)"
         ],
         "supervised_interruption": false,
         "verified_named_pass": false,
         "raw": {
-          "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/child_failed_then_signal.txt",
+          "path": "/redacted/host-path-00005941",
           "bytes": 584,
           "sha256": "df9d3e2281d561acfc65416d2145cdc47813687d2eb14695b99298acbbcb1261"
         },
@@ -186,7 +186,7 @@
         "native_effective_exit_code": 101,
         "required_reader_exit_code": 1,
         "actual_running_paths": [
-          "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/not-a-native-executable.txt"
+          "/redacted/host-path-00005951"
         ],
         "running_matches_unique_inventory_binary": true,
         "all_summaries": [
@@ -203,12 +203,12 @@
         ],
         "outer_summary": null,
         "abnormal_process_diagnostics": [
-          "error: process didn't exit successfully: `/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/not-a-native-executable.txt` (exit status: 17)"
+          "error: process didn't exit successfully: `/redacted/host-path-00005951` (exit status: 17)"
         ],
         "supervised_interruption": false,
         "verified_named_pass": false,
         "raw": {
-          "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/child_failed_then_status17.txt",
+          "path": "/redacted/host-path-00005943",
           "bytes": 575,
           "sha256": "b14a10d6023baae0e025e233c36aef62832df3c19c4850bf9e7ddb8b5f6794a6"
         },
@@ -223,7 +223,7 @@
         "native_effective_exit_code": 124,
         "required_reader_exit_code": 1,
         "actual_running_paths": [
-          "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/not-a-native-executable.txt"
+          "/redacted/host-path-00005951"
         ],
         "running_matches_unique_inventory_binary": true,
         "all_summaries": [
@@ -243,7 +243,7 @@
         "supervised_interruption": true,
         "verified_named_pass": false,
         "raw": {
-          "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/child_failed_then_timeout124.txt",
+          "path": "/redacted/host-path-00005946",
           "bytes": 354,
           "sha256": "373b3f430485c5db9068ece3aaaac0f8372502e5fb804278e0ba5774be0573fe"
         },
@@ -258,7 +258,7 @@
         "native_effective_exit_code": 137,
         "required_reader_exit_code": 1,
         "actual_running_paths": [
-          "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/not-a-native-executable.txt"
+          "/redacted/host-path-00005951"
         ],
         "running_matches_unique_inventory_binary": true,
         "all_summaries": [
@@ -278,7 +278,7 @@
         "supervised_interruption": true,
         "verified_named_pass": false,
         "raw": {
-          "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/child_failed_then_supervisor137.txt",
+          "path": "/redacted/host-path-00005944",
           "bytes": 354,
           "sha256": "373b3f430485c5db9068ece3aaaac0f8372502e5fb804278e0ba5774be0573fe"
         },
@@ -293,7 +293,7 @@
         "native_effective_exit_code": 143,
         "required_reader_exit_code": 1,
         "actual_running_paths": [
-          "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/not-a-native-executable.txt"
+          "/redacted/host-path-00005951"
         ],
         "running_matches_unique_inventory_binary": true,
         "all_summaries": [
@@ -313,7 +313,7 @@
         "supervised_interruption": true,
         "verified_named_pass": false,
         "raw": {
-          "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/child_failed_then_supervisor143.txt",
+          "path": "/redacted/host-path-00005945",
           "bytes": 354,
           "sha256": "373b3f430485c5db9068ece3aaaac0f8372502e5fb804278e0ba5774be0573fe"
         },
@@ -328,7 +328,7 @@
         "native_effective_exit_code": -9,
         "required_reader_exit_code": 1,
         "actual_running_paths": [
-          "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/not-a-native-executable.txt"
+          "/redacted/host-path-00005951"
         ],
         "running_matches_unique_inventory_binary": true,
         "all_summaries": [
@@ -348,7 +348,7 @@
         "supervised_interruption": true,
         "verified_named_pass": false,
         "raw": {
-          "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/child_failed_then_signal_code.txt",
+          "path": "/redacted/host-path-00005942",
           "bytes": 354,
           "sha256": "373b3f430485c5db9068ece3aaaac0f8372502e5fb804278e0ba5774be0573fe"
         },
@@ -363,7 +363,7 @@
         "native_effective_exit_code": 0,
         "required_reader_exit_code": 0,
         "actual_running_paths": [
-          "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/not-a-native-executable.txt"
+          "/redacted/host-path-00005951"
         ],
         "running_matches_unique_inventory_binary": true,
         "all_summaries": [
@@ -402,7 +402,7 @@
         "supervised_interruption": false,
         "verified_named_pass": true,
         "raw": {
-          "path": "/home/qian-qi/chain-throughput-local-admin-20261107/admission-fence-followup-819309-20261107/native-validation/observer-controls-v2/child_failed_then_real_pass.txt",
+          "path": "/redacted/host-path-00005940",
           "bytes": 465,
           "sha256": "5f657c15099e652b3591dc4c21551e95306d6824d438856602c768ccad00db5e"
         },

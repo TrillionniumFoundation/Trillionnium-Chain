@@ -11,7 +11,7 @@
   {
     "stage": "rustfmt-check",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+      "/redacted/host-path-00002244",
       "--edition",
       "2021",
       "--check",
@@ -26,7 +26,7 @@
   {
     "stage": "reader-tests-earlier-actual-run",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "-m",
       "unittest",
       "discover",
@@ -42,7 +42,7 @@
   {
     "stage": "native-tests",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "test",
       "--locked",
       "--offline",
@@ -63,7 +63,7 @@
   {
     "stage": "build-example",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "build",
       "--locked",
       "--offline",
@@ -84,8 +84,8 @@
   {
     "stage": "actual-native-scenario",
     "args": [
-      "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/risk-target/debug/examples/native_risk_ledger_v1",
-      "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/native-risk-attempt-02/native-run"
+      "/redacted/host-path-00018607",
+      "/redacted/host-path-00018114"
     ],
     "returncode": 0,
     "elapsed_seconds": 24.104946851730347
@@ -93,12 +93,12 @@
   {
     "stage": "independent-reader",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "formal/pon-nakamoto-v1/native_risk_ledger.py",
       "--run",
-      "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/native-risk-attempt-02/native-run/run.json",
+      "/redacted/host-path-00018115",
       "--output",
-      "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/native-risk-attempt-02/checked.json"
+      "/redacted/host-path-00018113"
     ],
     "returncode": 0,
     "elapsed_seconds": 0.16915154457092285
@@ -106,7 +106,7 @@
   {
     "stage": "reader-tests",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "-m",
       "unittest",
       "discover",
@@ -122,7 +122,7 @@
   {
     "stage": "strict-clippy",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "clippy",
       "--locked",
       "--offline",

@@ -330,7 +330,7 @@ RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "
    Compiling nix v0.28.0
    Compiling env_logger v0.11.11
    Compiling flate2 v1.1.10
-   Compiling codex-utils-absolute-path v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/absolute-path)
+   Compiling codex-utils-absolute-path v0.0.0 (/redacted/host-path-00028860)
    Compiling chrono v0.4.45
    Compiling rama-tls v0.3.0
    Compiling darling_core v0.24.1
@@ -384,7 +384,7 @@ RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "
    Compiling convert_case v0.6.0
    Compiling schemafy_core v0.5.2
    Compiling itertools v0.13.0
-   Compiling codex-utils-rustls-provider v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/rustls-provider)
+   Compiling codex-utils-rustls-provider v0.0.0 (/redacted/host-path-00028874)
    Compiling fxhash v0.2.1
    Compiling terminal_size v0.4.4
    Compiling prefix-trie v0.8.4
@@ -421,7 +421,7 @@ RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "
    Compiling rama-http v0.3.0
    Compiling radix_trie v0.2.1
    Compiling clap v4.6.7
-   Compiling codex-http-client v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/http-client)
+   Compiling codex-http-client v0.0.0 (/redacted/host-path-00028825)
    Compiling logos v0.15.1
    Compiling derive_more v1.0.0
    Compiling rama-dns v0.3.0
@@ -462,7 +462,7 @@ RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "
    Compiling serde_with_macros v3.24.0
    Compiling textwrap v0.11.0
    Compiling starlark_derive v0.14.2
-   Compiling codex-utils-home-dir v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/home-dir)
+   Compiling codex-utils-home-dir v0.0.0 (/redacted/host-path-00028865)
    Compiling rama-udp v0.3.0
    Compiling rama-unix v0.3.0
    Compiling unicode-normalization v0.1.26
@@ -473,7 +473,7 @@ RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "
    Compiling strsim v0.10.0
    Compiling maplit v1.0.2
    Compiling enumflags2 v0.7.12
-   Compiling codex-utils-cache v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/cache)
+   Compiling codex-utils-cache v0.0.0 (/redacted/host-path-00028862)
    Compiling gix-utils v0.3.6
    Compiling rama-http-backend v0.3.0
    Compiling rama-socks5 v0.3.0
@@ -484,24 +484,24 @@ RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "
    Compiling strum_macros v0.27.2
    Compiling fixed_decimal v0.7.2
    Compiling multimap v0.10.1
-   Compiling codex-execpolicy v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/execpolicy)
+   Compiling codex-execpolicy v0.0.0 (/redacted/host-path-00028760)
    Compiling icu_decimal v2.3.0
    Compiling strum v0.27.2
-   Compiling codex-network-proxy v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/network-proxy)
-   Compiling codex-utils-image v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/image)
+   Compiling codex-network-proxy v0.0.0 (/redacted/host-path-00028835)
+   Compiling codex-utils-image v0.0.0 (/redacted/host-path-00028866)
    Compiling landlock v0.4.7
-   Compiling codex-utils-path-uri v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/path-uri)
-   Compiling codex-extension-items v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/items)
-   Compiling codex-utils-redacted-string v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/redacted-string)
+   Compiling codex-utils-path-uri v0.0.0 (/redacted/host-path-00028869)
+   Compiling codex-extension-items v0.0.0 (/redacted/host-path-00028772)
+   Compiling codex-utils-redacted-string v0.0.0 (/redacted/host-path-00028873)
    Compiling chardetng v0.1.17
-   Compiling codex-utils-string v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/string)
+   Compiling codex-utils-string v0.0.0 (/redacted/host-path-00028876)
    Compiling strum_macros v0.28.0
-   Compiling codex-async-utils v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/async-utils)
+   Compiling codex-async-utils v0.0.0 (/redacted/host-path-00028736)
    Compiling quick-xml v0.41.0
    Compiling seccompiler v0.5.0
    Compiling sys-locale v0.3.2
    Compiling wildmatch v2.6.1
-   Compiling codex-protocol v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/protocol)
+   Compiling codex-protocol v0.0.0 (/redacted/host-path-00028840)
    Compiling prodash v31.0.1
    Compiling gix-features v0.48.1
    Compiling heapless v0.8.0
@@ -537,7 +537,7 @@ RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "
    Compiling gix-ref v0.63.0
    Compiling const-oid v0.9.6
    Compiling der v0.7.10
-   Compiling codex-utils-pty v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/pty)
+   Compiling codex-utils-pty v0.0.0 (/redacted/host-path-00028872)
    Compiling gix-command v0.9.2
    Compiling gix-packetline v0.21.5
    Compiling gix-glob v0.26.1
@@ -558,7 +558,7 @@ RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "
    Compiling gix-refspec v0.41.0
    Compiling pkcs8 v0.10.2
    Compiling gix-odb v0.80.0
-   Compiling codex-file-system v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/file-system)
+   Compiling codex-file-system v0.0.0 (/redacted/host-path-00028782)
    Compiling gix-discover v0.51.0
    Compiling gix-traverse v0.57.0
    Compiling gix-diff v0.63.0
@@ -572,7 +572,7 @@ RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "
    Compiling similar v2.7.0
    Compiling utf-8 v0.7.6
    Compiling tungstenite v0.27.0 (https://github.com/openai-oss-forks/tungstenite-rs?rev=4fffad30fe373adbdcffab9545e9e9bf4f2fc19f#4fffad30)
-   Compiling codex-git-utils v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/git-utils)
+   Compiling codex-git-utils v0.0.0 (/redacted/host-path-00028784)
    Compiling cipher v0.4.4
    Compiling ed25519-dalek v2.2.0
    Compiling hyper-timeout v0.5.2
@@ -580,17 +580,17 @@ RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "
    Compiling tokio-tungstenite v0.28.0 (https://github.com/openai-oss-forks/tokio-tungstenite?rev=0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186#0e5b2d73)
    Compiling prost v0.14.4
    Compiling tonic-prost v0.14.6
-   Compiling codex-websocket-client v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/websocket-client)
+   Compiling codex-websocket-client v0.0.0 (/redacted/host-path-00028878)
    Compiling nix v0.31.3
    Compiling hmac v0.13.0
    Compiling universal-hash v0.5.1
    Compiling opaque-debug v0.3.1
    Compiling eventsource-stream v0.2.3
    Compiling concurrent-queue v2.5.0
-   Compiling codex-client v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/codex-client)
+   Compiling codex-client v0.0.0 (/redacted/host-path-00028745)
    Compiling async-channel v2.5.0
    Compiling cpubits v0.1.1
-   Compiling codex-api v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/codex-api)
+   Compiling codex-api v0.0.0 (/redacted/host-path-00028743)
    Compiling opentelemetry_sdk v0.31.0
    Compiling rand_chacha v0.3.1
    Compiling num-complex v0.4.6
@@ -608,7 +608,7 @@ RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "
    Compiling opentelemetry-semantic-conventions v0.31.0
    Compiling toml_writer v1.1.3+spec-1.1.0
    Compiling winnow v0.7.15
-   Compiling codex-otel v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/otel)
+   Compiling codex-otel v0.0.0 (/redacted/host-path-00028836)
    Compiling unic-langid-impl v0.9.6
    Compiling serde_spanned v1.1.2
    Compiling outref v0.5.2
@@ -630,9 +630,9 @@ RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "
    Compiling windows_x86_64_gnu v0.52.6
    Compiling self_cell v0.10.3
    Compiling inout v0.2.2
-   Compiling codex-hepta-contracts v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-contracts)
+   Compiling codex-hepta-contracts v0.0.0 (/redacted/host-path-00028796)
    Compiling fluent-syntax v0.11.1
-   Compiling codex-utils-path v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/path-utils)
+   Compiling codex-utils-path v0.0.0 (/redacted/host-path-00028870)
    Compiling tree-sitter v0.25.10
    Compiling tree-sitter-bash v0.25.1
    Compiling tree-sitter-powershell v0.26.4
@@ -649,9 +649,9 @@ RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "
    Compiling toml v0.5.11
    Compiling zbus_macros v6.0.0
    Compiling find-crate v0.6.3
-   Compiling codex-shell-command v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/shell-command)
+   Compiling codex-shell-command v0.0.0 (/redacted/host-path-00028847)
    Compiling windows-result v0.2.0
-   Compiling i18n-config v0.4.8 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/third_party/i18n-config-0.4.8)
+   Compiling i18n-config v0.4.8 (/redacted/host-path-00028854)
 warning: hiding a lifetime that's elided elsewhere is confusing
    --> third_party/i18n-config-0.4.8/src/lib.rs:144:9
     |
@@ -691,9 +691,9 @@ warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-
    Compiling intl-memoizer v0.5.3
    Compiling fluent-langneg v0.13.1
    Compiling intl_pluralrules v7.0.2
-   Compiling codex-features v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/features)
+   Compiling codex-features v0.0.0 (/redacted/host-path-00028779)
    Compiling toml_edit v0.24.1+spec-1.1.0
-   Compiling codex-model-provider-info v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/model-provider-info)
+   Compiling codex-model-provider-info v0.0.0 (/redacted/host-path-00028833)
    Compiling salsa20 v0.10.2
    Compiling num-rational v0.4.2
    Compiling zruntime v0.2.0
@@ -705,7 +705,7 @@ warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-
    Compiling serde_ignored v0.1.14
    Compiling endi v1.1.1
    Compiling zbus v6.0.0
-   Compiling codex-config v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/config)
+   Compiling codex-config v0.0.0 (/redacted/host-path-00028750)
    Compiling num v0.4.3
    Compiling fluent-bundle v0.15.3
    Compiling i18n-embed-impl v0.8.4
@@ -717,7 +717,7 @@ warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-
    Compiling windows-interface v0.58.0
    Compiling windows-implement v0.58.0
    Compiling windows-core v0.58.0
-   Compiling secret-service v6.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/third_party/secret-service-6.0.0)
+   Compiling secret-service v6.0.0 (/redacted/host-path-00028855)
    Compiling fluent v0.16.1
    Compiling rust-embed v8.13.0
    Compiling aws-smithy-schema v0.2.1
@@ -725,9 +725,9 @@ warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-
    Compiling keyring-core v1.0.0
    Compiling dirs-sys-next v0.1.2
    Compiling proc-macro-error-attr2 v2.0.0
-   Compiling codex-windows-sandbox v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/windows-sandbox-rs)
+   Compiling codex-windows-sandbox v0.0.0 (/redacted/host-path-00028879)
    Compiling proc-macro-error2 v2.0.1
-   Compiling zbus-secret-service-keyring-store v1.0.1 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/third_party/zbus-secret-service-keyring-store-1.0.1)
+   Compiling zbus-secret-service-keyring-store v1.0.1 (/redacted/host-path-00028856)
    Compiling dirs-next v2.0.0
    Compiling chacha20poly1305 v0.10.1
    Compiling i18n-embed v0.15.4
@@ -766,8 +766,8 @@ warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-
    Compiling tokio-tungstenite v0.29.0
    Compiling aes-gcm v0.10.3
    Compiling sqlx-sqlite v0.9.0
-   Compiling codex-keyring-store v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/keyring-store)
-   Compiling codex-sandboxing v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/sandboxing)
+   Compiling codex-keyring-store v0.0.0 (/redacted/host-path-00028827)
+   Compiling codex-sandboxing v0.0.0 (/redacted/host-path-00028845)
    Compiling der v0.8.2
    Compiling aws-smithy-http v0.64.1
    Compiling aws-credential-types v1.3.0
@@ -779,15 +779,15 @@ warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-
    Compiling foldhash v0.1.5
    Compiling axum v0.8.9
    Compiling sqlx-macros-core v0.9.0
-   Compiling codex-secrets v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/secrets)
+   Compiling codex-secrets v0.0.0 (/redacted/host-path-00028846)
    Compiling clatter v2.3.0
-   Compiling codex-exec-server-protocol v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/exec-server-protocol)
+   Compiling codex-exec-server-protocol v0.0.0 (/redacted/host-path-00028758)
    Compiling aws-smithy-http-client v1.5.0
    Compiling aws-smithy-observability v0.3.0
    Compiling debugid v0.8.0
    Compiling aws-smithy-runtime v1.16.0
    Compiling sentry-types v0.46.2
-   Compiling codex-exec-server v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/exec-server)
+   Compiling codex-exec-server v0.0.0 (/redacted/host-path-00028757)
    Compiling sqlx-macros v0.9.0
    Compiling group v0.14.0
    Compiling aws-sigv4 v1.6.0
@@ -809,18 +809,18 @@ warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-
    Compiling sqlx v0.9.0
    Compiling sentry-core v0.46.2
    Compiling aws-smithy-json v0.63.1
-   Compiling codex-history v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/history)
+   Compiling codex-history v0.0.0 (/redacted/host-path-00028823)
    Compiling webbrowser v1.2.4
    Compiling gimli v0.32.3
-   Compiling codex-utils-template v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/template)
+   Compiling codex-utils-template v0.0.0 (/redacted/host-path-00028877)
    Compiling addr2line v0.25.1
-   Compiling codex-state v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/state)
+   Compiling codex-state v0.0.0 (/redacted/host-path-00028850)
    Compiling elliptic-curve v0.14.3
-   Compiling codex-agent-identity v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/agent-identity)
+   Compiling codex-agent-identity v0.0.0 (/redacted/host-path-00028726)
    Compiling hashbrown v0.15.5
    Compiling primefield v0.14.0
-   Compiling codex-workload-identity v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/workload-identity)
-   Compiling codex-terminal-detection v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/terminal-detection)
+   Compiling codex-workload-identity v0.0.0 (/redacted/host-path-00028880)
+   Compiling codex-terminal-detection v0.0.0 (/redacted/host-path-00028852)
    Compiling findshlibs v0.10.2
    Compiling serde_derive_internals v0.30.0
    Compiling rustc-demangle v0.1.28
@@ -830,7 +830,7 @@ warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-
    Compiling petgraph v0.8.3
    Compiling backtrace v0.3.76
    Compiling schemars_derive v1.2.3
-   Compiling codex-login v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/login)
+   Compiling codex-login v0.0.0 (/redacted/host-path-00028829)
    Compiling prost-types v0.14.4
    Compiling wnaf v0.14.1
    Compiling rfc6979 v0.6.0
@@ -846,7 +846,7 @@ warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-
    Compiling oauth2 v5.0.0
    Compiling process-wrap v9.1.1
    Compiling sentry v0.46.2
-   Compiling codex-utils-output-truncation v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/output-truncation)
+   Compiling codex-utils-output-truncation v0.0.0 (/redacted/host-path-00028868)
    Compiling rmcp-macros v3.5.1
    Compiling reqwest v0.13.5
    Compiling sse-stream v0.2.6
@@ -863,7 +863,7 @@ warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-
    Compiling protoc-bin-vendored-macos-aarch_64 v3.3.0
    Compiling protoc-bin-vendored-linux-s390_64 v3.3.0
    Compiling protoc-bin-vendored v3.3.0
-   Compiling codex-install-context v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/install-context)
+   Compiling codex-install-context v0.0.0 (/redacted/host-path-00028826)
    Compiling tonic-prost-build v0.14.3
    Compiling aws-sdk-sts v1.119.0
    Compiling sentry-panic v0.46.2
@@ -872,47 +872,47 @@ warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-
    Compiling aws-sdk-signin v1.27.0
    Compiling aws-sdk-sso v1.114.0
    Compiling aws-sdk-ssooidc v1.116.0
-   Compiling codex-utils-plugins v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/plugins)
-   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-types)
-   Compiling codex-plugin v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/plugin)
-   Compiling aws-config v1.12.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/third_party/aws-config-1.12.0)
-   Compiling codex-code-mode-protocol v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/code-mode-protocol)
-   Compiling codex-collaboration-mode-templates v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/collaboration-mode-templates)
-   Compiling codex-models-manager v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/models-manager)
-   Compiling codex-aws-auth v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/aws-auth)
-   Compiling codex-feedback v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/feedback)
-   Compiling codex-response-debug-context v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/response-debug-context)
-   Compiling codex-model-provider v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/model-provider)
-   Compiling codex-code-mode v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/code-mode)
-   Compiling codex-connectors v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/connectors)
-   Compiling codex-rmcp-client v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/rmcp-client)
-   Compiling codex-exec-server-test-support v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/exec-server/tests/support)
-   Compiling codex-diagnostics v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/diagnostics)
+   Compiling codex-utils-plugins v0.0.0 (/redacted/host-path-00028871)
+   Compiling codex-hepta-types v0.0.0 (/redacted/host-path-00028821)
+   Compiling codex-plugin v0.0.0 (/redacted/host-path-00028837)
+   Compiling aws-config v1.12.0 (/redacted/host-path-00028853)
+   Compiling codex-code-mode-protocol v0.0.0 (/redacted/host-path-00028742)
+   Compiling codex-collaboration-mode-templates v0.0.0 (/redacted/host-path-00028749)
+   Compiling codex-models-manager v0.0.0 (/redacted/host-path-00028834)
+   Compiling codex-aws-auth v0.0.0 (/redacted/host-path-00028737)
+   Compiling codex-feedback v0.0.0 (/redacted/host-path-00028780)
+   Compiling codex-response-debug-context v0.0.0 (/redacted/host-path-00028841)
+   Compiling codex-model-provider v0.0.0 (/redacted/host-path-00028832)
+   Compiling codex-code-mode v0.0.0 (/redacted/host-path-00028741)
+   Compiling codex-connectors v0.0.0 (/redacted/host-path-00028751)
+   Compiling codex-rmcp-client v0.0.0 (/redacted/host-path-00028842)
+   Compiling codex-exec-server-test-support v0.0.0 (/redacted/host-path-00028759)
+   Compiling codex-diagnostics v0.0.0 (/redacted/host-path-00028756)
    Compiling jsonptr v0.7.1
-   Compiling codex-tools v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/tools)
-   Compiling codex-mcp v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/codex-mcp)
+   Compiling codex-tools v0.0.0 (/redacted/host-path-00028858)
+   Compiling codex-mcp v0.0.0 (/redacted/host-path-00028748)
    Compiling symphonia-core v0.6.1
    Compiling rayon v1.12.0
    Compiling nucleo-matcher v0.3.1 (https://github.com/helix-editor/nucleo.git?rev=4253de9faabb4e5c6d81d946a5e35a90f87347ee#4253de9f)
    Compiling nucleo v0.5.0 (https://github.com/helix-editor/nucleo.git?rev=4253de9faabb4e5c6d81d946a5e35a90f87347ee#4253de9f)
-   Compiling codex-context-fragments v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/context-fragments)
+   Compiling codex-context-fragments v0.0.0 (/redacted/host-path-00028752)
    Compiling ignore v0.4.33
    Compiling libm v0.2.16
-   Compiling codex-file-search v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/file-search)
+   Compiling codex-file-search v0.0.0 (/redacted/host-path-00028781)
    Compiling symphonia-metadata v0.6.1
    Compiling runfiles v0.1.0 (https://github.com/dzbarsky/rules_rust?rev=b56cbaa8465e74127f1ea216f813cd377295ad81#b56cbaa8)
    Compiling noyalib v0.0.58
-   Compiling codex-utils-cargo-bin v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/cargo-bin)
-   Compiling codex-rollout v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/rollout)
-   Compiling codex-extension-api v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/extension-api)
-   Compiling codex-experimental-api-macros v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/codex-experimental-api-macros)
-   Compiling codex-app-server-protocol-noop-macros v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/app-server-protocol-noop-macros)
-   Compiling codex-app-server-protocol v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/app-server-protocol)
+   Compiling codex-utils-cargo-bin v0.0.0 (/redacted/host-path-00028863)
+   Compiling codex-rollout v0.0.0 (/redacted/host-path-00028843)
+   Compiling codex-extension-api v0.0.0 (/redacted/host-path-00028763)
+   Compiling codex-experimental-api-macros v0.0.0 (/redacted/host-path-00028746)
+   Compiling codex-app-server-protocol-noop-macros v0.0.0 (/redacted/host-path-00028731)
+   Compiling codex-app-server-protocol v0.0.0 (/redacted/host-path-00028730)
    Compiling symphonia-common v0.6.1
    Compiling darling_core v0.20.11
    Compiling constant_time_eq v0.6.1
    Compiling include_dir_macros v0.7.4
-   Compiling codex-skills v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/skills)
+   Compiling codex-skills v0.0.0 (/redacted/host-path-00028849)
    Compiling include_dir v0.7.4
    Compiling darling_macro v0.20.11
    Compiling noyalib-serde-yaml v0.0.58
@@ -937,87 +937,87 @@ warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-
    Compiling symphonia-format-isomp4 v0.6.1
    Compiling symphonia-format-mkv v0.6.1
    Compiling symphonia-bundle-mp3 v0.6.1
-   Compiling codex-hooks v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hooks)
-   Compiling codex-analytics v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/analytics)
+   Compiling codex-hooks v0.0.0 (/redacted/host-path-00028824)
+   Compiling codex-analytics v0.0.0 (/redacted/host-path-00028727)
    Compiling cached_proc_macro_types v0.1.1
    Compiling web-time v1.1.0
    Compiling cached v0.56.0
-   Compiling codex-core-plugins v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/core-plugins)
+   Compiling codex-core-plugins v0.0.0 (/redacted/host-path-00028754)
    Compiling symphonia v0.6.1
-   Compiling codex-apply-patch v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/apply-patch)
-   Compiling codex-shell-escalation v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/shell-escalation)
+   Compiling codex-apply-patch v0.0.0 (/redacted/host-path-00028734)
+   Compiling codex-shell-escalation v0.0.0 (/redacted/host-path-00028848)
    Compiling rust-stemmers v1.2.0
    Compiling deunicode v1.6.2
    Compiling bm25 v2.3.2
-   Compiling codex-thread-store v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/thread-store)
-   Compiling codex-utils-audio v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/audio)
-   Compiling codex-skills-extension v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/skills)
-   Compiling codex-prompts v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/prompts)
-   Compiling codex-rollout-trace v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/rollout-trace)
-   Compiling codex-agent-graph-store v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/agent-graph-store)
-   Compiling codex-memories-read v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/memories/read)
+   Compiling codex-thread-store v0.0.0 (/redacted/host-path-00028857)
+   Compiling codex-utils-audio v0.0.0 (/redacted/host-path-00028861)
+   Compiling codex-skills-extension v0.0.0 (/redacted/host-path-00028776)
+   Compiling codex-prompts v0.0.0 (/redacted/host-path-00028839)
+   Compiling codex-rollout-trace v0.0.0 (/redacted/host-path-00028844)
+   Compiling codex-agent-graph-store v0.0.0 (/redacted/host-path-00028725)
+   Compiling codex-memories-read v0.0.0 (/redacted/host-path-00028830)
    Compiling whoami v1.6.1
-   Compiling codex-utils-stream-parser v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/stream-parser)
-   Compiling codex-hepta-cognitive-types v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-cognitive-types)
-   Compiling codex-core v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/core)
-   Compiling codex-hepta-memory-retrieval v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-memory-retrieval)
-   Compiling codex-hepta-prompt-registry v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-prompt-registry)
-   Compiling codex-hepta-paths v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-paths)
+   Compiling codex-utils-stream-parser v0.0.0 (/redacted/host-path-00028875)
+   Compiling codex-hepta-cognitive-types v0.0.0 (/redacted/host-path-00028794)
+   Compiling codex-core v0.0.0 (/redacted/host-path-00028753)
+   Compiling codex-hepta-memory-retrieval v0.0.0 (/redacted/host-path-00028811)
+   Compiling codex-hepta-prompt-registry v0.0.0 (/redacted/host-path-00028819)
+   Compiling codex-hepta-paths v0.0.0 (/redacted/host-path-00028816)
    Compiling inotify-sys v0.1.8
-   Compiling codex-hepta-kg v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-kg)
-   Compiling codex-hepta-operations v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-operations)
-   Compiling codex-hepta-cognitive-read v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-cognitive-read)
-   Compiling codex-backend-openapi-models v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/codex-backend-openapi-models)
-   Compiling codex-linux-sandbox v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/linux-sandbox)
-   Compiling codex-backend-client v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/backend-client)
+   Compiling codex-hepta-kg v0.0.0 (/redacted/host-path-00028805)
+   Compiling codex-hepta-operations v0.0.0 (/redacted/host-path-00028815)
+   Compiling codex-hepta-cognitive-read v0.0.0 (/redacted/host-path-00028792)
+   Compiling codex-backend-openapi-models v0.0.0 (/redacted/host-path-00028744)
+   Compiling codex-linux-sandbox v0.0.0 (/redacted/host-path-00028828)
+   Compiling codex-backend-client v0.0.0 (/redacted/host-path-00028738)
    Compiling inotify v0.11.5
-   Compiling codex-hepta-memory-federation v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-memory-federation)
+   Compiling codex-hepta-memory-federation v0.0.0 (/redacted/host-path-00028810)
    Compiling notify-types v2.1.0
-   Compiling codex-process-hardening v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/process-hardening)
+   Compiling codex-process-hardening v0.0.0 (/redacted/host-path-00028838)
    Compiling is_ci v1.2.0
    Compiling notify v8.2.0
-   Compiling codex-hepta-memory v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-memory)
-   Compiling codex-hepta-intuition v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-intuition)
+   Compiling codex-hepta-memory v0.0.0 (/redacted/host-path-00028809)
+   Compiling codex-hepta-intuition v0.0.0 (/redacted/host-path-00028804)
    Compiling is-terminal v0.4.17
    Compiling supports-color v2.1.0
-   Compiling codex-hepta-learning-ledger v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-learning-ledger)
-   Compiling codex-arg0 v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/arg0)
+   Compiling codex-hepta-learning-ledger v0.0.0 (/redacted/host-path-00028807)
+   Compiling codex-arg0 v0.0.0 (/redacted/host-path-00028735)
    Compiling supports-color v3.0.2
-   Compiling codex-home v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/codex-home)
-   Compiling codex-hepta-authbus v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-authbus)
-   Compiling codex-uds v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/uds)
-   Compiling codex-hepta-evidence v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-evidence)
-   Compiling codex-memories-write v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/memories/write)
+   Compiling codex-home v0.0.0 (/redacted/host-path-00028747)
+   Compiling codex-hepta-authbus v0.0.0 (/redacted/host-path-00028788)
+   Compiling codex-uds v0.0.0 (/redacted/host-path-00028859)
+   Compiling codex-hepta-evidence v0.0.0 (/redacted/host-path-00028798)
+   Compiling codex-memories-write v0.0.0 (/redacted/host-path-00028831)
    Compiling owo-colors v4.4.0
-   Compiling codex-connectors-extension v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/connectors)
-   Compiling codex-utils-cli v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/cli)
-   Compiling codex-chatgpt v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/chatgpt)
-   Compiling codex-mcp-extension v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/mcp)
-   Compiling codex-app-server-transport v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/app-server-transport)
-   Compiling codex-external-agent-migration v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/external-agent-migration)
-   Compiling codex-hepta-governance v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/hepta-governance)
-   Compiling codex-agent-extension v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/agent)
-   Compiling codex-image-generation-extension v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/image-generation)
-   Compiling codex-web-search-extension v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/web-search)
-   Compiling codex-memories-extension v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/memories)
-   Compiling codex-guardian-v2 v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/guardian-v2)
-   Compiling codex-cloud-config v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/cloud-config)
-   Compiling codex-goal-extension v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/goal)
-   Compiling codex-history-notes-extension v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/history-notes)
-   Compiling codex-queue-extension v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/queue)
-   Compiling codex-hepta-memory-extension v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/hepta-memory)
-   Compiling codex-file-watcher v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/file-watcher)
-   Compiling codex-git-attribution v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/git-attribution)
-   Compiling codex-hepta-prompt-extension v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/ext/hepta-prompt)
-   Compiling codex-hepta-wire v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-wire)
-   Compiling codex-hepta-ndu v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-ndu)
-   Compiling codex-utils-json-to-toml v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/utils/json-to-toml)
+   Compiling codex-connectors-extension v0.0.0 (/redacted/host-path-00028762)
+   Compiling codex-utils-cli v0.0.0 (/redacted/host-path-00028864)
+   Compiling codex-chatgpt v0.0.0 (/redacted/host-path-00028739)
+   Compiling codex-mcp-extension v0.0.0 (/redacted/host-path-00028773)
+   Compiling codex-app-server-transport v0.0.0 (/redacted/host-path-00028732)
+   Compiling codex-external-agent-migration v0.0.0 (/redacted/host-path-00028778)
+   Compiling codex-hepta-governance v0.0.0 (/redacted/host-path-00028767)
+   Compiling codex-agent-extension v0.0.0 (/redacted/host-path-00028761)
+   Compiling codex-image-generation-extension v0.0.0 (/redacted/host-path-00028771)
+   Compiling codex-web-search-extension v0.0.0 (/redacted/host-path-00028777)
+   Compiling codex-memories-extension v0.0.0 (/redacted/host-path-00028774)
+   Compiling codex-guardian-v2 v0.0.0 (/redacted/host-path-00028766)
+   Compiling codex-cloud-config v0.0.0 (/redacted/host-path-00028740)
+   Compiling codex-goal-extension v0.0.0 (/redacted/host-path-00028765)
+   Compiling codex-history-notes-extension v0.0.0 (/redacted/host-path-00028770)
+   Compiling codex-queue-extension v0.0.0 (/redacted/host-path-00028775)
+   Compiling codex-hepta-memory-extension v0.0.0 (/redacted/host-path-00028768)
+   Compiling codex-file-watcher v0.0.0 (/redacted/host-path-00028783)
+   Compiling codex-git-attribution v0.0.0 (/redacted/host-path-00028764)
+   Compiling codex-hepta-prompt-extension v0.0.0 (/redacted/host-path-00028769)
+   Compiling codex-hepta-wire v0.0.0 (/redacted/host-path-00028822)
+   Compiling codex-hepta-ndu v0.0.0 (/redacted/host-path-00028812)
+   Compiling codex-utils-json-to-toml v0.0.0 (/redacted/host-path-00028867)
    Compiling predicates-core v1.0.10
-   Compiling codex-app-server v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/app-server)
-   Compiling codex-hepta-intelligence-eval v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-intelligence-eval)
-   Compiling codex-hepta-automation v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-automation)
-   Compiling codex-hepta-fleet v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-fleet)
-   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-infer-core)
+   Compiling codex-app-server v0.0.0 (/redacted/host-path-00028728)
+   Compiling codex-hepta-intelligence-eval v0.0.0 (/redacted/host-path-00028803)
+   Compiling codex-hepta-automation v0.0.0 (/redacted/host-path-00028789)
+   Compiling codex-hepta-fleet v0.0.0 (/redacted/host-path-00028799)
+   Compiling codex-hepta-infer-core v0.0.0 (/redacted/host-path-00028800)
    Compiling num_cpus v1.17.0
    Compiling assert_cmd v2.2.2
    Compiling difflib v0.4.0
@@ -1028,33 +1028,33 @@ warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-
    Compiling deadpool v0.12.3
    Compiling predicates-tree v1.0.13
    Compiling predicates v3.1.4
-   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-neuron)
-   Compiling codex-hepta-agent-protocol v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-agent-protocol)
-   Compiling codex-hepta-control-plane v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-control-plane)
-   Compiling codex-hepta-context-compiler v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-context-compiler)
-   Compiling codex-hepta-prompt-optimizer v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-prompt-optimizer)
-   Compiling codex-hepta-plasticity v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-plasticity)
-   Compiling codex-hepta-learning-artifacts v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-learning-artifacts)
-   Compiling codex-app-server-client v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/app-server-client)
-   Compiling codex-hepta-objective v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-objective)
-   Compiling codex-hepta-matrix-protocol v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-matrix-protocol)
+   Compiling codex-hepta-neuron v0.0.0 (/redacted/host-path-00028813)
+   Compiling codex-hepta-agent-protocol v0.0.0 (/redacted/host-path-00028785)
+   Compiling codex-hepta-control-plane v0.0.0 (/redacted/host-path-00028797)
+   Compiling codex-hepta-context-compiler v0.0.0 (/redacted/host-path-00028795)
+   Compiling codex-hepta-prompt-optimizer v0.0.0 (/redacted/host-path-00028818)
+   Compiling codex-hepta-plasticity v0.0.0 (/redacted/host-path-00028817)
+   Compiling codex-hepta-learning-artifacts v0.0.0 (/redacted/host-path-00028806)
+   Compiling codex-app-server-client v0.0.0 (/redacted/host-path-00028729)
+   Compiling codex-hepta-objective v0.0.0 (/redacted/host-path-00028814)
+   Compiling codex-hepta-matrix-protocol v0.0.0 (/redacted/host-path-00028808)
    Compiling assert-json-diff v2.0.2
    Compiling wait-timeout v0.2.1
    Compiling ctor-proc-macro v0.0.7
    Compiling ctor v0.6.3
    Compiling wiremock v0.6.5
-   Compiling codex-hepta-supervisor v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-supervisor)
-   Compiling codex-hepta-intelligence v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-intelligence)
-   Compiling codex-hepta-codex-adapter v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-codex-adapter)
-   Compiling codex-hepta-bellman-operator v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-bellman-operator)
-   Compiling codex-hepta-cognitive-store v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-cognitive-store)
-   Compiling core_test_support v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/core/tests/common)
-   Compiling codex-hepta-agentd v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-agentd)
+   Compiling codex-hepta-supervisor v0.0.0 (/redacted/host-path-00028820)
+   Compiling codex-hepta-intelligence v0.0.0 (/redacted/host-path-00028802)
+   Compiling codex-hepta-codex-adapter v0.0.0 (/redacted/host-path-00028791)
+   Compiling codex-hepta-bellman-operator v0.0.0 (/redacted/host-path-00028790)
+   Compiling codex-hepta-cognitive-store v0.0.0 (/redacted/host-path-00028793)
+   Compiling core_test_support v0.0.0 (/redacted/host-path-00028755)
+   Compiling codex-hepta-agentd v0.0.0 (/redacted/host-path-00028786)
    Compiling diff v0.1.13
    Compiling yansi v1.0.1
    Compiling pretty_assertions v1.4.1
-   Compiling app_test_support v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/app-server/tests/common)
-   Compiling codex-hepta-infer-worker-host v0.0.0 (/home/qian-qi/work/hepta-learning-completion-d9fb-20261108/codex-rs/hepta-infer-worker-host)
+   Compiling app_test_support v0.0.0 (/redacted/host-path-00028733)
+   Compiling codex-hepta-infer-worker-host v0.0.0 (/redacted/host-path-00028801)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 7m 20s
 warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.47` which wasn't produced by cargo metadata
 warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.107` which wasn't produced by cargo metadata

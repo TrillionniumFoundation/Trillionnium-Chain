@@ -73,7 +73,7 @@
     Checking p3-goldilocks v0.8.0
     Checking p3-uni-stark v0.8.0
     Checking p3-fri v0.8.0
-    Checking w1-full-public-stark-research v0.1.0 (/home/qian-qi/work/chain-p3-shared-profile-20261108-3acf89/formal/pon-nakamoto-v1/w1_public_stark_research)
+    Checking w1-full-public-stark-research v0.1.0 (/redacted/host-path-00017871)
 error[E0283]: type annotations needed
    --> tests/tagged_sha3_profile.rs:159:15
     |
@@ -92,7 +92,7 @@ error[E0283]: type annotations needed
               PackedExtField<F, PF, D, Binomial<F>>
             and 3 others
 note: required by a bound in `as_basis_coefficients_slice`
-   --> /home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/p3-field-0.8.0/src/field.rs:430:31
+   --> /redacted/host-path-00001462
     |
 430 | pub trait BasedVectorSpace<F: PrimeCharacteristicRing>: Sized {
     |                               ^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `BasedVectorSpace::as_basis_coefficients_slice`

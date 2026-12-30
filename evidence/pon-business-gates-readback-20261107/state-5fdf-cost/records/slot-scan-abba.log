@@ -1,5 +1,5 @@
     Finished `test` profile [unoptimized] target(s) in 0.32s
-     Running unittests src/lib.rs (/home/qian-qi/chain-throughput-local-admin-20261107/local-build/followup-target/debug/deps/trnm_pon_node-3d075b189916f208)
+     Running unittests src/lib.rs (/redacted/host-path-00008449)
 
 running 1 test
 test store::canonical_row_reuse_tests::complete_slot_scan_abba_records_adjacent_and_all_miss_inputs ... {"case":"small_adjacent","path":"literal_original","position":0,"round":0,"rows":128,"schema":"same-scan-canonical-row-abba-v1","scope":"complete actual SQL scan and State materialization; equivalence check and drop outside timed interval; each invocation starts with no decoding fact; not disk-cold, State activation or original-resource business qualification","thread_cpu_ns":1127571,"value_string_bytes":64,"wall_ns":"1165825"}

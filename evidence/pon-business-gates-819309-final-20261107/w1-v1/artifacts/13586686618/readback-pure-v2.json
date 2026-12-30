@@ -9,7 +9,7 @@
   "manifests": [
     {
       "schema": "trnm-w1-false-trace-reuse-execution-v1",
-      "path": "/home/qian-qi/throughput-final-ci-observation-20261107/w1-components-read-v1/13586686618/members/w1-false-trace-reuse-v1/manifest.json",
+      "path": "/redacted/host-path-00014589",
       "reader_module": "pon_w1_false_trace_reuse_reader_v1",
       "original_result": "PASS",
       "native_commands": [
@@ -34,7 +34,7 @@
       "retained_binary_sha256": "6710c4e478105a15144e9f64d28387feab28871e6a62888352516e074b6b9ceb",
       "retained_binary_elf_machine": 62,
       "independent_reader_equal": true,
-      "reader_result_path": "/home/qian-qi/throughput-final-ci-observation-20261107/w1-components-read-v1/13586686618/independent-v2-w1-false-trace-reuse-v1.json",
+      "reader_result_path": "/redacted/host-path-00014572",
       "reader_result_sha256": "3aab60ff299f3025f6e488d6b1f07640ca25448bf6ea7542b5e3899482c6a410",
       "reader_scope_flags": {
         "valid_proof_acquisition_used": false,
@@ -51,7 +51,7 @@
     },
     {
       "schema": "trnm-w1-full-limb-reuse-execution-v1",
-      "path": "/home/qian-qi/throughput-final-ci-observation-20261107/w1-components-read-v1/13586686618/members/w1-full-limb-reuse-v1/manifest.json",
+      "path": "/redacted/host-path-00014590",
       "reader_module": "pon_w1_false_trace_reuse_reader_v1",
       "original_result": "PASS",
       "native_commands": [
@@ -76,7 +76,7 @@
       "retained_binary_sha256": "6710c4e478105a15144e9f64d28387feab28871e6a62888352516e074b6b9ceb",
       "retained_binary_elf_machine": 62,
       "independent_reader_equal": true,
-      "reader_result_path": "/home/qian-qi/throughput-final-ci-observation-20261107/w1-components-read-v1/13586686618/independent-v2-w1-full-limb-reuse-v1.json",
+      "reader_result_path": "/redacted/host-path-00014573",
       "reader_result_sha256": "bcb5b09764d4c12568f5238b3c2c79a7b220dc5fc92780f268351bf80bd52f45",
       "reader_scope_flags": {
         "valid_proof_acquisition_used": false,

@@ -21,7 +21,7 @@
   ],
   "tests": {
     "command": [
-      "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/local-path-1",
       "test",
       "--manifest-path",
       "/workspace/scratch/b333277443cf/Trillionnium-Chain/trillionnium/Cargo.toml",
@@ -46,7 +46,7 @@
   },
   "strict_clippy": {
     "command": [
-      "/home/agent/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/local-path-1",
       "clippy",
       "--manifest-path",
       "/workspace/scratch/b333277443cf/Trillionnium-Chain/trillionnium/Cargo.toml",

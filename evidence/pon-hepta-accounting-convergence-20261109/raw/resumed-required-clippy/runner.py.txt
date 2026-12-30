@@ -1,10 +1,10 @@
 import datetime, hashlib, json, os, pathlib, shutil, subprocess, sys, time, traceback
-ROOT = pathlib.Path('/home/qq/work/chain-hepta-accounting-d9bb-20261109')
-OUT = pathlib.Path('/home/qq/work/chain-c1-gates-resume-20261109-cadence-01')
-TARGET = pathlib.Path('/home/qq/work/chain-c1-clippy-target-20261109-cadence-01')
+ROOT = pathlib.Path('/redacted/host-path-00044075')
+OUT = pathlib.Path('/redacted/host-path-00039823')
+TARGET = pathlib.Path('/redacted/host-path-00039822')
 SHA = 'e8f81ca15634d0393e7bc6257193b4dbe88d9b2e'
 TREE = '563992ef5bd3db98d95b7e249ea67cbbec2e2978'
-PROVIDER_BASE = pathlib.Path('/home/qq/work/chain-tls-m15-58cecf-20261106-evidence')
+PROVIDER_BASE = pathlib.Path('/redacted/host-path-00044658')
 OUT.mkdir(exist_ok=False)
 env = dict(os.environ)
 commands = []
@@ -34,7 +34,7 @@ try:
     assert git('status','--porcelain')==''
     forbidden=[k for k,v in env.items() if v and (k in {'RUSTC','RUSTC_WRAPPER','RUSTC_WORKSPACE_WRAPPER','RUSTFLAGS','CARGO_ENCODED_RUSTFLAGS','RUSTDOCFLAGS','CARGO_ENCODED_RUSTDOCFLAGS'} or k.startswith('CARGO_PROFILE_') or (k.startswith('CARGO_TARGET_') and k.endswith('_RUSTFLAGS')))]
     assert not forbidden, {'unexpected_build_overrides':forbidden}
-    env.update(PATH='/home/qq/.cargo/bin:'+env.get('PATH',''),CARGO_HOME='/home/qq/.cargo',RUSTUP_HOME='/home/qq/.rustup',CARGO_TARGET_DIR=str(TARGET),CARGO_BUILD_JOBS='1',CARGO_INCREMENTAL='0',RUST_TEST_THREADS='1',PYTHONDONTWRITEBYTECODE='1',GIT_TERMINAL_PROMPT='0')
+    env.update(PATH='/redacted/host-path-00034069'+env.get('PATH',''),CARGO_HOME='/redacted/host-path-00034065',RUSTUP_HOME='/redacted/host-path-00034952',CARGO_TARGET_DIR=str(TARGET),CARGO_BUILD_JOBS='1',CARGO_INCREMENTAL='0',RUST_TEST_THREADS='1',PYTHONDONTWRITEBYTECODE='1',GIT_TERMINAL_PROMPT='0')
     summary['disk_before']=shutil.disk_usage(ROOT)._asdict()
     summary['memory_available_bytes']=int(next(x for x in pathlib.Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')).split()[1])*1024
     assert summary['disk_before']['free']>=8*1024**3

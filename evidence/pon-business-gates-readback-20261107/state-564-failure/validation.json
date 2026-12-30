@@ -7,38 +7,38 @@
   "result": "COMPONENT_FAILURE_RETAINED",
   "current_step": null,
   "driver": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/run-native.py",
+    "path": "/redacted/host-path-00008814",
     "sha256": "99a7cd740e80639caac624cefab50f9c2c39669ac6e35899afcba5a22c883fc4"
   },
   "original_failed_validation": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-20261107/validation.json",
+    "path": "/redacted/host-path-00008785",
     "sha256": "fe3f91f4bc77eb695b3e6e6290d8c53ee064d227119c50323633cabce203fc9f",
     "result": "COMPONENT_FAILURE_RETAINED",
     "retained": true
   },
   "preparation": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/preparation.json",
+    "path": "/redacted/host-path-00008803",
     "sha256": "5ba4391ee613aa1e7e90ea5a0d3a3c7bc5048f99f664155dba2cd9f5dee8224d"
   },
   "adoption_contract": {
-    "original_path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-20261107/adoption-contract-v2.json",
-    "copy_path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/adoption-contract-v2.json",
+    "original_path": "/redacted/host-path-00008745",
+    "copy_path": "/redacted/host-path-00008788",
     "sha256": "270d029283f07152da8feff2ceba6f23208289e820c9eb5d77eb5a7fc819279c",
     "unchanged": true
   },
   "build_environment": {
-    "CARGO_HOME": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/cargo",
-    "CARGO_TARGET_DIR": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/followup-target",
+    "CARGO_HOME": "/redacted/host-path-00007327",
+    "CARGO_TARGET_DIR": "/redacted/host-path-00008448",
     "CARGO_BUILD_JOBS": "8",
     "CARGO_INCREMENTAL": "0",
     "CARGO_PROFILE_DEV_DEBUG": "0",
     "CARGO_PROFILE_TEST_DEBUG": "0",
     "RUST_TEST_THREADS": "1",
-    "OPENSSL_DIR": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/provider-temp/trnm-pq-provider-3.5.9.XwCOxz9W/install",
+    "OPENSSL_DIR": "/redacted/host-path-00008513",
     "OPENSSL_STATIC": "1",
     "OPENSSL_CONF": "/dev/null",
-    "OPENSSL_MODULES": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/provider-temp/trnm-pq-provider-3.5.9.XwCOxz9W/install/lib/ossl-modules",
-    "TRNM_PQ_OPENSSL": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/provider-temp/trnm-pq-provider-3.5.9.XwCOxz9W/install/bin/openssl",
+    "OPENSSL_MODULES": "/redacted/host-path-00008518",
+    "TRNM_PQ_OPENSSL": "/redacted/host-path-00008514",
     "TRNM_PQ_OPENSSL_SHA256": "79bd5e815ce341387d8299e66419fb8a56ba952892df8e3edc967cab60e83437",
     "TRNM_PQ_OPENSSL_VERSION": "3.5.9",
     "RUSTFLAGS": null,
@@ -66,7 +66,7 @@
         "--expected-head",
         "564bd23a656061e272c4af22029a4829d71b4f64",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/source-before.json"
+        "/redacted/host-path-00008819"
       ]
     },
     {
@@ -81,11 +81,11 @@
         "--tested",
         "564bd23a656061e272c4af22029a4829d71b4f64",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records",
+        "/redacted/host-path-00008804",
         "--label",
         "same-scan-values",
         "--",
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--locked",
@@ -108,7 +108,7 @@
       "argv": [
         "/usr/bin/python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records/same-scan-values.log",
+        "/redacted/host-path-00008813",
         "--test",
         "store::canonical_row_reuse_tests::same_scan_values_match_original_and_never_outlive_actual_rows"
       ]
@@ -125,11 +125,11 @@
         "--tested",
         "564bd23a656061e272c4af22029a4829d71b4f64",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records",
+        "/redacted/host-path-00008804",
         "--label",
         "same-scan-errors",
         "--",
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--locked",
@@ -152,7 +152,7 @@
       "argv": [
         "/usr/bin/python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records/same-scan-errors.log",
+        "/redacted/host-path-00008810",
         "--test",
         "store::canonical_row_reuse_tests::same_bytes_keep_current_sql_types_grammar_limits_and_error_priority"
       ]
@@ -169,11 +169,11 @@
         "--tested",
         "564bd23a656061e272c4af22029a4829d71b4f64",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records",
+        "/redacted/host-path-00008804",
         "--label",
         "same-scan-order",
         "--",
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--locked",
@@ -196,7 +196,7 @@
       "argv": [
         "/usr/bin/python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records/same-scan-order.log",
+        "/redacted/host-path-00008811",
         "--test",
         "store::canonical_row_reuse_tests::same_scan_repeated_keys_and_sql_order_keep_original_overwrite_semantics"
       ]
@@ -213,11 +213,11 @@
         "--tested",
         "564bd23a656061e272c4af22029a4829d71b4f64",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records",
+        "/redacted/host-path-00008804",
         "--label",
         "same-scan-cancellation",
         "--",
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--locked",
@@ -240,7 +240,7 @@
       "argv": [
         "/usr/bin/python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records/same-scan-cancellation.log",
+        "/redacted/host-path-00008808",
         "--test",
         "store::canonical_row_reuse_tests::every_original_scan_cancellation_and_late_corruption_still_refuses"
       ]
@@ -257,11 +257,11 @@
         "--tested",
         "564bd23a656061e272c4af22029a4829d71b4f64",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records",
+        "/redacted/host-path-00008804",
         "--label",
         "original-cell-types",
         "--",
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--locked",
@@ -284,7 +284,7 @@
       "argv": [
         "/usr/bin/python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records/original-cell-types.log",
+        "/redacted/host-path-00008805",
         "--test",
         "store::bounded_active_state_tests::live_state_cell_extent_and_type_refuse_before_root_and_keep_exact_repair"
       ]
@@ -301,11 +301,11 @@
         "--tested",
         "564bd23a656061e272c4af22029a4829d71b4f64",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records",
+        "/redacted/host-path-00008804",
         "--label",
         "original-wire-edges",
         "--",
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--locked",
@@ -328,7 +328,7 @@
       "argv": [
         "/usr/bin/python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records/original-wire-edges.log",
+        "/redacted/host-path-00008807",
         "--test",
         "store::bounded_active_state_tests::live_state_reads_exact_wire_edges_without_normalizing_sql_types"
       ]
@@ -345,11 +345,11 @@
         "--tested",
         "564bd23a656061e272c4af22029a4829d71b4f64",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records",
+        "/redacted/host-path-00008804",
         "--label",
         "original-count-cancel",
         "--",
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--locked",
@@ -372,7 +372,7 @@
       "argv": [
         "/usr/bin/python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records/original-count-cancel.log",
+        "/redacted/host-path-00008806",
         "--test",
         "store::bounded_active_state_tests::live_state_count_bound_and_cancellation_return_no_partial_state"
       ]
@@ -389,11 +389,11 @@
         "--tested",
         "564bd23a656061e272c4af22029a4829d71b4f64",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records",
+        "/redacted/host-path-00008804",
         "--label",
         "workspace-clippy",
         "--",
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "clippy",
         "--locked",
@@ -418,7 +418,7 @@
         "--expected-head",
         "564bd23a656061e272c4af22029a4829d71b4f64",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/source-after.json"
+        "/redacted/host-path-00008818"
       ]
     }
   ],
@@ -432,7 +432,7 @@
       "exit_code": 0,
       "timed_out": false,
       "seconds": 0.11468070303089917,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/preflight-build.log",
+      "log": "/redacted/host-path-00008801",
       "bytes": 166,
       "sha256": "81734e4c77b0868eb81396d628fcac16a0e3d6b11ac0d1a71f3cbc977e9f9dce"
     },
@@ -446,12 +446,12 @@
         "--expected-head",
         "564bd23a656061e272c4af22029a4829d71b4f64",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/source-before.json"
+        "/redacted/host-path-00008819"
       ],
       "exit_code": 0,
       "timed_out": false,
       "seconds": 2.521612936165184,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/full-source-before.log",
+      "log": "/redacted/host-path-00008798",
       "bytes": 423,
       "sha256": "180eb26b12779750331d7190c6587ce02bfc330f225b6a12960cec2a94253b7f"
     },
@@ -467,11 +467,11 @@
         "--tested",
         "564bd23a656061e272c4af22029a4829d71b4f64",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records",
+        "/redacted/host-path-00008804",
         "--label",
         "same-scan-values",
         "--",
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--locked",
@@ -491,7 +491,7 @@
       "exit_code": 0,
       "timed_out": false,
       "seconds": 195.72315541794524,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/same-scan-values.log",
+      "log": "/redacted/host-path-00008817",
       "bytes": 188,
       "sha256": "416b6215daf4d251d941dd13159380b14c759be16442d63de8bb0c2898e22259"
     },
@@ -500,14 +500,14 @@
       "argv": [
         "/usr/bin/python3",
         "scripts/ci/check_required_native_test.py",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records/same-scan-values.log",
+        "/redacted/host-path-00008813",
         "--test",
         "store::canonical_row_reuse_tests::same_scan_values_match_original_and_never_outlive_actual_rows"
       ],
       "exit_code": 0,
       "timed_out": false,
       "seconds": 0.06484238593839109,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/same-scan-values-required.log",
+      "log": "/redacted/host-path-00008816",
       "bytes": 188,
       "sha256": "32b054414ac043815027a01b55e2dc95b7ff71716accd98c84c8e291e14db0fb"
     },
@@ -523,11 +523,11 @@
         "--tested",
         "564bd23a656061e272c4af22029a4829d71b4f64",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/records",
+        "/redacted/host-path-00008804",
         "--label",
         "same-scan-errors",
         "--",
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "+1.95.0",
         "test",
         "--locked",
@@ -547,7 +547,7 @@
       "exit_code": 101,
       "timed_out": false,
       "seconds": 5.5291803169529885,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/same-scan-errors.log",
+      "log": "/redacted/host-path-00008815",
       "bytes": 187,
       "sha256": "52faa1e9dd103e7d210225427dae84f50aae1bd3eaea74066876e29d7d2783f5"
     },
@@ -561,12 +561,12 @@
         "--expected-head",
         "564bd23a656061e272c4af22029a4829d71b4f64",
         "--output",
-        "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/source-after.json"
+        "/redacted/host-path-00008818"
       ],
       "exit_code": 0,
       "timed_out": false,
       "seconds": 2.5218325599562377,
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/full-source-after.log",
+      "log": "/redacted/host-path-00008797",
       "bytes": 423,
       "sha256": "180eb26b12779750331d7190c6587ce02bfc330f225b6a12960cec2a94253b7f"
     }
@@ -585,7 +585,7 @@
   },
   "executed_node_binaries": [
     {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/followup-target/debug/deps/trnm_pon_node-3d075b189916f208",
+      "path": "/redacted/host-path-00008449",
       "bytes": 77968816,
       "sha256": "9d81a0e0dc45f48ea8e31af842ecd282346a175992f7e9be5eca71c16b5a92e3",
       "origin": "actual first successful/attempted Cargo Running line"

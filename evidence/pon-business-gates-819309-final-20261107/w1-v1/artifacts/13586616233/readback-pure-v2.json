@@ -9,7 +9,7 @@
   "manifests": [
     {
       "schema": "pon-w1-rank-batch-execution-v5",
-      "path": "/home/qian-qi/throughput-final-ci-observation-20261107/w1-components-read-v1/13586616233/members/campaign/manifest.json",
+      "path": "/redacted/host-path-00014530",
       "reader_module": "pon_w1_rank_batch_reader_v5",
       "original_result": "COMPLETE_COMPONENT_OBSERVATION",
       "native_commands": [
@@ -1405,7 +1405,7 @@
       "retained_binary_sha256": "ac9a42ce40831dd83917458b0f272fea99d0a28676c1d35e813a8515cab49b87",
       "retained_binary_elf_machine": 183,
       "independent_reader_equal": true,
-      "reader_result_path": "/home/qian-qi/throughput-final-ci-observation-20261107/w1-components-read-v1/13586616233/independent-v2-campaign.json",
+      "reader_result_path": "/redacted/host-path-00014526",
       "reader_result_sha256": "e64a51e2906be4a65edb6780241d7ec701c8aca66f76d72b593cb30e75d342d5",
       "reader_scope_flags": {
         "source_execution_authenticated": false,

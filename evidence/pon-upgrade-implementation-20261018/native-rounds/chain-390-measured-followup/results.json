@@ -17,7 +17,7 @@
     {
       "name": "network-only-business-original-parent-created",
       "command": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--release",
         "--offline",
@@ -42,8 +42,8 @@
     {
       "name": "continuous-growth-protocol-pace",
       "command": [
-        "/home/qian-qi/work/pon-upgrade-implementation-20261018/target-chain-performance/release/examples/continuous_pipeline",
-        "/home/qian-qi/work/pon-upgrade-implementation-20261018/chain-390-measured-followup/continuous-growth-protocol-pace",
+        "/redacted/host-path-00030346",
+        "/redacted/host-path-00029946",
         "100",
         "8",
         "10000",

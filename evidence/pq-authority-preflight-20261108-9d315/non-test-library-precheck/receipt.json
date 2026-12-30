@@ -1,7 +1,7 @@
 {
   "scope": "uncommitted non-test dependency precheck; final committed validation follows",
   "command": [
-    "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "/redacted/host-path-00002239",
     "check",
     "--locked",
     "--offline",

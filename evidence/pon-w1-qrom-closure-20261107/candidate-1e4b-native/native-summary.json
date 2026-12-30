@@ -10,7 +10,7 @@
         "--audit"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.46905423793941736,
       "exit_code": 0,
       "expectation_met": true,
@@ -34,10 +34,10 @@
         "git",
         "bundle",
         "verify",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/W1_QROM_closure_1a14f7d48263.bundle"
+        "/redacted/host-path-00022538"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.019494479056447744,
       "exit_code": 0,
       "expectation_met": true,
@@ -61,11 +61,11 @@
         "git",
         "fetch",
         "--no-tags",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/W1_QROM_closure_1a14f7d48263.bundle",
+        "/redacted/host-path-00022538",
         "1a14f7d4826363daefac9ec10131c66d7e70ece7"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.3184745057951659,
       "exit_code": 0,
       "expectation_met": true,
@@ -89,10 +89,10 @@
         "git",
         "bundle",
         "verify",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/W1_QROM_native_fixes_1e4bffc371bc.bundle"
+        "/redacted/host-path-00022539"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.03543120692484081,
       "exit_code": 0,
       "expectation_met": true,
@@ -116,11 +116,11 @@
         "git",
         "fetch",
         "--no-tags",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/W1_QROM_native_fixes_1e4bffc371bc.bundle",
+        "/redacted/host-path-00022539",
         "1e4bffc371bcdc53aabc621b6b6cb2485ab36f53"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.3174732618499547,
       "exit_code": 0,
       "expectation_met": true,
@@ -148,7 +148,7 @@
         "1e4bffc371bcdc53aabc621b6b6cb2485ab36f53"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.0067319199442863464,
       "exit_code": 0,
       "expectation_met": true,
@@ -176,7 +176,7 @@
         "1e4bffc371bcdc53aabc621b6b6cb2485ab36f53"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.16868151002563536,
       "exit_code": 0,
       "expectation_met": true,
@@ -202,7 +202,7 @@
         "--audit"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.11830541212111712,
       "exit_code": 0,
       "expectation_met": true,
@@ -230,10 +230,10 @@
         "--expected-head",
         "1e4bffc371bcdc53aabc621b6b6cb2485ab36f53",
         "--output",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-1e4bffc371bc/full-source-before-result.json"
+        "/redacted/host-path-00022573"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.3699560130480677,
       "exit_code": 1,
       "expectation_met": false,
@@ -263,7 +263,7 @@
         "1"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.36906219902448356,
       "exit_code": 0,
       "expectation_met": true,
@@ -293,7 +293,7 @@
         "1"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.3691162059549242,
       "exit_code": 0,
       "expectation_met": true,
@@ -315,11 +315,11 @@
     {
       "command": [
         "python3",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-1e4bffc371bc/run_dependencies.py",
+        "/redacted/host-path-00022585",
         "before"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 15.758319854037836,
       "exit_code": 0,
       "expectation_met": true,
@@ -349,7 +349,7 @@
         "--check"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 19.818625929998234,
       "exit_code": 0,
       "expectation_met": true,
@@ -374,7 +374,7 @@
         "-Vv"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.06831194390542805,
       "exit_code": 0,
       "expectation_met": true,
@@ -399,7 +399,7 @@
         "-Vv"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.06735514011234045,
       "exit_code": 0,
       "expectation_met": true,
@@ -433,7 +433,7 @@
         "--list"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 622.5080040809698,
       "exit_code": 0,
       "expectation_met": true,
@@ -468,7 +468,7 @@
         "--list"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.46942716697230935,
       "exit_code": 0,
       "expectation_met": true,
@@ -502,7 +502,7 @@
         "--test-threads=1"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 43.43146104598418,
       "exit_code": 101,
       "expectation_met": false,
@@ -538,7 +538,7 @@
         "--test-threads=1"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.518173593794927,
       "exit_code": 0,
       "expectation_met": true,
@@ -566,7 +566,7 @@
         "--locked"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 1.9231173519510776,
       "exit_code": 0,
       "expectation_met": true,
@@ -595,7 +595,7 @@
         "--locked"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.3683233440387994,
       "exit_code": 0,
       "expectation_met": true,
@@ -616,13 +616,13 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/release/w1-verify-v2",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/succinct.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/header.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/expected-artifacts.bin"
+        "/redacted/host-path-00022601",
+        "/redacted/host-path-00022675",
+        "/redacted/host-path-00022673",
+        "/redacted/host-path-00022671"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.06749813701026142,
       "exit_code": 0,
       "expectation_met": true,
@@ -643,13 +643,13 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/release/w1-verify-v2",
+        "/redacted/host-path-00022601",
         "--native",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/input.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/expected-artifacts.bin"
+        "/redacted/host-path-00022674",
+        "/redacted/host-path-00022671"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 2.023565876064822,
       "exit_code": 0,
       "expectation_met": true,
@@ -670,13 +670,13 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/release/w1-verify-v2",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-1e4bffc371bc/mutated-receipt.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/header.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/expected-artifacts.bin"
+        "/redacted/host-path-00022601",
+        "/redacted/host-path-00022576",
+        "/redacted/host-path-00022673",
+        "/redacted/host-path-00022671"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.011748789111152291,
       "exit_code": 1,
       "expectation_met": true,
@@ -697,13 +697,13 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/release/w1-verify-v2",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/succinct.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/header.bin",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-1e4bffc371bc/mutated-artifacts.bin"
+        "/redacted/host-path-00022601",
+        "/redacted/host-path-00022675",
+        "/redacted/host-path-00022673",
+        "/redacted/host-path-00022575"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.007022122852504253,
       "exit_code": 1,
       "expectation_met": true,
@@ -724,13 +724,13 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/release/w1-verify-v2",
+        "/redacted/host-path-00022601",
         "--native",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/input.bin",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-1e4bffc371bc/mutated-artifacts.bin"
+        "/redacted/host-path-00022674",
+        "/redacted/host-path-00022575"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.010634920094162226,
       "exit_code": 1,
       "expectation_met": true,
@@ -751,13 +751,13 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/release/w1-verify-v2",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/succinct.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/header.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/expected-artifacts.bin"
+        "/redacted/host-path-00022601",
+        "/redacted/host-path-00022675",
+        "/redacted/host-path-00022673",
+        "/redacted/host-path-00022671"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.004545692121610045,
       "exit_code": 1,
       "expectation_met": true,
@@ -778,13 +778,13 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/release/w1-verify-v2",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/succinct.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/header.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/expected-artifacts.bin"
+        "/redacted/host-path-00022601",
+        "/redacted/host-path-00022675",
+        "/redacted/host-path-00022673",
+        "/redacted/host-path-00022671"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.006360902916640043,
       "exit_code": 1,
       "expectation_met": true,
@@ -805,13 +805,13 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/release/w1-verify-v2",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/succinct.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/header.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/expected-artifacts.bin"
+        "/redacted/host-path-00022601",
+        "/redacted/host-path-00022675",
+        "/redacted/host-path-00022673",
+        "/redacted/host-path-00022671"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.004578560823574662,
       "exit_code": 1,
       "expectation_met": true,
@@ -832,13 +832,13 @@
     },
     {
       "command": [
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target/release/w1-verify-v2",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/succinct.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/header.bin",
-        "/home/qian-qi/work/chain-qrom-local-20261107-7150/evidence/pon-w1-full-v2-20261105/expected-artifacts.bin"
+        "/redacted/host-path-00022601",
+        "/redacted/host-path-00022675",
+        "/redacted/host-path-00022673",
+        "/redacted/host-path-00022671"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 0.0064341898541897535,
       "exit_code": 1,
       "expectation_met": true,
@@ -871,7 +871,7 @@
         "warnings"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 69.54857708700001,
       "exit_code": 0,
       "expectation_met": true,
@@ -893,11 +893,11 @@
     {
       "command": [
         "python3",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-1e4bffc371bc/run_dependencies.py",
+        "/redacted/host-path-00022585",
         "after"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 48.64782705414109,
       "exit_code": 0,
       "expectation_met": true,
@@ -925,10 +925,10 @@
         "--expected-head",
         "1e4bffc371bcdc53aabc621b6b6cb2485ab36f53",
         "--output",
-        "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-1e4bffc371bc/full-source-after-result.json"
+        "/redacted/host-path-00022572"
       ],
       "consensus_admission": false,
-      "cwd": "/home/qian-qi/work/chain-qrom-local-20261107-7150",
+      "cwd": "/redacted/host-path-00022668",
       "elapsed_seconds": 3.077617618953809,
       "exit_code": 1,
       "expectation_met": false,
@@ -1344,7 +1344,7 @@
     "selected_count": 2805,
     "tree": "23c95cb4acfcfd2b1355d9d6e33c4c18b3f332a0"
   },
-  "target_dir": "/home/qian-qi/work/chain-qrom-closure-20261107-evidence/native-7150/cargo-target",
+  "target_dir": "/redacted/host-path-00022592",
   "tree": "23c95cb4acfcfd2b1355d9d6e33c4c18b3f332a0",
   "unconditional_project_security_bits": null,
   "v2_completion": {

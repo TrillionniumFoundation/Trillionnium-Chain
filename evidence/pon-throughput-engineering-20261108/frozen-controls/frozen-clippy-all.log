@@ -5,7 +5,7 @@
    Compiling generic-array v0.14.7
     Checking typenum v1.20.1
     Checking cfg-if v1.0.4
-    Checking trnm-mempool v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-mempool)
+    Checking trnm-mempool v0.1.0 (/redacted/host-path-00005428)
    Compiling sha2-asm v0.6.4
     Checking cpufeatures v0.2.17
     Checking block-buffer v0.10.4
@@ -57,7 +57,7 @@
     Checking module-lattice v0.2.3
     Checking signature v3.0.0
    Compiling anyhow v1.0.103
-    Checking trnm-protocol v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-protocol)
+    Checking trnm-protocol v0.1.0 (/redacted/host-path-00005735)
     Checking der v0.8.3
     Checking spki v0.8.1
     Checking pkcs8 v0.11.0
@@ -71,7 +71,7 @@
     Checking fastrand v2.3.0
     Checking tempfile v3.27.0
    Compiling libsqlite3-sys v0.37.0
-    Checking trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-crypto-primitives)
+    Checking trnm-crypto-primitives v0.1.0 (/redacted/host-path-00005370)
     Checking foldhash v0.2.0
     Checking hashbrown v0.16.1
     Checking hashlink v0.11.1
@@ -89,17 +89,17 @@
    Compiling borsh v1.8.0
    Compiling proc-macro-crate v3.5.0
     Checking fs2 v0.4.3
-    Checking trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-verification-profiles)
+    Checking trnm-verification-profiles v0.1.0 (/redacted/host-path-00005802)
    Compiling borsh-derive v1.8.0
-    Checking trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-mvcc-fee)
-    Checking trnm-data-availability v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-sqlite-io-boundary)
-    Checking trnm-task-kernel v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-task-kernel)
-    Checking trnm-transport v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-transport)
-    Checking trnm-service-settlement v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-service-settlement)
-    Checking trnm-types v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-types)
-    Checking trnm-pon-node v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-pon-node)
-    Checking trnm-peer-lease v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-peer-lease)
+    Checking trnm-mvcc-fee v0.1.0 (/redacted/host-path-00005596)
+    Checking trnm-data-availability v0.1.0 (/redacted/host-path-00005398)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00005758)
+    Checking trnm-task-kernel v0.1.0 (/redacted/host-path-00005769)
+    Checking trnm-transport v0.1.0 (/redacted/host-path-00005776)
+    Checking trnm-service-settlement v0.1.0 (/redacted/host-path-00005754)
+    Checking trnm-types v0.1.0 (/redacted/host-path-00005781)
+    Checking trnm-pon-node v0.1.0 (/redacted/host-path-00005642)
+    Checking trnm-peer-lease v0.1.0 (/redacted/host-path-00005628)
     Checking utf8parse v0.2.2
     Checking anstyle-parse v1.0.0
     Checking anstyle v1.0.14
@@ -113,17 +113,17 @@
     Checking clap_builder v4.6.0
    Compiling clap_derive v4.6.0
     Checking clap v4.6.0
-    Checking trnm-checkpoint-types v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-checkpoint-types)
-    Checking trnm-checkpoint-store v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-checkpoint-store)
+    Checking trnm-checkpoint-types v0.1.0 (/redacted/host-path-00005362)
+    Checking trnm-checkpoint-store v0.1.0 (/redacted/host-path-00005355)
     Checking wait-timeout v0.2.1
     Checking shell-escape v0.1.5
-    Checking trnm-audit-events v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-audit-events)
-    Checking trnm-executor v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-executor)
-    Checking trnm-research-protocol v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-research-protocol)
-    Checking trnm-bench v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-bench)
-    Checking trnm-worker-agent v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-worker-agent)
-    Checking trnm-escrow-vault v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-escrow-vault)
-    Checking trnm-governance-guard v0.1.0 (/home/qian-qi/chain-throughput-engineering-20261108-86a09d93/trillionnium/crates/trnm-governance-guard)
+    Checking trnm-audit-events v0.1.0 (/redacted/host-path-00005347)
+    Checking trnm-executor v0.1.0 (/redacted/host-path-00005420)
+    Checking trnm-research-protocol v0.1.0 (/redacted/host-path-00005748)
+    Checking trnm-bench v0.1.0 (/redacted/host-path-00005351)
+    Checking trnm-worker-agent v0.1.0 (/redacted/host-path-00005809)
+    Checking trnm-escrow-vault v0.1.0 (/redacted/host-path-00005416)
+    Checking trnm-governance-guard v0.1.0 (/redacted/host-path-00005424)
 error[E0599]: no function or associated item named `private_key_from_seed` found for struct `openssl::pkey::PKey<_>` in the current scope
    --> crates/trnm-pon-node/tests/../../trnm-mvcc-fee/tests/pq_account_owner.rs:119:19
     |
@@ -136,7 +136,7 @@ note: if you're trying to build a new `openssl::pkey::PKey<_>` consider using on
       openssl::pkey::PKey::<T>::from_dh
       openssl::pkey::PKey::<T>::from_dhx
       and 23 others
-   --> /home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openssl-0.10.81/src/pkey.rs:514:5
+   --> /redacted/host-path-00001439
     |
 514 |     pub fn from_rsa(rsa: Rsa<T>) -> Result<PKey<T>, ErrorStack> {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -150,12 +150,12 @@ note: if you're trying to build a new `openssl::pkey::PKey<_>` consider using on
 550 |     pub fn from_dhx(dh: Dh<T>) -> Result<PKey<T>, ErrorStack> {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: there is an associated function `private_key_from_der` with a similar name
-   --> /home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openssl-0.10.81/src/macros.rs:108:9
+   --> /redacted/host-path-00001437
     |
 108 |           pub fn $n(der: &[u8]) -> Result<$t, crate::error::ErrorStack> {
     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     |
-   ::: /home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openssl-0.10.81/src/pkey.rs:766:5
+   ::: /redacted/host-path-00001440
     |
 766 | /     from_der! {
 767 | |         /// Decodes a DER-encoded private key.
@@ -179,7 +179,7 @@ note: if you're trying to build a new `openssl::pkey::PKey<_>` consider using on
       openssl::pkey::PKey::<T>::from_dh
       openssl::pkey::PKey::<T>::from_dhx
       and 23 others
-   --> /home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openssl-0.10.81/src/pkey.rs:514:5
+   --> /redacted/host-path-00001439
     |
 514 |     pub fn from_rsa(rsa: Rsa<T>) -> Result<PKey<T>, ErrorStack> {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -193,12 +193,12 @@ note: if you're trying to build a new `openssl::pkey::PKey<_>` consider using on
 550 |     pub fn from_dhx(dh: Dh<T>) -> Result<PKey<T>, ErrorStack> {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: there is an associated function `private_key_from_der` with a similar name
-   --> /home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openssl-0.10.81/src/macros.rs:108:9
+   --> /redacted/host-path-00001437
     |
 108 |           pub fn $n(der: &[u8]) -> Result<$t, crate::error::ErrorStack> {
     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     |
-   ::: /home/qian-qi/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openssl-0.10.81/src/pkey.rs:766:5
+   ::: /redacted/host-path-00001440
     |
 766 | /     from_der! {
 767 | |         /// Decodes a DER-encoded private key.

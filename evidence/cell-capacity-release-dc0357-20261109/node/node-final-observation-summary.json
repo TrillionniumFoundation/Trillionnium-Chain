@@ -7,7 +7,7 @@
   "interrupted": false,
   "wrapper_failure": null,
   "test_command": [
-    "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "/redacted/host-path-00034955",
     "test",
     "--locked",
     "--offline",
@@ -30,19 +30,19 @@
   "tree_at_start": "6c4401a94defeecb9696c2da1442dcbd27b56352",
   "tree_at_completion": "6c4401a94defeecb9696c2da1442dcbd27b56352",
   "clean_commit_required": true,
-  "loader_path_seed": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+  "loader_path_seed": "/redacted/host-path-00034962",
   "sqlite_build_outputs": [
     {
-      "path": "/home/qq/work/chain-cell-capacity-dc0357-20261109-target/debug/build/trnm-sqlite-io-boundary-4a0d643267ff45d3/output",
-      "retained": "/home/qq/work/chain-cell-capacity-dc0357-20261109-validation/node-storage-original-qualified-exact-6ea3bf3-20261109-v1-final-trnm-sqlite-io-boundary-4a0d643267ff45d3-output.txt",
+      "path": "/redacted/host-path-00039845",
+      "retained": "/redacted/host-path-00039881",
       "sha256": "42256a28d08757e774ce19f1e1e5d82f2163760a97eb098488dd27842edd02da",
       "mtime_ns": 1794235733592820000,
       "qualified": true,
       "unqualified_reason": null
     },
     {
-      "path": "/home/qq/work/chain-cell-capacity-dc0357-20261109-target/debug/build/trnm-sqlite-io-boundary-6eadf8fe8239b4a5/output",
-      "retained": "/home/qq/work/chain-cell-capacity-dc0357-20261109-validation/node-storage-original-qualified-exact-6ea3bf3-20261109-v1-final-trnm-sqlite-io-boundary-6eadf8fe8239b4a5-output.txt",
+      "path": "/redacted/host-path-00039847",
+      "retained": "/redacted/host-path-00039882",
       "sha256": "229912e65a5c5236eb6b8ae20fdfa231f525dd9cdbe802475010cfc189ab238a",
       "mtime_ns": 1794236111008015600,
       "qualified": true,
@@ -52,13 +52,13 @@
   "sqlite_gate_qualified": true,
   "sqlite_build_reexecuted": true,
   "sqlite_reexecuted_paths": [
-    "/home/qq/work/chain-cell-capacity-dc0357-20261109-target/debug/build/trnm-sqlite-io-boundary-6eadf8fe8239b4a5/output"
+    "/redacted/host-path-00039847"
   ],
   "sqlite_required_requalification_paths": [
-    "/home/qq/work/chain-cell-capacity-dc0357-20261109-target/debug/build/trnm-sqlite-io-boundary-6eadf8fe8239b4a5/output"
+    "/redacted/host-path-00039847"
   ],
   "sqlite_requalified_paths": [
-    "/home/qq/work/chain-cell-capacity-dc0357-20261109-target/debug/build/trnm-sqlite-io-boundary-6eadf8fe8239b4a5/output"
+    "/redacted/host-path-00039847"
   ],
   "sqlite_requalification_valid": true,
   "working_tree_status_at_test_start": "",
@@ -76,7 +76,7 @@
       "free_inodes": 103,
       "device": 50
     },
-    "/home/qq/work/chain-cell-capacity-dc0357-20261109-validation/tmp/node-storage-original-qualified-exact-6ea3bf3-20261109-v1": {
+    "/redacted/host-path-00039960": {
       "available_bytes": 604291137536,
       "free_inodes": 113031039,
       "device": 66306

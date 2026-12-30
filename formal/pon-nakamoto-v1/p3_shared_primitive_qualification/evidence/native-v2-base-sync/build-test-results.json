@@ -2,7 +2,7 @@
   {
     "label": "01-build",
     "argv": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "build",
       "--offline",
       "--locked",
@@ -20,7 +20,7 @@
   {
     "label": "02-tests",
     "argv": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "test",
       "--offline",
       "--locked",
@@ -33,7 +33,7 @@
   {
     "label": "03-clippy",
     "argv": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "clippy",
       "--offline",
       "--locked",

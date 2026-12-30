@@ -3,18 +3,18 @@
     "original_diagnosis_artifacts": [
       {
         "bytes": 33222,
-        "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/recovery-evidence-tools/node-690f-diagnosis-v1.json",
+        "path": "/redacted/host-path-00032549",
         "sha256": "99dddd4fe1ec2249b02bd20da57b4a1a62803d7d108769be7e23ec4dbf6ea358"
       }
     ],
     "renderer": {
       "bytes": 11703,
-      "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/recovery-evidence-tools/render_node_union_report_recovery_v1.py",
+      "path": "/redacted/host-path-00032586",
       "sha256": "5cd3d591f3a9da480175abdf2e419fd85dbd23c360d8a777765c8624b49a07b4"
     },
     "union": {
       "bytes": 918710,
-      "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/recovery-evidence-tools/node-cross-run-coverage-v1.json",
+      "path": "/redacted/host-path-00032559",
       "sha256": "e858131ad9b7e9e0ceb83a57d5c2bb665adbac6b395fedacd59f2d8a3e6ddde2"
     }
   },
@@ -41,13 +41,13 @@
       "original_status": "completed_with_failures",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/trnm_pon_node-a20974e529510774",
+          "executable": "/redacted/host-path-00032704",
           "label": "unittests src/lib.rs",
           "line": 97,
-          "raw": "     Running unittests src/lib.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/trnm_pon_node-a20974e529510774)"
+          "raw": "     Running unittests src/lib.rs (/redacted/host-path-00032704)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -64,7 +64,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -120,13 +120,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/trnm_pon_node-9d413a65dc5d9760",
+          "executable": "/redacted/host-path-00032703",
           "label": "unittests src/main.rs",
           "line": 1369,
-          "raw": "     Running unittests src/main.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/trnm_pon_node-9d413a65dc5d9760)"
+          "raw": "     Running unittests src/main.rs (/redacted/host-path-00032703)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -143,7 +143,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -199,13 +199,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/account_archive_vectors-2d367f478f34add6",
+          "executable": "/redacted/host-path-00032710",
           "label": "unittests examples/account_archive_vectors.rs",
           "line": 571,
-          "raw": "     Running unittests examples/account_archive_vectors.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/account_archive_vectors-2d367f478f34add6)"
+          "raw": "     Running unittests examples/account_archive_vectors.rs (/redacted/host-path-00032710)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -343,7 +343,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -399,13 +399,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/account_execution_vectors-c6f465cae80e6a4d",
+          "executable": "/redacted/host-path-00032711",
           "label": "unittests examples/account_execution_vectors.rs",
           "line": 577,
-          "raw": "     Running unittests examples/account_execution_vectors.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/account_execution_vectors-c6f465cae80e6a4d)"
+          "raw": "     Running unittests examples/account_execution_vectors.rs (/redacted/host-path-00032711)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -543,7 +543,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -599,13 +599,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/continuous_pipeline-94f46af4780413f2",
+          "executable": "/redacted/host-path-00032717",
           "label": "unittests examples/continuous_pipeline.rs",
           "line": 583,
-          "raw": "     Running unittests examples/continuous_pipeline.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/continuous_pipeline-94f46af4780413f2)"
+          "raw": "     Running unittests examples/continuous_pipeline.rs (/redacted/host-path-00032717)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -743,7 +743,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -799,13 +799,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/distributed_pipeline-a0adc486b7bcb60d",
+          "executable": "/redacted/host-path-00032718",
           "label": "unittests examples/distributed_pipeline.rs",
           "line": 602,
-          "raw": "     Running unittests examples/distributed_pipeline.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/distributed_pipeline-a0adc486b7bcb60d)"
+          "raw": "     Running unittests examples/distributed_pipeline.rs (/redacted/host-path-00032718)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -943,7 +943,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -999,13 +999,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/hepta_task_fixture-917a5d09e45b5ebd",
+          "executable": "/redacted/host-path-00032719",
           "label": "unittests examples/hepta_task_fixture.rs",
           "line": 617,
-          "raw": "     Running unittests examples/hepta_task_fixture.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/hepta_task_fixture-917a5d09e45b5ebd)"
+          "raw": "     Running unittests examples/hepta_task_fixture.rs (/redacted/host-path-00032719)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -1143,7 +1143,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -1199,13 +1199,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/history_state_cost-a73a5b18688c4c0f",
+          "executable": "/redacted/host-path-00032720",
           "label": "unittests examples/history_state_cost.rs",
           "line": 623,
-          "raw": "     Running unittests examples/history_state_cost.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/history_state_cost-a73a5b18688c4c0f)"
+          "raw": "     Running unittests examples/history_state_cost.rs (/redacted/host-path-00032720)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -1343,7 +1343,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -1399,13 +1399,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/lifecycle_atomic_continuity-ad17efc5ed41f5e1",
+          "executable": "/redacted/host-path-00032721",
           "label": "unittests examples/lifecycle_atomic_continuity.rs",
           "line": 629,
-          "raw": "     Running unittests examples/lifecycle_atomic_continuity.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/lifecycle_atomic_continuity-ad17efc5ed41f5e1)"
+          "raw": "     Running unittests examples/lifecycle_atomic_continuity.rs (/redacted/host-path-00032721)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -1543,7 +1543,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -1599,13 +1599,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/lifecycle_continuity-953255ee5522839f",
+          "executable": "/redacted/host-path-00032722",
           "label": "unittests examples/lifecycle_continuity.rs",
           "line": 637,
-          "raw": "     Running unittests examples/lifecycle_continuity.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/lifecycle_continuity-953255ee5522839f)"
+          "raw": "     Running unittests examples/lifecycle_continuity.rs (/redacted/host-path-00032722)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -1743,7 +1743,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -1799,13 +1799,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/llm_zero_gain_round-17a691b2d19cd29e",
+          "executable": "/redacted/host-path-00032723",
           "label": "unittests examples/llm_zero_gain_round.rs",
           "line": 645,
-          "raw": "     Running unittests examples/llm_zero_gain_round.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/llm_zero_gain_round-17a691b2d19cd29e)"
+          "raw": "     Running unittests examples/llm_zero_gain_round.rs (/redacted/host-path-00032723)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -1943,7 +1943,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -1999,13 +1999,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/native_reorg_query_cost-4730f83651fa4d31",
+          "executable": "/redacted/host-path-00032724",
           "label": "unittests examples/native_reorg_query_cost.rs",
           "line": 659,
-          "raw": "     Running unittests examples/native_reorg_query_cost.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/native_reorg_query_cost-4730f83651fa4d31)"
+          "raw": "     Running unittests examples/native_reorg_query_cost.rs (/redacted/host-path-00032724)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -2143,7 +2143,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -2199,13 +2199,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/operator_owned_finite_mining-180568c30d4d80f0",
+          "executable": "/redacted/host-path-00032725",
           "label": "unittests examples/operator_owned_finite_mining.rs",
           "line": 665,
-          "raw": "     Running unittests examples/operator_owned_finite_mining.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/operator_owned_finite_mining-180568c30d4d80f0)"
+          "raw": "     Running unittests examples/operator_owned_finite_mining.rs (/redacted/host-path-00032725)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -2343,7 +2343,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -2399,13 +2399,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/operator_pool_fixture-c4b37b258524a11f",
+          "executable": "/redacted/host-path-00032726",
           "label": "unittests examples/operator_pool_fixture.rs",
           "line": 671,
-          "raw": "     Running unittests examples/operator_pool_fixture.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/operator_pool_fixture-c4b37b258524a11f)"
+          "raw": "     Running unittests examples/operator_pool_fixture.rs (/redacted/host-path-00032726)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -2543,7 +2543,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -2599,13 +2599,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_budget_report-d20a57be9d2d50a4",
+          "executable": "/redacted/host-path-00032730",
           "label": "unittests examples/pon_w1_budget_report.rs",
           "line": 679,
-          "raw": "     Running unittests examples/pon_w1_budget_report.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_budget_report-d20a57be9d2d50a4)"
+          "raw": "     Running unittests examples/pon_w1_budget_report.rs (/redacted/host-path-00032730)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -2743,7 +2743,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -2799,13 +2799,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_cost_matrix_v2-08939d7a5754e946",
+          "executable": "/redacted/host-path-00032731",
           "label": "unittests examples/pon_w1_cost_matrix_v2.rs",
           "line": 685,
-          "raw": "     Running unittests examples/pon_w1_cost_matrix_v2.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_cost_matrix_v2-08939d7a5754e946)"
+          "raw": "     Running unittests examples/pon_w1_cost_matrix_v2.rs (/redacted/host-path-00032731)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -2943,7 +2943,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -2999,13 +2999,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_false_trace_reuse_v1-8ba9688cc6e5524d",
+          "executable": "/redacted/host-path-00032732",
           "label": "unittests examples/pon_w1_false_trace_reuse_v1.rs",
           "line": 696,
-          "raw": "     Running unittests examples/pon_w1_false_trace_reuse_v1.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_false_trace_reuse_v1-8ba9688cc6e5524d)"
+          "raw": "     Running unittests examples/pon_w1_false_trace_reuse_v1.rs (/redacted/host-path-00032732)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -3143,7 +3143,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -3199,13 +3199,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_legal_strategy_v1-b18760cc0ab4856c",
+          "executable": "/redacted/host-path-00032733",
           "label": "unittests examples/pon_w1_legal_strategy_v1.rs",
           "line": 707,
-          "raw": "     Running unittests examples/pon_w1_legal_strategy_v1.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_legal_strategy_v1-b18760cc0ab4856c)"
+          "raw": "     Running unittests examples/pon_w1_legal_strategy_v1.rs (/redacted/host-path-00032733)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -3343,7 +3343,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -3399,13 +3399,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_legal_strategy_v3-58692e35398d3ba3",
+          "executable": "/redacted/host-path-00032734",
           "label": "unittests examples/pon_w1_legal_strategy_v3.rs",
           "line": 721,
-          "raw": "     Running unittests examples/pon_w1_legal_strategy_v3.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_legal_strategy_v3-58692e35398d3ba3)"
+          "raw": "     Running unittests examples/pon_w1_legal_strategy_v3.rs (/redacted/host-path-00032734)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -3543,7 +3543,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -3599,13 +3599,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_preparation_strategy_v4-3eff4c358cb2e4a6",
+          "executable": "/redacted/host-path-00032735",
           "label": "unittests examples/pon_w1_preparation_strategy_v4.rs",
           "line": 733,
-          "raw": "     Running unittests examples/pon_w1_preparation_strategy_v4.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_preparation_strategy_v4-3eff4c358cb2e4a6)"
+          "raw": "     Running unittests examples/pon_w1_preparation_strategy_v4.rs (/redacted/host-path-00032735)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -3743,7 +3743,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -3799,13 +3799,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_reused_cost_v3-94295f232782ca98",
+          "executable": "/redacted/host-path-00032736",
           "label": "unittests examples/pon_w1_reused_cost_v3.rs",
           "line": 748,
-          "raw": "     Running unittests examples/pon_w1_reused_cost_v3.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/pon_w1_reused_cost_v3-94295f232782ca98)"
+          "raw": "     Running unittests examples/pon_w1_reused_cost_v3.rs (/redacted/host-path-00032736)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -3943,7 +3943,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -3999,13 +3999,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/public_pool_fixture-4d780c38987ef1f3",
+          "executable": "/redacted/host-path-00032738",
           "label": "unittests examples/public_pool_fixture.rs",
           "line": 758,
-          "raw": "     Running unittests examples/public_pool_fixture.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/examples/public_pool_fixture-4d780c38987ef1f3)"
+          "raw": "     Running unittests examples/public_pool_fixture.rs (/redacted/host-path-00032738)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -4143,7 +4143,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -4199,13 +4199,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/accepted_task_observation-3ccb0c5c0a0871aa",
+          "executable": "/redacted/host-path-00032616",
           "label": "tests/accepted_task_observation.rs",
           "line": 1389,
-          "raw": "     Running tests/accepted_task_observation.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/accepted_task_observation-3ccb0c5c0a0871aa)"
+          "raw": "     Running tests/accepted_task_observation.rs (/redacted/host-path-00032616)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -4222,7 +4222,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -4278,13 +4278,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/account_archive_execution-f27c845332fdc929",
+          "executable": "/redacted/host-path-00032617",
           "label": "tests/account_archive_execution.rs",
           "line": 1399,
-          "raw": "     Running tests/account_archive_execution.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/account_archive_execution-f27c845332fdc929)"
+          "raw": "     Running tests/account_archive_execution.rs (/redacted/host-path-00032617)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -4301,7 +4301,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -4357,13 +4357,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/account_archive_projection-83edebb74c9ce5ee",
+          "executable": "/redacted/host-path-00032618",
           "label": "tests/account_archive_projection.rs",
           "line": 1417,
-          "raw": "     Running tests/account_archive_projection.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/account_archive_projection-83edebb74c9ce5ee)"
+          "raw": "     Running tests/account_archive_projection.rs (/redacted/host-path-00032618)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -4380,7 +4380,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -4436,13 +4436,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/account_archive_prototype-dd4a305bf9b56f23",
+          "executable": "/redacted/host-path-00032619",
           "label": "tests/account_archive_prototype.rs",
           "line": 1424,
-          "raw": "     Running tests/account_archive_prototype.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/account_archive_prototype-dd4a305bf9b56f23)"
+          "raw": "     Running tests/account_archive_prototype.rs (/redacted/host-path-00032619)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -4459,7 +4459,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -4515,13 +4515,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/account_obligation_ranges-feb5627665634598",
+          "executable": "/redacted/host-path-00032620",
           "label": "tests/account_obligation_ranges.rs",
           "line": 1439,
-          "raw": "     Running tests/account_obligation_ranges.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/account_obligation_ranges-feb5627665634598)"
+          "raw": "     Running tests/account_obligation_ranges.rs (/redacted/host-path-00032620)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -4538,7 +4538,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -4594,13 +4594,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/ancestry_long_sync-378b14e616f32278",
+          "executable": "/redacted/host-path-00032621",
           "label": "tests/ancestry_long_sync.rs",
           "line": 1449,
-          "raw": "     Running tests/ancestry_long_sync.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/ancestry_long_sync-378b14e616f32278)"
+          "raw": "     Running tests/ancestry_long_sync.rs (/redacted/host-path-00032621)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -4617,7 +4617,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -4673,13 +4673,13 @@
       "original_status": "completed_with_failures",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/architecture_delivery_compare-f13b1e5812a3d91d",
+          "executable": "/redacted/host-path-00032622",
           "label": "tests/architecture_delivery_compare.rs",
           "line": 1456,
-          "raw": "     Running tests/architecture_delivery_compare.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/architecture_delivery_compare-f13b1e5812a3d91d)"
+          "raw": "     Running tests/architecture_delivery_compare.rs (/redacted/host-path-00032622)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -4696,7 +4696,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -4752,13 +4752,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/authenticated_storage_cli-3c387dc15c084ca3",
+          "executable": "/redacted/host-path-00032623",
           "label": "tests/authenticated_storage_cli.rs",
           "line": 1507,
-          "raw": "     Running tests/authenticated_storage_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/authenticated_storage_cli-3c387dc15c084ca3)"
+          "raw": "     Running tests/authenticated_storage_cli.rs (/redacted/host-path-00032623)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -4775,7 +4775,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -4831,13 +4831,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/checkpoint_tile_operator-63594027d627559b",
+          "executable": "/redacted/host-path-00032626",
           "label": "tests/checkpoint_tile_operator.rs",
           "line": 1520,
-          "raw": "     Running tests/checkpoint_tile_operator.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/checkpoint_tile_operator-63594027d627559b)"
+          "raw": "     Running tests/checkpoint_tile_operator.rs (/redacted/host-path-00032626)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -4854,7 +4854,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -4910,13 +4910,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/cli_secret_canary-0dea6cd00f154e6a",
+          "executable": "/redacted/host-path-00032628",
           "label": "tests/cli_secret_canary.rs",
           "line": 1530,
-          "raw": "     Running tests/cli_secret_canary.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/cli_secret_canary-0dea6cd00f154e6a)"
+          "raw": "     Running tests/cli_secret_canary.rs (/redacted/host-path-00032628)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -4933,7 +4933,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -4989,13 +4989,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/continuity_authenticated-ec281d120340614a",
+          "executable": "/redacted/host-path-00032629",
           "label": "tests/continuity_authenticated.rs",
           "line": 1537,
-          "raw": "     Running tests/continuity_authenticated.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/continuity_authenticated-ec281d120340614a)"
+          "raw": "     Running tests/continuity_authenticated.rs (/redacted/host-path-00032629)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -5012,7 +5012,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -5068,13 +5068,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/continuity_cli-f1a369ca5476e14b",
+          "executable": "/redacted/host-path-00032630",
           "label": "tests/continuity_cli.rs",
           "line": 1544,
-          "raw": "     Running tests/continuity_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/continuity_cli-f1a369ca5476e14b)"
+          "raw": "     Running tests/continuity_cli.rs (/redacted/host-path-00032630)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -5091,7 +5091,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -5147,13 +5147,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/daa_adversarial_schedule-a9eef563f2d26228",
+          "executable": "/redacted/host-path-00032632",
           "label": "tests/daa_adversarial_schedule.rs",
           "line": 1552,
-          "raw": "     Running tests/daa_adversarial_schedule.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/daa_adversarial_schedule-a9eef563f2d26228)"
+          "raw": "     Running tests/daa_adversarial_schedule.rs (/redacted/host-path-00032632)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -5170,7 +5170,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -5226,13 +5226,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/derived_commitment-462a19df42bc27c6",
+          "executable": "/redacted/host-path-00032633",
           "label": "tests/derived_commitment.rs",
           "line": 1560,
-          "raw": "     Running tests/derived_commitment.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/derived_commitment-462a19df42bc27c6)"
+          "raw": "     Running tests/derived_commitment.rs (/redacted/host-path-00032633)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -5249,7 +5249,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -5305,13 +5305,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/distributed_roles-f5e7db8b160409a9",
+          "executable": "/redacted/host-path-00032634",
           "label": "tests/distributed_roles.rs",
           "line": 1571,
-          "raw": "     Running tests/distributed_roles.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/distributed_roles-f5e7db8b160409a9)"
+          "raw": "     Running tests/distributed_roles.rs (/redacted/host-path-00032634)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -5328,7 +5328,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -5384,13 +5384,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_observation-caa86d3369a2b9f0",
+          "executable": "/redacted/host-path-00032635",
           "label": "tests/evaluation_observation.rs",
           "line": 1581,
-          "raw": "     Running tests/evaluation_observation.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_observation-caa86d3369a2b9f0)"
+          "raw": "     Running tests/evaluation_observation.rs (/redacted/host-path-00032635)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -5407,7 +5407,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -5463,13 +5463,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_observation_cli-71983da47904499a",
+          "executable": "/redacted/host-path-00032636",
           "label": "tests/evaluation_observation_cli.rs",
           "line": 1588,
-          "raw": "     Running tests/evaluation_observation_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_observation_cli-71983da47904499a)"
+          "raw": "     Running tests/evaluation_observation_cli.rs (/redacted/host-path-00032636)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -5486,7 +5486,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -5542,13 +5542,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_quorum_cli-f3c9ec98f9062e6d",
+          "executable": "/redacted/host-path-00032637",
           "label": "tests/evaluation_quorum_cli.rs",
           "line": 1596,
-          "raw": "     Running tests/evaluation_quorum_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_quorum_cli-f3c9ec98f9062e6d)"
+          "raw": "     Running tests/evaluation_quorum_cli.rs (/redacted/host-path-00032637)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -5565,7 +5565,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -5621,13 +5621,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_round_observation-1f65ce87986dd5dc",
+          "executable": "/redacted/host-path-00032639",
           "label": "tests/evaluation_round_observation.rs",
           "line": 1603,
-          "raw": "     Running tests/evaluation_round_observation.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_round_observation-1f65ce87986dd5dc)"
+          "raw": "     Running tests/evaluation_round_observation.rs (/redacted/host-path-00032639)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -5644,7 +5644,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -5700,13 +5700,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_round_observation_cli-1b84002057e64e3c",
+          "executable": "/redacted/host-path-00032640",
           "label": "tests/evaluation_round_observation_cli.rs",
           "line": 1611,
-          "raw": "     Running tests/evaluation_round_observation_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_round_observation_cli-1b84002057e64e3c)"
+          "raw": "     Running tests/evaluation_round_observation_cli.rs (/redacted/host-path-00032640)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -5723,7 +5723,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -5779,13 +5779,13 @@
       "original_status": "completed_with_failures",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_sync_observation-3fa018be36885f45",
+          "executable": "/redacted/host-path-00032641",
           "label": "tests/evaluation_sync_observation.rs",
           "line": 1619,
-          "raw": "     Running tests/evaluation_sync_observation.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evaluation_sync_observation-3fa018be36885f45)"
+          "raw": "     Running tests/evaluation_sync_observation.rs (/redacted/host-path-00032641)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -5802,7 +5802,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -5858,13 +5858,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evolution_cli-194b03b45e8da831",
+          "executable": "/redacted/host-path-00032642",
           "label": "tests/evolution_cli.rs",
           "line": 1643,
-          "raw": "     Running tests/evolution_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/evolution_cli-194b03b45e8da831)"
+          "raw": "     Running tests/evolution_cli.rs (/redacted/host-path-00032642)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -5881,7 +5881,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -5937,13 +5937,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/funded_service_contract-93b7e5fe3346ff7a",
+          "executable": "/redacted/host-path-00032643",
           "label": "tests/funded_service_contract.rs",
           "line": 1653,
-          "raw": "     Running tests/funded_service_contract.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/funded_service_contract-93b7e5fe3346ff7a)"
+          "raw": "     Running tests/funded_service_contract.rs (/redacted/host-path-00032643)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -5960,7 +5960,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -6016,13 +6016,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/growth_persistence_cancellation-e7c90d45bac6c1d8",
+          "executable": "/redacted/host-path-00032644",
           "label": "tests/growth_persistence_cancellation.rs",
           "line": 1663,
-          "raw": "     Running tests/growth_persistence_cancellation.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/growth_persistence_cancellation-e7c90d45bac6c1d8)"
+          "raw": "     Running tests/growth_persistence_cancellation.rs (/redacted/host-path-00032644)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -6039,7 +6039,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -6095,13 +6095,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/integer_factor_candidate_v2-a479f92805ba104e",
+          "executable": "/redacted/host-path-00032647",
           "label": "tests/integer_factor_candidate_v2.rs",
           "line": 1671,
-          "raw": "     Running tests/integer_factor_candidate_v2.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/integer_factor_candidate_v2-a479f92805ba104e)"
+          "raw": "     Running tests/integer_factor_candidate_v2.rs (/redacted/host-path-00032647)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -6118,7 +6118,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -6174,13 +6174,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/local_mempool-7e64c5d856db9523",
+          "executable": "/redacted/host-path-00032648",
           "label": "tests/local_mempool.rs",
           "line": 1681,
-          "raw": "     Running tests/local_mempool.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/local_mempool-7e64c5d856db9523)"
+          "raw": "     Running tests/local_mempool.rs (/redacted/host-path-00032648)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -6197,7 +6197,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -6253,13 +6253,13 @@
       "original_status": "completed_passed",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/maintenance_paired_conformance-cc25a333d85bb7cb",
+          "executable": "/redacted/host-path-00032649",
           "label": "tests/maintenance_paired_conformance.rs",
           "line": 1702,
-          "raw": "     Running tests/maintenance_paired_conformance.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/maintenance_paired_conformance-cc25a333d85bb7cb)"
+          "raw": "     Running tests/maintenance_paired_conformance.rs (/redacted/host-path-00032649)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -6276,7 +6276,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -6332,13 +6332,13 @@
       "original_status": "completed_with_failures",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/mining_service_budget-c5d23289fc9a9ead",
+          "executable": "/redacted/host-path-00032650",
           "label": "tests/mining_service_budget.rs",
           "line": 1709,
-          "raw": "     Running tests/mining_service_budget.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/mining_service_budget-c5d23289fc9a9ead)"
+          "raw": "     Running tests/mining_service_budget.rs (/redacted/host-path-00032650)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -6355,7 +6355,7 @@
         "job_id": "1a1b6390138-12894-305",
         "raw_log": {
           "bytes": 268168,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/complete-node-690f710c-v1/complete-node.log",
+          "path": "/redacted/host-path-00031546",
           "sha256": "a71fb8ad30a5b0d796e78ec5fe87671e957586fa9cb0bd89b31fe840207af1f1"
         },
         "run_id": "original",
@@ -6411,13 +6411,13 @@
       "original_status": "incomplete_at_termination",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/model_composition_v4-8ca9dd0d4c460304",
+          "executable": "/redacted/host-path-00032651",
           "label": "tests/model_composition_v4.rs",
           "line": 2,
-          "raw": "     Running tests/model_composition_v4.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/model_composition_v4-8ca9dd0d4c460304)"
+          "raw": "     Running tests/model_composition_v4.rs (/redacted/host-path-00032651)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -6555,7 +6555,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -6611,13 +6611,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/model_evidence_v3-c1903a1bb3fe577b",
+          "executable": "/redacted/host-path-00032652",
           "label": "tests/model_evidence_v3.rs",
           "line": 12,
-          "raw": "     Running tests/model_evidence_v3.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/model_evidence_v3-c1903a1bb3fe577b)"
+          "raw": "     Running tests/model_evidence_v3.rs (/redacted/host-path-00032652)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -6755,7 +6755,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -6811,13 +6811,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_active_anchor-c9caacb70b20b12e",
+          "executable": "/redacted/host-path-00032654",
           "label": "tests/native_active_anchor.rs",
           "line": 24,
-          "raw": "     Running tests/native_active_anchor.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_active_anchor-c9caacb70b20b12e)"
+          "raw": "     Running tests/native_active_anchor.rs (/redacted/host-path-00032654)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -6955,7 +6955,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -7011,13 +7011,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_compact_execution-a0ea612a6b216e57",
+          "executable": "/redacted/host-path-00032655",
           "label": "tests/native_compact_execution.rs",
           "line": 32,
-          "raw": "     Running tests/native_compact_execution.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_compact_execution-a0ea612a6b216e57)"
+          "raw": "     Running tests/native_compact_execution.rs (/redacted/host-path-00032655)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -7155,7 +7155,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -7211,13 +7211,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_demand_evidence-0939034586a5d8d0",
+          "executable": "/redacted/host-path-00032656",
           "label": "tests/native_demand_evidence.rs",
           "line": 43,
-          "raw": "     Running tests/native_demand_evidence.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_demand_evidence-0939034586a5d8d0)"
+          "raw": "     Running tests/native_demand_evidence.rs (/redacted/host-path-00032656)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -7355,7 +7355,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -7411,13 +7411,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_growth_cli-f39cf9060ff6a84d",
+          "executable": "/redacted/host-path-00032657",
           "label": "tests/native_growth_cli.rs",
           "line": 51,
-          "raw": "     Running tests/native_growth_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_growth_cli-f39cf9060ff6a84d)"
+          "raw": "     Running tests/native_growth_cli.rs (/redacted/host-path-00032657)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -7555,7 +7555,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -7611,13 +7611,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_growth_public_cli-93245e744c72e52b",
+          "executable": "/redacted/host-path-00032658",
           "label": "tests/native_growth_public_cli.rs",
           "line": 62,
-          "raw": "     Running tests/native_growth_public_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_growth_public_cli-93245e744c72e52b)"
+          "raw": "     Running tests/native_growth_public_cli.rs (/redacted/host-path-00032658)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -7755,7 +7755,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -7811,13 +7811,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_node-5936921b7f3bbf53",
+          "executable": "/redacted/host-path-00032659",
           "label": "tests/native_node.rs",
           "line": 72,
-          "raw": "     Running tests/native_node.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_node-5936921b7f3bbf53)"
+          "raw": "     Running tests/native_node.rs (/redacted/host-path-00032659)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -7955,7 +7955,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -8011,13 +8011,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_task_operation_v2-519457f21f1f0d14",
+          "executable": "/redacted/host-path-00032660",
           "label": "tests/native_task_operation_v2.rs",
           "line": 132,
-          "raw": "     Running tests/native_task_operation_v2.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/native_task_operation_v2-519457f21f1f0d14)"
+          "raw": "     Running tests/native_task_operation_v2.rs (/redacted/host-path-00032660)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -8155,7 +8155,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -8211,13 +8211,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/no_gain_fees-cf270654917258a3",
+          "executable": "/redacted/host-path-00032661",
           "label": "tests/no_gain_fees.rs",
           "line": 141,
-          "raw": "     Running tests/no_gain_fees.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/no_gain_fees-cf270654917258a3)"
+          "raw": "     Running tests/no_gain_fees.rs (/redacted/host-path-00032661)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -8355,7 +8355,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -8411,13 +8411,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/nonce_speculation_cost-a8ccdee27fe5aa7a",
+          "executable": "/redacted/host-path-00032662",
           "label": "tests/nonce_speculation_cost.rs",
           "line": 149,
-          "raw": "     Running tests/nonce_speculation_cost.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/nonce_speculation_cost-a8ccdee27fe5aa7a)"
+          "raw": "     Running tests/nonce_speculation_cost.rs (/redacted/host-path-00032662)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -8555,7 +8555,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -8611,13 +8611,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/one_zero_task_preparation_lifecycle-5ab4738c7c051514",
+          "executable": "/redacted/host-path-00032663",
           "label": "tests/one_zero_task_preparation_lifecycle.rs",
           "line": 156,
-          "raw": "     Running tests/one_zero_task_preparation_lifecycle.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/one_zero_task_preparation_lifecycle-5ab4738c7c051514)"
+          "raw": "     Running tests/one_zero_task_preparation_lifecycle.rs (/redacted/host-path-00032663)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -8755,7 +8755,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -8811,13 +8811,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/operation_local_parent-230cbd019231b4b7",
+          "executable": "/redacted/host-path-00032664",
           "label": "tests/operation_local_parent.rs",
           "line": 163,
-          "raw": "     Running tests/operation_local_parent.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/operation_local_parent-230cbd019231b4b7)"
+          "raw": "     Running tests/operation_local_parent.rs (/redacted/host-path-00032664)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -8955,7 +8955,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -9011,13 +9011,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/operator_actors-b7df59287d78078a",
+          "executable": "/redacted/host-path-00032665",
           "label": "tests/operator_actors.rs",
           "line": 171,
-          "raw": "     Running tests/operator_actors.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/operator_actors-b7df59287d78078a)"
+          "raw": "     Running tests/operator_actors.rs (/redacted/host-path-00032665)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -9155,7 +9155,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -9211,13 +9211,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pinned_peer_polling-b515e98ce2dc5014",
+          "executable": "/redacted/host-path-00032666",
           "label": "tests/pinned_peer_polling.rs",
           "line": 189,
-          "raw": "     Running tests/pinned_peer_polling.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pinned_peer_polling-b515e98ce2dc5014)"
+          "raw": "     Running tests/pinned_peer_polling.rs (/redacted/host-path-00032666)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -9355,7 +9355,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -9411,13 +9411,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pool_mining-481cfee15f0f58e7",
+          "executable": "/redacted/host-path-00032668",
           "label": "tests/pool_mining.rs",
           "line": 196,
-          "raw": "     Running tests/pool_mining.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pool_mining-481cfee15f0f58e7)"
+          "raw": "     Running tests/pool_mining.rs (/redacted/host-path-00032668)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -9555,7 +9555,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -9611,13 +9611,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pq_account_native-849a9b2ca26b3b56",
+          "executable": "/redacted/host-path-00032673",
           "label": "tests/pq_account_native.rs",
           "line": 212,
-          "raw": "     Running tests/pq_account_native.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pq_account_native-849a9b2ca26b3b56)"
+          "raw": "     Running tests/pq_account_native.rs (/redacted/host-path-00032673)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -9755,7 +9755,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -9811,13 +9811,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pq_migration_inventory-91ab3a1445dd9441",
+          "executable": "/redacted/host-path-00032675",
           "label": "tests/pq_migration_inventory.rs",
           "line": 229,
-          "raw": "     Running tests/pq_migration_inventory.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/pq_migration_inventory-91ab3a1445dd9441)"
+          "raw": "     Running tests/pq_migration_inventory.rs (/redacted/host-path-00032675)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -9955,7 +9955,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -10011,13 +10011,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/protected_ingress-5fecfcf361fcba4b",
+          "executable": "/redacted/host-path-00032676",
           "label": "tests/protected_ingress.rs",
           "line": 240,
-          "raw": "     Running tests/protected_ingress.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/protected_ingress-5fecfcf361fcba4b)"
+          "raw": "     Running tests/protected_ingress.rs (/redacted/host-path-00032676)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -10155,7 +10155,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -10211,13 +10211,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_cache_modes-11ebe7517ac0e403",
+          "executable": "/redacted/host-path-00032677",
           "label": "tests/public_cache_modes.rs",
           "line": 259,
-          "raw": "     Running tests/public_cache_modes.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_cache_modes-11ebe7517ac0e403)"
+          "raw": "     Running tests/public_cache_modes.rs (/redacted/host-path-00032677)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -10355,7 +10355,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -10411,13 +10411,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_cli-91fff1936f900ea0",
+          "executable": "/redacted/host-path-00032678",
           "label": "tests/public_cli.rs",
           "line": 269,
-          "raw": "     Running tests/public_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_cli-91fff1936f900ea0)"
+          "raw": "     Running tests/public_cli.rs (/redacted/host-path-00032678)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -10555,7 +10555,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -10611,13 +10611,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_evaluation-c894a2cda8c87bd8",
+          "executable": "/redacted/host-path-00032679",
           "label": "tests/public_evaluation.rs",
           "line": 292,
-          "raw": "     Running tests/public_evaluation.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_evaluation-c894a2cda8c87bd8)"
+          "raw": "     Running tests/public_evaluation.rs (/redacted/host-path-00032679)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -10755,7 +10755,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -10811,13 +10811,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_intake_v2-986a187331701696",
+          "executable": "/redacted/host-path-00032680",
           "label": "tests/public_intake_v2.rs",
           "line": 306,
-          "raw": "     Running tests/public_intake_v2.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_intake_v2-986a187331701696)"
+          "raw": "     Running tests/public_intake_v2.rs (/redacted/host-path-00032680)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -10955,7 +10955,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -11011,13 +11011,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_pool_cli-b49faaebc1ed30ab",
+          "executable": "/redacted/host-path-00032681",
           "label": "tests/public_pool_cli.rs",
           "line": 333,
-          "raw": "     Running tests/public_pool_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_pool_cli-b49faaebc1ed30ab)"
+          "raw": "     Running tests/public_pool_cli.rs (/redacted/host-path-00032681)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -11155,7 +11155,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -11211,13 +11211,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_pool_v3-da5ba04c1344fb39",
+          "executable": "/redacted/host-path-00032682",
           "label": "tests/public_pool_v3.rs",
           "line": 368,
-          "raw": "     Running tests/public_pool_v3.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_pool_v3-da5ba04c1344fb39)"
+          "raw": "     Running tests/public_pool_v3.rs (/redacted/host-path-00032682)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -11355,7 +11355,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -11411,13 +11411,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_submit_recovery-4b00023c9adde414",
+          "executable": "/redacted/host-path-00032683",
           "label": "tests/public_submit_recovery.rs",
           "line": 377,
-          "raw": "     Running tests/public_submit_recovery.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_submit_recovery-4b00023c9adde414)"
+          "raw": "     Running tests/public_submit_recovery.rs (/redacted/host-path-00032683)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -11555,7 +11555,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -11611,13 +11611,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_from_zero-d56e3765ecaa2661",
+          "executable": "/redacted/host-path-00032684",
           "label": "tests/public_v3_from_zero.rs",
           "line": 407,
-          "raw": "     Running tests/public_v3_from_zero.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_from_zero-d56e3765ecaa2661)"
+          "raw": "     Running tests/public_v3_from_zero.rs (/redacted/host-path-00032684)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -11755,7 +11755,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -11811,13 +11811,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_multiprocess-fcb89e2264ef8369",
+          "executable": "/redacted/host-path-00032685",
           "label": "tests/public_v3_multiprocess.rs",
           "line": 419,
-          "raw": "     Running tests/public_v3_multiprocess.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_multiprocess-fcb89e2264ef8369)"
+          "raw": "     Running tests/public_v3_multiprocess.rs (/redacted/host-path-00032685)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -11955,7 +11955,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -12011,13 +12011,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_observation_cli-66fa1e2213f07623",
+          "executable": "/redacted/host-path-00032686",
           "label": "tests/public_v3_observation_cli.rs",
           "line": 450,
-          "raw": "     Running tests/public_v3_observation_cli.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_observation_cli-66fa1e2213f07623)"
+          "raw": "     Running tests/public_v3_observation_cli.rs (/redacted/host-path-00032686)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -12155,7 +12155,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -12211,13 +12211,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_observer-8e4238097f1609f8",
+          "executable": "/redacted/host-path-00032687",
           "label": "tests/public_v3_observer.rs",
           "line": 462,
-          "raw": "     Running tests/public_v3_observer.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_observer-8e4238097f1609f8)"
+          "raw": "     Running tests/public_v3_observer.rs (/redacted/host-path-00032687)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -12355,7 +12355,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -12411,13 +12411,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_request_accounting-538a6561d0c91d3c",
+          "executable": "/redacted/host-path-00032688",
           "label": "tests/public_v3_request_accounting.rs",
           "line": 470,
-          "raw": "     Running tests/public_v3_request_accounting.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_request_accounting-538a6561d0c91d3c)"
+          "raw": "     Running tests/public_v3_request_accounting.rs (/redacted/host-path-00032688)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -12555,7 +12555,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -12611,13 +12611,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_service_campaign-f74a4088b8b258c5",
+          "executable": "/redacted/host-path-00032689",
           "label": "tests/public_v3_service_campaign.rs",
           "line": 480,
-          "raw": "     Running tests/public_v3_service_campaign.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/public_v3_service_campaign-f74a4088b8b258c5)"
+          "raw": "     Running tests/public_v3_service_campaign.rs (/redacted/host-path-00032689)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -12755,7 +12755,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -12811,13 +12811,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/qualified_tasks-fc33a6bf9fc032d1",
+          "executable": "/redacted/host-path-00032695",
           "label": "tests/qualified_tasks.rs",
           "line": 488,
-          "raw": "     Running tests/qualified_tasks.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/qualified_tasks-fc33a6bf9fc032d1)"
+          "raw": "     Running tests/qualified_tasks.rs (/redacted/host-path-00032695)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -12955,7 +12955,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -13011,13 +13011,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/release_finality_v2-d98892ce8afb716c",
+          "executable": "/redacted/host-path-00032697",
           "label": "tests/release_finality_v2.rs",
           "line": 498,
-          "raw": "     Running tests/release_finality_v2.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/release_finality_v2-d98892ce8afb716c)"
+          "raw": "     Running tests/release_finality_v2.rs (/redacted/host-path-00032697)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -13155,7 +13155,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -13211,13 +13211,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/task_lifecycle-1128e10b82ca11a6",
+          "executable": "/redacted/host-path-00032698",
           "label": "tests/task_lifecycle.rs",
           "line": 508,
-          "raw": "     Running tests/task_lifecycle.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/task_lifecycle-1128e10b82ca11a6)"
+          "raw": "     Running tests/task_lifecycle.rs (/redacted/host-path-00032698)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -13355,7 +13355,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -13411,13 +13411,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/task_lifecycle_v3-e6987cdff0cc56dd",
+          "executable": "/redacted/host-path-00032699",
           "label": "tests/task_lifecycle_v3.rs",
           "line": 518,
-          "raw": "     Running tests/task_lifecycle_v3.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/task_lifecycle_v3-e6987cdff0cc56dd)"
+          "raw": "     Running tests/task_lifecycle_v3.rs (/redacted/host-path-00032699)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -13555,7 +13555,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -13611,13 +13611,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/task_lifecycle_v4-0f27f527790a0549",
+          "executable": "/redacted/host-path-00032700",
           "label": "tests/task_lifecycle_v4.rs",
           "line": 527,
-          "raw": "     Running tests/task_lifecycle_v4.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/task_lifecycle_v4-0f27f527790a0549)"
+          "raw": "     Running tests/task_lifecycle_v4.rs (/redacted/host-path-00032700)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -13755,7 +13755,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -13811,13 +13811,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/task_output_root_parity-9b10c865533e0dcd",
+          "executable": "/redacted/host-path-00032701",
           "label": "tests/task_output_root_parity.rs",
           "line": 537,
-          "raw": "     Running tests/task_output_root_parity.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/task_output_root_parity-9b10c865533e0dcd)"
+          "raw": "     Running tests/task_output_root_parity.rs (/redacted/host-path-00032701)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -13955,7 +13955,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -14011,13 +14011,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/work_fuzz_semantics-a1a7d698348c87df",
+          "executable": "/redacted/host-path-00032707",
           "label": "tests/work_fuzz_semantics.rs",
           "line": 545,
-          "raw": "     Running tests/work_fuzz_semantics.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/work_fuzz_semantics-a1a7d698348c87df)"
+          "raw": "     Running tests/work_fuzz_semantics.rs (/redacted/host-path-00032707)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -14155,7 +14155,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -14211,13 +14211,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/work_header_binding-0b9d7aac802b08a5",
+          "executable": "/redacted/host-path-00032708",
           "label": "tests/work_header_binding.rs",
           "line": 557,
-          "raw": "     Running tests/work_header_binding.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/work_header_binding-0b9d7aac802b08a5)"
+          "raw": "     Running tests/work_header_binding.rs (/redacted/host-path-00032708)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -14355,7 +14355,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",
@@ -14411,13 +14411,13 @@
       "original_status": "not_observed_started",
       "provenance": {
         "cargo_header": {
-          "executable": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/zero_task_preparation_lifecycle-daa81760735002b0",
+          "executable": "/redacted/host-path-00032709",
           "label": "tests/zero_task_preparation_lifecycle.rs",
           "line": 564,
-          "raw": "     Running tests/zero_task_preparation_lifecycle.rs (/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/target/debug/deps/zero_task_preparation_lifecycle-daa81760735002b0)"
+          "raw": "     Running tests/zero_task_preparation_lifecycle.rs (/redacted/host-path-00032709)"
         },
         "command": [
-          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "/redacted/host-path-00002239",
           "test",
           "--locked",
           "--offline",
@@ -14555,7 +14555,7 @@
         "job_id": "1a1b6b4fa87-12894-60d",
         "raw_log": {
           "bytes": 50255,
-          "path": "/home/qian-qi/workspace/pon-demand-acceptance-20261107-root525798dad3c2/build-receipts/remaining-node-690f710c-v1/remaining-node.log",
+          "path": "/redacted/host-path-00031561",
           "sha256": "eae7dc4120c3fdfe32fea20a563bc6df929b944107c74fba59cdfeae80c35e3e"
         },
         "run_id": "remainder",

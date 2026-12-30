@@ -21,7 +21,7 @@ test_unknown_fields_cannot_promote_qualification (__main__.W1AccountingTests.tes
 ERROR: test_cli_round_trip_and_false_success_report_refusal (__main__.W1AccountingTests.test_cli_round_trip_and_false_success_report_refusal)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/formal/pon-nakamoto-v1/test_four_propositions_w1_v2.py", line 196, in test_cli_round_trip_and_false_success_report_refusal
+  File "/redacted/host-path-00044671", line 196, in test_cli_round_trip_and_false_success_report_refusal
     (folder / "input.json").write_bytes(bridge.canonical(value))
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/pathlib/__init__.py", line 797, in write_bytes
@@ -44,7 +44,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp6q_xj8n7/formal
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/formal/pon-nakamoto-v1/test_four_propositions_w1_v2.py", line 184, in test_source_drift_refuses_before_verification
+  File "/redacted/host-path-00044671", line 184, in test_source_drift_refuses_before_verification
     destination.parent.mkdir(parents=True, exist_ok=True)
     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/pathlib/__init__.py", line 1016, in mkdir
@@ -86,7 +86,7 @@ test_zero_denominator_and_excessive_integer_text_refuse (__main__.FourPropositio
 ERROR: test_cli_reproduces_view_and_refuses_changed_proven_flag (__main__.FourPropositionsTests.test_cli_reproduces_view_and_refuses_changed_proven_flag)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/formal/pon-nakamoto-v1/test_four_propositions_v1.py", line 298, in test_cli_reproduces_view_and_refuses_changed_proven_flag
+  File "/redacted/host-path-00044670", line 298, in test_cli_reproduces_view_and_refuses_changed_proven_flag
     (folder / "input.json").write_bytes(view.canonical(value))
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/pathlib/__init__.py", line 797, in write_bytes
@@ -109,7 +109,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpe_bauh_c/formal
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/formal/pon-nakamoto-v1/test_four_propositions_v1.py", line 287, in test_dependency_byte_drift_refuses_before_import
+  File "/redacted/host-path-00044670", line 287, in test_dependency_byte_drift_refuses_before_import
     destination.parent.mkdir(parents=True, exist_ok=True)
     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/pathlib/__init__.py", line 1016, in mkdir
@@ -305,7 +305,7 @@ test_v3_lane_is_additive_and_keeps_all_four_exact_source_cells (__main__.W1Reuse
 ERROR: setUpClass (__main__.CiContractTests)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 1316, in setUpClass
+  File "/redacted/host-path-00044672", line 1316, in setUpClass
     shutil.copytree(ROOT, cls.root, ignore=ignore)
     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/shutil.py", line 654, in copytree
@@ -323,7 +323,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-ci-contract-rgbzaojm/sou
 ERROR: test_bounded_native_growth_cannot_accept_a_passing_transcript_without_its_export (__main__.EvaluationQuorumLaneTests.test_bounded_native_growth_cannot_accept_a_passing_transcript_without_its_export)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 491, in test_bounded_native_growth_cannot_accept_a_passing_transcript_without_its_export
+  File "/redacted/host-path-00044672", line 491, in test_bounded_native_growth_cannot_accept_a_passing_transcript_without_its_export
     with tempfile.TemporaryDirectory(prefix='growth-v2-export-shell-') as temporary:
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -338,7 +338,7 @@ OSError: [Errno 28] No space left on device: '/tmp/growth-v2-export-shell-vl4vhf
 ERROR: test_growth_sqlite_readback_failure_remains_a_shell_failure (__main__.EvaluationQuorumLaneTests.test_growth_sqlite_readback_failure_remains_a_shell_failure)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 526, in test_growth_sqlite_readback_failure_remains_a_shell_failure
+  File "/redacted/host-path-00044672", line 526, in test_growth_sqlite_readback_failure_remains_a_shell_failure
     with tempfile.TemporaryDirectory(prefix='growth-readback-shell-') as temporary:
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -353,7 +353,7 @@ OSError: [Errno 28] No space left on device: '/tmp/growth-readback-shell-nzuvs4c
 ERROR: test_pq_migration_prefix_preserves_the_original_ordered_from_zero_callsite (__main__.EvaluationQuorumLaneTests.test_pq_migration_prefix_preserves_the_original_ordered_from_zero_callsite)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 207, in test_pq_migration_prefix_preserves_the_original_ordered_from_zero_callsite
+  File "/redacted/host-path-00044672", line 207, in test_pq_migration_prefix_preserves_the_original_ordered_from_zero_callsite
     with tempfile.TemporaryDirectory(prefix='trnm-pq-ci-callsite-') as directory:
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -368,7 +368,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-pq-ci-callsite-7wzhwolr'
 ERROR: test_recent_log_inventory_retains_absence_and_source_failure (__main__.InlineSourcePinTests.test_recent_log_inventory_retains_absence_and_source_failure) (source_status=0, logs=[])
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 121, in test_recent_log_inventory_retains_absence_and_source_failure
+  File "/redacted/host-path-00044672", line 121, in test_recent_log_inventory_retains_absence_and_source_failure
     tempfile.TemporaryDirectory(prefix='trnm-recent-log-test-') as directory:
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -383,7 +383,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-recent-log-test-bw0wkvr5
 ERROR: test_recent_log_inventory_retains_absence_and_source_failure (__main__.InlineSourcePinTests.test_recent_log_inventory_retains_absence_and_source_failure) (source_status=0, logs=['first.log', 'with space.log'])
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 121, in test_recent_log_inventory_retains_absence_and_source_failure
+  File "/redacted/host-path-00044672", line 121, in test_recent_log_inventory_retains_absence_and_source_failure
     tempfile.TemporaryDirectory(prefix='trnm-recent-log-test-') as directory:
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -398,7 +398,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-recent-log-test-jj8oz2rs
 ERROR: test_recent_log_inventory_retains_absence_and_source_failure (__main__.InlineSourcePinTests.test_recent_log_inventory_retains_absence_and_source_failure) (source_status=7, logs=[])
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 121, in test_recent_log_inventory_retains_absence_and_source_failure
+  File "/redacted/host-path-00044672", line 121, in test_recent_log_inventory_retains_absence_and_source_failure
     tempfile.TemporaryDirectory(prefix='trnm-recent-log-test-') as directory:
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -413,7 +413,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-recent-log-test-2g8gmx9n
 ERROR: test_recent_log_inventory_retains_absence_and_source_failure (__main__.InlineSourcePinTests.test_recent_log_inventory_retains_absence_and_source_failure) (source_status=7, logs=['failed.log'])
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 121, in test_recent_log_inventory_retains_absence_and_source_failure
+  File "/redacted/host-path-00044672", line 121, in test_recent_log_inventory_retains_absence_and_source_failure
     tempfile.TemporaryDirectory(prefix='trnm-recent-log-test-') as directory:
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -428,7 +428,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-recent-log-test-tkyn52s0
 ERROR: test_stale_missing_and_bypassed_literal_guards_are_rejected (__main__.InlineSourcePinTests.test_stale_missing_and_bypassed_literal_guards_are_rejected)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 88, in test_stale_missing_and_bypassed_literal_guards_are_rejected
+  File "/redacted/host-path-00044672", line 88, in test_stale_missing_and_bypassed_literal_guards_are_rejected
     with tempfile.TemporaryDirectory(prefix='trnm-inline-source-') as directory:
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -443,7 +443,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-inline-source-yqa3p53w'
 ERROR: test_actual_exact_loop_checks_every_result_and_preserves_failure_status (__main__.PqReleaseAuthorityCiTests.test_actual_exact_loop_checks_every_result_and_preserves_failure_status)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 952, in setUp
+  File "/redacted/host-path-00044672", line 952, in setUp
     self.temporary = tempfile.TemporaryDirectory(prefix='trnm-pq-authority-ci-')
                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -458,7 +458,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-pq-authority-ci-vvg4y2bz
 ERROR: test_actual_python_harness_runs_all_eighteen_and_readback_has_no_native_claim (__main__.PqReleaseAuthorityCiTests.test_actual_python_harness_runs_all_eighteen_and_readback_has_no_native_claim)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 952, in setUp
+  File "/redacted/host-path-00044672", line 952, in setUp
     self.temporary = tempfile.TemporaryDirectory(prefix='trnm-pq-authority-ci-')
                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -473,7 +473,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-pq-authority-ci-42_kao0q
 ERROR: test_actual_registry_cannot_substitute_legacy_52_or_non_unix_54 (__main__.PqReleaseAuthorityCiTests.test_actual_registry_cannot_substitute_legacy_52_or_non_unix_54)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 952, in setUp
+  File "/redacted/host-path-00044672", line 952, in setUp
     self.temporary = tempfile.TemporaryDirectory(prefix='trnm-pq-authority-ci-')
                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -488,7 +488,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-pq-authority-ci-ei509lul
 ERROR: test_actual_registry_reader_requires_exact_complete_55_and_four_groups (__main__.PqReleaseAuthorityCiTests.test_actual_registry_reader_requires_exact_complete_55_and_four_groups)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 952, in setUp
+  File "/redacted/host-path-00044672", line 952, in setUp
     self.temporary = tempfile.TemporaryDirectory(prefix='trnm-pq-authority-ci-')
                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -503,7 +503,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-pq-authority-ci-au14snto
 ERROR: test_harness_source_keeps_all_eighteen_reviewed_test_double_names (__main__.PqReleaseAuthorityCiTests.test_harness_source_keeps_all_eighteen_reviewed_test_double_names)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 952, in setUp
+  File "/redacted/host-path-00044672", line 952, in setUp
     self.temporary = tempfile.TemporaryDirectory(prefix='trnm-pq-authority-ci-')
                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -518,7 +518,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-pq-authority-ci-89r3zbt9
 ERROR: test_manifest_and_actual_reader_reject_wrong_unix_scope_or_missing_cch1 (__main__.PqReleaseAuthorityCiTests.test_manifest_and_actual_reader_reject_wrong_unix_scope_or_missing_cch1)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 952, in setUp
+  File "/redacted/host-path-00044672", line 952, in setUp
     self.temporary = tempfile.TemporaryDirectory(prefix='trnm-pq-authority-ci-')
                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -533,7 +533,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-pq-authority-ci-uti7q5rk
 ERROR: test_manifest_rejects_wrong_counts_duplicates_partitions_and_scope_claims (__main__.PqReleaseAuthorityCiTests.test_manifest_rejects_wrong_counts_duplicates_partitions_and_scope_claims)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 952, in setUp
+  File "/redacted/host-path-00044672", line 952, in setUp
     self.temporary = tempfile.TemporaryDirectory(prefix='trnm-pq-authority-ci-')
                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -548,7 +548,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-pq-authority-ci-r9fxwiyt
 ERROR: test_original_initial_root_and_quorum_names_cannot_be_relabelled_together (__main__.PqReleaseAuthorityCiTests.test_original_initial_root_and_quorum_names_cannot_be_relabelled_together)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 952, in setUp
+  File "/redacted/host-path-00044672", line 952, in setUp
     self.temporary = tempfile.TemporaryDirectory(prefix='trnm-pq-authority-ci-')
                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -563,7 +563,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-pq-authority-ci-x7u67q74
 ERROR: test_reviewed_groups_complete_registry_and_hosted_execution_are_required (__main__.PqReleaseAuthorityCiTests.test_reviewed_groups_complete_registry_and_hosted_execution_are_required)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 952, in setUp
+  File "/redacted/host-path-00044672", line 952, in setUp
     self.temporary = tempfile.TemporaryDirectory(prefix='trnm-pq-authority-ci-')
                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -578,7 +578,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-pq-authority-ci-qe4wb0j6
 ERROR: test_v2_preserves_the_complete_legacy_manifest_and_ordered_groups (__main__.PqReleaseAuthorityCiTests.test_v2_preserves_the_complete_legacy_manifest_and_ordered_groups)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 952, in setUp
+  File "/redacted/host-path-00044672", line 952, in setUp
     self.temporary = tempfile.TemporaryDirectory(prefix='trnm-pq-authority-ci-')
                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -593,7 +593,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-pq-authority-ci-ndodxq0_
 ERROR: test_workflow_cannot_reduce_registry_queue_exact_execution_or_readback (__main__.PqReleaseAuthorityCiTests.test_workflow_cannot_reduce_registry_queue_exact_execution_or_readback)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 952, in setUp
+  File "/redacted/host-path-00044672", line 952, in setUp
     self.temporary = tempfile.TemporaryDirectory(prefix='trnm-pq-authority-ci-')
                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -608,7 +608,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-pq-authority-ci-613g_h7h
 ERROR: test_workflow_cannot_skip_or_untrigger_authority_and_harness_controls (__main__.PqReleaseAuthorityCiTests.test_workflow_cannot_skip_or_untrigger_authority_and_harness_controls)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 952, in setUp
+  File "/redacted/host-path-00044672", line 952, in setUp
     self.temporary = tempfile.TemporaryDirectory(prefix='trnm-pq-authority-ci-')
                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -623,7 +623,7 @@ OSError: [Errno 28] No space left on device: '/tmp/trnm-pq-authority-ci-v5v10r2h
 ERROR: test_actual_footer_refuses_each_failed_skipped_or_missing_original_stage (__main__.W1PostwinLaneTests.test_actual_footer_refuses_each_failed_skipped_or_missing_original_stage)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 2546, in test_actual_footer_refuses_each_failed_skipped_or_missing_original_stage
+  File "/redacted/host-path-00044672", line 2546, in test_actual_footer_refuses_each_failed_skipped_or_missing_original_stage
     with tempfile.TemporaryDirectory(prefix='w1-final-outcome-') as directory:
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -638,7 +638,7 @@ OSError: [Errno 28] No space left on device: '/tmp/w1-final-outcome-hqufn2rc'
 ERROR: test_actual_v3_source_shell_binds_head_ordered_merge_and_unchanged_bytes (__main__.W1ReuseV3LaneTests.test_actual_v3_source_shell_binds_head_ordered_merge_and_unchanged_bytes)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_contract.py", line 892, in test_actual_v3_source_shell_binds_head_ordered_merge_and_unchanged_bytes
+  File "/redacted/host-path-00044672", line 892, in test_actual_v3_source_shell_binds_head_ordered_merge_and_unchanged_bytes
     with tempfile.TemporaryDirectory(prefix='w1-v3-source-shell-') as temporary:
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.14/tempfile.py", line 907, in __init__
@@ -702,10 +702,10 @@ test_valid_raw_files_modes_and_symlink (__main__.TrackedSourceTests.test_valid_r
 ERROR: test_actual_bytes_are_checked_even_if_status_reports_clean (__main__.TrackedSourceTests.test_actual_bytes_are_checked_even_if_status_reports_clean)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -724,10 +724,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_assume_unchanged_cannot_hide_modified_source (__main__.TrackedSourceTests.test_assume_unchanged_cannot_hide_modified_source)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -746,10 +746,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_executable_mode_checked_even_when_git_ignores_filemode (__main__.TrackedSourceTests.test_executable_mode_checked_even_when_git_ignores_filemode)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -768,10 +768,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_graft_file_is_rejected (__main__.TrackedSourceTests.test_graft_file_is_rejected)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -790,10 +790,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_hidden_index_flag_is_rejected_even_without_changes (__main__.TrackedSourceTests.test_hidden_index_flag_is_rejected_even_without_changes)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -812,10 +812,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_intermediate_directory_symlink_rejected (__main__.TrackedSourceTests.test_intermediate_directory_symlink_rejected)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -834,10 +834,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_new_native_c_bytes_are_verified_without_an_extension_allowlist (__main__.TrackedSourceTests.test_new_native_c_bytes_are_verified_without_an_extension_allowlist)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -856,10 +856,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_nonregular_file_rejected_without_waiting_for_fifo (__main__.TrackedSourceTests.test_nonregular_file_rejected_without_waiting_for_fifo)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -878,10 +878,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_prospective_merge_accepts_exact_ancestor_candidate_tree (__main__.TrackedSourceTests.test_prospective_merge_accepts_exact_ancestor_candidate_tree)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -900,10 +900,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_prospective_merge_accepts_exact_diverged_combination (__main__.TrackedSourceTests.test_prospective_merge_accepts_exact_diverged_combination)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -922,10 +922,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_prospective_merge_ignores_environment_merge_driver (__main__.TrackedSourceTests.test_prospective_merge_ignores_environment_merge_driver)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -944,10 +944,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_prospective_merge_ignores_local_union_attributes (__main__.TrackedSourceTests.test_prospective_merge_ignores_local_union_attributes)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -966,10 +966,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_prospective_merge_local_binary_attributes_cannot_reject_valid_tree (__main__.TrackedSourceTests.test_prospective_merge_local_binary_attributes_cannot_reject_valid_tree)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -988,10 +988,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_prospective_merge_never_executes_local_merge_driver (__main__.TrackedSourceTests.test_prospective_merge_never_executes_local_merge_driver)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1010,10 +1010,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_prospective_merge_rejects_injected_committed_source (__main__.TrackedSourceTests.test_prospective_merge_rejects_injected_committed_source)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1032,10 +1032,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_prospective_merge_rejects_omitted_base_change (__main__.TrackedSourceTests.test_prospective_merge_rejects_omitted_base_change)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1054,10 +1054,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_prospective_merge_rejects_unreviewed_conflict_resolution (__main__.TrackedSourceTests.test_prospective_merge_rejects_unreviewed_conflict_resolution)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1076,10 +1076,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_receipt_reuses_raw_source_guard (__main__.TrackedSourceTests.test_receipt_reuses_raw_source_guard)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1098,10 +1098,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_regular_file_symlink_substitution_rejected (__main__.TrackedSourceTests.test_regular_file_symlink_substitution_rejected)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1120,10 +1120,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_replacement_commit_cannot_relabel_different_source (__main__.TrackedSourceTests.test_replacement_commit_cannot_relabel_different_source)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1142,10 +1142,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_same_size_stat_cached_change_is_rejected (__main__.TrackedSourceTests.test_same_size_stat_cached_change_is_rejected)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1164,10 +1164,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_skip_worktree_cannot_hide_modified_source (__main__.TrackedSourceTests.test_skip_worktree_cannot_hide_modified_source)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1186,10 +1186,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_source_fence_checked_retains_actual_failed_observation (__main__.TrackedSourceTests.test_source_fence_checked_retains_actual_failed_observation)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1208,10 +1208,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_source_fence_clean_child_keeps_actual_success_and_bytes (__main__.TrackedSourceTests.test_source_fence_clean_child_keeps_actual_success_and_bytes)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1230,10 +1230,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_source_fence_clean_commit_switch_during_command_is_rejected (__main__.TrackedSourceTests.test_source_fence_clean_commit_switch_during_command_is_rejected)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1252,10 +1252,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_source_fence_clean_wrong_head_cannot_start_child (__main__.TrackedSourceTests.test_source_fence_clean_wrong_head_cannot_start_child)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1274,10 +1274,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_source_fence_dirty_before_command_cannot_start_child (__main__.TrackedSourceTests.test_source_fence_dirty_before_command_cannot_start_child)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1296,10 +1296,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_source_fence_dirty_source_preserves_primary_failure (__main__.TrackedSourceTests.test_source_fence_dirty_source_preserves_primary_failure)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1318,10 +1318,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_source_fence_existing_fuzz_and_supply_callers_pin_every_command (__main__.TrackedSourceTests.test_source_fence_existing_fuzz_and_supply_callers_pin_every_command)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1340,10 +1340,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_source_fence_finish_clean_other_commit_cannot_borrow_pass (__main__.TrackedSourceTests.test_source_fence_finish_clean_other_commit_cannot_borrow_pass)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1362,10 +1362,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_source_fence_finish_dirty_source_cannot_write_pass (__main__.TrackedSourceTests.test_source_fence_finish_dirty_source_cannot_write_pass)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1384,10 +1384,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_source_fence_finish_requires_initial_pin (__main__.TrackedSourceTests.test_source_fence_finish_requires_initial_pin)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1406,10 +1406,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_source_fence_finish_valid_source_never_upgrades_existing_failure (__main__.TrackedSourceTests.test_source_fence_finish_valid_source_never_upgrades_existing_failure)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1428,10 +1428,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_source_fence_index_hidden_child_mutation_still_refuses (__main__.TrackedSourceTests.test_source_fence_index_hidden_child_mutation_still_refuses)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1450,10 +1450,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_source_fence_keeps_nonzero_primary_error_and_drift (__main__.TrackedSourceTests.test_source_fence_keeps_nonzero_primary_error_and_drift)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1472,10 +1472,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_source_fence_pin_is_clean_and_does_not_follow_later_changes (__main__.TrackedSourceTests.test_source_fence_pin_is_clean_and_does_not_follow_later_changes)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1494,10 +1494,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_source_fence_timeout_and_source_failure_preserve_both (__main__.TrackedSourceTests.test_source_fence_timeout_and_source_failure_preserve_both)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1516,10 +1516,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_source_fence_zero_exit_with_real_dirty_source_is_not_success (__main__.TrackedSourceTests.test_source_fence_zero_exit_with_real_dirty_source_is_not_success)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1538,10 +1538,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_staged_change_is_rejected (__main__.TrackedSourceTests.test_staged_change_is_rejected)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1560,10 +1560,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_subdirectory_is_not_a_complete_source_root (__main__.TrackedSourceTests.test_subdirectory_is_not_a_complete_source_root)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1582,10 +1582,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_tracked_symlink_target_change_rejected (__main__.TrackedSourceTests.test_tracked_symlink_target_change_rejected)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1604,10 +1604,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_untracked_configuration_cannot_hide_new_source (__main__.TrackedSourceTests.test_untracked_configuration_cannot_hide_new_source)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()
@@ -1626,10 +1626,10 @@ subprocess.CalledProcessError: Command '['git', 'init', '-q', '-b', 'candidate']
 ERROR: test_valid_raw_files_modes_and_symlink (__main__.TrackedSourceTests.test_valid_raw_files_modes_and_symlink)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 22, in setUp
+  File "/redacted/host-path-00044673", line 22, in setUp
     self.git('init', '-q', '-b', 'candidate')
     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/qq/work/chain-w1-accounting-a1f04f22-20261109/scripts/ci/test_ci_source_integrity.py", line 37, in git
+  File "/redacted/host-path-00044673", line 37, in git
     return subprocess.check_output(['git', *args], cwd=self.root, text=True,
            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                    stderr=subprocess.DEVNULL).strip()

@@ -55,7 +55,7 @@
     {
       "name": "cargo-graph",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "metadata",
         "--offline",
         "--locked",
@@ -70,7 +70,7 @@
     {
       "name": "fmt",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "fmt",
         "--all",
         "--",
@@ -84,7 +84,7 @@
     {
       "name": "tests",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "test",
         "--offline",
         "--locked"
@@ -97,7 +97,7 @@
     {
       "name": "clippy",
       "argv": [
-        "/home/qian-qi/.cargo/bin/cargo",
+        "/redacted/host-path-00000875",
         "clippy",
         "--offline",
         "--locked",
@@ -157,5 +157,5 @@
   ],
   "new_complete_proofs_in_this_check": 0,
   "build_artifacts_restored_to_original_paths": true,
-  "old_untracked_check_logs_relocated_to": "/home/qian-qi/work/chain-w1-scheduled-sha-exact-20261108-f16ac-r4-01/untracked-artifacts"
+  "old_untracked_check_logs_relocated_to": "/redacted/host-path-00028343"
 }

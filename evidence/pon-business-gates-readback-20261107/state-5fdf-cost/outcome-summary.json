@@ -6,13 +6,13 @@
   "source_clean": true,
   "source_files": [
     {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/work-state-cell-619/trillionnium/crates/trnm-pon-node/src/store.rs",
+      "path": "/redacted/host-path-00009888",
       "bytes": 374585,
       "sha256": "3d00e1e40f87947b2c0605dd3a3077c82a1dc92b130e7c89bb07eedf765b5a99",
       "git_blob": "6769b89e1544d82fb41d418adf11d6b26ef01cc3"
     },
     {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/work-state-cell-619/trillionnium/crates/trnm-pon-node/src/store/canonical_row_reuse_tests.rs",
+      "path": "/redacted/host-path-00009889",
       "bytes": 13873,
       "sha256": "06e671b43eb8f909164ccafdc4c074e64d09279b29859e7f8f850d567a141730",
       "git_blob": "21af1126dcab93a88fd50dcb6d2a2649b018ec3b"
@@ -31,7 +31,7 @@
   },
   "component_controls": {
     "manifest": {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-null-fixture-20261107/validation.json",
+      "path": "/redacted/host-path-00008873",
       "bytes": 33990,
       "sha256": "44f67e6ef45eda8e5d123cbca9ce36222fe9ec9686b07f36704f51d658299ef8"
     },
@@ -48,20 +48,20 @@
   },
   "retained_prior_failures": [
     {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-20261107/validation.json",
+      "path": "/redacted/host-path-00008785",
       "sha256": "fe3f91f4bc77eb695b3e6e6290d8c53ee064d227119c50323633cabce203fc9f",
       "result": "COMPONENT_FAILURE_RETAINED",
       "retained": true
     },
     {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-fixed-20261107/validation.json",
+      "path": "/redacted/host-path-00008821",
       "sha256": "620669cd022a6a6178422b11a620df067576b7dfa9360597b91a7c2daa69e0cd",
       "result": "COMPONENT_FAILURE_RETAINED",
       "failed_step": "same-scan-errors",
       "retained": true
     },
     {
-      "log": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/native-d26/records/node-lib-allfeatures.log",
+      "log": "/redacted/host-path-00008495",
       "sha256": "15b4a44a2dcbdcaed3c2a8c07fabb884de5577d9daac5b039505b8d1ecb202d5",
       "original_failure": "PUBLIC_MUTATION_CPU_BUDGET",
       "overridden_by_this_observation": false
@@ -69,22 +69,22 @@
   ],
   "cost_run": {
     "manifest": {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-cost-5fdf-20261107/cost-validation.json",
+      "path": "/redacted/host-path-00008726",
       "bytes": 14257,
       "sha256": "ef165f9b21225eb47ed8f5cefcd2bb8dc224065b95db300c0fa110e51fa4bba4"
     },
     "analysis": {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-cost-5fdf-20261107/cost-analysis.json",
+      "path": "/redacted/host-path-00008725",
       "bytes": 12238,
       "sha256": "937d2cea283463fdf457b80119f6ecf661aacf7b960033759215106eee2a86ee"
     },
     "raw_samples": {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-cost-5fdf-20261107/raw-samples.json",
+      "path": "/redacted/host-path-00008732",
       "bytes": 67963,
       "sha256": "bb42d2175efeeddec0fb0ce5e1438ac81a8426faafc786091979adb3e91c5843"
     },
     "original_abba_log": {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-cost-5fdf-20261107/records/slot-scan-abba.log",
+      "path": "/redacted/host-path-00008737",
       "bytes": 56214,
       "sha256": "27b5e968d49fac71248d31705acb0ffcbbdb48eb356d089efd303421a3b42538"
     },
@@ -488,12 +488,12 @@
   },
   "original_large_parent_failure": {
     "log": {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-cost-5fdf-20261107/records/original-large-parent.log",
+      "path": "/redacted/host-path-00008735",
       "bytes": 35163,
       "sha256": "adec13140ad9f13db6e5ed57f3c73a51c34d021b230a1a85a4a57813b5918176"
     },
     "source_command_receipt": {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-cost-5fdf-20261107/records/original-large-parent.json",
+      "path": "/redacted/host-path-00008734",
       "bytes": 2711,
       "sha256": "238d02a149e0ae7a39bf0dd599531f82dd9c6e1b4eccd2eebae7a14cb2df528e"
     },
@@ -547,12 +547,12 @@
     "comparison_to_prior_d26_is_not_paired_performance_evidence": true
   },
   "binary": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/followup-target/debug/deps/trnm_pon_node-3d075b189916f208",
+    "path": "/redacted/host-path-00008449",
     "bytes": 77974880,
     "sha256": "33f1377e8e703ab9d9a2376d6da39bc3e50d02d7f9a8fd43032954f6941e596a"
   },
   "preserved_binary": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-cost-5fdf-20261107/candidate-node-test-binary",
+    "path": "/redacted/host-path-00008724",
     "bytes": 77974880,
     "sha256": "33f1377e8e703ab9d9a2376d6da39bc3e50d02d7f9a8fd43032954f6941e596a"
   },
@@ -560,15 +560,15 @@
     {
       "label": "slot-scan-abba",
       "actual_running_paths": [
-        "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/followup-target/debug/deps/trnm_pon_node-3d075b189916f208"
+        "/redacted/host-path-00008449"
       ],
       "binary_before": {
-        "path": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/followup-target/debug/deps/trnm_pon_node-3d075b189916f208",
+        "path": "/redacted/host-path-00008449",
         "bytes": 77974880,
         "sha256": "33f1377e8e703ab9d9a2376d6da39bc3e50d02d7f9a8fd43032954f6941e596a"
       },
       "binary_after": {
-        "path": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/followup-target/debug/deps/trnm_pon_node-3d075b189916f208",
+        "path": "/redacted/host-path-00008449",
         "bytes": 77974880,
         "sha256": "33f1377e8e703ab9d9a2376d6da39bc3e50d02d7f9a8fd43032954f6941e596a"
       },
@@ -578,15 +578,15 @@
     {
       "label": "original-large-parent",
       "actual_running_paths": [
-        "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/followup-target/debug/deps/trnm_pon_node-3d075b189916f208"
+        "/redacted/host-path-00008449"
       ],
       "binary_before": {
-        "path": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/followup-target/debug/deps/trnm_pon_node-3d075b189916f208",
+        "path": "/redacted/host-path-00008449",
         "bytes": 77974880,
         "sha256": "33f1377e8e703ab9d9a2376d6da39bc3e50d02d7f9a8fd43032954f6941e596a"
       },
       "binary_after": {
-        "path": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/followup-target/debug/deps/trnm_pon_node-3d075b189916f208",
+        "path": "/redacted/host-path-00008449",
         "bytes": 77974880,
         "sha256": "33f1377e8e703ab9d9a2376d6da39bc3e50d02d7f9a8fd43032954f6941e596a"
       },
@@ -596,34 +596,34 @@
   ],
   "source_before_after": {
     "before": {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-cost-5fdf-20261107/source-before.json",
+      "path": "/redacted/host-path-00008743",
       "bytes": 423,
       "sha256": "852e9e9b510aa860b05ab0ac9b5f5eddade7ffca2f8c5fb020ca4a978d945f0a"
     },
     "after": {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-cost-5fdf-20261107/source-after.json",
+      "path": "/redacted/host-path-00008741",
       "bytes": 423,
       "sha256": "852e9e9b510aa860b05ab0ac9b5f5eddade7ffca2f8c5fb020ca4a978d945f0a"
     },
     "byte_identical": true
   },
   "frozen_adoption_contract_v2": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-null-fixture-20261107/adoption-contract-v2.json",
+    "path": "/redacted/host-path-00008823",
     "bytes": 1300,
     "sha256": "270d029283f07152da8feff2ceba6f23208289e820c9eb5d77eb5a7fc819279c"
   },
   "execution_binding": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-cost-5fdf-20261107/execution-binding.json",
+    "path": "/redacted/host-path-00008727",
     "bytes": 5428,
     "sha256": "6f4abbd59af4a64059bf2d4c49d27095a6478ce9b1a341a18aaeedfd1c634b07"
   },
   "command_scripts": [
     {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-native-validation-null-fixture-20261107/run-native.py",
+      "path": "/redacted/host-path-00008861",
       "sha256": "200b8da0795c1f2955b8cd422dedc72751dab847a570d888a556d50ab8e410c2"
     },
     {
-      "path": "/home/qian-qi/chain-throughput-local-admin-20261107/state-cell-cost-5fdf-20261107/run-cost-once.py",
+      "path": "/redacted/host-path-00008738",
       "bytes": 16408,
       "sha256": "ae393684f370c4837dd7ec2d966327fd706937740189324094213cd68613aca7"
     }

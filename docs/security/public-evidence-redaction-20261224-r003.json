@@ -1,0 +1,309 @@
+{
+  "schema": "public-evidence-redaction.v1",
+  "scope": "Confirmed original run receipt and diagnostic log local paths. Source digests refer to private original evidence; public copies are redacted derivatives.",
+  "source_ref": "08cd2af7517db1a8f2d3101b21743ee1499970a6",
+  "source_backup_verified": true,
+  "redactions": [
+    {
+      "path": "evidence/branch-consolidation-20261114/bindings/custody-manifest.json",
+      "source_sha256": "1f4190e2aa0a9eb29d609a09e50c89e94523cb49417997bfadf9609d1ed80269",
+      "redacted_sha256": "d3440332938350c925923bcb19765a218aed9607cb53e5f3fd5cc52ab4b8c17e",
+      "redactions": {
+        "path": 10,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/bindings/whitelist.json",
+      "source_sha256": "0db2f4d0b3e6585d58cf51830aebc1fbe0e6e27875e6364d87040440dc71ec32",
+      "redacted_sha256": "7e7c1ac9d239bcd28eca410b45cd83c7370d69224398963781efb8276ac3edda",
+      "redactions": {
+        "path": 10,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/continuation-20261115-c3/checkpoint-frame-offline-validation/receipt.json",
+      "source_sha256": "e8e0b4e3c500c62f4bfc1a87edfe336632b77f4e4b1a62756b8d8d3b8977e4c0",
+      "redacted_sha256": "5a1f93773f70df7352ba0a128c44a0a78464c36bfa5f1a7245dad5d63915da2b",
+      "redactions": {
+        "path": 3,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/continuation-20261115-c3/ci-rendezvous-diagnostic-handoff-20261115.json",
+      "source_sha256": "4d948bfb8e820908087b6efddd0320820c403030bd1120fe84a7a870fc6001b2",
+      "redacted_sha256": "957e449cd514cd1d3caffc1ed3454248c32c6c84361a76837df0214c58ba97ad",
+      "redactions": {
+        "path": 9,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/continuation-20261115-c3/client-canonical-experiment/dependency-bound-v2/original-failed-node-build-receipt.json",
+      "source_sha256": "ca106cc60b6782712d3a830f58f0233469d6047d1f68e5b500671c51b2d3f924",
+      "redacted_sha256": "f23a0e3623c4d67b114b41ccc587429ffea561488bf3707ed1c4f3d7dd6feadf",
+      "redactions": {
+        "path": 1,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/continuation-20261115-c3/client-canonical-experiment/dependency-bound-v2/provenance.json",
+      "source_sha256": "890ef1f08d66a37753274d7d001df897946ec70fb47480ac4a2bc2956ac86325",
+      "redacted_sha256": "15dd09beb90bd45b34bebc10365934e8224c40f54d1c4859173582f9d9de607f",
+      "redactions": {
+        "path": 771,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/continuation-20261115-c3/client-canonical-experiment/dependency-bound-v2/receipt.json",
+      "source_sha256": "04be8892480c20f5d7fa4208ccd9a0f98d8ff4642c581e2c9ac64c94f5fdcf0e",
+      "redacted_sha256": "da762075af3bdad70a67a9a38884aba488a95e40c5b655fddd864b687814585c",
+      "redactions": {
+        "path": 1,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/continuation-20261115-c3/combined-f34-validation/rust-receipt.json",
+      "source_sha256": "5a90e42f17461b5fa3178e6b19f2727e26d97d55d6c17fa4a2774a74015a1273",
+      "redacted_sha256": "635b2b3065d9fd8530176b057623d5379e92f7f09c1a5ac39964a729eddd6930",
+      "redactions": {
+        "path": 3,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/continuation-20261115-cache/archive-329-failed-pagination.json",
+      "source_sha256": "35eb0d3ff60cba2a2fce3c188ff7af85dc01c9fd2ae88f96c50dbe6ed4d42548",
+      "redacted_sha256": "a4137adfccf9c1ecc82f650fad4fe2edff1e53e007e812e8b6d344f2dcca3dd4",
+      "redactions": {
+        "path": 5,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/continuation-20261115-cache/archive-329-final-mac-publication-readback.json",
+      "source_sha256": "6033f7a5add79ed3f0dd85d6a37e11e3f4c7514f8842a2c35b876939fb6e4ff8",
+      "redacted_sha256": "e0d9c17defef081a37e0bb228b36e3185e75dcc7db7568aa384823d2e95ecb33",
+      "redactions": {
+        "path": 8,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/continuation-20261115-cache/archive-329-mac-prior-validation.json",
+      "source_sha256": "778622d6c0d73301f736b8990ada909de642097b51577b455d2834566a817f11",
+      "redacted_sha256": "74bbfb818e1435cfde20cbbe10a2dc686c61f9dc964480cdbf4dfe0a1682506c",
+      "redactions": {
+        "path": 4,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/continuation-20261115-cache/cache-validation-receipt.json",
+      "source_sha256": "2b75d0a3b469f62702251dbe4e56a5199a5d2fc31f569085cd7378c26ae5073f",
+      "redacted_sha256": "75961cdbd644a058fea361283923cbfe23112ffe88b98231f35620ed444c619f",
+      "redactions": {
+        "path": 2,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/continuation-20261115-cache/cache-workspace-validation-receipt.json",
+      "source_sha256": "bdaa3b80b1d462b8788d3e8037ec4b4b4c5a239aa6aff5348cdd6a6cd6b5b3ce",
+      "redacted_sha256": "9eb7681bf058b3cbc048a5dac9224c9a885e6f155b064fa2b2fe460845dd9a0f",
+      "redactions": {
+        "path": 6,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/continuation-20261115-cache/candidate-publication-recovery-record.json",
+      "source_sha256": "05b0c8f765fdaf5a5175cb156069ca61c68ff7039bb9921b1d7908d59a348ec0",
+      "redacted_sha256": "3e84c3a8413628b4005d8df54c5492bd94033d4dd38318dc4b00135c17892da0",
+      "redactions": {
+        "path": 3,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/continuation-20261115-cache/publication-recovery-03-readback.json",
+      "source_sha256": "9479a564859afcf999d00d6726e00be8ccb12f8f5828349a3ae67f26ba24d3e1",
+      "redacted_sha256": "bb80f7b345a51a25ff91608c73511025accb4dfe06a0c85a30856dd3042906b1",
+      "redactions": {
+        "path": 3,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/continuation-20261115-cache/publication-recovery-transport-failures.json",
+      "source_sha256": "034f9f63820090abf4c1077850e7c18230a178d6029e7e675ee10e94044a4e19",
+      "redacted_sha256": "b7168280433e6882108f8233d316d9ede7fef466f40f7dea18eb88fd6280d84f",
+      "redactions": {
+        "path": 6,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/failures/e40d-required-jobs/132340218555-failure-excerpts.txt",
+      "source_sha256": "b4819091019ce8ff50004a916346b644d2302b3a64229fed0b5aaf89bbe4a95e",
+      "redacted_sha256": "743a836adffb4a724a7633123b6c29b3c457c560abca171dd5737fcaadcd4ec0",
+      "redactions": {
+        "path": 14,
+        "ip": 0
+      },
+      "json_shape_preserved": false
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/failures/e40d-required-jobs/132340218585-failure-excerpts.txt",
+      "source_sha256": "0f7de8733dcc2b0167790e9a810b0ffff42ad65565fc33ea8baf62262f5f45e7",
+      "redacted_sha256": "71407d6e4e4cc495991ef87e2235e9f135d5a4e6b905bbe53f9c2f0bf63b4700",
+      "redactions": {
+        "path": 16,
+        "ip": 0
+      },
+      "json_shape_preserved": false
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/failures/e40d-required-jobs/132340218585.log",
+      "source_sha256": "be942db27b7a5635d3092f98add03875ba13c820de2ac2bc9c5fa1c793c8f02d",
+      "redacted_sha256": "6e555ed7ee5410b822bdfb348c7c5f641fff4488e085bb77f517279c92a62d73",
+      "redactions": {
+        "path": 49,
+        "ip": 0
+      },
+      "json_shape_preserved": false
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/failures/e40d-required-jobs/132340218732-failure-excerpts.txt",
+      "source_sha256": "8bdc11f94872919f95cb345756fcdc573829084de837bdfc57243f471b271324",
+      "redacted_sha256": "39aefbae3b3d67f2a6ebadcd0aeff6fa5c84c19dbc832a5054ac7bb030bc441a",
+      "redactions": {
+        "path": 14,
+        "ip": 0
+      },
+      "json_shape_preserved": false
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/failures/e40d-required-jobs/132340219408-failure-excerpts.txt",
+      "source_sha256": "3d6abda8183384a3d5295ba845275281b3d13b45e87e3eaa7e9c6556102718d4",
+      "redacted_sha256": "6677e049f38e94542b31338c1fb83334e2160f84c1fa83ad083bdfec15aec5c1",
+      "redactions": {
+        "path": 16,
+        "ip": 0
+      },
+      "json_shape_preserved": false
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/failures/e40d-required-jobs/132340219408.log",
+      "source_sha256": "9a83af309b353809bcaf4bd528b10d7509338fd4fc1302c0ac7f5716f85ce7f9",
+      "redacted_sha256": "940decbdf6d27b079a3f2ed3353499875478ccffb8eee82b5550659c0603088b",
+      "redactions": {
+        "path": 49,
+        "ip": 0
+      },
+      "json_shape_preserved": false
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/gates/environment/final-python-env-preparation-receipts-mac-v1.index.json",
+      "source_sha256": "683f1b7f27b9a359c758963d843d4f18f9a84bd5751ae2417b1aca202ec8d9ee",
+      "redacted_sha256": "d634cdb1b7e50386e9a2cf86ed2a2754f031de03287f760290dfcc99042d4b76",
+      "redactions": {
+        "path": 34,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/ledgers/six-head-post-baseline-validation-overlay-v1.json",
+      "source_sha256": "5f100b487d6b3df9df824f20c1bea466dbfe2b5bcfd8b591b2fc8c21392e6f41",
+      "redacted_sha256": "bf14404a32f4a0c0f651e4216af0816c47e6bdeb91bcaff81d145794711aae50",
+      "redactions": {
+        "path": 29,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/native/native-final-rust-dba-receipt-index.json",
+      "source_sha256": "2657bfbdb36c3c46bd9986bc925b51d31d4b05bdeeb897ccec085342c7cf0ca5",
+      "redacted_sha256": "03d008db46d8e28330ec4ddb8d9aa5881fbef53111904c2e00bcb96fee717c2e",
+      "redactions": {
+        "path": 17,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/native/native-final-rust-dba-summary.json",
+      "source_sha256": "1fe1d5a9e62ed3d1ffdd71f8f85ae4c66945a92164d7bb9e82cf629dcf578084",
+      "redacted_sha256": "5695531f12c622c2ac340d01850b5bb7c42fed8759c49ab2112fefa16fa050a0",
+      "redactions": {
+        "path": 15,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/native/native-final-rust-dba-terminal.json",
+      "source_sha256": "92d58ba5ab88948f52c9c4eb3d12f97a1ef49acbad244bab9601529926b1a770",
+      "redacted_sha256": "074a48fa43a1d69a45a85c731750dd07e817bbeb3c970b0a8a2aefba12fea8d2",
+      "redactions": {
+        "path": 3,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/native/native-statement-parallel-clippy-e824-receipts-mac-v1.index.json",
+      "source_sha256": "2539aed096d4918793adf84ccd83ede34e3dc5c9b8f6a195e3953f5b3f0553ea",
+      "redacted_sha256": "719da50310c04281ba5db856624d192e931042a1cf9020f869e0bf9e9cb78b13",
+      "redactions": {
+        "path": 31,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-followup-20261114/source-binding-integration-v1/diagnostics-copy-verification.json",
+      "source_sha256": "bc7f7b95bd73b52919ce9e86ffba6e20b8117a896d54d0569687a02494d15a2a",
+      "redacted_sha256": "ff244cee2159d3ca2d098c349544394cbbd15361efcc687c5becf4099e748aec",
+      "redactions": {
+        "path": 12,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-followup-20261114/source-binding-integration-v1/diagnostics-index.json",
+      "source_sha256": "4711b610ad6cf1f9711947caece9bc562002a8857d0ce454bc295806ad608ac1",
+      "redacted_sha256": "c07f3c35e8691a555ea82591e00cc86c6a9f77351b06c1ce39d5a81746ff8ca4",
+      "redactions": {
+        "path": 266,
+        "ip": 0
+      },
+      "json_shape_preserved": true
+    }
+  ],
+  "limitations": "Prior commits, PR refs and caches may preserve original bytes."
+}

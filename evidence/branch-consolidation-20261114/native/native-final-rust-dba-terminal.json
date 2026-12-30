@@ -1,5 +1,5 @@
 {
-  "archive_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-f8c24bd894abc19a5e7c016929246c9e733e988bcde7385072daa8e039281661/output.log",
+  "archive_path": "/redacted/local-path-1",
   "available_end": 6149,
   "chunk_sha256": "30be3d1b7c19ab96ea56cc9963590d4f2a72a8267b8d204541e9b00afa197d1e",
   "host": "rog",
@@ -22,7 +22,7 @@
     "state": "exited"
   },
   "storage": "target_archive",
-  "text": "{\"label\": \"fmt\", \"argv\": [\"cargo\", \"+1.95.0\", \"fmt\", \"--manifest-path\", \"trillionnium/Cargo.toml\", \"--all\", \"--\", \"--check\"], \"exit\": 0, \"seconds\": 7.693, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"log\": \"/home/qian-qi/chain-final-consolidation-20261114-root/native-final-rust-composition-dba-v1/fmt.log\", \"tests\": []}\r\n{\"completed\": true, \"summary\": \"/home/qian-qi/chain-final-consolidation-20261114-root/native-final-rust-composition-dba-v1/summary.json\"}\r\n",
+  "text": "{\"label\": \"fmt\", \"argv\": [\"cargo\", \"+1.95.0\", \"fmt\", \"--manifest-path\", \"trillionnium/Cargo.toml\", \"--all\", \"--\", \"--check\"], \"exit\": 0, \"seconds\": 7.693, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"log\": \"/redacted/local-path-2\", \"tests\": []}\r\n{\"completed\": true, \"summary\": \"/redacted/local-path-3\"}\r\n",
   "text_is_lossy": false,
   "truncated_before_offset": false,
   "utf8_pending": false

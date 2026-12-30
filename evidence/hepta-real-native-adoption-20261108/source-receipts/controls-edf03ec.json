@@ -12,7 +12,7 @@
   },
   "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a1bcf32e94-138b0-539.service\n",
   "command": [
-    "/home/qian-qi/work/chain-hepta-native-1f3ba4601505/tools/bin/just",
+    "/redacted/host-path-00015756",
     "test",
     "-p",
     "codex-hepta-agentd",

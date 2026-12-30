@@ -7,7 +7,7 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication",
+      "cwd": "/redacted/host-path-00015226",
       "elapsed_seconds": 0.005120269954204559,
       "exit_code": 0,
       "name": "old-head",
@@ -15,7 +15,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-head.stderr",
+        "path": "/redacted/host-path-00003468",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480073985640250,
@@ -28,7 +28,7 @@
       },
       "stdout": {
         "bytes": 41,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-head.stdout",
+        "path": "/redacted/host-path-00003469",
         "sha256": "50a0774bf07d03186a3eecdd9dff7509427dd503bf464f50d789d25998423a14",
         "stat": {
           "st_ctime_ns": 1794480073990640102,
@@ -48,7 +48,7 @@
         "rev-parse",
         "HEAD^{tree}"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication",
+      "cwd": "/redacted/host-path-00015226",
       "elapsed_seconds": 0.01684093987569213,
       "exit_code": 0,
       "name": "old-tree",
@@ -56,7 +56,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-tree.stderr",
+        "path": "/redacted/host-path-00003494",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480074015639365,
@@ -69,7 +69,7 @@
       },
       "stdout": {
         "bytes": 41,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-tree.stdout",
+        "path": "/redacted/host-path-00003495",
         "sha256": "f93ffcfc812235fdb976da9aaa3754bc9cd207e322284189f7882dca8406ee8e",
         "stat": {
           "st_ctime_ns": 1794480074027639011,
@@ -89,7 +89,7 @@
         "rev-parse",
         "refs/heads/fix/chain-bt-owner-convergence-20261112-4a0b"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication",
+      "cwd": "/redacted/host-path-00015226",
       "elapsed_seconds": 0.004662908846512437,
       "exit_code": 0,
       "name": "old-task-ref",
@@ -97,7 +97,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-task-ref.stderr",
+        "path": "/redacted/host-path-00003492",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480074074637624,
@@ -110,7 +110,7 @@
       },
       "stdout": {
         "bytes": 41,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-task-ref.stdout",
+        "path": "/redacted/host-path-00003493",
         "sha256": "50a0774bf07d03186a3eecdd9dff7509427dd503bf464f50d789d25998423a14",
         "stat": {
           "st_ctime_ns": 1794480074078637506,
@@ -131,7 +131,7 @@
         "--porcelain=v1",
         "--untracked-files=all"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication",
+      "cwd": "/redacted/host-path-00015226",
       "elapsed_seconds": 0.2656070089433342,
       "exit_code": 0,
       "name": "old-status-observation",
@@ -139,7 +139,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-status-observation.stderr",
+        "path": "/redacted/host-path-00003490",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480074134635854,
@@ -152,7 +152,7 @@
       },
       "stdout": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-status-observation.stdout",
+        "path": "/redacted/host-path-00003491",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480074134635854,
@@ -172,7 +172,7 @@
         "for-each-ref",
         "--format=%(refname) %(objectname)"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication",
+      "cwd": "/redacted/host-path-00015226",
       "elapsed_seconds": 0.008646742906421423,
       "exit_code": 0,
       "name": "old-refs-before",
@@ -180,7 +180,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-refs-before.stderr",
+        "path": "/redacted/host-path-00003486",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480074422627358,
@@ -193,7 +193,7 @@
       },
       "stdout": {
         "bytes": 404,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-refs-before.stdout",
+        "path": "/redacted/host-path-00003487",
         "sha256": "3491f0cc5b316816e8fe5996f455e14bc6b01a4eb837fc85941af7b910c538de",
         "stat": {
           "st_ctime_ns": 1794480074427627211,
@@ -214,7 +214,7 @@
         "--git-path",
         "index"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication",
+      "cwd": "/redacted/host-path-00015226",
       "elapsed_seconds": 0.004435122944414616,
       "exit_code": 0,
       "name": "old-index-path",
@@ -222,7 +222,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-index-path.stderr",
+        "path": "/redacted/host-path-00003476",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480074486625470,
@@ -235,7 +235,7 @@
       },
       "stdout": {
         "bytes": 11,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-index-path.stdout",
+        "path": "/redacted/host-path-00003477",
         "sha256": "742e1586a644af64934a892663d03c75415bfb01edafdfdd924a8627573bfb9c",
         "stat": {
           "st_ctime_ns": 1794480074489625382,
@@ -256,7 +256,7 @@
         "-v",
         "-z"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication",
+      "cwd": "/redacted/host-path-00015226",
       "elapsed_seconds": 0.03297555004246533,
       "exit_code": 0,
       "name": "old-index-flags-before",
@@ -264,7 +264,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-index-flags-before.stderr",
+        "path": "/redacted/host-path-00003474",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480074783616709,
@@ -277,7 +277,7 @@
       },
       "stdout": {
         "bytes": 2786146,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-index-flags-before.stdout",
+        "path": "/redacted/host-path-00003475",
         "sha256": "8f705d65a3bbf353827db59f581525005126b5db5cc9d0688d0e640d32560498",
         "stat": {
           "st_ctime_ns": 1794480074801070750,
@@ -300,7 +300,7 @@
         "--get-regexp",
         "^(core\\.(ignorestat|ignorecase|trustctime|checkstat|fsmonitor|splitindex|sparsecheckout|untrackedcache)|index\\.sparse|extensions\\.)"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication",
+      "cwd": "/redacted/host-path-00015226",
       "elapsed_seconds": 0.004675550851970911,
       "exit_code": 1,
       "name": "old-relevant-config",
@@ -308,7 +308,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-relevant-config.stderr",
+        "path": "/redacted/host-path-00003488",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480074865614290,
@@ -321,7 +321,7 @@
       },
       "stdout": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-relevant-config.stdout",
+        "path": "/redacted/host-path-00003489",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480074865614290,
@@ -344,7 +344,7 @@
         "-z",
         "031d442dd0acb693afcfaf42f9cc4db446ba52cb"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication",
+      "cwd": "/redacted/host-path-00015226",
       "elapsed_seconds": 1.0179547960869968,
       "exit_code": 0,
       "name": "old-head-tree-inventory",
@@ -352,7 +352,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-head-tree-inventory.stderr",
+        "path": "/redacted/host-path-00003466",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480074962611429,
@@ -365,7 +365,7 @@
       },
       "stdout": {
         "bytes": 4419673,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-head-tree-inventory.stdout",
+        "path": "/redacted/host-path-00003467",
         "sha256": "f75d29a86614fc26a78c3f581b6ae2ab68cbafcbb2117c2daba9a8d4295c936a",
         "stat": {
           "st_ctime_ns": 1794480075970735045,
@@ -386,7 +386,7 @@
         "--git-path",
         "objects"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication",
+      "cwd": "/redacted/host-path-00015226",
       "elapsed_seconds": 0.00435055885463953,
       "exit_code": 0,
       "name": "old-object-directory",
@@ -394,7 +394,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-object-directory.stderr",
+        "path": "/redacted/host-path-00003480",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480076214574496,
@@ -407,7 +407,7 @@
       },
       "stdout": {
         "bytes": 13,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-object-directory.stdout",
+        "path": "/redacted/host-path-00003481",
         "sha256": "d47773290b580aae76650999a1e916227528f0075499b9dac795e6fe8b119532",
         "stat": {
           "st_ctime_ns": 1794480076217574407,
@@ -427,7 +427,7 @@
         "count-objects",
         "-v"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication",
+      "cwd": "/redacted/host-path-00015226",
       "elapsed_seconds": 0.008071152959018946,
       "exit_code": 0,
       "name": "old-object-storage",
@@ -435,7 +435,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-object-storage.stderr",
+        "path": "/redacted/host-path-00003482",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480076241573699,
@@ -448,7 +448,7 @@
       },
       "stdout": {
         "bytes": 105,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-object-storage.stdout",
+        "path": "/redacted/host-path-00003483",
         "sha256": "bd48d6d820a672296c3aa452651118856f2c970cb0456e7d2946e9f1487257ec",
         "stat": {
           "st_ctime_ns": 1794480076246573552,
@@ -485,10 +485,10 @@
         "core.splitIndex=false",
         "--config",
         "core.fsmonitor=false",
-        "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication",
-        "/home/qian-qi/work/chain-bt-4a0b-publication02"
+        "/redacted/host-path-00015226",
+        "/redacted/host-path-00015225"
       ],
-      "cwd": "/home/qian-qi/work",
+      "cwd": "/redacted/host-path-00015031",
       "elapsed_seconds": 47.03232375904918,
       "exit_code": 0,
       "name": "independent-object-clone",
@@ -496,7 +496,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 65,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/independent-object-clone.stderr",
+        "path": "/redacted/host-path-00003426",
         "sha256": "f2cf187e9bae036ef8958747e1ea7ed8707ca1112d2b5ec3a795f6379bac31d2",
         "stat": {
           "st_ctime_ns": 1794480076332571015,
@@ -509,7 +509,7 @@
       },
       "stdout": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/independent-object-clone.stdout",
+        "path": "/redacted/host-path-00003427",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480076330571074,
@@ -529,7 +529,7 @@
         "rev-parse",
         "--absolute-git-dir"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.005064549157395959,
       "exit_code": 0,
       "name": "new-git-directory",
@@ -537,7 +537,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-git-directory.stderr",
+        "path": "/redacted/host-path-00003430",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480123603176414,
@@ -550,7 +550,7 @@
       },
       "stdout": {
         "bytes": 52,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-git-directory.stdout",
+        "path": "/redacted/host-path-00003431",
         "sha256": "87d82cac8a03f7b07f58338e604d1885364a75073e20904ef805c90d483ec3f2",
         "stat": {
           "st_ctime_ns": 1794480123606176325,
@@ -570,7 +570,7 @@
         "rev-parse",
         "--shared-index-path"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.004882557084783912,
       "exit_code": 0,
       "name": "new-shared-index-before",
@@ -578,7 +578,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-shared-index-before.stderr",
+        "path": "/redacted/host-path-00003456",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480123808170365,
@@ -591,7 +591,7 @@
       },
       "stdout": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-shared-index-before.stdout",
+        "path": "/redacted/host-path-00003457",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480123808170365,
@@ -611,7 +611,7 @@
         "rev-parse",
         "refs/heads/fix/chain-bt-owner-convergence-20261112-4a0b"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.0046208270359784365,
       "exit_code": 0,
       "name": "new-task-ref",
@@ -619,7 +619,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-task-ref.stderr",
+        "path": "/redacted/host-path-00003460",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480123887168035,
@@ -632,7 +632,7 @@
       },
       "stdout": {
         "bytes": 41,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-task-ref.stdout",
+        "path": "/redacted/host-path-00003461",
         "sha256": "50a0774bf07d03186a3eecdd9dff7509427dd503bf464f50d789d25998423a14",
         "stat": {
           "st_ctime_ns": 1794480123890167946,
@@ -652,7 +652,7 @@
         "rev-parse",
         "031d442dd0acb693afcfaf42f9cc4db446ba52cb^{tree}"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.004748675040900707,
       "exit_code": 0,
       "name": "new-tree-before-checkout",
@@ -660,7 +660,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-tree-before-checkout.stderr",
+        "path": "/redacted/host-path-00003462",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480123962165822,
@@ -673,7 +673,7 @@
       },
       "stdout": {
         "bytes": 41,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-tree-before-checkout.stdout",
+        "path": "/redacted/host-path-00003463",
         "sha256": "f93ffcfc812235fdb976da9aaa3754bc9cd207e322284189f7882dca8406ee8e",
         "stat": {
           "st_ctime_ns": 1794480123966563177,
@@ -695,7 +695,7 @@
         "origin",
         "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.004299463937059045,
       "exit_code": 0,
       "name": "canonical-origin",
@@ -703,7 +703,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/canonical-origin.stderr",
+        "path": "/redacted/host-path-00003420",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480124027163904,
@@ -716,7 +716,7 @@
       },
       "stdout": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/canonical-origin.stdout",
+        "path": "/redacted/host-path-00003421",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480124027163904,
@@ -736,7 +736,7 @@
         "checkout",
         "fix/chain-bt-owner-convergence-20261112-4a0b"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 16.751976900035515,
       "exit_code": 0,
       "name": "full-checkout",
@@ -744,7 +744,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 60,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/full-checkout.stderr",
+        "path": "/redacted/host-path-00003422",
         "sha256": "060cab8ce46849922a0afb82530b4eee9ad7c0aa8aeed6e9fbab3cff487b28fd",
         "stat": {
           "st_ctime_ns": 1794480140730671060,
@@ -757,7 +757,7 @@
       },
       "stdout": {
         "bytes": 92,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/full-checkout.stdout",
+        "path": "/redacted/host-path-00003423",
         "sha256": "ace2d398ac19542f60dff831695ddec2f0258658e252b7e047434607b0bc0c72",
         "stat": {
           "st_ctime_ns": 1794480140730671060,
@@ -777,7 +777,7 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.004569930024445057,
       "exit_code": 0,
       "name": "new-head",
@@ -785,7 +785,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-head.stderr",
+        "path": "/redacted/host-path-00003432",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480141310653947,
@@ -798,7 +798,7 @@
       },
       "stdout": {
         "bytes": 41,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-head.stdout",
+        "path": "/redacted/host-path-00003433",
         "sha256": "50a0774bf07d03186a3eecdd9dff7509427dd503bf464f50d789d25998423a14",
         "stat": {
           "st_ctime_ns": 1794480141313653858,
@@ -818,7 +818,7 @@
         "branch",
         "--show-current"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.03326888685114682,
       "exit_code": 0,
       "name": "new-branch",
@@ -826,7 +826,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-branch.stderr",
+        "path": "/redacted/host-path-00003428",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480142033632614,
@@ -839,7 +839,7 @@
       },
       "stdout": {
         "bytes": 45,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-branch.stdout",
+        "path": "/redacted/host-path-00003429",
         "sha256": "3dbec6b918c436d5921570595a9ead16d583798575b875166e8c852222923042",
         "stat": {
           "st_ctime_ns": 1794480142037632496,
@@ -860,7 +860,7 @@
         "get-url",
         "origin"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.005089703015983105,
       "exit_code": 0,
       "name": "new-origin",
@@ -868,7 +868,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-origin.stderr",
+        "path": "/redacted/host-path-00003450",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480142775610721,
@@ -881,7 +881,7 @@
       },
       "stdout": {
         "bytes": 65,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-origin.stdout",
+        "path": "/redacted/host-path-00003451",
         "sha256": "4381bbe444696febc4724724342b7c204fb1ddac075199545272db3c4a3cb1c7",
         "stat": {
           "st_ctime_ns": 1794480142779610603,
@@ -904,7 +904,7 @@
         "--all",
         "origin"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.005496792029589415,
       "exit_code": 0,
       "name": "new-push-urls",
@@ -912,7 +912,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-push-urls.stderr",
+        "path": "/redacted/host-path-00003452",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480143077601811,
@@ -925,7 +925,7 @@
       },
       "stdout": {
         "bytes": 65,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-push-urls.stdout",
+        "path": "/redacted/host-path-00003453",
         "sha256": "4381bbe444696febc4724724342b7c204fb1ddac075199545272db3c4a3cb1c7",
         "stat": {
           "st_ctime_ns": 1794480143080601722,
@@ -947,7 +947,7 @@
         "--get",
         "core.ignoreStat"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.004022644134238362,
       "exit_code": 0,
       "name": "new-local-config-0",
@@ -955,7 +955,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-local-config-0.stderr",
+        "path": "/redacted/host-path-00003438",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480143464590392,
@@ -968,7 +968,7 @@
       },
       "stdout": {
         "bytes": 6,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-local-config-0.stdout",
+        "path": "/redacted/host-path-00003439",
         "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0",
         "stat": {
           "st_ctime_ns": 1794480143466590333,
@@ -990,7 +990,7 @@
         "--get",
         "core.sparseCheckout"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.004619066137820482,
       "exit_code": 0,
       "name": "new-local-config-1",
@@ -998,7 +998,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-local-config-1.stderr",
+        "path": "/redacted/host-path-00003440",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480143742582189,
@@ -1011,7 +1011,7 @@
       },
       "stdout": {
         "bytes": 6,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-local-config-1.stdout",
+        "path": "/redacted/host-path-00003441",
         "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0",
         "stat": {
           "st_ctime_ns": 1794480143746582071,
@@ -1033,7 +1033,7 @@
         "--get",
         "core.sparseCheckoutCone"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.004635811084881425,
       "exit_code": 0,
       "name": "new-local-config-2",
@@ -1041,7 +1041,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-local-config-2.stderr",
+        "path": "/redacted/host-path-00003442",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480144130570741,
@@ -1054,7 +1054,7 @@
       },
       "stdout": {
         "bytes": 6,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-local-config-2.stdout",
+        "path": "/redacted/host-path-00003443",
         "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0",
         "stat": {
           "st_ctime_ns": 1794480144132570682,
@@ -1076,7 +1076,7 @@
         "--get",
         "index.sparse"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.004195671062916517,
       "exit_code": 0,
       "name": "new-local-config-3",
@@ -1084,7 +1084,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-local-config-3.stderr",
+        "path": "/redacted/host-path-00003444",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480144351564221,
@@ -1097,7 +1097,7 @@
       },
       "stdout": {
         "bytes": 6,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-local-config-3.stdout",
+        "path": "/redacted/host-path-00003445",
         "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0",
         "stat": {
           "st_ctime_ns": 1794480144353564162,
@@ -1119,7 +1119,7 @@
         "--get",
         "core.splitIndex"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.004561099922284484,
       "exit_code": 0,
       "name": "new-local-config-4",
@@ -1127,7 +1127,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-local-config-4.stderr",
+        "path": "/redacted/host-path-00003446",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480144539558674,
@@ -1140,7 +1140,7 @@
       },
       "stdout": {
         "bytes": 6,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-local-config-4.stdout",
+        "path": "/redacted/host-path-00003447",
         "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0",
         "stat": {
           "st_ctime_ns": 1794480144542558585,
@@ -1162,7 +1162,7 @@
         "--get",
         "core.fsmonitor"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.004725839011371136,
       "exit_code": 0,
       "name": "new-local-config-5",
@@ -1170,7 +1170,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-local-config-5.stderr",
+        "path": "/redacted/host-path-00003448",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480144665554956,
@@ -1183,7 +1183,7 @@
       },
       "stdout": {
         "bytes": 6,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-local-config-5.stdout",
+        "path": "/redacted/host-path-00003449",
         "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0",
         "stat": {
           "st_ctime_ns": 1794480144668554867,
@@ -1204,7 +1204,7 @@
         "-v",
         "-z"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.03306295117363334,
       "exit_code": 0,
       "name": "new-index-flags",
@@ -1212,7 +1212,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-index-flags.stderr",
+        "path": "/redacted/host-path-00003436",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480144838549851,
@@ -1225,7 +1225,7 @@
       },
       "stdout": {
         "bytes": 2786146,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-index-flags.stdout",
+        "path": "/redacted/host-path-00003437",
         "sha256": "10922c14795fcda19a689a1ed05a31e9e28d2c94e04088aad99097509164990b",
         "stat": {
           "st_ctime_ns": 1794480144856103315,
@@ -1244,7 +1244,7 @@
         "/bin/bash",
         "scripts/project-preflight.sh"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.11477894498966634,
       "exit_code": 0,
       "name": "project-preflight",
@@ -1252,7 +1252,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/project-preflight.stderr",
+        "path": "/redacted/host-path-00003501",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480145066543124,
@@ -1265,7 +1265,7 @@
       },
       "stdout": {
         "bytes": 175,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/project-preflight.stdout",
+        "path": "/redacted/host-path-00003502",
         "sha256": "bae1200b490be725f9f1a05aa7c7df2242759ea68bb3abebc8cef19d81001902",
         "stat": {
           "st_ctime_ns": 1794480145156540469,
@@ -1289,7 +1289,7 @@
         "--expected-head",
         "031d442dd0acb693afcfaf42f9cc4db446ba52cb"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 6.833991803927347,
       "exit_code": 0,
       "name": "full-physical-source",
@@ -1297,7 +1297,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/full-physical-source.stderr",
+        "path": "/redacted/host-path-00003424",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480145352534685,
@@ -1310,7 +1310,7 @@
       },
       "stdout": {
         "bytes": 423,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/full-physical-source.stdout",
+        "path": "/redacted/host-path-00003425",
         "sha256": "418dec7ab64a0ef795f7e360ce9e6f311ae7ce6d34dafc0df73bee59ebbe0902",
         "stat": {
           "st_ctime_ns": 1794480152161333779,
@@ -1331,7 +1331,7 @@
         "--porcelain=v1",
         "--untracked-files=all"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.31525362911634147,
       "exit_code": 0,
       "name": "new-status-after",
@@ -1339,7 +1339,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-status-after.stderr",
+        "path": "/redacted/host-path-00003458",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480152268330622,
@@ -1352,7 +1352,7 @@
       },
       "stdout": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-status-after.stdout",
+        "path": "/redacted/host-path-00003459",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480152268330622,
@@ -1373,7 +1373,7 @@
         "-v",
         "-z"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.03260680893436074,
       "exit_code": 0,
       "name": "new-index-flags-after",
@@ -1381,7 +1381,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-index-flags-after.stderr",
+        "path": "/redacted/host-path-00003434",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480152609320560,
@@ -1394,7 +1394,7 @@
       },
       "stdout": {
         "bytes": 2786146,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-index-flags-after.stdout",
+        "path": "/redacted/host-path-00003435",
         "sha256": "10922c14795fcda19a689a1ed05a31e9e28d2c94e04088aad99097509164990b",
         "stat": {
           "st_ctime_ns": 1794480152626248104,
@@ -1414,7 +1414,7 @@
         "rev-parse",
         "--shared-index-path"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+      "cwd": "/redacted/host-path-00015225",
       "elapsed_seconds": 0.017609755974262953,
       "exit_code": 0,
       "name": "new-shared-index-after",
@@ -1422,7 +1422,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-shared-index-after.stderr",
+        "path": "/redacted/host-path-00003454",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480152710317580,
@@ -1435,7 +1435,7 @@
       },
       "stdout": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/new-shared-index-after.stdout",
+        "path": "/redacted/host-path-00003455",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480152710317580,
@@ -1455,7 +1455,7 @@
         "for-each-ref",
         "--format=%(refname) %(objectname)"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication",
+      "cwd": "/redacted/host-path-00015226",
       "elapsed_seconds": 0.004407772095873952,
       "exit_code": 0,
       "name": "old-refs-after",
@@ -1463,7 +1463,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-refs-after.stderr",
+        "path": "/redacted/host-path-00003484",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480152963310115,
@@ -1476,7 +1476,7 @@
       },
       "stdout": {
         "bytes": 404,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-refs-after.stdout",
+        "path": "/redacted/host-path-00003485",
         "sha256": "3491f0cc5b316816e8fe5996f455e14bc6b01a4eb837fc85941af7b910c538de",
         "stat": {
           "st_ctime_ns": 1794480152966310026,
@@ -1496,7 +1496,7 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication",
+      "cwd": "/redacted/host-path-00015226",
       "elapsed_seconds": 0.004349542083218694,
       "exit_code": 0,
       "name": "old-head-after",
@@ -1504,7 +1504,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-head-after.stderr",
+        "path": "/redacted/host-path-00003464",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480152994309200,
@@ -1517,7 +1517,7 @@
       },
       "stdout": {
         "bytes": 41,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-head-after.stdout",
+        "path": "/redacted/host-path-00003465",
         "sha256": "50a0774bf07d03186a3eecdd9dff7509427dd503bf464f50d789d25998423a14",
         "stat": {
           "st_ctime_ns": 1794480152996309141,
@@ -1538,7 +1538,7 @@
         "-v",
         "-z"
       ],
-      "cwd": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication",
+      "cwd": "/redacted/host-path-00015226",
       "elapsed_seconds": 0.03253351990133524,
       "exit_code": 0,
       "name": "old-index-flags-after",
@@ -1546,7 +1546,7 @@
       "status": "completed",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-index-flags-after.stderr",
+        "path": "/redacted/host-path-00003472",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "stat": {
           "st_ctime_ns": 1794480153048307607,
@@ -1559,7 +1559,7 @@
       },
       "stdout": {
         "bytes": 2786146,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-index-flags-after.stdout",
+        "path": "/redacted/host-path-00003473",
         "sha256": "8f705d65a3bbf353827db59f581525005126b5db5cc9d0688d0e640d32560498",
         "stat": {
           "st_ctime_ns": 1794480153065978674,
@@ -1584,7 +1584,7 @@
     "old_files_deleted": false,
     "old_object_storage_bytes": 1139474432,
     "required_free_bytes": 5905351248,
-    "target_parent": "/home/qian-qi/work"
+    "target_parent": "/redacted/host-path-00015031"
   },
   "full_physical_source": {
     "base": null,
@@ -1612,12 +1612,12 @@
   "old_head_refs_index_flags_hidden_observations_and_failure_originals_unchanged": true,
   "old_hidden_after": {
     "bytes": 61542,
-    "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-hidden-observations.after.json",
+    "path": "/redacted/host-path-00003470",
     "sha256": "ef640c79201cc63ea1a73a03dae279ef5704b7abc5364cc016c3ca4b5b178f53"
   },
   "old_hidden_before": {
     "bytes": 61542,
-    "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-hidden-observations.before.json",
+    "path": "/redacted/host-path-00003471",
     "sha256": "ef640c79201cc63ea1a73a03dae279ef5704b7abc5364cc016c3ca4b5b178f53"
   },
   "old_hidden_cause_or_writer_identified": false,
@@ -1627,7 +1627,7 @@
   "old_hidden_present_count": 0,
   "old_index_after": {
     "bytes": 4668177,
-    "path": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication/.git/index",
+    "path": "/redacted/host-path-00015227",
     "sha256": "84c7967135da00a1661596cd5337609aa31a3eb4efd8d93e51f11d40e506c90f",
     "stat": {
       "st_ctime_ns": 1794476275133257865,
@@ -1640,7 +1640,7 @@
   },
   "old_index_before": {
     "bytes": 4668177,
-    "path": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication/.git/index",
+    "path": "/redacted/host-path-00015227",
     "sha256": "84c7967135da00a1661596cd5337609aa31a3eb4efd8d93e51f11d40e506c90f",
     "stat": {
       "st_ctime_ns": 1794476275133257865,
@@ -1653,15 +1653,15 @@
   },
   "old_index_snapshot_after": {
     "bytes": 4668177,
-    "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-index.after",
+    "path": "/redacted/host-path-00003478",
     "sha256": "84c7967135da00a1661596cd5337609aa31a3eb4efd8d93e51f11d40e506c90f"
   },
   "old_index_snapshot_before": {
     "bytes": 4668177,
-    "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/old-index.before",
+    "path": "/redacted/host-path-00003479",
     "sha256": "84c7967135da00a1661596cd5337609aa31a3eb4efd8d93e51f11d40e506c90f"
   },
-  "old_root": "/home/qian-qi/work/chain-bt-owner-convergence-20261112-4a0b-publication",
+  "old_root": "/redacted/host-path-00015226",
   "old_worktree_or_index_modified_by_this_helper": false,
   "passed": true,
   "preserved_prestage_failure": [
@@ -1669,55 +1669,55 @@
       "bytes": 1926,
       "copy": {
         "bytes": 1926,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/prior-prestage/report.json",
+        "path": "/redacted/host-path-00003500",
         "sha256": "32934e747ebf16a23fddaedf5b5bff1cb1a28bf2629b77edbc47fb960a0faf5c"
       },
-      "original_path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/prestage-source-01/report.json",
+      "original_path": "/redacted/host-path-00003419",
       "sha256": "32934e747ebf16a23fddaedf5b5bff1cb1a28bf2629b77edbc47fb960a0faf5c"
     },
     {
       "bytes": 175,
       "copy": {
         "bytes": 175,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/prior-prestage/preflight.stdout",
+        "path": "/redacted/host-path-00003499",
         "sha256": "bae1200b490be725f9f1a05aa7c7df2242759ea68bb3abebc8cef19d81001902"
       },
-      "original_path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/prestage-source-01/preflight.stdout",
+      "original_path": "/redacted/host-path-00003418",
       "sha256": "bae1200b490be725f9f1a05aa7c7df2242759ea68bb3abebc8cef19d81001902"
     },
     {
       "bytes": 0,
       "copy": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/prior-prestage/preflight.stderr",
+        "path": "/redacted/host-path-00003498",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
-      "original_path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/prestage-source-01/preflight.stderr",
+      "original_path": "/redacted/host-path-00003417",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 0,
       "copy": {
         "bytes": 0,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/prior-prestage/full-physical-source.stdout",
+        "path": "/redacted/host-path-00003497",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
-      "original_path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/prestage-source-01/full-physical-source.stdout",
+      "original_path": "/redacted/host-path-00003416",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 883,
       "copy": {
         "bytes": 883,
-        "path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/publication02-source-01/prior-prestage/full-physical-source.stderr",
+        "path": "/redacted/host-path-00003496",
         "sha256": "d4f6fddbd5f1b8ed9acc687adf92f113038381534319d9482ffac7d9008008ce"
       },
-      "original_path": "/home/qian-qi/chain-bt-owner-convergence-20261112-4a0b-publication-control/prestage-source-01/full-physical-source.stderr",
+      "original_path": "/redacted/host-path-00003415",
       "sha256": "d4f6fddbd5f1b8ed9acc687adf92f113038381534319d9482ffac7d9008008ce"
     }
   ],
   "production_activation": false,
-  "root": "/home/qian-qi/work/chain-bt-4a0b-publication02",
+  "root": "/redacted/host-path-00015225",
   "schema": "trnm.bt-independent-publication02-source-preparation.v1",
   "source": "031d442dd0acb693afcfaf42f9cc4db446ba52cb",
   "source_guard_modified": false,

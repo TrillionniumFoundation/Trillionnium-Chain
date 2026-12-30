@@ -21,8 +21,8 @@
       "opened_inode_after": 47868560,
       "opened_inode_before": 47868560,
       "preserved_matches_original": true,
-      "retained_path": "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/retained-original-native-205/trnm_pon_node-25583e2178ebfe0a-4824c32b9de5895789fe8ec65fa62d161c233e82fcc073b327ccda1b694d1f47",
-      "source_path": "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/target-fixed/debug/deps/trnm_pon_node-25583e2178ebfe0a"
+      "retained_path": "/redacted/host-path-00022522",
+      "source_path": "/redacted/host-path-00022523"
     }
   ],
   "physical_power_failure_tested": false,
@@ -45,10 +45,10 @@
     {
       "actual_exit_code": 1,
       "argv": [
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/retained-checkpoint-fault-domain-probe",
+        "/redacted/host-path-00022521",
         "verify",
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/exercise/node/checkpoint.log",
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/exercise/returned-from-x230.bin"
+        "/redacted/host-path-00022517",
+        "/redacted/host-path-00022520"
       ],
       "duration_ns_including_source_verification": 1352543052,
       "expected_exit_code": 1,
@@ -62,10 +62,10 @@
     {
       "actual_exit_code": 0,
       "argv": [
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/retained-checkpoint-fault-domain-probe",
+        "/redacted/host-path-00022521",
         "verify",
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/exercise/retained-current-node/checkpoint.log",
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/exercise/returned-from-x230.bin"
+        "/redacted/host-path-00022519",
+        "/redacted/host-path-00022520"
       ],
       "duration_ns_including_source_verification": 1339641116,
       "expected_exit_code": 0,
@@ -79,10 +79,10 @@
     {
       "actual_exit_code": 0,
       "argv": [
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/retained-checkpoint-fault-domain-probe",
+        "/redacted/host-path-00022521",
         "verify",
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/alternate-exercise/node/checkpoint.log",
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/alternate-exercise/fresh-export.bin"
+        "/redacted/host-path-00022516",
+        "/redacted/host-path-00022515"
       ],
       "duration_ns_including_source_verification": 1331866051,
       "expected_exit_code": 0,
@@ -96,10 +96,10 @@
     {
       "actual_exit_code": 1,
       "argv": [
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/retained-checkpoint-fault-domain-probe",
+        "/redacted/host-path-00022521",
         "verify",
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/exercise/retained-current-node/checkpoint.log",
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/alternate-exercise/fresh-export.bin"
+        "/redacted/host-path-00022519",
+        "/redacted/host-path-00022515"
       ],
       "duration_ns_including_source_verification": 1339645847,
       "expected_exit_code": 1,
@@ -113,10 +113,10 @@
     {
       "actual_exit_code": 1,
       "argv": [
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/retained-checkpoint-fault-domain-probe",
+        "/redacted/host-path-00022521",
         "verify",
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/exercise/retained-current-node/checkpoint.log",
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/exercise/node/local-pin.bin"
+        "/redacted/host-path-00022519",
+        "/redacted/host-path-00022518"
       ],
       "duration_ns_including_source_verification": 1336246932,
       "expected_exit_code": 1,
@@ -130,10 +130,10 @@
     {
       "actual_exit_code": 1,
       "argv": [
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/retained-checkpoint-fault-domain-probe",
+        "/redacted/host-path-00022521",
         "verify",
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/exercise/node/checkpoint.log",
-        "/home/qian-qi/work/chain-pq-migration-recovery-e1dee-20261106/exercise/returned-from-x230.bin"
+        "/redacted/host-path-00022517",
+        "/redacted/host-path-00022520"
       ],
       "duration_ns_including_source_verification": 1344823664,
       "expected_exit_code": 1,

@@ -13,7 +13,7 @@
   },
   "test_selector": "ingress::public_v3::canonical_packet::tests::body_packet_decode_component_abba_retains_every_trial",
   "command": [
-    "/home/qian-qi/.cargo/bin/cargo",
+    "/redacted/host-path-00000875",
     "+1.95.0",
     "test",
     "--manifest-path",
@@ -101,7 +101,7 @@
   },
   "result_handling": "Apply these exact thresholds once to all complete planned groups. A failed threshold is reported failed; do not revise thresholds after observing results.",
   "same_binary": {
-    "path": "/home/qian-qi/chain-throughput-local-admin-20261107/local-build/target/debug/deps/trnm_pon_node-3d075b189916f208",
+    "path": "/redacted/host-path-00008527",
     "bytes": 77931944,
     "sha256": "60c0bef51679d2eddb570a7f3624c8b709cca540fa3b46f6382655d7807f8b7c"
   },

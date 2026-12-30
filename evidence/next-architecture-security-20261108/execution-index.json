@@ -18,17 +18,17 @@
     "qualification": "HOLD_NO_GO",
     "raw_output_retention": "only bytes already emitted are retained; examples print after their loops, so unprinted intermediate Rust rows cannot be recovered after panic/kill/timeout",
     "repeat_policy": "one invocation per example; three internal repeats; no automatic retry",
-    "repo": "/home/qian-qi/work/chain-next-architecture-security-20261108-8720",
+    "repo": "/redacted/host-path-00017363",
     "repo_head": "a93024cfdd4f4a4dfede03507f3b3289385bfc49",
     "results": [
       {
-        "binary": "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/examples/cell_bep52_cost_v1",
+        "binary": "/redacted/host-path-00017385",
         "binary_sha256_after": "eba37c1018f27321679cd8774e29e201f8c8d11bb39497d0484331a3c549c0b0",
         "binary_sha256_before": "eba37c1018f27321679cd8774e29e201f8c8d11bb39497d0484331a3c549c0b0",
         "command": [
           "/usr/bin/time",
           "-o",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/cell-cost-observation/cell_bep52_cost_v1.gnu-time.txt",
+          "/redacted/host-path-00017396",
           "-f",
           "wall_seconds=%e\nuser_cpu_seconds=%U\nsystem_cpu_seconds=%S\npeak_rss_kib=%M\nexit_code=%x",
           "--",
@@ -36,7 +36,7 @@
           "--signal=TERM",
           "--kill-after=5s",
           "600",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/examples/cell_bep52_cost_v1"
+          "/redacted/host-path-00017385"
         ],
         "command_invocations_planned": 1,
         "command_invocations_started": 1,
@@ -219,13 +219,13 @@
         }
       },
       {
-        "binary": "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/examples/cell_rs46_cost_v1",
+        "binary": "/redacted/host-path-00017386",
         "binary_sha256_after": "ee90cb0927b6f8a1912980d19734061c1178c1072111fda5064b4eecc8039b17",
         "binary_sha256_before": "ee90cb0927b6f8a1912980d19734061c1178c1072111fda5064b4eecc8039b17",
         "command": [
           "/usr/bin/time",
           "-o",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/cell-cost-observation/cell_rs46_cost_v1.gnu-time.txt",
+          "/redacted/host-path-00017397",
           "-f",
           "wall_seconds=%e\nuser_cpu_seconds=%U\nsystem_cpu_seconds=%S\npeak_rss_kib=%M\nexit_code=%x",
           "--",
@@ -233,7 +233,7 @@
           "--signal=TERM",
           "--kill-after=5s",
           "600",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/examples/cell_rs46_cost_v1"
+          "/redacted/host-path-00017386"
         ],
         "command_invocations_planned": 1,
         "command_invocations_started": 1,
@@ -389,7 +389,7 @@
     ],
     "schema": "trnm.cell-cost-wrapper.v1",
     "statistics": "min/median/max of three complete repeat totals; no p95/p99",
-    "target_dir": "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target",
+    "target_dir": "/redacted/host-path-00017365",
     "timeout_seconds_per_example": 600,
     "whole_run_scope": "example plus timeout/optional GNU time overhead; includes generation, file IO, cache open/write/read, validation and cleanup",
     "workload": "deterministic synthetic bytes, not models or tensors",
@@ -1913,7 +1913,7 @@
           "--expected-head",
           "539738590dbfd4449bc0ca2718462670245f3ab6",
           "--output",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/attempt-1/source-before.json"
+          "/redacted/host-path-00017388"
         ],
         "elapsed_wall_ns": 8335738854,
         "exit_code": 0,
@@ -2211,7 +2211,7 @@
           "--expected-head",
           "539738590dbfd4449bc0ca2718462670245f3ab6",
           "--output",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/attempt-1/source-after.json"
+          "/redacted/host-path-00017387"
         ],
         "elapsed_wall_ns": 11899032533,
         "exit_code": 0,
@@ -2307,7 +2307,7 @@
           "--expected-head",
           "bced22f712552302848e3e04f7acf24068af2048",
           "--output",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/attempt-2/source-before.json"
+          "/redacted/host-path-00017390"
         ],
         "elapsed_wall_ns": 5027904718,
         "exit_code": 0,
@@ -2605,7 +2605,7 @@
           "--expected-head",
           "bced22f712552302848e3e04f7acf24068af2048",
           "--output",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/attempt-2/source-after.json"
+          "/redacted/host-path-00017389"
         ],
         "elapsed_wall_ns": 33556508614,
         "exit_code": 0,
@@ -2699,7 +2699,7 @@
           "--expected-head",
           "a93024cfdd4f4a4dfede03507f3b3289385bfc49",
           "--output",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/attempt-3/source-before.json"
+          "/redacted/host-path-00017392"
         ],
         "elapsed_wall_ns": 600008790603,
         "exit_code": -15,
@@ -2728,7 +2728,7 @@
           "--expected-head",
           "a93024cfdd4f4a4dfede03507f3b3289385bfc49",
           "--output",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/attempt-3/source-after.json"
+          "/redacted/host-path-00017391"
         ],
         "elapsed_wall_ns": 364024537959,
         "exit_code": 0,
@@ -2821,7 +2821,7 @@
           "--expected-head",
           "a93024cfdd4f4a4dfede03507f3b3289385bfc49",
           "--output",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/attempt-4/source-before.json"
+          "/redacted/host-path-00017394"
         ],
         "elapsed_wall_ns": 4728288494,
         "exit_code": 0,
@@ -3701,7 +3701,7 @@
           "--expected-head",
           "a93024cfdd4f4a4dfede03507f3b3289385bfc49",
           "--output",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/attempt-4/source-after.json"
+          "/redacted/host-path-00017393"
         ],
         "elapsed_wall_ns": 32457545184,
         "exit_code": 0,
@@ -3802,17 +3802,17 @@
       "qualification": "HOLD_NO_GO",
       "raw_output_retention": "only bytes already emitted are retained; examples print after their loops, so unprinted intermediate Rust rows cannot be recovered after panic/kill/timeout",
       "repeat_policy": "one invocation per example; three internal repeats; no automatic retry",
-      "repo": "/home/qian-qi/work/chain-next-architecture-security-20261108-8720",
+      "repo": "/redacted/host-path-00017363",
       "repo_head": "a93024cfdd4f4a4dfede03507f3b3289385bfc49",
       "results": [
         {
-          "binary": "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/examples/cell_bep52_cost_v1",
+          "binary": "/redacted/host-path-00017385",
           "binary_sha256_after": "eba37c1018f27321679cd8774e29e201f8c8d11bb39497d0484331a3c549c0b0",
           "binary_sha256_before": "eba37c1018f27321679cd8774e29e201f8c8d11bb39497d0484331a3c549c0b0",
           "command": [
             "/usr/bin/time",
             "-o",
-            "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/cell-cost-observation/cell_bep52_cost_v1.gnu-time.txt",
+            "/redacted/host-path-00017396",
             "-f",
             "wall_seconds=%e\nuser_cpu_seconds=%U\nsystem_cpu_seconds=%S\npeak_rss_kib=%M\nexit_code=%x",
             "--",
@@ -3820,7 +3820,7 @@
             "--signal=TERM",
             "--kill-after=5s",
             "600",
-            "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/examples/cell_bep52_cost_v1"
+            "/redacted/host-path-00017385"
           ],
           "command_invocations_planned": 1,
           "command_invocations_started": 1,
@@ -4003,13 +4003,13 @@
           }
         },
         {
-          "binary": "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/examples/cell_rs46_cost_v1",
+          "binary": "/redacted/host-path-00017386",
           "binary_sha256_after": "ee90cb0927b6f8a1912980d19734061c1178c1072111fda5064b4eecc8039b17",
           "binary_sha256_before": "ee90cb0927b6f8a1912980d19734061c1178c1072111fda5064b4eecc8039b17",
           "command": [
             "/usr/bin/time",
             "-o",
-            "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/cell-cost-observation/cell_rs46_cost_v1.gnu-time.txt",
+            "/redacted/host-path-00017397",
             "-f",
             "wall_seconds=%e\nuser_cpu_seconds=%U\nsystem_cpu_seconds=%S\npeak_rss_kib=%M\nexit_code=%x",
             "--",
@@ -4017,7 +4017,7 @@
             "--signal=TERM",
             "--kill-after=5s",
             "600",
-            "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target/release/examples/cell_rs46_cost_v1"
+            "/redacted/host-path-00017386"
           ],
           "command_invocations_planned": 1,
           "command_invocations_started": 1,
@@ -4173,7 +4173,7 @@
       ],
       "schema": "trnm.cell-cost-wrapper.v1",
       "statistics": "min/median/max of three complete repeat totals; no p95/p99",
-      "target_dir": "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target",
+      "target_dir": "/redacted/host-path-00017365",
       "timeout_seconds_per_example": 600,
       "whole_run_scope": "example plus timeout/optional GNU time overhead; includes generation, file IO, cache open/write/read, validation and cleanup",
       "workload": "deterministic synthetic bytes, not models or tensors",
@@ -4190,7 +4190,7 @@
           "--expected-head",
           "a93024cfdd4f4a4dfede03507f3b3289385bfc49",
           "--output",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/cell-cost-source-controls/source-before.json"
+          "/redacted/host-path-00017399"
         ],
         "elapsed_wall_ns": 4075422663,
         "exit_code": 0,
@@ -4210,13 +4210,13 @@
         "args": [
           "python3",
           "-B",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-delivery/measure_next_cells.py",
+          "/redacted/host-path-00017364",
           "--repo",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720",
+          "/redacted/host-path-00017363",
           "--target-dir",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-target",
+          "/redacted/host-path-00017365",
           "--output-dir",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/cell-cost-observation"
+          "/redacted/host-path-00017395"
         ],
         "elapsed_wall_ns": 72210606246,
         "exit_code": 0,
@@ -4242,7 +4242,7 @@
           "--expected-head",
           "a93024cfdd4f4a4dfede03507f3b3289385bfc49",
           "--output",
-          "/home/qian-qi/work/chain-next-architecture-security-20261108-8720-validation/cell-cost-source-controls/source-after.json"
+          "/redacted/host-path-00017398"
         ],
         "elapsed_wall_ns": 4226812205,
         "exit_code": 0,

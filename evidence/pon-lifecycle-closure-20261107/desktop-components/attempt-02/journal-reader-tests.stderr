@@ -27,7 +27,7 @@ native_execution_certificate.CertificateError: J_CHECKPOINT_MISMATCH
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/formal/pon-nakamoto-v1/test_native_owner_journal.py", line 180, in test_hash_valid_recovery_record_cannot_erase_old_pending_intent
+  File "/redacted/host-path-00019402", line 180, in test_hash_valid_recovery_record_cannot_erase_old_pending_intent
     with self.assertRaisesRegex(CertificateError, "J_GAP_ERASURE"):
 AssertionError: "J_GAP_ERASURE" does not match "J_CHECKPOINT_MISMATCH"
 
@@ -39,7 +39,7 @@ native_execution_certificate.CertificateError: J_CHECKPOINT_MISMATCH
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/checkout/formal/pon-nakamoto-v1/test_native_owner_journal.py", line 223, in test_native_stop_error_cannot_be_followed_by_a_same_lease_call
+  File "/redacted/host-path-00019402", line 223, in test_native_stop_error_cannot_be_followed_by_a_same_lease_call
     with self.assertRaisesRegex(CertificateError, "J_NATIVE_STOP_REQUIRED"):
 AssertionError: "J_NATIVE_STOP_REQUIRED" does not match "J_CHECKPOINT_MISMATCH"
 

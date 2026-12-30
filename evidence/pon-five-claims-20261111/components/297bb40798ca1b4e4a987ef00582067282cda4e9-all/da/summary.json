@@ -1,10 +1,10 @@
 {
-  "error": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/pon-five-claims-component-artifacts-d6cb/driver-4bfdd41d67ed420e8a70fa1983a5668c2080a9e1e6f640b0aa1b26940e85f662.py\", line 245, in main\n    raise ValueError('native result does not match the complete selected roster')\nValueError: native result does not match the complete selected roster\n",
+  "error": "Traceback (most recent call last):\n  File \"/redacted/host-path-00029398\", line 245, in main\n    raise ValueError('native result does not match the complete selected roster')\nValueError: native result does not match the complete selected roster\n",
   "group": "da",
   "model_benefit_qualified": false,
   "native_suites": [
     {
-      "binary": "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/cell_adoption_cli-54ea48ddfb060810",
+      "binary": "/redacted/host-path-00018067",
       "counts": {
         "failed": 0,
         "filtered_out": 0,
@@ -18,7 +18,7 @@
       "selected": 11
     },
     {
-      "binary": "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/cell_cache_wal_cli-c447e0fb4604698c",
+      "binary": "/redacted/host-path-00018068",
       "counts": {
         "failed": 0,
         "filtered_out": 0,
@@ -32,7 +32,7 @@
       "selected": 1
     },
     {
-      "binary": "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/cell_closure_cli-710e4425e4aaadbe",
+      "binary": "/redacted/host-path-00018069",
       "counts": {
         "failed": 0,
         "filtered_out": 0,
@@ -46,7 +46,7 @@
       "selected": 5
     },
     {
-      "binary": "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/cell_discovery_cli-b0001582b550d769",
+      "binary": "/redacted/host-path-00018070",
       "counts": {
         "failed": 0,
         "filtered_out": 0,
@@ -60,7 +60,7 @@
       "selected": 5
     },
     {
-      "binary": "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/cell_fetch_deadline_cli-20d46916f99e2ec2",
+      "binary": "/redacted/host-path-00018071",
       "counts": {
         "failed": 0,
         "filtered_out": 0,
@@ -74,7 +74,7 @@
       "selected": 5
     },
     {
-      "binary": "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/cell_persistent_cli-e7959ba45649113d",
+      "binary": "/redacted/host-path-00018072",
       "counts": {
         "failed": 0,
         "filtered_out": 0,
@@ -88,7 +88,7 @@
       "selected": 5
     },
     {
-      "binary": "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/cell_provider_ready_cli-6a234193b4ce88f5",
+      "binary": "/redacted/host-path-00018073",
       "counts": {
         "failed": 0,
         "filtered_out": 0,
@@ -102,7 +102,7 @@
       "selected": 2
     },
     {
-      "binary": "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/cell_release_cli-976da714a129e38f",
+      "binary": "/redacted/host-path-00018074",
       "counts": {
         "failed": 0,
         "filtered_out": 0,
@@ -116,7 +116,7 @@
       "selected": 2
     },
     {
-      "binary": "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/cell_tensor_cli-01c0ff6c929d5bb4",
+      "binary": "/redacted/host-path-00018075",
       "counts": {
         "failed": 0,
         "filtered_out": 0,
@@ -130,7 +130,7 @@
       "selected": 7
     },
     {
-      "binary": "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/pq_cell_cli-5acecb2a0ba1b894",
+      "binary": "/redacted/host-path-00018076",
       "counts": {
         "failed": 0,
         "filtered_out": 0,
@@ -144,7 +144,7 @@
       "selected": 2
     },
     {
-      "binary": "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/trnm_cell-082545a3bcb4bee9",
+      "binary": "/redacted/host-path-00018077",
       "counts": {
         "failed": 0,
         "filtered_out": 0,
@@ -158,7 +158,7 @@
       "selected": 0
     },
     {
-      "binary": "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/trnm_cell_adoption-a735a1ef19763c97",
+      "binary": "/redacted/host-path-00018078",
       "counts": {
         "failed": 0,
         "filtered_out": 0,
@@ -172,7 +172,7 @@
       "selected": 0
     },
     {
-      "binary": "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/trnm_cell_discovery-886084e361c47f39",
+      "binary": "/redacted/host-path-00018079",
       "counts": {
         "failed": 0,
         "filtered_out": 0,
@@ -186,7 +186,7 @@
       "selected": 0
     },
     {
-      "binary": "/home/qian-qi/work/chain-pon-five-claims-components-target-d6cb/release/deps/trnm_data_availability-64b25e344716c90a",
+      "binary": "/redacted/host-path-00018081",
       "counts": {
         "failed": 1,
         "filtered_out": 0,

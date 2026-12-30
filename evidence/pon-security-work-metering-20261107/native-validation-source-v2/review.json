@@ -12,7 +12,7 @@
     "candidate_head_after": "ed2ed1ba614edb913b22b43b49bc3c7c43a0201f",
     "candidate_status_after": "",
     "finished_unix_ns": 1794074806483189006,
-    "launch_log": "/home/qian-qi/work/chain-profile-metering-20261107-89df/logs/validation-source-v2.launch.log",
+    "launch_log": "/redacted/host-path-00022531",
     "launch_log_sha256": "41637eaf755dfd568b94d6a9fa803c18405b9841df0105560583b10046011e4c",
     "original_head_after": "e95e2eb9f456a37ec8841def69db79f49fbba7cb",
     "original_status_after": "",
@@ -25,7 +25,7 @@
     "manifest_sha256": "4cf860487cf2d10ff27ab95cb3c2013a64f7bcb70ee04c80933542fa2c439abf",
     "member_hashes_read_back": true,
     "members": 113,
-    "path": "/home/qian-qi/work/chain-profile-metering-20261107-89df/validation-source-v1.tar.gz",
+    "path": "/redacted/host-path-00022536",
     "review_sha256": "49552c79659eedfddf7e3c09b73c98eca285cc5e6b6da1bea25da29c7ce6b300",
     "schema": "chain-profile-validation-archive-v1",
     "sha256": "a693cb2d829d978865b1f8ff53f31f1306959df9968ae3adf26ce5ec2c5c82b5",
@@ -125,25 +125,25 @@
         "bytes": 8147832,
         "executable": true,
         "exists": true,
-        "path": "/home/qian-qi/work/chain-profile-metering-20261107-89df/target-canonical-v1/release/examples/grouped_verification_authority_v0",
+        "path": "/redacted/host-path-00022534",
         "sha256": "a9ec278ee0896fa599d33dade2c7807edfe6c62162460977b42a3515d828acc8"
       },
       "fresh": {
         "bytes": 7807800,
         "executable": true,
         "exists": true,
-        "path": "/home/qian-qi/work/chain-profile-metering-20261107-89df/target-canonical-v1/release/examples/grouped_fresh_admission_v0",
+        "path": "/redacted/host-path-00022533",
         "sha256": "f09a620b2adf9cd6c0df062e80f5e4083c27c78b1247b3fe06698e9be7a0e0ae"
       },
       "grouped": {
         "bytes": 771152,
         "executable": true,
         "exists": true,
-        "path": "/home/qian-qi/work/chain-profile-metering-20261107-89df/target-canonical-v1/release/examples/pon_routed_int257_grouped",
+        "path": "/redacted/host-path-00022535",
         "sha256": "0a1acf80a079e1d3523431a2a38457acdb375701d87cd081d996647f96fa446c"
       }
     },
-    "cargo_target_directory": "/home/qian-qi/work/chain-profile-metering-20261107-89df/target-canonical-v1",
+    "cargo_target_directory": "/redacted/host-path-00022532",
     "status": "PASS"
   },
   "rust": {

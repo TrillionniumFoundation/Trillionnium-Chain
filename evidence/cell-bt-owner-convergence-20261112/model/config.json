@@ -1,7 +1,7 @@
 {
-  "audit": "/home/qq/work/chain-bt-4a0b-frozen02-validation/inputs-env2-01/source-inputs.native-v2-env2.verification.json",
+  "audit": "/redacted/host-path-00039159",
   "audit_sha256": "2a5db7a61d5340511895cdc6b2e2675b2cc87aaa2a38b2a8815c8bc4059edd47",
-  "binary": "/home/qq/work/chain-bt-4a0b-frozen02-target/release/examples/cell_native_shard_research_next_use_v2",
+  "binary": "/redacted/host-path-00039148",
   "binary_sha256": "ef4d33be1574c27852187546f4393f301eb175b8246f647ce3d15a5d21fd2155",
   "cargo_profile_name": "release",
   "chunks": 95,
@@ -9,812 +9,812 @@
   "gate_artifacts": [
     {
       "bytes": 1277,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-control/build-environment.json",
+      "path": "/redacted/host-path-00039140",
       "sha256": "e8f94a5436a05c1d8508253281ca00bd4f6791384efed80328237aeee803edbf"
     },
     {
       "bytes": 117420,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-control/candidate-gate-coverage.json",
+      "path": "/redacted/host-path-00039141",
       "sha256": "274c8356b6a0199501cbdbdbfff06d59a56133b75ab6873b06489c1daa40b30b"
     },
     {
       "bytes": 7990,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-control/full-preflight-frozen02-v1.py",
+      "path": "/redacted/host-path-00039142",
       "sha256": "d29aa959df9625df90b379a15e4d98dfd41da6cb5d715ddf1b32aab3e9d84633"
     },
     {
       "bytes": 12954,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-control/observe-full-preflight-frozen02-v2.py",
+      "path": "/redacted/host-path-00039144",
       "sha256": "3142c91629ebb9420857e35bd5cb66574ae3c6fbde0679150324b115ce145394"
     },
     {
       "bytes": 16174,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-control/prepare-frozen02-bindings-v1.py",
+      "path": "/redacted/host-path-00039145",
       "sha256": "3e9014eae617eda8dc875b756ed4b2f7ae8cd9850f02fa555590a4f13d69a95b"
     },
     {
       "bytes": 13622,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-control/run_model.py",
+      "path": "/redacted/host-path-00039147",
       "sha256": "46329982d1de9e3e7dac3bcbc9cb7fcf1455ab3ceb514637097cbad8e0b9d313"
     },
     {
       "bytes": 8589,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/inputs-env2-01/actual-input-readback.json",
+      "path": "/redacted/host-path-00039155",
       "sha256": "da8242996fe9b000f6f5fefd69fc00b6d1b8a472f96e4e287e9c9de994fd0b69"
     },
     {
       "bytes": 2304,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/inputs-env2-01/normal-main-copy.json",
+      "path": "/redacted/host-path-00039156",
       "sha256": "614686d6f0088592fc6858cc97ea6a1254b363cf8b47d3cf249b7566dd49f1d2"
     },
     {
       "bytes": 12034,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/inputs-env2-01/preparation-success.json",
+      "path": "/redacted/host-path-00039157",
       "sha256": "47a7e2a60c9e77f763ca4778be254371579a154973c237cfe0d3c488bca633a8"
     },
     {
       "bytes": 9984,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/inputs-env2-01/source-inputs.native-v2-env2.json",
+      "path": "/redacted/host-path-00039158",
       "sha256": "3d4b4bbd30f1c37dc9986a5e512d13ae4d93a330a00fde904bd9b3fcf381083e"
     },
     {
       "bytes": 13842,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/inputs-env2-01/source-inputs.native-v2-env2.verification.json",
+      "path": "/redacted/host-path-00039159",
       "sha256": "2a5db7a61d5340511895cdc6b2e2675b2cc87aaa2a38b2a8815c8bc4059edd47"
     },
     {
       "bytes": 6004,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/inputs-env2-01/source-path-mapping.json",
+      "path": "/redacted/host-path-00039160",
       "sha256": "5fb8fdcff616663d188838cf60ab50c8d1f9d971575cebe6c302bc46f4de29bd"
     },
     {
       "bytes": 8589,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/model-preparation-01/actual-inputs-before-model.json",
+      "path": "/redacted/host-path-00039161",
       "sha256": "da8242996fe9b000f6f5fefd69fc00b6d1b8a472f96e4e287e9c9de994fd0b69"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/model-preparation-01/current-physical-source.stderr",
+      "path": "/redacted/host-path-00039162",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 423,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/model-preparation-01/current-physical-source.stdout",
+      "path": "/redacted/host-path-00039163",
       "sha256": "418dec7ab64a0ef795f7e360ce9e6f311ae7ce6d34dafc0df73bee59ebbe0902"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/runtime-admission-01/runtime-import.stderr",
+      "path": "/redacted/host-path-00039171",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 349,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/runtime-admission-01/runtime-import.stdout",
+      "path": "/redacted/host-path-00039172",
       "sha256": "e036741c34e3ff3fd7b8ee9f7de0304b405ebb0adc3bc84216f9322249f1033b"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/runtime-admission-01/source-after.stderr",
+      "path": "/redacted/host-path-00039173",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 423,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/runtime-admission-01/source-after.stdout",
+      "path": "/redacted/host-path-00039174",
       "sha256": "418dec7ab64a0ef795f7e360ce9e6f311ae7ce6d34dafc0df73bee59ebbe0902"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/runtime-admission-01/source-before.stderr",
+      "path": "/redacted/host-path-00039175",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 423,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/runtime-admission-01/source-before.stdout",
+      "path": "/redacted/host-path-00039176",
       "sha256": "418dec7ab64a0ef795f7e360ce9e6f311ae7ce6d34dafc0df73bee59ebbe0902"
     },
     {
       "bytes": 488741,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/runtime-admission-01/summary.json",
+      "path": "/redacted/host-path-00039177",
       "sha256": "817c5040d3ede86eff0f7ea2811305fbbc1a7aafc0a572517c442cf822c126d4"
     },
     {
       "bytes": 428809,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/runtime-full-preflight-01.json",
+      "path": "/redacted/host-path-00039178",
       "sha256": "612a64656e7dc5ca174c4daf0c1541e1f4d39ac5f2445044b5e25a3a230329cd"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/canonical-origin.stderr",
+      "path": "/redacted/host-path-00039180",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/canonical-origin.stdout",
+      "path": "/redacted/host-path-00039181",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 58,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/full-checkout.stderr",
+      "path": "/redacted/host-path-00039182",
       "sha256": "7e2ec5eb81bb3dd96f61feed42b1130ef1e7a0c8b80cdba6419965ce79e7522b"
     },
     {
       "bytes": 86,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/full-checkout.stdout",
+      "path": "/redacted/host-path-00039183",
       "sha256": "4e0bf7a2ffa985dd4b36206489744b05cb0a65207e8910b8cf70ca02469b2479"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/full-physical-source.stderr",
+      "path": "/redacted/host-path-00039184",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 423,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/full-physical-source.stdout",
+      "path": "/redacted/host-path-00039185",
       "sha256": "418dec7ab64a0ef795f7e360ce9e6f311ae7ce6d34dafc0df73bee59ebbe0902"
     },
     {
       "bytes": 55,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/independent-object-clone.stderr",
+      "path": "/redacted/host-path-00039186",
       "sha256": "c013dd5de94ebab0ae95eb9bb46a3a9ce3d06345f9754bca78724971876e8da8"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/independent-object-clone.stdout",
+      "path": "/redacted/host-path-00039187",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-head.stderr",
+      "path": "/redacted/host-path-00039188",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 41,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-head.stdout",
+      "path": "/redacted/host-path-00039189",
       "sha256": "50a0774bf07d03186a3eecdd9dff7509427dd503bf464f50d789d25998423a14"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-index-flags-after.stderr",
+      "path": "/redacted/host-path-00039190",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 2786146,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-index-flags-after.stdout",
+      "path": "/redacted/host-path-00039191",
       "sha256": "10922c14795fcda19a689a1ed05a31e9e28d2c94e04088aad99097509164990b"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-index-flags.stderr",
+      "path": "/redacted/host-path-00039192",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 2786146,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-index-flags.stdout",
+      "path": "/redacted/host-path-00039193",
       "sha256": "10922c14795fcda19a689a1ed05a31e9e28d2c94e04088aad99097509164990b"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-local-branches.stderr",
+      "path": "/redacted/host-path-00039194",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 56,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-local-branches.stdout",
+      "path": "/redacted/host-path-00039195",
       "sha256": "86a4d8b718390e2a36d3f7a19c616a84b7d8498aacef354fa88961edcd1b53ea"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-origin.stderr",
+      "path": "/redacted/host-path-00039196",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 65,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-origin.stdout",
+      "path": "/redacted/host-path-00039197",
       "sha256": "4381bbe444696febc4724724342b7c204fb1ddac075199545272db3c4a3cb1c7"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-relevant-config.stderr",
+      "path": "/redacted/host-path-00039198",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 138,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-relevant-config.stdout",
+      "path": "/redacted/host-path-00039199",
       "sha256": "d36f9a544013be51cf2331ad1e127016fda5b998645222d9cc98a93e48da4c18"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-shared-index.stderr",
+      "path": "/redacted/host-path-00039200",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-shared-index.stdout",
+      "path": "/redacted/host-path-00039201",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-status-after.stderr",
+      "path": "/redacted/host-path-00039202",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-status-after.stdout",
+      "path": "/redacted/host-path-00039203",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-task-ref.stderr",
+      "path": "/redacted/host-path-00039204",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 41,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-task-ref.stdout",
+      "path": "/redacted/host-path-00039205",
       "sha256": "50a0774bf07d03186a3eecdd9dff7509427dd503bf464f50d789d25998423a14"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-tree-before-checkout.stderr",
+      "path": "/redacted/host-path-00039206",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 41,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/new-tree-before-checkout.stdout",
+      "path": "/redacted/host-path-00039207",
       "sha256": "f93ffcfc812235fdb976da9aaa3754bc9cd207e322284189f7882dca8406ee8e"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/old-head-after.stderr",
+      "path": "/redacted/host-path-00039208",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 41,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/old-head-after.stdout",
+      "path": "/redacted/host-path-00039209",
       "sha256": "50a0774bf07d03186a3eecdd9dff7509427dd503bf464f50d789d25998423a14"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/old-head.stderr",
+      "path": "/redacted/host-path-00039210",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 41,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/old-head.stdout",
+      "path": "/redacted/host-path-00039211",
       "sha256": "50a0774bf07d03186a3eecdd9dff7509427dd503bf464f50d789d25998423a14"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/old-index-path.stderr",
+      "path": "/redacted/host-path-00039212",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 11,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/old-index-path.stdout",
+      "path": "/redacted/host-path-00039213",
       "sha256": "742e1586a644af64934a892663d03c75415bfb01edafdfdd924a8627573bfb9c"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/old-refs-after.stderr",
+      "path": "/redacted/host-path-00039214",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 462,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/old-refs-after.stdout",
+      "path": "/redacted/host-path-00039215",
       "sha256": "5260f1d5cef202dbc997279008b521d0f651945965af680566374d1863afd1c5"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/old-refs-before.stderr",
+      "path": "/redacted/host-path-00039216",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 462,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/old-refs-before.stdout",
+      "path": "/redacted/host-path-00039217",
       "sha256": "5260f1d5cef202dbc997279008b521d0f651945965af680566374d1863afd1c5"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/old-relevant-config.stderr",
+      "path": "/redacted/host-path-00039218",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/old-relevant-config.stdout",
+      "path": "/redacted/host-path-00039219",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/old-task-ref.stderr",
+      "path": "/redacted/host-path-00039221",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 41,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/old-task-ref.stdout",
+      "path": "/redacted/host-path-00039222",
       "sha256": "50a0774bf07d03186a3eecdd9dff7509427dd503bf464f50d789d25998423a14"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/project-preflight.stderr",
+      "path": "/redacted/host-path-00039223",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 177,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/project-preflight.stdout",
+      "path": "/redacted/host-path-00039224",
       "sha256": "5dd7bd6b3ece115afdc4220006fed84a5520177cd662d725ac96ca585765d252"
     },
     {
       "bytes": 32755,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/source-preparation-01/summary.json",
+      "path": "/redacted/host-path-00039225",
       "sha256": "e00f8889fe59d6060c4007fc0dab32565378ed9fb7868dfcfd46b5ac97f8e3f9"
     },
     {
       "bytes": 11231,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02/scripts/ci/verify_ci_source.py",
+      "path": "/redacted/host-path-00039234",
       "sha256": "0ddfd07719eae98913348c82b06d3e4522d721c353d9b01d6deac0dfda619946"
     },
     {
       "bytes": 13388,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-control/prepare-frozen02-source-v1.py",
+      "path": "/redacted/host-path-00039335",
       "sha256": "a8ed6d53914dc3c5edf74ae6745779c6ee5f2502b3256a219f9d84a9c92e2d6c"
     },
     {
       "bytes": 19219,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-control/project-private-runtime-v2.py",
+      "path": "/redacted/host-path-00039337",
       "sha256": "5b4f4d4f7a0dcde9bcba6221fc4c8fd7b92f1be05c1fd706fa0545b496c2caba"
     },
     {
       "bytes": 28197,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/private-python-probe.json",
+      "path": "/redacted/host-path-00039620",
       "sha256": "2f39466078a44753c590cf58958dfba55a78eda92add55b9e27736524ed7479a"
     },
     {
       "bytes": 8338,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/private-runtime02-projection/summary.json",
+      "path": "/redacted/host-path-00039627",
       "sha256": "678b1bd68e857c4811bbf951330c7f6a00b1a5e337b8791eec04edb3780fed53"
     },
     {
       "bytes": 2054,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/accepted-release-main.json",
+      "path": "/redacted/host-path-00039636",
       "sha256": "b13585218eaf08c051c593ea699aae380322ab19fb8e021b9609a51ff47b8b09"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/native-complete-selection-pq-readback.stderr",
+      "path": "/redacted/host-path-00039637",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 205,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/native-complete-selection-pq-readback.stdout",
+      "path": "/redacted/host-path-00039638",
       "sha256": "94bfb9e12d144d8558b0f92910221482eb149b6edc8927ebf55cf281487a4bc1"
     },
     {
       "bytes": 273,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/native-complete-selection-pq.stderr",
+      "path": "/redacted/host-path-00039639",
       "sha256": "3ad04550b9066de72b9f8692ee10812d9f76f8be497a633f31d5862b8a7db1db"
     },
     {
       "bytes": 238,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/native-complete-selection-pq.stdout",
+      "path": "/redacted/host-path-00039640",
       "sha256": "3d8349e07cf7253f9b3ccd5465cb579d7c0ea4071ae27bd47a2672be16a15fdb"
     },
     {
       "bytes": 4588,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/native-grouped-example-pq.stderr",
+      "path": "/redacted/host-path-00039641",
       "sha256": "51475178dbc0409de7f737fd0ae6d95a6f1a9a4eb951754800f5837ea65c1065"
     },
     {
       "bytes": 1582,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/native-grouped-example-pq.stdout",
+      "path": "/redacted/host-path-00039642",
       "sha256": "c08a7a5078dbab5267f899d9e5b2bf1a189b12e14fd3d9f8745d696162c45991"
     },
     {
       "bytes": 187,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/native-release-main-build.stderr",
+      "path": "/redacted/host-path-00039643",
       "sha256": "e7a16b137735c0bffe4371366acc7fc02194b309eca21609ed147942dda8081c"
     },
     {
       "bytes": 118510,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/native-release-main-build.stdout",
+      "path": "/redacted/host-path-00039644",
       "sha256": "09eeeed16e3269fac49f199bcd435f66fbefca4d5066f007b6b5966e75047157"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-01-readback.stderr",
+      "path": "/redacted/host-path-00039645",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 218,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-01-readback.stdout",
+      "path": "/redacted/host-path-00039646",
       "sha256": "a548544b2f9c2c89575145e7dcdc13b4c8898800a0544a98860f6d6cc3513dbe"
     },
     {
       "bytes": 204,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-01.stderr",
+      "path": "/redacted/host-path-00039647",
       "sha256": "e60dc0b0c7b6cebc261d2d8727d8b3bbcaefd1605da1dc28cd9080cce9f5efc6"
     },
     {
       "bytes": 253,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-01.stdout",
+      "path": "/redacted/host-path-00039648",
       "sha256": "f57e2b62644726f2062f9e01db51d6ebd402390c9de08be22ed7379551a79330"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-02-readback.stderr",
+      "path": "/redacted/host-path-00039649",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 221,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-02-readback.stdout",
+      "path": "/redacted/host-path-00039650",
       "sha256": "714b28f5619508b1d97f4a8b278259c0e5b1b8d413a2d8fdf2a48a493a6a4d11"
     },
     {
       "bytes": 204,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-02.stderr",
+      "path": "/redacted/host-path-00039651",
       "sha256": "601495aa131ef92f317e4d529ee7a9ce7ccdba5c95b44dbab245116052b3bd1f"
     },
     {
       "bytes": 256,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-02.stdout",
+      "path": "/redacted/host-path-00039652",
       "sha256": "449e70802b4e5a557dfe3aa3c29c878663f27a1ea66716263ee022b808226b00"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-03-readback.stderr",
+      "path": "/redacted/host-path-00039653",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 207,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-03-readback.stdout",
+      "path": "/redacted/host-path-00039654",
       "sha256": "413f01c133c6a3b5485c9b4b057bf4af4560349d5c6cf9cd78a70dc89b4fb8c4"
     },
     {
       "bytes": 204,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-03.stderr",
+      "path": "/redacted/host-path-00039655",
       "sha256": "601495aa131ef92f317e4d529ee7a9ce7ccdba5c95b44dbab245116052b3bd1f"
     },
     {
       "bytes": 242,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-03.stdout",
+      "path": "/redacted/host-path-00039656",
       "sha256": "d97bfdad5c4eceb064056edf28f5a4f39cb4f20eb218a7605f983001c80b1497"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-04-readback.stderr",
+      "path": "/redacted/host-path-00039657",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 209,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-04-readback.stdout",
+      "path": "/redacted/host-path-00039658",
       "sha256": "fced046989210e115f71efd362824af4dead383742bbbfd2b2a174e3d476ea83"
     },
     {
       "bytes": 204,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-04.stderr",
+      "path": "/redacted/host-path-00039659",
       "sha256": "601495aa131ef92f317e4d529ee7a9ce7ccdba5c95b44dbab245116052b3bd1f"
     },
     {
       "bytes": 244,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-04.stdout",
+      "path": "/redacted/host-path-00039660",
       "sha256": "5c6cdaf34e16ea00166573c6c0e55ec7e3e1bdd92d2b1d8bee409562fe824f93"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-05-readback.stderr",
+      "path": "/redacted/host-path-00039661",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 198,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-05-readback.stdout",
+      "path": "/redacted/host-path-00039662",
       "sha256": "3e97ded24981cc613b098615e76fa3f1db42b316744f659e9936a31e43c2d48e"
     },
     {
       "bytes": 204,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-05.stderr",
+      "path": "/redacted/host-path-00039663",
       "sha256": "601495aa131ef92f317e4d529ee7a9ce7ccdba5c95b44dbab245116052b3bd1f"
     },
     {
       "bytes": 233,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-05.stdout",
+      "path": "/redacted/host-path-00039664",
       "sha256": "7813e4188e56282122f8565d2daf0f054a5da25a63a4573b4bd66017e27cd34b"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-06-readback.stderr",
+      "path": "/redacted/host-path-00039665",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 204,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-06-readback.stdout",
+      "path": "/redacted/host-path-00039666",
       "sha256": "a1c74f74a73a8446e1758b528262abb67b00254bba29dad0f3c1fffd38958a9d"
     },
     {
       "bytes": 204,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-06.stderr",
+      "path": "/redacted/host-path-00039667",
       "sha256": "601495aa131ef92f317e4d529ee7a9ce7ccdba5c95b44dbab245116052b3bd1f"
     },
     {
       "bytes": 239,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-06.stdout",
+      "path": "/redacted/host-path-00039668",
       "sha256": "c4be04758094bc9b79e2292835e2f5028777d9a695583f56b1b4083b3b126cc4"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-07-readback.stderr",
+      "path": "/redacted/host-path-00039669",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 207,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-07-readback.stdout",
+      "path": "/redacted/host-path-00039670",
       "sha256": "5fcccbfa4673241d941605f8e47d5e5828c0b61e3400118072154bdb03acf00a"
     },
     {
       "bytes": 204,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-07.stderr",
+      "path": "/redacted/host-path-00039671",
       "sha256": "601495aa131ef92f317e4d529ee7a9ce7ccdba5c95b44dbab245116052b3bd1f"
     },
     {
       "bytes": 242,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-07.stdout",
+      "path": "/redacted/host-path-00039672",
       "sha256": "65dc77fbf3ece766bab7a6472372133e6397025f6195f8f1bc8018a8b75fbe4c"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-08-readback.stderr",
+      "path": "/redacted/host-path-00039673",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 205,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-08-readback.stdout",
+      "path": "/redacted/host-path-00039674",
       "sha256": "449dc4e1875e3a7ee4f1924f07646d1f042f105ccf490f8cc49c6be4d98a5685"
     },
     {
       "bytes": 204,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-08.stderr",
+      "path": "/redacted/host-path-00039675",
       "sha256": "601495aa131ef92f317e4d529ee7a9ce7ccdba5c95b44dbab245116052b3bd1f"
     },
     {
       "bytes": 240,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-08.stdout",
+      "path": "/redacted/host-path-00039676",
       "sha256": "6694a43f1877d07cc4fb10bc98c1f6197e1dffa7ccd4d2d1d48c32f9beadfbc9"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-09-readback.stderr",
+      "path": "/redacted/host-path-00039677",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 235,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-09-readback.stdout",
+      "path": "/redacted/host-path-00039678",
       "sha256": "61db2fc0fde87096ebafdde208d47deecaeb57d13ee9121208d9cb203be8763e"
     },
     {
       "bytes": 204,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-09.stderr",
+      "path": "/redacted/host-path-00039679",
       "sha256": "601495aa131ef92f317e4d529ee7a9ce7ccdba5c95b44dbab245116052b3bd1f"
     },
     {
       "bytes": 270,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-09.stdout",
+      "path": "/redacted/host-path-00039680",
       "sha256": "455d5141d02d58d085483ebfc1e62f796720b4107ad2e22521ca19e4db3b37d1"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-10-readback.stderr",
+      "path": "/redacted/host-path-00039681",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 239,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-10-readback.stdout",
+      "path": "/redacted/host-path-00039682",
       "sha256": "6f33f4d33ed724ed59b54dce9542695d4988850d7212032e544835e4fce04426"
     },
     {
       "bytes": 204,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-10.stderr",
+      "path": "/redacted/host-path-00039683",
       "sha256": "601495aa131ef92f317e4d529ee7a9ce7ccdba5c95b44dbab245116052b3bd1f"
     },
     {
       "bytes": 274,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-10.stdout",
+      "path": "/redacted/host-path-00039684",
       "sha256": "bd49041b46e8bedb4f208cc45d0652928003c4475e7ef5981ce17a3db03b96a8"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-11-readback.stderr",
+      "path": "/redacted/host-path-00039685",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 252,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-11-readback.stdout",
+      "path": "/redacted/host-path-00039686",
       "sha256": "f62079ec7243b2897baae189174bac21dbec29cce7499f659cadca2874515ebd"
     },
     {
       "bytes": 204,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-11.stderr",
+      "path": "/redacted/host-path-00039687",
       "sha256": "601495aa131ef92f317e4d529ee7a9ce7ccdba5c95b44dbab245116052b3bd1f"
     },
     {
       "bytes": 287,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-11.stdout",
+      "path": "/redacted/host-path-00039688",
       "sha256": "2c1acfa732491a34910f539b38bcb1dee3711d1bdd74275e62b48c150e8f8951"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-12-readback.stderr",
+      "path": "/redacted/host-path-00039689",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 239,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-12-readback.stdout",
+      "path": "/redacted/host-path-00039690",
       "sha256": "735d7c3e87d404d56c88551364e164679b57b3320d5b691cb445a8396c62d271"
     },
     {
       "bytes": 204,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-12.stderr",
+      "path": "/redacted/host-path-00039691",
       "sha256": "601495aa131ef92f317e4d529ee7a9ce7ccdba5c95b44dbab245116052b3bd1f"
     },
     {
       "bytes": 274,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-12.stdout",
+      "path": "/redacted/host-path-00039692",
       "sha256": "3f27c33dd29bcfc2ef7fa5d9284445f56aa9b9ae69468f4a210ae323374c6993"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-13-readback.stderr",
+      "path": "/redacted/host-path-00039693",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 242,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-13-readback.stdout",
+      "path": "/redacted/host-path-00039694",
       "sha256": "c1dafc4f2690e09a92e7c0a0e747ee9d680e2139455949899faabc5569ef0db2"
     },
     {
       "bytes": 204,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-13.stderr",
+      "path": "/redacted/host-path-00039695",
       "sha256": "601495aa131ef92f317e4d529ee7a9ce7ccdba5c95b44dbab245116052b3bd1f"
     },
     {
       "bytes": 277,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-required-13.stdout",
+      "path": "/redacted/host-path-00039696",
       "sha256": "3241b563f23c68c97f71ce8348a7bbff01afe28e937bff766b6363f8088915da"
     },
     {
       "bytes": 878,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-storage-default.stderr",
+      "path": "/redacted/host-path-00039697",
       "sha256": "f0138544b817583810edd8f2fa7c3338922cbb49f2f759b1cf3521063d1b7f99"
     },
     {
       "bytes": 8781,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-storage-default.stdout",
+      "path": "/redacted/host-path-00039698",
       "sha256": "1701faa36df3c93330b31ec41dc95d8300be0c8e11014ce826acb8aabf9ca114"
     },
     {
       "bytes": 330,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-storage.stderr",
+      "path": "/redacted/host-path-00039699",
       "sha256": "6bfc13cdfc54cfc0029db2d9e81ab3e4b390efe22dd1befda0ba25cd328105d7"
     },
     {
       "bytes": 8781,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/node-storage.stdout",
+      "path": "/redacted/host-path-00039700",
       "sha256": "c3211f3bf49f293655c68a00ea1642034b802ccb36e20df74db80af22307b73b"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/preflight.stderr",
+      "path": "/redacted/host-path-00039701",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 177,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/preflight.stdout",
+      "path": "/redacted/host-path-00039702",
       "sha256": "5dd7bd6b3ece115afdc4220006fed84a5520177cd662d725ac96ca585765d252"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/sealed-research-python-controls.stderr",
+      "path": "/redacted/host-path-00039703",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 4701,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/sealed-research-python-controls.stdout",
+      "path": "/redacted/host-path-00039704",
       "sha256": "596e34f11cd23b5eb9f5063176413a3980897a39fcb8138bd57622cd4ff81063"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/sealed-research-python-readback.stderr",
+      "path": "/redacted/host-path-00039705",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 1787,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/sealed-research-python-readback.stdout",
+      "path": "/redacted/host-path-00039706",
       "sha256": "bacf7286ca2fa0a95929dbe730e65fd7abc14221f4017e747760ac41243300ee"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/source-after.stderr",
+      "path": "/redacted/host-path-00039707",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 423,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/source-after.stdout",
+      "path": "/redacted/host-path-00039708",
       "sha256": "418dec7ab64a0ef795f7e360ce9e6f311ae7ce6d34dafc0df73bee59ebbe0902"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/source-before.stderr",
+      "path": "/redacted/host-path-00039709",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 423,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/source-before.stdout",
+      "path": "/redacted/host-path-00039710",
       "sha256": "418dec7ab64a0ef795f7e360ce9e6f311ae7ce6d34dafc0df73bee59ebbe0902"
     },
     {
       "bytes": 50666,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/remaining-gates-02/summary.json",
+      "path": "/redacted/host-path-00039711",
       "sha256": "19a503f6e4ebe3e4dd329a72eb07bb583a8c9ff8218ef0af97a64e0952e152f3"
     },
     {
       "bytes": 2979,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/static-recheck-01/clippy-default-trnm-data-availability.stderr",
+      "path": "/redacted/host-path-00039722",
       "sha256": "a2992231c311418ac5d38d43d0b6b13526bb17d8ea794283a95da34a6d45b564"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/static-recheck-01/clippy-default-trnm-data-availability.stdout",
+      "path": "/redacted/host-path-00039723",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 2071,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/static-recheck-01/clippy-default-trnm-pon-node.stderr",
+      "path": "/redacted/host-path-00039724",
       "sha256": "fc7671351bff8a8bd58b0cb80f25265334650c51f9549d86010d7b3522c8028c"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/static-recheck-01/clippy-default-trnm-pon-node.stdout",
+      "path": "/redacted/host-path-00039725",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/static-recheck-01/preflight.stderr",
+      "path": "/redacted/host-path-00039726",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 177,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/static-recheck-01/preflight.stdout",
+      "path": "/redacted/host-path-00039727",
       "sha256": "5dd7bd6b3ece115afdc4220006fed84a5520177cd662d725ac96ca585765d252"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/static-recheck-01/source-after.stderr",
+      "path": "/redacted/host-path-00039728",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 423,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/static-recheck-01/source-after.stdout",
+      "path": "/redacted/host-path-00039729",
       "sha256": "418dec7ab64a0ef795f7e360ce9e6f311ae7ce6d34dafc0df73bee59ebbe0902"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/static-recheck-01/source-before.stderr",
+      "path": "/redacted/host-path-00039730",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 423,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/static-recheck-01/source-before.stdout",
+      "path": "/redacted/host-path-00039731",
       "sha256": "418dec7ab64a0ef795f7e360ce9e6f311ae7ce6d34dafc0df73bee59ebbe0902"
     },
     {
       "bytes": 5993,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/static-recheck-01/strict-clippy.stderr",
+      "path": "/redacted/host-path-00039732",
       "sha256": "b61593f38c84ced1eff12c22dafa63fdf11d836bee3cd83681f2a73db100c9d0"
     },
     {
       "bytes": 0,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/static-recheck-01/strict-clippy.stdout",
+      "path": "/redacted/host-path-00039733",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "bytes": 17881,
-      "path": "/home/qq/work/chain-bt-owner-convergence-20261112-4a0b-validation/static-recheck-01/summary.json",
+      "path": "/redacted/host-path-00039734",
       "sha256": "0da7b83afa38549de5cd97f2df1e87e1ad23d07fd785fe9181c99cebcf5a9f9d"
     }
   ],
@@ -838,7 +838,7 @@
   "requires_root_explicit_model_go": true,
   "runtime_dependency_files_not_part_of_bt_payload": true,
   "schema": "trnm.bt-full-worktree-native-model-config.v1",
-  "source": "/home/qq/work/chain-bt-4a0b-frozen02-validation/inputs-env2-01/source-inputs.native-v2-env2.json",
+  "source": "/redacted/host-path-00039158",
   "source_sha256": "3d4b4bbd30f1c37dc9986a5e512d13ae4d93a330a00fde904bd9b3fcf381083e",
   "torch_interop_threads": 1,
   "torch_intraop_threads": 4,

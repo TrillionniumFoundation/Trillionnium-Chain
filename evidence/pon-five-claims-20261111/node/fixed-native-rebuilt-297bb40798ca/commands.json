@@ -20,7 +20,7 @@
   {
     "label": "rustc-version",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "/redacted/host-path-00002242",
       "--version"
     ],
     "started_unix": 1794394936.782177,
@@ -38,7 +38,7 @@
   {
     "label": "cargo-version",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "--version"
     ],
     "started_unix": 1794394936.799171,
@@ -56,7 +56,7 @@
   {
     "label": "metadata",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "metadata",
       "--manifest-path",
       "trillionnium/Cargo.toml",
@@ -80,7 +80,7 @@
   {
     "label": "sqlite-qualification-build",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "build",
       "--manifest-path",
       "trillionnium/Cargo.toml",
@@ -106,7 +106,7 @@
   {
     "label": "build",
     "argv": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "test",
       "--manifest-path",
       "trillionnium/Cargo.toml",
@@ -134,7 +134,7 @@
   {
     "label": "native-list",
     "argv": [
-      "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+      "/redacted/host-path-00021593",
       "--list"
     ],
     "started_unix": 1794395466.438159,
@@ -152,7 +152,7 @@
   {
     "label": "native-01",
     "argv": [
-      "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+      "/redacted/host-path-00021593",
       "--exact",
       "ingress::submit_activation_history_tests::submit_future_ancestor_is_checked_after_full_work_before_m06",
       "--nocapture",
@@ -173,7 +173,7 @@
   {
     "label": "native-02",
     "argv": [
-      "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+      "/redacted/host-path-00021593",
       "--exact",
       "ingress::submit_activation_history_tests::submit_bad_product_keeps_full_work_refusal_before_ancestry",
       "--nocapture",
@@ -194,7 +194,7 @@
   {
     "label": "native-03",
     "argv": [
-      "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+      "/redacted/host-path-00021593",
       "--exact",
       "ingress::submit_activation_history_tests::submit_nonmonotone_but_currently_eligible_ancestry_still_activates",
       "--nocapture",
@@ -215,7 +215,7 @@
   {
     "label": "native-04",
     "argv": [
-      "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+      "/redacted/host-path-00021593",
       "--exact",
       "ingress::submit_activation_history_tests::submit_existing_future_ancestor_keeps_exact_packet_without_replaying_work",
       "--nocapture",
@@ -236,7 +236,7 @@
   {
     "label": "native-05",
     "argv": [
-      "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+      "/redacted/host-path-00021593",
       "--exact",
       "ingress::submit_activation_history_tests::submit_detached_commit_rechecks_ancestry_under_reacquired_clock",
       "--nocapture",
@@ -257,7 +257,7 @@
   {
     "label": "native-06",
     "argv": [
-      "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+      "/redacted/host-path-00021593",
       "--exact",
       "ingress::submit_activation_history_tests::submit_ancestry_scan_keeps_original_cancellation_and_releases_slot",
       "--nocapture",
@@ -278,7 +278,7 @@
   {
     "label": "native-07",
     "argv": [
-      "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+      "/redacted/host-path-00021593",
       "--exact",
       "ingress::submit_activation_history_tests::historical_admission_without_activation_parent_keeps_its_original_contract",
       "--nocapture",
@@ -299,7 +299,7 @@
   {
     "label": "native-08",
     "argv": [
-      "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+      "/redacted/host-path-00021593",
       "--exact",
       "ingress::tests::proof_statement_precheck_rejects_before_parent_state_or_work_and_preserves_retry",
       "--nocapture",
@@ -320,7 +320,7 @@
   {
     "label": "native-09",
     "argv": [
-      "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+      "/redacted/host-path-00021593",
       "--exact",
       "ingress::tests::work_replay_does_not_hold_the_durable_owner_lock",
       "--nocapture",
@@ -341,7 +341,7 @@
   {
     "label": "native-10",
     "argv": [
-      "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+      "/redacted/host-path-00021593",
       "--exact",
       "ingress::tests::cancellation_after_actual_work_verification_has_no_commit",
       "--nocapture",
@@ -362,7 +362,7 @@
   {
     "label": "native-11",
     "argv": [
-      "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+      "/redacted/host-path-00021593",
       "--exact",
       "ingress::tests::cancellation_inside_last_work_tile_or_final_boundary_has_no_durable_packet",
       "--nocapture",
@@ -383,7 +383,7 @@
   {
     "label": "native-12",
     "argv": [
-      "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+      "/redacted/host-path-00021593",
       "--exact",
       "ingress::tests::cancellation_after_admission_preserves_fact_and_exact_retry_controls_activation",
       "--nocapture",
@@ -404,7 +404,7 @@
   {
     "label": "native-13",
     "argv": [
-      "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+      "/redacted/host-path-00021593",
       "--exact",
       "ingress::tests::context_reject_and_exact_duplicate_do_not_replay_work",
       "--nocapture",
@@ -425,7 +425,7 @@
   {
     "label": "native-14",
     "argv": [
-      "/home/qian-qi/work/chain-pon-submit-target-d6cb/release/deps/trnm_pon_node-b9510f5893fe9b62",
+      "/redacted/host-path-00021593",
       "--exact",
       "ingress::tests::verified_work_cannot_bypass_destination_context_or_clock",
       "--nocapture",

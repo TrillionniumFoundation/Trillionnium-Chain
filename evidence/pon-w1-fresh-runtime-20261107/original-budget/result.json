@@ -68,7 +68,7 @@
       "reason": "COMPLETE",
       "stage_result": {
         "bytes": 4040,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/measure-native-winner/result.json",
+        "path": "/redacted/host-path-00028303",
         "sha256": "bcc10e18da21dae46ca61bc43d07e3ed18c4387571d84088fbe1c2e4484550e1"
       }
     },
@@ -80,7 +80,7 @@
       "reason": "DISPATCHED_INCOMPLETE",
       "stage_result": {
         "bytes": 6158,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/measure-postwin-proof/result.json",
+        "path": "/redacted/host-path-00028308",
         "sha256": "857160a43175833bc88f517c507856d9e57d7f8e35640d63f6cfe043d9f7fa11"
       }
     }
@@ -96,43 +96,43 @@
     },
     "files": {
       "controller_cancellation": {
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/postwin/controller/cancellation.json",
+        "path": "/redacted/host-path-00028312",
         "state": "UNOBSERVED"
       },
       "controller_result": {
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/postwin/controller/result.json",
+        "path": "/redacted/host-path-00028313",
         "state": "UNOBSERVED"
       },
       "native_intent": {
         "bytes": 858,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/winner/intent.json",
+        "path": "/redacted/host-path-00028324",
         "sha256": "1147b546dee83fc486d8a38aedcdd36f2094f1a876331b57dbedc67f7d7f6ff4",
         "state": "SAVED"
       },
       "native_result": {
         "bytes": 1067,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/winner/result.json",
+        "path": "/redacted/host-path-00028325",
         "sha256": "6b4343f1765dd296318c8607a4b130c3b412bb840578f219676e273bc67b55b0",
         "state": "SAVED"
       },
       "native_statement_recheck": {
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/postwin/native-statement-recheck/stdout.log",
+        "path": "/redacted/host-path-00028314",
         "state": "UNOBSERVED"
       },
       "postwin_cancellation": {
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/postwin/operation-cancellation.json",
+        "path": "/redacted/host-path-00028315",
         "state": "UNOBSERVED"
       },
       "postwin_result": {
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/postwin/result.json",
+        "path": "/redacted/host-path-00028318",
         "state": "UNOBSERVED"
       },
       "receiver_ack": {
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/postwin/receiver/ack.json",
+        "path": "/redacted/host-path-00028316",
         "state": "UNOBSERVED"
       },
       "receiver_cancellation": {
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/postwin/receiver/operation-cancellation.json",
+        "path": "/redacted/host-path-00028317",
         "state": "UNOBSERVED"
       }
     },
@@ -226,12 +226,12 @@
         "started_monotonic_ns": 1158242870043531,
         "stderr": {
           "bytes": 0,
-          "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/audit/preflight.stderr",
+          "path": "/redacted/host-path-00028285",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         "stdout": {
           "bytes": 177,
-          "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/audit/preflight.stdout",
+          "path": "/redacted/host-path-00028286",
           "sha256": "a26394e63148ca29966ef3c4a4c28c5b86285d39ac6948d20087e0005c94b47f"
         }
       }
@@ -239,7 +239,7 @@
     "finished_monotonic_ns": 1158258233288126,
     "qualification": {
       "bytes": 68434,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/clean-A-build-qualification-01/qualification.json",
+      "path": "/redacted/host-path-00024973",
       "sha256": "cc52956605ae4d4abc75084c04ba312c7baab316b4ac3d0ad18097ed3ab71b57"
     },
     "started_monotonic_ns": 1158242818568371,
@@ -247,20 +247,20 @@
   },
   "source": {
     "commit": "d3037ca5dfb6f301757c159b7888dca9b0317be0",
-    "repo": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/repo",
+    "repo": "/redacted/host-path-00027992",
     "tree": "d4a8f84cdc896b9454ce0d03a164f8916e6afdf9"
   },
   "source_after": {
     "command": {
       "argv": [
         "/usr/bin/python3",
-        "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/repo/scripts/ci/verify_ci_source.py",
+        "/redacted/host-path-00028008",
         "--kind",
         "head",
         "--expected-head",
         "d3037ca5dfb6f301757c159b7888dca9b0317be0",
         "--output",
-        "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/audit/source-after.json"
+        "/redacted/host-path-00028290"
       ],
       "error": null,
       "exit": 0,
@@ -269,18 +269,18 @@
       "started_monotonic_ns": 1158268319445956,
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/audit/source-after-command.stderr",
+        "path": "/redacted/host-path-00028288",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 423,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/audit/source-after-command.stdout",
+        "path": "/redacted/host-path-00028289",
         "sha256": "e2e1d88b8bb08d6da57361287d3f76df9f78299fb5a44b45d3bdb0ea61c08556"
       }
     },
     "report": {
       "bytes": 423,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/audit/source-after.json",
+      "path": "/redacted/host-path-00028290",
       "sha256": "e2e1d88b8bb08d6da57361287d3f76df9f78299fb5a44b45d3bdb0ea61c08556"
     }
   },
@@ -288,13 +288,13 @@
     "command": {
       "argv": [
         "/usr/bin/python3",
-        "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/repo/scripts/ci/verify_ci_source.py",
+        "/redacted/host-path-00028008",
         "--kind",
         "head",
         "--expected-head",
         "d3037ca5dfb6f301757c159b7888dca9b0317be0",
         "--output",
-        "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/audit/source-before.json"
+        "/redacted/host-path-00028294"
       ],
       "error": null,
       "exit": 0,
@@ -303,18 +303,18 @@
       "started_monotonic_ns": 1158243278429145,
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/audit/source-before-command.stderr",
+        "path": "/redacted/host-path-00028292",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 423,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/audit/source-before-command.stdout",
+        "path": "/redacted/host-path-00028293",
         "sha256": "e2e1d88b8bb08d6da57361287d3f76df9f78299fb5a44b45d3bdb0ea61c08556"
       }
     },
     "report": {
       "bytes": 423,
-      "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/unfunded-original-budget-A-01/audit/source-before.json",
+      "path": "/redacted/host-path-00028294",
       "sha256": "e2e1d88b8bb08d6da57361287d3f76df9f78299fb5a44b45d3bdb0ea61c08556"
     }
   },

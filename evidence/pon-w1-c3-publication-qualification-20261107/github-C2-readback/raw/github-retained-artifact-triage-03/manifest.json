@@ -10,18 +10,18 @@
         "api",
         "repos/TrillionniumFoundation/Trillionnium-Chain/actions/artifacts/11531476198"
       ],
-      "cwd": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery",
+      "cwd": "/redacted/host-path-00024054",
       "elapsed_ns": 1623342075,
       "exit": 1,
       "label": "01-fixed-artifact",
       "stderr": {
         "bytes": 25,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-retained-artifact-triage-03/01-fixed-artifact.stderr",
+        "path": "/redacted/host-path-00026883",
         "sha256": "d2c8985c89b29a842ac4946d13bdbc297709f44f20bb968faf9682664b211db6"
       },
       "stdout": {
         "bytes": 123,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-retained-artifact-triage-03/01-fixed-artifact.stdout",
+        "path": "/redacted/host-path-00026884",
         "sha256": "706afc3b2c7b96e18bb0e38cba9855b65a4d7417718585377e793912fe51b1a2"
       },
       "timed_out": false
@@ -32,18 +32,18 @@
         "api",
         "repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/37730166589"
       ],
-      "cwd": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery",
+      "cwd": "/redacted/host-path-00024054",
       "elapsed_ns": 1876771347,
       "exit": 0,
       "label": "02-historical-run",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-retained-artifact-triage-03/02-historical-run.stderr",
+        "path": "/redacted/host-path-00026885",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 15615,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-retained-artifact-triage-03/02-historical-run.stdout",
+        "path": "/redacted/host-path-00026886",
         "sha256": "f3b053260f8fa180509afb93a1ec8ada172926914f8f9702adfc1e8d7f44f08a"
       },
       "timed_out": false
@@ -54,18 +54,18 @@
         "api",
         "repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/37730166589/artifacts?per_page=100"
       ],
-      "cwd": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery",
+      "cwd": "/redacted/host-path-00024054",
       "elapsed_ns": 1620115063,
       "exit": 0,
       "label": "03-historical-artifacts",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-retained-artifact-triage-03/03-historical-artifacts.stderr",
+        "path": "/redacted/host-path-00026887",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 32,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-retained-artifact-triage-03/03-historical-artifacts.stdout",
+        "path": "/redacted/host-path-00026888",
         "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c"
       },
       "timed_out": false
@@ -76,18 +76,18 @@
         "api",
         "repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/42422952132/artifacts?per_page=100"
       ],
-      "cwd": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery",
+      "cwd": "/redacted/host-path-00024054",
       "elapsed_ns": 1570606130,
       "exit": 0,
       "label": "04-current-artifact-list-control",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-retained-artifact-triage-03/04-current-artifact-list-control.stderr",
+        "path": "/redacted/host-path-00026889",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 9908,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-retained-artifact-triage-03/04-current-artifact-list-control.stdout",
+        "path": "/redacted/host-path-00026890",
         "sha256": "3fecf477855b983f60f93de2b28c5d4824abf0c40a4029100920013aa1ff4c19"
       },
       "timed_out": false
@@ -100,18 +100,18 @@
         "--jq",
         ".permissions"
       ],
-      "cwd": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery",
+      "cwd": "/redacted/host-path-00024054",
       "elapsed_ns": 1621801171,
       "exit": 0,
       "label": "05-repo-permissions",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-retained-artifact-triage-03/05-repo-permissions.stderr",
+        "path": "/redacted/host-path-00026891",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 69,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-retained-artifact-triage-03/05-repo-permissions.stdout",
+        "path": "/redacted/host-path-00026892",
         "sha256": "c10a73ecb56b04daced6816512948552fce786081cee7b5f27f0b5d7efc80153"
       },
       "timed_out": false
@@ -134,18 +134,18 @@
         "docs",
         "evidence"
       ],
-      "cwd": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/integration-repo",
+      "cwd": "/redacted/host-path-00026946",
       "elapsed_ns": 2740788241,
       "exit": 0,
       "label": "06-fixed-id-source-references",
       "stderr": {
         "bytes": 0,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-retained-artifact-triage-03/06-fixed-id-source-references.stderr",
+        "path": "/redacted/host-path-00026893",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 47511,
-        "path": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/github-retained-artifact-triage-03/06-fixed-id-source-references.stdout",
+        "path": "/redacted/host-path-00026894",
         "sha256": "996f83c08ad5b74a06373eed9c792b9623dd17974c5c506f4c693349aee53ef2"
       },
       "timed_out": false

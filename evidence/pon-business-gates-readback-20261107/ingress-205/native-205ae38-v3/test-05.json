@@ -1,7 +1,7 @@
 {
   "name": "test-05",
   "argv": [
-    "/home/qian-qi/.cargo/bin/cargo",
+    "/redacted/host-path-00000875",
     "+1.95.0",
     "test",
     "--manifest-path",
@@ -21,7 +21,7 @@
   "started_unix_ns": 1794068928585184589,
   "ended_unix_ns": 1794068928983028529,
   "exit_code": 0,
-  "log": "/home/qian-qi/chain-throughput-local-admin-20261107/review-ingress-canonical-d26/native-205ae38-v3/test-05.log",
+  "log": "/redacted/host-path-00008640",
   "log_bytes": 443,
   "log_sha256": "9a84d95bc7f00feb2f55710f5603e4e00a043ae3dec14b7a247187ed793ba681"
 }
