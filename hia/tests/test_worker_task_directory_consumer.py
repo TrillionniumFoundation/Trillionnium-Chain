@@ -126,4 +126,72 @@ class SourceControls(unittest.TestCase):
   for changed in mutations:
    self.assertNotEqual(changed,actual)
    with self.assertRaises(ValueError):c.verify_archive_index(changed,positions)
+
+def private_step_fixture():
+ """Data-only linked ELF from the two actual retained archive text bodies."""
+ import struct
+ archive=bytes.fromhex(raw(c.HEX).decode());c.inspect_archive(archive)
+ members={};offset=8
+ while offset<len(archive):
+  header=archive[offset:offset+60];size=int(header[48:58].decode().strip())
+  name=header[:16].decode().strip().rstrip("/")
+  if name in c.MEMBERS:members[name]=archive[offset+60:offset+60+size]
+  offset+=60+size+(size%2)
+ step,transport=(c.sections(members[name])[".text"][2] for name in c.MEMBERS)
+ assert c.identity(step)==c.TEXT_PINS[0] and c.identity(transport)==c.TEXT_PINS[1]
+ transport_offset=(len(step)+15)&~15
+ text=bytearray(step+b"\0"*(transport_offset-len(step))+transport)
+ struct.pack_into("<i",text,transport_offset+192,-transport_offset-196)
+ names=b"\0"+c.STEP_SYMBOL.encode()+b"\0"+c.SYMBOL.encode()+b"\0"
+ public_name=len(c.STEP_SYMBOL)+2
+ symbols=b"\0"*24+struct.pack("<IBBHQQ",1,2,2,1,0x1000,78)+struct.pack("<IBBHQQ",public_name,18,0,1,0x1000+transport_offset,len(transport))
+ section_names=b"\0.text\0.symtab\0.strtab\0.shstrtab\0"
+ body=bytearray(b"\0"*64)
+ def append(value,alignment):
+  body.extend(b"\0"*((-len(body))%alignment));start=len(body);body.extend(value);return start
+ text_start=append(text,16);symbol_start=append(symbols,8);names_start=append(names,1);section_names_start=append(section_names,1)
+ body.extend(b"\0"*((-len(body))%8));sections=len(body)
+ rows=[(0,)*10,(1,1,6,0x1000,text_start,len(text),0,0,16,0),
+       (7,2,0,0,symbol_start,len(symbols),3,2,8,24),
+       (15,3,0,0,names_start,len(names),0,0,1,0),
+       (23,3,0,0,section_names_start,len(section_names),0,0,1,0)]
+ for row in rows:body.extend(struct.pack("<IIQQQQIIQQ",*row))
+ struct.pack_into("<16sHHIQQQIHHHHHH",body,0,b"\x7fELF\x02\x01\x01"+b"\0"*9,3,62,1,0,0,sections,0,64,0,0,64,5,4)
+ return bytes(body),{"step":symbol_start+24,"public":symbol_start+48,"symtab":sections+128,"text":text_start,
+                     "transport":text_start+transport_offset,"names":names_start,"public_name":public_name}
+
+class PrivateStepControls(unittest.TestCase):
+ def test_private_step_uses_actual_machine_pair_and_keeps_public_guard(self):
+  from hia.platform.worker_task_directory_consumer_v1 import qualify_ordinary as ordinary
+  value,positions=private_step_fixture()
+  self.assertEqual(ordinary.private_step_offset(value),0)
+  self.assertEqual(gate.symbol_offset(value,c.SYMBOL),positions["transport"]-positions["text"])
+  with self.assertRaises(ValueError):gate.symbol_offset(value,c.STEP_SYMBOL)
+  absent=bytearray(value);absent[positions["names"]+1]=ord("x");absent[positions["names"]+positions["public_name"]]=ord("x")
+  self.assertIsNone(ordinary.private_step_offset(bytes(absent)))
+ def test_private_step_exact_metadata_text_and_relocation_refusals(self):
+  import struct
+  from hia.platform.worker_task_directory_consumer_v1 import qualify_ordinary as ordinary
+  original,p=private_step_fixture()
+  changes=(
+   ("global-binding",p["step"]+4,"B",18),("weak-binding",p["step"]+4,"B",34),
+   ("default-visibility",p["step"]+5,"B",0),("protected-visibility",p["step"]+5,"B",3),
+   ("object-type",p["step"]+4,"B",1),("no-type",p["step"]+4,"B",0),
+   ("short-size",p["step"]+16,"Q",77),("long-size",p["step"]+16,"Q",79),
+   ("undefined-section",p["step"]+6,"H",0),("nonexecutable-section",p["step"]+6,"H",2),
+   ("before-text",p["step"]+8,"Q",0xfff),("whole-text-outside",p["step"]+8,"Q",0x1000+10000),
+   ("nonlocal-boundary",p["symtab"]+44,"I",1),
+   ("public-hidden",p["public"]+5,"B",2),("public-local",p["public"]+4,"B",2))
+  cases=[]
+  for label,offset,kind,value in changes:
+   changed=bytearray(original);struct.pack_into("<"+kind,changed,offset,value);cases.append((label,bytes(changed)))
+  duplicate=bytearray(original);duplicate[p["public"]:p["public"]+24]=duplicate[p["step"]:p["step"]+24]
+  struct.pack_into("<I",duplicate,p["symtab"]+44,3);cases.append(("duplicate-private-name",bytes(duplicate)))
+  for label,offset in (("step-text",p["text"]),("transport-text",p["transport"]),("relocation",p["transport"]+192)):
+   changed=bytearray(original);changed[offset]^=1;cases.append((label,bytes(changed)))
+  for label,changed in cases:
+   with self.subTest(case=label):
+    self.assertNotEqual(changed,original)
+    with self.assertRaises(ValueError):ordinary.private_step_offset(changed)
+
 if __name__=="__main__":unittest.main()

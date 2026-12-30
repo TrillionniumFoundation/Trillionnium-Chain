@@ -16,6 +16,50 @@ PROFILE="TRNM_WORKER_TASK_DIRECTORY_PROFILE"
 NEW_TESTS=("command_runtime_exec::unix::descendant_owner::task_directory_tests::task_directory_native_is_selected_in_the_actual_complete_scan",
 "command_runtime_exec::unix::descendant_owner::task_directory_tests::task_directory_expired_deadline_keeps_the_original_error_and_releases_fd")
 
+def private_step_offset(raw):
+ """Locate this linked private step without changing the public export guard."""
+ text_bytes=gate.executable_text(raw)
+ head=struct.unpack_from("<16sHHIQQQIHHHHHH",raw)
+ rows=[struct.unpack_from("<IIQQQQIIQQ",raw,head[6]+index*64) for index in range(head[12])]
+ def payload(row):
+  c.require(row[1]!=8 and row[4]+row[5]<=len(raw),"private step section extent")
+  return raw[row[4]:row[4]+row[5]]
+ def string(table,offset):
+  c.require(0<=offset<len(table) and b"\0" in table[offset:],"private step symbol string")
+  return table[offset:table.index(0,offset)]
+ names=payload(rows[head[13]])
+ texts=[(index,row) for index,row in enumerate(rows) if string(names,row[0])==b".text"]
+ c.require(len(texts)==1,"one private step executable text section")
+ text_index,text=texts[0]
+ tables=[row for row in rows if row[1]==2]
+ c.require(len(tables)==1,"one actual unstripped private step symbol table")
+ table=tables[0]
+ c.require(table[9]==24 and table[5]%24==0 and table[6]<len(rows)
+           and 0<table[7]<=table[5]//24 and rows[table[6]][1]==3,"private step symbol table shape")
+ names=payload(rows[table[6]]);entries=payload(table);matches=[]
+ for offset in range(0,len(entries),24):
+  name,info,other,section,address,size=struct.unpack_from("<IBBHQQ",entries,offset)
+  if string(names,name)==c.STEP_SYMBOL.encode("ascii"):
+   c.require(info==2 and other==2 and size==78 and offset//24<table[7]
+             and section==text_index and text[3]<=address
+             and address+c.TEXT_PINS[0]["bytes"]<=text[3]+text[5],
+             "exact LOCAL HIDDEN FUNC private step identity")
+   matches.append(address-text[3])
+ c.require(len(matches)<=1,"duplicate private step symbol")
+ transport=gate.symbol_offset(raw,c.SYMBOL)
+ c.require(bool(matches)==(transport is not None),"private step and public transport must occur together")
+ if not matches:return None
+ step=matches[0]
+ c.require(c.identity(text_bytes[step:step+c.TEXT_PINS[0]["bytes"]])==c.TEXT_PINS[0],
+           "complete linked private HIA step text")
+ code=text_bytes[transport:transport+c.TEXT_PINS[1]["bytes"]]
+ c.require(len(code)==c.TEXT_PINS[1]["bytes"],"complete linked public transport extent")
+ displacement=struct.unpack_from("<i",code,192)[0]
+ c.require(transport+196+displacement==step,"private step is the sole owned transport relocation target")
+ c.require(c.identity(code[:192]+b"\0"*4+code[196:])==c.TEXT_PINS[1],
+           "complete transport text except its one owned REL32")
+ return step
+
 def physical_snapshot(root):
  names=c.git(root,"ls-files","-z").decode().split("\0");present={};absent=[]
  for name in names:
@@ -76,7 +120,7 @@ def run(root,head,output,target):
     c.require(len(chosen)==1 and len(scripts)==1,"one real complete Worker artifact and loader")
     path=chosen[0];held=gate.cargo_identity(path,target);raw=path.read_bytes()
     c.require(gate.cargo_identity(path,target)==held and {k:held[k] for k in ("bytes","sha256")}==c.identity(raw),"complete Cargo ELF interval")
-    text=gate.executable_text(raw);step=gate.symbol_offset(raw,c.STEP_SYMBOL);transport=gate.symbol_offset(raw,c.SYMBOL)
+    text=gate.executable_text(raw);step=private_step_offset(raw);transport=gate.symbol_offset(raw,c.SYMBOL)
     c.require((step is not None)==selected and (transport is not None)==selected,"actual directory feature selection")
     if selected:
      c.require(c.identity(text[step:step+c.TEXT_PINS[0]["bytes"]])==c.TEXT_PINS[0],"complete HIA directory code in ordinary ELF")
