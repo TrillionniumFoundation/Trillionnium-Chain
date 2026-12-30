@@ -410,6 +410,7 @@ fn observation_preimage(
     Ok(bytes)
 }
 
+mod bounded_metadata;
 mod result_history;
 mod task_delivery;
 

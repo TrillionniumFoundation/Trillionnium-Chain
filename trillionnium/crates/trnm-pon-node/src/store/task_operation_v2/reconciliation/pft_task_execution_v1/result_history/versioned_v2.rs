@@ -64,27 +64,18 @@ pub(super) fn head(results: &RawResults, witness: Option<Hash>) -> Option<Hash> 
 
 impl Node {
     pub(super) fn read_bound_pft_result_bytes_v2(&self) -> Result<BoundResults> {
-        let mut query = self.db.prepare("SELECT typeof(key),length(CAST(key AS BLOB)),substr(CAST(key AS BLOB),1,?3),typeof(value),length(value),substr(value,1,?1) FROM metadata WHERE CAST(key AS TEXT) GLOB 'pon-native-pft-task-result-history-v2:*' ORDER BY key LIMIT ?2")?;
-        let rows = query
-            .query_map(
-                params![
-                    MAX_OBSERVATION_PREIMAGE_BYTES + 1,
-                    RESULT_LIMIT + 3,
-                    PREFIX.len() + 65
-                ],
-                |row| {
-                    Ok((
-                        row.get::<_, String>(0)?,
-                        row.get::<_, usize>(1)?,
-                        row.get::<_, Vec<u8>>(2)?,
-                        row.get::<_, String>(3)?,
-                        row.get::<_, usize>(4)?,
-                        row.get::<_, Vec<u8>>(5)?,
-                    ))
-                },
-            )?
-            .collect::<std::result::Result<Vec<_>, _>>()?;
-        ensure(rows.len() <= RESULT_LIMIT + 2, "PFT_RESULT_V2_RECORD_LIMIT")?;
+        let rows = super::super::bounded_metadata::read(
+            &self.db,
+            super::super::bounded_metadata::ReadSpec {
+                namespace: "pon-native-pft-task-result-history-v2:",
+                max_key_bytes: PREFIX.len() + 64,
+                max_value_bytes: MAX_OBSERVATION_PREIMAGE_BYTES,
+                max_rows: RESULT_LIMIT + 2,
+                key_error: "PFT_RESULT_V2_KEY",
+                value_error: "PFT_RESULT_V2_BYTES",
+                capacity_error: "PFT_RESULT_V2_RECORD_LIMIT",
+            },
+        )?;
         let mut results = RawResults::new();
         let mut retained_head = None;
         let mut witness = None;

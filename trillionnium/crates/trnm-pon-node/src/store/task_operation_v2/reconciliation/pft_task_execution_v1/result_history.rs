@@ -31,29 +31,18 @@ fn result_head(results: &RawResults) -> Option<Hash> {
 
 impl Node {
     fn read_native_pft_result_bytes_v1(&self) -> Result<RawResults> {
-        let mut query = self.db.prepare(
-            "SELECT typeof(key),length(CAST(key AS BLOB)),substr(CAST(key AS BLOB),1,?3),typeof(value),length(value),substr(value,1,?1) FROM metadata WHERE CAST(key AS TEXT) GLOB 'pon-native-pft-task-result-history-v1:*' ORDER BY key LIMIT ?2",
+        let rows = super::bounded_metadata::read(
+            &self.db,
+            super::bounded_metadata::ReadSpec {
+                namespace: "pon-native-pft-task-result-history-v1:",
+                max_key_bytes: RESULT_PREFIX.len() + 64,
+                max_value_bytes: MAX_OBSERVATION_PREIMAGE_BYTES,
+                max_rows: RESULT_LIMIT + 1,
+                key_error: "PFT_RESULT_KEY",
+                value_error: "PFT_RESULT_BYTES",
+                capacity_error: "PFT_RESULT_RECORD_LIMIT",
+            },
         )?;
-        let rows = query
-            .query_map(
-                params![
-                    MAX_OBSERVATION_PREIMAGE_BYTES + 1,
-                    RESULT_LIMIT + 2,
-                    RESULT_PREFIX.len() + 65
-                ],
-                |row| {
-                    Ok((
-                        row.get::<_, String>(0)?,
-                        row.get::<_, usize>(1)?,
-                        row.get::<_, Vec<u8>>(2)?,
-                        row.get::<_, String>(3)?,
-                        row.get::<_, usize>(4)?,
-                        row.get::<_, Vec<u8>>(5)?,
-                    ))
-                },
-            )?
-            .collect::<std::result::Result<Vec<_>, _>>()?;
-        ensure(rows.len() <= RESULT_LIMIT + 1, "PFT_RESULT_RECORD_LIMIT")?;
         let mut results = RawResults::new();
         let mut retained_head = None;
         for (key_kind, key_length, key_raw, kind, length, raw) in rows {

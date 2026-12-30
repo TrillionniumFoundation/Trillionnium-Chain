@@ -16960,3 +16960,202 @@ review rows and all false qualification flags. Final committed-child checks
 must run before the normal non-force integration-branch push. Source identity
 review is not independent deployment approval. No running service, deployed
 key, protected-main policy or production activation is changed by this entry.
+
+## 2026-12-30 C26: checked namespace reads, native caller and completed R2 evidence
+
+C25 was published through the original non-force integration route at
+`b2c9d0204d3f5cfd1f2a9e9d5d4f27adaba01180`. The remote integration head was
+read back at that exact commit; protected main remained
+`660e56ddb933c9a30740599d86ea932d07dc6f5e`. Its final committed-child validation
+passed 139 scoped native test entries, with six declared subprocess/performance
+entries ignored in the ordinary filters, strict Clippy, original preflight,
+source correspondence controls and unchanged before/after source identities.
+The original push retained a negotiation timeout warning before the same Git
+command completed successfully; the remote readback, not the warning, fixes
+the publication result. This entry continues that actual C25 source.
+
+### Same-snapshot bounded namespace materialization
+
+The [checked-reader specification](specs/pon/PFT_NATIVE_METADATA_NAMESPACE_READER_V1.md)
+replaces only the low-level reads for original V1 result history, V2 result
+history and target intents. In a UTF-8 database with the original validated
+BINARY primary-key index, a scalar BLOB range probe rejects invalid matching
+BLOB keys, and a separate ordered TEXT range returns the namespace rows.
+Both statements use one read snapshot. The helper creates a Deferred
+transaction only for an autocommit caller; an existing Deferred or Immediate
+caller retains ownership of its transaction. No nested commit is introduced.
+
+SQL guards check storage type and byte length before returning key/value
+payloads. The per-namespace retained-row limits are 129, 130 and 129;
+key-byte limits are 108, 108 and 107; value-byte limits are 98,304, 98,304
+and 4,096. A single overflow row detects excess capacity. Legal canonical
+records, ordering, stored bytes, shared claim limits and existing owner
+semantics remain unchanged. Invalid-record error precedence may differ,
+while invalid records remain refused. In a non-UTF-8 database the exact
+original predicate preserves the empty-history case; matching records are
+rejected without projecting their values.
+
+For the verified UTF-8 range plans, logical index operations have the
+conditional model `O(log(U+M) + C)` for unrelated rows U, namespace rows M
+and capacity C. Retained payload bytes are at most `C(K+V)` plus bounded
+tuple and allocator overhead. These statements do not bound global SQLite
+allocation, B-tree overflow-key reads, physical I/O, page-cache behavior or
+whole activation time. The non-UTF-8 probe still scans global keys and may
+convert a whole key; that remaining cost is explicit.
+
+The actual pinned SQLite 3.54.1 statement counters below were identical across
+all three namespaces with three fixed namespace records. All nine observations
+and the original failed exact-endpoint assertion are retained.
+
+| Unrelated rows | Original VM steps | Original fullscan steps | Original sorts | Candidate BLOB + TEXT VM steps | Candidate fullscan / sorts |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 0 | 110 | 2 | 1 | 174 | 0 / 0 |
+| 4,096 | 20,590 | 4,098 | 1 | 175 | 0 / 0 |
+| 65,536 | 327,790 | 65,538 | 1 | 175 | 0 / 0 |
+
+The single additional VM step at larger U is an upper-bound endpoint check;
+the final control permits only this documented difference. At U=0 the
+candidate adds 58.2% SQL VM work before transaction/PRAGMA overhead. Invalid
+matching BLOBs take 25 probe VM steps in these fixtures. These counters are
+not latency or total-byte measurements. The final component run passed 13
+new tests, one selected existing legal cold-history test, strict Clippy,
+formatting, locked dependency metadata and unchanged source snapshots.
+Coverage includes all three legal-row shapes/capacities, invalid types and
+encodings, guarded projections, actual query plans, WAL interleaving and
+caller-owned transaction/error behavior. It uses temporary synthetic metadata
+databases, with no deployment or target dispatch.
+
+### Public native caller with original owner boundaries
+
+The [native delegate](specs/pon/PFT_NATIVE_TASK_DELEGATE_V1.md) is now a public
+`trnm_pon_node::pft_task_delegate_v1` module. It borrows an existing original
+Node, operation journal, artifact target and selected-model/recovery material.
+It compares the complete binding, journal and target configurations and
+request commitment, requires a caller-supplied currentness guard, and invokes
+the existing native compute and delivery APIs. It creates no funded task,
+authorization, meter record or payment authority.
+
+Existing Begin semantics still produce `NoDispatch` without a target call.
+A possible post-Begin error explicitly requires original-owner reconciliation.
+Delivery uncertainty preserves the original non-cloneable opaque Computed
+value; there is no automatic redispatch, replacement target or historical
+bytes-to-live constructor. A successful local artifact receipt remains byte
+acceptance, distinct from useful consumer behavior and physical accounting.
+The added journal snapshot is a real replay/capacity cost. Recorded monotonic
+intervals are diagnostics, not CPU usage, billable units or issuer receipts.
+
+Native component validation built the actual Node library, passed six pure
+comparison tests covering 29 cases, three compile-fail doctests and strict
+Clippy. An external positive public-API consumer compiled; the three negative
+probes failed specifically with E0061 (missing guard), E0277 (historical/live
+type separation) and E0599 (no live-output clone). Missing imports did not
+qualify these checks. No live Task/target effect was executed by this new
+component's comparison/type validation.
+
+The inspected hepta-private-ci main snapshot is
+`db55ef2e792dd03a86b890ce6ad3e177fbaa083f`. Existing operations, automation
+grant, protected effect, final-use authorization, feature Worker and AuthBus
+settlement APIs are real interfaces. Their availability in source is not a
+supplied native Task instance. `AgentdIntelligenceInvocationProviderV1::build`
+assembles synchronous host inputs and is not an effect-dispatch boundary.
+The Q24/NeuronFeaturePlanV2 feature path does not authorize the native binary64
+PFT/TSC1 task profile. Concrete owner inputs still need to supply the RunStart
+mapping, funded/reserved original task, exact selected model and feature
+material, current revocation/resource checks, actual consumer, physical
+meter units and original settlement contract. Limited nonsecret projection
+is reported as an unknown mapping, not global absence.
+
+### Completed prospective R2: useful gate, stable-gain failure retained
+
+The [R2 reproduction source](../../scripts/hcsn_conservative_round2_v1/README.md)
+contains exactly 24 frozen source/protocol/provenance/license files plus their
+manifest. It adds no weights, pixels, credentials or private runtime inputs.
+The pure-source ZIP SHA256 is
+`57d959612b307116e3d457d1ebebcec5517fceba5ff3f9eaab81e612d86c9470`;
+the complete completed-stage evidence ZIP SHA256 is
+`73d60d3b1c3133405570fec85b08b3e0b78ce79a854050635e0543af3bc703e5`.
+This integration does not rerun or retroactively alter that experiment.
+
+All six original/edited HCSN and original MLP seed models received the same
+nine R2 policy candidates on the original 21 train/seven validation captures.
+Every selected policy was candidate 5: full residual scale 1 when past motion
+exceeded the train-derived threshold 0.00020128143867531318, otherwise copy-last.
+No new weight edit or nontrivial residual shrinkage was selected. The output
+mix is applied after the original completed rollout and never fed back into it.
+The fixed-output quadratic argument therefore has its stated scope; it is
+not a closed-loop or population nondegradation proof.
+
+Actual HeptaRuntime Colab selection was collected and released under its
+original request. It performed 3,390 neural windows, took 26.864787 seconds
+of scientific execution and peaked at 662,356 KiB RSS. The policy seal
+`831b6907522a45f9c2f9478ea8fa535b4fe13829774e642350e5bb0d1c5ac4f4`
+was fixed before the new external images were acquired or decoded.
+
+External evaluation used all 60 frozen KTH captures: six actions, people
+01/04/09/10/22, scenarios d1/d4, first 24 RGB frames at 32-by-32, 17 overlapping
+windows per capture. Colab external planning returned no ready account/busy;
+Kaggle returned an HTTP error without a ready allocation. One explicitly
+recorded ROG CPU fallback executed the same frozen source. Scientific elapsed
+time was 8.566309 seconds, 9.494998 including startup, RSS 1,071,384 KiB, one
+thread. Raw and gated paths made 8,952 neural-window calls in total; each
+gated model used 472 of 1,020 windows and skipped 53.7255%. This is inference
+call reduction with resident weights, not a cold-loading or energy result.
+
+| External seed-averaged model/policy | MSE |
+| --- | ---: |
+| Original HCSN | 0.002205781482581155 |
+| Edited HCSN | 0.0021921404621345936 |
+| Original MLP | 0.002164873393978797 |
+| Gated original HCSN | 0.0021507617522065372 |
+| Gated edited HCSN | 0.0021459783089221307 |
+| Gated MLP | 0.002150222275286269 |
+| Copy-last | 0.0022759048997261565 |
+| Constant velocity | 0.0042776935718744635 |
+
+Gated edited HCSN reduced pooled MSE by 5.7088% against copy-last, 2.1058%
+against its raw edited model and 0.1974% against gated MLP. The signed category
+results prevent treating those pooled means as stable benefit:
+
+| Action | Gain against copy-last | Gain against gated MLP |
+| --- | ---: | ---: |
+| Boxing | -1.7338% | +1.1011% |
+| Handclapping | -9.1629% | -1.8139% |
+| Handwaving | -0.5443% | -2.8153% |
+| Jogging | +8.6286% | -2.0463% |
+| Running | +6.0021% | +4.1515% |
+| Walking | +9.7054% | -5.6098% |
+
+The three hand-action categories regress against copy-last in both scenarios.
+Against gated MLP, there are 11 winning, 35 losing and 14 tied captures, and
+nine of twelve action/scenario cells regress. KTH was already observed in R1;
+this is new-capture evidence, not a third independent source. Historical
+search effort remains unequal even though this R2 candidate budget is equal.
+
+An independent no-forward audit reconciled 57,120 horizon errors, 4,270 scores,
+688 family rows and 1,479 comparisons, with maximum summation difference
+1.39e-17. Its first failure on a 1.7347e-18 near-zero gain and the resulting
+original-versus-fsum win/tie distinction remain in the evidence; no scientific
+score was rewritten. Target-dependent residual diagnostics are labeled
+post-hoc and do not select an external policy. The stable cross-source and
+cross-category benefit gate is still open.
+
+### Combined publication and remaining owners
+
+C26 combines the reviewed native components and unchanged completed R2 source.
+The shared inventory is regenerated for the actual native files and the next
+metadata pathname, without a placeholder manifest. Exact C25 ancestry, all
+48 earlier raw metadata files, existing review rows and every false migration
+qualification flag are retained. Source-only object construction remains
+non-publishable until the separate exact two-file metadata child, original
+hooks, combined native checks and source controls pass. A source ledger is
+not independent production approval.
+
+All six full blockers remain open. These changes close concrete implementation
+and reproduction gaps; they do not fill the 18 unknown parameters or discharge
+the 13 PoN obligations, establish independent operator custody or complete
+whole-activation physical bounds, provide the real consumer/authorization/
+metering/settlement loop, or qualify whole-chain postquantum migration.
+Established-library functional and interoperability checks keep their bounded
+scope. No cryptanalytic research or attack-cost claim is added. Work continues
+through new derivations, actual experiments and original-owner integration;
+experiment duration and scheduled task count are not completion evidence.

@@ -50,6 +50,8 @@ pub mod pft_readout_f64_v1;
 pub mod pft_selected_inspection_v1;
 /// Bounded research readout under the real selected-owner fence.
 pub mod pft_selected_readout_v1;
+/// Explicit original native Task computation and local target delivery caller.
+pub mod pft_task_delegate_v1;
 pub mod pq_application_v6;
 pub mod pq_rollback_witness;
 /// Absolute kernel CPU ceiling for an explicitly disposable process only.

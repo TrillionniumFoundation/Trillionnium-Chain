@@ -38,20 +38,18 @@ fn head(intents: &Intents) -> Option<Hash> {
 
 impl Node {
     fn pft_target_intents_v1(&self, pins: &BTreeMap<Hash, Pin>) -> Result<Intents> {
-        let mut query = self.db.prepare("SELECT typeof(key),length(CAST(key AS BLOB)),substr(CAST(key AS BLOB),1,?1),typeof(value),length(value),substr(value,1,?2) FROM metadata WHERE CAST(key AS TEXT) GLOB 'pon-native-pft-task-target-intent-v1:*' ORDER BY key LIMIT ?3")?;
-        let rows = query
-            .query_map(params![PREFIX.len() + 65, MAX_BYTES + 1, LIMIT + 2], |r| {
-                Ok((
-                    r.get::<_, String>(0)?,
-                    r.get::<_, usize>(1)?,
-                    r.get::<_, Vec<u8>>(2)?,
-                    r.get::<_, String>(3)?,
-                    r.get::<_, usize>(4)?,
-                    r.get::<_, Vec<u8>>(5)?,
-                ))
-            })?
-            .collect::<std::result::Result<Vec<_>, _>>()?;
-        ensure(rows.len() <= LIMIT + 1, "PFT_TARGET_INTENT_CAPACITY")?;
+        let rows = super::super::bounded_metadata::read(
+            &self.db,
+            super::super::bounded_metadata::ReadSpec {
+                namespace: "pon-native-pft-task-target-intent-v1:",
+                max_key_bytes: PREFIX.len() + 64,
+                max_value_bytes: MAX_BYTES,
+                max_rows: LIMIT + 1,
+                key_error: "PFT_TARGET_INTENT_KEY",
+                value_error: "PFT_TARGET_INTENT_BYTES",
+                capacity_error: "PFT_TARGET_INTENT_CAPACITY",
+            },
+        )?;
         let mut entries = Intents::new();
         let mut retained_head = None;
         for (key_type, key_len, key, value_type, value_len, raw) in rows {

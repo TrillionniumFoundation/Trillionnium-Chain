@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.hcsn-head-upstream-provenance.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "commit": "be766499be4916d068cc7e3b0e7f64b881433ef4",
+  "license": {
+    "name": "Apache-2.0",
+    "path": "LICENSE",
+    "git_blob_sha1": "4606e72e042564097e8780d66c1d4dcb611869bd"
+  },
+  "files": [
+    {
+      "local_path": "patch_models.py",
+      "repository_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction_v2/source/patch_models.py",
+      "git_blob_sha1": "5cc92c815dad2eb0e10495e2363f1908c6f86846",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/be766499be4916d068cc7e3b0e7f64b881433ef4/research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction_v2/source/patch_models.py",
+      "byte_identical_copy": true,
+      "bytes": 6121,
+      "sha256": "41972e4cddc30cf28c394f92e5c223ae2365b1e1842b9bf00b91fd9a0f2a267b"
+    },
+    {
+      "local_path": "video_metrics.py",
+      "repository_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction_v2/source/video_metrics.py",
+      "git_blob_sha1": "554551189d94df594eb6060e8709306f07659031",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/be766499be4916d068cc7e3b0e7f64b881433ef4/research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction_v2/source/video_metrics.py",
+      "byte_identical_copy": true,
+      "bytes": 10690,
+      "sha256": "859de12b858342211d28ad1da3e9b9adc77beb2cc6714c5d9344b8b40b852633"
+    },
+    {
+      "local_path": "pinned_upstream/model.py",
+      "repository_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction_v2/source/pinned_upstream/model.py",
+      "git_blob_sha1": "36f6c71d0b01cfab16bb28f2d6e22041587444cd",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/be766499be4916d068cc7e3b0e7f64b881433ef4/research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction_v2/source/pinned_upstream/model.py",
+      "byte_identical_copy": true,
+      "bytes": 13012,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    },
+    {
+      "local_path": "pinned_upstream/config.py",
+      "repository_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction_v2/source/pinned_upstream/config.py",
+      "git_blob_sha1": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/be766499be4916d068cc7e3b0e7f64b881433ef4/research/ndu_portfolio_continuation_20261229/natural_inputs/video_prediction_v2/source/pinned_upstream/config.py",
+      "byte_identical_copy": true,
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+    }
+  ]
+}
