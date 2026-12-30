@@ -229,7 +229,7 @@ mod selected {
             "Worker task directory source changed before read"
         );
         let mut bytes = Vec::new();
-        file.by_ref()
+        std::io::Read::by_ref(&mut file)
             .take(16 * 1024 * 1024 + 1)
             .read_to_end(&mut bytes)
             .expect("Worker task directory source read");
