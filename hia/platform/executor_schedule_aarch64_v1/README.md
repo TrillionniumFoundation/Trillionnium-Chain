@@ -102,3 +102,24 @@ original 1800-second per-command budget. `--bench` also checks Bench.
 combined configurations. Both source rosters must include all four actual
 build loaders and both publications must be current. Ordinary execution,
 Profile co-selection and whole-chain qualification remain separate results.
+
+## Combined Profile source admission
+
+The combined branch retains the actual Profile and Schedule commits as ancestors.
+Schedule binds its original 59 sources, all 72 Profile execution sources, and the
+independent combined source controls: 106 unique source paths. Both Python and
+Rust literal rosters enumerate the same complete set. Native publication outputs
+are downstream and are not source-roster members.
+
+The existing `--with-profile` ordinary path retains its default, Schedule-only,
+Profile-only, and combined command matrices and original budgets. It additionally
+captures and revalidates all three committed Profile outputs, including complete
+physical file states, around the ordinary run. The original Profile-only qualifier
+does not claim Schedule co-selection.
+
+Both source-owned image identities remain UNFROZEN until actual native
+qualification. The two original freeze plans must be prepared from the same
+combined source commit and their four source files committed together. Each
+original publisher then performs its full actual qualification on the new clean
+source commit. Neither the source merge nor these data controls prove native,
+ordinary, Bench, or co-selection execution.

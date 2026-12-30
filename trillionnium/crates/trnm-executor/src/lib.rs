@@ -25,6 +25,9 @@ pub use schedule_aarch64_native::{
 #[cfg(feature = "hia-profile-native")]
 mod profile_native;
 
+#[cfg(feature = "hia-profile-aarch64")]
+mod profile_aarch64_native;
+
 #[cfg(test)]
 #[path = "tests/hot_bucket_tests.rs"]
 mod hot_bucket_tests;
@@ -62,7 +65,7 @@ pub struct GroupingProfile {
     pub stage_rw_hits: usize,
 }
 
-#[cfg(not(feature = "hia-profile-native"))]
+#[cfg(not(any(feature = "hia-profile-native", feature = "hia-profile-aarch64")))]
 #[inline]
 fn ratio_usize(numerator: usize, denominator: usize) -> f64 {
     if denominator == 0 {
@@ -72,7 +75,7 @@ fn ratio_usize(numerator: usize, denominator: usize) -> f64 {
     }
 }
 
-#[cfg(not(feature = "hia-profile-native"))]
+#[cfg(not(any(feature = "hia-profile-native", feature = "hia-profile-aarch64")))]
 impl GroupingProfile {
     #[inline]
     pub fn conflict_checks_per_tx(&self) -> f64 {

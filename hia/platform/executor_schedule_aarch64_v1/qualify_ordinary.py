@@ -150,13 +150,41 @@ def ordinary_consumers(out,command,report,expected,*,bench=False,with_profile=Fa
   report["ordinary_bench"]={"passed_tests":sum(counts),"dependency_features":dependency_features}
   report["ordinary_bench_execution_qualified"]=True
 
+PROFILE_OUTPUTS=tuple("trillionnium/crates/trnm-executor/native/"+name for name in(
+ "executor_profile_aarch64_slices.manifest","executor_profile_aarch64_slices.hex",
+ "executor_profile_aarch64_slices_binding.rs"))
+
+def companion_publication(root,head,publisher):
+ root=Path(root)
+ c.need(root.is_absolute()and root.resolve()==root,"canonical companion publication root")
+ names=publisher.source_names(root);outputs=tuple(publisher.OUTPUTS)
+ c.need(names==tuple(sorted(set(names)))and set(names)<=set(SOURCES),
+        "complete companion execution source closure")
+ c.need(outputs==PROFILE_OUTPUTS and not set(outputs)&set(SOURCES),
+        "exact three companion outputs without source cycle")
+ value=publisher.verify_existing(root,head)
+ c.need(tuple(value["sources"])==names and set(value["outputs"])==set(outputs),
+        "complete companion publication maps")
+ states={}
+ for name in outputs:
+  raw,state=c.read(root/name)
+  c.need(state["mode"]==0o644 and c.identity(raw)==value["outputs"][name],
+         "companion publication bytes and mode")
+  states[name]=state
+ return {"root":str(root),"head":head,"publication":value,"output_states":states}
+
 def run(output,*,bench=False,with_profile=False):
  c.require_arm();c.need(c.read_file(ROOT/native.PREFIX/"qualify_ordinary.py")==LOADED,"loaded ordinary qualifier changed")
  admission=c.snapshot();before=publish.verify_existing(ROOT,admission["head"])
+ companion=None;companion_module=None
+ if with_profile:
+  from hia.platform.executor_profile_aarch64_v1 import publish as companion_module
+  companion=companion_publication(ROOT,admission["head"],companion_module)
  out=c.fresh_output(output);out.mkdir(parents=True);(out/"commands").mkdir()
  env=environment();started=time.monotonic()
  report={"schema":"trnm.executor-schedule.aarch64-ordinary-qualification.v1","status":"FAIL",
          "source_admission":admission,"source_before":before,"commands":[],"bench_requested":bench,
+         "profile_publication_before":companion,"profile_publication_interval_unchanged":False,
          "profile_co_selection_requested":with_profile,"profile_co_selection_qualified":False,
          "ordinary_executor_execution_qualified":False,"ordinary_bench_execution_qualified":False,
          "whole_executor_crate_native":False,"whole_chain_native":False,"production_activation":False}
@@ -211,7 +239,13 @@ def run(output,*,bench=False,with_profile=False):
  except BaseException:
   report["error"]=traceback.format_exc();raise
  finally:
-  try:c.revalidate(admission);report["source_interval_unchanged"]=True
+  try:
+   c.revalidate(admission)
+   if companion_module is not None:
+    c.need(companion_publication(ROOT,admission["head"],companion_module)==companion,
+           "complete companion publication interval changed")
+    report["profile_publication_interval_unchanged"]=True
+   report["source_interval_unchanged"]=True
   except BaseException:
    report["source_interval_unchanged"]=False;report["status"]="FAIL";report["source_interval_error"]=traceback.format_exc()
   report["elapsed_seconds"]=time.monotonic()-started;save()
