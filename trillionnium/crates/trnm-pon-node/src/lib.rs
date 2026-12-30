@@ -36,6 +36,8 @@ pub(crate) mod operator_pq_auth;
 pub mod operator_pq_startup;
 pub mod operator_task_policy;
 pub mod peer_polling;
+/// Experimental actual selected-readout to original M12 receipt composition.
+pub mod pft_consumption_binding_v1;
 #[cfg(test)]
 mod pft_fresh_current_tests;
 /// Pinned research JSON loader; no execution or settlement authority.

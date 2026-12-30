@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 BRANCH = 'fix/chain-boundary-regression'
@@ -704,7 +705,7 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_latest_all_nonempty_partial_marker_subsets_refuse_staged_and_push(self):
         original_head = self.head
-        for version in (10, 11, 12, 13, 14, 15, 16, 17, 18, 19):
+        for version in (10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20):
             markers = self._publication_markers(version)
             # All 14 nonempty proper subsets, including missing either metadata file.
             for mask in range(1, 15):
@@ -724,7 +725,7 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_latest_complete_markers_require_previous_version_markers(self):
         original_head = self.head
-        for version in (10, 11, 12, 13, 14, 15, 16, 17, 18, 19):
+        for version in (10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20):
             with self.subTest(version=version):
                 markers = self._publication_markers(version)
                 for path in markers:
@@ -740,7 +741,7 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_latest_frozen_previous_raw_metadata_cannot_change_whitespace(self):
         original_head = self.head
-        for version in (10, 11, 12, 13, 14, 15, 16, 17, 18, 19):
+        for version in (10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20):
             for altered_slot in (0, 1):
                 with self.subTest(version=version, altered_slot=altered_slot):
                     for prior in range(2, version):
@@ -783,7 +784,7 @@ class ProjectBoundaryTests(unittest.TestCase):
 
     def test_unknown_future_publication_markers_cannot_fallback(self):
         original_head = self.head
-        for marker in self._publication_markers(20):
+        for marker in self._publication_markers(21):
             with self.subTest(marker=marker):
                 self.write(marker, '{}\n')
                 self.git('add', marker)
@@ -856,6 +857,8 @@ class ProjectBoundaryTests(unittest.TestCase):
             source_paths = frozenset([".github/workflows/pon-confirmation-process-cost-diagnostic.yml","docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md","docs/development/specs/pon/CONFIRMATION_PROCESS_COST_DIAGNOSTIC_V1.md","scripts/ci/check_pq_current_source_successor_v18.py","scripts/ci/project_boundary.py","scripts/ci/run_from_zero_host.py","scripts/ci/test_from_zero_host_ci.py","scripts/ci/test_pq_current_source_successor_v18.py","scripts/ci/test_project_boundary.py","trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"])
         if version == 19:
             source_paths = frozenset([".github/workflows/pon-confirmation-process-cost-diagnostic.yml","docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md","scripts/ci/check_pq_current_source_successor_v19.py","scripts/ci/project_boundary.py","scripts/ci/test_from_zero_host_ci.py","scripts/ci/test_pq_current_source_successor_v19.py","scripts/ci/test_project_boundary.py","trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"])
+        if version == 20:
+            source_paths = boundary.PQ_V20_DELTA_PATHS
         metadata_paths = frozenset(self._publication_markers(version)[:2])
         self.assertEqual(source_paths, getattr(boundary, f'PQ_V{version}_DELTA_PATHS'))
         new_coverage = ({'README.md'} if version == 11 else {
@@ -877,6 +880,8 @@ class ProjectBoundaryTests(unittest.TestCase):
             new_coverage = set([".github/workflows/pon-confirmation-process-cost-diagnostic.yml","docs/development/specs/pon/CONFIRMATION_PROCESS_COST_DIAGNOSTIC_V1.md","scripts/ci/check_pq_current_source_successor_v18.py","scripts/ci/test_from_zero_host_ci.py","scripts/ci/test_pq_current_source_successor_v18.py"])
         if version == 19:
             new_coverage = set(self._publication_markers(19)[2:])
+        if version == 20:
+            new_coverage = set(boundary.PQ_V20_ADDED_SOURCE_PATHS)
         for path in source_paths - set(self._publication_markers(version)[2:]):
             self.write(path, ('previous fixture README\n' if version == 15 else '')
                        if path == 'README.md' else f'previous fixture source: {path}\n')
@@ -885,6 +890,20 @@ class ProjectBoundaryTests(unittest.TestCase):
         self.git('commit', '-m', 'Source-checkpoint fixture predecessor')
         previous = {'commit': self.git('rev-parse', 'HEAD'),
                     'tree': self.git('rev-parse', 'HEAD^{tree}')}
+        historical_previous, bridge = previous, None
+        if version == 20:
+            added = {}
+            for path in sorted(boundary.PQ_V20_SOURCE_BASE_BRIDGE['added_paths']):
+                self.write(path, 'isolated bridge fixture: '+path+'\n')
+                self.git('add', path)
+                added[path] = {'mode':'100644','blob':self.git('rev-parse', ':'+path)}
+            self.git('commit', '-m', 'Exact docs-only source-base fixture')
+            previous = {'commit':self.git('rev-parse','HEAD'),
+                        'tree':self.git('rev-parse','HEAD^{tree}')}
+            bridge = {'previous_commit':historical_previous['commit'],
+                      'previous_tree':historical_previous['tree'],
+                      'commit':previous['commit'],'tree':previous['tree'],
+                      'parent':historical_previous['commit'],'added_paths':added}
         for path in source_paths - {inventory}:
             self.write(path, '' if version == 15 and path == 'README.md'
                        else f'reviewed fixture source: {path}\n')
@@ -913,13 +932,16 @@ class ProjectBoundaryTests(unittest.TestCase):
                 '--no-textconv', '--no-renames', previous['commit'], checkpoint, '--', path)
             ledger['rows'][path] = {'origin_commit': checkpoint,
                                     'source_diff_sha256': hashlib.sha256(raw).hexdigest()}
+        if bridge is not None:
+            successor['source_base_bridge'] = bridge
         self.write(self._publication_markers(version)[0], json.dumps(successor))
         self.write(self._publication_markers(version)[1], json.dumps(ledger))
         self.git('add', *sorted(metadata_paths))
         self.head = checkpoint
         return {'boundary': boundary, 'previous': previous, 'successor': successor,
                 'ledger': ledger, 'source_paths': source_paths, 'metadata_paths': metadata_paths,
-                'checkpoint': checkpoint, 'inventory': inventory}
+                'checkpoint': checkpoint, 'inventory': inventory,
+                'historical_previous': historical_previous, 'bridge': bridge}
 
     def _checkpoint_check(self, state, mode, *, supplied_head=None):
         head = self.git('rev-parse', 'HEAD')
@@ -943,6 +965,13 @@ class ProjectBoundaryTests(unittest.TestCase):
             boundary.require(fields[1] == b'blob', 'fixture source is not a blob: ' + path)
             return fields[2].decode()
 
+        if state.get('bridge') is not None:
+            boundary.require(state['successor']['source_base_bridge']==state['bridge'],
+                             'fixture bridge descriptor differs')
+            observed_base=boundary.require_source_base_bridge(
+                state['historical_previous'],state['bridge'],
+                self._checkpoint_git_bytes,boundary.require)
+            boundary.require(observed_base==state['previous'],'fixture source base differs')
         return boundary.require_source_checkpoint(
             mode, supplied_head or head, state['successor'], state['ledger'],
             self._checkpoint_git_bytes, regular_oid, boundary.require,
@@ -1149,6 +1178,82 @@ class ProjectBoundaryTests(unittest.TestCase):
         self.git('add', path)
         (self.root / path).write_bytes(exact)
         with self.assertRaisesRegex(ValueError, 'committed metadata child requires a clean index'):
+            self._checkpoint_check(state, '--staged')
+
+
+    def test_v20_contract_matches_reviewed_source_successor(self):
+        import check_pq_current_source_successor_v20 as successor
+        spec = importlib.util.spec_from_file_location(
+            'boundary_v20_constants', ROOT / 'scripts/ci/project_boundary.py')
+        boundary = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(boundary)
+        self.assertEqual(boundary.PQ_V20_PREVIOUS, successor.PREVIOUS_V19)
+        self.assertEqual(boundary.PQ_V20_SOURCE_BASE_BRIDGE, successor.SOURCE_BASE_BRIDGE)
+        self.assertEqual(boundary.PQ_V20_ENTRY_COUNT, 703)
+        self.assertEqual(boundary.PQ_V20_ENTRY_COUNT, successor.MAX_ADVANCEMENTS)
+        self.assertEqual(boundary.PQ_V20_DELTA_PATHS, successor.CURRENT_DELTA_PATHS)
+        self.assertEqual(boundary.PQ_V20_ADDED_SOURCE_PATHS, successor.ADDED_SOURCE_PATHS)
+        self.assertEqual(boundary.PQ_V20_CYCLIC_SOURCE_PATHS, successor.CYCLIC_SOURCE_PATHS)
+        self.assertEqual(boundary.PQ_V20_EXACT_SOURCE_BLOBS, successor.EXACT_DONOR_CURRENT_BLOBS)
+        self.assertEqual(len(boundary.PQ_V20_DELTA_PATHS), 25)
+        self.assertEqual(len(boundary.PQ_V20_ADDED_SOURCE_PATHS), 18)
+        self.assertTrue(boundary.PQ_V20_EXACT_SOURCE_BLOBS)
+
+    def _v20_checker_checkpoint(self, state):
+        import check_pq_current_source_successor_v20 as successor
+        # Replace only independently supplied fixture trust identities. All
+        # source/Git readers, checkpoint checks and inventory rendering are real.
+        with mock.patch.object(successor, 'PREVIOUS_V19', state['historical_previous']), \
+                mock.patch.object(successor, 'SOURCE_BASE_BRIDGE', state['bridge']):
+            effective = {'pinned_blobs':{
+                path:row['new_blob'] for path,row in {
+                    **state['successor']['source_advancements'],
+                    **state['successor']['new_coverage_paths']}.items()}}
+            return successor.verify_source_checkpoint(
+                self.root.resolve(),self.git('rev-parse','HEAD'),self.git('rev-parse','HEAD^{tree}'),
+                state['successor'],state['ledger'],effective)
+
+    def test_v20_exact_bridge_source_checkpoint_and_metadata_child(self):
+        state = self._checkpoint_fixture(version=20)
+        self.assertIsNone(self._checkpoint_check(state, '--staged'))
+        with self.assertRaisesRegex(ValueError, 'current metadata commit is not direct reviewed source child'):
+            self._checkpoint_check(state, '--push')
+        self._checkpoint_commit_metadata()
+        self.assertIsNone(self._checkpoint_check(state, '--staged'))
+        self.assertIsNone(self._checkpoint_check(state, '--push'))
+        self.assertGreater(self._v20_checker_checkpoint(state), 0)
+
+    def test_v20_wrong_actual_source_parent_is_rejected_by_both_checks(self):
+        import check_pq_current_source_successor_v20 as successor
+        state = self._checkpoint_fixture(version=20)
+        self._checkpoint_commit_metadata()
+        wrong_source = self.git(
+            'commit-tree',state['successor']['reviewed_source_tree'],
+            '-p',state['historical_previous']['commit'],'-m','Wrong source-base parent fixture')
+        state['successor']['reviewed_source_commit'] = wrong_source
+        with self.assertRaisesRegex(ValueError, 'reviewed source checkpoint is not direct previous child'):
+            self._checkpoint_check(state, '--push')
+        with self.assertRaisesRegex(successor.SuccessorError,
+                                    'reviewed source checkpoint is not direct source-base child'):
+            self._v20_checker_checkpoint(state)
+
+    def test_v20_metadata_child_with_extra_file_is_rejected_by_both_checks(self):
+        import check_pq_current_source_successor_v20 as successor
+        state = self._checkpoint_fixture(version=20)
+        self.write('unreviewed-child.txt','not a V20 metadata file\n')
+        self.git('add','unreviewed-child.txt')
+        self._checkpoint_commit_metadata()
+        with self.assertRaisesRegex(ValueError, 'unexpected metadata-child source change'):
+            self._checkpoint_check(state, '--push')
+        with self.assertRaisesRegex(successor.SuccessorError,'unexpected metadata-child source change'):
+            self._v20_checker_checkpoint(state)
+
+    def test_v20_bridge_with_wrong_actual_parent_is_rejected_before_checkpoint(self):
+        state = self._checkpoint_fixture(version=20)
+        bridge = state['bridge']
+        bridge['commit'] = self.git('commit-tree',bridge['tree'],
+                                   '-p',state['checkpoint'],'-m','Wrong bridge parent fixture')
+        with self.assertRaisesRegex(ValueError,'source base bridge is not the exact direct child'):
             self._checkpoint_check(state, '--staged')
 
     def test_checkpoint_source_only_head_never_passes_push(self):

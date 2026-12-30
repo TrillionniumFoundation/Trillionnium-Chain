@@ -16188,3 +16188,38 @@ This result does not establish new online training, complete costs, independent
 users, positive net useful work, reward authority or a new foundation model.
 The original four-second pressure failures, 1800-second lifetime failure,
 missing original artifact and private-original evidence gaps remain open.
+
+
+### 2026-12-29: TCA1 recovery and PFT/M12 composition
+
+The retained TCA1 owner now returns receipt and observed recovery snapshot from
+one complete audit in one Deferred transaction. The ordinary CLI uses that pair.
+None is snapshot absence, not cancellation of a live writer; uncertain callers
+retain their original request ID. Returning an older receipt preserves the
+freshly audited floor. The frozen b5 overlay passed 34 owner and 16 CLI tests,
+including real subprocess SIGKILL, cold reopen and live-writer None-to-Some
+controls. A separate experimental PFT/M12 composition passed 13 native tests.
+It binds actual selected output into the existing bilateral receipt/admission
+path, drops the read transaction before signing and retains exact retry bytes.
+Its bounded 70 KiB preimage can use the existing Cell CAS. Computation-time
+execution identity is not yet carried into the M12 task context; task-to-compute
+provenance remains an explicit integration requirement.
+
+The source-aligned model ran on a Colab CPU through HeptaRuntime and exhausted
+380,739 states / 3,538,185 transitions for two owners, three fixed-chain versions
+and at most five decisions. Its original runtime was collected and released.
+The [joint specification](specs/pon/CELL_RECOVERY_AND_PFT_RECEIPT_V1.md) records
+source/result digests, recovery assumptions and remaining external-floor,
+FinalUse, independent-usefulness and network boundaries.
+
+V20 preserves valid V19 head 9ba0a3103fa9459869c774d0821e5491d46ab20d and
+explicitly binds its exact four-document direct child
+b5a8c4b0008c5edbda7e9388089b24716eccae2d. It reviews 25 changed paths and
+18 newly covered rows, for 703 rows. The source checkpoint must directly follow
+b5; the final child changes exactly the V20 manifest and ledger. All 36 frozen
+metadata files and 72 V2-V19 package files retain their original bytes. The
+native source inventory uses its original renderer. Overlay observations retain
+their actual b5-plus-patch identities; joint tests bind their actual tested
+commit separately. Existing campaign failures and private-evidence gaps remain
+retained. All qualification and activation flags remain false; complete PoN,
+Hepta evolution, rewards and public-network throughput remain unclosed.

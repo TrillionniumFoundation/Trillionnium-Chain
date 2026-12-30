@@ -6,6 +6,9 @@ use crate::cell::{
 };
 use std::{cell::Cell, fs, path::PathBuf};
 
+#[cfg(unix)]
+mod process_crash;
+mod receipt_query;
 mod retention;
 mod selected_manifest;
 
@@ -14,7 +17,14 @@ thread_local! {
     static AFTER_COMMIT: Cell<bool> = const { Cell::new(false) };
 }
 
+pub(super) fn after_decision_insert() {
+    #[cfg(unix)]
+    process_crash::pause_at(process_crash::Cut::AfterDecisionInsert);
+}
+
 pub(super) fn before_decision_commit() -> CellResultV1<()> {
+    #[cfg(unix)]
+    process_crash::pause_at(process_crash::Cut::BeforeCommit);
     if BEFORE_COMMIT.replace(false) {
         Err(CellErrorV1::Invalid("adoption injected precommit cut"))
     } else {
@@ -22,6 +32,8 @@ pub(super) fn before_decision_commit() -> CellResultV1<()> {
     }
 }
 pub(super) fn after_decision_commit() -> CellResultV1<()> {
+    #[cfg(unix)]
+    process_crash::pause_at(process_crash::Cut::AfterCommit);
     if AFTER_COMMIT.replace(false) {
         Err(CellErrorV1::Invalid("adoption injected lost commit reply"))
     } else {

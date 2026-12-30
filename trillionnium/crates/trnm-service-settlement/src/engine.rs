@@ -1,3 +1,5 @@
+pub(crate) mod receipt_builder;
+
 use std::collections::{BTreeMap, BTreeSet};
 
 use ed25519_dalek::{Signature, VerifyingKey};

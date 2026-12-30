@@ -1,3 +1,5 @@
+mod receipt_builder;
+
 use std::{
     collections::{BTreeMap, BTreeSet},
     ffi::OsString,

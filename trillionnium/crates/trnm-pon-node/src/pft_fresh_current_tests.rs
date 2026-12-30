@@ -1,4 +1,5 @@
 // Independent authored current fixture diagnostic. No original historical data.
+mod consumption;
 use crate::{
     pft_native_loader_v1 as l, pft_readout_f64_v1 as c, pft_selected_inspection_v1 as i,
     pft_selected_readout_v1 as r,

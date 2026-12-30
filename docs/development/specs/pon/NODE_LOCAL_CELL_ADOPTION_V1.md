@@ -138,13 +138,33 @@ be made executable by choosing Retain or Rollback here.
 
 ## Explicit local CLI
 
-`trnm-cell-adoption` provides `init`, `status`, `observe`, `decide` and
-`verify-selected`. `--help` documents the strict policy/evidence/floor schemas.
+`trnm-cell-adoption` provides `init`, `status`, `observe`, `decide`, `receipt`,
+`retain-proposal` and `verify-selected`. `--help` documents the strict policy/evidence/floor schemas.
 The operator provides an independent policy file and approved anchor. Init
 selects nothing; observe only records a candidate. All later commands require
 an explicitly supplied recovery floor. Output includes the observed current
 floor for independent retention, even when a decision request returns an older
 idempotent receipt.
+
+`receipt --request-id HEX32` uses the existing owner's read-only
+`query_receipt_view` API. Its read-only `CellAdoptionReceiptViewV1` contains
+the lookup result and observed recovery floor from one audited committed
+snapshot; the CLI does not combine it with a second later snapshot. The
+`query_receipt` convenience API delegates to the same read. A fresh process
+can recover the exact durable receipt
+using the operation identity without reconstructing its original decision
+payload. The owner audits the whole bounded committed history, immutable
+policy, file lease and caller-supplied floor before looking up that identity.
+A successful unknown-ID response is distinct from those audit failures.
+The query does not append a decision, spend a revision or change selection.
+
+The CLI exports the currently audited recovery floor even when the queried
+receipt describes an older revision. Callers must retain that current floor,
+not replace it with the historical receipt's after-state. An absent result is
+an observation of a committed snapshot, not cancellation of a concurrent
+in-flight request or permission to issue a different operation identity.
+Recovery remains read-only: neither finding a receipt nor exact decision
+replay reauthorizes use, installs a version or reconstructs a lost FinalUse.
 
 Policy, approved anchor, current execution pins, recovery floor and expected
 snapshot use a separate operator-input reader: an absolute path, canonical
@@ -176,5 +196,24 @@ acceptance gates.
 - [Resident consumer](../../../../trillionnium/crates/trnm-data-availability/src/cell/residency/version.rs)
 - [Local operator CLI](../../../../trillionnium/crates/trnm-data-availability/src/bin/trnm-cell-adoption.rs)
 - [Decision and recovery controls](../../../../trillionnium/crates/trnm-data-availability/src/cell/adoption/tests.rs)
+- [Receipt query and live-owner recovery-floor controls](../../../../trillionnium/crates/trnm-data-availability/src/cell/adoption/tests/receipt_query.rs)
+- [Actual subprocess SIGKILL controls](../../../../trillionnium/crates/trnm-data-availability/src/cell/adoption/tests/process_crash.rs)
 - [Actual selected-byte consumption controls](../../../../trillionnium/crates/trnm-data-availability/src/cell/residency/selected_version_tests.rs)
 - [Subprocess CLI controls](../../../../trillionnium/crates/trnm-data-availability/tests/cell_adoption_cli.rs)
+
+The subprocess controls call the existing TCA1 decision path against real
+temporary SQLite files. A parent-owned barrier stops the child after the
+decision INSERT, immediately before COMMIT, or immediately after COMMIT; the
+parent sends SIGKILL and then reopens the owner with a fresh connection.
+The checks distinguish uncommitted journal recovery from a committed decision
+whose acknowledgement was lost, and cover exact retry, changed-payload refusal,
+stale-parent refusal and historical receipt lookup after a later rollback.
+A separate live-writer control queries the original ID after INSERT but before
+COMMIT, observes absence, then explicitly releases that writer and recovers its
+committed receipt under the same ID. The held old view remains the original
+absent-result/floor pair, while a new view contains the committed pair. Absence
+must not cause an ID substitution.
+Separate CLI controls query receipts from fresh processes. The pause hooks
+exist only in test builds. These are process-crash tests; they
+do not emulate power loss, storage hardware failure, independent floor custody
+or a complete deployed learning/adoption/authorization loop.
