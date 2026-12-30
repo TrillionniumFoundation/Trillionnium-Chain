@@ -7,6 +7,7 @@ license.workspace = true
 authors.workspace = true
 
 [features]
+worker-task-directory-candidate = []
 worker-bounded-read-candidate = []
 worker-journal-read-framing-candidate = [
     "dep:trnm-worker-task-state-boundary",

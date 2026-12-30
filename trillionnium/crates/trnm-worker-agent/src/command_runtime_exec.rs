@@ -2,6 +2,21 @@
 use anyhow::Result;
 use std::{process::Output, time::Duration};
 
+#[cfg(all(
+    feature = "worker-task-directory-candidate",
+    worker_task_directory_hia,
+    not(worker_task_directory_aarch64_hia)
+))]
+#[path = "command_runtime_task_directory_hia.rs"]
+mod native_task_directory;
+
+#[cfg(all(
+    feature = "worker-task-directory-candidate",
+    worker_task_directory_aarch64_hia
+))]
+#[path = "command_runtime_task_directory_aarch64_hia.rs"]
+mod native_task_directory;
+
 #[cfg(all(feature = "worker-bounded-read-candidate", worker_bounded_read_hia))]
 #[path = "command_runtime_bounded_read_hia.rs"]
 mod native_bounded_read;
@@ -258,9 +273,19 @@ mod unix {
         use std::os::fd::AsFd;
 
         fn child_ids(deadline: Instant) -> Result<(BTreeSet<u32>, bool)> {
+            #[cfg(all(
+                feature = "worker-task-directory-candidate",
+                worker_task_directory_hia
+            ))]
+            use super::super::native_task_directory::read_dir as task_directory_entries;
+            #[cfg(not(all(
+                feature = "worker-task-directory-candidate",
+                worker_task_directory_hia
+            )))]
+            use std::fs::read_dir as task_directory_entries;
             let mut children = BTreeSet::new();
             let mut changed_tasks = false;
-            for task in fs::read_dir("/proc/self/task")? {
+            for task in task_directory_entries("/proc/self/task")? {
                 anyhow::ensure!(
                     Instant::now() < deadline,
                     "worker descendant cleanup deadline"
@@ -418,6 +443,15 @@ mod unix {
         #[cfg(test)]
         mod children_selection_tests {
             include!("command_runtime_proc_children_tests.rs");
+        }
+
+        #[cfg(all(
+            test,
+            feature = "worker-task-directory-candidate",
+            worker_task_directory_hia
+        ))]
+        mod task_directory_tests {
+            include!("command_runtime_task_directory_tests.rs");
         }
 
         #[cfg(test)]
