@@ -75,6 +75,27 @@ def _worker_followup_relation(root):
     return module
 
 
+_WORKER_FOLLOWUP_MAIN_HELPER_ID = {'bytes': 3854, 'sha256': '05eccff695eb7baa9399dd666a8ad38c71f772d6b5a95c65da3e668e9f13cb88'}
+
+
+def _worker_followup_main_relation(root):
+    path = Path(root) / 'hia/tools/worker_followup_main_migration_v1.py'
+    before = path.lstat()
+    state = lambda value: (value.st_dev, value.st_ino, value.st_mode, value.st_nlink,
+                           value.st_size, value.st_uid, value.st_gid,
+                           value.st_mtime_ns, value.st_ctime_ns)
+    raw = path.read_bytes()
+    if (path.resolve(strict=True) != path or not path.is_file()
+            or before.st_nlink != 1 or state(path.lstat()) != state(before)
+            or {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+            != _WORKER_FOLLOWUP_MAIN_HELPER_ID):
+        raise ValueError('Worker main successor migration helper identity differs')
+    module = types.ModuleType('_trnm_worker_followup_main_migration_v1')
+    module.__file__ = str(path)
+    exec(compile(raw, str(path), 'exec', dont_inherit=True), module.__dict__)
+    return module
+
+
 def migration_inventory(root=ROOT):
     """Compose additive ownership while preserving the frozen v1 source bytes."""
     base_path = "config/hia-migration-v1.json"
@@ -102,7 +123,7 @@ def migration_inventory(root=ROOT):
             or extra["whole_chain_native"] is not False
             or extra["production_activation"] is not False):
         raise ValueError("Invalid additive migration contract")
-    _worker_followup_relation(root).validate_relation(root, extra)
+    _worker_followup_main_relation(root).validate_relation(root, extra)
     records = inventory["components"] + inventory["native_foundations"]
     by_id = {row["id"]: row for row in records}
     callers = extra["caller_extensions"]

@@ -5264,6 +5264,26 @@
         "hia/tests/test_worker_bounded_read_exact_source.py",
         "hia/tests/test_worker_bounded_read_consumer.py"
       ]
+    },
+    {
+      "id": "platform/worker-task-directory-segmented-aarch64-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Segmented AArch64 task-directory source and its existing native, ABI, filesystem and explicit current consumer qualification callers. This additive source registration preserves the original J and K qualification domains. It does not establish current native or ordinary qualification, production activation, whole-chain integration or retirement.",
+      "sources": [
+        "hia/platform/worker_task_directory_aarch64_v1/segmented_step.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_task_directory_aarch64_v1/CONTRACT.md",
+        "hia/platform/worker_task_directory_aarch64_v1/generate_segmented.py",
+        "hia/platform/worker_task_directory_aarch64_v1/contract.py",
+        "hia/platform/worker_task_directory_aarch64_v1/static_build.py",
+        "hia/platform/worker_task_directory_aarch64_v1/qualify.py",
+        "hia/platform/worker_task_directory_aarch64_v1/test_source.py",
+        "hia/platform/worker_task_directory_aarch64_main_v1/publish.py",
+        "hia/platform/worker_task_directory_aarch64_main_v1/qualify_ordinary.py",
+        "hia/platform/worker_task_directory_aarch64_main_v1/test_source.py"
+      ]
     }
   ],
   "production_activation": false,

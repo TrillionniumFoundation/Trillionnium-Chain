@@ -431,6 +431,30 @@ class CurrentPublicationReaderControls(unittest.TestCase):
                 self.assertNotIn("SENTINEL",namespace)
         CALLS.append(dict(case=self._testMethodName,refused=names))
 
+    def test_v5_real_git_entrypoint_records_itself_without_allowing_reimports(self):
+        marker = b'\nif __name__ == "__main__":\n    raise SystemExit(main())\n'
+        self.assertEqual(TOOL_RAW.count(marker),1)
+        prefix = TOOL_RAW[:TOOL_RAW.index(marker)]
+        tail = json.loads("\"\\nif __name__ == \\\"__main__\\\":\\n    fixture_root = Path(__file__).resolve(strict=True).parents[2]\\n    fixture_head = git(fixture_root, [\\\"rev-parse\\\", \\\"--verify\\\", \\\"HEAD\\\"]).decode().strip()\\n    with MainVerifiedProjectImports({fixture_root: fixture_head}) as source_guard:\\n        captured = source_guard.snapshot()\\n        own = captured[str(fixture_root)][\\\"sources\\\"][RELATIVE]\\n        raw = Path(__file__).read_bytes()\\n        require(own[\\\"sha256\\\"] == hashlib.sha256(raw).hexdigest(), \\\"real reader entry binding\\\")\\n        require(own[\\\"git_blob\\\"] == git(fixture_root, [\\\"rev-parse\\\", \\\"HEAD:\\\" + RELATIVE]).decode().strip(), \\\"real reader Git blob\\\")\\n        refused = False\\n        try:\\n            exec(compile(raw, str(Path(__file__).resolve()), \\\"exec\\\", dont_inherit=True), {})\\n        except ValueError as error:\\n            refused = \\\"forbidden downstream\\\" in str(error)\\n        require(refused, \\\"entrypoint must not become a producer import exemption\\\")\\n        import types\\n        alias = types.ModuleType(\\\"_forged_reader_alias\\\")\\n        alias.__file__ = str(Path(__file__).resolve())\\n        sys.modules[alias.__name__] = alias\\n        refused_alias = False\\n        try:\\n            source_guard.snapshot()\\n        except ValueError as error:\\n            refused_alias = \\\"forbidden downstream\\\" in str(error)\\n        finally:\\n            sys.modules.pop(alias.__name__)\\n        require(refused_alias, \\\"non-entry alias must not receive entry binding exemption\\\")\\n    print(json.dumps({\\\"status\\\": \\\"PASS_REAL_GIT_ENTRYPOINT_SOURCE_CONTROL\\\",\\n        \\\"root\\\": str(fixture_root), \\\"head\\\": fixture_head, \\\"source\\\": own,\\n        \\\"direct_reexecution_refused\\\": refused, \\\"alias_refused\\\": refused_alias}, sort_keys=True))\\n\"")
+        path = self.root/M.RELATIVE
+        path.parent.mkdir(parents=True,exist_ok=True)
+        raw = prefix+tail.encode()
+        path.write_bytes(raw);path.chmod(0o644)
+        git(self.root,"add","--",M.RELATIVE)
+        git(self.root,"commit","--quiet","-m","Actual reader entrypoint source fixture")
+        head=git(self.root,"rev-parse","HEAD").decode().strip()
+        result=subprocess.run([sys.executable,"-I","-B","-S",str(path)],
+            cwd=self.root,capture_output=True,timeout=120)
+        self.assertEqual(result.returncode,0,result.stderr.decode())
+        record=json.loads(result.stdout)
+        self.assertEqual(record["status"],"PASS_REAL_GIT_ENTRYPOINT_SOURCE_CONTROL")
+        self.assertEqual(record["root"],str(self.root))
+        self.assertEqual(record["head"],head)
+        self.assertEqual(record["source"]["sha256"],hashlib.sha256(raw).hexdigest())
+        self.assertTrue(record["direct_reexecution_refused"] and record["alias_refused"])
+        self.assertEqual(path.read_bytes(),raw)
+        CALLS.append(dict(case=self._testMethodName,fixture=record))
+
 if __name__=="__main__":
     started=time.time_ns()
     suite=unittest.defaultTestLoader.loadTestsFromTestCase(CurrentPublicationReaderControls)

@@ -624,6 +624,21 @@ def producer_dag_v5(group, result):
 
 
 class MainVerifiedProjectImports(VerifiedProjectImports):
+    def snapshot(self):
+        for name, module in tuple(sys.modules.items()):
+            filename = getattr(module, "__file__", None)
+            if not filename:
+                continue
+            path = Path(filename).absolute()
+            if self.owner(path) is not None:
+                if name == "__main__" and path == self._entry_source:
+                    require(module is self._entry_module, "reader entry module changed")
+                    super().source(path)
+                else:
+                    self.source(path)
+        return {str(root): {"head": self.roots[root], "sources": dict(sorted(self.executed[root].items()))}
+                for root in self.roots}
+
     def _audit_exec(self, event, arguments):
         if event != "exec" or not self._audit_active:
             return
@@ -634,6 +649,10 @@ class MainVerifiedProjectImports(VerifiedProjectImports):
 
     def __enter__(self):
         super().__enter__()
+        self._entry_module = sys.modules.get("__main__")
+        filename = getattr(self._entry_module, "__file__", None)
+        path = Path(filename).absolute() if filename else None
+        self._entry_source = path if path == Path(__file__).absolute() and self.owner(path) is not None else None
         self._audit_active = True
         sys.addaudithook(self._audit_exec)
         return self

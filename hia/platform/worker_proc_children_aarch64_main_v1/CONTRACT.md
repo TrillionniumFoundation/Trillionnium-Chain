@@ -1,0 +1,13 @@
+# Main-successor AArch64 Worker child consumer
+
+This namespace requires the actual current root and ten explicit historical Git roots. Added predecessor_root / --predecessor-root is fixed at 059d803645cc4d5c5c185d654ce031dcdb662e48, tree 487a13061c8cecfd96cdad5b86c4937c5debf906. The old combined source contract executes only in that genuine predecessor. The new main history verifies the exact corpus maintenance and loader-path transition.
+
+The complete roster has 346 inputs, including the complete genuine K task-directory closure, the new x64 main consumer and the finite TaskLock owner transition. The transition identity remains UNFROZEN in this candidate. Exact integer permissions, all seven previous combined ARM files and original 54 S inputs remain. Products are excluded. Only current build.rs selects build_worker_proc_children_aarch64_main.rs. Original S five selector pins and the child_ids/four-ownership-function guard remain unchanged. The new current caller must first match the whole genuine K file. Exactly one K-to-J cfg split and the three original J-to-b542 edits are inverted, with both whole prior-file identities checked, before the unchanged S scan and ownership guard runs.
+
+The original complete two-member AArch64 archive and public ABI remain. The two worker_proc_children_aarch64_combined_direct output paths continue, using the explicit trnm-worker-proc-children-aarch64-main-direct-v1 manifest header. Python and Rust bind the same fixed transition, full source/mode roster and three finite caller identities. The loader checks the actual whole transition file, including both co-mutated transition-plus-manifest refusals.
+
+Public verify_existing strictly verifies current Git sources/outputs. It can read ARM products on x64 without claiming ARM execution. Production remains actual Linux AArch64 with all original six callable methods and full ELF evidence. Actual HEAD/path/physical and historical receipts remain external; stable comparison retains the history module's narrow verified cache-locator projection.
+
+Ordinary retains default/child all-targets tests, strict Clippy, original 16 adapter and two conversion methods, full Cargo ELF linkage, 26 loader cases and seven profile refusals. Original S25 executes in true S. New source controls retain the twenty-two earlier data cases, add two real K inverse refusals, and keep the separate actual eleven-root admission. Original Cargo2400/source600/loader60 budgets remain. Other profiles, self-host compiler, whole chain and activation remain false.
+
+This external draft is UNFROZEN pending the new transition's actual whole-file identity. It is not installed and asserts no current Git, native or ordinary qualification.
