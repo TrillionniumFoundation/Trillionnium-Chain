@@ -1,0 +1,126 @@
+{
+  "base_commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "branch": "fix/chain-evaluation-partition-isolation-20261229-b949",
+  "index_tree": "ad4d97cc7e0f16953f307f45ca6b58acd1be22c6",
+  "checks": {
+    "staged_preflight": {
+      "command": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--staged"
+      ],
+      "exit_code": 0,
+      "output": "{\"result\": \"PASS\", \"mode\": \"--staged\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-evaluation-partition-isolation-20261229-b949\", \"remote_policy_mutated\": false}\n"
+    },
+    "cached_diff_check": {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit_code": 2,
+      "output": "qualification/trajectory-useful-learning/evaluation-partition-isolation-20261229/evaluation-partition-overlap.patch:25: trailing whitespace.\n+ \nqualification/trajectory-useful-learning/evaluation-partition-isolation-20261229/partition-overlap-before-tests.txt:6: trailing whitespace.\n+test_rehashed_calibration_overlap_rejects_partial_and_complete_reuse (test_evaluation_bundle.FrozenEvaluationTests.test_rehashed_calibration_overlap_rejects_partial_and_complete_reuse) ... \n"
+    },
+    "working_diff_check": {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  },
+  "staged_files": [
+    {
+      "path": "formal/pon-nakamoto-v1/evaluation_bundle.py",
+      "bytes": 16027,
+      "sha256": "a76f8c47f56c8c6cda5f799a9c0582d46331a72706adfeddb0451413dbf45f1c",
+      "git_blob": "4c25783ee4f3da07c7d95270accfe0bcca7ebe78"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/test_evaluation_bundle.py",
+      "bytes": 24042,
+      "sha256": "9752414dbe6bab828e1665b38bf99c0023c356c344b6db8d5630712d5bcb9ecb",
+      "git_blob": "14f8be57975cac49afd22f8a024743ef5d139511"
+    },
+    {
+      "path": "qualification/trajectory-useful-learning/evaluation-partition-isolation-20261229/README.md",
+      "bytes": 7256,
+      "sha256": "80c5c368d903aa7e058765b1ed240e598bd36149138b3cc4cc73dec1349b2495",
+      "git_blob": "b8fe82888d9c5afebef4a7cc2547ab2089606ec3"
+    },
+    {
+      "path": "qualification/trajectory-useful-learning/evaluation-partition-isolation-20261229/evaluation-partition-overlap.patch",
+      "bytes": 4357,
+      "sha256": "16dab50e0b5190cba715a15b870b27c51e075813d7a0a7cef985e1932fbf30ac",
+      "git_blob": "1e830dc3465b2b58a2a5b13cbe3cd1ca098bdf70"
+    },
+    {
+      "path": "qualification/trajectory-useful-learning/evaluation-partition-isolation-20261229/local-checks.json",
+      "bytes": 804,
+      "sha256": "7a3115e1652bb6a02bea37d9cc55ac7b1d01f45684be9e98cd8a5220b786ac8d",
+      "git_blob": "b214e621299d8218754d08e176c3e280e6f3dc1e"
+    },
+    {
+      "path": "qualification/trajectory-useful-learning/evaluation-partition-isolation-20261229/partition-overlap-after-tests.txt",
+      "bytes": 27644,
+      "sha256": "af7a9b28f3c426f1d5b10fce6d2a2b17ae4805f934bd181c8b2263f10de0f806",
+      "git_blob": "ed78852b1e0a1475d4285edf8e87423208076311"
+    },
+    {
+      "path": "qualification/trajectory-useful-learning/evaluation-partition-isolation-20261229/partition-overlap-after.json",
+      "bytes": 924,
+      "sha256": "e4961330bd451a27a8b7c80d8d4e38896bef6cf1373a6a952c7d5a3272614864",
+      "git_blob": "7be58e1e529575bfc897e5221e709fdc5f79d1a7"
+    },
+    {
+      "path": "qualification/trajectory-useful-learning/evaluation-partition-isolation-20261229/partition-overlap-before-tests.txt",
+      "bytes": 4848,
+      "sha256": "0f8883a61836efa96c014fbca00ed80619df9e8130b353ce0f3205ad62cc112a",
+      "git_blob": "424389838a91db37305e91cf5094b81eca913c44"
+    },
+    {
+      "path": "qualification/trajectory-useful-learning/evaluation-partition-isolation-20261229/partition-overlap-before.json",
+      "bytes": 1428,
+      "sha256": "9d58c1597773961880a61447f8c8492392c22686a2eb50327b9e86a72d91f213",
+      "git_blob": "f30e7e9a78fd0913a27c0a337b92a10da60cc3fe"
+    },
+    {
+      "path": "qualification/trajectory-useful-learning/evaluation-partition-isolation-20261229/probe_partition_overlap.py",
+      "bytes": 3619,
+      "sha256": "716aa62d118309b7ed874713784fa44b7bd7ee53f057b023e5dc2162a05dc6bd",
+      "git_blob": "6d9670349d410c3d8a3b03db66eb9fe19a3eca1f"
+    }
+  ],
+  "unchanged_guards": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
+    },
+    {
+      "path": "PROJECT_BOUNDARY.json",
+      "sha256": "3ba7894e49ab212718bcf4876affc0db931fa33a0d38d8ba0529c6b164a26ae9"
+    },
+    {
+      "path": "scripts/project-preflight.sh",
+      "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f"
+    },
+    {
+      "path": "scripts/ci/project_boundary.py",
+      "sha256": "5845b10022c1ce625e864c38a9c69ba1982a1d1efad1dc934cc06f3d8dafda47"
+    },
+    {
+      "path": ".githooks/pre-commit",
+      "sha256": "9816f087be13ba192fcc90bb426cf7500c4099e6a8e4fd8a96c618e22af9086f"
+    },
+    {
+      "path": ".githooks/pre-push",
+      "sha256": "0ebd256a11e94e5698dad1d3396c125e701691174ecadd510cced0a04434f0fc"
+    }
+  ],
+  "pre_push_hook_materialized": false,
+  "commit_performed": false,
+  "push_performed": false
+}

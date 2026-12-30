@@ -1,0 +1,57 @@
+{
+  "schema": "evaluation-partition-overlap-diagnostic-v1",
+  "implementation_revision": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "implementation_path": "formal/pon-nakamoto-v1/evaluation_bundle.py",
+  "implementation_sha256": "69468989c22369f812a866fde48ed4c8dd16f15306620a222527d4e645f5699f",
+  "scope": "fabricated-input-validation-only",
+  "observations": [
+    {
+      "field": "id",
+      "overlap_rows": 1,
+      "producer": "PARTITION_OVERLAP",
+      "verifier": "ACCEPTED",
+      "cluster_gate": true,
+      "marginal_value": [
+        "1",
+        "1"
+      ],
+      "public_reward_eligible": false
+    },
+    {
+      "field": "id",
+      "overlap_rows": 24,
+      "producer": "PARTITION_OVERLAP",
+      "verifier": "ACCEPTED",
+      "cluster_gate": true,
+      "marginal_value": [
+        "1",
+        "1"
+      ],
+      "public_reward_eligible": false
+    },
+    {
+      "field": "source_content_sha256",
+      "overlap_rows": 1,
+      "producer": "PARTITION_OVERLAP",
+      "verifier": "ACCEPTED",
+      "cluster_gate": true,
+      "marginal_value": [
+        "1",
+        "1"
+      ],
+      "public_reward_eligible": false
+    },
+    {
+      "field": "source_content_sha256",
+      "overlap_rows": 24,
+      "producer": "PARTITION_OVERLAP",
+      "verifier": "ACCEPTED",
+      "cluster_gate": true,
+      "marginal_value": [
+        "1",
+        "1"
+      ],
+      "public_reward_eligible": false
+    }
+  ]
+}

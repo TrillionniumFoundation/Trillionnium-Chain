@@ -1,0 +1,33 @@
+{
+  "schema": "evaluation-partition-overlap-diagnostic-v1",
+  "implementation_revision": "worktree",
+  "implementation_path": "formal/pon-nakamoto-v1/evaluation_bundle.py",
+  "implementation_sha256": "a76f8c47f56c8c6cda5f799a9c0582d46331a72706adfeddb0451413dbf45f1c",
+  "scope": "fabricated-input-validation-only",
+  "observations": [
+    {
+      "field": "id",
+      "overlap_rows": 1,
+      "producer": "PARTITION_OVERLAP",
+      "verifier": "PARTITION_OVERLAP"
+    },
+    {
+      "field": "id",
+      "overlap_rows": 24,
+      "producer": "PARTITION_OVERLAP",
+      "verifier": "PARTITION_OVERLAP"
+    },
+    {
+      "field": "source_content_sha256",
+      "overlap_rows": 1,
+      "producer": "PARTITION_OVERLAP",
+      "verifier": "PARTITION_OVERLAP"
+    },
+    {
+      "field": "source_content_sha256",
+      "overlap_rows": 24,
+      "producer": "PARTITION_OVERLAP",
+      "verifier": "PARTITION_OVERLAP"
+    }
+  ]
+}

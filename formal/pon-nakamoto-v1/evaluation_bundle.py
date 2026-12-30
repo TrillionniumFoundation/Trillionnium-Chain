@@ -211,6 +211,12 @@ def evaluate_bundle(raw, expected_digest, rows, partition, *, calibration_rows, 
     bundle = verify_bundle(raw, expected_digest, expected_parent=expected_parent)
     require(partition not in {'train', 'calibration'} and partition in bundle['partitions'], 'EVALUATION_PARTITION')
     require(partition_manifest(rows) == bundle['partitions'][partition], 'EVALUATION_TASKS')
+    require(partition_manifest(calibration_rows) == bundle['partitions']['calibration'], 'CALIBRATION_TASKS')
+    # A caller may supply a validly bound bundle without using freeze_bundle.
+    # Distinct manifest roots do not rule out partial task/content overlap.
+    for field in ('id', 'source_content_sha256'):
+        require(not {row[field] for row in rows}.intersection(row[field] for row in calibration_rows),
+                'PARTITION_OVERLAP')
     verify_calibration(bundle,calibration_rows)
     predicted = predict_rows(bundle['candidate'], rows)
     controls = {name: predict_rows(model, rows) for name, model in bundle['controls'].items()}

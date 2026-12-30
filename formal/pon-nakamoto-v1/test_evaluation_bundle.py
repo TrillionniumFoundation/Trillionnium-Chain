@@ -123,6 +123,42 @@ class FrozenEvaluationTests(unittest.TestCase):
         self.partitions['evaluation'][0]['id']=self.partitions['train'][0]['id']
         with self.assertRaisesRegex(ValueError,'PARTITION_OVERLAP'):self.freeze()
 
+    def test_rehashed_calibration_overlap_rejects_partial_and_complete_reuse(self):
+        for field in ('id', 'source_content_sha256'):
+            for count in (1, len(self.partitions['evaluation'])):
+                with self.subTest(field=field, count=count):
+                    data = copy.deepcopy(self.partitions['evaluation'])
+                    for index in range(count):
+                        data[index][field] = self.partitions['calibration'][index][field]
+                    bundle = json.loads(self.raw)
+                    bundle['partitions']['evaluation'] = partition_manifest(data)
+                    raw = canonical(bundle)
+                    # A matching externally pinned bundle digest cannot replace
+                    # verification of the two supplied partitions' disjointness.
+                    with self.assertRaisesRegex(ValueError, 'PARTITION_OVERLAP'):
+                        self.evaluate(raw, H('evaluation-bundle-v3', raw).hex(), data)
+
+    def test_partial_content_overlap_rejects_before_model_inference(self):
+        data = copy.deepcopy(self.partitions['evaluation'])
+        data[0]['source_content_sha256'] = self.partitions['calibration'][0]['source_content_sha256']
+        bundle = json.loads(self.raw)
+        bundle['partitions']['evaluation'] = partition_manifest(data)
+        raw = canonical(bundle)
+        with patch('evaluation_bundle.infer') as run:
+            with self.assertRaisesRegex(ValueError, 'PARTITION_OVERLAP'):
+                self.evaluate(raw, H('evaluation-bundle-v3', raw).hex(), data)
+            run.assert_not_called()
+
+    def test_matching_labels_and_features_do_not_imply_partition_overlap(self):
+        calibration = self.partitions['calibration']
+        evaluation = self.partitions['evaluation']
+        self.assertEqual([r['x'] for r in calibration], [r['x'] for r in evaluation])
+        self.assertEqual([r['label'] for r in calibration], [r['label'] for r in evaluation])
+        self.assertFalse({r['id'] for r in calibration} & {r['id'] for r in evaluation})
+        self.assertFalse({r['source_content_sha256'] for r in calibration} &
+                         {r['source_content_sha256'] for r in evaluation})
+        self.assertTrue(self.evaluate()['primary']['cluster_gate'])
+
     def test_duplicate_task_and_content_within_partition_reject(self):
         for field,code in [('id','DUPLICATE_TASK'),('source_content_sha256','DUPLICATE_CONTENT')]:
             data=copy.deepcopy(self.partitions['evaluation']);data[1][field]=data[0][field]

@@ -1,0 +1,25 @@
+{
+  "project_preflight_dev": {
+    "command": [
+      "bash",
+      "scripts/project-preflight.sh",
+      "--dev"
+    ],
+    "exit_code": 0,
+    "output": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-evaluation-partition-isolation-20261229-b949\", \"remote_policy_mutated\": false}\n"
+  },
+  "diff_check": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  "base_commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "branch": "fix/chain-evaluation-partition-isolation-20261229-b949",
+  "source_delta_sha256": "16dab50e0b5190cba715a15b870b27c51e075813d7a0a7cef985e1932fbf30ac",
+  "source_delta_bytes": 4357,
+  "scope": "component-review-source-and-tests-only"
+}
