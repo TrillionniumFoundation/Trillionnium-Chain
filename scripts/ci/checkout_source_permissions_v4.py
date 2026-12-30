@@ -15,7 +15,7 @@ import subprocess
 import sys
 import time
 
-MANIFEST_SHA256 = "UNFROZEN"
+MANIFEST_SHA256 = "5bb8ff5088106f883580961664b231c4d1c1c80f157cb8e1bce1029e21474433"
 BASE_COMMIT = "bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48"
 BASE_TREE = "7dcbaee45bb3e432ceb4c96816874d952a24fba4"
 MANIFEST_NAME = "checkout-source-modes-v4.json"
