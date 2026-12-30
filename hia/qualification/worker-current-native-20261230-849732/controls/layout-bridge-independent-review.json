@@ -1,0 +1,49 @@
+{
+  "after": {
+    "bytes": 76533,
+    "sha256": "ea6abdd8aeef2e48401ed66d1f174dd3799b0c628f30caa3f0340f5403285025"
+  },
+  "all_function_count_including_nested": 44,
+  "all_other_31_top_level_definitions_byte_identical": true,
+  "all_other_43_functions_including_nested_byte_identical": true,
+  "all_source_names_retained": true,
+  "before": {
+    "bytes": 76457,
+    "sha256": "23350dcaf78c6dc143133393d0380f2658814acdbd83f153f31dbed99cc970d7"
+  },
+  "candidate_transport_mode": "0644",
+  "canonical_original_nested_modes_preserved": true,
+  "complete_actual_source_identity_and_mode_loop_preserved": true,
+  "expected_installed_mode": "0644",
+  "fresh18_and9_still_required": true,
+  "independent_native_execution": false,
+  "native_qualification_claimed": false,
+  "observed_root_identity": {
+    "bytes": 76457,
+    "mode": "0644",
+    "sha256": "23350dcaf78c6dc143133393d0380f2658814acdbd83f153f31dbed99cc970d7"
+  },
+  "observed_root_installed": false,
+  "only_changed_function": "verify_existing",
+  "owner_actual_control_receipt": {
+    "bytes": 3138,
+    "sha256": "0b785130a77da62afa2b4bd6d4bb7169bcba3fad20672f6377f1b741ef8d2196"
+  },
+  "owner_reported_negative_controls": 36,
+  "owner_reported_positive_controls": 9,
+  "prior_inspection_failure": {
+    "job": "1a2c6af4d92-49c7-215e6",
+    "reason": "Inspector counted only top-level functions but compared to 32 top-level definitions including one class; no source gate executed or changed"
+  },
+  "reviewed_path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+  "root_modified": false,
+  "schema": "trnm.worker-arm-source-pin-independent-static-review.v1",
+  "source_interval_unchanged": true,
+  "source_pin_and_source_row_unchanged": true,
+  "status": "PASS_EXACT_SINGLE_ARGUMENT_LAYOUT_REPAIR_REVIEW",
+  "top_level_class_count": 1,
+  "top_level_definition_count": 32,
+  "top_level_function_count": 31,
+  "typed_binding_and_original_source_map_identity_preserved": true,
+  "whole_file_inverse_restores_exact_prior_bytes": true
+}

@@ -20,6 +20,7 @@ PREFIX = "hia/platform/node_integrated_source_v3/"
 SELF = PREFIX + "publish.py"
 ADDITIONAL = (
     SELF, PREFIX + "README.md", "hia/tests/test_node_integrated_publication_v3.py",
+    "hia/tools/run_executor_original_ci.py",
     "hia/platform/node_current_snapshot_v1/qualification_controller.py",
     "hia/platform/node_current_snapshot_v1/README.md",
     "hia/tests/test_node_current_snapshot_qualification.py",

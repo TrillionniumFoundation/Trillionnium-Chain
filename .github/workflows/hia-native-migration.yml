@@ -3521,7 +3521,7 @@ jobs:
       - name: Compare all scheduler strategies with the original Rust implementation
         run: |
           set -euo pipefail
-          python3 -B hia/tools/qualify_executor_original.py --repository "$GITHUB_WORKSPACE/chain" --output "$RUNNER_TEMP/hia-observations/executor-original.json" --work-dir "$RUNNER_TEMP/executor-original-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 -B hia/tools/run_executor_original_ci.py
       - name: Verify candidate sources remained unchanged
         if: always()
         run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA"

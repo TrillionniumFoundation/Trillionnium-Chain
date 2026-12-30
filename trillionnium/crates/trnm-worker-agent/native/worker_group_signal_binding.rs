@@ -1,17 +1,17 @@
 // Generated from the source-bound owned Worker group signal build.
 pub const ARCHIVE_BYTES: u64 = 9614;
 pub const ARCHIVE_SHA256: &str = "212824d7ccb44fff824d5a6c62d29e1a7bbf9fe1437baa658729157cc44e2337";
-pub const MANIFEST_BYTES: u64 = 17729;
+pub const MANIFEST_BYTES: u64 = 18234;
 pub const MANIFEST_SHA256: &str =
-    "13303ea380347752568b8369f9a4490edd6af57cd922f540df4f077e409e5d8b";
+    "a969888af3f315de9ac8458968a9a7ea21461d4d842d873f62b0f38029494700";
 pub const HEX_BYTES: u64 = 19229;
 pub const HEX_SHA256: &str = "9b1ab5d01ac2fb2f88581243174b91801836e0209f8ece7e50a107f39434948e";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     (
         "hia/components.json",
-        1100655,
+        1101333,
         420,
-        "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b",
+        "ddd5d3e0dcaaa4743c1dec364e146ca36011694e1d85fef43af0d59e0599ff4e",
     ),
     (
         "hia/platform/worker_group_signal_v1/CONTRACT.md",

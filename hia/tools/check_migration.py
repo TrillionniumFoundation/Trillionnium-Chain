@@ -185,6 +185,19 @@ _WORKER_PROC_CHILDREN_TEST_WITNESSES = {
 }
 
 
+
+# Exact ordinary Oracle ID callers. These four retained Rust/build paths are
+# caller witnesses only and never gain native-source or crate-wide authority.
+_ORACLE_ID_TEST_WITNESSES = {
+    "oracle/id-callable-v1": frozenset({
+        "trillionnium/crates/trnm-oracle/Cargo.toml",
+        "trillionnium/crates/trnm-oracle/build.rs",
+        "trillionnium/crates/trnm-oracle/src/id_hia.rs",
+        "trillionnium/crates/trnm-oracle/src/lib.rs",
+    }),
+}
+
+
 _MEMPOOL_DURABLE_CALLERS = frozenset({
     "trillionnium/crates/trnm-mempool/Cargo.toml",
     "trillionnium/crates/trnm-mempool/build.rs",
@@ -213,7 +226,7 @@ def external_test_witnesses(records):
     present = {row["id"] for row in records}
     authorities = {**_NODE_TEST_WITNESSES, **_WORKER_PROCESS_IO_TEST_WITNESSES,
                    **_MEMPOOL_DURABLE_TEST_WITNESSES, **_WORKER_PROC_IDENTITY_TEST_WITNESSES,
-                   **_WORKER_PROC_CHILDREN_TEST_WITNESSES}
+                   **_WORKER_PROC_CHILDREN_TEST_WITNESSES, **_ORACLE_ID_TEST_WITNESSES}
     expected = {(owner, path) for owner, paths in authorities.items()
                 if owner in present for path in paths}
     observed = set()

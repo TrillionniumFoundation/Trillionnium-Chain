@@ -1,0 +1,77 @@
+{
+  "actual_evidence": "/home/qian-qi/trnm-worker-collection-849732-20261230-r1/evidence/real-115-r3",
+  "actual_original_bodies": 115,
+  "base_commit": "ef8b3d4c758e222b0cc156601f94078e5a90ef65",
+  "files": [
+    {
+      "after": {
+        "bytes": 16225,
+        "mode": 420,
+        "sha256": "7040219fedaf4453e847ff9837d06d7af994a852dbae95d5be25ef7768b8f501"
+      },
+      "before": null,
+      "candidate_path": "/home/qian-qi/trnm-worker-collection-849732-20261230-r1/evidence/static-review-r1/files/hia/tests/test_worker_historical_collection.py",
+      "path": "hia/tests/test_worker_historical_collection.py"
+    },
+    {
+      "after": {
+        "bytes": 6573,
+        "mode": 420,
+        "sha256": "4e8759e3de00e75324de06939dfd282c1f48bf16b80cf0f0be1d6fb0eb52dc86"
+      },
+      "before": null,
+      "candidate_path": "/home/qian-qi/trnm-worker-collection-849732-20261230-r1/evidence/static-review-r1/files/hia/tests/worker_audit_arm_source_view_v1.py",
+      "path": "hia/tests/worker_audit_arm_source_view_v1.py"
+    },
+    {
+      "after": {
+        "bytes": 40426,
+        "mode": 420,
+        "sha256": "758be975c614738cddaca5d88e63ab24096f3c7ffb76d21492eff438472dedac"
+      },
+      "before": {
+        "bytes": 17862,
+        "sha256": "1c343f419ace584a21c84e802cde17f1bfd0d5fc50e064126832ab676316cb5a"
+      },
+      "candidate_path": "/home/qian-qi/trnm-worker-collection-849732-20261230-r1/evidence/static-review-r1/files/hia/tests/worker_audit_verified_fourteenth_parent.py",
+      "path": "hia/tests/worker_audit_verified_fourteenth_parent.py"
+    },
+    {
+      "after": {
+        "bytes": 38822,
+        "mode": 420,
+        "sha256": "8de19e6968a501c544a4d509c92bc70e7165586b2b7df0096718c40c5bb8623b"
+      },
+      "before": {
+        "bytes": 37057,
+        "sha256": "ce0c8cb532ebda926fc4f83b1d5209c627adcac595ec738140f962bbdb5ec6ee"
+      },
+      "candidate_path": "/home/qian-qi/trnm-worker-collection-849732-20261230-r1/evidence/static-review-r1/files/hia/tools/component_partition.py",
+      "path": "hia/tools/component_partition.py"
+    },
+    {
+      "after": {
+        "bytes": 16788,
+        "mode": 420,
+        "sha256": "1ac8bf745b26966a295f0cb63bf05f151399d24888ef4c63b87d0e4d4d6d8349"
+      },
+      "before": {
+        "bytes": 16153,
+        "sha256": "a1fa03ae5c8ec6c7e06ec35542bb5aa21a4858ad05fae7f583bc1835e2e582b4"
+      },
+      "candidate_path": "/home/qian-qi/trnm-worker-collection-849732-20261230-r1/evidence/static-review-r1/files/hia/tools/worker_suite.py",
+      "path": "hia/tools/worker_suite.py"
+    }
+  ],
+  "historical_git_hydration": "/home/qian-qi/trnm-worker-collection-849732-20261230-r1/evidence/leaf-parent-object-hydration-r1/github-hydration-result.json",
+  "new_control_tests": 12,
+  "original_method_budget_seconds_per_family": 240,
+  "patch": {
+    "bytes": 68037,
+    "sha256": "901c7365492c016042278f2550dbde7fc41343a9edf452eed69e6d687c132464"
+  },
+  "root_test_component_partition_changed": false,
+  "schema": "trnm.worker-historical-collection-static-review.v1",
+  "source_root": "/home/qian-qi/trnm-worker-collection-849732-20261230-r1/source",
+  "status": "REAL_115_AND_12_NEGATIVE_CONTROLS_PASS_REGRESSION_PENDING"
+}

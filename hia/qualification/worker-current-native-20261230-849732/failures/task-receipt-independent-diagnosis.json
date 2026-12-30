@@ -1,0 +1,134 @@
+{
+  "actual_receipt_differences_after_output_projection": [
+    {
+      "current": 11283,
+      "old": 11278,
+      "path": "/bounded_reference/receipt/bytes"
+    },
+    {
+      "current": "46040ff2a560d0626c8a7440d80b740256b98ccd04b94e65b868314fbd388116",
+      "old": "03c1645e18584129e0cc3df033161b5989b04f186800bfcb6cbafcb37ac420d9",
+      "path": "/bounded_reference/receipt/sha256"
+    },
+    {
+      "current": "ddd5d3e0dcaaa4743c1dec364e146ca36011694e1d85fef43af0d59e0599ff4e",
+      "old": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b",
+      "path": "/chain_migration/inputs/1/sha256"
+    }
+  ],
+  "bounded_reference_differences": [
+    {
+      "current": "ddd5d3e0dcaaa4743c1dec364e146ca36011694e1d85fef43af0d59e0599ff4e",
+      "old": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b",
+      "path": "/chain_migration/inputs/1/sha256"
+    }
+  ],
+  "compiler_source_map_identities": {
+    "current": {
+      "bytes": 5052,
+      "sha256": "383be6e6b3f01c4ee87a41c9f12412883af66cb8644ee586dd33ef2f21d41e29"
+    },
+    "old": {
+      "bytes": 5052,
+      "sha256": "383be6e6b3f01c4ee87a41c9f12412883af66cb8644ee586dd33ef2f21d41e29"
+    }
+  },
+  "copy_view_failure_retained": "copy-current-retry.stderr.raw",
+  "core_canonical_identities": {
+    "current": {
+      "bytes": 69806,
+      "sha256": "47d23758ab3daa772dd07fbf65b7870f80a4b8caabe868b0b45139aae234eccb"
+    },
+    "old": {
+      "bytes": 69806,
+      "sha256": "47d23758ab3daa772dd07fbf65b7870f80a4b8caabe868b0b45139aae234eccb"
+    }
+  },
+  "current_exec_view_capture_before_after_equal": true,
+  "expected_original_body_sha256": "f96097bb36e599a41f858932b3c9ded78e618533bcb95465e5a56d634825137f",
+  "files": {
+    "current": {
+      "bounded-program.o": {
+        "bytes": 33832,
+        "exists": true,
+        "mode": "0644",
+        "sha256": "0e65b3f3c2c3003af16f08efdc4b1d55b26a843eb92adc74ff96a3f1217d0298"
+      },
+      "bounded-receipt.json": {
+        "bytes": 11283,
+        "exists": true,
+        "mode": "0644",
+        "sha256": "46040ff2a560d0626c8a7440d80b740256b98ccd04b94e65b868314fbd388116"
+      },
+      "core.json": {
+        "bytes": 234386,
+        "exists": true,
+        "mode": "0644",
+        "sha256": "d1a20888eebaa5e4187701d6cb83c1b9b881e6bba16b3cf346c964c6cef49d26"
+      },
+      "program.o": {
+        "bytes": 33856,
+        "exists": true,
+        "mode": "0644",
+        "sha256": "591c5b039a3968f7b79d72d33cdfb1aeccdbabb5487a23b4a599f15cad47d346"
+      },
+      "receipt.json": {
+        "bytes": 34972,
+        "exists": true,
+        "mode": "0644",
+        "sha256": "51e6d701f768d53be5297cad946b5c8d72e96296e749666f9f2a0242620fad58"
+      }
+    },
+    "old": {
+      "bounded-program.o": {
+        "bytes": 33832,
+        "exists": true,
+        "mode": "0644",
+        "sha256": "0e65b3f3c2c3003af16f08efdc4b1d55b26a843eb92adc74ff96a3f1217d0298"
+      },
+      "bounded-receipt.json": {
+        "bytes": 11278,
+        "exists": true,
+        "mode": "0644",
+        "sha256": "03c1645e18584129e0cc3df033161b5989b04f186800bfcb6cbafcb37ac420d9"
+      },
+      "core.json": {
+        "bytes": 234386,
+        "exists": true,
+        "mode": "0644",
+        "sha256": "d1a20888eebaa5e4187701d6cb83c1b9b881e6bba16b3cf346c964c6cef49d26"
+      },
+      "program.o": {
+        "bytes": 33856,
+        "exists": true,
+        "mode": "0644",
+        "sha256": "591c5b039a3968f7b79d72d33cdfb1aeccdbabb5487a23b4a599f15cad47d346"
+      },
+      "receipt.json": {
+        "bytes": 34967,
+        "exists": true,
+        "mode": "0644",
+        "sha256": "9036cff4528e7cb7a6ef1d0f8f493c6b2dd25c98e2aa0acea8bc108a43ba538f"
+      }
+    }
+  },
+  "normalized_reference_identities": {
+    "current": {
+      "bytes": 9895,
+      "sha256": "4ab531af69b8fa61012b1423698ab654f9260fb9c414c30ce35638c8f4986129"
+    },
+    "old": {
+      "bytes": 9895,
+      "sha256": "f96097bb36e599a41f858932b3c9ded78e618533bcb95465e5a56d634825137f"
+    }
+  },
+  "object_core_identities_equal": {
+    "bounded-program.o": true,
+    "core.json": true,
+    "program.o": true
+  },
+  "old_gate_modified": false,
+  "original_production_files_modified": false,
+  "schema": "trnm.worker-task-owner-independent-reference-body-audit.v1",
+  "status": "COMPLETE_READ_ONLY_FIELD_COMPARISON"
+}

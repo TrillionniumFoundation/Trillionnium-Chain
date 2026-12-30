@@ -1,0 +1,66 @@
+{
+  "schema": "trnm.executor-original-ci-history-admission.v1",
+  "status": "PASS_PINNED_ACTION_IMPLEMENTATION_AND_ACTUAL_CI_FETCH_OBSERVED",
+  "action": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+  "implementation_sources": [
+    {
+      "path": "action.yml",
+      "git_blob": "24e73e5a12126edc2adb9e5cd1bf245ce85bde56",
+      "url": "https://github.com/actions/checkout/blob/11d5960a326750d5838078e36cf38b85af677262/action.yml"
+    },
+    {
+      "path": "src/input-helper.ts",
+      "git_blob": "2ded955533070ad5a1cd5fd4b3f29e0b15e13833",
+      "url": "https://github.com/actions/checkout/blob/11d5960a326750d5838078e36cf38b85af677262/src/input-helper.ts"
+    },
+    {
+      "path": "src/git-source-provider.ts",
+      "git_blob": "2d3513897655e0ea2eb4efc2b2c9d6132a69549f",
+      "url": "https://github.com/actions/checkout/blob/11d5960a326750d5838078e36cf38b85af677262/src/git-source-provider.ts"
+    },
+    {
+      "path": "src/git-command-manager.ts",
+      "git_blob": "9c789ac803e4d3b99463037d0ada654b79d8b863",
+      "url": "https://github.com/actions/checkout/blob/11d5960a326750d5838078e36cf38b85af677262/src/git-command-manager.ts"
+    },
+    {
+      "path": "src/ref-helper.ts",
+      "git_blob": "925be86614ded8ed4057bbbed4b3d15170f6e445",
+      "url": "https://github.com/actions/checkout/blob/11d5960a326750d5838078e36cf38b85af677262/src/ref-helper.ts"
+    },
+    {
+      "path": "dist/index.js",
+      "git_blob": "17a1749fafa5ad50ee5376ad39fe19386c37f5a3",
+      "url": "https://github.com/actions/checkout/blob/11d5960a326750d5838078e36cf38b85af677262/dist/index.js"
+    }
+  ],
+  "action_runtime": "dist/index.js",
+  "runtime_git_blob": "17a1749fafa5ad50ee5376ad39fe19386c37f5a3",
+  "chain_checkout": {
+    "fetch_depth": 0,
+    "filter_input": false,
+    "sparse_checkout_input": false,
+    "actual_fetch": "2026-12-29T11:19:57.5769115Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*",
+    "initial_repository": "empty Git repository at chain/.git",
+    "actual_git_version": "2.56.1",
+    "actual_checked_out_head": "ef8b3d4c758e222b0cc156601f94078e5a90ef65"
+  },
+  "independent_hepta_checkout": {
+    "fetch_depth": 1,
+    "sparse_checkout": true,
+    "filter": "blob:none",
+    "applies_to_chain": false
+  },
+  "actual_observation": {
+    "run_id": 52501090690,
+    "job_id": 162438545095,
+    "job_name": "native-executor",
+    "conclusion": "failure",
+    "failure": "original source pin differs: trillionnium/crates/trnm-types/src/lib.rs",
+    "native_calls": 0
+  },
+  "required_historical_reference": "1309b9fd38d95090447a0e9c5f0dd7b52b52ac87",
+  "reference_is_verified_ancestor_of_ef8": true,
+  "extra_fetch_required_by_current_chain_checkout": false,
+  "new_candidate_github_ci_has_not_run": true
+}

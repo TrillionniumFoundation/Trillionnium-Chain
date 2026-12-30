@@ -1,0 +1,48 @@
+{
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "/home/qian-qi/trnm-worker-collection-849732-20261230-r1/evidence/run-root-115-r1.py"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1050,
+        "sha256": "485ee5f9d432f48cb57d00a00e83a25794e638737cd9756efb31bb8e98284c51"
+      },
+      "wall_seconds": 26.4443072629947
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "hia.tests.test_component_partition",
+        "hia.tests.test_sha256_word_evidence",
+        "-v"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "bytes": 16633,
+        "sha256": "b9c42d1b5fdcd9442ec498787e0c10e267f1f20be6bea311e42908295894f761"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 137.3917903160036
+    }
+  ],
+  "new_negative_controls": 12,
+  "original_full_controls": 84,
+  "original_historical_methods": 115,
+  "source_count": 8259,
+  "source_unchanged": true,
+  "status": "PASS_ROOT_CURRENT_115_PLUS_12_AND_ORIGINAL_FULL_84"
+}

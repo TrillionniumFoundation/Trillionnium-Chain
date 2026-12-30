@@ -1,0 +1,639 @@
+{
+  "cargo": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--path-format=absolute",
+        "--git-common-dir"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.0019616810022853315,
+      "name": "original-git-common-directory",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 51,
+        "sha256": "bfa5b80c0e0b46664c1b2114a8e142ace727804aa05a5b66d6a7eaa208695a94"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "init",
+        "--bare",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/git-cache.git"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.004094422998605296,
+      "name": "init-private-historical-cache",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 586,
+        "sha256": "3e70934f1909b0f5a846d62237fcc1509d733b9fb0321187024723dfc67176d3"
+      },
+      "stdout": {
+        "bytes": 133,
+        "sha256": "4b7bbae3ac11ee9d598937912193cfb584277a96fd653d9657768e630229edae"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/git-cache.git",
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.005076469999039546,
+      "name": "import-d8a0c307ce78b0a1ae1269bfbb820c38fe96b70f",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "b89ad450edf7ebda91e23e68da93cbd1a681b9cd8d2d492b418d46a9f169cefa"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/git-cache.git",
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.0035398850013734773,
+      "name": "import-a9aef9689af378bd115a54c25a076941ef2cbb96",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "4be48d7f6587c9fa0d3b8c0953351b2a6181749e97c2ba1fe6319f224930f581"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/git-cache.git",
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.003665641008410603,
+      "name": "import-8ee65dfb2133e23ffcd5efe78992f3dc54e76ef0",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "ccad37122297e4a2122e097f881273c4aec76d89c4896bd2806a009e49f6a79e"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/git-cache.git",
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.0022217069927137345,
+      "name": "import-ad86ae9b98eec114cf0f8efe00ac53d0f5a955e2",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "c3075c991923aa0b2f4560e28a5e841e37dff542fd6d27903ab60ca12f81d957"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/git-cache.git",
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.0025762509903870523,
+      "name": "import-a2dd80371a81b99576626518aeb474c9a329965f",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "213b1769a885b32586a1ae5732296563b67363d8ab25220f230e128c3ee168a9"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/git-cache.git",
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.001356528009637259,
+      "name": "import-8e84c28cbd55b4eb33cc4eefa5fb19f1a7f173fd",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "2089c4f44f8b26b182deae1f5f20fba6b79fff8a39ef5391b63e94058f07e8f1"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/git-cache.git",
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.0025628559960750863,
+      "name": "import-205da7a68b0768bd2781e68cbf8915f4c52831d0",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "c2ba2b61e3f97c5232e60507e8edaa25c68e639a78e2f94abe35fe31758c4394"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/git-cache.git",
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.0016643240087432787,
+      "name": "import-f6ab82df6a69b8e4f1ec58335d5d016fb37d38a8",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "04ba1084076d863359503b58ee875cd07bb88b80b60c69496d004489acbce9f2"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/git-cache.git",
+        "hash-object",
+        "-w",
+        "--stdin"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.002523382005165331,
+      "name": "import-140b9af87ebf85d3e05e525c638dc9c65b965a5e",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "6c4f736941ecb38c1c042b5b222e4a62b39a8cb1a9d2f2cb97bb5b15d184b033"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/git-cache.git",
+        "worktree",
+        "add",
+        "--detach",
+        "--no-checkout",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/full-workspace",
+        "1309b9fd38d95090447a0e9c5f0dd7b52b52ac87"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.0030181679903762415,
+      "name": "full-workspace-worktree",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 45,
+        "sha256": "4a7e4acdee0c4f880b1c1d5e23ed81185afd3ecdb46f6777798e593036ce504c"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/full-workspace",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.0012068880023434758,
+      "name": "full-workspace-sparse",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/full-workspace",
+        "checkout",
+        "--detach",
+        "1309b9fd38d95090447a0e9c5f0dd7b52b52ac87"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.2241148970060749,
+      "name": "full-workspace-checkout",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 351,
+        "sha256": "7cb3ba93ac594117ce5a548a1eac98f5b285ad1710044c4758f9345b3ee1177a"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/full-workspace",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.0014037469954928383,
+      "name": "full-workspace-head",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "e0821b4c1d136cfeecfc8f27f121f8f26b35e22d90d6b95b956c10b3184c20e6"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/git-cache.git",
+        "worktree",
+        "add",
+        "--detach",
+        "--no-checkout",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/sparse-reference",
+        "1309b9fd38d95090447a0e9c5f0dd7b52b52ac87"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.0038243669987423345,
+      "name": "sparse-reference-worktree",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 45,
+        "sha256": "4a7e4acdee0c4f880b1c1d5e23ed81185afd3ecdb46f6777798e593036ce504c"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/sparse-reference",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.008457768009975553,
+      "name": "sparse-reference-sparse",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/sparse-reference",
+        "checkout",
+        "--detach",
+        "1309b9fd38d95090447a0e9c5f0dd7b52b52ac87"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.13985913699434604,
+      "name": "sparse-reference-checkout",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 351,
+        "sha256": "7cb3ba93ac594117ce5a548a1eac98f5b285ad1710044c4758f9345b3ee1177a"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/sparse-reference",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.0013569290022132918,
+      "name": "sparse-reference-head",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "e0821b4c1d136cfeecfc8f27f121f8f26b35e22d90d6b95b956c10b3184c20e6"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--format-version",
+        "1",
+        "--no-deps",
+        "--manifest-path",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/full-workspace/trillionnium/Cargo.toml"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.03689449600642547,
+      "name": "full-workspace-metadata",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 224347,
+        "sha256": "584704dcde2c24dbb76373c30d19eb95a7a78d5559b2d8f8999842d07414ca6b"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/full-workspace",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.08643412700621411,
+      "name": "full-workspace-clean",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--format-version",
+        "1",
+        "--no-deps",
+        "--manifest-path",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/sparse-reference/trillionnium/Cargo.toml"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.011051993002183735,
+      "name": "sparse-reference-metadata",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 225567,
+        "sha256": "e1d3bc5b0f1d9d79dfe7010a24ca831435c4913fc4c9bb13a73afcd751e52913"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/sparse-reference",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+      "elapsed_seconds": 0.05197190199396573,
+      "name": "sparse-reference-clean",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "identical_normalized_full_workspace_metadata": {
+    "bytes": 279839,
+    "sha256": "23eb6c261c71ffb7f2c6211cacdcd89bf21a1ea36c514021e668cc040dea1035"
+  },
+  "imported_actual_github_objects": {
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 2357,
+      "git_blob": "140b9af87ebf85d3e05e525c638dc9c65b965a5e",
+      "sha256": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012"
+    },
+    "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
+      "bytes": 488769,
+      "git_blob": "d8a0c307ce78b0a1ae1269bfbb820c38fe96b70f",
+      "sha256": "5c38045bcdbf310c854bea79e50532504b06e301020fe7abfa162d4fcf89c2fa"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs": {
+      "bytes": 221433,
+      "git_blob": "a9aef9689af378bd115a54c25a076941ef2cbb96",
+      "sha256": "b04d1c8a2812fb17f8fd7b58c42cd3c430c42babd6889ac89f5d558cd7d07f2f"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 758,
+      "git_blob": "8ee65dfb2133e23ffcd5efe78992f3dc54e76ef0",
+      "sha256": "7ae2f252b134f6721284a1d93fd735652ce34b0285c87a0f72486740238394c8"
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "bytes": 1381,
+      "git_blob": "ad86ae9b98eec114cf0f8efe00ac53d0f5a955e2",
+      "sha256": "23d227560551cbbd45b3a5736fb8d56441475a5eac44ac0d7fdcb55dab88fddd"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/flush_submission.rs": {
+      "bytes": 23980,
+      "git_blob": "a2dd80371a81b99576626518aeb474c9a329965f",
+      "sha256": "c5e7051f654e5b838c41302c17fbaf56df69602d6dd6cf1d8b865f6daffd5884"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml": {
+      "bytes": 208,
+      "git_blob": "8e84c28cbd55b4eb33cc4eefa5fb19f1a7f173fd",
+      "sha256": "a95f3667a9d0db43221c535cd990ef2d237802c037e7b27154a2dfdc3f68cd32"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/build.rs": {
+      "bytes": 7985,
+      "git_blob": "205da7a68b0768bd2781e68cbf8915f4c52831d0",
+      "sha256": "a8bef9399be326d4847ee0ef21c2ede657d06b47a587de3ecb7cb26ca8e66b33"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs": {
+      "bytes": 4138,
+      "git_blob": "f6ab82df6a69b8e4f1ec58335d5d016fb37d38a8",
+      "sha256": "8754084b94e2aefdc04dc728633e4aae1cc57a0d0668444cd87ac97fea6de97e"
+    }
+  },
+  "metadata_packages": 28,
+  "metadata_workspace_members": 28,
+  "native_qualifier_executed": false,
+  "original_source_pins": {
+    "trillionnium/Cargo.lock": {
+      "bytes": 42397,
+      "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2280,
+      "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
+    },
+    "trillionnium/crates/trnm-executor/Cargo.toml": {
+      "bytes": 184,
+      "sha256": "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3"
+    },
+    "trillionnium/crates/trnm-executor/src/lib.rs": {
+      "bytes": 260802,
+      "sha256": "d5cf48dfe4daa00bd739b39bd3dbbc2148f6bddf171eb0e356b0f1df434db5f4"
+    },
+    "trillionnium/crates/trnm-types/Cargo.toml": {
+      "bytes": 254,
+      "sha256": "a1575bd0372e63bdc5f733a8754ec2ec03caf288d43a74f7383e7953c9657538"
+    },
+    "trillionnium/crates/trnm-types/src/lib.rs": {
+      "bytes": 71420,
+      "sha256": "ab9e48f0e70c44e714394b0455d1d12c5a52f280a4a51f1490525400d2b793d4"
+    }
+  },
+  "production_root_modified": false,
+  "reference": "1309b9fd38d95090447a0e9c5f0dd7b52b52ac87",
+  "schema": "trnm.executor-original-sparse-reference-preparation.v1",
+  "status": "PASS_ACTUAL_SPARSE_REFERENCE_AND_CARGO_METADATA",
+  "views": {
+    "full-workspace": {
+      "head": "1309b9fd38d95090447a0e9c5f0dd7b52b52ac87",
+      "materialized_bytes": 29073830,
+      "materialized_file_count": 1710,
+      "path": "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/full-workspace",
+      "patterns": [
+        "/trillionnium/"
+      ]
+    },
+    "sparse-reference": {
+      "head": "1309b9fd38d95090447a0e9c5f0dd7b52b52ac87",
+      "materialized_bytes": 7288090,
+      "materialized_file_count": 599,
+      "path": "/home/qian-qi/trnm-executor-original-pin-audit-849732-r1/reference-preparation-r4/sparse-reference",
+      "patterns": [
+        "/trillionnium/Cargo.toml",
+        "/trillionnium/Cargo.lock",
+        "/trillionnium/crates/*/Cargo.toml",
+        "/trillionnium/crates/*/README.md",
+        "/trillionnium/crates/*/build.rs",
+        "/trillionnium/crates/*/src/lib.rs",
+        "/trillionnium/crates/*/src/main.rs",
+        "/trillionnium/crates/*/src/bin/*.rs",
+        "/trillionnium/crates/*/src/bin/*/main.rs",
+        "/trillionnium/crates/*/tests/*.rs",
+        "/trillionnium/crates/*/tests/*/main.rs",
+        "/trillionnium/crates/*/examples/*.rs",
+        "/trillionnium/crates/*/examples/*/main.rs",
+        "/trillionnium/crates/*/benches/*.rs",
+        "/trillionnium/crates/*/benches/*/main.rs",
+        "/trillionnium/crates/trnm-executor/",
+        "/trillionnium/crates/trnm-types/"
+      ]
+    }
+  }
+}

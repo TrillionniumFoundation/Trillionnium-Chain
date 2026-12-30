@@ -1,0 +1,31 @@
+{
+  "archive": {
+    "bytes": 28828491,
+    "mode": 420,
+    "path": "/home/qian-qi/trnm-executor-original-evidence-849732-r1/executor-original-evidence.tar.gz",
+    "sha256": "11ca1369cffbc460505377bd4b5b74050f6cefe87e49fbe9ce9dc8764e7fa99f"
+  },
+  "archive_members": 3392,
+  "binary_archive_copied_into_repository": false,
+  "host": "rog",
+  "manifest": {
+    "bytes": 1395863,
+    "mode": 420,
+    "path": "/home/qian-qi/trnm-executor-original-evidence-849732-r1/manifest.json",
+    "sha256": "8ee021c979fb003f3d255068ae2502921fd1f8e0a2d936377709cde8bf739bc4"
+  },
+  "schema": "trnm.executor-original-complete-external-archive.v1",
+  "seal": {
+    "bytes": 1004,
+    "mode": 420,
+    "path": "/home/qian-qi/trnm-executor-original-evidence-849732-r1/seal.json",
+    "sha256": "2708d4eb412f5ef9dedf05b5e7e1b02bf3a3f938f00e7ee87df1cb118cf73d23"
+  },
+  "summary": {
+    "bytes": 3226,
+    "mode": 420,
+    "path": "/home/qian-qi/trnm-executor-original-evidence-849732-r1/summary.json",
+    "sha256": "4be03c29cbc68fef66161459c14644568e30661b19d873aaa28a5dbd974da1a1"
+  },
+  "uncompressed_member_bytes": 152405205
+}

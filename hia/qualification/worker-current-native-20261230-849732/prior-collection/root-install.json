@@ -1,0 +1,108 @@
+{
+  "index_unchanged": true,
+  "installed": [
+    {
+      "bytes": 16225,
+      "mode": 420,
+      "nlink": 1,
+      "path": "hia/tests/test_worker_historical_collection.py",
+      "sha256": "7040219fedaf4453e847ff9837d06d7af994a852dbae95d5be25ef7768b8f501"
+    },
+    {
+      "bytes": 6573,
+      "mode": 420,
+      "nlink": 1,
+      "path": "hia/tests/worker_audit_arm_source_view_v1.py",
+      "sha256": "4e8759e3de00e75324de06939dfd282c1f48bf16b80cf0f0be1d6fb0eb52dc86"
+    },
+    {
+      "bytes": 40426,
+      "mode": 420,
+      "nlink": 1,
+      "path": "hia/tests/worker_audit_verified_fourteenth_parent.py",
+      "sha256": "758be975c614738cddaca5d88e63ab24096f3c7ffb76d21492eff438472dedac"
+    },
+    {
+      "bytes": 38822,
+      "mode": 420,
+      "nlink": 1,
+      "path": "hia/tools/component_partition.py",
+      "sha256": "8de19e6968a501c544a4d509c92bc70e7165586b2b7df0096718c40c5bb8623b"
+    },
+    {
+      "bytes": 16788,
+      "mode": 420,
+      "nlink": 1,
+      "path": "hia/tools/worker_suite.py",
+      "sha256": "1ac8bf745b26966a295f0cb63bf05f151399d24888ef4c63b87d0e4d4d6d8349"
+    }
+  ],
+  "objects": [
+    {
+      "already_present": false,
+      "bytes": 79720,
+      "oid": "3afbdb98eb999dd430f7595d77754bb03734248c",
+      "path": "trillionnium/crates/trnm-worker-agent/src/main.rs",
+      "sha256": "b29b64f8cbc42fa5b163c02989d0c7f8c7bf264d34d55ffd82b2df69852fe4ef"
+    },
+    {
+      "already_present": false,
+      "bytes": 6051,
+      "oid": "a6bbc3dc36e9176e152225e06c2c5dc33d85c210",
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs",
+      "sha256": "ecbd6844186225c8cc757d16e1e7dc0db8f2a75dc7915c46ec572c3a5c2db9cd"
+    }
+  ],
+  "outside_five_paths_unchanged": true,
+  "preflight_after": {
+    "returncode": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 163,
+      "sha256": "c9e64f0f366a419b2cde6e6bdf7df2f7ff8f1ac5048952c0f8c50f9e5b9c4f10"
+    }
+  },
+  "preflight_before": {
+    "returncode": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 163,
+      "sha256": "c9e64f0f366a419b2cde6e6bdf7df2f7ff8f1ac5048952c0f8c50f9e5b9c4f10"
+    }
+  },
+  "protected_partition_test_unchanged": true,
+  "stage_and_flags_unchanged": true,
+  "state": {
+    "flags": {
+      "bytes": 6264297,
+      "sha256": "9685a9ca70b7c846da0913914325eec8c74741fe7e899cddbf76f97c467cf93d"
+    },
+    "head": {
+      "bytes": 41,
+      "sha256": "7218b0b9ed91e425a0dcc2ef76abf0ca031bf6c0aa85387b126eff33940bb50e"
+    },
+    "index": {
+      "bytes": 10333500,
+      "sha256": "f8b07ee958582dbbc52d8426ed913668999957a2ded1c158730bf5786ba8317a"
+    },
+    "outside-status": {
+      "bytes": 2822,
+      "sha256": "901d3cd238ad4a01cf9f619d73aaad05c6b100bf362e1596ae4d5e57462cc51a"
+    },
+    "protected-partition-test": {
+      "bytes": 240203,
+      "sha256": "8be8ded0ab162a46a55b4720ee85ac54947962d3779086d7e1ed101d95fbae46"
+    },
+    "stage": {
+      "bytes": 9265641,
+      "sha256": "bf55fb20be2a66ed813c899cc7cb0e66245cda6bbf0c29ef4398d5d42385a4a2"
+    }
+  },
+  "status": "PASS_FIVE_REVIEWED_FILES_INSTALLED"
+}

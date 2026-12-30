@@ -1,0 +1,874 @@
+{
+  "arm_additions": {
+    "ack": [
+      "hia/platform/oracle_id_callable_v1/entry.hepta",
+      "hia/platform/worker_decisions_aarch64_v2/source_history.json",
+      "hia/platform/worker_group_signal_v1/static_build.py",
+      "hia/platform/worker_ingress_flush_update/authoring/generate_update.py",
+      "hia/platform/worker_ingress_flush_update/contract.py",
+      "hia/platform/worker_ingress_flush_update/static_build.py",
+      "hia/platform/worker_journal_read_framing/static_build.py",
+      "hia/platform/worker_pidfd_v1/static_build.py",
+      "hia/platform/worker_pipe_borrowed_v1/static_build.py",
+      "hia/platform/worker_profiles_dual_arch_v1/source_roster.json",
+      "hia/platform/worker_profiles_successor_v5/clock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/clock_preflight_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_ack_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_append_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_lock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_log_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_read_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/task_lock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v6/ack_append.py",
+      "hia/platform/worker_profiles_successor_v6/blank_record_producer.py",
+      "hia/platform/worker_profiles_successor_v6/build.py",
+      "hia/platform/worker_profiles_successor_v6/byte_extent_producer.py",
+      "hia/platform/worker_profiles_successor_v6/clock_producer.py",
+      "hia/platform/worker_profiles_successor_v6/common.py",
+      "hia/platform/worker_profiles_successor_v6/derive.py",
+      "hia/platform/worker_profiles_successor_v6/ingress_flush_update.py",
+      "hia/platform/worker_profiles_successor_v6/line_break_producer.py",
+      "hia/platform/worker_profiles_successor_v6/log_append.py",
+      "hia/platform/worker_profiles_successor_v6/rebind.py",
+      "hia/platform/worker_profiles_successor_v6/record_capacity_producer.py",
+      "hia/platform/worker_profiles_successor_v6/shell_producer.py",
+      "hia/platform/worker_profiles_successor_v6/task_lock.py",
+      "hia/platform/worker_registry_current_v1/CONTRACT.md",
+      "hia/platform/worker_registry_current_v1/arm_collector.py",
+      "hia/platform/worker_registry_current_v1/arm_decisions.py",
+      "hia/platform/worker_registry_current_v1/arm_history.py",
+      "hia/platform/worker_registry_current_v1/collector.py",
+      "hia/platform/worker_registry_current_v1/derive.py",
+      "hia/platform/worker_registry_current_v1/dual_arch.py",
+      "hia/platform/worker_registry_current_v1/source-transition.json",
+      "hia/platform/worker_registry_current_v1/source_history.py",
+      "hia/platform/worker_registry_current_v1/task-receipt-fixture-v1.json",
+      "hia/platform/worker_registry_current_v1/task.py",
+      "hia/platform/worker_registry_current_v1/task_binding.py",
+      "hia/platform/worker_registry_current_v1/task_static_build.py",
+      "hia/platform/worker_task_lock/authoring/generate_emitter.py",
+      "hia/platform/worker_task_lock/authoring/generate_path.py",
+      "hia/platform/worker_task_lock/contract.py",
+      "hia/platform/worker_waitid_v1/static_build.py",
+      "hia/src/control_plane/core.hepta",
+      "hia/src/oracle/values.hepta",
+      "hia/tests/test_worker_registry_current_source_history.py",
+      "hia/tests/worker_audit_arm_source_view_v1.py",
+      "hia/tests/worker_audit_verified_fourteenth_parent.py",
+      "hia/tools/generate_worker_automatic_submission_replay.py"
+    ],
+    "clock": [
+      "hia/platform/oracle_id_callable_v1/entry.hepta",
+      "hia/platform/worker_decisions_aarch64_v2/source_history.json",
+      "hia/platform/worker_group_signal_v1/static_build.py",
+      "hia/platform/worker_ingress_flush_update/authoring/generate_update.py",
+      "hia/platform/worker_ingress_flush_update/contract.py",
+      "hia/platform/worker_ingress_flush_update/static_build.py",
+      "hia/platform/worker_journal_read_framing/static_build.py",
+      "hia/platform/worker_pidfd_v1/static_build.py",
+      "hia/platform/worker_pipe_borrowed_v1/static_build.py",
+      "hia/platform/worker_profiles_dual_arch_v1/source_roster.json",
+      "hia/platform/worker_profiles_successor_v5/clock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/clock_preflight_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_ack_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_append_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_lock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_log_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_read_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/task_lock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v6/ack_append.py",
+      "hia/platform/worker_profiles_successor_v6/blank_record_producer.py",
+      "hia/platform/worker_profiles_successor_v6/build.py",
+      "hia/platform/worker_profiles_successor_v6/byte_extent_producer.py",
+      "hia/platform/worker_profiles_successor_v6/clock_producer.py",
+      "hia/platform/worker_profiles_successor_v6/common.py",
+      "hia/platform/worker_profiles_successor_v6/derive.py",
+      "hia/platform/worker_profiles_successor_v6/ingress_flush_update.py",
+      "hia/platform/worker_profiles_successor_v6/line_break_producer.py",
+      "hia/platform/worker_profiles_successor_v6/log_append.py",
+      "hia/platform/worker_profiles_successor_v6/rebind.py",
+      "hia/platform/worker_profiles_successor_v6/record_capacity_producer.py",
+      "hia/platform/worker_profiles_successor_v6/shell_producer.py",
+      "hia/platform/worker_profiles_successor_v6/task_lock.py",
+      "hia/platform/worker_registry_current_v1/CONTRACT.md",
+      "hia/platform/worker_registry_current_v1/arm_collector.py",
+      "hia/platform/worker_registry_current_v1/arm_decisions.py",
+      "hia/platform/worker_registry_current_v1/arm_history.py",
+      "hia/platform/worker_registry_current_v1/collector.py",
+      "hia/platform/worker_registry_current_v1/derive.py",
+      "hia/platform/worker_registry_current_v1/dual_arch.py",
+      "hia/platform/worker_registry_current_v1/source-transition.json",
+      "hia/platform/worker_registry_current_v1/source_history.py",
+      "hia/platform/worker_registry_current_v1/task-receipt-fixture-v1.json",
+      "hia/platform/worker_registry_current_v1/task.py",
+      "hia/platform/worker_registry_current_v1/task_binding.py",
+      "hia/platform/worker_registry_current_v1/task_static_build.py",
+      "hia/platform/worker_task_lock/authoring/generate_emitter.py",
+      "hia/platform/worker_task_lock/authoring/generate_path.py",
+      "hia/platform/worker_task_lock/contract.py",
+      "hia/platform/worker_waitid_v1/static_build.py",
+      "hia/src/control_plane/core.hepta",
+      "hia/src/oracle/values.hepta",
+      "hia/tests/test_worker_registry_current_source_history.py",
+      "hia/tests/worker_audit_arm_source_view_v1.py",
+      "hia/tests/worker_audit_verified_fourteenth_parent.py",
+      "hia/tools/generate_worker_automatic_submission_replay.py"
+    ],
+    "decisions": [
+      "hia/platform/auth_delta_candidate/bind_prepared_node.py",
+      "hia/platform/auth_delta_candidate/build.py",
+      "hia/platform/auth_delta_candidate/prepare_node.py",
+      "hia/platform/auth_delta_candidate/qualify_signed_h1.py",
+      "hia/platform/auth_delta_candidate/run_signed_h1.py",
+      "hia/platform/auth_delta_candidate/verify_dual_source.py",
+      "hia/platform/oracle_id_callable_v1/entry.hepta",
+      "hia/platform/worker_clock/ordinary_qualify.py",
+      "hia/platform/worker_clock/static_build.py",
+      "hia/platform/worker_decisions/audit_cli.py",
+      "hia/platform/worker_group_signal_v1/static_build.py",
+      "hia/platform/worker_ingress_flush_update/authoring/generate_update.py",
+      "hia/platform/worker_ingress_flush_update/contract.py",
+      "hia/platform/worker_ingress_flush_update/static_build.py",
+      "hia/platform/worker_journal_lock/build.py",
+      "hia/platform/worker_pidfd_v1/static_build.py",
+      "hia/platform/worker_pipe_borrowed_v1/static_build.py",
+      "hia/platform/worker_profiles_dual_arch_v1/source_roster.json",
+      "hia/platform/worker_registry_current_v1/CONTRACT.md",
+      "hia/platform/worker_registry_current_v1/arm_collector.py",
+      "hia/platform/worker_registry_current_v1/arm_decisions.py",
+      "hia/platform/worker_registry_current_v1/arm_history.py",
+      "hia/platform/worker_registry_current_v1/collector.py",
+      "hia/platform/worker_registry_current_v1/derive.py",
+      "hia/platform/worker_registry_current_v1/dual_arch.py",
+      "hia/platform/worker_registry_current_v1/source-transition.json",
+      "hia/platform/worker_registry_current_v1/source_history.py",
+      "hia/platform/worker_registry_current_v1/task-receipt-fixture-v1.json",
+      "hia/platform/worker_registry_current_v1/task.py",
+      "hia/platform/worker_registry_current_v1/task_binding.py",
+      "hia/platform/worker_registry_current_v1/task_static_build.py",
+      "hia/platform/worker_task_lock/authoring/generate_emitter.py",
+      "hia/platform/worker_task_lock/authoring/generate_path.py",
+      "hia/platform/worker_task_lock/build.py",
+      "hia/platform/worker_task_lock/contract.py",
+      "hia/platform/worker_task_lock/static_build.py",
+      "hia/platform/worker_waitid_v1/static_build.py",
+      "hia/tests/check_worker_task_lock_consumer.py",
+      "hia/tests/test_worker_audit_export_transaction.py",
+      "hia/tests/test_worker_audit_markdown_batch.py",
+      "hia/tests/test_worker_registry_current_source_history.py",
+      "hia/tests/worker_ack_flush_original.py",
+      "hia/tests/worker_audit_arm_source_view_v1.py",
+      "hia/tests/worker_terminal_control_original.py",
+      "hia/tools/generate_worker_automatic_submission_replay.py"
+    ],
+    "flush": [
+      "hia/platform/oracle_id_callable_v1/entry.hepta",
+      "hia/platform/worker_decisions_aarch64_v2/source_history.json",
+      "hia/platform/worker_group_signal_v1/static_build.py",
+      "hia/platform/worker_journal_read_framing/static_build.py",
+      "hia/platform/worker_pidfd_v1/static_build.py",
+      "hia/platform/worker_pipe_borrowed_v1/static_build.py",
+      "hia/platform/worker_profiles_dual_arch_v1/source_roster.json",
+      "hia/platform/worker_profiles_successor_v6/ack_append.py",
+      "hia/platform/worker_profiles_successor_v6/blank_record_producer.py",
+      "hia/platform/worker_profiles_successor_v6/build.py",
+      "hia/platform/worker_profiles_successor_v6/byte_extent_producer.py",
+      "hia/platform/worker_profiles_successor_v6/clock_producer.py",
+      "hia/platform/worker_profiles_successor_v6/common.py",
+      "hia/platform/worker_profiles_successor_v6/derive.py",
+      "hia/platform/worker_profiles_successor_v6/ingress_flush_update.py",
+      "hia/platform/worker_profiles_successor_v6/line_break_producer.py",
+      "hia/platform/worker_profiles_successor_v6/log_append.py",
+      "hia/platform/worker_profiles_successor_v6/rebind.py",
+      "hia/platform/worker_profiles_successor_v6/record_capacity_producer.py",
+      "hia/platform/worker_profiles_successor_v6/shell_producer.py",
+      "hia/platform/worker_profiles_successor_v6/task_lock.py",
+      "hia/platform/worker_registry_current_v1/CONTRACT.md",
+      "hia/platform/worker_registry_current_v1/arm_collector.py",
+      "hia/platform/worker_registry_current_v1/arm_decisions.py",
+      "hia/platform/worker_registry_current_v1/arm_history.py",
+      "hia/platform/worker_registry_current_v1/collector.py",
+      "hia/platform/worker_registry_current_v1/derive.py",
+      "hia/platform/worker_registry_current_v1/dual_arch.py",
+      "hia/platform/worker_registry_current_v1/source-transition.json",
+      "hia/platform/worker_registry_current_v1/source_history.py",
+      "hia/platform/worker_registry_current_v1/task-receipt-fixture-v1.json",
+      "hia/platform/worker_registry_current_v1/task.py",
+      "hia/platform/worker_registry_current_v1/task_binding.py",
+      "hia/platform/worker_registry_current_v1/task_static_build.py",
+      "hia/platform/worker_task_lock/authoring/generate_emitter.py",
+      "hia/platform/worker_task_lock/authoring/generate_path.py",
+      "hia/platform/worker_task_lock/contract.py",
+      "hia/platform/worker_waitid_v1/static_build.py",
+      "hia/tests/test_worker_registry_current_source_history.py",
+      "hia/tests/worker_audit_arm_source_view_v1.py",
+      "hia/tools/generate_worker_automatic_submission_replay.py"
+    ],
+    "log": [
+      "hia/platform/oracle_id_callable_v1/entry.hepta",
+      "hia/platform/worker_decisions_aarch64_v2/source_history.json",
+      "hia/platform/worker_group_signal_v1/static_build.py",
+      "hia/platform/worker_ingress_flush_update/authoring/generate_update.py",
+      "hia/platform/worker_ingress_flush_update/contract.py",
+      "hia/platform/worker_ingress_flush_update/static_build.py",
+      "hia/platform/worker_journal_read_framing/static_build.py",
+      "hia/platform/worker_pidfd_v1/static_build.py",
+      "hia/platform/worker_pipe_borrowed_v1/static_build.py",
+      "hia/platform/worker_profiles_dual_arch_v1/source_roster.json",
+      "hia/platform/worker_profiles_successor_v5/clock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/clock_preflight_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_ack_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_append_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_lock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_log_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_read_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/task_lock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v6/ack_append.py",
+      "hia/platform/worker_profiles_successor_v6/blank_record_producer.py",
+      "hia/platform/worker_profiles_successor_v6/build.py",
+      "hia/platform/worker_profiles_successor_v6/byte_extent_producer.py",
+      "hia/platform/worker_profiles_successor_v6/clock_producer.py",
+      "hia/platform/worker_profiles_successor_v6/common.py",
+      "hia/platform/worker_profiles_successor_v6/derive.py",
+      "hia/platform/worker_profiles_successor_v6/ingress_flush_update.py",
+      "hia/platform/worker_profiles_successor_v6/line_break_producer.py",
+      "hia/platform/worker_profiles_successor_v6/log_append.py",
+      "hia/platform/worker_profiles_successor_v6/rebind.py",
+      "hia/platform/worker_profiles_successor_v6/record_capacity_producer.py",
+      "hia/platform/worker_profiles_successor_v6/shell_producer.py",
+      "hia/platform/worker_profiles_successor_v6/task_lock.py",
+      "hia/platform/worker_registry_current_v1/CONTRACT.md",
+      "hia/platform/worker_registry_current_v1/arm_collector.py",
+      "hia/platform/worker_registry_current_v1/arm_decisions.py",
+      "hia/platform/worker_registry_current_v1/arm_history.py",
+      "hia/platform/worker_registry_current_v1/collector.py",
+      "hia/platform/worker_registry_current_v1/derive.py",
+      "hia/platform/worker_registry_current_v1/dual_arch.py",
+      "hia/platform/worker_registry_current_v1/source-transition.json",
+      "hia/platform/worker_registry_current_v1/source_history.py",
+      "hia/platform/worker_registry_current_v1/task-receipt-fixture-v1.json",
+      "hia/platform/worker_registry_current_v1/task.py",
+      "hia/platform/worker_registry_current_v1/task_binding.py",
+      "hia/platform/worker_registry_current_v1/task_static_build.py",
+      "hia/platform/worker_task_lock/authoring/generate_emitter.py",
+      "hia/platform/worker_task_lock/authoring/generate_path.py",
+      "hia/platform/worker_task_lock/contract.py",
+      "hia/platform/worker_waitid_v1/static_build.py",
+      "hia/src/control_plane/core.hepta",
+      "hia/src/oracle/values.hepta",
+      "hia/tests/test_worker_registry_current_source_history.py",
+      "hia/tests/worker_audit_arm_source_view_v1.py",
+      "hia/tests/worker_audit_verified_fourteenth_parent.py",
+      "hia/tools/generate_worker_automatic_submission_replay.py"
+    ],
+    "process": [
+      "hia/platform/oracle_id_callable_v1/entry.hepta",
+      "hia/platform/worker_decisions_aarch64_v2/source_history.json",
+      "hia/platform/worker_ingress_flush_update/authoring/generate_update.py",
+      "hia/platform/worker_ingress_flush_update/contract.py",
+      "hia/platform/worker_ingress_flush_update/static_build.py",
+      "hia/platform/worker_journal_read_framing/static_build.py",
+      "hia/platform/worker_profiles_dual_arch_v1/source_roster.json",
+      "hia/platform/worker_profiles_successor_v5/clock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/clock_preflight_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_ack_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_append_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_lock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_log_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_read_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/task_lock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v6/ack_append.py",
+      "hia/platform/worker_profiles_successor_v6/blank_record_producer.py",
+      "hia/platform/worker_profiles_successor_v6/build.py",
+      "hia/platform/worker_profiles_successor_v6/byte_extent_producer.py",
+      "hia/platform/worker_profiles_successor_v6/clock_producer.py",
+      "hia/platform/worker_profiles_successor_v6/common.py",
+      "hia/platform/worker_profiles_successor_v6/derive.py",
+      "hia/platform/worker_profiles_successor_v6/ingress_flush_update.py",
+      "hia/platform/worker_profiles_successor_v6/line_break_producer.py",
+      "hia/platform/worker_profiles_successor_v6/log_append.py",
+      "hia/platform/worker_profiles_successor_v6/rebind.py",
+      "hia/platform/worker_profiles_successor_v6/record_capacity_producer.py",
+      "hia/platform/worker_profiles_successor_v6/shell_producer.py",
+      "hia/platform/worker_profiles_successor_v6/task_lock.py",
+      "hia/platform/worker_registry_current_v1/CONTRACT.md",
+      "hia/platform/worker_registry_current_v1/arm_collector.py",
+      "hia/platform/worker_registry_current_v1/arm_decisions.py",
+      "hia/platform/worker_registry_current_v1/arm_history.py",
+      "hia/platform/worker_registry_current_v1/collector.py",
+      "hia/platform/worker_registry_current_v1/derive.py",
+      "hia/platform/worker_registry_current_v1/dual_arch.py",
+      "hia/platform/worker_registry_current_v1/source-transition.json",
+      "hia/platform/worker_registry_current_v1/source_history.py",
+      "hia/platform/worker_registry_current_v1/task-receipt-fixture-v1.json",
+      "hia/platform/worker_registry_current_v1/task.py",
+      "hia/platform/worker_registry_current_v1/task_binding.py",
+      "hia/platform/worker_registry_current_v1/task_static_build.py",
+      "hia/platform/worker_task_lock/authoring/generate_emitter.py",
+      "hia/platform/worker_task_lock/authoring/generate_path.py",
+      "hia/platform/worker_task_lock/contract.py",
+      "hia/src/control_plane/core.hepta",
+      "hia/src/oracle/values.hepta",
+      "hia/tests/test_worker_registry_current_source_history.py",
+      "hia/tests/worker_audit_arm_source_view_v1.py",
+      "hia/tests/worker_audit_verified_fourteenth_parent.py",
+      "hia/tools/generate_worker_automatic_submission_replay.py"
+    ],
+    "shell_leaf": [
+      "hia/platform/oracle_id_callable_v1/entry.hepta",
+      "hia/platform/worker_decisions_aarch64_v2/source_history.json",
+      "hia/platform/worker_group_signal_v1/static_build.py",
+      "hia/platform/worker_ingress_flush_update/authoring/generate_update.py",
+      "hia/platform/worker_ingress_flush_update/contract.py",
+      "hia/platform/worker_ingress_flush_update/static_build.py",
+      "hia/platform/worker_journal_read_framing/static_build.py",
+      "hia/platform/worker_pidfd_v1/static_build.py",
+      "hia/platform/worker_pipe_borrowed_v1/static_build.py",
+      "hia/platform/worker_profiles_dual_arch_v1/source_roster.json",
+      "hia/platform/worker_profiles_successor_v5/clock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/clock_preflight_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_ack_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_append_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_lock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_log_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_read_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/task_lock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v6/ack_append.py",
+      "hia/platform/worker_profiles_successor_v6/blank_record_producer.py",
+      "hia/platform/worker_profiles_successor_v6/build.py",
+      "hia/platform/worker_profiles_successor_v6/byte_extent_producer.py",
+      "hia/platform/worker_profiles_successor_v6/clock_producer.py",
+      "hia/platform/worker_profiles_successor_v6/common.py",
+      "hia/platform/worker_profiles_successor_v6/derive.py",
+      "hia/platform/worker_profiles_successor_v6/ingress_flush_update.py",
+      "hia/platform/worker_profiles_successor_v6/line_break_producer.py",
+      "hia/platform/worker_profiles_successor_v6/log_append.py",
+      "hia/platform/worker_profiles_successor_v6/rebind.py",
+      "hia/platform/worker_profiles_successor_v6/record_capacity_producer.py",
+      "hia/platform/worker_profiles_successor_v6/shell_producer.py",
+      "hia/platform/worker_profiles_successor_v6/task_lock.py",
+      "hia/platform/worker_registry_current_v1/CONTRACT.md",
+      "hia/platform/worker_registry_current_v1/arm_collector.py",
+      "hia/platform/worker_registry_current_v1/arm_decisions.py",
+      "hia/platform/worker_registry_current_v1/arm_history.py",
+      "hia/platform/worker_registry_current_v1/collector.py",
+      "hia/platform/worker_registry_current_v1/derive.py",
+      "hia/platform/worker_registry_current_v1/dual_arch.py",
+      "hia/platform/worker_registry_current_v1/source-transition.json",
+      "hia/platform/worker_registry_current_v1/source_history.py",
+      "hia/platform/worker_registry_current_v1/task-receipt-fixture-v1.json",
+      "hia/platform/worker_registry_current_v1/task.py",
+      "hia/platform/worker_registry_current_v1/task_binding.py",
+      "hia/platform/worker_registry_current_v1/task_static_build.py",
+      "hia/platform/worker_task_lock/authoring/generate_emitter.py",
+      "hia/platform/worker_task_lock/authoring/generate_path.py",
+      "hia/platform/worker_task_lock/contract.py",
+      "hia/platform/worker_waitid_v1/static_build.py",
+      "hia/src/control_plane/core.hepta",
+      "hia/src/oracle/values.hepta",
+      "hia/tests/test_worker_registry_current_source_history.py",
+      "hia/tests/worker_audit_arm_source_view_v1.py",
+      "hia/tests/worker_audit_verified_fourteenth_parent.py",
+      "hia/tools/generate_worker_automatic_submission_replay.py"
+    ],
+    "snapshot": [
+      "hia/platform/oracle_id_callable_v1/entry.hepta",
+      "hia/platform/worker_decisions_aarch64_v2/source_history.json",
+      "hia/platform/worker_group_signal_v1/static_build.py",
+      "hia/platform/worker_ingress_flush_update/authoring/generate_update.py",
+      "hia/platform/worker_ingress_flush_update/contract.py",
+      "hia/platform/worker_ingress_flush_update/static_build.py",
+      "hia/platform/worker_journal_read_framing/static_build.py",
+      "hia/platform/worker_pidfd_v1/static_build.py",
+      "hia/platform/worker_pipe_borrowed_v1/static_build.py",
+      "hia/platform/worker_profiles_dual_arch_v1/source_roster.json",
+      "hia/platform/worker_profiles_successor_v5/clock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/clock_preflight_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_ack_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_append_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_lock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_log_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_read_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/task_lock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v6/ack_append.py",
+      "hia/platform/worker_profiles_successor_v6/blank_record_producer.py",
+      "hia/platform/worker_profiles_successor_v6/build.py",
+      "hia/platform/worker_profiles_successor_v6/byte_extent_producer.py",
+      "hia/platform/worker_profiles_successor_v6/clock_producer.py",
+      "hia/platform/worker_profiles_successor_v6/common.py",
+      "hia/platform/worker_profiles_successor_v6/derive.py",
+      "hia/platform/worker_profiles_successor_v6/ingress_flush_update.py",
+      "hia/platform/worker_profiles_successor_v6/line_break_producer.py",
+      "hia/platform/worker_profiles_successor_v6/log_append.py",
+      "hia/platform/worker_profiles_successor_v6/rebind.py",
+      "hia/platform/worker_profiles_successor_v6/record_capacity_producer.py",
+      "hia/platform/worker_profiles_successor_v6/shell_producer.py",
+      "hia/platform/worker_profiles_successor_v6/task_lock.py",
+      "hia/platform/worker_registry_current_v1/CONTRACT.md",
+      "hia/platform/worker_registry_current_v1/arm_collector.py",
+      "hia/platform/worker_registry_current_v1/arm_decisions.py",
+      "hia/platform/worker_registry_current_v1/arm_history.py",
+      "hia/platform/worker_registry_current_v1/collector.py",
+      "hia/platform/worker_registry_current_v1/derive.py",
+      "hia/platform/worker_registry_current_v1/dual_arch.py",
+      "hia/platform/worker_registry_current_v1/source-transition.json",
+      "hia/platform/worker_registry_current_v1/source_history.py",
+      "hia/platform/worker_registry_current_v1/task-receipt-fixture-v1.json",
+      "hia/platform/worker_registry_current_v1/task.py",
+      "hia/platform/worker_registry_current_v1/task_binding.py",
+      "hia/platform/worker_registry_current_v1/task_static_build.py",
+      "hia/platform/worker_task_lock/authoring/generate_emitter.py",
+      "hia/platform/worker_task_lock/authoring/generate_path.py",
+      "hia/platform/worker_task_lock/contract.py",
+      "hia/platform/worker_waitid_v1/static_build.py",
+      "hia/src/control_plane/core.hepta",
+      "hia/src/oracle/values.hepta",
+      "hia/tests/test_worker_registry_current_source_history.py",
+      "hia/tests/worker_audit_arm_source_view_v1.py",
+      "hia/tests/worker_audit_verified_fourteenth_parent.py",
+      "hia/tools/generate_worker_automatic_submission_replay.py"
+    ],
+    "task": [
+      "hia/platform/oracle_id_callable_v1/entry.hepta",
+      "hia/platform/worker_decisions_aarch64_v2/source_history.json",
+      "hia/platform/worker_group_signal_v1/static_build.py",
+      "hia/platform/worker_ingress_flush_update/authoring/generate_update.py",
+      "hia/platform/worker_ingress_flush_update/contract.py",
+      "hia/platform/worker_ingress_flush_update/static_build.py",
+      "hia/platform/worker_journal_read_framing/static_build.py",
+      "hia/platform/worker_pidfd_v1/static_build.py",
+      "hia/platform/worker_pipe_borrowed_v1/static_build.py",
+      "hia/platform/worker_profiles_dual_arch_v1/source_roster.json",
+      "hia/platform/worker_profiles_successor_v5/clock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/clock_preflight_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_ack_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_append_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_lock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_log_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/journal_read_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v5/task_lock_owner_v2.py",
+      "hia/platform/worker_profiles_successor_v6/ack_append.py",
+      "hia/platform/worker_profiles_successor_v6/blank_record_producer.py",
+      "hia/platform/worker_profiles_successor_v6/build.py",
+      "hia/platform/worker_profiles_successor_v6/byte_extent_producer.py",
+      "hia/platform/worker_profiles_successor_v6/clock_producer.py",
+      "hia/platform/worker_profiles_successor_v6/common.py",
+      "hia/platform/worker_profiles_successor_v6/derive.py",
+      "hia/platform/worker_profiles_successor_v6/ingress_flush_update.py",
+      "hia/platform/worker_profiles_successor_v6/line_break_producer.py",
+      "hia/platform/worker_profiles_successor_v6/log_append.py",
+      "hia/platform/worker_profiles_successor_v6/rebind.py",
+      "hia/platform/worker_profiles_successor_v6/record_capacity_producer.py",
+      "hia/platform/worker_profiles_successor_v6/shell_producer.py",
+      "hia/platform/worker_profiles_successor_v6/task_lock.py",
+      "hia/platform/worker_registry_current_v1/CONTRACT.md",
+      "hia/platform/worker_registry_current_v1/arm_collector.py",
+      "hia/platform/worker_registry_current_v1/arm_decisions.py",
+      "hia/platform/worker_registry_current_v1/arm_history.py",
+      "hia/platform/worker_registry_current_v1/collector.py",
+      "hia/platform/worker_registry_current_v1/derive.py",
+      "hia/platform/worker_registry_current_v1/dual_arch.py",
+      "hia/platform/worker_registry_current_v1/source-transition.json",
+      "hia/platform/worker_registry_current_v1/source_history.py",
+      "hia/platform/worker_registry_current_v1/task-receipt-fixture-v1.json",
+      "hia/platform/worker_registry_current_v1/task.py",
+      "hia/platform/worker_registry_current_v1/task_binding.py",
+      "hia/platform/worker_registry_current_v1/task_static_build.py",
+      "hia/platform/worker_task_lock/authoring/generate_emitter.py",
+      "hia/platform/worker_task_lock/authoring/generate_path.py",
+      "hia/platform/worker_task_lock/contract.py",
+      "hia/platform/worker_waitid_v1/static_build.py",
+      "hia/src/control_plane/core.hepta",
+      "hia/src/oracle/values.hepta",
+      "hia/tests/test_worker_registry_current_source_history.py",
+      "hia/tests/worker_audit_arm_source_view_v1.py",
+      "hia/tests/worker_audit_verified_fourteenth_parent.py",
+      "hia/tools/generate_worker_automatic_submission_replay.py"
+    ]
+  },
+  "base_commit": "ef8b3d4c758e222b0cc156601f94078e5a90ef65",
+  "base_tree": "bf32eda9cc5a185c8bc6ba7a595b228594a102cf",
+  "derivations": {
+    "hia/platform/worker_registry_current_v1/arm_collector.py": {
+      "operations": [
+        {
+          "count": 1,
+          "new": "from hia.platform.worker_registry_current_v1 import arm_decisions as decisions\n",
+          "old": "from hia.platform.worker_decisions_aarch64_v2 import static_build as decisions\n"
+        },
+        {
+          "count": 1,
+          "new": "from hia.platform.worker_collector_aarch64_v1 import support as s\n",
+          "old": "from . import support as s\n"
+        },
+        {
+          "count": 1,
+          "new": "from hia.platform.worker_collector_aarch64_v1 import semantic\n",
+          "old": "from . import semantic\n"
+        },
+        {
+          "count": 1,
+          "new": "from hia.platform.worker_collector_aarch64_v1 import matrix as native_matrix\n",
+          "old": "from . import matrix as native_matrix\n"
+        },
+        {
+          "count": 1,
+          "new": "from hia.platform.worker_collector_aarch64_v1 import task_layout\n",
+          "old": "from . import task_layout\n"
+        },
+        {
+          "count": 1,
+          "new": "HERE = \"hia/platform/worker_registry_current_v1/arm_collector.py\"\n",
+          "old": "HERE = \"hia/platform/worker_collector_aarch64_v1/publish.py\"\n"
+        }
+      ],
+      "original": "hia/platform/worker_collector_aarch64_v1/publish.py"
+    },
+    "hia/platform/worker_registry_current_v1/arm_decisions.py": {
+      "operations": [
+        {
+          "count": 1,
+          "new": "from hia.platform.worker_registry_current_v1 import arm_history as source_history\n",
+          "old": "from hia.platform.worker_decisions_aarch64_v2 import source_history\n"
+        }
+      ],
+      "original": "hia/platform/worker_decisions_aarch64_v2/static_build.py"
+    },
+    "hia/platform/worker_registry_current_v1/arm_history.py": {
+      "operations": [
+        {
+          "count": 1,
+          "new": "from hia.platform.worker_clock_aarch64_v1 import static_build as support\nfrom hia.platform.worker_registry_current_v1 import source_history as registry\n",
+          "old": "from hia.platform.worker_clock_aarch64_v1 import static_build as support\n"
+        },
+        {
+          "count": 1,
+          "new": "READER = \"hia/platform/worker_registry_current_v1/arm_history.py\"\n",
+          "old": "READER = HERE + \"source_history.py\"\n"
+        },
+        {
+          "count": 1,
+          "new": "    paths = set(roster) | {CONTRACT, READER} | set(registry.SOURCES)\n",
+          "old": "    paths = set(roster) | {CONTRACT, READER}\n"
+        },
+        {
+          "count": 1,
+          "new": "    paths, imported = registry.python_inputs(root, paths)\n    captured = {name: read(root / name) for name in sorted(paths)}\n    need(all(captured[name][0] == raw for name, raw in imported.items()),\n         \"current registry import source changed during capture\")\n",
+          "old": "    captured = {name: read(root / name) for name in sorted(paths)}\n"
+        },
+        {
+          "count": 1,
+          "new": "    registry_guard = registry.verify_retained(root, captured, value, kind=\"arm\")\n",
+          "old": "    for name, expected in value[\"retained_hia_inputs\"].items():\n        need(identity(captured[name][0]) == expected,\n             \"retained HIA program or reader changed: \" + name)\n"
+        },
+        {
+          "count": 1,
+          "new": "        \"historical_result_is_current_qualification\": False,\n        \"current_registry_binding\": registry.binding({name: identity(raw) for name, (raw, _) in captured.items()}),\n        \"current_registry_actual_original_guard\": registry_guard,\n",
+          "old": "        \"historical_result_is_current_qualification\": False,\n"
+        }
+      ],
+      "original": "hia/platform/worker_decisions_aarch64_v2/source_history.py"
+    },
+    "hia/platform/worker_registry_current_v1/collector.py": {
+      "operations": [
+        {
+          "count": 1,
+          "new": "The finite registry successor retains all fourteen original native emissions.\n",
+          "old": "The unchanged dual-architecture publisher owns all fourteen old emissions.\n"
+        },
+        {
+          "count": 1,
+          "new": "from hia.platform.worker_registry_current_v1 import dual_arch as retained\n",
+          "old": "from hia.platform.worker_profiles_dual_arch_v1 import rebind as retained\n"
+        }
+      ],
+      "original": "hia/platform/worker_collector_source_v1/publish.py"
+    },
+    "hia/platform/worker_registry_current_v1/dual_arch.py": {
+      "operations": [
+        {
+          "count": 1,
+          "new": "from hia.platform.worker_clock_aarch64_v1 import static_build as io\nfrom hia.platform.worker_registry_current_v1 import source_history as registry\n",
+          "old": "from hia.platform.worker_clock_aarch64_v1 import static_build as io\n"
+        },
+        {
+          "count": 1,
+          "new": "    names.update(registry.SOURCES)\n    names, imported = python_inputs(names)\n",
+          "old": "    names, imported = python_inputs(names)\n"
+        },
+        {
+          "count": 1,
+          "new": "    value[\"registry_current_source_proof\"] = registry.verify_retained(\n        ROOT, captured, retained, kind=\"x64\")\n",
+          "old": "    for name, expected in retained[\"retained_hia_inputs\"].items():\n        need(name in captured and identity(captured[name][0]) == expected,\n             \"unchanged retained HIA reader or program required: \" + name)\n"
+        },
+        {
+          "count": 1,
+          "new": "        contract, captured, previous = inputs()\n        put(output / \"registry-current-source-proof.json\",\n            jb(contract[\"registry_current_source_proof\"]), 0o600)\n",
+          "old": "        contract, captured, previous = inputs()\n"
+        },
+        {
+          "count": 1,
+          "new": "        need(all(read(view / name)[0] == captured[name][0] for name in registry.PATHS),\n             \"native production requires actual current registry and collection bytes\")\n        env = dict(os.environ, PYTHONPATH=str(view), PYTHONDONTWRITEBYTECODE=\"1\", LC_ALL=\"C\",\n",
+          "old": "        env = dict(os.environ, PYTHONPATH=str(view), PYTHONDONTWRITEBYTECODE=\"1\", LC_ALL=\"C\",\n"
+        },
+        {
+          "count": 1,
+          "new": "                \"registry_current_source_binding\": registry.binding(physical),\n                \"inverse_contract\": {\"path\": history.CONTRACT,\n",
+          "old": "                \"inverse_contract\": {\"path\": history.CONTRACT,\n"
+        },
+        {
+          "count": 1,
+          "new": "                      inverse_contract=identity(captured[history.CONTRACT][0]),\n                      registry_current_source_binding=registry.binding(physical),\n                      actual_registry_guard=identity(read(output / \"registry-current-source-proof.json\")[0]),\n                      current_registry_and_collection_native_inputs=True,\n",
+          "old": "                      inverse_contract=identity(captured[history.CONTRACT][0]),\n"
+        }
+      ],
+      "original": "hia/platform/worker_profiles_dual_arch_v1/rebind.py"
+    },
+    "hia/platform/worker_registry_current_v1/task.py": {
+      "operations": [
+        {
+          "count": 1,
+          "new": "from hia.platform.worker_task_lock_aarch64_v1 import borrowed_extents\nfrom . import task_static_build as static_build\nfrom . import task_binding as wide_path_binding\n",
+          "old": "from hia.platform.worker_task_lock_aarch64_v1 import borrowed_extents, static_build, wide_path_binding\n"
+        },
+        {
+          "count": 1,
+          "new": "from hia.platform.worker_collector_aarch64_v1 import support as s\n",
+          "old": "from . import support as s\n"
+        }
+      ],
+      "original": "hia/platform/worker_collector_aarch64_v1/task.py"
+    },
+    "hia/platform/worker_registry_current_v1/task_static_build.py": {
+      "operations": [
+        {
+          "count": 1,
+          "new": "from hia.platform.worker_task_lock_aarch64_v1 import contract\n",
+          "old": "from . import contract\n"
+        },
+        {
+          "count": 1,
+          "new": "from hia.platform.worker_task_lock_aarch64_v1 import elf_binding\n",
+          "old": "from . import elf_binding\n"
+        },
+        {
+          "count": 1,
+          "new": "from hia.platform.worker_task_lock_aarch64_v1 import static_binding\n",
+          "old": "from . import static_binding\n"
+        },
+        {
+          "count": 1,
+          "new": "from . import task_binding as wide_path_binding\n",
+          "old": "from . import wide_path_binding\n"
+        },
+        {
+          "count": 1,
+          "new": "HERE = Path(__file__).resolve().parents[1] / \"worker_task_lock_aarch64_v1\"\n",
+          "old": "HERE = Path(__file__).resolve().parent\n"
+        }
+      ],
+      "original": "hia/platform/worker_task_lock_aarch64_v1/static_build.py"
+    }
+  },
+  "files": {
+    "hia/components.json": {
+      "current": {
+        "bytes": 1101333,
+        "sha256": "ddd5d3e0dcaaa4743c1dec364e146ca36011694e1d85fef43af0d59e0599ff4e"
+      },
+      "hunks": [
+        {
+          "current": "    \"platform/node_init_schema_validation_v1/validate.hepta\": [],\n    \"platform/oracle_id_callable_v1/entry.hepta\": [\n      {\n        \"source\": \"src/oracle/values.hepta\",\n        \"functions\": [\n          \"or_char_size\",\n          \"or_character\",\n          \"or_error_str\",\n          \"or_id\",\n          \"or_normalize\",\n          \"or_space\",\n          \"or_trim_end\",\n          \"or_trim_start\"\n        ]\n      },\n      {\n        \"source\": \"src/control_plane/core.hepta\",\n        \"functions\": [\n          \"cp_copy\",\n          \"cp_equal\",\n          \"cp_get\",\n          \"cp_put\",\n          \"cp_wout\"\n        ]\n      },\n      {\n        \"source\": \"src/codec/json_primitives.hepta\",\n        \"functions\": [\n          \"value_utf8\"\n        ]\n      }\n    ]\n",
+          "current_end": 1101281,
+          "current_start": 1100538,
+          "prior": "    \"platform/node_init_schema_validation_v1/validate.hepta\": []\n",
+          "prior_end": 1100603,
+          "prior_start": 1100538
+        }
+      ],
+      "prior": {
+        "bytes": 1100655,
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      }
+    },
+    "hia/tests/worker_audit_verified_fourteenth_parent.py": {
+      "current": {
+        "bytes": 40426,
+        "sha256": "758be975c614738cddaca5d88e63ab24096f3c7ffb76d21492eff438472dedac"
+      },
+      "hunks": [
+        {
+          "current": "import ast\nfrom contextlib import contextmanager\n",
+          "current_end": 144,
+          "current_start": 95,
+          "prior": "",
+          "prior_end": 95,
+          "prior_start": 95
+        },
+        {
+          "current": "import select\nimport signal\nimport time\n",
+          "current_end": 276,
+          "current_start": 236,
+          "prior": "",
+          "prior_end": 187,
+          "prior_start": 187
+        },
+        {
+          "current": "\n# The same fully verified fixture and nested suites execute in this child.\n# The control pipe grants one original method at a time; it never grants a\n# result.  Result events come only from unittest while the original body runs.\nCHILD = r\"\"\"\nimport ast, hashlib, inspect, json, os, sys, textwrap, traceback, unittest\nevents = os.fdopen(int(sys.argv[2]), \"w\", buffering=1)\ncommands = os.fdopen(int(sys.argv[3]), \"r\")\nrequest = json.loads(open(sys.argv[4], encoding=\"utf-8\").read())\nsequence = 0\ndef emit(event, **fields):\n    global sequence\n    events.write(json.dumps(dict(event=event, sequence=sequence,\n                                 session=request[\"session\"], **fields),\n                            sort_keys=True) + \"\\n\")\n    events.flush()\n    sequence += 1\ndef require(value, message):\n    if not value:\n        raise RuntimeError(message)\ndef flatten(suite):\n    for item in suite:\n        if isinstance(item, unittest.TestSuite):\n            yield from flatten(item)\n        else:\n            require(isinstance(item, unittest.TestCase), \"unexpected historical case\")\n            yield item\ndef body_record(test):\n    method = getattr(type(test), test._testMethodName)\n    node = ast.parse(textwrap.dedent(inspect.getsource(method))).body[0]\n    digest = hashlib.sha256(ast.dump(node, include_attributes=False).encode()).hexdigest()\n    code = method.__code__\n    raw = open(code.co_filename, \"rb\").read()\n    return {\"body_sha256\": digest, \"source_file\": code.co_filename,\n            \"source_file_sha256\": hashlib.sha256(raw).hexdigest(),\n            \"first_line\": code.co_firstlineno,\n            \"class\": type(test).__name__, \"method\": test._testMethodName,\n            \"historical_id\": test.id()}\ntry:\n    loader = unittest.TestLoader()\n    suite = loader.loadTestsFromName(sys.argv[1])\n    require(not loader.errors, \"historical loader errors: \" + repr(loader.errors))\n    cases = list(flatten(suite))\n    expected = request[\"cases\"]\n    require(len(cases) == suite.countTestCases() == len(expected),\n            \"historical collection denominator differs\")\n    bindings = []\n    for test, wanted in zip(cases, expected):\n        actual = body_record(test)\n        require(all(actual[key] == wanted[key] for key in (\"class\", \"method\", \"body_sha256\")),\n                \"original historical method body or order differs: \" + test.id())\n        bindings.append(dict(actual, source_id=wanted[\"source_id\"]))\n    require(len({row[\"historical_id\"] for row in bindings}) == len(bindings),\n            \"duplicate historical method\")\n    by_id = {row[\"historical_id\"]: row for row in bindings}\n    emit(\"ready\", bindings=bindings, pid=os.getpid())\n    class Result(unittest.TextTestResult):\n        def __init__(self, *args, **kwargs):\n            super().__init__(*args, **kwargs)\n            self.passed = []\n            self.started = []\n            self.finished = []\n        def event(self, kind, test, **fields):\n            row = by_id.get(test.id())\n            emit(kind, historical_id=test.id(),\n                 source_id=None if row is None else row[\"source_id\"], **fields)\n        def startTest(self, test):\n            row = by_id.get(test.id())\n            require(row is not None, \"uncollected original test started\")\n            command = commands.readline()\n            require(bool(command), \"historical caller closed before method execution\")\n            command = json.loads(command)\n            require(command == {\"run\": row[\"source_id\"], \"session\": request[\"session\"]},\n                    \"missing, reordered or repeated original method command\")\n            require(len(self.started) < len(bindings)\n                    and test.id() == bindings[len(self.started)][\"historical_id\"],\n                    \"original method execution order differs\")\n            self.started.append(test.id())\n            self.event(\"start\", test)\n            super().startTest(test)\n        def stopTest(self, test):\n            super().stopTest(test)\n            self.finished.append(test.id())\n            self.event(\"stop\", test)\n        def addSuccess(self, test):\n            super().addSuccess(test)\n            self.passed.append(test.id())\n            self.event(\"success\", test)\n        def diagnostic(self, kind, test, err):\n            self.event(kind, test, detail=\"\".join(traceback.format_exception(*err)),\n                       exception_type=err[0].__module__ + \".\" + err[0].__qualname__)\n        def addFailure(self, test, err):\n            super().addFailure(test, err)\n            self.diagnostic(\"failure\", test, err)\n        def addError(self, test, err):\n            super().addError(test, err)\n            self.diagnostic(\"error\", test, err)\n        def addSkip(self, test, reason):\n            super().addSkip(test, reason)\n            self.event(\"skip\", test, reason=reason)\n        def addExpectedFailure(self, test, err):\n            super().addExpectedFailure(test, err)\n            self.diagnostic(\"expected_failure\", test, err)\n        def addUnexpectedSuccess(self, test):\n            super().addUnexpectedSuccess(test)\n            self.event(\"unexpected_success\", test)\n        def addSubTest(self, test, subtest, err):\n            super().addSubTest(test, subtest, err)\n            self.event(\"subtest\", test, subtest_id=subtest.id(),\n                       detail=None if err is None else \"\".join(traceback.format_exception(*err)),\n                       failure=False if err is None else issubclass(err[0], test.failureException),\n                       exception_type=None if err is None else err[0].__module__ + \".\" + err[0].__qualname__)\n    result = unittest.TextTestRunner(verbosity=1, resultclass=Result).run(suite)\n    report = {\"run\": result.testsRun, \"passed\": result.passed,\n              \"started\": result.started, \"finished\": result.finished,\n              \"failures\": len(result.failures), \"errors\": len(result.errors),\n              \"skipped\": len(result.skipped), \"expected_failures\": len(result.expectedFailures),\n              \"unexpected_successes\": len(result.unexpectedSuccesses)}\n    print(json.dumps(report, sort_keys=True), flush=True)\n    emit(\"done\", report=report)\n    sys.exit(0 if result.wasSuccessful() else 1)\nexcept BaseException as error:\n    if not isinstance(error, SystemExit):\n        emit(\"fatal\", detail=traceback.format_exc(),\n             exception_type=type(error).__module__ + \".\" + type(error).__qualname__)\n    raise\n",
+          "current_end": 16587,
+          "current_start": 10176,
+          "prior": "# Separate Python process prevents module/table aliases leaking into current\n# readers. No old module is imported into the active qualification scope.\nCHILD = \"\"\"\nimport json, sys, unittest\nclass Result(unittest.TextTestResult):\n    def __init__(self,*args,**kwargs):\n        super().__init__(*args,**kwargs); self.passed=[]\n    def addSuccess(self,test):\n        super().addSuccess(test); self.passed.append(test.id())\nsuite=unittest.defaultTestLoader.loadTestsFromName(sys.argv[1])\nresult=unittest.TextTestRunner(verbosity=1,resultclass=Result).run(suite)\nprint(json.dumps({\"run\":result.testsRun,\"passed\":result.passed,\n                  \"failures\":len(result.failures),\"errors\":len(result.errors),\n                  \"skipped\":len(result.skipped),\"expected_failures\":len(result.expectedFailures),\n                  \"unexpected_successes\":len(result.unexpectedSuccesses)},sort_keys=True))\nsys.exit(0 if result.wasSuccessful() else 1)\n",
+          "prior_end": 11022,
+          "prior_start": 10087
+        },
+        {
+          "current": "@contextmanager\ndef _leaf_parent_view(root, kind):\n",
+          "current_end": 17463,
+          "current_start": 17412,
+          "prior": "def run_kind(root, kind, *, timeout=240):\n",
+          "prior_end": 11889,
+          "prior_start": 11847
+        },
+        {
+          "current": "        try:\n            yield fixture\n        finally:\n            projection.require(all(projection.read_regular(fixture / relative) == raw\n                                   for relative, raw in original.items()),\n                               \"fourteenth parent fixture changed during tests\")\n            projection.require(projection.capture(root) == (live, prior),\n                               \"active shell source changed during history\")\n            projection.require(fixture_sources(root) == material,\n                               \"active guard support changed during history\")\n\n\n@contextmanager\ndef _parent_view(root, kind):\n    from hia.tests.worker_audit_arm_source_view_v1 import current_view, PROOF\n\n    with current_view(root) as current:\n        with _leaf_parent_view(current, kind) as fixture:\n            proof = projection.read_regular(current / PROOF)\n            (fixture / PROOF).write_bytes(proof)\n            try:\n                yield fixture\n            finally:\n                projection.require(projection.read_regular(fixture / PROOF) == proof,\n                                   \"current Worker source admission changed during history\")\n\n\ndef source_cases(root, kind):\n    \"\"\"Collect exact source methods without importing a historical module.\"\"\"\n    projection.require(kind in KINDS, \"unknown verified fourteenth guard family\")\n    filename, count = KINDS[kind]\n    raw = projection.read_regular(Path(root) / \"hia/tests\" / filename)\n    projection.require(projection.identity(raw) == ACTIVE_TESTS[filename],\n                       \"active historical guard invocation identity differs\")\n    module = \"hia.tests.\" + filename.removesuffix(\".py\")\n    rows = []\n    for node in ast.parse(raw, filename=filename).body:\n        if not isinstance(node, ast.ClassDef):\n            continue\n        methods = [item for item in node.body\n                   if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef))\n                   and item.name.startswith(\"test\")]\n        if not methods:\n            continue\n        projection.require(any(isinstance(base, ast.Attribute)\n                               and isinstance(base.value, ast.Name)\n                               and base.value.id == \"unittest\" and base.attr == \"TestCase\"\n                               for base in node.bases),\n                           \"historical collection requires an exact original TestCase\")\n        for method in methods:\n            rows.append({\"source_id\": module + \".\" + node.name + \".\" + method.name,\n                         \"class\": node.name, \"method\": method.name,\n                         \"body_sha256\": sha256(ast.dump(method, include_attributes=False).encode()).hexdigest()})\n    rows.sort(key=lambda row: row[\"source_id\"])\n    projection.require(len(rows) == count\n                       and len({row[\"source_id\"] for row in rows}) == count,\n                       \"original source method denominator differs: \" + kind)\n    return rows\n\n",
+          "current_end": 22376,
+          "current_start": 19407,
+          "prior": "        filename, count = KINDS[kind]\n        module = \"hia.tests.\" + filename.removesuffix(\".py\")\n        env = os.environ.copy()\n        env.update(PYTHONPATH=str(fixture), PYTHONDONTWRITEBYTECODE=\"1\")\n        result = subprocess.run([sys.executable, \"-B\", \"-c\", CHILD, module],\n                                cwd=fixture, env=env, capture_output=True, text=True,\n                                timeout=timeout)\n        projection.require(result.returncode == 0,\n                           \"verified fourteenth guards failed: \" + kind + \"\\n\" + result.stderr + result.stdout)\n        report = json.loads(result.stdout.splitlines()[-1])\n        projection.require(report[\"run\"] == count\n                           and len(report[\"passed\"]) == count\n                           and len(set(report[\"passed\"])) == count\n                           and all(report[key] == 0 for key in\n                                   (\"failures\",\"errors\",\"skipped\",\"expected_failures\",\"unexpected_successes\")),\n                           \"historical test denominator or result differs: \" + kind)\n        projection.require(all(projection.read_regular(fixture / relative) == raw\n                               for relative, raw in original.items()),\n                           \"fourteenth parent fixture changed during tests\")\n    projection.require(projection.capture(root) == (live, prior),\n                       \"active shell source changed during history\")\n    projection.require(fixture_sources(root) == material,\n                       \"active guard support changed during history\")\n    return report\n",
+          "prior_end": 15422,
+          "prior_start": 13833
+        },
+        {
+          "current": "    \"\"\"An explicit identity for a remote diagnostic, never a passing stub.\"\"\"\n",
+          "current_end": 22505,
+          "current_start": 22427,
+          "prior": "    \"\"\"A result identity for a real test already executed in the subprocess.\"\"\"\n",
+          "prior_end": 15553,
+          "prior_start": 15473
+        },
+        {
+          "current": "        raise RuntimeError(\"historical diagnostic identities cannot execute tests\")\n\n\nclass _HistoricalFailure(AssertionError):\n    pass\n\n\nclass _HistoricalError(RuntimeError):\n    pass\n\n\ndef _remote_error(event, *, failure=False):\n    cls = _HistoricalFailure if failure else _HistoricalError\n    message = (event.get(\"historical_id\", \"historical family\") + \"\\n\"\n               + event.get(\"exception_type\", \"remote protocol error\") + \"\\n\"\n               + event.get(\"detail\", \"historical execution did not complete\"))\n    return cls, cls(message), None\n\n\nclass _FamilyExecution:\n    \"\"\"One original fixture, nested suite stack and 240-second child deadline.\"\"\"\n    def __init__(self, root, kind, rows, timeout=240):\n        self.root, self.kind, self.rows = Path(root), kind, rows\n        self.timeout = timeout\n        self.position = 0\n        self.process = None\n        self.view = None\n        self.reader = self.writer = None\n        self.output = self.diagnostics = None\n        self.buffer = b\"\"\n        self.events = []\n        self.invocations = []\n        self.bindings = []\n        self.source_admission = None\n        self.report = None\n        self.stdout_raw = self.stderr_raw = b\"\"\n        self.closed = self.complete = self.failed = False\n        self.session = os.urandom(24).hex()\n\n    def remaining(self):\n        value = self.deadline - time.monotonic()\n        if value <= 0:\n            raise subprocess.TimeoutExpired(\"verified-fourteenth:\" + self.kind, self.timeout)\n        return value\n\n    def read_event(self):\n        while b\"\\n\" not in self.buffer:\n            ready, _, _ = select.select([self.reader], [], [], self.remaining())\n            if not ready:\n                raise subprocess.TimeoutExpired(\"verified-fourteenth:\" + self.kind, self.timeout)\n            block = os.read(self.reader, 65536)\n            projection.require(bool(block), \"historical event stream ended before completion\")\n            self.buffer += block\n            projection.require(len(self.buffer) <= 16 * 1024 * 1024,\n                               \"historical protocol record exceeds its bound\")\n        raw, self.buffer = self.buffer.split(b\"\\n\", 1)\n        event = json.loads(raw)\n        projection.require(type(event) is dict and event.get(\"session\") == self.session\n                           and type(event.get(\"sequence\")) is int\n                           and event[\"sequence\"] == len(self.events),\n                           \"historical event identity or sequence differs\")\n        self.events.append(event)\n        return event\n\n    def begin(self):\n        self.view = _parent_view(self.root, self.kind)\n        fixture = self.view.__enter__()\n        self.source_admission = json.loads(projection.read_regular(\n            fixture / \"verified-fourteenth-current-source.json\"))\n        request = fixture / \"verified-fourteenth-request.json\"\n        request.write_text(json.dumps({\"session\": self.session, \"cases\": self.rows},\n                                      sort_keys=True) + \"\\n\")\n        scratch = fixture / \"verified-fourteenth-owned-temporary\"\n        scratch.mkdir()\n        self.output = tempfile.TemporaryFile(dir=fixture)\n        self.diagnostics = tempfile.TemporaryFile(dir=fixture)\n        child_reader, self.writer = os.pipe()\n        self.reader, child_writer = os.pipe()\n        env = os.environ.copy()\n        env.update(PYTHONPATH=str(fixture), PYTHONDONTWRITEBYTECODE=\"1\", TMPDIR=str(scratch))\n        module = \"hia.tests.\" + KINDS[self.kind][0].removesuffix(\".py\")\n        self.deadline = time.monotonic() + self.timeout\n        try:\n            self.process = subprocess.Popen(\n                [sys.executable, \"-B\", \"-c\", CHILD, module, str(child_writer),\n                 str(child_reader), str(request)], cwd=fixture, env=env,\n                pass_fds=(child_writer, child_reader), stdout=self.output,\n                stderr=self.diagnostics, start_new_session=True)\n        finally:\n            os.close(child_reader)\n            os.close(child_writer)\n        event = self.read_event()\n        if event.get(\"event\") == \"fatal\":\n            raise _HistoricalError(event[\"detail\"])\n        projection.require(event.get(\"event\") == \"ready\"\n                           and event.get(\"pid\") == self.process.pid,\n                           \"historical subprocess did not admit the original method roster\")\n        self.bindings = event[\"bindings\"]\n        projection.require(len(self.bindings) == len(self.rows), \"historical binding count differs\")\n        for actual, wanted in zip(self.bindings, self.rows):\n            projection.require(all(actual.get(key) == value for key, value in wanted.items()),\n                               \"historical method source binding differs\")\n        projection.require(len({row[\"historical_id\"] for row in self.bindings}) == len(self.rows),\n                           \"historical method identities are repeated\")\n\n    def relay(self, result, case, event):\n        kind = event[\"event\"]\n        if kind == \"failure\":\n            result.addFailure(case, _remote_error(event, failure=True))\n        elif kind == \"error\":\n            result.addError(case, _remote_error(event))\n        elif kind == \"skip\":\n            result.addSkip(case, event[\"reason\"])\n        elif kind == \"expected_failure\":\n            result.addExpectedFailure(case, _remote_error(event, failure=True))\n        elif kind == \"unexpected_success\":\n            result.addUnexpectedSuccess(case)\n        elif kind == \"subtest\":\n            historical = event[\"historical_id\"]\n            observed = event[\"subtest_id\"]\n            projection.require(observed.startswith(historical), \"historical subtest identity differs\")\n            subtest = _ReportedHistoricalTest(case.id() + observed[len(historical):])\n            error = None if event[\"detail\"] is None else _remote_error(event, failure=event[\"failure\"])\n            result.addSubTest(case, subtest, error)\n        else:\n            raise ValueError(\"unexpected historical outcome: \" + str(kind))\n\n    def finish(self, result):\n        while True:\n            event = self.read_event()\n            kind = event.get(\"event\")\n            if kind == \"done\":\n                self.report = event[\"report\"]\n                break\n            if kind == \"fatal\":\n                raise _HistoricalError(event[\"detail\"])\n            projection.require(event.get(\"source_id\") is None and kind in {\n                \"error\", \"failure\", \"skip\", \"expected_failure\", \"unexpected_success\"},\n                \"historical event followed the final method outside its fixture lifecycle\")\n            self.relay(result, _ReportedHistoricalTest(event[\"historical_id\"]), event)\n        code = self.process.wait(timeout=self.remaining())\n        self.close()\n        parsed = json.loads(self.stdout_raw.decode().splitlines()[-1])\n        projection.require(parsed == self.report, \"historical stdout and event receipts differ\")\n        ids = [row[\"historical_id\"] for row in self.bindings]\n        report = self.report\n        for key, event_name in ((\"started\", \"start\"), (\"finished\", \"stop\"), (\"passed\", \"success\")):\n            projection.require(report[key] == [event[\"historical_id\"] for event in self.events\n                                               if event[\"event\"] == event_name],\n                               \"historical summary differs from actual per-method events\")\n        projection.require(code == 0 and report[\"run\"] == len(ids)\n                           and report[\"passed\"] == report[\"started\"] == report[\"finished\"] == ids\n                           and all(report[key] == 0 for key in (\n                               \"failures\", \"errors\", \"skipped\", \"expected_failures\",\n                               \"unexpected_successes\")),\n                           \"historical test denominator or result differs: \" + self.kind)\n        self.complete = True\n\n    def run_case(self, case, result, debug=False):\n        observed_start = observed_stop = False\n        success = False\n        invocation = {\"source_id\": case.id(), \"entered_ns\": time.monotonic_ns(),\n                      \"first_event\": len(self.events)}\n        self.invocations.append(invocation)\n        try:\n            projection.require(not self.closed and not self.failed\n                               and self.position < len(self.rows)\n                               and case.id() == self.rows[self.position][\"source_id\"],\n                               \"missing, reordered or repeated historical case invocation\")\n            if self.process is None:\n                self.begin()\n            command = (json.dumps({\"run\": case.id(), \"session\": self.session},\n                                  sort_keys=True) + \"\\n\").encode()\n            projection.require(os.write(self.writer, command) == len(command),\n                               \"incomplete historical method command\")\n            outcomes = 0\n            terminal = False\n            subtest_errors = False\n            while True:\n                event = self.read_event()\n                kind = event.get(\"event\")\n                if kind == \"fatal\":\n                    raise _HistoricalError(event[\"detail\"])\n                if event.get(\"source_id\") is None and kind in {\n                        \"error\", \"failure\", \"skip\", \"expected_failure\", \"unexpected_success\"}:\n                    self.relay(result, _ReportedHistoricalTest(event[\"historical_id\"]), event)\n                    continue\n                projection.require(event.get(\"source_id\") == case.id()\n                                   and event.get(\"historical_id\")\n                                   == self.bindings[self.position][\"historical_id\"],\n                                   \"historical result belongs to a different original method\")\n                if kind == \"start\":\n                    projection.require(not observed_start and not observed_stop,\n                                       \"repeated historical start\")\n                    observed_start = True\n                    result.startTest(case)\n                elif kind == \"stop\":\n                    projection.require(observed_start and not observed_stop and (terminal or subtest_errors),\n                                       \"missing or repeated historical finish\")\n                    observed_stop = True\n                    self.position += 1\n                    if self.position == len(self.rows):\n                        self.finish(result)\n                    if success:\n                        result.addSuccess(case)\n                    break\n                else:\n                    projection.require(observed_start and not observed_stop,\n                                       \"historical outcome outside actual execution\")\n                    if kind == \"success\":\n                        projection.require(not terminal and not subtest_errors,\n                                           \"repeated historical success\")\n                        success = terminal = True\n                    else:\n                        projection.require(not success, \"historical result follows a success\")\n                        self.relay(result, case, event)\n                        if kind != \"subtest\":\n                            terminal = True\n                        elif event[\"detail\"] is not None:\n                            subtest_errors = True\n                    outcomes += 1\n        except BaseException:\n            self.failed = True\n            if debug:\n                raise\n            result.addError(case, sys.exc_info())\n        finally:\n            invocation.update(returned_ns=time.monotonic_ns(), next_event=len(self.events),\n                              pid=None if self.process is None else self.process.pid,\n                              observed_start=observed_start, observed_stop=observed_stop)\n            # Never invent a finish for a timed-out or missing child event.\n            if observed_stop:\n                result.stopTest(case)\n            if self.failed and not self.closed:\n                try:\n                    self.close()\n                except BaseException:\n                    if debug:\n                        raise\n                    result.addError(case, sys.exc_info())\n        return result\n\n    def close(self):\n        if self.closed:\n            return\n        self.closed = True\n        try:\n            if self.writer is not None:\n                os.close(self.writer)\n                self.writer = None\n            if self.process is not None and self.process.poll() is None:\n                try:\n                    self.process.wait(timeout=0.5)\n                except subprocess.TimeoutExpired:\n                    try:\n                        os.killpg(self.process.pid, signal.SIGTERM)\n                    except ProcessLookupError:\n                        pass\n                    try:\n                        self.process.wait(timeout=5)\n                    except subprocess.TimeoutExpired:\n                        try:\n                            os.killpg(self.process.pid, signal.SIGKILL)\n                        except ProcessLookupError:\n                            pass\n                        self.process.wait()\n        finally:\n            try:\n                if self.reader is not None:\n                    os.close(self.reader)\n                    self.reader = None\n                for attribute, destination in ((\"output\", \"stdout_raw\"),\n                                               (\"diagnostics\", \"stderr_raw\")):\n                    stream = getattr(self, attribute)\n                    if stream is not None:\n                        stream.seek(0)\n                        setattr(self, destination, stream.read())\n                        stream.close()\n                        setattr(self, attribute, None)\n            finally:\n                if self.view is not None:\n                    view, self.view = self.view, None\n                    view.__exit__(None, None, None)\n\n    def finalize(self, result, debug=False):\n        try:\n            self.close()\n            projection.require(self.complete, \"historical family did not complete all original methods\")\n        except BaseException:\n            if debug:\n                raise\n            result.addError(_ReportedHistoricalTest(\"verified-fourteenth:\" + self.kind),\n                            sys.exc_info())\n\n    def __del__(self):\n        # Discovery itself starts no process or fixture. An abandoned partially\n        # consumed suite still owns, and must close, its original temporary view.\n        if getattr(self, \"process\", None) is not None and not self.closed:\n            try:\n                self.close()\n            except BaseException:\n                pass\n\n\nclass _RemoteHistoricalCase(unittest.TestCase):\n    \"\"\"One collected source method whose body executes during this run call.\"\"\"\n    def __init__(self, family, row):\n        super().__init__(\"runTest\")\n        self.family, self.row = family, row\n\n    def id(self):\n        return self.row[\"source_id\"]\n\n    def __str__(self):\n        return self.id()\n\n    def runTest(self):\n        raise RuntimeError(\"original historical methods require their verified process\")\n\n    def run(self, result=None):\n        if result is None:\n            result = self.defaultTestResult()\n        if result.shouldStop:\n            return result\n        return self.family.run_case(self, result)\n\n    def debug(self):\n        return self.family.run_case(self, self.defaultTestResult(), debug=True)\n",
+          "current_end": 38200,
+          "current_start": 22713,
+          "prior": "        raise RuntimeError(\"historical test receipts are reported only by their verified suite\")\n",
+          "prior_end": 15858,
+          "prior_start": 15761
+        },
+        {
+          "current": "    def __init__(self, root, kind, *, timeout=240):\n",
+          "current_end": 38305,
+          "current_start": 38253,
+          "prior": "    def __init__(self, root, kind):\n        super().__init__()\n",
+          "prior_end": 15974,
+          "prior_start": 15911
+        },
+        {
+          "current": "        rows = source_cases(root, kind)\n        self.family = _FamilyExecution(root, kind, rows, timeout)\n        module = \"hia.tests.\" + KINDS[kind][0].removesuffix(\".py\")\n        case_type = type(\"VerifiedHistoricalCase\", (_RemoteHistoricalCase,), {\"__module__\": module})\n        super().__init__(case_type(self.family, row) for row in rows)\n",
+          "current_end": 38697,
+          "current_start": 38353,
+          "prior": "\n    def countTestCases(self):\n        return KINDS[self.kind][1]\n",
+          "prior_end": 16088,
+          "prior_start": 16022
+        },
+        {
+          "current": "            return super().run(result, debug)\n        finally:\n            self.family.finalize(result, debug)\n\n\ndef run_kind(root, kind, *, timeout=240):\n    suite = VerifiedFourteenthSuite(root, kind, timeout=timeout)\n    result = suite.run(unittest.TestResult())\n    projection.require(result.wasSuccessful() and not result.skipped\n                       and not result.expectedFailures and suite.family.complete,\n                       \"verified fourteenth guards failed: \" + kind + \"\\n\"\n                       + \"\\n\".join(detail for _, detail in result.errors + result.failures))\n    return suite.family.report\n",
+          "current_end": 39423,
+          "current_start": 38807,
+          "prior": "            report = run_kind(self.root, self.kind)\n        except BaseException:\n            if debug:\n                raise\n            failure = _ReportedHistoricalTest(\"verified-fourteenth:\" + self.kind)\n            result.startTest(failure)\n            try:\n                result.addError(failure, sys.exc_info())\n            finally:\n                result.stopTest(failure)\n            return result\n        for name in report[\"passed\"]:\n            test = _ReportedHistoricalTest(name)\n            result.startTest(test)\n            try:\n                result.addSuccess(test)\n            finally:\n                result.stopTest(test)\n        return result\n",
+          "prior_end": 16866,
+          "prior_start": 16198
+        },
+        {
+          "current": "    print(json.dumps({\"active_shell\": True, \"prior_guard_count\": sum(r[\"run\"] for r in results.values()),\n                      \"results\": results}, indent=2, sort_keys=True))\n\n",
+          "current_end": 40387,
+          "current_start": 40210,
+          "prior": "    print(json.dumps({\"active_shell\":True,\"prior_guard_count\":sum(r[\"run\"] for r in results.values()),\n                      \"results\":results},indent=2,sort_keys=True))\n",
+          "prior_end": 17823,
+          "prior_start": 17653
+        }
+      ],
+      "prior": {
+        "bytes": 17862,
+        "sha256": "1c343f419ace584a21c84e802cde17f1bfd0d5fc50e064126832ab676316cb5a"
+      }
+    }
+  },
+  "original_readers": {
+    "hia/platform/worker_collector_aarch64_v1/publish.py": {
+      "bytes": 41421,
+      "sha256": "03c4e6a9506a9bb330d979a30a5e02341088717c3989168c5d239690cc8891a1"
+    },
+    "hia/platform/worker_collector_aarch64_v1/task.py": {
+      "bytes": 3892,
+      "sha256": "dabe13a47d28f04cc58c31d3b10f46e34ddb7aff4525bcf14cf7fd3c0c3cb2ff"
+    },
+    "hia/platform/worker_collector_source_v1/publish.py": {
+      "bytes": 16076,
+      "sha256": "b8d1d1b15dd6b377b5af31dcfc831b54fcb43a5a72c7174f385938744599b3bb"
+    },
+    "hia/platform/worker_collector_v1/static_build.py": {
+      "bytes": 8234,
+      "sha256": "8176f1f64d16cf04002325be37406abaee574abac889375d774e01b45dfbf113"
+    },
+    "hia/platform/worker_decisions_aarch64_v2/source_history.json": {
+      "bytes": 90485,
+      "sha256": "ddd346a0422e142764d3aef28201e3a0da1721f460e52997c9a90731a25200a4"
+    },
+    "hia/platform/worker_decisions_aarch64_v2/source_history.py": {
+      "bytes": 7364,
+      "sha256": "b457f7bea319c603e4881ceccfbf3b650544b37af3b6003725bc153d05fd5dcd"
+    },
+    "hia/platform/worker_decisions_aarch64_v2/static_build.py": {
+      "bytes": 17723,
+      "sha256": "f87bf1654c8c264a66758e346c1ea3fd1c08860e1cdae344298dca07feb4e565"
+    },
+    "hia/platform/worker_group_signal_v1/static_build.py": {
+      "bytes": 8432,
+      "sha256": "29d82e3675b10696cd8b694d8c56bcac2d4ffcc046f208b9d22da47823cc1e2c"
+    },
+    "hia/platform/worker_journal_read_framing/static_build.py": {
+      "bytes": 5505,
+      "sha256": "2a6e630d76207b5c858fe96030093a95c07d6a80f91522a9e58c0a4b3880a093"
+    },
+    "hia/platform/worker_pidfd_v1/static_build.py": {
+      "bytes": 8229,
+      "sha256": "6dfd983254ead3d265f1878816bfde1dcaab4e027977899b5ad3b11de8b05a59"
+    },
+    "hia/platform/worker_pipe_borrowed_v1/static_build.py": {
+      "bytes": 8108,
+      "sha256": "b32e42695d072a8e1de701bfd51379b6763dba9a2d02c6c7098854060737387a"
+    },
+    "hia/platform/worker_proc_source_v1/source_history.py": {
+      "bytes": 6602,
+      "sha256": "cedca080b95ebae613b30276c5ad055c376419eaa6d407e008ba03779c891068"
+    },
+    "hia/platform/worker_profiles_dual_arch_v1/rebind.py": {
+      "bytes": 18106,
+      "sha256": "72aeb5399c4c6a153fb37b8730506a6c4869d35f748e27de1d04102d8ca5102e"
+    },
+    "hia/platform/worker_profiles_dual_arch_v1/source_roster.json": {
+      "bytes": 280703,
+      "sha256": "7d3099cab619a479cfb7fd9d592490bf2e58bee122431b0ef565394042fd3be3"
+    },
+    "hia/platform/worker_profiles_successor_v6/rebind.py": {
+      "bytes": 19240,
+      "sha256": "5485c2e4bcbeab4111dd6560eb3e80a629077bb847d7a4d142e84966baf7149c"
+    },
+    "hia/platform/worker_shell_leaf_v1/static_build.py": {
+      "bytes": 8173,
+      "sha256": "7d0bfbfcb46f4b4617358fecb7015cb7e4638a7e79fb8932d195078f21f3e0c2"
+    },
+    "hia/platform/worker_task_lock_aarch64_v1/static_build.py": {
+      "bytes": 16340,
+      "sha256": "8f56dd7355f53ab3be84cebff5a8e221d6408367383db8f93a0c90f70ee06b8b"
+    },
+    "hia/platform/worker_task_lock_aarch64_v1/wide_path_binding.py": {
+      "bytes": 8539,
+      "sha256": "935173659a67d463a8e7932f2221935116668915a7481a1ac6f891fc88bbc8ac"
+    },
+    "hia/platform/worker_waitid_v1/static_build.py": {
+      "bytes": 8260,
+      "sha256": "437911a7d7d35164c45a121b2a76e8d9e8c45166bfba99b34b81ac77407e314e"
+    }
+  },
+  "schema": "trnm.worker-current-registry-transition.v1"
+}

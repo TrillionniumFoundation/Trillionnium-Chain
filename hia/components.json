@@ -45821,7 +45821,38 @@
     "platform/node_init_marker_validation_v1/validate.hepta": [],
     "platform/node_init_path_validation_v1/validate.hepta": [],
     "platform/node_init_guard_validation_v1/validate.hepta": [],
-    "platform/node_init_schema_validation_v1/validate.hepta": []
+    "platform/node_init_schema_validation_v1/validate.hepta": [],
+    "platform/oracle_id_callable_v1/entry.hepta": [
+      {
+        "source": "src/oracle/values.hepta",
+        "functions": [
+          "or_char_size",
+          "or_character",
+          "or_error_str",
+          "or_id",
+          "or_normalize",
+          "or_space",
+          "or_trim_end",
+          "or_trim_start"
+        ]
+      },
+      {
+        "source": "src/control_plane/core.hepta",
+        "functions": [
+          "cp_copy",
+          "cp_equal",
+          "cp_get",
+          "cp_put",
+          "cp_wout"
+        ]
+      },
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_utf8"
+        ]
+      }
+    ]
   },
   "schema": "trnm.hia.component-includes.v1"
 }

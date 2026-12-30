@@ -75,6 +75,8 @@ jobs:
             /hia/qualification/compiler-binding.json
             /hia/qualification/compiler-cold.json
             /hia/qualification/compiler-cold-full.json.xz
+            /hia/qualification/current-cargo-graph-v63/historical-v62-dispatcher.yml
+            /hia/qualification/current-cargo-graph-v63/normalized-graphs.json.gz
             /hia/qualification/current-cargo-graph-v49/historical-workflow.yml
             /hia/qualification/current-cargo-graph-v49/normalized-graphs.json.gz
             /hia/qualification/current-cargo-graph-v50/historical-workflow.yml
@@ -119,6 +121,10 @@ jobs:
           test "$(git rev-parse 'HEAD^{tree}')" = "$producer_tree"
           test -z "$(git status --porcelain)"
           bash scripts/project-preflight.sh --dev
+      - name: Materialize exact retained Git blobs before offline readers
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_inputs_workflow_v48_v63.py --hydrate-historical-git --expected-head "$EXPECTED_HEAD" --output "$RUNNER_TEMP/hia-v63-historical-git-source.json"
       - name: Checkout genuine pinned Hepta compiler source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -137,10 +143,10 @@ jobs:
           set -euo pipefail
           python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head "$EXPECTED_HEAD" \
             --phase before --output "$EVIDENCE/source-scope-before.json"
-      - name: Prepare current V48 inputs and exact compiler fixed point
+      - name: Prepare current V48/V63 inputs and exact compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_current_v48.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_current_v48_v63.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
@@ -165,8 +171,8 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          if test -f chain/scripts/ci/hia_exact_ci_inputs_current_v48.py; then
-            python3 -B chain/scripts/ci/hia_exact_ci_inputs_current_v48.py archive --output "$EVIDENCE"
+          if test -f chain/scripts/ci/hia_exact_ci_inputs_current_v48_v63.py; then
+            python3 -B chain/scripts/ci/hia_exact_ci_inputs_current_v48_v63.py archive --output "$EVIDENCE"
           else
             python3 -B - <<'PY'
           import hashlib, os, pathlib, tarfile
@@ -232,6 +238,8 @@ jobs:
             /hia/qualification/compiler-binding.json
             /hia/qualification/compiler-cold.json
             /hia/qualification/compiler-cold-full.json.xz
+            /hia/qualification/current-cargo-graph-v63/historical-v62-dispatcher.yml
+            /hia/qualification/current-cargo-graph-v63/normalized-graphs.json.gz
             /hia/qualification/current-cargo-graph-v49/historical-workflow.yml
             /hia/qualification/current-cargo-graph-v49/normalized-graphs.json.gz
             /hia/qualification/current-cargo-graph-v50/historical-workflow.yml
@@ -276,6 +284,10 @@ jobs:
           test "$(git rev-parse 'HEAD^{tree}')" = "$producer_tree"
           test -z "$(git status --porcelain)"
           bash scripts/project-preflight.sh --dev
+      - name: Materialize exact retained Git blobs before offline readers
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_inputs_workflow_v48_v63.py --hydrate-historical-git --expected-head "$EXPECTED_HEAD" --output "$RUNNER_TEMP/hia-v63-historical-git-source.json"
       - name: Download all five execution groups from this workflow attempt
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:

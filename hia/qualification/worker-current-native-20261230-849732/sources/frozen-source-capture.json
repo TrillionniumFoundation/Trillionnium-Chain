@@ -1,0 +1,81 @@
+{
+  "alternate_relocations": [
+    {
+      "original": {
+        "bytes": 45,
+        "mode": 384,
+        "sha256": "6c5475f5b9132974a3bded7cd4d782e13b69f2c2fe88ab68f394e1b2838c3fa0"
+      },
+      "original_utf8": "/home/qian-qi/c48-849732-src-r1/.git/objects\n",
+      "path": "source/.git/objects/info/alternates",
+      "same_actual_object_stores": true,
+      "transport": {
+        "bytes": 40,
+        "mode": 384,
+        "sha256": "fa7ef68720d7d014d51689b05dbf98273263a77bf98427af8e3fe805cb546e29"
+      },
+      "transport_utf8": "../../../git-alternates/store-0/objects\n"
+    },
+    {
+      "original": {
+        "bytes": 61,
+        "mode": 384,
+        "sha256": "8e9eb74f0ee845a7974552d3d10335c23db437fc082e8991fa7e946443a1afa0"
+      },
+      "original_utf8": "/home/qian-qi/chain-worker-matrix-cf8c-20261219/.git/objects\n",
+      "path": "git-alternates/store-0/objects/info/alternates",
+      "same_actual_object_stores": true,
+      "transport": {
+        "bytes": 22,
+        "mode": 384,
+        "sha256": "337c24183363a3c773486c9c8985a881de4d24e8cb0e430a51ef6d145a782998"
+      },
+      "transport_utf8": "../../store-1/objects\n"
+    }
+  ],
+  "archive": {
+    "bytes": 910675467,
+    "path": "/home/qian-qi/trnm-worker-final-shared-849732-20261230-r5/worker-final-shared-source-20261230-r5.tar.gz",
+    "sha256": "1711cf5cc0c4b2a036dd0a3cb63d08d69ad0057817aa20eb2f67a2ad5f4bedc9"
+  },
+  "arm_planned_source_union_count": 1795,
+  "bound_inputs_unchanged_through_archive": true,
+  "corpus_gate": {
+    "evidence_files": {
+      "/home/qian-qi/c48-849732-v63-successor-evidence-r1/corpus-transition-v29-preparation-r1/final-v29-original-gate-supplement-r2/result.json": {
+        "bytes": 2769,
+        "sha256": "b9f5dad5a4a85adef3a7fa6d6db6c083caa7a7715fceb7941ae5cdf8e8d2330f"
+      }
+    },
+    "status": "ORIGINAL_CORPUS_GATE_EXIT_0_WITH_ORIGINAL_PRODUCTION_HOLD_NO_GO"
+  },
+  "file_allocation": {
+    "alternate_objects": 87359488,
+    "git": 463937536,
+    "source": 709861376,
+    "total": 1261158400
+  },
+  "git_context_identical": true,
+  "head": "ef8b3d4c758e222b0cc156601f94078e5a90ef65",
+  "physical_source_count": 15793,
+  "physical_source_manifest": {
+    "bytes": 3150909,
+    "path": "/home/qian-qi/trnm-worker-final-shared-849732-20261230-r5/physical-source-manifest.json",
+    "sha256": "a66f7078b9f41b49c538074e34249de1ef7d54ef661380b4462b201ed1c3b514"
+  },
+  "root_source": "/home/qian-qi/trnm-root-849732-integration-r2",
+  "root_source_not_modified_by_capture": true,
+  "root_unbound_changes_after_copy": [],
+  "schema": "trnm.worker-final-shared-source-freeze.v2",
+  "source": "/home/qian-qi/trnm-worker-final-shared-849732-20261230-r5/source",
+  "source_manifest": {
+    "bytes": 8060875,
+    "path": "/home/qian-qi/trnm-worker-final-shared-849732-20261230-r5/source-manifest.json",
+    "sha256": "3c926a678ad6cdce4638744da6c92ddb2610369f30d326561600ed9157804235"
+  },
+  "source_origin_copy_interval_unchanged": true,
+  "status": "PASS_SHARED_FINAL_SOURCE_FROZEN_AND_COMPLETE_ARCHIVE_VERIFIED",
+  "transport_file_count": 16801,
+  "wall_seconds": 46.90418829099508,
+  "x64_source_count": 1798
+}

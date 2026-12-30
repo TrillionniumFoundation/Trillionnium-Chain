@@ -1,0 +1,81 @@
+{
+  "actual_input_count": 1798,
+  "all_other_source_bytes_modes_unchanged": true,
+  "changed_output_paths": [
+    "trillionnium/crates/trnm-worker-agent/native/worker_collector_binding.rs",
+    "trillionnium/crates/trnm-worker-agent/native/worker_collector_manifest.json",
+    "trillionnium/crates/trnm-worker-agent/native/worker_group_signal_binding.rs",
+    "trillionnium/crates/trnm-worker-agent/native/worker_group_signal_manifest.json",
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_binding.rs",
+    "trillionnium/crates/trnm-worker-agent/native/worker_pidfd_manifest.json",
+    "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_binding.rs",
+    "trillionnium/crates/trnm-worker-agent/native/worker_pipe_drain_manifest.json",
+    "trillionnium/crates/trnm-worker-agent/native/worker_waitid_binding.rs",
+    "trillionnium/crates/trnm-worker-agent/native/worker_waitid_manifest.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ack_append_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ack_append_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ingress_flush_update_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ingress_flush_update_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_append_line_break_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_append_line_break_manifest.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_blank_record_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_blank_record_manifest.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_byte_extent_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_byte_extent_manifest.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_record_capacity_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/journal_record_capacity_manifest.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/log_append_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/log_append_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/shell_program_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/shell_program_manifest.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/task_lock_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/task_lock_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_clock_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_clock_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_decisions_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/worker_decisions_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/journal_read_framing_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/journal_read_framing_manifest.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/shell_leaf_v1/shell_leaf_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/shell_leaf_v1/shell_leaf_manifest.json"
+  ],
+  "head_stage_flags_refs_unchanged": true,
+  "installed_only_to_isolated_source": true,
+  "native": {
+    "returncode": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 290,
+      "sha256": "b740e2059667154efd08772652e639918de12934b77f558b61308bbb7ff97aea"
+    },
+    "wall_seconds": 61.520675367995864
+  },
+  "native_archive_count": 18,
+  "native_started": true,
+  "original_existing_reader": {
+    "bytes": 454329,
+    "sha256": "e873d0134bc2f9d8e23dd80a03b1a30a34ac269d3944e37f9b44f0d06fb69d89"
+  },
+  "original_report_installed": true,
+  "original_result": {
+    "bytes": 46855,
+    "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/result.json",
+    "sha256": "30c400fa0fb6e08ea70ab02a4a9311de15e69378f19343aa5227d462e566f4e0"
+  },
+  "original_status": "EIGHTEEN_X64_CARRIERS_EMITTED_PROC_CLOSURE_BOUND",
+  "output_count": 56,
+  "physical_source_count": 15793,
+  "role": "actual_original_full_eighteen_x64_production",
+  "root_install_pending": true,
+  "root_integration_modified": false,
+  "source": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/source",
+  "source_manifest": {
+    "bytes": 8060875,
+    "sha256": "3c926a678ad6cdce4638744da6c92ddb2610369f30d326561600ed9157804235"
+  },
+  "status": "PASS_ACTUAL_ORIGINAL_EIGHTEEN_X64_AND_FULL_EXISTING_READER",
+  "wall_seconds": 85.51481378999597
+}

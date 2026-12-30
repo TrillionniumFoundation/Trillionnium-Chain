@@ -1,0 +1,46 @@
+{
+  "after": {
+    "bytes": 491224,
+    "mode": 420,
+    "sha256": "869411fce88c7bb8eeb7f829fe9eb75e757fd75827e27d820dcdd2afca94e631"
+  },
+  "all_other_jobs_steps_timeouts_failure_retention_source_guards_unchanged": true,
+  "before": {
+    "bytes": 489997,
+    "mode": 420,
+    "sha256": "3350c7d0493a6077bb9e4a0efc974543570efb2e8f7b709076b2731d4db5999e"
+  },
+  "diff": {
+    "bytes": 2177,
+    "sha256": "4884aa5670f069e506d712c410c347c304574687e4f324b6ed3fdeeb2e4f296b"
+  },
+  "historical_reference": "1309b9fd38d95090447a0e9c5f0dd7b52b52ac87",
+  "native_qualification_performed_by_this_preparation": false,
+  "node6_binds_this_workflow": true,
+  "only_parsed_change": "native-executor original-source run step materializes a detached sparse historical worktree and selects it with --repository",
+  "original_qualifier_and_pins_modified": false,
+  "path": ".github/workflows/hia-native-migration.yml",
+  "production_root_modified": false,
+  "schema": "trnm.executor-original-sparse-workflow-candidate.v1",
+  "source_inverse_recovers_complete_original_workflow": true,
+  "sparse_patterns": [
+    "/trillionnium/Cargo.toml",
+    "/trillionnium/Cargo.lock",
+    "/trillionnium/crates/*/Cargo.toml",
+    "/trillionnium/crates/*/README.md",
+    "/trillionnium/crates/*/build.rs",
+    "/trillionnium/crates/*/src/lib.rs",
+    "/trillionnium/crates/*/src/main.rs",
+    "/trillionnium/crates/*/src/bin/*.rs",
+    "/trillionnium/crates/*/src/bin/*/main.rs",
+    "/trillionnium/crates/*/tests/*.rs",
+    "/trillionnium/crates/*/tests/*/main.rs",
+    "/trillionnium/crates/*/examples/*.rs",
+    "/trillionnium/crates/*/examples/*/main.rs",
+    "/trillionnium/crates/*/benches/*.rs",
+    "/trillionnium/crates/*/benches/*/main.rs",
+    "/trillionnium/crates/trnm-executor/",
+    "/trillionnium/crates/trnm-types/"
+  ],
+  "status": "REVIEWABLE_CANDIDATE_NOT_APPLIED"
+}

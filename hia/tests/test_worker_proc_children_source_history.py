@@ -211,9 +211,10 @@ class WorkerProcChildrenSourceHistory(unittest.TestCase):
         for profile, (prefix, manifest_name, *unused) in arm.PROFILES.items():
             original = arm.decode(checked.read_file(arm.ROOT / (prefix + manifest_name)))
             # A previously emitted successor may already contain the declared additions.
-            names = sorted(set(original["sources"]) - set(additions[profile]))
+            registry_additions = arm.registry.arm_additions(profile, arm.ROOT)
+            names = sorted(set(original["sources"]) - set(additions[profile]) - registry_additions)
             self.assertEqual({**arm.identity(arm.encoded(names)), "count": len(names)}, arm.SOURCE_ROSTERS[profile])
-            current = sorted(set(names) | set(additions[profile]))
+            current = sorted(set(names) | set(additions[profile]) | registry_additions)
             with self.subTest(profile=profile):
                 arm.check_source_roster(profile, current)
                 for changed in (current[1:], current + ["hia/undeclared-arm-input.hepta"],

@@ -1,0 +1,26 @@
+{
+  "actual_creation_paths_per_deferred_refusal": 3,
+  "byte_unchanged_original_bodies": 75,
+  "bytes": 134869,
+  "changed_mutation_location_methods": [
+    [
+      "NativeDurableSchemaTests",
+      "test_current_endpoint_witness_gate_cannot_be_removed_or_deferred"
+    ],
+    [
+      "NativeDurableSchemaTests",
+      "test_existing_owner_split_requires_the_reviewed_executable_contract"
+    ],
+    [
+      "NativeDurableSchemaTests",
+      "test_selected_opener_requires_current_tls_endpoint_witness_guard"
+    ]
+  ],
+  "checker_changed": false,
+  "new_cases": 4,
+  "original_cases": 78,
+  "path": "test_public_readiness_evidence.locations-r4.py",
+  "preserved_case_names": 78,
+  "rust_source_changed": false,
+  "sha256": "3b100fb824c099c36e2d66553ce783ac680782a307a0b36fae3e069adebbada0"
+}

@@ -1,3 +1,47 @@
+## 2026-12-30 — Ordinary Oracle ID and current-source integration (849732)
+
+The ordinary Oracle crate now selects eight existing ID helpers through the
+reviewed HIA borrowed UTF-8 ABI. The complete original crate is retained by its
+checked inverse; the selected path reaches the native archive. The four original
+profiles passed 118 / 122 / 118 / 122 tests (480 total), all four strict Clippy
+commands, fourteen original loader controls and four profile refusals. Eight
+actual Cargo executables are retained immediately and checked again at the end.
+The original publisher's twelve controls and the root installation/readback also
+pass. The complete original source intervals, failed observations, commands,
+ELFs and archive identity are recorded in
+[the ordinary Oracle ID evidence](../../hia/qualification/oracle-id-consumer-20261230-849732/README.md).
+
+The Node test runner now admits only the original five crate working directories.
+The original retained Node tail passed 37 SQLite tests, 46 integration tests with
+the original two ignored cases, and strict Clippy. The exact previous Node CI
+failure exhausted disk while compiling its selected suite; disabling incremental
+compilation keeps the original test commands and deadlines intact. A complete
+current-source Node run is still required.
+
+TUF test discovery now defers the compiler import until actual HIA generation.
+The generated 129,866-byte HIA source is byte-identical to the original, and the
+original five TUF methods remain unchanged. Two import controls and the three
+original PQ partition controls pass. Component readback preserves the actual
+NodeResource successor identities and the separately declared Bench CLI owner.
+The collector must enumerate every one of the 115 inherited Worker controls;
+an empty lazy suite cannot count as global coverage.
+
+The preserved original V48 attempt completed seven native contexts but failed
+at final reader import validation. That group result remains failed. V63 binds
+the actual prepared compiler namespace and its clean committed source while
+continuing to reject unrelated imports. Its original 31 contexts, five groups,
+35 executions, four axes, source authorities and native deadlines remain in force.
+
+The current producer graph requires a fixed static source revision, eighteen x64
+and nine physical ARM64 Worker publications, the M05 publication, then the six
+Node publications before final V63 current inputs and native joins. Each output
+must be produced and read back through its original publisher on the actual
+bound sources. Earlier native results do not qualify later source changes.
+
+All nine whole-chain gates remain open. Production activation and retained-package
+retirement remain unaccepted; the service budget, target platform requirements
+and original package ownership are unchanged.
+
 ## 2026-12-18 — Current G47 execution routing V48
 
 ## 2026-12-28 ordinary Worker child-list native integration (8497)

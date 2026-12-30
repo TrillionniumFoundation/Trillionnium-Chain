@@ -1,9 +1,48 @@
-name: HIA exact current Cargo graph V62 successor
+name: HIA exact current Cargo graph V63 successor
 on:
   pull_request:
     types: [opened, reopened, synchronize]
     branches: [main]
     paths:
+      - .github/workflows/hia-current-cargo-graph-v63.yml
+      - .github/workflows/hia-oracle-id-v1.yml
+      - config/pon/hia-current-cargo-graph-v63.json
+      - hia/qualification/current-cargo-graph-v63/**
+      - hia/platform/oracle_id_callable_v1/**
+      - hia/platform/oracle_id_consumer_v1/**
+      - hia/src/control_plane/core.hepta
+      - hia/src/crypto/sha256_stream.hepta
+      - hia/src/oracle/values.hepta
+      - hia/tests/c_oracle_id_callable.c
+      - hia/tests/oracle_cases.py
+      - hia/tests/oracle_native.py
+      - hia/tests/oracle_original.rs
+      - hia/tests/rust_oracle_id_callable.rs
+      - hia/tests/test_oracle.py
+      - hia/tests/test_oracle_id_callable.py
+      - hia/tests/test_oracle_id_consumer.py
+      - hia/tests/test_mempool_durable_node_cwd.py
+      - scripts/ci/hia_exact_ci_graph_v63.py
+      - scripts/ci/test_hia_exact_ci_graph_v63.py
+      - scripts/ci/test_hia_exact_ci_graph_v63_observed.py
+      - trillionnium/crates/trnm-oracle/native/oracle_id_selfhost.*
+      - scripts/ci/hia_current_cargo_graph_v48_v63.py
+      - scripts/ci/hia_exact_ci_inputs_current_v48_v63.py
+      - scripts/ci/hia_current_graph_compat_current_v48_v63.py
+      - scripts/ci/hia_current_execution_scope_current_v48_v63.py
+      - scripts/ci/hia_registry_source_snapshot_current_v48_v63.py
+      - scripts/ci/hia_current_inputs_workflow_v48_v63.py
+      - scripts/ci/test_hia_current_cargo_graph_v48_v63.py
+      - scripts/ci/run_generation_current_consumers_v48.py
+      - .github/workflows/generation-current-consumers-v42.yml
+      - .github/workflows/generation-recovery-digests-v47.yml
+      - .github/workflows/hia-current-profiles-v42.yml
+      - scripts/ci/hia_current_workflow_v42.py
+      - scripts/ci/test_hia_current_execution_scope_current_v48_v63.py
+      - scripts/ci/test_hia_exact_ci_inputs_current_v48_v63.py
+      - scripts/ci/test_hia_generation_current_consumers_v48_v63.py
+      - scripts/ci/test_hia_generation_current_join_v48_v63.py
+      - scripts/ci/test_hia_registry_source_snapshot_current_v48_v63.py
       - .github/workflow-history/current-cargo-v62/**
       - .github/workflows/hia-current-cargo-graph-v62.yml
       - .github/workflows/hia-worker-proc-children-v1.yml
@@ -125,11 +164,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: hia-current-cargo-graph-v62-${{ github.event.pull_request.head.sha }}-${{ github.event.pull_request.base.sha }}-${{ github.sha }}
+  group: hia-current-cargo-graph-v63-${{ github.event.pull_request.head.sha }}-${{ github.event.pull_request.base.sha }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   exact-metadata:
     if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event.pull_request.number == 949 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/chain-hia-native'
-    uses: ./.github/workflows/hia-current-cargo-graph-v62.yml
+    uses: ./.github/workflows/hia-current-cargo-graph-v63.yml
     with:
       head_sha: ${{ github.event.pull_request.head.sha }}

@@ -1,0 +1,155 @@
+{
+  "actual_27_native_production_completed": false,
+  "actual_fixture": {
+    "current_actual_normalized_body_sha256": "ced765574d460be178844ab702209aa9573d8c5a10131200e0219ed823d567a7",
+    "files": {
+      "bounded-program.o": {
+        "bytes": 33832,
+        "mode": 420,
+        "sha256": "0e65b3f3c2c3003af16f08efdc4b1d55b26a843eb92adc74ff96a3f1217d0298"
+      },
+      "bounded-receipt.json": {
+        "bytes": 11283,
+        "mode": 420,
+        "sha256": "46040ff2a560d0626c8a7440d80b740256b98ccd04b94e65b868314fbd388116"
+      },
+      "core.json": {
+        "bytes": 234386,
+        "mode": 420,
+        "sha256": "d1a20888eebaa5e4187701d6cb83c1b9b881e6bba16b3cf346c964c6cef49d26"
+      },
+      "program.o": {
+        "bytes": 33856,
+        "mode": 420,
+        "sha256": "591c5b039a3968f7b79d72d33cdfb1aeccdbabb5487a23b4a599f15cad47d346"
+      },
+      "receipt.json": {
+        "bytes": 34972,
+        "mode": 420,
+        "sha256": "51e6d701f768d53be5297cad946b5c8d72e96296e749666f9f2a0242620fad58"
+      }
+    },
+    "fixture": {
+      "bytes": 49696,
+      "sha256": "5707d04951b6386ec92bee8ddf3f36898d7b2962d98c5e19644c8e236c115d39"
+    },
+    "source": "/home/qian-qi/c48-849732-v63-successor-evidence-r1/arm-task-owner-independent-review-r1/files/current"
+  },
+  "base_head": "ef8b3d4c758e222b0cc156601f94078e5a90ef65",
+  "derivation_count": 7,
+  "files": [
+    {
+      "after": {
+        "bytes": 76457,
+        "mode": 420,
+        "sha256": "23350dcaf78c6dc143133393d0380f2658814acdbd83f153f31dbed99cc970d7"
+      },
+      "before": {
+        "bytes": 76426,
+        "mode": 420,
+        "sha256": "82a2c1a30f04ef8a568761f9002137d6830d69624814ec3383e9f16aee84a160"
+      },
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py"
+    },
+    {
+      "after": {
+        "bytes": 4247,
+        "mode": 420,
+        "sha256": "3bd29b61003ca08dc79858e83ffd9cea8eae30d3288a9958427ad1ce5cc6c7a7"
+      },
+      "before": {
+        "bytes": 2475,
+        "mode": 420,
+        "sha256": "2f2e94cdeec177b7ab2f2e975af0e7582bb17b5f316f17a4c683d8f2d84e4435"
+      },
+      "path": "hia/platform/worker_registry_current_v1/CONTRACT.md"
+    },
+    {
+      "after": {
+        "bytes": 78309,
+        "mode": 420,
+        "sha256": "5adddbab2f9a2453814cb495ed3ac67141339ab347daf2d2ae00c81ba52d4c28"
+      },
+      "before": {
+        "bytes": 73568,
+        "mode": 420,
+        "sha256": "b26cefca51693926cec793c1d193002c9b8056afd6bf84aee34d3852976e048c"
+      },
+      "path": "hia/platform/worker_registry_current_v1/source-transition.json"
+    },
+    {
+      "after": {
+        "bytes": 15128,
+        "mode": 420,
+        "sha256": "c84baa8fcb440695d955e433b501187549cda255b3e1b5c6292935546c7f0441"
+      },
+      "before": {
+        "bytes": 14714,
+        "mode": 420,
+        "sha256": "5a23cefe814983967acbb22db2cf63c5c2263e210ade227c6c37fabc243006ac"
+      },
+      "path": "hia/platform/worker_registry_current_v1/source_history.py"
+    },
+    {
+      "after": {
+        "bytes": 49696,
+        "mode": 420,
+        "sha256": "5707d04951b6386ec92bee8ddf3f36898d7b2962d98c5e19644c8e236c115d39"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/task-receipt-fixture-v1.json"
+    },
+    {
+      "after": {
+        "bytes": 3994,
+        "mode": 420,
+        "sha256": "c0ba430c957e59ff733a6ea488962922f3cb4790e5c0d20f99330221f09628ee"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/task.py"
+    },
+    {
+      "after": {
+        "bytes": 11469,
+        "mode": 420,
+        "sha256": "dd363da6fd403d1c4adaba41e04ceb0b3ac6b5e5cd013dddce9e8b5a2cb8a240"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/task_binding.py"
+    },
+    {
+      "after": {
+        "bytes": 16509,
+        "mode": 420,
+        "sha256": "4d9ba8a3829f06d1973bc39ebc84abd0139f55947f457c4bc5ecb22d9b696528"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/task_static_build.py"
+    },
+    {
+      "after": {
+        "bytes": 20906,
+        "mode": 420,
+        "sha256": "f7a9a8e04715a1fc6b239bebc56462f5daf2eb8a11a34fb0e252f6a3e4d6340c"
+      },
+      "before": {
+        "bytes": 10436,
+        "mode": 420,
+        "sha256": "5b3b84eed141725868fbf7945037870606553b16891b70f75d5d60723b854c43"
+      },
+      "path": "hia/tests/test_worker_registry_current_source_history.py"
+    }
+  ],
+  "old_native_failure_preserved": true,
+  "original_reader_count": 19,
+  "original_receipt_guard_unchanged": true,
+  "original_reference_body_constant_unchanged": true,
+  "patch": {
+    "bytes": 112250,
+    "sha256": "5ddb37943d412d5081dea90d2a4141bd8e71dd4b6ae318e597935d090834120f"
+  },
+  "root_modified": false,
+  "schema": "trnm.task-current-receipt-source-review.v1",
+  "source": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/source",
+  "status": "NINE_SOURCE_REVIEW_COMPLETE_CONTROLS_PENDING"
+}

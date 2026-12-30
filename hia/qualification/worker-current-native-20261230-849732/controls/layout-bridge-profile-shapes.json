@@ -1,0 +1,110 @@
+{
+  "ack": {
+    "binding_equal": true,
+    "negative_controls_rejected": [
+      "bytes",
+      "sha256",
+      "extra-field",
+      "mode"
+    ],
+    "old_call_reproduces_failure": false,
+    "row_layout": "flat",
+    "source_rows": 42
+  },
+  "clock": {
+    "binding_equal": true,
+    "negative_controls_rejected": [
+      "bytes",
+      "sha256",
+      "extra-field",
+      "mode"
+    ],
+    "old_call_reproduces_failure": false,
+    "row_layout": "flat",
+    "source_rows": 42
+  },
+  "decisions": {
+    "binding_equal": true,
+    "negative_controls_rejected": [
+      "bytes",
+      "sha256",
+      "extra-field",
+      "mode"
+    ],
+    "old_call_reproduces_failure": false,
+    "row_layout": "flat",
+    "source_rows": 42
+  },
+  "flush": {
+    "binding_equal": true,
+    "negative_controls_rejected": [
+      "bytes",
+      "sha256",
+      "extra-field",
+      "mode"
+    ],
+    "old_call_reproduces_failure": true,
+    "row_layout": "nested_identity_mode",
+    "source_rows": 42
+  },
+  "log": {
+    "binding_equal": true,
+    "negative_controls_rejected": [
+      "bytes",
+      "sha256",
+      "extra-field",
+      "mode"
+    ],
+    "old_call_reproduces_failure": false,
+    "row_layout": "flat",
+    "source_rows": 42
+  },
+  "process": {
+    "binding_equal": true,
+    "negative_controls_rejected": [
+      "bytes",
+      "sha256",
+      "extra-field",
+      "mode"
+    ],
+    "old_call_reproduces_failure": false,
+    "row_layout": "flat",
+    "source_rows": 42
+  },
+  "shell_leaf": {
+    "binding_equal": true,
+    "negative_controls_rejected": [
+      "bytes",
+      "sha256",
+      "extra-field",
+      "mode"
+    ],
+    "old_call_reproduces_failure": false,
+    "row_layout": "flat",
+    "source_rows": 42
+  },
+  "snapshot": {
+    "binding_equal": true,
+    "negative_controls_rejected": [
+      "bytes",
+      "sha256",
+      "extra-field",
+      "mode"
+    ],
+    "old_call_reproduces_failure": true,
+    "row_layout": "nested_identity_mode",
+    "source_rows": 42
+  },
+  "task": {
+    "binding_equal": true,
+    "negative_controls_rejected": [
+      "bytes",
+      "sha256",
+      "extra-field",
+      "mode"
+    ],
+    "old_call_reproduces_failure": false,
+    "row_layout": "flat",
+    "source_rows": 42
+  }
+}

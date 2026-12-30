@@ -1,0 +1,61 @@
+{
+  "files": {
+    "hia/qualification/executor-original-current-source-20261230-849732/README.md": {
+      "bytes": 3530,
+      "mode": 420,
+      "sha256": "34b1044eaba262c5888d3cf538ad5d58d89c9fbfe36a7550317144322a0cbde9"
+    },
+    "hia/qualification/executor-original-current-source-20261230-849732/archive-identity.json": {
+      "bytes": 1114,
+      "mode": 420,
+      "sha256": "cc59d453a33474862d3aa00edac529c82cdb82536507459b96986c10a0ae1f3c"
+    },
+    "hia/qualification/executor-original-current-source-20261230-849732/checkout-history-admission.json": {
+      "bytes": 2851,
+      "mode": 420,
+      "sha256": "284e111aef599c94d3c5124d4c823fdd95438c4e51e4d2321e90865735ed572e"
+    },
+    "hia/qualification/executor-original-current-source-20261230-849732/complete-evidence-seal.json": {
+      "bytes": 1004,
+      "mode": 420,
+      "sha256": "2708d4eb412f5ef9dedf05b5e7e1b02bf3a3f938f00e7ee87df1cb118cf73d23"
+    },
+    "hia/qualification/executor-original-current-source-20261230-849732/driver-result.json": {
+      "bytes": 8863,
+      "mode": 420,
+      "sha256": "fed7ae2754069398c3570125442111cac86e7ec09374747ff4d562398671e438"
+    },
+    "hia/qualification/executor-original-current-source-20261230-849732/executor-original.json": {
+      "bytes": 623989,
+      "mode": 420,
+      "sha256": "da9801945dd2f6738680cbcd5d08467d3af7827cfb108af5f0170760649b44fa"
+    },
+    "hia/qualification/executor-original-current-source-20261230-849732/historical-cargo-metadata-equivalence.json": {
+      "bytes": 21590,
+      "mode": 420,
+      "sha256": "2274795c54c708621212c016f5ad320c9e23c32bd2cfba8b1ab1423a3cc7d9d6"
+    },
+    "hia/qualification/executor-original-current-source-20261230-849732/workflow-install.json": {
+      "bytes": 1504,
+      "mode": 420,
+      "sha256": "d020d3b0aaa8f78140da0c8e65cddb219bc15e59d94dc47253182f45486d7d1b"
+    },
+    "hia/qualification/executor-original-current-source-20261230-849732/workflow-review.json": {
+      "bytes": 1858,
+      "mode": 420,
+      "sha256": "d1bd34cbaafd1139bd7ac1164b0c094fe077006bc843fe3d3c9871cdccfda371"
+    },
+    "hia/qualification/executor-original-current-source-20261230-849732/workflow.diff": {
+      "bytes": 2177,
+      "mode": 420,
+      "sha256": "4884aa5670f069e506d712c410c347c304574687e4f324b6ed3fdeeb2e4f296b"
+    }
+  },
+  "new_github_ci_run_pass_claimed": false,
+  "original_qualification_status": "PASS_WITH_EXPLICIT_ORIGINAL_SAFETY_DEFECT",
+  "production_activation": false,
+  "schema": "trnm.executor-original-current-source-evidence-inventory.v1",
+  "status": "INSTALLED_ORIGINAL_QUALIFICATION_EVIDENCE",
+  "whole_chain_native": false,
+  "whole_executor_crate_native": false
+}

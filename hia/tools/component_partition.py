@@ -595,21 +595,59 @@ def descriptor(identifiers, group, plan=LEGACY_PLAN):
 
 
 def flatten(suite):
+    cases = []
     for item in suite:
         if isinstance(item, unittest.TestSuite):
-            yield from flatten(item)
+            cases.extend(flatten(item))
         else:
             need(isinstance(item, unittest.TestCase), "Unexpected discovered test object")
             need(type(item).__module__ != "unittest.loader",
                  "Failed test import cannot be removed by partitioning")
-            yield item
+            cases.append(item)
+    need(suite.countTestCases() == len(cases),
+         "Discovered suite hides tests from iteration")
+    yield from cases
+
+
+def select_cases(suite, identifiers):
+    """Keep custom run/cleanup boundaries when selecting exact collected cases."""
+    cases = list(flatten(suite))
+    known = [case.id() for case in cases]
+    need(len(known) == len(set(known)), "Duplicate discovered component test")
+    need(type(identifiers) is list and all(type(name) is str for name in identifiers)
+         and len(identifiers) == len(set(identifiers))
+         and set(identifiers) <= set(known), "Selected component roster differs")
+    positions = {name: index for index, name in enumerate(identifiers)}
+
+    def units(node):
+        if not isinstance(node, unittest.TestSuite):
+            return [node] if node.id() in positions else []
+        names = [case.id() for case in flatten(node)]
+        picked = [name for name in names if name in positions]
+        if not picked:
+            return []
+        if type(node).run is not unittest.TestSuite.run:
+            need(len(picked) == len(names)
+                 and sorted(picked, key=positions.get) == names,
+                 "Cannot split or reorder a guarded component suite")
+            return [node]
+        return [unit for item in node for unit in units(item)]
+
+    chosen = units(suite)
+    chosen.sort(key=lambda unit: min(positions[case.id()] for case in flatten(unit))
+                if isinstance(unit, unittest.TestSuite) else positions[unit.id()])
+    selected = unittest.TestSuite(chosen)
+    need([case.id() for case in flatten(selected)] == identifiers,
+         "Selected component order would detach a suite lifecycle")
+    return selected
 
 
 def select_suite(suite, group="all", plan=LEGACY_PLAN):
     cases = list(flatten(suite))
     partition = descriptor([case.id() for case in cases], group, plan)
     selected = set(partition["selected_tests"])
-    return unittest.TestSuite(case for case in cases if case.id() in selected), partition
+    ordered = [case.id() for case in cases if case.id() in selected]
+    return select_cases(suite, ordered), partition
 
 
 class ObservedResult(unittest.TextTestResult):

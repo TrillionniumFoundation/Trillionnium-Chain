@@ -15,7 +15,8 @@ import time
 import traceback
 
 from hia.platform.mempool_durable_node_v1 import publish as checked
-from hia.platform.worker_collector_source_v1 import publish as original
+from hia.platform.worker_registry_current_v1 import collector as original
+from hia.platform.worker_registry_current_v1 import source_history as registry
 from hia.platform.worker_proc_identity_consumer_v1 import publish as proc
 from hia.platform.worker_proc_children_consumer_v1 import publish as children
 from hia.platform.worker_proc_children_source_v1 import source_history as history
@@ -179,6 +180,7 @@ def private_view(output, captured, baseline, transition):
     subprocess.run(["git", "init", "-q", "-b", "feature/chain-hia-native"], cwd=view, check=True)
     subprocess.run(["git", "remote", "add", "origin",
                     "https://github.com/TrillionniumFoundation/Trillionnium-Chain"], cwd=view, check=True)
+    registry.attach_history(ROOT, view)
     need(all(read(view / name) == value for name, value in expected.items()),
          "exact private inverse source readback differs")
     put(output / "private-source-map.json", encoded({name: pin for name, (_, pin) in expected.items()}), 0o600)
@@ -226,6 +228,7 @@ def assemble_retained(contract, files, physical, transition, production_pin):
         need(identity(bytes.fromhex(files[retained.CURRENT + row["archive"]].decode()))
              == before["archive"] == row["archive_identity"], "retained native archive identity changed")
         value = rebound(before, raw, physical, transition, production_pin)
+        value[FIELD]["registry_current_source_binding"] = registry.binding(physical)
         if profile == "log_append":
             shared = value["shared_ack"]
             shared["manifest"] = identity(files[retained.CURRENT + "ack_append_source.json"])
@@ -242,6 +245,7 @@ def assemble_retained(contract, files, physical, transition, production_pin):
         binding_name = directory + stem + "_binding.rs"
         raw = files[manifest_name]; before = history.exact_json(raw)
         value = rebound(before, raw, physical, transition, production_pin)
+        value[FIELD]["registry_current_source_binding"] = registry.binding(physical)
         current_raw = encoded(value)
         files[binding_name] = retained.basic_binding(files[binding_name], before, raw, value, current_raw)
         files[manifest_name] = current_raw
@@ -303,6 +307,7 @@ def verify_existing(root=ROOT):
             "source_history": history.proof(transition),
             "predecessor_proc_source_binding": identity(encoded(previous)) if previous is not None else None,
             "physical_current_source_map": identity(encoded(sources)),
+            "registry_current_source_binding": registry.binding(sources),
             "original_producer_guards_changed": False,
             "native_archive_bytes_unchanged": True,
             "ordinary_worker_execution_claimed": False,
@@ -394,7 +399,7 @@ def build(output, compiler, toolchain, *, workers=3, install=False):
                    HIA_NATIVE_COMPILER_SHA256=proc.COMPILER["sha256"])
         produced = output / "retained-production"
         commands["retained"] = run_command(output, "retained-fourteen",
-            [sys.executable, "-B", "-m", "hia.platform.worker_collector_source_v1.publish",
+            [sys.executable, "-B", "-m", "hia.platform.worker_registry_current_v1.collector",
              "--output", produced, "--compiler", compiler, "--toolchain-root", toolchain,
              "--workers", str(workers)], cwd=view, environment=env, timeout=7200)
         need(all(read(view / name) == value for name, value in private_expected.items()),
@@ -448,6 +453,7 @@ def build(output, compiler, toolchain, *, workers=3, install=False):
                       retained_actual_production=identity(production_raw), physical_producers=physical_reports,
                       private_inverse_paths=list(history.PATHS), parent_commit=history.PARENT,
                       parent_tree=history.PARENT_TREE, source_history=history.proof(transition),
+                      registry_current_source_binding=registry.binding(physical),
                       toolchain=toolchain_pin,
                       native_host={"system": platform.system(), "machine": platform.machine()})
         return result

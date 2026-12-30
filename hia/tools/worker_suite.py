@@ -22,7 +22,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from hia.tools.component_partition import ObservedResult, flatten
+from hia.tools.component_partition import ObservedResult, flatten, select_cases
 
 SCHEMA = "trnm.hia.worker-suite-process.v1"
 MAX_PROCESSES = 2
@@ -73,6 +73,20 @@ def complete(record, selected):
             and sorted(record["started"]) == sorted(record["finished"]) == sorted(selected))
 
 
+def load_selected_suite(module, selected):
+    """Apply the module's original load_tests lifecycle before exact selection."""
+    loader = unittest.TestLoader()
+    discovered = loader.loadTestsFromName(module)
+    need(not loader.errors, "Worker module load_tests failed: " + repr(loader.errors))
+    suite = select_cases(discovered, selected)
+    actual = list(flatten(suite))
+    need([test.id() for test in actual] == selected,
+         "Worker loader changed the selected test roster")
+    need(all(type(test).__module__ == module for test in actual),
+         "Worker loader changed a selected module")
+    return suite
+
+
 def run_child(request_path):
     from hia.tools import qualify
 
@@ -96,7 +110,7 @@ def run_child(request_path):
              "Worker checkout differs before execution")
 
         def action():
-            suite = unittest.defaultTestLoader.loadTestsFromNames(request["selected"])
+            suite = load_selected_suite(request["module"], request["selected"])
             actual = list(flatten(suite))
             need([test.id() for test in actual] == request["selected"],
                  "Worker loader changed the selected test roster")

@@ -3,6 +3,15 @@ use sha2::{Digest, Sha256};
 use std::collections::BTreeSet;
 use thiserror::Error;
 
+#[cfg(all(feature = "oracle-id-candidate", not(oracle_id_hia)))]
+compile_error!("oracle-id-candidate requires the validated native build profile");
+#[cfg(all(oracle_id_hia, not(feature = "oracle-id-candidate")))]
+compile_error!("oracle_id_hia requires oracle-id-candidate");
+#[cfg(oracle_id_hia)]
+mod id_hia;
+#[cfg(oracle_id_hia)]
+use id_hia::{feed as validate_canonical_feed_id, source as validate_canonical_source_id};
+
 const MAX_DEVIATION_BPS_CAP: u32 = 10_000;
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -267,10 +276,12 @@ impl OraclePolicy {
     }
 }
 
+#[cfg(not(oracle_id_hia))]
 fn contains_non_canonical_id_chars(raw: &str) -> bool {
     raw.chars().any(|ch| ch.is_whitespace() || ch.is_control())
 }
 
+#[cfg(not(oracle_id_hia))]
 fn validate_canonical_source_id(raw: &str) -> Result<String, OracleError> {
     let canonical = raw.trim().to_ascii_lowercase();
     if canonical.is_empty() {
@@ -285,6 +296,7 @@ fn validate_canonical_source_id(raw: &str) -> Result<String, OracleError> {
     Ok(canonical)
 }
 
+#[cfg(not(oracle_id_hia))]
 fn validate_canonical_feed_id(raw: &str) -> Result<String, OracleError> {
     let canonical = raw.trim().to_ascii_lowercase();
     if canonical.is_empty() {

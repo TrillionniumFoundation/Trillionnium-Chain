@@ -1,0 +1,17 @@
+{
+  "after": {
+    "bytes": 76533,
+    "mode": 420,
+    "sha256": "ea6abdd8aeef2e48401ed66d1f174dd3799b0c628f30caa3f0340f5403285025"
+  },
+  "before": {
+    "bytes": 76533,
+    "mode": 384,
+    "sha256": "ea6abdd8aeef2e48401ed66d1f174dd3799b0c628f30caa3f0340f5403285025"
+  },
+  "candidate_bytes_unchanged": true,
+  "only_candidate_mode_changed": true,
+  "prior_install_failed_before_source_write": true,
+  "root_source_unchanged": true,
+  "status": "PASS_CANDIDATE_TRANSPORT_MODE_MATCHES_REVIEWED_MANIFEST"
+}

@@ -1,0 +1,43 @@
+{
+  "actual_original_receipt_guard": {
+    "bytes": 55715,
+    "sha256": "91f272fd9267f2b04385953d0e6aa010bc0760bf476549d47b5eee5d9c136702"
+  },
+  "controls": {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "hia.tests.test_worker_registry_current_source_history",
+      "hia.tests.test_worker_proc_children_source_history.WorkerProcChildrenSourceHistory.test_x64_new_namespace_preserves_original_identity_proof",
+      "hia.tests.test_worker_proc_children_source_history.WorkerProcChildrenSourceHistory.test_each_arm_addition_set_preserves_all_original_roster_pins",
+      "-v"
+    ],
+    "counts": [
+      "35"
+    ],
+    "returncode": 0,
+    "stderr": {
+      "bytes": 6913,
+      "sha256": "760082e09a7c2d5c0e6e637e06fb2c94b07858480e7d6b30cf9a2053056b549e"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "wall_seconds": 16.303618373000063
+  },
+  "original_full51_deferred_until_fresh27": true,
+  "physical_source_count": 15793,
+  "review_manifest": {
+    "bytes": 4955,
+    "sha256": "ccbb47315ae856d8c5223e231f373f772f3c2fa4393a2a2c66667c873009fc08"
+  },
+  "role": "source_and_actual_receipt_controls_not_27_native_qualification",
+  "root_modified": false,
+  "stage_flags_head_refs_unchanged": true,
+  "status": "PASS_35_SOURCE_AND_ACTUAL_RECEIPT_CONTROLS",
+  "wall_seconds": 23.80672346499341,
+  "whole_source_bytes_modes_unchanged": true
+}

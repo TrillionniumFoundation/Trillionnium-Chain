@@ -1,0 +1,10 @@
+test_actual_generation_still_requires_the_compiler_environment (hia.tests.test_toolchain_import_isolation.PqTufImportControls.test_actual_generation_still_requires_the_compiler_environment) ... ok
+test_discovery_does_not_require_or_import_the_compiler (hia.tests.test_toolchain_import_isolation.PqTufImportControls.test_discovery_does_not_require_or_import_the_compiler) ... ok
+test_pq_root_split_preserves_all_78_methods_and_the_other_31_groups (hia.tests.test_component_partition.ComponentPartitions.test_pq_root_split_preserves_all_78_methods_and_the_other_31_groups) ... ok
+test_rotation_adds_exact_four_methods_to_the_unchanged_78_method_union (hia.tests.test_component_partition.ComponentPartitions.test_rotation_adds_exact_four_methods_to_the_unchanged_78_method_union) ... ok
+test_tuf_message_gate_keeps_original_prerequisite_and_exact_artifacts (hia.tests.test_component_partition.ComponentPartitions.test_tuf_message_gate_keeps_original_prerequisite_and_exact_artifacts) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 26.747s
+
+OK

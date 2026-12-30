@@ -1,0 +1,131 @@
+{
+  "base_head": "ef8b3d4c758e222b0cc156601f94078e5a90ef65",
+  "changed_output_paths": 36,
+  "compact_files_max_bytes": 490000,
+  "current_final_native_tests_not_substituted_by_prior_results": true,
+  "earlier_collection_and_static_controls_are_separate_recorded_source_stages": true,
+  "external_source_union": 1929,
+  "installed_outputs": 86,
+  "latest_full_source_rollback_audit": {
+    "TMPDIR": null,
+    "added_removed_changed": 0,
+    "git_unchanged": true,
+    "resources": {
+      "/home/qian-qi": {
+        "available_inodes": 41297150,
+        "free_bytes": 79642439680,
+        "total_bytes": 1005867986944
+      },
+      "/tmp": {
+        "available_inodes": 507545,
+        "free_bytes": 13273239552,
+        "total_bytes": 65869471744
+      }
+    },
+    "source_count": 16072,
+    "status": "PASS_FULL_ROOT_SOURCE_AND_GIT_RESTORED_AFTER_QUOTA_FAILURE",
+    "temporary_directory": "/tmp"
+  },
+  "latest_installation_qualification_scope": {
+    "arm_actual_input_rows_reverified": 1788,
+    "fresh_x64_archives": 18,
+    "new_arm_execution_claimed": false,
+    "physical_modes_reproduced_by_original_x64_publisher_under_umask": "0022",
+    "prior_arm_archives": 9
+  },
+  "latest_quota_refusal": {
+    "error": "[Errno 122] Disk quota exceeded",
+    "installed": false,
+    "installed_paths": [],
+    "native_execution_not_reasserted_by_readers": true,
+    "previous_installed86_receipt": {
+      "bytes": 16708,
+      "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r1/result.json",
+      "sha256": "6e277bff24934274bb7e1acaf92d1256ad95843a93f3686c77eecb4a7ef308d9"
+    },
+    "qualification_scope": {
+      "arm_actual_input_rows_reverified": 1788,
+      "fresh_x64_archives": 18,
+      "new_arm_execution_claimed": false,
+      "physical_modes_reproduced_by_original_x64_publisher_under_umask": "0022",
+      "prior_arm_archives": 9
+    },
+    "rollback_conflicts": [],
+    "rolled_back_after_reader_failure": true,
+    "schema": "trnm.actual-worker-fresh-x64-original-arm-86-and-original51.v2",
+    "status": "FAIL",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/trnm-worker-x64-umask022-849732-r1/evidence/final86-install-and51-driver-r2.py\", line 101, in <module>\n    xv=x.verify_existing(root);av=a.verify_existing(root)\n  File \"/home/qian-qi/trnm-root-849732-integration-r2/hia/platform/worker_proc_source_v1/publish.py\", line 295, in verify_existing\n    contract, transition, captured, _, names, selected = snapshot()\n                                                         ~~~~~~~~^^\n  File \"/home/qian-qi/trnm-root-849732-integration-r2/hia/platform/worker_proc_source_v1/publish.py\", line 86, in snapshot\n    contract, previous, prior, _ = original.snapshot()\n                                   ~~~~~~~~~~~~~~~~~^^\n  File \"/home/qian-qi/trnm-root-849732-integration-r2/hia/platform/worker_registry_current_v1/collector.py\", line 67, in snapshot\n    contract, captured, _ = retained.inputs()\n                            ~~~~~~~~~~~~~~~^^\n  File \"/home/qian-qi/trnm-root-849732-integration-r2/hia/platform/worker_registry_current_v1/dual_arch.py\", line 107, in inputs\n    value[\"registry_current_source_proof\"] = registry.verify_retained(\n                                             ~~~~~~~~~~~~~~~~~~~~~~~~^\n        ROOT, captured, retained, kind=\"x64\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/trnm-root-849732-integration-r2/hia/platform/worker_registry_current_v1/source_history.py\", line 172, in verify_retained\n    put(view / name, data, pin[\"mode\"])\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/trnm-root-849732-integration-r2/hia/platform/worker_clock_aarch64_v1/static_build.py\", line 60, in put\n    with p.open(\"xb\") as f:f.write(raw);f.flush();os.fsync(f.fileno())\n                           ~~~~~~~^^^^^\nOSError: [Errno 122] Disk quota exceeded\n",
+    "wall_seconds": 8.484199589001946
+  },
+  "native_runs": {
+    "arm": {
+      "actual_external_sources": 1788,
+      "actual_original_result": {
+        "bytes": 41287,
+        "sha256": "2eb328a3bae8254152f7b5cd1faff949b80bf531c784c8117311d069a2f6e713"
+      },
+      "carriers": 9,
+      "new_execution_claimed_by_latest_update": false,
+      "outputs": 30,
+      "planned_source_union": 1795
+    },
+    "x64": {
+      "actual_original_result": {
+        "bytes": 46855,
+        "sha256": "30c400fa0fb6e08ea70ab02a4a9311de15e69378f19343aa5227d462e566f4e0"
+      },
+      "carriers": 18,
+      "outputs": 56,
+      "sources": 1798
+    }
+  },
+  "original51": {
+    "counts": [
+      51
+    ],
+    "returncode": 0,
+    "stderr": {
+      "bytes": 10307,
+      "sha256": "728d41542cd5e2ab252e98ecb23c2517c478707e0e0769dc6622f9fcff3741c8"
+    },
+    "stdout": {
+      "bytes": 130,
+      "sha256": "406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692"
+    },
+    "wall_seconds": 48.145520436999504
+  },
+  "original51_verbose_report_seconds": 47.688,
+  "original_report_activation_and_execution_flags_authoritative": true,
+  "physical_source_count": 15793,
+  "prior_successful_86_installation": {
+    "bytes": 16708,
+    "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r1/result.json",
+    "sha256": "6e277bff24934274bb7e1acaf92d1256ad95843a93f3686c77eecb4a7ef308d9"
+  },
+  "reviewed_source_paths": [
+    "hia/platform/worker_proc_arm_source_v1/publish.py",
+    "hia/platform/worker_proc_source_v1/publish.py",
+    "hia/platform/worker_registry_current_v1/CONTRACT.md",
+    "hia/platform/worker_registry_current_v1/arm_collector.py",
+    "hia/platform/worker_registry_current_v1/arm_decisions.py",
+    "hia/platform/worker_registry_current_v1/arm_history.py",
+    "hia/platform/worker_registry_current_v1/collector.py",
+    "hia/platform/worker_registry_current_v1/derive.py",
+    "hia/platform/worker_registry_current_v1/dual_arch.py",
+    "hia/platform/worker_registry_current_v1/source-transition.json",
+    "hia/platform/worker_registry_current_v1/source_history.py",
+    "hia/platform/worker_registry_current_v1/task-receipt-fixture-v1.json",
+    "hia/platform/worker_registry_current_v1/task.py",
+    "hia/platform/worker_registry_current_v1/task_binding.py",
+    "hia/platform/worker_registry_current_v1/task_static_build.py",
+    "hia/tests/test_worker_proc_children_source_history.py",
+    "hia/tests/test_worker_registry_current_source_history.py"
+  ],
+  "root_modified_by_packaging": false,
+  "schema": "trnm.worker-current-native-qualification-summary.v1",
+  "source_manifest": {
+    "bytes": 8060875,
+    "sha256": "3c926a678ad6cdce4638744da6c92ddb2610369f30d326561600ed9157804235"
+  },
+  "status": "PASS_FRESH_X6418_PRIOR_ARM9_UNCHANGED_INPUTS_86_AND_ORIGINAL51"
+}

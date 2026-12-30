@@ -19,7 +19,8 @@ import threading
 import time
 import traceback
 
-from hia.platform.worker_collector_aarch64_v1 import publish as retained
+from hia.platform.worker_registry_current_v1 import arm_collector as retained
+from hia.platform.worker_registry_current_v1 import source_history as registry
 from hia.platform.worker_collector_aarch64_v1 import task as task_owner
 from hia.platform.worker_proc_identity_consumer_v1 import publish as proc
 from hia.platform.worker_proc_children_consumer_v1 import publish as children
@@ -31,7 +32,7 @@ from hia.platform.worker_profiles_dual_arch_v1 import rebind as closure
 ROOT = Path(__file__).resolve().parents[3]
 HERE = "hia/platform/worker_proc_arm_source_v1/"
 OWN = (HERE + "publish.py", HERE + "CONTRACT.md",
-       "hia/tests/test_worker_proc_arm_source_publication.py")
+       "hia/tests/test_worker_proc_arm_source_publication.py", *registry.SOURCES)
 PROFILES = dict(retained.PROFILES,
     flush=(flush.DESTINATION + "/", flush.FILES[0], flush.FILES[2], flush.FILES[1]),
     snapshot=(snapshot.DESTINATION + "/", snapshot.FILES[0], snapshot.FILES[2],
@@ -332,6 +333,11 @@ def verify_view(view, captured, contract, history, *, root=ROOT, except_names=()
 def check_source_roster(profile, sources):
     """Require the unchanged old roster plus the finite reviewed children additions."""
     names = sorted(name(path) for path in sources)
+    registry_added = registry.arm_additions(profile, ROOT)
+    need(registry_added.issubset(names),
+         "complete current registry ARM additions required: " + profile)
+    need(len(names) == len(set(names)), "duplicate current ARM registry source")
+    names = sorted(set(names) - registry_added)
     additions = history.arm_additions(ROOT, SOURCE_ROSTERS)
     need(profile in additions and set(additions[profile]).issubset(names),
          "complete independent ARM children source additions differ: " + profile)
@@ -464,7 +470,7 @@ def native_reports(view, output, compiler, rust_bin, platform_object, journal_im
 
     def task():
         completed = output / "task-native"
-        commands.module("task-owner", prefix + "task", ["--output", completed, "--compiler", compiler,
+        commands.module("task-owner", "hia.platform.worker_registry_current_v1.task", ["--output", completed, "--compiler", compiler,
                         "--platform-object", platform_object, "--journal-image", journal_image], cwd=view)
         return "task", completed / "result.json"
 
@@ -486,7 +492,7 @@ def native_reports(view, output, compiler, rust_bin, platform_object, journal_im
 
     def decisions():
         emission, completed = output / "decisions-emission", output / "decisions-native"
-        program = view / "hia/platform/worker_decisions_aarch64_v2/static_build.py"
+        program = view / "hia/platform/worker_registry_current_v1/arm_decisions.py"
         commands("decisions-emit", [sys.executable, "-B", program, "emit", "--root", view,
                  "--output", emission, "--toolchain-root", compiler], cwd=view)
         commands("decisions-finish", [sys.executable, "-B", program, "finish", "--root", view,
@@ -529,7 +535,7 @@ def native_reports(view, output, compiler, rust_bin, platform_object, journal_im
     need(set(reports) == REPORTS, "nine fresh native ARM reports required")
     put(output / "publisher-inputs.json", encoded({key: str(path) for key, path in sorted(reports.items())}))
     publication = output / "retained-publication"
-    commands.module("retained-publication", prefix + "publish",
+    commands.module("retained-publication", "hia.platform.worker_registry_current_v1.arm_collector",
                     ["--output", publication, "--inputs", output / "publisher-inputs.json", "--install"],
                     cwd=view)
     value = decode(read(publication / "result.json")[0])
@@ -736,6 +742,8 @@ def verify_existing(root=ROOT):
         check_source_roster(profile, value["sources"])
         proof = value[FIELD]
         need(proof["schema"] == "trnm.worker-proc-children-current-arm-source.v1"
+             and proof["registry_current_source_binding"] == registry.binding(
+                 {path: source_pin(profile, row) for path, row in value["sources"].items()}, root)
              and proof["exact_owner_transition"] == identity(encoded(contract))
              and proof["source_history"] == history.proof(contract)
              and proof["source_execution_view"] == "exact-two-stage-three-owner-files"
@@ -1160,6 +1168,7 @@ def build(output, compiler, rust_bin, platform_object, journal_image, *, workers
         need(decode(read(output / "retained-view.json")[0]) == view_proof,
              "complete retained ARM input recovery proof changed")
         proof = {"schema": "trnm.worker-proc-children-current-arm-source.v1",
+                 "registry_current_source_binding": registry.binding(captured, ROOT),
                  "exact_owner_transition": identity(encoded(contract)),
                  "source_history": history.proof(contract),
                  "retained_view": identity(read(output / "retained-view.json")[0]),

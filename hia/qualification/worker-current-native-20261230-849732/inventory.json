@@ -1,0 +1,655 @@
+{
+  "count": 54,
+  "each_file_max_bytes": 490000,
+  "files": [
+    {
+      "bytes": 6721,
+      "mode": 420,
+      "path": "README.md",
+      "sha256": "a861c59ccd2441daad88ea3017be7b8f4a180d6badd271525982c0316d6199c9"
+    },
+    {
+      "bytes": 2860,
+      "mode": 420,
+      "path": "complete-bundle-references.json",
+      "sha256": "4cc8f8e567fdb079faeab73d2b886beeba3fefa32e7a2e3b73b3e6800b028ec8"
+    },
+    {
+      "bytes": 55715,
+      "mode": 420,
+      "origin": {
+        "bytes": 55715,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/evidence/controls-r1/actual-current-and-original-receipt-proof.json",
+        "sha256": "91f272fd9267f2b04385953d0e6aa010bc0760bf476549d47b5eee5d9c136702"
+      },
+      "path": "controls/current-and-original-receipt-proof.json",
+      "sha256": "91f272fd9267f2b04385953d0e6aa010bc0760bf476549d47b5eee5d9c136702"
+    },
+    {
+      "bytes": 508,
+      "mode": 420,
+      "origin": {
+        "bytes": 508,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-arm-pin-normalization-849732-20261230-r1/evidence/candidate-mode-transport-r1.json",
+        "sha256": "4f49a4f873bf0ee01fb994fa8ea4cf790f922a32d03770e4313b6ef94b27a3ca"
+      },
+      "path": "controls/layout-bridge-candidate-mode.json",
+      "sha256": "4f49a4f873bf0ee01fb994fa8ea4cf790f922a32d03770e4313b6ef94b27a3ca"
+    },
+    {
+      "bytes": 2000,
+      "mode": 420,
+      "origin": {
+        "bytes": 2000,
+        "mode": 420,
+        "path": "/home/qian-qi/c48-849732-v63-successor-evidence-r1/worker-arm-source-pin-independent-review-r2/result.json",
+        "sha256": "38e8891829b01e813a299fd316923665bf5d1518ba60a45b21f934bf78400a14"
+      },
+      "path": "controls/layout-bridge-independent-review.json",
+      "sha256": "38e8891829b01e813a299fd316923665bf5d1518ba60a45b21f934bf78400a14"
+    },
+    {
+      "bytes": 285,
+      "mode": 420,
+      "origin": {
+        "bytes": 285,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-arm-pin-normalization-849732-20261230-r1/evidence/root-install-r1/result.json",
+        "sha256": "7d8244948fb528656add1e6a66dd36f854cd565308e212e6b5f3ad8e14c4659e"
+      },
+      "path": "controls/layout-bridge-install-refusal.json",
+      "sha256": "7d8244948fb528656add1e6a66dd36f854cd565308e212e6b5f3ad8e14c4659e"
+    },
+    {
+      "bytes": 1156,
+      "mode": 420,
+      "origin": {
+        "bytes": 1156,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-arm-pin-normalization-849732-20261230-r1/evidence/root-install-r2/result.json",
+        "sha256": "f0fcbfae15653eecb7634fb18f66f486ff9c1cadaea84fbfffd21b9c7d610f0b"
+      },
+      "path": "controls/layout-bridge-install-success.json",
+      "sha256": "f0fcbfae15653eecb7634fb18f66f486ff9c1cadaea84fbfffd21b9c7d610f0b"
+    },
+    {
+      "bytes": 2229,
+      "mode": 420,
+      "origin": {
+        "bytes": 2229,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-arm-pin-normalization-849732-20261230-r1/evidence/profile-shape-controls.json",
+        "sha256": "5875f31a3fcca9ae1245694488fe90a49433d02b477ad625c274decbce547117"
+      },
+      "path": "controls/layout-bridge-profile-shapes.json",
+      "sha256": "5875f31a3fcca9ae1245694488fe90a49433d02b477ad625c274decbce547117"
+    },
+    {
+      "bytes": 3138,
+      "mode": 420,
+      "origin": {
+        "bytes": 3138,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-arm-pin-normalization-849732-20261230-r1/evidence/result.json",
+        "sha256": "0b785130a77da62afa2b4bd6d4bb7169bcba3fad20672f6377f1b741ef8d2196"
+      },
+      "path": "controls/layout-bridge-result.json",
+      "sha256": "0b785130a77da62afa2b4bd6d4bb7169bcba3fad20672f6377f1b741ef8d2196"
+    },
+    {
+      "bytes": 1479,
+      "mode": 420,
+      "origin": {
+        "bytes": 1479,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/evidence/controls-r1/result.json",
+        "sha256": "71d77d424758489c78f4fecc7d2fe06f94ea248ab2b9037cf8fe28bcdd284d25"
+      },
+      "path": "controls/task-and-registry-35.json",
+      "sha256": "71d77d424758489c78f4fecc7d2fe06f94ea248ab2b9037cf8fe28bcdd284d25"
+    },
+    {
+      "bytes": 6913,
+      "mode": 420,
+      "origin": {
+        "bytes": 6913,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/evidence/controls-r1/controls.stderr.raw",
+        "sha256": "760082e09a7c2d5c0e6e637e06fb2c94b07858480e7d6b30cf9a2053056b549e"
+      },
+      "path": "controls/task-and-registry-35.stderr.raw",
+      "sha256": "760082e09a7c2d5c0e6e637e06fb2c94b07858480e7d6b30cf9a2053056b549e"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "origin": {
+        "bytes": 0,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/evidence/controls-r1/controls.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "path": "controls/task-and-registry-35.stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 11817,
+      "mode": 420,
+      "origin": {
+        "bytes": 11817,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-entry-review-849732-r1/task-receipt-routing-r1/result.json",
+        "sha256": "cf5bbcee27395de9fec337c052e93c00a58fc3cdf2635274afc2ecad6f5c1d35"
+      },
+      "path": "controls/task-independent-entry-review.json",
+      "sha256": "cf5bbcee27395de9fec337c052e93c00a58fc3cdf2635274afc2ecad6f5c1d35"
+    },
+    {
+      "bytes": 5162,
+      "mode": 420,
+      "origin": {
+        "bytes": 5162,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/independent-guard-fixture-review-r1/result.json",
+        "sha256": "135e89db97a13396acdfc92ec2c9e39a7694fc35b297c165e44eff07db0826d8"
+      },
+      "path": "controls/task-independent-guard-fixture-review.json",
+      "sha256": "135e89db97a13396acdfc92ec2c9e39a7694fc35b297c165e44eff07db0826d8"
+    },
+    {
+      "bytes": 2838,
+      "mode": 420,
+      "origin": {
+        "bytes": 2838,
+        "mode": 420,
+        "path": "/home/qian-qi/c48-849732-v63-successor-evidence-r1/worker-arm-failed-source-audit-r1/result.json",
+        "sha256": "76e9cdcaa33c2f0af9862f626dc9a1d6ca4dcb07bd2e069e2a5efbd5aab9c7b1"
+      },
+      "path": "failures/arm-r2-source-rollback-independent.json",
+      "sha256": "76e9cdcaa33c2f0af9862f626dc9a1d6ca4dcb07bd2e069e2a5efbd5aab9c7b1"
+    },
+    {
+      "bytes": 1506,
+      "mode": 420,
+      "origin": {
+        "bytes": 1506,
+        "mode": 420,
+        "path": "/home/qian-qi/c48-849732-v63-successor-evidence-r1/worker-arm-failed-source-audit-r1/relay-result.json",
+        "sha256": "625f569895b74652253836f398aa33931c02b7aef17e05b7e073be7b6a867107"
+      },
+      "path": "failures/arm-r2-source-rollback-transport.json",
+      "sha256": "625f569895b74652253836f398aa33931c02b7aef17e05b7e073be7b6a867107"
+    },
+    {
+      "bytes": 4295,
+      "mode": 420,
+      "origin": {
+        "bytes": 4295,
+        "mode": 420,
+        "path": "/home/qian-qi/c48-849732-v63-successor-evidence-r1/arm-task-owner-independent-review-r1/files/result.json",
+        "sha256": "814796999ee9fa046c77ea5294c13098f5035c94870edd9e6a6d7ba4c5d966d6"
+      },
+      "path": "failures/task-receipt-independent-diagnosis.json",
+      "sha256": "814796999ee9fa046c77ea5294c13098f5035c94870edd9e6a6d7ba4c5d966d6"
+    },
+    {
+      "bytes": 10244,
+      "mode": 420,
+      "origin": {
+        "bytes": 10244,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-arm9-849732-20261230-r3-handoff/files/evidence/arm9-launch-r1/result.json",
+        "sha256": "5b3fa86e03526eb74c02cc497ed0256efec02e31c52457a439df3da449717d83"
+      },
+      "path": "native/arm-execution.json",
+      "sha256": "5b3fa86e03526eb74c02cc497ed0256efec02e31c52457a439df3da449717d83"
+    },
+    {
+      "bytes": 41287,
+      "mode": 420,
+      "origin": {
+        "bytes": 41287,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-arm9-849732-20261230-r3-handoff/files/arm9-output-r1/result.json",
+        "sha256": "2eb328a3bae8254152f7b5cd1faff949b80bf531c784c8117311d069a2f6e713"
+      },
+      "path": "native/arm-result.json",
+      "sha256": "2eb328a3bae8254152f7b5cd1faff949b80bf531c784c8117311d069a2f6e713"
+    },
+    {
+      "bytes": 5299,
+      "mode": 420,
+      "origin": {
+        "bytes": 5299,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/evidence/x64-launch-r2/result.json",
+        "sha256": "1cf7e248ddc6f594bc27553a7841e9c88b8583a528732806d6329da5d0f24595"
+      },
+      "path": "native/x64-execution.json",
+      "sha256": "1cf7e248ddc6f594bc27553a7841e9c88b8583a528732806d6329da5d0f24595"
+    },
+    {
+      "bytes": 46855,
+      "mode": 420,
+      "origin": {
+        "bytes": 46855,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/result.json",
+        "sha256": "30c400fa0fb6e08ea70ab02a4a9311de15e69378f19343aa5227d462e566f4e0"
+      },
+      "path": "native/x64-result.json",
+      "sha256": "30c400fa0fb6e08ea70ab02a4a9311de15e69378f19343aa5227d462e566f4e0"
+    },
+    {
+      "bytes": 3203,
+      "mode": 420,
+      "origin": {
+        "bytes": 3203,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-collection-849732-20261230-r1/evidence/static-review-r1/manifest.json",
+        "sha256": "566cacd685a7cac802157ab2e1f3e6fc1663344ebf6d348fb1ce0925444fb146"
+      },
+      "path": "prior-collection/five-source-manifest.json",
+      "sha256": "566cacd685a7cac802157ab2e1f3e6fc1663344ebf6d348fb1ce0925444fb146"
+    },
+    {
+      "bytes": 39116,
+      "mode": 420,
+      "origin": {
+        "bytes": 39116,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-collection-849732-20261230-r1/evidence/root-real-115-r1/result.json",
+        "sha256": "e4c268a60c1629936ff7265879db4cef67676474044c725b73e59caa5f005f5b"
+      },
+      "path": "prior-collection/root-115-result.json",
+      "sha256": "e4c268a60c1629936ff7265879db4cef67676474044c725b73e59caa5f005f5b"
+    },
+    {
+      "bytes": 1284,
+      "mode": 420,
+      "origin": {
+        "bytes": 1284,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-collection-849732-20261230-r1/evidence/root-complete-validation-r1/result.json",
+        "sha256": "672ac9562a1fc2f64be530bdfc1122720f3c6ecf6e69300996c24afff4ff8605"
+      },
+      "path": "prior-collection/root-complete-validation.json",
+      "sha256": "672ac9562a1fc2f64be530bdfc1122720f3c6ecf6e69300996c24afff4ff8605"
+    },
+    {
+      "bytes": 3273,
+      "mode": 420,
+      "origin": {
+        "bytes": 3273,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-collection-849732-20261230-r1/evidence/root-install-r1/result.json",
+        "sha256": "07db7131e925f6854e4d1b0993465453377ccf2c10644acc0a427cd90cd75341"
+      },
+      "path": "prior-collection/root-install.json",
+      "sha256": "07db7131e925f6854e4d1b0993465453377ccf2c10644acc0a427cd90cd75341"
+    },
+    {
+      "bytes": 18371,
+      "mode": 420,
+      "path": "sources/final-seventeen-transition.json",
+      "sha256": "69425e03d3660468066e9291d01d794a207feed746a37f7458e795224a736445"
+    },
+    {
+      "bytes": 3141,
+      "mode": 420,
+      "origin": {
+        "bytes": 3141,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-final-shared-849732-20261230-r5/evidence/source-freeze-r1/result.json",
+        "sha256": "6e381b07cda0d40d98ca46074524e64ac57a8516b960ab61407a6d0be7a27158"
+      },
+      "path": "sources/frozen-source-capture.json",
+      "sha256": "6e381b07cda0d40d98ca46074524e64ac57a8516b960ab61407a6d0be7a27158"
+    },
+    {
+      "bytes": 824,
+      "mode": 420,
+      "origin": {
+        "bytes": 824,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-arm-pin-normalization-849732-20261230-r1/manifest.json",
+        "sha256": "c6f6c102d539e2cd6d275a2c7e9001604a5a559c4a1bfb8b026bd8c0951be145"
+      },
+      "path": "sources/layout-bridge-manifest.json",
+      "sha256": "c6f6c102d539e2cd6d275a2c7e9001604a5a559c4a1bfb8b026bd8c0951be145"
+    },
+    {
+      "bytes": 822,
+      "mode": 420,
+      "origin": {
+        "bytes": 822,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-arm-pin-normalization-849732-20261230-r1/change.patch",
+        "sha256": "99165f1c43a4efa1f25ee42aef91b60ef40741072ee4f9926ef8b432f013ed8f"
+      },
+      "path": "sources/layout-bridge.patch",
+      "sha256": "99165f1c43a4efa1f25ee42aef91b60ef40741072ee4f9926ef8b432f013ed8f"
+    },
+    {
+      "bytes": 11105,
+      "mode": 420,
+      "origin": {
+        "bytes": 11105,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-current-registry-849732-20261230-r1/static-review-r3/manifest.json",
+        "sha256": "5b5d6b52722de08179b11f2be7026fadeaa567c77403ea912e28849ccd3aaa23"
+      },
+      "path": "sources/registry-thirteen-manifest.json",
+      "sha256": "5b5d6b52722de08179b11f2be7026fadeaa567c77403ea912e28849ccd3aaa23"
+    },
+    {
+      "bytes": 46599,
+      "encoding": {
+        "decompression_verified_byte_exact": true,
+        "filename": "",
+        "kind": "gzip",
+        "mtime": 0,
+        "uncompressed": {
+          "bytes": 219923,
+          "mode": 420,
+          "sha256": "42d18e49b6d6d6737ae4a833919620435924c274da54ec096dfef090a5ab8be1"
+        }
+      },
+      "mode": 420,
+      "origin": {
+        "bytes": 219923,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-current-registry-849732-20261230-r1/static-review-r3/successor.patch",
+        "sha256": "42d18e49b6d6d6737ae4a833919620435924c274da54ec096dfef090a5ab8be1"
+      },
+      "path": "sources/registry-thirteen.patch.gz",
+      "sha256": "8aad79e36adad422855f666fcf5c7272fd4aa9f4982fae107eddc8601ad5a544"
+    },
+    {
+      "bytes": 3148,
+      "mode": 420,
+      "origin": {
+        "bytes": 3148,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-final-shared-849732-20261230-r5/evidence/source-freeze-r1/final-seventeen-reviewed-sources.json",
+        "sha256": "3f309089c7ddb520a77256c1d3cec227508e221749631cc4b570b7ae73ebc594"
+      },
+      "path": "sources/reviewed-seventeen.json",
+      "sha256": "3f309089c7ddb520a77256c1d3cec227508e221749631cc4b570b7ae73ebc594"
+    },
+    {
+      "bytes": 4955,
+      "mode": 420,
+      "origin": {
+        "bytes": 4955,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/static-review-r1/manifest.json",
+        "sha256": "ccbb47315ae856d8c5223e231f373f772f3c2fa4393a2a2c66667c873009fc08"
+      },
+      "path": "sources/task-nine-manifest.json",
+      "sha256": "ccbb47315ae856d8c5223e231f373f772f3c2fa4393a2a2c66667c873009fc08"
+    },
+    {
+      "bytes": 52231,
+      "encoding": {
+        "decompression_verified_byte_exact": true,
+        "filename": "",
+        "kind": "gzip",
+        "mtime": 0,
+        "uncompressed": {
+          "bytes": 112250,
+          "mode": 420,
+          "sha256": "5ddb37943d412d5081dea90d2a4141bd8e71dd4b6ae318e597935d090834120f"
+        }
+      },
+      "mode": 420,
+      "origin": {
+        "bytes": 112250,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/static-review-r1/change.patch",
+        "sha256": "5ddb37943d412d5081dea90d2a4141bd8e71dd4b6ae318e597935d090834120f"
+      },
+      "path": "sources/task-nine.patch.gz",
+      "sha256": "ae432fedceee22c1963aab1d53e542478f03fa2451d3dfe2562e042888eef6b8"
+    },
+    {
+      "bytes": 6733,
+      "mode": 420,
+      "path": "summary.json",
+      "sha256": "b44590c4746bce107e6c88bfc8672997bff36de8e18d48e7f28d57d490ab51bf"
+    },
+    {
+      "bytes": 1395,
+      "mode": 420,
+      "origin": {
+        "bytes": 1395,
+        "mode": 436,
+        "path": "/home/qian-qi/trnm-worker-final-arm9-849732-20261230-r3-handoff/transport-verification.json",
+        "sha256": "8f8dd26a2beb2975f52a7bf93985943490ccfe572f5163e22d46b9343da664de"
+      },
+      "path": "transport/arm-complete-transfer.json",
+      "sha256": "8f8dd26a2beb2975f52a7bf93985943490ccfe572f5163e22d46b9343da664de"
+    },
+    {
+      "bytes": 1042,
+      "mode": 420,
+      "origin": {
+        "bytes": 1042,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-x64-complete-native-evidence-849732-20261230-r2/result.json",
+        "sha256": "ecba0fb88bb36a58b576cd33de1580109d5e2a335183e185b33de4b84e93ae99"
+      },
+      "path": "transport/x64-complete-seal.json",
+      "sha256": "ecba0fb88bb36a58b576cd33de1580109d5e2a335183e185b33de4b84e93ae99"
+    },
+    {
+      "bytes": 453292,
+      "mode": 420,
+      "origin": {
+        "bytes": 453292,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/full-arm-reader-after51.json",
+        "sha256": "f8697eb99d5686b2f5f9cec4b5fc9beb9ac8ef2ba8dd14c00c444463c066a499"
+      },
+      "path": "validation/arm-reader-after51.json",
+      "sha256": "f8697eb99d5686b2f5f9cec4b5fc9beb9ac8ef2ba8dd14c00c444463c066a499"
+    },
+    {
+      "bytes": 12547,
+      "mode": 420,
+      "origin": {
+        "bytes": 12547,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/evidence/final86-install-and51-driver-r3.py",
+        "sha256": "ce21d2497aa68aeb31f19a64889af8643ce43deeba9aa25bcc2a6cb899dc0979"
+      },
+      "path": "validation/execution-driver.py.txt",
+      "sha256": "ce21d2497aa68aeb31f19a64889af8643ce43deeba9aa25bcc2a6cb899dc0979"
+    },
+    {
+      "bytes": 15296,
+      "mode": 420,
+      "origin": {
+        "bytes": 15296,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/result.json",
+        "sha256": "45d0d89ed4c59c2476b932231783c7ab7b636a1a71f133c37fe6bf2bf23d91df"
+      },
+      "path": "validation/final-result.json",
+      "sha256": "45d0d89ed4c59c2476b932231783c7ab7b636a1a71f133c37fe6bf2bf23d91df"
+    },
+    {
+      "bytes": 598,
+      "mode": 420,
+      "origin": {
+        "bytes": 598,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/git-after.json",
+        "sha256": "4d1f3934162db679a8ab636559896ae2abeb8fefab54fce616ea365ae22bce9e"
+      },
+      "path": "validation/git-after.json",
+      "sha256": "4d1f3934162db679a8ab636559896ae2abeb8fefab54fce616ea365ae22bce9e"
+    },
+    {
+      "bytes": 598,
+      "mode": 420,
+      "origin": {
+        "bytes": 598,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/git-before.json",
+        "sha256": "4d1f3934162db679a8ab636559896ae2abeb8fefab54fce616ea365ae22bce9e"
+      },
+      "path": "validation/git-before.json",
+      "sha256": "4d1f3934162db679a8ab636559896ae2abeb8fefab54fce616ea365ae22bce9e"
+    },
+    {
+      "bytes": 14784,
+      "mode": 420,
+      "origin": {
+        "bytes": 14784,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/installation-result.json",
+        "sha256": "c69f174c55d381352dc913e659679bbffe9e82266b542a621354b1da4761db52"
+      },
+      "path": "validation/installation-result.json",
+      "sha256": "c69f174c55d381352dc913e659679bbffe9e82266b542a621354b1da4761db52"
+    },
+    {
+      "bytes": 450,
+      "mode": 420,
+      "origin": {
+        "bytes": 450,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/original51-command.json",
+        "sha256": "c0900979d4b3a0a03a39ba2f7359f047dde46627ad5c7ca0e75672538822e92e"
+      },
+      "path": "validation/original51-command.json",
+      "sha256": "c0900979d4b3a0a03a39ba2f7359f047dde46627ad5c7ca0e75672538822e92e"
+    },
+    {
+      "bytes": 47,
+      "mode": 420,
+      "origin": {
+        "bytes": 47,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/original51-pid.json",
+        "sha256": "d93bc7f2b0d755e6d8e0179ce0de2d2b04374dafbad46ad3d7a46d01a257f870"
+      },
+      "path": "validation/original51-pid.json",
+      "sha256": "d93bc7f2b0d755e6d8e0179ce0de2d2b04374dafbad46ad3d7a46d01a257f870"
+    },
+    {
+      "bytes": 10307,
+      "mode": 420,
+      "origin": {
+        "bytes": 10307,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/original51.stderr.raw",
+        "sha256": "728d41542cd5e2ab252e98ecb23c2517c478707e0e0769dc6622f9fcff3741c8"
+      },
+      "path": "validation/original51.stderr.raw",
+      "sha256": "728d41542cd5e2ab252e98ecb23c2517c478707e0e0769dc6622f9fcff3741c8"
+    },
+    {
+      "bytes": 130,
+      "mode": 420,
+      "origin": {
+        "bytes": 130,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/original51.stdout.raw",
+        "sha256": "406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692"
+      },
+      "path": "validation/original51.stdout.raw",
+      "sha256": "406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692"
+    },
+    {
+      "bytes": 19741,
+      "mode": 420,
+      "origin": {
+        "bytes": 19741,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/output-after-expected.json",
+        "sha256": "0f4f6bd173229fba74716fe399af84a249340fe63cb1aadd810299a0295e0c18"
+      },
+      "path": "validation/outputs.json",
+      "sha256": "0f4f6bd173229fba74716fe399af84a249340fe63cb1aadd810299a0295e0c18"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "origin": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/postflight.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "path": "validation/postflight.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 165,
+      "mode": 420,
+      "origin": {
+        "bytes": 165,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/postflight.stdout.raw",
+        "sha256": "e98afe4a0d28053cdc7021c9f535566e90f14f12ce4128b476a718ec9a9f23a9"
+      },
+      "path": "validation/postflight.stdout.raw",
+      "sha256": "e98afe4a0d28053cdc7021c9f535566e90f14f12ce4128b476a718ec9a9f23a9"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "origin": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/preflight.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "path": "validation/preflight.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 165,
+      "mode": 420,
+      "origin": {
+        "bytes": 165,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/preflight.stdout.raw",
+        "sha256": "e98afe4a0d28053cdc7021c9f535566e90f14f12ce4128b476a718ec9a9f23a9"
+      },
+      "path": "validation/preflight.stdout.raw",
+      "sha256": "e98afe4a0d28053cdc7021c9f535566e90f14f12ce4128b476a718ec9a9f23a9"
+    },
+    {
+      "bytes": 787,
+      "mode": 420,
+      "origin": {
+        "bytes": 787,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/native-upstream-identities.json",
+        "sha256": "af4df9e4cb9a4f84b18286cf1113ff106d2e858bb34aa2440f2839e1141dd205"
+      },
+      "path": "validation/upstream-identities.json",
+      "sha256": "af4df9e4cb9a4f84b18286cf1113ff106d2e858bb34aa2440f2839e1141dd205"
+    },
+    {
+      "bytes": 454329,
+      "mode": 420,
+      "origin": {
+        "bytes": 454329,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/full-x64-reader-after51.json",
+        "sha256": "e873d0134bc2f9d8e23dd80a03b1a30a34ac269d3944e37f9b44f0d06fb69d89"
+      },
+      "path": "validation/x64-reader-after51.json",
+      "sha256": "e873d0134bc2f9d8e23dd80a03b1a30a34ac269d3944e37f9b44f0d06fb69d89"
+    }
+  ],
+  "repository_prefix": "hia/qualification/worker-current-native-20261230-849732",
+  "root_source_modified": false,
+  "schema": "trnm.worker-current-native-compact-inventory.v1"
+}

@@ -1,0 +1,1042 @@
+{
+  "additional_native_reports": {
+    "flush": {
+      "bytes": 280601,
+      "mode": 384,
+      "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/additional-native/flush-cargo/result.json",
+      "sha256": "094bf42b8f7c4b64a059297092207e8eaaaffea767ca530999781352c8acb43c"
+    },
+    "snapshot": {
+      "bytes": 2469239,
+      "mode": 420,
+      "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/additional-native/snapshot-cargo/result.json",
+      "sha256": "cbf7f45a52f967a2d4e4958ec16527ef6834af1f92783362b6282b3c23374441"
+    }
+  },
+  "carrier_count": 9,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/final-source-r1/source",
+      "finished_monotonic_ns": 206886191415888,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "physical-preflight",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 206886116172472,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/physical-preflight/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 165,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/physical-preflight/stdout.raw",
+        "sha256": "e98afe4a0d28053cdc7021c9f535566e90f14f12ce4128b476a718ec9a9f23a9"
+      },
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 206899545533228,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "private-preflight",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 206899503545603,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/private-preflight/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 157,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/private-preflight/stdout.raw",
+        "sha256": "45ea69468e9ac19986e3705aff53020b54da3bf458a798553c8c9ea0e2aedb67"
+      },
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view/hia/platform/worker_clock_aarch64_v1/static_build.py",
+        "emit",
+        "--root",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/clock-emission",
+        "--toolchain-root",
+        "/opt/trnm/hepta-62649"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 206899855330895,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "clock-emit",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 206899630193353,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/clock-emit/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 276,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/clock-emit/stdout.raw",
+        "sha256": "4dbbef22d5ff114c63c2ef1e8da13350b87e6b27d3a5a99dbd85826b6105bf7c"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view/hia/platform/worker_clock_aarch64_v1/static_build.py",
+        "finish",
+        "--root",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/clock-native",
+        "--emission",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/clock-emission",
+        "--emission-sha256",
+        "5b35662e139f41627597814e11f79e092c9c58cfde1cfa427f372cb3bf05bf11"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 206899981816645,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "clock-finish",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 206899856083437,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/clock-finish/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 295,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/clock-finish/stdout.raw",
+        "sha256": "1de1f362c633a3fe68323c38c28bf6c794a25971c63a69c5a49823fb89c8da25"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view/hia/platform/worker_process_aarch64_v1/static_build.py",
+        "emit",
+        "--root",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/process-emission",
+        "--toolchain-root",
+        "/opt/trnm/hepta-62649"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 206900121137812,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "process-emit",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 206899630020437,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/process-emit/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 285,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/process-emit/stdout.raw",
+        "sha256": "191907ba8376e0abf5fa6b201078f7e3ce54ff6df4088a9cf6d970be474dc538"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view/hia/platform/worker_process_aarch64_v1/static_build.py",
+        "finish",
+        "--root",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/process-native",
+        "--emission",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/process-emission",
+        "--emission-sha256",
+        "130371d0d352a9bf83b50a1b773a3413fee2c61d1bbad14b70ff7dcd0562840d"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 206900301496770,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "process-finish",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 206900121758062,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/process-finish/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 294,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/process-finish/stdout.raw",
+        "sha256": "fed6637b17252488d654487ed1be4de890d79a787d6d824e482bfe942449ad46"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_shell_leaf_aarch64_v1.static_build",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/shell-leaf-native",
+        "--toolchain-root",
+        "/opt/trnm/hepta-62649"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 206901251943979,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "shell-leaf",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 206899982432728,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/shell-leaf/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 10461,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/shell-leaf/stdout.raw",
+        "sha256": "556d595ef9cfaba3ac9c0924aec6e431dd4689e7eeaaaf4ce807d278a49fb7c1"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_registry_current_v1.task",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/task-native",
+        "--compiler",
+        "/opt/trnm/hepta-62649",
+        "--platform-object",
+        "/opt/trnm/task-inputs/platform.o",
+        "--journal-image",
+        "/opt/trnm/task-inputs/journal.bin"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 206905407786106,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "task-owner",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 206900301860312,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/task-owner/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 160,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/task-owner/stdout.raw",
+        "sha256": "cdc6322f52bb934225be7a94d6c425d6b92715289c2d2e83e8864ec79435cc9f"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_collector_aarch64_v1.emit",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/journal-emission",
+        "--compiler",
+        "/opt/trnm/hepta-62649"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 206910769566275,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "journal-emission",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 206905411871773,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/journal-emission/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 134,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/journal-emission/stdout.raw",
+        "sha256": "54c23c7e248af27b91ccf36c952312ad3cd384b453ab2c464a05fbf7306238e0"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_collector_aarch64_v1.matrix",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/journal-matrix",
+        "--emission",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/journal-emission/result.json"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 206938999024413,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "journal-matrix",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 206910791653608,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/journal-matrix/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 190,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/journal-matrix/stdout.raw",
+        "sha256": "ccb0391999ae52dd61416f00468d2fea5aacebab8a2d39e40c2ecf86c2b6b285"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_collector_aarch64_v1.original",
+        "--prepare-view",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/original-view"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 206939502092080,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "original-view",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 206939003183288,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/original-view/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 72,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/original-view/stdout.raw",
+        "sha256": "16f88b9b5812efe0b001d482c501321f0ba26aa65a3e6ae80d2a695c44f476b9"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_collector_aarch64_v1.original",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/original-references",
+        "--rust-bin",
+        "/opt/trnm/rustup/toolchains/1.95.0-aarch64-unknown-linux-gnu/bin",
+        "--clock-fixture",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/journal-emission/clock-fixture/libtrnm_clock_fixture.so"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/original-view",
+      "finished_monotonic_ns": 206954418474378,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "original-references",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 206939502988538,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/original-references/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/original-references/stdout.raw",
+        "sha256": "257283babc8a35d09145225e79fa4e6a70b369cf8dc1eb5fa7e944610da88d7a"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view/hia/platform/worker_registry_current_v1/arm_decisions.py",
+        "emit",
+        "--root",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/decisions-emission",
+        "--toolchain-root",
+        "/opt/trnm/hepta-62649"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 207046754533921,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "decisions-emit",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 206905411353856,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/decisions-emit/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 295,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/decisions-emit/stdout.raw",
+        "sha256": "80c8bde3c818e6517108508ad368d5a94a001070ec3cdf2c8afa06afcc770a40"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view/hia/platform/worker_registry_current_v1/arm_decisions.py",
+        "finish",
+        "--root",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/decisions-native",
+        "--emission",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/decisions-emission",
+        "--emission-sha256",
+        "b437705b035052d8b94d289df619f3c0fa7771a0867aad2e8e10b46100a46a58",
+        "--toolchain-root",
+        "/opt/trnm/hepta-62649"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 207186829871026,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "decisions-finish",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 207046758467171,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/decisions-finish/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 307,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/decisions-finish/stdout.raw",
+        "sha256": "b3a6ba63e4a4437bf870a6560a9c324dd52a3749b3bebe69c04408f2ee046222"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_collector_aarch64_v1.semantic",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/journal-semantic",
+        "--inputs",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/semantic-inputs.json"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 207292504460199,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "journal-semantics",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 206954424564378,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/journal-semantics/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4267,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/journal-semantics/stdout.raw",
+        "sha256": "b1dd20cc2d5621f694644d50a5cfdc5e94aabf91bbce9b702d54fb56fcd0548e"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_collector_aarch64_v1.distance",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/journal-distance",
+        "--objects",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/distance-inputs.json",
+        "--image",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/journal-emission/reader-constructor/product.bin",
+        "--archive",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/journal-emission/objects/libtrnm_worker_ack_append_hia.a"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 207293357371575,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "journal-distance",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 207292518814116,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/journal-distance/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 196,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/journal-distance/stdout.raw",
+        "sha256": "9977840bf07c464f0eef0e5846edb8442acc0c9b0ba89b3e5fa880175c985561"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_registry_current_v1.arm_collector",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/retained-publication",
+        "--inputs",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/publisher-inputs.json",
+        "--install"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 207305104830871,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "retained-publication",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 207293362993450,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/retained-publication/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 132,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/retained-publication/stdout.raw",
+        "sha256": "c13f9e7f7f7c8b7f29a415d7dae49440d827c4d06fd1e546c8241bdde24f270f"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_ingress_flush_update_aarch64_v1.borrowed_operations",
+        "--compiler",
+        "/opt/trnm/hepta-62649",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/additional-native/flush-emission"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 207312189289666,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "flush-emission",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 207305134706121,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/flush-emission/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 181,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/flush-emission/stdout.raw",
+        "sha256": "af9fd73cf2ea71c41def482e9b3a60f94b9470cfbee6cec6da10acec6a0b631c"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_ingress_flush_update_aarch64_v1.cargo",
+        "--compiler",
+        "/opt/trnm/hepta-62649",
+        "--emission",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/additional-native/flush-emission/result.json",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/additional-native/flush-cargo"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 207325581986589,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "flush-package",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 207312192728000,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/flush-package/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 129,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/flush-package/stdout.raw",
+        "sha256": "5cdfd9003f14bcf47e0904416c210cdc46448f047f9295ad7b8eaff2e89d2841"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_journal_ingress_snapshot_aarch64_v1.borrowed_operations",
+        "--compiler",
+        "/opt/trnm/hepta-62649",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/additional-native/snapshot-operations"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 207333155464384,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "snapshot-operations",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 207325585104256,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/snapshot-operations/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 216,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/snapshot-operations/stdout.raw",
+        "sha256": "6838e37eb5b468946afb9c014017ac49954d891fe3465f1559efaaa2cf236afa"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_proc_arm_source_v1.publish",
+        "--snapshot-constructors",
+        "--compiler",
+        "/opt/trnm/hepta-62649",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/additional-native/snapshot-constructors",
+        "--snapshot-validator",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/journal-emission/reader-validator/linked-text.bin"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 207334292587593,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "snapshot-constructors",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 207333157620509,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/snapshot-constructors/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 56,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/snapshot-constructors/stdout.raw",
+        "sha256": "0b9afd0d712f4663f74ac51a587c2ab4a30369bb39382b16ccb2f8ce0aed412a"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_proc_arm_source_v1.publish",
+        "--snapshot-package",
+        "--compiler",
+        "/opt/trnm/hepta-62649",
+        "--owner-image",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/additional-native/snapshot-constructors/snapshot-owner-constructor/product.bin",
+        "--reader-image",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/additional-native/snapshot-constructors/snapshot-reader-constructor/product.bin",
+        "--operation-manifest",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/additional-native/snapshot-operations/result.json",
+        "--output",
+        "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/additional-native/snapshot-cargo"
+      ],
+      "cleanup_error": null,
+      "cwd": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/retained-view",
+      "finished_monotonic_ns": 207335401134135,
+      "group_cleanup_complete": false,
+      "launch_error": null,
+      "name": "snapshot-package",
+      "reaped_descendants": [],
+      "returncode": 0,
+      "started_monotonic_ns": 207334297316884,
+      "stderr": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/snapshot-package/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1322,
+        "mode": 420,
+        "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/commands/snapshot-package/stdout.raw",
+        "sha256": "c368bfc557ed9642ac5afc4f878037b0f1b5c39b8f6f45fad84523b5ebd89661"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1800
+    }
+  ],
+  "current_source_counts": {
+    "ack": 420,
+    "clock": 293,
+    "decisions": 1495,
+    "flush": 632,
+    "log": 424,
+    "process": 305,
+    "shell_leaf": 293,
+    "snapshot": 307,
+    "task": 306
+  },
+  "exact_owner_transition": {
+    "bytes": 10436,
+    "sha256": "29d20f5060c3d2950274d3d4537093b19d7bdd0309c6e12dc386f17f4bfa184d"
+  },
+  "file_count": 30,
+  "files": {
+    "trillionnium/crates/trnm-worker-agent/native/worker_process_aarch64_archive.hex": {
+      "bytes": 122133,
+      "sha256": "ebccb4d3c25315b022c80bfd1dff96432bb6e2aaba1e4fc18a6e8c700c903bc3"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_process_aarch64_binding.rs": {
+      "bytes": 44597,
+      "sha256": "c162d920a693d5cef5899012c8e5288190dda222a9aad759853c799fa593a6b8"
+    },
+    "trillionnium/crates/trnm-worker-agent/native/worker_process_aarch64_manifest.json": {
+      "bytes": 156246,
+      "sha256": "1a6d71bd553f8096cdf83a2a3210549db36f97f0a13dbdb17b6a472034e35e35"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_binding.rs": {
+      "bytes": 61726,
+      "sha256": "547fd4bdfc5f6c34dd19ee001ef4a80019a3840d92ace1edcfa3efb07c0dd19f"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_direct.hex": {
+      "bytes": 745563,
+      "sha256": "98d4f3ffae657b4aa02b7a50ed577113d81d944171700dedc4efd96433155b6d"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_sections.ld": {
+      "bytes": 893,
+      "sha256": "eec0ca9548584ab91b14a32f9c170ba42d634fcf7ecb67856ee0b67e7e25a2b9"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json": {
+      "bytes": 100734,
+      "sha256": "0af5e60c9d45efc823d75ac95f3cd3e5dd04ad29fca5f0c6a40f2719ab514574"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_aarch64_v1/ingress_flush_update_binding.rs": {
+      "bytes": 97250,
+      "sha256": "a97b146e198106a65c789632a0125315ae7b09ba95b75022cf3e492a6f61e9b8"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_aarch64_v1/ingress_flush_update_direct.hex": {
+      "bytes": 295237,
+      "sha256": "7d28cc0961ab6d0dda2671dd7beaf6a04b46cb81db5dbd6c40a23d793334d3db"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_aarch64_v1/ingress_flush_update_source.json": {
+      "bytes": 157615,
+      "sha256": "47d5c56eaadc6c5747b440ce3e91dd445ccef96c1f17cecd0adc72f14c54e599"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_snapshot_aarch64_v1/ingress_snapshot_binding.rs": {
+      "bytes": 46090,
+      "sha256": "6ce7f1e52118c80b27e62832b29e6cb81d8025f5db9347daa3c85af23f51fd3f"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_snapshot_aarch64_v1/ingress_snapshot_direct.hex": {
+      "bytes": 2209473,
+      "sha256": "55452fef2a5fc067328273c5ecc10aadd176233bdadad8d461a5a04704b393d3"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_snapshot_aarch64_v1/ingress_snapshot_sections.ld": {
+      "bytes": 506,
+      "sha256": "10809e3e68c90bc623e2218d00a9663f1a942a1541299996675b3efccc4d2659"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_snapshot_aarch64_v1/ingress_snapshot_source.json": {
+      "bytes": 81292,
+      "sha256": "f276f859d09558e64ba4f0851d3887583279a26fa2d4245dea72c1820f725a02"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_aarch64_v1/log_append_binding.rs": {
+      "bytes": 62765,
+      "sha256": "0f1524c66332b2af6457da0cb56befa2593ddbdf4c781fe31a6630a7f5b23467"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_aarch64_v1/log_append_direct.hex": {
+      "bytes": 225101,
+      "sha256": "b41d95b2a0cb1519b5cb7d3ea6a6fa650dc0caaff4053cde316d912594011bdb"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_aarch64_v1/log_append_source.json": {
+      "bytes": 99307,
+      "sha256": "a7456fd218ff5dffe9a81a882e88c402b52b195813a98567992f43e0b09d4717"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/shell_leaf_aarch64_v1/shell_leaf_archive.hex": {
+      "bytes": 17844,
+      "sha256": "f18065e773d5ef9db79639bf9657895351263cd07154d0b0493ecd1a95e330c3"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/shell_leaf_aarch64_v1/shell_leaf_binding.rs": {
+      "bytes": 42965,
+      "sha256": "67df12ad975dba6cb1d086da04279aec14280d26c323717da639319d6011cc74"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/shell_leaf_aarch64_v1/shell_leaf_manifest.json": {
+      "bytes": 87634,
+      "sha256": "28e4492cea608df8649041d11a18e578cae4ea66733b2843a682f9a024443de2"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_binding.rs": {
+      "bytes": 43818,
+      "sha256": "ac984eaa91f393df34b2bbaada0815b70a64ecc469e18fe18f80cee3b76e5886"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_direct.hex": {
+      "bytes": 115891,
+      "sha256": "8cea34280a831c8acae07ca804067608c4bfb5af77a8434860e092efe5b08793"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_sections.ld": {
+      "bytes": 445,
+      "sha256": "f9ef7382ccca8a3e6235bc20d7ae21dff7c0da40f49b193722c5a8590cd74fd1"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_source.json": {
+      "bytes": 128984,
+      "sha256": "f6554882db04e0d587730fc62ed1e8ab44268d2176da7e59d26b6d90c313fc7b"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_aarch64_archive.hex": {
+      "bytes": 21579,
+      "sha256": "bbb4a15e98d4563cc096417838838da9a18c9ae1513f882a49bfdbf2ec7da941"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_aarch64_binding.rs": {
+      "bytes": 42938,
+      "sha256": "c6482c1dc920638cabd2e1ecb773f8dd88c7eb377c560d82dd67479d944d2a66"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_aarch64_manifest.json": {
+      "bytes": 83280,
+      "sha256": "ad7e72f19ed276ea596cedfc1a18c5b937ac85a51bc3ee52050ce3377393271e"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_aarch64_archive.hex": {
+      "bytes": 2661765,
+      "sha256": "ab82c94d8006fc437125e87e6c8fea9632b14893e8b89bf3aa7c1da00dcf44f6"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_aarch64_binding.rs": {
+      "bytes": 221128,
+      "sha256": "7fac2b2260e7fe1064e6d8ad39e1a8c43369192b7c327620fd82b2478fd0c37f"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_aarch64_manifest.json": {
+      "bytes": 6116480,
+      "sha256": "72001bc36eaf99219d81333422b6a417e2af828fbafb77889a11c3a2d110d541"
+    }
+  },
+  "installed": true,
+  "native_archive_bytes_unchanged": true,
+  "native_host": {
+    "machine": "aarch64",
+    "page_bytes": 4096,
+    "system": "Linux"
+  },
+  "native_reports": {
+    "clock": {
+      "bytes": 41984,
+      "mode": 384,
+      "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/clock-native/result.json",
+      "sha256": "1c1bfef0c695f2314f61795929986c160e9d935a2f91a3bf1e97800a8179c72a"
+    },
+    "decisions": {
+      "bytes": 7580680,
+      "mode": 384,
+      "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/decisions-native/result.json",
+      "sha256": "98677e2c18e9adaad2ddbb92938e56a8fffd19d8b2bb468caa7ea0f00545d92b"
+    },
+    "distance": {
+      "bytes": 35253,
+      "mode": 420,
+      "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/journal-distance/result.json",
+      "sha256": "36ee1a2cd7bcc677aa8c1c7ac8c459328818f3374415030b7f69e14b99f1859c"
+    },
+    "emission": {
+      "bytes": 706508,
+      "mode": 420,
+      "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/journal-emission/result.json",
+      "sha256": "b4630a7c9dae24ccaea4aca54c3be3d1176adad6d9ea550abb5e2bc04b6a5eff"
+    },
+    "matrix": {
+      "bytes": 374772,
+      "mode": 420,
+      "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/journal-matrix/result.json",
+      "sha256": "e4815fdaf7702231260fd7de1f2b08d3959ace8a52b8eb6e2e14347c7a3d25f8"
+    },
+    "process": {
+      "bytes": 202834,
+      "mode": 384,
+      "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/process-native/result.json",
+      "sha256": "5bfe4051d835b3c99996cc4134b62a3fb872926978a6e14e0340406e51051ddd"
+    },
+    "semantic": {
+      "bytes": 200007,
+      "mode": 420,
+      "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/journal-semantic/result.json",
+      "sha256": "b98eca185ea355b3d6ff6ffdb1da3364107af1f2295f07dcc9dad75f0e918153"
+    },
+    "shell_leaf": {
+      "bytes": 13105,
+      "mode": 384,
+      "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/shell-leaf-native/result.json",
+      "sha256": "4104dbcfe7ffce8ea2218f5166f28cc30fd95b4d25328250746aab9fdf7adea7"
+    },
+    "task": {
+      "bytes": 378354,
+      "mode": 420,
+      "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/task-native/result.json",
+      "sha256": "55e179142f682cc905aa3736c459b48e4d9a77ec5bf6f69e4417280b878176f4"
+    }
+  },
+  "nine_fresh_native_reports": true,
+  "ordinary_arm_worker_executed": false,
+  "original_producers_or_readers_changed": false,
+  "proc_children_arm_implementation_qualified": false,
+  "proc_identity_arm_implementation_qualified": false,
+  "process_subreaper": {
+    "before": 0,
+    "selected": 1
+  },
+  "production_activation": false,
+  "retained_publication": {
+    "bytes": 15925,
+    "mode": 420,
+    "path": "/opt/trnm-849732-final-20261230-r3/arm9-output-r1/native/retained-publication/result.json",
+    "sha256": "a74d7d572fc56aced522a155ef2dac264e2e6584b23531d947e856ba0bff4fa2"
+  },
+  "schema": "trnm.worker-proc-children-current-arm-publication.v1",
+  "source_files": 15793,
+  "source_interval_unchanged": true,
+  "status": "NINE_ARM_CARRIERS_PRODUCED_WITH_EXACT_PROC_SOURCE_TRANSITION",
+  "whole_worker_qualified": false
+}

@@ -1382,7 +1382,7 @@ class NativeDurableSchemaTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'durable backend selected implementation'):
             self.extract(self.replace_once(self.current,account_scope,''))
 
-        boundary = '        };\n        ensure(\n            !existing_owner_only'
+        boundary = '        };\n        let ordinary_initialization_precheck'
         redirect = ('\n        if matches!(state_backend, StateBackend::Legacy) {\n'
                     '            return Self::open_with_authenticated_state(path, settings, workers);\n'
                     '        }')
@@ -1422,12 +1422,11 @@ class NativeDurableSchemaTests(unittest.TestCase):
                     ValueError, 'durable backend selected implementation'):
                 self.extract(self.replace_once(self.current, guard, replacement))
         late = self.replace_once(self.current, guard, '')
-        late = self.replace_once(late, '            fs::create_dir_all(path)?;',
-                                 '            fs::create_dir_all(path)?;\n'
-                                 '            settings.app.check_account_profile()?;')
-        with self.subTest(label='profile-refusal-after-namespace-effect'), self.assertRaisesRegex(
-                ValueError, 'durable backend selected implementation'):
-            self.extract(late)
+        for effect, changed in self.namespace_creation_effects(
+                late, '            settings.app.check_account_profile()?;\n'):
+            with self.subTest(label='profile-refusal-after-namespace-effect', effect=effect), self.assertRaisesRegex(
+                    ValueError, 'durable backend selected implementation'):
+                self.extract(changed)
 
     def test_selected_settings_cannot_be_mutated_through_fields_or_borrowed(self):
         header = 'fn open_selected(\n        path: &Path,\n        settings: Settings,'
@@ -1543,11 +1542,10 @@ class NativeDurableSchemaTests(unittest.TestCase):
                     ValueError, 'durable backend selected implementation'):
                 self.extract(self.replace_once(self.current, gate, replacement))
         late = self.replace_once(self.current, gate, '')
-        late = self.replace_once(late, '            fs::create_dir_all(path)?;',
-                                 '            fs::create_dir_all(path)?;\n' + gate)
-        with self.subTest(label='witness-check-after-namespace-effect'), self.assertRaisesRegex(
-                ValueError, 'durable backend selected implementation'):
-            self.extract(late)
+        for effect, changed in self.namespace_creation_effects(late, gate):
+            with self.subTest(label='witness-check-after-namespace-effect', effect=effect), self.assertRaisesRegex(
+                    ValueError, 'durable backend selected implementation'):
+                self.extract(changed)
 
 
 
@@ -1570,19 +1568,108 @@ class NativeDurableSchemaTests(unittest.TestCase):
             guard.replace('            ensure(', '            let _ = ensure(')
                  .replace('            )?;', '            );'),
         )
-        after_effect = self.replace_once(
-            rolled_back, '            fs::create_dir_all(path)?;',
-            '            fs::create_dir_all(path)?;\n' +
-            ''.join('    ' + line for line in guard.splitlines(keepends=True)),
-        )
+        after_effects = self.namespace_creation_effects(
+            rolled_back, ''.join('    ' + line for line in guard.splitlines(keepends=True)))
         for name, changed in (
             ('old-body-rollback', rolled_back),
             ('ignored-witness-refusal', ignored_error),
-            ('witness-check-after-namespace-effect', after_effect),
+            *[('witness-check-after-namespace-effect-'+effect, changed)
+              for effect, changed in after_effects],
         ):
             with self.subTest(name=name), self.assertRaisesRegex(
                     ValueError, 'durable backend selected implementation'):
                 self.extract(changed)
+
+
+    def namespace_creation_effects(self, source, statement):
+        # Exercise all real current creation paths. Newline-delimited exact
+        # indentation prevents a 12-space selector matching a 16-space line.
+        # No caller substitutes a dummy target or skips a missing effect.
+        self.assertTrue(statement.endswith('\n'))
+        effects = (
+            ('native-ordinary', '                trnm_sqlite_io_boundary::node_directory_create_all::create_dir_all(path)?;'),
+            ('native-nonordinary-rust', '                fs::create_dir_all(path)?;'),
+            ('original-rust', '            fs::create_dir_all(path)?;'),
+        )
+        changed = []
+        for label, line in effects:
+            anchor = '\n'+line+'\n'
+            changed.append((label, self.replace_once(source, anchor, anchor+statement)))
+        self.assertEqual(len({text for _, text in changed}), 3)
+        return changed
+
+    def initialization_function_extent(self, source, name):
+        import re
+        code = check.rust_code(source)
+        matches = list(re.finditer(r'\bfn\s+'+re.escape(name)+r'\s*\(',code))
+        self.assertEqual(len(matches),1)
+        start = code.index('{',matches[0].end())
+        end = check.rust_group_end(code,start)
+        self.assertIsNotNone(end)
+        return matches[0].start(),start+1,end
+
+    def initialization_helper_region(self, source):
+        start,_,_ = self.initialization_function_extent(source,'initialization_schema_is_existing')
+        _,_,end = self.initialization_function_extent(source,'bounded_initialization_marker_bytes')
+        return start,end
+
+    def test_current_initialization_openers_require_the_exact_marker_reader(self):
+        for name in ('open_with_fault','open_with_authenticated_state_and_fault'):
+            _,start,end = self.initialization_function_extent(self.current,name)
+            opener = self.current[start:end-1]
+            for replacement in ('owner_marker_present(path)',
+                                'initialization_owner_marker_present(path, false)'):
+                changed = self.replace_once(opener,
+                    'initialization_owner_marker_present(path, true)',replacement)
+                source = self.current[:start]+changed+self.current[end-1:]
+                with self.subTest(opener=name,replacement=replacement), \
+                        self.assertRaisesRegex(ValueError,'durable backend opener'):
+                    self.extract(source)
+
+    def test_current_initialization_delegated_namespace_contract_is_bound(self):
+        start,end = self.initialization_helper_region(self.current)
+        region = self.current[start:end]
+        mutations = (
+            ('SchemaVerdict::SchemaMismatch => ensure(false, "SCHEMA")',
+             'SchemaVerdict::SchemaMismatch => ensure(true, "SCHEMA")'),
+            ('PathVerdict::Namespace => ensure(false, "PQ_EXISTING_OWNER_REQUIRED")',
+             'PathVerdict::Namespace => ensure(true, "PQ_EXISTING_OWNER_REQUIRED")'),
+            ('.create(!existing_owner_only)', '.create(true)'),
+            ('drop(file);\n    match result?.finish()?', 'match result?.finish()?'),
+            ('#[cfg(feature = "hia-node-init-io-native")]\nfn initialization_create_marker',
+             '#[cfg(feature = "unreviewed-native-feature")]\nfn initialization_create_marker'),
+        )
+        for before,after in mutations:
+            changed = self.replace_once(region,before,after)
+            source = self.current[:start]+changed+self.current[end:]
+            with self.subTest(before=before), self.assertRaisesRegex(
+                    ValueError,'durable initialization helper implementation'):
+                self.extract(source)
+
+    def test_current_initialization_exists_binds_both_native_and_original_paths(self):
+        _,start,end = self.initialization_function_extent(self.current,'initialization_exists')
+        original = self.current[start:end-1]
+        for before,after in (
+            ('if ordinary {','if !ordinary {'),
+            ('node_path_exists::exists(path)?','node_path_exists::exists(other)?'),
+            ('Ok(path.exists())','Ok(true)'),
+            ('feature = "hia-node-init-io-native"','feature = "unreviewed-native-feature"'),
+        ):
+            changed = self.replace_once(original,before,after)
+            source = self.current[:start]+changed+self.current[end-1:]
+            with self.subTest(before=before), self.assertRaisesRegex(
+                    ValueError,'durable initialization exists implementation'):
+                self.extract(source)
+
+    def test_current_initialization_helper_cannot_be_disabled_or_hidden(self):
+        start,end = self.initialization_helper_region(self.current)
+        region = self.current[start:end]
+        for changed in ('#[cfg(any())]\n'+region, 'pub '+region,
+                        'mod hidden_initialization {\n'+region+'\n}'):
+            source = self.current[:start]+changed+self.current[end:]
+            with self.subTest(prefix=changed[:35]), self.assertRaisesRegex(
+                    ValueError,'durable backend selected header initialization_schema_is_existing'):
+                self.extract(source)
 
 
 

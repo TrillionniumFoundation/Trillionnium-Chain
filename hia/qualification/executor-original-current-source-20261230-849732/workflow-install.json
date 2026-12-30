@@ -1,0 +1,44 @@
+{
+  "after": {
+    "bytes": 491224,
+    "mode": 420,
+    "sha256": "869411fce88c7bb8eeb7f829fe9eb75e757fd75827e27d820dcdd2afca94e631"
+  },
+  "before": {
+    "bytes": 489997,
+    "mode": 420,
+    "sha256": "3350c7d0493a6077bb9e4a0efc974543570efb2e8f7b709076b2731d4db5999e"
+  },
+  "checkout_history_admission": {
+    "bytes": 2851,
+    "sha256": "284e111aef599c94d3c5124d4c823fdd95438c4e51e4d2321e90865735ed572e"
+  },
+  "exact_byte_inverse": true,
+  "extra_history_fetch_added": false,
+  "full_original_native_calls": 5274,
+  "full_original_qualifier": {
+    "bytes": 623989,
+    "sha256": "da9801945dd2f6738680cbcd5d08467d3af7827cfb108af5f0170760649b44fa"
+  },
+  "github_new_ci_not_run": true,
+  "head_unchanged": "ef8b3d4c758e222b0cc156601f94078e5a90ef65",
+  "index_flags": {
+    "bytes": 6264297,
+    "sha256": "9685a9ca70b7c846da0913914325eec8c74741fe7e899cddbf76f97c467cf93d"
+  },
+  "index_flags_unchanged": true,
+  "index_stage": {
+    "bytes": 9265641,
+    "sha256": "bf55fb20be2a66ed813c899cc7cb0e66245cda6bbf0c29ef4398d5d42385a4a2"
+  },
+  "index_stage_unchanged": true,
+  "only_workflow_original_source_run_block_changed": true,
+  "original_failure_ci_log": {
+    "bytes": 135749,
+    "sha256": "fe7cd1394e2490d6dc192dd707540a766ad4b61655cf9d586e7ed185c217c0d9"
+  },
+  "path": ".github/workflows/hia-native-migration.yml",
+  "root": "/home/qian-qi/trnm-root-849732-integration-r2",
+  "schema": "trnm.executor-original-workflow-install.v1",
+  "status": "PASS_MINIMAL_EXECUTOR_WORKFLOW_INSTALLED"
+}

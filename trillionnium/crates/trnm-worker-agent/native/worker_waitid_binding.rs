@@ -1,17 +1,17 @@
 // Generated from the source-bound borrowed Worker waitid build.
 pub const ARCHIVE_BYTES: u64 = 11368;
 pub const ARCHIVE_SHA256: &str = "f5624e6f863a1a2c0abae340ff845ff7e36732b8ff58e8c7510d1a484e431bc9";
-pub const MANIFEST_BYTES: u64 = 17310;
+pub const MANIFEST_BYTES: u64 = 17814;
 pub const MANIFEST_SHA256: &str =
-    "5a0792b2e21aa12f31f020f193e5b87a3bbc07f6848a82f4a7ee2d8fa33cc20b";
+    "b53cd52e9d6654ccf6bae9ecb2363925436a871c0db762f0b1888dcc1a094569";
 pub const HEX_BYTES: u64 = 22737;
 pub const HEX_SHA256: &str = "4ac854b8848541a198e859bbd6d425ddcbce5e103fea32633b6c48ed4a48c45e";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     (
         "hia/components.json",
-        1100655,
+        1101333,
         420,
-        "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b",
+        "ddd5d3e0dcaaa4743c1dec364e146ca36011694e1d85fef43af0d59e0599ff4e",
     ),
     (
         "hia/platform/worker_waitid_v1/CONTRACT.md",

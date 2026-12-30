@@ -1,0 +1,32 @@
+{
+  "M05_and_V63_outputs_and_sources_preserved": true,
+  "head_stage_flags_refs_index_unchanged": true,
+  "installed": [
+    "hia/platform/worker_proc_arm_source_v1/publish.py"
+  ],
+  "installed_pins": {
+    "hia/platform/worker_proc_arm_source_v1/publish.py": {
+      "bytes": 76533,
+      "mode": 420,
+      "sha256": "ea6abdd8aeef2e48401ed66d1f174dd3799b0c628f30caa3f0340f5403285025"
+    }
+  },
+  "metadata_shape_controls": {
+    "bytes": 3138,
+    "sha256": "0b785130a77da62afa2b4bd6d4bb7169bcba3fad20672f6377f1b741ef8d2196"
+  },
+  "native_27_run_required": true,
+  "only_manifest_one_path_changed": true,
+  "other_physical_inodes_modes_times_bytes_unchanged": true,
+  "protected_component_partition_test_unchanged": true,
+  "review_manifest": {
+    "bytes": 824,
+    "sha256": "c6f6c102d539e2cd6d275a2c7e9001604a5a559c4a1bfb8b026bd8c0951be145"
+  },
+  "role": "authorized_exact_one_argument_bridge_install_no_native_claim",
+  "source": "/home/qian-qi/trnm-root-849732-integration-r2",
+  "source_count_after": 15793,
+  "source_count_before": 15793,
+  "status": "PASS_EXACT_ONE_SOURCE_METADATA_BRIDGE_ROOT_INSTALL",
+  "wall_seconds": 5.823964284994872
+}

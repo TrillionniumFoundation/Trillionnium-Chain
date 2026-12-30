@@ -1,0 +1,35 @@
+{
+  "archive_members": 13,
+  "destination": "/home/qian-qi/c48-849732-v63-successor-evidence-r1/worker-arm-failed-source-audit-r1",
+  "failed_container_source_modified": false,
+  "files": {
+    "failed-arm-source-restore-evidence.tar.gz": {
+      "bytes": 4571379,
+      "mode": "0644",
+      "path": "/home/qian-qi/c48-849732-v63-successor-evidence-r1/worker-arm-failed-source-audit-r1/failed-arm-source-restore-evidence.tar.gz",
+      "sha256": "737969a95a189425fd48878d222c912c2fb31eaa0ac7088a44ffb92bfbf3bdbc"
+    },
+    "manifest.json": {
+      "bytes": 2018,
+      "mode": "0644",
+      "path": "/home/qian-qi/c48-849732-v63-successor-evidence-r1/worker-arm-failed-source-audit-r1/manifest.json",
+      "sha256": "adfac64808d5c95ac9a7dd0ac2f43708bf9677a7cfe6e14831d429d1880530a1"
+    },
+    "result.json": {
+      "bytes": 2838,
+      "mode": "0644",
+      "path": "/home/qian-qi/c48-849732-v63-successor-evidence-r1/worker-arm-failed-source-audit-r1/result.json",
+      "sha256": "76e9cdcaa33c2f0af9862f626dc9a1d6ca4dcb07bd2e069e2a5efbd5aab9c7b1"
+    },
+    "seal.json": {
+      "bytes": 843,
+      "mode": "0644",
+      "path": "/home/qian-qi/c48-849732-v63-successor-evidence-r1/worker-arm-failed-source-audit-r1/seal.json",
+      "sha256": "4b6446f0f90c93fca447cd6e4ebed96fa6357fb724515492d337c9d08254c5a9"
+    }
+  },
+  "native_qualification_claimed": false,
+  "root_source_modified": false,
+  "schema": "trnm.failed-arm-independent-audit-relay.v1",
+  "status": "PASS_ALL_13_MEMBERS_RECHECKED"
+}

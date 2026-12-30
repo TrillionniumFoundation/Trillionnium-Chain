@@ -40,15 +40,16 @@ jobs:
           set -euo pipefail
           mkdir -m 700 "$EVIDENCE"
           bash scripts/project-preflight.sh --audit
+          python3 -B scripts/ci/hia_current_inputs_workflow_v48_v63.py --hydrate-historical-git --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/historical-git-source.json"
           python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head "$EXPECTED_HEAD" --phase before --output "$EVIDENCE/source-scope-before.json"
       - name: Refuse incomplete coverage and source-domain projection
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/test_hia_workflow_source_scope_v42.py -v > "$EVIDENCE/test_hia_workflow_source_scope_v42.stdout.raw" 2> "$EVIDENCE/test_hia_workflow_source_scope_v42.stderr.raw"
+          python3 -B scripts/ci/test_hia_workflow_source_scope_v42_v63.py -v > "$EVIDENCE/test_hia_workflow_source_scope_v42_v63.stdout.raw" 2> "$EVIDENCE/test_hia_workflow_source_scope_v42_v63.stderr.raw"
           python3 -B scripts/ci/test_hia_current_profiles_v42.py -v > "$EVIDENCE/test_hia_current_profiles_v42.stdout.raw" 2> "$EVIDENCE/test_hia_current_profiles_v42.stderr.raw"
           python3 -B scripts/ci/test_hia_current_execution_scope_v48.py -v > "$EVIDENCE/test_hia_current_execution_scope_v48.stdout.raw" 2> "$EVIDENCE/test_hia_current_execution_scope_v48.stderr.raw"
-          python3 -B scripts/ci/test_hia_generation_current_consumers_v48.py -v > "$EVIDENCE/test_hia_generation_current_consumers_v48.stdout.raw" 2> "$EVIDENCE/test_hia_generation_current_consumers_v48.stderr.raw"
-          python3 -B scripts/ci/test_hia_generation_current_join_v48.py -v > "$EVIDENCE/test_hia_generation_current_join_v48.stdout.raw" 2> "$EVIDENCE/test_hia_generation_current_join_v48.stderr.raw"
+          python3 -B scripts/ci/test_hia_generation_current_consumers_v48_v63.py -v > "$EVIDENCE/test_hia_generation_current_consumers_v48_v63.stdout.raw" 2> "$EVIDENCE/test_hia_generation_current_consumers_v48_v63.stderr.raw"
+          python3 -B scripts/ci/test_hia_generation_current_join_v48_v63.py -v > "$EVIDENCE/test_hia_generation_current_join_v48_v63.stdout.raw" 2> "$EVIDENCE/test_hia_generation_current_join_v48_v63.stderr.raw"
           python3 -B scripts/ci/test_hia_generation_current_observation_v48.py -v > "$EVIDENCE/test_hia_generation_current_observation_v48.stdout.raw" 2> "$EVIDENCE/test_hia_generation_current_observation_v48.stderr.raw"
           python3 -B scripts/ci/test_hia_current_profile_common_v48.py -v > "$EVIDENCE/test_hia_current_profile_common_v48.stdout.raw" 2> "$EVIDENCE/test_hia_current_profile_common_v48.stderr.raw"
           python3 -B scripts/ci/test_generation_witness_owned_transport_current_v3.py -v > "$EVIDENCE/test_generation_witness_owned_transport_current_v3.stdout.raw" 2> "$EVIDENCE/test_generation_witness_owned_transport_current_v3.stderr.raw"

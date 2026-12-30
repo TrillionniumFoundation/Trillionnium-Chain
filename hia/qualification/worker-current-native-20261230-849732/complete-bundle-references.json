@@ -1,0 +1,60 @@
+{
+  "artifacts": [
+    {
+      "bytes": 910675467,
+      "path": "/home/qian-qi/trnm-worker-final-shared-849732-20261230-r5/worker-final-shared-source-20261230-r5.tar.gz",
+      "role": "final-source",
+      "sha256": "1711cf5cc0c4b2a036dd0a3cb63d08d69ad0057817aa20eb2f67a2ad5f4bedc9"
+    },
+    {
+      "bytes": 465243877,
+      "path": "/home/qian-qi/trnm-worker-final-arm9-849732-20261230-r3-handoff/worker-arm-nine-complete-20261230-r3-full-r2.tar.gz",
+      "role": "actual-arm-complete",
+      "sha256": "725947147ae0c09d3d4d837c70f25a4be6e6f0def2c988e8113a34714d6972fa"
+    },
+    {
+      "bytes": 220100939,
+      "path": "/home/qian-qi/trnm-worker-x64-complete-native-evidence-849732-20261230-r1/worker-x64-r4-r5-complete-native-evidence.tar.gz",
+      "role": "actual-x64-r4-r5-complete",
+      "sha256": "945267a3a62823cbd8e84c783365608bb3b205a1df8eb3111d184405d2ecf373"
+    },
+    {
+      "bytes": 23659005,
+      "path": "/home/qian-qi/trnm-worker-collection-849732-20261230-r1/final-seal-r1/worker-historical-collection-complete-20261230-r1.tar.gz",
+      "role": "prior-historical-collection",
+      "sha256": "9a9d0c75a9da6bfab1df3edbe31af10939d78baa14d40a462d4fa3c21b7543b0"
+    },
+    {
+      "bytes": 5073140,
+      "path": "/home/qian-qi/trnm-ordinary-proc-oracle-849732-r1/recovery-seal-20261230-r2/ordinary-worker-publications-20261230-r2-relayed.tar.gz",
+      "role": "ordinary-worker-publishers",
+      "sha256": "4c804b9e62faec70a3dc603a179b0fdf70b5110704652ccdad3abbd14ad6630e"
+    },
+    {
+      "bytes": 20253905,
+      "path": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/final-static-seal-r1/worker-task-current-receipt-nine-complete-static-20261230-r1.tar.gz",
+      "role": "task-receipt-static",
+      "sha256": "abc4259e85f87af0c778f231e819c54a6bcae9f9bbf7b2d1ddb508486cd320f5"
+    },
+    {
+      "bytes": 4571379,
+      "path": "/home/qian-qi/c48-849732-v63-successor-evidence-r1/worker-arm-failed-source-audit-r1/failed-arm-source-restore-evidence.tar.gz",
+      "role": "arm-r2-failed-source-rollback",
+      "sha256": "737969a95a189425fd48878d222c912c2fb31eaa0ac7088a44ffb92bfbf3bdbc"
+    },
+    {
+      "bytes": 87463,
+      "path": "/home/qian-qi/c48-849732-v63-successor-evidence-r1/arm-task-owner-independent-review-r1/audit.tar.gz",
+      "role": "task-receipt-original-current-audit",
+      "sha256": "379b5166a2ae6b68f4e83232dcc675544dece2147fbb1a0a440ead471226e853"
+    },
+    {
+      "bytes": 104176978,
+      "path": "/home/qian-qi/trnm-worker-x64-complete-native-evidence-849732-20261230-r2/worker-x64-umask022-complete-native-evidence.tar.gz",
+      "role": "current-x64-real-umask0022-complete",
+      "sha256": "7bafa1bfc710f49e1434e7ed13628a4bd42b25f1583823b437b5a30e838320ab"
+    }
+  ],
+  "bundle_files_kept_external": true,
+  "schema": "trnm.worker-complete-bundle-references.v1"
+}

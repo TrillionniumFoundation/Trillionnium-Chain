@@ -1,0 +1,12 @@
+--- a/hia/platform/worker_proc_arm_source_v1/publish.py
++++ b/hia/platform/worker_proc_arm_source_v1/publish.py
+@@ -742,7 +742,8 @@
+         check_source_roster(profile, value["sources"])
+         proof = value[FIELD]
+         need(proof["schema"] == "trnm.worker-proc-children-current-arm-source.v1"
+-             and proof["registry_current_source_binding"] == registry.binding(value["sources"], root)
++             and proof["registry_current_source_binding"] == registry.binding(
++                 {path: source_pin(profile, row) for path, row in value["sources"].items()}, root)
+              and proof["exact_owner_transition"] == identity(encoded(contract))
+              and proof["source_history"] == history.proof(contract)
+              and proof["source_execution_view"] == "exact-two-stage-three-owner-files"

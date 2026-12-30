@@ -1,17 +1,17 @@
 // Generated from the source-bound live Worker collector build.
 pub const ARCHIVE_BYTES: u64 = 11216;
 pub const ARCHIVE_SHA256: &str = "0afc6898a76e387f9f61daa1612ea02e17b06a14cd1f2940c08f7776c57902b6";
-pub const MANIFEST_BYTES: u64 = 14473;
+pub const MANIFEST_BYTES: u64 = 14859;
 pub const MANIFEST_SHA256: &str =
-    "077d71a64aa83e7de01c8da15a8ca2dbcf02ebffcdb383230a1e9315d30b369c";
+    "b69c51c023356aa54cbe41bd24ed68bb79df3d0b70be36e7424ac5e8d80bb018";
 pub const HEX_BYTES: u64 = 22433;
 pub const HEX_SHA256: &str = "6c2b5c2c67fbcaf5aa61b1cbb9455f8500d86919f33dfc8c04d438b5344dc5da";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[
     (
         "hia/components.json",
-        1100655,
+        1101333,
         420,
-        "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b",
+        "ddd5d3e0dcaaa4743c1dec364e146ca36011694e1d85fef43af0d59e0599ff4e",
     ),
     (
         "hia/platform/worker_collector_v1/CONTRACT.md",

@@ -5,6 +5,9 @@
     "sha256": "143c65f248708c024288872e8cfe7e99094eaf59a294f3357cefea0fd1557b34"
   },
   "caller_extensions": {
+    "bench/linux-no-profile-main": [
+      "hia/tests/test_bench_emitter_capacity.py"
+    ],
     "bench/profile": [
       "hia/platform/bench_profile_epoch_text_v1/build_static.py",
       "hia/tests/test_bench_profile_epoch_basename_differential.py",
@@ -134,7 +137,14 @@
       "hia/tests/oracle_native_current_v2.py",
       "hia/tools/oracle_current_scope_v2.py",
       "hia/tests/test_oracle_current_scope_v2.py",
-      "hia/qualification/oracle-current-serde157-v9-dot/observation.json"
+      "hia/qualification/oracle-current-serde157-v9-dot/observation.json",
+      "hia/platform/oracle_id_callable_v1/CONTRACT.md",
+      "hia/platform/oracle_id_callable_v1/static_build.py",
+      "hia/tests/c_oracle_id_callable.c",
+      "hia/tests/rust_oracle_id_callable.rs",
+      "hia/tests/test_oracle_id_callable.py",
+      "hia/platform/oracle_id_consumer_v1/qualify.py",
+      "hia/tests/test_oracle_id_consumer.py"
     ],
     "platform/checkpoint-store": [
       "hia/tools/run_checkpoint_cli_candidate.py",
@@ -823,6 +833,32 @@
       "hia/platform/worker_journal_owner_value_admission_current_v1/scope.json",
       "hia/qualification/worker-owner-value-current-pure-role-v10-dot/observation.json"
     ],
+    "worker-agent/proc-children": [
+      "hia/platform/worker_proc_children_callable_v1/CONTRACT.md",
+      "hia/platform/worker_proc_children_callable_v1/static_build.py",
+      "hia/platform/worker_proc_children_callable_v1/binding.rs",
+      "hia/platform/worker_proc_children_callable_v1/worker_proc_children.h",
+      "hia/tests/test_worker_proc_children_callable.py",
+      "hia/tests/c_worker_proc_children_callable.c",
+      "hia/tests/rust_worker_proc_children_callable.rs",
+      "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md",
+      "hia/platform/worker_proc_children_consumer_v1/publish.py",
+      "hia/platform/worker_proc_children_consumer_v1/qualify.py",
+      "hia/tests/test_worker_proc_children_consumer.py",
+      "hia/tests/test_migration_external_worker_children_witness_paths.py",
+      "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+      "trillionnium/crates/trnm-worker-agent/build.rs",
+      "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs",
+      "trillionnium/crates/trnm-worker-agent/src/main.rs",
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs",
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs",
+      "hia/platform/worker_proc_children_source_v1/CONTRACT.md",
+      "hia/platform/worker_proc_children_source_v1/source_history.py",
+      "hia/platform/worker_proc_children_source_v1/source-transition.json",
+      "hia/platform/worker_proc_children_source_v1/arm-source-additions.json",
+      "hia/tests/test_worker_proc_children_source_history.py"
+    ],
     "worker-agent/proc-identity": [
       "hia/platform/worker_proc_identity_callable_v1/CONTRACT.md",
       "hia/platform/worker_proc_identity_callable_v1/static_build.py",
@@ -859,35 +895,6 @@
       "hia/platform/worker_decisions/check_profiles.py",
       "hia/tests/worker_workflow_original.py",
       "hia/tests/test_worker_workflow_original.py"
-    ],
-    "worker-agent/proc-children": [
-      "hia/platform/worker_proc_children_callable_v1/CONTRACT.md",
-      "hia/platform/worker_proc_children_callable_v1/static_build.py",
-      "hia/platform/worker_proc_children_callable_v1/binding.rs",
-      "hia/platform/worker_proc_children_callable_v1/worker_proc_children.h",
-      "hia/tests/test_worker_proc_children_callable.py",
-      "hia/tests/c_worker_proc_children_callable.c",
-      "hia/tests/rust_worker_proc_children_callable.rs",
-      "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md",
-      "hia/platform/worker_proc_children_consumer_v1/publish.py",
-      "hia/platform/worker_proc_children_consumer_v1/qualify.py",
-      "hia/tests/test_worker_proc_children_consumer.py",
-      "hia/tests/test_migration_external_worker_children_witness_paths.py",
-      "trillionnium/crates/trnm-worker-agent/Cargo.toml",
-      "trillionnium/crates/trnm-worker-agent/build.rs",
-      "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs",
-      "trillionnium/crates/trnm-worker-agent/src/main.rs",
-      "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
-      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs",
-      "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs",
-      "hia/platform/worker_proc_children_source_v1/CONTRACT.md",
-      "hia/platform/worker_proc_children_source_v1/source_history.py",
-      "hia/platform/worker_proc_children_source_v1/source-transition.json",
-      "hia/platform/worker_proc_children_source_v1/arm-source-additions.json",
-      "hia/tests/test_worker_proc_children_source_history.py"
-    ],
-    "bench/linux-no-profile-main": [
-      "hia/tests/test_bench_emitter_capacity.py"
     ]
   },
   "native_foundations": [
@@ -5137,6 +5144,33 @@
         "trillionnium/crates/trnm-pon-node/tests/pool_mining.rs",
         "trillionnium/crates/trnm-pon-node/tests/public_pool_cli.rs",
         "trillionnium/crates/trnm-pon-node/tests/public_pool_v3.rs"
+      ]
+    },
+    {
+      "id": "oracle/id-callable-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Explicit opt-in Linux x86-64 Oracle ID normalization and validation through one six-word borrowed UTF-8 HIA call. The entry reuses the original eight Oracle ID scalar helpers and returns exact canonical bytes, empty-ID or noncanonical-ID classification with original first-error order. Rust retains allocation, ABI extent checks, owned String and original OracleError construction; it has no selected normalization fallback. The checked and release ordinary crate profiles retain every original test and require selected constructor, snapshot, deserialized-value and typed-error entry tests, strict Clippy, complete actual ELF text binding and real build-loader refusal controls. The independent standalone qualification compares original Rust behavior across every Unicode scalar and both serde feature profiles. Other Oracle arithmetic, snapshots, serialization and hashing owners remain retained. This finite ID boundary does not itself qualify a complete Oracle/Node, cross-target execution, service budgets, whole-chain completion, package retirement or production activation.",
+      "sources": [
+        "hia/platform/oracle_id_callable_v1/entry.hepta"
+      ],
+      "tests": [
+        "hia/platform/oracle_id_callable_v1/CONTRACT.md",
+        "hia/platform/oracle_id_callable_v1/binding.rs",
+        "hia/platform/oracle_id_callable_v1/oracle_id.h",
+        "hia/platform/oracle_id_callable_v1/static_build.py",
+        "hia/platform/oracle_id_consumer_v1/CONTRACT.md",
+        "hia/platform/oracle_id_consumer_v1/publish.py",
+        "hia/platform/oracle_id_consumer_v1/qualify.py",
+        "hia/tests/c_oracle_id_callable.c",
+        "hia/tests/rust_oracle_id_callable.rs",
+        "hia/tests/test_migration_external_oracle_id_witness_paths.py",
+        "hia/tests/test_oracle_id_callable.py",
+        "hia/tests/test_oracle_id_consumer.py",
+        "trillionnium/crates/trnm-oracle/Cargo.toml",
+        "trillionnium/crates/trnm-oracle/build.rs",
+        "trillionnium/crates/trnm-oracle/src/id_hia.rs",
+        "trillionnium/crates/trnm-oracle/src/lib.rs"
       ]
     }
   ],

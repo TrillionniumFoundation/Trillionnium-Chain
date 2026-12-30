@@ -1,0 +1,385 @@
+{
+  "all_four_current_task_paths_bound": true,
+  "both_actual_verify_aliases_enter_current_binding": true,
+  "candidate_nine_source_interval_unchanged": true,
+  "complete_forward_inverse_receipts_required": true,
+  "current_location_only_flag_false": true,
+  "current_receipts_and_native_objects_not_mutated": true,
+  "derivations": {
+    "hia/platform/worker_registry_current_v1/arm_collector.py": {
+      "changed_method_bodies": [],
+      "exact_literal_operations": 6,
+      "methods": [
+        "_direct_program_evidence",
+        "_finish",
+        "_semantic_products",
+        "build",
+        "check_sources",
+        "commands_pass",
+        "current",
+        "decode",
+        "distance_evidence",
+        "emission_evidence",
+        "fixed",
+        "fresh_carrier",
+        "generated_input_phase",
+        "generated_transition",
+        "install_files",
+        "journal_carrier",
+        "main",
+        "matrix_evidence",
+        "project_audit",
+        "read_report",
+        "safe_name",
+        "semantic_evidence",
+        "snapshot",
+        "stream_bytes",
+        "task_layout_evidence",
+        "typed",
+        "unchanged",
+        "unique",
+        "verify_consumer_command"
+      ],
+      "original": {
+        "bytes": 41421,
+        "path": "hia/platform/worker_collector_aarch64_v1/publish.py",
+        "sha256": "03c4e6a9506a9bb330d979a30a5e02341088717c3989168c5d239690cc8891a1"
+      },
+      "successor": {
+        "bytes": 41582,
+        "sha256": "59b2a84837cc98a99fc1928b0b5986871683fdf7849abb9450796457c8ae2ce6"
+      },
+      "unchanged_method_bodies": [
+        "_direct_program_evidence",
+        "_finish",
+        "_semantic_products",
+        "build",
+        "check_sources",
+        "commands_pass",
+        "current",
+        "decode",
+        "distance_evidence",
+        "emission_evidence",
+        "fixed",
+        "fresh_carrier",
+        "generated_input_phase",
+        "generated_transition",
+        "install_files",
+        "journal_carrier",
+        "main",
+        "matrix_evidence",
+        "project_audit",
+        "read_report",
+        "safe_name",
+        "semantic_evidence",
+        "snapshot",
+        "stream_bytes",
+        "task_layout_evidence",
+        "typed",
+        "unchanged",
+        "unique",
+        "verify_consumer_command"
+      ]
+    },
+    "hia/platform/worker_registry_current_v1/arm_decisions.py": {
+      "changed_method_bodies": [],
+      "exact_literal_operations": 1,
+      "methods": [
+        "binding_text",
+        "emit",
+        "finish",
+        "initialize_toolchain",
+        "main",
+        "module",
+        "source_map"
+      ],
+      "original": {
+        "bytes": 17723,
+        "path": "hia/platform/worker_decisions_aarch64_v2/static_build.py",
+        "sha256": "f87bf1654c8c264a66758e346c1ea3fd1c08860e1cdae344298dca07feb4e565"
+      },
+      "successor": {
+        "bytes": 17737,
+        "sha256": "6f2599ba5afa5aaec2108adc3a40affc59cd3e68cac92fa7c925d937754b050a"
+      },
+      "unchanged_method_bodies": [
+        "binding_text",
+        "emit",
+        "finish",
+        "initialize_toolchain",
+        "main",
+        "module",
+        "source_map"
+      ]
+    },
+    "hia/platform/worker_registry_current_v1/arm_history.py": {
+      "changed_method_bodies": [
+        "current_sources"
+      ],
+      "exact_literal_operations": 6,
+      "methods": [
+        "contract",
+        "current_sources",
+        "inverse"
+      ],
+      "original": {
+        "bytes": 7364,
+        "path": "hia/platform/worker_decisions_aarch64_v2/source_history.py",
+        "sha256": "b457f7bea319c603e4881ceccfbf3b650544b37af3b6003725bc153d05fd5dcd"
+      },
+      "successor": {
+        "bytes": 7776,
+        "sha256": "3f86e786f60d946b8a7437cd14dab92867a5d97c0e3ff3c832eaf54dcbadfde5"
+      },
+      "unchanged_method_bodies": [
+        "contract",
+        "inverse"
+      ]
+    },
+    "hia/platform/worker_registry_current_v1/collector.py": {
+      "changed_method_bodies": [],
+      "exact_literal_operations": 2,
+      "methods": [
+        "build",
+        "install_files",
+        "main",
+        "output_names",
+        "rebound_manifest",
+        "safe_name",
+        "snapshot",
+        "unchanged"
+      ],
+      "original": {
+        "bytes": 16076,
+        "path": "hia/platform/worker_collector_source_v1/publish.py",
+        "sha256": "b8d1d1b15dd6b377b5af31dcfc831b54fcb43a5a72c7174f385938744599b3bb"
+      },
+      "successor": {
+        "bytes": 16080,
+        "sha256": "7a0f922e092eed9931feb001e343625202334cdbb4a369703da9fab6739040b7"
+      },
+      "unchanged_method_bodies": [
+        "build",
+        "install_files",
+        "main",
+        "output_names",
+        "rebound_manifest",
+        "safe_name",
+        "snapshot",
+        "unchanged"
+      ]
+    },
+    "hia/platform/worker_registry_current_v1/dual_arch.py": {
+      "changed_method_bodies": [
+        "build",
+        "inputs"
+      ],
+      "exact_literal_operations": 7,
+      "methods": [
+        "basic_binding",
+        "build",
+        "inputs",
+        "original_command",
+        "python_inputs",
+        "source_block",
+        "typed_binding"
+      ],
+      "original": {
+        "bytes": 18106,
+        "path": "hia/platform/worker_profiles_dual_arch_v1/rebind.py",
+        "sha256": "72aeb5399c4c6a153fb37b8730506a6c4869d35f748e27de1d04102d8ca5102e"
+      },
+      "successor": {
+        "bytes": 18766,
+        "sha256": "5c562e6cf499ffb5aa436cba5671771af4fecfb5ffaa392cfd5fe71d92174930"
+      },
+      "unchanged_method_bodies": [
+        "basic_binding",
+        "original_command",
+        "python_inputs",
+        "source_block",
+        "typed_binding"
+      ]
+    },
+    "hia/platform/worker_registry_current_v1/task.py": {
+      "changed_method_bodies": [],
+      "exact_literal_operations": 2,
+      "methods": [
+        "build"
+      ],
+      "original": {
+        "bytes": 3892,
+        "path": "hia/platform/worker_collector_aarch64_v1/task.py",
+        "sha256": "dabe13a47d28f04cc58c31d3b10f46e34ddb7aff4525bcf14cf7fd3c0c3cb2ff"
+      },
+      "successor": {
+        "bytes": 3994,
+        "sha256": "c0ba430c957e59ff733a6ea488962922f3cb4790e5c0d20f99330221f09628ee"
+      },
+      "unchanged_method_bodies": [
+        "build"
+      ]
+    },
+    "hia/platform/worker_registry_current_v1/task_static_build.py": {
+      "changed_method_bodies": [],
+      "exact_literal_operations": 5,
+      "methods": [
+        "digest",
+        "package",
+        "put",
+        "read",
+        "rust_binding",
+        "save",
+        "sources"
+      ],
+      "original": {
+        "bytes": 16340,
+        "path": "hia/platform/worker_task_lock_aarch64_v1/static_build.py",
+        "sha256": "8f56dd7355f53ab3be84cebff5a8e221d6408367383db8f93a0c90f70ee06b8b"
+      },
+      "successor": {
+        "bytes": 16509,
+        "sha256": "4d9ba8a3829f06d1973bc39ebc84abd0139f55947f457c4bc5ecb22d9b696528"
+      },
+      "unchanged_method_bodies": [
+        "digest",
+        "package",
+        "put",
+        "read",
+        "rust_binding",
+        "save",
+        "sources"
+      ]
+    }
+  },
+  "derived_native_methods": {
+    "hia/platform/worker_registry_current_v1/task.py": {
+      "current_identity": {
+        "bytes": 3994,
+        "mode": 420,
+        "sha256": "c0ba430c957e59ff733a6ea488962922f3cb4790e5c0d20f99330221f09628ee"
+      },
+      "method_names": [
+        "build"
+      ],
+      "original": "hia/platform/worker_collector_aarch64_v1/task.py",
+      "original_identity": {
+        "bytes": 3892,
+        "mode": 420,
+        "sha256": "dabe13a47d28f04cc58c31d3b10f46e34ddb7aff4525bcf14cf7fd3c0c3cb2ff"
+      },
+      "whole_method_bodies_byte_equal": true
+    },
+    "hia/platform/worker_registry_current_v1/task_static_build.py": {
+      "current_identity": {
+        "bytes": 16509,
+        "mode": 420,
+        "sha256": "4d9ba8a3829f06d1973bc39ebc84abd0139f55947f457c4bc5ecb22d9b696528"
+      },
+      "method_names": [
+        "digest",
+        "package",
+        "put",
+        "read",
+        "rust_binding",
+        "save",
+        "sources"
+      ],
+      "original": "hia/platform/worker_task_lock_aarch64_v1/static_build.py",
+      "original_identity": {
+        "bytes": 16340,
+        "mode": 420,
+        "sha256": "8f56dd7355f53ab3be84cebff5a8e221d6408367383db8f93a0c90f70ee06b8b"
+      },
+      "whole_method_bodies_byte_equal": true
+    }
+  },
+  "full_current_receipt_and_reference_hashes_required": true,
+  "native_or_cargo_executed_by_review": false,
+  "native_task_source_count": 253,
+  "nine_static_files": {
+    "hia/platform/worker_proc_arm_source_v1/publish.py": {
+      "bytes": 76457,
+      "mode": 420,
+      "sha256": "23350dcaf78c6dc143133393d0380f2658814acdbd83f153f31dbed99cc970d7"
+    },
+    "hia/platform/worker_registry_current_v1/CONTRACT.md": {
+      "bytes": 4247,
+      "mode": 420,
+      "sha256": "3bd29b61003ca08dc79858e83ffd9cea8eae30d3288a9958427ad1ce5cc6c7a7"
+    },
+    "hia/platform/worker_registry_current_v1/source-transition.json": {
+      "bytes": 78309,
+      "mode": 420,
+      "sha256": "5adddbab2f9a2453814cb495ed3ac67141339ab347daf2d2ae00c81ba52d4c28"
+    },
+    "hia/platform/worker_registry_current_v1/source_history.py": {
+      "bytes": 15128,
+      "mode": 420,
+      "sha256": "c84baa8fcb440695d955e433b501187549cda255b3e1b5c6292935546c7f0441"
+    },
+    "hia/platform/worker_registry_current_v1/task-receipt-fixture-v1.json": {
+      "bytes": 49696,
+      "mode": 420,
+      "sha256": "5707d04951b6386ec92bee8ddf3f36898d7b2962d98c5e19644c8e236c115d39"
+    },
+    "hia/platform/worker_registry_current_v1/task.py": {
+      "bytes": 3994,
+      "mode": 420,
+      "sha256": "c0ba430c957e59ff733a6ea488962922f3cb4790e5c0d20f99330221f09628ee"
+    },
+    "hia/platform/worker_registry_current_v1/task_binding.py": {
+      "bytes": 11469,
+      "mode": 420,
+      "sha256": "dd363da6fd403d1c4adaba41e04ceb0b3ac6b5e5cd013dddce9e8b5a2cb8a240"
+    },
+    "hia/platform/worker_registry_current_v1/task_static_build.py": {
+      "bytes": 16509,
+      "mode": 420,
+      "sha256": "4d9ba8a3829f06d1973bc39ebc84abd0139f55947f457c4bc5ecb22d9b696528"
+    },
+    "hia/tests/test_worker_registry_current_source_history.py": {
+      "bytes": 20906,
+      "mode": 420,
+      "sha256": "f7a9a8e04715a1fc6b239bebc56462f5daf2eb8a11a34fb0e252f6a3e4d6340c"
+    }
+  },
+  "original_c11_cpp17_o0_o2_consumer_loop_byte_unchanged": true,
+  "original_guard_executes_in_separate_owned_prior_registry_view": true,
+  "original_location_only_true_is_historical_only": true,
+  "original_packaging_timeout_seconds": 90,
+  "publisher_only_changed_actual_task_module": true,
+  "schema": "trnm.worker-task-current-receipt-independent-entry-review.v1",
+  "static_manifest": {
+    "bytes": 4955,
+    "sha256": "ccbb47315ae856d8c5223e231f373f772f3c2fa4393a2a2c66667c873009fc08"
+  },
+  "status": "PASS_FINITE_TASK_ENTRY_AND_UNCHANGED_NATIVE_METHODS",
+  "unchanged_original_and_conditional_readers": [
+    {
+      "bytes": 8539,
+      "mode": 420,
+      "path": "hia/platform/worker_task_lock_aarch64_v1/wide_path_binding.py",
+      "sha256": "935173659a67d463a8e7932f2221935116668915a7481a1ac6f891fc88bbc8ac"
+    },
+    {
+      "bytes": 25790,
+      "mode": 420,
+      "path": "hia/platform/worker_collector_aarch64_v1/task_layout.py",
+      "sha256": "6c05f8d9423cd964a7898e1d32930edeeb4cff86abb0b2bc853f65f609c93fea"
+    },
+    {
+      "bytes": 41421,
+      "mode": 420,
+      "path": "hia/platform/worker_collector_aarch64_v1/publish.py",
+      "sha256": "03c4e6a9506a9bb330d979a30a5e02341088717c3989168c5d239690cc8891a1"
+    },
+    {
+      "bytes": 41582,
+      "mode": 420,
+      "path": "hia/platform/worker_registry_current_v1/arm_collector.py",
+      "sha256": "59b2a84837cc98a99fc1928b0b5986871683fdf7849abb9450796457c8ae2ce6"
+    }
+  ],
+  "whole_worker_qualified": false
+}

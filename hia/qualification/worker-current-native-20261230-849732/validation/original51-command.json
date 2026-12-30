@@ -1,0 +1,16 @@
+{
+  "TMPDIR": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/private-tmp",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_worker_proc_source_publication",
+    "hia.tests.test_worker_proc_arm_source_publication",
+    "hia.tests.test_worker_proc_children_source_history",
+    "-v"
+  ],
+  "cwd": "/home/qian-qi/trnm-root-849732-integration-r2",
+  "expected_test_count": 51,
+  "timeout_seconds": 900
+}

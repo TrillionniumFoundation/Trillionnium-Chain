@@ -1,0 +1,27 @@
+{
+  "all_source_name_rosters_unchanged": true,
+  "files": [
+    {
+      "after": {
+        "bytes": 76533,
+        "mode": 420,
+        "sha256": "ea6abdd8aeef2e48401ed66d1f174dd3799b0c628f30caa3f0340f5403285025"
+      },
+      "before": {
+        "bytes": 76457,
+        "mode": 420,
+        "sha256": "23350dcaf78c6dc143133393d0380f2658814acdbd83f153f31dbed99cc970d7"
+      },
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py"
+    }
+  ],
+  "native_fresh18_and9_required": true,
+  "only_changed_method": "verify_existing",
+  "original_source_pin_source_row_and_native_methods_unchanged": true,
+  "patch": {
+    "bytes": 822,
+    "sha256": "99165f1c43a4efa1f25ee42aef91b60ef40741072ee4f9926ef8b432f013ed8f"
+  },
+  "root_modified": false,
+  "schema": "trnm.worker-arm-original-source-row-binding-bridge.v1"
+}

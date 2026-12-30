@@ -1,0 +1,33 @@
+--- a/.github/workflows/hia-native-migration.yml
++++ b/.github/workflows/hia-native-migration.yml
+@@ -3521,7 +3521,29 @@
+       - name: Compare all scheduler strategies with the original Rust implementation
+         run: |
+           set -euo pipefail
+-          python3 -B hia/tools/qualify_executor_original.py --repository "$GITHUB_WORKSPACE/chain" --output "$RUNNER_TEMP/hia-observations/executor-original.json" --work-dir "$RUNNER_TEMP/executor-original-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
++          executor_original_repository="$RUNNER_TEMP/executor-original-source-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
++          git worktree add --detach --no-checkout "$executor_original_repository" 1309b9fd38d95090447a0e9c5f0dd7b52b52ac87
++          git -C "$executor_original_repository" sparse-checkout set --no-cone --stdin <<'EXECUTOR_ORIGINAL_PATHS'
++          /trillionnium/Cargo.toml
++          /trillionnium/Cargo.lock
++          /trillionnium/crates/*/Cargo.toml
++          /trillionnium/crates/*/README.md
++          /trillionnium/crates/*/build.rs
++          /trillionnium/crates/*/src/lib.rs
++          /trillionnium/crates/*/src/main.rs
++          /trillionnium/crates/*/src/bin/*.rs
++          /trillionnium/crates/*/src/bin/*/main.rs
++          /trillionnium/crates/*/tests/*.rs
++          /trillionnium/crates/*/tests/*/main.rs
++          /trillionnium/crates/*/examples/*.rs
++          /trillionnium/crates/*/examples/*/main.rs
++          /trillionnium/crates/*/benches/*.rs
++          /trillionnium/crates/*/benches/*/main.rs
++          /trillionnium/crates/trnm-executor/
++          /trillionnium/crates/trnm-types/
++          EXECUTOR_ORIGINAL_PATHS
++          git -C "$executor_original_repository" checkout --detach HEAD
++          python3 -B hia/tools/qualify_executor_original.py --repository "$executor_original_repository" --output "$RUNNER_TEMP/hia-observations/executor-original.json" --work-dir "$RUNNER_TEMP/executor-original-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+       - name: Verify candidate sources remained unchanged
+         if: always()
+         run: python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA"

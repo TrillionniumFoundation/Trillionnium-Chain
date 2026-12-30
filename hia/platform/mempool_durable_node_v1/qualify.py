@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 from contextlib import ExitStack
 import json
 import mmap
@@ -96,6 +97,57 @@ def cargo_text(path, target):
                     and test_runner.cargo_identity(path, target) == pin,
                     "Cargo artifact identity or allowed alias changed")
     return text, pin
+
+
+def verify_retained_cli(retained):
+    from . import test_runner
+    publish.require(test_runner.identity(Path(retained["path"]), limit=2 << 30) == retained,
+                    "retained ordinary Node CLI identity changed")
+
+
+def retain_cli(path, target, destination, expected):
+    """Keep this complete observed CLI before another Cargo build can replace it."""
+    from . import test_runner
+    path, target, destination = Path(path), Path(target), Path(destination)
+    publish.require(test_runner.cargo_identity(path, target) == expected,
+                    "observed ordinary Node CLI changed before retention")
+    publish.require(destination.is_absolute()
+                    and destination.parent.resolve(strict=True) == destination.parent
+                    and not destination.is_symlink() and not destination.is_relative_to(target),
+                    "independent canonical retained CLI destination required")
+    before = path.lstat(); digest = hashlib.sha256(); count = 0
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC), "rb") as source:
+        publish.require(publish.file_state(os.fstat(source.fileno())) == publish.file_state(before),
+                        "ordinary Node CLI changed before copy")
+        descriptor = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL
+                             | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600)
+        with os.fdopen(descriptor, "wb") as saved:
+            while chunk := source.read(1 << 20):
+                count += len(chunk)
+                publish.require(count <= 2 << 30, "ordinary Node CLI grew beyond its copy bound")
+                digest.update(chunk)
+                publish.require(saved.write(chunk) == len(chunk), "short retained ordinary Node CLI write")
+            publish.require(count == before.st_size == expected["bytes"]
+                            and digest.hexdigest() == expected["sha256"],
+                            "complete ordinary Node CLI copy differs")
+            publish.require(publish.file_state(os.fstat(source.fileno())) == publish.file_state(before),
+                            "ordinary Node CLI changed during copy")
+            saved.flush(); os.fchmod(saved.fileno(), expected["mode"]); os.fsync(saved.fileno())
+            retained_state = publish.file_state(os.fstat(saved.fileno()))
+        publish.require(publish.file_state(os.fstat(source.fileno())) == publish.file_state(before),
+                        "ordinary Node CLI changed after copy")
+    publish.require(publish.file_state(path.lstat()) == publish.file_state(before)
+                    and test_runner.cargo_identity(path, target) == expected,
+                    "ordinary Node CLI or allowed alias changed during retention")
+    publish.require(publish.file_state(destination.lstat()) == retained_state,
+                    "retained ordinary Node CLI path changed")
+    retained = test_runner.identity(destination, limit=2 << 30)
+    publish.require(publish.file_state(destination.lstat()) == retained_state
+                    and all(retained[key] == expected[key] for key in ("bytes", "sha256", "mode"))
+                    and (retained["device"], retained["inode"]) != (expected["device"], expected["inode"]),
+                    "independent retained ordinary Node CLI differs")
+    verify_retained_cli(retained)
+    return retained
 
 
 def loader_controls(executable, output, command, sources, target):
@@ -306,6 +358,8 @@ def run(output, *, standalone=True, target=None, extended=False, full_suite_time
                                                  **publish.identity(lifecycle_raw), "observed": observed}
         packages = ["-p", "trnm-mempool", "-p", "trnm-pon-node"]
         result["ordinary_node_linkage"] = {}
+        retained_directory = out / "retained-ordinary-cli"
+        retained_directory.mkdir()
         native = {}
         for label, row in publish.PRODUCTS.items():
             archive = bytes.fromhex(publish.read_file(ROOT / publish.NATIVE / row["hex"]).decode())
@@ -348,6 +402,14 @@ def run(output, *, standalone=True, target=None, extended=False, full_suite_time
                                 "actual ordinary Node profile symbol/machine-text selection differs: " + logical)
                 evidence["native"][logical] = {"public_symbol_present": present, "complete_text_present": full_code,
                                                  "native_text": publish.identity(code)}
+            evidence["retained_binary"] = {
+                "origin": "actual Cargo compiler-artifact CLI observed by this qualifier",
+                "cargo_command": label + "-binary", "inspection_command": label + "-symbols",
+                "cwd": str(workspace), "profile": profile, "observed": binary_pin,
+                "source_snapshot": {"publication": publish.identity(publish.encoded(before)),
+                                    "integrated_source_map": result["integrated_source_map"]},
+                "retained": retain_cli(binaries[0], Path(env["CARGO_TARGET_DIR"]),
+                                       retained_directory / (label + "-trnm-pon-node"), binary_pin)}
             result["ordinary_node_linkage"][label] = evidence
             if selected:
                 publish.require(len(loader_binaries) == 1, "one actual selected M05 Cargo build-script artifact required")
@@ -407,6 +469,18 @@ def run(output, *, standalone=True, target=None, extended=False, full_suite_time
         publish.require(integrated.source_names() == integrated_names
                         and publish.capture(ROOT, integrated_names) == integrated_sources,
                         "integrated source closure changed during ordinary Node qualification")
+        publish.require(set(result["ordinary_node_linkage"]) == {"default", "selected"},
+                        "both ordinary Node CLI observations required")
+        for label, evidence in result["ordinary_node_linkage"].items():
+            saved = evidence["retained_binary"]
+            publish.require(saved["observed"] == evidence["binary"]
+                            and saved["cargo_command"] == label + "-binary"
+                            and saved["source_snapshot"] == {
+                                "publication": publish.identity(publish.encoded(before)),
+                                "integrated_source_map": result["integrated_source_map"]},
+                            "retained ordinary Node CLI snapshot binding changed")
+            verify_retained_cli(saved["retained"])
+        result["retained_ordinary_cli_verified"] = 2
         result.update(status="PASS_ORDINARY_NODE_DURABLE_NATIVE", source_unchanged=True,
                       ordinary_node_execution_qualified=True,
                       standalone_original_native_requalified=standalone,

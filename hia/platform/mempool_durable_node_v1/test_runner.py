@@ -375,6 +375,15 @@ def inside(request_path, request_sha256):
             os.close(pidfd)
 
 
+def check_package_cwd(cwd):
+    need(cwd.is_dir() and cwd.resolve(strict=True) == cwd
+         and cwd in (ROOT, ROOT / "trillionnium",
+                     ROOT / "trillionnium/crates/trnm-mempool",
+                     ROOT / "trillionnium/crates/trnm-pon-node",
+                     ROOT / "trillionnium/crates/trnm-sqlite-io-boundary"),
+         "original package test cwd required")
+
+
 def run(arguments):
     need(arguments, "Cargo test ELF argument required")
     value = session()
@@ -395,8 +404,7 @@ def run(arguments):
         need(len(header) == 20 and header[:7] == b"\x7fELF\x02\x01\x01"
              and int.from_bytes(header[18:20], "little") == 62, "native x86_64 ELF required")
     cwd = Path.cwd().resolve(strict=True)
-    need(cwd in (ROOT, ROOT / "trillionnium", ROOT / "trillionnium/crates/trnm-mempool",
-                 ROOT / "trillionnium/crates/trnm-pon-node"), "original package test cwd required")
+    check_package_cwd(cwd)
     folder = Path(value["output"]) / "runs" / (relative[2] + "-" + uuid.uuid4().hex)
     folder.mkdir()
     service = "trnm-durable-test-" + uuid.uuid4().hex + ".service"

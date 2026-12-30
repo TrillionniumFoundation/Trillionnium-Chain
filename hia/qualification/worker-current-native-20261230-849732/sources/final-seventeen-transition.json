@@ -1,0 +1,538 @@
+{
+  "files": [
+    {
+      "after": {
+        "bytes": 76533,
+        "mode": 420,
+        "sha256": "ea6abdd8aeef2e48401ed66d1f174dd3799b0c628f30caa3f0340f5403285025"
+      },
+      "before": {
+        "bytes": 75796,
+        "sha256": "2059f8ea0a33ef87cfd56d41758a23a51848961eb0d10d11669f6213028f8b64"
+      },
+      "path": "hia/platform/worker_proc_arm_source_v1/publish.py",
+      "stages": [
+        {
+          "after": {
+            "bytes": 76426,
+            "mode": 420,
+            "sha256": "82a2c1a30f04ef8a568761f9002137d6830d69624814ec3383e9f16aee84a160"
+          },
+          "before": {
+            "bytes": 75796,
+            "sha256": "2059f8ea0a33ef87cfd56d41758a23a51848961eb0d10d11669f6213028f8b64"
+          },
+          "manifest": "/home/qian-qi/trnm-worker-current-registry-849732-20261230-r1/static-review-r3/manifest.json",
+          "manifest_identity": {
+            "bytes": 11105,
+            "sha256": "5b5d6b52722de08179b11f2be7026fadeaa567c77403ea912e28849ccd3aaa23"
+          }
+        },
+        {
+          "after": {
+            "bytes": 76457,
+            "mode": 420,
+            "sha256": "23350dcaf78c6dc143133393d0380f2658814acdbd83f153f31dbed99cc970d7"
+          },
+          "before": {
+            "bytes": 76426,
+            "mode": 420,
+            "sha256": "82a2c1a30f04ef8a568761f9002137d6830d69624814ec3383e9f16aee84a160"
+          },
+          "manifest": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/static-review-r1/manifest.json",
+          "manifest_identity": {
+            "bytes": 4955,
+            "sha256": "ccbb47315ae856d8c5223e231f373f772f3c2fa4393a2a2c66667c873009fc08"
+          }
+        },
+        {
+          "after": {
+            "bytes": 76533,
+            "mode": 420,
+            "sha256": "ea6abdd8aeef2e48401ed66d1f174dd3799b0c628f30caa3f0340f5403285025"
+          },
+          "before": {
+            "bytes": 76457,
+            "mode": 420,
+            "sha256": "23350dcaf78c6dc143133393d0380f2658814acdbd83f153f31dbed99cc970d7"
+          },
+          "manifest": "/home/qian-qi/trnm-worker-arm-pin-normalization-849732-20261230-r1/manifest.json",
+          "manifest_identity": {
+            "bytes": 824,
+            "sha256": "c6f6c102d539e2cd6d275a2c7e9001604a5a559c4a1bfb8b026bd8c0951be145"
+          }
+        }
+      ]
+    },
+    {
+      "after": {
+        "bytes": 28075,
+        "mode": 420,
+        "sha256": "11175778efda28393b5606933cad6c6d7babbbb9755735bfe2501ebbcddc9380"
+      },
+      "before": {
+        "bytes": 27626,
+        "sha256": "9d38a3408e88587c4609b46c1d8e788f636f7c15d2ae32f45ff8a43c4bf836f7"
+      },
+      "path": "hia/platform/worker_proc_source_v1/publish.py",
+      "stages": [
+        {
+          "after": {
+            "bytes": 28075,
+            "mode": 420,
+            "sha256": "11175778efda28393b5606933cad6c6d7babbbb9755735bfe2501ebbcddc9380"
+          },
+          "before": {
+            "bytes": 27626,
+            "sha256": "9d38a3408e88587c4609b46c1d8e788f636f7c15d2ae32f45ff8a43c4bf836f7"
+          },
+          "manifest": "/home/qian-qi/trnm-worker-current-registry-849732-20261230-r1/static-review-r3/manifest.json",
+          "manifest_identity": {
+            "bytes": 11105,
+            "sha256": "5b5d6b52722de08179b11f2be7026fadeaa567c77403ea912e28849ccd3aaa23"
+          }
+        }
+      ]
+    },
+    {
+      "after": {
+        "bytes": 4247,
+        "mode": 420,
+        "sha256": "3bd29b61003ca08dc79858e83ffd9cea8eae30d3288a9958427ad1ce5cc6c7a7"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/CONTRACT.md",
+      "stages": [
+        {
+          "after": {
+            "bytes": 2475,
+            "mode": 420,
+            "sha256": "2f2e94cdeec177b7ab2f2e975af0e7582bb17b5f316f17a4c683d8f2d84e4435"
+          },
+          "before": null,
+          "manifest": "/home/qian-qi/trnm-worker-current-registry-849732-20261230-r1/static-review-r3/manifest.json",
+          "manifest_identity": {
+            "bytes": 11105,
+            "sha256": "5b5d6b52722de08179b11f2be7026fadeaa567c77403ea912e28849ccd3aaa23"
+          }
+        },
+        {
+          "after": {
+            "bytes": 4247,
+            "mode": 420,
+            "sha256": "3bd29b61003ca08dc79858e83ffd9cea8eae30d3288a9958427ad1ce5cc6c7a7"
+          },
+          "before": {
+            "bytes": 2475,
+            "mode": 420,
+            "sha256": "2f2e94cdeec177b7ab2f2e975af0e7582bb17b5f316f17a4c683d8f2d84e4435"
+          },
+          "manifest": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/static-review-r1/manifest.json",
+          "manifest_identity": {
+            "bytes": 4955,
+            "sha256": "ccbb47315ae856d8c5223e231f373f772f3c2fa4393a2a2c66667c873009fc08"
+          }
+        }
+      ]
+    },
+    {
+      "after": {
+        "bytes": 41582,
+        "mode": 420,
+        "sha256": "59b2a84837cc98a99fc1928b0b5986871683fdf7849abb9450796457c8ae2ce6"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/arm_collector.py",
+      "stages": [
+        {
+          "after": {
+            "bytes": 41582,
+            "mode": 420,
+            "sha256": "59b2a84837cc98a99fc1928b0b5986871683fdf7849abb9450796457c8ae2ce6"
+          },
+          "before": null,
+          "manifest": "/home/qian-qi/trnm-worker-current-registry-849732-20261230-r1/static-review-r3/manifest.json",
+          "manifest_identity": {
+            "bytes": 11105,
+            "sha256": "5b5d6b52722de08179b11f2be7026fadeaa567c77403ea912e28849ccd3aaa23"
+          }
+        }
+      ]
+    },
+    {
+      "after": {
+        "bytes": 17737,
+        "mode": 420,
+        "sha256": "6f2599ba5afa5aaec2108adc3a40affc59cd3e68cac92fa7c925d937754b050a"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/arm_decisions.py",
+      "stages": [
+        {
+          "after": {
+            "bytes": 17737,
+            "mode": 420,
+            "sha256": "6f2599ba5afa5aaec2108adc3a40affc59cd3e68cac92fa7c925d937754b050a"
+          },
+          "before": null,
+          "manifest": "/home/qian-qi/trnm-worker-current-registry-849732-20261230-r1/static-review-r3/manifest.json",
+          "manifest_identity": {
+            "bytes": 11105,
+            "sha256": "5b5d6b52722de08179b11f2be7026fadeaa567c77403ea912e28849ccd3aaa23"
+          }
+        }
+      ]
+    },
+    {
+      "after": {
+        "bytes": 7776,
+        "mode": 420,
+        "sha256": "3f86e786f60d946b8a7437cd14dab92867a5d97c0e3ff3c832eaf54dcbadfde5"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/arm_history.py",
+      "stages": [
+        {
+          "after": {
+            "bytes": 7776,
+            "mode": 420,
+            "sha256": "3f86e786f60d946b8a7437cd14dab92867a5d97c0e3ff3c832eaf54dcbadfde5"
+          },
+          "before": null,
+          "manifest": "/home/qian-qi/trnm-worker-current-registry-849732-20261230-r1/static-review-r3/manifest.json",
+          "manifest_identity": {
+            "bytes": 11105,
+            "sha256": "5b5d6b52722de08179b11f2be7026fadeaa567c77403ea912e28849ccd3aaa23"
+          }
+        }
+      ]
+    },
+    {
+      "after": {
+        "bytes": 16080,
+        "mode": 420,
+        "sha256": "7a0f922e092eed9931feb001e343625202334cdbb4a369703da9fab6739040b7"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/collector.py",
+      "stages": [
+        {
+          "after": {
+            "bytes": 16080,
+            "mode": 420,
+            "sha256": "7a0f922e092eed9931feb001e343625202334cdbb4a369703da9fab6739040b7"
+          },
+          "before": null,
+          "manifest": "/home/qian-qi/trnm-worker-current-registry-849732-20261230-r1/static-review-r3/manifest.json",
+          "manifest_identity": {
+            "bytes": 11105,
+            "sha256": "5b5d6b52722de08179b11f2be7026fadeaa567c77403ea912e28849ccd3aaa23"
+          }
+        }
+      ]
+    },
+    {
+      "after": {
+        "bytes": 3043,
+        "mode": 420,
+        "sha256": "1a04cade5bfb960f8b1b048b534c5563d4eb3022d453342e88d307c89f9208a1"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/derive.py",
+      "stages": [
+        {
+          "after": {
+            "bytes": 3043,
+            "mode": 420,
+            "sha256": "1a04cade5bfb960f8b1b048b534c5563d4eb3022d453342e88d307c89f9208a1"
+          },
+          "before": null,
+          "manifest": "/home/qian-qi/trnm-worker-current-registry-849732-20261230-r1/static-review-r3/manifest.json",
+          "manifest_identity": {
+            "bytes": 11105,
+            "sha256": "5b5d6b52722de08179b11f2be7026fadeaa567c77403ea912e28849ccd3aaa23"
+          }
+        }
+      ]
+    },
+    {
+      "after": {
+        "bytes": 18766,
+        "mode": 420,
+        "sha256": "5c562e6cf499ffb5aa436cba5671771af4fecfb5ffaa392cfd5fe71d92174930"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/dual_arch.py",
+      "stages": [
+        {
+          "after": {
+            "bytes": 18766,
+            "mode": 420,
+            "sha256": "5c562e6cf499ffb5aa436cba5671771af4fecfb5ffaa392cfd5fe71d92174930"
+          },
+          "before": null,
+          "manifest": "/home/qian-qi/trnm-worker-current-registry-849732-20261230-r1/static-review-r3/manifest.json",
+          "manifest_identity": {
+            "bytes": 11105,
+            "sha256": "5b5d6b52722de08179b11f2be7026fadeaa567c77403ea912e28849ccd3aaa23"
+          }
+        }
+      ]
+    },
+    {
+      "after": {
+        "bytes": 78309,
+        "mode": 420,
+        "sha256": "5adddbab2f9a2453814cb495ed3ac67141339ab347daf2d2ae00c81ba52d4c28"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/source-transition.json",
+      "stages": [
+        {
+          "after": {
+            "bytes": 73568,
+            "mode": 420,
+            "sha256": "b26cefca51693926cec793c1d193002c9b8056afd6bf84aee34d3852976e048c"
+          },
+          "before": null,
+          "manifest": "/home/qian-qi/trnm-worker-current-registry-849732-20261230-r1/static-review-r3/manifest.json",
+          "manifest_identity": {
+            "bytes": 11105,
+            "sha256": "5b5d6b52722de08179b11f2be7026fadeaa567c77403ea912e28849ccd3aaa23"
+          }
+        },
+        {
+          "after": {
+            "bytes": 78309,
+            "mode": 420,
+            "sha256": "5adddbab2f9a2453814cb495ed3ac67141339ab347daf2d2ae00c81ba52d4c28"
+          },
+          "before": {
+            "bytes": 73568,
+            "mode": 420,
+            "sha256": "b26cefca51693926cec793c1d193002c9b8056afd6bf84aee34d3852976e048c"
+          },
+          "manifest": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/static-review-r1/manifest.json",
+          "manifest_identity": {
+            "bytes": 4955,
+            "sha256": "ccbb47315ae856d8c5223e231f373f772f3c2fa4393a2a2c66667c873009fc08"
+          }
+        }
+      ]
+    },
+    {
+      "after": {
+        "bytes": 15128,
+        "mode": 420,
+        "sha256": "c84baa8fcb440695d955e433b501187549cda255b3e1b5c6292935546c7f0441"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/source_history.py",
+      "stages": [
+        {
+          "after": {
+            "bytes": 14714,
+            "mode": 420,
+            "sha256": "5a23cefe814983967acbb22db2cf63c5c2263e210ade227c6c37fabc243006ac"
+          },
+          "before": null,
+          "manifest": "/home/qian-qi/trnm-worker-current-registry-849732-20261230-r1/static-review-r3/manifest.json",
+          "manifest_identity": {
+            "bytes": 11105,
+            "sha256": "5b5d6b52722de08179b11f2be7026fadeaa567c77403ea912e28849ccd3aaa23"
+          }
+        },
+        {
+          "after": {
+            "bytes": 15128,
+            "mode": 420,
+            "sha256": "c84baa8fcb440695d955e433b501187549cda255b3e1b5c6292935546c7f0441"
+          },
+          "before": {
+            "bytes": 14714,
+            "mode": 420,
+            "sha256": "5a23cefe814983967acbb22db2cf63c5c2263e210ade227c6c37fabc243006ac"
+          },
+          "manifest": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/static-review-r1/manifest.json",
+          "manifest_identity": {
+            "bytes": 4955,
+            "sha256": "ccbb47315ae856d8c5223e231f373f772f3c2fa4393a2a2c66667c873009fc08"
+          }
+        }
+      ]
+    },
+    {
+      "after": {
+        "bytes": 49696,
+        "mode": 420,
+        "sha256": "5707d04951b6386ec92bee8ddf3f36898d7b2962d98c5e19644c8e236c115d39"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/task-receipt-fixture-v1.json",
+      "stages": [
+        {
+          "after": {
+            "bytes": 49696,
+            "mode": 420,
+            "sha256": "5707d04951b6386ec92bee8ddf3f36898d7b2962d98c5e19644c8e236c115d39"
+          },
+          "before": null,
+          "manifest": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/static-review-r1/manifest.json",
+          "manifest_identity": {
+            "bytes": 4955,
+            "sha256": "ccbb47315ae856d8c5223e231f373f772f3c2fa4393a2a2c66667c873009fc08"
+          }
+        }
+      ]
+    },
+    {
+      "after": {
+        "bytes": 3994,
+        "mode": 420,
+        "sha256": "c0ba430c957e59ff733a6ea488962922f3cb4790e5c0d20f99330221f09628ee"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/task.py",
+      "stages": [
+        {
+          "after": {
+            "bytes": 3994,
+            "mode": 420,
+            "sha256": "c0ba430c957e59ff733a6ea488962922f3cb4790e5c0d20f99330221f09628ee"
+          },
+          "before": null,
+          "manifest": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/static-review-r1/manifest.json",
+          "manifest_identity": {
+            "bytes": 4955,
+            "sha256": "ccbb47315ae856d8c5223e231f373f772f3c2fa4393a2a2c66667c873009fc08"
+          }
+        }
+      ]
+    },
+    {
+      "after": {
+        "bytes": 11469,
+        "mode": 420,
+        "sha256": "dd363da6fd403d1c4adaba41e04ceb0b3ac6b5e5cd013dddce9e8b5a2cb8a240"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/task_binding.py",
+      "stages": [
+        {
+          "after": {
+            "bytes": 11469,
+            "mode": 420,
+            "sha256": "dd363da6fd403d1c4adaba41e04ceb0b3ac6b5e5cd013dddce9e8b5a2cb8a240"
+          },
+          "before": null,
+          "manifest": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/static-review-r1/manifest.json",
+          "manifest_identity": {
+            "bytes": 4955,
+            "sha256": "ccbb47315ae856d8c5223e231f373f772f3c2fa4393a2a2c66667c873009fc08"
+          }
+        }
+      ]
+    },
+    {
+      "after": {
+        "bytes": 16509,
+        "mode": 420,
+        "sha256": "4d9ba8a3829f06d1973bc39ebc84abd0139f55947f457c4bc5ecb22d9b696528"
+      },
+      "before": null,
+      "path": "hia/platform/worker_registry_current_v1/task_static_build.py",
+      "stages": [
+        {
+          "after": {
+            "bytes": 16509,
+            "mode": 420,
+            "sha256": "4d9ba8a3829f06d1973bc39ebc84abd0139f55947f457c4bc5ecb22d9b696528"
+          },
+          "before": null,
+          "manifest": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/static-review-r1/manifest.json",
+          "manifest_identity": {
+            "bytes": 4955,
+            "sha256": "ccbb47315ae856d8c5223e231f373f772f3c2fa4393a2a2c66667c873009fc08"
+          }
+        }
+      ]
+    },
+    {
+      "after": {
+        "bytes": 14086,
+        "mode": 420,
+        "sha256": "4d9a944c6c7e28e93b7432dff2e8f0cfa10e1b0290d29aa0f6e70f0f94f82b0e"
+      },
+      "before": {
+        "bytes": 13965,
+        "sha256": "377475c688033d8cafdd3ccc8094783b4785db2c662bc38cf684f52c28ce93c6"
+      },
+      "path": "hia/tests/test_worker_proc_children_source_history.py",
+      "stages": [
+        {
+          "after": {
+            "bytes": 14086,
+            "mode": 420,
+            "sha256": "4d9a944c6c7e28e93b7432dff2e8f0cfa10e1b0290d29aa0f6e70f0f94f82b0e"
+          },
+          "before": {
+            "bytes": 13965,
+            "sha256": "377475c688033d8cafdd3ccc8094783b4785db2c662bc38cf684f52c28ce93c6"
+          },
+          "manifest": "/home/qian-qi/trnm-worker-current-registry-849732-20261230-r1/static-review-r3/manifest.json",
+          "manifest_identity": {
+            "bytes": 11105,
+            "sha256": "5b5d6b52722de08179b11f2be7026fadeaa567c77403ea912e28849ccd3aaa23"
+          }
+        }
+      ]
+    },
+    {
+      "after": {
+        "bytes": 20906,
+        "mode": 420,
+        "sha256": "f7a9a8e04715a1fc6b239bebc56462f5daf2eb8a11a34fb0e252f6a3e4d6340c"
+      },
+      "before": null,
+      "path": "hia/tests/test_worker_registry_current_source_history.py",
+      "stages": [
+        {
+          "after": {
+            "bytes": 10436,
+            "mode": 420,
+            "sha256": "5b3b84eed141725868fbf7945037870606553b16891b70f75d5d60723b854c43"
+          },
+          "before": null,
+          "manifest": "/home/qian-qi/trnm-worker-current-registry-849732-20261230-r1/static-review-r3/manifest.json",
+          "manifest_identity": {
+            "bytes": 11105,
+            "sha256": "5b5d6b52722de08179b11f2be7026fadeaa567c77403ea912e28849ccd3aaa23"
+          }
+        },
+        {
+          "after": {
+            "bytes": 20906,
+            "mode": 420,
+            "sha256": "f7a9a8e04715a1fc6b239bebc56462f5daf2eb8a11a34fb0e252f6a3e4d6340c"
+          },
+          "before": {
+            "bytes": 10436,
+            "mode": 420,
+            "sha256": "5b3b84eed141725868fbf7945037870606553b16891b70f75d5d60723b854c43"
+          },
+          "manifest": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/static-review-r1/manifest.json",
+          "manifest_identity": {
+            "bytes": 4955,
+            "sha256": "ccbb47315ae856d8c5223e231f373f772f3c2fa4393a2a2c66667c873009fc08"
+          }
+        }
+      ]
+    }
+  ],
+  "literal_review_chain_count": 3,
+  "qualification_source_manifest": {
+    "bytes": 8060875,
+    "sha256": "3c926a678ad6cdce4638744da6c92ddb2610369f30d326561600ed9157804235"
+  },
+  "schema": "trnm.final-reviewed-worker-seventeen-source-transition.v1"
+}

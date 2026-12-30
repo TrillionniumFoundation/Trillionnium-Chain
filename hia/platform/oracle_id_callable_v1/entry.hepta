@@ -1,0 +1,107 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_oracle_id_callable_v1
+fn f0(input:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(b0)
+block b0(input:readbuf,output:mutbuf,workspace:mutbuf)
+  input_size:usize = buffer.len(input)
+  input_length:u64 = int.cast(input_size) {"mode":"wrap"}
+  maximum:u64 = const() {"value":9223372036854775551}
+  length_overflow:bool = compare.gt(input_length,maximum)
+  branch length_overflow bad_input(input,output,workspace) need_workspace(input,output,workspace,input_length)
+block need_workspace(wi:readbuf,wo:mutbuf,ww:mutbuf,wn:u64)
+  two:u64 = const() {"value":2}
+  fixed:u64 = const() {"value":512}
+  doubled:u64 = int.mul.wrap(wn,two)
+  required:u64 = int.add.wrap(fixed,doubled)
+  workspace_size:usize = buffer.len(ww)
+  workspace_length:u64 = int.cast(workspace_size) {"mode":"wrap"}
+  short_workspace:bool = compare.lt(workspace_length,required)
+  branch short_workspace bad_workspace(wi,wo,ww) validate_input(wi,wo,ww,wn)
+block validate_input(ui:readbuf,uo:mutbuf,uw:mutbuf,un:u64)
+  utf8_start:u64 = const() {"value":0}
+  utf8_valid:u64 = call(ui,utf8_start,un) {"function":"value_utf8"}
+  utf8_one:u64 = const() {"value":1}
+  invalid_utf8:bool = compare.ne(utf8_valid,utf8_one)
+  branch invalid_utf8 bad_input(ui,uo,uw) prepare(ui,uo,uw,un)
+block prepare(pi:readbuf,po:mutbuf,pw:mutbuf,pn:u64)
+  clear_start:usize = const() {"value":0}
+  clear_length:usize = const() {"value":512}
+  clear_byte:u8 = const() {"value":0}
+  _ = buffer.fill_range(pw,clear_start,clear_length,clear_byte)
+  cursor_slot:u64 = const() {"value":176}
+  data_start:u64 = const() {"value":512}
+  cursor_written:u64 = call(pw,cursor_slot,data_start) {"function":"cp_put"}
+  raw_start:u64 = const() {"value":0}
+  source_error_base:u64 = const() {"value":1}
+  decision:u64 = call(pi,raw_start,pn,pw,source_error_base) {"function":"or_id"}
+  decision_zero:u64 = const() {"value":0}
+  is_valid:bool = compare.eq(decision,decision_zero)
+  branch is_valid success_capacity(pi,po,pw,pn) classify_error(pi,po,pw,decision)
+block success_capacity(si:readbuf,so:mutbuf,sw:mutbuf,sn:u64)
+  success_header:u64 = const() {"value":8}
+  success_required:u64 = int.add.wrap(success_header,sn)
+  success_size:usize = buffer.len(so)
+  success_length:u64 = int.cast(success_size) {"mode":"wrap"}
+  success_short:bool = compare.lt(success_length,success_required)
+  branch success_short bad_output(si,so,sw) emit_success(si,so,sw,sn)
+block emit_success(vi:readbuf,vo:mutbuf,vw:mutbuf,vn:u64)
+  valid_zero:u64 = const() {"value":0}
+  valid_header:u64 = const() {"value":8}
+  valid_copied:u64 = call(vi,valid_zero,vo,valid_header,vn) {"function":"cp_copy"}
+  valid_length_written:u64 = call(vo,valid_zero,vn) {"function":"cp_put"}
+  valid_result:u32 = int.cast(valid_zero) {"mode":"wrap"}
+  ret(valid_result)
+block classify_error(ei:readbuf,eo:mutbuf,ew:mutbuf,ec:u64)
+  empty_code:u64 = const() {"value":1}
+  is_empty:bool = compare.eq(ec,empty_code)
+  branch is_empty empty_capacity(ei,eo,ew) check_noncanonical(ei,eo,ew,ec)
+block empty_capacity(zi:readbuf,zo:mutbuf,zw:mutbuf)
+  empty_required:u64 = const() {"value":8}
+  empty_size:usize = buffer.len(zo)
+  empty_length:u64 = int.cast(empty_size) {"mode":"wrap"}
+  empty_short:bool = compare.lt(empty_length,empty_required)
+  branch empty_short bad_output(zi,zo,zw) emit_empty(zi,zo,zw)
+block emit_empty(ni:readbuf,no:mutbuf,nw:mutbuf)
+  empty_zero:u64 = const() {"value":0}
+  empty_length_written:u64 = call(no,empty_zero,empty_zero) {"function":"cp_put"}
+  empty_result_word:u64 = const() {"value":1}
+  empty_result:u32 = int.cast(empty_result_word) {"mode":"wrap"}
+  ret(empty_result)
+block check_noncanonical(ci:readbuf,co:mutbuf,cw:mutbuf,cc:u64)
+  noncanonical_code:u64 = const() {"value":2}
+  is_noncanonical:bool = compare.eq(cc,noncanonical_code)
+  branch is_noncanonical canonical_capacity(ci,co,cw) bad_helper(ci,co,cw)
+block canonical_capacity(ki:readbuf,ko:mutbuf,kw:mutbuf)
+  canonical_offset_slot:u64 = const() {"value":48}
+  canonical_length_slot:u64 = const() {"value":56}
+  canonical_offset:u64 = call(kw,canonical_offset_slot) {"function":"cp_get"}
+  canonical_length:u64 = call(kw,canonical_length_slot) {"function":"cp_get"}
+  canonical_header:u64 = const() {"value":8}
+  canonical_required:u64 = int.add.wrap(canonical_header,canonical_length)
+  canonical_output_size:usize = buffer.len(ko)
+  canonical_output_length:u64 = int.cast(canonical_output_size) {"mode":"wrap"}
+  canonical_short:bool = compare.lt(canonical_output_length,canonical_required)
+  branch canonical_short bad_output(ki,ko,kw) emit_noncanonical(ki,ko,kw,canonical_offset,canonical_length)
+block emit_noncanonical(ri:readbuf,ro:mutbuf,rw:mutbuf,offset:u64,count:u64)
+  rejected_zero:u64 = const() {"value":0}
+  rejected_header:u64 = const() {"value":8}
+  rejected_copied:u64 = call(rw,offset,ro,rejected_header,count) {"function":"cp_wout"}
+  rejected_length_written:u64 = call(ro,rejected_zero,count) {"function":"cp_put"}
+  rejected_result_word:u64 = const() {"value":2}
+  rejected_result:u32 = int.cast(rejected_result_word) {"mode":"wrap"}
+  ret(rejected_result)
+block bad_input(bii:readbuf,bio:mutbuf,biw:mutbuf)
+  input_error_word:u64 = const() {"value":100}
+  input_error:u32 = int.cast(input_error_word) {"mode":"wrap"}
+  ret(input_error)
+block bad_workspace(bwi:readbuf,bwo:mutbuf,bww:mutbuf)
+  workspace_error_word:u64 = const() {"value":101}
+  workspace_error:u32 = int.cast(workspace_error_word) {"mode":"wrap"}
+  ret(workspace_error)
+block bad_output(boi:readbuf,boo:mutbuf,bow:mutbuf)
+  output_error_word:u64 = const() {"value":102}
+  output_error:u32 = int.cast(output_error_word) {"mode":"wrap"}
+  ret(output_error)
+block bad_helper(bhi:readbuf,bho:mutbuf,bhw:mutbuf)
+  helper_error_word:u64 = const() {"value":103}
+  helper_error:u32 = int.cast(helper_error_word) {"mode":"wrap"}
+  ret(helper_error)
+end

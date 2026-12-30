@@ -1,0 +1,47 @@
+{
+  "actual_output_count": 30,
+  "actual_source_count": 15793,
+  "all_30_outputs_restored": true,
+  "all_original_qualification_flags": {
+    "ordinary_arm_worker_executed": false,
+    "proc_children_arm_implementation_qualified": false,
+    "proc_identity_arm_implementation_qualified": false,
+    "production_activation": false,
+    "whole_worker_qualified": false
+  },
+  "baseline_manifest": {
+    "bytes": 3150909,
+    "mode": 384,
+    "sha256": "466097b8d2211eda6b1e965b11f61af859e7d8e1787a25fd35e1a77e4d08ab41"
+  },
+  "baseline_source_count": 15793,
+  "container": "trnm-849732-arm9-tmpfs-20261230-r2",
+  "difference_counts": {
+    "added": 0,
+    "changed": 0,
+    "removed": 0
+  },
+  "error": "Traceback (most recent call last):\n  File \"/opt/trnm-849732-final-20261230-r2/final-source-r1/source/hia/platform/worker_proc_arm_source_v1/publish.py\", line 1199, in build\n    install_files(ROOT, files, baseline, captured, validate=validate_installed)\n  File \"/opt/trnm-849732-final-20261230-r2/final-source-r1/source/hia/platform/worker_proc_arm_source_v1/publish.py\", line 696, in install_files\n    validate()\n  File \"/opt/trnm-849732-final-20261230-r2/final-source-r1/source/hia/platform/worker_proc_arm_source_v1/publish.py\", line 1196, in validate_installed\n    verified = verify_existing(ROOT)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/trnm-849732-final-20261230-r2/final-source-r1/source/hia/platform/worker_proc_arm_source_v1/publish.py\", line 745, in verify_existing\n    and proof[\"registry_current_source_binding\"] == registry.binding(value[\"sources\"], root)\n                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/trnm-849732-final-20261230-r2/final-source-r1/source/hia/platform/worker_registry_current_v1/source_history.py\", line 222, in binding\n    pins = {name: {key: sources[name][key] for key in (\"bytes\", \"sha256\")}\n                        ~~~~~~~~~~~~~^^^^^\nKeyError: 'bytes'\n",
+  "exact_baseline_restored": true,
+  "failed_status_preserved": true,
+  "installed_flag_preserved_false": true,
+  "native_qualification_claimed": false,
+  "original_failed_result": {
+    "bytes": 32127,
+    "mode": 420,
+    "sha256": "44983f9e1c325059114cc23d1667e49e44cd1c4be1424a7868d7def83dd065da"
+  },
+  "publication_success_claimed": false,
+  "publisher": {
+    "bytes": 76457,
+    "mode": 420,
+    "sha256": "23350dcaf78c6dc143133393d0380f2658814acdbd83f153f31dbed99cc970d7"
+  },
+  "raw_command_streams_rechecked": 44,
+  "root": "/opt/trnm-849732-final-20261230-r2/final-source-r1/source",
+  "schema": "trnm.failed-arm-publication-independent-source-restoration.v1",
+  "source_interval_unchanged": true,
+  "source_modified": false,
+  "status": "PASS_COMPLETE_SOURCE_RESTORED_NOT_PUBLICATION_SUCCESS",
+  "successful_original_commands": 22
+}

@@ -356,7 +356,18 @@ class ComponentPartitions(unittest.TestCase):
         self.assertEqual(sorted(old["general"]), sorted(new["general"] + new["bench"]))
         self.assertEqual(sorted(ids), sorted(i for names in new.values() for i in names))
         self.assertEqual(set(new["bench"]), {i for i in ids if i.split(".")[2].startswith("test_bench_")})
-        self.assertEqual({i.split(".")[2] for i in new["bench"]},
+        # This declared standalone CLI has no unittest methods; its complete
+        # direct/selfhost command remains owned by the original Bench profile.
+        standalone = {"test_bench_profile_epoch_basename_differential"}
+        extensions = json.loads((root / "config/hia-migration-additions-v2.json").read_text())
+        from importlib import import_module
+        for name in standalone:
+            module = import_module("hia.tests." + name)
+            self.assertEqual(Path(module.__file__).resolve(), root / "hia/tests" / (name + ".py"))
+            self.assertTrue(callable(module.main))
+            self.assertEqual(unittest.TestLoader().loadTestsFromModule(module).countTestCases(), 0)
+            self.assertIn("hia/tests/" + name + ".py", extensions["caller_extensions"]["bench/profile"])
+        self.assertEqual({i.split(".")[2] for i in new["bench"]} | standalone,
                          {p.stem for p in (root / "hia/tests").glob("test_bench_*.py")})
         for group in set(part.GROUPS)-{"general"}:
             self.assertEqual(old[group], new[group])
@@ -1869,10 +1880,20 @@ class ComponentPartitions(unittest.TestCase):
         derive = [case for case in ids if case.split(".")[2] == part.DERIVE_OWNER_MODULE]
         self.assertEqual(derive, [DERIVE_OWNER_ID])
         self.assertEqual(len(after), len(before) + 3)
+        resource_successors = {
+            "node_resource_snapshot_fold_historical_current_v2",
+            "test_node_resource_snapshot_fold_live_pair_current_v2",
+            "test_node_resource_snapshot_historical_source_v2",
+        }
+        def original_module(identifier):
+            module = identifier.split(".")[2]
+            return "test_node_resource_snapshot_fold" if module in resource_successors else module
         for receiver, donor in part.RUNTIME_MARGIN_MOVES:
-            moved = [case for case in ids if case.split(".")[2] in part.RUNTIME_MARGIN_MODULES[receiver]]
+            # Compare historical ownership while retaining each actual current
+            # identity in the complete before/after and execution inventories.
+            moved = [case for case in ids if original_module(case) in part.RUNTIME_MARGIN_MODULES[receiver]]
             self.assertTrue(moved)
-            self.assertEqual({case.split(".")[2] for case in moved}, part.RUNTIME_MARGIN_MODULES[receiver])
+            self.assertEqual({original_module(case) for case in moved}, part.RUNTIME_MARGIN_MODULES[receiver])
             self.assertEqual(after[receiver], sorted(moved + (derive if receiver == part.DERIVE_OWNER_SHARD else [])))
             self.assertEqual(set(before[donor]) - set(after[donor]), set(moved))
             self.assertTrue(after[donor])

@@ -134,8 +134,12 @@ class Integrity(unittest.TestCase):
         self.assertEqual(set(inventory['local_packages']),{
             'trillionnium/crates/trnm-mvcc-fee','trillionnium/crates/trnm-protocol',
             'trillionnium/crates/trnm-crypto-primitives','trillionnium/crates/trnm-verification-profiles',
-            'trillionnium/crates/trnm-w1-tile-bridge'})
+            'trillionnium/crates/trnm-w1-tile-bridge',
+            'trillionnium/crates/trnm-pq-public-verify-bridge'})
         original=gate.original_manifest(gate.REPOSITORY)
+        for suffix in ('Cargo.toml','src/lib.rs'):
+            name='trillionnium/crates/trnm-pq-public-verify-bridge/'+suffix
+            self.assertEqual(original[name],gate.file_identity(gate.REPOSITORY/name));control()
         for name in ('tests/vectors/pon/native-growth-reference-v2.json','tests/fixtures/cpq1-content-v1/vectors.json'):
             self.assertIn(name,inventory['data_includes'])
             self.assertEqual(original[name],gate.file_identity(gate.REPOSITORY/name));control()

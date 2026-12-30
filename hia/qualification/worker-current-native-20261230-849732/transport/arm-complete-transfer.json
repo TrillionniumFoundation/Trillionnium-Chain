@@ -1,0 +1,36 @@
+{
+  "all_original_fixture_topology_recreated": true,
+  "all_original_native_output_tree_and_evidence_included": true,
+  "archive": {
+    "bytes": 465243877,
+    "path": "/home/qian-qi/trnm-worker-final-arm9-849732-20261230-r3-handoff/worker-arm-nine-complete-20261230-r3-full-r2.tar.gz",
+    "sha256": "725947147ae0c09d3d4d837c70f25a4be6e6f0def2c988e8113a34714d6972fa"
+  },
+  "fifo_streams_never_opened": true,
+  "file_bytes": 1144088072,
+  "file_count": 21770,
+  "manifest": {
+    "bytes": 5119632,
+    "path": "/home/qian-qi/trnm-worker-final-arm9-849732-20261230-r3-handoff/handoff-manifest.json",
+    "sha256": "a4a80eee30c54cf432b7584225a3f03f8a469994e4411465fe9a17b30b4469fb"
+  },
+  "native_driver": {
+    "bytes": 10244,
+    "sha256": "5b3fa86e03526eb74c02cc497ed0256efec02e31c52457a439df3da449717d83"
+  },
+  "native_report": {
+    "bytes": 41287,
+    "sha256": "2eb328a3bae8254152f7b5cd1faff949b80bf531c784c8117311d069a2f6e713"
+  },
+  "original_fixture_special_nodes": 8,
+  "original_hardlink_edges": 15,
+  "output_count": 30,
+  "source_manifest": {
+    "bytes": 8060875,
+    "sha256": "3c926a678ad6cdce4638744da6c92ddb2610369f30d326561600ed9157804235"
+  },
+  "status": "PASS_COMPLETE_ARM9_TRANSPORT_AND_ALL_MEMBERS",
+  "unpacked_root": "/home/qian-qi/trnm-worker-final-arm9-849732-20261230-r3-handoff/files",
+  "wall_seconds": 14.248375202005263,
+  "whole_destination_readback": true
+}

@@ -2,13 +2,14 @@
 from pathlib import Path
 import hashlib,json,os,re,sys
 ROOT=Path(__file__).resolve().parents[4];HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT));sys.path.insert(0,os.environ['HIA_TOOLCHAIN_ROOT'])
+sys.path.insert(0,str(ROOT))
 from hia.platform.execution_state.build import declarations
 from hia.platform.model_state_owner.authoring.structured_ssa import compile_source,signatures
-from hepta.hia_agent_assembly import assemble_program
 HELPERS=('hia/platform/execution_state/value.hepta','hia/src/codec/json_primitives.hepta',
  'hia/src/crypto/sha512_stream.hepta','hia/src/crypto/sha512_arena.hepta')
 def generate():
+ sys.path.insert(0,os.environ['HIA_TOOLCHAIN_ROOT'])
+ from hepta.hia_agent_assembly import assemble_program
  functions={};api={};hashes={}
  for name in HELPERS:
   raw=(ROOT/name).read_bytes();hashes[name]={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}

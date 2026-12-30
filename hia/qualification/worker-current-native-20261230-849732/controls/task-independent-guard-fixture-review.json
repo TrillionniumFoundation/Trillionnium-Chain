@@ -1,0 +1,125 @@
+{
+  "actual_current_proof": {
+    "bytes": 55715,
+    "path": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/independent-guard-fixture-review-r1/actual-current-proof.json",
+    "sha256": "91f272fd9267f2b04385953d0e6aa010bc0760bf476549d47b5eee5d9c136702"
+  },
+  "actual_receipt_normalized_body_sha256": "ced765574d460be178844ab702209aa9573d8c5a10131200e0219ed823d567a7",
+  "actual_reference_normalized_body_sha256": "4ab531af69b8fa61012b1423698ab654f9260fb9c414c30ce35638c8f4986129",
+  "actual_sealed_archive": {
+    "bytes": 87463,
+    "path": "/home/qian-qi/c48-849732-v63-successor-evidence-r1/arm-task-owner-independent-review-r1/audit.tar.gz",
+    "sha256": "379b5166a2ae6b68f4e83232dcc675544dece2147fbb1a0a440ead471226e853"
+  },
+  "candidate_or_root_modified": false,
+  "cases": [
+    {
+      "name": "actual-sealed-current-artifacts-complete-original-private-view-guard",
+      "outcome": "PASS"
+    },
+    {
+      "actual_emission_claimed": false,
+      "name": "only-valid-external-output-locations-change",
+      "outcome": "PASS"
+    },
+    {
+      "message": "complete fixed current-registry bounded receipt body differs",
+      "name": "genuine-old-emission-cannot-claim-current-registry",
+      "outcome": "EXPECTED_REFUSAL"
+    },
+    {
+      "message": "Every original bounded receipt field other than output location",
+      "name": "unchanged-original-guard-still-refuses-current-body",
+      "outcome": "EXPECTED_REFUSAL"
+    },
+    {
+      "message": "complete fixed current-registry bounded receipt body differs",
+      "name": "coherently-relinked-extra-claim-in-both-complete-receipts",
+      "outcome": "EXPECTED_REFUSAL"
+    },
+    {
+      "message": "complete fixed current Task receipt body or field type differs",
+      "name": "bool-to-integer-alias-in-current-receipt",
+      "outcome": "EXPECTED_REFUSAL"
+    }
+  ],
+  "current_source_registry_left_current": true,
+  "elapsed_seconds": 3.7270479440048803,
+  "exact_inverse_only_component_leaf_and_dependent_raw_receipt_identity": true,
+  "fixture_files": {
+    "bounded-program.o": {
+      "actual_sealed_member": "current/bounded-program.o",
+      "bounded_complete_decompression": true,
+      "bytes_equal_to_actual_emission": true,
+      "fixture": {
+        "bytes": 33832,
+        "sha256": "0e65b3f3c2c3003af16f08efdc4b1d55b26a843eb92adc74ff96a3f1217d0298"
+      }
+    },
+    "bounded-receipt.json": {
+      "actual_sealed_member": "current/bounded-receipt.json",
+      "bounded_complete_decompression": true,
+      "bytes_equal_to_actual_emission": true,
+      "fixture": {
+        "bytes": 11283,
+        "sha256": "46040ff2a560d0626c8a7440d80b740256b98ccd04b94e65b868314fbd388116"
+      }
+    },
+    "core.json": {
+      "actual_sealed_member": "current/core.json",
+      "bounded_complete_decompression": true,
+      "bytes_equal_to_actual_emission": true,
+      "fixture": {
+        "bytes": 234386,
+        "sha256": "d1a20888eebaa5e4187701d6cb83c1b9b881e6bba16b3cf346c964c6cef49d26"
+      }
+    },
+    "program.o": {
+      "actual_sealed_member": "current/program.o",
+      "bounded_complete_decompression": true,
+      "bytes_equal_to_actual_emission": true,
+      "fixture": {
+        "bytes": 33856,
+        "sha256": "591c5b039a3968f7b79d72d33cdfb1aeccdbabb5487a23b4a599f15cad47d346"
+      }
+    },
+    "receipt.json": {
+      "actual_sealed_member": "current/receipt.json",
+      "bounded_complete_decompression": true,
+      "bytes_equal_to_actual_emission": true,
+      "fixture": {
+        "bytes": 34972,
+        "sha256": "51e6d701f768d53be5297cad946b5c8d72e96296e749666f9f2a0242620fad58"
+      }
+    }
+  },
+  "fixture_identity": {
+    "bytes": 49696,
+    "sha256": "5707d04951b6386ec92bee8ddf3f36898d7b2962d98c5e19644c8e236c115d39"
+  },
+  "native_execution_qualified": false,
+  "nine_reviewed_sources_unchanged": true,
+  "original_current_objects_and_core_byte_identical": true,
+  "original_guard_complete_unchanged": true,
+  "projected_complete_receipts_equal_genuine_old_after_only_original_location_normalization": true,
+  "relocation_control_proof": {
+    "bytes": 55715,
+    "path": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/independent-guard-fixture-review-r1/location-only-control-proof.json",
+    "sha256": "9d810282424792c2eca563108bdec5ecb8b3ce36dc5949c51af85a8a337e4c8d"
+  },
+  "schema": "trnm.task-current-receipt-independent-review.v1",
+  "source": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/source",
+  "source_after": {
+    "bytes": 71126,
+    "path": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/independent-guard-fixture-review-r1/source-after.json",
+    "sha256": "32f68b407d6abbbb4c6ad2f55f2a20c0d1f11199875d4451b27a4b5283bbc9f0"
+  },
+  "source_before": {
+    "bytes": 71126,
+    "path": "/home/qian-qi/trnm-worker-task-current-receipt-849732-20261230-r1/independent-guard-fixture-review-r1/source-before.json",
+    "sha256": "32f68b407d6abbbb4c6ad2f55f2a20c0d1f11199875d4451b27a4b5283bbc9f0"
+  },
+  "source_interval_count": 219,
+  "source_interval_unchanged": true,
+  "status": "PASS_INDEPENDENT_ACTUAL_FIXTURE_AND_EXACT_RECEIPT_SUCCESSOR_REVIEW"
+}

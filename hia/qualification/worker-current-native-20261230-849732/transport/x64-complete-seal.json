@@ -1,0 +1,30 @@
+{
+  "archive": {
+    "bytes": 104176978,
+    "path": "/home/qian-qi/trnm-worker-x64-complete-native-evidence-849732-20261230-r2/worker-x64-umask022-complete-native-evidence.tar.gz",
+    "sha256": "7bafa1bfc710f49e1434e7ed13628a4bd42b25f1583823b437b5a30e838320ab"
+  },
+  "file_bytes": 433368023,
+  "files": 8522,
+  "manifest": {
+    "bytes": 2176894,
+    "sha256": "4991e25ef31c0ccdb5b3b2ea594674fa8feb9f50ad83a7de4ca9157a57a146f4"
+  },
+  "source_interval_unchanged": true,
+  "status": "PASS_COMPLETE_CURRENT_X64_UMASK022_NATIVE_EVIDENCE_SEALED",
+  "upstream": {
+    "current-original18": {
+      "arm_reexecution_claimed": false,
+      "native_report": {
+        "bytes": 46855,
+        "sha256": "30c400fa0fb6e08ea70ab02a4a9311de15e69378f19343aa5227d462e566f4e0"
+      },
+      "role": "current_x64_same_1798_inputs_real_umask0022_output_modes",
+      "source_manifest": {
+        "bytes": 8060875,
+        "sha256": "3c926a678ad6cdce4638744da6c92ddb2610369f30d326561600ed9157804235"
+      }
+    }
+  },
+  "wall_seconds": 5.784146083999076
+}

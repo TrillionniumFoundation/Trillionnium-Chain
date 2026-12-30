@@ -2,7 +2,7 @@
   "actual_parent": null,
   "archive": {
     "bytes": 11216,
-    "mode": 384,
+    "mode": 420,
     "sha256": "0afc6898a76e387f9f61daa1612ea02e17b06a14cd1f2940c08f7776c57902b6"
   },
   "commands": [
@@ -14,24 +14,24 @@
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/home/qian-qi/trnm-849732-current-publication-r3",
+      "cwd": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/source",
       "record": {
-        "bytes": 689,
+        "bytes": 716,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-00.json",
-        "sha256": "91149db64ea0a93986a9c20a017c01f15bc0f837dcbd92f2bfb51b4fd85973de"
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-00.json",
+        "sha256": "e2d225a7387cadba117f8aee5c8743bc0c0b710726949569117533025f1ba185"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-00.stderr.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-00.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 41,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-00.stdout.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-00.stdout.raw",
         "sha256": "5fb4f3497f0e7c05a15064dda1f4d8c90369da070cb70bab040b7b9099c6780b"
       }
     },
@@ -44,24 +44,24 @@
         "--porcelain=v1",
         "--untracked-files=no"
       ],
-      "cwd": "/home/qian-qi/trnm-849732-current-publication-r3",
+      "cwd": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/source",
       "record": {
-        "bytes": 723,
+        "bytes": 750,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-01.json",
-        "sha256": "2c08da6bca51d16084e8a9c9237671ba691ac110f86d88adb9b9445e17224059"
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-01.json",
+        "sha256": "09a6551b8789ac2243a8cdbcd4603aba6d34d125537bf46ed975ab1defbaffbf"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-01.stderr.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-01.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-01.stdout.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-01.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -69,30 +69,30 @@
       "argv": [
         "/proc/self/fd/4"
       ],
-      "cwd": "/home/qian-qi/trnm-849732-current-publication-r3",
+      "cwd": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/source",
       "record": {
-        "bytes": 854,
+        "bytes": 891,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-02.json",
-        "sha256": "50cb4e9c71c561eb1b1ee8282759100ff417f20691fcbbe13a2e26e0605e9a72"
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-02.json",
+        "sha256": "4a5e222403293528ba753dfec1413c4d7a2af3dc76bcfcdbd06b9ebdb9361730"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-02.stderr.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-02.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdin": {
         "bytes": 10601,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-02.stdin.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-02.stdin.raw",
         "sha256": "8b979de2c3fa47a93c0d759b094a6de80eb498ae1515b373fcd48f2db9e009e1"
       },
       "stdout": {
         "bytes": 10928,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-02.stdout.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-02.stdout.raw",
         "sha256": "d0e02b87657db2cdc750d78288f274092e684cb33fa80fc954d5c9a675e13624"
       }
     },
@@ -101,27 +101,27 @@
         "/usr/bin/x86_64-linux-gnu-objcopy",
         "--redefine-sym",
         "f0=trnm_worker_collector_step_hia_v1",
-        "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/worker-collector-step-original.o",
-        "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/worker-collector-step.o"
+        "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/worker-collector-step-original.o",
+        "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/worker-collector-step.o"
       ],
-      "cwd": "/home/qian-qi/trnm-849732-current-publication-r3",
+      "cwd": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/source",
       "record": {
-        "bytes": 905,
+        "bytes": 952,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-03.json",
-        "sha256": "f2ba5346c793c76f0ed59d7265d980df51f9ad7c620c3a14bf84c1aa173ee883"
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-03.json",
+        "sha256": "edc3f5bb6cf8283bfee8d94f54a2b1595a54e93fbb956fdb4edfb734ea94dad8"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-03.stderr.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-03.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-03.stdout.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-03.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -129,26 +129,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-readelf",
         "-rW",
-        "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/worker-collector-step.o"
+        "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/worker-collector-step.o"
       ],
-      "cwd": "/home/qian-qi/trnm-849732-current-publication-r3",
+      "cwd": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/source",
       "record": {
-        "bytes": 739,
+        "bytes": 776,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-04.json",
-        "sha256": "19eb0b9fe74bb42fa0e9dcf11c9a4c7913ca6c67a5dddcb45f165c295599cda8"
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-04.json",
+        "sha256": "987cc25e2a82e4dd9c0710ab9e28bab67f60104b88a92de7a16e460c8251e47e"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-04.stderr.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-04.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 40,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-04.stdout.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-04.stdout.raw",
         "sha256": "15864317fea2c9ccafcbdd8216912d3497e933fce1ffe4a0dbf37d14cbb033d3"
       }
     },
@@ -156,26 +156,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-nm",
         "--undefined-only",
-        "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/worker-collector-step.o"
+        "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/worker-collector-step.o"
       ],
-      "cwd": "/home/qian-qi/trnm-849732-current-publication-r3",
+      "cwd": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/source",
       "record": {
-        "bytes": 746,
+        "bytes": 783,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-05.json",
-        "sha256": "13e5e0bfc8d107b17ddcea04d46891bc2a50d5d38a829562c7e866c20bd2324e"
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-05.json",
+        "sha256": "77fcea0cb93d3ee8c8dc4fec72e5ebc88ba9f22b491052e1f83da46377089a62"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-05.stderr.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-05.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-05.stdout.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-05.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -183,27 +183,27 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "crsD",
-        "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/libtrnm_worker_collector.a",
-        "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/worker-collector-step.o"
+        "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/libtrnm_worker_collector.a",
+        "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/worker-collector-step.o"
       ],
-      "cwd": "/home/qian-qi/trnm-849732-current-publication-r3",
+      "cwd": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/source",
       "record": {
-        "bytes": 840,
+        "bytes": 887,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-06.json",
-        "sha256": "9282d489075d5b549fc8c3063e43fcd775dd536a2bd1c96ee8b961242dc83ff2"
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-06.json",
+        "sha256": "59702afc694119bbc9dbe7a7300958fc8095d8e9bd43681911e56ec31473695e"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-06.stderr.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-06.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-06.stdout.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-06.stdout.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
@@ -211,26 +211,26 @@
       "argv": [
         "/usr/bin/x86_64-linux-gnu-ar",
         "t",
-        "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/libtrnm_worker_collector.a"
+        "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/libtrnm_worker_collector.a"
       ],
-      "cwd": "/home/qian-qi/trnm-849732-current-publication-r3",
+      "cwd": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/source",
       "record": {
-        "bytes": 735,
+        "bytes": 772,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-07.json",
-        "sha256": "2a84e2eb0dbe2aee6ecbcec46994ee947496069e8c046034849631ab6e562e7a"
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-07.json",
+        "sha256": "d480412da049d5542dd49d80304ca02eb5acbbe37802a50993d6d86498feb394"
       },
       "returncode": 0,
       "stderr": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-07.stderr.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-07.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "stdout": {
         "bytes": 24,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/command-07.stdout.raw",
+        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/command-07.stdout.raw",
         "sha256": "fb6b7f72e2c3f62e4366d7424bf3356daad7c03b72b2c9b64447955ae1c44e00"
       }
     }
@@ -256,7 +256,7 @@
         },
         {
           "path": "components.json",
-          "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          "sha256": "ddd5d3e0dcaaa4743c1dec364e146ca36011694e1d85fef43af0d59e0599ff4e"
         }
       ],
       "source_sha256": "5597cc49a4a6351594c69546308babc0fc68958012e6c82f25833690fc3e6aee",
@@ -280,7 +280,7 @@
     "kind": "object",
     "object_sha256": "d0e02b87657db2cdc750d78288f274092e684cb33fa80fc954d5c9a675e13624",
     "ok": true,
-    "output": "/home/qian-qi/trnm-849732-current-worker-x64-e982-r1/physical/collector/worker-collector-step-original.o",
+    "output": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/physical/collector/worker-collector-step-original.o",
     "output_profile_selection": "selfhost_elf",
     "schema": "trnm.hia.selfhost-build.v1",
     "status": "native_emitted_not_executed"
@@ -291,7 +291,7 @@
   "objects": {
     "worker-collector-step.o": {
       "bytes": 10960,
-      "mode": 384,
+      "mode": 420,
       "sha256": "db38071abfad791fa82c54e178f30c6b4a39ae85431c46869d3fa4d8c5b80942"
     }
   },
@@ -301,9 +301,9 @@
   "schema": "trnm.worker-collector.static-build.v1",
   "source_map": {
     "hia/components.json": {
-      "bytes": 1100655,
+      "bytes": 1101333,
       "mode": 420,
-      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      "sha256": "ddd5d3e0dcaaa4743c1dec364e146ca36011694e1d85fef43af0d59e0599ff4e"
     },
     "hia/platform/worker_collector_v1/CONTRACT.md": {
       "bytes": 4182,

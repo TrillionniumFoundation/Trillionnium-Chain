@@ -16,7 +16,7 @@ import traceback
 
 import hia_current_profile_v42 as source
 import hia_workflow_source_scope_v42 as historical
-import hia_current_inputs_workflow_v48 as current_inputs
+import hia_current_inputs_workflow_v48_v63 as current_inputs
 
 ROOT = Path(__file__).resolve().parents[2]
 HELPER = "scripts/ci/hia_current_workflow_v42.py"
@@ -31,11 +31,11 @@ SOURCE_JOB = "source-and-archive-current-v42"
 SOURCE_CHECK = "python3 -B " + HELPER
 SCHEMA = "trnm.hia-current-workflow-source-coverage.v42"
 CONTROL_FILES = (
-    "test_hia_workflow_source_scope_v42.py",
+    "test_hia_workflow_source_scope_v42_v63.py",
     "test_hia_current_profiles_v42.py",
     "test_hia_current_execution_scope_v48.py",
-    "test_hia_generation_current_consumers_v48.py",
-    "test_hia_generation_current_join_v48.py",
+    "test_hia_generation_current_consumers_v48_v63.py",
+    "test_hia_generation_current_join_v48_v63.py",
     "test_hia_generation_current_observation_v48.py",
     "test_hia_current_profile_common_v48.py",
     "test_generation_witness_owned_transport_current_v3.py",
@@ -419,6 +419,7 @@ def source_job():
         "          set -euo pipefail\n"
         "          mkdir -m 700 \"$EVIDENCE\"\n"
         "          bash scripts/project-preflight.sh --audit\n"
+        "          python3 -B scripts/ci/hia_current_inputs_workflow_v48_v63.py --hydrate-historical-git --expected-head \"$EXPECTED_HEAD\" --output \"$EVIDENCE/historical-git-source.json\"\n"
         "          " + SOURCE_CHECK + " --expected-head \"$EXPECTED_HEAD\" --phase before --output \"$EVIDENCE/source-scope-before.json\"\n"
         "      - name: Refuse incomplete coverage and source-domain projection\n"
         "        run: |\n"

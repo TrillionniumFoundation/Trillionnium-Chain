@@ -1,0 +1,49 @@
+{
+  "base_head": "ef8b3d4c758e222b0cc156601f94078e5a90ef65",
+  "files": {
+    "1-controls.stderr.raw": {
+      "bytes": 15865,
+      "operator_source": "/home/qian-qi/trnm-root-849732-transfer-r1/readiness-current-contract-20261230-r4/controls.stderr.raw",
+      "sha256": "671ed942ae9a5b02f60369ae1ff2220df36d097df0b8e87865b08607ed766494"
+    },
+    "2-mutation-location-review-r4.json": {
+      "bytes": 793,
+      "operator_source": "/home/qian-qi/trnm-root-849732-transfer-r1/readiness-current-contract-20261230-r4/mutation-location-review-r4.json",
+      "sha256": "d83f05adc17b8816bf50cee4a7fc63ee100bd447d9769f947b7390f8ba650385"
+    },
+    "3-positive.stdout.raw": {
+      "bytes": 186,
+      "operator_source": "/home/qian-qi/trnm-root-849732-transfer-r1/readiness-current-contract-20261230-r3/positive.stdout.raw",
+      "sha256": "717372902fcc1121fd25d5da55d4f46827ff16753f712e6e1f46f99683180538"
+    },
+    "4-report.json": {
+      "bytes": 264,
+      "operator_source": "/home/qian-qi/trnm-root-849732-transfer-r1/prepare-local-package-closure-20261230-r2/report.json",
+      "sha256": "cfdefe1a56f7425997648fb4e82d909d10b949e591e7fd4b8c8bc5d1d149308c"
+    },
+    "5-controls.stderr.raw": {
+      "bytes": 478,
+      "operator_source": "/home/qian-qi/trnm-root-849732-transfer-r1/component-partition-contracts-20261230-r1/controls.stderr.raw",
+      "sha256": "fd34df28e4aaac81cb6e051c7d931b66d5c9480757d5d296efcaab23c50c55aa"
+    },
+    "6-controls.stderr.raw": {
+      "bytes": 1087,
+      "operator_source": "/home/qian-qi/trnm-root-849732-transfer-r1/tuf-import-fix-20261230-r2/controls.stderr.raw",
+      "sha256": "44e1ab3c51fc86287c2a0b02a95a7e6bfc19861db3e5c69c4537ebef7073bb20"
+    }
+  },
+  "hosted_ci_pass_claimed": false,
+  "old_stack_can_be_removed": false,
+  "schema": "trnm.source-contract-repairs.v1",
+  "sources": {
+    "scripts/ci/check_public_readiness_evidence.py": {
+      "bytes": 75780,
+      "sha256": "7975466c63601a371a9a27bdee7140ebb20a8097aaa544dccd7e9ed14a08c590"
+    },
+    "scripts/ci/test_public_readiness_evidence.py": {
+      "bytes": 134869,
+      "sha256": "3b100fb824c099c36e2d66553ce783ac680782a307a0b36fae3e069adebbada0"
+    }
+  },
+  "whole_chain_native": false
+}

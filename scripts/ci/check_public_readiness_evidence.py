@@ -294,6 +294,41 @@ def native_durable_schema(root):
         end = code.find('{',match.end())
         require(end >= 0,message)
         layout(text[match.start():end],expected,message)
+    def initialization_contract():
+        # The current opener delegates formerly inline namespace checks.
+        # Bind that complete local region, including both cfg branches and
+        # metadata wrappers; a changed helper cannot inherit a good caller pin.
+        closed_header(source,'fn','initialization_schema_is_existing', '''
+            fn initialization_schema_is_existing(
+                current: &BTreeMap<String, String>,
+                expected: &BTreeMap<String, String>, intent: bool,
+                existing_owner_only: bool, ordinary: bool,
+            ) -> Result<bool>
+        ''')
+        def extent(name):
+            code = rust_code(source)
+            matches = [match for match in re.finditer(
+                r'\bfn\s+'+re.escape(name)+r'\b',code)
+                if direct(code,match.start())]
+            require(len(matches) == 1, 'durable initialization helper '+name)
+            match = matches[0]
+            require(re.match(r'\s*\(',code[match.end():]) is not None,
+                    'durable initialization helper '+name)
+            start = code.find('{',match.end())
+            require(start >= 0, 'durable initialization helper '+name)
+            end = rust_group_end(code,start)
+            require(end is not None, 'durable initialization helper '+name)
+            return match.start(),end
+        start,_ = extent('initialization_schema_is_existing')
+        _,end = extent('bounded_initialization_marker_bytes')
+        require(start < end and sha(source[start:end].encode()) ==
+                '21e3c1e5c4f70e2813cd96f1176ca9b4edd968e0dfaf610220cb70f3f0176653',
+                'durable initialization helper implementation')
+        closed_header(source,'fn','initialization_exists',
+                      'fn initialization_exists(path: &Path, ordinary: bool) -> Result<bool>')
+        require(sha(body(source,'fn','initialization_exists').encode()) ==
+                '1b1904212ef3f41a022dfcefca6a3b1d6d85950356246497b0580cfa6d5c386a',
+                'durable initialization exists implementation')
     def value(text, prefix):
         matches = list(re.finditer(prefix,rust_code(text)))
         require(len(matches) == 1, 'durable schema literal prefix')
@@ -412,6 +447,9 @@ def native_durable_schema(root):
                 require(value(domain,r'\bSelf::'+variant+r'\s*=>\s*b') == expected,
                         'durable backend domain '+variant)
             node = body(source,'impl','Node')
+            initialization_io = re.search(
+                r'\b(?:initialization_owner_marker_present|initialization_read_io)\b',
+                rust_code(node)) is not None
             selections = {
                 'open':'Self::open_with_fault(path, settings, workers, None)',
                 'open_with_fault':'''ensure(!owner_marker_present(path)?, "OWNER_TASK_POLICY_REQUIRED")?;
@@ -425,6 +463,10 @@ def native_durable_schema(root):
                         NativeOwners { policy: None, mining: None, continuous: None, pq_network: None, }, StateBackend::AuthenticatedV1, false,)''',
             }
             for name, expected in selections.items():
+                if initialization_io:
+                    expected = expected.replace(
+                        'ensure(!owner_marker_present(path)?, "OWNER_TASK_POLICY_REQUIRED")?;',
+                        'ensure(!initialization_owner_marker_present(path, true)?, "OWNER_TASK_POLICY_REQUIRED",)?;')
                 if witness_pq:
                     expected = expected.replace('pq_network: None,','pq_network: None, pq_witness: None,')
                 if not has_pq:
@@ -516,8 +558,17 @@ def native_durable_schema(root):
                     # Deleting or bypassing either check is not a legacy fallback.
                     'observation_only': 'f79b2baf4938ca8f410a26559118505fb36ba3b21b50efb3971bc9ba82845978',
                 }
+                if initialization_io:
+                    require(observation_field == 'observation_only',
+                            'durable initialization observation field')
+                    # The schema bindings and owner refusals are preserved in
+                    # this exact HIA initialization implementation.
+                    reviewed_bodies['observation_only'] = (
+                        '18b0271e2111f7e4c82e9658f905b935cbac1677fd117ccb1cc7cdd2adaf8a9b')
                 require(sha(selected_body.encode()) == reviewed_bodies[observation_field],
                         'durable backend selected implementation')
+                if initialization_io:
+                    initialization_contract()
         else:
             matches = [match for match in re.finditer(r'\bhash\(\s*b"native-branch-schema-v2"\s*,\s*&\[\s*ddl\.as_bytes\(\)\s*\]\s*\)',source)
                        if code[match.start():match.start()+4] == 'hash']
