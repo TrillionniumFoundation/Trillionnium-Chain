@@ -32,10 +32,13 @@ reader. `verify_partition_set` requires exact declared coverage, checks each
 frozen manifest and compares all underlying ID/content/group sets.
 
 `read_partition_set` opens one directory descriptor, admits only the fixed role
-filenames, rejects symlinks and non-regular files, bounds reads, checks file
+filenames, rejects symbolic-link partition-file leaves and non-regular files,
+bounds reads, checks file
 descriptor metadata before/after each read, rejects duplicate JSON keys and
 validates the full collection before returning private parsed snapshots. The
-caller uses these snapshots for subsequent inference. The existing bounds
+caller uses these snapshots for subsequent inference. The directory descriptor
+and each partition leaf use `O_NOFOLLOW`; this does not establish that all
+ancestors of the supplied directory path are free of symbolic links. The existing bounds
 remain 32 MiB per input file, 32,768 rows and 4,096 groups per partition, with
 at most six declared roles. Those byte bounds are not a measured bound on Python
 object memory or an execution-time guarantee.
@@ -113,3 +116,32 @@ and subsequent installation timeout remain failures, not Mac test passes.
 This component does not rerun the complete Rust workspace, hosted integration,
 real-user usefulness, provider onboarding or production activation. All unchanged
 guards/hooks and the normal ProfHepta/HeptaRuntime publication route are retained.
+
+## Committed-source continuation
+
+The same seven-suite command was re-executed against the clean committed
+source `420a1b832f3697dad81bcb52b868064d17bf5d7d`, tree
+`b12ec8f68c1139894bebb4a16df598c97b05942c`: **168 tests in 249.370
+seconds, exit 0, zero skipped**. These are the same 168 tests, not an additional
+set of distinct tests. The elapsed observations are not throughput benchmarks.
+
+The same eighteen controlled cases were re-executed against that commit.
+Their case identifiers, controlled inputs and exact expected bundle pins match
+[before.json](before.json): the legal positive was accepted by both real readers,
+and all seventeen invalid controls were refused. Rejected workers emitted no
+evaluation artifact, and none of the probes created a ledger. Runtime and test
+source identities are unchanged in the evidence-only successor that stores
+this continuation. The selected workspace executed these checks; the Mac was
+used for publication and has no claimed test pass.
+
+- [committed-verification.json](committed-verification.json): exact tested commit/tree, eight source digests, command records and suite count.
+- [committed-after.json](committed-after.json): complete eighteen-case committed-source observation.
+- [committed-unit-tests.stderr.txt.gz](committed-unit-tests.stderr.txt.gz), [committed-unit-tests.stdout.txt.gz](committed-unit-tests.stdout.txt.gz): complete test streams.
+
+The closure is controlled-directory snapshot reading and declared-set integrity.
+It does not establish statistical independence, historical trainer consumption,
+authentic source ownership, semantic de-duplication, useful model quality,
+production rewards or foundation-model feasibility. Full collection loading has
+additional cost; the existing host-parity per-partition elapsed interval begins
+after snapshot preparation and must not be represented as total input-validation
+cost. No new model training occurred in these controls.
