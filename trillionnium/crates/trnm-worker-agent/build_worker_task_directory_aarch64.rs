@@ -441,14 +441,18 @@ mod selected {
         bytes
     }
 
+    fn native_build_host() -> bool {
+        cfg!(all(
+            target_os = "linux",
+            target_arch = "aarch64",
+            target_endian = "little",
+            target_pointer_width = "64"
+        ))
+    }
+
     pub(super) fn configure(with_child: bool) {
         assert!(
-            cfg!(all(
-                target_os = "linux",
-                target_arch = "aarch64",
-                target_endian = "little",
-                target_pointer_width = "64"
-            )),
+            native_build_host(),
             "Worker task directory requires an actual native Linux AArch64 build script"
         );
         assert_eq!(
