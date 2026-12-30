@@ -1,6 +1,6 @@
 """Finite source controls and separate genuine committed-source admission."""
 from __future__ import annotations
-import argparse,ast,io,json,os,re,shutil,subprocess,sys,tempfile,types,unittest
+import argparse,ast,io,json,os,re,shutil,subprocess,sys,tempfile,time,types,unittest
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 path=HERE/"contract.py";c=types.ModuleType("current_directory_control_contract");c.__file__=str(path)
@@ -65,8 +65,25 @@ class DataControls(unittest.TestCase):
    with self.assertRaises(ValueError):c.read(a)
  def test_13_write_restore_changes_full_physical_identity(self):
   with tempfile.TemporaryDirectory(dir=OUTPUT) as d:
-   p=Path(d)/"source";p.write_bytes(b"source");a=c.read(p);p.write_bytes(b"changed");p.write_bytes(b"source");b=c.read(p)
-   self.assertEqual(a[0],b[0]);self.assertNotEqual(a[1]["physical"],b[1]["physical"])
+   p=Path(d)/"source";p.write_bytes(b"source");a=c.read(p)
+   clock={"status":"FAIL","before":a[1]["physical"],"deadline_seconds":2.0,"iterations":0,
+          "scope":"write-and-restore after an observed same-filesystem ctime advance; no same-tick transient-write claim"}
+   try:
+    probe=Path(d)/"clock-probe";deadline=time.monotonic()+2.0;started=time.monotonic()
+    while True:
+     probe.write_bytes(b"tick");observed=c.state(probe.stat());clock["iterations"]+=1
+     clock.setdefault("probe_first",observed);clock["probe_last"]=observed
+     self.assertEqual(observed[0],a[1]["physical"][0])
+     if observed[-1]>a[1]["physical"][-1]:break
+     self.assertLess(time.monotonic(),deadline,"filesystem ctime did not advance within the bounded fixture")
+     time.sleep(0.001)
+    clock["elapsed_seconds"]=time.monotonic()-started
+    clock["observed_ctime_advance_ns"]=observed[-1]-a[1]["physical"][-1]
+    p.write_bytes(b"changed");p.write_bytes(b"source");b=c.read(p)
+    clock["after"]=b[1]["physical"]
+    self.assertEqual(a[0],b[0]);self.assertNotEqual(a[1]["physical"],b[1]["physical"])
+    clock["status"]="PASS_WRITE_RESTORE_AFTER_OBSERVED_PHYSICAL_CLOCK_ADVANCE"
+   finally:c.save(OUTPUT/"write-restore-physical-clock.json",c.encoded(clock))
  def test_14_boolean_edit_count_refused(self):
   with self.assertRaises(ValueError):c.apply_edits(b"alpha",[{"old":"alpha","new":"beta","count":True}])
  def test_15_missing_duplicate_or_noninverse_span_refused(self):

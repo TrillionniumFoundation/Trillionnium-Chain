@@ -85,3 +85,22 @@ composition only. It does not claim whole-Worker replacement, bounded-read or
 subreaper selection, unrelated ARM carriers, production activation, or complete
 Node qualification. Actual execution status is supplied by the corresponding
 committed-head reports; this contract is not an execution receipt.
+
+## Meaning of the physical interval check
+
+The reports compare complete file bytes and the recorded device, inode, mode,
+link count, owner, size, mtime and ctime at their observation boundaries. An
+unchanged result means those observations are equal. It does not establish
+that every possible intermediate write was observed. In an actual ARM run,
+two writes restored the original body within one filesystem timestamp tick,
+and all nine recorded physical fields were equal. That counterexample remains
+a failed source-control record; it is not reclassified by later qualification.
+
+Source control 13 keeps both original writes and both original assertions. Its
+fixture first waits, for at most two seconds, for a separate file on the same
+filesystem to report a later ctime. It records the actual before/after fields,
+observed timestamp advance and iteration count. Failure to observe that advance
+is a real test failure. This control covers restoration after an observed
+metadata change; it does not prove detection of a same-tick transient write.
+The production reader, all business deadlines, and the 21-method source suite
+are unchanged.
