@@ -1,0 +1,285 @@
+name: HIA V65 genuine combined Cargo metadata
+on:
+  workflow_dispatch:
+    inputs:
+      head_sha:
+        description: Exact committed combined source head on the selected integration branch
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  exact-metadata:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.repository_id == '1323087357' && github.ref == 'refs/heads/feature/chain-hia-four-followup-integration-6e614e15bc40' && inputs.head_sha == github.sha
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: X64
+          - runner: ubuntu-24.04-arm
+            arch: ARM64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      EXPECTED_RUNNER_ARCH: ${{ matrix.arch }}
+      HIA_DIAGNOSTIC_HEAD: ${{ inputs.head_sha }}
+      RUSTUP_TOOLCHAIN: "1.95.0"
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      GIT_TERMINAL_PROMPT: "0"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.head_sha }}
+          fetch-depth: 0
+          sparse-checkout: |
+            .github/workflow-history/current-cargo-v62/scripts/ci
+            .github/workflows
+            config
+            docs/development
+            hia/platform
+            hia/qualification
+            hia/src/bench
+            hia/src/codec
+            hia/src/executor
+            hia/src/math
+            hia/src/worker_agent
+            hia/tests
+            hia/tools
+            scripts
+            tests/fuzz
+            trillionnium
+          persist-credentials: false
+      - name: Bind actual merged head and preserve original preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 022
+          test "$(git rev-parse HEAD)" = "$HIA_DIAGNOSTIC_HEAD"
+          command -v git
+          git --version
+          test "$(git --no-replace-objects --no-lazy-fetch rev-parse --verify HEAD^{commit})" = "$HIA_DIAGNOSTIC_HEAD"
+          git switch --create feature/chain-hia-v65-metadata-check "$HIA_DIAGNOSTIC_HEAD"
+          mkdir -p "$RUNNER_TEMP/hia-v65-results"
+          set +e
+          bash scripts/project-preflight.sh > "$RUNNER_TEMP/hia-v65-results/preflight.stdout.raw" 2> "$RUNNER_TEMP/hia-v65-results/preflight.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$RUNNER_TEMP/hia-v65-results/preflight.exit-code"
+          test "$result" -eq 0
+      - name: Materialize ten independent genuine historical checkouts
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 022
+          results="$RUNNER_TEMP/hia-v65-results"
+          exec > >(tee "$results/historical-checkouts.stdout.raw") 2> >(tee "$results/historical-checkouts.stderr.raw" >&2)
+          trap 'result=$?; printf "%s\n" "$result" > "$results/historical-checkouts.exit-code"' EXIT
+          while read -r role pin tree; do
+            git -c credential.helper= -c http.extraHeader= fetch --no-tags --refetch --no-filter origin "$pin"
+            test "$(git rev-parse FETCH_HEAD)" = "$pin"
+            test "$(git rev-parse "$pin^{tree}")" = "$tree"
+            historical="$RUNNER_TEMP/hia-v65-history-$role"
+            test ! -e "$historical"
+            git worktree add --detach --no-checkout "$historical" "$pin"
+            git -C "$historical" sparse-checkout set --cone '.github/workflow-history/current-cargo-v62/scripts/ci' '.github/workflows' 'config' 'docs/development' 'hia/platform' 'hia/qualification' 'hia/src/bench' 'hia/src/codec' 'hia/src/executor' 'hia/src/math' 'hia/src/worker_agent' 'hia/tests' 'hia/tools' 'scripts' 'tests/fuzz' 'trillionnium'
+            git -C "$historical" -c credential.helper= -c http.extraHeader= checkout --detach "$pin"
+            test "$(git -C "$historical" rev-parse HEAD)" = "$pin"
+            test "$(git -C "$historical" rev-parse HEAD^{tree})" = "$tree"
+            test -z "$(git -C "$historical" status --porcelain=v1 --untracked-files=all)"
+            case "$role" in
+              phase2|publication_parent|subreaper) ;;
+              *) git merge-base --is-ancestor "$pin" "$HIA_DIAGNOSTIC_HEAD" ;;
+            esac
+          done <<'HISTORICAL'
+          baseline bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48 7dcbaee45bb3e432ceb4c96816874d952a24fba4
+          source_parent b2db49104fc746e3af1fffae045edd2bee45eb9d 64163625ddc886cb2c3fd95b36838887ec7174d2
+          incoming ef8b3d4c758e222b0cc156601f94078e5a90ef65 bf32eda9cc5a185c8bc6ba7a595b228594a102cf
+          publication_parent c25420bb252970e1b00b7637c73fe3459746e36a 612397b7d267e180d8980b560047fbdf7ee34fe2
+          subreaper 44e57314582ce9f48838fcda498a0435b8bb89e2 35055da034968d267bc13e8ae982acd47c8640e5
+          T 2f608a091f3bdb7b4354d57871c59dd819b4c89c 4328e20c9108d8fac38ab3d3b4ba92fcd3f745d8
+          S 346c5b06f8ed9e6ca99beb10f70a17a974268c18 e8d6626edb10940d4a28f12824003cfbc33da4f8
+          D 73dd84052af66917fa35d9e193fc95a748272200 38c23052dad9aa621c67b777946bfa5b6c8c141f
+          N 825a83e79108ec509cdd21e20d318c9f91711945 ee389c1f8c3e0580cb474b3f5a94e75fe34ebf03
+          phase2 56eb81595334cead1980e5efc7a1370cd2175728 1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6
+          HISTORICAL
+          printf 'HIA_V65_BASELINE_ROOT=%s\n' "$RUNNER_TEMP/hia-v65-history-baseline" >> "$GITHUB_ENV"
+          printf 'HIA_V65_SOURCE_PARENT_ROOT=%s\n' "$RUNNER_TEMP/hia-v65-history-source_parent" >> "$GITHUB_ENV"
+          printf 'HIA_V65_INCOMING_ROOT=%s\n' "$RUNNER_TEMP/hia-v65-history-incoming" >> "$GITHUB_ENV"
+          printf 'HIA_V65_PUBLICATION_PARENT_ROOT=%s\n' "$RUNNER_TEMP/hia-v65-history-publication_parent" >> "$GITHUB_ENV"
+          printf 'HIA_V65_SUBREAPER_ROOT=%s\n' "$RUNNER_TEMP/hia-v65-history-subreaper" >> "$GITHUB_ENV"
+          printf 'HIA_V65_BOUNDED_ROOT=%s\n' "$RUNNER_TEMP/hia-v65-history-T" >> "$GITHUB_ENV"
+          printf 'HIA_V65_ARM_CHILD_ROOT=%s\n' "$RUNNER_TEMP/hia-v65-history-S" >> "$GITHUB_ENV"
+          printf 'HIA_V65_SUBREAPER_PARENT_ROOT=%s\n' "$RUNNER_TEMP/hia-v65-history-D" >> "$GITHUB_ENV"
+          printf 'HIA_V65_NODE_PARENT_ROOT=%s\n' "$RUNNER_TEMP/hia-v65-history-N" >> "$GITHUB_ENV"
+          printf 'HIA_V65_PHASE2_ROOT=%s\n' "$RUNNER_TEMP/hia-v65-history-phase2" >> "$GITHUB_ENV"
+      - name: Restore the fixed source modes in their explicit versioned domains
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$RUNNER_TEMP/hia-v65-results"
+          exec > >(tee "$results/source-modes.stdout.raw") 2> >(tee "$results/source-modes.stderr.raw" >&2)
+          trap 'result=$?; printf "%s\n" "$result" > "$results/source-modes.exit-code"' EXIT
+          python3 -I -B -S scripts/ci/checkout_source_permissions_v4.py --root "$GITHUB_WORKSPACE" --output "$results/current-mode4" --apply
+          for role in baseline source_parent incoming publication_parent subreaper T S D N phase2; do
+            python3 -I -B -S scripts/ci/checkout_source_permissions_v4.py --root "$GITHUB_WORKSPACE" \
+              --historical-role "$role" --historical-root "$RUNNER_TEMP/hia-v65-history-$role" --output "$results/historical-mode4-$role" --apply
+          done
+      - name: Prepare exact Rust and original official locked archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 022
+          results="$RUNNER_TEMP/hia-v65-results"
+          exec > >(tee "$results/metadata-tools.stdout.raw") 2> >(tee "$results/metadata-tools.stderr.raw" >&2)
+          trap 'result=$?; printf "%s\n" "$result" > "$results/metadata-tools.exit-code"' EXIT
+          test "$RUNNER_OS/$RUNNER_ARCH" = "Linux/$EXPECTED_RUNNER_ARCH"
+          case "$RUNNER_ARCH" in
+            X64) test "$(uname -sm)" = "Linux x86_64" ;;
+            ARM64) test "$(uname -sm)" = "Linux aarch64" ;;
+            *) exit 1 ;;
+          esac
+          rustup toolchain install 1.95.0 --profile minimal
+          hia_metadata_bin="$(dirname "$(rustup which --toolchain 1.95.0 cargo)")"
+          test -x "$hia_metadata_bin/cargo"
+          test -x "$hia_metadata_bin/rustc"
+          printf '%s\n' "$hia_metadata_bin" >> "$GITHUB_PATH"
+          mkdir -p "$RUNNER_TEMP/hia-v65-cargo"
+          export CARGO_HOME="$RUNNER_TEMP/hia-v65-cargo"
+          for source in "$GITHUB_WORKSPACE" "$HIA_V65_BASELINE_ROOT" "$HIA_V65_SOURCE_PARENT_ROOT" "$HIA_V65_INCOMING_ROOT" "$HIA_V65_NODE_PARENT_ROOT" "$HIA_V65_PHASE2_ROOT"; do
+            cargo +1.95.0 fetch --locked --manifest-path "$source/trillionnium/Cargo.toml"
+            cargo +1.95.0 fetch --locked --manifest-path "$source/tests/fuzz/Cargo.toml"
+          done
+          printf 'HIA_V65_CARGO_HOME=%s\n' "$CARGO_HOME" >> "$GITHUB_ENV"
+      - name: Verify complete combined graphs and the unchanged N, C1, F and E readers
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CARGO_HOME="$HIA_V65_CARGO_HOME" CARGO_NET_OFFLINE=true GIT_NO_LAZY_FETCH=1
+          results="$RUNNER_TEMP/hia-v65-results"
+          set +e
+          python3 -B -S scripts/ci/hia_exact_ci_graph_v65.py --mode local \
+            --root "$GITHUB_WORKSPACE" --head "$HIA_DIAGNOSTIC_HEAD" \
+            --baseline-root "$HIA_V65_BASELINE_ROOT" --source-parent-root "$HIA_V65_SOURCE_PARENT_ROOT" \
+            --incoming-root "$HIA_V65_INCOMING_ROOT" --publication-parent-root "$HIA_V65_PUBLICATION_PARENT_ROOT" \
+            --subreaper-root "$HIA_V65_SUBREAPER_ROOT" --bounded-root "$HIA_V65_BOUNDED_ROOT" \
+            --arm-child-root "$HIA_V65_ARM_CHILD_ROOT" --subreaper-parent-root "$HIA_V65_SUBREAPER_PARENT_ROOT" \
+            --node-parent-root "$HIA_V65_NODE_PARENT_ROOT" --phase2-root "$HIA_V65_PHASE2_ROOT" \
+            --cargo-home "$CARGO_HOME" --output "$results/exact" \
+            > "$results/exact.stdout.raw" 2> "$results/exact.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$results/exact.exit-code"
+          cat "$results/exact.stdout.raw" "$results/exact.stderr.raw"
+          test "$result" -eq 0
+      - name: Execute source and refusal controls with retained raw command evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CARGO_HOME="$HIA_V65_CARGO_HOME" CARGO_NET_OFFLINE=true GIT_NO_LAZY_FETCH=1
+          export HIA_V65_CURRENT_ROOT="$GITHUB_WORKSPACE"
+          results="$RUNNER_TEMP/hia-v65-results"
+          export HIA_V65_RETAINED_CAPTURE="$results/exact/historical/node_parent/original/historical/source_parent/original/report.json.commands"
+          run() {
+            label="$1"
+            shift
+            set +e
+            "$@" > "$results/$label.stdout.raw" 2> "$results/$label.stderr.raw"
+            result=$?
+            set -e
+            printf '%s\n' "$result" > "$results/$label.exit-code"
+            cat "$results/$label.stdout.raw" "$results/$label.stderr.raw"
+            test "$result" -eq 0
+          }
+          run controls python3 -I -B -S - "$results/controls.json" <<'PY'
+          import hashlib, json, os, pathlib, stat, subprocess, sys, types, unittest
+          root=pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
+          head=os.environ["HIA_DIAGNOSTIC_HEAD"]
+          env={k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
+          env.update(GIT_OPTIONAL_LOCKS="0",GIT_NO_REPLACE_OBJECTS="1",GIT_NO_LAZY_FETCH="1",GIT_TERMINAL_PROMPT="0")
+          def git(*args):
+           return subprocess.check_output(["git","--no-replace-objects","--no-lazy-fetch",*args],cwd=root,env=env,stderr=subprocess.PIPE,timeout=60)
+          assert git("rev-parse","HEAD").decode().strip()==head
+          path=root/"scripts/ci/hia_verified_imports_v65.py"
+          info=path.lstat();raw=path.read_bytes()
+          assert path.resolve(strict=True)==path and stat.S_ISREG(info.st_mode) and info.st_nlink==1
+          rows=[row for row in git("ls-tree","-z",head,"--",path.relative_to(root).as_posix()).split(b"\0")if row]
+          assert len(rows)==1
+          header,name=rows[0].split(b"\t",1);mode,kind,oid=header.decode().split()
+          assert name.decode()==path.relative_to(root).as_posix() and kind=="blob" and mode in("100644","100755")
+          assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw,usedforsecurity=False).hexdigest()==oid
+          assert bool(info.st_mode&0o111)==(mode=="100755")
+          stamp=lambda s:tuple(getattr(s,n)for n in("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns"))
+          assert stamp(path.lstat())==stamp(info)
+          module=types.ModuleType("_current_v65_test_bootstrap");module.__file__=str(path)
+          exec(compile(raw,str(path),"exec",dont_inherit=True),module.__dict__)
+          original=len(sys.argv)>2 and sys.argv[2]=="original-identity"
+          names=["test_hia_exact_ci_graph_v42.MetadataIdentityRows"]if original else[
+           "test_hia_genuine_graph_domains_v65","test_hia_exact_ci_graph_v65","test_hia_exact_ci_inputs_v65"]
+          expected=4 if original else 51
+          with module.VerifiedImports(root,head)as scope:
+           suite=unittest.defaultTestLoader.loadTestsFromNames(names)
+           result=unittest.TextTestRunner(verbosity=2).run(suite)
+           report={"status":"PASS"if result.wasSuccessful()and result.testsRun==expected and not result.skipped else"FAIL",
+            "tests":result.testsRun,"failures":len(result.failures),"errors":len(result.errors),"skipped":len(result.skipped),
+            "native_execution_qualified":False,"actual_committed_source":True,"executed_python_sources":scope.check()}
+          assert stamp(path.lstat())==stamp(info)and path.read_bytes()==raw
+          pathlib.Path(sys.argv[1]).write_text(json.dumps(report,sort_keys=True,indent=2)+"\n")
+          raise SystemExit(0 if report["status"]=="PASS"else 1)
+          PY
+          run original-identity python3 -I -B -S - "$results/original-identity.json" original-identity <<'PY'
+          import hashlib, json, os, pathlib, stat, subprocess, sys, types, unittest
+          root=pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
+          head=os.environ["HIA_DIAGNOSTIC_HEAD"]
+          env={k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
+          env.update(GIT_OPTIONAL_LOCKS="0",GIT_NO_REPLACE_OBJECTS="1",GIT_NO_LAZY_FETCH="1",GIT_TERMINAL_PROMPT="0")
+          def git(*args):
+           return subprocess.check_output(["git","--no-replace-objects","--no-lazy-fetch",*args],cwd=root,env=env,stderr=subprocess.PIPE,timeout=60)
+          assert git("rev-parse","HEAD").decode().strip()==head
+          path=root/"scripts/ci/hia_verified_imports_v65.py"
+          info=path.lstat();raw=path.read_bytes()
+          assert path.resolve(strict=True)==path and stat.S_ISREG(info.st_mode) and info.st_nlink==1
+          rows=[row for row in git("ls-tree","-z",head,"--",path.relative_to(root).as_posix()).split(b"\0")if row]
+          assert len(rows)==1
+          header,name=rows[0].split(b"\t",1);mode,kind,oid=header.decode().split()
+          assert name.decode()==path.relative_to(root).as_posix() and kind=="blob" and mode in("100644","100755")
+          assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw,usedforsecurity=False).hexdigest()==oid
+          assert bool(info.st_mode&0o111)==(mode=="100755")
+          stamp=lambda s:tuple(getattr(s,n)for n in("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns"))
+          assert stamp(path.lstat())==stamp(info)
+          module=types.ModuleType("_current_v65_test_bootstrap");module.__file__=str(path)
+          exec(compile(raw,str(path),"exec",dont_inherit=True),module.__dict__)
+          original=len(sys.argv)>2 and sys.argv[2]=="original-identity"
+          names=["test_hia_exact_ci_graph_v42.MetadataIdentityRows"]if original else[
+           "test_hia_genuine_graph_domains_v65","test_hia_exact_ci_graph_v65","test_hia_exact_ci_inputs_v65"]
+          expected=4 if original else 51
+          with module.VerifiedImports(root,head)as scope:
+           suite=unittest.defaultTestLoader.loadTestsFromNames(names)
+           result=unittest.TextTestRunner(verbosity=2).run(suite)
+           report={"status":"PASS"if result.wasSuccessful()and result.testsRun==expected and not result.skipped else"FAIL",
+            "tests":result.testsRun,"failures":len(result.failures),"errors":len(result.errors),"skipped":len(result.skipped),
+            "native_execution_qualified":False,"actual_committed_source":True,"executed_python_sources":scope.check()}
+          assert stamp(path.lstat())==stamp(info)and path.read_bytes()==raw
+          pathlib.Path(sys.argv[1]).write_text(json.dumps(report,sort_keys=True,indent=2)+"\n")
+          raise SystemExit(0 if report["status"]=="PASS"else 1)
+          PY
+      - name: Preserve all genuine source roots
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$RUNNER_TEMP/hia-v65-results"
+          exec > >(tee "$results/final-git.stdout.raw") 2> >(tee "$results/final-git.stderr.raw" >&2)
+          trap 'result=$?; printf "%s\n" "$result" > "$results/final-git.exit-code"' EXIT
+          test "$(git rev-parse HEAD)" = "$HIA_DIAGNOSTIC_HEAD"
+          for source in "$GITHUB_WORKSPACE" "$HIA_V65_BASELINE_ROOT" "$HIA_V65_SOURCE_PARENT_ROOT" "$HIA_V65_INCOMING_ROOT" "$HIA_V65_PUBLICATION_PARENT_ROOT" "$HIA_V65_SUBREAPER_ROOT" "$HIA_V65_BOUNDED_ROOT" "$HIA_V65_ARM_CHILD_ROOT" "$HIA_V65_SUBREAPER_PARENT_ROOT" "$HIA_V65_NODE_PARENT_ROOT" "$HIA_V65_PHASE2_ROOT"; do
+            test -z "$(git -C "$source" status --porcelain=v1 --untracked-files=all)"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hia-v65-merged-metadata-${{ matrix.arch }}-${{ env.HIA_DIAGNOSTIC_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-v65-results/
+          if-no-files-found: error
+          retention-days: 7

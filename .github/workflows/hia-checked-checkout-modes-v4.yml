@@ -1,0 +1,251 @@
+name: HIA combined checked current checkout source permissions v4
+'on':
+  workflow_dispatch: null
+permissions:
+  contents: read
+concurrency:
+  group: hia-checked-checkout-v4-${{ github.sha }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  checked-source:
+    if: github.repository_id == '1323087357' && github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event_name == 'workflow_dispatch' && github.ref
+      == 'refs/heads/feature/chain-hia-four-followup-integration-6e614e15bc40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONNOUSERSITE: '1'
+      GIT_NO_REPLACE_OBJECTS: '1'
+      GIT_NO_LAZY_FETCH: '1'
+      GIT_OPTIONAL_LOCKS: '0'
+      GIT_TERMINAL_PROMPT: '0'
+      LC_ALL: C
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Bind actual current commit and preserve the original preflight
+      run: |
+        set -euo pipefail
+        umask 022
+        evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v4"
+        test ! -e "$evidence"
+        mkdir -m 0700 "$evidence"
+        set +e
+        bash -euo pipefail > "$evidence/preflight.stdout.raw" 2> "$evidence/preflight.stderr.raw" <<'PREFLIGHT'
+        command -v git
+        git --version
+        test "$(git --no-replace-objects --no-lazy-fetch rev-parse --verify HEAD^{commit})" = "$GITHUB_SHA"
+        git switch --create feature/chain-hia-checked-checkout-v4-ci "$GITHUB_SHA"
+        python3 -I -B -S -c 'import sys; assert sys.version_info >= (3, 11); print(sys.version)'
+        bash scripts/project-preflight.sh --dev
+        git rev-parse HEAD HEAD^{tree}
+        PREFLIGHT
+        result=$?
+        set -e
+        printf '%s\n' "$result" > "$evidence/preflight.exit-code"
+        cat "$evidence/preflight.stdout.raw" "$evidence/preflight.stderr.raw"
+        test "$result" -eq 0
+    - name: Materialize ten independent genuine historical checkouts
+      run: |
+        set -euo pipefail
+        evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v4"
+        set +e
+        bash -euo pipefail > "$evidence/historical-checkouts.stdout.raw" 2> "$evidence/historical-checkouts.stderr.raw" <<'CHECKOUTS'
+        while read -r role pin tree; do
+          historical="$RUNNER_TEMP/hia-mode4-history-$role"
+          test ! -e "$historical"
+          git -c credential.helper= -c http.extraHeader= fetch --no-tags --refetch --no-filter origin "$pin"
+          test "$(git rev-parse "$pin^{tree}")" = "$tree"
+          case "$role" in phase2|publication_parent|subreaper) ;; *) git merge-base --is-ancestor "$pin" "$GITHUB_SHA" ;; esac
+          git worktree add --detach "$historical" "$pin"
+          test "$(git -C "$historical" rev-parse HEAD)" = "$pin"
+          test "$(git -C "$historical" rev-parse HEAD^{tree})" = "$tree"
+          test -z "$(git -C "$historical" status --porcelain --untracked-files=all)"
+        done <<'HISTORIES'
+        baseline bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48 7dcbaee45bb3e432ceb4c96816874d952a24fba4
+        source_parent b2db49104fc746e3af1fffae045edd2bee45eb9d 64163625ddc886cb2c3fd95b36838887ec7174d2
+        incoming ef8b3d4c758e222b0cc156601f94078e5a90ef65 bf32eda9cc5a185c8bc6ba7a595b228594a102cf
+        publication_parent c25420bb252970e1b00b7637c73fe3459746e36a 612397b7d267e180d8980b560047fbdf7ee34fe2
+        subreaper 44e57314582ce9f48838fcda498a0435b8bb89e2 35055da034968d267bc13e8ae982acd47c8640e5
+        T 2f608a091f3bdb7b4354d57871c59dd819b4c89c 4328e20c9108d8fac38ab3d3b4ba92fcd3f745d8
+        S 346c5b06f8ed9e6ca99beb10f70a17a974268c18 e8d6626edb10940d4a28f12824003cfbc33da4f8
+        D 73dd84052af66917fa35d9e193fc95a748272200 38c23052dad9aa621c67b777946bfa5b6c8c141f
+        N 825a83e79108ec509cdd21e20d318c9f91711945 ee389c1f8c3e0580cb474b3f5a94e75fe34ebf03
+        phase2 56eb81595334cead1980e5efc7a1370cd2175728 1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6
+        HISTORIES
+        CHECKOUTS
+        result=$?
+        set -e
+        printf '%s\n' "$result" > "$evidence/historical-checkouts.exit-code"
+        cat "$evidence/historical-checkouts.stdout.raw" "$evidence/historical-checkouts.stderr.raw"
+        test "$result" -eq 0
+    - name: Apply the frozen current and exact historical source modes
+      run: |
+        set -euo pipefail
+        evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v4"
+        run() {
+          label=$1
+          shift
+          set +e
+          "$@" > "$evidence/$label.stdout.raw" 2> "$evidence/$label.stderr.raw"
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$evidence/$label.exit-code"
+          cat "$evidence/$label.stdout.raw" "$evidence/$label.stderr.raw"
+          test "$result" -eq 0
+        }
+        set +e
+        python3 -I -B -S scripts/ci/checkout_source_permissions_v4.py --root "$GITHUB_WORKSPACE" --output "$evidence/raw-check" --check > "$evidence/raw-check.stdout.raw" 2> "$evidence/raw-check.stderr.raw"
+        result=$?
+        set -e
+        printf '%s\n' "$result" > "$evidence/raw-check.exit-code"
+        cat "$evidence/raw-check.stdout.raw" "$evidence/raw-check.stderr.raw"
+        case "$result" in 0|3) ;; *) exit "$result" ;; esac
+        run current-apply python3 -I -B -S scripts/ci/checkout_source_permissions_v4.py --root "$GITHUB_WORKSPACE" --output "$evidence/current-apply" --apply
+        run current-check python3 -I -B -S scripts/ci/checkout_source_permissions_v4.py --root "$GITHUB_WORKSPACE" --output "$evidence/current-check" --check
+        for role in baseline source_parent incoming publication_parent subreaper T S D N phase2; do
+          run "$role-apply" python3 -I -B -S scripts/ci/checkout_source_permissions_v4.py --root "$GITHUB_WORKSPACE" --historical-role "$role" --historical-root "$RUNNER_TEMP/hia-mode4-history-$role" --output "$evidence/$role-apply" --apply
+          run "$role-check" python3 -I -B -S scripts/ci/checkout_source_permissions_v4.py --root "$GITHUB_WORKSPACE" --historical-role "$role" --historical-root "$RUNNER_TEMP/hia-mode4-history-$role" --output "$evidence/$role-check" --check
+        done
+        run c1-original-mode python3 -I -B -S "$RUNNER_TEMP/hia-mode4-history-baseline/scripts/ci/checkout_source_permissions_v1.py" --root "$RUNNER_TEMP/hia-mode4-history-baseline" --output "$evidence/c1-original-mode" --check
+        run f-original-mode python3 -I -B -S "$RUNNER_TEMP/hia-mode4-history-source_parent/scripts/ci/checkout_source_permissions_v2.py" --root "$RUNNER_TEMP/hia-mode4-history-source_parent" --output "$evidence/f-original-mode" --check
+    - name: Run the original C1 and source-parent publication readers
+      run: |
+        set -euo pipefail
+        evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v4"
+        set +e
+        bash -euo pipefail > "$evidence/historical-readers.stdout.raw" 2> "$evidence/historical-readers.stderr.raw" <<'READERS'
+        evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v4"
+        cd "$RUNNER_TEMP/hia-mode4-history-baseline"
+        python3 -I -B -S scripts/ci/verify_checked_checkout_publications_v1.py --root "$PWD" --head bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48 --output "$evidence/c1-original-readers"
+        cd "$RUNNER_TEMP/hia-mode4-history-source_parent"
+        python3 -I -B -S scripts/ci/verify_checked_checkout_publications_v2.py --root "$PWD" --head b2db49104fc746e3af1fffae045edd2bee45eb9d --baseline-root "$RUNNER_TEMP/hia-mode4-history-baseline" --output "$evidence/f-original-readers"
+        READERS
+        result=$?
+        set -e
+        printf '%s\n' "$result" > "$evidence/historical-readers.exit-code"
+        cat "$evidence/historical-readers.stdout.raw" "$evidence/historical-readers.stderr.raw"
+        test "$result" -eq 0
+    - name: Run original and added source permission and dependency controls
+      run: |
+        set -euo pipefail
+        evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v4"
+        export TRNM_PERMISSION_SOURCE_REPO="$GITHUB_WORKSPACE"
+        export TRNM_PERMISSION_CONTROL_ROOT="$evidence/controls"
+        export TRNM_PUBLICATION_CONTROL_ROOT="$evidence/reader-controls"
+        set +e
+        python3 -I -B -S scripts/ci/tests/test_checkout_source_permissions_v4.py > "$evidence/controls.stdout.raw" 2> "$evidence/controls.stderr.raw"
+        result=$?
+        set -e
+        printf '%s\n' "$result" > "$evidence/controls.exit-code"
+        cat "$evidence/controls.stdout.raw" "$evidence/controls.stderr.raw"
+        test "$result" -eq 0
+        set +e
+        python3 -I -B -S > "$evidence/historical-controls.stdout.raw" 2> "$evidence/historical-controls.stderr.raw" <<'HISTORICAL_CONTROLS'
+        import hashlib, json, os, runpy, unittest
+        from pathlib import Path
+        root = Path(os.environ["GITHUB_WORKSPACE"])
+        evidence = Path(os.environ["RUNNER_TEMP"]) / "hia-checked-checkout-modes-v4"
+        roles = ("baseline", "source_parent", "incoming", "publication_parent", "subreaper", "T", "S", "D", "N", "phase2")
+        os.environ["HIA_MODE4_HISTORICAL_ROOTS"] = json.dumps({r: str(Path(os.environ["RUNNER_TEMP"]) / ("hia-mode4-history-" + r)) for r in roles})
+        ns = runpy.run_path(str(root / "scripts/ci/tests/test_checkout_source_permissions_v4.py"), run_name="historical_mode4_controls")
+        suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(ns[name])
+                                   for name in ("HistoricalModePolicyControls", "HistoricalPermissionTests"))
+        result = unittest.TextTestRunner(verbosity=2).run(suite)
+        data = {"tests_run": result.testsRun, "failures": len(result.failures), "errors": len(result.errors), "skipped": len(result.skipped)}
+        raw = (json.dumps(data, sort_keys=True, indent=2) + "\n").encode()
+        with (evidence / "historical-controls.json").open("xb") as f:
+            f.write(raw)
+        assert all(type(v) is int for v in data.values()) and data == {"tests_run":19, "failures":0, "errors":0, "skipped":0}, data
+        print(json.dumps({"status":"PASS_EXACT_19_HISTORICAL_CONTROLS",**data}, sort_keys=True))
+        HISTORICAL_CONTROLS
+        result=$?
+        set -e
+        printf '%s\n' "$result" > "$evidence/historical-controls.exit-code"
+        cat "$evidence/historical-controls.stdout.raw" "$evidence/historical-controls.stderr.raw"
+        test "$result" -eq 0
+        set +e
+        python3 -I -B -S scripts/ci/tests/test_verify_checked_checkout_publications_v4.py > "$evidence/reader-controls.stdout.raw" 2> "$evidence/reader-controls.stderr.raw"
+        result=$?
+        set -e
+        printf '%s\n' "$result" > "$evidence/reader-controls.exit-code"
+        cat "$evidence/reader-controls.stdout.raw" "$evidence/reader-controls.stderr.raw"
+        test "$result" -eq 0
+        python3 -I -B -S <<'COUNTS'
+        import json, os
+        from pathlib import Path
+        for variable, total in (("TRNM_PERMISSION_CONTROL_ROOT",56), ("TRNM_PUBLICATION_CONTROL_ROOT",19)):
+            report=json.loads((Path(os.environ[variable])/"report.json").read_bytes())
+            expected={"tests_run":total,"failures":0,"errors":0,"skipped":0}
+            assert report["status"]=="PASS"
+            assert all(type(report[k]) is int and report[k]==v for k,v in expected.items())
+            print(json.dumps({"control_root":os.environ[variable],**expected},sort_keys=True))
+        COUNTS
+    - name: Read all twelve current publication groups with ten real roots
+      run: |
+        set -euo pipefail
+        evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v4"
+        set +e
+        python3 -I -B -S scripts/ci/verify_checked_checkout_publications_v4.py \
+          --root "$GITHUB_WORKSPACE" --head "$GITHUB_SHA" \
+          --baseline-root "$RUNNER_TEMP/hia-mode4-history-baseline" \
+          --source-parent-root "$RUNNER_TEMP/hia-mode4-history-source_parent" \
+          --incoming-root "$RUNNER_TEMP/hia-mode4-history-incoming" \
+          --publication-parent-root "$RUNNER_TEMP/hia-mode4-history-publication_parent" \
+          --subreaper-root "$RUNNER_TEMP/hia-mode4-history-subreaper" \
+          --bounded-root "$RUNNER_TEMP/hia-mode4-history-T" \
+          --arm-child-root "$RUNNER_TEMP/hia-mode4-history-S" \
+          --subreaper-parent-root "$RUNNER_TEMP/hia-mode4-history-D" \
+          --node-parent-root "$RUNNER_TEMP/hia-mode4-history-N" \
+          --output "$evidence/current-readers" > "$evidence/current-readers.stdout.raw" 2> "$evidence/current-readers.stderr.raw"
+        result=$?
+        set -e
+        printf '%s\n' "$result" > "$evidence/current-readers.exit-code"
+        cat "$evidence/current-readers.stdout.raw" "$evidence/current-readers.stderr.raw"
+        test "$result" -eq 0
+    - name: Confirm all committed source roots remain unchanged
+      run: |
+        set -euo pipefail
+        evidence="$RUNNER_TEMP/hia-checked-checkout-modes-v4"
+        set +e
+        bash -euo pipefail > "$evidence/final-source.stdout.raw" 2> "$evidence/final-source.stderr.raw" <<'FINAL'
+        test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+        git diff --exit-code
+        test -z "$(git status --porcelain --untracked-files=all)"
+        while read -r role pin tree; do
+          historical="$RUNNER_TEMP/hia-mode4-history-$role"
+          test "$(git -C "$historical" rev-parse HEAD)" = "$pin"
+          test "$(git -C "$historical" rev-parse HEAD^{tree})" = "$tree"
+          test -z "$(git -C "$historical" status --porcelain --untracked-files=all)"
+        done <<'HISTORIES'
+        baseline bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48 7dcbaee45bb3e432ceb4c96816874d952a24fba4
+        source_parent b2db49104fc746e3af1fffae045edd2bee45eb9d 64163625ddc886cb2c3fd95b36838887ec7174d2
+        incoming ef8b3d4c758e222b0cc156601f94078e5a90ef65 bf32eda9cc5a185c8bc6ba7a595b228594a102cf
+        publication_parent c25420bb252970e1b00b7637c73fe3459746e36a 612397b7d267e180d8980b560047fbdf7ee34fe2
+        subreaper 44e57314582ce9f48838fcda498a0435b8bb89e2 35055da034968d267bc13e8ae982acd47c8640e5
+        T 2f608a091f3bdb7b4354d57871c59dd819b4c89c 4328e20c9108d8fac38ab3d3b4ba92fcd3f745d8
+        S 346c5b06f8ed9e6ca99beb10f70a17a974268c18 e8d6626edb10940d4a28f12824003cfbc33da4f8
+        D 73dd84052af66917fa35d9e193fc95a748272200 38c23052dad9aa621c67b777946bfa5b6c8c141f
+        N 825a83e79108ec509cdd21e20d318c9f91711945 ee389c1f8c3e0580cb474b3f5a94e75fe34ebf03
+        phase2 56eb81595334cead1980e5efc7a1370cd2175728 1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6
+        HISTORIES
+        FINAL
+        result=$?
+        set -e
+        printf '%s\n' "$result" > "$evidence/final-source.exit-code"
+        cat "$evidence/final-source.stdout.raw" "$evidence/final-source.stderr.raw"
+        test "$result" -eq 0
+    - name: Retain original raw results and failure evidence
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: checked-checkout-modes-v4-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/hia-checked-checkout-modes-v4/**
+        if-no-files-found: error
+        retention-days: 7
