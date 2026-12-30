@@ -75,8 +75,8 @@ def _build(context,compiler,rust_bin,output):
   after=c.unchanged(context,before)
   report.update(status="PASS_CURRENT_MAIN_WORKER_TASK_DIRECTORY_PUBLICATION",source_after=after,candidates=rows,
    source_epoch=c.SOURCE_EPOCH,archive=native["archive"],committed_sources_verified=True,committed_outputs_verified=False,
-   native_report={"path":str(output/"native/report.json"),**c.identity(c.read(output/"native/report.json")[0])},
-   qualification_report={"path":str(output/"qualification/report.json"),**c.identity(c.read(output/"qualification/report.json")[0])})
+   native_report={"path":str(output/"native/report.json"),**c.identity(c.read(output/"native/report.json",maximum=128<<20)[0])},
+   qualification_report={"path":str(output/"qualification/report.json"),**c.identity(c.read(output/"qualification/report.json",maximum=128<<20)[0])})
   return report
  except BaseException:
   report["error"]=traceback.format_exc();raise

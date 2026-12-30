@@ -578,7 +578,7 @@ def run(root, head, compiler, output, *, baseline_root, source_parent_root, inco
                 [sys.executable, "-I", "-B", "-S",
                  root / "hia/tests/test_worker_proc_children_aarch64_main.py"],
                 extra=source_environment, timeout=600)
-        unittest_complete(out, "main-source-controls", 23)
+        unittest_complete(out, "main-source-controls", 25)
         qualifier = publish.load_committed(root, head, publish.CALLABLE + "qualify.py",
                                           "_ordinary_retained_child_arm_qualifier")
         callable_result = qualifier.qualify(root, head, compiler, out / "callable")

@@ -244,7 +244,7 @@ def additional_publication_rows(role, result, head, rows):
          "exact T or S publication role required")
     module = bounded if role == "bounded_read" else arm_child
     names, outputs = tuple(module.SOURCES), tuple(module.OUTPUTS)
-    need(len(names) == (36 if role == "bounded_read" else 274)
+    need(len(names) == (36 if role == "bounded_read" else history.CURRENT_SOURCE_COUNT)
          and len(set(names)) == len(names) and len(outputs) == len(set(outputs)) == 2
          and not set(names).intersection(outputs) and set(rows) == set(names) | set(outputs),
          "complete actual T/S source and output denominator required")

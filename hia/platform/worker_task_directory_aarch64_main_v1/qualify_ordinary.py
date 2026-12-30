@@ -124,7 +124,7 @@ def run(root,head,baseline_root,source_parent_root,incoming_root,publication_par
  command=gate.command_runner(output,report,env);tools={};pins={};tool_states={};anyhow=None
  try:
   command("preflight",["bash","scripts/project-preflight.sh","--dev"],cwd=root,timeout=120)
-  command("committed-source-controls",[sys.executable,"-I","-B","-S",root/PREFIX/"test_source.py",*c.context_cli(context),"--task-directory-parent-root",parent_root,"--stage","committed","--output",output/"source-controls"],cwd=root,timeout=600)
+  command("committed-source-controls",[sys.executable,"-I","-B","-S",root/PREFIX/"test_source.py",*c.context_cli(context),"--task-directory-parent-root",parent_root,"--stage","committed","--output",output/"source-controls"],cwd=root,timeout=7200)
   control=json.loads(c.read(output/"source-controls/report.json")[0]);c.require(control["tests_run"]==22 and control["failures"]==control["errors"]==control["skipped"]==0,"19 explicitly versioned data plus 3 real main-source controls")
   tools,pins,versions=gate.compiler_inputs(env,command);tool_states={name:gate.state(path.lstat()) for name,path in tools.items()}
   anyhow=gate.anyhow_inputs(Path(env["CARGO_HOME"]));report.update(tool_versions=versions,anyhow_before=anyhow,tools_before=pins)

@@ -19,7 +19,7 @@ def run(context,native_dir,rust_bin,output):
  root,head=context[:2]
  native_dir,rust_bin,output=map(Path,(native_dir,rust_bin,output))
  c.fresh_output(output,context)
- before=c.capture(context);native=c.read(native_dir/"report.json")[0];emission=json.loads(native)
+ before=c.capture(context);native=c.read(native_dir/"report.json",maximum=128<<20)[0];emission=json.loads(native)
  c.require(emission["status"]=="EMITTED_TWO_MEMBERS_NOT_EXECUTED" and emission["head"]==head and c.same_snapshot(emission["source_before"],before) and c.same_snapshot(emission["source_after"],before),"fresh same-source emission")
  archive=c.read(native_dir/"libtrnm_worker_task_directory.a")[0];c.require(c.inspect_archive(archive)=={k:emission["archive"][k] for k in ("archive","member_order","members")},"complete emitted artifact")
  c.require(not output.exists() and output.is_absolute() and output.resolve()==output and not output.is_relative_to(root),"fresh external qualification")
@@ -58,7 +58,7 @@ def run(context,native_dir,rust_bin,output):
   transport=json.loads(command("original-transport-oracle-run",[output/"transport-oracle"]))
   c.require(transport=={"status":"PASS","ownership_cases":7,"caller_fd_closed_on_refusal":False},"complete original 7-case transport ownership oracle")
   c.unchanged(context,before);c.require(c.read(rustc)[1]==rust_before,"Rust compiler physical interval")
-  c.require(c.read(native_dir/"report.json")[0]==native and c.read(native_dir/"libtrnm_worker_task_directory.a")[0]==archive,"whole native artifact interval")
+  c.require(c.read(native_dir/"report.json",maximum=128<<20)[0]==native and c.read(native_dir/"libtrnm_worker_task_directory.a")[0]==archive,"whole native artifact interval")
   report.update(status="PASS_ORIGINAL_LEAF_AND_WORKER_DIRECTORY_FD_CONTROLS",source_after=c.capture(context),
    rust_methods={"original_wrapper":3,"original_native":11,"worker_adapter":6},step_cases=993,transport_ownership_cases=7,
    complete_elves={name:c.read(output/name)[1] for name in ("original-wrapper","original-native","worker-adapter","step-oracle","transport-oracle")})

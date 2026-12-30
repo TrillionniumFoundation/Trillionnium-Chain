@@ -65,6 +65,55 @@ class DataControls(unittest.TestCase):
         self.assertEqual(raw, p.ROSTER_BYTES)
         self.assertEqual(state["mode"], 0o644)
 
+        # Exercise the exact ordinary-suite reader and bind its expected count
+        # to every real data and committed method in this source file.
+        import ast
+        import re
+        qualifier_path = ROOT / PREFIX / "qualify.py"
+        qualifier_raw, _ = p.read(qualifier_path)
+        qualifier_tree = ast.parse(qualifier_raw, filename=str(qualifier_path))
+        counts = [call.args[2].value
+                  for call in ast.walk(qualifier_tree)
+                  if isinstance(call, ast.Call)
+                  and isinstance(call.func, ast.Name)
+                  and call.func.id == "unittest_complete"
+                  and len(call.args) == 3
+                  and isinstance(call.args[1], ast.Constant)
+                  and call.args[1].value == "main-source-controls"
+                  and isinstance(call.args[2], ast.Constant)]
+        suite_tree = ast.parse(Path(__file__).read_bytes(), filename=__file__)
+        methods = {node.name: [item.name for item in node.body
+                              if isinstance(item, ast.FunctionDef)
+                              and item.name.startswith("test_")]
+                   for node in suite_tree.body
+                   if isinstance(node, ast.ClassDef)
+                   and node.name in ("DataControls", "GenuineCurrentAdmission")}
+        self.assertEqual({name: len(value) for name, value in methods.items()},
+                         {"DataControls": 24, "GenuineCurrentAdmission": 1})
+        self.assertEqual(counts, [sum(map(len, methods.values()))])
+        helpers = [node for node in qualifier_tree.body
+                   if isinstance(node, ast.FunctionDef)
+                   and node.name in ("need", "unittest_complete")]
+        self.assertEqual({node.name for node in helpers},
+                         {"need", "unittest_complete"})
+        scope = {"publish": p, "re": re}
+        exec(compile(ast.Module(body=helpers, type_ignores=[]),
+                     str(qualifier_path), "exec", dont_inherit=True), scope)
+        with tempfile.TemporaryDirectory(prefix="trnm-main-child-count-") as temporary:
+            output = Path(temporary)
+            stream = output / "main-source-controls.stderr.raw"
+            stream.write_bytes(b"Ran 25 tests in 0.001s\n\nOK\n")
+            stream.chmod(0o644)
+            scope["unittest_complete"](output, "main-source-controls", counts[0])
+            for count in (23, 24, 26):
+                stream.write_bytes(("Ran " + str(count)
+                                    + " tests in 0.001s\n\nOK\n").encode())
+                with self.subTest(reported_count=count), self.assertRaises(ValueError):
+                    scope["unittest_complete"](output, "main-source-controls", counts[0])
+            stream.write_bytes(b"Ran 25 tests in 0.001s\n\nOK (skipped=1)\n")
+            with self.assertRaises(ValueError):
+                scope["unittest_complete"](output, "main-source-controls", counts[0])
+
     def test_02_actual_loader_has_complete_literal_scope(self):
         raw, _ = p.read(ROOT / p.LOADER)
         self.assertEqual(p.loader_sources(raw), p.SOURCES)
