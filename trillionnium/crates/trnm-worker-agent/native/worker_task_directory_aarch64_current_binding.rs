@@ -4,4 +4,4 @@ pub(super) const ARCHIVE_SHA256: &str =
     "ed44c755c02f84ef2d41bbd9b9efdd18acfa6e5717bd77267dfae5afd0d4090c";
 pub(super) const MANIFEST_BYTES: usize = 14716;
 pub(super) const MANIFEST_SHA256: &str =
-    "9f06182ad7ade411fbd615babd12bfc1aac6f7addb761e46f73ffa7cc4d6304d";
+    "7c80c69282293e3184a5af4879c524694d841c864d4e36f729884b16f1f831ce";
