@@ -39,6 +39,7 @@ mod shell_leaf_build;
 mod shell_leaf_direct_build;
 mod shell_program_build;
 mod task_lock_aarch64_build;
+mod task_lock_aarch64_main_build;
 #[path = "task_lock_current_build.rs"]
 mod task_lock_build;
 const SOURCE_SHA: &str = "c2d98be27ead133f92716cbab7ecb4cc00626e2cc4b3143e5d4423500b38fbd9";
@@ -88,7 +89,9 @@ fn main() {
     };
     select_task_state();
     select_payload_digest();
-    if !task_lock_aarch64_build::configure_if_selected() {
+    if !task_lock_aarch64_main_build::configure_if_selected()
+        && !task_lock_aarch64_build::configure_if_selected()
+    {
         task_lock_build::configure();
     }
     #[cfg(unix)]
