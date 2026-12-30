@@ -1,3 +1,6 @@
+#[path = "build_worker_task_directory_aarch64.rs"]
+mod worker_task_directory_aarch64;
+
 #[path = "build_worker_task_directory.rs"]
 mod worker_task_directory;
 
@@ -137,10 +140,13 @@ fn configure_direct_decisions() -> bool {
 }
 
 fn main() {
-    worker_task_directory::configure();
+    let task_directory_arm = worker_task_directory_aarch64::configure_if_selected();
+    if !task_directory_arm {
+        worker_task_directory::configure();
+    }
     worker_bounded_read::configure();
     worker_subreaper::configure();
-    if !worker_proc_children_aarch64::configure_if_selected() {
+    if !task_directory_arm && !worker_proc_children_aarch64::configure_if_selected() {
         worker_proc_children::configure();
     }
     worker_proc_identity::configure();

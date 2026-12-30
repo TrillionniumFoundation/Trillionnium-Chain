@@ -2,8 +2,19 @@
 use anyhow::Result;
 use std::{process::Output, time::Duration};
 
-#[cfg(all(feature = "worker-task-directory-candidate", worker_task_directory_hia))]
+#[cfg(all(
+    feature = "worker-task-directory-candidate",
+    worker_task_directory_hia,
+    not(worker_task_directory_aarch64_hia)
+))]
 #[path = "command_runtime_task_directory_hia.rs"]
+mod native_task_directory;
+
+#[cfg(all(
+    feature = "worker-task-directory-candidate",
+    worker_task_directory_aarch64_hia
+))]
+#[path = "command_runtime_task_directory_aarch64_hia.rs"]
 mod native_task_directory;
 
 #[cfg(all(feature = "worker-bounded-read-candidate", worker_bounded_read_hia))]

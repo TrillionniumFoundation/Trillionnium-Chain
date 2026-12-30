@@ -1,0 +1,454 @@
+{
+  "added_sources": [
+    "hia/platform/worker_task_directory_aarch64_consumer_v1/CONTRACT.md",
+    "hia/platform/worker_task_directory_aarch64_consumer_v1/__init__.py",
+    "hia/platform/worker_task_directory_aarch64_consumer_v1/contract.py",
+    "hia/platform/worker_task_directory_aarch64_consumer_v1/directory.rs",
+    "hia/platform/worker_task_directory_aarch64_consumer_v1/ordinary_support.py",
+    "hia/platform/worker_task_directory_aarch64_consumer_v1/publish.py",
+    "hia/platform/worker_task_directory_aarch64_consumer_v1/qualify_ordinary.py",
+    "hia/platform/worker_task_directory_aarch64_consumer_v1/source-transition.json",
+    "hia/platform/worker_task_directory_aarch64_consumer_v1/test_source.py",
+    "hia/platform/worker_task_directory_aarch64_v1/CONTRACT.md",
+    "hia/platform/worker_task_directory_aarch64_v1/__init__.py",
+    "hia/platform/worker_task_directory_aarch64_v1/abi_probe.c",
+    "hia/platform/worker_task_directory_aarch64_v1/abi_protocol.c",
+    "hia/platform/worker_task_directory_aarch64_v1/compiler_entry.py",
+    "hia/platform/worker_task_directory_aarch64_v1/contract.py",
+    "hia/platform/worker_task_directory_aarch64_v1/elf_controls.py",
+    "hia/platform/worker_task_directory_aarch64_v1/extent_probe.c",
+    "hia/platform/worker_task_directory_aarch64_v1/generate_segmented.py",
+    "hia/platform/worker_task_directory_aarch64_v1/linux_aarch64.S",
+    "hia/platform/worker_task_directory_aarch64_v1/qualify.py",
+    "hia/platform/worker_task_directory_aarch64_v1/segmented_step.hepta",
+    "hia/platform/worker_task_directory_aarch64_v1/source-transition.json",
+    "hia/platform/worker_task_directory_aarch64_v1/static_build.py",
+    "hia/platform/worker_task_directory_aarch64_v1/step_abi_aarch64.S",
+    "hia/platform/worker_task_directory_aarch64_v1/test_source.py",
+    "trillionnium/crates/trnm-worker-agent/build_worker_task_directory_aarch64.rs",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_task_directory_aarch64_hia.rs"
+  ],
+  "derived": {
+    "hia/platform/worker_task_directory_aarch64_consumer_v1/directory.rs": {
+      "edits": [
+        {
+          "count": 1,
+          "new": "//! HIA-owned directory name enumeration for the ordinary Worker task scan.\n//!\n//! HIA validates paths, selects syscalls, parses bounded linux_dirent64 records,\n//! skips the two dot entries, and advances the cursor. Rust owns the buffers,\n//! descriptor lifetime, OsString construction, and io::Error representation.\n//! Names are byte strings; no encoding, inode, or file-type filter is applied.\n\n#[cfg(not(all(\n    target_os = \"linux\",\n    target_arch = \"aarch64\",\n    target_pointer_width = \"64\"\n)))]\ncompile_error!(\"Worker task-directory HIA requires native Linux AArch64\");\n\nuse std::{\n    ffi::OsString,\n    io,\n    iter::FusedIterator,\n    os::unix::ffi::{OsStrExt, OsStringExt},\n    path::Path,\n};\n\nconst HEADER: usize = 64;\nconst GUARD: usize = 16;\nconst SENTINEL: u8 = 0xa7;\nconst WORD_GUARD: u64 = 0x932b_a170_5ec4_d68f;\nconst UNWRITTEN: u64 = u64::MAX;\nconst CONTRACT_FAILURE: u64 = 0x1_0000_0001;\nconst PATH_NUL: u64 = 0x1_0000_0002;\nconst END_OF_STREAM: u64 = 0x1_0000_0003;\n\nunsafe extern \"C\" {\n    fn trnm_worker_task_directory_aarch64_hia_v1(\n        frame: *mut u8,\n        frame_len: usize,\n        fields: *mut u64,\n    ) -> u64;\n}\n\nfn invalid_abi(message: &'static str) -> io::Error {\n    io::Error::new(io::ErrorKind::InvalidData, message)\n}\n\nfn allocation_error(error: std::collections::TryReserveError) -> io::Error {\n    io::Error::new(io::ErrorKind::OutOfMemory, error)\n}\n\nfn storage(size: usize) -> io::Result<Vec<u8>> {\n    let mut bytes = Vec::new();\n    bytes.try_reserve_exact(size).map_err(allocation_error)?;\n    bytes.resize(size, SENTINEL);\n    Ok(bytes)\n}\n\nfn word(bytes: &[u8], offset: usize) -> u64 {\n    u64::from_le_bytes(bytes[offset..offset + 8].try_into().unwrap())\n}\n\nfn set_word(bytes: &mut [u8], offset: usize, value: u64) {\n    bytes[offset..offset + 8].copy_from_slice(&value.to_le_bytes());\n}\n\nfn header(phase: u32, fd: u64, capacity: usize) -> [u8; HEADER] {\n    let mut bytes = [0_u8; HEADER];\n    bytes[..4].copy_from_slice(b\"NDN1\");\n    bytes[4..8].copy_from_slice(&phase.to_le_bytes());\n    set_word(&mut bytes, 8, fd);\n    set_word(&mut bytes, 16, capacity as u64);\n    bytes\n}\n\nfn guards_intact(bytes: &[u8], frame_len: usize) -> bool {\n    bytes[..GUARD].iter().all(|&v| v == SENTINEL)\n        && bytes[GUARD + frame_len..].iter().all(|&v| v == SENTINEL)\n}\n\nfn result_words() -> [u64; 8] {\n    let mut result = [UNWRITTEN; 8];\n    result[0] = WORD_GUARD;\n    result[7] = WORD_GUARD;\n    result\n}\n\nfn checked_status(status: u64) -> io::Error {\n    match status {\n        1..=4095 => io::Error::from_raw_os_error(status as i32),\n        PATH_NUL => io::Error::new(\n            io::ErrorKind::InvalidInput,\n            \"file name contained an unexpected NUL byte\",\n        ),\n        CONTRACT_FAILURE => invalid_abi(\"native directory enumeration contract failure\"),\n        _ => invalid_abi(\"invalid native directory enumeration status\"),\n    }\n}\n\n/// Consume an already admitted descriptor exactly once. Linux may have released\n/// the descriptor even when close reports an error, so neither layer retries.\nfn close(fd: u64) {\n    let mut bytes = [SENTINEL; GUARD * 2 + HEADER];\n    bytes[GUARD..GUARD + HEADER].copy_from_slice(&header(5, fd, 0));\n    let mut result = result_words();\n    // SAFETY: the fixed frame and output are valid, non-overlapping allocations.\n    // This invocation has sole ownership of the admitted descriptor.\n    let _ = unsafe {\n        trnm_worker_task_directory_aarch64_hia_v1(\n            bytes.as_mut_ptr().add(GUARD),\n            HEADER,\n            result.as_mut_ptr().add(1),\n        )\n    };\n}\n\n/// An iterator that retains its opened directory until it is dropped.\n/// Each read error is returned once; subsequent calls are fused.\n#[derive(Debug)]\npub struct DirectoryNames {\n    fd: Option<u64>,\n    capacity: usize,\n    bytes: Vec<u8>,\n    done: bool,\n}\n\n/// Open a directory and return its names, preserving arbitrary Unix name bytes.\n/// HIA rejects interior NUL bytes and opens with close-on-exec and directory\n/// flags. The final pathname symlink is followed, matching std::fs::read_dir.\npub fn open(path: &Path) -> io::Result<DirectoryNames> {\n    let path_bytes = path.as_os_str().as_bytes();\n    let frame_len = HEADER\n        .checked_add(path_bytes.len())\n        .and_then(|v| v.checked_add(1))\n        .ok_or_else(|| invalid_abi(\"native directory input extent overflow\"))?;\n    let storage_len = frame_len\n        .checked_add(GUARD * 2)\n        .ok_or_else(|| invalid_abi(\"native directory guarded extent overflow\"))?;\n    let mut bytes = storage(storage_len)?;\n    let initial = header(0, UNWRITTEN, 0);\n    bytes[GUARD..GUARD + HEADER].copy_from_slice(&initial);\n    bytes[GUARD + HEADER..GUARD + frame_len - 1].copy_from_slice(path_bytes);\n    bytes[GUARD + frame_len - 1] = 0;\n    let mut result = result_words();\n    // SAFETY: both guarded allocations are live, initialized and disjoint.\n    let status = unsafe {\n        trnm_worker_task_directory_aarch64_hia_v1(\n            bytes.as_mut_ptr().add(GUARD),\n            frame_len,\n            result.as_mut_ptr().add(1),\n        )\n    };\n    if !guards_intact(&bytes, frame_len)\n        || bytes[GUARD..GUARD + HEADER] != initial\n        || &bytes[GUARD + HEADER..GUARD + frame_len - 1] != path_bytes\n        || bytes[GUARD + frame_len - 1] != 0\n    {\n        return Err(invalid_abi(\"native directory open changed its input span\"));\n    }\n    if result[0] != WORD_GUARD || result[7] != WORD_GUARD {\n        return Err(invalid_abi(\"native directory open crossed its output span\"));\n    }\n    if status != 0 {\n        if result[1..7].iter().any(|&v| v != UNWRITTEN) {\n            return Err(invalid_abi(\"failed native directory open published fields\"));\n        }\n        return Err(checked_status(status));\n    }\n    if result[1] > i32::MAX as u64\n        || !(32768..=1048576).contains(&result[2])\n        || result[3..7].iter().any(|&v| v != 0)\n    {\n        return Err(invalid_abi(\"native directory open returned invalid fields\"));\n    }\n    let fd = result[1];\n    let capacity = result[2] as usize;\n    let mut enumeration = match storage(GUARD * 2 + HEADER + capacity) {\n        Ok(bytes) => bytes,\n        Err(error) => {\n            close(fd);\n            return Err(error);\n        }\n    };\n    enumeration[GUARD..GUARD + HEADER].copy_from_slice(&header(3, fd, capacity));\n    enumeration[GUARD + HEADER..GUARD + HEADER + capacity].fill(0);\n    Ok(DirectoryNames {\n        fd: Some(fd),\n        capacity,\n        bytes: enumeration,\n        done: false,\n    })\n}\n\nimpl Iterator for DirectoryNames {\n    type Item = io::Result<OsString>;\n\n    fn next(&mut self) -> Option<Self::Item> {\n        if self.done {\n            return None;\n        }\n        let fd = self\n            .fd\n            .expect(\"live directory iterator owns its descriptor\");\n        let frame_len = HEADER + self.capacity;\n        let mut result = result_words();\n        // SAFETY: the iterator uniquely owns its frame and descriptor. The\n        // output is disjoint; HIA owns every directory-record decision.\n        let status = unsafe {\n            trnm_worker_task_directory_aarch64_hia_v1(\n                self.bytes.as_mut_ptr().add(GUARD),\n                frame_len,\n                result.as_mut_ptr().add(1),\n            )\n        };\n        let frame = &self.bytes[GUARD..GUARD + frame_len];\n        let fixed_header_intact = &frame[..4] == b\"NDN1\"\n            && word(frame, 8) == fd\n            && word(frame, 16) == self.capacity as u64\n            && word(frame, 48) == 0\n            && word(frame, 56) == 0;\n        if !guards_intact(&self.bytes, frame_len)\n            || !fixed_header_intact\n            || result[0] != WORD_GUARD\n            || result[7] != WORD_GUARD\n        {\n            self.done = true;\n            return Some(Err(invalid_abi(\n                \"native directory iteration crossed its ABI span\",\n            )));\n        }\n        if status != 0 {\n            self.done = true;\n            if result[1..7].iter().any(|&v| v != UNWRITTEN) {\n                return Some(Err(invalid_abi(\n                    \"failed native directory iteration published fields\",\n                )));\n            }\n            return if status == END_OF_STREAM {\n                None\n            } else {\n                Some(Err(checked_status(status)))\n            };\n        }\n        let cursor = result[3];\n        let valid = result[4];\n        let offset = result[5];\n        let length = result[6];\n        let end = offset.checked_add(length);\n        if result[1] != fd\n            || result[2] != self.capacity as u64\n            || valid > self.capacity as u64\n            || cursor > valid\n            || offset < 19\n            || end.is_none_or(|end| end >= cursor)\n            || &frame[4..8] != 3_u32.to_le_bytes().as_slice()\n            || word(frame, 24) != cursor\n            || word(frame, 32) != valid\n            || word(frame, 40) != 0\n        {\n            self.done = true;\n            return Some(Err(invalid_abi(\n                \"native directory iteration returned invalid fields\",\n            )));\n        }\n        let start = HEADER + offset as usize;\n        let end = HEADER + end.unwrap() as usize;\n        if frame[end] != 0 {\n            self.done = true;\n            return Some(Err(invalid_abi(\n                \"native directory name lacks its bounded terminator\",\n            )));\n        }\n        let mut name = Vec::new();\n        if let Err(error) = name.try_reserve_exact(length as usize) {\n            self.done = true;\n            return Some(Err(allocation_error(error)));\n        }\n        name.extend_from_slice(&frame[start..end]);\n        Some(Ok(OsString::from_vec(name)))\n    }\n}\n\nimpl FusedIterator for DirectoryNames {}\n\nimpl Drop for DirectoryNames {\n    fn drop(&mut self) {\n        if let Some(fd) = self.fd.take() {\n            close(fd);\n        }\n    }\n}\n",
+          "old": "//! HIA-owned directory name enumeration for the ordinary Worker task scan.\n//!\n//! HIA validates paths, selects syscalls, parses bounded linux_dirent64 records,\n//! skips the two dot entries, and advances the cursor. Rust owns the buffers,\n//! descriptor lifetime, OsString construction, and io::Error representation.\n//! Names are byte strings; no encoding, inode, or file-type filter is applied.\n\n#[cfg(not(all(\n    target_os = \"linux\",\n    target_arch = \"x86_64\",\n    target_pointer_width = \"64\"\n)))]\ncompile_error!(\"Worker task-directory HIA requires native Linux x86_64\");\n\nuse std::{\n    ffi::OsString,\n    io,\n    iter::FusedIterator,\n    os::unix::ffi::{OsStrExt, OsStringExt},\n    path::Path,\n};\n\nconst HEADER: usize = 64;\nconst GUARD: usize = 16;\nconst SENTINEL: u8 = 0xa7;\nconst WORD_GUARD: u64 = 0x932b_a170_5ec4_d68f;\nconst UNWRITTEN: u64 = u64::MAX;\nconst CONTRACT_FAILURE: u64 = 0x1_0000_0001;\nconst PATH_NUL: u64 = 0x1_0000_0002;\nconst END_OF_STREAM: u64 = 0x1_0000_0003;\n\nunsafe extern \"C\" {\n    fn trnm_worker_task_directory_hia_v1(frame: *mut u8, frame_len: usize, fields: *mut u64)\n        -> u64;\n}\n\nfn invalid_abi(message: &'static str) -> io::Error {\n    io::Error::new(io::ErrorKind::InvalidData, message)\n}\n\nfn allocation_error(error: std::collections::TryReserveError) -> io::Error {\n    io::Error::new(io::ErrorKind::OutOfMemory, error)\n}\n\nfn storage(size: usize) -> io::Result<Vec<u8>> {\n    let mut bytes = Vec::new();\n    bytes.try_reserve_exact(size).map_err(allocation_error)?;\n    bytes.resize(size, SENTINEL);\n    Ok(bytes)\n}\n\nfn word(bytes: &[u8], offset: usize) -> u64 {\n    u64::from_le_bytes(bytes[offset..offset + 8].try_into().unwrap())\n}\n\nfn set_word(bytes: &mut [u8], offset: usize, value: u64) {\n    bytes[offset..offset + 8].copy_from_slice(&value.to_le_bytes());\n}\n\nfn header(phase: u32, fd: u64, capacity: usize) -> [u8; HEADER] {\n    let mut bytes = [0_u8; HEADER];\n    bytes[..4].copy_from_slice(b\"NDN1\");\n    bytes[4..8].copy_from_slice(&phase.to_le_bytes());\n    set_word(&mut bytes, 8, fd);\n    set_word(&mut bytes, 16, capacity as u64);\n    bytes\n}\n\nfn guards_intact(bytes: &[u8], frame_len: usize) -> bool {\n    bytes[..GUARD].iter().all(|&v| v == SENTINEL)\n        && bytes[GUARD + frame_len..].iter().all(|&v| v == SENTINEL)\n}\n\nfn result_words() -> [u64; 8] {\n    let mut result = [UNWRITTEN; 8];\n    result[0] = WORD_GUARD;\n    result[7] = WORD_GUARD;\n    result\n}\n\nfn checked_status(status: u64) -> io::Error {\n    match status {\n        1..=4095 => io::Error::from_raw_os_error(status as i32),\n        PATH_NUL => io::Error::new(\n            io::ErrorKind::InvalidInput,\n            \"file name contained an unexpected NUL byte\",\n        ),\n        CONTRACT_FAILURE => invalid_abi(\"native directory enumeration contract failure\"),\n        _ => invalid_abi(\"invalid native directory enumeration status\"),\n    }\n}\n\n/// Consume an already admitted descriptor exactly once. Linux may have released\n/// the descriptor even when close reports an error, so neither layer retries.\nfn close(fd: u64) {\n    let mut bytes = [SENTINEL; GUARD * 2 + HEADER];\n    bytes[GUARD..GUARD + HEADER].copy_from_slice(&header(5, fd, 0));\n    let mut result = result_words();\n    // SAFETY: the fixed frame and output are valid, non-overlapping allocations.\n    // This invocation has sole ownership of the admitted descriptor.\n    let _ = unsafe {\n        trnm_worker_task_directory_hia_v1(\n            bytes.as_mut_ptr().add(GUARD),\n            HEADER,\n            result.as_mut_ptr().add(1),\n        )\n    };\n}\n\n/// An iterator that retains its opened directory until it is dropped.\n/// Each read error is returned once; subsequent calls are fused.\n#[derive(Debug)]\npub struct DirectoryNames {\n    fd: Option<u64>,\n    capacity: usize,\n    bytes: Vec<u8>,\n    done: bool,\n}\n\n/// Open a directory and return its names, preserving arbitrary Unix name bytes.\n/// HIA rejects interior NUL bytes and opens with close-on-exec and directory\n/// flags. The final pathname symlink is followed, matching std::fs::read_dir.\npub fn open(path: &Path) -> io::Result<DirectoryNames> {\n    let path_bytes = path.as_os_str().as_bytes();\n    let frame_len = HEADER\n        .checked_add(path_bytes.len())\n        .and_then(|v| v.checked_add(1))\n        .ok_or_else(|| invalid_abi(\"native directory input extent overflow\"))?;\n    let storage_len = frame_len\n        .checked_add(GUARD * 2)\n        .ok_or_else(|| invalid_abi(\"native directory guarded extent overflow\"))?;\n    let mut bytes = storage(storage_len)?;\n    let initial = header(0, UNWRITTEN, 0);\n    bytes[GUARD..GUARD + HEADER].copy_from_slice(&initial);\n    bytes[GUARD + HEADER..GUARD + frame_len - 1].copy_from_slice(path_bytes);\n    bytes[GUARD + frame_len - 1] = 0;\n    let mut result = result_words();\n    // SAFETY: both guarded allocations are live, initialized and disjoint.\n    let status = unsafe {\n        trnm_worker_task_directory_hia_v1(\n            bytes.as_mut_ptr().add(GUARD),\n            frame_len,\n            result.as_mut_ptr().add(1),\n        )\n    };\n    if !guards_intact(&bytes, frame_len)\n        || bytes[GUARD..GUARD + HEADER] != initial\n        || &bytes[GUARD + HEADER..GUARD + frame_len - 1] != path_bytes\n        || bytes[GUARD + frame_len - 1] != 0\n    {\n        return Err(invalid_abi(\"native directory open changed its input span\"));\n    }\n    if result[0] != WORD_GUARD || result[7] != WORD_GUARD {\n        return Err(invalid_abi(\"native directory open crossed its output span\"));\n    }\n    if status != 0 {\n        if result[1..7].iter().any(|&v| v != UNWRITTEN) {\n            return Err(invalid_abi(\"failed native directory open published fields\"));\n        }\n        return Err(checked_status(status));\n    }\n    if result[1] > i32::MAX as u64\n        || !(32768..=1048576).contains(&result[2])\n        || result[3..7].iter().any(|&v| v != 0)\n    {\n        return Err(invalid_abi(\"native directory open returned invalid fields\"));\n    }\n    let fd = result[1];\n    let capacity = result[2] as usize;\n    let mut enumeration = match storage(GUARD * 2 + HEADER + capacity) {\n        Ok(bytes) => bytes,\n        Err(error) => {\n            close(fd);\n            return Err(error);\n        }\n    };\n    enumeration[GUARD..GUARD + HEADER].copy_from_slice(&header(3, fd, capacity));\n    enumeration[GUARD + HEADER..GUARD + HEADER + capacity].fill(0);\n    Ok(DirectoryNames {\n        fd: Some(fd),\n        capacity,\n        bytes: enumeration,\n        done: false,\n    })\n}\n\nimpl Iterator for DirectoryNames {\n    type Item = io::Result<OsString>;\n\n    fn next(&mut self) -> Option<Self::Item> {\n        if self.done {\n            return None;\n        }\n        let fd = self\n            .fd\n            .expect(\"live directory iterator owns its descriptor\");\n        let frame_len = HEADER + self.capacity;\n        let mut result = result_words();\n        // SAFETY: the iterator uniquely owns its frame and descriptor. The\n        // output is disjoint; HIA owns every directory-record decision.\n        let status = unsafe {\n            trnm_worker_task_directory_hia_v1(\n                self.bytes.as_mut_ptr().add(GUARD),\n                frame_len,\n                result.as_mut_ptr().add(1),\n            )\n        };\n        let frame = &self.bytes[GUARD..GUARD + frame_len];\n        let fixed_header_intact = &frame[..4] == b\"NDN1\"\n            && word(frame, 8) == fd\n            && word(frame, 16) == self.capacity as u64\n            && word(frame, 48) == 0\n            && word(frame, 56) == 0;\n        if !guards_intact(&self.bytes, frame_len)\n            || !fixed_header_intact\n            || result[0] != WORD_GUARD\n            || result[7] != WORD_GUARD\n        {\n            self.done = true;\n            return Some(Err(invalid_abi(\n                \"native directory iteration crossed its ABI span\",\n            )));\n        }\n        if status != 0 {\n            self.done = true;\n            if result[1..7].iter().any(|&v| v != UNWRITTEN) {\n                return Some(Err(invalid_abi(\n                    \"failed native directory iteration published fields\",\n                )));\n            }\n            return if status == END_OF_STREAM {\n                None\n            } else {\n                Some(Err(checked_status(status)))\n            };\n        }\n        let cursor = result[3];\n        let valid = result[4];\n        let offset = result[5];\n        let length = result[6];\n        let end = offset.checked_add(length);\n        if result[1] != fd\n            || result[2] != self.capacity as u64\n            || valid > self.capacity as u64\n            || cursor > valid\n            || offset < 19\n            || end.is_none_or(|end| end >= cursor)\n            || &frame[4..8] != 3_u32.to_le_bytes().as_slice()\n            || word(frame, 24) != cursor\n            || word(frame, 32) != valid\n            || word(frame, 40) != 0\n        {\n            self.done = true;\n            return Some(Err(invalid_abi(\n                \"native directory iteration returned invalid fields\",\n            )));\n        }\n        let start = HEADER + offset as usize;\n        let end = HEADER + end.unwrap() as usize;\n        if frame[end] != 0 {\n            self.done = true;\n            return Some(Err(invalid_abi(\n                \"native directory name lacks its bounded terminator\",\n            )));\n        }\n        let mut name = Vec::new();\n        if let Err(error) = name.try_reserve_exact(length as usize) {\n            self.done = true;\n            return Some(Err(allocation_error(error)));\n        }\n        name.extend_from_slice(&frame[start..end]);\n        Some(Ok(OsString::from_vec(name)))\n    }\n}\n\nimpl FusedIterator for DirectoryNames {}\n\nimpl Drop for DirectoryNames {\n    fn drop(&mut self) {\n        if let Some(fd) = self.fd.take() {\n            close(fd);\n        }\n    }\n}\n"
+        }
+      ],
+      "prior": {
+        "bytes": 9829,
+        "sha256": "aa9fa86cbf9f1fe8b5fc6e4cae9f146e04ca53200a1fe0e33176eb9c9f4dac1b"
+      },
+      "prior_path": "hia/platform/worker_task_directory_consumer_v1/directory.rs"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_task_directory_aarch64_hia.rs": {
+      "edits": [
+        {
+          "count": 1,
+          "new": "//! Representation adapter for the independent HIA task-directory iterator.\n#[path = \"../../../../hia/platform/worker_task_directory_aarch64_consumer_v1/directory.rs\"]\nmod directory;\n\nuse std::{\n    cell::RefCell,\n    ffi::OsString,\n    io,\n    iter::FusedIterator,\n    path::{Path, PathBuf},\n    rc::Rc,\n};\n\n#[cfg(test)]\nstatic CALLS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);\n\n#[cfg(test)]\npub(crate) fn call_count() -> usize {\n    CALLS.load(std::sync::atomic::Ordering::Relaxed)\n}\n\n/// Keep the original spelling of the opened path, as std::fs::DirEntry does.\n/// Entries retain the directory owner, matching the original DirEntry FD lifetime.\n/// No UTF-8, numeric, inode or type decision belongs to this representation.\n#[derive(Debug)]\npub(crate) struct Entry<'a> {\n    parent: &'a Path,\n    name: OsString,\n    _owner: Rc<RefCell<directory::DirectoryNames>>,\n}\n\nimpl Entry<'_> {\n    pub(crate) fn file_name(&self) -> OsString {\n        self.name.clone()\n    }\n\n    pub(crate) fn path(&self) -> PathBuf {\n        self.parent.join(&self.name)\n    }\n}\n\n#[derive(Debug)]\npub(crate) struct Entries<'a> {\n    parent: &'a Path,\n    names: Rc<RefCell<directory::DirectoryNames>>,\n}\n\npub(crate) fn read_dir(path: &str) -> io::Result<Entries<'_>> {\n    #[cfg(test)]\n    CALLS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);\n    let parent = Path::new(path);\n    Ok(Entries {\n        parent,\n        names: Rc::new(RefCell::new(directory::open(parent)?)),\n    })\n}\n\nimpl<'a> Iterator for Entries<'a> {\n    type Item = io::Result<Entry<'a>>;\n\n    fn next(&mut self) -> Option<Self::Item> {\n        let next = self.names.borrow_mut().next();\n        next.map(|value| {\n            value.map(|name| Entry {\n                parent: self.parent,\n                name,\n                _owner: Rc::clone(&self.names),\n            })\n        })\n    }\n}\n\nimpl FusedIterator for Entries<'_> {}\n",
+          "old": "//! Representation adapter for the independent HIA task-directory iterator.\n#[path = \"../../../../hia/platform/worker_task_directory_consumer_v1/directory.rs\"]\nmod directory;\n\nuse std::{\n    cell::RefCell,\n    ffi::OsString,\n    io,\n    iter::FusedIterator,\n    path::{Path, PathBuf},\n    rc::Rc,\n};\n\n#[cfg(test)]\nstatic CALLS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);\n\n#[cfg(test)]\npub(crate) fn call_count() -> usize {\n    CALLS.load(std::sync::atomic::Ordering::Relaxed)\n}\n\n/// Keep the original spelling of the opened path, as std::fs::DirEntry does.\n/// Entries retain the directory owner, matching the original DirEntry FD lifetime.\n/// No UTF-8, numeric, inode or type decision belongs to this representation.\n#[derive(Debug)]\npub(crate) struct Entry<'a> {\n    parent: &'a Path,\n    name: OsString,\n    _owner: Rc<RefCell<directory::DirectoryNames>>,\n}\n\nimpl Entry<'_> {\n    pub(crate) fn file_name(&self) -> OsString {\n        self.name.clone()\n    }\n\n    pub(crate) fn path(&self) -> PathBuf {\n        self.parent.join(&self.name)\n    }\n}\n\n#[derive(Debug)]\npub(crate) struct Entries<'a> {\n    parent: &'a Path,\n    names: Rc<RefCell<directory::DirectoryNames>>,\n}\n\npub(crate) fn read_dir(path: &str) -> io::Result<Entries<'_>> {\n    #[cfg(test)]\n    CALLS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);\n    let parent = Path::new(path);\n    Ok(Entries {\n        parent,\n        names: Rc::new(RefCell::new(directory::open(parent)?)),\n    })\n}\n\nimpl<'a> Iterator for Entries<'a> {\n    type Item = io::Result<Entry<'a>>;\n\n    fn next(&mut self) -> Option<Self::Item> {\n        let next = self.names.borrow_mut().next();\n        next.map(|value| {\n            value.map(|name| Entry {\n                parent: self.parent,\n                name,\n                _owner: Rc::clone(&self.names),\n            })\n        })\n    }\n}\n\nimpl FusedIterator for Entries<'_> {}\n"
+        }
+      ],
+      "prior": {
+        "bytes": 1908,
+        "sha256": "a699187f5dd0fbffbef92bb9db5b231e7bb1ab5b57a8f03d638af84b39a8b33e"
+      },
+      "prior_path": "trillionnium/crates/trnm-worker-agent/src/command_runtime_task_directory_hia.rs"
+    }
+  },
+  "modified": {
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "edits": [
+        {
+          "count": 1,
+          "new": "#[path = \"build_worker_task_directory_aarch64.rs\"]\nmod worker_task_directory_aarch64;\n\n#[path = \"build_worker_task_directory.rs\"]\nmod worker_task_directory;\n",
+          "old": "#[path = \"build_worker_task_directory.rs\"]\nmod worker_task_directory;\n"
+        },
+        {
+          "count": 1,
+          "new": "    let task_directory_arm = worker_task_directory_aarch64::configure_if_selected();\n    if !task_directory_arm {\n        worker_task_directory::configure();\n    }\n",
+          "old": "    worker_task_directory::configure();\n"
+        },
+        {
+          "count": 1,
+          "new": "    if !task_directory_arm && !worker_proc_children_aarch64::configure_if_selected() {\n",
+          "old": "    if !worker_proc_children_aarch64::configure_if_selected() {\n"
+        }
+      ],
+      "prior": {
+        "bytes": 26782,
+        "sha256": "e0aa08479e48c8910f26b8f9f1166c30c5373d89d9e8e0a9f96faaed639251b4"
+      },
+      "prior_path": "trillionnium/crates/trnm-worker-agent/build.rs"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": {
+      "edits": [
+        {
+          "count": 1,
+          "new": "#[cfg(all(\n    feature = \"worker-task-directory-candidate\",\n    worker_task_directory_hia,\n    not(worker_task_directory_aarch64_hia)\n))]\n#[path = \"command_runtime_task_directory_hia.rs\"]\nmod native_task_directory;\n\n#[cfg(all(\n    feature = \"worker-task-directory-candidate\",\n    worker_task_directory_aarch64_hia\n))]\n#[path = \"command_runtime_task_directory_aarch64_hia.rs\"]\nmod native_task_directory;\n",
+          "old": "#[cfg(all(feature = \"worker-task-directory-candidate\", worker_task_directory_hia))]\n#[path = \"command_runtime_task_directory_hia.rs\"]\nmod native_task_directory;\n"
+        }
+      ],
+      "prior": {
+        "bytes": 38894,
+        "sha256": "6df142741a6c157e6f5b1d727d7a04c234fc1d97f366a7c865a153f528f164d0"
+      },
+      "prior_path": "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs"
+    }
+  },
+  "parent": "196c6d24f0e1ff1520eb36b8b65d4f0fb9a37e6a",
+  "retained_functions": {
+    "hia/platform/worker_task_directory_aarch64_consumer_v1/ordinary_support.py": {
+      "constants": [
+        "FEATURE",
+        "PROFILE",
+        "RUST_COMMIT",
+        "ANYHOW_SHA",
+        "TEST_PREFIX",
+        "ADAPTER_TESTS",
+        "CONVERSION_TEST",
+        "CONVERSION_TESTS"
+      ],
+      "functions": [
+        "need",
+        "state",
+        "rust_observations",
+        "environment",
+        "artifact_identity",
+        "cargo_identity",
+        "anyhow_inputs",
+        "command_runner",
+        "compiler_inputs",
+        "retained_copy",
+        "profile_refusals"
+      ],
+      "prior_path": "hia/platform/worker_proc_children_aarch64_consumer_v1/qualify.py"
+    }
+  },
+  "retained_sources": {
+    ".github/workflows/hia-worker-proc-children-v1.yml": {
+      "bytes": 3896,
+      "sha256": "319af7e7b74459c07f4a6f19364529f4cb63e496becef13060936d8ce006a826"
+    },
+    "AGENTS.md": {
+      "bytes": 1416,
+      "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
+    },
+    "config/portability-inventory-v1.json": {
+      "bytes": 32224,
+      "sha256": "c26906589c569bcacb0c1a64c94d2a42bb069e2fc65296bf69c0dcacaf1238bb"
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "bytes": 2017038,
+      "sha256": "760de951dcac9bd6dc12a7aee8edfbf9ed08d3d3b005ac206be11b0d68133819"
+    },
+    "hia/components.json": {
+      "bytes": 1101952,
+      "sha256": "65c47ce849d9fada10aee343630ea9155b3e7dbc3cc8dda8071ec0fcb6236ab8"
+    },
+    "hia/platform/node_directory_names_v1/CONTRACT.md": {
+      "bytes": 1739,
+      "sha256": "604776f13df788bf4bbf79c2719731b5923b1e3e512eb3c1c0ebc110070d4e5b"
+    },
+    "hia/platform/node_directory_names_v1/linux_x64.S": {
+      "bytes": 10341,
+      "sha256": "a3bdea7b0dbfdcfc367952f1b41de19d4846b637d786fa9a33c5ad54fa246d62"
+    },
+    "hia/platform/node_directory_names_v1/step.hepta": {
+      "bytes": 47478,
+      "sha256": "3018cf12a716702f43ae4188c26f77666af1d4bd8e33c2274700b77ea924f67a"
+    },
+    "hia/platform/worker_proc_children_aarch64_consumer_v1/CONTRACT.md": {
+      "bytes": 4641,
+      "sha256": "53c1f8cd1a58c695631e8f735eac3af85c23c243cb7d6d4bbb049ecba867ae58"
+    },
+    "hia/platform/worker_proc_children_aarch64_consumer_v1/__init__.py": {
+      "bytes": 73,
+      "sha256": "30ea83ac7c0f79c9eee06b0d2a9adc9ee415e6940c0fb3add009aac0aa1053b1"
+    },
+    "hia/platform/worker_proc_children_aarch64_consumer_v1/publish.py": {
+      "bytes": 21440,
+      "sha256": "3fd4db4eba9e90c7c41c07a274c829b0cf656111a814e7273e3c09db13c56e27"
+    },
+    "hia/platform/worker_proc_children_aarch64_consumer_v1/qualify.py": {
+      "bytes": 37356,
+      "sha256": "2297fe312ad20cf9aea0377c1f0efae0f1818a174ce9f2e648e5f73fa7b13e1d"
+    },
+    "hia/platform/worker_proc_children_aarch64_v1/CONTRACT.md": {
+      "bytes": 2960,
+      "sha256": "3d43775f6dc81b9683e5c7057d181a94055ef343ed5cf761031920f69bc90b97"
+    },
+    "hia/platform/worker_proc_children_aarch64_v1/__init__.py": {
+      "bytes": 61,
+      "sha256": "9b0e9d1ec2a68916fc3e71525d929ab128dcca0d631c583ff3a60c1fb08db3be"
+    },
+    "hia/platform/worker_proc_children_aarch64_v1/abi_linux_aarch64.S": {
+      "bytes": 998,
+      "sha256": "014b807490b34bf080dd1cda8b1d6aa63f2a5491c9b0f644a7287cd817fb26b2"
+    },
+    "hia/platform/worker_proc_children_aarch64_v1/abi_probe.c": {
+      "bytes": 1883,
+      "sha256": "e7157780ad67747d637b0afd2d3fd6540d8791a587c9f1837c9176c38b2e684c"
+    },
+    "hia/platform/worker_proc_children_aarch64_v1/qualify.py": {
+      "bytes": 25472,
+      "sha256": "f176dc85de8b6247188359cf7fdfe503ee9e44f595bced57748318a457f82d52"
+    },
+    "hia/platform/worker_proc_children_aarch64_v1/static_build.py": {
+      "bytes": 18520,
+      "sha256": "69c9ba3ff8a4de92c3683b73a11cba6c561c2a655f45252917bb565fdc6fec38"
+    },
+    "hia/platform/worker_proc_children_callable_v1/CONTRACT.md": {
+      "bytes": 5594,
+      "sha256": "5825a48e7001c5f7350dca9ae80d8de0cc5e9ed134b00bd9d0edd3f98a8ed4bb"
+    },
+    "hia/platform/worker_proc_children_callable_v1/binding.rs": {
+      "bytes": 3671,
+      "sha256": "131d3784ce78cfe8e15f3413ff1b87f2cecbcf53133667fc93d6d080338f351d"
+    },
+    "hia/platform/worker_proc_children_callable_v1/static_build.py": {
+      "bytes": 15368,
+      "sha256": "c2ab6fd4b3ac0bc3854edc86de3f29efe3d79e084b72fe4652d64c38307d3d8c"
+    },
+    "hia/platform/worker_proc_children_callable_v1/worker_proc_children.h": {
+      "bytes": 649,
+      "sha256": "4efdaf88ced0db14c1e152cff32cef6f07dd83efff86dd4de4091d64709d29d0"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/CONTRACT.md": {
+      "bytes": 7851,
+      "sha256": "d42990918ada238a4dcbcc49951abbf179eb7f20f5fe7144f5ef09cbadf09d4e"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/binding.rs": {
+      "bytes": 3671,
+      "sha256": "131d3784ce78cfe8e15f3413ff1b87f2cecbcf53133667fc93d6d080338f351d"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/coexist.py": {
+      "bytes": 23175,
+      "sha256": "a5c31f36e2ecd07c15d550e321e8431d23384cec57bfc84a6a586a9b51317c96"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/publish.py": {
+      "bytes": 19165,
+      "sha256": "5c4e63fd2aa062723eb2686af4d4eb297798874b3ed7c999fa10ab93698c56bb"
+    },
+    "hia/platform/worker_proc_children_consumer_v1/qualify.py": {
+      "bytes": 36146,
+      "sha256": "1f00ddcb91b3d27cd66660348c67018bb5d374d47ad50cecb2194eebbce0261e"
+    },
+    "hia/platform/worker_process_aarch64_v1/elf_binding.py": {
+      "bytes": 14254,
+      "sha256": "9e7dc4e1150a50a722823d4ce2dee4bf0f4cb47e1a24a1eb1da9e7f3e0ad552e"
+    },
+    "hia/platform/worker_process_aarch64_v1/static_build.py": {
+      "bytes": 18071,
+      "sha256": "2b6fefaffeee00125bc9a3101341624805ee56b4b8bea2bbb80593db2f5f31ba"
+    },
+    "hia/platform/worker_task_directory_consumer_v1/CONTRACT.md": {
+      "bytes": 5274,
+      "sha256": "e80e7201441e3f4b57bce1bc8f896418f4c7a9ae2daaf5495546a0acc3f4a898"
+    },
+    "hia/platform/worker_task_directory_consumer_v1/__init__.py": {
+      "bytes": 79,
+      "sha256": "b6240e7151a5b0fdce6cdcefc86be5d6359e0664973a9a8ee6d9fcee373618d8"
+    },
+    "hia/platform/worker_task_directory_consumer_v1/coexist.py": {
+      "bytes": 6073,
+      "sha256": "b9e588d5c3cec1226996b466325e6ff949198ac4c13353994301fc04c7dc0489"
+    },
+    "hia/platform/worker_task_directory_consumer_v1/contract.py": {
+      "bytes": 14834,
+      "sha256": "711b07d4ea938558e00d71bebe14c9983845bd1c976608095c9298510dfb7c52"
+    },
+    "hia/platform/worker_task_directory_consumer_v1/directory.rs": {
+      "bytes": 9829,
+      "sha256": "aa9fa86cbf9f1fe8b5fc6e4cae9f146e04ca53200a1fe0e33176eb9c9f4dac1b"
+    },
+    "hia/platform/worker_task_directory_consumer_v1/fixtures/adapter_native.rs": {
+      "bytes": 5132,
+      "sha256": "02b1931882fbc8d2006d584e65b3dad1ea2be23ac716c8bfa12e259f04e317b9"
+    },
+    "hia/platform/worker_task_directory_consumer_v1/native_build.py": {
+      "bytes": 7043,
+      "sha256": "a82f23f1c902e81ef4015d096e332bdf7192b36f6c456173409e06929b25e2ad"
+    },
+    "hia/platform/worker_task_directory_consumer_v1/publish.py": {
+      "bytes": 4545,
+      "sha256": "9e4e57ab4280e36dea756e80be436d15aa61304bc5da19a277142945ad55c67e"
+    },
+    "hia/platform/worker_task_directory_consumer_v1/qualify.py": {
+      "bytes": 6378,
+      "sha256": "0ce4bc7b406d52f2337e7974b741a8d8a90ba8108d7534e4ef889aa50dbc5b17"
+    },
+    "hia/platform/worker_task_directory_consumer_v1/qualify_ordinary.py": {
+      "bytes": 15046,
+      "sha256": "5ed9b2476bb00fed09dbc0ee9af9be653a19c48fbf7376d801ab2f0cc3f9a212"
+    },
+    "hia/platform/worker_task_directory_consumer_v1/source-transition.json": {
+      "bytes": 16795,
+      "sha256": "a2820ce6b7d558b93ab106d36db58eeba7c2b75578a71d631691606679749b3a"
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/worker_agent/audit_metadata_normalize.hepta": {
+      "bytes": 10356,
+      "sha256": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9"
+    },
+    "hia/src/worker_agent/proc_children.hepta": {
+      "bytes": 25811,
+      "sha256": "012f78d32ffb208fde406f470386164661a1b12682a304185dc24148c35424e3"
+    },
+    "hia/src/worker_agent/proc_identity.hepta": {
+      "bytes": 9430,
+      "sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37"
+    },
+    "hia/tests/__init__.py": {
+      "bytes": 67,
+      "sha256": "ee993341b42b684a9bdfb9df86302b0c52c39b7350aed8d10270c9106a804c30"
+    },
+    "hia/tests/c_worker_proc_children_callable.c": {
+      "bytes": 7318,
+      "sha256": "7d7b666c4ca90329393e496abbb575032340567b33b9f6d4e29dbb5127dbe7e9"
+    },
+    "hia/tests/native_support.py": {
+      "bytes": 11826,
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+    },
+    "hia/tests/node_directory_names_native.rs": {
+      "bytes": 9402,
+      "sha256": "64704df2a4cf6f6dee8f5e4c4e06f8016866fcb03582314721e362d5771849a4"
+    },
+    "hia/tests/node_directory_names_step.c": {
+      "bytes": 9859,
+      "sha256": "681aa630c356259385cfe60b1c8240b4542c594c24e1dc56266902bd1a0c35e8"
+    },
+    "hia/tests/node_directory_names_transport.c": {
+      "bytes": 4293,
+      "sha256": "abad5598bda7d333c33b1db5b7304a57bf54ca440e515a88c9f9007cad58a02d"
+    },
+    "hia/tests/node_directory_names_wrapper.rs": {
+      "bytes": 4878,
+      "sha256": "8a2ed6e3cdced0534dc53a08dc8107d79e8964b9dfd67b1a9b1696598d93e32a"
+    },
+    "hia/tests/rust_worker_proc_children.rs": {
+      "bytes": 1813,
+      "sha256": "233d4677ff09278dbba3045b5f765a94d2a67ea9261bd2c9d4c85000078a8b39"
+    },
+    "hia/tests/rust_worker_proc_children_callable.rs": {
+      "bytes": 3208,
+      "sha256": "4f9089f8c6bcb56e4a778580f2253354fc2bcf45ee5f08c1c7a59e0a49641c35"
+    },
+    "hia/tests/test_worker_proc_children.py": {
+      "bytes": 19442,
+      "sha256": "7d4b98d8330848f49b5c8d4164266fcaaf838c28a140bca458e61dcef9698401"
+    },
+    "hia/tests/test_worker_proc_children_aarch64_consumer.py": {
+      "bytes": 17073,
+      "sha256": "691a18921ec7cb3ebaecaf6878da99e0400c9b40565c4306a5083b6a553c5884"
+    },
+    "hia/tests/test_worker_proc_children_callable.py": {
+      "bytes": 14977,
+      "sha256": "15f149806336158e5d36ee19da962100ecf87fc97a26327e07b3ebd764974ed3"
+    },
+    "hia/tests/test_worker_proc_children_coexist.py": {
+      "bytes": 18978,
+      "sha256": "697cf41e4d932009839abd154b42799014003cbe1e92d147f456f03d21eb8514"
+    },
+    "hia/tests/test_worker_proc_children_consumer.py": {
+      "bytes": 21431,
+      "sha256": "f50d1912524c930b01678035c75062c1424c7c9850dda16d873f53542a174282"
+    },
+    "hia/tests/test_worker_proc_identity.py": {
+      "bytes": 12015,
+      "sha256": "5456f24e78e10c5ad2cb7de2d7ea5073fd0ac77bff52d70c165cb71683c1a9a0"
+    },
+    "hia/tests/test_worker_task_directory_consumer.py": {
+      "bytes": 13033,
+      "sha256": "fad0e6a874569d17fbbfb59db9c7cf8c376606985112f3121d9a94c35e0d6102"
+    },
+    "hia/toolchain-targets.lock.json": {
+      "bytes": 734,
+      "sha256": "91b00bb6616220fcdc8697f3e46a937c678d7d22f4122e627645fa3a34e12951"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/direct_target.py": {
+      "bytes": 12500,
+      "sha256": "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "scripts/project-preflight.sh": {
+      "bytes": 242,
+      "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2366,
+      "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_names.rs": {
+      "bytes": 9821,
+      "sha256": "06708a4110be096add18f5f190d8de44427e861c88e532f26123c750c6987714"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 2636,
+      "sha256": "e17a9229562d44d340693f95ec444ba727569e766ad3c2ef8e6915088cd01ee2"
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_proc_children.rs": {
+      "bytes": 9695,
+      "sha256": "626bca500dea48e32960045cb72191b5a17b3a614208f4dabffadda923eb9fc5"
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_proc_children_aarch64.rs": {
+      "bytes": 11561,
+      "sha256": "1095df0dd63a36a0b7e8051f45311e9d0c93cd747ac07767450ec9ee7aed54e5"
+    },
+    "trillionnium/crates/trnm-worker-agent/build_worker_task_directory.rs": {
+      "bytes": 16084,
+      "sha256": "6b7e23d018095cb5ff66e4b9b481f051f8ffbe73836f48a5231a33758336a3cc"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_hia.rs": {
+      "bytes": 4173,
+      "sha256": "0a037ad2a4e08235547c177e44a133318efa3c8dc16947a2974c503b63e4ad80"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_children_tests.rs": {
+      "bytes": 18999,
+      "sha256": "add985c8d8f886706e02550123c2cd327cda881b152b260da87fb4da84ae7045"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_hia.rs": {
+      "bytes": 3154,
+      "sha256": "150b7d6f85acf72eb75529e9494c02abd168cd17e665257dbfab205fc8694d26"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_proc_identity_tests.rs": {
+      "bytes": 10979,
+      "sha256": "0316f8920ac510bc16db3ec312f26eaae2b09750edd27485b237e9a6ddc19023"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_task_directory_hia.rs": {
+      "bytes": 1908,
+      "sha256": "a699187f5dd0fbffbef92bb9db5b231e7bb1ab5b57a8f03d638af84b39a8b33e"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_task_directory_tests.rs": {
+      "bytes": 1331,
+      "sha256": "90497acdc3f67956082129103666274759b697a5db1d954d55fb5ee2a1fe4472"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+      "bytes": 80037,
+      "sha256": "1b0a416638d9858a7f2f92bee67fbd595c68bcfa0a495b1af838c9db9c14e18d"
+    }
+  },
+  "schema": "trnm.worker-task-directory.aarch64-finite-current-source.v1",
+  "tree": "33a22a002571b5fe72554c18e383d6ae03aabcf0"
+}
