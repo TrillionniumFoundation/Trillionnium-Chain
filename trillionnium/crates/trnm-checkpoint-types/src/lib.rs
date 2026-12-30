@@ -3,6 +3,8 @@
 //! Version 2 is a fresh namespace; legacy databases are not upgraded in place.
 mod record;
 pub use record::*;
+mod cell_adoption_floor_v1;
+pub use cell_adoption_floor_v1::*;
 
 macro_rules! hash_type {
     ($name:ident) => {

@@ -12,7 +12,7 @@ use std::{
     error::Error,
     fmt,
     fs::{self, File, OpenOptions},
-    io::{self, Read, Write},
+    io::{self, Read, Seek, Write},
     os::unix::{
         fs::{FileTypeExt, MetadataExt, OpenOptionsExt, PermissionsExt},
         net::{UnixListener, UnixStream},
@@ -29,6 +29,9 @@ use trnm_checkpoint_types::{
     EXTERNAL_CHECKPOINT_RECORD_BYTES_V2,
 };
 
+pub mod cell_adoption_floor_v1;
+mod engine_profile_v1;
+use engine_profile_v1::{CheckpointProfile, CheckpointValue, OwnerJournalPin, OwnerRecord};
 mod frame_read_v2;
 mod journal_checkpoint_v1;
 mod live_journal_v2;
@@ -141,7 +144,7 @@ struct LogRecordV2 {
 enum AuthorityOpenModeV2 {
     StructuralOnly,
     RegisterNew,
-    ExistingPinned(ExternalJournalCheckpointV1),
+    ExistingPinned(OwnerJournalPin),
 }
 
 #[derive(Clone, Copy)]
@@ -219,7 +222,8 @@ pub struct ExternalCheckpointAuthorityV2 {
     _lock: File,
     lock_identity: CheckpointPathIdentityV2,
     anchor_identity: Option<CheckpointPathIdentityV2>,
-    current: BTreeMap<[u8; 32], ExternalCheckpointV2>,
+    current: BTreeMap<[u8; 32], CheckpointValue>,
+    profile: CheckpointProfile,
     head_hash: [u8; 32],
     record_count: u64,
     poisoned: bool,
@@ -262,7 +266,7 @@ impl ExternalCheckpointAuthorityV2 {
     ) -> Result<Self, ExternalCheckpointAuthorityErrorV2> {
         Self::open_selected_v2(
             log_path.as_ref(),
-            AuthorityOpenModeV2::ExistingPinned(expected),
+            AuthorityOpenModeV2::ExistingPinned(expected.into()),
         )
     }
 
@@ -270,6 +274,17 @@ impl ExternalCheckpointAuthorityV2 {
         log_path: &Path,
         mode: AuthorityOpenModeV2,
     ) -> Result<Self, ExternalCheckpointAuthorityErrorV2> {
+        Self::open_profile(log_path, mode, CheckpointProfile::NodeV2)
+    }
+
+    fn open_profile(
+        log_path: &Path,
+        mode: AuthorityOpenModeV2,
+        profile: CheckpointProfile,
+    ) -> Result<Self, ExternalCheckpointAuthorityErrorV2> {
+        if matches!(mode, AuthorityOpenModeV2::StructuralOnly) {
+            profile.require_node()?;
+        }
         let (directory, log_path) = private_path_v2(log_path)?;
         let directory_path = log_path
             .parent()
@@ -279,8 +294,9 @@ impl ExternalCheckpointAuthorityV2 {
             .to_path_buf();
         let directory_identity = checkpoint_path_identity_from_file_v2(&directory)?;
         verify_checkpoint_path_identity_v2(&directory_path, directory_identity, true)?;
-        let lock_path = sidecar_path_v2(&log_path, "lock-v2")?;
-        let anchor_path = sidecar_path_v2(&log_path, "head-v2")?;
+        let (lock_suffix, head_suffix) = profile.suffixes();
+        let lock_path = sidecar_path_v2(&log_path, lock_suffix)?;
+        let anchor_path = sidecar_path_v2(&log_path, head_suffix)?;
         if matches!(mode, AuthorityOpenModeV2::RegisterNew) {
             for path in [&log_path, &lock_path, &anchor_path] {
                 match fs::symlink_metadata(path) {
@@ -320,7 +336,7 @@ impl ExternalCheckpointAuthorityV2 {
                 source,
             })?;
 
-        let log = OpenOptions::new()
+        let mut log = OpenOptions::new()
             .read(true)
             .create(matches!(mode, AuthorityOpenModeV2::StructuralOnly))
             .create_new(matches!(mode, AuthorityOpenModeV2::RegisterNew))
@@ -335,6 +351,15 @@ impl ExternalCheckpointAuthorityV2 {
         validate_private_file_v2(&log, "checkpoint journal")?;
         let log_identity = checkpoint_path_identity_from_file_v2(&log)?;
         verify_checkpoint_path_identity_v2(&log_path, log_identity, false)?;
+        if matches!(mode, AuthorityOpenModeV2::RegisterNew) && profile.prefix_len() != 0 {
+            log.write_all(&profile.prefix())
+                .and_then(|()| log.sync_all())
+                .and_then(|()| directory.sync_all())
+                .map_err(|source| ExternalCheckpointAuthorityErrorV2::Io {
+                    stage: "persist explicitly enrolled checkpoint namespace",
+                    source,
+                })?;
+        }
         let mut authority = Self {
             log_path,
             anchor_path,
@@ -348,7 +373,8 @@ impl ExternalCheckpointAuthorityV2 {
             lock_identity,
             anchor_identity: None,
             current: BTreeMap::new(),
-            head_hash: [0; 32],
+            profile,
+            head_hash: profile.initial_hash(),
             record_count: 0,
             poisoned: false,
             admission: if matches!(mode, AuthorityOpenModeV2::StructuralOnly) {
@@ -358,12 +384,7 @@ impl ExternalCheckpointAuthorityV2 {
             },
         };
         let expected_length = if let AuthorityOpenModeV2::ExistingPinned(expected) = mode {
-            let length = expected
-                .record_count()
-                .checked_mul(LOG_RECORD_BYTES_V2 as u64)
-                .ok_or(ExternalCheckpointAuthorityErrorV2::InvalidConfig(
-                    "external journal checkpoint length overflow",
-                ))?;
+            let length = profile.length(expected.count)?;
             let actual_length = authority
                 .log
                 .metadata()
@@ -383,11 +404,7 @@ impl ExternalCheckpointAuthorityV2 {
         };
         authority.replay_log_v2(expected_length)?;
         if let AuthorityOpenModeV2::ExistingPinned(expected) = mode {
-            let actual = ExternalJournalCheckpointV1::from_verified_journal(
-                authority.record_count,
-                authority.head_hash,
-            );
-            if actual != expected {
+            if authority.record_count != expected.count || authority.head_hash != expected.root {
                 return Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(
                     "external journal checkpoint mismatch",
                 ));
@@ -422,16 +439,24 @@ impl ExternalCheckpointAuthorityV2 {
     pub fn journal_checkpoint_v1(
         &self,
     ) -> Result<ExternalJournalCheckpointV1, ExternalCheckpointAuthorityErrorV2> {
+        self.profile.require_node()?;
+        let pin = self.journal_pin_checked()?;
+        Ok(ExternalJournalCheckpointV1::from_verified_journal(
+            pin.count, pin.root,
+        ))
+    }
+
+    fn journal_pin_checked(&self) -> Result<OwnerJournalPin, ExternalCheckpointAuthorityErrorV2> {
         self.require_recovery_admission_v1()?;
         if self.poisoned {
             return Err(ExternalCheckpointAuthorityErrorV2::Unavailable);
         }
         self.revalidate_bound_endpoints_v2()?;
         self.validate_live_journal_v2()?;
-        Ok(ExternalJournalCheckpointV1::from_verified_journal(
-            self.record_count,
-            self.head_hash,
-        ))
+        Ok(OwnerJournalPin {
+            count: self.record_count,
+            root: self.head_hash,
+        })
     }
 
     fn require_recovery_admission_v1(&self) -> Result<(), ExternalCheckpointAuthorityErrorV2> {
@@ -481,18 +506,24 @@ impl ExternalCheckpointAuthorityV2 {
         &self,
         scope: [u8; 32],
     ) -> Result<Option<ExternalCheckpointV2>, ExternalCheckpointAuthorityErrorV2> {
+        self.profile.require_node()?;
+        self.load_value_checked(scope)?
+            .map(CheckpointValue::node)
+            .transpose()
+    }
+
+    fn load_value_checked(
+        &self,
+        scope: [u8; 32],
+    ) -> Result<Option<CheckpointValue>, ExternalCheckpointAuthorityErrorV2> {
         self.require_recovery_admission_v1()?;
         if self.poisoned {
             return Err(ExternalCheckpointAuthorityErrorV2::Unavailable);
         }
         self.revalidate_bound_endpoints_v2()?;
         self.validate_live_journal_v2()?;
-        if scope == [0; 32] {
-            return Err(ExternalCheckpointAuthorityErrorV2::InvalidConfig(
-                "zero scope",
-            ));
-        }
-        let value = self.current.get(&scope).copied();
+        self.profile.require_scope(scope)?;
+        let value = self.current.get(&scope).cloned();
         self.revalidate_bound_endpoints_v2()?;
         Ok(value)
     }
@@ -502,6 +533,18 @@ impl ExternalCheckpointAuthorityV2 {
         expected: Option<ExternalCheckpointV2>,
         target: ExternalCheckpointV2,
     ) -> Result<(), ExternalCheckpointAuthorityErrorV2> {
+        self.profile.require_node()?;
+        self.compare_value_checked(
+            expected.map(|value| CheckpointValue::Node(Box::new(value))),
+            CheckpointValue::Node(Box::new(target)),
+        )
+    }
+
+    fn compare_value_checked(
+        &mut self,
+        expected: Option<CheckpointValue>,
+        target: CheckpointValue,
+    ) -> Result<(), ExternalCheckpointAuthorityErrorV2> {
         self.require_recovery_admission_v1()?;
         if self.poisoned {
             return Err(ExternalCheckpointAuthorityErrorV2::Unavailable);
@@ -509,34 +552,33 @@ impl ExternalCheckpointAuthorityV2 {
         self.revalidate_bound_endpoints_v2()?;
         self.validate_live_journal_v2()?;
         let scope = target.scope();
-        if scope == [0; 32] || target.encode_canonical().iter().all(|byte| *byte == 0) {
-            return Err(ExternalCheckpointAuthorityErrorV2::InvalidConfig(
-                "target is not a canonical checkpoint",
-            ));
-        }
-        if expected.is_some_and(|value| value.scope() != scope) {
+        self.profile.require_scope(scope)?;
+        if expected
+            .as_ref()
+            .is_some_and(|value| value.scope() != scope)
+            || !self.profile.validate_shape(expected.as_ref(), &target)
+        {
             return Err(ExternalCheckpointAuthorityErrorV2::CompareFailed);
         }
-        if !valid_successor_shape_v2(expected.as_ref(), &target) {
-            return Err(ExternalCheckpointAuthorityErrorV2::CompareFailed);
-        }
-        if self.current.get(&scope).copied() != expected {
+        if self.current.get(&scope) != expected.as_ref() {
             return Err(ExternalCheckpointAuthorityErrorV2::CompareFailed);
         }
         let sequence = self.record_count.checked_add(1).ok_or(
             ExternalCheckpointAuthorityErrorV2::InvalidLog("record count exhausted"),
         )?;
-        let previous_hash = self.head_hash;
-        let record_hash = digest_record_v2(sequence, scope, expected, target, previous_hash);
-        let record = LogRecordV2 {
+        self.profile.length(sequence)?;
+        let mut record = OwnerRecord {
             sequence,
             scope,
             expected,
-            target,
-            previous_hash,
-            record_hash,
+            target: target.clone(),
+            previous_hash: self.head_hash,
+            record_hash: [0; 32],
         };
-        if let Err(source) = self.log.write_all(&encode_log_record_v2(record)) {
+        let record_hash = self.profile.digest_record(&record)?;
+        record.record_hash = record_hash;
+        let encoded = self.profile.encode_record(&record)?;
+        if let Err(source) = self.log.write_all(&encoded) {
             self.poisoned = true;
             return Err(ExternalCheckpointAuthorityErrorV2::Io {
                 stage: "append checkpoint record",
@@ -662,6 +704,15 @@ impl ExternalCheckpointAuthorityV2 {
                     stage: "clone checkpoint journal",
                     source,
                 })?;
+        // A freshly enrolled profile has already appended its namespace header.
+        // The clone shares the file cursor; explicitly start cold replay at byte
+        // zero. The writer remains O_APPEND and cannot overwrite earlier bytes.
+        reader
+            .rewind()
+            .map_err(|source| ExternalCheckpointAuthorityErrorV2::Io {
+                stage: "rewind checkpoint journal for complete replay",
+                source,
+            })?;
         let mut bytes = Vec::new();
         let read_result = if let Some(expected_length) = expected_length {
             let limit = expected_length.checked_add(1).ok_or(
@@ -670,6 +721,11 @@ impl ExternalCheckpointAuthorityV2 {
                 ),
             )?;
             reader.take(limit).read_to_end(&mut bytes)
+        } else if matches!(self.profile, CheckpointProfile::Adoption(_)) {
+            let limit = self
+                .profile
+                .length(trnm_checkpoint_types::CELL_ADOPTION_FLOOR_MAX_REVISION_V1 + 1)?;
+            reader.take(limit + 1).read_to_end(&mut bytes)
         } else {
             reader.read_to_end(&mut bytes)
         };
@@ -682,26 +738,29 @@ impl ExternalCheckpointAuthorityV2 {
                 "external journal checkpoint mismatch",
             ));
         }
-        if bytes.len() % LOG_RECORD_BYTES_V2 != 0 {
+        let prefix = self.profile.prefix();
+        if !bytes.starts_with(&prefix) {
+            return Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(
+                "checkpoint namespace header",
+            ));
+        }
+        let records = &bytes[prefix.len()..];
+        if records.len() % self.profile.record_bytes() != 0 {
             return Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(
                 "trailing partial checkpoint record",
             ));
         }
-        for chunk in bytes.chunks_exact(LOG_RECORD_BYTES_V2) {
-            let record = decode_log_record_v2(chunk)?;
+        for chunk in records.chunks_exact(self.profile.record_bytes()) {
+            let record = self.profile.decode_record(chunk)?;
+            self.profile.length(record.sequence)?;
             if record.sequence != self.record_count.saturating_add(1)
                 || record.previous_hash != self.head_hash
-                || record.record_hash
-                    != digest_record_v2(
-                        record.sequence,
-                        record.scope,
-                        record.expected,
-                        record.target,
-                        record.previous_hash,
-                    )
-                || !valid_successor_shape_v2(record.expected.as_ref(), &record.target)
+                || record.record_hash != self.profile.digest_record(&record)?
+                || !self
+                    .profile
+                    .validate_shape(record.expected.as_ref(), &record.target)
                 || record.target.scope() != record.scope
-                || self.current.get(&record.scope).copied() != record.expected
+                || self.current.get(&record.scope) != record.expected.as_ref()
             {
                 return Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(
                     "checkpoint CAS replay mismatch",
@@ -723,7 +782,7 @@ impl ExternalCheckpointAuthorityV2 {
             Ok(_) => {
                 let (bytes, identity) = read_anchor_v2(&self.anchor_path)?;
                 self.anchor_identity = Some(identity);
-                let (count, head) = decode_anchor_v2(&bytes)?;
+                let (count, head) = self.profile.decode_anchor(&bytes)?;
                 if count > self.record_count {
                     return Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(
                         "durable head is ahead of journal",
@@ -781,7 +840,9 @@ impl ExternalCheckpointAuthorityV2 {
             process::id(),
             self.record_count
         ));
-        let bytes = encode_anchor_v2(self.record_count, self.head_hash);
+        let bytes = self
+            .profile
+            .encode_anchor(self.record_count, self.head_hash);
         let result = (|| -> Result<(), ExternalCheckpointAuthorityErrorV2> {
             let mut file = OpenOptions::new()
                 .write(true)
@@ -855,6 +916,9 @@ impl ExternalCheckpointAuthorityV2 {
         // Reading an admitted peer may block; fence listener replacement again
         // before a complete request can read or advance the journal.
         socket_owner.revalidate()?;
+        if let CheckpointProfile::Adoption(namespace) = self.profile {
+            return cell_adoption_floor_v1::handle_connection(self, stream, &frame, namespace);
+        }
         if frame == journal_checkpoint_v1::REQUEST_V1 {
             let checkpoint = self.journal_checkpoint_v1()?;
             return write_frame_v2(

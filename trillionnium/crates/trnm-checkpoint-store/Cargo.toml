@@ -10,6 +10,10 @@ publish = false
 name = "trnm-external-node-checkpoint-v2"
 path = "src/main.rs"
 
+[[bin]]
+name = "trnm-cell-adoption-floor-v1"
+path = "src/bin/trnm-cell-adoption-floor-v1.rs"
+
 [package.metadata.trnm]
 append_only_hash_chain = true
 cross_process_cas = true

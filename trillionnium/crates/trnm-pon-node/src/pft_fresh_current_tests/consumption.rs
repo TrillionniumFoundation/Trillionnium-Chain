@@ -190,7 +190,7 @@ fn readout(
 ) -> r::PftSelectedReadoutV1 {
     let current = f.owner.snapshot().unwrap();
     r::predict_selected_pft(
-        use_owner(f, &current, &exec()),
+        use_selected_owner(f, &current, &exec()),
         &candidate(),
         packet,
         expected,
@@ -625,7 +625,7 @@ fn later_adoption_does_not_relabel_historical_task_version_or_grant_another_use(
         f.version.commitment().to_vec()
     );
     assert!(r::predict_selected_pft(
-        use_owner(&mut f, &original, &exec()),
+        use_selected_owner(&mut f, &original, &exec()),
         &candidate(),
         &features("first"),
         &expectation("first"),
@@ -642,7 +642,7 @@ fn refused_original_live_execution_cannot_create_a_consumption_receipt() {
     let store = m12.open();
     let before = store.fresh_readback().unwrap();
     assert!(r::predict_selected_pft(
-        use_owner(&mut f, &current, &exec()),
+        use_selected_owner(&mut f, &current, &exec()),
         &candidate(),
         &features("first"),
         &expectation("first"),

@@ -98,6 +98,30 @@ The separate `ledger-init`, `ledger-advance` and `ledger-resolve` commands retai
 their existing source-or-target reconciliation scope. Those supplied per-operation
 checkpoints do not replace the independent full-journal recovery pin.
 
+## TAS1 Cell adoption floor profile
+
+The separately provisioned `CellAdoptionFloorAuthorityV1` is a typed facade
+over the same persistence, identity and lease engine. It retains exact TAS1
+Cell snapshots through fresh `TRNMCAF1`/`TRNMCAJ1` formats and
+`CF1R`/`CF1S` transport. It never fills whole-node V2 fields with invented
+roots. Its namespace binds a configured scope and the complete immutable
+TCA1 policy, even before the first floor is enrolled.
+
+`trnm-cell-adoption-floor-v1` provides explicit `register-new`, `reopen`
+and `journal-checkpoint` commands. Cold restart requires its distinct
+180-byte `TRNMCFX1` full-journal pin. Registration and missing recovery
+remain separate operations; no profile silently bootstraps after data loss.
+
+The actual Node selected-PFT paths require a concrete floor binding and compare
+the full retained TAS1 at entry and before returning numerical output. TCA1
+commits first; an exact original-ID receipt reconciles the external CAS before
+dependent use. The existing task, resource and FinalUse owners remain
+independent. A CAS acknowledgement does not automatically retain the newest
+full-journal pin in a second fault domain.
+
+See [the implemented scope, protocol and refusal rules](../../../docs/development/specs/pon/CELL_ADOPTION_EXTERNAL_FLOOR_V1.md).
+This is candidate composition, not production custody or consensus activation.
+
 ## Verification
 
 ```bash

@@ -1,5 +1,7 @@
 // Independent authored current fixture diagnostic. No original historical data.
 mod consumption;
+pub(crate) mod external_floor;
+use crate::cell_adoption_floor_v1::PftAdoptionUseV1;
 use crate::{
     pft_native_loader_v1 as l, pft_readout_f64_v1 as c, pft_selected_inspection_v1 as i,
     pft_selected_readout_v1 as r,
@@ -141,6 +143,7 @@ struct F {
     policy: CellAdoptionPolicyV1,
     owner: CellAdoptionOwnerV1,
     version: CellVersionManifestV1,
+    floor: external_floor::TestFloor,
 }
 fn setup(name: &str) -> F {
     let tmp = tempfile::tempdir().unwrap();
@@ -160,17 +163,21 @@ fn setup(name: &str) -> F {
     owner
         .observe_candidate(&v, None, CellCandidateEvidenceV1::default())
         .unwrap();
+    let floor = external_floor::TestFloor::new(&policy);
+    floor.binding.enroll_initial(&mut owner).unwrap();
     F {
         _temp: tmp,
         path,
         policy,
         owner,
         version: v,
+        floor,
     }
 }
 fn select(f: &mut F) -> CellAdoptionSnapshotV1 {
     let before = f.owner.snapshot().unwrap();
-    f.owner
+    let after = f
+        .owner
         .decide(
             [111; 32],
             &before,
@@ -180,7 +187,12 @@ fn select(f: &mut F) -> CellAdoptionSnapshotV1 {
         )
         .unwrap()
         .after()
-        .clone()
+        .clone();
+    f.floor
+        .binding
+        .reconcile_committed(&mut f.owner, [111; 32])
+        .unwrap();
+    after
 }
 fn use_owner<'a>(
     f: &'a mut F,
@@ -191,6 +203,20 @@ fn use_owner<'a>(
         owner: &mut f.owner,
         snapshot: snap,
         execution: exec,
+    }
+}
+fn use_selected_owner<'a>(
+    f: &'a mut F,
+    snap: &'a CellAdoptionSnapshotV1,
+    execution: &'a CellExecutionBoundaryV1,
+) -> PftAdoptionUseV1<'a> {
+    PftAdoptionUseV1 {
+        selection: CellAdoptionUseV1 {
+            owner: &mut f.owner,
+            snapshot: snap,
+            execution,
+        },
+        recovery: &f.floor.binding,
     }
 }
 #[test]
@@ -241,7 +267,7 @@ fn actual_owner_readout_cold_reopen_and_selection_metadata() {
     let ex = exec();
     assert!(matches!(
         r::predict_selected_pft(
-            use_owner(&mut f, &before, &ex),
+            use_selected_owner(&mut f, &before, &ex),
             b"{",
             b"{",
             &expectation("first"),
@@ -251,7 +277,7 @@ fn actual_owner_readout_cold_reopen_and_selection_metadata() {
     ));
     let selected = select(&mut f);
     let actual = r::predict_selected_pft(
-        use_owner(&mut f, &selected, &ex),
+        use_selected_owner(&mut f, &selected, &ex),
         &candidate(),
         &features("first"),
         &expectation("first"),
@@ -268,7 +294,7 @@ fn actual_owner_readout_cold_reopen_and_selection_metadata() {
     drop(f.owner);
     f.owner = CellAdoptionOwnerV1::open(&f.path, &f.policy, &selected).unwrap();
     let cold = r::predict_selected_pft(
-        use_owner(&mut f, &selected, &ex),
+        use_selected_owner(&mut f, &selected, &ex),
         &candidate(),
         &features("second"),
         &expectation("second"),
@@ -287,7 +313,7 @@ fn actual_owner_live_fence_refusals_and_resident_cache_clear() {
     for tag in ["first", "second"] {
         let p = resident
             .predict_selected(
-                use_owner(&mut f, &selected, &ex),
+                use_selected_owner(&mut f, &selected, &ex),
                 &candidate(),
                 &features(tag),
                 &expectation(tag),
@@ -299,7 +325,7 @@ fn actual_owner_live_fence_refusals_and_resident_cache_clear() {
     }
     assert!(matches!(
         resident.predict_selected(
-            use_owner(&mut f, &selected, &ex),
+            use_selected_owner(&mut f, &selected, &ex),
             &candidate(),
             &features("first"),
             &expectation("first"),
@@ -314,7 +340,7 @@ fn actual_owner_live_fence_refusals_and_resident_cache_clear() {
     changed.network = [191; 32];
     assert!(matches!(
         resident.predict_selected(
-            use_owner(&mut f, &selected, &changed),
+            use_selected_owner(&mut f, &selected, &changed),
             b"{",
             b"{",
             &expectation("first"),
@@ -327,7 +353,7 @@ fn actual_owner_live_fence_refusals_and_resident_cache_clear() {
     bad.model.contract_sha256 = [199; 32];
     assert!(matches!(
         resident.predict_selected(
-            use_owner(&mut f, &selected, &ex),
+            use_selected_owner(&mut f, &selected, &ex),
             &candidate(),
             &features("first"),
             &bad,
@@ -339,7 +365,7 @@ fn actual_owner_live_fence_refusals_and_resident_cache_clear() {
     let mut small = r::PftResidentSelectedReadoutV1::new(16).unwrap();
     assert!(matches!(
         small.predict_selected(
-            use_owner(&mut f, &selected, &ex),
+            use_selected_owner(&mut f, &selected, &ex),
             &candidate(),
             &features("first"),
             &expectation("first"),
@@ -377,9 +403,13 @@ fn actual_owner_successor_stale_fence_and_rebind() {
         .unwrap()
         .after()
         .clone();
+    f.floor
+        .binding
+        .reconcile_committed(&mut f.owner, [112; 32])
+        .unwrap();
     assert!(matches!(
         r::predict_selected_pft(
-            use_owner(&mut f, &before, &ex),
+            use_selected_owner(&mut f, &before, &ex),
             b"{",
             b"{",
             &expectation("first"),
@@ -388,7 +418,7 @@ fn actual_owner_successor_stale_fence_and_rebind() {
         Err(r::PftSelectedReadoutErrorV1::Owner(_))
     ));
     let p = r::predict_selected_pft(
-        use_owner(&mut f, &after, &ex),
+        use_selected_owner(&mut f, &after, &ex),
         &candidate(),
         &features("first"),
         &expectation("first"),
@@ -411,7 +441,7 @@ fn actual_owner_inspection_is_distinct_from_readout() {
     assert_eq!(observed.model_descriptor(), &expectation("first").model);
     assert!(matches!(
         r::predict_selected_pft(
-            use_owner(&mut f, &selected, &ex),
+            use_selected_owner(&mut f, &selected, &ex),
             &candidate(),
             &features("first"),
             &expectation("first"),
@@ -446,7 +476,7 @@ fn actual_writer_fence_spans_arithmetic_and_stale_owner_refuses_before_guard() {
     let ex = exec();
     let mut checks = 0;
     let output = r::predict_selected_pft(
-        use_owner(&mut f, &selected, &ex),
+        use_selected_owner(&mut f, &selected, &ex),
         &candidate(),
         &features("first"),
         &expectation("first"),
@@ -479,9 +509,13 @@ fn actual_writer_fence_spans_arithmetic_and_stale_owner_refuses_before_guard() {
         .unwrap()
         .after()
         .clone();
+    f.floor
+        .binding
+        .reconcile_committed(&mut f.owner, [112; 32])
+        .unwrap();
     assert!(matches!(
         r::predict_selected_pft(
-            use_owner(&mut f, &selected, &ex),
+            use_selected_owner(&mut f, &selected, &ex),
             b"{",
             b"{",
             &expectation("first"),
@@ -509,7 +543,7 @@ fn actual_mid_and_final_arithmetic_refusal_releases_writer_fence() {
         let mut checks = 0;
         assert!(matches!(
             r::predict_selected_pft(
-                use_owner(&mut f, &selected, &ex),
+                use_selected_owner(&mut f, &selected, &ex),
                 &candidate(),
                 &features("first"),
                 &expectation("first"),
@@ -543,10 +577,10 @@ fn actual_resident_cache_refuses_every_guard_and_descriptor_mutation() {
     let selected = select(&mut f);
     let ex = exec();
     let mut cache = r::PftResidentSelectedReadoutV1::new(32).unwrap();
-    for refusal in 1..=10 {
+    for refusal in 1..=11 {
         cache
             .predict_selected(
-                use_owner(&mut f, &selected, &ex),
+                use_selected_owner(&mut f, &selected, &ex),
                 &candidate(),
                 &features("first"),
                 &expectation("first"),
@@ -556,7 +590,7 @@ fn actual_resident_cache_refuses_every_guard_and_descriptor_mutation() {
         let mut checks = 0;
         assert!(matches!(
             cache.predict_selected(
-                use_owner(&mut f, &selected, &ex),
+                use_selected_owner(&mut f, &selected, &ex),
                 &candidate(),
                 &features("first"),
                 &expectation("first"),
@@ -576,7 +610,7 @@ fn actual_resident_cache_refuses_every_guard_and_descriptor_mutation() {
     for index in 0..32 {
         cache
             .predict_selected(
-                use_owner(&mut f, &selected, &ex),
+                use_selected_owner(&mut f, &selected, &ex),
                 &candidate(),
                 &features("first"),
                 &expectation("first"),
@@ -621,7 +655,7 @@ fn actual_resident_cache_refuses_every_guard_and_descriptor_mutation() {
         assert!(
             cache
                 .predict_selected(
-                    use_owner(&mut f, &selected, &ex),
+                    use_selected_owner(&mut f, &selected, &ex),
                     &candidate(),
                     &features("first"),
                     &pins,
@@ -652,7 +686,7 @@ fn actual_resident_concurrent_switch_distinct_payload_and_rollback() {
     let mut resident = r::PftResidentSelectedReadoutV1::new(32).unwrap();
     let initial = resident
         .predict_selected(
-            use_owner(&mut f, &selected, &ex),
+            use_selected_owner(&mut f, &selected, &ex),
             &candidate(),
             &features("first"),
             &expectation("first"),
@@ -728,7 +762,7 @@ fn actual_resident_concurrent_switch_distinct_payload_and_rollback() {
     let mut checks = 0;
     resident
         .predict_selected(
-            use_owner(&mut f, &selected, &ex),
+            use_selected_owner(&mut f, &selected, &ex),
             &candidate(),
             &features("first"),
             &expectation("first"),
@@ -747,7 +781,7 @@ fn actual_resident_concurrent_switch_distinct_payload_and_rollback() {
             },
         )
         .unwrap();
-    assert_eq!(checks, 10);
+    assert_eq!(checks, 11);
     let after = other
         .decide(
             [112; 32],
@@ -759,9 +793,13 @@ fn actual_resident_concurrent_switch_distinct_payload_and_rollback() {
         .unwrap()
         .after()
         .clone();
+    f.floor
+        .binding
+        .reconcile_committed(&mut f.owner, [112; 32])
+        .unwrap();
     assert!(matches!(
         resident.predict_selected(
-            use_owner(&mut f, &selected, &ex),
+            use_selected_owner(&mut f, &selected, &ex),
             &candidate(),
             &features("first"),
             &expectation("first"),
@@ -772,7 +810,7 @@ fn actual_resident_concurrent_switch_distinct_payload_and_rollback() {
     assert_eq!(resident.retained_weight_bytes(), 0);
     let next = resident
         .predict_selected(
-            use_owner(&mut f, &after, &ex),
+            use_selected_owner(&mut f, &after, &ex),
             &changed,
             &features("first"),
             &pins,
@@ -794,9 +832,13 @@ fn actual_resident_concurrent_switch_distinct_payload_and_rollback() {
         .unwrap()
         .after()
         .clone();
+    f.floor
+        .binding
+        .reconcile_committed(&mut f.owner, [113; 32])
+        .unwrap();
     let result = resident
         .predict_selected(
-            use_owner(&mut f, &restored, &ex),
+            use_selected_owner(&mut f, &restored, &ex),
             &candidate(),
             &features("first"),
             &expectation("first"),
@@ -921,6 +963,10 @@ fn actual_inspection_owner_checks_empty_stale_and_changed_execution_before_parse
         .unwrap()
         .after()
         .clone();
+    f.floor
+        .binding
+        .reconcile_committed(&mut f.owner, [112; 32])
+        .unwrap();
     assert!(matches!(
         i::inspect_selected_pft(use_owner(&mut f, &before, &execution), b"{"),
         Err(Error::Owner(_))
@@ -999,6 +1045,10 @@ fn actual_inspection_owner_refuses_selected_repinned_non_numeric_weight() {
         .unwrap()
         .after()
         .clone();
+    f.floor
+        .binding
+        .reconcile_committed(&mut f.owner, [112; 32])
+        .unwrap();
     assert!(matches!(
         i::inspect_selected_pft(use_owner(&mut f, &after, &execution), &bytes),
         Err(Error::Binding(Binding::Candidate(
@@ -1016,7 +1066,7 @@ fn actual_resident_cache_survives_owner_reopen_with_new_input_and_explicit_clear
     let mut resident = r::PftResidentSelectedReadoutV1::new(32).unwrap();
     let first = resident
         .predict_selected(
-            use_owner(&mut f, &selected, &execution),
+            use_selected_owner(&mut f, &selected, &execution),
             &candidate(),
             &features("first"),
             &expectation("first"),
@@ -1029,7 +1079,7 @@ fn actual_resident_cache_survives_owner_reopen_with_new_input_and_explicit_clear
     f.owner = CellAdoptionOwnerV1::open(&f.path, &f.policy, &selected).unwrap();
     let second = resident
         .predict_selected(
-            use_owner(&mut f, &selected, &execution),
+            use_selected_owner(&mut f, &selected, &execution),
             &candidate(),
             &features("second"),
             &expectation("second"),
@@ -1048,7 +1098,7 @@ fn actual_resident_cache_survives_owner_reopen_with_new_input_and_explicit_clear
     assert_eq!(resident.retained_weight_bytes(), 0);
     let reloaded = resident
         .predict_selected(
-            use_owner(&mut f, &selected, &execution),
+            use_selected_owner(&mut f, &selected, &execution),
             &candidate(),
             &features("second"),
             &expectation("second"),
@@ -1108,7 +1158,7 @@ fn actual_warm_and_nonresident_readout_refuse_corrupt_bytes_and_substitution() {
     ] {
         let warm = resident
             .predict_selected(
-                use_owner(&mut f, &selected, &execution),
+                use_selected_owner(&mut f, &selected, &execution),
                 &good_model,
                 &good_input,
                 &good_pins,
@@ -1118,7 +1168,7 @@ fn actual_warm_and_nonresident_readout_refuse_corrupt_bytes_and_substitution() {
         check(warm.prediction(), "first");
         assert_eq!(resident.retained_weight_bytes(), 32);
         let cached = resident.predict_selected(
-            use_owner(&mut f, &selected, &execution),
+            use_selected_owner(&mut f, &selected, &execution),
             model,
             input,
             pins,
@@ -1126,7 +1176,7 @@ fn actual_warm_and_nonresident_readout_refuse_corrupt_bytes_and_substitution() {
         );
         assert_eq!(resident.retained_weight_bytes(), 0);
         let cold = r::predict_selected_pft(
-            use_owner(&mut f, &selected, &execution),
+            use_selected_owner(&mut f, &selected, &execution),
             model,
             input,
             pins,

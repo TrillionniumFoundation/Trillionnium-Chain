@@ -9,6 +9,9 @@ use std::collections::BTreeSet;
 #[path = "pft_native_loader_v1/json.rs"]
 mod json;
 
+/// Explicit local TSC1 invocation bindings; no portable settlement authority.
+pub mod task_execution;
+
 pub const PROFILE: &str = "trnm.pft.native-pinned-json-loader.v1";
 const MAX_BYTES: usize = 16 * 1024 * 1024;
 type Pin = [u8; 32];

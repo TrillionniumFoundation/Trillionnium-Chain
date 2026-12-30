@@ -16223,3 +16223,139 @@ their actual b5-plus-patch identities; joint tests bind their actual tested
 commit separately. Existing campaign failures and private-evidence gaps remain
 retained. All qualification and activation flags remain false; complete PoN,
 Hepta evolution, rewards and public-network throughput remain unclosed.
+
+### 2026-12-29: V21 external adoption floor and native task-to-PFT continuation
+
+This continuation starts from published V20 metadata child
+`121e975a631f57f26fae733a11f3610d17c2e389` (tree
+`3f196096a5bf04d30ac13dcc3df71f47f27e397d`). The earlier plan, source receipts,
+failed observations and V2-V20 qualification decisions remain intact. This
+section records an implementation increment and its bounded evidence; it does
+not replace the sole development plan or certify a deployed network.
+
+#### Concrete owners and execution boundaries
+
+The [external-floor specification](specs/pon/CELL_ADOPTION_EXTERNAL_FLOOR_V1.md)
+binds the existing TCA1 adoption snapshot to an explicit typed namespace in the
+existing checkpoint owner. The new carrier and real Unix client/store reuse
+the retained checkpoint persistence engine. Original Node V2 APIs, wire
+formats, journal profiles and retained-pin semantics remain separate and
+unchanged. No whole-node checkpoint roots are invented for adoption. A missing
+namespace requires explicit initial registration; recovery does not bootstrap
+a new owner or regenerate its expected pin from an untrusted current head.
+
+The local adoption decision commits before the external floor advances. An
+uncertain caller keeps the original request ID and reconciles the existing
+durable receipt against the current audited snapshot. The external floor may
+equal that receipt's `before` state for one exact CAS, or already equal its
+`after` state for an idempotent observation. A receipt behind the current local
+state, an unrelated external floor or a multi-decision gap is refused. There is
+no speculative advance to an uncommitted local state, multi-step catch-up or
+rewind of local operation/revocation history. Until this reconciliation is
+confirmed, it does not authorize a dependent selected-model computation.
+
+Cold and resident selected PFT entry points require the concrete floor binding.
+They observe the real external owner before computation and again before
+returning the readout, while retaining the original SQLite selected-manifest
+guard. A second process with a legitimate copied local history can advance the
+same external floor; return-time mismatch therefore refuses the readout. The
+original resource/currentness callback runs again after the final blocking
+Unix request, and resident refusal clears the retained cache. These are entry
+and return observations, not a global lease over all writers or authority for
+an arbitrary later physical effect.
+
+The [native task entry](../../trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1.rs)
+connects the original native TSC1 `Begin` owner to that concrete selected PFT
+path. Its [fixed request](../../trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/task_execution.rs)
+binds the complete version commitment, execution/model/input expectations,
+source scope and existing native task contract. Deterministic input and
+currentness checks precede the original begin gate. Only a real `New` begin
+dispatches the computation. Existing or partially persisted begin states
+return `Pending`/no-dispatch; retry or cold recovery does not recalculate the
+task, reset the begin gate or silently allocate a replacement operation ID.
+Failure after `New`, including a process kill or later floor mismatch, leaves
+the original operation pending for reconciliation.
+
+This path issues no cost, completion, delivery, payment or reward command.
+Native TSC1 and the separate portable M12 receipt kernel do not gain automatic
+mutual recognition. A historical PFT readout, chain confirmation, adoption
+receipt or external-floor observation is not `FinalUse`, settlement authority
+or proof of independent useful work.
+
+#### Retained functional evidence
+
+The following observations bind their exact retained source overlays and logs.
+They are separate executions, not a single joint-source acceptance count.
+
+| Execution scope | Actual observation | Evidence boundary |
+| --- | --- | --- |
+| Frozen external-floor increment over C | 86 passed: 2 carrier, 46 checkpoint-store and 38 selected Node tests; scoped strict Clippy and source identity checks passed | Real local files, cold reopen, Unix owner, copied-history writer and SIGKILL controls; no public-network or production durability qualification |
+| Native TSC1-to-PFT increment over C plus the frozen floor | 19 passed; strict Node library Clippy and unchanged tested source identity | Real native begin owner and concrete floor; only `New` calculates and pending retries do not calculate; no completion or payment |
+| External-custodian test across two distinct Linux hosts, with an independently controlled SSH forwarding path | One exact test passed: actual SIGKILL signal 9, same-ID cold recovery, in-place old local DB refusal and successful saved-current restoration; closing only the owned second forwarding process made cold/resident entry refuse with zero callbacks and zero cached payload | Distinct observed machine and boot identities; bounded temporary processes and directories, not power-loss injection or deployment |
+| Custodian cold recovery with its full live pin retained and fsynced on the separate controller before rollback | Reopening the saved old custodian image refused with `external journal checkpoint mismatch`; restoring the byte-preserved current image allowed original reopen and live-pin readback equal to that independently retained pin | Two records and local adoption revision one; negative exit is the expected refusal, and successful recovery is conditional on the preserved current bytes and retained pin |
+
+The independent pin was captured while the legitimate custodian was live. Its
+bytes were retained before the custodian rollback; no expected pin was derived
+from the restored old head. All original failed build/test observations,
+diagnostic limits and the prior source-checking fixture failure remain retained
+in their evidence bundles. Source-only checks are not substituted for native
+executions, and prior overlay results are not relabelled as a later committed
+joint-source test.
+
+#### Explicit remaining conditions and work
+
+Custodian CAS verifies namespace, predecessor and stored transition identity;
+it does not independently prove that an arbitrary remote caller performed a
+valid local TCA1 commit. The caller must be the protected actual TCA1 owner with
+the correct scope authorization. The newest full custodian journal pin must
+remain available in an independent trusted retention domain. A crash after a
+custodian CAS but before retaining its new pin can leave an unknown newer tail;
+reopen with the old pin refuses. This is an unresolved availability/recovery
+window, not permission to accept an older floor or manufacture an expected pin.
+The two-host experiment demonstrates bounded process and file-recovery
+behavior; it does not establish independent power failure tolerance, hardware
+durability or a production pin-custody service.
+
+In-flight advancement of the native task/source head across the complete
+compute-to-effect lifecycle remains an integration boundary. Currentness
+callbacks and before/after external-floor observations do not constitute one
+atomic distributed transaction or reserve all future effects. Actual task
+completion, authenticated independent evaluation, `FinalUse` and settlement
+must retain their own owners and exact operation identities. None is enabled
+by this increment. The guarded path also performs real owner/history reads;
+bounded fixture success does not establish amortized production cost.
+
+Performance work remains a separate experimental lane. No qualified TPS,
+useful-compute throughput, sustained model-training/evolution result or
+public-network scaling result is asserted here. Earlier native pressure,
+lifetime, private-original evidence and whole-system completion blockers are
+not cleared by these functional observations.
+
+#### Explicit V21 source-publication contract
+
+V21 reviews the exact finite joint-source delta from C: the frozen 21-path floor
+increment, five native task paths, the two-host test overlay (one path overlaps
+the floor increment), this append-only plan update, the original-renderer native
+inventory and four V21 gate paths. This is 33 distinct changed paths, including
+23 paths newly added to reviewed coverage, for 726 cumulative reviewed rows.
+Newly reviewed coverage is not the same as newly created Git files.
+
+The next source checkpoint must be a direct child of C. Its metadata child may
+change only the V21 manifest and review ledger. The historical exact V19
+four-document bridge remains independently checked, and cannot substitute for
+C as the current source parent. All 38 V2-V20 raw metadata envelopes, inherited
+source rules, historical/formal/private-evidence pins and original
+`require_source_checkpoint` function remain unchanged. The inventory must
+include every actual new native file and the future V21 manifest using the
+existing exact renderer; incomplete source tables or missing metadata refuse.
+The future-version rejection sample advances from 21 to 22, while partial V21
+markers, changed V20 raw bytes, wrong parents, unreviewed deltas and extra
+metadata-child source changes retain explicit negative controls.
+
+Final review metadata is generated only after the complete source checkpoint
+is frozen, with per-path review and actual test/source receipts. Normal
+preflight, review and publication hooks remain required. Source-only push is
+still refused. Every inherited historical, whole-chain PQ, cryptographic,
+public-projection and production-activation qualification remains false.
+Complete PoN, decentralized Hepta evolution, reward eligibility and network
+throughput remain outside the accepted claims of this source continuation.

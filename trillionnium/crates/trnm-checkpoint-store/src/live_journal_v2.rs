@@ -8,21 +8,13 @@
 
 use std::{fs::Metadata, os::unix::fs::FileExt, os::unix::fs::MetadataExt};
 
-use crate::{
-    decode_anchor_v2, decode_log_record_v2, digest_record_v2, read_anchor_v2,
-    ExternalCheckpointAuthorityErrorV2, ExternalCheckpointAuthorityV2, LOG_RECORD_BYTES_V2,
-};
+use crate::{read_anchor_v2, ExternalCheckpointAuthorityErrorV2, ExternalCheckpointAuthorityV2};
 
 impl ExternalCheckpointAuthorityV2 {
     pub(crate) fn validate_live_journal_v2(
         &self,
     ) -> Result<(), ExternalCheckpointAuthorityErrorV2> {
-        let expected_length = self
-            .record_count
-            .checked_mul(LOG_RECORD_BYTES_V2 as u64)
-            .ok_or(ExternalCheckpointAuthorityErrorV2::InvalidLog(
-                "live journal length overflow",
-            ))?;
+        let expected_length = self.profile.length(self.record_count)?;
         let before =
             self.log
                 .metadata()
@@ -35,28 +27,37 @@ impl ExternalCheckpointAuthorityV2 {
                 "live journal differs from retained checkpoint",
             ));
         }
-        let mut previous_hash = [0; 32];
-        let mut bytes = [0; LOG_RECORD_BYTES_V2];
+        let prefix = self.profile.prefix();
+        let mut observed_prefix = vec![0; prefix.len()];
+        self.log
+            .read_exact_at(&mut observed_prefix, 0)
+            .map_err(|source| ExternalCheckpointAuthorityErrorV2::Io {
+                stage: "read live checkpoint namespace",
+                source,
+            })?;
+        if observed_prefix != prefix {
+            return Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(
+                "live checkpoint namespace changed",
+            ));
+        }
+        let mut previous_hash = self.profile.initial_hash();
+        let mut bytes = vec![0; self.profile.record_bytes()];
         for index in 0..self.record_count {
             // Positional reads preserve the append descriptor's cursor. A
             // cloned File would share that cursor with the live writer.
             self.log
-                .read_exact_at(&mut bytes, index * LOG_RECORD_BYTES_V2 as u64)
+                .read_exact_at(
+                    &mut bytes,
+                    prefix.len() as u64 + index * self.profile.record_bytes() as u64,
+                )
                 .map_err(|source| ExternalCheckpointAuthorityErrorV2::Io {
                     stage: "read live checkpoint journal",
                     source,
                 })?;
-            let record = decode_log_record_v2(&bytes)?;
+            let record = self.profile.decode_record(&bytes)?;
             if record.sequence != index + 1
                 || record.previous_hash != previous_hash
-                || record.record_hash
-                    != digest_record_v2(
-                        record.sequence,
-                        record.scope,
-                        record.expected,
-                        record.target,
-                        record.previous_hash,
-                    )
+                || record.record_hash != self.profile.digest_record(&record)?
             {
                 return Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(
                     "live journal hash chain changed",
@@ -83,7 +84,7 @@ impl ExternalCheckpointAuthorityV2 {
         }
         let (anchor, identity) = read_anchor_v2(&self.anchor_path)?;
         if self.anchor_identity != Some(identity)
-            || decode_anchor_v2(&anchor)? != (self.record_count, self.head_hash)
+            || self.profile.decode_anchor(&anchor)? != (self.record_count, self.head_hash)
         {
             return Err(ExternalCheckpointAuthorityErrorV2::InvalidLog(
                 "live head differs from retained checkpoint",

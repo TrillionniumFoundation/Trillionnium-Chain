@@ -20,6 +20,8 @@ pq-root-v3 = ["pq-native-openssl", "trnm-release-bundle/pq-root-v3"]
 pq-native-openssl = ["trnm-crypto-primitives/pq-native-openssl", "trnm-mvcc-fee/pq-native-openssl", "dep:openssl"]
 
 [dependencies]
+trnm-checkpoint-store = { version = "=0.1.0", path = "../trnm-checkpoint-store" }
+trnm-checkpoint-types = { version = "=0.1.0", path = "../trnm-checkpoint-types" }
 trnm-sqlite-io-boundary = { version = "=0.1.0", path = "../trnm-sqlite-io-boundary" }
 trnm-data-availability = { version = "=0.1.0", path = "../trnm-data-availability" }
 trnm-service-settlement = { version = "=0.1.0", path = "../trnm-service-settlement" }

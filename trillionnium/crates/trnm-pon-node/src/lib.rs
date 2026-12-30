@@ -1,6 +1,8 @@
 //! Experimental native composition; never imports Python or activates production.
 #![forbid(unsafe_code)]
 mod ancestry_index;
+/// Independently retained TAS1 floor required by actual selected PFT computation.
+pub mod cell_adoption_floor_v1;
 /// Explicit bounded native Cell replay; never installs a consensus work rule.
 pub mod cell_native_v1;
 pub mod consensus;

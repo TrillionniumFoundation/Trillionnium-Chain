@@ -1,9 +1,14 @@
 //! Compute a pinned PFT readout while the original selected-owner fence is held.
 //! The caller retains its real input, permission, resource and FinalUse owners.
+//! Exact retained TAS1 is checked at entry and before returning numerical output.
+//! Another owner of copied history can advance the custodian while this SQLite
+//! file is reserved. These two checks do not prove continuous global freshness
+//! or authorize any subsequent physical effect.
 
+use crate::cell_adoption_floor_v1::{CellAdoptionFloorBindingErrorV1, PftAdoptionUseV1};
 use crate::{pft_native_loader_v1 as loader, pft_readout_f64_v1 as core};
 use sha2::{Digest, Sha256};
-use trnm_data_availability::cell::{CellAdoptionUseV1, CellErrorV1, CellFileRoleV1};
+use trnm_data_availability::cell::{CellErrorV1, CellFileRoleV1};
 
 pub const PROFILE: &str = "trnm.pft.selected-research-readout.v1";
 const CANDIDATE_PATH: &str = "pft/online-candidate.json";
@@ -12,6 +17,7 @@ const MAX_CANDIDATE_BYTES: usize = 16 * 1024 * 1024;
 #[derive(Debug)]
 pub enum PftSelectedReadoutErrorV1 {
     Owner(CellErrorV1),
+    RecoveryFloor(CellAdoptionFloorBindingErrorV1),
     Profile,
     Payload,
     ModelIdentity,
@@ -60,13 +66,17 @@ impl PftResidentSelectedReadoutV1 {
     /// expectations, and every original arithmetic checkpoint remains live.
     pub fn predict_selected(
         &mut self,
-        choice: CellAdoptionUseV1<'_>,
+        choice: PftAdoptionUseV1<'_>,
         candidate: &[u8],
         features: &[u8],
         expected: &loader::PftNativeExpectationsV1,
         mut check_current: impl FnMut() -> bool,
     ) -> Result<PftSelectedReadoutV1, PftSelectedReadoutErrorV1> {
         use PftSelectedReadoutErrorV1 as Error;
+        let PftAdoptionUseV1 {
+            selection: choice,
+            recovery,
+        } = choice;
         let result = (|| {
             let commitment =
                 choice
@@ -84,6 +94,9 @@ impl PftResidentSelectedReadoutV1 {
                     choice.execution,
                     |selected| {
                         let mut compute = || -> Result<PftSelectedReadoutV1, Error> {
+                            recovery
+                                .require_current(choice.snapshot)
+                                .map_err(Error::RecoveryFloor)?;
                             if !check_current() {
                                 return Err(Error::Numeric(core::PftErrorV1::ResourceBoundary));
                             }
@@ -149,6 +162,14 @@ impl PftResidentSelectedReadoutV1 {
                             let prediction = model
                                 .predict_checked(&input, &mut check_current)
                                 .map_err(Error::Numeric)?;
+                            recovery
+                                .require_current(choice.snapshot)
+                                .map_err(Error::RecoveryFloor)?;
+                            // Custodian I/O may outlive the original resource/permission guard.
+                            if !check_current() {
+                                return Err(Error::Numeric(core::PftErrorV1::ResourceBoundary));
+                            }
+
                             Ok(PftSelectedReadoutV1 {
                                 version: selected.commitment(),
                                 revision,
@@ -224,13 +245,17 @@ pub fn loader_profile_digest() -> [u8; 32] {
 /// original FinalUse guard around any subsequent external effect. Returned
 /// metadata is an observation and can become stale after this call.
 pub fn predict_selected_pft(
-    choice: CellAdoptionUseV1<'_>,
+    choice: PftAdoptionUseV1<'_>,
     candidate: &[u8],
     features: &[u8],
     expected: &loader::PftNativeExpectationsV1,
     mut check_current: impl FnMut() -> bool,
 ) -> Result<PftSelectedReadoutV1, PftSelectedReadoutErrorV1> {
     use PftSelectedReadoutErrorV1 as Error;
+    let PftAdoptionUseV1 {
+        selection: choice,
+        recovery,
+    } = choice;
     let commitment = choice
         .snapshot
         .selected()
@@ -242,6 +267,9 @@ pub fn predict_selected_pft(
         .owner
         .with_selected_manifest_guard(choice.snapshot, commitment, choice.execution, |selected| {
             let mut compute = || -> Result<PftSelectedReadoutV1, Error> {
+                recovery
+                    .require_current(choice.snapshot)
+                    .map_err(Error::RecoveryFloor)?;
                 if !check_current() {
                     return Err(Error::Numeric(core::PftErrorV1::ResourceBoundary));
                 }
@@ -284,6 +312,14 @@ pub fn predict_selected_pft(
                 let prediction = loaded
                     .predict_checked(&mut check_current)
                     .map_err(Error::Numeric)?;
+                recovery
+                    .require_current(choice.snapshot)
+                    .map_err(Error::RecoveryFloor)?;
+                // Custodian I/O may outlive the original resource/permission guard.
+                if !check_current() {
+                    return Err(Error::Numeric(core::PftErrorV1::ResourceBoundary));
+                }
+
                 Ok(PftSelectedReadoutV1 {
                     version: selected.commitment(),
                     revision,

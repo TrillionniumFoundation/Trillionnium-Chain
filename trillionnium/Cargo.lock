@@ -1247,6 +1247,8 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "tempfile",
+ "trnm-checkpoint-store",
+ "trnm-checkpoint-types",
  "trnm-crypto-primitives",
  "trnm-data-availability",
  "trnm-mempool",
