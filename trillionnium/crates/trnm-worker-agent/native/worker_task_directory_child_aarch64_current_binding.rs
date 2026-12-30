@@ -2,6 +2,6 @@
 pub(super) const ARCHIVE_BYTES: usize = 65424;
 pub(super) const ARCHIVE_SHA256: &str =
     "b9a2f583fb32d8871c8244b2ccd61fda0cd7a4a890f86958058432af76e71720";
-pub(super) const MANIFEST_BYTES: usize = 14712;
+pub(super) const MANIFEST_BYTES: usize = 46830;
 pub(super) const MANIFEST_SHA256: &str =
-    "74284bf353bb5a2615ff4709804504b00ff2cfe91bcb26b3c878bc632868d218";
+    "8068ded9092f064fa2ed453bdf769275ce871b25cea81caedf39058160c2b9c0";
