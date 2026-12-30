@@ -410,6 +410,7 @@ fn observation_preimage(
     Ok(bytes)
 }
 
+mod completion_readback;
 mod result_history;
 
 #[cfg(test)]

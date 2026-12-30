@@ -386,8 +386,10 @@ class FiniteBusinessControls(unittest.TestCase):
         output = self.analyze(value)
         self.assertEqual(output['schema'], 'pon-throughput-cost-coverage-v2')
         business = output['phases'][0]['business']
+        self.assertEqual(business['schema'], 'pon-finite-confirmed-business-observation-v2')
         self.assertEqual(business['native_confirmed_rounds'], 1)
         self.assertEqual(business['native_unconfirmed_rounds'], 1)
+        self.assertEqual(business['native_unknown_outcome_rounds'], 0)
         self.assertEqual(business['unobserved_scheduled_rounds'], 1)
         self.assertEqual(business['observed_unique_confirmed_transactions'], 1)
         self.assertEqual(business['window_ns'], 30_000_000_000)
@@ -464,6 +466,7 @@ class FiniteBusinessControls(unittest.TestCase):
         self.assertIsNone(business['window_ns'])
         self.assertIsNone(business['observed_confirmed_tps'])
         self.assertIsNone(business['native_unconfirmed_rounds'])
+        self.assertIsNone(business['native_unknown_outcome_rounds'])
         self.assertEqual(business['unobserved_scheduled_rounds'], 3)
 
     def test_failed_late_round_keeps_full_elapsed_and_fixed_window(self):
@@ -477,6 +480,122 @@ class FiniteBusinessControls(unittest.TestCase):
         self.assertEqual(business['all_observed_scheduled_to_terminal_ns']['max_ns'], 30_000_000_000)
         self.assertEqual(business['confirmed_round_wall_ns']['known_count'], 0)
         self.assertEqual(business['unobserved_scheduled_rounds'], 2)
+
+    def test_failed_phase_keeps_partial_rounds_without_recovering_a_rate(self):
+        value = with_confirmation_rounds(report(), [
+            confirmation_round(0), confirmation_round(1, confirmed=False)])
+        value['phases'][0]['startup_or_campaign_error'] = 'SYNTHETIC_INTERRUPTED_PHASE'
+        output = self.analyze(value)
+        phase = output['phases'][0]
+        business = phase['business']
+        self.assertEqual(phase['original_outcome']['startup_or_campaign_error'],
+                         'SYNTHETIC_INTERRUPTED_PHASE')
+        self.assertFalse(phase['original_outcome']['native_phase_criteria_met'])
+        self.assertEqual(business['window_ns'], 30_000_000_000)
+        self.assertEqual(business['observed_confirmation_rounds'], 2)
+        self.assertEqual(business['native_confirmed_rounds'], 1)
+        self.assertEqual(business['native_unconfirmed_rounds'], 1)
+        self.assertEqual(business['unobserved_scheduled_rounds'], 1)
+        self.assertEqual(business['observed_round_nonconfirmation_fraction'],
+                         {'numerator': 1, 'denominator': 2})
+        self.assertEqual(business['observed_transaction_ids'],
+                         [f'{1:064x}', f'{2:064x}'])
+        self.assertEqual(business['independently_checked_confirmed_transaction_ids'],
+                         [f'{1:064x}'])
+        self.assertEqual(business['confirmed_round_wall_ns']['known_count'], 1)
+        self.assertEqual(business['unconfirmed_round_wall_ns']['known_count'], 1)
+        self.assertIsNone(business['observed_unique_confirmed_transactions'])
+        self.assertIsNone(business['observed_confirmed_tps'])
+        self.assertIn('phase-startup-or-campaign-error', business['rate_unknown_reasons'])
+        self.assertIsNone(business['request_attempts'])
+        self.assertIsNone(phase['receiver'])
+        self.assertFalse(output['original_finite_experiment_criteria_met'])
+
+    def test_failed_phase_with_all_rounds_still_has_no_observed_tps(self):
+        value = with_confirmation_rounds(report(),
+                                         [confirmation_round(index) for index in range(3)])
+        value['phases'][0]['startup_or_campaign_error'] = 'SYNTHETIC_LATE_FAILURE'
+        business = self.analyze(value)['phases'][0]['business']
+        self.assertEqual(business['observed_confirmation_rounds'], 3)
+        self.assertEqual(business['native_confirmed_rounds'], 3)
+        self.assertEqual(business['unobserved_scheduled_rounds'], 0)
+        self.assertIsNone(business['observed_unique_confirmed_transactions'])
+        self.assertIsNone(business['observed_confirmed_tps'])
+        self.assertIn('phase-startup-or-campaign-error', business['rate_unknown_reasons'])
+
+    def test_failed_phase_keeps_unknown_outcomes_separate_from_failures(self):
+        for outcome in ('absent', 'null'):
+            value = with_confirmation_rounds(report(), [confirmation_round(0),
+                confirmation_round(1, confirmed=False), confirmation_round(2, confirmed=False)])
+            original = value['phases'][0]
+            original['startup_or_campaign_error'] = 'SYNTHETIC_UNKNOWN_OUTCOME'
+            unknown = original['confirmations'][2]
+            if outcome == 'absent':
+                unknown.pop('confirmed_inside_pressure_window')
+            else:
+                unknown['confirmed_inside_pressure_window'] = None
+            with self.subTest(outcome=outcome):
+                output = self.analyze(value)
+                phase = output['phases'][0]
+                business = phase['business']
+                self.assertEqual(business['schema'], 'pon-finite-confirmed-business-observation-v2')
+                self.assertEqual(business['window_ns'], 30_000_000_000)
+                self.assertEqual(business['observed_confirmation_rounds'], 3)
+                self.assertEqual(business['native_confirmed_rounds'], 1)
+                self.assertEqual(business['native_unconfirmed_rounds'], 1)
+                self.assertEqual(business['native_unknown_outcome_rounds'], 1)
+                self.assertEqual(business['unobserved_scheduled_rounds'], 0)
+                self.assertIsNone(business['observed_round_nonconfirmation_fraction'])
+                self.assertEqual(business['confirmed_round_wall_ns']['known_count'], 1)
+                self.assertEqual(business['unconfirmed_round_wall_ns']['known_count'], 1)
+                self.assertEqual(business['unknown_outcome_round_wall_ns']['known_count'], 1)
+                self.assertIsNone(business['rounds'][2]['native_confirmed_inside_pressure_window'])
+                self.assertFalse(business['rounds'][2]['independent_confirmation_fields_verified'])
+                self.assertIsNone(business['observed_unique_confirmed_transactions'])
+                self.assertIsNone(business['observed_confirmed_tps'])
+                self.assertIn('round-2:unknown-native-confirmation-outcome',
+                              business['rate_unknown_reasons'])
+                self.assertFalse(phase['original_outcome']['native_phase_criteria_met'])
+                # The copied legacy interval summary still treats an errored
+                # phase as unavailable; it is not this v2 retained-row cohort.
+                self.assertEqual(phase['original_outcome']['observed_confirmation_rounds'], 0)
+                self.assertEqual(phase['original_outcome']['unobserved_scheduled_rounds'], 3)
+                self.assertEqual(phase['original_outcome']['confirmation_rounds'], [])
+
+    def test_failed_phase_keeps_unfinished_unknown_round_without_zero_or_failure_credit(self):
+        value = with_confirmation_rounds(report(), [confirmation_round(0, confirmed=False)])
+        original = value['phases'][0]
+        original['startup_or_campaign_error'] = 'SYNTHETIC_INTERRUPTED_ROUND'
+        original['confirmations'][0].update(confirmed_inside_pressure_window=None, ended_ns=None)
+        business = self.analyze(value)['phases'][0]['business']
+        self.assertEqual(business['native_confirmed_rounds'], 0)
+        self.assertEqual(business['native_unconfirmed_rounds'], 0)
+        self.assertEqual(business['native_unknown_outcome_rounds'], 1)
+        self.assertEqual(business['unobserved_scheduled_rounds'], 2)
+        self.assertIsNone(business['observed_round_nonconfirmation_fraction'])
+        self.assertEqual(business['unconfirmed_round_wall_ns']['known_count'], 0)
+        self.assertEqual(business['unknown_outcome_round_wall_ns']['unknown_count'], 1)
+        self.assertIsNone(business['unknown_outcome_round_wall_ns']['max_ns'])
+        self.assertIsNone(business['observed_confirmed_tps'])
+
+    def test_failed_phase_does_not_rewrite_original_report_declarations_as_new_acceptance(self):
+        value = with_confirmation_rounds(report(), [confirmation_round(0)])
+        value['phases'][0]['startup_or_campaign_error'] = 'SYNTHETIC_DECLARED_PHASE_ERROR'
+        value['finite_experiment_criteria_met'] = True
+        output = self.analyze(value)
+        self.assertTrue(output['original_finite_experiment_criteria_met'])
+        self.assertFalse(output['phases'][0]['original_outcome']['native_phase_criteria_met'])
+        self.assertIsNone(output['phases'][0]['business']['observed_confirmed_tps'])
+        self.assertFalse(output['scope']['production_qualification'])
+        self.assertFalse(output['phases'][0]['business']['scope']['production_qualification'])
+
+    def test_failed_phase_partial_confirmation_shape_is_bounded_before_analysis(self):
+        for rows in (None, [None], [confirmation_round(0)] * 4):
+            value = report()
+            value['phases'][0].update(startup_or_campaign_error='SYNTHETIC_PARTIAL_FAILURE',
+                                      confirmations=rows)
+            with self.subTest(rows=rows), self.assertRaisesRegex(ValueError, 'bounded confirmation'):
+                self.analyze(value)
 
     def test_confirmation_identity_depth_work_flags_and_local_clock_are_checked(self):
         for mutation in ('transaction', 'included_block', 'observed_tip', 'depth', 'height',

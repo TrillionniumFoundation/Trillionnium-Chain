@@ -16766,3 +16766,98 @@ must be recorded on the actual resulting identities.
 No production activation, qualified TPS, model efficacy, settlement authority
 or whole-system qualification follows. Existing qualification flags stay
 false.
+
+
+## 2026-12-30 — V25 finite business readback and retained PFT completion binding
+
+This finite engineering continuation starts from actual C24
+`0b7b9d045542d104f83cbe05db9a0fbc49696448`, tree
+`b6cc18f92e83da9c486f1424b10d83acfae16d4b`. The C24 source, retained
+receipts and all original qualification boundaries remain the predecessor.
+
+### Component changes
+
+- The finite business observation reader adds the versioned
+  `pon-finite-confirmed-business-observation-v2` view. It preserves partial
+  original rounds when a phase fails and distinguishes explicit true,
+  explicit false, unknown and unobserved outcomes. A failed phase earns no
+  success-rate credit. Original round identity, the three-round bound and
+  thirty-second window remain required; unknown costs are not filled with zero.
+- HeaderProjection stores its six fixed-width SQLite BLOB columns in bounded
+  inline arrays. The original SQL conversion order and raw lengths remain
+  visible to the existing shape checks. The implementation copies at most
+  the declared width and keeps the shared fixed_blob decoder unchanged.
+  Real SQLite controls compare values and error precedence with the owned
+  decoder, exercise statement caches and observe foreign commits, rollback
+  and cold reopen. The explicit ABBA measurement covers SQL projection only.
+- The new `trnm.pft.retained-task-output.v1` profile binds a task completion
+  to the exact retained native PFT result. Its preimage includes request,
+  model and feature identity, task and operation, Begin, contract, checkpoint,
+  output shape and exact finite binary64 output. The readback reuses the
+  existing current paid-task observer and requires both Complete and paid
+  output commitments to match. It rechecks journal and native state at the
+  final observation boundary, including SQLite data_version for foreign WAL
+  commits. The result type has no public constructor, deserialization,
+  Clone or mutable getter. Observation itself writes no task or payment state.
+
+Existing legacy Complete/payment interpretation is preserved. The new typed
+observation is an opt-in binding profile, not a silent rewrite of old payments.
+Its real Node, SQLite and journal tests cover positive cold readback, legacy
+output rejection, equal outputs from the wrong task, absent payment, wrong
+full facts and epoch, damaged retained history and journal/WAL races.
+
+### Validation scope
+
+The actual source overlay is recorded separately from any future committed
+checkpoint. After the execution environment was replaced, source bytes were
+recovered from retained patches and the remote copy; checks needed for final
+acceptance are rerun and their actual logs retained. Missing local logs are
+not reconstructed as original observations.
+
+On the Mac overlay, the first native attempt stopped on missing original
+fixtures. The next attempt reached the original canonical-parent guard:
+Mac's default /var temporary path resolves through /private/var. The following
+attempt used a task-owned canonical private directory with the required
+permissions and passed 42 PFT tests (two child entry points intentionally
+ignored), including all nine new completion-binding tests. HeaderProjection,
+fixed-blob, chainwork and selected reader-boundary regressions passed there.
+That run then failed strict Clippy on missing original fixtures and existing
+Mac-only unused helpers. These observations are retained as component evidence;
+Linux strict checks and exact committed-source checks require their own logs.
+The ABBA projection timing is not a host qualification, WAN result or TPS.
+
+The PFT payment fixture remains the existing authored NoGain/cost/target path.
+It does not supply authenticated external targets, measured physical cost or
+an actual Hepta consumer. The current Hepta token driver and Q24 feature driver
+cannot silently consume this binary64 PFT profile. A real RunStart owner,
+caller authorization, current revocation, final use and settlement still need
+an end-to-end implementation with independently retained outcomes.
+
+### Exact continuation scope
+
+The source delta contains sixteen paths: this sole-plan append, the native
+inventory, two finite business reader files, two HeaderProjection files,
+six PFT files and four structural validation files. Eight first-reviewed paths
+extend cumulative source coverage from 751 to 759; six paths are new Git files.
+Twelve non-cyclic source blobs are frozen before binding the four cyclic guard
+sources. All forty-six V2-V24 raw metadata files, older receipt references,
+unchanged review rows and the historical document bridge remain unchanged.
+
+The inventory includes the four actual new Rust files and the future
+`config/pon/pq-current-source-successor-v25.json` path without a placeholder
+manifest. A private source checkpoint must be a direct child of actual C24.
+The original source-only publication refusal is required. Its publishable
+child may add only the two V25 metadata files through the original normal
+hooks. Unsupported V26 stays refused. Structural source checks grant no
+cryptographic, model, deployment or whole-system qualification.
+
+### Remaining system acceptance
+
+The six original system blockers remain open: measured PoN parameters and
+protocol obligations; stable model gain across sources and categories;
+independent operator custody, discovery and loading; state-growth verification
+and activation cost; actual Hepta consumption, authorization, revocation and
+settlement; whole-chain post-quantum migration qualification. This increment
+closes only the named finite implementation and validation gaps when their
+actual checks pass. Existing production, execution/payment authority,
+consensus-weight and model-efficacy flags remain false.

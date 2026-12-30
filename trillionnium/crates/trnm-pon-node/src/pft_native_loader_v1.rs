@@ -9,6 +9,8 @@ use std::collections::BTreeSet;
 #[path = "pft_native_loader_v1/json.rs"]
 mod json;
 
+/// Optional actual-result/current-payment binding; no target or use authority.
+pub mod task_completion_binding;
 /// Explicit local TSC1 invocation bindings; no portable settlement authority.
 pub mod task_execution;
 /// Checked local historical output data; never a current-use token.
