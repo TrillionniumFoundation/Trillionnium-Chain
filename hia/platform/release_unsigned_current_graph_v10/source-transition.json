@@ -1,0 +1,200 @@
+{
+  "baseline_commit": "bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48",
+  "baseline_tree": "7dcbaee45bb3e432ceb4c96816874d952a24fba4",
+  "current_stage_ast_changed": false,
+  "derived_files": {
+    "hia/platform/release_unsigned_current_graph_v10/current.py": {
+      "edits": [
+        {
+          "count": 4,
+          "new": ".v10",
+          "old": ".v9"
+        }
+      ],
+      "source": "hia/platform/release_unsigned_current_graph_v9/current.py",
+      "source_identity": {
+        "bytes": 19009,
+        "sha256": "7016f0175237ef93a64543acb3b953102e700646e3c62c383458952bc54d842d"
+      }
+    },
+    "scripts/ci/run_current_profile_v66_release_unsigned_current_v10.py": {
+      "edits": [
+        {
+          "count": 2,
+          "new": "v66",
+          "old": "v65"
+        },
+        {
+          "count": 1,
+          "new": "V66",
+          "old": "V65"
+        },
+        {
+          "count": 5,
+          "new": "_v10",
+          "old": "_v9"
+        },
+        {
+          "count": 1,
+          "new": "-v10",
+          "old": "-v9"
+        },
+        {
+          "count": 3,
+          "new": "V10",
+          "old": "V9"
+        },
+        {
+          "count": 1,
+          "new": "eleven genuine historical roots",
+          "old": "ten genuine historical roots"
+        },
+        {
+          "count": 1,
+          "new": "    phase2 = Path(args.phase2_root).resolve(strict=True)\n    predecessor = Path(args.predecessor_root).resolve(strict=True)",
+          "old": "    phase2 = Path(args.phase2_root).resolve(strict=True)"
+        },
+        {
+          "count": 4,
+          "new": "node_parent, phase2, predecessor",
+          "old": "node_parent, phase2"
+        },
+        {
+          "count": 1,
+          "new": "\"graph_phase2_root\": str(phase2), \"graph_predecessor_root\": str(predecessor), \"verified_import_interval\": False,",
+          "old": "\"graph_phase2_root\": str(phase2), \"verified_import_interval\": False,"
+        },
+        {
+          "count": 1,
+          "new": "    parser.add_argument(\"--phase2-root\", type=Path, required=True)\n    parser.add_argument(\"--predecessor-root\", type=Path, required=True)",
+          "old": "    parser.add_argument(\"--phase2-root\", type=Path, required=True)"
+        }
+      ],
+      "source": "scripts/ci/run_current_profile_v65_release_unsigned_current_v9.py",
+      "source_identity": {
+        "bytes": 30412,
+        "sha256": "78f29211ebeb050403b6ceaf11a9abb85ba179267b1f2af7006495953a18f8dd"
+      }
+    }
+  },
+  "historical_roots": {
+    "D": {
+      "head": "73dd84052af66917fa35d9e193fc95a748272200",
+      "tree": "38c23052dad9aa621c67b777946bfa5b6c8c141f"
+    },
+    "N": {
+      "head": "825a83e79108ec509cdd21e20d318c9f91711945",
+      "tree": "ee389c1f8c3e0580cb474b3f5a94e75fe34ebf03"
+    },
+    "S": {
+      "head": "346c5b06f8ed9e6ca99beb10f70a17a974268c18",
+      "tree": "e8d6626edb10940d4a28f12824003cfbc33da4f8"
+    },
+    "T": {
+      "head": "2f608a091f3bdb7b4354d57871c59dd819b4c89c",
+      "tree": "4328e20c9108d8fac38ab3d3b4ba92fcd3f745d8"
+    },
+    "baseline": {
+      "head": "bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48",
+      "tree": "7dcbaee45bb3e432ceb4c96816874d952a24fba4"
+    },
+    "incoming": {
+      "head": "ef8b3d4c758e222b0cc156601f94078e5a90ef65",
+      "tree": "bf32eda9cc5a185c8bc6ba7a595b228594a102cf"
+    },
+    "phase2": {
+      "head": "56eb81595334cead1980e5efc7a1370cd2175728",
+      "tree": "1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6"
+    },
+    "predecessor": {
+      "head": "059d803645cc4d5c5c185d654ce031dcdb662e48",
+      "tree": "487a13061c8cecfd96cdad5b86c4937c5debf906"
+    },
+    "publication_parent": {
+      "head": "c25420bb252970e1b00b7637c73fe3459746e36a",
+      "tree": "612397b7d267e180d8980b560047fbdf7ee34fe2"
+    },
+    "source_parent": {
+      "head": "b2db49104fc746e3af1fffae045edd2bee45eb9d",
+      "tree": "64163625ddc886cb2c3fd95b36838887ec7174d2"
+    },
+    "subreaper": {
+      "head": "44e57314582ce9f48838fcda498a0435b8bb89e2",
+      "tree": "35055da034968d267bc13e8ae982acd47c8640e5"
+    }
+  },
+  "historical_source_projection": false,
+  "metadata_execution_qualified": false,
+  "native_execution_qualified": false,
+  "old_qualification_relabelled": false,
+  "original_native_budgets_changed": false,
+  "original_native_stage_ast_changed": false,
+  "original_readers_modified": false,
+  "prior_transition_identity": {
+    "bytes": 9129,
+    "sha256": "8a45597bdadde347aa3ab1c1b2b7bf8785e3ee6964e6da6058029226426d8b5c"
+  },
+  "prior_transition_path": "hia/platform/release_unsigned_current_graph_v9/source-transition.json",
+  "retained_observer_source_binding": {
+    "legacy_finder_modified": false,
+    "original_file_bytes_changed": false,
+    "private_exact_import_names": [
+      "Case",
+      "OUTPUT_BYTES",
+      "full_cases",
+      "small_cases",
+      "write_fixture"
+    ],
+    "repository_bytecode_used": false,
+    "sources": {
+      "hia/platform/release_unsigned_full_v1/fixtures.py": {
+        "bytes": 9444,
+        "sha256": "b479c26bf114c53f86aa258de900474e825d0032a7b2a1c45c45946def456727"
+      },
+      "hia/platform/release_unsigned_full_v1/observe.py": {
+        "bytes": 16519,
+        "sha256": "553fe358a522ce821ca82dab7282085ebaff01bbc82108b97dec2ccf673f6fe9"
+      }
+    }
+  },
+  "retained_v8_sources_unchanged": true,
+  "retained_v9_sources": {
+    ".github/workflows/hia-release-unsigned-current-graph-v9.yml": {
+      "bytes": 30194,
+      "sha256": "10607e5c19d7e4fb75adf72ad7870e69fe9a16885514d40f02d6514582678bfb"
+    },
+    "hia/platform/release_unsigned_current_graph_v9/README.md": {
+      "bytes": 6795,
+      "sha256": "ace33f481e1b1c3f36155c4e2f61f6afb5655c7bf599438647248f89bb463262"
+    },
+    "hia/platform/release_unsigned_current_graph_v9/__init__.py": {
+      "bytes": 71,
+      "sha256": "5439a290366655036636e800b83ff533548f0e159fa8a51ca42dcaf282de0fc4"
+    },
+    "hia/platform/release_unsigned_current_graph_v9/contract.py": {
+      "bytes": 48960,
+      "sha256": "868b71052e24aee3477d137dc2875b13cd5133bc1f54719b3061ae205de76a10"
+    },
+    "hia/platform/release_unsigned_current_graph_v9/current.py": {
+      "bytes": 19009,
+      "sha256": "7016f0175237ef93a64543acb3b953102e700646e3c62c383458952bc54d842d"
+    },
+    "hia/platform/release_unsigned_current_graph_v9/source-transition.json": {
+      "bytes": 9129,
+      "sha256": "8a45597bdadde347aa3ab1c1b2b7bf8785e3ee6964e6da6058029226426d8b5c"
+    },
+    "scripts/ci/run_current_profile_v65_release_unsigned_current_v9.py": {
+      "bytes": 30412,
+      "sha256": "78f29211ebeb050403b6ceaf11a9abb85ba179267b1f2af7006495953a18f8dd"
+    },
+    "scripts/ci/test_hia_release_unsigned_current_v9.py": {
+      "bytes": 53729,
+      "sha256": "d83acd95fbfd1f3bf6ddb13108ea11cc19406f3598128e2c2c0a213ff8f765e6"
+    }
+  },
+  "schema": "trnm.release-unsigned-v10-source-transition.v1",
+  "source_anchor": {
+    "head": "db50161854647d6999469effe43aff24d900d018",
+    "tree": "6ed8c9ef50daae99c815393062a49da72512e808"
+  }
+}

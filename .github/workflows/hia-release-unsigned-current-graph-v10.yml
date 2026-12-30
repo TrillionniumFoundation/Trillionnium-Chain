@@ -1,0 +1,387 @@
+name: Current V66 main unsigned Release V10 with original and current native suites
+"on":
+  workflow_dispatch:
+    inputs:
+      head:
+        description: Exact committed main source head; must equal the selected workflow revision
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: current-v66-release-v10-${{ github.sha }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  current-release-unsigned-v10:
+    if: github.event_name == 'workflow_dispatch' && github.repository_id == '1323087357' && github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-four-followup-integration-6e614e15bc40' && inputs.head == github.sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_HEAD: ${{ github.sha }}
+      BASELINE_HEAD: bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48
+      TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT: ${{ github.workspace }}/hia-history-baseline
+      TRNM_HIA_CURRENT_GRAPH_SOURCE_PARENT_ROOT: ${{ github.workspace }}/hia-history-source_parent
+      TRNM_HIA_CURRENT_GRAPH_INCOMING_ROOT: ${{ github.workspace }}/hia-history-incoming
+      TRNM_HIA_CURRENT_GRAPH_PUBLICATION_PARENT_ROOT: ${{ github.workspace }}/hia-history-publication_parent
+      TRNM_HIA_CURRENT_GRAPH_SUBREAPER_ROOT: ${{ github.workspace }}/hia-history-subreaper
+      TRNM_HIA_CURRENT_GRAPH_BOUNDED_ROOT: ${{ github.workspace }}/hia-history-T
+      TRNM_HIA_CURRENT_GRAPH_ARM_CHILD_ROOT: ${{ github.workspace }}/hia-history-S
+      TRNM_HIA_CURRENT_GRAPH_SUBREAPER_PARENT_ROOT: ${{ github.workspace }}/hia-history-D
+      TRNM_HIA_CURRENT_GRAPH_NODE_PARENT_ROOT: ${{ github.workspace }}/hia-history-N
+      TRNM_HIA_CURRENT_GRAPH_PHASE2_ROOT: ${{ github.workspace }}/hia-history-phase2
+      TRNM_HIA_CURRENT_GRAPH_PREDECESSOR_ROOT: ${{ github.workspace }}/hia-history-predecessor
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONNOUSERSITE: "1"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      LC_ALL: C
+    steps:
+      - name: Bind fresh runtime and evidence directories
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          umask 022
+          release_evidence="$RUNNER_TEMP/release-unsigned-current-v9-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test ! -e "$release_evidence"
+          mkdir -m 0700 "$release_evidence"
+          printf '%s\n' "$GITHUB_SHA" > "$release_evidence/trigger-head.txt"
+          {
+            printf 'EVIDENCE=%s/release-unsigned-current-v9-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'INPUT_RUNTIME=%s/release-unsigned-current-v9-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_ENV"
+      - name: Checkout exact current producer and complete original gate source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout genuine frozen HIA donor
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Trillionnium-Chain
+          ref: d7624f818394c5d365f5d610dbd125396aa3cf7d
+          path: unsigned-hia-donor
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout genuine unchanged V4 source controls
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Trillionnium-Chain
+          ref: 61e9e73113653c23fc53e6dba5e8bd68a1a08577
+          path: unsigned-v4-controls
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout genuine public pinned Hepta source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples/hia_bootstrap
+            docs
+      - name: Verify real source commits and original preflight
+        run: |
+          set -euo pipefail
+          test -d "$EVIDENCE"
+          {
+            test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+            test -z "$(git status --porcelain --untracked-files=all)"
+            git merge-base --is-ancestor "$BASELINE_HEAD" "$EXPECTED_HEAD"
+            git switch --create feature/chain-hia-release-v10-ci "$EXPECTED_HEAD"
+            bash scripts/project-preflight.sh --dev
+            test "$(git -C "$GITHUB_WORKSPACE/unsigned-hia-donor" rev-parse HEAD)" = d7624f818394c5d365f5d610dbd125396aa3cf7d
+            test "$(git -C "$GITHUB_WORKSPACE/unsigned-v4-controls" rev-parse HEAD)" = 61e9e73113653c23fc53e6dba5e8bd68a1a08577
+            test "$(git -C "$GITHUB_WORKSPACE/hia-toolchain" rev-parse HEAD)" = f33d8da316de8fdf27b504371f1a5310997ff548
+            git rev-parse HEAD 'HEAD^{tree}'
+          } > "$EVIDENCE/source-admission.stdout.raw" 2> "$EVIDENCE/source-admission.stderr.raw"
+      - name: Establish eleven genuine historical roots and current source permissions
+        run: |
+          set -euo pipefail
+          umask 022
+          history_evidence="${EVIDENCE:-$RUNNER_TEMP/gc65-join-history-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT}/historical-roots"
+          test ! -e "$history_evidence"
+          mkdir -p "$history_evidence"
+          set +e
+          bash -euo pipefail > "$history_evidence/stdout.raw" 2> "$history_evidence/stderr.raw" <<'HISTORY'
+          umask 022
+          evidence="${EVIDENCE:-$RUNNER_TEMP/gc65-join-history-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT}/historical-roots"
+          command -v git
+          git --version
+          test "$(git --no-replace-objects --no-lazy-fetch rev-parse --verify HEAD^{commit})" = "$EXPECTED_HEAD"
+          while read -r role pin tree; do
+            historical="$GITHUB_WORKSPACE/hia-history-$role"
+            test ! -e "$historical"
+            git -c credential.helper= -c http.extraHeader= fetch --no-tags --refetch --no-filter origin "$pin"
+            test "$(git rev-parse "$pin^{tree}")" = "$tree"
+            case "$role" in phase2|publication_parent|subreaper) ;; *) git merge-base --is-ancestor "$pin" "$EXPECTED_HEAD" ;; esac
+            git worktree add --detach "$historical" "$pin"
+            test "$(git -C "$historical" rev-parse HEAD)" = "$pin"
+            test "$(git -C "$historical" rev-parse HEAD^{tree})" = "$tree"
+            test -z "$(git -C "$historical" status --porcelain --untracked-files=all)"
+          done <<'HISTORIES'
+          baseline bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48 7dcbaee45bb3e432ceb4c96816874d952a24fba4
+          source_parent b2db49104fc746e3af1fffae045edd2bee45eb9d 64163625ddc886cb2c3fd95b36838887ec7174d2
+          incoming ef8b3d4c758e222b0cc156601f94078e5a90ef65 bf32eda9cc5a185c8bc6ba7a595b228594a102cf
+          publication_parent c25420bb252970e1b00b7637c73fe3459746e36a 612397b7d267e180d8980b560047fbdf7ee34fe2
+          subreaper 44e57314582ce9f48838fcda498a0435b8bb89e2 35055da034968d267bc13e8ae982acd47c8640e5
+          T 2f608a091f3bdb7b4354d57871c59dd819b4c89c 4328e20c9108d8fac38ab3d3b4ba92fcd3f745d8
+          S 346c5b06f8ed9e6ca99beb10f70a17a974268c18 e8d6626edb10940d4a28f12824003cfbc33da4f8
+          D 73dd84052af66917fa35d9e193fc95a748272200 38c23052dad9aa621c67b777946bfa5b6c8c141f
+          N 825a83e79108ec509cdd21e20d318c9f91711945 ee389c1f8c3e0580cb474b3f5a94e75fe34ebf03
+          phase2 56eb81595334cead1980e5efc7a1370cd2175728 1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6
+          predecessor 059d803645cc4d5c5c185d654ce031dcdb662e48 487a13061c8cecfd96cdad5b86c4937c5debf906
+          HISTORIES
+          git -C "$GITHUB_WORKSPACE/hia-history-baseline" switch --create feature/chain-hia-release-v10-baseline-ci "$BASELINE_HEAD"
+          python3 -I -B -S scripts/ci/checkout_source_permissions_v5.py --root "$PWD" --output "$evidence/current-modes" --apply
+          python3 -I -B -S scripts/ci/checkout_source_permissions_v5.py --root "$PWD" --output "$evidence/current-mode-check" --check
+          for role in baseline source_parent incoming publication_parent subreaper T S D N phase2 predecessor; do
+            python3 -I -B -S scripts/ci/checkout_source_permissions_v5.py --root "$PWD" \
+              --historical-role "$role" --historical-root "$GITHUB_WORKSPACE/hia-history-$role" \
+              --output "$evidence/$role-modes" --apply
+            python3 -I -B -S scripts/ci/checkout_source_permissions_v5.py --root "$PWD" \
+              --historical-role "$role" --historical-root "$GITHUB_WORKSPACE/hia-history-$role" \
+              --output "$evidence/$role-mode-check" --check
+          done
+          c1="$GITHUB_WORKSPACE/hia-history-baseline"
+          source_parent="$GITHUB_WORKSPACE/hia-history-source_parent"
+          python3 -I -B -S "$c1/scripts/ci/checkout_source_permissions_v1.py" --root "$c1" --output "$evidence/c1-original-modes" --check
+          python3 -I -B -S "$source_parent/scripts/ci/checkout_source_permissions_v2.py" --root "$source_parent" --output "$evidence/source-parent-original-modes" --check
+          (cd "$c1" && python3 -I -B -S scripts/ci/verify_checked_checkout_publications_v1.py \
+            --root "$c1" --head bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48 --output "$evidence/c1-original-publications")
+          (cd "$source_parent" && python3 -I -B -S scripts/ci/verify_checked_checkout_publications_v2.py \
+            --root "$source_parent" --head b2db49104fc746e3af1fffae045edd2bee45eb9d --baseline-root "$c1" \
+            --output "$evidence/source-parent-original-publications")
+          python3 -I -B -S scripts/ci/verify_checked_checkout_publications_v5.py --root "$PWD" --head "$EXPECTED_HEAD" \
+            --baseline-root "$GITHUB_WORKSPACE/hia-history-baseline" \
+            --source-parent-root "$GITHUB_WORKSPACE/hia-history-source_parent" \
+            --incoming-root "$GITHUB_WORKSPACE/hia-history-incoming" \
+            --publication-parent-root "$GITHUB_WORKSPACE/hia-history-publication_parent" \
+            --subreaper-root "$GITHUB_WORKSPACE/hia-history-subreaper" \
+            --bounded-root "$GITHUB_WORKSPACE/hia-history-T" \
+            --arm-child-root "$GITHUB_WORKSPACE/hia-history-S" \
+            --subreaper-parent-root "$GITHUB_WORKSPACE/hia-history-D" \
+            --node-parent-root "$GITHUB_WORKSPACE/hia-history-N" --predecessor-root "$GITHUB_WORKSPACE/hia-history-predecessor" \
+            --output "$evidence/current-publications"
+          HISTORY
+          result=$?
+          set -e
+          printf '%s\n' "$result" > "$history_evidence/exit-code"
+          cat "$history_evidence/stdout.raw" "$history_evidence/stderr.raw"
+          test "$result" -eq 0
+          {
+            printf 'TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT=%s/hia-history-baseline\n' "$GITHUB_WORKSPACE"
+            printf 'TRNM_HIA_CURRENT_GRAPH_SOURCE_PARENT_ROOT=%s/hia-history-source_parent\n' "$GITHUB_WORKSPACE"
+            printf 'TRNM_HIA_CURRENT_GRAPH_INCOMING_ROOT=%s/hia-history-incoming\n' "$GITHUB_WORKSPACE"
+            printf 'TRNM_HIA_CURRENT_GRAPH_PUBLICATION_PARENT_ROOT=%s/hia-history-publication_parent\n' "$GITHUB_WORKSPACE"
+            printf 'TRNM_HIA_CURRENT_GRAPH_SUBREAPER_ROOT=%s/hia-history-subreaper\n' "$GITHUB_WORKSPACE"
+            printf 'TRNM_HIA_CURRENT_GRAPH_BOUNDED_ROOT=%s/hia-history-T\n' "$GITHUB_WORKSPACE"
+            printf 'TRNM_HIA_CURRENT_GRAPH_ARM_CHILD_ROOT=%s/hia-history-S\n' "$GITHUB_WORKSPACE"
+            printf 'TRNM_HIA_CURRENT_GRAPH_SUBREAPER_PARENT_ROOT=%s/hia-history-D\n' "$GITHUB_WORKSPACE"
+            printf 'TRNM_HIA_CURRENT_GRAPH_NODE_PARENT_ROOT=%s/hia-history-N\n' "$GITHUB_WORKSPACE"
+            printf 'TRNM_HIA_CURRENT_GRAPH_PHASE2_ROOT=%s/hia-history-phase2\n' "$GITHUB_WORKSPACE"
+            printf 'TRNM_HIA_CURRENT_GRAPH_PREDECESSOR_ROOT=%s/hia-history-predecessor\n' "$GITHUB_WORKSPACE"
+          } >> "$GITHUB_ENV"
+      - name: Prepare exact Rust, registry and compiler for V66 inputs v11
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_v66.py prepare \
+            --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
+            --expected-head "$EXPECTED_HEAD" --baseline-root "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" \
+            --source-parent-root "$TRNM_HIA_CURRENT_GRAPH_SOURCE_PARENT_ROOT" \
+            --incoming-root "$TRNM_HIA_CURRENT_GRAPH_INCOMING_ROOT" \
+            --publication-parent-root "$TRNM_HIA_CURRENT_GRAPH_PUBLICATION_PARENT_ROOT" \
+            --subreaper-root "$TRNM_HIA_CURRENT_GRAPH_SUBREAPER_ROOT" \
+            --bounded-root "$TRNM_HIA_CURRENT_GRAPH_BOUNDED_ROOT" \
+            --arm-child-root "$TRNM_HIA_CURRENT_GRAPH_ARM_CHILD_ROOT" \
+            --subreaper-parent-root "$TRNM_HIA_CURRENT_GRAPH_SUBREAPER_PARENT_ROOT" \
+            --node-parent-root "$TRNM_HIA_CURRENT_GRAPH_NODE_PARENT_ROOT" \
+            --phase2-root "$TRNM_HIA_CURRENT_GRAPH_PHASE2_ROOT" --predecessor-root "$TRNM_HIA_CURRENT_GRAPH_PREDECESSOR_ROOT" \
+            --output "$EVIDENCE/inputs" --inputs "$INPUT_RUNTIME" \
+            > "$EVIDENCE/prepare.stdout.raw" 2> "$EVIDENCE/prepare.stderr.raw"
+      - name: Run genuine source controls and committed V66 graph controls
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import hashlib,json,os,re,subprocess,sys,time,types
+          from pathlib import Path
+          ROOT=Path.cwd().resolve(strict=True)
+          CI_ROOT=ROOT/"scripts/ci"
+          sys.path[:0]=[str(CI_ROOT),str(ROOT)]
+          def _committed_module(name):
+              """Execute one actual committed CI source; no repository bytecode is used."""
+              import stat
+              import subprocess
+              if not re.fullmatch(r"[a-z][a-z0-9_]*", name):
+                  raise ValueError("Canonical committed CI module name required")
+              path = CI_ROOT / (name + ".py")
+              environment = {"PATH": "/usr/bin:/bin", "LC_ALL": "C", "LANG": "C",
+                             "GIT_NO_REPLACE_OBJECTS": "1", "GIT_NO_LAZY_FETCH": "1",
+                             "GIT_OPTIONAL_LOCKS": "0", "GIT_TERMINAL_PROMPT": "0"}
+              def git(*arguments):
+                  return subprocess.check_output(["/usr/bin/git", "--no-replace-objects", *arguments],
+                      cwd=ROOT, env=environment, stderr=subprocess.PIPE, timeout=60)
+              def read_bound():
+                  before = path.lstat()
+                  if path.resolve(strict=True) != path or not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > 8 << 20:
+                      raise ValueError("Ordinary actual committed bootstrap source required")
+                  raw = path.read_bytes()
+                  stamp = lambda value: (value.st_dev, value.st_ino, value.st_mode, value.st_nlink,
+                                         value.st_uid, value.st_gid, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
+                  if stamp(path.lstat()) != stamp(before) or len(raw) != before.st_size:
+                      raise ValueError("Bootstrap source changed while reading")
+                  relative = path.relative_to(ROOT).as_posix()
+                  entries = [row for row in git("ls-tree", "-z", "HEAD", "--", relative).split(b"\0") if row]
+                  if len(entries) != 1:
+                      raise ValueError("Unique actual committed bootstrap source required")
+                  header, filename = entries[0].split(b"\t", 1)
+                  mode, kind, oid = header.decode().split()
+                  observed = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw, usedforsecurity=False).hexdigest()
+                  if filename.decode() != relative or kind != "blob" or mode not in ("100644", "100755") or oid != observed or bool(before.st_mode & 0o111) != (mode == "100755"):
+                      raise ValueError("Bootstrap differs from the real Git object")
+                  return raw, stamp(before)
+              raw, physical = read_bound()
+              module = types.ModuleType("release_unsigned_v10_bootstrap_" + name)
+              module.__file__ = str(path)
+              module.__package__ = ""
+              exec(compile(raw, str(path), "exec", dont_inherit=True), module.__dict__)
+              if read_bound() != (raw, physical) or module.__file__ != str(path):
+                  raise ValueError("Bootstrap execution source interval changed")
+              return module
+          graph_compat=_committed_module("hia_current_graph_compat_v66")
+          inputs=graph_compat.load_reader(ROOT,os.environ["EXPECTED_HEAD"])
+          with inputs.verified_imports(ROOT,os.environ["EXPECTED_HEAD"]):
+              evidence=Path(os.environ["EVIDENCE"])
+              roots={role:Path(os.environ[variable])
+                     for role,argument,variable in inputs.ROOT_PARAMETERS}
+              original=Path(os.environ["GITHUB_WORKSPACE"])/"unsigned-v4-controls"
+              prepared,environment=inputs.load_inputs(evidence/"inputs/inputs.json",ROOT,os.environ["EXPECTED_HEAD"])
+              environment=dict(os.environ,**environment)
+              environment["PYTHONPATH"]=str(CI_ROOT)+os.pathsep+str(ROOT)
+              original_environment=dict(environment,PYTHONPATH=str(original/"scripts/ci")+os.pathsep+str(original))
+              controls=evidence/"source-controls"
+              controls.mkdir()
+              child="import hashlib,json,os,re,runpy,sys,types,unittest\nfrom pathlib import Path\nROOT=Path.cwd().resolve(strict=True)\nCI_ROOT=ROOT/\"scripts/ci\"\nsys.path[:0]=[str(CI_ROOT),str(ROOT)]\ndef _committed_module(name):\n    \"\"\"Execute one actual committed CI source; no repository bytecode is used.\"\"\"\n    import stat\n    import subprocess\n    if not re.fullmatch(r\"[a-z][a-z0-9_]*\", name):\n        raise ValueError(\"Canonical committed CI module name required\")\n    path = CI_ROOT / (name + \".py\")\n    environment = {\"PATH\": \"/usr/bin:/bin\", \"LC_ALL\": \"C\", \"LANG\": \"C\",\n                   \"GIT_NO_REPLACE_OBJECTS\": \"1\", \"GIT_NO_LAZY_FETCH\": \"1\",\n                   \"GIT_OPTIONAL_LOCKS\": \"0\", \"GIT_TERMINAL_PROMPT\": \"0\"}\n    def git(*arguments):\n        return subprocess.check_output([\"/usr/bin/git\", \"--no-replace-objects\", *arguments],\n            cwd=ROOT, env=environment, stderr=subprocess.PIPE, timeout=60)\n    def read_bound():\n        before = path.lstat()\n        if path.resolve(strict=True) != path or not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size > 8 << 20:\n            raise ValueError(\"Ordinary actual committed bootstrap source required\")\n        raw = path.read_bytes()\n        stamp = lambda value: (value.st_dev, value.st_ino, value.st_mode, value.st_nlink,\n                               value.st_uid, value.st_gid, value.st_size, value.st_mtime_ns, value.st_ctime_ns)\n        if stamp(path.lstat()) != stamp(before) or len(raw) != before.st_size:\n            raise ValueError(\"Bootstrap source changed while reading\")\n        relative = path.relative_to(ROOT).as_posix()\n        entries = [row for row in git(\"ls-tree\", \"-z\", \"HEAD\", \"--\", relative).split(b\"\\0\") if row]\n        if len(entries) != 1:\n            raise ValueError(\"Unique actual committed bootstrap source required\")\n        header, filename = entries[0].split(b\"\\t\", 1)\n        mode, kind, oid = header.decode().split()\n        observed = hashlib.sha1(b\"blob \" + str(len(raw)).encode() + b\"\\0\" + raw, usedforsecurity=False).hexdigest()\n        if filename.decode() != relative or kind != \"blob\" or mode not in (\"100644\", \"100755\") or oid != observed or bool(before.st_mode & 0o111) != (mode == \"100755\"):\n            raise ValueError(\"Bootstrap differs from the real Git object\")\n        return raw, stamp(before)\n    raw, physical = read_bound()\n    module = types.ModuleType(\"release_unsigned_v10_bootstrap_\" + name)\n    module.__file__ = str(path)\n    module.__package__ = \"\"\n    exec(compile(raw, str(path), \"exec\", dont_inherit=True), module.__dict__)\n    if read_bound() != (raw, physical) or module.__file__ != str(path):\n        raise ValueError(\"Bootstrap execution source interval changed\")\n    return module\ngraph_compat=_committed_module(\"hia_current_graph_compat_v66\")\nhead=os.environ[\"EXPECTED_HEAD\"]\ninputs=graph_compat.load_reader(ROOT,head)\nwith inputs.verified_imports(ROOT,head):\n    source_before=inputs.source_snapshot(ROOT,head)\n    target=sys.argv[1]\n    if target==\"--v66-controls\":\n        suite=unittest.defaultTestLoader.loadTestsFromNames([\n            \"test_hia_genuine_graph_domains_v66\",\"test_hia_exact_ci_graph_v66\",\"test_hia_exact_ci_inputs_v66\"])\n        result=unittest.TextTestRunner(verbosity=2).run(suite)\n        if not(result.wasSuccessful() and result.testsRun==63 and not result.skipped):\n            raise SystemExit(1)\n    elif target==\"--v42-identities\":\n        suite=unittest.defaultTestLoader.loadTestsFromName(\"test_hia_exact_ci_graph_v42.MetadataIdentityRows\")\n        result=unittest.TextTestRunner(verbosity=2).run(suite)\n        if not(result.wasSuccessful() and result.testsRun==4 and not result.skipped):\n            raise SystemExit(1)\n    else:\n        sys.argv=sys.argv[1:]\n        try:\n            runpy.run_path(str(ROOT/target),run_name=\"__main__\")\n        except SystemExit as error:\n            if error.code not in (None,0):raise\n    if not inputs.same(source_before,inputs.source_snapshot(ROOT,head)):\n        raise ValueError(\"Current control source interval changed\")\n"
+              def scoped(*arguments):
+                  return [sys.executable,"-B","-S","-c",child,*map(str,arguments)]
+              environment["HIA_V66_RETAINED_CAPTURE"]=str(evidence/"current-complete-graph/historical/node_parent/original/historical/source_parent/original/report.json.commands")
+              environment["HIA_V66_BASELINE_ROOT"]=str(roots["baseline"])
+              environment["HIA_V66_SOURCE_PARENT_ROOT"]=str(roots["source_parent"])
+              environment["HIA_V66_INCOMING_ROOT"]=str(roots["incoming"])
+              environment["HIA_V66_PUBLICATION_PARENT_ROOT"]=str(roots["publication_parent"])
+              environment["HIA_V66_SUBREAPER_ROOT"]=str(roots["subreaper"])
+              environment["HIA_V66_BOUNDED_ROOT"]=str(roots["T"])
+              environment["HIA_V66_ARM_CHILD_ROOT"]=str(roots["S"])
+              environment["HIA_V66_SUBREAPER_PARENT_ROOT"]=str(roots["D"])
+              environment["HIA_V66_NODE_PARENT_ROOT"]=str(roots["N"])
+              environment["HIA_V66_PHASE2_ROOT"]=str(roots["phase2"])
+              environment["HIA_V66_PREDECESSOR_ROOT"]=str(roots["predecessor"])
+              environment["HIA_V66_CARGO_HOME"]=environment["CARGO_HOME"]
+              environment["HIA_V66_CURRENT_ROOT"]=str(ROOT)
+              environment["HIA_V66_EXPECTED_HEAD"]=environment["EXPECTED_HEAD"]
+              commands=[
+                  ("original-v4",[sys.executable,"-B",str(original/"scripts/ci/test_hia_release_unsigned_full_v4.py"),"-v"],original,original_environment),
+                  ("canonical-python",scoped("scripts/ci/test_hia_exact_ci_python.py","-v"),ROOT,environment),
+                  ("v66-complete-graph",scoped("scripts/ci/hia_exact_ci_graph_v66.py","--mode","local","--root",ROOT,"--head",os.environ["EXPECTED_HEAD"],
+                      "--baseline-root",roots["baseline"],"--source-parent-root",roots["source_parent"],
+                      "--incoming-root",roots["incoming"],"--publication-parent-root",roots["publication_parent"],
+                      "--subreaper-root",roots["subreaper"],"--bounded-root",roots["T"],
+                      "--arm-child-root",roots["S"],"--subreaper-parent-root",roots["D"],
+                      "--node-parent-root",roots["N"],"--phase2-root",roots["phase2"],"--predecessor-root",roots["predecessor"],
+                      "--cargo-home",environment["CARGO_HOME"],
+                      "--output",evidence/"current-complete-graph"),ROOT,environment),
+                  ("v66-sixty-three",scoped("--v66-controls"),ROOT,environment),
+                  ("v42-four-identities",scoped("--v42-identities"),ROOT,environment),
+                  ("release-v10",scoped("scripts/ci/test_hia_release_unsigned_current_v10.py","-v"),ROOT,environment),
+              ]
+              before=inputs.source_snapshot(ROOT,os.environ["EXPECTED_HEAD"])
+              for label,argv,cwd,env in commands:
+                  started=time.monotonic()
+                  with(controls/(label+".stdout.raw")).open("xb")as stdout,(controls/(label+".stderr.raw")).open("xb")as stderr:
+                      result=subprocess.run(argv,cwd=cwd,env=env,stdout=stdout,stderr=stderr)
+                  receipt={"argv":argv,"cwd":str(cwd),"returncode":result.returncode,"elapsed_seconds":time.monotonic()-started}
+                  (controls/(label+".command.json")).write_text(json.dumps(receipt,sort_keys=True,indent=2)+"\n")
+                  if result.returncode:raise SystemExit(result.returncode)
+              if not inputs.same(before,inputs.source_snapshot(ROOT,os.environ["EXPECTED_HEAD"])):
+                  raise ValueError("Control sequence actual current source changed")
+
+          PY
+      - name: Execute complete original and current Release with both native backends
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/run_current_profile_v66_release_unsigned_current_v10.py \
+            --root "$PWD" --expected-head "$EXPECTED_HEAD" \
+            --baseline-root "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" \
+            --source-parent-root "$TRNM_HIA_CURRENT_GRAPH_SOURCE_PARENT_ROOT" \
+            --incoming-root "$TRNM_HIA_CURRENT_GRAPH_INCOMING_ROOT" \
+            --publication-parent-root "$TRNM_HIA_CURRENT_GRAPH_PUBLICATION_PARENT_ROOT" \
+            --subreaper-root "$TRNM_HIA_CURRENT_GRAPH_SUBREAPER_ROOT" \
+            --bounded-root "$TRNM_HIA_CURRENT_GRAPH_BOUNDED_ROOT" \
+            --arm-child-root "$TRNM_HIA_CURRENT_GRAPH_ARM_CHILD_ROOT" \
+            --subreaper-parent-root "$TRNM_HIA_CURRENT_GRAPH_SUBREAPER_PARENT_ROOT" \
+            --node-parent-root "$TRNM_HIA_CURRENT_GRAPH_NODE_PARENT_ROOT" \
+            --phase2-root "$TRNM_HIA_CURRENT_GRAPH_PHASE2_ROOT" --predecessor-root "$TRNM_HIA_CURRENT_GRAPH_PREDECESSOR_ROOT" \
+            --donor "$GITHUB_WORKSPACE/unsigned-hia-donor" \
+            --inputs-json "$EVIDENCE/inputs/inputs.json" --output "$EVIDENCE/release" \
+            > "$EVIDENCE/release.stdout.raw" 2> "$EVIDENCE/release.stderr.raw"
+      - name: Recheck exact current and historical source interval
+        if: always()
+        run: |
+          set -euo pipefail
+          {
+            test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+            git diff --exit-code
+            test -z "$(git status --porcelain --untracked-files=all)"
+            python3 -I -B -S scripts/ci/checkout_source_permissions_v5.py --root "$PWD" --output "$EVIDENCE/current-mode-after" --check
+            while read -r role pin tree; do
+              historical="$GITHUB_WORKSPACE/hia-history-$role"
+              test "$(git -C "$historical" rev-parse HEAD)" = "$pin"
+              test "$(git -C "$historical" rev-parse 'HEAD^{tree}')" = "$tree"
+              git -C "$historical" diff --exit-code
+              test -z "$(git -C "$historical" status --porcelain --untracked-files=all)"
+              python3 -I -B -S scripts/ci/checkout_source_permissions_v5.py --root "$PWD" \
+                --historical-role "$role" --historical-root "$historical" --output "$EVIDENCE/$role-mode-after" --check
+            done <<'HISTORIES'
+            baseline bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48 7dcbaee45bb3e432ceb4c96816874d952a24fba4
+            source_parent b2db49104fc746e3af1fffae045edd2bee45eb9d 64163625ddc886cb2c3fd95b36838887ec7174d2
+            incoming ef8b3d4c758e222b0cc156601f94078e5a90ef65 bf32eda9cc5a185c8bc6ba7a595b228594a102cf
+            publication_parent c25420bb252970e1b00b7637c73fe3459746e36a 612397b7d267e180d8980b560047fbdf7ee34fe2
+            subreaper 44e57314582ce9f48838fcda498a0435b8bb89e2 35055da034968d267bc13e8ae982acd47c8640e5
+            T 2f608a091f3bdb7b4354d57871c59dd819b4c89c 4328e20c9108d8fac38ab3d3b4ba92fcd3f745d8
+            S 346c5b06f8ed9e6ca99beb10f70a17a974268c18 e8d6626edb10940d4a28f12824003cfbc33da4f8
+            D 73dd84052af66917fa35d9e193fc95a748272200 38c23052dad9aa621c67b777946bfa5b6c8c141f
+            N 825a83e79108ec509cdd21e20d318c9f91711945 ee389c1f8c3e0580cb474b3f5a94e75fe34ebf03
+            phase2 56eb81595334cead1980e5efc7a1370cd2175728 1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6
+            predecessor 059d803645cc4d5c5c185d654ce031dcdb662e48 487a13061c8cecfd96cdad5b86c4937c5debf906
+          HISTORIES
+            python3 -I -B -S "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT/scripts/ci/checkout_source_permissions_v1.py" --root "$TRNM_HIA_CURRENT_GRAPH_BASELINE_ROOT" --output "$EVIDENCE/c1-original-mode-after" --check
+            python3 -I -B -S "$TRNM_HIA_CURRENT_GRAPH_SOURCE_PARENT_ROOT/scripts/ci/checkout_source_permissions_v2.py" --root "$TRNM_HIA_CURRENT_GRAPH_SOURCE_PARENT_ROOT" --output "$EVIDENCE/source-parent-original-mode-after" --check
+          } > "$EVIDENCE/source-after.stdout.raw" 2> "$EVIDENCE/source-after.stderr.raw"
+      - name: Package retained success and failure observations
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_v66.py archive --output "$EVIDENCE" \
+            > "$EVIDENCE.archive.stdout.raw" 2> "$EVIDENCE.archive.stderr.raw"
+      - name: Retain exact-source native qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: current-v66-release-v10-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.EVIDENCE }}.tar.gz
+            ${{ env.EVIDENCE }}.tar.gz.sha256
+            ${{ env.EVIDENCE }}/
+            ${{ env.EVIDENCE }}.archive.stdout.raw
+            ${{ env.EVIDENCE }}.archive.stderr.raw
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

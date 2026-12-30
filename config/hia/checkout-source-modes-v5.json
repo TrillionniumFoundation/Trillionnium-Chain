@@ -1,0 +1,495 @@
+{
+  "base_commit": "bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48",
+  "base_tree": "7dcbaee45bb3e432ceb4c96816874d952a24fba4",
+  "current_authority_count": 10,
+  "historical_manifest": {
+    "bytes": 21305,
+    "git_blob": "887c2007b08abca7e7074f3164ad5d34f638d1fb",
+    "path": "config/hia/checkout-source-modes-v1.json",
+    "sha256": "7bf64772079ec262b970d70a35ff536929cb9f6f6abf1a4525ad23e6f3719286"
+  },
+  "path_count": 18,
+  "paths": {
+    "hia/platform/mempool_durable_node_v1/publish.py": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-agent/native/worker_process_aarch64_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_aarch64_v1/ingress_flush_update_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_snapshot_aarch64_v1/ingress_snapshot_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_aarch64_v1/log_append_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/shell_leaf_aarch64_v1/shell_leaf_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_aarch64_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_aarch64_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 15663,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "3867ae35e6661e0409ab273390e1bce4832d1da2",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "3dacd9699632ba2d34b6b20dab2be6f5d906a6a53d7909d2d18933e196c4c3fb"
+    },
+    "hia/platform/mempool_terminal_gc_v1/original_oracle.py": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-agent/native/worker_process_aarch64_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_aarch64_v1/ingress_flush_update_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_snapshot_aarch64_v1/ingress_snapshot_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_aarch64_v1/log_append_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/shell_leaf_aarch64_v1/shell_leaf_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_aarch64_v1/task_lock_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_aarch64_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_aarch64_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 8929,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "d641b56520ec780462f6bbf23d3d6cde6a58d29a",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "21b1ba07ec831404990fb94e520d3fe4a0d41fe382c85fa62961dbab2e17621c"
+    },
+    "hia/platform/node_initialization_current_v1/install_publication.py": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_aarch64_v1/ingress_flush_update_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_aarch64_v1/log_append_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 113063,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "bcc7c0c04cc2a4d37c8027d61e290123fb59829c",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "2ee7a6174a2d23ce2c8aa45456db2600c3d1cb2dda58446619d9ad07fb5d53f1"
+    },
+    "hia/platform/node_integrated_source_v1/publish.py": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_aarch64_v1/ingress_flush_update_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_aarch64_v1/log_append_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 20285,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "7ffc4fb58b14428b06139607bc332d9e9fed8ad4",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "dbea6461387edd6dcc6692fc9dd8ac5b0ffaad9915f591272f79b38a6e42400b"
+    },
+    "hia/platform/node_integrated_source_v2/publish.py": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_aarch64_v1/ack_append_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_aarch64_v1/ingress_flush_update_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "bytes": 0,
+          "field": "sources",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_aarch64_v1/log_append_source.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 7847,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "ea6574040b166643193c4e9f9d1a9b62988d4b0f",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "615b50616a8c6031f4f8a089211d7c0ba5f19bf439b7ba662df98eb769a9753d"
+    },
+    "hia/platform/tcp_frame_composition_v1/CONTRACT.md": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "source_map",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 2432,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "28ae7403a3d44aa1828da0de25b25e4b7c30618c",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "8f5df3586d78f8b29ffadf1184d6c427edec68b806c81926a83fd08939ccc5d7"
+    },
+    "hia/platform/tcp_frame_composition_v1/linux_x64.S": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "source_map",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 933,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "2f7176e269d26bc3cf7ecc7097b2bdae0c8123c6",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "1279c96fb081c59edaee492ebf649bbbb275909d837a49eccbcb7ceee4daebbc"
+    },
+    "hia/platform/tcp_frame_composition_v1/static_build.py": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "source_map",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 8265,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "38d527a8894cc1e7bcc3ad1c3af81f9edb42bac4",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "450ab451f000bbbcbc8d495b2d94193b528cae3ece4a03fe89a0fde06ed5bdc4"
+    },
+    "hia/platform/tcp_frame_io_v1/CONTRACT.md": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "source_map",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 3844,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "e1c5d284fff407098afdb0cf9d79d7d24ef01dcd",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "da52eb5568b723ede8a5e2f2c859e38fdd3e70df09012c5287101eb1c6d739aa"
+    },
+    "hia/platform/tcp_frame_io_v1/ingress-original-exact.rs": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "source_map",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 2395,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "95b7902b5be76df83b684a3e43aaa48fb7f6d229",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "f8086a181a335b4c1b76ae9738d88b396367601a165150ed1378cfa3d6cc1275"
+    },
+    "hia/platform/tcp_frame_io_v1/step.hepta": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "source_map",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 13463,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "12347f785f9711cf67bd100a1470f5f60e1691c4",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "source_map",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 252182,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "ad12d048a2e70e39b45270c8e09a2a3a5e25837f",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "4f079dce7c4be987afd3dc17d70957fea0fd62b81e65f00ad864c1e37b8acc1f"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress_tcp_frame_original.rs": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "source_map",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 2395,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "95b7902b5be76df83b684a3e43aaa48fb7f6d229",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "f8086a181a335b4c1b76ae9738d88b396367601a165150ed1378cfa3d6cc1275"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress_tcp_frame_tests.rs": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "source_map",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 9712,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "a3061a64d36c239e0a5181453ccceb80e86f5ac8",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "5e6b669ca5a7d43195e674e75595f26438cb60220772ea5c1bd6c8cf697902d4"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build.rs": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "source_map",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 21389,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "4066594293f3be0189021c2fca18fa67bb4c5e9b",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "9deaf0b5d84716d0ea65b921c51dfe864d5ea07f7452d1758a375caf279d8a4f"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_tcp_frame.rs": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "source_map",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 4671,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "53ec455852e4023c0cb2891ab8b09fdcff932760",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "fd35e12133deaaf035712246c88f87863d9569e77f990db6778cd5df4e5b429f"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "source_map",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 5991,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "01fad4ffc8f86b0f77aa3bb76c548ca7622b57cb",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "2dd19c8f595bc85c93af2828c06a280ff17ffd30d04cb34f89a9b10e2bf146c2"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/tcp_frame_io.rs": {
+      "authorities": [
+        {
+          "bytes": 0,
+          "field": "source_map",
+          "git_blob": "0000000000000000000000000000000000000000",
+          "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/tcp_frame_io_manifest.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "bytes": 6943,
+      "checkout_mode": 420,
+      "exec_class": "non_executable",
+      "git_blob": "e662fa4de666ecd880f657e9cefe276694e4bed7",
+      "git_mode": "100644",
+      "materialized_mode": 384,
+      "sha256": "2aa1d7ca5492eb3c0ce5dea5fc60ea3106af7ffd2a703d5576c0e8fbd2c6c6b6"
+    }
+  },
+  "publication_authorities_frozen": false,
+  "raw_standard_modes_remain_distinct": true,
+  "schema": "trnm.checked-checkout-source-modes.v5"
+}
