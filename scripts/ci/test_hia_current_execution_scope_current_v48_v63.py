@@ -142,9 +142,18 @@ class CurrentInputScope(unittest.TestCase):
 
     def test_original_scope_reader_is_frozen(self):
         self.assertEqual(scope.identity(scope.ordinary(scope.ROOT, scope.PREVIOUS)), scope.PREVIOUS_IDENTITY)
-        with patch.object(scope, "RETAINED_IDENTITY", {"bytes": 1, "sha256": "0" * 64}):
-            with self.assertRaises(ValueError):
-                scope.declared_scope()
+        self.assertEqual(scope.identity(scope.ordinary(scope.ROOT, scope.previous.RETAINED)),
+                         scope.previous.RETAINED_IDENTITY)
+        self.assertEqual(scope.declared_scope()["schema"], scope.SCHEMA)
+        for owner, field, message in (
+            (scope, "PREVIOUS_IDENTITY", "The complete previous V48/V62 execution reader changed"),
+            (scope.previous, "RETAINED_IDENTITY", "The original complete V48.3 execution authority changed"),
+        ):
+            with self.subTest(reader=owner.SELF, identity=field):
+                with patch.object(owner, field, {"bytes": 1, "sha256": "0" * 64}):
+                    with self.assertRaises(ValueError) as refusal:
+                        scope.declared_scope()
+                self.assertIn(message, str(refusal.exception))
 
     def test_runtime_helpers_are_the_unchanged_original_functions(self):
         for name in ("common_tests", "verify_original_test_profile", "fresh_components",
