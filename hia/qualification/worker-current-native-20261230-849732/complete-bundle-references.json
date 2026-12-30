@@ -3,7 +3,7 @@
     {
       "bytes": 910675467,
       "path": "/home/qian-qi/trnm-worker-final-shared-849732-20261230-r5/worker-final-shared-source-20261230-r5.tar.gz",
-      "role": "final-source",
+      "role": "prior-arm-and-earlier-x64-source-r5",
       "sha256": "1711cf5cc0c4b2a036dd0a3cb63d08d69ad0057817aa20eb2f67a2ad5f4bedc9"
     },
     {
@@ -51,10 +51,24 @@
     {
       "bytes": 104176978,
       "path": "/home/qian-qi/trnm-worker-x64-complete-native-evidence-849732-20261230-r2/worker-x64-umask022-complete-native-evidence.tar.gz",
-      "role": "current-x64-real-umask0022-complete",
+      "role": "prior-x64-real-umask0022-complete",
       "sha256": "7bafa1bfc710f49e1434e7ed13628a4bd42b25f1583823b437b5a30e838320ab"
+    },
+    {
+      "bytes": 981738779,
+      "path": "/home/qian-qi/trnm-worker-corpus-v30-x64-849732-20261230-r1/worker-corpus-v30-source-r1.tar.gz",
+      "role": "current-v30-x64-complete-source",
+      "sha256": "a5791bcda272062befb184ce09940f3567e061b4be83c011b0c5f25c62b6f847"
+    },
+    {
+      "bytes": 110164139,
+      "path": "/home/qian-qi/trnm-worker-x64-complete-native-evidence-849732-corpus-v30-r2/worker-x64-corpus-v30-complete-native-evidence-r2.tar.gz",
+      "role": "current-v30-original-x64-and-original51-complete",
+      "sha256": "5c6e04a7b2861c6c546bc0bec7a9048182f89ad222cbdba3dd80f3124c35fc53"
     }
   ],
   "bundle_files_kept_external": true,
+  "current_native_production_head": "79669aee846ed3e0255c452ae5d5a122795d2697",
+  "new_arm_execution_claimed": false,
   "schema": "trnm.worker-complete-bundle-references.v1"
 }

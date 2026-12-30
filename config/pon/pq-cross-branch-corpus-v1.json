@@ -4619,6 +4619,39 @@
     "unchanged_pinned_blob_count": 3866,
     "whole_chain_native_qualification": false
   },
+  "current_source_transition_20261230_v30": {
+    "added_pinned_blobs": {},
+    "cryptographic_acceptance": false,
+    "current_pinned_blob_changes": {
+      "scripts/ci/run_generation_current_consumers_v48.py": {
+        "current": {
+          "bytes": 68636,
+          "git_blob": "c77ad9a2c181daf741a39d9ee52a9ef757fe7d5c",
+          "sha256": "64fdf398400f932a2bea5b24ea826c244a7b7e8b09436f5fad4b6cc871c579d1"
+        },
+        "previous": {
+          "bytes": 68628,
+          "git_blob": "d5d5cb7c9fa50d90fd11805a78a5f8ae6c910c4d",
+          "sha256": "72fc0874da7d6d168f97631e1b86a533028cf281526576a8dc49534aba9ed03c"
+        }
+      }
+    },
+    "exact_required_path_relocation": null,
+    "previous_corpus": {
+      "bytes": 988136,
+      "git_blob": "3ee25ea3dff440932f08eed198a6d247347b91c9",
+      "sha256": "68e9899eb37ebcc6a8ba3542783f64e282cff8dd22b8ef1bd6d8fe825e4f8547"
+    },
+    "previous_required_path_count": 3782,
+    "previous_source_commit": "79669aee846ed3e0255c452ae5d5a122795d2697",
+    "prior_source_records_are_current_acceptance": false,
+    "production_activation": false,
+    "required_path_additions": [],
+    "required_path_count": 3782,
+    "schema": "trnm-pq-reviewed-current-source-transition-v3",
+    "unchanged_pinned_blob_count": 3877,
+    "whole_chain_native_qualification": false
+  },
   "deadline_native_crypto_refinement": {
     "allow_legacy_fallback": false,
     "default_profile_migrated": false,
@@ -7439,7 +7472,7 @@
     "scripts/ci/run_generation_current_consumers_v42.py": "509267d814921c843ce000b4464ca5899ef44760",
     "scripts/ci/run_generation_current_consumers_v45.py": "caa0daea72b6210535e5641c0ef0e305f92d629b",
     "scripts/ci/run_generation_current_consumers_v47.py": "90eb7807da9a3e3c5b326bd9fa3f42ed319e479b",
-    "scripts/ci/run_generation_current_consumers_v48.py": "d5d5cb7c9fa50d90fd11805a78a5f8ae6c910c4d",
+    "scripts/ci/run_generation_current_consumers_v48.py": "c77ad9a2c181daf741a39d9ee52a9ef757fe7d5c",
     "scripts/ci/run_generation_dispatch_consumer_v40.py": "a3b77b3c84f0e9e125f1d5875d8f251c7320c65f",
     "scripts/ci/run_generation_witness_owned_transport_current_v2.py": "4c6c2a0d83d4f063724aaf301d98b32267ff7c57",
     "scripts/ci/run_generation_witness_owned_transport_current_v3.py": "de85694d8285f18f4cda48e6e3f18c1bee4aed07",

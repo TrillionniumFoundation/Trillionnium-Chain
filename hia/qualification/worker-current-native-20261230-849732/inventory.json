@@ -1,18 +1,23 @@
 {
   "count": 54,
+  "current_native_source_archive": {
+    "bytes": 981738779,
+    "path": "/home/qian-qi/trnm-worker-corpus-v30-x64-849732-20261230-r1/worker-corpus-v30-source-r1.tar.gz",
+    "sha256": "a5791bcda272062befb184ce09940f3567e061b4be83c011b0c5f25c62b6f847"
+  },
   "each_file_max_bytes": 490000,
   "files": [
     {
-      "bytes": 6721,
+      "bytes": 7762,
       "mode": 420,
       "path": "README.md",
-      "sha256": "a861c59ccd2441daad88ea3017be7b8f4a180d6badd271525982c0316d6199c9"
+      "sha256": "7717912245574abfeccca7cc5751945343fbbd5248dde38470679c6eaff29371"
     },
     {
-      "bytes": 2860,
+      "bytes": 3620,
       "mode": 420,
       "path": "complete-bundle-references.json",
-      "sha256": "4cc8f8e567fdb079faeab73d2b886beeba3fefa32e7a2e3b73b3e6800b028ec8"
+      "sha256": "5416abad5ab26b286e10e5bf53c053a484996a4de2fae71ecd4bfac9420efa08"
     },
     {
       "bytes": 55715,
@@ -219,28 +224,28 @@
       "sha256": "2eb328a3bae8254152f7b5cd1faff949b80bf531c784c8117311d069a2f6e713"
     },
     {
-      "bytes": 5299,
+      "bytes": 5321,
       "mode": 420,
       "origin": {
-        "bytes": 5299,
+        "bytes": 5321,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/evidence/x64-launch-r2/result.json",
-        "sha256": "1cf7e248ddc6f594bc27553a7841e9c88b8583a528732806d6329da5d0f24595"
+        "path": "/home/qian-qi/trnm-worker-corpus-v30-x64-849732-20261230-r1/evidence/x64-launch-r1/result.json",
+        "sha256": "237fd0c2d7723e90545aa9a6adb6a741deaabe1fa61e57540443750f27d741d2"
       },
       "path": "native/x64-execution.json",
-      "sha256": "1cf7e248ddc6f594bc27553a7841e9c88b8583a528732806d6329da5d0f24595"
+      "sha256": "237fd0c2d7723e90545aa9a6adb6a741deaabe1fa61e57540443750f27d741d2"
     },
     {
-      "bytes": 46855,
+      "bytes": 47173,
       "mode": 420,
       "origin": {
-        "bytes": 46855,
+        "bytes": 47173,
         "mode": 384,
-        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/x64-output-r2/result.json",
-        "sha256": "30c400fa0fb6e08ea70ab02a4a9311de15e69378f19343aa5227d462e566f4e0"
+        "path": "/home/qian-qi/trnm-worker-corpus-v30-x64-849732-20261230-r1/x64-output-r1/result.json",
+        "sha256": "6966f0e256b7e0b2a4dcbe9d90d6b7fc332d7cb51708e97003c31b7c23815bbf"
       },
       "path": "native/x64-result.json",
-      "sha256": "30c400fa0fb6e08ea70ab02a4a9311de15e69378f19343aa5227d462e566f4e0"
+      "sha256": "6966f0e256b7e0b2a4dcbe9d90d6b7fc332d7cb51708e97003c31b7c23815bbf"
     },
     {
       "bytes": 3203,
@@ -297,16 +302,16 @@
       "sha256": "69425e03d3660468066e9291d01d794a207feed746a37f7458e795224a736445"
     },
     {
-      "bytes": 3141,
+      "bytes": 3092,
       "mode": 420,
       "origin": {
-        "bytes": 3141,
-        "mode": 384,
-        "path": "/home/qian-qi/trnm-worker-final-shared-849732-20261230-r5/evidence/source-freeze-r1/result.json",
-        "sha256": "6e381b07cda0d40d98ca46074524e64ac57a8516b960ab61407a6d0be7a27158"
+        "bytes": 3092,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-corpus-v30-x64-849732-20261230-r1/evidence/source-freeze-r1/result.json",
+        "sha256": "7439e3093cab3cbc00ade81fe32b862588783bc47d612f19b2db38e5281b2cf3"
       },
       "path": "sources/frozen-source-capture.json",
-      "sha256": "6e381b07cda0d40d98ca46074524e64ac57a8516b960ab61407a6d0be7a27158"
+      "sha256": "7439e3093cab3cbc00ade81fe32b862588783bc47d612f19b2db38e5281b2cf3"
     },
     {
       "bytes": 824,
@@ -415,10 +420,10 @@
       "sha256": "ae432fedceee22c1963aab1d53e542478f03fa2451d3dfe2562e042888eef6b8"
     },
     {
-      "bytes": 6733,
+      "bytes": 12545,
       "mode": 420,
       "path": "summary.json",
-      "sha256": "b44590c4746bce107e6c88bfc8672997bff36de8e18d48e7f28d57d490ab51bf"
+      "sha256": "75b78c61aff6dcde474defa89eb3e9f00a069e9a585c1d97b6cafe7423642ec7"
     },
     {
       "bytes": 1395,
@@ -433,16 +438,16 @@
       "sha256": "8f8dd26a2beb2975f52a7bf93985943490ccfe572f5163e22d46b9343da664de"
     },
     {
-      "bytes": 1042,
+      "bytes": 2064,
       "mode": 420,
       "origin": {
-        "bytes": 1042,
-        "mode": 384,
-        "path": "/home/qian-qi/trnm-worker-x64-complete-native-evidence-849732-20261230-r2/result.json",
-        "sha256": "ecba0fb88bb36a58b576cd33de1580109d5e2a335183e185b33de4b84e93ae99"
+        "bytes": 2064,
+        "mode": 420,
+        "path": "/home/qian-qi/trnm-worker-x64-complete-native-evidence-849732-corpus-v30-r2/result.json",
+        "sha256": "41ab3004aad237b60887324fd53c081fc307e0ae406a4145854d179203bc3459"
       },
       "path": "transport/x64-complete-seal.json",
-      "sha256": "ecba0fb88bb36a58b576cd33de1580109d5e2a335183e185b33de4b84e93ae99"
+      "sha256": "41ab3004aad237b60887324fd53c081fc307e0ae406a4145854d179203bc3459"
     },
     {
       "bytes": 453292,
@@ -450,35 +455,35 @@
       "origin": {
         "bytes": 453292,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/full-arm-reader-after51.json",
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1/full-arm-reader-after51.json",
         "sha256": "f8697eb99d5686b2f5f9cec4b5fc9beb9ac8ef2ba8dd14c00c444463c066a499"
       },
       "path": "validation/arm-reader-after51.json",
       "sha256": "f8697eb99d5686b2f5f9cec4b5fc9beb9ac8ef2ba8dd14c00c444463c066a499"
     },
     {
-      "bytes": 12547,
+      "bytes": 15662,
       "mode": 420,
       "origin": {
-        "bytes": 12547,
-        "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-x64-umask022-849732-r1/evidence/final86-install-and51-driver-r3.py",
-        "sha256": "ce21d2497aa68aeb31f19a64889af8643ce43deeba9aa25bcc2a6cb899dc0979"
+        "bytes": 15662,
+        "mode": 384,
+        "path": "/home/qian-qi/trnm-worker-install-owner-849732-r1/v30-current-install-preparation-r1/final86-install-and51-v30-owner-r1.py",
+        "sha256": "c17141803f18b843405487d9e309fd2c26f535c5524b1c542604e18c604d522a"
       },
       "path": "validation/execution-driver.py.txt",
-      "sha256": "ce21d2497aa68aeb31f19a64889af8643ce43deeba9aa25bcc2a6cb899dc0979"
+      "sha256": "c17141803f18b843405487d9e309fd2c26f535c5524b1c542604e18c604d522a"
     },
     {
-      "bytes": 15296,
+      "bytes": 24823,
       "mode": 420,
       "origin": {
-        "bytes": 15296,
+        "bytes": 24823,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/result.json",
-        "sha256": "45d0d89ed4c59c2476b932231783c7ab7b636a1a71f133c37fe6bf2bf23d91df"
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1/result.json",
+        "sha256": "31874472360353c8719abce6837038c6f08b56b699b0d0bc2a032bfb5110cc3e"
       },
       "path": "validation/final-result.json",
-      "sha256": "45d0d89ed4c59c2476b932231783c7ab7b636a1a71f133c37fe6bf2bf23d91df"
+      "sha256": "31874472360353c8719abce6837038c6f08b56b699b0d0bc2a032bfb5110cc3e"
     },
     {
       "bytes": 598,
@@ -486,11 +491,11 @@
       "origin": {
         "bytes": 598,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/git-after.json",
-        "sha256": "4d1f3934162db679a8ab636559896ae2abeb8fefab54fce616ea365ae22bce9e"
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1/git-after.json",
+        "sha256": "759e221cbae85003745b3f03c83dd87b7cd53a0b0d9086634dbb203b7b249f81"
       },
       "path": "validation/git-after.json",
-      "sha256": "4d1f3934162db679a8ab636559896ae2abeb8fefab54fce616ea365ae22bce9e"
+      "sha256": "759e221cbae85003745b3f03c83dd87b7cd53a0b0d9086634dbb203b7b249f81"
     },
     {
       "bytes": 598,
@@ -498,47 +503,47 @@
       "origin": {
         "bytes": 598,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/git-before.json",
-        "sha256": "4d1f3934162db679a8ab636559896ae2abeb8fefab54fce616ea365ae22bce9e"
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1/git-before.json",
+        "sha256": "759e221cbae85003745b3f03c83dd87b7cd53a0b0d9086634dbb203b7b249f81"
       },
       "path": "validation/git-before.json",
-      "sha256": "4d1f3934162db679a8ab636559896ae2abeb8fefab54fce616ea365ae22bce9e"
+      "sha256": "759e221cbae85003745b3f03c83dd87b7cd53a0b0d9086634dbb203b7b249f81"
     },
     {
-      "bytes": 14784,
+      "bytes": 24278,
       "mode": 420,
       "origin": {
-        "bytes": 14784,
+        "bytes": 24278,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/installation-result.json",
-        "sha256": "c69f174c55d381352dc913e659679bbffe9e82266b542a621354b1da4761db52"
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1/installation-result.json",
+        "sha256": "44afe17f8c7158bbe021d1e78ece3dc7f250151c3a5ff3e3c5d787c85b7323d8"
       },
       "path": "validation/installation-result.json",
-      "sha256": "c69f174c55d381352dc913e659679bbffe9e82266b542a621354b1da4761db52"
+      "sha256": "44afe17f8c7158bbe021d1e78ece3dc7f250151c3a5ff3e3c5d787c85b7323d8"
     },
     {
-      "bytes": 450,
+      "bytes": 452,
       "mode": 420,
       "origin": {
-        "bytes": 450,
+        "bytes": 452,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/original51-command.json",
-        "sha256": "c0900979d4b3a0a03a39ba2f7359f047dde46627ad5c7ca0e75672538822e92e"
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1/original51-command.json",
+        "sha256": "c3d6e6a436ac007528137e25b0cff3b974c5cd8c72972c7600748198f2f50c7c"
       },
       "path": "validation/original51-command.json",
-      "sha256": "c0900979d4b3a0a03a39ba2f7359f047dde46627ad5c7ca0e75672538822e92e"
+      "sha256": "c3d6e6a436ac007528137e25b0cff3b974c5cd8c72972c7600748198f2f50c7c"
     },
     {
-      "bytes": 47,
+      "bytes": 49,
       "mode": 420,
       "origin": {
-        "bytes": 47,
+        "bytes": 49,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/original51-pid.json",
-        "sha256": "d93bc7f2b0d755e6d8e0179ce0de2d2b04374dafbad46ad3d7a46d01a257f870"
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1/original51-pid.json",
+        "sha256": "cd16bd1f3c846da28e48ffdb04c1a829fd4c07cf99158595741c2d391258f281"
       },
       "path": "validation/original51-pid.json",
-      "sha256": "d93bc7f2b0d755e6d8e0179ce0de2d2b04374dafbad46ad3d7a46d01a257f870"
+      "sha256": "cd16bd1f3c846da28e48ffdb04c1a829fd4c07cf99158595741c2d391258f281"
     },
     {
       "bytes": 10307,
@@ -546,11 +551,11 @@
       "origin": {
         "bytes": 10307,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/original51.stderr.raw",
-        "sha256": "728d41542cd5e2ab252e98ecb23c2517c478707e0e0769dc6622f9fcff3741c8"
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1/original51.stderr.raw",
+        "sha256": "d5952f48537bfb3b7db641a60927f7407932b284ec834da760257f67798f53e8"
       },
       "path": "validation/original51.stderr.raw",
-      "sha256": "728d41542cd5e2ab252e98ecb23c2517c478707e0e0769dc6622f9fcff3741c8"
+      "sha256": "d5952f48537bfb3b7db641a60927f7407932b284ec834da760257f67798f53e8"
     },
     {
       "bytes": 130,
@@ -558,7 +563,7 @@
       "origin": {
         "bytes": 130,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/original51.stdout.raw",
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1/original51.stdout.raw",
         "sha256": "406d73ab9d16ce1ce6022ee07bda3f644ffcf6842b230b0cb5d66a82a2b19692"
       },
       "path": "validation/original51.stdout.raw",
@@ -570,11 +575,11 @@
       "origin": {
         "bytes": 19741,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/output-after-expected.json",
-        "sha256": "0f4f6bd173229fba74716fe399af84a249340fe63cb1aadd810299a0295e0c18"
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1/output-after-expected.json",
+        "sha256": "904ea81392a4dbe4da8e733eab3b74e4f34eed77f7d7bc60101feea8a470b2fd"
       },
       "path": "validation/outputs.json",
-      "sha256": "0f4f6bd173229fba74716fe399af84a249340fe63cb1aadd810299a0295e0c18"
+      "sha256": "904ea81392a4dbe4da8e733eab3b74e4f34eed77f7d7bc60101feea8a470b2fd"
     },
     {
       "bytes": 0,
@@ -582,7 +587,7 @@
       "origin": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/postflight.stderr.raw",
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1/postflight.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "path": "validation/postflight.stderr.raw",
@@ -594,7 +599,7 @@
       "origin": {
         "bytes": 165,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/postflight.stdout.raw",
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1/postflight.stdout.raw",
         "sha256": "e98afe4a0d28053cdc7021c9f535566e90f14f12ce4128b476a718ec9a9f23a9"
       },
       "path": "validation/postflight.stdout.raw",
@@ -606,7 +611,7 @@
       "origin": {
         "bytes": 0,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/preflight.stderr.raw",
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1/preflight.stderr.raw",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "path": "validation/preflight.stderr.raw",
@@ -618,23 +623,23 @@
       "origin": {
         "bytes": 165,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/preflight.stdout.raw",
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1/preflight.stdout.raw",
         "sha256": "e98afe4a0d28053cdc7021c9f535566e90f14f12ce4128b476a718ec9a9f23a9"
       },
       "path": "validation/preflight.stdout.raw",
       "sha256": "e98afe4a0d28053cdc7021c9f535566e90f14f12ce4128b476a718ec9a9f23a9"
     },
     {
-      "bytes": 787,
+      "bytes": 1083,
       "mode": 420,
       "origin": {
-        "bytes": 787,
+        "bytes": 1083,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/native-upstream-identities.json",
-        "sha256": "af4df9e4cb9a4f84b18286cf1113ff106d2e858bb34aa2440f2839e1141dd205"
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1/native-upstream-identities.json",
+        "sha256": "bfd87b39f28d1eee9add3d773f9165cffd3b48ea44138ec21a2ae71585cfef3e"
       },
       "path": "validation/upstream-identities.json",
-      "sha256": "af4df9e4cb9a4f84b18286cf1113ff106d2e858bb34aa2440f2839e1141dd205"
+      "sha256": "bfd87b39f28d1eee9add3d773f9165cffd3b48ea44138ec21a2ae71585cfef3e"
     },
     {
       "bytes": 454329,
@@ -642,13 +647,18 @@
       "origin": {
         "bytes": 454329,
         "mode": 420,
-        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3/full-x64-reader-after51.json",
-        "sha256": "e873d0134bc2f9d8e23dd80a03b1a30a34ac269d3944e37f9b44f0d06fb69d89"
+        "path": "/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1/full-x64-reader-after51.json",
+        "sha256": "cbca2c57254b68b1c64642bd73bd1a87a03ced8e31d5e5d225747e40edf5e7f3"
       },
       "path": "validation/x64-reader-after51.json",
-      "sha256": "e873d0134bc2f9d8e23dd80a03b1a30a34ac269d3944e37f9b44f0d06fb69d89"
+      "sha256": "cbca2c57254b68b1c64642bd73bd1a87a03ced8e31d5e5d225747e40edf5e7f3"
     }
   ],
+  "prior_compact_manifest": {
+    "bytes": 23641,
+    "path": "/home/qian-qi/trnm-worker-final-qualified-849732-20261230-r4/compact-manifest.json",
+    "sha256": "063ea8b64cbc0a97f70bd1d07d175a65c89ea6089297c8c4c325d00a8e51c8e4"
+  },
   "repository_prefix": "hia/qualification/worker-current-native-20261230-849732",
   "root_source_modified": false,
   "schema": "trnm.worker-current-native-compact-inventory.v1"

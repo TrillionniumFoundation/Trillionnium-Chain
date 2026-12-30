@@ -211,11 +211,14 @@ class HistoricalGitMaterializationControls(unittest.TestCase):
             unittest.defaultTestLoader.getTestCaseNames(CompleteSourceScope),
             unittest.defaultTestLoader.getTestCaseNames(previous.CompleteSourceScope))
         records = routing.historical_git_records()
-        self.assertEqual(len(records), 8)
+        self.assertEqual(len(records), 9)
         self.assertEqual([row["path"] for row in records],
-                         [*routing.ORIGINAL_WORKFLOWS, *routing.PROGRAM_IDENTITIES])
+                         [*routing.ORIGINAL_WORKFLOWS, *routing.PROGRAM_IDENTITIES,
+                          routing.LEGACY_SCOPE_COMPONENTS["path"]])
         self.assertEqual([row["revision"] for row in records],
-                         [routing.previous.HISTORICAL_HEAD] * 2 + [routing.PROGRAM_HEAD] * 6)
+                         [routing.previous.HISTORICAL_HEAD] * 2 + [routing.PROGRAM_HEAD] * 6
+                         + [routing.LEGACY_SCOPE_COMPONENTS["revision"]])
+        self.assertEqual(records[-1], routing.LEGACY_SCOPE_COMPONENTS)
         for name in (routing.WORKFLOW, routing.DIGEST_WORKFLOW):
             actual_raw = (ROOT / name).read_bytes()
             self.assertEqual(routing.original_consumers(actual_raw, name),

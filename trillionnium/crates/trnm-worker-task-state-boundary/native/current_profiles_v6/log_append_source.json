@@ -6,8 +6,8 @@
   "collector_current_source_binding": {
     "collector": {
       "actual_emission_result": {
-        "bytes": 16948,
-        "sha256": "4827462c2f9e884540f78ee55182b11565423679befcf20732bd20cfa8bb73bd"
+        "bytes": 17456,
+        "sha256": "112825f36c5745a813e8bb787bfc747471906204b619bff4bb0bd4702b6d50fe"
       },
       "archive": {
         "bytes": 11216,
@@ -35,7 +35,7 @@
     "original_readers_and_producers_changed": false,
     "physical_current_source_map": {
       "bytes": 304191,
-      "sha256": "ccab368f722eb28ddc266545a3151ef950fe852eedab37c4b16e031c252462d0"
+      "sha256": "67441dd2cdfb8f7093933a3fe31b63a4189f7253f0b951677306534fb4c39fc7"
     },
     "publisher": {
       "bytes": 16076,
@@ -151,15 +151,15 @@
     "aarch64_execution_claimed": false,
     "actual_prior_view_manifest": {
       "bytes": 327179,
-      "sha256": "0f08bb54cd25f5520a1c44dc99f5d571ac807684bb4b21dabca8a50190d23866"
+      "sha256": "12349d9ba49ebbb71bdb7266945634434fdaf852f2d35477ecb533929387cb35"
     },
     "actual_prior_view_production_result": {
       "bytes": 17219,
-      "sha256": "ca9e88d96c042386a3ce3f50f47997fda6ae6324114b474a64aef64251030ccc"
+      "sha256": "9d143679c85b60900257d1c692ab863afb1fc1b91d5a187b53b28f84a4bbe6a0"
     },
     "actual_prior_view_source_map": {
       "bytes": 304191,
-      "sha256": "ccab368f722eb28ddc266545a3151ef950fe852eedab37c4b16e031c252462d0"
+      "sha256": "67441dd2cdfb8f7093933a3fe31b63a4189f7253f0b951677306534fb4c39fc7"
     },
     "inverse_contract": {
       "bytes": 3919,
@@ -171,7 +171,7 @@
     "original_producer_guards_changed": false,
     "physical_current_source_map": {
       "bytes": 304191,
-      "sha256": "4a8e95286091b005f910184cd789106b0266fc91fc089e186e5cb5a69157b19d"
+      "sha256": "4aa45b61a4d179b70c7bca518cf3a266438c2f3cf7f5b97244600398d61af458"
     },
     "predecessor_proc_source_binding": null,
     "publisher": {
@@ -282,7 +282,7 @@
     "binding_files": {
       "ack_append_binding.rs": {
         "bytes": 253552,
-        "sha256": "3574d989de598892d957598590e6bf4a026ce82e538177ef61d2df6abdf1fb2d"
+        "sha256": "b4085daede560e9d429718b33564247f50c7f73330165d6f04af4d5bf3984a2b"
       },
       "ack_append_sections.ld": {
         "bytes": 492,
@@ -294,12 +294,12 @@
       },
       "ack_append_source.json": {
         "bytes": 335528,
-        "sha256": "a80548b372057e5717194f9345b5a260843d32f6960c536fcc36d46be339d507"
+        "sha256": "1c4af34fd9d3749a62e6c34cc8f0131658e911db6cd0598918ed144b267252f9"
       }
     },
     "manifest": {
       "bytes": 335528,
-      "sha256": "a80548b372057e5717194f9345b5a260843d32f6960c536fcc36d46be339d507"
+      "sha256": "1c4af34fd9d3749a62e6c34cc8f0131658e911db6cd0598918ed144b267252f9"
     },
     "members": {
       "ack-adapter.o": {
@@ -369,8 +369,8 @@
       "sha256": "4c47f739a785aa958b0712474666390217b2675ead29ff06d0d5a1db5a4883d5"
     },
     "config/pon/pq-cross-branch-corpus-v1.json": {
-      "bytes": 988136,
-      "sha256": "68e9899eb37ebcc6a8ba3542783f64e282cff8dd22b8ef1bd6d8fe825e4f8547"
+      "bytes": 989464,
+      "sha256": "f152ab91d5dfb84b8cd135c142f180c7a212a490588ab9f492a9e2a08c54d7f6"
     },
     "config/portability-inventory-v1.json": {
       "bytes": 32224,

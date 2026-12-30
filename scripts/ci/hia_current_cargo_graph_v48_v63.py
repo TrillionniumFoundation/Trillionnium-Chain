@@ -31,6 +31,7 @@ CURRENT_READERS = (
     "scripts/ci/test_hia_exact_ci_inputs_current_v48_v63.py",
     'scripts/ci/hia_current_execution_scope_current_v48_v63.py',
     'scripts/ci/test_hia_current_execution_scope_current_v48_v63.py',
+    'scripts/ci/test_hia_current_execution_scope_v48_v63.py',
     'scripts/ci/hia_current_inputs_workflow_v48_v63.py',
     'scripts/ci/test_hia_workflow_source_scope_v42_v63.py',
 )

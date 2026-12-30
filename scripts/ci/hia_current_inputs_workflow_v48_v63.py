@@ -40,6 +40,7 @@ SOURCE_NAMES = tuple(dict.fromkeys((*previous.SOURCE_NAMES, SELF,
     "scripts/ci/test_hia_current_cargo_graph_v48_v63.py",
     "scripts/ci/test_hia_exact_ci_inputs_current_v48_v63.py",
     "scripts/ci/test_hia_current_execution_scope_current_v48_v63.py",
+    "scripts/ci/test_hia_current_execution_scope_v48_v63.py",
     "scripts/ci/test_hia_registry_source_snapshot_current_v48_v63.py",
     "scripts/ci/test_hia_generation_current_consumers_v48_v63.py",
     "scripts/ci/test_hia_generation_current_join_v48_v63.py",
@@ -54,6 +55,8 @@ BIND_PREFLIGHT_LINE = '          bash scripts/project-preflight.sh --dev\n'
 HYDRATE_STEP = '      - name: Materialize exact retained Git blobs before offline readers\n        run: |\n          set -euo pipefail\n          python3 -B scripts/ci/hia_current_inputs_workflow_v48_v63.py --hydrate-historical-git --expected-head "$EXPECTED_HEAD" --output "$RUNNER_TEMP/hia-v63-historical-git-source.json"\n'
 SOURCE_HYDRATE_LINE = '          python3 -B scripts/ci/hia_current_inputs_workflow_v48_v63.py --hydrate-historical-git --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/historical-git-source.json"\n'
 PROGRAM_HEAD = "e982b70904538c1a05288a9573e9b429de08ec61"
+# Genuine single-leaf input for the separately identified historical test view.
+LEGACY_SCOPE_COMPONENTS = {'revision': 'ef8b3d4c758e222b0cc156601f94078e5a90ef65', 'tree': 'bf32eda9cc5a185c8bc6ba7a595b228594a102cf', 'path': 'hia/components.json', 'bytes': 1100655, 'sha256': '94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b'}
 PROGRAM_TREE = "1cfc22d98da5755ba02611ffc25a6c93de2eb2e8"
 PROGRAM_IDENTITIES = {'.github/workflows/hia-current-profiles-v42.yml': {'bytes': 169240,
                                                     'sha256': '515601e1eeee9dbc39763bcced5573afbe66dfab8fd89dad31b3fdba55e7422d'},
@@ -175,6 +178,12 @@ PROGRAM_REPLACEMENTS["scripts/ci/run_generation_current_consumers_v48.py"] += (
 )
 
 
+PROGRAM_REPLACEMENTS["scripts/ci/run_generation_current_consumers_v48.py"] += (
+    ("test_hia_current_execution_scope_v48.py", "test_hia_current_execution_scope_v48_v63.py", 1),
+    ("test_hia_current_cargo_graph_v48.py", "test_hia_current_cargo_graph_v48_v63.py", 1),
+)
+
+
 # Current source-gate outputs use the same fully versioned names as the generator.
 PROGRAM_REPLACEMENTS['.github/workflows/hia-current-profiles-v42.yml'] = (('test_hia_generation_current_consumers_v48', 'test_hia_generation_current_consumers_v48_v63', 3), ('test_hia_generation_current_join_v48', 'test_hia_generation_current_join_v48_v63', 3), ('test_hia_workflow_source_scope_v42', 'test_hia_workflow_source_scope_v42_v63', 3), ('          mkdir -m 700 "$EVIDENCE"\n          bash scripts/project-preflight.sh --audit\n', '          mkdir -m 700 "$EVIDENCE"\n          bash scripts/project-preflight.sh --audit\n          python3 -B scripts/ci/hia_current_inputs_workflow_v48_v63.py --hydrate-historical-git --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/historical-git-source.json"\n', 1))
 PROGRAM_REPLACEMENTS['scripts/ci/hia_current_workflow_v42.py'] += (('test_hia_workflow_source_scope_v42.py', 'test_hia_workflow_source_scope_v42_v63.py', 1), ('        "          bash scripts/project-preflight.sh --audit\\n"\n', '        "          bash scripts/project-preflight.sh --audit\\n"\n        "          python3 -B scripts/ci/hia_current_inputs_workflow_v48_v63.py --hydrate-historical-git --expected-head \\"$EXPECTED_HEAD\\" --output \\"$EVIDENCE/historical-git-source.json\\"\\n"\n', 1))
@@ -283,7 +292,7 @@ def original_program(root, name):
 
 
 def historical_git_records():
-    """The only production object roster: two workflows and six full programs."""
+    """Preserve all eight original objects and add one exact historical test input."""
     return tuple(
         {"revision": previous.HISTORICAL_HEAD, "tree": previous.HISTORICAL_TREE,
          "path": name, **expected}
@@ -291,7 +300,7 @@ def historical_git_records():
     ) + tuple(
         {"revision": PROGRAM_HEAD, "tree": PROGRAM_TREE, "path": name, **expected}
         for name, expected in PROGRAM_IDENTITIES.items()
-    )
+    ) + (dict(LEGACY_SCOPE_COMPONENTS),)
 
 
 def _materialize_git_records(root, records, *, expected_head, commands=None, objects=None):

@@ -1,9 +1,9 @@
 // Generated from the source-bound borrowed Worker pipe build.
 pub const ARCHIVE_BYTES: u64 = 19392;
 pub const ARCHIVE_SHA256: &str = "679521c6b48c28f5d5273f1344c8fb23409c90ac09432117964697005a9376b1";
-pub const MANIFEST_BYTES: u64 = 15998;
+pub const MANIFEST_BYTES: u64 = 16527;
 pub const MANIFEST_SHA256: &str =
-    "d6ef5389e220e4e12989adfc6abf0e4cc8d17383c2f0b7dedd3a93be964af76b";
+    "c2d6e15340143be48b6b38eb8f42b70007ed0298fbed82b16161b1dee6b0bf1b";
 pub const HEX_BYTES: u64 = 38785;
 pub const HEX_SHA256: &str = "cb05fad9b3e9cd2afc1c4afd917f8ff34bd8f92a208800952f6ee6d73e11c1ee";
 pub const SOURCES: &[(&str, u64, u32, &str)] = &[

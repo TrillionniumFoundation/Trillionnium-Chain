@@ -896,7 +896,7 @@ def qualify(input_receipt, expected_head, output, group="all", context_selection
         inputs.save(output / "compiled-inputs-before.json", extra_before)
         cargo = Path(env["TRNM_HIA_RUSTC"]).with_name("cargo")
         inputs.run(output, "format", [cargo, "fmt", "--all", "--check"], cwd=ROOT / "trillionnium", env=env, timeout=180)
-        for label, script in (("current-execution-scope-controls", "test_hia_current_execution_scope_v48.py"),
+        for label, script in (("current-execution-scope-controls", "test_hia_current_execution_scope_v48_v63.py"),
                               ("current-input-scope-controls", "test_hia_current_execution_scope_current_v48_v63.py"),
                               ("current-consumer-controls", "test_hia_generation_current_consumers_v48_v63.py"),
                               ("current-join-controls", "test_hia_generation_current_join_v48_v63.py"),
@@ -910,7 +910,7 @@ def qualify(input_receipt, expected_head, output, group="all", context_selection
             ROOT / "hia/platform/generation_recovery_digests_v47/test_source_integrity.py"],
             cwd=ROOT, env=env, timeout=180)
         inputs.run(output, "current-graph-and-input-controls", [sys.executable, "-B",
-            CI_ROOT / "test_hia_current_cargo_graph_v48.py", "--metadata", "--result", output / "graph-controls.json"],
+            CI_ROOT / "test_hia_current_cargo_graph_v48_v63.py", "--metadata", "--result", output / "graph-controls.json"],
             cwd=ROOT, env=env, timeout=300)
         default_metadata = inputs.run(output, "current-default-metadata", [cargo, "metadata", "--locked", "--offline",
             "--format-version=1", "--manifest-path", ROOT / "trillionnium/Cargo.toml"],

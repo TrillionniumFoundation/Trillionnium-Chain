@@ -34,48 +34,44 @@
     }
   ],
   "archive": {
-    "bytes": 910675467,
-    "path": "/home/qian-qi/trnm-worker-final-shared-849732-20261230-r5/worker-final-shared-source-20261230-r5.tar.gz",
-    "sha256": "1711cf5cc0c4b2a036dd0a3cb63d08d69ad0057817aa20eb2f67a2ad5f4bedc9"
+    "bytes": 981738779,
+    "path": "/home/qian-qi/trnm-worker-corpus-v30-x64-849732-20261230-r1/worker-corpus-v30-source-r1.tar.gz",
+    "sha256": "a5791bcda272062befb184ce09940f3567e061b4be83c011b0c5f25c62b6f847"
   },
+  "arm_external_input_count": 1788,
   "arm_planned_source_union_count": 1795,
-  "bound_inputs_unchanged_through_archive": true,
-  "corpus_gate": {
-    "evidence_files": {
-      "/home/qian-qi/c48-849732-v63-successor-evidence-r1/corpus-transition-v29-preparation-r1/final-v29-original-gate-supplement-r2/result.json": {
-        "bytes": 2769,
-        "sha256": "b9f5dad5a4a85adef3a7fa6d6db6c083caa7a7715fceb7941ae5cdf8e8d2330f"
-      }
-    },
-    "status": "ORIGINAL_CORPUS_GATE_EXIT_0_WITH_ORIGINAL_PRODUCTION_HOLD_NO_GO"
-  },
-  "file_allocation": {
-    "alternate_objects": 87359488,
-    "git": 463937536,
-    "source": 709861376,
-    "total": 1261158400
-  },
+  "complete_archive_members": 17684,
   "git_context_identical": true,
-  "head": "ef8b3d4c758e222b0cc156601f94078e5a90ef65",
-  "physical_source_count": 15793,
+  "head": "79669aee846ed3e0255c452ae5d5a122795d2697",
+  "native_started": false,
+  "only_x64_bound_change": "config/pon/pq-cross-branch-corpus-v1.json",
+  "original_corpus_gate_exit_code": 0,
+  "original_corpus_production_hold_not_promoted": true,
+  "physical_source_count": 16130,
   "physical_source_manifest": {
-    "bytes": 3150909,
-    "path": "/home/qian-qi/trnm-worker-final-shared-849732-20261230-r5/physical-source-manifest.json",
-    "sha256": "a66f7078b9f41b49c538074e34249de1ef7d54ef661380b4462b201ed1c3b514"
+    "bytes": 3222690,
+    "path": "/home/qian-qi/trnm-worker-corpus-v30-x64-849732-20261230-r1/physical-source-manifest.json",
+    "sha256": "04abb51b4b209eb155c5d1bd651ea3f2568fe40ccc04fbd81a856d0ee012f8d7"
+  },
+  "prior_arm_complete_reader_unchanged": true,
+  "root_install_receipt": {
+    "bytes": 9124,
+    "path": "/home/qian-qi/trnm-root-849732-transfer-r1/scope-routing-and-qos-install-r1/result.json",
+    "sha256": "6edd4dc0ec047cd70f922804a8918784c20d55ddb08154aa93f74c4fd1ff62d9"
   },
   "root_source": "/home/qian-qi/trnm-root-849732-integration-r2",
   "root_source_not_modified_by_capture": true,
-  "root_unbound_changes_after_copy": [],
-  "schema": "trnm.worker-final-shared-source-freeze.v2",
-  "source": "/home/qian-qi/trnm-worker-final-shared-849732-20261230-r5/source",
+  "schema": "trnm.worker-final-shared-source-freeze.v3",
+  "source": "/home/qian-qi/trnm-worker-corpus-v30-x64-849732-20261230-r1/source",
+  "source_bytes": 711628739,
   "source_manifest": {
-    "bytes": 8060875,
-    "path": "/home/qian-qi/trnm-worker-final-shared-849732-20261230-r5/source-manifest.json",
-    "sha256": "3c926a678ad6cdce4638744da6c92ddb2610369f30d326561600ed9157804235"
+    "bytes": 7906203,
+    "path": "/home/qian-qi/trnm-worker-corpus-v30-x64-849732-20261230-r1/source-manifest.json",
+    "sha256": "452052a128e0f08f1464d655af3ed5da511e1e9f6a8dbc5ac06d2ceed4bf43fe"
   },
   "source_origin_copy_interval_unchanged": true,
   "status": "PASS_SHARED_FINAL_SOURCE_FROZEN_AND_COMPLETE_ARCHIVE_VERIFIED",
-  "transport_file_count": 16801,
-  "wall_seconds": 46.90418829099508,
+  "transport_file_count": 17682,
+  "wall_seconds": 44.50190068301163,
   "x64_source_count": 1798
 }

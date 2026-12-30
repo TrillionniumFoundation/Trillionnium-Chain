@@ -1,6 +1,6 @@
 // Generated only from actual pinned Selfhost emission.
 pub const MANIFEST_BYTES: usize = 328548;
-pub const MANIFEST_SHA256: &str = "233e86d44b3a5b7ad5543ca98ea03787131da6ab168f6ddcbbfa21ed97cb93fc";
+pub const MANIFEST_SHA256: &str = "189d672ee23a8bc389b259626876ada5239bb0fc258ad0b8d7b3a709f557a316";
 pub const ARCHIVE_BYTES: usize = 6468;
 pub const ARCHIVE_HEX_BYTES: usize = 13071;
 pub const ARCHIVE_SHA256: &str = "fdb58b90be425e18d797bc347228b70fe37a2552236fb99fa48503c293b8d4a9";
@@ -13,7 +13,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("PROJECT_ID", 19, "67555b51a147a066d333e4290feac768b851affb9ba970973f1555061b8fc9c9"),
     ("config/hia-migration-additions-v2.json", 401578, "d23234dcef3791daa56f941e2f115bdae2d51cae9f0329d3709d0d4685045fb7"),
     ("config/pon/hia-current-cargo-graph-v61.json", 497258, "4c47f739a785aa958b0712474666390217b2675ead29ff06d0d5a1db5a4883d5"),
-    ("config/pon/pq-cross-branch-corpus-v1.json", 988136, "68e9899eb37ebcc6a8ba3542783f64e282cff8dd22b8ef1bd6d8fe825e4f8547"),
+    ("config/pon/pq-cross-branch-corpus-v1.json", 989464, "f152ab91d5dfb84b8cd135c142f180c7a212a490588ab9f492a9e2a08c54d7f6"),
     ("config/portability-inventory-v1.json", 32224, "c26906589c569bcacb0c1a64c94d2a42bb069e2fc65296bf69c0dcacaf1238bb"),
     ("docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md", 1994724, "40b210dc4baa24baa54ceec44924d4ca94c97f97295344478b7b527ef1307ac9"),
     ("hia/components.json", 1101333, "ddd5d3e0dcaaa4743c1dec364e146ca36011694e1d85fef43af0d59e0599ff4e"),

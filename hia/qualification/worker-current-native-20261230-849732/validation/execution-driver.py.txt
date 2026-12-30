@@ -1,11 +1,13 @@
 from pathlib import Path
 import os,sys,stat,json,hashlib,subprocess,time,traceback,re,tempfile,signal
 root=Path('/home/qian-qi/trnm-root-849732-integration-r2')
-task=Path('/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3')
-xtask=Path('/home/qian-qi/trnm-worker-x64-umask022-849732-r1')
-prior_install=Path('/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r1')
+task=Path('/home/qian-qi/trnm-worker-final-86-install-849732-corpus-v30-r1')
+xtask=Path('/home/qian-qi/trnm-worker-corpus-v30-x64-849732-20261230-r1')
+prior_install=Path('/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r3')
 os.umask(0o022)
-freeze=Path('/home/qian-qi/trnm-worker-final-shared-849732-20261230-r5')
+EXPECTED_INSTALL_HEAD=os.environ['TRNM_WORKER_INSTALL_HEAD']
+assert re.fullmatch(r'[0-9a-f]{40}',EXPECTED_INSTALL_HEAD)
+freeze=Path('/home/qian-qi/trnm-worker-corpus-v30-x64-849732-20261230-r1')
 arm=Path('/home/qian-qi/trnm-worker-final-arm9-849732-20261230-r3-handoff')
 rollback=json.loads(Path('/home/qian-qi/trnm-worker-final-86-install-849732-20261230-r2/rollback-full-source-audit.json').read_bytes());assert rollback['status']=='PASS_FULL_ROOT_SOURCE_AND_GIT_RESTORED_AFTER_QUOTA_FAILURE'
 task.mkdir(mode=0o700,exist_ok=False)
@@ -21,11 +23,14 @@ def save(n,v):
  p=task/n;p.parent.mkdir(parents=True,exist_ok=True);b=v if isinstance(v,bytes) else enc(v)
  with p.open('xb') as f:f.write(b)
  return ident(b)
+def signature(s):return [s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns]
 def read(p):
  s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and not p.is_symlink(),str(p)
- b=p.read_bytes();sig=lambda t:[t.st_dev,t.st_ino,t.st_mode,t.st_nlink,t.st_size,t.st_mtime_ns,t.st_ctime_ns]
- assert sig(s)==sig(p.lstat()),str(p)
- return b,{**ident(b),'mode':stat.S_IMODE(s.st_mode)},sig(s)
+ with os.fdopen(os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC),'rb') as f:
+  assert signature(os.fstat(f.fileno()))==signature(s),str(p)
+  b=f.read();assert len(b)==s.st_size and signature(os.fstat(f.fileno()))==signature(s),str(p)
+ assert signature(s)==signature(p.lstat()),str(p)
+ return b,{**ident(b),'mode':stat.S_IMODE(s.st_mode)},signature(s)
 def physical(pins):return {n:read(root/n)[2] for n in pins}
 def git(*args):return subprocess.run(['git','--no-replace-objects',*args],cwd=root,env=env,capture_output=True,check=True,timeout=60).stdout
 def gs():
@@ -35,24 +40,26 @@ def call_preflight(label):
  p=subprocess.run(['bash','scripts/project-preflight.sh','--audit'],cwd=root,env=env,capture_output=True,timeout=120)
  save(label+'.stdout.raw',p.stdout);save(label+'.stderr.raw',p.stderr);assert p.returncode==0,label
 r={'schema':'trnm.actual-worker-fresh-x64-original-arm-86-and-original51.v2','status':'FAIL','installed':False,'installed_paths':[],'native_execution_not_reasserted_by_readers':True};start=time.monotonic()
-staged={};owners={};baseline={};payload={};committed=[];validated=False
+staged={};prepared={};owners={};baseline={};payload={};committed=[];validated=False
+rollback_staged={};rollback_prepared={}
 try:
- frozen_raw=(freeze/'source-manifest.json').read_bytes();assert ident(frozen_raw)=={'bytes':8060875,'sha256':'3c926a678ad6cdce4638744da6c92ddb2610369f30d326561600ed9157804235'}
+ frozen_raw=(freeze/'source-manifest.json').read_bytes();assert ident(frozen_raw)=={'bytes':7906203,'sha256':'452052a128e0f08f1464d655af3ed5da511e1e9f6a8dbc5ac06d2ceed4bf43fe'}
  frozen=json.loads(frozen_raw)
  assert json.loads((freeze/'evidence/source-freeze-r1/result.json').read_bytes())['status']=='PASS_SHARED_FINAL_SOURCE_FROZEN_AND_COMPLETE_ARCHIVE_VERIFIED'
- xd_raw=(xtask/'evidence/x64-launch-r2/result.json').read_bytes();xd=json.loads(xd_raw)
+ xd_raw=(xtask/'evidence/x64-launch-r1/result.json').read_bytes();xd=json.loads(xd_raw)
  assert xd['status']=='PASS_ACTUAL_ORIGINAL_EIGHTEEN_X64_AND_FULL_EXISTING_READER' and xd['source_manifest']==ident(frozen_raw)
- xp=xtask/'x64-output-r2/result.json';xr_raw=xp.read_bytes();xr=json.loads(xr_raw)
+ xp=xtask/'x64-output-r1/result.json';xr_raw=xp.read_bytes();xr=json.loads(xr_raw)
  assert ident(xr_raw)=={k:xd['original_result'][k] for k in ('bytes','sha256')} and xr['installed'] and xr['source_count']==1798 and len(xr['files'])==56
  transfer_raw=(arm/'transport-verification.json').read_bytes();transfer=json.loads(transfer_raw)
  assert transfer['status']=='PASS_COMPLETE_ARM9_TRANSPORT_AND_ALL_MEMBERS'
  ar_raw=(arm/'files/arm9-output-r1/result.json').read_bytes();ar=json.loads(ar_raw)
  ad_raw=(arm/'files/evidence/arm9-launch-r1/result.json').read_bytes();ad=json.loads(ad_raw)
- assert ad['status']=='PASS_ACTUAL_NINE_ARM_NATIVE_AND_ORIGINAL_CURRENT_READER' and ad['source_manifest']==ident(frozen_raw)
+ arm_manifest_raw=read(arm/'files/final-source-r1/source-manifest.json')[0]
+ assert ad['status']=='PASS_ACTUAL_NINE_ARM_NATIVE_AND_ORIGINAL_CURRENT_READER' and ad['source_manifest']==ident(arm_manifest_raw)
  assert ident(ar_raw)=={k:ad['actual_native_result'][k] for k in ('bytes','sha256')}
  assert ar['installed'] and ar['carrier_count']==9 and ar['file_count']==30 and len(ar['files'])==30 and set(ar['files'])==set(a.OUTPUTS)
- arm_manifest_raw=(arm/'files/final-source-r1/source-manifest.json').read_bytes();assert arm_manifest_raw==frozen_raw
- xreader=json.loads((xtask/'evidence/x64-launch-r2/original-existing-reader.json').read_bytes())
+ assert ident(arm_manifest_raw)=={'bytes':8060875,'sha256':'3c926a678ad6cdce4638744da6c92ddb2610369f30d326561600ed9157804235'}
+ xreader=json.loads((xtask/'evidence/x64-launch-r1/original-existing-reader.json').read_bytes())
  areader=json.loads((arm/'files/evidence/arm9-launch-r1/current-reader.stdout.raw').read_bytes())
  assert xreader['outputs']==xr['files'] and xreader['native_archive_count']==18
  assert areader['outputs']==ar['files'] and areader['carrier_count']==9 and areader['file_count']==30
@@ -67,20 +74,23 @@ try:
  for n,pin in ainputs.items():assert n not in bound or bound[n]==pin,n;bound[n]=pin
  call_preflight('preflight')
  before=a.materialized_sources(root);bphysical=physical(before);gb=gs()
+ assert gb['head']==ident((EXPECTED_INSTALL_HEAD+'\n').encode()),'root installation commit differs'
+ assert frozen['base_commit']=='79669aee846ed3e0255c452ae5d5a122795d2697'
+ r['git_provenance']={'private_native_production_head':frozen['base_commit'],'root_installation_head':EXPECTED_INSTALL_HEAD,'private_production_record_rewritten':False,'new_head_native_execution_claimed':False}
  assert all(before[n]==pin for n,pin in bound.items())
  reviewed=json.loads((freeze/'evidence/source-freeze-r1/final-seventeen-reviewed-sources.json').read_bytes())
  assert len(reviewed)==17 and all(before[n]==pin for n,pin in reviewed.items())
- prior_raw=(prior_install/'result.json').read_bytes();assert ident(prior_raw)=={'bytes':16708,'sha256':'6e277bff24934274bb7e1acaf92d1256ad95843a93f3686c77eecb4a7ef308d9'}
+ prior_raw=(prior_install/'result.json').read_bytes();assert ident(prior_raw)=={'bytes':15296,'sha256':'45d0d89ed4c59c2476b932231783c7ab7b636a1a71f133c37fe6bf2bf23d91df'}
  prior_outputs=json.loads((prior_install/'output-after-expected.json').read_bytes());assert set(prior_outputs)==outputs
  assert all(before[n]==prior_outputs[n] for n in outputs),'active output changed since previous installed86 receipt'
- assert ident(xr_raw)=={'bytes':46855,'sha256':'30c400fa0fb6e08ea70ab02a4a9311de15e69378f19343aa5227d462e566f4e0'}
+ assert ident(xr_raw)=={'bytes':47173,'sha256':'6966f0e256b7e0b2a4dcbe9d90d6b7fc332d7cb51708e97003c31b7c23815bbf'}
  r['previous_installed86_receipt']={'path':str(prior_install/'result.json'),**ident(prior_raw)}
  r['qualification_scope']={'fresh_x64_archives':18,'prior_arm_archives':9,'arm_actual_input_rows_reverified':1788,'new_arm_execution_claimed':False,'physical_modes_reproduced_by_original_x64_publisher_under_umask':'0022'}
  save('physical-source-before.json',before);save('physical-inodes-before.json',bphysical);save('git-before.json',gb);save('exact-current-external-bound-inputs.json',bound)
- save('native-upstream-identities.json',{'source_manifest':ident(frozen_raw),'x64_driver':ident(xd_raw),'x64_actual_original_result':ident(xr_raw),'arm_driver':ident(ad_raw),'arm_actual_original_result':ident(ar_raw),'arm_transport':ident(transfer_raw)})
+ save('native-upstream-identities.json',{'source_manifest':ident(frozen_raw),'x64_driver':ident(xd_raw),'x64_actual_original_result':ident(xr_raw),'arm_driver':ident(ad_raw),'arm_actual_original_result':ident(ar_raw),'arm_transport':ident(transfer_raw),'arm_original_source_manifest':ident(arm_manifest_raw),'private_native_production_head':frozen['base_commit'],'root_installation_head':EXPECTED_INSTALL_HEAD})
  for arch,rows in [('x64',xr['files']),('arm',ar['files'])]:
   for n,pin in rows.items():
-   p=xtask/'x64-output-r2/publication'/n if arch=='x64' else arm/'files/installed-output'/n
+   p=xtask/'x64-output-r1/publication'/n if arch=='x64' else arm/'files/installed-output'/n
    raw,current,_=read(p);assert current=={**pin,'mode':0o644},n
    payload[n]=raw;baseline[n]=read(root/n)
    assert baseline[n][1]==before[n]
@@ -90,14 +100,18 @@ try:
  save('output-after-expected.json',{n:{**ident(payload[n]),'mode':0o644} for n in sorted(outputs)})
  for n in sorted(changed):
   destination=root/n;assert destination.parent.resolve(strict=True)==destination.parent
-  fd,name=tempfile.mkstemp(prefix='.worker-final86-',dir=destination.parent);p=Path(name)
+  fd,name=tempfile.mkstemp(prefix='.worker-final86-',dir=destination.parent);p=Path(name);staged[n]=p
   with os.fdopen(fd,'wb') as f:f.write(payload[n]);f.flush();os.fchmod(f.fileno(),0o644);os.fsync(f.fileno())
   raw,pin,sig=read(p);assert raw==payload[n] and pin['mode']==0o644
-  staged[n]=p;owners[n]=sig[:2]
+  prepared[n]=(raw,pin,sig)
  assert all(read(root/n)[2]==bphysical[n] for n in before) and gs()==gb
  for n in sorted(changed):
   assert read(root/n)==baseline[n],n
+  assert read(staged[n])==prepared[n],('prepared publication changed',n)
   os.replace(staged[n],root/n);committed.append(n)
+  current,pin,sig=read(root/n)
+  assert (current,pin)==prepared[n][:2] and sig[:-1]==prepared[n][2][:-1],('renamed publication ownership differs',n)
+  owners[n]=sig
  after=a.materialized_sources(root);expected=dict(before);expected.update({n:{**ident(payload[n]),'mode':0o644} for n in outputs})
  assert after==expected
  assert all(read(root/n)[2]==bphysical[n] for n in before if n not in changed) and gs()==gb
@@ -108,6 +122,8 @@ try:
  call_preflight('postflight')
  assert a.materialized_sources(root)==after and gs()==gb
  assert all(read(root/n)[2]==bphysical[n] for n in before if n not in changed)
+ assert all(read(root/n)==(payload[n],{**ident(payload[n]),'mode':0o644},owners[n]) for n in changed),'installed output ownership changed'
+ r['installed_output_owners']={n:owners[n] for n in sorted(owners)}
  save('physical-source-after.json',after);save('git-after.json',gs())
  r.update(installed=True,installed_paths=sorted(outputs),changed_paths=sorted(changed),changed_output_count=len(changed),output_count=86,x64_count=18,arm_count=9,x64_output_count=56,arm_output_count=30,current_external_input_count=len(bound),other_source_bytes_modes_inodes_times_unchanged=True,head_index_stage_flags_refs_unchanged=True,reviewed_seventeen_sources_unchanged=True,complete_native_results={'x64':{'path':str(xp),**ident(xr_raw)},'arm':{'path':str(arm/'files/arm9-output-r1/result.json'),**ident(ar_raw)}})
  validated=True
@@ -131,23 +147,42 @@ try:
  assert a.materialized_sources(root)==after and gs()==gb
  assert all(read(root/n)[2]==bphysical[n] for n in before if n not in changed)
  finalx=x.verify_existing(root);finala=a.verify_existing(root);assert finalx==xv and finala==av
+ assert all(read(root/n)==(payload[n],{**ident(payload[n]),'mode':0o644},owners[n]) for n in changed),'installed output ownership changed during original51'
  save('full-x64-reader-after51.json',finalx);save('full-arm-reader-after51.json',finala)
  r.update(status='PASS_FRESH_X6418_PRIOR_ARM9_UNCHANGED_INPUTS_86_AND_ORIGINAL51',original51_count=51,source_interval_through_all51_unchanged=True,prior_arm_outputs_bytes_modes_inodes_unchanged=True)
 except BaseException as error:
- r.update(error=str(error),traceback=traceback.format_exc())
+ original_failure={'type':type(error).__name__,'message':str(error),'traceback':traceback.format_exc()}
+ r.update(error=str(error),traceback=original_failure['traceback'],original_failure=original_failure)
+ try:r['original_failure_receipt']=save('installation-original-failure.json',original_failure)
+ except BaseException as record_error:r['original_failure_record_error']=repr(record_error)
  if not validated and committed:
   conflicts=[]
   for n in reversed(committed):
    try:
-    current,pin,sig=read(root/n);assert sig[:2]==owners[n] and current==payload[n] and pin['mode']==0o644
-    fd,name=tempfile.mkstemp(prefix='.worker-final86-rollback-',dir=(root/n).parent);temp=Path(name)
+    current,pin,sig=read(root/n)
+    assert n in owners and sig==owners[n] and current==payload[n] and pin['mode']==0o644,('installed output no longer owned',n)
+    fd,name=tempfile.mkstemp(prefix='.worker-final86-rollback-',dir=(root/n).parent);temp=Path(name);rollback_staged[n]=temp
     with os.fdopen(fd,'wb') as f:f.write(baseline[n][0]);f.flush();os.fchmod(f.fileno(),baseline[n][1]['mode']);os.fsync(f.fileno())
-    assert read(root/n)[2][:2]==owners[n]
-    os.replace(temp,root/n);assert read(root/n)[0:2]==baseline[n][0:2]
-   except BaseException as e:conflicts.append({'path':n,'error':repr(e)})
+    recovery=read(temp);rollback_prepared[n]=recovery
+    assert recovery[:2]==baseline[n][:2] and recovery[2][3:5]==baseline[n][2][3:5],('rollback owner identity differs',n)
+    assert read(root/n)==(current,pin,sig),('rollback compare-and-swap refused',n)
+    assert read(temp)==rollback_prepared[n],('rollback prepared publication changed',n)
+    os.replace(temp,root/n)
+    restored=read(root/n);assert restored[:2]==baseline[n][:2] and restored[2][:-1]==recovery[2][:-1]
+   except BaseException as e:conflicts.append({'path':n,'error':repr(e),'traceback':traceback.format_exc()})
   r['rollback_conflicts']=conflicts;r['rolled_back_after_reader_failure']=not conflicts
 finally:
- for n,p in staged.items():
-  if p.exists() and read(p)[2][:2]==owners[n]:p.unlink()
+ cleanup_conflicts=[]
+ for kind,paths,expected in [('forward',staged,prepared),('rollback',rollback_staged,rollback_prepared)]:
+  for n,p in paths.items():
+   try:
+    if not os.path.lexists(p):continue
+    assert n in expected,('prepared ownership never established',n)
+    assert read(p)==expected[n],('prepared publication no longer owned',n)
+    p.unlink()
+   except BaseException as cleanup_error:cleanup_conflicts.append({'path':str(p),'output':n,'kind':kind,'error':repr(cleanup_error),'traceback':traceback.format_exc()})
+ r['prepared_cleanup_conflicts']=cleanup_conflicts
+ if cleanup_conflicts:
+  r['status']='FAIL';r.setdefault('error','prepared publication cleanup retained conflicts')
 r['wall_seconds']=time.monotonic()-start;save('result.json',r);print(json.dumps(r,sort_keys=True))
 if r['status'].startswith('FAIL'):sys.exit(1)

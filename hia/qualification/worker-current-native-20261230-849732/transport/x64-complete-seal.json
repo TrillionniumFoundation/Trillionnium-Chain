@@ -1,30 +1,54 @@
 {
-  "archive": {
-    "bytes": 104176978,
-    "path": "/home/qian-qi/trnm-worker-x64-complete-native-evidence-849732-20261230-r2/worker-x64-umask022-complete-native-evidence.tar.gz",
-    "sha256": "7bafa1bfc710f49e1434e7ed13628a4bd42b25f1583823b437b5a30e838320ab"
+  "actual_installation_report": {
+    "bytes": 24823,
+    "sha256": "31874472360353c8719abce6837038c6f08b56b699b0d0bc2a032bfb5110cc3e"
   },
-  "file_bytes": 433368023,
-  "files": 8522,
+  "all_original_file_identities_and_physical_states_unchanged": true,
+  "archive": {
+    "bytes": 110164139,
+    "mode": 420,
+    "path": "/home/qian-qi/trnm-worker-x64-complete-native-evidence-849732-corpus-v30-r2/worker-x64-corpus-v30-complete-native-evidence-r2.tar.gz",
+    "sha256": "5c6e04a7b2861c6c546bc0bec7a9048182f89ad222cbdba3dd80f3124c35fc53"
+  },
+  "bound_x64_inputs": 1798,
+  "directories": 2217,
+  "file_bytes": 450249621,
+  "files": 8627,
+  "hardlink_entries": 0,
   "manifest": {
-    "bytes": 2176894,
-    "sha256": "4991e25ef31c0ccdb5b3b2ea594674fa8feb9f50ad83a7de4ca9157a57a146f4"
+    "bytes": 6541324,
+    "path": "/home/qian-qi/trnm-worker-x64-complete-native-evidence-849732-corpus-v30-r2/manifest.json",
+    "sha256": "cae87aaeeab7739d791f0e28c28f645ff432c233f8c9c3a9a1e2df931f58efb5"
+  },
+  "native_archive_count": 18,
+  "new_arm_execution_claimed": false,
+  "new_native_execution_claimed": false,
+  "original51_tests": 51,
+  "original_native_report": {
+    "bytes": 47173,
+    "sha256": "6966f0e256b7e0b2a4dcbe9d90d6b7fc332d7cb51708e97003c31b7c23815bbf"
+  },
+  "original_top_level_raw_streams_verified": 12,
+  "original_wrapper_report": {
+    "bytes": 5321,
+    "sha256": "237fd0c2d7723e90545aa9a6adb6a741deaabe1fa61e57540443750f27d741d2"
+  },
+  "output_count": 56,
+  "physical_source_count": 16130,
+  "production_head": "79669aee846ed3e0255c452ae5d5a122795d2697",
+  "root_integration_modified": false,
+  "schema": "trnm.worker-v30-complete-native-evidence-seal.v1",
+  "source_archive": {
+    "bytes": 981738779,
+    "mode": 420,
+    "path": "/home/qian-qi/trnm-worker-corpus-v30-x64-849732-20261230-r1/worker-corpus-v30-source-r1.tar.gz",
+    "sha256": "a5791bcda272062befb184ce09940f3567e061b4be83c011b0c5f25c62b6f847"
   },
   "source_interval_unchanged": true,
-  "status": "PASS_COMPLETE_CURRENT_X64_UMASK022_NATIVE_EVIDENCE_SEALED",
-  "upstream": {
-    "current-original18": {
-      "arm_reexecution_claimed": false,
-      "native_report": {
-        "bytes": 46855,
-        "sha256": "30c400fa0fb6e08ea70ab02a4a9311de15e69378f19343aa5227d462e566f4e0"
-      },
-      "role": "current_x64_same_1798_inputs_real_umask0022_output_modes",
-      "source_manifest": {
-        "bytes": 8060875,
-        "sha256": "3c926a678ad6cdce4638744da6c92ddb2610369f30d326561600ed9157804235"
-      }
-    }
+  "source_manifest": {
+    "bytes": 7906203,
+    "sha256": "452052a128e0f08f1464d655af3ed5da511e1e9f6a8dbc5ac06d2ceed4bf43fe"
   },
-  "wall_seconds": 5.784146083999076
+  "status": "PASS_COMPLETE_CURRENT_V30_X64_NATIVE_EVIDENCE_SEALED",
+  "wall_seconds": 13.965139359002933
 }
