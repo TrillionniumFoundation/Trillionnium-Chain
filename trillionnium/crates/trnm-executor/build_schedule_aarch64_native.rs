@@ -14,10 +14,12 @@ const MANIFEST: &str =
     "trillionnium/crates/trnm-executor/native/executor_schedule_aarch64_slices.manifest";
 const BINDING: &str =
     "trillionnium/crates/trnm-executor/native/executor_schedule_aarch64_slices_binding.rs";
-const QUALIFIED_ARCHIVE_BYTES: usize = 0;
-const QUALIFIED_ARCHIVE_SHA256: &str = "UNFROZEN";
-const QUALIFIED_OBJECT_BYTES: usize = 0;
-const QUALIFIED_OBJECT_SHA256: &str = "UNFROZEN";
+const QUALIFIED_ARCHIVE_BYTES: usize = 226790;
+const QUALIFIED_ARCHIVE_SHA256: &str =
+    "b95d6f8d5823fac34901fd1d8008ef47d7383be4b5786e1b7fa54b0ed6622e27";
+const QUALIFIED_OBJECT_BYTES: usize = 226616;
+const QUALIFIED_OBJECT_SHA256: &str =
+    "bfd773c537df1d9e42dfd34bf8158532f59af3397e378283c0e7b743dd63cdab";
 const MAX_SOURCE_BYTES: u64 = 16 * 1024 * 1024;
 const MAX_ARCHIVE_BYTES: usize = 64 * 1024 * 1024;
 const SOURCES: &[&str] = &[

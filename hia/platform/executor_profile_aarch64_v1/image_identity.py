@@ -1,11 +1,11 @@
 """Source-owned image pins. UNFROZEN is a mandatory refusal, never a fallback."""
 import re
 from .common import need
-STATUS="UNFROZEN"
-ARCHIVE={"bytes":0,"sha256":"UNFROZEN"}
-OBJECT={"bytes":0,"sha256":"UNFROZEN"}
-QUALIFICATION={"bytes":0,"sha256":"UNFROZEN"}
-SOURCE_HEAD="UNFROZEN"
+STATUS="QUALIFIED_FROM_ACTUAL_ARM_RUST_ORACLE"
+ARCHIVE={'bytes': 197206, 'sha256': 'b1fdc3e05ff13634d7659821b2077e5083ab45f6eeb4fd1ec1134e2c4c91c980'}
+OBJECT={'bytes': 197032, 'sha256': '0f06ebdde93e20fea21565ceb675295b07dca4020212194a91ad64b5e5c804ac'}
+QUALIFICATION={'bytes': 769848, 'sha256': 'b98bdaa84525adcf91be797450562e7402e29864267af0bcbab4f604a8ff3bf4'}
+SOURCE_HEAD='b2105df1cb996276596fd77c5f567eb50366faab'
 
 def qualified():
  need(STATUS=="QUALIFIED_FROM_ACTUAL_ARM_RUST_ORACLE","Profile ARM image identity is not frozen")
