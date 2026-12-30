@@ -180,7 +180,7 @@ jobs:
         python3 -I -B -S <<'COUNTS'
         import json, os
         from pathlib import Path
-        for variable, total in (("TRNM_PERMISSION_CONTROL_ROOT",56), ("TRNM_PUBLICATION_CONTROL_ROOT",19)):
+        for variable, total in (("TRNM_PERMISSION_CONTROL_ROOT",56), ("TRNM_PUBLICATION_CONTROL_ROOT",21)):
             report=json.loads((Path(os.environ[variable])/"report.json").read_bytes())
             expected={"tests_run":total,"failures":0,"errors":0,"skipped":0}
             assert report["status"]=="PASS"

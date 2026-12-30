@@ -1,0 +1,199 @@
+{
+  "baseline_commit": "bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48",
+  "baseline_tree": "7dcbaee45bb3e432ceb4c96816874d952a24fba4",
+  "current_stage_ast_changed": false,
+  "derived_files": {
+    "hia/platform/release_unsigned_current_graph_v9/current.py": {
+      "edits": [
+        {
+          "count": 4,
+          "new": ".v9\"",
+          "old": ".v8\""
+        },
+        {
+          "count": 1,
+          "new": "def compare(root, output, current, natives, c):\n    with c.retained_observer(root) as (observer, fixture_module):\n        return _compare_retained(root, output, current, natives, c, observer, fixture_module)\n\n\ndef _compare_retained(root, output, current, natives, c, observer, fixture_module):\n    old_root = root / c.PLATFORM\n    c.require(Path(fixture_module.__file__).resolve() == old_root / \"fixtures.py\",\n              \"Actual held retained fixture writer came from another root\")\n",
+          "old": "def compare(root, output, current, natives, c):\n    old_root = root / c.PLATFORM\n    sys.path.insert(0, str(old_root))\n    spec = importlib.util.spec_from_file_location(\"unsigned_v3_retained_normal_runner\", old_root / \"observe.py\")\n    c.require(spec is not None and spec.loader is not None, \"Retained normal runner is missing\")\n    observer = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(observer)\n    fixture_module = sys.modules.get(\"fixtures\")\n    c.require(fixture_module is not None\n              and Path(fixture_module.__file__).resolve() == old_root / \"fixtures.py\",\n              \"Actual retained fixture writer came from another root\")\n"
+        }
+      ],
+      "source": "hia/platform/release_unsigned_current_graph_v8/current.py",
+      "source_identity": {
+        "bytes": 19191,
+        "sha256": "13863658cf30ab2874946ff0e7b86971786c848d4fcb013aa7fa6c1794564c30"
+      }
+    },
+    "scripts/ci/run_current_profile_v65_release_unsigned_current_v9.py": {
+      "edits": [
+        {
+          "count": 2,
+          "new": "release_unsigned_current_graph_v9",
+          "old": "release_unsigned_current_graph_v8"
+        },
+        {
+          "count": 3,
+          "new": "release_unsigned_v9_",
+          "old": "release_unsigned_v8_"
+        },
+        {
+          "count": 1,
+          "new": "release-unsigned-current-v9",
+          "old": "release-unsigned-current-v8"
+        },
+        {
+          "count": 1,
+          "new": "_v65",
+          "old": "_v64"
+        },
+        {
+          "count": 1,
+          "new": ".v65",
+          "old": ".v64"
+        },
+        {
+          "count": 1,
+          "new": "V65",
+          "old": "V64"
+        },
+        {
+          "count": 3,
+          "new": "V9",
+          "old": "V8"
+        },
+        {
+          "count": 1,
+          "new": "ten genuine historical roots and V65 combined admission",
+          "old": "genuine C1/F/E/phase2 V65 admission"
+        },
+        {
+          "count": 1,
+          "new": "    publication_parent = Path(args.publication_parent_root).resolve(strict=True)\n    subreaper = Path(args.subreaper_root).resolve(strict=True)\n    bounded = Path(args.bounded_root).resolve(strict=True)\n    arm_child = Path(args.arm_child_root).resolve(strict=True)\n    subreaper_parent = Path(args.subreaper_parent_root).resolve(strict=True)\n    node_parent = Path(args.node_parent_root).resolve(strict=True)\n    phase2 = Path(args.phase2_root).resolve(strict=True)\n",
+          "old": "    phase2 = Path(args.phase2_root).resolve(strict=True)\n"
+        },
+        {
+          "count": 4,
+          "new": "baseline, source_parent, incoming, publication_parent, subreaper, bounded, arm_child, subreaper_parent, node_parent, phase2",
+          "old": "baseline, source_parent, incoming, phase2"
+        },
+        {
+          "count": 1,
+          "new": "        \"graph_publication_parent_root\": str(publication_parent),\n        \"graph_subreaper_root\": str(subreaper),\n        \"graph_bounded_root\": str(bounded),\n        \"graph_arm_child_root\": str(arm_child),\n        \"graph_subreaper_parent_root\": str(subreaper_parent),\n        \"graph_node_parent_root\": str(node_parent),\n        \"graph_phase2_root\": str(phase2), \"verified_import_interval\": False,",
+          "old": "        \"graph_phase2_root\": str(phase2), \"verified_import_interval\": False,"
+        },
+        {
+          "count": 1,
+          "new": "    parser.add_argument(\"--publication-parent-root\", type=Path, required=True)\n    parser.add_argument(\"--subreaper-root\", type=Path, required=True)\n    parser.add_argument(\"--bounded-root\", type=Path, required=True)\n    parser.add_argument(\"--arm-child-root\", type=Path, required=True)\n    parser.add_argument(\"--subreaper-parent-root\", type=Path, required=True)\n    parser.add_argument(\"--node-parent-root\", type=Path, required=True)\n    parser.add_argument(\"--phase2-root\", type=Path, required=True)",
+          "old": "    parser.add_argument(\"--phase2-root\", type=Path, required=True)"
+        }
+      ],
+      "source": "scripts/ci/run_current_profile_v64_release_unsigned_current_v8.py",
+      "source_identity": {
+        "bytes": 28898,
+        "sha256": "b53a87774a52971ef457b18c38ce38be6570d1fd5b4203da93450f2f2d79f781"
+      }
+    }
+  },
+  "historical_roots": {
+    "D": {
+      "head": "73dd84052af66917fa35d9e193fc95a748272200",
+      "tree": "38c23052dad9aa621c67b777946bfa5b6c8c141f"
+    },
+    "N": {
+      "head": "825a83e79108ec509cdd21e20d318c9f91711945",
+      "tree": "ee389c1f8c3e0580cb474b3f5a94e75fe34ebf03"
+    },
+    "S": {
+      "head": "346c5b06f8ed9e6ca99beb10f70a17a974268c18",
+      "tree": "e8d6626edb10940d4a28f12824003cfbc33da4f8"
+    },
+    "T": {
+      "head": "2f608a091f3bdb7b4354d57871c59dd819b4c89c",
+      "tree": "4328e20c9108d8fac38ab3d3b4ba92fcd3f745d8"
+    },
+    "baseline": {
+      "head": "bbd2f1e239f81c5b33877b4ce293df7f6e6a2b48",
+      "tree": "7dcbaee45bb3e432ceb4c96816874d952a24fba4"
+    },
+    "incoming": {
+      "head": "ef8b3d4c758e222b0cc156601f94078e5a90ef65",
+      "tree": "bf32eda9cc5a185c8bc6ba7a595b228594a102cf"
+    },
+    "phase2": {
+      "head": "56eb81595334cead1980e5efc7a1370cd2175728",
+      "tree": "1f4d01978d61d4f7d442bcbb8dd5e57d4aea6ab6"
+    },
+    "publication_parent": {
+      "head": "c25420bb252970e1b00b7637c73fe3459746e36a",
+      "tree": "612397b7d267e180d8980b560047fbdf7ee34fe2"
+    },
+    "source_parent": {
+      "head": "b2db49104fc746e3af1fffae045edd2bee45eb9d",
+      "tree": "64163625ddc886cb2c3fd95b36838887ec7174d2"
+    },
+    "subreaper": {
+      "head": "44e57314582ce9f48838fcda498a0435b8bb89e2",
+      "tree": "35055da034968d267bc13e8ae982acd47c8640e5"
+    }
+  },
+  "historical_source_projection": false,
+  "old_qualification_relabelled": false,
+  "original_native_budgets_changed": false,
+  "original_native_stage_ast_changed": false,
+  "original_readers_modified": false,
+  "retained_observer_source_binding": {
+    "legacy_finder_modified": false,
+    "original_file_bytes_changed": false,
+    "private_exact_import_names": [
+      "Case",
+      "OUTPUT_BYTES",
+      "full_cases",
+      "small_cases",
+      "write_fixture"
+    ],
+    "repository_bytecode_used": false,
+    "sources": {
+      "hia/platform/release_unsigned_full_v1/fixtures.py": {
+        "bytes": 9444,
+        "sha256": "b479c26bf114c53f86aa258de900474e825d0032a7b2a1c45c45946def456727"
+      },
+      "hia/platform/release_unsigned_full_v1/observe.py": {
+        "bytes": 16519,
+        "sha256": "553fe358a522ce821ca82dab7282085ebaff01bbc82108b97dec2ccf673f6fe9"
+      }
+    }
+  },
+  "retained_v8_sources": {
+    ".github/workflows/hia-release-unsigned-current-graph-v8.yml": {
+      "bytes": 26813,
+      "sha256": "8ec05c82a68eb94f0b2de0e03820f7fa6720bd6b500a5912a05b90dea4c294c7"
+    },
+    "hia/platform/release_unsigned_current_graph_v8/README.md": {
+      "bytes": 5292,
+      "sha256": "ff12cc7791a42d0b78b22ffc8920bc6978b3737315936c0703d12bae379adf1a"
+    },
+    "hia/platform/release_unsigned_current_graph_v8/__init__.py": {
+      "bytes": 72,
+      "sha256": "0c3cb8d5571bfe91707be740efd999550275c08396f5ff43628596ef530035de"
+    },
+    "hia/platform/release_unsigned_current_graph_v8/contract.py": {
+      "bytes": 37185,
+      "sha256": "7e34b0c3a8418455023e7dfc3633f97835ad6d9a68d299d551dc3047905dc6eb"
+    },
+    "hia/platform/release_unsigned_current_graph_v8/current.py": {
+      "bytes": 19191,
+      "sha256": "13863658cf30ab2874946ff0e7b86971786c848d4fcb013aa7fa6c1794564c30"
+    },
+    "hia/platform/release_unsigned_current_graph_v8/source-transition.json": {
+      "bytes": 12151,
+      "sha256": "a7302d3c3f9880109410ef9e49bdd76fee9a77505b12846cee11ff29431f6a23"
+    },
+    "scripts/ci/run_current_profile_v64_release_unsigned_current_v8.py": {
+      "bytes": 28898,
+      "sha256": "b53a87774a52971ef457b18c38ce38be6570d1fd5b4203da93450f2f2d79f781"
+    },
+    "scripts/ci/test_hia_release_unsigned_current_v8.py": {
+      "bytes": 34843,
+      "sha256": "0b4e801a708ed17af235d09b7f13bf5ba6576ff27dfafedb03fefd9e2fc639de"
+    }
+  },
+  "schema": "trnm.release-unsigned-v9-source-transition.v1"
+}

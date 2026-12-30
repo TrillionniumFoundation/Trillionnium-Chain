@@ -524,6 +524,9 @@ COMBINED_DOWNSTREAM_RUNTIME_SOURCES = (
 )
 
 
+GENERATION65_DOWNSTREAM_SOURCES = ('.github/workflows/generation-current-consumers-v65.yml', '.github/workflows/generation-witness-owned-transport-current-v6.yml', '.github/workflows/hia-release-unsigned-current-graph-v9.yml', 'hia/platform/release_unsigned_current_graph_v9/README.md', 'hia/platform/release_unsigned_current_graph_v9/__init__.py', 'hia/platform/release_unsigned_current_graph_v9/contract.py', 'hia/platform/release_unsigned_current_graph_v9/current.py', 'hia/platform/release_unsigned_current_graph_v9/source-transition.json', 'scripts/ci/README-hia-current-execution-v65.md', 'scripts/ci/hia_current_execution_scope_v65.py', 'scripts/ci/hia_current_graph_compat_v65.py', 'scripts/ci/join_generation_current_consumers_v65.py', 'scripts/ci/run_current_profile_v65_release_unsigned_current_v9.py', 'scripts/ci/run_generation_current_consumers_v65.py', 'scripts/ci/run_generation_witness_owned_transport_current_v6.py', 'scripts/ci/test_generation_witness_owned_transport_current_v6.py', 'scripts/ci/test_hia_generation_current_admission_v65.py', 'scripts/ci/test_hia_generation_feature_metadata_v65.py', 'scripts/ci/test_hia_release_unsigned_current_v9.py')
+
+
 def combined_root_argument(value, role):
     require(role in COMBINED_ROOT_ARGUMENTS, "unknown combined historical role")
     key = "TRNM_HIA_CURRENT_GRAPH_" + role.upper() + "_ROOT"
@@ -578,6 +581,8 @@ def producer_dag_v4(group, result):
             "upstream publication binds previous downstream checkout consumer")
     require(not (names & set(COMBINED_DOWNSTREAM_RUNTIME_SOURCES)),
             "upstream publication binds combined downstream ordinary consumer")
+    require(not (names & set(GENERATION65_DOWNSTREAM_SOURCES)),
+            "upstream publication binds later generation, Witness or Release consumer")
     return names
 
 
@@ -592,6 +597,7 @@ class CombinedVerifiedProjectImports(VerifiedProjectImports):
                 require(name not in GRAPH65_CAPTURE_DEPENDENCIES, "upstream publication imports later V65 consumer")
                 require(name not in PREVIOUS_CHECKOUT_CONSUMERS, "upstream publication imports previous checkout consumer")
                 require(name not in COMBINED_DOWNSTREAM_RUNTIME_SOURCES, "upstream publication imports combined ordinary consumer")
+                require(name not in GENERATION65_DOWNSTREAM_SOURCES, "upstream publication imports later generation, Witness or Release consumer")
         return super().find_spec(fullname, path, target)
 
 
@@ -613,7 +619,7 @@ def reader(root, head, historical, group):
             "publication executed downstream checkout consumer")
     require(not (own_imports & set(GRAPH_CAPTURE_DEPENDENCIES + GRAPH65_CAPTURE_DEPENDENCIES)),
             "publication executed later graph capture code")
-    require(not (own_imports & set(DOWNSTREAM_RUNTIME_SOURCES + COMBINED_DOWNSTREAM_RUNTIME_SOURCES)),
+    require(not (own_imports & set(DOWNSTREAM_RUNTIME_SOURCES + COMBINED_DOWNSTREAM_RUNTIME_SOURCES + GENERATION65_DOWNSTREAM_SOURCES)),
             "publication executed downstream ordinary consumer")
     return result, imports
 

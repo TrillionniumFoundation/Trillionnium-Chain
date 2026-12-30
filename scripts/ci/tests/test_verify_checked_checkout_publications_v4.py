@@ -281,6 +281,26 @@ class CurrentPublicationReaderControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"differs from before observation"):
             M.checked_import_results(bad,*all_roots)
 
+
+    def test_v4_all_new_generation_witness_release_source_edges_are_rejected(self):
+        self.assertEqual(len(M.GENERATION65_DOWNSTREAM_SOURCES),19)
+        self.assertEqual(len(set(M.GENERATION65_DOWNSTREAM_SOURCES)),19)
+        for path in M.GENERATION65_DOWNSTREAM_SOURCES:
+            with self.subTest(path=path),self.assertRaisesRegex(ValueError,"generation, Witness or Release"):
+                M.producer_dag_v4("worker18",{"sources":{path:{}}})
+
+    def test_v4_new_generation_witness_release_imports_fail_before_compilation(self):
+        for relative in ("scripts/ci/hia_current_graph_compat_v65.py",
+                         "scripts/ci/run_generation_witness_owned_transport_current_v6.py",
+                         "hia/platform/release_unsigned_current_graph_v9/current.py"):
+            path=self.root/relative;path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_text("raise RuntimeError('downstream body must never execute')\n");path.chmod(0o644)
+            git(self.root,"add","--",relative);git(self.root,"commit","--quiet","-m","Explicit new runtime reverse edge")
+            head=git(self.root,"rev-parse","HEAD").decode().strip()
+            self.module_names.add(path.stem);sys.path.insert(0,str(path.parent))
+            with self.subTest(path=relative),M.CombinedVerifiedProjectImports({self.root:head}),self.assertRaisesRegex(ValueError,"generation, Witness or Release"):
+                importlib.import_module(path.stem)
+
 if __name__=="__main__":
     started=time.time_ns()
     suite=unittest.defaultTestLoader.loadTestsFromTestCase(CurrentPublicationReaderControls)
