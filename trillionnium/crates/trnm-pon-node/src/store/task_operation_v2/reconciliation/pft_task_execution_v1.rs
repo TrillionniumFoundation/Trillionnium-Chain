@@ -411,6 +411,7 @@ fn observation_preimage(
 }
 
 mod result_history;
+mod task_delivery;
 
 #[cfg(test)]
 mod tests;

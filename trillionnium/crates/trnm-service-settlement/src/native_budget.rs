@@ -14,6 +14,7 @@
 //! is outside its anti-rollback guarantee; the Node/target must retain their fences.
 
 pub mod evidence;
+pub mod task_artifact_target_v1;
 pub mod task_operation_v2;
 
 use borsh::{BorshDeserialize, BorshSerialize};

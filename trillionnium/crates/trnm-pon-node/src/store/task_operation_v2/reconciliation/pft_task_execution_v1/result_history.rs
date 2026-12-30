@@ -6,6 +6,7 @@ use crate::pft_native_loader_v1::task_history::{
 };
 
 mod decode;
+mod versioned_v2;
 
 const RESULT_PREFIX: &str = "pon-native-pft-task-result-history-v1:claim:";
 const RESULT_HEAD: &str = "pon-native-pft-task-result-history-v1:head";
@@ -148,7 +149,8 @@ impl Node {
         pins: &BTreeMap<Hash, Pin>,
         records: &[Record],
     ) -> Result<(RawResults, BTreeMap<Hash, NativePftTaskHistoricalResultV1>)> {
-        let raw = self.read_native_pft_result_bytes_v1()?;
+        let raw = self.read_joint_pft_result_bytes_v2()?;
+        self.validate_native_pft_target_intents_v1(pins)?;
         let mut checked = BTreeMap::new();
         for (claim, bytes) in &raw {
             checked.insert(
@@ -205,7 +207,7 @@ impl Node {
             .map(|r| r.observation.checkpoint.native(&r.observation.anchor));
         let view = NativePftTaskResultViewV1 {
             record_count: raw.len(),
-            result_head: result_head(&raw),
+            result_head: self.joint_pft_result_view_head_v2()?,
             native_head: active.0,
             native_generation: active.1,
             result: result.map(Box::new),
@@ -245,7 +247,7 @@ impl Node {
     // result writer already holds the original Node Immediate transaction, so
     // use that reader's unchanged read_active/record primitives in this snapshot.
     // Native task Pins already restrict this composition to these two backends.
-    fn check_pft_result_write_fence_v1(
+    pub(super) fn check_pft_result_write_fence_v1(
         &self,
         journal: &NativeTaskOperationStoreV2,
         before: &PftTaskFence,
@@ -309,10 +311,27 @@ impl Node {
     // Only the original opaque New-path value reaches this writer. The original
     // observation is rederived from checked owner material, not accepted as an
     // arbitrary caller blob or reconstructed current-use token.
-    fn retain_native_pft_task_result_v1(
+    pub(super) fn retain_native_pft_task_result_v1(
         &self,
         journal: &NativeTaskOperationStoreV2,
         output: &NativePftTaskReadoutV1,
+    ) -> Result<Box<NativePftTaskHistoricalResultV1>> {
+        self.retain_native_pft_task_result_in_namespace_v2(journal, output, false)
+    }
+
+    pub(super) fn retain_native_pft_target_result_v2(
+        &self,
+        journal: &NativeTaskOperationStoreV2,
+        output: &NativePftTaskReadoutV1,
+    ) -> Result<Box<NativePftTaskHistoricalResultV1>> {
+        self.retain_native_pft_task_result_in_namespace_v2(journal, output, true)
+    }
+
+    fn retain_native_pft_task_result_in_namespace_v2(
+        &self,
+        journal: &NativeTaskOperationStoreV2,
+        output: &NativePftTaskReadoutV1,
+        target_bound: bool,
     ) -> Result<Box<NativePftTaskHistoricalResultV1>> {
         let source =
             self.read_pft_task_source_v1(journal, output.binding.claim, &output.request)?;
@@ -353,44 +372,72 @@ impl Node {
             &source.fence.pins,
             &source.fence.records,
         )?;
-        let (before, _) =
+        let (all_before, _) =
             self.audit_native_pft_results_v1(&source.fence.pins, &source.fence.records)?;
-        if let Some(retained) = before.get(&output.binding.claim) {
+        let bound_before = self.read_bound_pft_result_bytes_v2()?;
+        let before = if target_bound {
+            bound_before.results.clone()
+        } else {
+            self.read_native_pft_result_bytes_v1()?
+        };
+        if let Some(retained) = all_before.get(&output.binding.claim) {
             ensure(retained == &output.preimage, "PFT_RESULT_CLAIM_CONFLICT")?;
+            ensure(
+                !target_bound || bound_before.results.contains_key(&output.binding.claim),
+                "PFT_RESULT_LEGACY_NOT_DELIVERABLE",
+            )?;
             self.storage_context()?;
             self.namespace()?;
             return Ok(Box::new(expected));
         }
-        ensure(before.len() < RESULT_LIMIT, "PFT_RESULT_RECORD_LIMIT")?;
+        ensure(all_before.len() < RESULT_LIMIT, "PFT_RESULT_RECORD_LIMIT")?;
         let mut next = before.clone();
         next.insert(output.binding.claim, output.preimage.clone());
-        let key = format!("{RESULT_PREFIX}{}", hex::encode(output.binding.claim));
-        let next_head = result_head(&next).ok_or("PFT_RESULT_HEAD")?;
+        let mut all_next = all_before.clone();
+        all_next.insert(output.binding.claim, output.preimage.clone());
+        let (prefix, head_key) = if target_bound {
+            (versioned_v2::PREFIX, versioned_v2::HEAD)
+        } else {
+            (RESULT_PREFIX, RESULT_HEAD)
+        };
+        let key = format!("{prefix}{}", hex::encode(output.binding.claim));
+        let storage_head = |rows: &RawResults| {
+            if target_bound {
+                versioned_v2::head(rows, bound_before.witness)
+            } else {
+                result_head(rows)
+            }
+        };
+        let next_head = storage_head(&next).ok_or("PFT_RESULT_HEAD")?;
         self.atomic(|| {
             self.storage_context()?;
             self.check_pft_result_write_fence_v1(journal, &source.fence)?;
             let (actual, _) =
                 self.audit_native_pft_results_v1(&source.fence.pins, &source.fence.records)?;
-            ensure(actual == before, "PFT_RESULT_STALE")?;
+            ensure(actual == all_before, "PFT_RESULT_STALE")?;
+            ensure(
+                !target_bound || self.read_bound_pft_result_bytes_v2()? == bound_before,
+                "PFT_RESULT_STALE",
+            )?;
             let changed = self.db.execute(
                 "INSERT INTO metadata(key,value) VALUES(?1,?2)",
                 params![key, &output.preimage],
             )?;
             ensure(changed == 1, "PFT_RESULT_WRITE")?;
-            let changed = if let Some(old) = result_head(&before) {
+            let changed = if let Some(old) = storage_head(&before) {
                 self.db.execute(
                     "UPDATE metadata SET value=?1 WHERE key=?2 AND value=?3",
-                    params![next_head.as_slice(), RESULT_HEAD, old.as_slice()],
+                    params![next_head.as_slice(), head_key, old.as_slice()],
                 )?
             } else {
                 self.db.execute(
                     "INSERT INTO metadata(key,value) VALUES(?1,?2)",
-                    params![RESULT_HEAD, next_head.as_slice()],
+                    params![head_key, next_head.as_slice()],
                 )?
             };
             let (readback, _) =
                 self.audit_native_pft_results_v1(&source.fence.pins, &source.fence.records)?;
-            ensure(changed == 1 && readback == next, "PFT_RESULT_WRITE")?;
+            ensure(changed == 1 && readback == all_next, "PFT_RESULT_WRITE")?;
             #[cfg(all(test, unix))]
             result_crash_cut("before-commit")?;
             Ok(())

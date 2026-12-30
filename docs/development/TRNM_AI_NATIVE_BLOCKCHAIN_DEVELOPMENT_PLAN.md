@@ -16766,3 +16766,197 @@ must be recorded on the actual resulting identities.
 No production activation, qualified TPS, model efficacy, settlement authority
 or whole-system qualification follows. Existing qualification flags stay
 false.
+
+## 2026-12-30 — V25 linked artifact delivery, residency work and frozen head editing
+
+This continuation advances reusable components on the exact C24 integration
+candidate. Its four results are: a concrete local artifact receiver, bounded
+cross-version result/target consistency, an adaptive residency eviction path,
+and an actual trained-checkpoint head-edit experiment with a new-source
+evaluation. A separate conditional scheduling argument accounts for declared
+shared-resource contention. The six original completion criteria remain open;
+elapsed runtime and source correspondence are not completion evidence.
+
+### Concrete artifact delivery and retained owner state
+
+The [native PFT artifact-target specification](specs/pon/NATIVE_PFT_ARTIFACT_TARGET_V1.md)
+defines the exact original `Computed` to local byte receipt to original-journal
+`Complete` composition. The target uses a real SQLite file, exact schema and
+configuration, bounded history, effective WAL/FULL checks, two current-owner
+checks around its insertion, post-commit readback and idempotent completion.
+Actual cost retention remains a prerequisite supplied by the original cost
+owner. A target receipt establishes local retained bytes; it does not establish
+remote user consumption, physical metering or payment.
+
+The original Node fixes the complete target configuration before the target
+effect. New target-delivery results use the fresh
+`pon-native-pft-task-result-history-v2` namespace. Its aggregate binds the full
+result set and the retained target-intent head. Intent rows/head and the V2
+witness/head advance in the same original Node transaction. The original
+independent `execute_selected_pft_task_recorded_v1` keeps its V1 encoding and
+head semantics. V1 and V2 together admit at most 128 result records and reject
+duplicate claims; existing V1 history is not migrated into delivery authority.
+Cold reads and live delivery both check the retained cross-link. Joint loss or
+rollback of both histories remains outside this local cross-check; the
+original consumed Begin continues to forbid a fresh dispatch after uncertainty.
+
+The component evidence retains the earlier failed observations, including
+target selection, post-callback owner state, memory/URI storage, extra metadata
+and effective durability mode. A further pre-revision storage-consistency
+failure is retained without replaying its target-side experiment. The revised
+implementation is checked through four pure malformed-state/compatibility
+controls and the existing real Node/target functional and process-loss suites.
+Actual component validation on these worktree bytes passed **44 PFT tests**
+(3 ignored subprocess entries), **12 artifact-target tests** (1 ignored entry),
+strict Clippy for both affected crates, changed-file formatting and diff checks.
+The parent tests execute their declared SIGKILL children; ignored entries are
+not counted as extra passes. All **2,597** native/config/script inputs were
+unchanged between the recorded before/after snapshots. These are worktree
+results; committed-child validation remains a separate publication requirement.
+
+### Residency eviction work and measured tradeoffs
+
+The [residency-cost specification](specs/pon/CELL_RESIDENCY_EVICTION_COST_V1.md)
+retains the final sparse/dense hybrid and its earlier baseline observations.
+Per-chunk verified keys let a sparse removal use explicit lookups; a dense
+removal retains the bounded single-pass path. Removal still occurs only when
+the original closure loses its last `Arc` owner. Duplicate references are
+accounted for, and rollback restores the original residency/accounting state.
+For `V` closures, `U` unique retained chunks and `R` references in the removed
+closure, the conditional amortized work is
+`O(log V + R + min(U, R log(U+1)))`. The added logical metadata is 36 bytes per
+reference. Neither expression is a physical wall-time or whole-activation bound.
+
+Final component validation passed **68 residency tests** with two performance
+entries ignored in the ordinary suite, plus their explicit recorded benchmark
+runs and strict Clippy. The independent cost analysis retained all **720** raw
+rounds: 496 state-size rounds and 224 shape rounds. Recomputing 24 table rows,
+136 numeric cells and 960 stage statistics matched the source evidence. p95
+uses nearest rank `ceil(0.95*n)`; stage medians are not summed to obtain the
+whole-cycle median.
+
+For 4,096 resident closures, removing and reloading one 8 KiB closure changed
+the ext4 whole-cycle median from **25.849 to 14.809 microseconds (-42.71%)**;
+tmpfs changed from **26.869 to 14.519 microseconds (-45.96%)**. The ext4
+64-closure case changed by **+0.26%**. Initial ext4 admission observations rose
+by **3.35%, 3.41%, 5.35% and 4.62%** at the four sizes; these are single initial
+loads, not 31-round medians. Dense-unshared ext4 eviction rose from **84.667 to
+105.336 microseconds (+24.41%)**, while its whole cycle changed by **+0.39%**.
+The tmpfs medium-shared whole cycle rose **7.81%**. Eight of sixteen
+shape/filesystem whole-cycle comparisons regressed, and all remain in the
+evidence. These are sequential, warm-OS-cache, shared-host byte fixtures,
+without WAN retrieval, tensor installation, model forward or real consumption.
+
+### Conditional delivery under declared resource contention
+
+The [resource-reservation derivation](specs/pon/COMPLETE_DELIVERY_RESOURCE_RESERVATIONS_V1.md)
+extends the existing complete-delivery service model. Each stage declares its
+complete set of exclusive resources, and every resource has an explicit order
+containing every user exactly once. Original target ancestry is checked before
+resource-order edges are added. Cyclic or incomplete orders are rejected.
+On the augmented DAG, the conservative recurrence is
+`F_i = d_i(N) + max(F_j : j precedes i)` and `S_i = F_i - d_i(N)`.
+
+The argument proves nonoverlap on the declared resources and bounds actual
+completion by `F_i` when the stated queue, service, clock and owner commitments
+hold. With fixed orders, the resulting bound is nondecreasing and piecewise
+affine in state size, so the finite state cap can be found by exact binary
+search. This does not optimize the resource orders or create a hardware
+reservation. Actual owners must still implement and measure the commitments.
+
+The independent event checker covered **2,048** candidate orders, **856**
+feasible orders, **1,192** rejected cycles, **2,568** worst-duration event runs,
+**20,544** shorter-duration event runs, **9,416** state comparisons, **856**
+fractional-clock checks and **23** negative controls. The synthetic contention
+example changes a deadline-100 state cap from 42 to 26; state 42 requires 147
+declared ticks once the shared CPU order is respected. These numbers come from
+declared synthetic service assumptions, not a measured production capacity.
+No PoN unknown parameter or proof obligation is marked complete by this result.
+
+### Frozen trained-model experiment: selection, external outcome and cost
+
+The [reproduction package](../../scripts/hcsn_head_edit_v1/README.md) contains
+18 source/protocol/provenance/license files and no pixels or weights.
+The original frozen 18-file package remains in the evidence. This repository's
+README corrects only the cloud reproduction command after a separate R2 plan
+explicitly rejected a reserved automatically generated attestation name; no R1
+scientific script, protocol, model, score or execution count changes. The
+private CPU600 route adds both attestation files itself, so callers declare
+only scientific artifacts. Its four upstream source files are pinned to hepta-private-ci commit
+`be766499be4916d068cc7e3b0e7f64b881433ef4`. The actual weights are the retained
+DAVIS V2 HCSN checkpoints, seed 2993 step 400 and seed 2995 step 200, with the
+two original MLP checkpoints retained as comparators. These are small trained
+video models, not a newly qualified foundation model or a native Chain adapter.
+
+For each seed, the method fixes the original rollout features, including the
+bias column, and solves a 33-by-33 ridge system for the terminal head change.
+The [mathematical scope](../../scripts/hcsn_head_edit_v1/MATHEMATICAL_SCOPE.md)
+proves the unique real-arithmetic minimizer and nonincrease along the selected
+alpha interpolation for the fixed-design penalized surrogate. It does not
+identify that surrogate with the edited nonlinear closed-loop rollout loss.
+F64 conditioning and solve residuals, F32 rounding, clipped residual targets
+and all actual validation candidate scores remain in the evidence. No gradient
+or optimizer steps were used in this experiment.
+
+Selection used 21 original train captures and seven validation captures. Both
+seeds selected index 1, lambda `0.0001`, alpha `0.25`, from 13 candidates
+including the unchanged model, and sealed the choices before KTH decoding.
+The selection performed 714 design windows and 3,094 candidate-validation
+forward windows. The external evaluation used the preregistered 36 KTH
+captures, six actions, six people, scenario d1, the first 24 RGB frames per
+capture resized to 32-by-32, and 17 overlapping prediction windows per capture.
+All samples and failed comparisons were retained.
+
+Seed-averaged external MSE was **0.001737720699** for the edited HCSN,
+**0.001745246787** for the original HCSN, **0.001778276359** for the original
+MLP and **0.001818786622** for copy-last. The pooled reductions were **0.431%,
+2.281% and 4.457%**, respectively. Against original HCSN, boxing and
+handclapping regressed, with 26 improving and 10 worsening captures. Against
+MLP, four categories regressed and only 11 of 36 captures improved. Against
+copy-last, boxing, handclapping and handwaving regressed, with 18 improving and
+18 worsening captures. The complete category table and constant-velocity
+comparator remain in the package and evidence. The stable benefit criterion is
+**not passed**.
+
+The external run retained **19,584** horizon MSE values. Independent
+reaggregation matched every stored score within floating-point summation
+error. Windows overlap within captures; six people form the environmental
+clusters, and two seeds are model replications. KTH's six-category slice is not
+a full source-by-category Cartesian experiment. MLP did not receive an equal
+additional head-search budget in this round, so this comparison does not
+establish architectural superiority under equal tuning effort.
+
+The scientific selection took 2.61 seconds, 3.39 seconds including startup;
+external science took 1.869 seconds, 2.715 including startup. Per-model scoring
+of 612 windows took about 0.389–0.430 seconds for HCSN and 0.079–0.082 seconds
+for MLP in this single sequential pass. Peak external RSS was 300,252 KiB.
+These timings do not establish a controlled latency benchmark or net utility.
+
+HeptaRuntime Colab was attempted first. Its original execution outcome remained
+unknown after provider/path failures, so no cloud scientific result is claimed.
+The bounded local CPU fallback produced the retained selection and evaluation.
+A separate initial external launch had an unknown outcome while the worker
+metadata disk was full. After reversible relocation of 22,985,642 bytes of the
+current operator's old pip download cache, the original launch was explicitly
+retired as unobserved and future original launch was fenced. Only then was the
+new external request executed. This does not retrospectively prove the old
+request never ran. Private operational receipts retain the original identities;
+public source contains no credentials, runtime secrets, pixels or checkpoints.
+
+### Remaining completion requirements
+
+| Core blocker | C25 evidence and remaining requirement |
+| --- | --- |
+| PoN 18 unknown parameters / 13 proof obligations | Their unresolved status is preserved. The new conditional resource schedule is a bounded implementation/math result, not a completed consensus or cryptographic-cost premise. |
+| Stable cross-source/category benefit | Two real checkpoints and a new-source evaluation are complete. Category failures and higher measured HCSN scoring cost keep the stable net-benefit gate open. A later round must use separately frozen selection and prospective data. |
+| Independent multioperator weight custody, discovery and loading | Residency metadata and eviction work improve. Independent administrative custody, live discovery, WAN retrieval, tensor installation and actual activated model use still require end-to-end evidence. |
+| State growth, verification and activation cost | Native residency measurements and conditional shared-resource bounds are retained. Production service envelopes, queue/admission commitments, storage growth and whole-activation cost remain unmeasured. |
+| Real Hepta consumption, authorization, revocation and settlement | Concrete local byte receipt and original-journal completion are implemented with exact owner checks. The real authorized caller, effect-owner fence, physical metering, provider delivery and payment loop remain open. |
+| Whole-chain postquantum migration | Prior source envelopes and all false qualification flags remain. Named established-library correctness/interoperability tests may be rerun on the final child; source review and those component tests do not qualify the entire chain. |
+
+The source checkpoint and its exact metadata child must retain ordinary
+preflight/hooks, the direct C24 ancestry, previous raw envelopes, unchanged
+review rows and all false qualification flags. Final committed-child checks
+must run before the normal non-force integration-branch push. Source identity
+review is not independent deployment approval. No running service, deployed
+key, protected-main policy or production activation is changed by this entry.

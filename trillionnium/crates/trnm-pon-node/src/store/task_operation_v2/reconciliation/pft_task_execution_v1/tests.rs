@@ -2,6 +2,8 @@
 //! independent-work claim, payment, or Cell/W1 computation proof is produced.
 #[cfg(unix)]
 mod result_history;
+#[cfg(unix)]
+mod task_delivery;
 use super::*;
 use crate::cell_adoption_floor_v1::PftAdoptionUseV1;
 use crate::pft_fresh_current_tests::external_floor::TestFloor;

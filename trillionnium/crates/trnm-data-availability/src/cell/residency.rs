@@ -46,6 +46,7 @@ static RESIDENCY_OWNER_SEQUENCE: AtomicU64 = AtomicU64::new(1);
 pub struct CellResidencyConfigV1 {
     pub max_resident_bytes: u64,
     pub max_resident_closures: usize,
+    /// Caps retained Arc references and their private verified-key entries.
     pub max_chunk_references: usize,
 }
 
@@ -143,6 +144,9 @@ struct ResidentClosure {
     files: Vec<CellResidentFileV1>,
     payload_bytes: u64,
     chunk_references: usize,
+    // Exact verified key for every retained chunk reference, including repeats.
+    // This bounded index lets eviction touch only this closure's chunks.
+    chunk_keys: Vec<ChunkKey>,
     hot: bool,
 }
 
@@ -321,6 +325,7 @@ impl CellResidencyV1 {
             additional_bytes,
         } = self.cached_admission_plan(store, closure, expected, deadline, cancelled)?;
         let mut added = BTreeMap::<ChunkKey, Arc<[u8]>>::new();
+        let mut chunk_keys = Vec::with_capacity(references);
         let mut files = Vec::with_capacity(closure.files().len());
         for (file, manifest) in closure.files().iter().zip(manifests) {
             let mut full = Sha256::new();
@@ -346,6 +351,7 @@ impl CellResidencyV1 {
                     bytes
                 };
                 full.update(&bytes);
+                chunk_keys.push(key);
                 chunks.push(bytes);
             }
             require(
@@ -367,6 +373,7 @@ impl CellResidencyV1 {
             files,
             payload_bytes,
             chunk_references: references,
+            chunk_keys,
             hot: false,
         };
         resident.verify_expected(expected)?;
@@ -418,10 +425,37 @@ impl CellResidencyV1 {
             self.selection.is_none_or(|selected| !selected.protects(id)),
             "resident local selection pinned",
         )?;
+        let resident = self.residents.remove(&id).ok_or(CellErrorV1::Unavailable)?;
         self.usage.chunk_references -= resident.chunk_references;
-        self.residents.remove(&id);
-        self.chunks.retain(|_, bytes| Arc::strong_count(bytes) > 1);
-        self.usage.unique_payload_bytes = self.chunks.keys().map(|key| u64::from(key.size)).sum();
+        // Drop every reference in this closure before inspecting the pool's
+        // private Arcs. Other residents keep shared bytes live. Sparse eviction
+        // visits only this closure's keys. Dense or heavily repeated references
+        // use one pool walk rather than many logarithmic lookups. Both paths
+        // refund each removed allocation once, without hashing any payload.
+        drop(resident.files);
+        let lookup_steps = self.chunks.len().max(1).ilog2() as usize + 1;
+        if resident.chunk_keys.len() <= self.chunks.len() / lookup_steps {
+            for key in resident.chunk_keys {
+                if let std::collections::btree_map::Entry::Occupied(entry) = self.chunks.entry(key)
+                {
+                    if Arc::strong_count(entry.get()) == 1 {
+                        entry.remove();
+                        self.usage.unique_payload_bytes -= u64::from(key.size);
+                    }
+                }
+            }
+        } else {
+            let mut released_bytes = 0_u64;
+            self.chunks.retain(|key, bytes| {
+                if Arc::strong_count(bytes) > 1 {
+                    true
+                } else {
+                    released_bytes += u64::from(key.size);
+                    false
+                }
+            });
+            self.usage.unique_payload_bytes -= released_bytes;
+        }
         self.usage.unique_chunks = self.chunks.len();
         self.usage.resident_closures -= 1;
         Ok(())
@@ -610,3 +644,7 @@ mod tests;
 #[cfg(test)]
 #[path = "residency/budget_task_tests.rs"]
 mod budget_task_tests;
+
+#[cfg(test)]
+#[path = "residency/eviction_cost_tests.rs"]
+mod eviction_cost_tests;

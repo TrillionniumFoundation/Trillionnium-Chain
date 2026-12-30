@@ -586,6 +586,141 @@ PQ_V24_EXACT_SOURCE_BLOBS = {
 }
 
 
+PQ_V25_SUCCESSOR = 'config/pon/pq-current-source-successor-v25.json'
+PQ_V25_REVIEW = 'docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V25.json'
+PQ_V25_CHECK = 'scripts/ci/check_pq_current_source_successor_v25.py'
+PQ_V25_TEST = 'scripts/ci/test_pq_current_source_successor_v25.py'
+PQ_V25_PATHS = (PQ_V25_SUCCESSOR, PQ_V25_REVIEW, PQ_V25_CHECK, PQ_V25_TEST)
+PQ_V25_PREVIOUS = {'commit': '0b7b9d045542d104f83cbe05db9a0fbc49696448',
+ 'current_delta_sha256': 'ccc57b0763ae299988a9ffaedc132fd8186b6ab7256c4b61a71fa4406d3e7271',
+ 'exact_entry_count': 751,
+ 'manifest_blob': 'aac18c690d7a4a7ca46d6a54ab0ba95985607865',
+ 'manifest_sha256': 'db0ec70adcdf1649c0f7fdfda9bbb1c9de3db7c0aed10165cb961f713b6f51ef',
+ 'review_blob': 'eaf4748ca234d72c663ede1025bdaebf3800cee0',
+ 'review_sha256': '28502913bd77426c223eea6ed92db80757957cdadd7d805704d65d21588c8055',
+ 'tree': 'b6cc18f92e83da9c486f1424b10d83acfae16d4b'}
+PQ_V25_ENTRY_COUNT = 785
+PQ_V25_DELTA_PATHS = frozenset(['docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md',
+ 'docs/development/specs/pon/CELL_RESIDENCY_EVICTION_COST_V1.md',
+ 'docs/development/specs/pon/COMPLETE_DELIVERY_RESOURCE_RESERVATIONS_V1.md',
+ 'docs/development/specs/pon/NATIVE_PFT_ARTIFACT_TARGET_V1.md',
+ 'scripts/check_complete_delivery_reservations.py',
+ 'scripts/ci/check_pq_current_source_successor_v25.py',
+ 'scripts/ci/project_boundary.py',
+ 'scripts/ci/test_pq_current_source_successor_v25.py',
+ 'scripts/ci/test_project_boundary.py',
+ 'scripts/complete_delivery_reservations.py',
+ 'scripts/hcsn_head_edit_v1/LICENSE.upstream.txt',
+ 'scripts/hcsn_head_edit_v1/MATHEMATICAL_SCOPE.md',
+ 'scripts/hcsn_head_edit_v1/PROTOCOL_V1.md',
+ 'scripts/hcsn_head_edit_v1/README.md',
+ 'scripts/hcsn_head_edit_v1/UPSTREAM_PROVENANCE.json',
+ 'scripts/hcsn_head_edit_v1/acquire_kth_v1.py',
+ 'scripts/hcsn_head_edit_v1/decode_kth_v1.py',
+ 'scripts/hcsn_head_edit_v1/evaluate_frozen_v1.py',
+ 'scripts/hcsn_head_edit_v1/head_edit_v1.py',
+ 'scripts/hcsn_head_edit_v1/kth_metadata/CAPTURE_PLAN.json',
+ 'scripts/hcsn_head_edit_v1/kth_metadata/SELECTION.json',
+ 'scripts/hcsn_head_edit_v1/make_cloud_bundle.py',
+ 'scripts/hcsn_head_edit_v1/make_input_manifest.py',
+ 'scripts/hcsn_head_edit_v1/patch_models.py',
+ 'scripts/hcsn_head_edit_v1/pinned_upstream/config.py',
+ 'scripts/hcsn_head_edit_v1/pinned_upstream/model.py',
+ 'scripts/hcsn_head_edit_v1/run.py',
+ 'scripts/hcsn_head_edit_v1/video_metrics.py',
+ 'trillionnium/crates/trnm-data-availability/src/cell/residency.rs',
+ 'trillionnium/crates/trnm-data-availability/src/cell/residency/eviction_cost_tests.rs',
+ 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1.rs',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/result_history.rs',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/result_history/versioned_v2.rs',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/task_delivery.rs',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/task_delivery/intents.rs',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/tests.rs',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/tests/task_delivery.rs',
+ 'trillionnium/crates/trnm-service-settlement/src/native_budget.rs',
+ 'trillionnium/crates/trnm-service-settlement/src/native_budget/task_artifact_target_v1.rs',
+ 'trillionnium/crates/trnm-service-settlement/src/native_budget/task_artifact_target_v1/tests.rs'])
+# First successor-review coverage is distinct from newly created Git files.
+PQ_V25_ADDED_SOURCE_PATHS = frozenset(['docs/development/specs/pon/CELL_RESIDENCY_EVICTION_COST_V1.md',
+ 'docs/development/specs/pon/COMPLETE_DELIVERY_RESOURCE_RESERVATIONS_V1.md',
+ 'docs/development/specs/pon/NATIVE_PFT_ARTIFACT_TARGET_V1.md',
+ 'scripts/check_complete_delivery_reservations.py',
+ 'scripts/ci/check_pq_current_source_successor_v25.py',
+ 'scripts/ci/test_pq_current_source_successor_v25.py',
+ 'scripts/complete_delivery_reservations.py',
+ 'scripts/hcsn_head_edit_v1/LICENSE.upstream.txt',
+ 'scripts/hcsn_head_edit_v1/MATHEMATICAL_SCOPE.md',
+ 'scripts/hcsn_head_edit_v1/PROTOCOL_V1.md',
+ 'scripts/hcsn_head_edit_v1/README.md',
+ 'scripts/hcsn_head_edit_v1/UPSTREAM_PROVENANCE.json',
+ 'scripts/hcsn_head_edit_v1/acquire_kth_v1.py',
+ 'scripts/hcsn_head_edit_v1/decode_kth_v1.py',
+ 'scripts/hcsn_head_edit_v1/evaluate_frozen_v1.py',
+ 'scripts/hcsn_head_edit_v1/head_edit_v1.py',
+ 'scripts/hcsn_head_edit_v1/kth_metadata/CAPTURE_PLAN.json',
+ 'scripts/hcsn_head_edit_v1/kth_metadata/SELECTION.json',
+ 'scripts/hcsn_head_edit_v1/make_cloud_bundle.py',
+ 'scripts/hcsn_head_edit_v1/make_input_manifest.py',
+ 'scripts/hcsn_head_edit_v1/patch_models.py',
+ 'scripts/hcsn_head_edit_v1/pinned_upstream/config.py',
+ 'scripts/hcsn_head_edit_v1/pinned_upstream/model.py',
+ 'scripts/hcsn_head_edit_v1/run.py',
+ 'scripts/hcsn_head_edit_v1/video_metrics.py',
+ 'trillionnium/crates/trnm-data-availability/src/cell/residency.rs',
+ 'trillionnium/crates/trnm-data-availability/src/cell/residency/eviction_cost_tests.rs',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/result_history/versioned_v2.rs',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/task_delivery.rs',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/task_delivery/intents.rs',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/tests/task_delivery.rs',
+ 'trillionnium/crates/trnm-service-settlement/src/native_budget.rs',
+ 'trillionnium/crates/trnm-service-settlement/src/native_budget/task_artifact_target_v1.rs',
+ 'trillionnium/crates/trnm-service-settlement/src/native_budget/task_artifact_target_v1/tests.rs'])
+PQ_V25_CYCLIC_SOURCE_PATHS = frozenset([
+    "scripts/ci/check_pq_current_source_successor_v25.py",
+    "scripts/ci/project_boundary.py",
+    "scripts/ci/test_pq_current_source_successor_v25.py",
+    "scripts/ci/test_project_boundary.py"
+])
+PQ_V25_EXACT_SOURCE_BLOBS = {'docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md': '8c4646899b4f52e9c8388fbdef998a450cfbc80d',
+ 'docs/development/specs/pon/CELL_RESIDENCY_EVICTION_COST_V1.md': '3fef397ecad271ef83d17e9bbbeb73ce97c00b0b',
+ 'docs/development/specs/pon/COMPLETE_DELIVERY_RESOURCE_RESERVATIONS_V1.md': '22a2e8e6e6e66b856ee1abe73d57dc03ee925a91',
+ 'docs/development/specs/pon/NATIVE_PFT_ARTIFACT_TARGET_V1.md': 'fb9aee56dffa63cd86d1bc74fc310a8023930c4f',
+ 'scripts/check_complete_delivery_reservations.py': '85cbcc62b4fee7061a0729238814ac10beb3a699',
+ 'scripts/complete_delivery_reservations.py': 'd874018c351f2722c01d4f9e20167cae12696763',
+ 'scripts/hcsn_head_edit_v1/LICENSE.upstream.txt': '4606e72e042564097e8780d66c1d4dcb611869bd',
+ 'scripts/hcsn_head_edit_v1/MATHEMATICAL_SCOPE.md': '4ffb1e0ad661c0a49611506a9e2915ce09c69deb',
+ 'scripts/hcsn_head_edit_v1/PROTOCOL_V1.md': '9cc56c4a949caffba68e9bbbce5f7b3ffe024f2d',
+ 'scripts/hcsn_head_edit_v1/README.md': 'e29e2ccdd5fa9fa99a18a43f9887debc80c5dbf7',
+ 'scripts/hcsn_head_edit_v1/UPSTREAM_PROVENANCE.json': '054cbe89450f2bae65b6e41c2d26dcbd07757df7',
+ 'scripts/hcsn_head_edit_v1/acquire_kth_v1.py': 'e16c0be946ec3d79865b1a0aa1db2b8605328796',
+ 'scripts/hcsn_head_edit_v1/decode_kth_v1.py': 'ea62b71c29edea163c9c8445886dfe930640d108',
+ 'scripts/hcsn_head_edit_v1/evaluate_frozen_v1.py': 'ea4a3a250a6b1bb5f5a3a9160b96301da8284760',
+ 'scripts/hcsn_head_edit_v1/head_edit_v1.py': 'c17a3f7a0c0bcdd49d04f4ad3159e3ef671c3563',
+ 'scripts/hcsn_head_edit_v1/kth_metadata/CAPTURE_PLAN.json': '67faf99e77b54e5e8f63b9bc5a2ff509ca2a11cc',
+ 'scripts/hcsn_head_edit_v1/kth_metadata/SELECTION.json': '2cee100636ec378d18b7510eafba5921a65ce2bf',
+ 'scripts/hcsn_head_edit_v1/make_cloud_bundle.py': '46f89744eeac58bec16bfed0a8ac9227a72b5083',
+ 'scripts/hcsn_head_edit_v1/make_input_manifest.py': '85a07d4bc6855f3c440b49ce11998cadfe2fe976',
+ 'scripts/hcsn_head_edit_v1/patch_models.py': '5cc92c815dad2eb0e10495e2363f1908c6f86846',
+ 'scripts/hcsn_head_edit_v1/pinned_upstream/config.py': '2d8cece354840fc1aa952d3d54ea67e97fe9d892',
+ 'scripts/hcsn_head_edit_v1/pinned_upstream/model.py': '36f6c71d0b01cfab16bb28f2d6e22041587444cd',
+ 'scripts/hcsn_head_edit_v1/run.py': 'cdb7c6f2f94003306c2fbe9938dcb6e9b50a3edf',
+ 'scripts/hcsn_head_edit_v1/video_metrics.py': '554551189d94df594eb6060e8709306f07659031',
+ 'trillionnium/crates/trnm-data-availability/src/cell/residency.rs': '242b05e8740d9205f8fe9bb47aaffe92454ed286',
+ 'trillionnium/crates/trnm-data-availability/src/cell/residency/eviction_cost_tests.rs': '6ef845f95546b46e23047a3a1ba5aaac6e035844',
+ 'trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs': '716c5ef4f641c3bb52e4b6e6e704b97a6527cead',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1.rs': 'fb627347ecb693bc9905578f275925ee5a91e190',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/result_history.rs': 'bc3c2e1c1c33b1cd1375556bc0b1874b971fc0a6',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/result_history/versioned_v2.rs': 'a228af51cdee6b6a8bb202c0d6a1455d8ad313e3',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/task_delivery.rs': 'e08b11313e312f108513e3d5f08db7769acf10ac',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/task_delivery/intents.rs': '626d4ec94e32082187e260b86b3d5c28b8ab53e5',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/tests.rs': 'd02b8f0674beecdf8aaa108c73ecda657b13c9f2',
+ 'trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation/pft_task_execution_v1/tests/task_delivery.rs': 'c57fd9769ed2f024545a91660e9c8053842978fd',
+ 'trillionnium/crates/trnm-service-settlement/src/native_budget.rs': '224e172f92e07514158c9afa4e3798a3b8630621',
+ 'trillionnium/crates/trnm-service-settlement/src/native_budget/task_artifact_target_v1.rs': '16a852041522e49c76f94534f53c7021a9839e2f',
+ 'trillionnium/crates/trnm-service-settlement/src/native_budget/task_artifact_target_v1/tests.rs': '988918a973f989f5e9f8780422ad20aed3b6b9ea'}
+
+
 PQ_V3_PREVIOUS = {
     'commit': 'f75653064f39ad954fff69477589c82ded9c86db',
     'tree': '0480ff44b29cea352cc5c528435a3a62d224a89b',
@@ -823,6 +958,15 @@ def require_v24_source_base(previous,bridge_previous,bridge,git_bytes,fail_unles
     return {'commit':previous['commit'],'tree':previous['tree']}
 
 
+def require_v25_source_base(previous,bridge_previous,bridge,git_bytes,fail_unless):
+    """The historical document bridge is not the parent of the V25 checkpoint."""
+    historical=require_source_base_bridge(bridge_previous,bridge,git_bytes,fail_unless)
+    fail_unless(git_bytes('rev-parse',previous['commit']+'^{tree}').decode().strip()==previous['tree'],
+                'frozen previous source tree differs')
+    git_bytes('merge-base','--is-ancestor',historical['commit'],previous['commit'])
+    return {'commit':previous['commit'],'tree':previous['tree']}
+
+
 def require_pq_source_pins(mode, head):
     """Check the declared current-source pins against the exact Git publication.
 
@@ -881,7 +1025,13 @@ def require_pq_source_pins(mode, head):
     marker_pattern=rb'(?:config/pon/pq-current-source-successor-v|docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V|scripts/ci/(?:check|test)_pq_current_source_successor_v)([0-9]+)\.(?:json|py)'
     for path in entries:
         marker=re.fullmatch(marker_pattern,path)
-        fail_unless(marker is None or int(marker[1])<=24,'unsupported future publication marker')
+        fail_unless(marker is None or int(marker[1])<=25,'unsupported future publication marker')
+    current_v25 = any(path.encode() in entries for path in PQ_V25_PATHS)
+    if current_v25:
+        fail_unless(all(path.encode() in entries for path in PQ_V25_PATHS),
+                    'incomplete explicit v25 publication paths')
+        fail_unless(all(path.encode() in entries for path in PQ_V24_PATHS),
+                    'v25 previous v24 publication paths absent')
     current_v24 = any(path.encode() in entries for path in PQ_V24_PATHS)
     if current_v24:
         fail_unless(all(path.encode() in entries for path in PQ_V24_PATHS),
@@ -1275,6 +1425,18 @@ def require_pq_source_pins(mode, head):
         prior=json.loads(old_v23_manifest_raw,object_pairs_hook=unique)
         prior_review=json.loads(old_v23_review_raw,object_pairs_hook=unique)
         version,successor_path,review_path='v24',PQ_V24_SUCCESSOR,PQ_V24_REVIEW
+    if current_v25:
+        fail_unless(regular_oid(PQ_V24_SUCCESSOR)==PQ_V25_PREVIOUS['manifest_blob'] and
+                    regular_oid(PQ_V24_REVIEW)==PQ_V25_PREVIOUS['review_blob'],
+                    'v25 frozen previous v24 manifest/review differs')
+        old_v24_manifest_raw=git_bytes('cat-file','blob',regular_oid(PQ_V24_SUCCESSOR))
+        old_v24_review_raw=git_bytes('cat-file','blob',regular_oid(PQ_V24_REVIEW))
+        fail_unless(hashlib.sha256(old_v24_manifest_raw).hexdigest()==PQ_V25_PREVIOUS['manifest_sha256'] and
+                    hashlib.sha256(old_v24_review_raw).hexdigest()==PQ_V25_PREVIOUS['review_sha256'],
+                    'v25 frozen previous v24 raw identity differs')
+        prior=json.loads(old_v24_manifest_raw,object_pairs_hook=unique)
+        prior_review=json.loads(old_v24_review_raw,object_pairs_hook=unique)
+        version,successor_path,review_path='v25',PQ_V25_SUCCESSOR,PQ_V25_REVIEW
     if current_v3 or regular_oid(PQ_CORPUS) == PQ_PREDECESSOR or PQ_SUCCESSOR.encode() in entries:
         successor = read_json(successor_path)
         fail_unless(successor.get('schema') == 'trnm-pq-current-source-successor-'+version and
@@ -1295,9 +1457,9 @@ def require_pq_source_pins(mode, head):
         fail_unless(type(changes) is dict and type(new) is dict and type(rows) is dict and
                     set(changes) <= set(pins) and not set(new) & set(pins) and
                     set(rows) == set(changes) | set(new), 'invalid successor coverage')
-        if current_v24 or current_v23 or current_v22 or current_v21 or current_v20 or current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11 or current_v10:
+        if current_v25 or current_v24 or current_v23 or current_v22 or current_v21 or current_v20 or current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11 or current_v10:
             current = next(version for version, selected in (
-                (24, current_v24), (23, current_v23), (22, current_v22), (21, current_v21), (20, current_v20), (19, current_v19), (18, current_v18), (17, current_v17), (16, current_v16), (15, current_v15), (14, current_v14),
+                (25, current_v25), (24, current_v24), (23, current_v23), (22, current_v22), (21, current_v21), (20, current_v20), (19, current_v19), (18, current_v18), (17, current_v17), (16, current_v16), (15, current_v15), (14, current_v14),
                 (13, current_v13), (12, current_v12), (11, current_v11), (10, current_v10))
                 if selected)
             prior_identity,exact_count,exact_paths,exact_donors = {
@@ -1316,6 +1478,7 @@ def require_pq_source_pins(mode, head):
                 22:(PQ_V22_PREVIOUS,PQ_V22_ENTRY_COUNT,PQ_V22_DELTA_PATHS,PQ_V22_EXACT_SOURCE_BLOBS),
                 23:(PQ_V23_PREVIOUS,PQ_V23_ENTRY_COUNT,PQ_V23_DELTA_PATHS,PQ_V23_EXACT_SOURCE_BLOBS),
                 24:(PQ_V24_PREVIOUS,PQ_V24_ENTRY_COUNT,PQ_V24_DELTA_PATHS,PQ_V24_EXACT_SOURCE_BLOBS),
+                25:(PQ_V25_PREVIOUS,PQ_V25_ENTRY_COUNT,PQ_V25_DELTA_PATHS,PQ_V25_EXACT_SOURCE_BLOBS),
             }[current]
             extra_fields={'previous_v'+str(current-1)}
             if current == 20:
@@ -1334,7 +1497,7 @@ def require_pq_source_pins(mode, head):
                          5:PQ_V6_PREVIOUS,6:PQ_V7_PREVIOUS,7:PQ_V8_PREVIOUS,
                          8:PQ_V9_PREVIOUS,9:PQ_V10_PREVIOUS,10:PQ_V11_PREVIOUS,
                          11:PQ_V12_PREVIOUS,12:PQ_V13_PREVIOUS,13:PQ_V14_PREVIOUS,
-                         14:PQ_V15_PREVIOUS,15:PQ_V16_PREVIOUS,16:PQ_V17_PREVIOUS,17:PQ_V18_PREVIOUS,18:PQ_V19_PREVIOUS,19:PQ_V20_PREVIOUS,20:PQ_V21_PREVIOUS,21:PQ_V22_PREVIOUS,22:PQ_V23_PREVIOUS,23:PQ_V24_PREVIOUS}
+                         14:PQ_V15_PREVIOUS,15:PQ_V16_PREVIOUS,16:PQ_V17_PREVIOUS,17:PQ_V18_PREVIOUS,18:PQ_V19_PREVIOUS,19:PQ_V20_PREVIOUS,20:PQ_V21_PREVIOUS,21:PQ_V22_PREVIOUS,22:PQ_V23_PREVIOUS,23:PQ_V24_PREVIOUS,24:PQ_V25_PREVIOUS}
             fail_unless(all(successor.get('previous_v'+str(v))==envelopes[v]
                             for v in range(2,current)),
                         version+' previous frozen envelope identity differs')
@@ -1399,6 +1562,16 @@ def require_pq_source_pins(mode, head):
                             'v24 frozen historical source base bridge differs')
                 fail_unless(not exact_paths & set(PQ_V20_SOURCE_BASE_BRIDGE['added_paths']),
                             'v24 source delta cannot rewrite the frozen document bridge')
+            if current == 25:
+                fail_unless(set(new_map)==set(old_map)|PQ_V25_ADDED_SOURCE_PATHS,
+                            'v25 exact newly reviewed source coverage differs')
+                fail_unless(set(exact_donors)==exact_paths-PQ_V25_CYCLIC_SOURCE_PATHS,
+                            'v25 complete non-cyclic donor roster differs')
+                fail_unless(successor.get('source_base_bridge')==prior.get('source_base_bridge')
+                            ==PQ_V20_SOURCE_BASE_BRIDGE,
+                            'v25 frozen historical source base bridge differs')
+                fail_unless(not exact_paths & set(PQ_V20_SOURCE_BASE_BRIDGE['added_paths']),
+                            'v25 source delta cannot rewrite the frozen document bridge')
             fail_unless(hashlib.sha256(canonical_json(delta)).hexdigest()==successor.get('current_delta_sha256'),
                         version+' exact current delta identities differ')
             fail_unless(not any(p.startswith(('formal/','qualification/','evidence/')) for p in delta),
@@ -1415,7 +1588,7 @@ def require_pq_source_pins(mode, head):
                         all(v is False for v in successor['qualification'].values()),
                         version+' qualification promotion refused')
             require_review_receipts(ledger,prior_review,delta,fail_unless)
-            if current_v24 or current_v23 or current_v22 or current_v21 or current_v20 or current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11:
+            if current_v25 or current_v24 or current_v23 or current_v22 or current_v21 or current_v20 or current_v19 or current_v18 or current_v17 or current_v16 or current_v15 or current_v14 or current_v13 or current_v12 or current_v11:
                 executed='scripts/ci/project_boundary.py'
                 raw_executed=(ROOT/executed).read_bytes()
                 executed_oid=hashlib.sha1(b'blob '+str(len(raw_executed)).encode()+b'\0'+raw_executed).hexdigest()
@@ -1444,6 +1617,9 @@ def require_pq_source_pins(mode, head):
                         prior_identity,PQ_V20_PREVIOUS,PQ_V20_SOURCE_BASE_BRIDGE,git_bytes,fail_unless)
                 elif current == 24:
                     checkpoint_previous=require_v24_source_base(
+                        prior_identity,PQ_V20_PREVIOUS,PQ_V20_SOURCE_BASE_BRIDGE,git_bytes,fail_unless)
+                elif current == 25:
+                    checkpoint_previous=require_v25_source_base(
                         prior_identity,PQ_V20_PREVIOUS,PQ_V20_SOURCE_BASE_BRIDGE,git_bytes,fail_unless)
                 require_source_checkpoint(mode,head,successor,ledger,git_bytes,regular_oid,fail_unless,
                                           checkpoint_previous,exact_paths,{successor_path,review_path})
