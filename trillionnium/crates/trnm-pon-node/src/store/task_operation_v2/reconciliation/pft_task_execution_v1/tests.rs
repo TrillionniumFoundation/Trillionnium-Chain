@@ -1,5 +1,7 @@
 //! Authored local owner-composition tests. No external user, physical metering,
 //! independent-work claim, payment, or Cell/W1 computation proof is produced.
+#[cfg(unix)]
+mod result_history;
 use super::*;
 use crate::cell_adoption_floor_v1::PftAdoptionUseV1;
 use crate::pft_fresh_current_tests::external_floor::TestFloor;

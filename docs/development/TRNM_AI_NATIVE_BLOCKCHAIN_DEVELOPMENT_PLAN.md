@@ -16520,3 +16520,172 @@ The separate material-binding reuse performance experiment is not part of
 this source delta. Its paired observations include negative speedup in five
 of eight conditions and do not support a general performance improvement;
 the production optimization remains outside this continuation.
+
+## 2026-12-29 — bounded V23 continuation: retained native PFT result recovery
+
+This continuation starts from the published V22 metadata child
+`0073ecd7a54b91f8135fdf4f25be1e5a9dcd134a` (tree
+`73af5f311bcfad541d5ebfdf6692d1b09da155bb`). The exact C22 commit separately
+passed its fourteen complete-version network tests, strict DA library/tests
+Clippy, compilation of the actual inventory consumer, forty V22 structural
+controls, 101 boundary controls and original publication gates. Its normal
+push and remote readback completed. Those observations remain C22 evidence;
+they are not a native execution of the following result-retention increment.
+
+### The remaining result-loss boundary and existing owners
+
+The existing native TSC1-to-PFT path consumes the original Node/journal Begin
+before computation. Only a New dispatch computes; Pending does not authorize
+recomputation. A lost in-memory readout therefore cannot be recovered merely
+by retrying Begin, and clearing its operation history would break the existing
+at-most-once boundary.
+
+The frozen ten-file increment adds bounded historical result retention to
+the original Node WAL and exclusive owner. The complete interface and limits
+are specified in
+`docs/development/specs/pon/NATIVE_PFT_TASK_RESULT_HISTORY_V1.md`. The fresh
+namespace is `pon-native-pft-task-result-history-v1`; the original task Pin,
+six journal event encodings and original memory-only execution API stay
+unchanged. No result database, replacement task owner, successful stub or
+imported execution-grant constructor is introduced.
+
+The recorded wrapper first queries the existing owners for retained history.
+An exact hit compares the original claim/journal binding, complete request
+preimage and actual candidate/input through the original pinned loader. It
+returns `Recovered` historical data without calling the live selection or
+resource callback. Absence is only absence in that audited snapshot. The
+wrapper then calls the original execution method; only its actual `Computed`
+branch can retain a result and return `Stored`. Its other outcomes remain
+`NoDispatch(Pending/Done)` under the original owner rules.
+
+`NativePftTaskHistoricalResultV1` has private fields and read-only accessors.
+Its captured binding, contract, payer, Begin, retained journal checkpoint,
+request, revision/generation, shape, output and original observation preimage
+are data about an earlier observation. They do not reconstruct
+`NativePftTaskReadoutV1` or grant current selection, task, target, resource,
+FinalUse or settlement authority. A clone copies that historical data only.
+
+### Durable local transition and observation scope
+
+The original Immediate Node transaction checks actual active state, anchor,
+task pins, reconciliation and journal material, writes the result row and
+CAS-protected sorted-set head, and reads the complete result set back before
+COMMIT. Exact same-claim bytes are idempotent; different bytes are refused.
+The private write path rebuilds the unchanged original observation preimage.
+A failed acknowledgement after COMMIT cannot clear Begin or permit a second
+computation.
+
+The namespace permits at most 128 records of at most 96 KiB each. The 12 MiB
+bound concerns logical observation payload, not physical SQLite or WAL size.
+Strict decoding retains the original domains, profiles, complete version,
+all 26 pins, four dimensions, canonical request/binding, exact lengths and
+output shape, finite binary64 values and original task scope. Namespace audit
+rejects malformed or unknown rows, non-text/BLOB keys, mismatching or absent
+heads, oversized values and excess records. This is consistency checking of
+retained bytes, not recomputation or authenticated proof of numerical work.
+
+The public query captures the Node result rows, head, native context and
+generation in one Deferred snapshot, then releases that snapshot before the
+separate original journal-prefix and operation observations. It retains the
+namespace and storage-context checks. These are ordered observations, not an
+atomic snapshot across independent owners or a grant of synchronous global
+freshness. A later conflict under an original owner must still be refused.
+
+The existing public delivery observer normally opens its own Deferred
+transaction. An explicit private borrowed-snapshot path shares its original
+ancestry, transition, namespace and head checks within the result owner's
+already-open transaction; it rejects calls without that transaction. The
+normal public observer retains its original transaction behavior. This avoids
+nested BEGIN while still checking a prior delivered Task when a second Task
+is computed. It does not add a delivery, cost, Complete or payment command.
+
+| Actual cut or loss | Bounded recovery meaning |
+| --- | --- |
+| Original Begin consumed, result not committed | Original Pending/reconciliation; no automatic redispatch |
+| Result row and head committed, acknowledgement lost | Cold query can recover the exact retained history; matching retry returns Recovered |
+| Partial result/head loss, malformed value or incompatible owner material | Integrity refusal, not absence or permission to retry under a new identity |
+| Entire result namespace and head absent | No retained result observed; original Begin and owners still determine Pending, Done or refusal |
+| Local owners and recovery evidence roll back together | Common-rollback limitation remains open |
+
+The existing TCA1 adoption floor covers its selection history, not this new
+result namespace. This increment does not create an independent result floor
+or make local operation/revocation history follow a chain reorganization.
+
+### Exact prior implementation evidence
+
+The accepted implementation was tested on C21 plus the ten-file result
+overlay, not on a future V23 source or metadata commit. Its source manifest
+SHA256 is
+`74269d45c79ec3397eac69aac19ab1744966e033aecbc0577f0a85b0a4934e6c`.
+The exact 95,337-byte C22-applicable patch has SHA256
+`cef60d7b774355c14dda86215a23ec60667bb0eb64a0af093d35f14f46ba3154`.
+Independent index validation confirmed that C22 retains the same four old
+blobs and lacks the six new paths, and that applying the patch produces all
+ten already-tested final blobs. That compatibility check is not a new native
+test execution.
+
+The final actual acceptance compiled the ordinary Node library test binary
+with `--release --offline --locked`, then ran only
+`store::task_operation_v2::reconciliation::pft_task_execution_v1::tests::`
+with `--nocapture --test-threads=1`. It reported **33 passed, zero failed and
+two ignored child-control entry points**. The children are explicitly invoked
+by parent controls; they are not counted again as ordinary top-level tests.
+The selected invocation took 2.9690432269708253 seconds including its process
+overhead; it is not a throughput measurement. Strict Node library/tests
+Clippy, changed-file formatting, original preflight and source-before/after
+identity checks also passed.
+
+The controls use real original Node/TSC1/journal owners, actual PFT and a real
+Unix floor process. They cover exact cold retry, changed request/input,
+strict record decoding, BLOB-key and partial-namespace damage, whole-namespace
+loss, storage-context changes and an older legitimate journal prefix. Real
+child processes pause before or after WAL COMMIT and receive SIGKILL. An
+independent SQLite reader observes neither result row nor head before COMMIT,
+and both after COMMIT; cold recovery then distinguishes Pending from exact
+retained history without recomputation. The control pipe carries a phase
+byte, not an alternative source of recovery output.
+
+The later-payment fixture follows the pre-existing authored native
+NoGain/cost/target-receipt path. Its physical-cost, authenticated-target,
+actual-use and learning-bonus flags remain false. The additional two-Task
+control and borrowed-versus-ordinary delivery-reader control preserve that
+declared fixture boundary; they do not prove that future settlement
+authenticates the retained numerical output.
+
+The accepted binary is 95,830,536 bytes with SHA256
+`e0dd30653a0505c951a8779a9627bd20997f27a7ab7275fd98a57a36e652b615`.
+Native stdout SHA256 is
+`d19f95aa7f6e7df9a6fb7e99df33bae963e1003f2df36ac10d2a459b83e1d3d2`.
+The complete archive
+`Native_PFT_Historical_Result_Recovery_Evidence_20261229.zip` is 386,173 bytes,
+SHA256 `e29853835d2c07bfebc108d9d70e6c6d0b27339e0f015c8254147affec593877`.
+It preserves the initial syntax and nested-transaction failures, transport
+and quota observations, corrected frozen source, and final actual acceptance.
+An unobserved or interrupted run is not relabelled as a pass.
+
+### Finite publication scope and still-open work
+
+V23 is limited to sixteen source paths: the frozen ten-file result increment,
+this append to the sole development plan, the exact native inventory update,
+two new V23 structural helpers and bounded integration in the original
+boundary checker/test. Twelve non-cyclic donor blobs are fixed by actual
+bytes. Six new product/doc paths and the two new structural helpers extend
+review coverage from 730 to 738. Earlier product bytes, all 42 V2–V22 raw
+metadata files, prior receipt history and the historical document bridge
+remain retained.
+
+The new non-publishable source checkpoint must be the direct child of actual
+C22. Its publishable metadata child may change only the two V23 metadata
+files and must pass the original normal hooks. An explicit unsupported
+future version still refuses. Only structural publication verification is
+used here. Final native validation must bind the actual new commit and must
+be recorded separately from the earlier C21 overlay evidence.
+
+Pre-result Pending liveness and authorized abort/requeue, independent result
+retention under common rollback, authenticated targets, physical cost,
+actual consumer use, evaluation/utility, distributed result availability,
+settlement eligibility and production activation remain separate open work.
+The independent-pin Pending barrier and both performance research overlays
+are outside these sixteen paths. No new qualified TPS, model-training quality,
+decentralized evolution or whole-system qualification follows. All existing
+qualification flags remain false.

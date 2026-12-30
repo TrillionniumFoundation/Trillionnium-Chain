@@ -11,6 +11,8 @@ mod json;
 
 /// Explicit local TSC1 invocation bindings; no portable settlement authority.
 pub mod task_execution;
+/// Checked local historical output data; never a current-use token.
+pub mod task_history;
 
 pub const PROFILE: &str = "trnm.pft.native-pinned-json-loader.v1";
 const MAX_BYTES: usize = 16 * 1024 * 1024;

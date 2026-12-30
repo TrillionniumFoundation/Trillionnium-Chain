@@ -410,5 +410,7 @@ fn observation_preimage(
     Ok(bytes)
 }
 
+mod result_history;
+
 #[cfg(test)]
 mod tests;
