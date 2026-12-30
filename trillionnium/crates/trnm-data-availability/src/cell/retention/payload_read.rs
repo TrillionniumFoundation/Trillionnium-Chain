@@ -101,6 +101,14 @@ impl CellRetentionStoreV1 {
             "retention read metadata changed",
         )?;
         control.check()?;
+        // The last owner checkpoint can change metadata or the arena, or
+        // consume the rest of the original deadline. As for full payloads,
+        // fence the returned observation without another callback or read.
+        require(
+            self.payload_read_metadata_pin(operation, false, deadline)? == row_checksum(&row),
+            "retention read metadata changed",
+        )?;
+        check_deadline(deadline)?;
         Ok(bytes)
     }
 

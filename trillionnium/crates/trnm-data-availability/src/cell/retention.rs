@@ -1429,15 +1429,24 @@ impl CellRetentionStoreV1 {
             connection.prepare("SELECT operation FROM obligations ORDER BY position,operation")?;
         let mut ids = stmt.query([])?;
         let mut rows = Vec::with_capacity(count as usize);
+        // Index only this invocation's freshly decoded obligations. This
+        // replaces a full row scan for every repair without retaining any
+        // metadata or authorization across audits.
+        let mut payload_sizes = std::collections::BTreeMap::new();
         let mut end = 0;
         while let Some(id) = ids.next()? {
             checkpoint()?;
+            require(
+                rows.len() < config.maximum_obligations as usize,
+                "retention record capacity",
+            )?;
             let row = Self::row_from(connection, config, digest(id.get(0)?)?)?
                 .ok_or(CellErrorV1::Invalid("retention unknown obligation"))?;
             if row.status != 2 {
                 require(row.offset >= end, "retention overlapping duties")?;
                 end = row.offset + row.reserved;
             }
+            payload_sizes.insert(row.contract.operation, row.contract.manifest.size());
             rows.push(row);
         }
         checkpoint()?;
@@ -1450,17 +1459,22 @@ impl CellRetentionStoreV1 {
         let mut totals = std::collections::BTreeMap::<CellDigestV1, u64>::new();
         let mut stmt = connection.prepare("SELECT operation FROM repairs ORDER BY operation")?;
         let mut ids = stmt.query([])?;
+        let mut checked_repairs = 0;
         while let Some(id) = ids.next()? {
             checkpoint()?;
+            require(
+                checked_repairs < config.maximum_obligations,
+                "retention repair record capacity",
+            )?;
+            checked_repairs += 1;
             let (obligation, amount, complete) =
                 Self::repair_row_from(connection, digest(id.get(0)?)?)?
                     .ok_or(CellErrorV1::Invalid("retention missing repair"))?;
-            let original = rows
-                .iter()
-                .find(|row| row.contract.operation == obligation)
+            let payload_bytes = payload_sizes
+                .get(&obligation)
                 .ok_or(CellErrorV1::Invalid("retention orphaned repair"))?;
             require(
-                amount == original.contract.manifest.size() || (amount == 0 && complete),
+                amount == *payload_bytes || (amount == 0 && complete),
                 "retention repair amount",
             )?;
             let total = totals.entry(obligation).or_default();

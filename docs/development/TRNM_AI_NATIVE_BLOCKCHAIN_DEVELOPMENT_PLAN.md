@@ -16689,3 +16689,80 @@ The independent-pin Pending barrier and both performance research overlays
 are outside these sixteen paths. No new qualified TPS, model-training quality,
 decentralized evolution or whole-system qualification follows. All existing
 qualification flags remain false.
+
+
+## 2026-12-30 — V24 finite retention, stratified usefulness and conditional-delivery continuation
+
+This research-only source continuation starts from actual C23
+115d6d21ed4e047a4558652e279da16e9a588ed6, tree
+428428cee477ff2c22a969f072827a90a547d16a. C23's normal metadata hook,
+structure-only check and original push preflight passed. Its native
+verification was still in progress when this append was frozen; no completed
+native result is inferred here.
+
+### Component changes and bounded evidence
+
+- Retention keeps the complete physical payload reads, decoding and
+  conservation checks. Its per-audit operation-to-payload-size index removes
+  the repeated linear repair-to-obligation lookup. Exact trace controls retain
+  the original four baseline failures and the corrected component's **68
+  passing tests**. At 4096 obligations/repairs the recorded local median was
+  **32.177648 ms before / 27.259559 ms after**. The first small-layout run had
+  added overhead. These observations do not establish a uniform latency bound,
+  a complete service curve, arbitrary-state scalability or activation cost.
+- Stratified net-usefulness V3 freezes the full source-by-category Cartesian
+  roster and requires every cell's conditional-mean null test to cross.
+  Candidate risk is consumed once, missing/undersampled cells cannot pass,
+  and stopped minimum evidence is distinguished from a common supermartingale.
+  The component's local and retained Colab CPU runs each reported **45 passing
+  tests**. Its reanalysis of **64 retained real model forwards** found both
+  generations always chose 'no', with **16/32 correct per generation**. No
+  new training, forward run or cross-source/category stable gain is claimed.
+  See [the V3 method](specs/pon/STRATIFIED_NET_USEFULNESS_V3.md).
+- The complete-delivery reference derives a conditional FIFO-stage service
+  bound, composes the dependency DAG and recomputes its critical path while
+  finding a state/admission cap. Its finite exact checks cover **8559 FIFO
+  traces, 2400 DAGs and 52800 state/admission comparisons**. Queue/work,
+  pause, service and normalized clock bounds remain external unknown inputs;
+  the reference does not turn an assumed affine service model into a guarantee
+  about current Rust execution. See [the delivery bound](specs/pon/COMPLETE_DELIVERY_SERVICE_BOUND_V1.md).
+
+The measurements above belong to their retained component runs before the
+V24 publication chain. They are not relabelled as tests of a future V24
+checkpoint. The original failed observations, declared measurement limits
+and all existing qualification refusals remain retained.
+
+### Exact continuation scope
+
+Actual source-tree comparison gives nineteen changed source paths: thirteen
+component files, this sole-plan append, the native inventory, two new V24
+structural helpers and the original boundary checker/test. Eight new
+component paths and two new helpers are new Git files. Three pre-existing
+retention files still used original predecessor pins and now enter the
+successor advancement roster for the first time. Thirteen newly reviewed
+paths extend cumulative coverage from 738 to 751. Fifteen non-cyclic blobs
+are frozen before binding the four cyclic validation sources. All forty-four V2–V23 raw metadata files, historical
+review rows and the historical document bridge stay unchanged.
+
+The native inventory includes the new retention/tests/layout_cost.rs and
+the exact future config/pon/pq-current-source-successor-v24.json path. This
+declares the metadata child's real source path; no placeholder manifest or
+review is created. The source checkpoint must be C23's direct child, followed
+by a direct metadata-only child through the existing normal hooks. Unknown
+V25 remains refused. Committed-source native checks and publication checks
+must be recorded on the actual resulting identities.
+
+### Six core blockers remain open
+
+| Blocker | Status after this finite source increment |
+|---|---|
+| PoN's 18 unknown parameters and 13 proof obligations | Open; conditional delivery accounting supplies no fabricated parameter values or completed protocol obligations. |
+| Stable model gain across sources and categories | Open; V3 supplies a conditional test and retained failure diagnosis, not demonstrated stable gain. |
+| Multi-operator weight custody, discovery and on-demand loading | Open. |
+| Verification and activation cost under state growth | Open; one real lookup hotspot and finite local measurements do not close the global bound. |
+| Real Hepta consumption, authorization, revocation and settlement | Open. |
+| Whole-chain post-quantum migration qualification | Open; ordinary source correspondence grants no cryptographic qualification. |
+
+No production activation, qualified TPS, model efficacy, settlement authority
+or whole-system qualification follows. Existing qualification flags stay
+false.
