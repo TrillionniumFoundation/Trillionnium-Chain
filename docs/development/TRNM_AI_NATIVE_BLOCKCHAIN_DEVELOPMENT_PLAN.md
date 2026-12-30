@@ -16359,3 +16359,164 @@ still refused. Every inherited historical, whole-chain PQ, cryptographic,
 public-projection and production-activation qualification remains false.
 Complete PoN, decentralized Hepta evolution, reward eligibility and network
 throughput remain outside the accepted claims of this source continuation.
+
+## 2026-12-29 — bounded V22 continuation: complete TCV acquisition across provider processes
+
+This increment starts from the published V21 metadata child
+`7bcb488fbf7971a3d8571ea2fa5987e30a42ca23` (tree
+`1bd48aee8f0a18eb23fa367017a46d92f212c3a6`). It adds two functional
+controls around the existing complete-version network resolver. It does not
+change a product protocol, manifest encoding, durable owner, execution grant,
+settlement rule or production qualification.
+
+### Existing implementation reused, with a narrower remaining verification gap
+
+The existing `CellVersionManifestV1` binds the TMR1 model root, TCD1 environment
+closure and exact canonical TCM1 union. The original `fetch_complete_version`
+checks independent model/environment owner pins and the whole resource budget,
+fetches and compares every actual manifest, then acquires payloads and performs
+a complete readback under its original session deadline. The cache is still
+disposable; a completed readback is not a retained-storage duty or execution
+permission.
+
+The existing unit test
+`complete_version_recovers_split_model_and_environment_from_real_tcp_peers`
+already placed four manifests and twelve chunks in three separate SQLite
+databases and recovered the entire version over real TCP for four transport
+profiles. No single source database held the whole version. Those providers
+were threads in one test process. The BEP52 CLI tests are a distinct path:
+their multiple endpoints share the original source database. Neither finding
+should be generalized beyond the relevant fixture.
+
+The new Unix-only module is
+`trillionnium/crates/trnm-data-availability/src/cell/version/network/tests/process.rs`.
+Its parent adds only the module declaration. Both new tests reuse the original
+four-member Fixture, `fetch_complete_version` and
+`serve_cells_persistent_with_ready`. The child entry owns its listener, stop
+pipe, readiness record and bounded process lifetime; all serving and content
+verification remain in the existing implementation.
+
+### Actual process and version-composition observations
+
+`independent_processes_recover_complete_version_then_disk_reopen_reads_all_content`
+places model base/tokenizer and environment libraries/runtime in two different
+SQLite databases. Each database independently fails the complete TCV check.
+Two actual child processes serve those databases. Their PID, SocketAddr and
+SQLite file identities (device/inode pairs) must differ. A new empty receiver must obtain
+content from both exact endpoints and complete the original full-version
+readback. Both sources then terminate normally; the receiver is closed and
+reopened read-only, and a new complete disk readback must equal the earlier
+checked result.
+
+`valid_version_b_cannot_replace_missing_a_member_from_separate_processes`
+constructs a second independently valid complete TCV using the original
+constructors, a changed model parent/generation and actual changed base bytes.
+Both A and B pass complete local readback under their respective independent
+owner pins. Each provider remains individually incomplete. Across the two
+providers, B is genuinely complete and is first recovered over real TCP into
+its own empty receiver. The mixed stock includes A's metadata and other
+dependencies but only B's base material, not A's exact base chunks.
+
+A different empty receiver then checks two separate refusals. A valid B
+descriptor with independent A owner pins refuses before connections, requests
+or cache writes. A correct A descriptor with correct A pins enters the real
+network resolver, but the missing exact A dependency remains unavailable. It
+cannot complete A or silently select B as a fallback. This is a normal
+content-addressed mixed-inventory control; it is not a provider deliberately
+substituting B bytes in an A wire response.
+
+The accepted test overlay was exactly the following two files over C21:
+
+- Parent `src/cell/version/network/tests.rs`: 25,110 bytes,
+  SHA256 `06cfd171ff6b51a0c5634708e5ba6a4228c7bdc8c9d8561fcdf64338162999d5`.
+- Child `src/cell/version/network/tests/process.rs`: 18,967 bytes,
+  SHA256 `31ef3db57e1701069440c7711e9ebbb767ad70c73e1f4817c74055bc5820a74c`.
+
+All paths above are under
+`trillionnium/crates/trnm-data-availability/`. The actual invocation was:
+
+```text
+cargo test --release --offline --locked --manifest-path trillionnium/Cargo.toml -p trnm-data-availability --lib cell::version::network::tests:: -- --nocapture --test-threads=1
+```
+
+Actual job `1a2c5bb4b43-49c7-1e4c4` completed with exit 0, durable complete
+logs and no automatic retry. The selected run reported **14 passed, 0 failed,
+1 ignored, 1111 filtered out**. The ignored item is the exact child-process
+entry invoked by the two top-level tests; it is not counted again as an
+ordinary top-level success. Test runtime was 1.17 seconds, not a throughput
+measurement. Strict library/tests Clippy, the original preflight, the
+26-member Cargo graph, changed-file formatting and source-before/source-after
+identity checks also passed.
+
+For complete A, distinct child PIDs 1938736/1938740 supplied twelve chunks and
+131,076 payload bytes from distinct endpoints and distinct database inodes.
+Source responses totalled 132,633 bytes, matching the receiver's observed
+application-response count. After both sources stopped, the disk reopen
+readback remained exact. For the mixed-inventory control, legal B cold
+acquisition completed twelve chunks; the wrong-A-pin case used zero
+connections, while the correct-A-pin case used five connection attempts,
+fifteen requests and 67,041 response bytes before refusing the absent A
+dependency.
+
+The exact archive is
+`Trillionnium_Chain_TCV_Provider_Process_Evidence_20261229.zip`, 97,531 bytes,
+SHA256 `9f9ee67d1b1e6cc0473cb95a84eff95ccc780307ecf7a18ebd292556434597ae`.
+It retains all seven command logs, complete original runtime records, exact
+source/patch identities, initial checkout failure and a separately fenced
+launch-unknown observation. The historical unknown remains unknown and is
+not counted as either a passed or a failed native run. The accepted native
+binary was 22,669,336 bytes with SHA256
+`e027b3073b2d3dcdf879727de4f43ef791d5c3e92e0b7f295be1f25a5c5b8c4e`.
+The raw native stdout SHA256 is
+`eb5748879fe53712914ca89d249d528b5b293bf497f10a1d41a888dc6a855703`;
+the execution result SHA256 is
+`6dae6d818897d62362b8a08c6d4af031a2a673b85e68d27247bb9c952acb55a0`.
+These are observations of C21 plus the exact two-file test overlay. They must
+not be relabelled as executions of a later source or metadata commit.
+
+### Explicit finite publication continuation
+
+V22 is limited to eight source paths: these two tests, this sole-plan append,
+the original native inventory renderer's output, the new V22 checker and
+checker tests, and the existing boundary checker/test integration. The four
+non-cyclic donor paths are fixed by their actual bytes. Coverage extends from
+726 to 730: both V22 Python files, the previously existing but previously
+unlisted parent network-test file, and the new process-test file are the four
+new review entries. This coverage count is distinct from the number of new
+Git files.
+
+The fixed V2–V21 raw metadata, historical document bridge, earlier refusal
+rules, source-checkpoint rule and retained review/receipt rows remain intact.
+The next source checkpoint must be the direct child of the actual C21 commit;
+its publishable child may change only the two V22 metadata files. A
+source-only object is not publishable. Normal metadata commit/push hooks and
+exact independently supplied source/delta identities remain required. Only
+structural source verification is exercised in this continuation; it supplies
+no new historical, mathematical-work, private-overlay or cryptographic
+qualification evidence.
+
+### Remaining limits
+
+The payloads are small opaque fixtures, not actual large-model weights or
+evidence of model quality, training or useful intelligence throughput. Two
+local processes and two SQLite files do not establish distinct physical
+hosts, authenticated operators or independent failure domains. The original
+ordinary transport identifies peers by SocketAddr; no authenticated node
+identity was added. Peer lists are explicit, so this increment does not claim
+new DHT discovery, open-network reachability, BEP52 interoperability or
+long-term retention coverage.
+
+Complete readback is a bounded sequential observation of a disposable cache.
+Future availability and retained-storage responsibilities remain with the
+existing retention owner and its original independently retained anchors and
+funding/lease conditions. Undeclared runtime dependencies cannot be detected
+from a jointly incomplete inventory. Content acquisition does not grant
+selection, typed loading, execution, FinalUse, settlement, payment or
+production activation. Qualified TPS remains unestablished. Every existing
+qualification flag remains false; this increment does not close all project
+blockers.
+
+The separate material-binding reuse performance experiment is not part of
+this source delta. Its paired observations include negative speedup in five
+of eight conditions and do not support a general performance improvement;
+the production optimization remains outside this continuation.
