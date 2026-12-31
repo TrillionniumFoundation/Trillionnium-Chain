@@ -1,3 +1,18 @@
+## 2026-12-31 — Native M05 typed metadata decisions
+
+The immutable-observation HIA component now evaluates the original typed
+metadata and duplicate checks, including all 21 adapter rejections, error
+ordering and complete unsigned 128-bit fee equality. Both native backends
+passed 982 original public-API cases and 338 private ABI/integrity controls:
+2,640 actual machine invocations across four passing tests. The observer
+links the complete original default M05 crate and preserves its real queued
+record for every duplicate comparison. See the
+[M05 typed metadata evidence](../../hia/qualification/mempool-typed-metadata-20261231-5708/README.md).
+
+Ordinary Cargo selection remains open pending explicit native phases that
+preserve the original lazy mutable-view callbacks and the full combined
+feature profiles. This component does not retire the M05 owner package.
+
 ## 2026-12-31 — Current persistent Node WAL comparison
 
 The current serde157 writer/reader comparison executes the complete retained SQL
